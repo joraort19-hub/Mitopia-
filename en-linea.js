@@ -1,0 +1,368 @@
+/* Mitopía · Mundo en línea (v21.0)
+   Conecta la cuenta local con Supabase, mantiene el perfil público, la presencia en todo el mundo
+   y el aviso flotante de "quién está aquí". Si no hay configuración, no hace nada. */
+(function () {
+  "use strict";
+  if (window.MitopiaNube) return;
+  var CFG = window.MITOPIA_SOCIAL || {};
+  var URL_ = String(CFG.url || "").replace(/\/+$/, "");
+  var activo = !!(URL_ && CFG.clave && /^https:\/\/[a-z0-9.-]+$/i.test(URL_));
+  var oyentes = {}, estado = activo ? "conectando" : "apagado", detalle = "", cliente = null, yo = null, mundo = null, gente = {}, pendientes = 0;
+  function emite(ev, x) { (oyentes[ev] || []).slice().forEach(function (f) { try { f(x); } catch (e) { console.error(e); } }); }
+  function ponEstado(e, d) { estado = e; detalle = d || ""; emite("estado", { estado: e, detalle: detalle }); pinta(); }
+  function lee(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function guarda(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  /* ---------- la cuenta local ---------- */
+  function local() {
+    var uid = null; try { uid = sessionStorage.getItem("mitopia_sesion_tmp") || localStorage.getItem("mitopia_sesion"); } catch (e) {}
+    /* la cuenta administradora (JROV) no vive en mitopia_cuentas: el portal la reconoce por su llave de sesión y tiene prioridad */
+    var adm = false; try { adm = !!(window.MITOPIA_CLASICA && window.MITOPIA_CLASICA.admin && window.MITOPIA_CLASICA.admin()); } catch (e) {}
+    var c = adm ? { uid: (uid = "admin-jrov"), nick: "JROV" } : uid && (lee("mitopia_cuentas") || {})[uid];
+    if (!c) return null;
+    var d = (window.MITOPIA_CLASICA && window.MITOPIA_CLASICA.lee && window.MITOPIA_CLASICA.lee(uid)) || lee("mitopia_v1:" + uid) || {};
+    var mp = lee("mitopia_v1:" + uid + ":pets") || { pets: d.pets || [], active: d.active || 0 };
+    var pets = mp.pets || [], pet = pets[mp.active || 0] || pets[0] || null;
+    return { uid: uid, cuenta: c, nick: String(c.nick || ""), nivel: Math.max(1, Math.min(999, +d.level || 1)), pet: pet, criaturas: pets.length, datos: d };
+  }
+
+  /* ---------- limpieza ---------- */
+  var RE_ID = /^[a-z0-9_-]{1,40}$/, RE_COL = /^#[0-9a-fA-F]{3,8}$/, HUECOS = ["cabeza", "cara", "cuello", "espalda", "mano", "pies", "aura", "ropa"];
+  function texto(s, n) { return String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f<>&"'`​-‏‪-‮]/g, "").replace(/\s+/g, " ").trim().slice(0, n); }
+  function limpiaPet(p) {
+    if (!p || typeof p !== "object" || !RE_ID.test(p.species || "")) return null;
+    var o = { species: p.species, name: texto(p.name, 16) || "Criatura", acc: {}, needs: { h: 80, e: 80, f: 80, l: 80 }, born: 0 };
+    ["c1", "c2", "c3", "eye"].forEach(function (k) { if (RE_COL.test(p[k] || "")) o[k] = p[k]; });
+    ["pattern", "eyes", "mouth", "persona"].forEach(function (k) { if (RE_ID.test(p[k] || "")) o[k] = p[k]; });
+    o.cheeks = !!p.cheeks; o.size = Math.min(1.4, Math.max(.6, +p.size || 1)); o.build = Math.min(1.4, Math.max(.6, +p.build || 1));
+    if (p.acc && typeof p.acc === "object") HUECOS.forEach(function (h) { if (typeof p.acc[h] === "string" && RE_ID.test(p.acc[h])) o.acc[h] = p.acc[h]; });
+    return o;
+  }
+  var FEO = /\b(put[oa]s?|pendej[oa]s?|cabr[oó]n(?:es)?|ching\w*|verga\w*|mierda\w*|culer[oa]s?|maric\w*|zorra|perra|idiota|est[uú]pid[oa]s?|imb[eé]cil(?:es)?|fuck\w*|shit\w*|bitch\w*|asshole\w*|nigg\w*|porn\w*|sexo)\b/gi;
+  function amable(s, n) {
+    s = String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f​-‏‪-‮]/g, " ").replace(/\s+/g, " ").trim().slice(0, n || 160);
+    s = s.replace(/(?:https?:\/\/|www\.)\S+/gi, "✿✿✿").replace(/\S+@\S+\.\S+/g, "✿✿✿").replace(/(?:\d[\s.-]?){7,}/g, "✿✿✿ ");
+    return s.replace(FEO, function (m) { return "✿".repeat(Math.min(6, m.length)); }).trim();
+  }
+  var HUEVO = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><ellipse cx="48" cy="54" rx="26" ry="32" fill="#fff6e4" stroke="#c9a56a" stroke-width="4"/><circle cx="39" cy="52" r="4" fill="#5a4630"/><circle cx="57" cy="52" r="4" fill="#5a4630"/><path d="M43 63q5 5 10 0" fill="none" stroke="#5a4630" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="60" r="4" fill="#ffb3c7" opacity=".8"/><circle cx="63" cy="60" r="4" fill="#ffb3c7" opacity=".8"/></svg>');
+  function retrato(pet, img) {
+    img.src = img.src || HUEVO; pet = limpiaPet(pet);
+    var R = window.MITOPIA_CLASICA && window.MITOPIA_CLASICA.retrato; if (!R || !pet) return;
+    try { Promise.resolve(R(pet, { ch: true })).then(function (u) { if (u && typeof u === "string") img.src = u; }).catch(function () {}); } catch (e) {}
+  }
+
+  /* ---------- credenciales derivadas (la contraseña real nunca sale del dispositivo) ---------- */
+  function sha(s) {
+    if (!(window.crypto && crypto.subtle)) return Promise.reject(new Error("https"));
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); });
+  }
+  function credenciales(nick, clave) {
+    var n = nick.toLowerCase();
+    return Promise.all([sha("mitopia-correo|" + n), sha("mitopia-nube|" + n + "|" + clave)]).then(function (h) {
+      return { email: "j" + h[0].slice(0, 30) + "@" + (CFG.dominio || "jugadores.mitopia.app"), password: "Mn1-" + h[1] };
+    });
+  }
+  /* al entrar o crear cuenta se guarda la contraseña solo para esta pestaña, hasta conectar */
+  document.addEventListener("submit", function (e) {
+    var f = e.target; if (!f || !(f.id === "form-entrar" || f.id === "form-crear") || !f.nick || !f.clave) return;
+    if (activo && f.id === "form-entrar") {
+      var nk = String(f.nick.value || "").trim().toLowerCase(), cs = lee("mitopia_cuentas") || {}, existe = Object.keys(cs).some(function (k) { return String((cs[k] || {}).nick || "").toLowerCase() === nk; });
+      if (nk && nk !== "jrov" && !existe) { e.preventDefault(); e.stopImmediatePropagation(); entrarDesdeNube(f); return; }
+    }
+    try { sessionStorage.setItem("mitopia_nube_pend", JSON.stringify({ n: String(f.nick.value || "").trim(), c: String(f.clave.value || "") })); } catch (x) {}
+  }, true);
+
+  /* ---------- carga de la biblioteca ---------- */
+  function biblioteca() {
+    if (window.supabase && window.supabase.createClient) return Promise.resolve();
+    return new Promise(function (ok, mal) { var s = document.createElement("script"); s.src = "lib/supabase-2.120.0.js"; s.onload = ok; s.onerror = function () { mal(new Error("biblioteca")); }; document.head.appendChild(s); });
+  }
+  var esperando = null, avisaInicio, iniciado = new Promise(function (r) { avisaInicio = r; });
+  function listo() { return iniciado.then(function () { return esperando || null; }); }
+
+  function entrar(L, clave) {
+    return credenciales(L.nick, clave).then(function (cr) {
+      return cliente.auth.signInWithPassword(cr).then(function (r) {
+        if (!r.error) return r.data.session;
+        return cliente.auth.signUp({ email: cr.email, password: cr.password, options: { data: { nick: L.nick } } }).then(function (s) {
+          if (s.error) {
+            if (/already|registered|exists/i.test(s.error.message || "")) throw new Error("ocupado");
+            if (/signups? not allowed|disabled/i.test(s.error.message || "")) throw new Error("registro-cerrado");
+            throw s.error;
+          }
+          if (!s.data.session) throw new Error("confirmar");
+          return s.data.session;
+        });
+      });
+    });
+  }
+  function conectarCon(L, clave) {
+    ponEstado("conectando");
+    return entrar(L, clave).then(function (ses) { try { sessionStorage.removeItem("mitopia_nube_pend"); } catch (e) {} return arranca(L, ses); }).catch(function (e) {
+      try { sessionStorage.removeItem("mitopia_nube_pend"); } catch (x) {}
+      var m = e && e.message || "";
+      ponEstado("falta-clave", m === "ocupado" ? "Ese nombre ya está registrado en el mundo en línea con otra contraseña." : m === "confirmar" ? "Falta desactivar la confirmación por correo en Supabase (lee SUPABASE.md)." : m === "registro-cerrado" ? "Los registros nuevos están cerrados en Supabase." : m === "https" ? "El mundo en línea necesita abrir Mitopía con https." : "No se pudo conectar (" + texto(m, 80) + ").");
+      return null;
+    });
+  }
+
+  function inicia() {
+    try { inicia2(); } finally { avisaInicio(); }
+  }
+  function inicia2() {
+    if (!activo) return;
+    var L = local();
+    if (!L || !L.nick) { ponEstado("sin-cuenta"); return; }
+    esperando = biblioteca().then(function () {
+      cliente = window.supabase.createClient(URL_, CFG.clave, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "mitopia_nube" }, realtime: { params: { eventsPerSecond: 8 } } });
+      return cliente.auth.getSession();
+    }).then(function (r) {
+      var ses = r && r.data && r.data.session;
+      var suyo = ses && ses.user && ((ses.user.user_metadata || {}).nick || "").toLowerCase() === L.nick.toLowerCase();
+      var pend = null; try { pend = JSON.parse(sessionStorage.getItem("mitopia_nube_pend")); } catch (e) {}
+      if (pend && String(pend.n || "").toLowerCase() !== L.nick.toLowerCase()) pend = null;
+      if (ses && !suyo) return cliente.auth.signOut({ scope: "local" }).then(function () { return pend ? conectarCon(L, pend.c) : (ponEstado("falta-clave"), null); });
+      if (ses) { try { sessionStorage.removeItem("mitopia_nube_pend"); } catch (e) {} return arranca(L, ses); }
+      if (pend) return conectarCon(L, pend.c);
+      ponEstado("falta-clave"); return null;
+    }).catch(function (e) { ponEstado("error", e && e.message === "biblioteca" ? "No se pudo cargar la conexión." : texto(e && e.message, 80)); return null; });
+  }
+
+  /* ---------- ya conectado ---------- */
+  function arranca(L, ses) {
+    yo = { id: ses.user.id, nick: L.nick };
+    var perfil = { id: yo.id, nick: L.nick, nivel: L.nivel, criatura: limpiaPet(L.pet), criaturas: L.criaturas, pagina: pagina().p };
+    var firma = JSON.stringify(perfil), ult = lee("mitopia_nube_perfil") || {};
+    var p1 = (ult.f === firma && Date.now() - (ult.t || 0) < 3e5) ? Promise.resolve() :
+      cliente.from("perfiles").upsert(perfil, { onConflict: "id" }).then(function (r) {
+        if (r.error) throw r.error; guarda("mitopia_nube_perfil", { f: firma, t: Date.now() });
+      });
+    return p1.then(function () {
+      ponEstado("conectado");
+      presencia(L, perfil);
+      sincroniza(L);
+      /* cada cambio guardado en el dispositivo sube a la nube en unos segundos */
+      setInterval(function () {
+        if (avisado || subiendo || document.hidden && Math.random() < .5) return;
+        var raw = null; try { raw = localStorage.getItem("mitopia_v1:" + L.uid); } catch (e) {}
+        var m = raw && /"last":(\d+)/.exec(raw), last = m ? +m[1] : 0, meta = lee(metaK()) || { v: 0, last: 0 };
+        if (last > meta.last) sincroniza(local() || L, true);
+      }, 4000);
+      document.addEventListener("visibilitychange", function () { if (document.hidden) sincroniza(local() || L, true); });
+      vigilaJuegos();
+      revisaRegalos();
+      return { cliente: cliente, yo: yo };
+    }).catch(function (e) { ponEstado("error", /duplicate|unique/i.test(e && e.message || "") ? "Ese nombre ya lo usa otra persona en el mundo en línea." : texto(e && e.message, 80)); return null; });
+  }
+  function pagina() {
+    var p = (document.body && document.body.dataset.pagina) || (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
+    var t = p === "index" ? "Inicio" : (document.querySelector(".titulo-pag h1") || {}).textContent || document.title.split("·")[0];
+    return { p: texto(p, 40), t: texto(t, 40), u: texto((location.pathname.split("/").pop() || "index.html") + location.search, 60) };
+  }
+  function presencia(L, perfil) {
+    var pg = pagina();
+    mundo = cliente.channel("mitopia-mundo", { config: { presence: { key: yo.id } } });
+    mundo.on("presence", { event: "sync" }, function () {
+      var st = mundo.presenceState(), n = {};
+      Object.keys(st).forEach(function (k) {
+        var m = st[k] && st[k][st[k].length - 1]; if (!m || typeof m !== "object") return;
+        n[k] = { id: k, nick: texto(m.nick, 20) || "Jugador", nivel: Math.max(1, Math.min(999, +m.nivel || 1)), pet: limpiaPet(m.pet), p: texto(m.p, 40), t: texto(m.t, 40), u: /^[a-z0-9_-]+\.html(\?[a-z0-9=&_-]*)?$/i.test(m.u || "") ? m.u : "index.html", yo: k === yo.id };
+      });
+      gente = n; emite("gente", gente); pinta();
+    });
+    mundo.subscribe(function (s) {
+      if (s === "SUBSCRIBED") mundo.track({ nick: perfil.nick, nivel: perfil.nivel, pet: perfil.criatura, p: pg.p, t: pg.t, u: pg.u });
+    });
+    addEventListener("pagehide", function () { try { mundo.untrack(); cliente.removeChannel(mundo); } catch (e) {} });
+  }
+  /* ---------- partida en la nube ---------- */
+  var M = function () { return window.MITOPIA_CLASICA || {}; };
+  function metaK() { return "mitopia_nube_sync:" + yo.id; }
+  function dispositivo() { var u = navigator.userAgent || ""; return /iPhone|iPad/.test(u) ? "iPhone o iPad" : /Android/.test(u) ? "Android" : /Windows/.test(u) ? "Windows" : /Mac/.test(u) ? "Mac" : /Linux/.test(u) ? "Linux" : "otro"; }
+  var subiendo = null, avisado = false;
+  /* huella de la partida sin lo que cambia solo con mirar páginas (visitas, hambre, hora del último guardado) */
+  function canon(x) {
+    if (Array.isArray(x)) return "[" + x.map(canon).join(",") + "]";
+    if (x && typeof x === "object") return "{" + Object.keys(x).sort().map(function (k) { return JSON.stringify(k) + ":" + canon(x[k]); }).join(",") + "}";
+    return JSON.stringify(x === undefined ? null : x);
+  }
+  function huella(S) {
+    if (!S) return "";
+    var c = JSON.parse(JSON.stringify(S)); delete c.last; delete c.firma; delete c._f;
+    if (c.clasico) { delete c.clasico.visitas; delete c.clasico.visReg; delete c.clasico.visRegD; delete c.clasico.visRegF; }
+    (c.pets || []).forEach(function (p) { if (p) delete p.needs; });
+    var t = canon(c), h1 = 2166136261, h2 = 5381;
+    for (var i = 0; i < t.length; i++) { var k = t.charCodeAt(i); h1 = Math.imul(h1 ^ k, 16777619); h2 = Math.imul(h2, 33) ^ k; }
+    return (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16) + ":" + t.length;
+  }
+  function subir(L, version) {
+    var S = M().lee && M().lee(L.uid); if (!S) return Promise.resolve(false);
+    var cuenta = L.cuenta || (lee("mitopia_cuentas") || {})[L.uid]; if (!cuenta) return Promise.resolve(false);
+    var last = +S.last || 0;
+    return cliente.rpc("guardar_partida", { p_datos: S, p_cuenta: cuenta, p_version: version, p_dispositivo: dispositivo() }).then(function (r) {
+      if (r.error) { console.warn("Mitopía nube:", r.error.message); return false; }
+      if (r.data && r.data.ok) { guarda(metaK(), { v: r.data.version, last: last, h: huella(S) }); emite("partida", "subida"); return true; }
+      return conflicto(L, null);
+    });
+  }
+  function bajar(L, recarga) {
+    return cliente.from("partidas").select("datos,cuenta,version").eq("id", yo.id).maybeSingle().then(function (r) {
+      var f = r && r.data; if (!f || !f.datos) return false;
+      var S = f.datos; if (!S.last) S.last = Date.now();
+      M().escribe(L.uid, S);
+      guarda(metaK(), { v: f.version, last: +S.last || 0, h: huella(S) });
+      /* si el portal tenía un guardado pendiente al salir, la partida bajada se vuelve a escribir encima */
+      addEventListener("pagehide", function () { try { M().escribe(L.uid, S); } catch (e) {} });
+      if (recarga !== false) { try { sessionStorage.setItem("mitopia_nube_bajada", String(Date.now())); } catch (e) {} location.reload(); }
+      return true;
+    });
+  }
+  function resumen(x) { return "nivel " + (x.level || 1) + ", " + Number(x.coins || 0).toLocaleString("es-MX") + " monedas y " + (function (n) { return n + (n === 1 ? " criatura" : " criaturas"); })(x.criaturas != null ? x.criaturas : (x.pets || []).length); }
+  function conflicto(L, info) {
+    if (avisado) return Promise.resolve(false); avisado = true;
+    var pi = info ? Promise.resolve({ data: info }) : cliente.rpc("estado_partida");
+    return pi.then(function (r) {
+      var n = r && r.data; if (!n) return false;
+      var S = M().lee(L.uid) || {}, main = document.querySelector("main") || document.body;
+      var c = el("div", "caja nube-choque"); c.setAttribute("role", "alertdialog"); c.setAttribute("aria-label", "Elegir partida");
+      c.appendChild(el("h2", null, "Tu partida cambió en dos lugares"));
+      var i = el("div", "in"); c.appendChild(i);
+      i.appendChild(el("p", null, "En la nube hay una partida guardada desde " + (n.dispositivo || "otro dispositivo") + " (" + resumen(n) + "), y en este dispositivo tienes otra (" + resumen(S) + "). ¿Cuál quieres conservar? La otra se reemplaza."));
+      var b1 = el("button", "btn", "Usar la de la nube"), b2 = el("button", "btn", "Conservar la de este dispositivo");
+      b1.type = b2.type = "button"; i.appendChild(b1); i.appendChild(document.createTextNode(" ")); i.appendChild(b2);
+      b1.addEventListener("click", function () { b1.disabled = b2.disabled = true; bajar(L); });
+      b2.addEventListener("click", function () { b1.disabled = b2.disabled = true; subir(L, n.version).then(function (ok) { c.remove(); avisado = false; }); });
+      main.insertBefore(c, main.firstChild);
+      emite("partida", "conflicto");
+      return false;
+    });
+  }
+  function sincroniza(L, soloSubir) {
+    if (!M().lee || !yo) return Promise.resolve(false);
+    if (subiendo) return subiendo;
+    subiendo = cliente.rpc("estado_partida").then(function (r) {
+      if (r.error) return false;
+      var info = r.data, meta = lee(metaK()) || { v: 0, last: 0 }, S = M().lee(L.uid) || {}, last = +S.last || 0;
+      if (!info) return subir(L, 0);
+      if (info.version === meta.v) {
+        if (meta.h && huella(S) === meta.h) { if (last > meta.last) guarda(metaK(), { v: meta.v, last: last, h: meta.h }); return true; }
+        return last > meta.last || !meta.h ? subir(L, meta.v) : true;
+      }
+      if (soloSubir && !(meta.h && huella(S) === meta.h)) return conflicto(L, info);
+      var recien = 0; try { recien = +sessionStorage.getItem("mitopia_nube_bajada") || 0; } catch (e) {}
+      var sinCambios = meta.h ? huella(S) === meta.h : last <= meta.last;
+      if (meta.v > 0 && sinCambios && Date.now() - recien > 5000) return bajar(L);
+      return conflicto(L, info);
+    }).then(function (x) { subiendo = null; return x; }, function (e) { subiendo = null; return false; });
+    return subiendo;
+  }
+  /* entrar desde otro dispositivo: si la cuenta no existe aquí, se trae de la nube */
+  function entrarDesdeNube(f) {
+    var nick = String(f.nick.value || "").trim(), clave = String(f.clave.value || ""), msg = document.getElementById("msg-entrar");
+    var di = function (t) { if (msg) { msg.textContent = t; msg.hidden = false; } };
+    di("Buscando tu cuenta en la nube…");
+    return biblioteca().then(function () {
+      if (!cliente) cliente = window.supabase.createClient(URL_, CFG.clave, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "mitopia_nube" }, realtime: { params: { eventsPerSecond: 8 } } });
+      return credenciales(nick, clave);
+    }).then(function (cr) { return cliente.auth.signInWithPassword(cr); }).then(function (r) {
+      if (r.error) { f.clave.value = ""; di("Nombre o contraseña incorrectos."); return; }
+      return cliente.from("partidas").select("datos,cuenta,version").eq("id", r.data.session.user.id).maybeSingle().then(function (p) {
+        var fila = p && p.data;
+        if (!fila || !fila.cuenta || !fila.cuenta.uid) { di("Tu cuenta existe en el mundo en línea, pero aún no tiene partida guardada. Entra primero desde tu otro dispositivo."); return; }
+        var cu = fila.cuenta, todas = lee("mitopia_cuentas") || {};
+        if (!/^[A-Za-z0-9_-]{4,40}$/.test(cu.uid)) { di("La partida en la nube está dañada."); return; }
+        todas[cu.uid] = cu; guarda("mitopia_cuentas", todas);
+        M().escribe(cu.uid, fila.datos);
+        guarda("mitopia_nube_sync:" + r.data.session.user.id, { v: fila.version, last: +fila.datos.last || 0, h: huella(fila.datos) });
+        if (f.mantener && f.mantener.checked) { localStorage.setItem("mitopia_sesion", cu.uid); sessionStorage.removeItem("mitopia_sesion_tmp"); }
+        else { localStorage.removeItem("mitopia_sesion"); sessionStorage.setItem("mitopia_sesion_tmp", cu.uid); }
+        var v = new URLSearchParams(location.search).get("volver") || "index.html";
+        if (!/^[a-z0-9_-]+\.html(\?[a-z0-9=&_.-]*)?$/i.test(v)) v = "index.html";
+        location.href = v + (v.indexOf("?") < 0 ? "?" : "&") + "aviso=" + encodeURIComponent("¡Hola, " + cu.nick + "! Trajimos tu partida desde la nube.");
+      });
+    }).catch(function (e) { di(e && e.message === "https" ? "Para traer tu partida necesitas abrir Mitopía con https." : "No se pudo conectar con la nube."); });
+  }
+  /* minijuegos: el servidor cronometra cada partida y valida el récord */
+  function vigilaJuegos() {
+    var m = /^juego-([a-z0-9_-]+)\.html$/.exec(location.pathname.split("/").pop() || ""); if (!m) return;
+    var juego = m[1], sesion = null;
+    addEventListener("message", function (ev) {
+      var d = ev.data || {}, fr = Array.prototype.filter.call(document.querySelectorAll('iframe[src*="modo=juego"]'), function (x) { return x.contentWindow === ev.source; })[0];
+      if (!fr) return;
+      if (d.tipo === "listo") sesion = cliente.rpc("iniciar_juego", { p_juego: juego }).then(function (r) { return r.error ? null : r.data; });
+      if (d.tipo === "fin" && d.juego === juego && sesion) {
+        var pts = Math.max(0, Math.floor(+d.puntos || 0)), s0 = sesion; sesion = null;
+        s0.then(function (id) { if (!id) return; return cliente.rpc("registrar_record", { p_sesion: id, p_puntos: pts }).then(function (r) { emite("record", r.data); }); });
+      }
+    });
+  }
+  function revisaRegalos() {
+    cliente.from("regalos").select("id", { count: "exact", head: true }).eq("para", yo.id).is("reclamado", null).then(function (r) { pendientes = (r && r.count) || 0; emite("regalos", pendientes); pinta(); });
+  }
+
+  /* ---------- aviso flotante ---------- */
+  var caja = null, abierto = false;
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function pinta() {
+    if (!activo || estado === "apagado" || estado === "sin-cuenta" || !document.body) return;
+    if (/^(jugadores)$/.test((document.body.dataset || {}).pagina || "")) return;
+    if (!caja) {
+      caja = el("div", "nube-aviso"); caja.setAttribute("role", "region"); caja.setAttribute("aria-label", "Mundo en línea");
+      document.body.appendChild(caja);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && abierto) { abierto = false; pinta(); } });
+    }
+    var ids = Object.keys(gente), aqui = ids.filter(function (k) { return !gente[k].yo && gente[k].p === pagina().p; });
+    caja.innerHTML = "";
+    var b = el("button", "nube-pildora"); b.type = "button"; b.setAttribute("aria-expanded", abierto ? "true" : "false");
+    var punto = el("i", "nube-punto " + (estado === "conectado" ? "si" : estado === "conectando" ? "medio" : "no")); punto.setAttribute("aria-hidden", "true"); b.appendChild(punto);
+    if (estado === "conectado") {
+      b.appendChild(el("span", null, ids.length + " en línea"));
+      aqui.slice(0, 4).forEach(function (k) { var im = el("img", "nube-mini"); im.alt = ""; im.width = 26; im.height = 26; retrato(gente[k].pet, im); b.appendChild(im); });
+      if (pendientes) b.appendChild(el("span", "nube-regalo", "🎁 " + pendientes));
+    } else b.appendChild(el("span", null, estado === "conectando" ? "Conectando…" : "Sin conectar"));
+    b.addEventListener("click", function () { abierto = !abierto; pinta(); });
+    caja.appendChild(b);
+    if (!abierto) return;
+    var pan = el("div", "nube-panel");
+    if (estado === "conectado") {
+      pan.appendChild(el("b", null, aqui.length ? "Aquí contigo" : "Nadie más en esta página"));
+      var ul = el("ul", "nube-lista");
+      aqui.slice(0, 12).forEach(function (k) { var g = gente[k], li = el("li"), a = el("a"); a.href = "jugadores.html?j=" + encodeURIComponent(k); var im = el("img"); im.alt = ""; im.width = 34; im.height = 34; retrato(g.pet, im); a.appendChild(im); a.appendChild(el("span", null, g.nick + " · Nv " + g.nivel)); li.appendChild(a); ul.appendChild(li); });
+      if (aqui.length) pan.appendChild(ul);
+      var otros = ids.length - aqui.length - 1;
+      if (otros > 0) pan.appendChild(el("p", null, otros + (otros === 1 ? " persona más está" : " personas más están") + " en otros rincones de Mitopía."));
+      if (pendientes) { var rg = el("a", "nube-enlace", "🎁 Tienes " + pendientes + (pendientes === 1 ? " regalo" : " regalos") + " esperando"); rg.href = "jugadores.html#buzon"; pan.appendChild(rg); }
+    } else {
+      pan.appendChild(el("p", null, detalle || (estado === "falta-clave" ? "Conecta tu cuenta para ver y platicar con otros jugadores." : "Conectando con el mundo en línea…")));
+    }
+    var a1 = el("a", "nube-enlace", "🌍 Mundo en línea"); a1.href = "jugadores.html"; pan.appendChild(a1);
+    var a2 = el("a", "nube-enlace", "💬 Plaza en vivo"); a2.href = "plaza.html"; pan.appendChild(a2);
+    caja.appendChild(pan);
+  }
+
+  window.MitopiaNube = {
+    activo: activo, listo: listo, retrato: retrato, limpiaPet: limpiaPet, amable: amable, texto: texto, local: local, HUEVO: HUEVO,
+    estado: function () { return { estado: estado, detalle: detalle }; },
+    yo: function () { return yo; }, cliente: function () { return cliente; }, gente: function () { return gente; },
+    on: function (ev, f) { (oyentes[ev] = oyentes[ev] || []).push(f); },
+    conectar: function (clave) { var L = local(); if (!L) return Promise.resolve(null); esperando = biblioteca().then(function () { if (!cliente) cliente = window.supabase.createClient(URL_, CFG.clave, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "mitopia_nube" }, realtime: { params: { eventsPerSecond: 8 } } }); return conectarCon(L, clave); }); return esperando; },
+    salir: function () { return cliente ? cliente.auth.signOut({ scope: "local" }) : Promise.resolve(); },
+    revisaRegalos: function () { if (cliente && yo) revisaRegalos(); },
+    sincronizaAhora: function () { var L = local(); return L && yo ? sincroniza(L, true) : Promise.resolve(false); },
+    anotaVersion: function (v) { var L = local(), S = L && M().lee(L.uid); if (S && yo) guarda(metaK(), { v: v, last: +S.last || 0, h: huella(S) }); }
+  };
+  if (!activo) avisaInicio();
+  /* con el mundo en línea encendido, los textos de privacidad dicen la verdad completa */
+  function privacidad() {
+    try {
+      var c = document.querySelector(".copy");
+      if (c && c.firstChild && c.firstChild.nodeValue) c.firstChild.nodeValue = c.firstChild.nodeValue.replace(/Tus cuentas y partidas se guardan solo en este dispositivo/, "Tus partidas se guardan en este dispositivo; tu perfil, muro, regalos y récords se comparten en el Mundo en línea");
+      Array.prototype.forEach.call(document.querySelectorAll("main p"), function (p) { if (/se guardan solo en este navegador/.test(p.textContent)) p.textContent = "No hay anuncios ni rastreo. Tus partidas se guardan en este navegador. Si te conectas al Mundo en línea, se comparten tu nombre de jugador, tu criatura principal, tu nivel, tus récords, tu lema y lo que escribas en los muros, y se guardan en el servidor de Mitopía (Supabase). Tu contraseña nunca sale tal cual: viaja convertida en una llave cifrada. Los mensajes de la Plaza en vivo no se guardan."; });
+    } catch (e) {}
+  }
+  if (activo) {
+    var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "en-linea.css"; document.head.appendChild(css);
+    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", inicia) : setTimeout(inicia, 0);
+    setTimeout(privacidad, 50); setTimeout(privacidad, 1500);
+  }
+})();

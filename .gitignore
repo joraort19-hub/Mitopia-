@@ -1,0 +1,18 @@
+# Paquetes pesados: se publican en "Releases", no dentro del repositorio
+*.apk
+*.aab
+*.zip
+# Llaves de firma: nunca se suben
+*.jks
+*.keystore
+*.p12
+# Copias comprimidas (GitHub Pages comprime por su cuenta)
+*.br
+# Herramientas y sistema
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

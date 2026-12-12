@@ -1,0 +1,204 @@
+/*.html
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+/portal.js
+  Cache-Control: no-cache
+/pref.js
+  Cache-Control: no-cache
+/catalogo.297ba10e.js
+  Cache-Control: public, max-age=31536000, immutable
+/datos-obj.ba8107ef.js
+  Cache-Control: public, max-age=31536000, immutable
+/datos.a25185ac.js
+  Cache-Control: public, max-age=31536000, immutable
+/extras.31bf2e05.css
+  Cache-Control: public, max-age=31536000, immutable
+/marco.4901d320.js
+  Cache-Control: public, max-age=31536000, immutable
+/nuevo.15852f54.css
+  Cache-Control: public, max-age=31536000, immutable
+/obj-aura.c0ea7079.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-cabeza.aedc5132.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-cara.f120c4fc.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-cuello.d61a6702.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-espalda.a616822a.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-mano.023c0ca6.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-pies.bf1dd334.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-arcoiris.250bff3e.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-arrecife.50b7d64b.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-bosque.ac27e6ae.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-bruma.92b27794.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-caracolas.b3c9b5b1.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-cristal.916f3d4a.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-desierto.f500d9b4.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-doradas.7c394364.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-errante.5f06bb3e.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-escarcha.346c6ffd.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-espacio.4861c8d9.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-estanque.b2d8a872.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-faroles.365f5549.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-hadas.559d05d9.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-halloween.5f06bb3e.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-jade.42f1a725.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-juguetes.0ca589ab.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-jurasico.82f4ed6d.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-mictlan.ef75ce8d.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-neon.b91573a4.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-nieve.e86a0c23.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-olimpo.ad72a2bc.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-pantano.c2e74b73.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-polonorte.5e78e6c2.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-sabana.f70280d6.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-selva.af79795c.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-turquesa.d78e5516.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-r-volcan.c5bb4fab.js
+  Cache-Control: public, max-age=31536000, immutable
+/obj-ropa.175b9313.js
+  Cache-Control: public, max-age=31536000, immutable
+/portal.ec05d967.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-banco.0ed64ba4.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-bazar.51aea041.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-boutique.48e1ece1.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-comunidad.8efc4fc0.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-criaturas.db7afa88.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-d-ciudadela.5d216e1c.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-d-clasica.e90c7b5f.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-d-corsaria.a49f7ffc.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-d-desierto.fdd4da27.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-d-embrujado.c504be3f.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-d-escudos.c7e72c21.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-d-faroles.78b0f438.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-d-hadas.67a76b29.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-d-marea.a7e594f9.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-d-nevada.474a5455.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-d-peluche.cd568ce2.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-d-sierpe.c837a852.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-d-sombras.deae4b52.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-invierno.9c23f27d.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-isla.84acf602.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-juegos.3c20b330.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-mando.11d3a7c4.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-mercado.0fd684aa.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-noticias.c705e50f.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-pinceles.1a2b6123.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-arcoiris.6eed1d81.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-arrecife.df66efd5.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-bosque.c8c99840.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-bruma.1f09db81.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-caracolas.4ab1fb70.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-cristal.a1aa5d2a.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-desierto.ea1e820b.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-doradas.5be159c3.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-errante.49af8f47.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-escarcha.dc368185.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-espacio.7a4325e0.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-estanque.43fe07dc.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-faroles.5b2588ab.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-hadas.33d3a4b1.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-halloween.9b9f8e45.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-jade.d811fa05.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-juguetes.14e5dd45.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-jurasico.aa1d8a66.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-mictlan.392dcbc3.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-neon.37281376.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-nieve.1da161ca.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-olimpo.36e540ce.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-pantano.3a23021c.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-polonorte.86267350.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-sabana.f3f50e02.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-selva.eabf3869.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-turquesa.3a3081ae.css
+  Cache-Control: public, max-age=31536000, immutable
+/t-r-volcan.dc0e3a1c.css
+  Cache-Control: public, max-age=31536000, immutable
+/img/*
+  Cache-Control: public, max-age=31536000
+/motor/*
+  Cache-Control: public, max-age=86400

@@ -1,0 +1,26 @@
+/* Mitopía · aviso flotante del mundo en línea */
+.nube-aviso{position:fixed;left:14px;bottom:14px;z-index:60;font:600 .85rem var(--sans,system-ui);max-width:min(320px,calc(100vw - 28px))}
+.nube-pildora{display:flex;align-items:center;gap:6px;margin:0;padding:5px 12px 5px 10px;min-height:38px;border-radius:999px;background:var(--tarjeta,#fff);color:var(--texto,#333);border:2px solid var(--borde,#666);box-shadow:0 3px 0 var(--borde,#666),0 6px 16px rgba(0,0,0,.12);cursor:pointer;font:inherit}
+.nube-pildora:hover{transform:translateY(-1px)}
+.nube-pildora:focus-visible{outline:3px solid var(--acento,#f6a);outline-offset:2px}
+.nube-punto{width:10px;height:10px;border-radius:50%;flex:none;background:#bbb}
+.nube-punto.si{background:#3fbf5f;box-shadow:0 0 0 3px #3fbf5f33;animation:nube-late 2.4s ease-in-out infinite}
+.nube-punto.medio{background:#f0b429}
+.nube-mini{width:26px;height:26px;margin-left:-6px;border-radius:50%;background:var(--tinte1,#fff);border:2px solid var(--tarjeta,#fff);object-fit:contain}
+.nube-mini:first-of-type{margin-left:2px}
+.nube-regalo{margin-left:2px;padding:1px 6px;border-radius:999px;background:var(--acento,#ff6fa5);color:#fff;font-size:.75rem}
+.nube-panel{margin-bottom:8px;order:-1;padding:10px 12px;border-radius:16px;background:var(--tarjeta,#fff);color:var(--texto,#333);border:2px solid var(--borde,#666);box-shadow:0 6px 18px rgba(0,0,0,.18);animation:nube-sube .18s ease-out}
+.nube-aviso{display:flex;flex-direction:column;align-items:flex-start}
+.nube-panel p{margin:4px 0;font-weight:400;font-size:.82rem}
+.nube-lista{list-style:none;margin:6px 0;padding:0;max-height:220px;overflow:auto}
+.nube-lista a{display:flex;align-items:center;gap:8px;padding:3px 4px;border-radius:10px;color:inherit;text-decoration:none}
+.nube-lista a:hover{background:var(--tinte2,#fee)}
+.nube-lista img{width:34px;height:34px;object-fit:contain}
+.nube-enlace{display:block;margin-top:6px;color:var(--titulo,#333)}
+@keyframes nube-late{50%{box-shadow:0 0 0 6px #3fbf5f11}}
+@keyframes nube-sube{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.nube-aviso{left:10px;bottom:calc(74px + env(safe-area-inset-bottom,0px))}}
+@media (prefers-reduced-motion:reduce){.nube-punto.si,.nube-panel{animation:none}}
+@media print{.nube-aviso{display:none}}
+.nube-choque{border:3px solid var(--acento,#ff6fa5);box-shadow:0 6px 0 var(--borde2,#ddd);margin-bottom:16px}
+.nube-choque .btn{margin:6px 6px 0 0}

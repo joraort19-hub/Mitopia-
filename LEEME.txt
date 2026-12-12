@@ -1,0 +1,32 @@
+MITOPÍA · MUNDO VIRTUAL CLÁSICO (v22.0)
+===================================
+
+Qué es
+  Un mundo virtual de páginas completas al estilo de los portales de mascotas de los 2000:
+  estandarte ilustrado, menús desplegables, tiendas con tendera, mapas para tocar
+  y minijuegos dentro de su página. Cada clic carga una página nueva.
+
+Cómo abrirlo
+  - En tu computadora: doble clic en index.html (se abre en tu navegador).
+  - En internet: sube TODOS los archivos y carpetas a tu hosting o dominio.
+    No necesita servidor especial. Con https, además funciona sin conexión después de la primera visita.
+
+Cuentas y partidas
+  - Cada persona crea su cuenta con nombre de jugador y contraseña.
+  - Todo se guarda en el navegador de ESE dispositivo. Las contraseñas se guardan como huella cifrada.
+  - Las cuentas y partidas de la versión 17 siguen funcionando si se abre desde el mismo lugar
+    (la misma dirección web o la misma app).
+  - Para pasar una partida a otro dispositivo: Ajustes → Descargar mi partida / Cargar una partida.
+
+Centro de mando
+  - Solo para JROV: Ajustes → Centro de mando (o entrar con el nombre JROV).
+  - 5 intentos fallidos bloquean el acceso por 5 minutos.
+  - La sesión de JROV dura mientras la pestaña esté abierta.
+
+Carpetas
+  motor/      el dibujante de criaturas y los minijuegos (se abre oculto dentro de las páginas)
+  img/        ilustraciones, hojas de objetos y GIF
+  fuentes/    licencias de las letras (SIL Open Font License); las letras van dentro del CSS
+  *.br        copias comprimidas con Brotli para servidores que las sirven directamente (opcionales)
+  _headers    cabeceras de caché para Netlify o Cloudflare Pages; nginx-ejemplo.conf, para nginx
+              (GitHub Pages no permite cambiar cabeceras: ahí el trabajador sin conexión hace ese trabajo)
