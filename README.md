@@ -51,11 +51,11 @@ Si el repositorio ya tiene una versión anterior, borra antes los archivos viejo
 
 | Ruta | Contenido |
 |---|---|
-| `*.html` | Las 131 páginas del portal |
+| `*.html` | Las 136 páginas del portal |
 | `portal.js`, `pref.js`, `marco.*.js`, `datos*.js`, `catalogo.*.js`, `obj-*.js` | Lógica del portal, datos y catálogo de objetos |
 | `*.css` | Estilos del portal y temas de tiendas |
 | `motor/` | Dibujante de criaturas y minijuegos |
-| `img/` | Ilustraciones: la Isla del Gran Árbol, las ciudades (Aldea Aurora, Caldera de Engranes, Ciudad Coralina), criaturas, objetos y fondos |
+| `img/` | Ilustraciones: la Isla del Gran Árbol, las ocho ciudades (Aldea Aurora, Caldera de Engranes, Ciudad Coralina, Pueblo Cempasúchil, Oasis Espejismo, Isla Draco, Villa Dulce y Ciudad de los Héroes), criaturas, objetos y fondos |
 | `fuentes/` | Licencias de las tipografías (SIL Open Font License) |
 | `sw.js`, `manifest.json`, `version.json` | Modo sin conexión e instalación como app web |
 | `social-config.js` | **Aquí van las dos claves de Supabase** para encender el mundo en línea |
