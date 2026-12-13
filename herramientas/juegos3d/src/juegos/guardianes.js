@@ -1,0 +1,31 @@
+// Isla Draco · Guardianes del castillo
+import { ambiente, suelo, malla, toon, brillante, arbol, cristal, azar, elige } from '../kit.js';
+import { THREE } from '../nucleo.js';
+export const meta = { titulo: 'Guardianes del castillo', ayuda: 'Unas nubecitas traviesas quieren apagar las antorchas del castillo: tócalas antes de que lleguen a la muralla.', tiempo: 60, vidas: 3, factor: 10, tope: 30000, musica: [[0, 3, 7, 3, 8, 7, 3, 2], 196, 116] };
+export function iniciar(J) {
+  const m = J.m, e = J.escena;
+  ambiente(m, { cielo: ['#3a2d6b', '#8a6bc0', '#ffc7a0'], niebla: '#7a5ca8', cerca: 18, lejos: 60, luzCielo: 0xffe0f0, luzSuelo: 0x5a4080, hemi: 1.3 });
+  suelo(m, '#6a8a6a');
+  m.camara.position.set(0, 11, 12); m.camara.lookAt(0, 0, -2);
+  const muro = new THREE.Group(); const p = toon('#a8a0c0');
+  muro.add(malla('caja', p, [0, 0.9, 0], [14, 1.8, 1])); for (let i = -6; i <= 6; i += 1.5) muro.add(malla('caja', p, [i, 2, 0], [0.8, 0.6, 1.1]));
+  for (const x of [-7.4, 7.4]) { muro.add(malla('cil', p, [x, 1.6, 0], [1, 3.2, 1])); muro.add(malla('cono', toon('#7a4fd8'), [x, 3.9, 0], [1.3, 1.6, 1.3])); }
+  const antorchas = []; for (const x of [-4.5, -1.5, 1.5, 4.5]) { const a = malla('esfera', brillante('#ffb347', 2.6), [x, 2.6, 0.6], [0.2, 0.32, 0.2], false); muro.add(a); muro.add(malla('cil', toon('#5a3d2b'), [x, 2.15, 0.6], [0.06, 0.6, 0.06])); antorchas.push(a); }
+  muro.position.z = 4; e.add(muro);
+  for (let i = 0; i < 12; i++) { const a = arbol('pino', elige(['#2f6a4a', '#3a7a5a']), '#4a3a2a', azar(1.3, 2.2)); a.position.set(elige([-1, 1]) * azar(8, 13), 0, azar(-14, 3)); e.add(a); }
+  for (let i = 0; i < 5; i++) { const c = cristal('#b197fc', azar(0.8, 1.4), 1); c.position.set(azar(-7, 7), 0, azar(-14, -8)); e.add(c); }
+  const yo = J.criatura(J.texPet, 1.6); yo.g.position.set(0, 2.3, 4.4);
+  const bichos = []; let prox = 1, t0 = 0;
+  const nace = () => { const dorado = Math.random() < 0.08; const g = new THREE.Group(); const col = dorado ? '#ffd23f' : elige(['#5a5470', '#6a5a8a', '#4a4a6a']); const mt = toon(col, { emisivo: dorado ? '#ffd23f' : '#000000', intensidad: dorado ? 0.6 : 0 }); [[0, 0.6, 0, 0.55], [0.45, 0.5, 0, 0.4], [-0.45, 0.5, 0, 0.4], [0, 0.95, 0, 0.38]].forEach(([x, y, z, r]) => g.add(malla('esfera', mt, [x, y, z], r))); for (const s of [-1, 1]) g.add(malla('esfera', toon('#ffffff'), [s * 0.17, 0.75, 0.45], 0.12, false)); for (const s of [-1, 1]) g.add(malla('esfera', toon('#2b1d3a'), [s * 0.17, 0.74, 0.55], 0.06, false)); g.position.set(azar(-6, 6), 0, -15); e.add(g); bichos.push({ g, v: azar(1.6, 2.4) + t0 / 30, f: azar(0, 6), dorado }); };
+  const rc = new THREE.Raycaster();
+  J.bot = () => bichos[0] && { p: bichos[0].g.position.clone().setY(0.7) };
+  J.ent.on((ev) => { if (ev.tipo !== 'toque' || !J.jugando) return; rc.setFromCamera(new THREE.Vector2(ev.nx, ev.ny), m.camara); let mej = -1, md = 1.1; bichos.forEach((b, i) => { const d = rc.ray.distanceToPoint(b.g.position.clone().setY(0.7)); if (d < md) { md = d; mej = i; } }); if (mej < 0) return; const b = bichos[mej]; bichos.splice(mej, 1); e.remove(b.g); J.sumar(b.dorado ? 40 : 12, b.g.position.clone().setY(1.2)); J.son.fx(b.dorado ? 'brillo' : 'pop'); yo.apretar(0.6); J.part.emite(b.g.position.clone().setY(0.7), { color: b.dorado ? ['#ffd23f', '#fff'] : ['#ffffff', '#d0bfff'], n: 16, vel: 4, forma: 'estrella' }); });
+  J.hud.ayuda('Toca las nubecitas antes de que lleguen a la muralla'); setTimeout(() => J.hud.ayuda(''), 5000);
+  return {
+    update(dt, t) {
+      if (J.jugando) { t0 += dt; prox -= dt; if (prox <= 0) { nace(); if (t0 > 25 && Math.random() < 0.3) nace(); prox = Math.max(0.45, 1.3 - t0 / 50); } }
+      for (let i = bichos.length - 1; i >= 0; i--) { const b = bichos[i]; b.g.position.z += b.v * dt; b.g.position.x += Math.sin(t * 2 + b.f) * dt; b.g.position.y = Math.abs(Math.sin(t * 6 + b.f)) * 0.3; if (b.g.position.z > 3) { bichos.splice(i, 1); e.remove(b.g); if (J.jugando && !b.dorado) { J.golpe(b.g.position.clone().setY(1)); const a = antorchas[Math.floor(Math.random() * antorchas.length)]; a.scale.setScalar(0.5); setTimeout(() => a.scale.set(0.2, 0.32, 0.2), 1500); } } }
+      antorchas.forEach((a, i) => { a.scale.y = 0.32 + Math.sin(t * 18 + i) * 0.04; });
+    },
+  };
+}

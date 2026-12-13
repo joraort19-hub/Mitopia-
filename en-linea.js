@@ -217,7 +217,7 @@
       return true;
     });
   }
-  function resumen(x) { return "nivel " + (x.level || 1) + ", " + Number(x.coins || 0).toLocaleString("es-MX") + " monedas y " + (function (n) { return n + (n === 1 ? " criatura" : " criaturas"); })(x.criaturas != null ? x.criaturas : (x.pets || []).length); }
+  function resumen(x) { return "nivel " + (x.level || 1) + ", " + Number(x.coins || 0).toLocaleString("es-MX") + " Mitopuntos y " + (function (n) { return n + (n === 1 ? " criatura" : " criaturas"); })(x.criaturas != null ? x.criaturas : (x.pets || []).length); }
   function conflicto(L, info) {
     if (avisado) return Promise.resolve(false); avisado = true;
     var pi = info ? Promise.resolve({ data: info }) : cliente.rpc("estado_partida");
@@ -287,7 +287,7 @@
     var m = /^juego-([a-z0-9_-]+)\.html$/.exec(location.pathname.split("/").pop() || ""); if (!m) return;
     var juego = m[1], sesion = null;
     addEventListener("message", function (ev) {
-      var d = ev.data || {}, fr = Array.prototype.filter.call(document.querySelectorAll('iframe[src*="modo=juego"]'), function (x) { return x.contentWindow === ev.source; })[0];
+      var d = ev.data || {}, fr = Array.prototype.filter.call(document.querySelectorAll('iframe[src*="modo=juego"], iframe[src*="juegos3d/"]'), function (x) { return x.contentWindow === ev.source; })[0];
       if (!fr) return;
       if (d.tipo === "listo") sesion = cliente.rpc("iniciar_juego", { p_juego: juego }).then(function (r) { return r.error ? null : r.data; });
       if (d.tipo === "fin" && d.juego === juego && sesion) {

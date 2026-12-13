@@ -183,7 +183,7 @@ create policy "partidas: solo la propia" on public.partidas for select to authen
 revoke all on public.partidas from anon, authenticated;
 grant select on public.partidas to authenticated;
 
--- Alertas para la administración (saltos raros de monedas u objetos, récords imposibles)
+-- Alertas para la administración (saltos raros de Mitopuntos u objetos, récords imposibles)
 create table if not exists public.alertas (
   id       bigint generated always as identity primary key,
   jugador  uuid references public.perfiles(id) on delete cascade,
@@ -221,7 +221,9 @@ begin
   minutos := greatest(1, extract(epoch from now() - fila.actualizado) / 60);
   dm := (p_datos->>'coins')::numeric - coalesce((fila.datos->>'coins')::numeric, 0);
   di := mitopia_total_inv(p_datos) - mitopia_total_inv(fila.datos);
-  if dm > 20000 + 2000 * minutos or di > 200 + 20 * minutos then
+  -- (v22.2) Mitopuntos: la economía se multiplicó ×100; el primer guardado tras la migración no cuenta como salto
+  if coalesce(fila.datos->>'eco', '') <> '100' and coalesce(p_datos->>'eco', '') = '100' then dm := 0; end if;
+  if dm > 2000000 + 200000 * minutos or di > 200 + 20 * minutos then
     insert into alertas(jugador, tipo, detalle) values (yo, 'salto', json_build_object('monedas', dm, 'objetos', di, 'minutos', round(minutos))::jsonb);
   end if;
   update partidas set datos = p_datos, cuenta = p_cuenta, version = fila.version + 1, actualizado = now(), dispositivo = left(coalesce(p_dispositivo,''), 60) where id = yo;
@@ -229,6 +231,50 @@ begin
 end $$;
 revoke all on function public.guardar_partida(jsonb, jsonb, int, text) from public, anon;
 grant execute on function public.guardar_partida(jsonb, jsonb, int, text) to authenticated;
+
+-- ---------- (v22.2) Gran Tablero: el premio del cofre se sortea en el servidor, una vez al día por cuenta ----------
+create table if not exists public.tablero_premios (
+  jugador  uuid not null references public.perfiles(id) on delete cascade,
+  dia      date not null,
+  premio   int  not null check (premio in (10000, 20000, 50000, 80000, 100000)),
+  lugar    int  not null check (lugar between 1 and 4),
+  cobrado  boolean not null default false,
+  creado   timestamptz not null default now(),
+  primary key (jugador, dia)
+);
+alter table public.tablero_premios enable row level security;
+revoke all on public.tablero_premios from anon, authenticated;
+
+create or replace function public.tablero_premio(p_lugar int) returns json
+language plpgsql security definer set search_path = public as $$
+declare yo uuid := auth.uid(); hoy date := (now() at time zone 'America/Mexico_City')::date; f public.tablero_premios;
+        w int[]; n numeric; i int := 1; premios int[] := array[10000, 20000, 50000, 80000, 100000];
+begin
+  if yo is null then raise exception 'Sin sesión' using errcode = '42501'; end if;
+  select * into f from tablero_premios where jugador = yo and dia = hoy;
+  if found then return json_build_object('premio', f.premio, 'cobrado', f.cobrado, 'nuevo', false); end if;
+  p_lugar := greatest(1, least(4, coalesce(p_lugar, 4)));
+  w := case p_lugar when 1 then array[30, 30, 22, 12, 6] when 2 then array[42, 30, 16, 8, 4] when 3 then array[48, 30, 13, 6, 3] else array[52, 30, 11, 5, 2] end;
+  n := random() * 100;
+  while i < 5 and n >= w[i] loop n := n - w[i]; i := i + 1; end loop;
+  insert into tablero_premios(jugador, dia, premio, lugar) values (yo, hoy, premios[i], p_lugar);
+  return json_build_object('premio', premios[i], 'cobrado', false, 'nuevo', true);
+end $$;
+
+create or replace function public.tablero_cobrar() returns json
+language plpgsql security definer set search_path = public as $$
+declare yo uuid := auth.uid(); hoy date := (now() at time zone 'America/Mexico_City')::date; n int;
+begin
+  if yo is null then raise exception 'Sin sesión' using errcode = '42501'; end if;
+  update tablero_premios set cobrado = true where jugador = yo and dia = hoy and not cobrado;
+  get diagnostics n = row_count;
+  if n = 0 then insert into alertas(jugador, tipo, detalle) values (yo, 'tablero', json_build_object('dia', hoy)::jsonb); end if;
+  return json_build_object('ok', n = 1);
+end $$;
+revoke all on function public.tablero_premio(int) from public, anon;
+revoke all on function public.tablero_cobrar() from public, anon;
+grant execute on function public.tablero_premio(int) to authenticated;
+grant execute on function public.tablero_cobrar() to authenticated;
 
 -- ---------- Regalos verificados contra la partida en la nube ----------
 revoke insert on public.regalos from authenticated;
@@ -314,7 +360,7 @@ begin
   if not found or s.usada then return json_build_object('ok', false, 'motivo', 'sesion'); end if;
   update juegos_sesiones set usada = true where id = p_sesion;
   seg := extract(epoch from now() - s.inicio);
-  tope := least(1000000, 60 * seg + 300);
+  tope := least(1000000, 150 * seg + 2000);  -- (v22.2) juegos 3D y Gran Tablero
   if seg < 3 or seg > 3600 or p_puntos < 0 or p_puntos > tope then
     insert into alertas(jugador, tipo, detalle) values (yo, 'record', json_build_object('juego', s.juego, 'puntos', p_puntos, 'segundos', round(seg))::jsonb);
     return json_build_object('ok', false, 'motivo', 'imposible');

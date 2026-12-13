@@ -1,0 +1,40 @@
+// Pueblo Cempasúchil · Espíritus de colores
+import { ambiente, suelo, malla, toon, brillante, linterna, azar, elige } from '../kit.js';
+import { THREE } from '../nucleo.js';
+export const meta = { titulo: 'Espíritus de colores', ayuda: 'Los espíritus suben desde el altar. Toca solo los que son del color de la vela encendida.', tiempo: 60, factor: 10, tope: 30000, musica: [[0, 3, 7, 10, 12, 10, 7, 5], 233, 108] };
+const COLS = [['rosa', '#ff6fa5'], ['naranja', '#ff9f1c'], ['morado', '#b197fc'], ['azul', '#4dabf7']];
+export function iniciar(J) {
+  const m = J.m, e = J.escena;
+  ambiente(m, { cielo: ['#1c1240', '#5a2f78', '#ff9f6b'], niebla: '#4a2a68', cerca: 14, lejos: 50, luzCielo: 0xffd7a8, luzSuelo: 0x5a3080, hemi: 1.2, solFuerza: 1 });
+  suelo(m, '#5a3478');
+  m.camara.position.set(0, 4, 10.5); m.camara.lookAt(0, 3, 0);
+  // altar
+  const alt = new THREE.Group(); [[0, 0.3, 0, 7, 0.6, 2.4, '#c4553a'], [0, 0.9, -0.4, 5.6, 0.6, 1.8, '#e07a4a'], [0, 1.5, -0.8, 4.2, 0.6, 1.2, '#f2a65a']].forEach(([x, y, z, w, h, d, c]) => alt.add(malla('caja', toon(c), [x, y, z], [w, h, d]))); for (let i = 0; i < 30; i++) alt.add(malla('esfera', toon('#ff9f1c', { emisivo: '#ff9f1c', intensidad: 0.3 }), [azar(-3.4, 3.4), azar(0.62, 1.85), azar(-0.8, 1.1)], 0.14, false)); alt.position.z = -1.5; e.add(alt);
+  for (let i = 0; i < 18; i++) e.add(malla('caja', toon(elige(['#ff6fa5', '#ffd23f', '#4dabf7', '#7ee08a', '#ff9f1c'])), [-9 + i, 7 + Math.sin(i * 0.8) * 0.3, -4], [0.85, 0.65, 0.02], false));
+  for (let i = 0; i < 8; i++) { const l = linterna(elige(['#ffb347', '#ff6fa5']), azar(1.2, 1.6)); l.position.set(elige([-1, 1]) * azar(6, 10), 0, azar(-6, 3)); e.add(l); }
+  // vela indicadora
+  const vela = new THREE.Group(); const cuerpo = malla('cil', toon('#fff4e6'), [0, 0.6, 0], [0.35, 1.2, 0.35]); vela.add(cuerpo); const llama = malla('esfera', brillante('#ff6fa5', 2.6), [0, 1.45, 0], [0.22, 0.38, 0.22], false); vela.add(llama); vela.position.set(0, 1.8, -2.3); e.add(vela);
+  const yo = J.criatura(J.texPet, 1.6); yo.g.position.set(-5.5, 0, 3);
+  let actual = 0, cambio = 6, prox = 0.5, t0 = 0, racha = 0;
+  const ponColor = (i) => { actual = i; llama.material.color.set(COLS[i][1]).multiplyScalar(2.6); J.hud.extra('<i style="color:' + COLS[i][1] + '">●</i> ' + COLS[i][0]); J.part.emite(llama.getWorldPosition(new THREE.Vector3()), { color: COLS[i][1], n: 20, vel: 3, forma: 'estrella' }); };
+  const esp = [];
+  const nace = () => { const ci = Math.random() < 0.4 ? actual : Math.floor(Math.random() * 4); const col = COLS[ci][1]; const g = new THREE.Group(); const mat = toon(col, { emisivo: col, intensidad: 0.6, transparente: true, opacidad: 0.9, unico: true }); g.add(malla('esfera', mat, [0, 0, 0], 0.45, false)); g.add(malla('cono', mat, [0, -0.5, 0], [0.38, 0.7, 0.38], false)); g.children[1].rotation.x = Math.PI; for (const s of [-1, 1]) g.add(malla('esfera', toon('#2b1d3a'), [s * 0.15, 0.06, 0.38], [0.07, 0.09, 0.04], false)); g.position.set(azar(-5, 5), 0.6, azar(-1.5, 1)); e.add(g); esp.push({ g, ci, v: azar(1.1, 1.8) + t0 / 60, f: azar(0, 6), mat }); };
+  const rc = new THREE.Raycaster();
+  J.ent.on((ev) => {
+    if (ev.tipo !== 'toque' || !J.jugando) return; rc.setFromCamera(new THREE.Vector2(ev.nx, ev.ny), m.camara);
+    let mej = -1, md = 0.9; esp.forEach((s, i) => { const d = rc.ray.distanceToPoint(s.g.position); if (d < md) { md = d; mej = i; } }); if (mej < 0) return;
+    const s = esp[mej]; esp.splice(mej, 1); e.remove(s.g);
+    if (s.ci === actual) { racha++; J.sumar(12 + Math.min(12, racha), s.g.position.clone()); J.son.fx('brillo'); yo.apretar(0.7); J.part.emite(s.g.position, { color: [COLS[s.ci][1], '#ffffff'], n: 14, vel: 3.5, forma: 'estrella' }); if (racha % 8 === 0) J.hud.aviso('¡Racha ×' + racha + '!', 'oro'); }
+    else { racha = 0; J.sumar(-15, s.g.position.clone()); J.son.fx('mal'); m.sacude(0.2); J.part.emite(s.g.position, { color: '#5a4566', n: 8, vel: 2 }); }
+  });
+  J.bot = () => { const s = esp.find((s) => s.ci === actual); return s && { p: s.g.position.clone() }; };
+  J.hud.ayuda('Mira el color de la vela: toca solo los espíritus de ese color'); setTimeout(() => J.hud.ayuda(''), 5500);
+  ponColor(0);
+  return {
+    update(dt, t) {
+      if (J.jugando) { t0 += dt; cambio -= dt; if (cambio <= 0) { let n; do { n = Math.floor(Math.random() * 4); } while (n === actual); ponColor(n); cambio = azar(5, 8); J.son.fx('tic'); } prox -= dt; if (prox <= 0) { nace(); prox = Math.max(0.3, 0.75 - t0 / 120); } }
+      llama.scale.set(0.22 + Math.sin(t * 20) * 0.02, 0.38 + Math.sin(t * 13) * 0.04, 0.22);
+      for (let i = esp.length - 1; i >= 0; i--) { const s = esp[i]; s.g.position.y += s.v * dt; s.g.position.x += Math.sin(t * 2 + s.f) * dt * 0.8; const k = s.g.position.y > 6.5 ? Math.max(0, 1 - (s.g.position.y - 6.5)) : 1; s.mat.opacity = 0.9 * k; if (s.g.position.y > 7.5) { e.remove(s.g); esp.splice(i, 1); } }
+    },
+  };
+}

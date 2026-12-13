@@ -4,6 +4,8 @@ Con esto, todas las personas que entren a Mitopía (en GitHub Pages o en cualqui
 
 GitHub Pages solo sirve archivos; la parte compartida la pone **Supabase**, que tiene un plan gratuito. Son unos 10 minutos y solo se hace una vez.
 
+> **Actualización v22.2 (Mitopuntos y Gran Tablero):** si ya tenías Supabase encendido, vuelve a ejecutar completo el archivo `supabase/mitopia.sql` en el SQL Editor (se puede ejecutar encima, no borra nada). Agrega la tabla `tablero_premios` y las funciones `tablero_premio` y `tablero_cobrar`, y ajusta los límites de récords y alertas a la escala de los Mitopuntos (×100).
+
 ## 1. Crear el proyecto
 
 1. Entra a <https://supabase.com> y pulsa **Start your project**. Puedes entrar con tu cuenta de GitHub.
@@ -76,7 +78,8 @@ Las cuentas que ya existían antes de esta versión se conectan solas la próxim
 - **Regalos:** el objeto sale de la partida guardada en la nube. Si no lo tienes, el servidor rechaza el regalo. Quien lo recibe lo suma a su partida en la nube al abrir su buzón.
 - **Récords:** el servidor anota la hora en que empiezas cada juego. Al terminar, rechaza el récord si llegó demasiado rápido, si la partida duró más de una hora, si los puntos son imposibles para el tiempo jugado o si se intenta usar dos veces la misma partida.
 - **Plaza en vivo:** cada mensaje se guarda con la cuenta que lo envió, y el nombre que ven los demás sale del perfil verificado. Nadie puede escribir en nombre de otra persona. Los mensajes se borran solos a los 10 minutos y hay un límite de mensajes por minuto.
-- **Saltos raros:** si una partida sube de golpe muchísimas monedas u objetos, el servidor lo anota en la tabla **alertas** para que lo revises.
+- **Cofre del Gran Tablero:** el premio del día (10,000 a 100,000 Mitopuntos) lo sortea el servidor, una sola vez por cuenta y por día (hora de la Ciudad de México). Si se intenta cobrar dos veces, se rechaza y queda anotado en **alertas**.
+- **Saltos raros:** si una partida sube de golpe muchísimas Mitopuntos u objetos, el servidor lo anota en la tabla **alertas** para que lo revises.
 
 ## Qué se comparte y qué no
 
@@ -89,7 +92,7 @@ Las cuentas que ya existían antes de esta versión se conectan solas la próxim
 ## Administrar
 
 - **Reportes:** Supabase → **Table Editor → reportes**. Ahí ves quién reportó a quién y por qué.
-- **Alertas:** Table Editor → **alertas**. Ahí aparecen los saltos raros de monedas u objetos y los récords que el servidor rechazó, con la cuenta y el detalle.
+- **Alertas:** Table Editor → **alertas**. Ahí aparecen los saltos raros de Mitopuntos u objetos y los récords que el servidor rechazó, con la cuenta y el detalle.
 - **Corregir una partida:** Table Editor → **partidas**, busca la fila por id y edita `datos`. Suma 1 a `version` para que el dispositivo de esa persona traiga la corrección.
 - **Borrar un mensaje de muro:** Table Editor → **muro**, selecciona la fila y bórrala.
 - **Expulsar a alguien:** Authentication → **Users**, busca el usuario (el perfil en la tabla *perfiles* tiene el mismo id) y pulsa *Delete user*. Se borran también su perfil, sus mensajes y sus regalos.

@@ -1,0 +1,58 @@
+[hidden]{display:none!important}
+@font-face{font-family:Fredoka;src:url(../fuentes/fredoka-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:Fredoka;src:url(../fuentes/fredoka-400.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fredoka,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+#lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;outline:0}
+#hud{position:absolute;inset:0;pointer-events:none;color:#4a3552}
+.hud-sup{position:absolute;top:2.2%;left:2.2%;right:14%;display:flex;gap:1.4vmin;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:.8vmin;background:rgba(255,255,255,.92);border:.5vmin solid #fff;box-shadow:0 .6vmin 0 rgba(74,53,82,.25),inset 0 -.6vmin 0 rgba(255,182,213,.45);border-radius:99px;padding:.6vmin 2.2vmin .6vmin 1.4vmin;font-weight:700;font-size:4.2vmin;line-height:1}
+.chip i{font-style:normal;color:#ff6fa5}
+.chip.late{animation:late .35s}
+@keyframes late{40%{transform:scale(1.18)}}
+#h-tiempo.urge{background:#ffe1e8;color:#d6336c;animation:late .5s infinite}
+#h-vidas i{color:#ff4f7b;letter-spacing:.3vmin}#h-vidas s{color:#d9cfe0;text-decoration:none}
+#h-pant,#h-son{position:absolute;top:2.2%;pointer-events:auto;width:7.5vmin;height:7.5vmin;border-radius:50%;border:.5vmin solid #fff;background:rgba(255,255,255,.85);font:700 4vmin Fredoka,sans-serif;color:#7a4fd8;cursor:pointer;box-shadow:0 .6vmin 0 rgba(74,53,82,.25)}
+#h-pant{right:2.2%}#h-son{right:11%}#h-son.apagado{color:#b9adc4}
+#h-centro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#h-centro.ver{pointer-events:auto}
+.tarjeta{background:linear-gradient(#fff,#fff4fb);border:1vmin solid #fff;outline:.6vmin solid #ffb6d5;border-radius:4vmin;padding:3vmin 5vmin;text-align:center;box-shadow:0 1.6vmin 0 rgba(74,53,82,.25);max-width:80%;animation:entra .45s cubic-bezier(.3,1.6,.5,1)}
+.tarjeta b{display:block;font-size:7vmin;color:#7a4fd8;text-shadow:0 .5vmin 0 #ffe3f1}
+.tarjeta p{margin:1.5vmin 0;font-size:3.8vmin;color:#5a4566}
+.tarjeta .pts{font-size:6vmin;font-weight:700;color:#ff6fa5}
+.tarjeta .mp{display:flex;align-items:center;justify-content:center;gap:1vmin;font-weight:700;color:#c47a00}
+.tarjeta .nota{font-size:2.8vmin;color:#8a7896}
+.moneda{display:inline-block;width:5vmin;height:5vmin;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff7b0,#ffd23f 50%,#e8a317)}
+.tarjeta button,#cargando button{margin-top:1vmin;font:700 4.2vmin Fredoka,sans-serif;color:#fff;background:linear-gradient(#7ee08a,#3ecf8e);border:.6vmin solid #fff;border-radius:99px;padding:1.4vmin 5vmin;box-shadow:0 .8vmin 0 #2b9b67;cursor:pointer}
+@keyframes entra{from{transform:scale(.4);opacity:0}}
+.cuenta{font-size:26vmin;font-weight:700;color:#fff;-webkit-text-stroke:1.6vmin #7a4fd8;paint-order:stroke;text-shadow:0 2vmin 0 rgba(74,53,82,.35);animation:pum .6s ease-out}
+.cuenta.go{color:#ffd23f}
+@keyframes pum{from{transform:scale(2.2);opacity:0}30%{opacity:1}to{transform:scale(1)}}
+#h-aviso{position:absolute;left:0;right:0;top:20%;display:flex;flex-direction:column;align-items:center;gap:1vmin}
+.flota{font-weight:700;font-size:6vmin;color:#fff;-webkit-text-stroke:.9vmin #ff6fa5;paint-order:stroke;animation:sube 1.3s ease-out forwards}
+.flota.oro{-webkit-text-stroke-color:#e8a317;color:#fff6bf}.flota.mal{-webkit-text-stroke-color:#5a4566}
+.flota-xy{position:absolute;transform:translate(-50%,-50%);font-weight:700;font-size:5vmin;color:#fff;-webkit-text-stroke:.8vmin #e8a317;paint-order:stroke;animation:sube 1s ease-out forwards;pointer-events:none}
+.flota-xy.mal{-webkit-text-stroke-color:#d6336c}
+@keyframes sube{from{transform:translate(-50%,0) scale(.6);opacity:0}20%{transform:translate(-50%,-2vmin) scale(1.1);opacity:1}to{transform:translate(-50%,-12vmin) scale(1);opacity:0}}
+.flota{transform:none}@keyframes sube2{}
+#h-ayuda{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);background:rgba(74,53,82,.75);color:#fff;border-radius:99px;padding:1vmin 3vmin;font-size:3.2vmin;opacity:0;transition:opacity .4s;white-space:nowrap}
+#h-ayuda.ver{opacity:1}
+#cargando{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#3a2d63,#1b1530);color:#fff;font-size:4vmin}
+#cargando[hidden]{display:none}
+.giro{width:12vmin;height:12vmin;border-radius:50%;border:1.6vmin solid rgba(255,255,255,.2);border-top-color:#ffb6d5;animation:gira 1s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+/* tablero */
+.panel-t{position:absolute;pointer-events:auto}
+.dado-btn{font:700 5vmin Fredoka,sans-serif;color:#fff;background:linear-gradient(#ffb36b,#ff7a5c);border:.7vmin solid #fff;border-radius:3vmin;padding:1.6vmin 4.5vmin;box-shadow:0 1vmin 0 #c2493a;cursor:pointer;animation:late 1.2s infinite}
+.dado-btn[disabled]{filter:grayscale(.7);animation:none;opacity:.7}
+.turnos{position:absolute;left:2.2%;bottom:3%;display:flex;flex-direction:column;gap:1vmin}
+.turno{display:flex;align-items:center;gap:1vmin;background:rgba(255,255,255,.85);border:.4vmin solid #fff;border-radius:99px;padding:.4vmin 2vmin .4vmin .4vmin;font-size:3vmin;font-weight:700;box-shadow:0 .5vmin 0 rgba(74,53,82,.2)}
+.turno img{width:6vmin;height:6vmin;object-fit:contain;border-radius:50%;background:#fff4fb}
+.turno.activo{outline:.6vmin solid #ffd23f;transform:scale(1.06)}
+.turno small{color:#8a7896;font-weight:600}
+.evento{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto}
+.evento .tarjeta b{font-size:6vmin}
+.evento .ico{font-size:12vmin;line-height:1;display:block}
+.cofre-premios{display:flex;gap:1.2vmin;justify-content:center;margin:2vmin 0}
+.cofre-premios span{background:#fff6d6;border:.4vmin solid #ffd23f;border-radius:2vmin;padding:1vmin 1.6vmin;font-weight:700;font-size:3.2vmin;color:#c47a00;transition:transform .15s}
+.cofre-premios span.luz{background:#ffd23f;color:#fff;transform:scale(1.25);box-shadow:0 0 3vmin #ffd23f}
