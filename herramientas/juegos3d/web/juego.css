@@ -53,6 +53,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 .evento{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto}
 .evento .tarjeta b{font-size:6vmin}
 .evento .ico{font-size:12vmin;line-height:1;display:block}
-.cofre-premios{display:flex;gap:1.2vmin;justify-content:center;margin:2vmin 0}
+.cofre-premios{display:flex;flex-wrap:wrap;gap:1.2vmin;justify-content:center;margin:2vmin auto;max-width:62vmin}
 .cofre-premios span{background:#fff6d6;border:.4vmin solid #ffd23f;border-radius:2vmin;padding:1vmin 1.6vmin;font-weight:700;font-size:3.2vmin;color:#c47a00;transition:transform .15s}
 .cofre-premios span.luz{background:#ffd23f;color:#fff;transform:scale(1.25);box-shadow:0 0 3vmin #ffd23f}

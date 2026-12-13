@@ -10,6 +10,30 @@ export const premio = (pts, J) => { const t = J.extraFin && J.extraFin.tablero; 
 const ILUSTRACION = qs0().has('provisional') ? null : '../img/tablero/gran-tablero.webp';
 function qs0() { return new URLSearchParams(location.search); }
 
+// v23.2 · ilustraciones de JROV: rueda «Clásica / Carnaval» para la casilla Ruleta y el cofre del tesoro de la META
+const ARTE = '../img/';
+const RUEDA = [0.9737, 0.4992, 0.5123, 0.8331, 0.2834]; // proporción, centro x, centro y, diámetro del disco, radio del centro
+function estiloArte() {
+  if (document.getElementById('arte22')) return;
+  const st = document.createElement('style'); st.id = 'arte22';
+  st.textContent = `.r22{position:relative;width:min(56vmin,420px);aspect-ratio:${RUEDA[0]};margin:1vmin auto;container-type:inline-size;filter:drop-shadow(0 1.2vmin 1.4vmin rgba(40,20,60,.3))}
+.r22-disco{position:absolute;left:${RUEDA[1] * 100}%;top:${RUEDA[2] * 100}%;width:${RUEDA[3] * 100}%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:center/100% 100% no-repeat;transition:transform 3s cubic-bezier(.12,.8,.18,1)}
+.r22-marco{position:absolute;inset:0;width:100%;height:100%}
+.r22-disco span{position:absolute;left:50%;top:50%;width:${(RUEDA[3] * 50 * (0.9 - RUEDA[4] - 0.07)).toFixed(2)}cqi;height:7.4cqi;margin-top:-3.7cqi;transform-origin:0 50%;transform:rotate(calc(var(--a) - 90deg)) translateX(${(RUEDA[3] * 50 * (RUEDA[4] + 0.07)).toFixed(2)}cqi);display:flex;align-items:center;justify-content:flex-end}
+.tarjeta .r22-disco span b{display:inline;font:700 4.4cqi/1 Fredoka,sans-serif;color:#fff;text-shadow:0 0 .5cqi #3a1d0a,.3cqi .3cqi 0 #3a1d0a,-.3cqi -.3cqi 0 #3a1d0a,.3cqi -.3cqi 0 #3a1d0a,-.3cqi .3cqi 0 #3a1d0a}
+.cofre22{display:block;width:min(34vmin,260px);height:auto;margin:1vmin auto;filter:drop-shadow(0 1.2vmin 1.2vmin rgba(60,30,10,.3))}
+.cofre22.abre{animation:abre22 .7s cubic-bezier(.2,1.7,.4,1)}
+@keyframes abre22{0%{transform:scale(.6) rotate(-5deg);opacity:.2}}`;
+  document.head.appendChild(st);
+}
+function ruedaHTML(et) {
+  const u = (n) => ARTE + 'ruedas/' + n + '-clasica';
+  return '<div class="r22"><div class="r22-disco" style="background-image:image-set(url(' + u('disco') + '.webp) 1x,url(' + u('disco') + '-2x.webp) 2x)">' +
+    et.map((x, k) => '<span style="--a:' + k * 30 + 'deg"><b>' + x + '</b></span>').join('') + '</div><img class="r22-marco" alt="" src="' + u('marco') + '.webp" srcset="' + u('marco') + '.webp 600w,' + u('marco') + '-2x.webp 1200w" sizes="420px"></div>';
+}
+const COFRE = (abierto) => ARTE + 'premios/cofre-' + (abierto ? 'abierto' : 'cerrado');
+const cofreImg = (abierto) => '<img class="cofre22' + (abierto ? ' abre' : '') + '" alt="' + (abierto ? 'Cofre abierto lleno de tesoros' : 'Cofre del tesoro cerrado') + '" src="' + COFRE(abierto) + '.webp" srcset="' + COFRE(abierto) + '.webp 400w,' + COFRE(abierto) + '-2x.webp 800w" sizes="260px">';
+
 const qs = new URLSearchParams(location.search);
 const V = qs.has('rapido') ? 0.12 : 1; // velocidad de pruebas
 const espera = (ms) => esperaReal(ms * V);
@@ -114,7 +138,13 @@ function granArbol() {
   for (let i = 0; i < 14; i++) g.add(malla('esfera', brillante(elige(['#ffd23f', '#ff8fc5', '#ffffff']), 1.8), [azar(-2.6, 2.6), azar(3.6, 7), azar(-2.2, 2.2)], 0.14, false));
   return g;
 }
-function cofre() {
+function cofre(tc, ta) {
+  if (tc && ta) {
+    const g = new THREE.Group(), mat = new THREE.SpriteMaterial({ map: tc, transparent: true, depthWrite: false }), sp = new THREE.Sprite(mat);
+    sp.center.set(0.5, 0.04); sp.scale.set(2.7, 2.7 * 369 / 400, 1); g.add(sp);
+    g.userData.abre = () => { mat.map = ta; mat.needsUpdate = true; sp.scale.set(2.7, 2.7 * 414 / 400, 1); };
+    return g;
+  }
   const g = new THREE.Group();
   const madera = toon('#c97b4a'), oro = toon('#ffd23f', { emisivo: '#ffb000', intensidad: 0.35 });
   g.add(malla('caja', madera, [0, 0.45, 0], [1.6, 0.9, 1.1]));
@@ -162,7 +192,9 @@ export async function iniciar(J) {
     }
   }
   const arbolG = granArbol(); arbolG.position.set(0, 0, -3.2); arbolG.scale.setScalar(0.85); arbolG.visible = !ilus; e.add(arbolG);
-  const caja = cofre(); caja.position.copy(P[META]).setY(0.25); caja.scale.setScalar(ilus ? 0.9 : 1.25); e.add(caja);
+  estiloArte();
+  const [cofreC, cofreA] = await Promise.all([texImagen(COFRE(false) + '-2x.webp'), texImagen(COFRE(true) + '-2x.webp')]);
+  const caja = cofre(cofreC, cofreA); caja.position.copy(P[META]).setY(0.25); caja.scale.setScalar(ilus ? 0.9 : 1.25); e.add(caja);
   // casillas
   const iconos = {};
   const casillas = P.map((p, i) => {
@@ -254,7 +286,7 @@ export async function iniciar(J) {
     boton.onclick = go; J.ent.on(tecla);
     if (qs.has('auto')) setTimeout(go, 300 * V);
   });
-  const bolsaChip = () => J.hud.extra('<span class="moneda" style="width:3.6vmin;height:3.6vmin"></span> ' + jug[0].bolsa.toLocaleString('es-MX') + ' M');
+  const bolsaChip = () => J.hud.extra('<span class="moneda" style="width:3.6vmin;height:3.6vmin"></span> ' + jug[0].bolsa.toLocaleString('es-MX') + ' MP');
   bolsaChip(); J.hud.puntos(0); document.getElementById('h-pts').hidden = true;
   // ---- eventos de casilla
   const sumaBolsa = (j, n) => { j.bolsa = Math.max(0, Math.min(BOLSA_MAX, j.bolsa + n)); if (j.yo) { bolsaChip(); J.puntos = j.bolsa; J.hud.puntos(j.bolsa); } };
@@ -281,10 +313,14 @@ export async function iniciar(J) {
     }
     else if (tipo === 'ruleta' && prof < 1) {
       const op = ['mas', 'objeto', 'avanza', 'retrocede', 'regalo', 'tormenta']; const k = Math.floor(Math.random() * op.length);
-      const d = document.createElement('div'); d.className = 'evento'; d.innerHTML = '<div class="tarjeta"><span class="ico">🎡</span><b>' + quien + '¡Ruleta!</b><div class="cofre-premios">' + op.map((o) => '<span>' + INFO[o][2] + '</span>').join('') + '</div></div>'; hud.appendChild(d);
-      const sp = d.querySelectorAll('span:not(.ico)'); const vueltas = 12 + k;
-      for (let i = 0; i <= vueltas; i++) { sp.forEach((s) => s.classList.remove('luz')); sp[i % op.length].classList.add('luz'); J.son.nota(700 + (i % 6) * 60, 0, 0.05, 'square', 0.04); await espera(60 + i * 8); }
-      await espera(yo ? 700 : 350); d.remove();
+      const casilla = k + (Math.random() < 0.5 ? 0 : 6), dura = (yo ? 3000 : 1900) * V;
+      const d = document.createElement('div'); d.className = 'evento'; d.innerHTML = '<div class="tarjeta"><b>' + quien + '¡Ruleta!</b>' + ruedaHTML([...op, ...op].map((o) => INFO[o][2])) + '</div>'; hud.appendChild(d);
+      const disco = d.querySelector('.r22-disco'); disco.style.transitionDuration = dura + 'ms';
+      await espera(60); disco.style.transform = 'rotate(' + (360 * 5 + (360 - casilla * 30) % 360 + (Math.random() - 0.5) * 14) + 'deg)';
+      const t0 = performance.now(); let tic = 0;
+      while (performance.now() - t0 < dura) { const f = (performance.now() - t0) / dura; J.son.nota(720 + (tic++ % 6) * 50, 0, 0.04, 'square', 0.035); await esperaReal(50 + 260 * f * f); }
+      J.son.nota(980, 0, 0.12, 'triangle', 0.06);
+      await espera(yo ? 900 : 450); d.remove();
       return evento(j, op[k], prof + 1);
     }
   }
@@ -303,12 +339,14 @@ export async function iniciar(J) {
     J.son.alto(); J.son.fx('fanfarria');
     await tarjeta('<span class="ico">🏁</span><b>¡Llegaste a la meta ' + ['', 'en primer lugar', 'en segundo lugar', 'en tercer lugar', 'en último lugar'][lugar] + '!</b><p>El Cofre del Gran Árbol se abre…</p>', 2200);
     const pr = await premioFinal(lugar);
-    const d = document.createElement('div'); d.className = 'evento'; d.innerHTML = '<div class="tarjeta"><b>Cofre del Gran Árbol</b><div class="cofre-premios">' + PREMIOS.map((p) => '<span>' + p.toLocaleString('es-MX') + '</span>').join('') + '</div><p id="cofre-txt">…</p></div>'; hud.appendChild(d);
+    const d = document.createElement('div'); d.className = 'evento'; d.innerHTML = '<div class="tarjeta"><b>Cofre del Gran Árbol</b><div id="cofre-img">' + cofreImg(false) + '</div><div class="cofre-premios">' + PREMIOS.map((p) => '<span>' + p.toLocaleString('es-MX') + '</span>').join('') + '</div><p id="cofre-txt">…</p></div>'; hud.appendChild(d);
     const spans = d.querySelectorAll('.cofre-premios span'); const fin = PREMIOS.indexOf(pr.premio);
     const vueltas = 15 + (fin < 0 ? 0 : fin);
     for (let k = 0; k <= vueltas; k++) { spans.forEach((s) => s.classList.remove('luz')); spans[k % 5].classList.add('luz'); J.son.nota(660 + (k % 5) * 80, 0, 0.06, 'square', 0.05); await espera(70 + k * 9); }
     if (fin < 0) spans.forEach((s) => s.classList.remove('luz'));
-    const tapa = caja.userData.tapa; await anima(400, (k) => { tapa.rotation.x = -k * 1.9; });
+    d.querySelector('#cofre-img').innerHTML = cofreImg(true);
+    if (caja.userData.abre) { caja.userData.abre(); await anima(400, (k) => { caja.scale.setScalar((ilus ? 0.9 : 1.25) * (1 + Math.sin(k * Math.PI) * 0.18)); }); }
+    else { const tapa = caja.userData.tapa; await anima(400, (k) => { tapa.rotation.x = -k * 1.9; }); }
     if (pr.hoy) {
       J.son.fx('gana'); J.part.emite(caja.position.clone().setY(2), { color: ['#ffd23f', '#fff6bf', '#ff8fc5'], n: 60, vel: 7, sube: 1, forma: 'estrella' }); m.sacude(0.2);
       for (let k = 0; k < 14; k++) { const f = ficha(0.32); f.position.copy(caja.position).setY(1.4); e.add(f); const v = new THREE.Vector3(azar(-3, 3), azar(6, 9), azar(-3, 3)); m.agrega({ update: (dt) => { v.y -= 14 * dt; f.position.addScaledVector(v, dt); f.rotation.x += dt * 8; if (f.position.y < 0.3) { e.remove(f); return false; } } }); }

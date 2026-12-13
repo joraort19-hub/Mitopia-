@@ -131,3 +131,27 @@ html.noche .piel-evento{background:#3a1d33;color:#ffe3f1;border-color:#ff7fb6}
 .mn-tema-vista.clasica{background:url(img/fondo/central-1280.webp) center/cover}
 .mn-tema-vista.auto{display:grid;place-items:center;font-size:2.2rem;background:linear-gradient(135deg,#dff3ff,#ffe3e3)}
 html.noche .mn-temas button{background:#241b3d;color:#f4eeff}
+/* v23.2 · ruedas de la suerte de JROV (disco que gira + marco fijo) */
+.r22{position:relative;width:min(92vw,440px);aspect-ratio:var(--ar);margin:14px auto 6px;container-type:inline-size;user-select:none;filter:drop-shadow(0 10px 14px rgba(40,20,60,.28))}
+.r22-disco{position:absolute;left:calc(var(--cx)*100%);top:calc(var(--cy)*100%);width:calc(var(--d)*100%);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:center/100% 100% no-repeat;transition:transform 4.2s cubic-bezier(.12,.8,.18,1);will-change:transform}
+.r22-marco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.r22-disco span{position:absolute;left:50%;top:50%;width:var(--len);height:7.4cqi;margin-top:-3.7cqi;transform-origin:0 50%;transform:rotate(calc(var(--a) - 90deg)) translateX(var(--r0));display:flex;align-items:center;justify-content:flex-end;gap:1.2cqi;color:#fff;font:700 3.6cqi/1 var(--red,inherit);white-space:nowrap;text-shadow:0 0 .5cqi #3a1d0a,0 0 .5cqi #3a1d0a,.25cqi .25cqi 0 #3a1d0a,-.25cqi -.25cqi 0 #3a1d0a,.25cqi -.25cqi 0 #3a1d0a,-.25cqi .25cqi 0 #3a1d0a}
+.r22-disco span b{font-weight:800;letter-spacing:.02em}
+.r22-disco span img,.r22-disco span .ic{flex:none;width:6.6cqi;height:6.6cqi;transform:rotate(90deg);filter:drop-shadow(0 0 .4cqi rgba(0,0,0,.6))}
+.r22-disco span .ic{background-color:#fff}
+.r22[data-r=dulce] .r22-disco span{text-shadow:0 0 .5cqi #8a2d5c,.25cqi .25cqi 0 #8a2d5c,-.25cqi -.25cqi 0 #8a2d5c,.25cqi -.25cqi 0 #8a2d5c,-.25cqi .25cqi 0 #8a2d5c}
+.r22[data-r=neon] .r22-disco span{text-shadow:0 0 1cqi #19c8ff,0 0 .3cqi #0b1033,.25cqi .25cqi 0 #0b1033,-.25cqi -.25cqi 0 #0b1033}
+.rueda-lugar{padding:6px 0 0}
+@media (prefers-reduced-motion:reduce){.r22-disco{transition-duration:.6s}}
+/* v23.2 · regalo diario y cofres ilustrados por JROV */
+.premio22{display:grid;place-items:center;margin:10px auto 4px}
+.premio22 img{width:min(70vw,280px);height:auto;filter:drop-shadow(0 14px 16px rgba(60,20,40,.3))}
+.flota22{animation:flota22 3.2s ease-in-out infinite}
+@keyframes flota22{50%{transform:translateY(-9px) rotate(-1.5deg)}}
+.abre22{animation:abre22 .8s cubic-bezier(.2,1.7,.4,1) both}
+@keyframes abre22{0%{transform:scale(.55) rotate(-6deg);opacity:0}60%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.flota22,.abre22{animation:none}}
+/* v23.2 · la criatura que acompaña ya no tapa el menú lateral en pantallas anchas */
+@media (min-width:1100px){#comp.duerme,#comp.asoma,#comp.fija{left:auto;right:18px}#comp.duerme .glo,#comp.asoma .glo,#comp.fija .glo{left:auto;right:6px;text-align:center}#comp.duerme .glo:after,#comp.asoma .glo:after,#comp.fija .glo:after{left:auto;right:18px}}
+/* v23.2 · moneda pintada (no de pixel art) en las ruedas */
+.r22-disco span .moneda{flex:none;width:5.6cqi;height:5.6cqi;filter:drop-shadow(0 0 .4cqi rgba(0,0,0,.55))}
