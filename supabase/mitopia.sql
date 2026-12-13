@@ -431,3 +431,8 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.estado_partida() from public, anon;
 grant execute on function public.estado_partida() to authenticated;
+
+-- ============================================================
+--  v22.4 · Centro de mando: está en el archivo aparte supabase/v22.4-mando.sql
+--  (córrelo después de este; también se puede repetir sin perder datos).
+-- ============================================================

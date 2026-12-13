@@ -15,13 +15,13 @@ Q.prototype.update=function(b){this.a.op='update';this.a.body=b;return this};
 Q.prototype.delete=function(){this.a.op='delete';return this};
 Q.prototype.then=function(r,j){this.a.uid=this.cl.uid();return call('q',this.a).then(r,j)};
 window.supabase={createClient:function(url,key,opts){
-  var sk=(opts&&opts.auth&&opts.auth.storageKey)||'sb',ses=null;try{ses=JSON.parse(localStorage.getItem(sk))}catch(e){}
+  var sk=(opts&&opts.auth&&opts.auth.storageKey)||'sb',st=(opts&&opts.auth&&opts.auth.storage)||localStorage,ses=null;try{ses=JSON.parse(st.getItem(sk))}catch(e){}
   var cl={uid:function(){return ses&&ses.user.id}};
-  function guarda(r){if(r.error)return{data:{session:null,user:null},error:r.error};ses=r.session;localStorage.setItem(sk,JSON.stringify(ses));return{data:{session:ses,user:ses.user},error:null}}
+  function guarda(r){if(r.error)return{data:{session:null,user:null},error:r.error};ses=r.session;st.setItem(sk,JSON.stringify(ses));return{data:{session:ses,user:ses.user},error:null}}
   cl.auth={getSession:function(){return Promise.resolve({data:{session:ses},error:null})},
     signInWithPassword:function(c){return call('signin',c).then(guarda)},
     signUp:function(c){return call('signup',{email:c.email,password:c.password,data:(c.options||{}).data}).then(guarda)},
-    signOut:function(){ses=null;localStorage.removeItem(sk);return Promise.resolve({error:null})}};
+    signOut:function(){ses=null;st.removeItem(sk);return Promise.resolve({error:null})}};
   cl.from=function(t){return new Q(cl,t)};
   cl.rpc=function(n,a){return call('rpc',{name:n,args:a||{},uid:cl.uid()})};
   cl.channel=function(name,cfg){var cid=Math.random().toString(36).slice(2);var key=cfg&&cfg.config&&cfg.config.presence&&cfg.config.presence.key;

@@ -24,3 +24,17 @@
 @media print{.nube-aviso{display:none}}
 .nube-choque{border:3px solid var(--acento,#ff6fa5);box-shadow:0 6px 0 var(--borde2,#ddd);margin-bottom:16px}
 .nube-choque .btn{margin:6px 6px 0 0}
+/* v22.4 · premio de JROV */
+.premio-jrov{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:#2b214099;backdrop-filter:blur(3px)}
+.premio-caja{position:relative;max-width:380px;width:100%;padding:34px 22px 20px;border:4px solid #e8458b;border-radius:22px;background:#fff;text-align:center;box-shadow:6px 6px 0 #c2255c55;animation:premio-entra .5s cubic-bezier(.2,1.4,.4,1)}
+.premio-caja h2{margin:0 0 10px;font-size:1.35rem;color:#6b1240}
+.premio-moño{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:52px;line-height:1;animation:premio-mece 1.6s ease-in-out infinite}
+.premio-lista{list-style:none;margin:0 0 10px;padding:0;font-weight:700;color:#2b2140;font-size:1.05rem}
+.premio-lista li{padding:6px 10px;margin:4px 0;border-radius:10px;background:#fff0f7}
+.premio-nota{margin:8px 0;font-style:italic;color:#4a3d63}
+.premio-msg{min-height:1.2em;margin:6px 0;color:#4a3d63}
+.premio-caja .btn{margin:6px 4px 0;min-height:44px;min-width:120px}
+@keyframes premio-entra{from{transform:scale(.6);opacity:0}}
+@keyframes premio-mece{50%{transform:translateX(-50%) rotate(-8deg)}}
+html.noche .premio-caja{background:#241b3d}html.noche .premio-caja h2{color:#ffd6ea}html.noche .premio-lista{color:#fff}html.noche .premio-lista li{background:#3a2550}html.noche .premio-nota,html.noche .premio-msg{color:#e5dcfa}
+@media (prefers-reduced-motion:reduce){.premio-caja,.premio-moño{animation:none}}

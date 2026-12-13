@@ -1,0 +1,2 @@
+D="host=/tmp port=5499 user=postgres dbname=m"
+psql "host=/tmp port=5499 user=postgres dbname=postgres" -qc "drop database if exists m" -c "create database m" >/dev/null && psql "$D" -q -f /home/user/mitop-a/herramientas/prueba-nube/stub.sql >/dev/null 2>&1; psql "$D" -q -f /home/user/mitop-a/supabase/mitopia.sql >/dev/null 2>&1; psql "$D" -q -v ON_ERROR_STOP=1 -f /home/user/mitop-a/supabase/v22.4-mando.sql >/dev/null 2>&1 && echo db

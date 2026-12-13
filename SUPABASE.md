@@ -4,6 +4,8 @@ Con esto, todas las personas que entren a Mitopía (en GitHub Pages o en cualqui
 
 GitHub Pages solo sirve archivos; la parte compartida la pone **Supabase**, que tiene un plan gratuito. Son unos 10 minutos y solo se hace una vez.
 
+> **Actualización v22.4 (Centro de mando):** ejecuta `supabase/v22.4-mando.sql` (no borra nada). Ver «Administrar».
+>
 > **Actualización v22.2 (Mitopuntos y Gran Tablero):** si ya tenías Supabase encendido, vuelve a ejecutar completo el archivo `supabase/mitopia.sql` en el SQL Editor (se puede ejecutar encima, no borra nada). Agrega la tabla `tablero_premios` y las funciones `tablero_premio` y `tablero_cobrar`, y ajusta los límites de récords y alertas a la escala de los Mitopuntos (×100).
 
 ## 1. Crear el proyecto
@@ -90,6 +92,12 @@ Las cuentas que ya existían antes de esta versión se conectan solas la próxim
 | Mensajes de la Plaza (durante 10 minutos) y en qué página anda cada quien mientras está conectado | | |
 
 ## Administrar
+
+**Desde v22.4 casi todo esto se hace en el Centro de mando de Mitopía.** Entra con la cuenta JROV y toca 5 veces seguidas el reloj «Horario Mitopía» de la cabecera. Ahí están el resumen del mundo, los jugadores (con ficha, pausa y premios), las alertas, los reportes, los mensajes, los récords y el aviso para todo el mundo.
+
+Cómo se protege: el sitio público no guarda ninguna contraseña ni hash de JROV. La contraseña se convierte en una llave, Supabase la revisa, y cada función `adm_*` pregunta al servidor `es_admin()`, que solo responde que sí para las cuentas de la tabla `admins`. Para instalarlo en un proyecto nuevo, corre `supabase/v22.4-mando.sql` y después, en el SQL Editor (no en el repositorio), agrega el id de la cuenta de JROV: `insert into public.admins(id) values ('<id>');`.
+
+Lo de abajo sigue sirviendo si prefieres hacerlo directo en Supabase:
 
 - **Reportes:** Supabase → **Table Editor → reportes**. Ahí ves quién reportó a quién y por qué.
 - **Alertas:** Table Editor → **alertas**. Ahí aparecen los saltos raros de Mitopuntos u objetos y los récords que el servidor rechazó, con la cuenta y el detalle.

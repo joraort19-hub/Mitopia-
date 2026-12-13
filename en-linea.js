@@ -1,4 +1,4 @@
-/* Mitopía · Mundo en línea (v21.0)
+/* Mitopía · Mundo en línea (v21.0, v22.4: acceso de JROV validado en el servidor, premios y aviso para todo el mundo)
    Conecta la cuenta local con Supabase, mantiene el perfil público, la presencia en todo el mundo
    y el aviso flotante de "quién está aquí". Si no hay configuración, no hace nada. */
 (function () {
@@ -65,6 +65,7 @@
   /* al entrar o crear cuenta se guarda la contraseña solo para esta pestaña, hasta conectar */
   document.addEventListener("submit", function (e) {
     var f = e.target; if (!f || !(f.id === "form-entrar" || f.id === "form-crear") || !f.nick || !f.clave) return;
+    if (String(f.nick.value || "").trim().toLowerCase() === "jrov") return;
     if (activo && f.id === "form-entrar") {
       var nk = String(f.nick.value || "").trim().toLowerCase(), cs = lee("mitopia_cuentas") || {}, existe = Object.keys(cs).some(function (k) { return String((cs[k] || {}).nick || "").toLowerCase() === nk; });
       if (nk && nk !== "jrov" && !existe) { e.preventDefault(); e.stopImmediatePropagation(); entrarDesdeNube(f); return; }
@@ -76,6 +77,35 @@
   function biblioteca() {
     if (window.supabase && window.supabase.createClient) return Promise.resolve();
     return new Promise(function (ok, mal) { var s = document.createElement("script"); s.src = "lib/supabase-2.120.0.js"; s.onload = ok; s.onerror = function () { mal(new Error("biblioteca")); }; document.head.appendChild(s); });
+  }
+  function crea(adm) {
+    if (cliente) return cliente;
+    cliente = window.supabase.createClient(URL_, CFG.clave, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "mitopia_nube", storage: adm ? window.sessionStorage : window.localStorage }, realtime: { params: { eventsPerSecond: 8 } } });
+    return cliente;
+  }
+  /* (v22.4) acceso de JROV: la contraseña se convierte en llave, Supabase la revisa y el servidor confirma que es administrador */
+  function entrarAdmin(clave) {
+    if (!activo) return Promise.reject(new Error("sin-nube"));
+    return biblioteca().then(function () { crea(true); return credenciales("JROV", clave); }).then(function (cr) {
+      return cliente.auth.signInWithPassword(cr);
+    }).then(function (r) {
+      if (r.error || !r.data || !r.data.session) throw new Error(/fetch|network|Failed/i.test((r.error || {}).message || "") ? "red" : "clave");
+      var uid = r.data.session.user.id;
+      return cliente.rpc("es_admin").then(function (x) {
+        if (!x.error && x.data === true) {
+          try { localStorage.removeItem("mitopia_nube"); } catch (e) {}
+          /* en un dispositivo nuevo, la partida de JROV se trae de la nube en vez de empezar otra */
+          var ya = null; try { ya = localStorage.getItem("mitopia_v1:admin-jrov"); } catch (e) {}
+          if (ya) return uid;
+          return cliente.from("partidas").select("datos,version").eq("id", uid).maybeSingle().then(function (p) {
+            var f = p && p.data;
+            if (f && f.datos && M().escribe) { M().escribe("admin-jrov", f.datos); guarda("mitopia_nube_sync:" + uid, { v: f.version, last: +f.datos.last || 0, h: huella(f.datos) }); }
+            return uid;
+          }, function () { return uid; });
+        }
+        return cliente.auth.signOut({ scope: "local" }).then(function () { throw new Error(x.error ? "servidor" : "no-admin"); });
+      });
+    });
   }
   var esperando = null, avisaInicio, iniciado = new Promise(function (r) { avisaInicio = r; });
   function listo() { return iniciado.then(function () { return esperando || null; }); }
@@ -113,12 +143,14 @@
     if (!activo) return;
     var L = local();
     if (!L || !L.nick) { ponEstado("sin-cuenta"); return; }
+    var adm = L.uid === "admin-jrov";
     esperando = biblioteca().then(function () {
-      cliente = window.supabase.createClient(URL_, CFG.clave, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "mitopia_nube" }, realtime: { params: { eventsPerSecond: 8 } } });
+      crea(adm);
       return cliente.auth.getSession();
     }).then(function (r) {
       var ses = r && r.data && r.data.session;
-      var suyo = ses && ses.user && ((ses.user.user_metadata || {}).nick || "").toLowerCase() === L.nick.toLowerCase();
+      var suyo = ses && ses.user && (adm || ((ses.user.user_metadata || {}).nick || "").toLowerCase() === L.nick.toLowerCase());
+      if (adm && !ses) { ponEstado("falta-clave", "Vuelve a entrar como JROV para conectar el Centro de mando."); return null; }
       var pend = null; try { pend = JSON.parse(sessionStorage.getItem("mitopia_nube_pend")); } catch (e) {}
       if (pend && String(pend.n || "").toLowerCase() !== L.nick.toLowerCase()) pend = null;
       if (ses && !suyo) return cliente.auth.signOut({ scope: "local" }).then(function () { return pend ? conectarCon(L, pend.c) : (ponEstado("falta-clave"), null); });
@@ -151,6 +183,7 @@
       document.addEventListener("visibilitychange", function () { if (document.hidden) sincroniza(local() || L, true); });
       vigilaJuegos();
       revisaRegalos();
+      if (L.uid !== "admin-jrov") revisaPremios();
       return { cliente: cliente, yo: yo };
     }).catch(function (e) { ponEstado("error", /duplicate|unique/i.test(e && e.message || "") ? "Ese nombre ya lo usa otra persona en el mundo en línea." : texto(e && e.message, 80)); return null; });
   }
@@ -262,7 +295,7 @@
     var di = function (t) { if (msg) { msg.textContent = t; msg.hidden = false; } };
     di("Buscando tu cuenta en la nube…");
     return biblioteca().then(function () {
-      if (!cliente) cliente = window.supabase.createClient(URL_, CFG.clave, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "mitopia_nube" }, realtime: { params: { eventsPerSecond: 8 } } });
+      crea(false);
       return credenciales(nick, clave);
     }).then(function (cr) { return cliente.auth.signInWithPassword(cr); }).then(function (r) {
       if (r.error) { f.clave.value = ""; di("Nombre o contraseña incorrectos."); return; }
@@ -298,6 +331,65 @@
   }
   function revisaRegalos() {
     cliente.from("regalos").select("id", { count: "exact", head: true }).eq("para", yo.id).is("reclamado", null).then(function (r) { pendientes = (r && r.count) || 0; emite("regalos", pendientes); pinta(); });
+  }
+
+  /* (v22.4) premios que manda JROV desde el Centro de mando */
+  function nombreObjeto(t, k) { var D = window.MDAT || {}, x = t === "acc" ? (D.acc || {})[k] : t === "pin" ? (D.pin || {})[k] : (D.com || {})[k]; return x ? x[0] : k; }
+  function revisaPremios() {
+    if (document.querySelector(".premio-jrov")) return;
+    cliente.rpc("mis_premios").then(function (r) {
+      var ps = (r && !r.error && Array.isArray(r.data)) ? r.data : []; if (!ps.length) return;
+      var mp = 0, cosas = [], notas = [];
+      ps.forEach(function (p) { mp += p.mitopuntos | 0; if (p.objeto && p.cantidad > 0) cosas.push(p.cantidad + " × " + nombreObjeto(p.tipo, p.objeto)); if (p.nota) notas.push(texto(p.nota, 120)); });
+      var d = el("div", "premio-jrov"); d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", "Premio de JROV");
+      var cj = el("div", "premio-caja"); d.appendChild(cj);
+      cj.appendChild(el("div", "premio-moño", "🎁"));
+      cj.appendChild(el("h2", null, ps.length === 1 ? "¡JROV te mandó un premio!" : "¡JROV te mandó " + ps.length + " premios!"));
+      var ul = el("ul", "premio-lista");
+      if (mp) ul.appendChild(el("li", null, mp.toLocaleString("es-MX") + " Mitopuntos"));
+      cosas.forEach(function (c) { ul.appendChild(el("li", null, c)); });
+      cj.appendChild(ul);
+      notas.slice(0, 3).forEach(function (n) { cj.appendChild(el("p", "premio-nota", "«" + amable(n, 120) + "»")); });
+      var msg = el("p", "premio-msg"); msg.setAttribute("role", "status"); cj.appendChild(msg);
+      var b = el("button", "btn verde-b", "Recibir"); b.type = "button"; cj.appendChild(b);
+      var l = el("button", "btn gris", "Después"); l.type = "button"; cj.appendChild(l);
+      l.addEventListener("click", function () { d.remove(); });
+      b.addEventListener("click", function () {
+        b.disabled = l.disabled = true; msg.textContent = "Guardando en tu partida…";
+        sincroniza(local(), true).then(function () { return cliente.rpc("reclamar_premios"); }).then(function (x) {
+          if (x.error || !x.data || !x.data.ok) { msg.textContent = "No se pudo recibir: " + texto((x.error || {}).message || "intenta de nuevo", 80); b.disabled = l.disabled = false; return; }
+          var L = local(), S = M().lee(L.uid) || {};
+          if (typeof x.data.coins === "number") S.coins = x.data.coins;
+          if (x.data.inv && typeof x.data.inv === "object") S.inv = x.data.inv;
+          if (x.data.brushes && typeof x.data.brushes === "object") S.brushes = x.data.brushes;
+          if (Array.isArray(x.data.owned)) S.owned = x.data.owned;
+          S.last = Date.now(); M().escribe(L.uid, S);
+          guarda(metaK(), { v: x.data.version, last: S.last, h: huella(S) });
+          var u = location.pathname.split("/").pop() || "index.html";
+          location.replace(u + "?aviso=" + encodeURIComponent("¡Recibiste el premio de JROV! Ya está en tu partida."));
+        }).catch(function () { msg.textContent = "No se pudo conectar. Intenta de nuevo."; b.disabled = l.disabled = false; });
+      });
+      document.body.appendChild(d); b.focus();
+    });
+  }
+  /* aviso para todo el mundo: cualquiera lo ve, aunque no tenga cuenta */
+  function avisoMundo(fresco) {
+    if (!activo) return Promise.resolve(null);
+    var k = "mitopia_aviso_mundo", c = null; try { c = JSON.parse(sessionStorage.getItem(k)); } catch (e) {}
+    var p = (!fresco && c && Date.now() - c.t < 18e4) ? Promise.resolve(c.a) :
+      fetch(URL_ + "/rest/v1/rpc/aviso_vigente", { method: "POST", headers: { apikey: CFG.clave, "Content-Type": "application/json" }, body: "{}" })
+        .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+        .then(function (a) { try { sessionStorage.setItem(k, JSON.stringify({ t: Date.now(), a: a || null })); } catch (e) {} return a || null; });
+    return p.then(function (a) {
+      var box = document.getElementById("aviso-general");
+      if (box && a && a.texto) {
+        var t = texto(a.texto, 200), ya = box.querySelector(".aviso-mundo");
+        if (!ya) { ya = el("span", "aviso-mundo"); box.insertBefore(ya, box.firstChild); }
+        ya.textContent = (a.tono === "fiesta" ? "🎉 " : a.tono === "alerta" ? "⚠️ " : "📢 ") + t;
+        box.dataset.tono = a.tono || "info"; box.hidden = false;
+      }
+      return a;
+    });
   }
 
   /* ---------- aviso flotante ---------- */
@@ -345,7 +437,8 @@
     estado: function () { return { estado: estado, detalle: detalle }; },
     yo: function () { return yo; }, cliente: function () { return cliente; }, gente: function () { return gente; },
     on: function (ev, f) { (oyentes[ev] = oyentes[ev] || []).push(f); },
-    conectar: function (clave) { var L = local(); if (!L) return Promise.resolve(null); esperando = biblioteca().then(function () { if (!cliente) cliente = window.supabase.createClient(URL_, CFG.clave, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "mitopia_nube" }, realtime: { params: { eventsPerSecond: 8 } } }); return conectarCon(L, clave); }); return esperando; },
+    conectar: function (clave) { var L = local(); if (!L) return Promise.resolve(null); esperando = biblioteca().then(function () { crea(L.uid === "admin-jrov"); return conectarCon(L, clave); }); return esperando; },
+    entrarAdmin: entrarAdmin, revisaPremios: function () { if (cliente && yo) revisaPremios(); }, aviso: avisoMundo,
     salir: function () { return cliente ? cliente.auth.signOut({ scope: "local" }) : Promise.resolve(); },
     revisaRegalos: function () { if (cliente && yo) revisaRegalos(); },
     sincronizaAhora: function () { var L = local(); return L && yo ? sincroniza(L, true) : Promise.resolve(false); },
@@ -364,5 +457,6 @@
     var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "en-linea.css"; document.head.appendChild(css);
     document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", inicia) : setTimeout(inicia, 0);
     setTimeout(privacidad, 50); setTimeout(privacidad, 1500);
+    setTimeout(function () { avisoMundo(false); }, 30);
   }
 })();

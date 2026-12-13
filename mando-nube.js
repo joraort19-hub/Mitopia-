@@ -1,0 +1,366 @@
+/* Mitopía · Centro de mando de JROV (v22.4)
+   Todo lo que toca el Mundo en línea pasa por funciones del servidor (adm_*) que revisan
+   es_admin(): aunque alguien copiara esta página, el servidor no le obedece. */
+(function () {
+  "use strict";
+  /* el portal dibuja la página al terminar de cargar; el panel en línea se arma justo después */
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(arranca, 0); }); else setTimeout(arranca, 0);
+  function arranca() {
+  var raiz = document.getElementById("mando-dyn");
+  if (!raiz || !window.MITOPIA_CLASICA || !MITOPIA_CLASICA.llave || !MITOPIA_CLASICA.llave()) return;
+  var D = window.MDAT || {}, C = null, cache = {};
+
+  /* ---------- utilidades ---------- */
+  function h(tag, at, hijos) {
+    var e = document.createElement(tag);
+    if (at) Object.keys(at).forEach(function (k) {
+      var v = at[k]; if (v == null || v === false) return;
+      if (k === "class") e.className = v; else if (k === "text") e.textContent = v;
+      else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+    });
+    (hijos || []).forEach(function (x) { if (x != null && x !== false) e.appendChild(typeof x === "string" || typeof x === "number" ? document.createTextNode(String(x)) : x); });
+    return e;
+  }
+  function num(n) { return Number(n || 0).toLocaleString("es-MX"); }
+  function cuando(t) {
+    if (!t) return "—"; var s = (Date.now() - new Date(t).getTime()) / 1000;
+    if (s < 90) return "ahora"; if (s < 3600) return "hace " + Math.round(s / 60) + " min"; if (s < 86400) return "hace " + Math.round(s / 3600) + " h";
+    if (s < 86400 * 30) return "hace " + Math.round(s / 86400) + (Math.round(s / 86400) === 1 ? " día" : " días");
+    return new Date(t).toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" });
+  }
+  function fecha(t) { return t ? new Date(t).toLocaleString("es-MX", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "—"; }
+  function nombreObj(t, k) { var x = t === "acc" ? (D.acc || {})[k] : t === "pin" ? (D.pin || {})[k] : (D.com || {})[k]; return x ? x[0] : k; }
+  function nombreJuego(j) { var a = document.querySelector('a[href="juego-' + j + '.html"]'); return a ? a.textContent.trim() : j; }
+  function aviso(t, mal) { var a = document.getElementById("aviso"); if (!a) return; a.textContent = t; a.hidden = false; a.classList.toggle("mal", !!mal); a.scrollIntoView({ block: "nearest" }); clearTimeout(aviso.t); aviso.t = setTimeout(function () { a.hidden = true; }, 6000); }
+  function rpc(n, args) {
+    return C.rpc(n, args || {}).then(function (r) {
+      if (r.error) { var m = r.error.message || "Error del servidor"; if (/Solo la administración|42501/.test(m)) m = "El servidor dice que esta sesión ya no es de administración. Vuelve a entrar como JROV."; throw new Error(m); }
+      return r.data;
+    });
+  }
+  function cargando(el) { el.innerHTML = ""; el.appendChild(h("p", { class: "mn-cargando", text: "Cargando…" })); }
+  function fallo(el, e) { el.innerHTML = ""; el.appendChild(h("p", { class: "mn-error", text: "No se pudo cargar: " + (e && e.message || e) })); }
+  function caja(titulo, extra) { var cuerpo = h("div", { class: "in" }); var c = h("div", { class: "caja" + (extra ? " " + extra : "") }, [h("h2", { text: titulo }), cuerpo]); c.cuerpo = cuerpo; return c; }
+  function boton(txt, cls, fn) { return h("button", { type: "button", class: "btn chico " + (cls || ""), text: txt, onclick: fn }); }
+  function retrato(pet, tam) {
+    var im = h("img", { class: "mn-retrato", alt: "", width: tam || 40, height: tam || 40, loading: "lazy" });
+    try { if (pet && window.MitopiaNube) MitopiaNube.retrato(pet, im); } catch (e) {}
+    return im;
+  }
+
+  /* ---------- estructura: pestañas ---------- */
+  var local = h("section", { class: "mn-panel", id: "pm-local", role: "tabpanel", "aria-labelledby": "pt-local", hidden: true });
+  while (raiz.firstChild) local.appendChild(raiz.firstChild);
+  var PEST = [["resumen", "🌍", "Resumen"], ["jugadores", "👥", "Jugadores"], ["moderacion", "🛡️", "Moderación"], ["avisos", "📣", "Avisos y premios"], ["local", "📱", "Este dispositivo"]];
+  var paneles = {}, botones = {};
+  var barra = h("div", { class: "mn-estado" }, [h("span", { class: "mn-punto medio", "aria-hidden": "true" }), h("span", { class: "mn-estado-t", text: "Verificando tu sesión con el servidor…" }),
+    h("a", { class: "btn chico gris", href: "ajustes.html?accion=salir", text: "Salir" })]);
+  var nav = h("div", { class: "mn-pestanas", role: "tablist", "aria-label": "Secciones del Centro de mando" });
+  PEST.forEach(function (p, i) {
+    var b = h("button", { type: "button", role: "tab", id: "pt-" + p[0], "aria-controls": "pm-" + p[0], "aria-selected": "false", tabindex: "-1" }, [h("span", { "aria-hidden": "true", text: p[1] }), " " + p[2], h("b", { class: "mn-cuenta", hidden: true })]);
+    b.addEventListener("click", function () { abre(p[0], true); });
+    b.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+      e.preventDefault(); var n = PEST[(i + d + PEST.length) % PEST.length][0]; abre(n, true); botones[n].focus();
+    });
+    botones[p[0]] = b; nav.appendChild(b);
+    paneles[p[0]] = p[0] === "local" ? local : h("section", { class: "mn-panel", id: "pm-" + p[0], role: "tabpanel", "aria-labelledby": "pt-" + p[0], hidden: true });
+  });
+  raiz.appendChild(barra); raiz.appendChild(nav);
+  PEST.forEach(function (p) { raiz.appendChild(paneles[p[0]]); });
+  var cargado = {};
+  function abre(n, guarda) {
+    PEST.forEach(function (p) { var si = p[0] === n; paneles[p[0]].hidden = !si; botones[p[0]].setAttribute("aria-selected", si ? "true" : "false"); botones[p[0]].tabIndex = si ? 0 : -1; });
+    if (guarda) { try { sessionStorage.setItem("mitopia_mando_pest", n); history.replaceState(null, "", "#" + n); } catch (e) {} }
+    if (n !== "local" && C && !cargado[n]) { cargado[n] = 1; CARGA[n](); }
+  }
+  function marca(n, k) { var b = botones[n] && botones[n].querySelector(".mn-cuenta"); if (!b) return; b.hidden = !k; b.textContent = k > 99 ? "99+" : String(k); }
+  var inicial = (location.hash || "").slice(1); if (!paneles[inicial]) inicial = sessionStorage.getItem("mitopia_mando_pest") || "resumen"; if (!paneles[inicial]) inicial = "resumen";
+  abre(inicial === "local" ? "local" : inicial, false);
+
+  /* ---------- Resumen ---------- */
+  function cargaResumen() {
+    var P = paneles.resumen; cargando(P);
+    rpc("adm_resumen").then(function (r) {
+      P.innerHTML = ""; cache.resumen = r;
+      marca("moderacion", (r.alertas | 0) + (r.reportes | 0));
+      var T = [
+        ["En línea ahora", r.ahora, "visto en los últimos 10 min", "si"], ["Activos hoy", r.hoy, "últimas 24 horas"], ["Activos en la semana", r.semana, "últimos 7 días"],
+        ["Jugadores", r.jugadores, num(r.nuevos_hoy) + " nuevos hoy"], ["Mitopuntos en la nube", r.mitopuntos, num(r.partidas) + " partidas guardadas"],
+        ["Gran Tablero hoy", (r.tablero || {}).partidas, num((r.tablero || {}).mitopuntos) + " MP en cofres"], ["Regalos hoy", r.regalos_hoy, num(r.mensajes_hoy) + " mensajes en muros"],
+        ["Récords mundiales", r.records, "en todos los juegos"],
+        ["Alertas por revisar", r.alertas, "saltos raros y récords imposibles", r.alertas ? "ojo" : ""], ["Reportes por atender", r.reportes, "de otros jugadores", r.reportes ? "ojo" : ""],
+        ["Cuentas en pausa", r.suspendidos, "no pueden escribir"], ["Premios sin recibir", r.premios, "esperando a su jugador"]];
+      var g = h("div", { class: "mn-tiles" });
+      T.forEach(function (t) { g.appendChild(h("div", { class: "mn-tile" + (t[3] ? " " + t[3] : "") }, [h("small", { text: t[0] }), h("b", { text: num(t[1]) }), h("span", { text: t[2] })])); });
+      P.appendChild(g);
+      if (r.aviso && r.aviso.texto) P.appendChild(h("p", { class: "mn-aviso-actual tono-" + (r.aviso.tono || "info") }, [h("b", { text: "Aviso publicado: " }), r.aviso.texto]));
+      var dos = h("div", { class: "dos" });
+      /* jugadores nuevos por día: una serie, barras finas, valor al pasar el dedo o el ratón, y tabla para lectores de pantalla */
+      var cs = caja("Jugadores nuevos, últimos 14 días"), serie = r.serie || [], max = Math.max(1, Math.max.apply(null, serie.map(function (x) { return x.nuevos | 0; })));
+      var graf = h("div", { class: "mn-barras", role: "img", "aria-label": "Jugadores nuevos por día: " + serie.map(function (x) { return x.nuevos; }).join(", ") });
+      serie.forEach(function (x, i) {
+        var d = new Date(x.dia + "T12:00:00"), et = d.toLocaleDateString("es-MX", { weekday: "short", day: "numeric" });
+        var col = h("div", { class: "mn-barra", tabindex: "0", "data-tip": et + ": " + x.nuevos + (x.nuevos === 1 ? " jugador nuevo" : " jugadores nuevos") }, [
+          h("i", { style: "--v:" + Math.round((x.nuevos | 0) / max * 100) }), h("small", { text: i % 2 === serie.length % 2 ? "" : String(d.getDate()) })]);
+        graf.appendChild(col);
+      });
+      cs.cuerpo.appendChild(h("p", { class: "mn-eje", text: "máximo: " + max + " por día" })); cs.cuerpo.appendChild(graf);
+      var tb = h("table", { class: "tabla mn-oculta" }, [h("tr", null, [h("th", { text: "Día" }), h("th", { text: "Nuevos" })])]);
+      serie.forEach(function (x) { tb.appendChild(h("tr", null, [h("td", { text: x.dia }), h("td", { text: String(x.nuevos) })])); });
+      cs.cuerpo.appendChild(h("details", { class: "mn-tabla-datos" }, [h("summary", { text: "Ver como tabla" }), tb]));
+      dos.appendChild(cs);
+      var cj = caja("Juegos con más récords");
+      if ((r.juegos || []).length) {
+        var t2 = h("table", { class: "tabla" }, [h("tr", null, [h("th", { text: "Juego" }), h("th", { text: "Jugadores" }), h("th", { text: "Mejor puntaje" })])]);
+        r.juegos.forEach(function (j) { t2.appendChild(h("tr", null, [h("td", { text: nombreJuego(j.juego) }), h("td", { class: "n", text: num(j.jugadores) }), h("td", { class: "n", text: num(j.mejor) })])); });
+        cj.cuerpo.appendChild(t2);
+      } else cj.cuerpo.appendChild(h("p", { text: "Todavía nadie tiene récords mundiales." }));
+      dos.appendChild(cj); P.appendChild(dos);
+      P.appendChild(h("p", { class: "fila" }, [boton("Actualizar", "azul", cargaResumen)]));
+    }).catch(function (e) { fallo(P, e); });
+  }
+
+  /* ---------- Jugadores ---------- */
+  var busca = "", orden = "visto";
+  function cargaJugadores() {
+    var P = paneles.jugadores; P.innerHTML = "";
+    var q = h("input", { type: "search", placeholder: "Buscar por nombre", value: busca, "aria-label": "Buscar jugador", maxlength: "20" });
+    var o = h("select", { "aria-label": "Ordenar" }); [["visto", "Vistos hace poco"], ["nuevos", "Más nuevos"], ["mitopuntos", "Más Mitopuntos"], ["nivel", "Nivel más alto"]].forEach(function (x) { o.appendChild(h("option", { value: x[0], text: x[1], selected: x[0] === orden })); });
+    var f = h("form", { class: "mn-filtros", role: "search" }, [q, o, h("button", { class: "btn chico azul", text: "Buscar" })]);
+    var lista = h("div", { class: "mn-lista" }), ficha = h("div", { class: "mn-ficha", hidden: true });
+    f.addEventListener("submit", function (e) { e.preventDefault(); busca = q.value.trim(); orden = o.value; pide(); });
+    o.addEventListener("change", function () { orden = o.value; pide(); });
+    P.appendChild(f); P.appendChild(ficha); P.appendChild(lista);
+    function pide() {
+      cargando(lista);
+      rpc("adm_jugadores", { p_busca: busca, p_orden: orden, p_limite: 100 }).then(function (js) {
+        lista.innerHTML = "";
+        if (!js.length) { lista.appendChild(h("p", { class: "centro", text: busca ? "Nadie se llama así." : "Todavía no hay jugadores en el Mundo en línea." })); return; }
+        var t = h("table", { class: "tabla mn-jugadores" }, [h("tr", null, ["", "Jugador", "Nivel", "Mitopuntos", "Última vez", "Estado", ""].map(function (x) { return h("th", { text: x }); }))]);
+        js.forEach(function (j) {
+          var est = h("td", { class: "mn-etiquetas" });
+          if (j.visto && Date.now() - new Date(j.visto).getTime() < 6e5) est.appendChild(h("span", { class: "etiq verde", text: "En línea" }));
+          if (j.admin) est.appendChild(h("span", { class: "etiq azul", text: "Admin" }));
+          if (j.suspendido) est.appendChild(h("span", { class: "etiq rosa", text: "En pausa" }));
+          if (j.alertas) est.appendChild(h("span", { class: "etiq naranja", text: j.alertas + (j.alertas === 1 ? " alerta" : " alertas") }));
+          if (j.reportes) est.appendChild(h("span", { class: "etiq naranja", text: j.reportes + (j.reportes === 1 ? " reporte" : " reportes") }));
+          t.appendChild(h("tr", null, [h("td", { class: "c" }, [retrato(j.criatura, 40)]), h("td", null, [h("b", { text: j.nick }), h("br"), h("small", { text: "desde " + cuando(j.creado) })]),
+            h("td", { class: "n", text: String(j.nivel) }), h("td", { class: "n", text: j.mitopuntos == null ? "—" : num(j.mitopuntos) }), h("td", { text: cuando(j.visto) }), est,
+            h("td", { class: "c" }, [boton("Ver ficha", "", function () { abreFicha(j.id, ficha); })])]));
+        });
+        lista.appendChild(h("div", { class: "mn-desliza" }, [t]));
+        if (js.length >= 100) lista.appendChild(h("p", { class: "nota", text: "Se muestran los primeros 100. Usa el buscador para encontrar a alguien en específico." }));
+      }).catch(function (e) { fallo(lista, e); });
+    }
+    pide();
+  }
+  function abreFicha(id, ficha) {
+    ficha.hidden = false; cargando(ficha); ficha.scrollIntoView({ behavior: "smooth", block: "start" });
+    rpc("adm_jugador", { p_id: id }).then(function (d) {
+      ficha.innerHTML = ""; var pf = d.perfil || {}, pa = d.partida, su = d.suspension;
+      var cab = h("div", { class: "mn-ficha-cab" }, [retrato(pf.criatura, 84), h("div", null, [h("h3", { text: pf.nick || "?" }),
+        h("p", { text: "Nivel " + (pf.nivel || 1) + " · " + (pf.criaturas || 0) + (pf.criaturas === 1 ? " criatura" : " criaturas") + " · entró " + cuando(pf.creado) + " · visto " + cuando(pf.visto) }),
+        pf.lema ? h("p", { class: "nota", text: "«" + pf.lema + "»" }) : null]), boton("Cerrar", "gris", function () { ficha.hidden = true; })]);
+      ficha.appendChild(cab);
+      var dos = h("div", { class: "dos" });
+      var c1 = caja("Partida en la nube");
+      if (pa) {
+        c1.cuerpo.appendChild(h("ul", { class: "mn-datos" }, [h("li", null, [h("b", { text: num(pa.mitopuntos) }), " Mitopuntos"]), h("li", null, [h("b", { text: num(pa.boveda || 0) }), " en la bóveda del banco"]),
+          h("li", null, [h("b", { text: num(pa.comida) }), " comidas en la mochila"]), h("li", null, [h("b", { text: num(pa.accesorios) }), " accesorios"]),
+          h("li", { text: "Criaturas: " + ((pa.criaturas || []).map(function (c) { return c.nombre + " (" + ((D.esp || {})[c.especie] || [c.especie])[0] + ")"; }).join(", ") || "ninguna") }),
+          h("li", { class: "nota", text: "Guardada " + cuando(pa.actualizado) + " desde " + (pa.dispositivo || "?") + " · versión " + pa.version })]));
+      } else c1.cuerpo.appendChild(h("p", { text: "Todavía no guarda su partida en la nube." }));
+      dos.appendChild(c1);
+      /* acciones */
+      var c2 = caja("Acciones");
+      if (su) c2.cuerpo.appendChild(h("p", { class: "mn-pausa" }, [h("b", { text: "En pausa hasta " + fecha(su.hasta) }), su.motivo ? " · " + su.motivo : "", " ", boton("Quitar la pausa", "verde-b", function () { pausa(id, 0, ""); })]));
+      var dias = h("select", { "aria-label": "Duración" }); [[1, "1 día"], [3, "3 días"], [7, "1 semana"], [30, "1 mes"], [3650, "Sin fecha"]].forEach(function (x) { dias.appendChild(h("option", { value: x[0], text: x[1] })); });
+      var mot = h("input", { type: "text", maxlength: "160", placeholder: "Motivo (lo verá el jugador)", "aria-label": "Motivo" });
+      var fp = h("form", { class: "mn-form" }, [h("label", { text: "Pausar la cuenta (no podrá escribir en la Plaza, los muros ni mandar regalos):" }), h("div", { class: "fila" }, [dias, mot, h("button", { class: "btn chico rosa", text: su ? "Cambiar pausa" : "Pausar" })])]);
+      fp.addEventListener("submit", function (e) { e.preventDefault(); if (confirm("¿Pausar a " + pf.nick + "?")) pausa(id, +dias.value, mot.value); });
+      if (!(d.perfil && cache.yo === id)) c2.cuerpo.appendChild(fp);
+      c2.cuerpo.appendChild(formPremio(function (args) { args.p_id = id; return args; }, pf.nick, false, function () { abreFicha(id, ficha); }));
+      dos.appendChild(c2); ficha.appendChild(dos);
+      var tres = h("div", { class: "dos" });
+      tres.appendChild(lista3("Récords", d.records, function (r) { return [nombreJuego(r.juego), num(r.puntos) + " pts", cuando(r.fecha)]; }));
+      tres.appendChild(lista3("Regalos recientes", d.regalos, function (g) { return [(g.de || "?") + " → " + (g.para || "?"), g.cantidad + " × " + nombreObj("com", g.objeto), cuando(g.creado)]; }));
+      tres.appendChild(lista3("Alertas", d.alertas, function (a) { return [a.tipo + (a.revisada ? " (revisada)" : ""), detalle(a), cuando(a.creado)]; }));
+      tres.appendChild(lista3("Reportes sobre esta cuenta", d.reportes, function (r) { return [r.motivo + " · de " + (r.de || "?") + (r.atendido ? " (atendido)" : ""), r.texto || "", cuando(r.creado)]; }));
+      tres.appendChild(lista3("Premios enviados", d.premios, function (p) { return [premioTxt(p), p.reclamado ? "recibido " + cuando(p.reclamado) : "sin recibir", cuando(p.creado)]; }));
+      ficha.appendChild(tres);
+    }).catch(function (e) { fallo(ficha, e); });
+    function pausa(id2, dd, m) {
+      rpc("adm_suspender", { p_id: id2, p_dias: dd, p_motivo: m }).then(function (x) { aviso(x.suspendido ? "Cuenta en pausa." : "Se quitó la pausa."); abreFicha(id2, ficha); cargado.resumen = 0; })
+        .catch(function (e) { aviso(e.message, true); });
+    }
+  }
+  function lista3(t, filas, f) {
+    var c = caja(t); filas = filas || [];
+    if (!filas.length) { c.cuerpo.appendChild(h("p", { class: "nota", text: "Nada por aquí." })); return c; }
+    var ul = h("ul", { class: "mn-mini" }); filas.forEach(function (x) { var v = f(x); ul.appendChild(h("li", null, [h("b", { text: v[0] }), v[1] ? " · " + v[1] : "", h("small", { text: v[2] })])); });
+    c.cuerpo.appendChild(ul); return c;
+  }
+  function detalle(a) {
+    var d = a.detalle || {};
+    if (a.tipo === "salto") return "+" + num(d.monedas) + " MP y +" + num(d.objetos) + " objetos en " + num(d.minutos) + " min";
+    if (a.tipo === "record") return nombreJuego(d.juego) + ": " + num(d.puntos) + " pts en " + num(d.segundos) + " s";
+    if (a.tipo === "tablero") return "intentó cobrar el cofre dos veces";
+    return JSON.stringify(d).slice(0, 80);
+  }
+  function premioTxt(p) { var a = []; if (p.mitopuntos) a.push(num(p.mitopuntos) + " MP"); if (p.objeto) a.push(p.cantidad + " × " + nombreObj(p.tipo, p.objeto)); return a.join(" + ") + (p.nota ? " · «" + p.nota + "»" : ""); }
+
+  /* formulario de premio (para un jugador o para todos) */
+  var listas = 0;
+  function formPremio(arma, nick, todos, listo) {
+    var id = "mn-obj-" + (++listas);
+    var mp = h("input", { type: "number", min: "0", max: "10000000", step: "100", value: "0", "aria-label": "Mitopuntos" });
+    var tipo = h("select", { "aria-label": "Tipo de objeto" }, [h("option", { value: "", text: "Sin objeto" }), h("option", { value: "com", text: "Comida" }), h("option", { value: "pin", text: "Pincel" }), h("option", { value: "acc", text: "Accesorio" })]);
+    var dl = h("datalist", { id: id }), obj = h("input", { type: "text", list: id, placeholder: "Escribe para buscar el objeto", "aria-label": "Objeto", disabled: true });
+    var cant = h("input", { type: "number", min: "1", max: "99", value: "1", "aria-label": "Cantidad", disabled: true });
+    var nota = h("input", { type: "text", maxlength: "120", placeholder: "Mensaje para " + (todos ? "todos" : nick), "aria-label": "Mensaje" });
+    tipo.addEventListener("change", function () {
+      dl.innerHTML = ""; obj.value = ""; obj.disabled = cant.disabled = !tipo.value; if (!tipo.value) return;
+      var src = tipo.value === "acc" ? D.acc || {} : tipo.value === "pin" ? D.pin || {} : D.com || {};
+      Object.keys(src).filter(function (k) { return /^[a-z0-9_-]{1,40}$/.test(k); }).sort(function (a, b) { return String(src[a][0]).localeCompare(String(src[b][0]), "es"); })
+        .forEach(function (k) { dl.appendChild(h("option", { value: src[k][0] + " (" + k + ")" })); });
+      cant.disabled = tipo.value === "acc"; if (tipo.value === "acc") cant.value = "1";
+    });
+    var f = h("form", { class: "mn-form mn-premio" }, [h("label", { text: todos ? "Premio para todos los jugadores del Mundo en línea:" : "Mandar un premio (le aparece al entrar):" }),
+      h("div", { class: "mn-premio-campos" }, [h("label", null, ["Mitopuntos", mp]), h("label", null, ["Objeto", tipo]), h("label", { class: "ancho" }, ["¿Cuál?", obj, dl]), h("label", null, ["Cantidad", cant]), h("label", { class: "ancho" }, ["Mensaje", nota])]),
+      h("button", { class: "btn chico verde-b", text: todos ? "Mandar a todos 🎁" : "Mandar premio 🎁" })]);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var m = /\(([a-z0-9_-]{1,40})\)\s*$/.exec(obj.value), args = { p_mitopuntos: Math.max(0, Math.min(1e7, Math.floor(+mp.value || 0))), p_tipo: tipo.value || null, p_objeto: tipo.value && m ? m[1] : null, p_cantidad: tipo.value ? Math.max(1, Math.min(99, +cant.value || 1)) : 0, p_nota: nota.value.trim().slice(0, 120), p_todos: !!todos };
+      if (tipo.value && !m) { aviso("Elige el objeto de la lista.", true); obj.focus(); return; }
+      if (!args.p_mitopuntos && !args.p_objeto) { aviso("Escribe Mitopuntos o elige un objeto.", true); return; }
+      var txt = premioTxt({ mitopuntos: args.p_mitopuntos, objeto: args.p_objeto, tipo: args.p_tipo, cantidad: args.p_cantidad });
+      if (!confirm("¿Mandar " + txt + (todos ? " a TODOS los jugadores?" : " a " + nick + "?"))) return;
+      args = arma(args);
+      rpc("adm_premiar", args).then(function (x) { aviso("Premio enviado" + (todos ? " a " + num(x.enviados) + " jugadores." : ".")); f.reset(); tipo.dispatchEvent(new Event("change")); cargado.resumen = 0; if (listo) listo(); })
+        .catch(function (e2) { aviso(e2.message, true); });
+    });
+    return f;
+  }
+
+  /* ---------- Moderación ---------- */
+  function cargaModeracion() {
+    var P = paneles.moderacion; P.innerHTML = "";
+    var cA = caja("Alertas automáticas"), cR = caja("Reportes de jugadores"), cM = caja("Mensajes recientes"), cRe = caja("Récords mundiales (los 3 mejores de cada juego)");
+    P.appendChild(h("div", { class: "dos" }, [cA, cR])); P.appendChild(cM); P.appendChild(cRe);
+    function alertas() {
+      cargando(cA.cuerpo);
+      rpc("adm_alertas", { p_todas: false }).then(function (as) {
+        cA.cuerpo.innerHTML = "";
+        if (!as.length) { cA.cuerpo.appendChild(h("p", { class: "mn-ok", text: "✓ Nada raro por revisar." })); return; }
+        var ul = h("ul", { class: "mn-mini" });
+        as.forEach(function (a) { ul.appendChild(h("li", null, [h("b", { text: (a.nick || "?") + " · " + a.tipo }), " · " + detalle(a), h("small", { text: cuando(a.creado) }), boton("Revisada", "gris", function () { rpc("adm_revisar_alerta", { p_id: a.id }).then(alertas).catch(function (e) { aviso(e.message, true); }); })])); });
+        cA.cuerpo.appendChild(ul);
+        cA.cuerpo.appendChild(boton("Marcar todas como revisadas", "azul", function () { rpc("adm_revisar_alerta", { p_id: null }).then(alertas); }));
+        cA.cuerpo.appendChild(h("p", { class: "nota", text: "Una alerta no castiga a nadie: solo avisa que algo subió más rápido de lo normal. Revisa la ficha del jugador antes de decidir." }));
+      }).catch(function (e) { fallo(cA.cuerpo, e); });
+    }
+    function reportes() {
+      cargando(cR.cuerpo);
+      rpc("adm_reportes", { p_todos: false }).then(function (rs) {
+        cR.cuerpo.innerHTML = ""; marca("moderacion", rs.length + ((cache.resumen || {}).alertas | 0));
+        if (!rs.length) { cR.cuerpo.appendChild(h("p", { class: "mn-ok", text: "✓ No hay reportes pendientes." })); return; }
+        var M = { groserias: "Groserías", datos_personales: "Datos personales", acoso: "Acoso", spam: "Spam", otro: "Otro" }, ul = h("ul", { class: "mn-mini" });
+        rs.forEach(function (r) { ul.appendChild(h("li", null, [h("b", { text: (M[r.motivo] || r.motivo) + ": " + (r.sobre_nick || "?") }), " · reportó " + (r.de_nick || "?") + (r.texto ? " · «" + r.texto + "»" : ""), h("small", { text: cuando(r.creado) }),
+          boton("Atendido", "gris", function () { rpc("adm_atender_reporte", { p_id: r.id }).then(reportes); }),
+          boton("Ver jugador", "", function () { abre("jugadores", true); setTimeout(function () { var f = paneles.jugadores.querySelector(".mn-ficha"); if (f) abreFicha(r.sobre, f); }, 300); })])); });
+        cR.cuerpo.appendChild(ul);
+      }).catch(function (e) { fallo(cR.cuerpo, e); });
+    }
+    function mensajes() {
+      cargando(cM.cuerpo);
+      rpc("adm_mensajes").then(function (ms) {
+        cM.cuerpo.innerHTML = "";
+        if (!ms.length) { cM.cuerpo.appendChild(h("p", { class: "nota", text: "No hay mensajes recientes (la Plaza borra sola lo de hace más de 10 minutos; aquí salen los muros de los últimos 3 días)." })); return; }
+        var t = h("table", { class: "tabla" }, [h("tr", null, ["Dónde", "Quién", "Mensaje", "Cuándo", ""].map(function (x) { return h("th", { text: x }); }))]);
+        ms.forEach(function (m) {
+          t.appendChild(h("tr", null, [h("td", { text: m.donde === "plaza" ? "Plaza · " + m.lugar : "Muro de " + m.lugar }), h("td", { text: m.de_nick || "?" }), h("td", { class: "mn-msg", text: m.texto }), h("td", { text: cuando(m.creado) }),
+            h("td", null, [boton("Borrar", "rosa", function () { if (!confirm("¿Borrar este mensaje?")) return; rpc("adm_borrar_mensaje", { p_donde: m.donde, p_id: m.id }).then(function () { aviso("Mensaje borrado."); mensajes(); }).catch(function (e) { aviso(e.message, true); }); })])]));
+        });
+        cM.cuerpo.appendChild(h("div", { class: "mn-desliza" }, [t]));
+        cM.cuerpo.appendChild(boton("Actualizar", "azul", mensajes));
+      }).catch(function (e) { fallo(cM.cuerpo, e); });
+    }
+    function records() {
+      cargando(cRe.cuerpo);
+      rpc("adm_records", { p_juego: "" }).then(function (rs) {
+        cRe.cuerpo.innerHTML = "";
+        if (!rs.length) { cRe.cuerpo.appendChild(h("p", { class: "nota", text: "Todavía no hay récords mundiales." })); return; }
+        var t = h("table", { class: "tabla" }, [h("tr", null, ["Juego", "Lugar", "Jugador", "Puntos", "Fecha", ""].map(function (x) { return h("th", { text: x }); }))]);
+        rs.forEach(function (r) {
+          t.appendChild(h("tr", null, [h("td", { text: nombreJuego(r.juego) }), h("td", { class: "c", text: ["", "🥇", "🥈", "🥉"][r.lugar] || String(r.lugar) }), h("td", { text: r.nick || "?" }), h("td", { class: "n", text: num(r.puntos) }), h("td", { text: cuando(r.fecha) }),
+            h("td", null, [boton("Quitar", "gris", function () { if (!confirm("¿Quitar el récord de " + r.nick + " en " + nombreJuego(r.juego) + "?")) return; rpc("adm_borrar_record", { p_jugador: r.jugador, p_juego: r.juego }).then(function () { aviso("Récord quitado."); records(); }); })])]));
+        });
+        cRe.cuerpo.appendChild(h("div", { class: "mn-desliza" }, [t]));
+      }).catch(function (e) { fallo(cRe.cuerpo, e); });
+    }
+    alertas(); reportes(); mensajes(); records();
+  }
+
+  /* ---------- Avisos y premios ---------- */
+  function cargaAvisos() {
+    var P = paneles.avisos; P.innerHTML = "";
+    var cA = caja("Aviso para todo el mundo"), cH = caja("Avisos anteriores"), cP = caja("Premio para todos");
+    P.appendChild(cA); P.appendChild(h("div", { class: "dos" }, [cP, cH]));
+    var tx = h("textarea", { maxlength: "200", rows: "2", placeholder: "Ej.: ¡Este fin de semana el Gran Tablero da doble premio!", "aria-label": "Texto del aviso" });
+    var tonos = h("div", { class: "mn-tonos", role: "radiogroup", "aria-label": "Estilo" });
+    [["info", "📢 Noticia"], ["fiesta", "🎉 Fiesta"], ["alerta", "⚠️ Importante"]].forEach(function (x, i) { tonos.appendChild(h("label", null, [h("input", { type: "radio", name: "mn-tono", value: x[0], checked: i === 0 }), " " + x[1]])); });
+    var dur = h("select", { "aria-label": "Duración" }); [[0, "Hasta que lo quite"], [1, "1 hora"], [6, "6 horas"], [24, "1 día"], [72, "3 días"], [168, "1 semana"]].forEach(function (x) { dur.appendChild(h("option", { value: x[0], text: x[1] })); });
+    var vista = h("div", { class: "aviso mn-vista", "data-tono": "info" }, [h("span", { class: "aviso-mundo", text: "📢 Así se verá tu aviso arriba de cada página." })]);
+    function pinta() { var t = (P.querySelector("input[name=mn-tono]:checked") || {}).value || "info"; vista.dataset.tono = t; vista.firstChild.textContent = (t === "fiesta" ? "🎉 " : t === "alerta" ? "⚠️ " : "📢 ") + (tx.value.trim() || "Así se verá tu aviso arriba de cada página."); }
+    tx.addEventListener("input", pinta); tonos.addEventListener("change", pinta);
+    var f = h("form", { class: "mn-form" }, [tx, h("div", { class: "fila" }, [tonos, dur]), h("p", { class: "nota", text: "Vista previa:" }), vista,
+      h("div", { class: "fila" }, [h("button", { class: "btn verde-b", text: "Publicar aviso" }), boton("Quitar el aviso actual", "gris", function () { publica(""); })])]);
+    f.addEventListener("submit", function (e) { e.preventDefault(); if (!tx.value.trim()) { aviso("Escribe el aviso.", true); tx.focus(); return; } publica(tx.value.trim()); });
+    function publica(t) {
+      rpc("adm_aviso", { p_texto: t, p_tono: (P.querySelector("input[name=mn-tono]:checked") || {}).value || "info", p_horas: +dur.value })
+        .then(function () { aviso(t ? "Aviso publicado para todo el mundo." : "Aviso quitado."); try { sessionStorage.removeItem("mitopia_aviso_mundo"); } catch (e) {} var g = document.getElementById("aviso-general"); if (g) { var m = g.querySelector(".aviso-mundo"); if (m) m.remove(); if (!g.textContent.trim()) g.hidden = true; } if (window.MitopiaNube && MitopiaNube.aviso) MitopiaNube.aviso(true); f.reset(); pinta(); historial(); cargado.resumen = 0; })
+        .catch(function (e) { aviso(e.message, true); });
+    }
+    cA.cuerpo.appendChild(f);
+    cA.cuerpo.appendChild(h("p", { class: "nota", text: "Lo ven todas las personas que abran Mitopía, tengan cuenta o no. Solo puede haber uno a la vez: al publicar otro, el anterior se retira." }));
+    function historial() {
+      cargando(cH.cuerpo);
+      rpc("adm_avisos").then(function (as) {
+        cH.cuerpo.innerHTML = ""; if (!as.length) { cH.cuerpo.appendChild(h("p", { class: "nota", text: "Todavía no has publicado avisos." })); return; }
+        var ul = h("ul", { class: "mn-mini" }), ahora = Date.now();
+        as.forEach(function (a) { var vivo = !a.hasta || new Date(a.hasta).getTime() > ahora; ul.appendChild(h("li", null, [h("b", { text: (vivo ? "● " : "") + a.texto }), h("small", { text: fecha(a.desde) + (a.hasta ? " → " + fecha(a.hasta) : " · sin fecha de fin") })])); });
+        cH.cuerpo.appendChild(ul);
+      }).catch(function (e) { fallo(cH.cuerpo, e); });
+    }
+    historial();
+    cP.cuerpo.appendChild(formPremio(function (a) { a.p_id = null; return a; }, "", true));
+    cP.cuerpo.appendChild(h("p", { class: "nota", text: "Les aparece una ventanita de regalo la próxima vez que entren. Lo reciben en su partida de la nube, así que funciona en cualquier dispositivo." }));
+  }
+  var CARGA = { resumen: cargaResumen, jugadores: cargaJugadores, moderacion: cargaModeracion, avisos: cargaAvisos };
+
+  /* ---------- arranque: el servidor confirma que esta sesión es de JROV ---------- */
+  function sinNube(t) {
+    barra.querySelector(".mn-punto").className = "mn-punto no"; barra.querySelector(".mn-estado-t").textContent = t;
+    PEST.forEach(function (p) { if (p[0] !== "local") { paneles[p[0]].innerHTML = ""; paneles[p[0]].appendChild(h("p", { class: "mn-error", text: t })); } });
+  }
+  (function espera(n) {
+    if (window.MitopiaNube) {
+      if (!MitopiaNube.activo) return sinNube("Esta copia de Mitopía no tiene conexión con el Mundo en línea. Solo funciona la pestaña «Este dispositivo».");
+      return MitopiaNube.listo().then(function (r) {
+        if (!r || !r.cliente) { var e = MitopiaNube.estado(); return sinNube("No se pudo conectar con el servidor" + (e.detalle ? ": " + e.detalle : ".")); }
+        C = r.cliente; cache.yo = r.yo && r.yo.id;
+        return rpc("es_admin").then(function (si) {
+          if (si !== true) return sinNube("El servidor no reconoce esta sesión como administradora.");
+          barra.querySelector(".mn-punto").className = "mn-punto si";
+          barra.querySelector(".mn-estado-t").textContent = "Sesión de JROV verificada por el servidor ✓";
+          var act = PEST.filter(function (p) { return !paneles[p[0]].hidden; })[0][0]; abre(act, false);
+          if (act !== "resumen") rpc("adm_resumen").then(function (x) { cache.resumen = x; marca("moderacion", (x.alertas | 0) + (x.reportes | 0)); }).catch(function () {});
+        });
+      }).catch(function (e) { sinNube("No se pudo conectar con el servidor: " + (e && e.message || e)); });
+    }
+    if (n > 80) return sinNube("No se pudo cargar la conexión con el Mundo en línea.");
+    setTimeout(function () { espera(n + 1); }, 100);
+  })(0);
+}
+})();

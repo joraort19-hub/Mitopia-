@@ -15,8 +15,8 @@ huella=hashlib.sha256(man.encode()).hexdigest()[:10]
 s=s[:m.start(1)]+man+s[m.end(1):]
 s=re.sub(r"CACHE='mitopia-clasica-[0-9a-f]+'","CACHE='mitopia-clasica-%s'"%huella,s)
 sw.write_text(s)
-(ROOT/'version.json').write_text(json.dumps({"version":"22.3","huella":huella}))
-l=ROOT/'LEEME.txt'; l.write_text(l.read_text().replace("(v20.9)","(v22.3)").replace("(v21.0)","(v22.3)").replace("(v21.1)","(v22.3)").replace("(v22.0)","(v22.3)").replace("(v22.1)","(v22.3)").replace("(v22.2)","(v22.3)"))
+(ROOT/'version.json').write_text(json.dumps({"version":"22.4","huella":huella}))
+l=ROOT/'LEEME.txt'; l.write_text(l.read_text().replace("(v20.9)","(v22.4)").replace("(v21.0)","(v22.4)").replace("(v21.1)","(v22.4)").replace("(v22.0)","(v22.4)").replace("(v22.1)","(v22.4)").replace("(v22.2)","(v22.4)").replace("(v22.3)","(v22.4)"))
 n=0
 for f in ch+['sw.js','version.json','LEEME.txt']:
     p=ROOT/f; b=ROOT/(f+'.br')
