@@ -1,0 +1,10 @@
+# v22.5 · Fondo Mitopía Central y nitidez 2x/3x
+
+- `audita.py ANCHO ALTO DPR salida.json`: mide en las 139 páginas cada imagen y fondo CSS contra su tamaño en pantalla × DPR (ratio < 1 = se ve borrosa). Ojo: en fondos con image-set lista todas las opciones; para saber cuál se descarga usar `cargado.py`.
+- Ampliación: Real-ESRGAN ncnn (github.com/xinntao/Real-ESRGAN, release v0.2.5.0) con Vulkan por CPU (`apt install mesa-vulkan-drivers`). Fondo: `realesrgan-x4plus-anime -s 4`; objetos, recortes de especies, tenderos y vistas de juegos: `realesr-animevideov3 -s 2` (`cola.sh`).
+- `fondo.py`: arma img/fondo/central-{1280,1920,2560,3840} y central-v-{720,1080,1620} (corte vertical para celular) en webp y avif, con los letreros del sitio redibujados a 4×.
+- `criaturas2x.py`: especies (arte 2×, capa de ojos, avatar 320 px), tiras b-/m-/e- a 480 px por cuadro. Las hojas usan background-size en %, así que el CSS no cambia.
+- `integra.py obj|ten|web`: pasa las salidas al sitio con el mismo nombre (objetos y tenderos 2×, baldosas y andar 3×).
+- El fondo vive en `html::before` fijo (bloque «v22.5 · fondo único» al final de portal.*.css). Los t-*.css ya no ponen fondo.
+- Íconos pixel art (img/web i-, b-, moneda, regalo…) usan image-rendering:pixelated.
+- Retratos de criatura del portal: 640 y 192 px (antes 320 y 96), caché en IndexedDB `mitopia_arte2`.
