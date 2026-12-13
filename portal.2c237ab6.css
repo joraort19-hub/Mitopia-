@@ -1030,3 +1030,52 @@ html.acento-p body{--acento:var(--acento-p)}
 .tema-d-desierto{--borde:#9d6a24;--borde2:#ffd8a3;--tinte1:#fefaf3;--tinte2:#e8f3fc;--acento:#4dabf7;--titulo:#6f4d20}html.noche .tema-d-desierto{--borde:#ffba5c;--borde2:#825d2b;--tinte1:#2e2314;--tinte2:#3f2e18;--acento:#4dabf7;--titulo:#ffe9cc}
 .tema-d-nevada{--borde:#3077b0;--borde2:#a7d6fb;--tinte1:#f3f9fe;--tinte2:#fcf8e8;--acento:#ffd23f;--titulo:#204c6f}html.noche .tema-d-nevada{--borde:#63b5f8;--borde2:#2b5b82;--tinte1:#14232e;--tinte2:#182d3f;--acento:#ffd23f;--titulo:#cee8fd}
 /* v22.1 cunas */.cuna b,.cuna small{position:relative;z-index:1;color:#4a3552;text-shadow:0 1px 0 #fff}.cuna b{display:block;margin-top:12px}
+
+/* v22.3 · legibilidad: contraste de los textos de día y de noche */
+:root{--contorno:0 1px 0 rgba(30,18,60,.85),1px 0 0 rgba(30,18,60,.45),-1px 0 0 rgba(30,18,60,.45),0 -1px 0 rgba(30,18,60,.35),0 0 3px rgba(30,18,60,.6)}
+.caja>h2,table.tabla th,.noticia-cab,.baldosa span,.pie-applet,.tira .mega h4,button.verde-b,button.azul,.pags a,.pags i,.ins,.etiq{text-shadow:var(--contorno)}
+html.noche .caja>h2,html.noche table.tabla th,html.noche .noticia-cab,html.noche .baldosa span,html.noche .pie-applet,html.noche .tira .mega h4{background-color:color-mix(in srgb,var(--borde) 58%,#120b2c)}
+.pags a,html.noche .pags a,.pags i{color:#fff}
+.ir-a a[aria-current="page"],html.noche .ir-a a[aria-current="page"]{color:#fff!important;background:#5b3d00}
+html.noche .ir-a a{color:#3d2a00}
+.sup a{background:rgba(26,16,54,.66)}
+html.noche a.fiesta-hoy{color:#2b2350}
+footer{background:#575168}
+footer a,html.noche footer a{color:#fff}
+footer .copy{color:#efedf6}
+footer input,footer select{background:#716b84}
+footer input::placeholder{color:#f1eff7}
+html.noche .tarjeta.cuna b,html.noche .tarjeta.cuna small{color:#2b2350;text-shadow:0 1px 0 #fff}
+html.noche .estante .ico{filter:drop-shadow(0 0 2px #fffd) drop-shadow(0 0 5px #fff8)}
+.cuna b{display:inline-block;background:#fff;border:2px solid var(--borde2);border-radius:10px;padding:1px 10px;margin-top:10px}
+.cuna small{display:inline-block;background:#fffffff2;border-radius:8px;padding:0 7px;margin:3px 4px 0;line-height:1.35}
+footer .copy{margin-bottom:40px}
+html.noche a{color:color-mix(in srgb,var(--borde) 78%,#fff)}
+html body .btn.verde-b,html body button.verde-b,html body .btn.azul,html body .btn.rosa,html body button.azul,html body button.rosa,.rz,.tablero-rot{text-shadow:var(--contorno)}
+html.noche .tablero-rot{background-color:color-mix(in srgb,var(--borde) 58%,#120b2c)}
+.tarjeta.agotado b,.tarjeta.agotado .precio{opacity:.75}
+html.noche .mapa-mundo .tierra{background:var(--papel)!important}
+.adviento .pronto{opacity:.75}
+.medalla{color:#6e604e}
+html.noche .medalla{color:#c9bba5;border-color:#7d6f59}
+html .lomos a span{color:#fff;text-shadow:var(--contorno)}
+html.noche .nota-cultural{background:#2e2950;color:var(--texto)}
+html.noche .adviento a,html.noche .adviento span{background:#2a2450;color:#ece6ff}
+html.noche .adviento .ya{background:#24402a;color:#bfeab0}
+.adviento .hoy,html.noche .adviento .hoy{text-shadow:var(--contorno)}
+html.noche .adviento .hoy{background:color-mix(in srgb,var(--borde) 70%,#120b2c);color:#fff}
+html:not(.noche) main a:not([class]){color:color-mix(in srgb,var(--borde) 80%,#000)}
+html .medalla{color:#6e604e}
+html.noche .medalla{color:#c9bba5;border-color:#7d6f59}
+html:not(.noche) main .pags a,html.noche main .pags a{color:#fff}
+html.noche .btn:not(.verde-b):not(.azul):not(.rosa):not(.gris){background-color:#efe9fc}
+html.noche .vacio p{color:#d5cabd}
+.marco-fama figcaption{text-shadow:var(--contorno)}
+html .regla span{color:#6e604e}
+html.noche .regla span{color:#c9bba5}
+html:not(.noche) .dice b,html:not(.noche) .titulo-pag p b{color:color-mix(in srgb,var(--borde) 78%,#000)}
+html.noche .ramas-sitio li a,html.noche .ramas-sitio li small{color:#1d1838}
+html.noche a.btn:not(.verde-b):not(.azul):not(.rosa):not(.gris){color:#3d2a00}
+@media (max-width:520px){.estante{gap:2px;padding:8px 2px 0;max-width:300px}.estante a{width:46px;display:flex;justify-content:center}.estante .ico{flex:none;transform:scale(.8);transform-origin:50% 100%}.estante .etq-p{font-size:.56rem;padding:0 2px;margin-top:8px}}
+.caja>h2.sub-mapa{color:var(--sobre)!important}
+html.noche .plz-charla time{opacity:1;color:#d9d2f5}
