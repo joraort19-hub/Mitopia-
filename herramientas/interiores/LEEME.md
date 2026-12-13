@@ -12,3 +12,5 @@ id, página, archivos de JROV, nombre nuevo, nombre viejo, frases, texto alterna
   (Maestro) Pincelín→Pincelito, Madame Mishi→Pelusi. Los nombres de edificios (Banco Dublón, Mercado de Doña Panela) se quedan.
 - `css.py`: bloque «v22.7 · interiores» al final de portal.*.css.
 - `ver.py 1440|390`: capturas de las 22 páginas.
+
+- `extra.py` (v22.8): carteles de JROV para Rueda (Brinco), Adviento (Pipín) y las 4 aldeas; solo cartel, sin escena. En el del pan se cambió el costal «FLOJK» por «HARINA».
