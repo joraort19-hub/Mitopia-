@@ -95,6 +95,8 @@
       T.forEach(function (t) { g.appendChild(h("div", { class: "mn-tile" + (t[3] ? " " + t[3] : "") }, [h("small", { text: t[0] }), h("b", { text: num(t[1]) }), h("span", { text: t[2] })])); });
       P.appendChild(g);
       if (r.aviso && r.aviso.texto) P.appendChild(h("p", { class: "mn-aviso-actual tono-" + (r.aviso.tono || "info") }, [h("b", { text: "Aviso publicado: " }), r.aviso.texto]));
+      var lt = h("p", { class: "mn-aviso-actual mn-tema-actual", hidden: true }); P.appendChild(lt);
+      rpc("tema_vigente").then(function (t) { if (!t || !t.piel) return; lt.hidden = false; lt.appendChild(h("b", { text: "Tema para todos: " })); lt.appendChild(document.createTextNode(textoTema(t))); }).catch(function () {});
       var dos = h("div", { class: "dos" });
       /* jugadores nuevos por día: una serie, barras finas, valor al pasar el dedo o el ratón, y tabla para lectores de pantalla */
       var cs = caja("Jugadores nuevos, últimos 14 días"), serie = r.serie || [], max = Math.max(1, Math.max.apply(null, serie.map(function (x) { return x.nuevos | 0; })));
@@ -306,7 +308,9 @@
   function cargaAvisos() {
     var P = paneles.avisos; P.innerHTML = "";
     var cA = caja("Aviso para todo el mundo"), cH = caja("Avisos anteriores"), cP = caja("Premio para todos");
-    P.appendChild(cA); P.appendChild(h("div", { class: "dos" }, [cP, cH]));
+    var cT = caja("Tema del portal para todos", "mn-tema-caja");
+    P.appendChild(cA); P.appendChild(cT); P.appendChild(h("div", { class: "dos" }, [cP, cH]));
+    temaGlobal(cT.cuerpo);
     var tx = h("textarea", { maxlength: "200", rows: "2", placeholder: "Ej.: ¡Este fin de semana el Gran Tablero da doble premio!", "aria-label": "Texto del aviso" });
     var tonos = h("div", { class: "mn-tonos", role: "radiogroup", "aria-label": "Estilo" });
     [["info", "📢 Noticia"], ["fiesta", "🎉 Fiesta"], ["alerta", "⚠️ Importante"]].forEach(function (x, i) { tonos.appendChild(h("label", null, [h("input", { type: "radio", name: "mn-tono", value: x[0], checked: i === 0 }), " " + x[1]])); });
@@ -336,6 +340,49 @@
     historial();
     cP.cuerpo.appendChild(formPremio(function (a) { a.p_id = null; return a; }, "", true));
     cP.cuerpo.appendChild(h("p", { class: "nota", text: "Les aparece una ventanita de regalo la próxima vez que entren. Lo reciben en su partida de la nube, así que funciona en cualquier dispositivo." }));
+  }
+  /* ---------- v23.1 · tema del portal que JROV fija para todos ---------- */
+  var TEMAS = [["principal", "Principal"], ["bosque", "Bosque dorado"], ["aurora", "Aurora"], ["real", "Real"], ["nevada", "Navidad nevada"], ["nochebuena", "Nochebuena"], ["jengibre", "Casita de jengibre"], ["clasico", "Clásico"], ["auto", "Por temporada"]];
+  function nombreTema(id) { var t = TEMAS.filter(function (x) { return x[0] === id; })[0]; return t ? t[1] : id; }
+  function textoTema(t) { return nombreTema(t.piel) + (t.modo === "omision" ? " · solo para quien no ha elegido" : " · para todos (evento)") + (t.hasta ? " · hasta " + fecha(t.hasta) : " · sin fecha de fin"); }
+  function temaGlobal(el) {
+    var elegido = null, estado = h("p", { class: "mn-aviso-actual mn-tema-actual", text: "Revisando el tema actual…" });
+    var rejilla = h("div", { class: "mn-temas", role: "radiogroup", "aria-label": "Tema" });
+    TEMAS.forEach(function (x) {
+      var vista = x[0] === "clasico" ? h("span", { class: "mn-tema-vista clasica", "aria-hidden": "true" }) : x[0] === "auto" ? h("span", { class: "mn-tema-vista auto", "aria-hidden": "true", text: "🗓️" }) :
+        h("img", { class: "mn-tema-vista", src: "img/pieles/vista-" + x[0] + ".webp", srcset: "img/pieles/vista-" + x[0] + ".webp 480w, img/pieles/vista-" + x[0] + "-2x.webp 960w", sizes: "180px", width: "480", height: "270", alt: "", loading: "lazy" });
+      var b = h("button", { type: "button", role: "radio", "aria-checked": "false", "data-tema": x[0], onclick: function () { elegido = x[0]; Array.prototype.forEach.call(rejilla.children, function (o) { o.setAttribute("aria-checked", o === b ? "true" : "false"); }); } }, [vista, h("b", { text: x[1] })]);
+      rejilla.appendChild(b);
+    });
+    var modos = h("div", { class: "mn-tonos", role: "radiogroup", "aria-label": "Quién lo ve" });
+    [["forzar", "🎉 Todos, aunque hayan elegido otro (evento)"], ["omision", "✨ Solo quien no ha elegido tema"]].forEach(function (x, i) { modos.appendChild(h("label", null, [h("input", { type: "radio", name: "mn-tema-modo", value: x[0], checked: i === 0 }), " " + x[1]])); });
+    var dur = h("select", { "aria-label": "Duración del tema" });
+    [[0, "Hasta que lo quite"], [6, "6 horas"], [24, "1 día"], [72, "3 días"], [168, "1 semana"], [336, "2 semanas"], [720, "30 días"]].forEach(function (x) { dur.appendChild(h("option", { value: x[0], text: x[1] })); });
+    var hist = h("ul", { class: "mn-mini" });
+    function pon(piel) {
+      if (piel && !elegido) { aviso("Elige un tema.", true); rejilla.querySelector("button").focus(); return; }
+      rpc("adm_tema", { p_piel: piel ? elegido : "", p_modo: (el.querySelector("input[name=mn-tema-modo]:checked") || {}).value || "forzar", p_horas: +dur.value })
+        .then(function () {
+          aviso(piel ? "Listo: " + nombreTema(elegido) + " ya es el tema de Mitopía. Cada jugador lo ve en menos de 3 minutos." : "Tema quitado: cada quien vuelve a ver el suyo.");
+          try { localStorage.removeItem("mitopia_tema_global"); } catch (e) {}
+          if (window.MitopiaNube && MitopiaNube.tema) MitopiaNube.tema(true); else if (window.MITOPIA_PIEL && MITOPIA_PIEL.refresca) MITOPIA_PIEL.refresca();
+          cargado.resumen = 0; actual();
+        }).catch(function (e) { aviso(e.message, true); });
+    }
+    function actual() {
+      rpc("tema_vigente").then(function (t) { estado.textContent = t && t.piel ? "Ahora: " + textoTema(t) : "Ahora no hay tema para todos: cada quien ve el que eligió (o el Principal)."; }).catch(function (e) { estado.textContent = "No se pudo leer el tema actual: " + e.message; });
+      rpc("adm_temas").then(function (as) {
+        hist.innerHTML = ""; var ahora = Date.now();
+        (as || []).slice(0, 5).forEach(function (a) { var vivo = !a.hasta || new Date(a.hasta).getTime() > ahora; hist.appendChild(h("li", null, [h("b", { text: (vivo ? "● " : "") + nombreTema(a.piel) + (a.modo === "omision" ? " (sin forzar)" : " (evento)") }), h("small", { text: fecha(a.desde) + (a.hasta ? " → " + fecha(a.hasta) : " · sin fecha de fin") })])); });
+        if (!hist.children.length) hist.appendChild(h("li", null, [h("small", { text: "Todavía no has puesto ningún tema para todos." })]));
+      }).catch(function () {});
+    }
+    el.appendChild(estado);
+    el.appendChild(h("div", { class: "mn-form" }, [rejilla, h("div", { class: "fila" }, [modos, dur]),
+      h("div", { class: "fila" }, [boton("Poner este tema", "verde-b", function () { pon(true); }), boton("Quitar (cada quien ve el suyo)", "gris", function () { pon(false); })])]));
+    el.appendChild(h("p", { class: "nota", text: "«Todos» cambia el portal de cada persona mientras dure; al terminar, cada quien vuelve a su tema. «Solo quien no ha elegido» cambia el tema de siempre sin tocar a quien ya escogió el suyo. Llega a todos, con cuenta o sin ella, en menos de 3 minutos." }));
+    el.appendChild(h("details", { class: "mn-tabla-datos" }, [h("summary", { text: "Temas anteriores" }), hist]));
+    actual();
   }
   var CARGA = { resumen: cargaResumen, jugadores: cargaJugadores, moderacion: cargaModeracion, avisos: cargaAvisos };
 

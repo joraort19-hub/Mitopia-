@@ -119,3 +119,15 @@ html[data-piel]:not([data-piel=clasico]) .ir-a{background:linear-gradient(var(--
 html[data-piel]:not([data-piel=clasico]) .ir-a>span{color:inherit}
 html .barra-piel a,html.noche .barra-piel a,html .barra-piel .hola{color:var(--p-barra-t)}
 #lateral .pl-nec span{white-space:nowrap}
+/* v23.1 · tema para todos (Centro de mando) y aviso del evento en el selector */
+.piel-evento{margin:0 0 12px;padding:10px 14px;border:2px solid #e8458b;border-radius:12px;background:#ffe3f1;color:#4a1a33;line-height:1.45}
+html.noche .piel-evento{background:#3a1d33;color:#ffe3f1;border-color:#ff7fb6}
+.mn-temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mn-temas button{width:100%;display:grid;gap:6px;justify-items:center;padding:8px;border:3px solid color-mix(in srgb,var(--borde) 35%,#fff);border-radius:14px;background:#fff;color:#2b2140;font:inherit;cursor:pointer;min-height:44px}
+.mn-temas button:hover{border-color:var(--borde)}
+.mn-temas button[aria-checked=true]{border-color:var(--borde);background:color-mix(in srgb,var(--borde) 14%,#fff);box-shadow:0 0 0 3px color-mix(in srgb,var(--borde) 30%,transparent)}
+.mn-temas button:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+.mn-tema-vista{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.mn-tema-vista.clasica{background:url(img/fondo/central-1280.webp) center/cover}
+.mn-tema-vista.auto{display:grid;place-items:center;font-size:2.2rem;background:linear-gradient(135deg,#dff3ff,#ffe3e3)}
+html.noche .mn-temas button{background:#241b3d;color:#f4eeff}

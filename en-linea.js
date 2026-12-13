@@ -392,6 +392,22 @@
     });
   }
 
+  /* v23.1 · tema del portal que JROV fija para todos (eventos). Se guarda en localStorage para que pref.js lo aplique antes de pintar */
+  function temaMundo(fresco) {
+    if (!activo) return Promise.resolve(null);
+    var k = "mitopia_tema_global", c = null; try { c = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+    if (!fresco && c && Date.now() - c.t < 18e4) return Promise.resolve(c.g || null);
+    return fetch(URL_ + "/rest/v1/rpc/tema_vigente", { method: "POST", headers: { apikey: CFG.clave, "Content-Type": "application/json" }, body: "{}" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (g) {
+        g = g && typeof g.piel === "string" && /^[a-z]{3,12}$/.test(g.piel) ? { piel: g.piel, modo: g.modo === "omision" ? "omision" : "forzar", hasta: g.hasta || null } : null;
+        var antes = JSON.stringify(c && c.g || null);
+        try { localStorage.setItem(k, JSON.stringify({ t: Date.now(), g: g })); } catch (e) {}
+        if (antes !== JSON.stringify(g) && window.MITOPIA_PIEL && MITOPIA_PIEL.refresca) MITOPIA_PIEL.refresca();
+        return g;
+      }).catch(function () { return c && c.g || null; });
+  }
+
   /* ---------- aviso flotante ---------- */
   var caja = null, abierto = false;
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
@@ -438,7 +454,7 @@
     yo: function () { return yo; }, cliente: function () { return cliente; }, gente: function () { return gente; },
     on: function (ev, f) { (oyentes[ev] = oyentes[ev] || []).push(f); },
     conectar: function (clave) { var L = local(); if (!L) return Promise.resolve(null); esperando = biblioteca().then(function () { crea(L.uid === "admin-jrov"); return conectarCon(L, clave); }); return esperando; },
-    entrarAdmin: entrarAdmin, revisaPremios: function () { if (cliente && yo) revisaPremios(); }, aviso: avisoMundo,
+    entrarAdmin: entrarAdmin, revisaPremios: function () { if (cliente && yo) revisaPremios(); }, aviso: avisoMundo, tema: temaMundo,
     salir: function () { return cliente ? cliente.auth.signOut({ scope: "local" }) : Promise.resolve(); },
     revisaRegalos: function () { if (cliente && yo) revisaRegalos(); },
     sincronizaAhora: function () { var L = local(); return L && yo ? sincroniza(L, true) : Promise.resolve(false); },
@@ -457,6 +473,6 @@
     var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "en-linea.css"; document.head.appendChild(css);
     document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", inicia) : setTimeout(inicia, 0);
     setTimeout(privacidad, 50); setTimeout(privacidad, 1500);
-    setTimeout(function () { avisoMundo(false); }, 30);
+    setTimeout(function () { avisoMundo(false); temaMundo(false); }, 30);
   }
 })();
