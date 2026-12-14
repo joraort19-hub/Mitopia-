@@ -174,3 +174,11 @@ rep('\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()',
 rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-6])/,"v23.7")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-7])/,"v23.8")')
 open(P,'w').write(s)
 print('ok14')
+
+# --- paso 15 (v23.9): en línea — ruedas sorteadas en el servidor, torneo de la semana, trueques, retos, meta de la comunidad, cuenta familiar (herramientas/mejoras/v239.js); versión del pie
+s=open(P).read()
+_m=(_pl.Path('/root/w/mejoras/v239.js')).read_text()
+rep('\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()','\n'+_m+'\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()')
+rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-7])/,"v23.8")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-8])/,"v23.9")')
+open(P,'w').write(s)
+print('ok15')

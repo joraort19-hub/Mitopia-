@@ -1,6 +1,6 @@
 # Mejoras (las 30 propuestas aprobadas por JROV)
 
-Orden para reconstruir: tierras.py (desde bak/portal.pre-tierras.js; pasos 12, 13 y 14 inyectan v236.js, v237.js y v238.js) → v236.py → v237.py → v238.py → cierreNNN.py → renombra.py → build.py.
+Orden para reconstruir: tierras.py (desde bak/portal.pre-tierras.js; pasos 12 a 15 inyectan v236.js a v239.js) → v236.py → v237.py → v238.py → v239.py → cierreNNN.py → renombra.py → build.py.
 
 ## v23.6 · Progreso
 - `v236.js`: misiones del día, sellos de visita, libro de sabores, logros bronce/plata/oro, camino de niveles, primera hora con Don Sabio. Datos en `c.clasico.m236`.
@@ -19,3 +19,14 @@ Orden para reconstruir: tierras.py (desde bak/portal.pre-tierras.js; pasos 12, 1
   - Rarezas de accesorio: índice en `MDAT.rz` (Legendario…Único). En la Boutique no hay legendarios; están en el Bazar de Kiko.
 - `v238.css` (lo agrega `v238.py` al CSS del portal entre `/* v23.8 · imagen */` y `/* fin v23.8 */`), `cierre238.py`, `v238_prueba.py` (65).
 - Arte que falta (iconos, accesorios, tenderos en capas, parpadeo de especies): fichas en `/mnt/project-files/mitopia-v23/fichas-arte/` (generador `fichas/genera.py`).
+
+## v23.9 · En línea
+- SQL: `supabase/v23.9-en-linea.sql`, generado con `v239_sql.py` desde `v239.sql.in` (llena las listas de comida ≤4,500 MP y pinceles ≤40,000 MP de la rueda con `datos.*.js`). Aplicado en Supabase el 14-dic-2026 (migración `mitopia_v23_9_en_linea`). No borra nada; se puede volver a ejecutar.
+  - Ruedas: `rueda_girar(p_rueda)` sortea con la misma tabla `Ta` del juego, 3 vueltas al día por rueda (`ruedas_giros`), acredita en la partida en la nube y devuelve `coins/inv/brushes/version`. `ruedas_hoy()`.
+  - Torneo por tierra: `records_semana` (lo llena `registrar_record`), `torneo_tierra(semana)` (9 tierras en rueda desde el lunes 14-dic-2026 = Isla), `torneo_semana()`, `tabla_semanal(juego)`, `torneo_reclamar()` (últimas 4 semanas).
+  - Cuenta familiar: `familiar` (PIN con bcrypt, 5 fallos = 15 min de espera), `familiar_estado/guardar/pin/quitar`, disparador `zz_familiar` en muro y plaza, `adm_familiar_quitar` para PIN olvidado (botón en el Centro de mando).
+  - Trueques con depósito (`trueques`, 48 h, máx. 5 abiertos y 10 al día), retos (`retos`, 48 h, 5 al día), meta de la comunidad (`comunidad_metas/aportes/premios`, 20,000 MP).
+  - Internas, sin permiso para jugadores: `mitopia_acredita`, `mitopia_quita`, `mitopia_pon`, `mitopia_aporta`, `mitopia_meta`, `mitopia_torneo_tabla`.
+- `v239.js`: `S.rueda` con sesión en línea → `rueda.html?girar=1` → `rueda_girar`; renderers de torneo.html, trueques.html y familia.html; reloj familiar (`localStorage mitopia_reloj:<uid>`, descanso con PIN para +30 min). Espera a `window.MitopiaNube` (en-linea.js carga después de portal.js).
+- `v239.css`, `v239.py` (páginas, enlaces del menú, caja de trueque/reto en jugadores.js, botón en mando-nube.js), `cierre239.py`.
+- Pruebas: `herramientas/prueba-nube/v239_sql.py` (94, SQL) y `v239_nav.py` (48, navegador con dos jugadores). Preparar la base con `db.sh`.

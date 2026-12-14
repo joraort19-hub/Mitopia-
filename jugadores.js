@@ -127,7 +127,7 @@
         fl.addEventListener("submit", function (e) { e.preventDefault(); C.from("perfiles").update({ lema: N.amable(il.value, 80) }).eq("id", YO.id).then(function (x) { aviso(x.error ? "No se guardó: " + x.error.message : "Lema guardado.", !!x.error); }); });
       } else if (enl) { var ap = el("a", "btn", "Ir a donde está"); ap.href = enl.u; dd.appendChild(ap); }
       muro(C, YO, p, soy);
-      if (!soy) { regalar(C, YO, p); reportar(C, YO, p); }
+      if (!soy) { regalar(C, YO, p); trueque239(p); reportar(C, YO, p); }
       var vr = el("p"); var va = el("a", null, "← Volver al mundo en línea"); va.href = "jugadores.html"; vr.appendChild(va); raiz.appendChild(vr);
     });
   }
@@ -152,6 +152,12 @@
       });
     }
     carga();
+  }
+  /* (v23.9) trueques y retos con este jugador */
+  function trueque239(p) {
+    var g = caja("Trueque o reto con " + p.nick), q = "trueques.html?nick=" + encodeURIComponent(p.nick);
+    var t = el("a", "btn verde-b", "Proponer un trueque"); t.href = q; var r = el("a", "btn", "Retarle en un juego"); r.href = q + "#retos";
+    var f = el("p"); f.appendChild(t); f.appendChild(document.createTextNode(" ")); f.appendChild(r); g.appendChild(f);
   }
   function regalar(C, YO, p) {
     var g = caja("Enviar un regalo a " + p.nick), L = N.local(), d = window.MITOPIA_CLASICA.lee(L.uid) || {}, inv = d.inv || {};

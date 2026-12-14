@@ -183,6 +183,8 @@
       fp.addEventListener("submit", function (e) { e.preventDefault(); if (confirm("¿Pausar a " + pf.nick + "?")) pausa(id, +dias.value, mot.value); });
       if (!(d.perfil && cache.yo === id)) c2.cuerpo.appendChild(fp);
       c2.cuerpo.appendChild(formPremio(function (args) { args.p_id = id; return args; }, pf.nick, false, function () { abreFicha(id, ficha); }));
+      /* (v23.9) PIN familiar olvidado */
+      var bf = h("button", { class: "btn chico gris", type: "button", text: "Quitar la cuenta familiar (PIN olvidado)" }); bf.addEventListener("click", function () { if (confirm("¿Quitar la cuenta familiar de " + pf.nick + "? Solo hazlo si un adulto de su casa lo pidió.")) rpc("adm_familiar_quitar", { p_id: id }).then(function (x) { aviso(x.habia ? "Se quitó la cuenta familiar." : "Esa cuenta no tenía cuenta familiar."); }).catch(function (e) { aviso(e.message, true); }); }); c2.cuerpo.appendChild(h("p", {}, [bf]));
       dos.appendChild(c2); ficha.appendChild(dos);
       var tres = h("div", { class: "dos" });
       tres.appendChild(lista3("Récords", d.records, function (r) { return [nombreJuego(r.juego), num(r.puntos) + " pts", cuando(r.fecha)]; }));
