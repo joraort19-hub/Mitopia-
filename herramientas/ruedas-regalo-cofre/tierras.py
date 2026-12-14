@@ -137,3 +137,9 @@ rep('["rueda.html","Rueda del Gran Árbol","estrella",e.rueda===t],','["rueda.ht
 rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[01])/,"v23.2")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[012])/,"v23.3")')
 open(P,'w').write(s)
 print('ok9')
+# --- paso 10 (v23.4): comida de JROV (solo cambia la hoja img/objetos/comidas-0.webp); versión del pie
+s=open(P).read()
+rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[012])/,"v23.3")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-3])/,"v23.4")')
+open(P,'w').write(s)
+print('ok10')
+
