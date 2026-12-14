@@ -148,3 +148,13 @@ s=open(P).read()
 rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-3])/,"v23.4")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-4])/,"v23.5")')
 open(P,'w').write(s)
 print('ok11')
+
+# --- paso 12 (v23.6): misiones del día, sellos de visita, libro de sabores, logros, camino de niveles y Don Sabio
+#     (módulo legible en herramientas/mejoras/v236.js; páginas y CSS con v236.py); versión del pie
+s=open(P).read()
+import pathlib as _pl
+_m=(_pl.Path('/root/w/mejoras/v236.js')).read_text()
+rep('catch(a){}z.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()','catch(a){}\n'+_m+'\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()')
+rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-4])/,"v23.5")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-5])/,"v23.6")')
+open(P,'w').write(s)
+print('ok12')
