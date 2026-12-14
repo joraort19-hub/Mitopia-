@@ -147,7 +147,7 @@ async def main():
         check('acciones adm_ por enlace no funcionan sin llave', a.url.endswith('/index.html'), a.url)
         for pth in ('ajustes.html', 'sitio.html', 'index.html'):
             await j.goto(S.ORI + '/' + pth); await j.wait_for_timeout(1000)
-            check('sin enlaces al Centro de mando en ' + pth, not await j.evaluate("!!document.querySelector('a[href=\"mando.html\"]')"))
+            check('sin enlaces al Centro de mando en ' + pth + ' (la flecha Volver puede regresar a donde venías)', not await j.evaluate("!!document.querySelector('a[href=\"mando.html\"]:not(.volver)')"))
         await j.goto(S.ORI + '/ajustes.html?accion=salir'); await j.wait_for_timeout(1500)
         check('al salir se borra la sesión de la nube y la llave', not await ss(j, 'mitopia_nube') and not await ss(j, 'mitopia_adm_llave'))
         await j.goto(S.ORI + '/mando.html'); await j.wait_for_timeout(1000)
