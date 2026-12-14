@@ -158,3 +158,11 @@ rep('catch(a){}z.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee
 rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-4])/,"v23.5")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-5])/,"v23.6")')
 open(P,'w').write(s)
 print('ok12')
+
+# --- paso 13 (v23.7): expediciones, encargos en cadena, vínculo y gustos, cartas, secretos de los mapas (herramientas/mejoras/v237.js); versión del pie
+s=open(P).read()
+_m=(_pl.Path('/root/w/mejoras/v237.js')).read_text()
+rep('\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()','\n'+_m+'\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()')
+rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-5])/,"v23.6")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-6])/,"v23.7")')
+open(P,'w').write(s)
+print('ok13')

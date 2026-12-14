@@ -1,12 +1,14 @@
 # Mejoras (las 30 propuestas aprobadas por JROV)
 
+Orden para reconstruir: tierras.py (desde bak/portal.pre-tierras.js; pasos 12 y 13 inyectan v236.js y v237.js) → v236.py → v237.py → cierreNNN.py → renombra.py → build.py.
+
 ## v23.6 · Progreso
-- `v236.js`: módulo legible. `tierras.py` (paso 12) lo inyecta dentro del IIFE de portal.js, justo antes del arranque.
-  - Datos en `c.clasico.m236`: `dias` (sellos de visita, nunca se reinician), `mis` (3 misiones del día: `{d,b(base),l:[[id,meta,premio,hecha]],cofre,com}`), `ev` (eventos del día: cocinar, comprar), `sab` (libro de sabores), `log` (medallas `<id><0|1|2>`), `nc` (último cofre de nivel), `guia` (Don Sabio: p, fin, oculta, vet), `ruedasTot`.
-  - Premios: se revisan en `Kn()` (en cada carga, antes de guardar) y se muestran como tarjetitas abajo a la derecha (encima de la barra inferior en el celular).
-  - Para pruebas: `MITOPIA_V236.m()` (datos), `.guarda()` (guarda la partida), `.mp()` (Mitopuntos).
-- `v236.css`: va al final de portal.*.css entre `/* v23.6 · progreso */` y `/* fin v23.6 */`.
-- `v236.py`: crea misiones.html, logros.html y sabores.html (de diarias/avatares/cocina), enlaces en diarias, marco (menú) y sitio.html, y las agrega al manifiesto de sw.js.
-- `cierre236.py FECHA HORA`: noticia n23-6 y versión en build.py.
-- `v236_prueba.py`: 48 comprobaciones.
-Orden: tierras.py (desde bak/portal.pre-tierras.js) → v236.py → cierre236.py → renombra.py → build.py.
+- `v236.js`: misiones del día, sellos de visita, libro de sabores, logros bronce/plata/oro, camino de niveles, primera hora con Don Sabio. Datos en `c.clasico.m236`.
+  - Premios: se revisan en `Kn()` (en cada carga, antes de guardar) y se muestran como tarjetitas (`MITOPIA_V236.avisa`).
+  - Pruebas: `MITOPIA_V236.m()`, `.guarda()`, `.mp()`.
+- `v236.css`, `v236.py` (misiones/logros/sabores.html + enlaces), `cierre236.py`, `v236_prueba.py` (48).
+
+## v23.7 · Tu criatura
+- `v237.js`: expediciones (en `pet.exp`, máx. 3 al día, vuelven solas), encargos en cadena de 6 tenderos (`m237.cad`), vínculo y gustos (`pet.vin`, `pet.vinN`; gustos sembrados por especie+nacimiento), cartas al volver tras ≥18 h (`m237.cartas`, una al día), secretos de los mapas (3 brillos por mapa, 30 en total, `m237.hz`). Datos en `c.clasico.m237`.
+  - Pruebas: `MITOPIA_V237.m()`, `.pets()`, `.gustos(i)`, `.envejece(horas)`.
+- `v237.css`, `v237.py` (expediciones/encargos/hallazgos.html + enlaces), `cierre237.py`, `v237_prueba.py` (46).

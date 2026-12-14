@@ -24,7 +24,7 @@ for pid,tpl,tit,desc,migas,volver in PAG:
     old_t=re.search(r'<title>(.*?) · Mitopía</title>',t).group(1)
     old_d=re.search(r'<meta name="description" content="([^"]*)">',t).group(1)
     t=t.replace(old_t+' · Mitopía',tit+' · Mitopía').replace('content="'+old_d+'"','content="'+desc+'"')
-    t=re.sub(r'data-pagina="[^"]*"','data-pagina="%s"'%pid,t,1)
+    t=re.sub(r'data-pagina="[^"]*"','data-pagina="%s"'%pid,t,count=1)
     mg='<nav class="migas" aria-label="Dónde estás">'+''.join('<a href="%s">%s</a><i></i>'%m for m in migas)+'<span aria-current="page">%s</span></nav>'%tit
     cuerpo=(mg+'<div class="titulo-pag"><a class="volver" href="%s" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>%s</h1><p>%s</p></div><span></span></div>'%(volver,tit,desc)
             +ira(pid+'.html')+'\n<div id="%s-dyn"><p class="centro">Cargando…</p></div>\n'%pid)

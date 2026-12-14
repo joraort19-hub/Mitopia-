@@ -41,7 +41,7 @@ function nuevasMisiones(m){
   m.mis={d:D(),b:base(),l:l,cofre:0,com:ye(r)}
 }
 function textoMision(o,n){return o[1].replace("{n}",n)}
-function avisa(ic,t,tx,r){AV.push({ic:ic,t:t,x:tx,r:r||""})}
+function avisa(ic,t,tx,r,pri){AV[pri?"unshift":"push"]({ic:ic,t:t,x:tx,r:r||""})}
 function icoN(n,cls){return'<i class="ic ic-'+n+(cls?" "+cls:"")+'" aria-hidden="true"></i>'}
 /* Sellos de visita: cada día que entras suma, y nunca se pierden. */
 var VS=[[1,2e3],[3,5e3],[7,15e3],[14,25e3],[21,3e4],[30,5e4],[45,6e4],[60,8e4],[90,1e5],[100,15e4],[150,15e4],[200,2e5],[300,25e4],[365,365e3]];
@@ -95,7 +95,7 @@ function revisa(){
   /* primera hora guiada */
   var g=m.guia;
   if(!g.ini){g.ini=1;g.p=0;(c.level>=4||(c.clasico.visitas|0)>40)&&(g.fin=1,g.vet=1)}
-  if(!g.fin){while(g.p<GS.length&&GS[g.p][4]()){var st=GS[g.p];g.p++;c.coins+=2e3;fe(3,msg);avisa(SABIO,"Don Sabio: ¡muy bien!","Paso "+g.p+" de "+GS.length+": "+st[0]+".",MP(2e3))}
+  if(!g.fin){while(g.p<GS.length&&GS[g.p][4]()){var st=GS[g.p];g.p++;c.coins+=2e3;fe(3,msg);avisa(SABIO,"Don Sabio: ¡muy bien!","Paso "+g.p+" de "+GS.length+": "+st[0]+".",MP(2e3),1)}
     if(g.p>=GS.length){g.fin=1;c.coins+=1e4;avisa(SABIO,"¡Terminaste la primera hora!","Don Sabio dice: «Ya conoces lo principal de Mitopía. Ahora el mundo es tuyo».",MP(1e4))}}
   msg.forEach(function(t){avisa(icoN("estrella"),"¡Subiste de nivel!",t,"")})
 }
@@ -171,5 +171,5 @@ Ea.push(["fiel30","Corazón fiel (30 días en Mitopía)","celeste",function(a){r
 var md0=M.diarias;M.diarias=function(){md0();try{var t=p("#diarias-dyn table tr");if(x&&c&&t){var m=m236(),hh=m.mis.l.filter(function(l){return l[3]}).length,ok=hh>=m.mis.l.length;t.insertAdjacentHTML("afterend",'<tr class="fila236"><td class="c">'+icoN("estrella")+'</td><td><a href="misiones.html">Misiones del día</a><br><small class="nota">'+hh+" de "+m.mis.l.length+" cumplidas"+(m.mis.cofre?" · cofre abierto":" · cumple las 3 y abre el cofre")+'</small></td><td class="c">'+(ok?'<span class="etiq">✔ Hecho</span>':'<span class="etiq rosa">Pendiente</span>')+"</td></tr>")}}catch(e){console.error(e)}};
 var mc0=M.cocina;M.cocina=function(){mc0();try{var pa=R.get("pa"),pb=R.get("pb"),f=p("#cocina-dyn form.fogon");if(f&&pa&&pb){var s1=p("select[name=a]",f),s2=p("select[name=b]",f);s1&&p('option[value="'+pa.replace(/[^\w-]/g,"")+'"]',s1)&&(s1.value=pa);s2&&p('option[value="'+pb.replace(/[^\w-]/g,"")+'"]',s2)&&(s2.value=pb)}var cj=p("#cocina-dyn");cj&&x&&cj.insertAdjacentHTML("beforeend",'<p class="centro"><a class="btn" href="sabores.html">'+icoN("libro")+" Libro de sabores y pista del día</a></p>")}catch(e){console.error(e)}};
 var ee0=ee;ee=function(){ee0();try{if(x&&c){tarjetaSabio();muestraAvisos()}}catch(e){console.error(e)}};
-window.MITOPIA_V236={m:function(){return c&&c.clasico&&c.clasico.m236},guarda:function(){return Le()},mp:function(){return c?c.coins:0}};
+window.MITOPIA_V236={m:function(){return c&&c.clasico&&c.clasico.m236},guarda:function(){return Le()},mp:function(){return c?c.coins:0},avisa:avisa};
 })();
