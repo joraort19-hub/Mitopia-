@@ -182,3 +182,11 @@ rep('\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()',
 rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-7])/,"v23.8")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-8])/,"v23.9")')
 open(P,'w').write(s)
 print('ok15')
+
+# --- paso 16 (v24.0): mundo vivo — fama y hora dorada por tierra, visitantes, noches especiales, fiestas, misterio del Gran Árbol, Gran Colección, clubes, instalar (herramientas/mejoras/v240.js); versión del pie
+s=open(P).read()
+_m=(_pl.Path('/root/w/mejoras/v240.js')).read_text()
+rep('\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()','\n'+_m+'\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()')
+rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-8])/,"v23.9")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9])/,"v24.0")')
+open(P,'w').write(s)
+print('ok16')

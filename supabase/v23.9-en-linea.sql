@@ -81,7 +81,9 @@ $$;
 
 -- ============================================================
 --  1) Ruedas: el premio lo sortea el servidor (3 vueltas al día por rueda)
---     Misma tabla de premios que el juego: 5k 22 · 10k 18 · comida 18 · 25k 10 · nada 14 · pincel 10 · 50k 6 · 100k 2
+--     Gran Árbol: 5k 22 · 10k 18 · comida 18 · 25k 10 · nada 14 · pincel 10 · 50k 6 · 100k 2
+--     Torre Dona (dulce): 5k 18 · 10k 12 · comida 34 · 25k 8 · nada 12 · pincel 8 · 50k 6 · 100k 2
+--     Carrito (aurora): 5k 20 · 10k 14 · comida 12 · 25k 10 · nada 12 · pincel 24 · 50k 6 · 100k 2
 -- ============================================================
 create table if not exists public.ruedas_giros (
   jugador  uuid not null references public.perfiles(id) on delete cascade,
@@ -97,7 +99,10 @@ revoke all on public.ruedas_giros from anon, authenticated;
 create or replace function public.rueda_girar(p_rueda text) returns json
 language plpgsql security definer set search_path = public as $$
 declare yo uuid := auth.uid(); hoy date := mitopia_hoy(); n int; r numeric; o int := 0; i int;
-        w int[] := array[22, 18, 18, 10, 14, 10, 6, 2];
+        -- (v24.0) cada rueda con su tabla: la Torre Dona da más comida y el Carrito más pinceles
+        w int[] := case p_rueda when 'dulce' then array[18, 12, 34, 8, 12, 8, 6, 2]
+                                when 'aurora' then array[20, 14, 12, 10, 12, 24, 6, 2]
+                                else array[22, 18, 18, 10, 14, 10, 6, 2] end;
         mp int[] := array[5000, 10000, 0, 25000, 0, 0, 50000, 100000];
         coms text[] := array['manzana', 'pescado', 'galleta', 'taco', 'sushi', 'pastel', 'baya', 'ramen', 'coco', 'chocolate', 'ambrosia', 'pan', 'algodon', 'sopa', 'te', 'mango', 'huevo', 'caramelo', 'tomate', 'fresa', 'maiz', 'zanahoria', 'calabaza', 'florluna', 'ensalada', 'elote', 'pastelfresa', 'jugo', 'tartamoras', 'algadulce', 'panvolcan', 'chocolatecumbre', 'fideosneon', 'datilesmiel', 'heladoastro', 'coctelselva', 'ambrosiauvas', 'pandemuerto', 'malvaviscos', 'sopapantano', 'galletatuerca', 'galletabarco', 'bollovapor', 'geodadulce', 'jugobaobab', 'gomitasbloque', 'huevodino', 'galletasletras', 'sopacampamento', 'manzanacaramelo', 'tartalavanda', 'pandatil', 'tementa', 'bollobruma', 'pescadococo', 'aguacoco', 'empanadamar', 'paletalago', 'perlasazucar', 'gelatinamar', 'panferia', 'jugouva', 'chocohumo', 'panhorno', 'castanas', 'galletajengibre', 'gelatinalimon', 'hamburguesaveg', 'heladoarcoiris', 'nectarflor', 'panpetalo', 'tebrumadorada', 'mielsilvestre', 'aceitunasdulces', 'panhigo', 'capsulacomida', 'ensaladaflotante', 'dulcecometa', 'jengibre', 'ponche', 'baston', 'rosca', 'galletaluna', 'nectar', 'colacion', 'tejocote', 'cana', 'frijol', 'calabaza_dulce', 'fantasma_dulce', 'manzana_luna'];
         pins text[] := array['marmol', 'dulce', 'juguete', 'bosque', 'pantano'];
@@ -183,7 +188,7 @@ language sql immutable as $$
     '{"id":"draco","nombre":"Isla Draco","juegos":["guardianes","ascenso","luciernagas"]}',
     '{"id":"dulce","nombre":"Villa Dulce","juegos":["petalos","ritmo","torre"]}',
     '{"id":"heroes","nombre":"Ciudad de los Héroes","juegos":["pelota","saltos","coco"]}',
-    '{"id":"oasis","nombre":"Oasis de las Estrellas","juegos":["memorama","asteroides","dunas"]}'
+    '{"id":"oasis","nombre":"Oasis Espejismo","juegos":["memorama","asteroides","dunas"]}'
   ]::json[])[1 + (((p_semana - date '2026-12-14') / 7) % 9 + 9) % 9]
 $$;
 

@@ -1,0 +1,101 @@
+/* v24.0 · mundo vivo */
+.ok240{display:inline-block;background:#e4f7e7;color:#1d6b33;border:2px solid #8fd19e;border-radius:999px;padding:0 9px;font-size:.86em;font-weight:700;white-space:nowrap}
+.mini{font-size:.86em}
+/* visitantes en los mapas */
+.vis240{position:absolute;z-index:6;width:clamp(48px,10%,84px);transform:translate(-50%,-100%);text-decoration:none;animation:v240-bota 2.4s ease-in-out infinite;filter:drop-shadow(0 4px 3px rgba(40,20,80,.35))}
+.vis240 img{display:block;width:100%;height:auto}
+.vis240 span{position:absolute;left:62%;top:-16px;background:#fffdf6;color:#3b2a6b;border:2px solid #3b2a6b;border-radius:12px 12px 12px 2px;padding:1px 7px;font:700 12px/1.4 var(--red,system-ui);white-space:nowrap;box-shadow:2px 2px 0 rgba(0,0,0,.15)}
+.vis240:hover,.vis240:focus-visible{animation-play-state:paused;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 10px #ffd84a)}
+@keyframes v240-bota{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-108%)}}
+/* estrella fugaz de las noches especiales */
+.estrella240{position:absolute;z-index:7;left:8%;top:10%;width:64px;height:64px;display:block;animation:v240-fugaz 7s ease-in-out infinite}
+.estrella240 span{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff8c2;box-shadow:0 0 8px 3px #fff3a0,0 0 22px 8px rgba(255,228,120,.6)}
+.estrella240 span::after{content:"";position:absolute;right:10px;top:5px;width:70px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,rgba(255,246,190,.9));transform-origin:right center;transform:rotate(-24deg)}
+@keyframes v240-fugaz{0%{transform:translate(0,0);opacity:0}8%{opacity:1}55%{transform:translate(min(60vw,520px),120px);opacity:1}70%,100%{transform:translate(min(66vw,580px),140px);opacity:0}}
+.estrella240:hover,.estrella240:focus-visible{animation-play-state:paused}
+/* el Gran Árbol florece */
+.mapa.florece240{box-shadow:0 0 0 4px #ffd84a,0 0 26px 6px rgba(255,205,70,.55)}
+.florece240-txt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(90deg,#fff7d6,#fffdf3);border-color:#e6b93a}
+/* caja de la tierra, debajo del mapa */
+.tierra240 .in p{margin:.35em 0}
+.tierra240 .barra236,.fama240 .barra236{display:inline-block;width:120px;vertical-align:middle}
+.hoy240-p{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 14px;margin:12px 0}
+.hoy240-p .mas{margin-left:auto;font-weight:700}
+.hoy240 ul{list-style:none;margin:0;padding:0}
+.hoy240 li{padding:8px 0;border-bottom:1px dashed rgba(60,40,120,.18)}
+.hoy240 li:last-child{border-bottom:0}
+.hoy240 .fiesta240{background:linear-gradient(90deg,#fff1f7,transparent);border-radius:10px;padding:8px 10px}
+.mas240{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.mas240 a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border:3px solid var(--borde,#3077b0);border-radius:16px;background:#fffdf6;text-align:center;text-decoration:none;color:#3b2a6b;box-shadow:3px 3px 0 rgba(0,0,0,.12);transition:transform .15s}
+.mas240 a:hover{transform:translateY(-2px)}
+.mas240 .ic{font-size:28px}
+.mas240 span{font-size:.86em;opacity:.8}
+.fama240 td{vertical-align:middle}
+.dorada240{background:#fff3c4;font-weight:700}
+.cal240{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.cal240 li{border:2px solid rgba(60,40,120,.15);border-radius:12px;padding:8px 10px;background:#fffdf9}
+.cal240 li.ahora{border-color:#e85d9b;background:#fff1f7}
+.tit240{display:flex;flex-wrap:wrap;gap:6px}
+/* misterio */
+.caps240{display:grid;gap:12px;margin-top:12px}
+.cap240 h2{display:flex;align-items:center;gap:8px}
+.num240{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#7b5cd6;color:#fff;font-weight:800;flex:none}
+.cap240.cerrado{opacity:.82}
+.cap240.cerrado .num240{background:#a99cc9}
+.cap240.hecho .num240{background:#3fae5a}
+.cap240.final{border-color:#e6b93a}
+.req240{margin:.4em 0 0;padding-left:1.2em}
+.req240 .ok{color:#1d6b33;font-weight:700}
+.preg240{margin-top:.8em}
+.ops240{display:flex;flex-wrap:wrap;gap:8px}
+/* gran colección */
+.col240{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.col240-f{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;padding:10px 12px;border:2px solid rgba(60,40,120,.18);border-radius:14px;background:#fffdf9;text-decoration:none;color:#3b2a6b}
+.col240-f .ic{grid-row:span 3;font-size:26px}
+.col240-f span{font-size:.86em;opacity:.85}
+.cp240{list-style:none;margin:0;padding:0}
+.cp240 li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(60,40,120,.18)}
+.cp240 li.listo{font-weight:700}
+.cp240 li:not(.ok):not(.listo){opacity:.7}
+.estatua240{margin:10px auto;width:200px;text-align:center}
+.est-fig{position:relative;z-index:1;width:150px;margin:0 auto -14px;filter:grayscale(1) sepia(.35) brightness(1.08) contrast(1.05) drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+.est-fig img{display:block;width:100%;height:auto}
+.est-base{height:44px;border-radius:10px 10px 6px 6px;background:linear-gradient(#e7e1d6,#c5bba9);border:3px solid #9c907c;box-shadow:inset 0 6px 0 rgba(255,255,255,.5)}
+.estatua240 figcaption{margin-top:6px;font-size:.95em}
+.estatua240.t-bronce .est-fig{filter:sepia(1) saturate(1.6) hue-rotate(-12deg) brightness(.92) drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+.estatua240.t-plata .est-fig{filter:grayscale(1) brightness(1.18) contrast(1.1) drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+.estatua240.t-oro .est-fig{filter:sepia(1) saturate(3) hue-rotate(5deg) brightness(1.08) drop-shadow(0 0 8px rgba(255,210,80,.8))}
+.estatua240.t-diamante .est-fig{filter:grayscale(.4) hue-rotate(160deg) saturate(1.8) brightness(1.15) drop-shadow(0 0 10px rgba(140,230,255,.9))}
+.plaza240{margin-top:12px}
+/* clubes */
+.club240{border-color:var(--club,#7b5cd6)}
+.club-cab{display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(90deg,color-mix(in srgb,var(--club) 22%,#fff),#fff)}
+.club-cab h2{margin:0;background:none;border:0;padding:0;color:#3b2a6b}
+.club-cab .lema{margin:2px 0 0;font-style:italic}
+.ins240{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--club,#7b5cd6);color:#fff;border:3px solid #fff;box-shadow:0 0 0 2px var(--club,#7b5cd6);flex:none}
+.ins240.g{width:58px;height:58px;font-size:26px}
+.ins240 .ic{filter:brightness(0) invert(1)}
+.clubes240{list-style:none;margin:0;padding:0}
+.clubes240 li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(60,40,120,.18)}
+.clubes240 li div{flex:1}
+.club-form{display:grid;gap:8px;max-width:520px}
+.club-form label{display:grid;gap:3px;font-weight:700}
+.club-form select{font:inherit;padding:5px 8px;border-radius:10px;border:2px solid rgba(60,40,120,.3);background:#fff;max-width:100%}
+.fila240{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:400}
+.club-vista{padding:8px 0}
+.club-prev{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.club-msg.mal{color:#b2283b;font-weight:700}
+.club-msg.bien{color:#1d6b33}
+/* instalar */
+.inst-pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.inst-pasos h3{margin:.4em 0}
+.qr240{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.qr240 img{width:200px;height:200px;border-radius:14px;border:3px solid #3b2a6b;padding:6px;background:#fff}
+.qr240 div{flex:1;min-width:220px}
+@media (max-width:600px){.vis240 span{font-size:10px;top:-14px}.tierra240 .barra236,.fama240 .barra236{width:80px}.fama240 th:nth-child(2),.fama240 td:nth-child(2){font-size:.86em}}
+@media (prefers-reduced-motion:reduce){.vis240,.estrella240{animation:none}.estrella240{left:60%;top:14%}}
+.cap240 h2 .ok240,.cap240 h2 small{font:700 12px/1.6 system-ui,sans-serif;-webkit-text-stroke:0;text-shadow:none;letter-spacing:0}
+.premios240{margin-top:12px}
+.premios240 summary{cursor:pointer;font-weight:700;padding:10px 14px}
+.premios240 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 14px}
+.premios240 li{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(60,40,120,.18);padding:4px 0}

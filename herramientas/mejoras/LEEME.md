@@ -1,6 +1,6 @@
 # Mejoras (las 30 propuestas aprobadas por JROV)
 
-Orden para reconstruir: tierras.py (desde bak/portal.pre-tierras.js; pasos 12 a 15 inyectan v236.js a v239.js) → v236.py → v237.py → v238.py → v239.py → cierreNNN.py → renombra.py → build.py.
+Orden para reconstruir: tierras.py (desde bak/portal.pre-tierras.js; pasos 12 a 16 inyectan v236.js a v240.js) → v236.py → v237.py → v238.py → v239.py → v240.py → cierreNNN.py → renombra.py → build.py.
 
 ## v23.6 · Progreso
 - `v236.js`: misiones del día, sellos de visita, libro de sabores, logros bronce/plata/oro, camino de niveles, primera hora con Don Sabio. Datos en `c.clasico.m236`.
@@ -30,3 +30,9 @@ Orden para reconstruir: tierras.py (desde bak/portal.pre-tierras.js; pasos 12 a 
 - `v239.js`: `S.rueda` con sesión en línea → `rueda.html?girar=1` → `rueda_girar`; renderers de torneo.html, trueques.html y familia.html; reloj familiar (`localStorage mitopia_reloj:<uid>`, descanso con PIN para +30 min). Espera a `window.MitopiaNube` (en-linea.js carga después de portal.js).
 - `v239.css`, `v239.py` (páginas, enlaces del menú, caja de trueque/reto en jugadores.js, botón en mando-nube.js), `cierre239.py`.
 - Pruebas: `herramientas/prueba-nube/v239_sql.py` (94, SQL) y `v239_nav.py` (48, navegador con dos jugadores). Preparar la base con `db.sh`.
+
+## v24.0 · Mundo vivo
+- SQL: `supabase/v24.0-mundo-vivo.sql` (aplicado en Supabase el 14-dic-2026, migración `mitopia_v24_0_mundo_vivo`). Clubes (`clubes`, `club_miembros`, `club_creados`, `club_premios`; nombre, lema, insignia y color de listas fijas en `club_palabras()`, sin texto libre ni chat; máx. 20 miembros; misión semanal = 15 partidas por miembro, mínimo 20; 10,000 MP a quien aportó; se apaga con la Plaza en la cuenta familiar), `torneo_tierra` con «Oasis Espejismo» y `rueda_girar` con una tabla por rueda (Torre Dona más comida, Carrito más pinceles; decisión de JROV).
+- `v240.js` (paso 16 de tierras.py): fama por tierra (`m240.fama`, 5 niveles: Visitante → Leyenda) por visitar (1/día), abrir juegos de la tierra, saludar viajeros y hallar secretos; hora dorada sembrada por día y tierra (fama doble + propina 2,000 MP); 3 viajeros al día en los mapas (regalo + fama); noches especiales (luna llena calculada, lluvias de estrellas, solsticios) con estrella fugaz en mapa/isla; 11 fiestas del año con regalo y fama doble en su tierra; misterio del Gran Árbol (4 capítulos con las pistas de `m237.hz` + visitar las 9 tierras, final en isla.html `?accion=plantar240`); Gran Colección (7 categorías, niveles bronce/plata/oro/diamante, estatua en la Plaza); títulos; clubes (`M.clubes`); instalar con QR (`img/qr-mitopia.svg`, `beforeinstallprompt`); tablas por rueda en el cliente (`Ta` por rueda) y caja de premios en rueda.html.
+- `v240.css`, `v240.py` (páginas mundo/misterio/coleccion/clubes/instalar, menú, sitio, sw), `cierre240.py`, `v240_prueba.py` (69). Pruebas de nube: `herramientas/prueba-nube/v240_sql.py` (41) y `v240_nav.py` (16).
+- v236.js: los avisos nuevos se suman a la columna que ya está en pantalla (antes se encimaban).

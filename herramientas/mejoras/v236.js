@@ -102,12 +102,17 @@ function revisa(){
 
 /* Tarjetitas de premio, abajo a la derecha (o abajo en el celular). No bloquean nada. */
 function muestraAvisos(){
-  if(!AV.length)return;var lst=AV.splice(0),max=innerWidth<640?3:4,box=z.createElement("div");box.className="avisos236";box.setAttribute("role","status");box.setAttribute("aria-live","polite");
-  var html=lst.slice(0,max).map(function(a,i){return'<div class="aviso236" style="--i:'+i+'"><span class="a236-ic">'+a.ic+"</span><div><b>"+b(a.t)+"</b><small>"+b(a.x)+"</small></div>"+(a.r?'<span class="a236-r">'+b(a.r)+"</span>":"")+'<button type="button" aria-label="Cerrar">×</button></div>'}).join("");
-  lst.length>max&&(html+='<a class="aviso236 mas" href="logros.html" style="--i:'+max+'">Y '+(lst.length-max)+" premio"+(lst.length-max===1?"":"s")+" más · ver mis logros</a>");
-  box.innerHTML=html;z.body.appendChild(box);var ab=p("#abajo");ab&&ab.offsetHeight&&(box.style.bottom=ab.offsetHeight+10+"px");
-  O(".aviso236 button",box).forEach(function(bt){bt.addEventListener("click",function(){var a=bt.parentNode;a.classList.add("fuera");setTimeout(function(){a.remove();box.children.length||box.remove()},260)})});
-  setTimeout(function(){O(".aviso236",box).forEach(function(a,i){setTimeout(function(){a.classList.add("fuera");setTimeout(function(){a.remove();box.children.length||box.remove()},260)},i*500)})},7e3+lst.length*600)
+  if(!AV.length)return;var lst=AV.splice(0),max=innerWidth<640?3:4,box=p(".avisos236"),nueva=!box;
+  /* si ya hay tarjetitas en pantalla, las nuevas se suman a la misma columna (no se enciman) */
+  if(nueva){box=z.createElement("div");box.className="avisos236";box.setAttribute("role","status");box.setAttribute("aria-live","polite")}
+  var ya=O(".aviso236",box).length,cab=Math.max(1,max-ya),i0=ya;
+  var html=lst.slice(0,cab).map(function(a,i){return'<div class="aviso236" style="--i:'+(i0+i)+'"><span class="a236-ic">'+a.ic+"</span><div><b>"+b(a.t)+"</b><small>"+b(a.x)+"</small></div>"+(a.r?'<span class="a236-r">'+b(a.r)+"</span>":"")+'<button type="button" aria-label="Cerrar">×</button></div>'}).join("");
+  lst.length>cab&&(html+='<a class="aviso236 mas" href="logros.html" style="--i:'+(i0+cab)+'">Y '+(lst.length-cab)+" premio"+(lst.length-cab===1?"":"s")+" más · ver mis logros</a>");
+  var tmp=z.createElement("div");tmp.innerHTML=html;var nuevos=[].slice.call(tmp.children);nuevos.forEach(function(n){box.appendChild(n)});
+  if(nueva){z.body.appendChild(box);var ab=p("#abajo");ab&&ab.offsetHeight&&(box.style.bottom=ab.offsetHeight+10+"px")}
+  var quita=function(a){a.classList.add("fuera");setTimeout(function(){a.remove();box.children.length||box.remove()},260)};
+  nuevos.forEach(function(a){var bt=p("button",a);bt&&bt.addEventListener("click",function(){quita(a)})});
+  setTimeout(function(){nuevos.forEach(function(a,i){setTimeout(function(){quita(a)},i*500)})},7e3+lst.length*600)
 }
 
 /* Tarjeta de Don Sabio arriba de la página mientras dura la primera hora */
