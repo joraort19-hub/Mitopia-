@@ -143,3 +143,8 @@ rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[012])/,"v23.3")','replace(/
 open(P,'w').write(s)
 print('ok10')
 
+# --- paso 11 (v23.5): las 56 comidas restantes de JROV (hoja de comidas) y «Estrella de jengibre" (datos y mercado-2.html, fuera de portal.js); versión del pie
+s=open(P).read()
+rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-3])/,"v23.4")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-4])/,"v23.5")')
+open(P,'w').write(s)
+print('ok11')
