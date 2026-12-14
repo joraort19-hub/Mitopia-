@@ -166,3 +166,11 @@ rep('\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()',
 rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-5])/,"v23.6")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-6])/,"v23.7")')
 open(P,'w').write(s)
 print('ok13')
+
+# --- paso 14 (v23.8): imagen — mapas con vida, clima y noche por tierra, zoom, carta por rareza, ambiente sonoro, mochila en cuadrícula (herramientas/mejoras/v238.js); versión del pie
+s=open(P).read()
+_m=(_pl.Path('/root/w/mejoras/v238.js')).read_text()
+rep('\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()','\n'+_m+'\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()')
+rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-6])/,"v23.7")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-7])/,"v23.8")')
+open(P,'w').write(s)
+print('ok14')
