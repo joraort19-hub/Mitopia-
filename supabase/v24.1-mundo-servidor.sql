@@ -541,7 +541,7 @@ begin
   select club into cl from club_miembros where jugador = yo;
   if cl is null then raise exception 'Primero únete a un club.' using errcode = 'P0001'; end if;
   if mitopia_familiar(yo, 'chat') then raise exception 'El chat de los clubes está apagado por la cuenta familiar.' using errcode = 'P0001'; end if;
-  t := btrim(regexp_replace(regexp_replace(coalesce(p_texto, ''), '[\u0000-\u001f\u007f​-‏‪-‮<>]', ' ', 'g'), '\s+', ' ', 'g'));
+  t := btrim(regexp_replace(regexp_replace(coalesce(p_texto, ''), '[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e<>]', ' ', 'g'), '\s+', ' ', 'g'));
   if t = '' then raise exception 'Escribe algo antes de enviar.' using errcode = 'P0001'; end if;
   if char_length(t) > 200 then raise exception 'El mensaje es muy largo (máximo 200 letras).' using errcode = 'P0001'; end if;
   mal := mitopia_texto_problema(t);
