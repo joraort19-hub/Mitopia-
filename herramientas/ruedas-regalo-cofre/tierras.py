@@ -123,3 +123,17 @@ s=open(P).read()
 rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.0)/,"v23.1")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[01])/,"v23.2")')
 open(P,'w').write(s)
 print('ok8')
+# --- novena pasada (v23.3): cada rueda se gira 3 veces al día, con su propio contador
+s=open(P).read()
+rep('$tc=function(a){','$rmax=3,$rk=function(k){return k==="dulce"||k==="aurora"?k:"arbol"},$rg=function(k){var g=c&&c.clasico&&c.clasico.ruedas;return g&&g.d===D()?g.n[k]|0:k==="arbol"&&c&&c.clasico&&c.clasico.rueda===D()?1:0},$rn={arbol:["Rueda del Gran Árbol","rueda.html"],dulce:["Rueda de la Torre Dona","rueda.html?en=dulce"],aurora:["Rueda del Carrito de la suerte","rueda.html?en=aurora"]},$tc=function(a){')
+rep('rueda:function(a,e){var t=c.clasico;if(t.rueda===D())return["Ya giraste la rueda hoy. ¡Vuelve mañana!",1];t.rueda=D();',
+ 'rueda:function(a,e){var t=c.clasico,rk=$rk(a.get("en"));if($rg(rk)>=$rmax)return["Ya diste tus "+$rmax+" vueltas de hoy en la "+$rn[rk][0]+". ¡Vuelve mañana!",1];t.ruedas&&t.ruedas.d===D()||(t.ruedas={d:D(),n:{arbol:t.rueda===D()?1:0}}),t.ruedas.n[rk]=(t.ruedas.n[rk]|0)+1,rk==="arbol"&&t.ruedas.n.arbol>=$rmax&&(t.rueda=D());')
+rep('t.ruedaRes=o,fe(2,e),[s,0,null,{gira:o}]','t.ruedaRes=o,fe(2,e),[s+($rmax-$rg(rk)>0?" Te quedan "+($rmax-$rg(rk))+" de "+$rmax+" vueltas hoy en esta rueda.":" Ya usaste tus "+$rmax+" vueltas de hoy en esta rueda."),0,null,rk==="arbol"?{gira:o}:{gira:o,en:rk}]')
+rep('e.innerHTML=c.clasico.rueda===D()?"<p>Ya giraste hoy. ¡Vuelve mañana por otra vuelta!</p>":\'<p><a class="btn grande verde-b" href="rueda.html?accion=rueda">¡Girar la rueda!</a></p>\'',
+ 'var RK=$rk(EN),QL=$rmax-$rg(RK),OT=Object.keys($rn).filter(function(k){return k!==RK&&$rg(k)<$rmax});e.innerHTML=(QL>0?\'<p><a class="btn grande verde-b" href="rueda.html?accion=rueda\'+(RK==="arbol"?"":"&en="+RK)+\'">¡Girar la rueda!</a></p><p class="mini">Te quedan <b>\'+QL+" de "+$rmax+"</b> vueltas hoy en esta rueda.</p>":"<p>Ya diste tus "+$rmax+" vueltas de hoy en esta rueda. ¡Vuelve mañana!</p>")+(OT.length?\'<p class="mini">Cada rueda tiene sus propias vueltas. También puedes girar: \'+OT.map(function(k){return\'<a href="\'+$rn[k][1]+\'">\'+$rn[k][0]+"</a> ("+($rmax-$rg(k))+")"}).join(" · ")+"</p>":"")')
+rep('RT={dulce:["dulce","Rueda de la Torre Dona","Villa Dulce · una vuelta gratis al día"],aurora:["neon","Rueda del Carrito de la suerte","Aldea Aurora · una vuelta gratis al día"]}','RT={dulce:["dulce","Rueda de la Torre Dona","Villa Dulce · tres vueltas gratis al día"],aurora:["neon","Rueda del Carrito de la suerte","Aldea Aurora · tres vueltas gratis al día"]}')
+rep('a.rueda!==t&&e++,','e+=Object.keys($rn).filter(function(k){return $rg(k)<$rmax}).length,')
+rep('["rueda.html","Rueda del Gran Árbol","estrella",e.rueda===t],','["rueda.html","Rueda del Gran Árbol (3 vueltas)","estrella",$rg("arbol")>=$rmax],["rueda.html?en=dulce","Rueda de la Torre Dona (3 vueltas)","estrella",$rg("dulce")>=$rmax],["rueda.html?en=aurora","Rueda del Carrito de la suerte (3 vueltas)","estrella",$rg("aurora")>=$rmax],')
+rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[01])/,"v23.2")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[012])/,"v23.3")')
+open(P,'w').write(s)
+print('ok9')

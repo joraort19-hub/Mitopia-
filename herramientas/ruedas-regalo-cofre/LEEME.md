@@ -25,3 +25,9 @@ las 28 regiones viejas (quitadas en v22.0) pasan a las 9 tierras (visitas `visTi
 - `tierras_prueba.py`: 22 comprobaciones (estampa, sorpresa, pasaporte 3/9, mirador, álbum, cofres, llaves, recuerdos, ruedas, regalo, portada, errores JS).
 - `tab.py`: juega el Gran Tablero en modo demo y fotografía la ruleta y el cofre.
 - `capturas.py`: capturas para JROV.
+- `ruedas3_prueba.py` (v23.3): 29 comprobaciones de las tres ruedas con 3 vueltas al día cada una (contador, cuarta vuelta rechazada, Diarias).
+
+## v23.3 · tres vueltas al día por rueda
+- Paso 9 de `tierras.py`: `$rmax=3`, `$rk(en)` (arbol/dulce/aurora), `$rg(k)` vueltas usadas hoy, `$rn` nombres y enlaces.
+- La partida guarda `c.clasico.ruedas = {d: fecha, n: {arbol, dulce, aurora}}`; `c.clasico.rueda` (marca vieja) se pone cuando el Gran Árbol llega a 3, para que lo viejo siga funcionando.
+- Los premios se calculan en el navegador (no hay validación en el servidor): la tabla `Ta` es la misma para las tres ruedas.
