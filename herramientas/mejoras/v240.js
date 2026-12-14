@@ -34,11 +34,15 @@ function sumaFama(k,n,msgs){
   if(nv>(m.famaN[k]|0)){m.famaN[k]=nv;c.coins+=FPR[nv];var t="¡Ya eres "+FN[nv][1].toLowerCase()+" en "+$tt[k]+"!";
     AVS(ico("estrella"),t,nv===4?"Ganaste el título «Leyenda de "+$tt[k]+"».":"Te conocen cada vez más por aquí.",MP(FPR[nv]));msgs&&msgs.push(t)}
 }
-var horaDorada=function(k){return 9+Math.floor(X("hd240"+D()+k)()*12)};
+/* (v24.1) el mismo hash FNV-1a que usa el servidor: la hora dorada y los viajeros coinciden en los dos lados */
+var fnv=function(t){var hh=2166136261;for(var i=0;i<t.length;i++)hh=Math.imul(hh^t.charCodeAt(i),16777619)>>>0;return hh};
+var horaDorada=function(k){return 9+fnv("hd"+D()+k)%12};
 var enHora=function(k){return new Date().getHours()===horaDorada(k)};
 var JT={vuelohada:"isla",memoplaza:"isla",rebotecoco:"isla",trineo:"aurora",patinaje:"aurora",juguetes:"aurora",lava:"caldera",vagoneta:"caldera",meteoritos:"caldera",nado:"coralina",coro:"coralina",rebotelago:"coralina",calaveritas:"cempasuchil",fantasmas:"cempasuchil",espiritus:"cempasuchil",guardianes:"draco",ascenso:"draco",luciernagas:"draco",petalos:"dulce",ritmo:"dulce",torre:"dulce",pelota:"heroes",saltos:"heroes",coco:"heroes",memorama:"oasis",asteroides:"oasis",dunas:"oasis"};
 /* al entrar a una tierra (una vez al día) y al abrir uno de sus juegos (una vez al día por juego) */
+var V241=function(){var w=window.MITOPIA_V241;return w&&w.activo()?w:null};
 function famaDeHoy(){
+  if(V241())return V241().famaDeHoy();
   var m=m240(),hoy=D(),cambio=!1;
   if($ti&&m.visD[$ti]!==hoy){m.visD[$ti]=hoy;var dor=enHora($ti);sumaFama($ti,dor?20:10);cambio=!0}
   if($ti&&enHora($ti)&&m.propD[$ti]!==hoy){m.propD[$ti]=hoy;c.coins+=2e3;cambio=!0;AVS(ico("sol"),"Hora dorada en "+$tt[$ti],"Es la mejor hora del día aquí: tu fama vale el doble y te dieron una propina.",MP(2e3))}
@@ -58,8 +62,8 @@ var VIS=[["tilo","Tilo","el cartógrafo","Estoy dibujando el mapa de todas las t
 var lugarNom=function(k){return k==="central"?"Mitopía Central":$tt[k]||k};
 var lugarPag=function(k){return k==="central"?"mapa.html":$tp(k)};
 function visitantesHoy(){
-  var r=X("vis240"+D()),lug=TIE().concat("central"),vs=VIS.slice(),out=[];
-  for(var i=0;i<3&&lug.length;i++){var a=lug.splice(Math.floor(r()*lug.length),1)[0],v=vs.splice(Math.floor(r()*vs.length),1)[0];out.push({k:a,v:v,x:12+r()*72,y:30+r()*45})}
+  var f=D(),lug=TIE().concat("central"),vs=VIS.slice(),out=[];
+  for(var i=0;i<3&&lug.length;i++){var a=lug.splice(fnv("vis"+f+"l"+i)%lug.length,1)[0],v=vs.splice(fnv("vis"+f+"v"+i)%vs.length,1)[0];out.push({k:a,v:v,x:12+fnv("vis"+f+"x"+i)%7200/100,y:30+fnv("vis"+f+"y"+i)%4500/100})}
   return out
 }
 var aquiLugar=function(){return _==="mapa"?"central":$ti||""};
@@ -285,7 +289,7 @@ M.clubes=function(){
           +"<p>"+(mi.cobrado?'<span class="ok240">Ya cobraste el premio de esta semana</span>':lleno?'<button class="btn verde-b club-cobra">Cobrar 10,000 MP</button>':"Si la logran, cada quien que haya jugado al menos una partida gana <b>10,000 MP</b>.")+"</p>"
           +'<h3>Tu barrio ('+cl.miembros+' de 20)</h3><table class="tabla239"><thead><tr><th>Jugador</th><th>Nivel</th><th>Partidas esta semana</th><th>Visto</th></tr></thead><tbody>'
           +mi.miembros.map(function(f){return"<tr"+(f.yo?' class="yo"':"")+"><td>"+b(f.nick)+"</td><td>"+(f.nivel|0)+"</td><td>"+(f.partidas|0)+"</td><td>"+b(hace(f.visto))+"</td></tr>"}).join("")+"</tbody></table>"
-          +'<p class="club-msg" role="status"></p><p class="mini">En los clubes no hay chat: solo se juega en equipo. <button class="btn club-sale">Salir del club</button></p></div></div>'}
+          +'<div class="chat241"></div><p class="club-msg" role="status"></p><p class="mini"><button class="btn club-sale">Salir del club</button></p></div></div>'}
       else{
         var op=function(arr,pref){return arr.map(function(t,i){return'<option value="'+(i+1)+'">'+b(pref?pref(t):t)+"</option>"}).join("")};
         hh+=caja("Crea tu club","personas","club-crea")+'<p>Un club es un grupo de hasta 20 jugadores con una misión semanal en equipo. El nombre, el lema y la insignia se eligen de estas listas (así todo es amable para todas las edades).</p><form class="club-form">'
@@ -301,6 +305,7 @@ M.clubes=function(){
         fm.addEventListener("change",vista);vista();fm.addEventListener("submit",function(ev){ev.preventDefault();var f=fm.elements;hazlo("club_crear",{p_nombre:+f.n.value,p_apellido:+f.a.value,p_lema:+f.l.value,p_insignia:+f.i.value,p_color:+f.c.value},function(){se("¡Creaste tu club!");M.clubes()})})}
       [].forEach.call(el.querySelectorAll(".club-une"),function(bt){bt.addEventListener("click",function(){hazlo("club_unirse",{p_club:+bt.dataset.id},function(){se("¡Te uniste al club!");M.clubes()})})});
       var sa=p(".club-sale",el);sa&&sa.addEventListener("click",function(){Te({titulo:"¿Salir del club?",texto:"Puedes volver a unirte después si hay lugar.",botones:[{txt:"Sí, salir",cls:"rosa",fn:function(){hazlo("club_salir",{},function(){se("Saliste del club.");M.clubes()})}},{txt:"Me quedo",cls:"verde-b"}]})});
+      var ch=p(".chat241",el);ch&&window.MITOPIA_V241&&window.MITOPIA_V241.chat(ch,ctx);
       var co=p(".club-cobra",el);co&&co.addEventListener("click",function(){co.disabled=!0;msg("Cobrando…");sube(ctx).then(function(){return rpc(ctx,"club_reclamar")}).then(function(d){if(d.mp>0){aplica(ctx,d);se("¡Ganaste "+q(d.mp)+" MP con tu club!")}else msg("Todavía no hay premio para cobrar.");M.clubes()}).catch(function(e){co.disabled=!1;msg(err(e),1)})})
     }).catch(function(e){el.innerHTML=caja("No se pudo cargar","personas")+"<p>"+b(err(e))+'</p><p><a class="btn" href="clubes.html">Intentar otra vez</a></p></div></div>'})
   })
@@ -330,7 +335,8 @@ function premiosRueda(){
   el.insertAdjacentHTML("afterend",'<details class="caja premios240"><summary>'+ico("rueda")+" Premios de la "+b(NRU[rk])+'</summary><div class="in"><ul>'+t.map(function(l){return"<li><b>"+b(l[0])+"</b> <span>"+l[1]+" %</span></li>"}).join("")+'</ul><p class="mini nota">'+(rk==="dulce"?"La Torre Dona da comida más seguido.":rk==="aurora"?"El Carrito da pinceles más seguido.":"La rueda clásica: más Mitopuntos.")+" Cada rueda se gira 3 veces al día.</p></div></details>")
 }
 /* ---------- enganches ---------- */
-var hz0=S.hallazgo;if(hz0)S.hallazgo=function(a,e){var i=hz0(a,e);try{if(!i[1]){var k=String(a.get("k")||"").split("-")[0];sumaFama(k,15,e)}}catch(x2){}return i};
+var hz0=S.hallazgo;if(hz0)S.hallazgo=function(a,e){var i=hz0(a,e);try{if(!i[1]){var kk=String(a.get("k")||"");V241()?V241().hallazgo(kk):sumaFama(kk.split("-")[0],15,e)}}catch(x2){}return i};
 var ee0=ee;ee=function(){ee0();try{if(x&&c){famaDeHoy();premiosRueda();pintaVisitante();pintaEstrella();cajaTierra();islaFlorece();plazaEstatua();portada()}}catch(e){console.error(e)}};
-window.MITOPIA_V240={m:function(){return c&&c.clasico&&c.clasico.m240},visitantes:visitantesHoy,noche:nocheDe,fiesta:fiestaHoy,horaDorada:horaDorada,coleccion:function(){return pcCol(coleccion())},titulos:titulos,nivelF:nivelF,tabla:function(rk){return tablaDe(rk)}};
+window.MITOPIA_V240={m:m240,fnv:fnv,VIS:VIS,CAP:CAP,CT:CT,FN:FN,FPR:FPR,FI:FI,JT:JT,DESEOS:DESEOS,enHora:enHora,lugarNom:lugarNom,nomCom:nomCom,comidaO:comidaO,fiestaHoy:fiestaHoy,claveFi:claveFi,coleccionL:coleccion,pcCol:pcCol,ico:ico,caja:caja,MP:MP,AVS:AVS,
+  repinta:function(){O(".vis240,.estrella240,.tierra240,.hoy240-p,.florece240-txt,.plaza240").forEach(function(n){n.remove()});var mp=p(".mapa");mp&&mp.classList.remove("florece240");pintaVisitante();pintaEstrella();cajaTierra();islaFlorece();plazaEstatua();portada();var dp=U.dataset.pagina;dp&&({mundo:1,misterio:1,coleccion:1}[dp])&&M[dp]&&M[dp]()},visitantes:visitantesHoy,noche:nocheDe,fiesta:fiestaHoy,horaDorada:horaDorada,coleccion:function(){return pcCol(coleccion())},titulos:titulos,nivelF:nivelF,tabla:function(rk){return tablaDe(rk)}};
 })();

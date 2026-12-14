@@ -679,13 +679,13 @@ M.familia=function(){var e=p("#familia-dyn");if(!e)return;e.innerHTML='<p class=
   nube().then(function(ctx){if(!ctx){sinNube(e);return}famRefresca(ctx,!0).then(function(F){
     var chk=function(k,t,s){return'<label class="fam-op"><input type="checkbox" name="'+k+'"'+(F.activo?F[k]?" checked":"":s?" checked":"")+"> "+t+"</label>"};
     var mins=[0,30,45,60,90,120,180],ms='<label class="fam-op">Tiempo de juego al día: <select name="minutos">'+mins.map(function(m){return'<option value="'+m+'"'+((F.minutos|0)===m?" selected":"")+">"+(m?m+" minutos":"Sin límite")+"</option>"}).join("")+"</select></label>";
-    var ops=chk("sin_trueques","Apagar los trueques (nadie le propone trueques)",!0)+chk("sin_retos","Apagar los retos entre jugadores")+chk("sin_muro","Cerrar el muro (nadie le escribe y no escribe en otros muros)")+chk("sin_plaza","Apagar la Plaza en vivo y los clubes")+ms;
+    var ops=chk("sin_trueques","Apagar los trueques (nadie le propone trueques)",!0)+chk("sin_retos","Apagar los retos entre jugadores")+chk("sin_muro","Cerrar el muro (nadie le escribe y no escribe en otros muros)")+chk("sin_plaza","Apagar la Plaza en vivo y los clubes")+chk("sin_chat","Apagar el chat de los clubes (viene apagado: un adulto decide si lo prende)",!0)+ms;
     e.innerHTML=caja("Para las familias","casa","fam239")+"<p>Mitopía no tiene anuncios ni compras. Con la cuenta familiar, un adulto pone un <b>PIN</b> y decide qué se puede hacer en línea con esta cuenta. Las reglas las cuida el servidor, así que valen en cualquier dispositivo. Los regalos siempre se pueden recibir.</p>"
       +(F.activo?'<p class="verde">La cuenta familiar está <b>activa</b>.</p>':"")+'<form class="fam-form">'+ops
       +(F.activo?'<p><label>PIN actual: <input name="pin" type="password" inputmode="numeric" maxlength="6" required autocomplete="off"></label></p><p><label>PIN nuevo (opcional): <input name="nuevo" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label></p><p><button class="btn verde-b" type="submit">Guardar cambios</button> <button class="btn gris fam-quita" type="button">Quitar la cuenta familiar</button></p>'
         :'<p><label>PIN (4 a 6 números): <input name="pin" type="password" inputmode="numeric" maxlength="6" required autocomplete="off"></label> <label>Repítelo: <input name="pin2" type="password" inputmode="numeric" maxlength="6" required autocomplete="off"></label></p><p><button class="btn verde-b" type="submit">Activar la cuenta familiar</button></p>')
       +'<p class="fam-msg" role="status"></p></form><p class="mini">Si se olvida el PIN, escríbenos desde Ayuda: lo restablece la administración.</p></div></div>';
-    var f=p(".fam-form",e),msg=p(".fam-msg",e),aj=function(){var o={};["sin_trueques","sin_retos","sin_muro","sin_plaza"].forEach(function(k){o[k]=f[k].checked});o.minutos=+f.minutos.value;return o};
+    var f=p(".fam-form",e),msg=p(".fam-msg",e),aj=function(){var o={};["sin_trueques","sin_retos","sin_muro","sin_plaza","sin_chat"].forEach(function(k){o[k]=f[k].checked});o.minutos=+f.minutos.value;return o};
     f.addEventListener("submit",function(ev){ev.preventDefault();var pin=f.pin.value;if(!/^[0-9]{4,6}$/.test(pin)){msg.textContent="El PIN debe tener de 4 a 6 números.";return}
       if(!F.activo&&pin!==f.pin2.value){msg.textContent="Los dos PIN no coinciden.";return}
       var nv=F.activo&&f.nuevo.value?f.nuevo.value:null;if(nv&&!/^[0-9]{4,6}$/.test(nv)){msg.textContent="El PIN nuevo debe tener de 4 a 6 números.";return}
@@ -737,11 +737,15 @@ function sumaFama(k,n,msgs){
   if(nv>(m.famaN[k]|0)){m.famaN[k]=nv;c.coins+=FPR[nv];var t="¡Ya eres "+FN[nv][1].toLowerCase()+" en "+$tt[k]+"!";
     AVS(ico("estrella"),t,nv===4?"Ganaste el título «Leyenda de "+$tt[k]+"».":"Te conocen cada vez más por aquí.",MP(FPR[nv]));msgs&&msgs.push(t)}
 }
-var horaDorada=function(k){return 9+Math.floor(X("hd240"+D()+k)()*12)};
+/* (v24.1) el mismo hash FNV-1a que usa el servidor: la hora dorada y los viajeros coinciden en los dos lados */
+var fnv=function(t){var hh=2166136261;for(var i=0;i<t.length;i++)hh=Math.imul(hh^t.charCodeAt(i),16777619)>>>0;return hh};
+var horaDorada=function(k){return 9+fnv("hd"+D()+k)%12};
 var enHora=function(k){return new Date().getHours()===horaDorada(k)};
 var JT={vuelohada:"isla",memoplaza:"isla",rebotecoco:"isla",trineo:"aurora",patinaje:"aurora",juguetes:"aurora",lava:"caldera",vagoneta:"caldera",meteoritos:"caldera",nado:"coralina",coro:"coralina",rebotelago:"coralina",calaveritas:"cempasuchil",fantasmas:"cempasuchil",espiritus:"cempasuchil",guardianes:"draco",ascenso:"draco",luciernagas:"draco",petalos:"dulce",ritmo:"dulce",torre:"dulce",pelota:"heroes",saltos:"heroes",coco:"heroes",memorama:"oasis",asteroides:"oasis",dunas:"oasis"};
 /* al entrar a una tierra (una vez al día) y al abrir uno de sus juegos (una vez al día por juego) */
+var V241=function(){var w=window.MITOPIA_V241;return w&&w.activo()?w:null};
 function famaDeHoy(){
+  if(V241())return V241().famaDeHoy();
   var m=m240(),hoy=D(),cambio=!1;
   if($ti&&m.visD[$ti]!==hoy){m.visD[$ti]=hoy;var dor=enHora($ti);sumaFama($ti,dor?20:10);cambio=!0}
   if($ti&&enHora($ti)&&m.propD[$ti]!==hoy){m.propD[$ti]=hoy;c.coins+=2e3;cambio=!0;AVS(ico("sol"),"Hora dorada en "+$tt[$ti],"Es la mejor hora del día aquí: tu fama vale el doble y te dieron una propina.",MP(2e3))}
@@ -761,8 +765,8 @@ var VIS=[["tilo","Tilo","el cartógrafo","Estoy dibujando el mapa de todas las t
 var lugarNom=function(k){return k==="central"?"Mitopía Central":$tt[k]||k};
 var lugarPag=function(k){return k==="central"?"mapa.html":$tp(k)};
 function visitantesHoy(){
-  var r=X("vis240"+D()),lug=TIE().concat("central"),vs=VIS.slice(),out=[];
-  for(var i=0;i<3&&lug.length;i++){var a=lug.splice(Math.floor(r()*lug.length),1)[0],v=vs.splice(Math.floor(r()*vs.length),1)[0];out.push({k:a,v:v,x:12+r()*72,y:30+r()*45})}
+  var f=D(),lug=TIE().concat("central"),vs=VIS.slice(),out=[];
+  for(var i=0;i<3&&lug.length;i++){var a=lug.splice(fnv("vis"+f+"l"+i)%lug.length,1)[0],v=vs.splice(fnv("vis"+f+"v"+i)%vs.length,1)[0];out.push({k:a,v:v,x:12+fnv("vis"+f+"x"+i)%7200/100,y:30+fnv("vis"+f+"y"+i)%4500/100})}
   return out
 }
 var aquiLugar=function(){return _==="mapa"?"central":$ti||""};
@@ -988,7 +992,7 @@ M.clubes=function(){
           +"<p>"+(mi.cobrado?'<span class="ok240">Ya cobraste el premio de esta semana</span>':lleno?'<button class="btn verde-b club-cobra">Cobrar 10,000 MP</button>':"Si la logran, cada quien que haya jugado al menos una partida gana <b>10,000 MP</b>.")+"</p>"
           +'<h3>Tu barrio ('+cl.miembros+' de 20)</h3><table class="tabla239"><thead><tr><th>Jugador</th><th>Nivel</th><th>Partidas esta semana</th><th>Visto</th></tr></thead><tbody>'
           +mi.miembros.map(function(f){return"<tr"+(f.yo?' class="yo"':"")+"><td>"+b(f.nick)+"</td><td>"+(f.nivel|0)+"</td><td>"+(f.partidas|0)+"</td><td>"+b(hace(f.visto))+"</td></tr>"}).join("")+"</tbody></table>"
-          +'<p class="club-msg" role="status"></p><p class="mini">En los clubes no hay chat: solo se juega en equipo. <button class="btn club-sale">Salir del club</button></p></div></div>'}
+          +'<div class="chat241"></div><p class="club-msg" role="status"></p><p class="mini"><button class="btn club-sale">Salir del club</button></p></div></div>'}
       else{
         var op=function(arr,pref){return arr.map(function(t,i){return'<option value="'+(i+1)+'">'+b(pref?pref(t):t)+"</option>"}).join("")};
         hh+=caja("Crea tu club","personas","club-crea")+'<p>Un club es un grupo de hasta 20 jugadores con una misión semanal en equipo. El nombre, el lema y la insignia se eligen de estas listas (así todo es amable para todas las edades).</p><form class="club-form">'
@@ -1004,6 +1008,7 @@ M.clubes=function(){
         fm.addEventListener("change",vista);vista();fm.addEventListener("submit",function(ev){ev.preventDefault();var f=fm.elements;hazlo("club_crear",{p_nombre:+f.n.value,p_apellido:+f.a.value,p_lema:+f.l.value,p_insignia:+f.i.value,p_color:+f.c.value},function(){se("¡Creaste tu club!");M.clubes()})})}
       [].forEach.call(el.querySelectorAll(".club-une"),function(bt){bt.addEventListener("click",function(){hazlo("club_unirse",{p_club:+bt.dataset.id},function(){se("¡Te uniste al club!");M.clubes()})})});
       var sa=p(".club-sale",el);sa&&sa.addEventListener("click",function(){Te({titulo:"¿Salir del club?",texto:"Puedes volver a unirte después si hay lugar.",botones:[{txt:"Sí, salir",cls:"rosa",fn:function(){hazlo("club_salir",{},function(){se("Saliste del club.");M.clubes()})}},{txt:"Me quedo",cls:"verde-b"}]})});
+      var ch=p(".chat241",el);ch&&window.MITOPIA_V241&&window.MITOPIA_V241.chat(ch,ctx);
       var co=p(".club-cobra",el);co&&co.addEventListener("click",function(){co.disabled=!0;msg("Cobrando…");sube(ctx).then(function(){return rpc(ctx,"club_reclamar")}).then(function(d){if(d.mp>0){aplica(ctx,d);se("¡Ganaste "+q(d.mp)+" MP con tu club!")}else msg("Todavía no hay premio para cobrar.");M.clubes()}).catch(function(e){co.disabled=!1;msg(err(e),1)})})
     }).catch(function(e){el.innerHTML=caja("No se pudo cargar","personas")+"<p>"+b(err(e))+'</p><p><a class="btn" href="clubes.html">Intentar otra vez</a></p></div></div>'})
   })
@@ -1033,9 +1038,172 @@ function premiosRueda(){
   el.insertAdjacentHTML("afterend",'<details class="caja premios240"><summary>'+ico("rueda")+" Premios de la "+b(NRU[rk])+'</summary><div class="in"><ul>'+t.map(function(l){return"<li><b>"+b(l[0])+"</b> <span>"+l[1]+" %</span></li>"}).join("")+'</ul><p class="mini nota">'+(rk==="dulce"?"La Torre Dona da comida más seguido.":rk==="aurora"?"El Carrito da pinceles más seguido.":"La rueda clásica: más Mitopuntos.")+" Cada rueda se gira 3 veces al día.</p></div></details>")
 }
 /* ---------- enganches ---------- */
-var hz0=S.hallazgo;if(hz0)S.hallazgo=function(a,e){var i=hz0(a,e);try{if(!i[1]){var k=String(a.get("k")||"").split("-")[0];sumaFama(k,15,e)}}catch(x2){}return i};
+var hz0=S.hallazgo;if(hz0)S.hallazgo=function(a,e){var i=hz0(a,e);try{if(!i[1]){var kk=String(a.get("k")||"");V241()?V241().hallazgo(kk):sumaFama(kk.split("-")[0],15,e)}}catch(x2){}return i};
 var ee0=ee;ee=function(){ee0();try{if(x&&c){famaDeHoy();premiosRueda();pintaVisitante();pintaEstrella();cajaTierra();islaFlorece();plazaEstatua();portada()}}catch(e){console.error(e)}};
-window.MITOPIA_V240={m:function(){return c&&c.clasico&&c.clasico.m240},visitantes:visitantesHoy,noche:nocheDe,fiesta:fiestaHoy,horaDorada:horaDorada,coleccion:function(){return pcCol(coleccion())},titulos:titulos,nivelF:nivelF,tabla:function(rk){return tablaDe(rk)}};
+window.MITOPIA_V240={m:m240,fnv:fnv,VIS:VIS,CAP:CAP,CT:CT,FN:FN,FPR:FPR,FI:FI,JT:JT,DESEOS:DESEOS,enHora:enHora,lugarNom:lugarNom,nomCom:nomCom,comidaO:comidaO,fiestaHoy:fiestaHoy,claveFi:claveFi,coleccionL:coleccion,pcCol:pcCol,ico:ico,caja:caja,MP:MP,AVS:AVS,
+  repinta:function(){O(".vis240,.estrella240,.tierra240,.hoy240-p,.florece240-txt,.plaza240").forEach(function(n){n.remove()});var mp=p(".mapa");mp&&mp.classList.remove("florece240");pintaVisitante();pintaEstrella();cajaTierra();islaFlorece();plazaEstatua();portada();var dp=U.dataset.pagina;dp&&({mundo:1,misterio:1,coleccion:1}[dp])&&M[dp]&&M[dp]()},visitantes:visitantesHoy,noche:nocheDe,fiesta:fiestaHoy,horaDorada:horaDorada,coleccion:function(){return pcCol(coleccion())},titulos:titulos,nivelF:nivelF,tabla:function(rk){return tablaDe(rk)}};
+})();
+
+/* v24.1 · El mundo vivo en el servidor (fama, viajeros, noches especiales, fiestas, misterio y Gran Colección),
+   estatuas de la Plaza para todos y chat de texto libre en los clubes (con filtro en el servidor).
+   Con cuenta del Mundo en línea, el servidor decide cada premio; sin cuenta, todo sigue en el dispositivo.
+   Se inyecta dentro del IIFE de portal.js (tierras.py, paso 17), después de v240.js. */
+(function(){
+var V=window.MITOPIA_V240;if(!V)return;
+var conSesion=function(){try{return!!(localStorage.getItem("mitopia_nube")||sessionStorage.getItem("mitopia_nube"))}catch(e){return!1}};
+var NB=function(){return window.MitopiaNube};
+var espera=function(ms){return new Promise(function(r){var t0=Date.now(),mira=function(){var n=NB();if(n||Date.now()-t0>ms||!window.MITOPIA_SOCIAL&&Date.now()-t0>1500)return r(n||null);setTimeout(mira,100)};mira()})};
+var nube=function(ms){ms=ms||9000;var t0=Date.now();return espera(ms).then(function(n){if(!n||!n.activo||!n.listo)return null;var t=new Promise(function(r){setTimeout(function(){r(null)},Math.max(500,ms-(Date.now()-t0)))});
+  return Promise.race([n.listo().then(function(){var y=n.yo&&n.yo(),cl=n.cliente&&n.cliente();return y&&cl?{n:n,cl:cl,yo:y}:null},function(){return null}),t])})};
+var rpc=function(ctx,nom,args){return ctx.cl.rpc(nom,args||{}).then(function(r){if(r.error)throw new Error(r.error.message||"No se pudo conectar.");return r.data})};
+var sube=function(ctx){return ctx.n.sincronizaAhora().then(function(ok){if(!ok)throw new Error("Primero hay que poner al día tu partida en la nube. Revisa el aviso de arriba e intenta otra vez.");return ctx})};
+var aplica=function(ctx,d){if(!d)return;if(typeof d.coins==="number")c.coins=d.coins;if(d.inv&&typeof d.inv==="object")c.inv=d.inv;if(d.brushes&&typeof d.brushes==="object")c.brushes=d.brushes;Le();typeof d.version==="number"&&ctx.n.anotaVersion(d.version)};
+var err=function(e){return e&&e.message||"No se pudo conectar."};
+var TZ=function(){return new Date().getTimezoneOffset()};
+var pagina=function(){return location.pathname.split("/").pop()||"index.html"};
+var m=function(){return V.m()};
+var activo=function(){var w=m();return conSesion()&&!!(w.srv&&w.srv.u)};
+
+/* ---------- el estado del servidor se copia en la partida (c.clasico.m240) para que todo se pinte igual ---------- */
+function ponEstado(est){
+  if(!est||!est.migrado)return!1;var w=m(),foto=function(){return JSON.stringify([w.fama,w.famaN,w.vis,w.fi,w.noche,w.mis,w.col,w.tit,w.estatua,Object.keys((c.clasico.m237||{}).hz||{}).length,Object.keys(c.clasico.visTie||{}).length])},antes=foto();
+  ["fama","famaN","visD","propD","jueD","vis","fi","mis","col"].forEach(function(k){w[k]=est[k]&&typeof est[k]=="object"&&!Array.isArray(est[k])?est[k]:{}});
+  w.noche=est.noche||"";w.tit=est.tit||"";w.estatua=est.estatua!==!1;
+  var k7=c.clasico.m237||(c.clasico.m237={});k7.hz=k7.hz||{};for(var h7 in est.hz||{})k7.hz[h7]||(k7.hz[h7]=est.hz[h7]);
+  var vt=c.clasico.visTie||(c.clasico.visTie={});for(var t in est.tierras||{})(vt[t]|0)>0||(vt[t]=1);
+  Le();return antes!==foto()
+}
+function carga(){var w=m();return{fama:w.fama,famaN:w.famaN,visD:w.visD,propD:w.propD,jueD:w.jueD,vis:w.vis,fi:w.fi,noche:w.noche||"",mis:w.mis,col:w.col,tit:w.tit||"",hz:(c.clasico.m237||{}).hz||{},tierras:c.clasico.visTie||{}}}
+/* avisos de premios que manda el servidor */
+function avisos(d){
+  (d.avisos||[]).forEach(function(a){
+    if(a.t==="nivel")V.AVS(V.ico("estrella"),"¡Ya eres "+String(a.nombre).toLowerCase()+" en "+($tt[a.k]||a.k)+"!",a.nivel===4?"Ganaste el título «Leyenda de "+$tt[a.k]+"».":"Te conocen cada vez más por aquí.",V.MP(a.mp));
+    else if(a.t==="propina")V.AVS(V.ico("sol"),"Hora dorada en "+($tt[a.k]||a.k),"Es la mejor hora del día aquí: tu fama vale el doble y te dieron una propina.",V.MP(a.mp));
+    else if(a.t==="guardian")V.AVS(V.ico("arbol"),"¡El Gran Árbol florece!","Plantaste la semilla dorada. Ganaste el título «Guardián del Gran Árbol».",V.MP(a.mp))
+  })
+}
+var hace0=0;
+/* al cargar: migración única, estado del servidor y la fama del día */
+function arranca(){
+  if(!conSesion()||!x)return;var w=m(),pend=R.get("m241");
+  nube(9000).then(function(ctx){
+    if(!ctx){pend&&Fe(null,"No se pudo conectar con el Mundo en línea. Inténtalo de nuevo en un momento.",1);return}
+    var paso=w.srv&&w.srv.u===ctx.yo.id?(Date.now()-(+sessionStorage.getItem("m241t")||0)<3e4&&!pend&&!{mundo:1,misterio:1,coleccion:1}[U.dataset.pagina]?Promise.resolve(null):rpc(ctx,"mundo_estado"))
+      :migra(ctx);
+    return paso.then(function(est){
+      if(est&&!est.migrado)return migra(ctx);return est}).then(function(est){
+      if(est){try{sessionStorage.setItem("m241t",String(Date.now()))}catch(e){}if(est.migrado){w.srv={u:ctx.yo.id,d:D()};var cambio=ponEstado(est);cambio&&!pend&&V.repinta()}}
+      if(!activo())return;
+      if(pend)return hazPendiente(ctx,pend);
+      return famaDeHoy(ctx)
+    })
+  }).catch(function(e){console.warn("Mitopía mundo:",err(e));pend&&Fe(null,err(e),1)})
+}
+var migra=function(ctx){var va=function(){return rpc(ctx,"mundo_migrar",{p_datos:carga(),p_tz:TZ()})};return va().catch(function(e){if(/guarda tu partida/.test(err(e)))return sube(ctx).then(va);throw e})};
+/* solo se sube la partida antes cuando el servidor va a poner un premio en ella (así no choca con otras cosas de la página) */
+var cruza=function(k,n){var w=m(),f=V.fiestaHoy();if(!$tt[k])return!1;n*=f&&f[5]===k?2:1;return V.nivelF((w.fama[k]|0)+n)>(w.famaN[k]|0)};
+var conPremio=function(o){var w=m(),hoy=D();if(o[0]==="visita")return V.enHora(o[1])&&w.propD[o[1]]!==hoy||w.visD[o[1]]!==hoy&&cruza(o[1],V.enHora(o[1])?20:10);if(o[0]==="juego")return cruza(V.JT[o[1]],6);if(o[0]==="hallazgo")return cruza(o[1].split("-")[0],15);return!0};
+function famaDeHoy(ctx){
+  var w=m(),hoy=D(),q=[];
+  if($ti&&(w.visD[$ti]!==hoy||V.enHora($ti)&&w.propD[$ti]!==hoy))q.push(["visita",$ti]);
+  if(_==="juego"&&V.JT[A]&&w.jueD[A]!==hoy)q.push(["juego",A]);
+  if(!q.length)return Promise.resolve();
+  var hazlo=function(){var o=q.shift();if(!o)return Promise.resolve();return(conPremio(o)?sube(ctx):Promise.resolve()).then(function(){return rpc(ctx,"mundo_accion",{p_accion:o[0],p_arg:o[1],p_tz:TZ()})}).then(function(d){aplica(ctx,d);ponEstado(d.estado);avisos(d);hazlo0=1;return hazlo()})};
+  var hazlo0=0;
+  return hazlo().then(function(){hazlo0&&(V.repinta(),window.MITOPIA_V236&&window.MITOPIA_V236.muestra&&window.MITOPIA_V236.muestra())}).catch(function(e){console.warn("Mitopía mundo:",err(e))})
+}
+
+/* ---------- las acciones del mundo vivo pasan por el servidor ---------- */
+var ACC={visita240:["viajero","k"],estrella240:["estrella"],fiesta240:["fiesta"],misterio240:["misterio","cap"],plantar240:["plantar"],coleccion240:["coleccion","n"],titulo240:["titulo","t"],estatua241:["estatua","v"]};
+Object.keys(ACC).forEach(function(k){var f0=S[k];S[k]=function(a,e){
+  if(!activo())return f0?f0(a,e):["Esto necesita tu cuenta del Mundo en línea.",1];
+  var arg=ACC[k][1]?String(a.get(ACC[k][1])||""):"";if(k==="misterio240")arg=a.get("cap")+":"+a.get("r");
+  if(k==="plantar240"&&_!=="isla")return["La semilla se planta junto al Gran Árbol, en la Isla.",1];
+  return["Un momento… lo estamos guardando en el Mundo en línea.",0,null,{m241:k,m241a:arg}]}});
+function hazPendiente(ctx,k){
+  var o=ACC[k];if(!o)return;var arg=R.get("m241a")||"",msgs=[];
+  return(o[0]==="titulo"||o[0]==="estatua"?Promise.resolve():sube(ctx)).then(function(){return rpc(ctx,"mundo_accion",{p_accion:o[0],p_arg:arg,p_tz:TZ()})}).then(function(d){
+    aplica(ctx,d);ponEstado(d.estado);avisos(d);d.xp&&fe(d.xp,msgs);
+    var t=mensaje(k,arg,d);Fe(null,[t].concat(msgs).join(" "),0)
+  }).catch(function(e){Fe(null,err(e),1)})
+}
+function mensaje(k,arg,d){
+  var com=d.objeto?V.nomCom(d.objeto):"";
+  if(k==="visita240"){var vj=V.VIS[d.viajero|0]||V.VIS[0];return vj[1]+", "+vj[2]+": «"+vj[3]+"» Te regaló "+com+" y 1,500 MP."+(d.fama?" (+"+d.fama+" de fama)":"")}
+  if(k==="estrella240")return"Pediste un deseo: «"+V.DESEOS[Math.floor(Math.random()*V.DESEOS.length)]+"». La estrella te dejó 3,000 MP.";
+  if(k==="fiesta240"){var f=V.FI.filter(function(x){return x[0]===d.fiesta})[0];return"¡Feliz "+(f?f[1]:"fiesta")+"! Recibiste 2 × "+com+" y 5,000 MP."}
+  if(k==="misterio240"){var ca=V.CAP[d.cap|0];return"¡Capítulo resuelto: «"+ca[0]+"»! Ganaste 10,000 MP."+((d.cap|0)===3?" Ya puedes llevar la semilla al Gran Árbol.":"")}
+  if(k==="plantar240")return"Plantaste la semilla dorada junto a las raíces. El Gran Árbol se llena de flores doradas y las nueve tierras lo ven brillar desde lejos. Ganaste 50,000 MP, 3 × "+com+" y el título «Guardián del Gran Árbol».";
+  if(k==="coleccion240")return"¡Gran Colección nivel "+d.nivel+"! Ganaste "+q(d.mp)+" MP"+(d.nivel==="bronce"?" y tu estatua ya está en la Plaza, a la vista de todos.":".");
+  if(k==="titulo240")return arg?"Ahora tu título es «"+arg+"».":"Quitaste tu título.";
+  if(k==="estatua241")return arg==="1"?"Tu estatua vuelve a estar en la Plaza.":"Guardaste tu estatua: ya no sale en la Plaza.";
+  return"Listo."
+}
+/* un secreto nuevo de los mapas también se guarda en el servidor (y da fama allá) */
+function hallazgo(k){
+  nube(8000).then(function(ctx){if(!ctx)return;return(conPremio(["hallazgo",k])?sube(ctx):Promise.resolve()).then(function(){return rpc(ctx,"mundo_accion",{p_accion:"hallazgo",p_arg:k,p_tz:TZ()})}).then(function(d){aplica(ctx,d);ponEstado(d.estado);avisos(d);window.MITOPIA_V236&&window.MITOPIA_V236.muestra&&window.MITOPIA_V236.muestra()})}).catch(function(e){console.warn("Mitopía mundo:",err(e))})
+}
+
+/* ---------- estatuas de la Plaza para todos ---------- */
+var CTN=["bronce","plata","oro","diamante"];
+function figura(s,yo){
+  var pet=s.criatura||{},sp=/^[a-z0-9_-]{1,40}$/.test(pet.species||"")?pet.species:"pelusi",nom=NB()?NB().texto(pet.name,16):String(pet.name||"").slice(0,16),ni=Math.max(0,Math.min(3,s.nivel_col|0));
+  return'<a class="est241'+(yo?" yo":"")+'" href="jugadores.html?j='+encodeURIComponent(s.id)+'" aria-label="Estatua de '+b(nom||"Criatura")+", de "+b(s.nick)+'. Abrir su perfil."><figure class="estatua240 t-'+CTN[ni]+'"><div class="est-fig"><img src="img/especies/'+sp+'.webp" alt="" width="120" height="120" loading="lazy" data-i="'+b(s.id)+'"></div><div class="est-base"></div><figcaption><b>'+b(s.nick)+"</b><br><small>"+b(s.titulo||"Coleccionista de "+CTN[ni])+"</small><br><small class=\"nota\">"+b(nom||"")+"</small></figcaption></figure></a>"
+}
+function plaza(){
+  if(_!=="plaza"||!x||!conSesion())return;
+  nube(9000).then(function(ctx){if(!ctx)return;return rpc(ctx,"estatuas_plaza").then(function(L){
+    var ant=p(".plaza240");ant&&ant.remove();var el=p("main .interior")||p("main .titulo-pag");if(!el||p(".estatuas241"))return;
+    el.insertAdjacentHTML("afterend",V.caja("Estatuas de la Plaza","trofeo","estatuas241")+(L.length?'<p class="mini">Cada estatua es de alguien que llegó al bronce de su <a href="coleccion.html">Gran Colección</a>. Toca una para ver su perfil.</p><div class="ests241">'+L.map(function(s){return figura(s,s.id===ctx.yo.id)}).join("")+"</div>":'<p class="nota">Todavía no hay estatuas. Llega al bronce de tu <a href="coleccion.html">Gran Colección</a> y la tuya será la primera.</p>')+"</div></div>");
+    var R0=NB().retrato;R0&&L.forEach(function(s){var im=p('.ests241 img[data-i="'+s.id+'"]');if(im&&s.criatura)try{NB().retrato(s.criatura,im)}catch(e){}})
+  })}).catch(function(){})
+}
+/* perfil de otro jugador: su título y si tiene estatua */
+function perfil(){
+  if(_!=="jugadores"||!R.get("j")||!conSesion())return;var id=R.get("j");
+  nube(9000).then(function(ctx){if(!ctx)return;return rpc(ctx,"mundo_perfil",{p_id:id}).then(function(d){
+    if(!d||d.titulo==null)return;var n=0,mira=function(){var f=p(".jug-perfil");if(!f){n++<40&&setTimeout(mira,200);return}if(p(".perfil241"))return;
+      var t=[];d.titulo&&t.push(V.ico("trofeo")+" <b>«"+b(d.titulo)+"»</b>");d.estatua&&t.push('<a href="plaza.html">Tiene estatua en la Plaza</a> ('+CTN[d.nivel_col|0]+")");d.leyendas&&t.push("Leyenda en "+d.leyendas+" tierra"+(d.leyendas>1?"s":""));d.guardian&&t.push("Guardián del Gran Árbol");t.push((d.hallazgos|0)+" de 30 secretos");
+      f.insertAdjacentHTML("afterend",'<p class="perfil241">'+t.join(" · ")+"</p>")};mira()})}).catch(function(){})
+}
+/* colección: con cuenta, la estatua la ven todos (y se puede esconder) */
+var MC=M.coleccion;M.coleccion=function(){MC&&MC();if(!activo())return;var w=m(),el=p("#coleccion-dyn");if(!el||!w.col[0])return;var n=0,mira=function(){var f=p(".estatua240",el);if(!f){n++<40&&setTimeout(mira,250);return}
+  var tx=f.parentNode.querySelector("p.mini");tx&&(tx.innerHTML='Tu criatura activa posa en la <a href="plaza.html">Plaza</a> y <b>todos los jugadores la pueden ver</b>, con tu nombre y tu título. '+(w.estatua===!1?'Ahora está guardada. <a class="btn verde-b" href="coleccion.html?accion=estatua241&v=1">Volver a mostrarla</a>':'<a class="btn" href="coleccion.html?accion=estatua241&v=0">Guardarla (que no salga)</a>'))};mira()};
+
+/* ---------- chat del club ---------- */
+var MOT=[["groserias","Groserías"],["datos_personales","Pide o comparte datos personales"],["acoso","Me molesta o molesta a alguien"],["spam","Spam"],["otro","Otra cosa"]];
+var hora=function(s){var d=new Date(s);return d.toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"})};
+function chat(box,ctx){
+  var ultimo=0,vivo=!0,t=null,ids={};
+  box.innerHTML='<h3>'+V.ico("nube")+' Chat del club</h3><div class="chat-reglas"><b>Antes de escribir:</b> sé amable. No compartas tu nombre completo, teléfono, dirección, escuela, redes ni contraseñas, y no quedes de verte en persona. Si algo te incomoda, repórtalo y cuéntale a un adulto.</div><ol class="chat-lista" aria-live="polite" aria-label="Mensajes del club"><li class="chat-vacio">Cargando mensajes…</li></ol><form class="chat-form"><label class="vh" for="chat241-t">Tu mensaje</label><input id="chat241-t" name="t" maxlength="200" autocomplete="off" placeholder="Escribe algo amable…"><span class="chat-cuenta" aria-hidden="true">0/200</span><button class="btn verde-b">Enviar</button></form><p class="chat-msg" role="status"></p>';
+  var L=p(".chat-lista",box),F=p(".chat-form",box),I=F.elements.t,cu=p(".chat-cuenta",box),msg=function(s,mal){var o=p(".chat-msg",box);o.textContent=s||"";o.className="chat-msg"+(mal?" mal":"")};
+  var pinta=function(ms){
+    var v=p(".chat-vacio",L);ms.forEach(function(k){if(ids[k.id])return;ids[k.id]=1;ultimo=Math.max(ultimo,k.id);v&&(v.remove(),v=null);
+      var li=z.createElement("li");li.className="chat-m"+(k.mio?" mio":"")+(k.oculto?" oculto":"");li.dataset.id=k.id;
+      li.innerHTML='<b>'+b(k.nick)+'</b> <time>'+b(hora(k.creado))+"</time>"+(k.oculto?' <small class="nota">(en revisión: lo reportaron y solo tú lo ves)</small>':"")+"<p>"+b(NB().amable(k.texto,200))+'</p><span class="chat-acc">'+(k.mio?'<button type="button" class="chat-borra" aria-label="Borrar mi mensaje">Borrar</button>':'<button type="button" class="chat-rep" aria-label="Reportar el mensaje de '+b(k.nick)+'">Reportar</button>')+"</span>";
+      L.appendChild(li)});
+    if(!L.children.length)L.innerHTML='<li class="chat-vacio">Todavía no hay mensajes. ¡Saluda a tu barrio!</li>';
+    L.scrollTop=L.scrollHeight
+  };
+  var trae=function(){if(!vivo)return;if(!box.isConnected){vivo=!1;return}
+    if(z.visibilityState==="hidden"){t=setTimeout(trae,8e3);return}
+    rpc(ctx,"club_chat",{p_desde:ultimo}).then(function(d){
+      if(!d.ok){vivo=!1;box.innerHTML='<h3>'+V.ico("nube")+' Chat del club</h3><p class="nota">'+(d.motivo==="familiar"?"El chat de los clubes está apagado por la cuenta familiar. Un adulto lo puede prender en <a href=\"familia.html\">Cuenta familiar</a>.":"Únete a un club para platicar con tu barrio.")+"</p>";return}
+      d.pausa&&msg("Tu cuenta está en pausa hasta el "+d.pausa+": puedes leer, pero no escribir.",1);pinta(d.mensajes||[]);t=setTimeout(trae,6e3)
+    }).catch(function(){t=setTimeout(trae,15e3)})};
+  I.addEventListener("input",function(){cu.textContent=I.value.length+"/200"});
+  F.addEventListener("submit",function(ev){ev.preventDefault();var s=I.value.trim();if(!s){msg("Escribe algo antes de enviar.",1);return}
+    var bt=p("button",F);bt.disabled=!0;msg("Enviando…");
+    rpc(ctx,"club_chat_enviar",{p_texto:s}).then(function(){I.value="";cu.textContent="0/200";msg("");clearTimeout(t);trae()}).catch(function(e){msg(err(e),1)}).then(function(){bt.disabled=!1;I.focus()})});
+  L.addEventListener("click",function(ev){var bo=ev.target.closest("button");if(!bo)return;var li=bo.closest("li"),id=+li.dataset.id;
+    if(bo.classList.contains("chat-borra"))Te({titulo:"¿Borrar tu mensaje?",texto:"Se borra para todo el club.",botones:[{txt:"Sí, borrar",cls:"rosa",fn:function(){rpc(ctx,"club_chat_borrar",{p_id:id}).then(function(){li.remove();msg("Borraste tu mensaje.")}).catch(function(e){msg(err(e),1)})}},{txt:"No",cls:"gris"}]});
+    else Te({titulo:"¿Por qué lo reportas?",texto:"El reporte llega a quien cuida Mitopía. Si dos personas reportan el mismo mensaje, se oculta solo mientras lo revisan.",botones:MOT.map(function(o){return{txt:o[1],cls:"chico",fn:function(){rpc(ctx,"club_chat_reportar",{p_id:id,p_motivo:o[0]}).then(function(d){if(d.oculto)li.remove();msg(d.repetido?"Ya habías reportado ese mensaje.":"Gracias por avisar. Lo vamos a revisar.")}).catch(function(e){msg(err(e),1)})}}}).concat([{txt:"Cancelar",cls:"gris"}])})});
+  trae()
+}
+
+/* ---------- enganches ---------- */
+var ee0=ee;ee=function(){ee0();try{if(x&&c){arranca();plaza();perfil()}}catch(e){console.error(e)}};
+window.MITOPIA_V241={activo:activo,famaDeHoy:function(){},hallazgo:hallazgo,chat:chat,ponEstado:ponEstado};
 })();
 
 z.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee(),setTimeout(ir,4e3),(function(){var n=0,t0=0;z.addEventListener("click",function(e){var r=e.target&&e.target.closest&&e.target.closest("#reloj");if(!r||!He)return;var a=Date.now();n=a-t0<1400?n+1:1,t0=a,r.classList.remove("toque"),void r.offsetWidth,r.classList.add("toque"),r.style.setProperty("--toques",n);if(n>=5){n=0,we.set("mitopia_adm_llave",String(a)),location.href="mando.html"}})})();/* v23.0 · temas del portal (ilustraciones de JROV): barra superior, estandarte, menú lateral y criatura activa */
@@ -1076,6 +1244,6 @@ aplica();
 
 ;(function(){var f=function(){try{window.__v208=1;var c=document.querySelector(".copy");if(c&&c.firstChild&&c.firstChild.nodeValue)c.firstChild.nodeValue=c.firstChild.nodeValue.replace("v20.7","v20.8")}catch(e){}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",function(){setTimeout(f,0)}):setTimeout(f,0)})();
 
-;(function(){var f=function(){try{var c=document.querySelector(".copy");if(c&&c.firstChild&&c.firstChild.nodeValue)c.firstChild.nodeValue=c.firstChild.nodeValue.replace(/v2(?:0\.[789]|1\.[01]|2\.[0-9]|3\.[0-9])/,"v24.0");document.querySelectorAll('.tira a[href="vecinos.html"]').forEach(function(v){if(v.parentNode.querySelector('a[href="plaza.html"]'))return;[["jugadores.html","ic-mapa","Mundo en línea"],["plaza.html","ic-personas","Plaza en vivo"]].forEach(function(x){var a=document.createElement("a");a.href=x[0];a.innerHTML='<i class="ic '+x[1]+'" aria-hidden="true"></i>'+x[2]+'<span class=etiq>NUEVO</span>';v.parentNode.insertBefore(a,v)})})}catch(e){}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",function(){setTimeout(f,0)}):setTimeout(f,0)})();
+;(function(){var f=function(){try{var c=document.querySelector(".copy");if(c&&c.firstChild&&c.firstChild.nodeValue)c.firstChild.nodeValue=c.firstChild.nodeValue.replace(/v2(?:0\.[789]|1\.[01]|2\.[0-9]|3\.[0-9]|4\.0)/,"v24.1");document.querySelectorAll('.tira a[href="vecinos.html"]').forEach(function(v){if(v.parentNode.querySelector('a[href="plaza.html"]'))return;[["jugadores.html","ic-mapa","Mundo en línea"],["plaza.html","ic-personas","Plaza en vivo"]].forEach(function(x){var a=document.createElement("a");a.href=x[0];a.innerHTML='<i class="ic '+x[1]+'" aria-hidden="true"></i>'+x[2]+'<span class=etiq>NUEVO</span>';v.parentNode.insertBefore(a,v)})})}catch(e){}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",function(){setTimeout(f,0)}):setTimeout(f,0)})();
 
 ;(function(){if(window.MitopiaNube||document.querySelector('script[src="en-linea.js"]'))return;var c=document.createElement("script");c.src="social-config.js";c.onload=function(){if(!window.MITOPIA_SOCIAL||!window.MITOPIA_SOCIAL.url)return;var e=document.createElement("script");e.src="en-linea.js";document.head.appendChild(e)};document.head.appendChild(c)})();

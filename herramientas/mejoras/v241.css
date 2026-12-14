@@ -1,0 +1,35 @@
+/* estatuas de la Plaza para todos */
+.ests241{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}
+.est241{display:block;text-decoration:none;color:inherit;border-radius:16px;padding:6px 4px 8px;border:2px solid transparent;transition:transform .15s}
+.est241:hover,.est241:focus-visible{transform:translateY(-3px);border-color:rgba(60,40,120,.25);background:#fffdf6}
+.est241.yo{border-color:#e6b93a;background:linear-gradient(#fff7d6,#fffdf3)}
+.est241 .estatua240{width:auto;margin:0}
+.est241 .est-fig{width:104px}
+.est241 .est-base{height:30px}
+.est241 figcaption{line-height:1.3;overflow-wrap:anywhere}
+.perfil241{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:#fffbea;border:2px solid #f0d98a}
+/* chat del club */
+.chat241{margin:14px 0;padding-top:4px;border-top:2px dashed rgba(60,40,120,.18)}
+.chat-reglas{font-size:.86em;background:#f3f0ff;border:2px solid #cfc4f5;border-radius:12px;padding:8px 10px;margin:6px 0 8px}
+.chat-lista{list-style:none;margin:0;padding:8px;max-height:340px;min-height:120px;overflow-y:auto;background:#fffdf9;border:2px solid rgba(60,40,120,.18);border-radius:14px;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}
+.chat-vacio{opacity:.75;text-align:center;padding:18px 6px}
+.chat-m{position:relative;max-width:86%;align-self:flex-start;background:#fff;border:2px solid #d9d2f2;border-radius:14px 14px 14px 4px;padding:5px 10px 6px}
+.chat-m.mio{align-self:flex-end;background:#eaf8ee;border-color:#a9dcb6;border-radius:14px 14px 4px 14px}
+.chat-m.oculto{opacity:.7;border-style:dashed}
+.chat-m b{font-size:.9em}
+.chat-m time{font-size:.78em;opacity:.7}
+.chat-m p{margin:2px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.chat-acc{display:block;text-align:right}
+.chat-acc button{background:none;border:0;padding:2px 4px;font:inherit;font-size:.78em;color:#6a4fb3;text-decoration:underline;cursor:pointer;min-height:24px}
+.chat-form{display:flex;gap:8px;align-items:center;margin-top:8px}
+.chat-form input{flex:1;min-width:0;font:inherit;padding:9px 12px;border:2px solid #b9add9;border-radius:999px;background:#fff}
+.chat-form input:focus{outline:3px solid #ffd84a;outline-offset:1px}
+.chat-cuenta{font-size:.78em;opacity:.7;min-width:3.4em;text-align:right}
+.chat-msg{min-height:1.2em;margin:4px 0 0;font-size:.9em}
+.chat-msg.mal{color:#b3261e;font-weight:700}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mn-oculto td{opacity:.65}
+@media (max-width:520px){.chat-m{max-width:94%}.chat-cuenta{display:none}.ests241{grid-template-columns:repeat(2,1fr)}}
+html.noche .chat-lista,body.noche .chat-lista{background:#221c3a}
+/* mientras se escribe en el chat, la criatura que camina y el aviso «en línea» no tapan la caja */
+body:has(.chat-form input:focus) .anda,body:has(.chat-form input:focus) .nube-aviso{opacity:0;pointer-events:none;transition:opacity .2s}

@@ -190,3 +190,10 @@ rep('\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()',
 rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-8])/,"v23.9")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9])/,"v24.0")')
 open(P,'w').write(s)
 print('ok16')
+# --- paso 17 (v24.1): el mundo vivo en el servidor, estatuas para todos y chat de los clubes (herramientas/mejoras/v241.js); versión del pie
+s=open(P).read()
+_m=(_pl.Path('/root/w/mejoras/v241.js')).read_text()
+rep('\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()','\n'+_m+'\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()')
+rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9])/,"v24.0")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.0)/,"v24.1")')
+open(P,'w').write(s)
+print('ok17')

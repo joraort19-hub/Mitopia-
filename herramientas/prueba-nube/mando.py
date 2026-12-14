@@ -130,6 +130,7 @@ async def main():
         print('6) Moderación')
         await j.click('#pt-moderacion'); await j.wait_for_timeout(2500)
         check('JROV ve el mensaje de Luna', 'mensaje para moderar' in await txt(j, '#pm-moderacion'))
+        check('caja del chat de los clubes (v24.1)', 'Chat de los clubes' in await txt(j, '#pm-moderacion') and 'No hay mensajes reportados' in await txt(j, '#pm-moderacion'), (await txt(j, '#pm-moderacion'))[:200])
         j.once('dialog', lambda d: asyncio.ensure_future(d.accept()))
         await j.click("#pm-moderacion tr:has-text('mensaje para moderar') button"); await j.wait_for_timeout(1500)
         check('mensaje borrado en el servidor', not sql("select 1 from plaza where texto='mensaje para moderar'"))
