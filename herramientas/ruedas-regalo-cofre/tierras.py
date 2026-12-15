@@ -197,3 +197,12 @@ rep('\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()',
 rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9])/,"v24.0")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.0)/,"v24.1")')
 open(P,'w').write(s)
 print('ok17')
+# --- paso 18 (v24.2): criaturas pintadas y arte de espalda de JROV (herramientas/mejoras/v242.js); caché de criaturas a242; versión del pie
+s=open(P).read()
+_m=(_pl.Path('/root/w/mejoras/v242.js')).read_text()
+rep('\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()','\n'+_m+'\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()')
+rep('if(a(e,t),e!=="pin"){','if(a(e,t),e!=="pin"&&e!=="com"&&!(e==="acc"&&N24ART[t])){')
+rep('De(["a202"','De(["a242"')
+rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.0)/,"v24.1")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[01])/,"v24.2")')
+open(P,'w').write(s)
+print('ok18')
