@@ -160,7 +160,7 @@ r, e = acc(C, 'misterio', '3:1'); check('capítulo 4 sin visitar las 9 tierras: 
 for k in ('isla','aurora','caldera','coralina','cempasuchil','draco','dulce','heroes','oasis'): acc(C, 'visita', k)
 r, e = acc(C, 'misterio', '3:1'); check('capítulo 4 tras visitar las 9 tierras', r and '3' in r['estado']['mis'], (r, e))
 c0, am = coins(C), inv(C).get('ambrosia', 0); r, e = acc(C, 'plantar')
-check('plantar la semilla: 50,000 MP y 3 ambrosías', r and coins(C) == c0 + 50000 and inv(C).get('ambrosia', 0) == am + 3, (r, e))
+check('plantar la semilla: 50,000 MP y 1 ambrosía (v24.5)', r and coins(C) == c0 + 50000 and inv(C).get('ambrosia', 0) == am + 1, (r, e))
 r, e = acc(C, 'plantar'); check('plantar dos veces: no', e and 'ya está plantada' in e, e)
 r, e = acc(C, 'titulo', 'Guardián del Gran Árbol'); check('ponerse el título ganado', r and r['estado']['tit'] == 'Guardián del Gran Árbol', (r, e))
 r, e = acc(C, 'titulo', 'Leyenda de Isla Draco'); check('título no ganado: no', e and 'no es tuyo' in e, e)

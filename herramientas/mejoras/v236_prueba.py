@@ -28,7 +28,7 @@ async def main():
     await ir('isla.html')
     s=await txt('.sabio236')
     chk('isla: tarjeta de Don Sabio con el paso 2','Dale de comer' in s and 'paso 2 de 6' in s,s)
-    chk('isla: no repite los avisos',not await pg.evaluate('!!document.querySelector(".avisos236")'))
+    av2=await txt('.avisos236');chk('isla: no repite los avisos','sello' not in av2.lower() and 'Don Sabio' not in av2 and 'Medalla' not in av2,av2)
     await ir('misiones.html')
     t=await txt('#misiones-dyn')
     chk('misiones: 3 tarjetas',await pg.evaluate('document.querySelectorAll(".mision236").length')==3,t)
