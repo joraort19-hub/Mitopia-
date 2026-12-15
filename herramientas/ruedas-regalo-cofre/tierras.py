@@ -206,3 +206,17 @@ rep('De(["a202"','De(["a242"')
 rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.0)/,"v24.1")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[01])/,"v24.2")')
 open(P,'w').write(s)
 print('ok18')
+# --- paso 19 (v24.3): muebles de autor y Cuarto nuevo, puestos de las 9 tierras, reliquias del Gran Árbol (herramientas/mejoras/v243.js); versión del pie
+import json as _js
+s=open(P).read()
+_o=_js.load(open('/root/w/v243/obj243.json'))
+_m=(_pl.Path('/root/w/mejoras/v243.js')).read_text().replace('__MB243__',_js.dumps(_o['muebles'],ensure_ascii=False,separators=(',',':'))).replace('__REL243__',_js.dumps(_o['reliquias'],separators=(',',':'))).replace('__N243ART__',_js.dumps(_o['arte'],separators=(',',':')))
+rep('\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()','\n'+_m+'\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()')
+rep('else if(n.indexOf("r:")===0){var s=n.slice(2);i=r[4]&&r[4].indexOf(s)>=0&&_==="region"&&A===s}','else if(n.indexOf("t:")===0){if(i=P243(n.slice(2)).indexOf(t)>=0,!i)return["Ese puesto ya no trae ese objeto hoy. El surtido cambia cada día.",1]}')
+_dn='function(Z){return Z=String(Z),Z.indexOf("b:")===0?\'<a href="boutique-\'+Z.slice(2)+\'.html">Boutique</a>\':Z==="z"?\'<a href="bazar.html">Bazar (algunos días)</a>\':Z.indexOf("r:")===0?"Tierras nuevas (muy pronto)":"Premio especial (explora, adviento o rueda)"}'
+_dn2='function(Z){return Z=String(Z),Z.indexOf("b:")===0?\'<a href="boutique-\'+Z.slice(2)+\'.html">Boutique</a>\':Z==="z"?\'<a href="bazar.html">Bazar (algunos días)</a>\':Z.indexOf("t:")===0?\'<a href="puesto.html?t=\'+Z.slice(2)+\'">Puesto de la tierra</a>\':Z==="g:arbol"?\'<a href="misterio.html">Reliquia del misterio del Gran Árbol</a>\':"Premio especial (explora, adviento o rueda)"}'
+for _v in 'fg':
+    rep(_dn.replace('Z',_v),_dn2.replace('Z',_v))
+rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[01])/,"v24.2")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[0-2])/,"v24.3")')
+open(P,'w').write(s)
+print('ok19')
