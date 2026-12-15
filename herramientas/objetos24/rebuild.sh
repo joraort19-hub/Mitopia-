@@ -1,10 +1,11 @@
 #!/bin/bash
-# reconstruye el sitio completo (v24.3)
+# reconstruye el sitio completo (v24.4)
 set -e
 cd /root/w/web/mitopia-web
 cp /root/w/rrc/bak/portal.pre-tierras.js portal.js
 python3 /root/w/rrc/tierras.py >/dev/null
-for v in 236 237 238 239 240 241 242 243; do python3 /root/w/mejoras/v$v.py > /tmp/v$v.log 2>&1 || { echo "FALLO v$v"; tail -3 /tmp/v$v.log; exit 1; }; done
-[ -f /root/w/mejoras/cierre243.py ] && python3 /root/w/mejoras/cierre243.py 2026-12-15 05:00 >/dev/null
+for v in 236 237 238 239 240 241 242 243 244; do python3 /root/w/mejoras/v$v.py > /tmp/v$v.log 2>&1 || { echo "FALLO v$v"; tail -3 /tmp/v$v.log; exit 1; }; done
+python3 /root/w/mejoras/cierre243.py 2026-12-15 05:00 >/dev/null
+python3 /root/w/mejoras/cierre244.py 2026-12-15 06:30 >/dev/null
 python3 /root/w/pj/renombra.py | grep -- "->" || true
 python3 /root/w/tools/build.py | tail -c 120

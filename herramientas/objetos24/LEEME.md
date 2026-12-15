@@ -25,3 +25,15 @@ Orden:
 
 Servidor: supabase/v24.3-coleccion.sql (denominador de accesorios 2,332 y Gordis en la Gran Colección),
 aplicado como migración mitopia_v24_3_coleccion.
+
+## v24.4 · fuera los diseños viejos y piezas de autor por capas
+- `objetos244.py`: deja solo los accesorios con arte de JROV (481), los reparte por tierra (`tema.py`) y tienda
+  (común → Boutique, raro → puesto de su tierra, lo más raro → Bazar), rehace la Boutique y limpia las hojas de íconos.
+  `quitados.json` = id → [MP que se devuelven, nombre, ranura] de los 1,851 retirados.
+- `nuevos-por-capas/`: los 40 objetos de «NUEVOS OBJETOS POR CAPAS 15-12-2026» (familias 7–10).
+  `corta.py` recorta la capa del objeto y la de efectos (misma celda 5×2 de 544×765, quita fondo blanco, números y huecos);
+  `integra.py` escribe `img/objetos/arte/n24_*.webp`, `img/objetos/fx/n24_*.webp` y `nuevos.json` (lo lee tierras.py paso 20).
+  Originales en la carpeta del proyecto `mitopia-v24/nuevos-objetos-capas/`.
+- Las piezas se venden siempre en el puesto de su tierra (Aurora, Isla, Héroes, Caldera) y se acomodan en el Cuarto;
+  la capa de efecto va detrás del objeto y «respira» (se apaga con movimiento reducido).
+- `rebuild.sh` corre todo; prueba: `herramientas/mejoras/v244_prueba.py` (33).

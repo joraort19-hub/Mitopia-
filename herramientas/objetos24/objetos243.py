@@ -162,7 +162,8 @@ do=glob.glob(W+'datos-obj.*.js'); assert len(do)==1
 J=lambda v:json.dumps(v,ensure_ascii=False,separators=(',',':'))
 open(do[0],'w').write(';'.join('MDAT.mete(%s,%s)'%(J(sl),J(L)) for sl,L in cat['acc'].items())+';MDAT.bazar='+J(cat['bazar'])+';MDAT.mision='+J(cat['mision'])+';')
 for sl,L in cat['acc'].items():
-  fo=glob.glob(W+'obj-%s.*.js'%sl); assert len(fo)==1,sl
+  fo=glob.glob(W+'obj-%s.*.js'%sl)
+  if not fo: continue
   open(fo[0],'w').write('MDAT.mete(%s,%s);MDAT.bazar=%s;MDAT.mision=%s;\n'%(J(sl),J(L),J(cat['bazar']),J(cat['mision'])))
 json.dump({'art':ART,'nombres':NOM,'arte':ARTE_IDS,'nuevos':[[sl]+x for sl,x in nuevos],'muebles':muebles,'reliquias':reliquias,'reemplazos':reemplazos,'puestos':puestos},open(V+'obj243.json','w'),ensure_ascii=False)
 print('precios subidos',subidos,'| puestos',dict(puestos))

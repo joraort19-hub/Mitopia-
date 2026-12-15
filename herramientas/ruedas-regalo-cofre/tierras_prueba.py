@@ -47,7 +47,7 @@ async def main():
     await pg.screenshot(path='/tmp/v-cur-cof.png',full_page=True)
     await ir('curiosidades.html?ver=lla')
     t=await pg.inner_text('#curiosidades-dyn')
-    chk('llave de Aurora a la venta (Aurora visitada)','Llave de Aurora' in t and 'Visita primero Ciudad Coralina' in t,t[:500])
+    chk('v24.4: sin llaves de dibujo simple','Llave de' not in t,t[:500])
     await ir('curiosidades.html?ver=lla&accion=cosa_compra&k=lla-nieve')
     av=await pg.evaluate('(document.querySelector("#aviso")||{}).textContent||""')
     await ir('curiosidades.html?ver=rec')
