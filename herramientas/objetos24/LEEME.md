@@ -37,3 +37,15 @@ aplicado como migración mitopia_v24_3_coleccion.
 - Las piezas se venden siempre en el puesto de su tierra (Aurora, Isla, Héroes, Caldera) y se acomodan en el Cuarto;
   la capa de efecto va detrás del objeto y «respira» (se apaga con movimiento reducido).
 - `rebuild.sh` corre todo; prueba: `herramientas/mejoras/v244_prueba.py` (33).
+
+## v24.6 · 70 piezas de autor más por capas y familias 1 y 3 redibujadas
+- Origen: repo privado de JROV `joraort19-hub/mitopia-arte-jrov`, carpeta `nuevos-objetos-capas-v2/` (copia en la carpeta del proyecto
+  `mitopia-v24/arte-jrov-15dic/`). Hojas 5×2 de 544×765: final (con sombra) + efecto. Las de «kd0b» traen el nombre escrito abajo: se quita.
+- `piezas246/corta.py` → /root/w/arte246/out (objeto, efecto y caja.json); `piezas246/montaje.py` hace hojas de revisión.
+- `piezas246/integra246.py` (lo llama `nuevos-por-capas/integra.py`) escribe arte y efecto, y añade a nuevos.json las 70 piezas `n246_*`
+  y el efecto + proporción de 20 muebles `m24_*` redibujados (familias 1 Casa de autor y 3 Autómatas).
+- Reparto por uso (JROV eligió «Las dos (60 objetos)» para las familias 4–6: las de las fichas siguen como estaban, las nuevas entran):
+  Isla = tesoros del bosque del Gran Árbol, Villa Dulce = cocina de hadas, Ciudad Coralina = instrumentos, Aldea Aurora = neón,
+  Oasis Espejismo = jardines, Isla Draco = obras maestras (5 Únicos de 1,500,000 MP), y una pieza de cada fiesta en su tierra.
+- tierras.py paso 22 (v246.js): proporción de los redibujados, «Único» en las tarjetas, puestos agrupados por familia.
+- Prueba: `mejoras/v246_prueba.py` (34). `v246/saltos.py` audita saltos con red y CPU lentas y recarga a media página.

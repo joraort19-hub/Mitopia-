@@ -1,0 +1,20 @@
+/* v24.6 · piezas de autor por familias */
+.pz244caja h3.fam246{margin:1.1em 0 .45em;font-size:1.02rem;display:flex;align-items:center;gap:.5em}
+.pz244caja h3.fam246::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,currentColor,transparent);opacity:.25}
+.pz244caja .in>p+h3.fam246{margin-top:.4em}
+.pz244.rz244-un .rz244{color:#5c3b00 !important;text-shadow:none !important;font-weight:700;background:linear-gradient(90deg,#fff3c4,#ffd76a,#fff3c4);border-radius:999px;padding:0 .55em;box-shadow:0 0 8px #ffd76a99}
+.rz244-un .marco-obj{box-shadow:0 0 0 2px #ffd76a,0 0 14px #ffd76a88}
+/* v24.6 · sin saltos: cuadro fijo para el dibujo de colorear */
+.colorear-hoja .col-caja{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;width:100%}
+.colorear-hoja .col-caja svg{width:100%;height:100%;max-height:100%}
+/* v24.6 · sin saltos: content-visibility:auto dibujaba tarjetas, noticias y medallas fuera de pantalla con un alto inventado
+   (176–420 px) y al acercarse cambiaban a su alto real: la página brincaba al recargar a media página y al bajar */
+.tarjeta,.tarjetas>.tarjeta,.noticia,table.tabla tr[id],#records-dyn .caja,.medalla,body[data-pagina=especies] table.tabla tr[id]{content-visibility:visible;contain-intrinsic-size:none}
+/* v24.6 · sin saltos: mientras llegan las letras, la barra de cuenta (aún invisible) mide lo mismo que al final, para que el estandarte no se mueva */
+html.cargando245 .barra-piel{height:55px;overflow:hidden;box-sizing:border-box}
+@media (max-width:760px){html.cargando245 .barra-piel{height:51px}}
+/* v24.6 · sin saltos: mientras la página llega a medias, las filas de la cuadrícula se estiraban para llenar la pantalla
+   (el estandarte bajaba y crecía) y al llegar el resto se encogían. El espacio que sobre va solo a la fila del contenido. */
+@media (min-width:1100px){html[data-piel]:not([data-piel=clasico]) #sitio{grid-template-rows:auto auto auto 1fr auto}}
+/* v24.6 · el margen superior de #sitio ya no «atraviesa» el body: si algo se agregaba al principio del body, el body brincaba 16 px */
+body{display:flow-root}

@@ -42,3 +42,4 @@ for n,nom,r,lug,e in L:
   fx[iid]=cj[str(n)][:4]; rz[iid]=r
 json.dump({'muebles':mb,'fx':fx,'rz':rz},open(N+'nuevos.json','w'),ensure_ascii=False)
 print(len(mb),'piezas;',sum(m[2] for m in mb),'MP en total')
+import subprocess,sys; subprocess.run([sys.executable,'/root/w/nob/integra246.py'],check=True)

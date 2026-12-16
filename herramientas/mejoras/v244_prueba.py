@@ -38,18 +38,18 @@ async def main():
     # 2) puestos con piezas de autor
     await fija('c.coins=2e6')
     await ir('puesto.html?t=isla',1800);nacc=await ev('Object.keys(MDAT.acc||{}).length');chk('481 accesorios en el catálogo',nacc==481,nacc)
-    for t,n in [('aurora',10),('isla',10),('heroes',10),('caldera',10),('dulce',0)]:
+    for t,n in [('aurora',22),('isla',22),('heroes',11),('caldera',10),('dulce',11)]:   # v24.6: 70 piezas más
       await ir('puesto.html?t='+t,1500)
       k=await ev('document.querySelectorAll(".pz244caja .pz244").length')
       chk('puesto %s: %d piezas de autor'%(t,n),k==n,k)
     await ir('puesto.html?t=aurora',1500);await limpia()
-    fx=await ev('document.querySelectorAll(".pz244 img.fx244").length');chk('cada pieza trae su capa de efecto',fx==10,fx)
+    fx=await ev('document.querySelectorAll(".pz244 img.fx244").length');chk('cada pieza trae su capa de efecto',fx==22,fx)
     anim=await ev('getComputedStyle(document.querySelector(".pz244 img.fx244")).animationName');chk('el efecto respira (animación)',anim=='brillo244',anim)
     await pg.screenshot(path='/tmp/v244/puesto-aurora.png',full_page=True)
     href=await ev('document.querySelector(".pz244 a.verde-b").getAttribute("href")');pid=href.split('id=')[1]
     m2=await ev('MITOPIA_V236.mp()');await ir(href,1500)
     a=await ev('(document.querySelector("#aviso")||{}).textContent||""');chk('comprar una pieza de autor',a.startswith('Compraste'),a)
-    m3=await ev('MITOPIA_V236.mp()');chk('se cobra su precio',m2-m3==24500,(m2,m3))
+    m3=await ev('MITOPIA_V236.mp()');pr=await ev('MITOPIA_V244.piezas.filter(m=>m[0]==%s)[0][2]'%json.dumps(pid));chk('se cobra su precio',m2-m3==pr,(m2,m3,pr))
     await limpia()
     chk('la pieza está en el cuarto con su efecto',await ev('!!document.querySelector(".cuarto243 .mb24 img.fx244")'))
     chk('caja «Piezas de autor de las tierras» con la pieza',await ev('document.querySelectorAll("#cuarto-dyn .pz244caja .pz244").length')==1)

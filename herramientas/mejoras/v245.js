@@ -60,7 +60,7 @@ var giraAqui=function(rk,bt){if(girando)return;girando=1;bt&&(bt.classList.add("
   var fin=function(){girando=0};
   if(!ses()){var a0=foto(),ms=[],pr=new URLSearchParams("accion=rueda"+(rk==="arbol"?"":"&en="+rk)),r=S.rueda(pr,ms);if(r[1]){errorRueda(r[0],rk);fin();return}Le();var o=c.clasico.ruedaRes|0,ob=nuevo(a0);monedas();
     gira(o,rk).then(function(){pintaDyn(rk);premio(o,ob,[r[0]].concat(ms).join(" "),rk);fin()});return}
-  var V=window.MITOPIA_V239;if(!V){location.href="rueda.html?accion=rueda"+(rk==="arbol"?"":"&en="+rk);return}
+  var V=window.MITOPIA_NUBE245;if(!V){location.href="rueda.html?accion=rueda"+(rk==="arbol"?"":"&en="+rk);return}
   V.nube().then(function(ctx){if(!ctx)throw new Error("No se pudo conectar con el Mundo en línea. Las ruedas necesitan conexión para que el premio sea justo; intenta de nuevo en un momento.");
     return V.sube(ctx).then(function(){return V.rpc(ctx,"rueda_girar",{p_rueda:rk})}).then(function(d){var t=c.clasico,o=d.o|0,ms=[];t.ruedas&&t.ruedas.d===D()||(t.ruedas={d:D(),n:{}});t.ruedas.n[rk]=d.n;rk==="arbol"&&d.n>=$rmax&&(t.rueda=D());t.ruedaRes=o;o===7&&(t.ruedaGrande=1);
       var s=["Ganaste 5,000 Mitopuntos.","Ganaste 10,000 Mitopuntos.","Ganaste "+((h.com[d.objeto]||[d.objeto])[0])+".","¡Ganaste 25,000 Mitopuntos!","La rueda se detuvo en «¡Nada!». Mañana tendrás más suerte.","¡Ganaste el "+((h.pin[d.objeto]||[d.objeto])[0])+"!","¡¡Ganaste 50,000 Mitopuntos!!","¡¡PREMIO MAYOR!! Ganaste 100,000 Mitopuntos."][o];
@@ -76,7 +76,7 @@ z.addEventListener("click",function(e){if(e.defaultPrevented||e.button||e.metaKe
 z.addEventListener("submit",function(e){var f=e.target;if(!f||!f.getAttribute||(f.method||"get").toLowerCase()!=="get")return;var u;try{u=new URL(f.getAttribute("action")||location.href,location.href)}catch(er){return}if(u.pathname===location.pathname&&(f.querySelector('[name="accion"]')||f.classList.contains("auto-envio")||f.querySelector(".auto-envio")))guarda()});
 z.addEventListener("change",function(e){var s=e.target;s&&s.classList&&s.classList.contains("auto-envio")&&guarda()},!0);
 var vuelve=function(){var v;try{v=JSON.parse(sessionStorage.getItem(SK)||"null");sessionStorage.removeItem(SK)}catch(e){}if(!v||v.p!==location.pathname||Date.now()-v.t>20000||!(v.y>40))return;
-  try{history.scrollRestoration="manual"}catch(e){}var y=v.y,ir=function(){Math.abs(scrollY-y)>4&&scrollTo(0,Math.min(y,z.documentElement.scrollHeight-innerHeight))};ir();requestAnimationFrame(ir);setTimeout(ir,120);addEventListener("load",ir,{once:!0});
+  vuelto246=1;var y=v.y,ir=function(){Math.abs(scrollY-y)>4&&scrollTo(0,Math.min(y,z.documentElement.scrollHeight-innerHeight))};ir();requestAnimationFrame(ir);setTimeout(ir,120);addEventListener("load",ir,{once:!0});
   var av=p("#aviso");if(av&&!av.hidden&&v.y>160){av.classList.add("flota245");av.setAttribute("tabindex","-1");var q0=function(){av.classList.add("sale245");setTimeout(function(){av.hidden=!0;av.classList.remove("flota245","sale245")},400)};av.addEventListener("click",q0);setTimeout(q0,av.classList.contains("mal")?9000:6500)}};
 
 /* ---------- Enciclopedia de Mitpets ---------- */
@@ -110,9 +110,29 @@ var mitpets=function(){var raiz=p(".mitpets245");if(!raiz)return;var cards=[].sl
 var bloqueo=function(){if(!x||!ses()||_==="entrar")return;var K5="mitopia_bloq245",v=null;try{v=JSON.parse(sessionStorage.getItem(K5)||"null")}catch(e){}
   var pinta=function(d){if(!d||!d.bloqueado||p(".bloq245"))return;var el=z.createElement("div");el.className="bloq245";el.setAttribute("role","alertdialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Cuenta en pausa");
     el.innerHTML='<div class="caja"><h2>Tu cuenta está en pausa</h2><div class="in"><p>La administración de Mitopía puso tu cuenta en pausa hasta el <b>'+b(new Date(d.hasta).toLocaleString("es-MX",{weekday:"long",day:"numeric",month:"long",hour:"numeric",minute:"2-digit"}))+"</b>.</p>"+(d.motivo?"<p>Motivo: «"+b(d.motivo)+"»</p>":"")+'<p class="mini">Si crees que es un error, pide a un adulto que escriba a la administración.</p><p><a class="btn" href="ajustes.html?accion=salir">Salir</a></p></div></div>';U.appendChild(el);U.classList.add("bloq245-on")};
-  if(v&&Date.now()-v.t<3e5){pinta(v.d);return}var V=window.MITOPIA_V239;if(!V)return;
+  if(v&&Date.now()-v.t<3e5){pinta(v.d);return}var V=window.MITOPIA_NUBE245;if(!V)return;
   V.nube(8000).then(function(ctx){if(!ctx)return;return V.rpc(ctx,"mi_bloqueo").then(function(d){try{sessionStorage.setItem(K5,JSON.stringify({t:Date.now(),d:d}))}catch(e){}pinta(d)})}).catch(function(){})};
 
-var listo=function(){z.documentElement.classList.remove("cargando245")};
+/* v24.6: la posición al recargar o volver la pone el portal, no el navegador: el navegador la ponía antes de que la página estuviera completa y quedaba unos píxeles (o media página) movida */
+var POS246="mitopia_pos246",posK=function(){return location.pathname+location.search},vuelto246=0,meta246=null,toco246=0;
+try{history.scrollRestoration="manual"}catch(e){}
+/* además de los píxeles se guarda el elemento que estaba a media pantalla: si arriba cambió algo (el dicho del tendero, un vendedor ambulante) se vuelve a ese elemento */
+var ruta246=function(e){var r=[];while(e&&e!==z.body&&e.nodeType===1){if(e.id){r.unshift("#"+e.id);break}var k=e.tagName+"."+(e.classList[0]||""),i=0,s=e;while(s=s.previousElementSibling)s.tagName+"."+(s.classList[0]||"")===k&&i++;r.unshift([k,i]);e=e.parentElement}return r};
+var busca246=function(r){var e=z.body;for(var j=0;j<r.length&&e;j++){var q=r[j];if(typeof q==="string"){e=z.getElementById(q.slice(1));continue}var n=-1,f=null;[].some.call(e.children,function(c){if(c.tagName+"."+(c.classList[0]||"")===q[0]&&++n===q[1]){f=c;return!0}});e=f}return e};
+/* el ancla nunca es algo que flota o se anima (nubes, brillos, partículas) ni un enlace dentro de un renglón: se sube hasta un bloque del flujo normal, y se mide con offsetTop, que no cambia con las animaciones */
+var fijo246=function(e){while(e&&e!==z.body&&e.parentElement){if(!(e instanceof HTMLElement)){e=e.parentElement;continue}var cs=getComputedStyle(e),q=cs.position,d=cs.display;if(q!=="absolute"&&q!=="fixed"&&q!=="sticky"&&d.indexOf("inline")<0&&d!=="contents"&&d.indexOf("table-")<0)break;e=e.parentElement}return e};
+var arriba246=function(e){var y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y};
+var firma246=function(e){return(e.textContent||"").replace(/\s+/g," ").trim().slice(0,40)};
+addEventListener("pagehide",function(){try{var o=JSON.parse(sessionStorage.getItem(POS246)||"{}"),v={y:Math.round(scrollY)},e=z.elementFromPoint(innerWidth/2,innerHeight/2);e=e&&fijo246(e);if(e&&e!==z.body&&e!==z.documentElement){v.r=ruta246(e);v.t=Math.round(arriba246(e)-scrollY);v.f=firma246(e)}delete o[posK()];o[posK()]=v;var k=Object.keys(o);k.length>40&&delete o[k[0]];sessionStorage.setItem(POS246,JSON.stringify(o))}catch(e){}});
+["wheel","touchstart","keydown","mousedown"].forEach(function(n){addEventListener(n,function(){toco246=1},{passive:!0,once:!0})});
+var restaura=function(){if(vuelto246)return;var t="";try{t=(performance.getEntriesByType("navigation")[0]||{}).type||""}catch(e){}if(t!=="reload"&&t!=="back_forward")return;var v,y;try{v=JSON.parse(sessionStorage.getItem(POS246)||"{}")[posK()]}catch(e){}if(!v)return;y=typeof v==="number"?v:v.y;if(!(y>0))return;if(v.r){var e=busca246(v.r);if(e&&firma246(e)===v.f&&isFinite(v.t)){var y2=Math.round(arriba246(e)-v.t);isFinite(y2)&&(y=Math.max(0,y2))}}meta246=y;scrollTo(0,y);
+  addEventListener("load",function(){toco246||Math.abs(scrollY-meta246)<=2||scrollTo(0,meta246)},{once:!0})};
+/* se muestra cuando ya está todo: las letras (Fredoka, Comic Neue) y el catálogo de objetos (puestos, tiendas), que llega después */
+var listo=function(){var hecho=0,fin=function(){if(hecho)return;hecho=1;try{restaura()}catch(e){}z.documentElement.classList.remove("cargando245")},esp=[],f=z.fonts;
+  f&&f.ready&&f.status!=="loaded"&&esp.push(f.ready);
+  h.__cat&&typeof h.__cat.then==="function"&&esp.push(h.__cat.then(function(){return new Promise(function(r){setTimeout(r,0)})}));
+  /* y luego, que el acomodo ya no cambie (menú lateral, criatura activa, avisos que llegan un instante después) */
+  var quieto=function(){var t0=Date.now(),ult="",igual=0,L=p("#lateral"),C=p("#contenido");(function paso(){if(hecho)return;var k=z.documentElement.scrollHeight+"/"+(C?C.offsetHeight:0)+"/"+(L?L.offsetHeight:0)+"/"+(z.fonts?z.fonts.status:"");k===ult?igual++:(igual=0,ult=k);igual>=2||Date.now()-t0>900?fin():setTimeout(paso,45)})()};
+  setTimeout(fin,2400);esp.length?Promise.all(esp).then(quieto,quieto):quieto()};
 var ee5=ee;ee=function(){try{ee5()}catch(e){console.error(e)}try{_==="criatura"&&perfil();_==="mochila"&&marca();_==="rueda"&&ruedaClick();_==="especies"&&mitpets();vuelve()}catch(e){console.error(e)}listo();try{bloqueo()}catch(e){}};
 })();
