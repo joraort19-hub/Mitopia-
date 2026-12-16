@@ -7,7 +7,7 @@ export const meta = { titulo: 'El Gran Tablero de Mitopía', ayuda: '', sinIntro
 export const premio = (pts, J) => { const t = J.extraFin && J.extraFin.tablero; return t ? t.premio + t.bolsa : 0; };
 
 // Cuando llegue la ilustración de JROV: poner aquí su ruta (cuadrada, vista cenital, mismas casillas del esquema)
-const ILUSTRACION = qs0().has('provisional') ? null : '../img/tablero/gran-tablero.webp';
+const ILUSTRACION = qs0().has('provisional') ? null : '../img/tablero/gran-tablero-3d.webp';
 function qs0() { return new URLSearchParams(location.search); }
 
 // v23.2 · ilustraciones de JROV: rueda «Clásica / Carnaval» para la casilla Ruleta y el cofre del tesoro de la META
@@ -51,21 +51,33 @@ const TIPOS_ESQUEMA = ['inicio', 'mas', 'normal', 'regalo', 'avanza', 'menos', '
   'mas', 'duelo', 'regalo', 'meta'];
 // atajos 8→15, 22→29, 36→43 y resbalones 31→24, 55→50 (numeración del esquema; aquí desde 0)
 const SALTOS_ESQUEMA = { 7: 14, 21: 28, 35: 42, 30: 23, 54: 49 };
-// ---- Tablero ilustrado por JROV (2048×2048): 52 casillas en anillo desde la SALIDA + 3 en la isla central + META
-const ANILLO_JROV = [[1023, 1876], [836, 1865], [723, 1822], [605, 1804], [487, 1827], [366, 1828], [265, 1778], [194, 1671], [203, 1551], [273, 1453], [319, 1349], [293, 1231], [215, 1138], [182, 1023], [214, 908], [296, 825], [352, 725], [287, 627], [213, 530], [202, 402], [265, 287], [388, 228], [521, 242], [645, 284], [774, 283], [892, 215], [1023, 185], [1155, 215], [1270, 283], [1400, 284], [1525, 241], [1658, 229], [1778, 287], [1842, 402], [1832, 530], [1757, 627], [1692, 725], [1750, 825], [1831, 908], [1863, 1022], [1830, 1137], [1752, 1231], [1724, 1347], [1772, 1454], [1840, 1552], [1849, 1674], [1783, 1774], [1676, 1829], [1556, 1828], [1438, 1804], [1323, 1822], [1212, 1869]];
-const CENTRO_JROV = [[1299, 994], [1277, 1104], [1197, 1185], [1022, 1212]];
+// ---- Tablero 3D de JROV (v24.8, 2048×2048): SALIDA frente al castillo, anillo por las 8 tierras en el sentido del reloj
+// (Oasis → Coralina → Aurora → Draco → Caldera → Cempasúchil → Villa Dulce), arcoíris sobre el castillo y camino de monedas a la META bajo el Gran Árbol.
+// Coordenadas = centro de cada disco dibujado en la ilustración.
+const ANILLO_JROV = [[1022, 1800],
+  [857, 1781], [768, 1764], [678, 1742], [598, 1716], [540, 1669], [510, 1606], [433, 1574], [385, 1521], [427, 1464], [500, 1424], [573, 1386], [623, 1334],
+  [550, 1160], [485, 1130], [415, 1100], [370, 1055], [385, 990], [440, 965], [510, 920], [572, 880],
+  [505, 650], [555, 605], [605, 568], [665, 532],
+  [860, 450], [920, 420], [987, 405], [1052, 390], [1117, 370], [1185, 375],
+  [1400, 435], [1565, 465], [1625, 490], [1680, 525], [1700, 570], [1670, 612], [1607, 632], [1530, 645],
+  [1485, 850], [1540, 885], [1570, 935], [1585, 990], [1605, 1045], [1605, 1100],
+  [1425, 1325], [1482, 1378], [1535, 1428], [1608, 1478], [1673, 1528], [1667, 1597], [1615, 1645], [1545, 1697], [1465, 1735]];
+const CENTRO_JROV = [[1185, 1165], [1115, 1212], [1022, 1210], [1022, 1148], [1022, 1030]];
 // tierra de cada casilla según el dibujo (índices de TIERRAS)
-const TIERRA_JROV = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 0, 0, 8, 8, 8, 8];
-// atajos y resbalones sobre lo que JROV dibujó: camino de arena del oasis, puente de hielo, vías de la vagoneta, tobogán de bastón de caramelo; tobogán del castillo de Draco hacia atrás
-const SALTOS_JROV = { 8: 13, 18: 25, 30: 37, 42: 47, 27: 22 };
-const DESC_JROV = { 8: 'Tomas el camino secreto entre las dunas', 18: 'Cruzas el puente de cristal de hielo', 30: 'Te subes a la vagoneta de engranes', 42: 'Bajas por el tobogán de bastón de caramelo', 27: 'Te resbalas por el tobogán del castillo de Draco' };
+const TIERRA_JROV = [0, ...Array(12).fill(1), ...Array(8).fill(2), ...Array(4).fill(3), ...Array(6).fill(4), ...Array(8).fill(5), ...Array(6).fill(6), ...Array(9).fill(7), ...Array(5).fill(8)];
+// atajos y resbalones sobre lo que JROV dibujó: puente de cristal de hielo, vagoneta de engranes, puente de caramelo al Gran Árbol; el oasis y el dragón te regresan
+const SALTOS_JROV = { 21: 25, 31: 38, 45: 54, 8: 5, 29: 26 };
+const DESC_JROV = { 21: 'Cruzas el puente de cristal de hielo hasta Isla Draco', 31: 'Te subes a la vagoneta de engranes', 45: 'Cruzas el puente de caramelo hasta la isla del Gran Árbol', 8: 'Te quedas a refrescarte en el oasis', 29: 'El dragón estornuda y te sopla hacia atrás' };
+// el arcoíris que cruza sobre el castillo, de la última casilla de Villa Dulce a la isla del Gran Árbol
+const PUENTE_JROV = [53, 54];
 function tiposJROV() {
   const ciclo = ['mas', 'regalo', 'normal', 'objeto', 'menos', 'mas', 'ruleta', 'avanza', 'regalo', 'estrella', 'menos', 'duelo', 'mas', 'tormenta', 'objeto', 'retrocede', 'regalo', 'mas', 'menos', 'ruleta', 'normal', 'objeto', 'duelo'];
   const t = []; let k = 0;
-  for (let i = 0; i < 56; i++) {
-    if (i === 0) t.push('inicio'); else if (i === 55) t.push('meta');
+  const N = ANILLO_JROV.length + CENTRO_JROV.length;
+  for (let i = 0; i < N; i++) {
+    if (i === 0) t.push('inicio'); else if (i === N - 1) t.push('meta');
     else if (SALTOS_JROV[i] != null) t.push(SALTOS_JROV[i] > i ? 'atajo' : 'resbalon');
-    else { let c = ciclo[k++ % ciclo.length]; if ((c === 'retrocede' && i < 4) || (c === 'avanza' && i > 50)) c = 'mas'; t.push(c); }
+    else { let c = ciclo[k++ % ciclo.length]; if ((c === 'retrocede' && i < 4) || (c === 'avanza' && i > N - 6)) c = 'mas'; t.push(c); }
   }
   return t;
 }
@@ -217,7 +229,7 @@ export async function iniciar(J) {
   }
   // puente arcoíris de la última casilla del anillo a la isla del Gran Árbol
   if (ilus) {
-    const A = P[META - 4].clone().setY(0.5), B = P[META - 3].clone().setY(0.5), mid = A.clone().lerp(B, 0.5); mid.y = 7;
+    const A = P[PUENTE_JROV[0]].clone().setY(0.5), B = P[PUENTE_JROV[1]].clone().setY(0.5), mid = A.clone().lerp(B, 0.5); mid.y = 7;
     ['#ff6b6b', '#ff9f1c', '#ffd23f', '#7ee08a', '#4dabf7', '#b197fc'].forEach((c, k) => {
       const off = new THREE.Vector3((k - 2.5) * 0.12, 0, 0);
       const cur = new THREE.QuadraticBezierCurve3(A.clone().add(off), mid.clone().add(off).setY(mid.y - k * 0.12), B.clone().add(off));

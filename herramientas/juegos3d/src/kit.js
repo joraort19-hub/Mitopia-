@@ -246,7 +246,8 @@ export async function texCriatura(datos, especie) {
   return t;
 }
 export const NOMBRES = {"aeris": "Aeris", "ardita": "Ardita", "aria": "Aria", "aullo": "Aullo", "boti": "Boti", "brinco": "Brinco", "brotin": "Brotín", "burbu": "Burbu", "celeste": "Celeste", "chispita": "Chispita", "croac": "Croac", "draco": "Draco", "flamas": "Flamas", "ignis": "Ignis", "jabato": "Jabato", "keta": "Keta", "kipo": "Kipo", "krok": "Krok", "lanitas": "Lanitas", "melenas": "Melenas", "mono": "Mono", "nebulo": "Nebulo", "nutro": "Nutro", "peco": "Peco", "pelusa": "Pelusa", "pelusi": "Pelusi", "pintas": "Pintas", "pip": "Pip", "pipin": "Pipín", "plumas": "Plumas", "pogu": "Pogu", "pompon": "Pompón", "rino": "Rino", "ruge": "Ruge", "ruko": "Ruko", "rulito": "Rulito", "siseo": "Siseo", "tilo": "Tilo", "trompo": "Trompo", "velo": "Velo", "zafir": "Zafir", "zarpon": "Zarpón", "zen": "Zen", "zig": "Zig", "zumbis": "Zumbis"};
-export const ESPECIES = Object.keys(NOMBRES);
+// v24.8: sin Aria, Lanitas ni Tilo (retiradas en v24.4; sus imágenes ya no existen y salían rotas como rivales)
+export const ESPECIES = Object.keys(NOMBRES).filter((k) => !["aria", "lanitas", "tilo"].includes(k));
 
 // ---------------------------------------------------------------- utilidades
 export const azar = (a, b) => a + Math.random() * (b - a);

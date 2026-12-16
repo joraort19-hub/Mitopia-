@@ -293,3 +293,8 @@ rep('\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()',
 rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[0-5])/,"v24.6")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[0-6])/,"v24.7")')
 open(P,'w').write(s)
 print('ok23')
+# --- paso 24 (v24.8): Gran Tablero 3D de JROV (mejoras/v248.py); aquí solo el pie de versión
+s=open(P).read()
+rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[0-6])/,"v24.7")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[0-7])/,"v24.8")')
+open(P,'w').write(s)
+print('ok24')
