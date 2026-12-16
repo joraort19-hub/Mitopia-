@@ -69,6 +69,8 @@ const TIERRA_JROV = [0, ...Array(12).fill(1), ...Array(8).fill(2), ...Array(4).f
 // atajos y resbalones sobre lo que JROV dibujó: puente de piedra del desierto (pedido por JROV), puente de cristal de hielo, vagoneta de engranes, puente de caramelo al Gran Árbol; el oasis y el dragón te regresan
 const SALTOS_JROV = { 12: 57, 21: 25, 31: 38, 45: 54, 8: 5, 29: 26 };
 const DESC_JROV = { 12: 'Cruzas el puente de piedra del desierto hasta la isla del Gran Árbol', 21: 'Cruzas el puente de cristal de hielo hasta Isla Draco', 31: 'Te subes a la vagoneta de engranes', 45: 'Cruzas el puente de caramelo hasta la isla del Gran Árbol', 8: 'Te quedas a refrescarte en el oasis', 29: 'El dragón estornuda y te sopla hacia atrás' };
+// atajos que solo se abren si llegas con un 6 exacto en el dado (pedido por JROV: el del puente de piedra salta casi todo el tablero)
+const SEIS_JROV = { 12: 'El puente de piedra del desierto solo se cruza si llegas con un 6 exacto. Esta vez sigues tu camino hacia Coralina.' };
 // el arcoíris que cruza sobre el castillo, de la última casilla de Villa Dulce a la isla del Gran Árbol
 const PUENTE_JROV = [53, 54];
 function tiposJROV() {
@@ -77,7 +79,7 @@ function tiposJROV() {
   const N = ANILLO_JROV.length + CENTRO_JROV.length;
   for (let i = 0; i < N; i++) {
     if (i === 0) t.push('inicio'); else if (i === N - 1) t.push('meta');
-    else if (SALTOS_JROV[i] != null) t.push(SALTOS_JROV[i] > i ? 'atajo' : 'resbalon');
+    else if (SALTOS_JROV[i] != null) t.push(SALTOS_JROV[i] > i ? (SEIS_JROV[i] ? 'atajo6' : 'atajo') : 'resbalon');
     else { let c = ciclo[k++ % ciclo.length]; if ((c === 'retrocede' && i < 4) || (c === 'avanza' && i > N - 6)) c = 'mas'; t.push(c); }
   }
   return t;
@@ -86,7 +88,7 @@ function tiposJROV() {
 let TIPOS = TIPOS_ESQUEMA, SALTOS = SALTOS_ESQUEMA, META = 59, DESC = {}, tierraDe = (i) => (i < 56 ? TIERRAS[Math.floor(i / 7)] : TIERRAS[8]);
 const INFO = {
   inicio: ['#7fd17f', '⚑', 'Salida'], mas: ['#ffd23f', '+', 'Bolsa'], menos: ['#ff8a8a', '−', 'Pérdida'], regalo: ['#ff8fc5', '', 'Regalo'],
-  objeto: ['#b197fc', '', 'Objeto'], avanza: ['#7ee08a', '»', 'Avanza'], retrocede: ['#ffb36b', '«', 'Retrocede'], atajo: ['#2fbf71', '↗', 'Atajo'],
+  objeto: ['#b197fc', '', 'Objeto'], avanza: ['#7ee08a', '»', 'Avanza'], retrocede: ['#ffb36b', '«', 'Retrocede'], atajo: ['#2fbf71', '↗', 'Atajo'], atajo6: ['#2fbf71', '6', 'Atajo con 6'],
   resbalon: ['#f06595', '↘', 'Resbalón'], ruleta: ['#4dabf7', '', 'Ruleta'], tormenta: ['#868e96', '', 'Tormenta'], duelo: ['#ff6b6b', '', 'Duelo'],
   estrella: ['#fab005', '★', 'Estrella'], normal: ['#fff4e6', '', 'Descanso'], meta: ['#ffd23f', '♛', 'Meta'],
 };
@@ -304,6 +306,7 @@ export async function iniciar(J) {
   // ---- eventos de casilla
   const sumaBolsa = (j, n) => { j.bolsa = Math.max(0, Math.min(BOLSA_MAX, j.bolsa + n)); if (j.yo) { bolsaChip(); J.puntos = j.bolsa; J.hud.puntos(j.bolsa); } };
   async function evento(j, tipo, prof = 0) {
+    if (tipo === 'atajo6') tipo = j.dado === 6 ? 'atajo' : 'cerrado';
     const ti = tierraDe(j.pos)[1]; const pos3 = j.c.g.position.clone().setY(1.8); const yo = j.yo; const quien = yo ? '' : j.nombre + ': ';
     const ms = yo ? 2000 : 1100;
     if (tipo === 'mas') { const n = elige([500, 1000, 1000, 1500, 2000, 3000]); sumaBolsa(j, n); J.son.fx('punto'); J.part.emite(pos3, { color: ['#ffd23f', '#fff6bf'], n: 18, vel: 4, forma: 'estrella' }); await tarjeta('<span class="ico">💰</span><b>' + quien + '+' + n.toLocaleString('es-MX') + ' Mitopuntos</b><p>' + elige(['Encontraste una bolsita brillante en ' + ti + '.', 'Alguien de ' + ti + ' te dio una propina.', 'Ganaste un concurso en ' + ti + '.']) + '</p>', ms); }
@@ -312,6 +315,7 @@ export async function iniciar(J) {
     else if (tipo === 'objeto') { const r = RAREZAS[pesa(RAREZAS.map((x) => x[1]))][0]; j.objetos.push(r); J.son.fx('fanfarria'); J.part.emite(pos3, { color: ['#b197fc', '#ffd23f', '#fff'], n: 24, vel: 5, forma: 'estrella' }); await tarjeta('<span class="ico">💎</span><b>' + quien + 'Objeto ' + r.toLowerCase() + '</b><p>' + (yo ? 'Un accesorio misterioso de rareza «' + r + '». Lo verás en tu mochila al terminar.' : 'Encontró un accesorio.') + '</p>', yo ? 2300 : 1100); }
     else if (tipo === 'avanza') { const n = 2 + Math.floor(Math.random() * 3); await tarjeta('<span class="ico">⏩</span><b>' + quien + 'Avanza ' + n + '</b><p>Un camino secreto de ' + ti + '.</p>', ms * 0.8); await mover(j, n); }
     else if (tipo === 'retrocede') { const n = 2 + Math.floor(Math.random() * 2); await tarjeta('<span class="ico">⏪</span><b>' + quien + 'Retrocede ' + n + '</b><p>Olvidó algo y regresa por él.</p>', ms * 0.8); await mover(j, -n); }
+    else if (tipo === 'cerrado') { J.son.fx('tic'); await tarjeta('<span class="ico">🌉</span><b>' + quien + 'El puente está cerrado</b><p>' + SEIS_JROV[j.pos] + '</p>', ms * 0.8); }
     else if (tipo === 'atajo') { const d = SALTOS[j.pos]; await tarjeta('<span class="ico">🌈</span><b>' + quien + '¡Atajo!</b><p>' + (DESC[j.pos] || 'Un arcoíris te lleva') + ' hasta la casilla ' + (d + 1) + '.</p>', ms * 0.8); await volar(j, d); }
     else if (tipo === 'resbalon') { const d = SALTOS[j.pos]; await tarjeta('<span class="ico">🍌</span><b>' + quien + '¡Resbalón!</b><p>' + (DESC[j.pos] || 'Se resbala') + ' hasta la casilla ' + (d + 1) + '.</p>', ms * 0.8); await volar(j, d); }
     else if (tipo === 'tormenta') { j.pierde = 1; J.son.fx('mal'); m.sacude(0.25); J.part.emite(pos3, { color: ['#adb5bd', '#ffffff'], n: 20, vel: 3, normal: true }); await tarjeta('<span class="ico">⛈️</span><b>' + quien + 'Tormenta</b><p>Pierde el siguiente turno mientras pasa la lluvia.</p>', ms); }
@@ -390,7 +394,7 @@ export async function iniciar(J) {
       while (otra && !J.terminado && tiros++ < 3) {
         otra = false;
         if (j.yo) { J.hud.ayuda('Tu turno: toca el botón o la barra espaciadora'); await esperarBoton(); J.hud.ayuda(''); } else await espera(350);
-        const n = await tirarDado(j); dado.visible = false;
+        const n = await tirarDado(j); dado.visible = false; j.dado = n;
         await mover(j, n);
         if (j.pos !== META && (await evento(j, TIPOS[j.pos])) === 'otra') otra = true;
         if (j.pos === META) break;
