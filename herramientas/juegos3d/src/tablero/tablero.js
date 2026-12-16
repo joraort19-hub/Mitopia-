@@ -62,12 +62,13 @@ const ANILLO_JROV = [[1022, 1800],
   [1400, 435], [1565, 465], [1625, 490], [1680, 525], [1700, 570], [1670, 612], [1607, 632], [1530, 645],
   [1485, 850], [1540, 885], [1570, 935], [1585, 990], [1605, 1045], [1605, 1100],
   [1425, 1325], [1482, 1378], [1535, 1428], [1608, 1478], [1673, 1528], [1667, 1597], [1615, 1645], [1545, 1697], [1465, 1735]];
-const CENTRO_JROV = [[1185, 1165], [1115, 1212], [1022, 1210], [1022, 1148], [1022, 1030]];
+// el disco de la izquierda (junto al puente de piedra del desierto) también es casilla: rodeas las raíces antes de subir a la META
+const CENTRO_JROV = [[1185, 1165], [1115, 1212], [1022, 1210], [865, 1168], [1022, 1148], [1022, 1030]];
 // tierra de cada casilla según el dibujo (índices de TIERRAS)
-const TIERRA_JROV = [0, ...Array(12).fill(1), ...Array(8).fill(2), ...Array(4).fill(3), ...Array(6).fill(4), ...Array(8).fill(5), ...Array(6).fill(6), ...Array(9).fill(7), ...Array(5).fill(8)];
-// atajos y resbalones sobre lo que JROV dibujó: puente de cristal de hielo, vagoneta de engranes, puente de caramelo al Gran Árbol; el oasis y el dragón te regresan
-const SALTOS_JROV = { 21: 25, 31: 38, 45: 54, 8: 5, 29: 26 };
-const DESC_JROV = { 21: 'Cruzas el puente de cristal de hielo hasta Isla Draco', 31: 'Te subes a la vagoneta de engranes', 45: 'Cruzas el puente de caramelo hasta la isla del Gran Árbol', 8: 'Te quedas a refrescarte en el oasis', 29: 'El dragón estornuda y te sopla hacia atrás' };
+const TIERRA_JROV = [0, ...Array(12).fill(1), ...Array(8).fill(2), ...Array(4).fill(3), ...Array(6).fill(4), ...Array(8).fill(5), ...Array(6).fill(6), ...Array(9).fill(7), ...Array(6).fill(8)];
+// atajos y resbalones sobre lo que JROV dibujó: puente de piedra del desierto (pedido por JROV), puente de cristal de hielo, vagoneta de engranes, puente de caramelo al Gran Árbol; el oasis y el dragón te regresan
+const SALTOS_JROV = { 12: 57, 21: 25, 31: 38, 45: 54, 8: 5, 29: 26 };
+const DESC_JROV = { 12: 'Cruzas el puente de piedra del desierto hasta la isla del Gran Árbol', 21: 'Cruzas el puente de cristal de hielo hasta Isla Draco', 31: 'Te subes a la vagoneta de engranes', 45: 'Cruzas el puente de caramelo hasta la isla del Gran Árbol', 8: 'Te quedas a refrescarte en el oasis', 29: 'El dragón estornuda y te sopla hacia atrás' };
 // el arcoíris que cruza sobre el castillo, de la última casilla de Villa Dulce a la isla del Gran Árbol
 const PUENTE_JROV = [53, 54];
 function tiposJROV() {

@@ -3,7 +3,7 @@ import pathlib,sys
 R=pathlib.Path('/root/w/web/mitopia-web'); FECHA,HORA=sys.argv[1],sys.argv[2]
 art=('<article class="noticia tema-isla" id="n24-8"><div class="noticia-cab"><span class="mo" style="--hoja:url(img/criaturas/m-pompon.webp);--k:2;width:56px" role="img" aria-label="Pompón"></span><div><h3>¡El Gran Tablero ahora es en 3D!</h3><small>Publicado por <b>Don Sabio</b> el <time data-fecha="%s">%s</time> a las %s HM</small></div><button class="meg" data-post="n24-8" aria-label="Me gusta"><i class="ic ic-corazon" aria-hidden="true"></i><span>0</span></button></div><div class="noticia-cuerpo">'
      '<div class="verde"><b>JROV dibujó un tablero nuevo</b> con las 9 tierras en relieve: sales frente al castillo de la Ciudad de los Héroes y llegas a la <b>META</b> bajo el Gran Árbol.</div>'
-     '<p>Cruza el desierto del Oasis, el arrecife de Coralina, la nieve de Aurora, la guarida del dragón, la Caldera, el Pueblo Cempasúchil y Villa Dulce. Hay atajos en el <b>puente de cristal de hielo</b>, la <b>vagoneta de engranes</b> y el <b>puente de caramelo</b>; cuidado con el oasis y con el estornudo del dragón, que te regresan.</p>'
+     '<p>Cruza el desierto del Oasis, el arrecife de Coralina, la nieve de Aurora, la guarida del dragón, la Caldera, el Pueblo Cempasúchil y Villa Dulce. Hay atajos en el <b>puente de piedra del desierto</b> (¡te deja junto a la META!), el <b>puente de cristal de hielo</b>, la <b>vagoneta de engranes</b> y el <b>puente de caramelo</b>; cuidado con el oasis y con el estornudo del dragón, que te regresan.</p>'
      '<p><a class="btn verde-b" href="juego-tablero.html">🎲 Jugar al Gran Tablero</a></p></div></article>')%(FECHA,FECHA,HORA)
 for f in ['noticias.html','index.html']:
     p=R/f; s=p.read_text()
