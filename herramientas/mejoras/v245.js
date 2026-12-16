@@ -51,7 +51,7 @@ var nuevo=function(a0){var b1=foto();for(var k in b1)if((b1[k]|0)>(a0[k]|0))retu
 var premio=function(o,obj,msg,rk){var TT=["¡Ganaste Mitopuntos!","¡Ganaste Mitopuntos!","¡Te tocó algo de comer!","¡Ganaste Mitopuntos!","¡Uy, nada esta vez!","¡Te tocó un pincel!","¡¡Muchos Mitopuntos!!","¡¡PREMIO MAYOR!!"],MP=[5e3,1e4,0,25e3,0,0,5e4,1e5],t=obj?obj.split(":"):null,ic,nom,bts=[{txt:"Seguir",cls:""}],quedan=$rmax-$rg(rk);
   if(t&&h[t[0]]&&h[t[0]][t[1]]){ic=K(t[0],t[1],96);nom=h[t[0]][t[1]][0];bts.push(t[0]==="com"?{txt:"Ir a la mochila",cls:"verde-b",href:"mochila.html"}:{txt:"Ir a la Piscina Arcoíris",cls:"verde-b",href:"fuente.html"})}
   else if(o===4){ic='<span class="nada245" aria-hidden="true">'+N("nube")+"</span>";nom="Mañana tendrás más suerte"}
-  else{ic='<span class="mpm245" aria-hidden="true"><span class="moneda"></span></span>';nom=q(MP[o])+" Mitopuntos"}
+  else{ic='<span class="mpm245'+(MP[o]>=5e4?" bolsa":MP[o]>=25e3?" pila":"")+'" aria-hidden="true"><span class="moneda"></span></span>';nom=q(MP[o])+" Mitopuntos"}
   quedan>0&&bts.push({txt:"Girar otra vez",cls:"azul",fn:function(){setTimeout(function(){var a=p('#rueda-dyn a[href*="accion=rueda"]');a&&a.click()},60)}});
   Te({titulo:TT[o]||"¡Premio!",icono:ic,nombre:nom,texto:msg,tipo:"rueda",html:'<span class="rz245 rueda245">'+b(($rn[rk]||["Rueda"])[0])+"</span>",botones:bts})};
 var gira=function(o,rk){var op=SL.map(function(v,i){return v===o?i:-1}).filter(function(i){return i>=0});return W5&&op.length?W5.gira(op[Math.floor(Math.random()*op.length)],4200):Promise.resolve()};
@@ -76,6 +76,8 @@ z.addEventListener("click",function(e){if(e.defaultPrevented||e.button||e.metaKe
 z.addEventListener("submit",function(e){var f=e.target;if(!f||!f.getAttribute||(f.method||"get").toLowerCase()!=="get")return;var u;try{u=new URL(f.getAttribute("action")||location.href,location.href)}catch(er){return}if(u.pathname===location.pathname&&(f.querySelector('[name="accion"]')||f.classList.contains("auto-envio")||f.querySelector(".auto-envio")))guarda()});
 z.addEventListener("change",function(e){var s=e.target;s&&s.classList&&s.classList.contains("auto-envio")&&guarda()},!0);
 var vuelve=function(){var v;try{v=JSON.parse(sessionStorage.getItem(SK)||"null");sessionStorage.removeItem(SK)}catch(e){}if(!v||v.p!==location.pathname||Date.now()-v.t>20000||!(v.y>40))return;
+  /* v24.7: si hay ancla (el botón que tocaste), la posición la pone restaura() al revelar, por elemento y no por píxeles */
+  try{var u7=JSON.parse(sessionStorage.getItem(POS246)||"{}").__ult;if(u7&&u7.p===location.pathname&&Date.now()-u7.ts<2e4&&u7.v&&u7.v.r){vuelve247=1;return}}catch(e){}
   vuelto246=1;var y=v.y,ir=function(){Math.abs(scrollY-y)>4&&scrollTo(0,Math.min(y,z.documentElement.scrollHeight-innerHeight))};ir();requestAnimationFrame(ir);setTimeout(ir,120);addEventListener("load",ir,{once:!0});
   var av=p("#aviso");if(av&&!av.hidden&&v.y>160){av.classList.add("flota245");av.setAttribute("tabindex","-1");var q0=function(){av.classList.add("sale245");setTimeout(function(){av.hidden=!0;av.classList.remove("flota245","sale245")},400)};av.addEventListener("click",q0);setTimeout(q0,av.classList.contains("mal")?9000:6500)}};
 
@@ -114,7 +116,7 @@ var bloqueo=function(){if(!x||!ses()||_==="entrar")return;var K5="mitopia_bloq24
   V.nube(8000).then(function(ctx){if(!ctx)return;return V.rpc(ctx,"mi_bloqueo").then(function(d){try{sessionStorage.setItem(K5,JSON.stringify({t:Date.now(),d:d}))}catch(e){}pinta(d)})}).catch(function(){})};
 
 /* v24.6: la posición al recargar o volver la pone el portal, no el navegador: el navegador la ponía antes de que la página estuviera completa y quedaba unos píxeles (o media página) movida */
-var POS246="mitopia_pos246",posK=function(){return location.pathname+location.search},vuelto246=0,meta246=null,toco246=0;
+var vuelve247=0,POS246="mitopia_pos246",posK=function(){return location.pathname+location.search},vuelto246=0,meta246=null,toco246=0;
 try{history.scrollRestoration="manual"}catch(e){}
 /* además de los píxeles se guarda el elemento que estaba a media pantalla: si arriba cambió algo (el dicho del tendero, un vendedor ambulante) se vuelve a ese elemento */
 var ruta246=function(e){var r=[];while(e&&e!==z.body&&e.nodeType===1){if(e.id){r.unshift("#"+e.id);break}var k=e.tagName+"."+(e.classList[0]||""),i=0,s=e;while(s=s.previousElementSibling)s.tagName+"."+(s.classList[0]||"")===k&&i++;r.unshift([k,i]);e=e.parentElement}return r};
@@ -123,9 +125,18 @@ var busca246=function(r){var e=z.body;for(var j=0;j<r.length&&e;j++){var q=r[j];
 var fijo246=function(e){while(e&&e!==z.body&&e.parentElement){if(!(e instanceof HTMLElement)){e=e.parentElement;continue}var cs=getComputedStyle(e),q=cs.position,d=cs.display;if(q!=="absolute"&&q!=="fixed"&&q!=="sticky"&&d.indexOf("inline")<0&&d!=="contents"&&d.indexOf("table-")<0)break;e=e.parentElement}return e};
 var arriba246=function(e){var y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y};
 var firma246=function(e){return(e.textContent||"").replace(/\s+/g," ").trim().slice(0,40)};
-addEventListener("pagehide",function(){try{var o=JSON.parse(sessionStorage.getItem(POS246)||"{}"),v={y:Math.round(scrollY)},e=z.elementFromPoint(innerWidth/2,innerHeight/2);e=e&&fijo246(e);if(e&&e!==z.body&&e!==z.documentElement){v.r=ruta246(e);v.t=Math.round(arriba246(e)-scrollY);v.f=firma246(e)}delete o[posK()];o[posK()]=v;var k=Object.keys(o);k.length>40&&delete o[k[0]];sessionStorage.setItem(POS246,JSON.stringify(o))}catch(e){}});
+addEventListener("pagehide",function(){try{var o=JSON.parse(sessionStorage.getItem(POS246)||"{}"),v={y:Math.round(scrollY)},e=z.elementFromPoint(innerWidth/2,innerHeight/2);e=e&&fijo246(e);if(e&&e!==z.body&&e!==z.documentElement){v.r=ruta246(e);v.t=Math.round(arriba246(e)-scrollY);v.f=firma246(e)}delete o[posK()];o[posK()]=v;var vb=v,u7=window.__toque247;if(u7&&Date.now()-u7.t<5e3&&u7.e.isConnected){var rb=u7.e.getBoundingClientRect();rb.height&&rb.bottom>0&&rb.top<innerHeight&&(vb={y:v.y,r:ruta246(u7.e),t:Math.round(arriba246(u7.e)-scrollY),f:firma246(u7.e)})}
+  z.documentElement.classList.contains("cargando245")||(delete o.__ult,o.__ult={p:location.pathname,v:vb,ts:Date.now()});var k=Object.keys(o);k.length>41&&delete o[k[0]==="__ult"?k[1]:k[0]];sessionStorage.setItem(POS246,JSON.stringify(o))}catch(e){}});
+/* v24.7: el botón que tocaste es el ancla si la acción vuelve a esta misma página */
+addEventListener("click",function(ev){var e=ev.target&&ev.target.closest&&ev.target.closest("button,input[type=submit],[role=button],a");e&&(window.__toque247={e:e,t:Date.now()})},!0);
 ["wheel","touchstart","keydown","mousedown"].forEach(function(n){addEventListener(n,function(){toco246=1},{passive:!0,once:!0})});
-var restaura=function(){if(vuelto246)return;var t="";try{t=(performance.getEntriesByType("navigation")[0]||{}).type||""}catch(e){}if(t!=="reload"&&t!=="back_forward")return;var v,y;try{v=JSON.parse(sessionStorage.getItem(POS246)||"{}")[posK()]}catch(e){}if(!v)return;y=typeof v==="number"?v:v.y;if(!(y>0))return;if(v.r){var e=busca246(v.r);if(e&&firma246(e)===v.f&&isFinite(v.t)){var y2=Math.round(arriba246(e)-v.t);isFinite(y2)&&(y=Math.max(0,y2))}}meta246=y;scrollTo(0,y);
+var restaura=function(){if(vuelto246)return;var t="";try{t=(performance.getEntriesByType("navigation")[0]||{}).type||""}catch(e){}var v,y,o={};try{o=JSON.parse(sessionStorage.getItem(POS246)||"{}")}catch(e){}
+  /* v24.7: una acción que vuelve a la misma página con su aviso (guardar, me gusta, cocinar, colgar un listón…) te deja donde estabas; el aviso flota abajo */
+  if(t==="navigate"){var q=new URLSearchParams(location.search),u=o.__ult;if(!((q.has("aviso")||vuelve247)&&u&&u.p===location.pathname&&Date.now()-u.ts<2e4&&u.v))return;v=u.v;var av=p("#aviso");av&&!av.hidden&&av.classList.add("flota247")}
+  else if(t!=="reload"&&t!=="back_forward")return;else v=o[posK()];if(!v)return;y=typeof v==="number"?v:v.y;if(!(y>0))return;if(v.r){var e=busca246(v.r);
+  /* v24.7: si arriba apareció algo nuevo (tu listón, una receta) el camino cambia: se busca el mismo elemento por su texto dentro del mismo bloque, el más cercano a donde estaba */
+  if(!(e&&firma246(e)===v.f)&&v.f){e=null;var r0=typeof v.r[0]==="string"?z.getElementById(v.r[0].slice(1)):z.body,ul=v.r[v.r.length-1],tg=ul&&typeof ul!=="string"?ul[0].split(".")[0]:"";if(r0&&tg){var mj=1e9;[].forEach.call(r0.getElementsByTagName(tg),function(c){if(firma246(c)===v.f){var d=Math.abs(arriba246(c)-v.t-y);d<mj&&(mj=d,e=c)}})}}
+  if(e&&firma246(e)===v.f&&isFinite(v.t)){var y2=Math.round(arriba246(e)-v.t);isFinite(y2)&&(y=Math.max(0,y2))}}meta246=y;scrollTo(0,y);
   addEventListener("load",function(){toco246||Math.abs(scrollY-meta246)<=2||scrollTo(0,meta246)},{once:!0})};
 /* se muestra cuando ya está todo: las letras (Fredoka, Comic Neue) y el catálogo de objetos (puestos, tiendas), que llega después */
 var listo=function(){var hecho=0,fin=function(){if(hecho)return;hecho=1;try{restaura()}catch(e){}z.documentElement.classList.remove("cargando245")},esp=[],f=z.fonts;

@@ -65,7 +65,7 @@ async def main():
     await fija('c.clasico.cosas["cof-nieve"]=1;c.clasico.visTie=c.clasico.visTie||{};c.clasico.visTie.aurora=1')
     await ir('curiosidades.html?ver=cof&accion=cosa_usa&k=cof-nieve',1500);a=await ev('(document.querySelector("#aviso")||{}).textContent||""');chk('el cofre de Aurora abre sin llave (Aurora visitada)','se abrió' in a,a)
     await ir('index.html',1300);chk('pie con v24.4 o posterior',await ev('/v24\\.[4-9]/.test(document.body.innerText)'))
-    chk('noticia v24.4 en la portada',await ev('!!document.getElementById("n24-4")'))
+    await ir('noticias.html',1300);chk('noticia v24.4 en Noticias (la portada guarda solo las más nuevas)',await ev('!!document.getElementById("n24-4")'))
     chk('sin insignias pixeladas en el pie',await ev('!document.querySelector(".botones88")'))
     rot=[u for u in rotas if 'mitopia.test' in u]
     chk('sin imágenes ni archivos rotos',not rot,rot[:8])

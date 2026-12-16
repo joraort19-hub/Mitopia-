@@ -1,0 +1,148 @@
+/* v24.7 · iconos a color dibujados por JROV (84). Solo los que tienen dibujo; el resto sigue con su icono de línea */
+.ic:is(.ic-arbol,.ic-ayuda,.ic-banco,.ic-bolsa,.ic-caja,.ic-calendario,.ic-campana,.ic-carpa,.ic-casa,.ic-cerrar,.ic-comida,.ic-control,.ic-corazon,.ic-cuadro,.ic-engrane,.ic-estrella,.ic-feliz,.ic-flecha,.ic-foco,.ic-gota,.ic-hoja,.ic-huella,.ic-isla,.ic-jabon,.ic-jascenso,.ic-jasteroides,.ic-jcalaveritas,.ic-jcoco,.ic-jcoro,.ic-jdunas,.ic-jespiritus,.ic-jfantasmas,.ic-jguardianes,.ic-jjuguetes,.ic-jlava,.ic-jluciernagas,.ic-jmemoplaza,.ic-jmemorama,.ic-jmeteoritos,.ic-jnado,.ic-jpatinaje,.ic-jpelota,.ic-jpetalos,.ic-jrebotecoco,.ic-jrebotelago,.ic-jritmo,.ic-jsaltos,.ic-jtorre,.ic-jtrineo,.ic-jvagoneta,.ic-jvuelohada,.ic-libro,.ic-luna,.ic-lupa,.ic-mapa,.ic-media,.ic-mochila,.ic-nube,.ic-ojo,.ic-pastel,.ic-percha,.ic-periodico,.ic-personas,.ic-pincel,.ic-plato,.ic-pluma,.ic-raura,.ic-rayo,.ic-rcabeza,.ic-rcara,.ic-rcuello,.ic-regalo,.ic-respalda,.ic-rmano,.ic-rpies,.ic-rropa,.ic-rueda,.ic-salir,.ic-sol,.ic-tienda,.ic-triste,.ic-trofeo,.ic-volver,.ic-zzz){background:var(--ic247) center/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;filter:none}
+.ic-arbol{--ic247:url(img/ic/arbol.webp)}
+.ic-ayuda{--ic247:url(img/ic/ayuda.webp)}
+.ic-banco{--ic247:url(img/ic/banco.webp)}
+.ic-bolsa{--ic247:url(img/ic/bolsa.webp)}
+.ic-caja{--ic247:url(img/ic/caja.webp)}
+.ic-calendario{--ic247:url(img/ic/calendario.webp)}
+.ic-campana{--ic247:url(img/ic/campana.webp)}
+.ic-carpa{--ic247:url(img/ic/carpa.webp)}
+.ic-casa{--ic247:url(img/ic/casa.webp)}
+.ic-cerrar{--ic247:url(img/ic/cerrar.webp)}
+.ic-comida{--ic247:url(img/ic/comida.webp)}
+.ic-control{--ic247:url(img/ic/control.webp)}
+.ic-corazon{--ic247:url(img/ic/corazon.webp)}
+.ic-cuadro{--ic247:url(img/ic/cuadro.webp)}
+.ic-engrane{--ic247:url(img/ic/engrane.webp)}
+.ic-estrella{--ic247:url(img/ic/estrella.webp)}
+.ic-feliz{--ic247:url(img/ic/feliz.webp)}
+.ic-flecha{--ic247:url(img/ic/flecha.webp)}
+.ic-foco{--ic247:url(img/ic/foco.webp)}
+.ic-gota{--ic247:url(img/ic/gota.webp)}
+.ic-hoja{--ic247:url(img/ic/hoja.webp)}
+.ic-huella{--ic247:url(img/ic/huella.webp)}
+.ic-isla{--ic247:url(img/ic/isla.webp)}
+.ic-jabon{--ic247:url(img/ic/jabon.webp)}
+.ic-jascenso{--ic247:url(img/ic/jascenso.webp)}
+.ic-jasteroides{--ic247:url(img/ic/jasteroides.webp)}
+.ic-jcalaveritas{--ic247:url(img/ic/jcalaveritas.webp)}
+.ic-jcoco{--ic247:url(img/ic/jcoco.webp)}
+.ic-jcoro{--ic247:url(img/ic/jcoro.webp)}
+.ic-jdunas{--ic247:url(img/ic/jdunas.webp)}
+.ic-jespiritus{--ic247:url(img/ic/jespiritus.webp)}
+.ic-jfantasmas{--ic247:url(img/ic/jfantasmas.webp)}
+.ic-jguardianes{--ic247:url(img/ic/jguardianes.webp)}
+.ic-jjuguetes{--ic247:url(img/ic/jjuguetes.webp)}
+.ic-jlava{--ic247:url(img/ic/jlava.webp)}
+.ic-jluciernagas{--ic247:url(img/ic/jluciernagas.webp)}
+.ic-jmemoplaza{--ic247:url(img/ic/jmemoplaza.webp)}
+.ic-jmemorama{--ic247:url(img/ic/jmemorama.webp)}
+.ic-jmeteoritos{--ic247:url(img/ic/jmeteoritos.webp)}
+.ic-jnado{--ic247:url(img/ic/jnado.webp)}
+.ic-jpatinaje{--ic247:url(img/ic/jpatinaje.webp)}
+.ic-jpelota{--ic247:url(img/ic/jpelota.webp)}
+.ic-jpetalos{--ic247:url(img/ic/jpetalos.webp)}
+.ic-jrebotecoco{--ic247:url(img/ic/jrebotecoco.webp)}
+.ic-jrebotelago{--ic247:url(img/ic/jrebotelago.webp)}
+.ic-jritmo{--ic247:url(img/ic/jritmo.webp)}
+.ic-jsaltos{--ic247:url(img/ic/jsaltos.webp)}
+.ic-jtorre{--ic247:url(img/ic/jtorre.webp)}
+.ic-jtrineo{--ic247:url(img/ic/jtrineo.webp)}
+.ic-jvagoneta{--ic247:url(img/ic/jvagoneta.webp)}
+.ic-jvuelohada{--ic247:url(img/ic/jvuelohada.webp)}
+.ic-libro{--ic247:url(img/ic/libro.webp)}
+.ic-luna{--ic247:url(img/ic/luna.webp)}
+.ic-lupa{--ic247:url(img/ic/lupa.webp)}
+.ic-mapa{--ic247:url(img/ic/mapa.webp)}
+.ic-media{--ic247:url(img/ic/media.webp)}
+.ic-mochila{--ic247:url(img/ic/mochila.webp)}
+.ic-nube{--ic247:url(img/ic/nube.webp)}
+.ic-ojo{--ic247:url(img/ic/ojo.webp)}
+.ic-pastel{--ic247:url(img/ic/pastel.webp)}
+.ic-percha{--ic247:url(img/ic/percha.webp)}
+.ic-periodico{--ic247:url(img/ic/periodico.webp)}
+.ic-personas{--ic247:url(img/ic/personas.webp)}
+.ic-pincel{--ic247:url(img/ic/pincel.webp)}
+.ic-plato{--ic247:url(img/ic/plato.webp)}
+.ic-pluma{--ic247:url(img/ic/pluma.webp)}
+.ic-raura{--ic247:url(img/ic/raura.webp)}
+.ic-rayo{--ic247:url(img/ic/rayo.webp)}
+.ic-rcabeza{--ic247:url(img/ic/rcabeza.webp)}
+.ic-rcara{--ic247:url(img/ic/rcara.webp)}
+.ic-rcuello{--ic247:url(img/ic/rcuello.webp)}
+.ic-regalo{--ic247:url(img/ic/regalo.webp)}
+.ic-respalda{--ic247:url(img/ic/respalda.webp)}
+.ic-rmano{--ic247:url(img/ic/rmano.webp)}
+.ic-rpies{--ic247:url(img/ic/rpies.webp)}
+.ic-rropa{--ic247:url(img/ic/rropa.webp)}
+.ic-rueda{--ic247:url(img/ic/rueda.webp)}
+.ic-salir{--ic247:url(img/ic/salir.webp)}
+.ic-sol{--ic247:url(img/ic/sol.webp)}
+.ic-tienda{--ic247:url(img/ic/tienda.webp)}
+.ic-triste{--ic247:url(img/ic/triste.webp)}
+.ic-trofeo{--ic247:url(img/ic/trofeo.webp)}
+.ic-volver{--ic247:url(img/ic/volver.webp)}
+.ic-zzz{--ic247:url(img/ic/zzz.webp)}
+.medalla236:not(.t0):not(.t1):not(.t2) .ic{filter:grayscale(1)}
+.ins240 .ic:is(.ic-arbol,.ic-ayuda,.ic-banco,.ic-bolsa,.ic-caja,.ic-calendario,.ic-campana,.ic-carpa,.ic-casa,.ic-cerrar,.ic-comida,.ic-control,.ic-corazon,.ic-cuadro,.ic-engrane,.ic-estrella,.ic-feliz,.ic-flecha,.ic-foco,.ic-gota,.ic-hoja,.ic-huella,.ic-isla,.ic-jabon,.ic-jascenso,.ic-jasteroides,.ic-jcalaveritas,.ic-jcoco,.ic-jcoro,.ic-jdunas,.ic-jespiritus,.ic-jfantasmas,.ic-jguardianes,.ic-jjuguetes,.ic-jlava,.ic-jluciernagas,.ic-jmemoplaza,.ic-jmemorama,.ic-jmeteoritos,.ic-jnado,.ic-jpatinaje,.ic-jpelota,.ic-jpetalos,.ic-jrebotecoco,.ic-jrebotelago,.ic-jritmo,.ic-jsaltos,.ic-jtorre,.ic-jtrineo,.ic-jvagoneta,.ic-jvuelohada,.ic-libro,.ic-luna,.ic-lupa,.ic-mapa,.ic-media,.ic-mochila,.ic-nube,.ic-ojo,.ic-pastel,.ic-percha,.ic-periodico,.ic-personas,.ic-pincel,.ic-plato,.ic-pluma,.ic-raura,.ic-rayo,.ic-rcabeza,.ic-rcara,.ic-rcuello,.ic-regalo,.ic-respalda,.ic-rmano,.ic-rpies,.ic-rropa,.ic-rueda,.ic-salir,.ic-sol,.ic-tienda,.ic-triste,.ic-trofeo,.ic-volver,.ic-zzz){filter:drop-shadow(0 1px 0 #fff8)}
+/* moneda MP de JROV; premios medianos con la pila y grandes con la bolsa */
+.moneda{background:url(img/ui/mp-moneda.webp) center/contain no-repeat!important;border:0!important;border-radius:0!important}
+.mpm245.pila .moneda{background-image:url(img/ui/mp-pila.webp)!important}
+.mpm245.bolsa .moneda{background-image:url(img/ui/mp-bolsa.webp)!important}
+/* piezas por capas (escudos, marcos de medalla) */
+.capa247{position:relative;display:inline-block;line-height:0;vertical-align:middle}
+.capa247 .b247{position:relative;z-index:1;display:block;width:100%;height:100%;max-width:none}
+.capa247 .fx247{position:absolute;z-index:0;max-width:none;pointer-events:none;animation:brillo244 3.4s ease-in-out infinite}
+.capa247 .ci247{position:absolute;z-index:2;max-width:none;pointer-events:none}
+.capa247 .tx247{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;font:700 var(--tx247,15px)/1 var(--red,inherit);color:#4a2a10;text-shadow:0 1px 0 #fff8;padding-bottom:3%}
+.quieto .capa247 .fx247{animation:none;opacity:.8}
+@media (prefers-reduced-motion:reduce){.capa247 .fx247{animation:none;opacity:.8}}
+/* escudos de antigüedad en los sellos de visita */
+.sellos236{gap:10px 6px}
+.sellos236 li.esc247{width:86px}
+.sellos236 li.esc247 .capa247{width:70px;margin:0 auto 4px;display:block;transition:transform .2s}
+.sellos236 li.esc247:not(.ok) .capa247{filter:grayscale(1);opacity:.42}
+.sellos236 li.esc247.sig .capa247{filter:grayscale(.5);opacity:.85;animation:sig247 2.4s ease-in-out infinite}
+.sellos236 li.esc247.ok:hover .capa247{transform:translateY(-3px) rotate(-3deg)}
+@keyframes sig247{50%{transform:translateY(-3px)}}
+.quieto .sellos236 li.esc247.sig .capa247{animation:none}
+/* medallas de logros */
+.med247{display:inline-block;flex:0 0 auto;width:var(--m247,62px)}
+.logro236 .med247{--m247:64px}
+.resumen236 .med247{--m247:58px}
+.med247 .capa247{width:100%}
+.med247 .hue247{position:absolute;z-index:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffdf6,#f1e2c4);display:grid;place-items:center;overflow:hidden}
+.med247 .hue247 img{width:74%;height:74%;object-fit:contain;display:block}
+.med247.t-1 .capa247{filter:grayscale(1);opacity:.5}
+html.noche .med247 .hue247{background:radial-gradient(circle at 40% 35%,#4b4470,#2c2747)}
+/* insignias de rango */
+.rangos247{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:4px 0 14px}
+.rangos247 figure{margin:0;width:104px;text-align:center}
+.rangos247 img{display:block;margin:0 auto 4px;width:64px;height:64px}
+.rangos247 figcaption b{display:block;font-size:.82rem;line-height:1.15}
+.rangos247 figcaption small{font-size:.72rem;opacity:.75}
+.rangos247 .no img{filter:grayscale(1);opacity:.45}
+.rangos247 .aqui img{filter:drop-shadow(0 0 8px #ffd76a)}
+.rangos247 .aqui b{color:var(--titulo,#204c6f)}
+.pas-cab img.rng247{width:56px;height:56px;flex:none}
+/* medallas del pasaporte */
+.medalla img.pas247{display:block;width:64px;height:64px;object-fit:contain;margin:0 auto 6px}
+/* los sellos de visita ya no llevan el círculo de antes detrás del escudo */
+.sellos236 li.esc247 span.capa247{width:70px;height:auto;line-height:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:inherit;font-size:inherit}
+.sellos236 li.esc247.ok span.capa247{transform:none}
+/* medallas del pasaporte que faltan: en gris */
+.medalla:not(.ganada) .ic{filter:grayscale(1);opacity:.5}
+/* todas las medallas de logros con el mismo alto (el marco de oro es más ancho por los laureles) */
+.med247{width:auto}
+.med247 .capa247{height:var(--m247,62px);width:auto}
+/* botón de cerrar del vendedor ambulante con el dibujo de JROV (antes la × casi no se veía de noche) */
+#ambulante>button{font-size:0!important;background:#fff url(img/ic/cerrar.webp) center/64% no-repeat!important}
+/* mismo alto para todos los escudos: las cifras de abajo quedan alineadas */
+.sellos236 li.esc247 span.capa247{height:78px;width:auto}
+/* aviso flotante: aparece abajo, encima de la barra del celular, sin mover nada de la página */
+html.vivo247 #aviso:not([data-quieto247]),#aviso.flota247{position:fixed;left:50%;bottom:calc(var(--abajo247,0px) + 14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:95;margin:0;width:max-content;max-width:min(560px,calc(100vw - 24px));box-shadow:0 10px 28px rgba(20,8,30,.35);cursor:pointer;animation:entra247 .26s ease-out both}
+html.vivo247 #aviso.sale247:not([data-quieto247]){animation:sale247 .3s ease-in both}
+@keyframes entra247{from{opacity:0;transform:translate(-50%,14px)}}
+@keyframes sale247{to{opacity:0;transform:translate(-50%,14px)}}
+@media (prefers-reduced-motion:reduce){html.vivo247 #aviso,#aviso.flota247{animation:none!important}}

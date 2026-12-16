@@ -285,3 +285,11 @@ rep('m.innerHTML=y+\'<p class="colorear-nom">\'','m.innerHTML=\'<div class="col-
 rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[0-4])/,"v24.5")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[0-5])/,"v24.6")')
 open(P,'w').write(s)
 print('ok22')
+# --- paso 23 (v24.7): gráficos de interfaz de JROV: escudos de antigüedad, medallas de logros, rangos, pasaporte (herramientas/mejoras/v247.js; imágenes con ui247/assets.py)
+s=open(P).read()
+_c=_js.load(open('/root/w/ui247/site/caja247.json'));_c={k:v for k,v in _c.items() if not k.startswith(('ic-','app-'))}
+_m=(_pl.Path('/root/w/mejoras/v247.js')).read_text().replace('__CAJA247__',_js.dumps(_c,separators=(',',':')))
+rep('\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()','\n'+_m+'\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()')
+rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[0-5])/,"v24.6")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[0-6])/,"v24.7")')
+open(P,'w').write(s)
+print('ok23')

@@ -30,7 +30,7 @@ async def main():
     # 2) scroll se queda al cuidar
     await pg.set_viewport_size({'width':1280,'height':500}); await pg.evaluate("document.querySelectorAll('.dlg').forEach(e=>e.remove())"); await pg.evaluate("scrollTo(0,420)"); y0=await pg.evaluate("scrollY")
     async with pg.expect_navigation(): await pg.evaluate("document.querySelector('.cuida245 a.btn.rosa').click()")
-    await pg.wait_for_timeout(700); y1=await pg.evaluate("scrollY"); fl=await pg.evaluate("!!document.querySelector('#aviso.flota245')")
+    await pg.wait_for_timeout(700); y1=await pg.evaluate("scrollY"); fl=await pg.evaluate("(function(a){return !!a&&!a.hidden&&getComputedStyle(a).position==='fixed'&&a.getBoundingClientRect().bottom<=innerHeight&&a.getBoundingClientRect().top>=0})(document.getElementById('aviso'))")
     ok(abs(y1-y0)<30,'la página se queda donde estaba al cuidar (%d→%d)'%(y0,y1)); ok(fl,'el aviso flota a la vista')
     # 3) comidas especiales
     def conAmb(st): st['inv']['inv']['ambrosia']=2; st['inv']['inv']['pz_pan_oro']=1
