@@ -1,5 +1,5 @@
 #!/bin/bash
-for t in /root/w/rrc/tierras_prueba.py /root/w/rrc/ruedas3_prueba.py /root/w/mejoras/v236_prueba.py /root/w/mejoras/v237_prueba.py /root/w/mejoras/v238_prueba.py /root/w/mejoras/v240_prueba.py /root/w/mejoras/v244_prueba.py /root/w/mejoras/v245_prueba.py /root/w/mejoras/v246_prueba.py /root/w/mejoras/v247_prueba.py; do
+for t in /root/w/rrc/tierras_prueba.py /root/w/rrc/ruedas3_prueba.py /root/w/mejoras/v236_prueba.py /root/w/mejoras/v237_prueba.py /root/w/mejoras/v238_prueba.py /root/w/mejoras/v240_prueba.py /root/w/mejoras/v244_prueba.py /root/w/mejoras/v245_prueba.py /root/w/mejoras/v246_prueba.py /root/w/mejoras/v247_prueba.py /root/w/mejoras/v249_prueba.py; do
   (cd $(dirname $t) && timeout 600 python3 $t > /tmp/t-$(basename $t).log 2>&1); echo "$(basename $t) exit=$? mal=$(grep -c '^MAL\|✗' /tmp/t-$(basename $t).log) $(tail -1 /tmp/t-$(basename $t).log | cut -c1-150)"
 done
 cd /home/user/mitop-a/herramientas/prueba-nube
