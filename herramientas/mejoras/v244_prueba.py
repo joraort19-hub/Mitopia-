@@ -21,7 +21,7 @@ async def main():
     await ir('index.html',1300)
     q=await ev('MITOPIA_V244.quita');viejo=sorted(q)[0];viejo2=sorted(q)[5]
     chk('1,851 accesorios en la lista de retiro',len(q)==1851,len(q))
-    chk('43 especies, sin Aria/Lanitas/Tilo',await ev('Object.keys(MDAT.esp).length===43&&!("aria" in MDAT.esp&&Object.keys(MDAT.esp).indexOf("aria")>=0)&&Object.keys(MDAT.esp).indexOf("tilo")<0'))
+    chk('37 especies, sin Aria/Lanitas/Tilo',await ev('Object.keys(MDAT.esp).length===37&&!("aria" in MDAT.esp&&Object.keys(MDAT.esp).indexOf("aria")>=0)&&Object.keys(MDAT.esp).indexOf("tilo")<0'))
     # 1) reembolso de accesorios y curiosidades; especie retirada
     await fija('c.owned.push(%s,%s);c.pets[0].acc.cabeza=%s;c.cajaFuerte["acc:%s"]=2;c.clasico.cosas={"juguete-pelota":2,"lla-nieve":1,"rec-isla":1,"cof-bosque":1};c.clasico.frutales=[{id:"x"}];c.pets[0].species="tilo";c.clasico.m244={}'%(json.dumps(viejo),json.dumps(viejo2),json.dumps(viejo),viejo2))
     m0=await ev('MITOPIA_V236.mp()')
@@ -31,7 +31,7 @@ async def main():
     chk('accesorios viejos fuera (vestidor, criatura y caja fuerte)',st['owned']==0 and st['acc']=='' and st['caja']==0,st)
     chk('se devolvió lo que costaron los accesorios + curiosidades',st['mp']-m0>=esper and st['mp']-m0<=esper+40000,(st['mp']-m0,esper))
     chk('Curiosidades: quedan recuerdos y cofres (arte de JROV); llaves fuera',st['cosas']=={'rec-isla':1,'cof-bosque':1} and st['fr']==0,st)
-    chk('Tilo pasa a Boti',st['sp']=='boti' and st['antes']=='tilo',st)
+    chk('Tilo pasa a Nébulo',st['sp']=='nebulo' and st['antes']=='tilo',st)
     avs=await ev('[...document.querySelectorAll(".avisos236,.aviso236,[class*=avisos]")].map(e=>e.innerText).join(" | ")')
     chk('avisos de retiro y de especie',('Accesorios con arte nuevo' in avs) and ('nueva especie' in avs) and ('Curiosidades' in avs),avs[:400])
     await ir('vestidor.html',1200);m1=await ev('MITOPIA_V236.mp()');chk('el reembolso no se repite',m1==st['mp'],(m1,st['mp']))
@@ -59,12 +59,12 @@ async def main():
     await ir('boutique.html',1200);chk('Boutique: índice con arte de JROV',await ev('/accesorios con arte de JROV/.test(document.body.innerText)'))
     await ir('boutique-varios-1.html',1500);chk('Boutique «cabeza, cara, cuello y pies» con tarjetas',await ev('document.querySelectorAll(".tarjeta").length')>=5)
     await ir('adoptar.html',1200);chk('Refugio sin Aria, Lanitas ni Tilo',await ev('!document.querySelector("[data-esp=aria],[data-esp=lanitas],[data-esp=tilo]")'))
-    await ir('especies.html',1200);chk('Especies: 43',await ev('document.querySelectorAll(".mitpets245 a.mp245").length===43&&!document.getElementById("tilo")&&!document.querySelector("#tilo,[data-id=tilo],a[href$=\'#tilo\']")'))
+    await ir('especies.html',1200);chk('Especies: 37',await ev('document.querySelectorAll(".mitpets245 a.mp245").length===37&&!document.getElementById("tilo")&&!document.querySelector("#tilo,[data-id=tilo],a[href$=\'#tilo\']")'))
     await ir('curiosidades.html',1500);chk('Curiosidades: sin juguetes ni libros',await ev('!/juguetes, libros/.test(document.body.innerText)'))
     await ir('curiosidades.html?ver=cof',1500);chk('Curiosidades: 4 cofres con dibujo de JROV',await ev('document.querySelectorAll("#curiosidades-dyn svg image[href*=cofre]").length')>=4)
     await fija('c.clasico.cosas["cof-nieve"]=1;c.clasico.visTie=c.clasico.visTie||{};c.clasico.visTie.aurora=1')
     await ir('curiosidades.html?ver=cof&accion=cosa_usa&k=cof-nieve',1500);a=await ev('(document.querySelector("#aviso")||{}).textContent||""');chk('el cofre de Aurora abre sin llave (Aurora visitada)','se abrió' in a,a)
-    await ir('index.html',1300);chk('pie con v24.4 o posterior',await ev('/v24\\.[4-9]/.test(document.body.innerText)'))
+    await ir('index.html',1300);chk('pie con v24.4 o posterior',await ev('/v2(4\\.[4-9]|[5-9]\\.\\d)/.test(document.body.innerText)'))
     await ir('noticias.html',1300);chk('noticia v24.4 en Noticias (la portada guarda solo las más nuevas)',await ev('!!document.getElementById("n24-4")'))
     chk('sin insignias pixeladas en el pie',await ev('!document.querySelector(".botones88")'))
     rot=[u for u in rotas if 'mitopia.test' in u]

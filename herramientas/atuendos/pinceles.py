@@ -8,7 +8,7 @@ FAM={
  'prehistorico': ['cabeza','cuello','mano'],                 # hueso en el pelo, collar de colmillos y garrote
 }
 SUELTOS={'pelusi|brujas':['cabeza','cuello','espalda'],'zarpon|real':['cabeza','cuello','espalda'],'peco|aniversario':['cabeza','cuello'],
- 'nutro|vapor':['cabeza'],'zafir|sigilo':['cara'],'chispita|sanvalentin':['espalda'],'pelusa|hada':['espalda']}
+ 'nutro|vapor':['cabeza'],'chispita|sanvalentin':['espalda'],'pelusa|hada':['espalda']}
 # El motor busca "especie|pincel" y luego "*|pincel"; solo aplica cuando existe el pintado de esa especie.
 PINCEL_NO={'*|'+k:v for k,v in FAM.items()}
 PINCEL_NO.update(SUELTOS)

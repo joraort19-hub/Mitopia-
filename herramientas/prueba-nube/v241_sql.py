@@ -186,7 +186,7 @@ r, e = acc(C, 'coleccion', '9'); check('nivel inventado: no', e is not None)
 r, e = acc(C, 'titulo', 'Coleccionista de bronce'); check('título de coleccionista', r and r['estado']['tit'] == 'Coleccionista de bronce', (r, e))
 
 print('9) Estatuas de la Plaza')
-raiz("update perfiles set criatura = %s where id = %s", (json.dumps({'species': 'pogu', 'name': 'Canela'}), C))
+raiz("update perfiles set criatura = %s where id = %s", (json.dumps({'species': 'pompon', 'name': 'Canela'}), C))
 r, e = f1(B, "select estatuas_plaza()"); check('B ve la estatua de C (y la de A, que migró con bronce)', r and len(r) == 2 and r[0]['nick'] == 'Nube' and r[0]['titulo'] == 'Coleccionista de bronce' and r[0]['criatura']['name'] == 'Canela' and r[0]['nivel_col'] == 0, r)
 r, e = f1(A, "select estatuas_plaza()"); nicks = sorted(x['nick'] for x in r); check('estatuas de A y C', nicks == ['Luna', 'Nube'], nicks)
 acc(C, 'estatua', '0'); r, e = f1(B, "select estatuas_plaza()"); check('C esconde su estatua', [x['nick'] for x in r] == ['Luna'], r)

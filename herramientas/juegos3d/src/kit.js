@@ -245,9 +245,9 @@ export async function texCriatura(datos, especie) {
   if (!t) t = await texImagen('../img/especies/' + (especie || (datos && datos.pet && datos.pet.species) || 'pelusi') + '.webp');
   return t;
 }
-export const NOMBRES = {"aeris": "Aeris", "ardita": "Ardita", "aria": "Aria", "aullo": "Aullo", "boti": "Boti", "brinco": "Brinco", "brotin": "Brotín", "burbu": "Burbu", "celeste": "Celeste", "chispita": "Chispita", "croac": "Croac", "draco": "Draco", "flamas": "Flamas", "ignis": "Ignis", "jabato": "Jabato", "keta": "Keta", "kipo": "Kipo", "krok": "Krok", "lanitas": "Lanitas", "melenas": "Melenas", "mono": "Mono", "nebulo": "Nebulo", "nutro": "Nutro", "peco": "Peco", "pelusa": "Pelusa", "pelusi": "Pelusi", "pintas": "Pintas", "pip": "Pip", "pipin": "Pipín", "plumas": "Plumas", "pogu": "Pogu", "pompon": "Pompón", "rino": "Rino", "ruge": "Ruge", "ruko": "Ruko", "rulito": "Rulito", "siseo": "Siseo", "tilo": "Tilo", "trompo": "Trompo", "velo": "Velo", "zafir": "Zafir", "zarpon": "Zarpón", "zen": "Zen", "zig": "Zig", "zumbis": "Zumbis"};
-// v24.8: sin Aria, Lanitas ni Tilo (retiradas en v24.4; sus imágenes ya no existen y salían rotas como rivales)
-export const ESPECIES = Object.keys(NOMBRES).filter((k) => !["aria", "lanitas", "tilo"].includes(k));
+export const NOMBRES = {"aeris": "Aeris", "aullo": "Aullo", "brinco": "Brinco", "brotin": "Brotín", "burbu": "Burbu", "celeste": "Celeste", "chispita": "Chispita", "croac": "Croac", "draco": "Draco", "flamas": "Flamas", "ignis": "Ignis", "jabato": "Jabato", "keta": "Keta", "kipo": "Kipo", "krok": "Krok", "mono": "Mono", "nebulo": "Nebulo", "nutro": "Nutro", "peco": "Peco", "pelusa": "Pelusa", "pelusi": "Pelusi", "pintas": "Pintas", "pip": "Pip", "pipin": "Pipín", "plumas": "Plumas", "pompon": "Pompón", "rino": "Rino", "ruge": "Ruge", "ruko": "Ruko", "rulito": "Rulito", "siseo": "Siseo", "trompo": "Trompo", "zarpon": "Zarpón", "zen": "Zen", "zig": "Zig", "zumbis": "Zumbis"};
+// Solo las especies que existen hoy (v25.0: 37). Las retiradas ya no están en la lista.
+export const ESPECIES = Object.keys(NOMBRES);
 
 // ---------------------------------------------------------------- utilidades
 export const azar = (a, b) => a + Math.random() * (b - a);
