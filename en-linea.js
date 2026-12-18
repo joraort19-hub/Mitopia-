@@ -56,9 +56,19 @@
     if (!(window.crypto && crypto.subtle)) return Promise.reject(new Error("https"));
     return crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); });
   }
+  /* v25.1: SHA-256 síncrono. Sirve para que la contraseña no quede escrita en la pestaña mientras se conecta la nube:
+     se guarda ya derivada (la misma derivación de credenciales()), nunca la contraseña tal cual. */
+  function sha256s(s){var K=[],H=[],i,j,p=2,n=0,b=new TextEncoder().encode(s),l=b.length,w=new Uint8Array(((l+72)>>6)<<6),v=new DataView(w.buffer),W=new Int32Array(64),a,c,d,e,f,g,h,k,t1,t2,r=function(x,y){return x>>>y|x<<32-y},o="";
+    for(;n<64;p++){for(i=2;i*i<=p&&p%i;i++);if(i*i>p){n<8&&(H[n]=Math.pow(p,.5)*4294967296|0);K[n++]=Math.pow(p,1/3)*4294967296|0}}
+    w.set(b);w[l]=128;v.setUint32(w.length-8,l/536870912|0);v.setUint32(w.length-4,l<<3);
+    for(j=0;j<w.length;j+=64){for(i=0;i<16;i++)W[i]=v.getInt32(j+i*4);for(;i<64;i++){a=W[i-15];c=W[i-2];W[i]=W[i-16]+(r(a,7)^r(a,18)^a>>>3)+W[i-7]+(r(c,17)^r(c,19)^c>>>10)|0}
+      a=H[0];c=H[1];d=H[2];e=H[3];f=H[4];g=H[5];h=H[6];k=H[7];
+      for(i=0;i<64;i++){t1=k+(r(f,6)^r(f,11)^r(f,25))+(f&g^~f&h)+K[i]+W[i]|0;t2=(r(a,2)^r(a,13)^r(a,22))+(a&c^a&d^c&d)|0;k=h;h=g;g=f;f=e+t1|0;e=d;d=c;c=a;a=t1+t2|0}
+      H[0]=H[0]+a|0;H[1]=H[1]+c|0;H[2]=H[2]+d|0;H[3]=H[3]+e|0;H[4]=H[4]+f|0;H[5]=H[5]+g|0;H[6]=H[6]+h|0;H[7]=H[7]+k|0}
+    for(i=0;i<8;i++)o+=("0000000"+(H[i]>>>0).toString(16)).slice(-8);return o}
   function credenciales(nick, clave) {
-    var n = nick.toLowerCase();
-    return Promise.all([sha("mitopia-correo|" + n), sha("mitopia-nube|" + n + "|" + clave)]).then(function (h) {
+    var n = nick.toLowerCase(), der = clave && typeof clave === "object" && /^[0-9a-f]{64}$/.test(clave.d || "") ? clave.d : null;
+    return Promise.all([sha("mitopia-correo|" + n), der ? Promise.resolve(der) : sha("mitopia-nube|" + n + "|" + clave)]).then(function (h) {
       return { email: "j" + h[0].slice(0, 30) + "@" + (CFG.dominio || "jugadores.mitopia.app"), password: "Mn1-" + h[1] };
     });
   }
@@ -70,7 +80,8 @@
       var nk = String(f.nick.value || "").trim().toLowerCase(), cs = lee("mitopia_cuentas") || {}, existe = Object.keys(cs).some(function (k) { return String((cs[k] || {}).nick || "").toLowerCase() === nk; });
       if (nk && nk !== "jrov" && !existe) { e.preventDefault(); e.stopImmediatePropagation(); entrarDesdeNube(f); return; }
     }
-    try { sessionStorage.setItem("mitopia_nube_pend", JSON.stringify({ n: String(f.nick.value || "").trim(), c: String(f.clave.value || "") })); } catch (x) {}
+    if (!activo) return;
+    try { var n0 = String(f.nick.value || "").trim(); sessionStorage.setItem("mitopia_nube_pend", JSON.stringify({ n: n0, d: sha256s("mitopia-nube|" + n0.toLowerCase() + "|" + String(f.clave.value || "")) })); } catch (x) {}
   }, true);
 
   /* ---------- carga de la biblioteca ---------- */
@@ -153,9 +164,9 @@
       if (adm && !ses) { ponEstado("falta-clave", "Vuelve a entrar como JROV para conectar el Centro de mando."); return null; }
       var pend = null; try { pend = JSON.parse(sessionStorage.getItem("mitopia_nube_pend")); } catch (e) {}
       if (pend && String(pend.n || "").toLowerCase() !== L.nick.toLowerCase()) pend = null;
-      if (ses && !suyo) return cliente.auth.signOut({ scope: "local" }).then(function () { return pend ? conectarCon(L, pend.c) : (ponEstado("falta-clave"), null); });
+      if (ses && !suyo) return cliente.auth.signOut({ scope: "local" }).then(function () { return pend ? conectarCon(L, pend.d ? { d: pend.d } : pend.c) : (ponEstado("falta-clave"), null); });
       if (ses) { try { sessionStorage.removeItem("mitopia_nube_pend"); } catch (e) {} return arranca(L, ses); }
-      if (pend) return conectarCon(L, pend.c);
+      if (pend) return conectarCon(L, pend.d ? { d: pend.d } : pend.c);
       ponEstado("falta-clave"); return null;
     }).catch(function (e) { ponEstado("error", e && e.message === "biblioteca" ? "No se pudo cargar la conexión." : texto(e && e.message, 80)); return null; });
   }
@@ -190,19 +201,34 @@
   function pagina() {
     var p = (document.body && document.body.dataset.pagina) || (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
     var t = p === "index" ? "Inicio" : (document.querySelector(".titulo-pag h1") || {}).textContent || document.title.split("·")[0];
-    return { p: texto(p, 40), t: texto(t, 40), u: texto((location.pathname.split("/").pop() || "index.html") + location.search, 60) };
+    return { p: texto(p, 40), t: texto(t, 40), u: texto(location.pathname.split("/").pop() || "index.html", 60) };
+  }
+  var conocidos251 = {};
+  function conoce251(ids, luego) {
+    ids = ids.slice(0, 100); ids.forEach(function (k) { conocidos251[k] = 0; });
+    var suelta = function () { ids.forEach(function (k) { if (!conocidos251[k]) setTimeout(function () { if (!conocidos251[k]) delete conocidos251[k]; }, 6e4); }); };
+    try {
+      cliente.from("perfiles").select("id,nick").in("id", ids).then(function (r) {
+        (r && r.data || []).forEach(function (p) { if (p && p.id) conocidos251[p.id] = { nick: p.nick }; });
+        suelta(); luego();
+      }, suelta);
+    } catch (e) { suelta(); }
   }
   function presencia(L, perfil) {
     var pg = pagina();
     mundo = cliente.channel("mitopia-mundo", { config: { presence: { key: yo.id } } });
-    mundo.on("presence", { event: "sync" }, function () {
-      var st = mundo.presenceState(), n = {};
+    /* v25.1: el nombre de cada quien sale de su perfil en el servidor, no de lo que anuncia su navegador */
+    var alSync = function () {
+      var st = mundo.presenceState(), n = {}, faltan = [];
       Object.keys(st).forEach(function (k) {
         var m = st[k] && st[k][st[k].length - 1]; if (!m || typeof m !== "object") return;
-        n[k] = { id: k, nick: texto(m.nick, 20) || "Jugador", nivel: Math.max(1, Math.min(999, +m.nivel || 1)), pet: limpiaPet(m.pet), p: texto(m.p, 40), t: texto(m.t, 40), u: /^[a-z0-9_-]+\.html(\?[a-z0-9=&_-]*)?$/i.test(m.u || "") ? m.u : "index.html", yo: k === yo.id };
+        if (k !== yo.id) { if (!/^[0-9a-f-]{36}$/i.test(k)) return; if (!conocidos251[k]) { if (!(k in conocidos251)) faltan.push(k); return; } }
+        n[k] = { id: k, nick: texto(k === yo.id ? m.nick : conocidos251[k].nick, 20) || "Jugador", nivel: Math.max(1, Math.min(999, +m.nivel || 1)), pet: limpiaPet(m.pet), p: texto(m.p, 40), t: texto(m.t, 40), u: /^[a-z0-9_-]+\.html$/i.test(String(m.u || "").split("?")[0]) ? String(m.u).split("?")[0] : "index.html", yo: k === yo.id };
       });
       gente = n; emite("gente", gente); pinta();
-    });
+      if (faltan.length) conoce251(faltan, alSync);
+    };
+    mundo.on("presence", { event: "sync" }, alSync);
     mundo.subscribe(function (s) {
       if (s === "SUBSCRIBED") mundo.track({ nick: perfil.nick, nivel: perfil.nivel, pet: perfil.criatura, p: pg.p, t: pg.t, u: pg.u });
     });
@@ -310,8 +336,8 @@
         if (f.mantener && f.mantener.checked) { localStorage.setItem("mitopia_sesion", cu.uid); sessionStorage.removeItem("mitopia_sesion_tmp"); }
         else { localStorage.removeItem("mitopia_sesion"); sessionStorage.setItem("mitopia_sesion_tmp", cu.uid); }
         var v = new URLSearchParams(location.search).get("volver") || "index.html";
-        if (!/^[a-z0-9_-]+\.html(\?[a-z0-9=&_.-]*)?$/i.test(v)) v = "index.html";
-        location.href = v + (v.indexOf("?") < 0 ? "?" : "&") + "aviso=" + encodeURIComponent("¡Hola, " + cu.nick + "! Trajimos tu partida desde la nube.");
+        if (!/^[a-z0-9_-]+\.html(\?[a-z0-9=&_.-]*)?$/i.test(v) || /[?&](accion|aviso|mal|volver)=/i.test(v)) v = "index.html";
+        try { sessionStorage.setItem("mitopia_paso251a", JSON.stringify({ t: Date.now() })); } catch (e) {} location.href = v + (v.indexOf("?") < 0 ? "?" : "&") + "aviso=" + encodeURIComponent("¡Hola, " + cu.nick + "! Trajimos tu partida desde la nube.");
       });
     }).catch(function (e) { di(e && e.message === "https" ? "Para traer tu partida necesitas abrir Mitopía con https." : "No se pudo conectar con la nube."); });
   }
@@ -366,7 +392,7 @@
           S.last = Date.now(); M().escribe(L.uid, S);
           guarda(metaK(), { v: x.data.version, last: S.last, h: huella(S) });
           var u = location.pathname.split("/").pop() || "index.html";
-          location.replace(u + "?aviso=" + encodeURIComponent("¡Recibiste el premio de JROV! Ya está en tu partida."));
+          try { sessionStorage.setItem("mitopia_paso251a", JSON.stringify({ t: Date.now() })); } catch (e) {} location.replace(u + "?aviso=" + encodeURIComponent("¡Recibiste el premio de JROV! Ya está en tu partida."));
         }).catch(function () { msg.textContent = "No se pudo conectar. Intenta de nuevo."; b.disabled = l.disabled = false; });
       });
       document.body.appendChild(d); b.focus();

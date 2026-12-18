@@ -320,3 +320,11 @@ rep('icono:\'<img src="img/especies/\'+b(ca.sp)+\'.webp"','icono:\'<img src="img
 rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[0-8])/,"v24.9")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[0-9])/,"v25.0")')
 open(P,'w').write(s)
 print('ok26')
+# --- paso 27 (v25.1): blindaje. Puerta de acciones y avisos (solo cuentan si la visita viene de Mitopía), nombres del equipo reservados (mejoras/v251.js; el resto va en mejoras/v251.py); versión del pie
+s=open(P).read()
+_m=(_pl.Path('/root/w/mejoras/v251.js')).read_text()
+rep('\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()','\n'+_m+'\nz.readyState==="loading"?z.addEventListener("DOMContentLoaded",ee):ee()')
+rep('if(!Un(i))return e("#msg-crear",lt(i)?"Ese nombre está reservado.":"Escribe un nombre de jugador de 3 a 20 letras o números.");','if(!Un(i))return e("#msg-crear",lt(i)?"Ese nombre está reservado.":"Escribe un nombre de jugador de 3 a 20 letras o números.");if(reservado251(i))return e("#msg-crear","Ese nombre está reservado para el equipo de Mitopía. Elige otro nombre.");')
+rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[0-9])/,"v25.0")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[0-9]|5\\.0)/,"v25.1")')
+open(P,'w').write(s)
+print('ok27')

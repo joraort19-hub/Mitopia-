@@ -347,7 +347,7 @@ export async function iniciar(J) {
     if (window.parent === window || qs.has('demo')) return local();
     return new Promise((res) => {
       let listo = false;
-      const f = (ev) => { const d = ev.data || {}; if (ev.source === window.parent && d.tipo === 'premioTablero') { listo = true; removeEventListener('message', f); res({ premio: PREMIOS.includes(+d.premio) ? +d.premio : 0, hoy: !!d.hoy, fuente: d.fuente || 'portal' }); } };
+      const f = (ev) => { const d = ev.data || {}; if (ev.source === window.parent && ev.origin === location.origin && d.tipo === 'premioTablero') { listo = true; removeEventListener('message', f); res({ premio: PREMIOS.includes(+d.premio) ? +d.premio : 0, hoy: !!d.hoy, fuente: d.fuente || 'portal' }); } };
       addEventListener('message', f); window.parent.postMessage({ tipo: 'premioTablero', lugar }, '*');
       setTimeout(() => { if (!listo) { removeEventListener('message', f); res({ premio: 0, hoy: false, fuente: 'sin-respuesta' }); } }, 8000);
     });

@@ -23,7 +23,7 @@ const avisa = (o) => { try { window.parent.postMessage(o, '*'); } catch (e) {} }
 function esperaJugar() {
   if (!enPortal) return Promise.resolve({ tipo: 'jugar', juego: id, pet: { species: qs.get('esp') || 'pelusi', name: 'Pelusi' }, sonido: !qs.has('mudo'), musica: !qs.has('mudo') });
   return new Promise((res) => {
-    addEventListener('message', function f(e) { const d = e.data || {}; if (e.source === window.parent && d.tipo === 'jugar') { removeEventListener('message', f); res(d); } });
+    addEventListener('message', function f(e) { const d = e.data || {}; if (e.source === window.parent && e.origin === location.origin && d.tipo === 'jugar') { removeEventListener('message', f); res(d); } });
     avisa({ tipo: 'listo' });
   });
 }

@@ -5,7 +5,7 @@ var canales={};
 window.__sbev=function(cid,tipo,x){var c=canales[cid];if(!c)return;if(tipo==='pg'){(c.h.pg||[]).forEach(function(h){if(h.t===x.table)h.f({new:x.row})});return}if(tipo==='broadcast')(c.h.broadcast||[]).forEach(function(f){f({payload:x})});else if(tipo==='sync'){c.estado=x;(c.h.sync||[]).forEach(function(f){f()})}};
 function Q(cl,t){this.cl=cl;this.a={t:t,op:'select',cols:'*',f:[],order:null,limit:null,single:false,head:false,count:null,body:null,onConflict:null}}
 Q.prototype.select=function(c,o){if(this.a.op==='select'){this.a.cols=c||'*';if(o){this.a.head=!!o.head;this.a.count=o.count||null}}return this};
-['eq','is','ilike'].forEach(function(k){Q.prototype[k]=function(c,v){this.a.f.push([k,c,v]);return this}});
+['eq','is','ilike','in'].forEach(function(k){Q.prototype[k]=function(c,v){this.a.f.push([k,c,v]);return this}});
 Q.prototype.order=function(c,o){this.a.order=[c,!(o&&o.ascending===false)];return this};
 Q.prototype.limit=function(n){this.a.limit=n;return this};
 Q.prototype.maybeSingle=function(){this.a.single=true;return this};

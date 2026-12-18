@@ -224,7 +224,7 @@
     if (!m.viejo && p.rafaga.length > 6) { if (!p.sil) { p.sil = true; p.nodo.classList.add("sil"); linea("sis", null, p.n + " escribía demasiado rápido y quedó en silencio."); } return; }
     if (p.sil) return;
     if (m.t === "msg") { var x = limpiaTexto(m.x); if (x) { linea(m.viejo ? "antes" : "", p.n, x); if (!m.viejo) burbuja(p, x); } }
-    else if (m.t === "gesto" && GESTOS[m.g]) {
+    else if (m.t === "gesto" && Object.prototype.hasOwnProperty.call(GESTOS, m.g)) {
       var a = m.a === YO ? "ti" : (personas[m.a] || {}).n; if (!a) return;
       linea("ges" + (m.a === YO ? " ami" : ""), null, GESTOS[m.g][0] + " " + p.n + " " + (m.a === YO ? GESTOS[m.g][4] : GESTOS[m.g][2] + " " + a) + "."); burbuja(p, GESTOS[m.g][0]);
       if (m.a === YO) { yo.nodo.classList.remove("brinca"); void yo.nodo.offsetWidth; yo.nodo.classList.add("brinca"); }

@@ -1,3 +1,5 @@
+/* v25.1 · Mitopía no se deja incrustar en páginas de otros sitios (así nadie puede taparla con botones falsos) */
+(function(){try{if(window.top!==window.self){var mio=!1;try{mio=window.top.location.origin===location.origin}catch(e){}if(!mio){document.documentElement.style.display="none";try{window.top.location=location.href}catch(e){}}}}catch(e){}})();
 /* v24.5 · el contenido espera invisible hasta que el portal lo dibuja (sin saltos); a los 3.2 s se muestra pase lo que pase */
 (function(){try{var h=document.documentElement;h.classList.add("cargando245");setTimeout(function(){h.classList.remove("cargando245")},3200)}catch(e){}})();
 /* preferencias que se aplican antes de dibujar la página: letra, movimiento, modo noche y ahorro de datos */

@@ -4,6 +4,8 @@ Con esto, todas las personas que entren a Mitopía (en GitHub Pages o en cualqui
 
 GitHub Pages solo sirve archivos; la parte compartida la pone **Supabase**, que tiene un plan gratuito. Son unos 10 minutos y solo se hace una vez.
 
+> **Actualización v25.1 (blindaje):** ejecuta, en este orden y después de todos los archivos anteriores, `supabase/v25.0-coleccion.sql` y `supabase/v25.1-seguridad.sql` (no borran datos y se pueden ejecutar encima). El segundo fija el `search_path` de las funciones, quita permisos sobrantes, deja de leer perfiles, muros y récords sin cuenta, publica en tiempo real solo la Plaza, pasa el muro, la Plaza y el lema por el filtro de textos, reserva los nombres del equipo y hace que el nombre de una cuenta no se pueda cambiar. Desde entonces las tablas nuevas nacen sin permisos para el público: cada tabla nueva debe dar sus permisos de forma explícita.
+>
 > **Actualización v22.4 (Centro de mando):** ejecuta `supabase/v22.4-mando.sql` (no borra nada). Ver «Administrar».
 >
 > **Actualización v22.2 (Mitopuntos y Gran Tablero):** si ya tenías Supabase encendido, vuelve a ejecutar completo el archivo `supabase/mitopia.sql` en el SQL Editor (se puede ejecutar encima, no borra nada). Agrega la tabla `tablero_premios` y las funciones `tablero_premio` y `tablero_cobrar`, y ajusta los límites de récords y alertas a la escala de los Mitopuntos (×100).

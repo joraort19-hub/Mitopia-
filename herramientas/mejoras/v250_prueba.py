@@ -81,7 +81,7 @@ async def portal(p):
     await ir('colorear.html'); r=await pg.evaluate('[...document.querySelectorAll("#col-e option")].map(function(o){return o.value})'); chk('%d: Colorear ofrece 37 especies'%w,len(r)==37 and not set(r)&set(FUERA),len(r))
     await ir('colorear.html?e=velo'); r=await pg.evaluate('document.querySelector("#col-e").value'); chk('%d: Colorear con una especie retirada cae en una vigente'%w,r not in FUERA and bool(r),r)
     await ir('cielo.html'); t=await pg.evaluate('document.querySelector("#cielo-dyn").innerText.slice(0,80)'); chk('%d: el cielo cuenta 37 constelaciones'%w,'de 37' in t,t)
-    await ir('index.html'); v=await pg.evaluate('document.body.innerText.match(/v2\\d\\.\\d/g)'); chk('%d: el pie dice v25.0'%w,bool(v) and 'v25.0' in v,v)
+    await ir('index.html'); v=await pg.evaluate('document.body.innerText.match(/v2\\d\\.\\d/g)'); chk('%d: el pie dice v25.0 o posterior'%w,bool(v) and any(x>='v25.0' for x in v),v)
     await ir('noticias.html'); chk('%d: noticia de v25.0'%w,await pg.evaluate('!!document.getElementById("n25-0")'))
     for u in ('mapa.html','logros.html','mochila.html','isla.html','plaza.html','tablon.html'):
       await ir(u,True,1500)

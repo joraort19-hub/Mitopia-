@@ -23,6 +23,7 @@ class Falso:
             if k == 'eq': w.append(f'{col} = %s'); args.append(v)
             elif k == 'is': w.append(f'{col} is null')
             elif k == 'ilike': w.append(f'{col} ilike %s'); args.append(v)
+            elif k == 'in': w.append(f'{col}::text = any(%s)'); args.append([str(x) for x in (v or [])])
         W = (' where ' + ' and '.join(w)) if w else ''
         op = a['op']
         if op == 'select':

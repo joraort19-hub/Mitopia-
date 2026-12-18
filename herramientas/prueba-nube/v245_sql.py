@@ -25,7 +25,9 @@ raiz("delete from auth.users")
 J, A, B = (str(uuid.uuid4()) for _ in range(3))
 for u, nick in ((J, 'JROV'), (A, 'Luna'), (B, 'Sol')):
     raiz("insert into auth.users(id) values (%s)", (u,))
+    if nick == 'JROV': raiz("insert into admins(id) values (%s)", (u,))   # desde v25.1 el nombre JROV solo lo puede crear la administración
     como(u, "insert into perfiles(id, nick) values (auth.uid(), %s)", (nick,))
+    if nick == 'JROV': raiz("delete from admins where id = %s", (u,))
     como(u, "select guardar_partida(%s, %s, 0, 'prueba')", (json.dumps({'coins': 1000, 'pets': [{'name': nick, 'species': 'pelusi'}], 'inv': {'manzana': 1}, 'brushes': {}, 'owned': []}), json.dumps({'nick': nick})))
 
 raiz("insert into admins(id) values (%s)", (J,))
