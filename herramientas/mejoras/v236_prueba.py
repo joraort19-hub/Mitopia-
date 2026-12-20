@@ -97,7 +97,7 @@ async def main():
     t=await txt('#diarias-dyn')
     chk('diarias: fila de misiones hecha','Misiones del día' in t and '3 de 3 cumplidas' in t,t[:400])
     # día nuevo
-    await pg.evaluate('(()=>{var m=MITOPIA_V236.m();m.mis.d="2000-01-01";m.dia="2000-01-01";m.dias=6;MITOPIA_V236.guarda()})()')
+    await pg.evaluate('(()=>{var m=MITOPIA_V236.m();m.mis.d="2000-01-01";m.dia="2000-01-01";m.evd="2000-01-01";m.dias=6;MITOPIA_V236.guarda()})()')
     await ir('misiones.html',1200)
     m=await M()
     chk('día nuevo: misiones nuevas sin cumplir',not any(l[3] for l in m['mis']['l']) and m['mis']['cofre']==0,m['mis'])

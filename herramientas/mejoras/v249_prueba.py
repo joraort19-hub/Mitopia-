@@ -51,7 +51,8 @@ async def motor(p):
   chk('motor: capa como manto sobre el lomo en cuatro patas',re.search(r'<use href="#n\d+cv"',R['manto']) is not None)
   chk('motor: capa colgada detrás en quien anda de pie',grupo(R['capa'],'espalda') and re.search(r'<use href="#n\d+cv"',R['capa']) is None)
   chk('motor: el tinte de la pieza se conserva','hue-rotate(90deg)' in R['tinte'])
-  chk('motor: las gafas siguen la silueta (máscara)',re.search(r'<g class="acc-cara"[^>]*><g mask=',R['gafas']) is not None)
+  # desde v25.2 las 4 piezas de cara son dibujos «ya puestos» de JROV (bloque N26): ya no se recortan con la silueta
+  chk('motor: las gafas se dibujan (v25.2: dibujo puesto, sin recorte)',grupo(R['gafas'],'cara') and re.search(r'<g class="acc-cara"[^>]*><g mask=',R['gafas']) is None)
   chk('motor: la pata sujeta el objeto (recorte de la pata encima)',re.search(r'<clipPath id="n\d+pm"><circle',R['mano']) is not None)
   sin=[s for s in SPS if D['N25'][s]['p'] and not grupo(R['t-'+s],'pies')]+[s for s in SPS if not all(grupo(R['t-'+s],q) for q in ('cara','mano'))]+[s for s in SPS if s!='pipin' and not all(grupo(R['t-'+s],q) for q in ('cabeza','cuello'))]
   chk('motor: en las %d especies se dibujan las 6 ranuras que les tocan'%len(SPS),not sin,sin)

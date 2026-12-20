@@ -328,3 +328,9 @@ rep('if(!Un(i))return e("#msg-crear",lt(i)?"Ese nombre está reservado.":"Escrib
 rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[0-9])/,"v25.0")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[0-9]|5\\.0)/,"v25.1")')
 open(P,'w').write(s)
 print('ok27')
+# --- paso 28 (v25.2): atuendos «ya puestos» de JROV (motor N26 en mejoras/v252.py); caché de criaturas a252; versión del pie
+s=open(P).read()
+rep('return De(["a250",a.species','return De(["a252",a.species')
+rep('replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[0-9]|5\\.0)/,"v25.1")','replace(/v2(?:0\\.[789]|1\\.[01]|2\\.[0-9]|3\\.[0-9]|4\\.[0-9]|5\\.[01])/,"v25.2")')
+open(P,'w').write(s)
+print('ok28')
