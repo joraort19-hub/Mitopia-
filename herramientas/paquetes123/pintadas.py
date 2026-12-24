@@ -6,7 +6,7 @@ Uso: python3 pintadas.py <carpeta con p01> <raíz del sitio>"""
 import json, os, re, sys, numpy as np, cv2
 from PIL import Image
 AQ = os.path.dirname(os.path.abspath(__file__)); ARTE, R = sys.argv[1].rstrip('/') + '/', sys.argv[2].rstrip('/') + '/'
-M = json.load(open(os.path.join(AQ, 'mapa.json'), encoding='utf-8'))
+M = json.load(open(os.path.join(AQ, '..', 'paquetes', 'datos', 'cruce.json'), encoding='utf-8'))
 PINT = {'aeris-navideno': ('aeris', 'navideno'), 'burbu-abuelito': ('burbu', 'abuelito')}
 dec = json.JSONDecoder()
 def tabla(t, marca):

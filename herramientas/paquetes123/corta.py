@@ -7,7 +7,7 @@ Deja en <salida>/<id>.png (arte completo, limpio) y <salida>/<id>-1.png (pieza p
 import json, os, sys, numpy as np, cv2
 from PIL import Image
 AQ = os.path.dirname(os.path.abspath(__file__)); ARTE, OUT = sys.argv[1].rstrip('/') + '/', sys.argv[2].rstrip('/') + '/'
-M = json.load(open(os.path.join(AQ, 'mapa.json'), encoding='utf-8')); os.makedirs(OUT, exist_ok=True)
+M = json.load(open(os.path.join(AQ, '..', 'paquetes', 'datos', 'cruce.json'), encoding='utf-8')); os.makedirs(OUT, exist_ok=True)
 def carga(i):
     a = np.asarray(Image.open(ARTE + M[i]['archivo']).convert('RGBA')).copy(); al = a[..., 3]; al[al < 24] = 0
     n, lab, st, _ = cv2.connectedComponentsWithStats((al > 0).astype(np.uint8), 8)

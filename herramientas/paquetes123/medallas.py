@@ -9,7 +9,7 @@ Se puede correr varias veces.  Uso: python3 medallas.py <carpeta con p01> <raíz
 import json, os, re, sys, numpy as np, cv2
 from PIL import Image
 AQ = os.path.dirname(os.path.abspath(__file__)); ARTE, R = sys.argv[1].rstrip('/') + '/', sys.argv[2].rstrip('/') + '/'
-M = json.load(open(os.path.join(AQ, 'mapa.json'), encoding='utf-8'))
+M = json.load(open(os.path.join(AQ, '..', 'paquetes', 'datos', 'cruce.json'), encoding='utf-8'))
 PAS = ['comerciante', 'ahorro', 'constancia', 'nivel-10']                    # orden de las medallas 9 a 12 del pasaporte
 MIS = ['cap-1', 'cap-2', 'cap-3', 'cap-4', 'final', 'flores']
 

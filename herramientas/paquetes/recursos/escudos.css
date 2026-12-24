@@ -1,0 +1,14 @@
+/* Escudos de las tierras (ilustraciones de JROV en img/escudos/) */
+.escudo{display:inline-block;flex:none;object-fit:contain;vertical-align:middle;filter:drop-shadow(0 1px 1px #0000002e)}
+/* encabezado de cada tierra y del mapa del mundo: ocupa el hueco a la derecha del título */
+.titulo-pag>span>.escudo{display:block;width:48px;height:48px}
+/* tarjetas «Todas las tierras» del mapa del mundo */
+.tierra .escudo{float:left;margin:-3px 10px 0 -4px}
+/* títulos de caja: Salón de juegos por tierra y torneo de la semana */
+.caja h2 .escudo{margin:-8px 6px -6px 0}
+/* pasaporte: cada sello lleva el escudo de su tierra; sin visitar se ve solo la silueta */
+.pasaporte .sello .escudo{display:block;margin:0 auto 4px}
+.pasaporte .sello.vacio-s .escudo{filter:brightness(0);opacity:.16}
+html.noche .pasaporte .sello.vacio-s .escudo{filter:brightness(0) invert(1);opacity:.22}
+/* letrero «Hoy en…» y fama por tierra */
+.clima238 .escudo,.fama240 .escudo,.tierra240 .escudo{margin:-4px 6px -2px 0}

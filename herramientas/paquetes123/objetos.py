@@ -9,7 +9,7 @@ Antes hay que correr corta.py.  Uso: python3 objetos.py <carpeta con p01 p02> <c
 import json, os, re, sys, glob, numpy as np, cv2
 from PIL import Image
 AQ = os.path.dirname(os.path.abspath(__file__)); ARTE, CORTE, R = [x.rstrip('/') + '/' for x in sys.argv[1:4]]
-M = json.load(open(os.path.join(AQ, 'mapa.json'), encoding='utf-8'))
+M = json.load(open(os.path.join(AQ, '..', 'paquetes', 'datos', 'cruce.json'), encoding='utf-8'))
 REL = {'relicario-semilla-dorada': 'o24_relicario_de_la_semilla_dorada', 'estandarte-partido': 'o24_fragmento_del_estandarte_parti',
        'farol-estrella-aurora': 'o24_farol_de_la_estrella_aurora', 'reloj-arena-oasis': 'o24_reloj_de_arena_del_oasis',
        'mapa-corteza': 'o24_mapa_de_corteza_que_se_revela', 'llave-raiz': 'o24_llave_de_raiz', 'pluma-sello-juez': 'o24_pluma_y_sello_del_juez',

@@ -1,4 +1,6 @@
 # Prueba de v25.4 (paquetes 1, 2 y 3 de ilustraciones): lugares «?en=», postal del río, misterio, medallas, atuendos y criaturas pintadas.
+# Sigue sirviendo en versiones posteriores: lo que cambia con cada paquete nuevo (cuántos lugares hay, el número de versión)
+# se comprueba como «al menos lo de v25.4». Las pruebas de los paquetes siguientes están en herramientas/paquetes/pruebas/.
 # Uso: python3 v254_prueba.py     (SITIO=<raíz> para probar otra copia; CHROME=<ejecutable> si Chrome no está en /usr/bin/google-chrome)
 import asyncio, hashlib, json, os, re, sys, pathlib, importlib.util
 AQ = pathlib.Path(__file__).resolve().parent
@@ -16,13 +18,13 @@ COLG = ['o24_amuleto_de_concha', 'o24_amuleto_de_ojo_celestial', 'o24_amuleto_de
 BOTAS = ['o24_botas_de_viajero', 'o24_botas_de_charco_saltarin']
 
 def archivos():
-    lj = (R / 'lugares.js').read_text(encoding='utf-8'); L = tabla(lj, 'L = '); T = tabla(lj, 'T = ')
-    chk('archivos: 57 lugares en 7 tierras', len(L) == 57 and set(k.split('-')[0] for k in L) == set(TIERRA) == set(T), len(L))
+    lj = (R / 'lugares.js').read_text(encoding='utf-8'); L = tabla(lj, 'var LUGARES = '); T = tabla(lj, 'var TIERRAS = ')
+    chk('archivos: al menos los 57 lugares de v25.4, en sus 7 tierras', len(L) >= 57 and set(TIERRA) <= set(k.split('-')[0] for k in L) == set(T), len(L))
     falt = [k + s for k in L for s in ('-640.avif', '-640.webp', '-1280.avif', '-1280.webp', '-1920.avif', '-1920.webp', '-2688.avif') if not (R / 'img/interiores' / ('int-' + k + s)).is_file()]
     chk('archivos: cada lugar tiene sus 7 tamaños de imagen', not falt, falt[:5])
     chk('archivos: la página de cada lugar existe', all((R / v[0]).is_file() for v in L.values()), [v[0] for v in L.values() if not (R / v[0]).is_file()])
     malos = []; usados = set()
-    for t, pg in TIERRA.items():
+    for t, pg in ((t, v[1]) for t, v in T.items()):          # todas las tierras con lugares, también las que llegaron después
         h = (R / pg).read_text(encoding='utf-8')
         for m in re.finditer(r'href="([a-z0-9-]+\.html)\?en=([a-z0-9-]+)"', h):
             if m.group(1) == 'rueda.html': continue
@@ -32,13 +34,13 @@ def archivos():
     sin = sorted(set(L) - usados - {'isla-rio', 'isla-orilla-del-rio', 'aurora-carrito-de-la-suerte', 'dulce-torre-dona'})
     chk('archivos: ningún lugar se queda sin letrero', not sin, sin)
     pref = (R / 'pref.js').read_text(encoding='utf-8')
-    chk('archivos: pref.js pide lugares.js una sola vez y nunca en el buscador', pref.count('<script src="lugares.js">') == 1 and 'f!=="buscar.html"' in pref)
+    chk('archivos: pref.js pide lugares.js una sola vez y nunca en el buscador', pref.count('<script src="lugares.js">') == 1 and 'PAGINAS_SIN_LUGARES = ["buscar.html"]' in pref)
     sw = (R / 'sw.js').read_text(encoding='utf-8'); MAN = tabla(sw, 'const MAN='); ver = json.loads((R / 'version.json').read_text())
     viejos = [k for k in MAN if hashlib.sha256((R / k).read_bytes()).hexdigest()[:8] != MAN[k]]
     chk('cierre: el manifiesto sin conexión está al día', not viejos, viejos[:6])
     chk('cierre: lugares.js va en el manifiesto y los interiores nuevos no', 'lugares.js' in MAN and not any(k.startswith('img/interiores/int-') and k[15:].rsplit('-', 1)[0] in L for k in MAN))
     hu = hashlib.sha256(json.dumps(MAN, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()[:10]
-    chk('cierre: versión 25.4 y huella iguales en sw.js y version.json', ver == {'version': '25.4', 'huella': hu} and "CACHE='mitopia-clasica-%s'" % hu in sw, ver)
+    chk('cierre: versión 25.4 o posterior y huella iguales en sw.js y version.json', float(ver['version']) >= 25.4 and ver['huella'] == hu and "CACHE='mitopia-clasica-%s'" % hu in sw, ver)
     chk('cierre: noticia n25-4 en noticias y portada (la portada conserva 3)', all('id="n25-4"' in (R / f).read_text(encoding='utf-8') for f in ('noticias.html', 'index.html')) and len(re.findall(r'<article class="noticia[^"]*" id="n25-', (R / 'index.html').read_text(encoding='utf-8'))) == 3)
     f2 = [f for f in ['img/ui/pas-%s%s.webp' % (k, g) for k in ('comerciante', 'ahorro', 'constancia', 'nivel-10') for g in ('', '-gris')] + ['img/misterio/mis-%s.webp' % k for k in ('cap-1', 'cap-2', 'cap-3', 'cap-4', 'final', 'flores')]
           + ['img/especies/pintados/aeris-navideno.webp', 'img/especies/pintados/burbu-abuelito.webp'] + ['img/objetos/arte/%s-1.webp' % k for k in COLG + BOTAS] if not (R / f).is_file()]
