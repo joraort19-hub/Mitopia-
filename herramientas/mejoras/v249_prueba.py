@@ -47,7 +47,8 @@ async def motor(p):
   chk('motor: Faraón no encima ninguna pieza ni mochila',not any(grupo(R['faraon'],q) for q in ('cabeza','cara','cuello','mano','pies','espalda')),[q for q in ('cabeza','cara','cuello','mano','pies','espalda') if grupo(R['faraon'],q)])
   chk('motor: Faraón conserva las alas','pintados' not in R['faraon-alas'] and ('acc-espalda' in R['faraon-alas']))
   chk('motor: Navidad quita gorro y bufanda y deja lo demás',not grupo(R['navidad'],'cabeza') and not grupo(R['navidad'],'cuello') and all(grupo(R['navidad'],q) for q in ('cara','mano','pies','espalda')))
-  chk('motor: sin dibujo pintado (Aeris navideño) las piezas sí se dibujan',grupo(R['sinpintado'],'cabeza') and grupo(R['sinpintado'],'cuello'))
+  # v25.4: Aeris navideño ya tiene su dibujo pintado (paquete 1), así que su disfraz manda como en las demás especies
+  chk('motor: Aeris navideño (ya con dibujo pintado desde v25.4) quita gorro y bufanda',not grupo(R['sinpintado'],'cabeza') and not grupo(R['sinpintado'],'cuello'))
   chk('motor: capa como manto sobre el lomo en cuatro patas',re.search(r'<use href="#n\d+cv"',R['manto']) is not None)
   chk('motor: capa colgada detrás en quien anda de pie',grupo(R['capa'],'espalda') and re.search(r'<use href="#n\d+cv"',R['capa']) is None)
   chk('motor: el tinte de la pieza se conserva','hue-rotate(90deg)' in R['tinte'])

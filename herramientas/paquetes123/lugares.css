@@ -1,0 +1,29 @@
+/* v25.4 · lugares de cada tierra (escenas de los paquetes 2 y 3) */
+html[data-lugar] main .escena22:not(.lug254){display:none}
+html[data-lugar]:not([data-lugar-t=isla]) main .interior.tendero{display:none}
+html[data-lugar] .titulo-pag p.lugar22{display:none}
+.lugar254{display:table;margin:0 auto 5px;padding:2px 13px 2px 9px;border-radius:999px;background:#fff3d6;border:2px solid #e0b84a;box-shadow:0 2px 0 #c9962a;font:700 .76rem/1.5 var(--red);color:#4a3a2a;letter-spacing:.02em}
+.lugar254 a{color:inherit;text-decoration:underline dotted 1.5px;text-underline-offset:3px}
+.lugar254 .ic{display:inline-block;width:15px;height:15px;vertical-align:-3px;margin-right:5px}
+html.noche .lugar254{background:#2c2850;border-color:#8a7cff;box-shadow:0 2px 0 #4a4580;color:#f1ecff}
+.escena22.lug254{border-color:color-mix(in srgb,var(--t238,var(--titulo)) 70%,#3a2a1a)}
+.escena22.lug254 img{aspect-ratio:16/9;object-fit:cover}
+.escena22.lug254.chica{max-width:600px;margin-left:auto;margin-right:auto}
+.anf254{display:flex;align-items:center;gap:12px;width:fit-content;max-width:min(640px,94%);margin:-4px auto 14px;padding:7px 18px 7px 7px;border-radius:999px;background:#fffaf0;border:2px solid color-mix(in srgb,var(--t238,#e0b84a) 75%,#fff);box-shadow:0 3px 0 color-mix(in srgb,var(--t238,#c9962a) 45%,transparent)}
+.anf254 img{flex:none;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff,color-mix(in srgb,var(--t238,#e0b84a) 22%,#fff));border:2px solid color-mix(in srgb,var(--t238,#e0b84a) 60%,#fff);object-fit:contain}
+.anf254 p{margin:0;text-align:left;font-size:.86rem;line-height:1.35;font-weight:700;color:#4a3a2a}
+.anf254 b{color:var(--borde)}
+html.noche .anf254{background:#2c2850;border-color:#8a7cff;box-shadow:0 3px 0 #4a4580}
+html.noche .anf254 p{color:#f1ecff}
+html.noche .anf254 b{color:#ffd86b}
+@media (max-width:520px){.anf254{border-radius:22px;padding:7px 12px 7px 7px}.anf254 img{width:48px;height:48px}.anf254 p{font-size:.8rem}}
+dialog.postal254{width:min(620px,94vw);max-height:92vh;padding:0;border:3px solid var(--titulo,#6f4d20);border-radius:20px;background:#fffaf0;color:#4a3a2a;box-shadow:0 18px 50px #0007;overflow:auto}
+dialog.postal254::backdrop{background:#1b2a1bb0}
+dialog.postal254 .escena22{margin:0;border:0;border-radius:0;box-shadow:none;border-bottom:3px solid var(--titulo,#6f4d20)}
+.postal254-c{padding:12px 18px 16px;text-align:center}
+.postal254-t{margin:8px auto 14px;max-width:46ch;font-weight:700;font-size:.95rem;line-height:1.45}
+.postal254-t.mal{color:#8a3b2a}
+html.noche dialog.postal254{background:#241f45;color:#f1ecff;border-color:#8a7cff}
+html.noche dialog.postal254 .escena22{border-color:#8a7cff}
+@media (prefers-reduced-motion:no-preference){dialog.postal254[open]{animation:postal254 .28s cubic-bezier(.2,.9,.3,1.2)}}
+@keyframes postal254{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
