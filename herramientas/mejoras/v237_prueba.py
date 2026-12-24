@@ -10,7 +10,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
     c=await ctx_(b,False,1280,850,device_scale_factor=1);pg=await c.new_page()
-    err=[];pg.on('pageerror',lambda e:err.append(str(e)[:200]));pg.on('console',lambda m:m.type=='error' and err.append('console: '+m.text[:200]))
+    err=[];pg.on('pageerror',lambda e:err.append(str(e)[:200]));pg.on('console',lambda m:m.type=='error' and 'ERR_TUNNEL' not in m.text and err.append('console: '+m.text[:200]))
     async def ir(u,t=900):
       await pg.goto(O+'/'+u);await pg.wait_for_timeout(t)
     async def M(): return await pg.evaluate('JSON.parse(JSON.stringify(MITOPIA_V237.m()))')

@@ -153,7 +153,7 @@ async def sigue(b):
         chk('%d: el Gran Tablero 3D arranca dentro del portal'%w,bool(j) and j['c']!='',j)
         await pg.goto(S.ORI+'/index.html',wait_until='load'); await pg.wait_for_timeout(1500)
         v=await pg.evaluate('document.body.innerText.match(/v2\\d\\.\\d/g)'); chk('%d: el pie dice v25.1 o posterior'%w,bool(v) and any(x>='v25.1' for x in v),v)
-        chk('%d: la noticia de seguridad está en la portada y en Noticias'%w,await pg.evaluate('!!document.getElementById("n25-1")'))
+        chk('%d: la noticia de seguridad sigue en Noticias (desde v25.4 la portada ya solo guarda las 3 más nuevas)'%w,'id="n25-1"' in (R/'noticias.html').read_text(encoding='utf8'))
         await pg.goto(S.ORI+'/mando.html',wait_until='load'); await pg.wait_for_timeout(1200); chk('%d: el Centro de mando sigue cerrado para quien no es JROV'%w,'mando.html' not in pg.url,pg.url)
         chk('%d: sin errores de JavaScript ni bloqueos de la política de contenido'%w,not err and not csp,(err[:3],csp[:3]))
         await ctx.close()
