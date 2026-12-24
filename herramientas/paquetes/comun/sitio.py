@@ -33,13 +33,6 @@ class Sitio:
         """Aplica ``cambio(texto) → texto`` a un archivo. Devuelve si el archivo cambió."""
         return self.escribe(relativa, cambio(self.lee(relativa)))
 
-    def quita(self, relativa: str) -> bool:
-        """Borra un archivo del sitio si existe. Devuelve si lo borró."""
-        if not self.existe(relativa):
-            return False
-        os.remove(self.ruta(relativa))
-        return True
-
     def archivos(self, patron: str) -> list[str]:
         """Archivos del sitio que cumplen un patrón («juego-*.html»), como rutas relativas y en orden."""
         return sorted(os.path.relpath(ruta, self.raiz) for ruta in glob.glob(self.ruta(patron)))

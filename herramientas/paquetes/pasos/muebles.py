@@ -1,14 +1,12 @@
 """Muebles premium (fichas «Objetos premium» cuyo objeto es una pieza del cuarto, m24_…): su dibujo nuevo.
 
-Cada mueble conserva su id, nombre, precio y tienda; cambia su dibujo. datos/premium.json dice, por ficha:
+Cada mueble conserva su id, nombre, precio, tienda y lugar en el cuarto; cambia su dibujo. datos/premium.json
+trae solo los que estrenan dibujo (los que se quedaron con el que ya tenían no están) y dice, por ficha:
   objeto   id de la pieza en el juego
   halo     color del resplandor que pide la ficha
-  lugar    (opcional) zona del cuarto, si el dibujo nuevo ya no va donde iba: piso, repisa, techo o tapete
-  escala   (opcional) tamaño en el cuarto, si cambia
 
 Escribe img/objetos/arte/<id>.webp y su resplandor img/objetos/fx/<id>.webp; en portal.js, la proporción de cada
-pieza (MB243), la caja de su resplandor (FX244) y el reacomodo del cuarto para las piezas que cambian de zona
-(recursos/muebles.cuarto.js); en la hoja de estilos, recursos/muebles.css.
+pieza (MB243) y la caja de su resplandor (FX244); en la hoja de estilos, recursos/muebles.css.
 """
 import os
 
@@ -27,19 +25,6 @@ HALO_DIFUSO = 0.07
 HALO_OPACIDAD = 150
 HALO_REDUCCION = 4               # se calcula a un cuarto del tamaño: es difuso y así cuesta dieciséis veces menos
 
-# portal.js, módulo del cuarto: (qué es, texto de antes, texto nuevo)
-CAMBIOS_EN_EL_CUARTO = (
-    ('una pieza no se dibuja en una zona que no le toca',
-     'var pieza=function(m,v){var L=LUG[v-1];if(!L)return"";',
-     'var pieza=function(m,v){var L=LUG[v-1];if(!L||!cabeEnLaZona(m[3],L[3]))return"";'),
-    ('al entrar al cuarto se reacomoda lo que cambió de zona',
-     'M.cuarto=function(){var a=p("#cuarto-dyn");if(!a)return;retira();',
-     'M.cuarto=function(){var a=p("#cuarto-dyn");if(!a)return;retira();reacomodaElCuarto();'),
-)
-ANCLA_DEL_CUARTO = 'var retira=function(){if(!x||!c||!c.clasico)return;'
-# v24.6 corregía aparte la proporción de 20 piezas; con su dibujo nuevo la proporción ya va en MB243 y esto sobra.
-PROPORCIONES_DE_V246 = ('/* las piezas redibujadas cambian de proporción: se actualiza su ancho/alto */\n'
-                        'var ASP={};MB243.forEach(function(m){ASP[m[0]]&&(m[7]=ASP[m[0]])});\n')
 
 
 def configura(argumentos) -> None:
@@ -78,36 +63,22 @@ def exporta(sitio: Sitio, carpeta_arte: str, muebles: dict, cruce: dict) -> dict
     return medidas
 
 
-def pon_las_medidas(portal: str, muebles: dict, medidas: dict) -> str:
-    """Lleva a las tablas de portal.js la proporción, la zona, la escala y la caja del resplandor de cada mueble."""
-    por_objeto = {dato['objeto']: dato for dato in muebles.values()}
-
-    def filas(tabla: list) -> None:      # MB243: [id, nombre, precio, zona, escala, tienda, familia, ancho ÷ alto]
+def pon_las_medidas(portal: str, medidas: dict) -> str:
+    """Lleva a las tablas de portal.js la proporción y la caja del resplandor de cada mueble con dibujo nuevo."""
+    def proporciones(tabla: list) -> None:   # MB243: [id, nombre, precio, zona, escala, tienda, familia, ancho ÷ alto]
         for fila in tabla:
             if fila[0] in medidas:
-                dato = por_objeto[fila[0]]
-                fila[3] = dato.get('lugar', fila[3])
-                fila[4] = dato.get('escala', fila[4])
                 fila[7] = medidas[fila[0]]['aspecto']
 
     def sin_las_nuevas(tabla: dict) -> None:
         for objeto in medidas:
             tabla.pop(objeto, None)
 
-    portal = parches.cambia_tabla(portal, 'MB243=', filas)
+    portal = parches.cambia_tabla(portal, 'MB243=', proporciones)
     portal = parches.cambia_tabla(portal, 'var FX244=', lambda tabla: tabla.update({objeto: medida['halo'] for objeto, medida in medidas.items()}))
-    if 'var ASP=' in portal:
-        portal = parches.cambia_tabla(portal, 'var ASP=', sin_las_nuevas)
-        portal = portal.replace(PROPORCIONES_DE_V246, '')
-    return portal
-
-
-def pon_el_reacomodo(portal: str) -> str:
-    """Código del cuarto para las piezas que cambian de zona con su dibujo nuevo."""
-    portal = parches.pon_bloque_antes(portal, ANCLA_DEL_CUARTO, 'muebles · cuarto', datos.recurso('muebles.cuarto.js'))
-    for _que_es, viejo, nuevo in CAMBIOS_EN_EL_CUARTO:
-        portal = parches.reemplaza(portal, viejo, nuevo)
-    return portal
+    # v24.6 corrige aparte (tabla ASP) la proporción de sus 20 piezas por capas y esa corrección se aplica después
+    # de MB243: la pieza que estrena dibujo sale de ASP para que valga su proporción nueva.
+    return parches.cambia_tabla(portal, 'var ASP=', sin_las_nuevas)
 
 
 def ejecuta(opciones) -> None:
@@ -115,7 +86,6 @@ def ejecuta(opciones) -> None:
     muebles = {ficha: dato for ficha, dato in datos.lee('premium').items() if dato['objeto'].startswith('m24_')}
     if opciones.arte:
         medidas = exporta(sitio, opciones.arte, muebles, datos.lee('cruce'))
-        sitio.cambia('portal.js', lambda portal: pon_las_medidas(portal, muebles, medidas))
-    sitio.cambia('portal.js', pon_el_reacomodo)
+        sitio.cambia('portal.js', lambda portal: pon_las_medidas(portal, medidas))
     sitio.cambia(sitio.unico('portal.*.css'), lambda estilos: parches.pon_bloque(estilos, 'muebles', datos.recurso('muebles.css')))
-    print('muebles: %d%s' % (len(muebles), '' if opciones.arte else ' (sin --arte: solo el código y los estilos)'))
+    print('muebles: %d%s' % (len(muebles), '' if opciones.arte else ' (sin --arte: solo los estilos)'))

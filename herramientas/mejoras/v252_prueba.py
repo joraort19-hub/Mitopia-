@@ -11,7 +11,7 @@ def chk(n,c,info=''):
   (ok if c else mal).append(n); print(('OK  ' if c else 'MAL ')+n+(' · '+str(info)[:300] if info and not c else ''))
 def pet(sp,acc,paint=None,**k):
   return dict({"name":sp,"species":sp,"c1":"#f4a261","c2":"#fff","c3":"#333","eye":"#333","pattern":"liso","eyes":"brillantes","mouth":"sonrisa","cheeks":True,"size":1,"build":1,"persona":"juguetona","acc":acc,"needs":{"h":85,"e":85,"f":85,"l":85},"growth":999,"paint":paint},**k)
-COPA="o24_corona_real"; MONO="o24_monoculo_de_cuarzo_rosa"   # (v25.5) el Sombrero de copa jardín secreto ya se viste con su dibujo nuevo, sin capas a la medida: la prueba sigue con otra pieza de cabeza que sí las tiene
+COPA="o24_sombrero_de_copa_jardin_secret"; MONO="o24_monoculo_de_cuarzo_rosa"
 JS='''async (jobs)=>{
  let f=document.querySelector('iframe#m252');
  if(!f){f=document.createElement('iframe');f.id='m252';f.src='motor/arte.html?modo=arte';f.style.cssText='width:300px;height:300px';document.body.appendChild(f);
@@ -61,7 +61,7 @@ async def motor(p):
   await b.close()
 def archivos():
   P=str(S.ROOT)+'/img/objetos/puestos/'; fal=[f for i,F in N26.items() for f in [i+'-d.webp']+([i+'-t.webp'] if F['t'] else []) if not os.path.exists(P+f)]
-  chk('archivos: las capas de las %d piezas están en img/objetos/puestos'%len(N26),not fal,fal)
+  chk('archivos: las 25 capas están en img/objetos/puestos',not fal,fal)
   bad=[f for f in ('motor/arte.html','motor/arte-w.js','motor/juegos.html','motor/motor.html') if open(str(S.ROOT)+'/'+f).read().count('/*N26<*/')!=1]
   chk('archivos: el bloque N26 va una vez en los 4 motores',not bad,bad)
 async def main():

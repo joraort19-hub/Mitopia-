@@ -1985,22 +1985,6 @@ html.vivo247 #aviso.sale247:not([data-quieto247]){animation:sale247 .3s ease-in 
 html.noche .vin254{filter:drop-shadow(0 5px 12px rgba(0,0,0,.5))}
 html.noche .vin254.velo{filter:grayscale(1) blur(4px);opacity:.38}
 /* fin v25.4 · medallas y misterio */
-/* escudos */
-/* Escudos de las tierras (ilustraciones de JROV en img/escudos/) */
-.escudo{display:inline-block;flex:none;object-fit:contain;vertical-align:middle;filter:drop-shadow(0 1px 1px #0000002e)}
-/* encabezado de cada tierra y del mapa del mundo: ocupa el hueco a la derecha del título */
-.titulo-pag>span>.escudo{display:block;width:48px;height:48px}
-/* tarjetas «Todas las tierras» del mapa del mundo */
-.tierra .escudo{float:left;margin:-3px 10px 0 -4px}
-/* títulos de caja: Salón de juegos por tierra y torneo de la semana */
-.caja h2 .escudo{margin:-8px 6px -6px 0}
-/* pasaporte: cada sello lleva el escudo de su tierra; sin visitar se ve solo la silueta */
-.pasaporte .sello .escudo{display:block;margin:0 auto 4px}
-.pasaporte .sello.vacio-s .escudo{filter:brightness(0);opacity:.16}
-html.noche .pasaporte .sello.vacio-s .escudo{filter:brightness(0) invert(1);opacity:.22}
-/* letrero «Hoy en…» y fama por tierra */
-.clima238 .escudo,.fama240 .escudo,.tierra240 .escudo{margin:-4px 6px -2px 0}
-/* fin escudos */
 /* lugares */
 html[data-lugar] main .escena22:not(.lug254){display:none}
 html[data-lugar]:not([data-lugar-t=isla]) main .interior.tendero{display:none}
@@ -2046,6 +2030,22 @@ html:not(.dens-compacta):not(.dens-lista) .tarjetas:has(>.maquina){grid-template
 .mini-portada{width:64px;height:36px;margin-right:8px;border-radius:6px;border:2px solid var(--borde);object-fit:cover;vertical-align:middle}
 @media (max-width:520px){.mini-portada{display:block;margin:0 0 4px}}
 /* fin portadas */
+/* escudos */
+/* Escudos de las tierras (ilustraciones de JROV en img/escudos/) */
+.escudo{display:inline-block;flex:none;object-fit:contain;vertical-align:middle;filter:drop-shadow(0 1px 1px #0000002e)}
+/* encabezado de cada tierra y del mapa del mundo: ocupa el hueco a la derecha del título */
+.titulo-pag>span>.escudo{display:block;width:48px;height:48px}
+/* tarjetas «Todas las tierras» del mapa del mundo */
+.tierra .escudo{float:left;margin:-3px 10px 0 -4px}
+/* títulos de caja: Salón de juegos por tierra y torneo de la semana */
+.caja h2 .escudo{margin:-8px 6px -6px 0}
+/* pasaporte: cada sello lleva el escudo de su tierra; sin visitar se ve solo la silueta */
+.pasaporte .sello .escudo{display:block;margin:0 auto 4px}
+.pasaporte .sello.vacio-s .escudo{filter:brightness(0);opacity:.16}
+html.noche .pasaporte .sello.vacio-s .escudo{filter:brightness(0) invert(1);opacity:.22}
+/* letrero «Hoy en…» y fama por tierra */
+.clima238 .escudo,.fama240 .escudo,.tierra240 .escudo{margin:-4px 6px -2px 0}
+/* fin escudos */
 /* muebles */
 /* El tapete está dibujado visto desde arriba: en el cuarto se acuesta sobre el piso en vez de quedar parado contra la pared. */
 .mb24.t-tapete{transform:translateX(-50%) scaleY(.5);transform-origin:50% 100%}

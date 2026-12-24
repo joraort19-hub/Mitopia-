@@ -11,7 +11,7 @@ def chk(n,c,info=''):
   (ok if c else mal).append(n); print(('OK  ' if c else 'MAL ')+n+(' · '+str(info)[:300] if info and not c else ''))
 def pet(sp,acc,paint=None,**k):
   return dict({"name":sp,"species":sp,"c1":"#f4a261","c2":"#fff","c3":"#333","eye":"#333","pattern":"liso","eyes":"brillantes","mouth":"sonrisa","cheeks":True,"size":1,"build":1,"persona":"juguetona","acc":acc,"needs":{"h":85,"e":85,"f":85,"l":85},"growth":999,"paint":paint},**k)
-COPA="o24_corona_real"; MONO="o24_monoculo_de_cuarzo_rosa"   # (v25.5) el Sombrero de copa jardín secreto ya se viste con su dibujo nuevo, sin capas a la medida: la prueba sigue con otra pieza de cabeza que sí las tiene
+COPA="o24_sombrero_de_copa_jardin_secret"; MONO="o24_monoculo_de_cuarzo_rosa"
 JS='''async (jobs)=>{
  let f=document.querySelector('iframe#m253');
  if(!f){f=document.createElement('iframe');f.id='m253';f.src='motor/arte.html?modo=arte';f.style.cssText='width:300px;height:300px';document.body.appendChild(f);

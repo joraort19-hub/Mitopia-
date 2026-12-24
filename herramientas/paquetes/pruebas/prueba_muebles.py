@@ -28,26 +28,28 @@ class Resplandor(unittest.TestCase):
 
 
 class Medidas(unittest.TestCase):
-    PORTAL = ('MB243=[["m24_lampara","Lámpara",195000,"techo",0.8,"au","Casa de autor",0.61],'
+    PORTAL = ('MB243=[["m24_tapete","Tapete",195000,"tapete",1.3,"au","Casa de autor",1.522],'
               '["m24_sofa","Sofá",190000,"piso",1.15,"au","Casa de autor",1.6]];'
-              'var FX244={"m24_lampara":[1,2,3,4]};' + muebles.PROPORCIONES_DE_V246.split('var ASP={};')[0] + 'var ASP={"m24_lampara":0.61,"m24_sofa":1.6};'
-              + muebles.PROPORCIONES_DE_V246.split('var ASP={};')[1] + 'fin();')
-    MUEBLES = {'lampara': {'objeto': 'm24_lampara', 'halo': '#fff', 'lugar': 'piso', 'escala': 0.95},
-               'sofa': {'objeto': 'm24_sofa', 'halo': '#fff'}}
-    MEDIDAS = {'m24_lampara': {'aspecto': 0.643, 'halo': [-25, -16, 150, 132]},
-               'm24_sofa': {'aspecto': 1.167, 'halo': [-16, -19, 132, 137]}}
+              'var FX244={"m24_tapete":[1,2,3,4],"m24_sofa":[5,6,7,8]};'
+              'var ASP={"m24_tapete":1.522,"m24_sofa":0.937};fin();')
+    MEDIDAS = {'m24_tapete': {'aspecto': 1.0, 'halo': [-16, -16, 132, 132]}}
 
-    def test_cada_mueble_recibe_su_proporcion_y_su_zona(self):
-        portal = muebles.pon_las_medidas(self.PORTAL, self.MUEBLES, self.MEDIDAS)
-        self.assertIn('["m24_lampara","Lámpara",195000,"piso",0.95,"au","Casa de autor",0.643]', portal)
-        self.assertIn('["m24_sofa","Sofá",190000,"piso",1.15,"au","Casa de autor",1.167]', portal)
-        self.assertIn('"m24_sofa":[-16,-19,132,137]', portal)
+    def setUp(self):
+        self.portal = muebles.pon_las_medidas(self.PORTAL, self.MEDIDAS)
 
-    def test_la_correccion_de_proporciones_de_v246_desaparece_cuando_queda_vacia(self):
-        portal = muebles.pon_las_medidas(self.PORTAL, self.MUEBLES, self.MEDIDAS)
-        self.assertNotIn('ASP', portal)
-        self.assertTrue(portal.endswith('fin();'))
-        self.assertEqual(muebles.pon_las_medidas(portal, self.MUEBLES, self.MEDIDAS), portal)
+    def test_el_mueble_con_dibujo_nuevo_recibe_su_proporcion_y_su_resplandor(self):
+        self.assertIn('["m24_tapete","Tapete",195000,"tapete",1.3,"au","Casa de autor",1.0]', self.portal)
+        self.assertIn('"m24_tapete":[-16,-16,132,132]', self.portal)
+
+    def test_sale_de_la_correccion_de_v246_para_que_valga_su_proporcion_nueva(self):
+        self.assertIn('var ASP={"m24_sofa":0.937};fin();', self.portal)
+
+    def test_el_que_conserva_su_dibujo_no_cambia(self):
+        self.assertIn('["m24_sofa","Sofá",190000,"piso",1.15,"au","Casa de autor",1.6]', self.portal)
+        self.assertIn('"m24_sofa":[5,6,7,8]', self.portal)
+
+    def test_volver_a_correrlo_deja_lo_mismo(self):
+        self.assertEqual(muebles.pon_las_medidas(self.portal, self.MEDIDAS), self.portal)
 
 
 if __name__ == '__main__':

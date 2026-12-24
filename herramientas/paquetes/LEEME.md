@@ -13,10 +13,9 @@ los interiores y los lugares. Lo que solo sirvió para los paquetes 1 a 3 (pinta
 integra.py        único punto de entrada: python3 -I integra.py <paso> [opciones]
 pasos/            un módulo por tarea; cada uno tiene configura(argumentos) y ejecuta(opciones)
 comun/            lo que comparten los pasos
-  sitio.py          el sitio como carpeta: leer, escribir solo si cambió, borrar, buscar archivos con huella
+  sitio.py          el sitio como carpeta: leer, escribir solo si cambió, buscar archivos con huella
   parches.py        cambios exactos y repetibles sobre texto (reemplazos, bloques con marcas, tablas JSON dentro de JS)
   imagenes.py       abrir en sRGB y derechas, reducir, recortar, guardar WebP y AVIF
-  recortes.py       quedarse con una pieza de un dibujo (dije sin cordón, una bota de un par)
   atuendos.py       dónde se dibuja cada accesorio sobre la criatura (la regla de v24.3, escrita una sola vez)
   fichas.py         leer la lista de un paquete y cruzar archivos con fichas
   texto.py          comparar nombres sin acentos ni signos
@@ -25,7 +24,7 @@ datos/            lo que cambia de un paquete a otro (JSON): ningún id ni medid
   cruce.json        ficha → archivo entregado (lo escribe el paso «cruza»)
   tierras.json      las 9 tierras y Mitopía: nombre, página y color
   lugares.json      nombres, postales y alias de los lugares
-  premium.json      ficha de objeto premium → objeto del juego, color del resplandor y cómo se viste
+  premium.json      ficha de objeto premium que estrena dibujo → objeto del juego y color de su resplandor
   version.json      versión que se cierra y qué archivos nuevos entran a la copia sin conexión
 recursos/         lo que se copia al sitio, escrito legible: JavaScript, CSS y la noticia
 pruebas/          prueba_*.py (de unidad) y v255_prueba.py (el sitio ya integrado, con navegador)
@@ -41,8 +40,10 @@ Reglas con las que está escrito, para seguirlas al agregar algo:
 - **El código nuevo del sitio se escribe legible en `recursos/`** y se inserta tal cual, con un comentario que dice de
   dónde viene. Lo generado (`lugares.js`) no se edita a mano.
 - **Datos separados del código**: lo propio de un paquete va en `datos/`; los pasos son los mismos para el siguiente.
-- Nombres en español y con intención (`pieza_de_enfrente`, `reacomodaElCuarto`), funciones cortas con su explicación,
+- Nombres en español y con intención (`caja_sobre_la_criatura`, `pon_las_medidas`), funciones cortas con su explicación,
   constantes con nombre en vez de números sueltos.
+- **Un dibujo nuevo de algo que ya tenía dibujo solo entra si se ve mejor** (regla de JROV, 24-dic-2026). Si no, el objeto
+  se queda con el que ya funciona y su ficha no va en `datos/`. Tampoco se deja código para casos que ningún dato usa.
 
 ## Pasos, en el orden en que se corren
 
@@ -54,17 +55,17 @@ python3 -I integra.py interiores --arte <arte>      # escenas → img/interiores
 python3 -I integra.py lugares                       # lugares.js, letreros de los mapas, pref.js, estilos
 python3 -I integra.py portadas   --arte <arte>      # img/juegos/<id>{,-2x,-3x,-4x,-6x}.webp, tarjetas y pantalla de inicio de cada juego
 python3 -I integra.py escudos    --arte <arte>      # img/escudos/esc-<tierra>-{64,128,256}.webp, encabezados, mapa, pasaporte, fama
-python3 -I integra.py muebles    --arte <arte>      # piezas del cuarto: dibujo, resplandor, MB243/FX244, reacomodo
-python3 -I integra.py accesorios --arte <arte>      # accesorios: dibujo, ícono, pieza para vestir y tablas de los 4 motores
+python3 -I integra.py muebles    --arte <arte>      # piezas del cuarto: dibujo, resplandor y tablas MB243/FX244
+python3 -I integra.py accesorios --arte <arte>      # accesorios: dibujo, ícono y su caja en los 4 motores (N24A)
 python3 -I integra.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
 
-`python3 -I integra.py <paso> --help` explica cada uno. Necesitan Pillow (con AVIF), numpy y opencv-python-headless.
+`python3 -I integra.py <paso> --help` explica cada uno. Necesitan Pillow (con AVIF) y numpy.
 
 ## Pruebas
 
 ```
-python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"    # 42 pruebas de las herramientas, sin sitio ni navegador
+python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"    # 40 pruebas de las herramientas, sin sitio ni navegador
 python3 pruebas/v255_prueba.py                                   # el sitio en Chrome, a 1280 y a 390 px (necesita playwright)
 ```
 
@@ -78,23 +79,20 @@ Las pruebas de versiones anteriores siguen valiendo y se corren igual que antes 
 | 12 interiores (Héroes 6, Oasis 4, Draco 2) | Lugares con `?en=<tierra>-<lugar>`, igual que los 57 de v25.4. Ya están los 69 en sus 9 tierras |
 | 27 portadas de juegos | Tarjetas de juego en cada mapa y en el Salón de juegos, pantalla de inicio de cada juego, miniatura en el Salón de la fama y en el torneo |
 | 10 escudos (9 tierras y Mitopía) | Encabezado de cada mapa, tarjetas de «Todas las tierras», sellos del pasaporte, fama, clima, torneo y la pastilla de cada lugar. En portal.js: `$escudo(tierra, lado)` |
-| 31 muebles premium | El mismo objeto con dibujo nuevo y un resplandor del color de su ficha (`img/objetos/fx/`, generado de su silueta) |
-| 10 accesorios premium | El mismo objeto con dibujo nuevo, en la tienda y puesto |
+| 11 muebles premium | El mismo objeto con dibujo nuevo y un resplandor del color de su ficha (`img/objetos/fx/`, generado de su silueta) |
+| 2 accesorios premium | El mismo objeto con dibujo nuevo, en la tienda y puesto |
 
 Decisiones que conviene conocer:
 
-- **Los 41 objetos premium ya existían** en el juego (misma ficha de nombre): conservan id, nombre, precio y tienda y
-  cambian de dibujo, como en v24.6 y v25.4. Veinte de los muebles ya tenían un dibujo por capas de v24.6 y la bufanda,
-  el collar y las botas uno del paquete 1: queda el más nuevo.
-- **Lámpara medusa de cristal**: el dibujo nuevo es una lámpara de pie, así que pasó de `techo` a `piso`. Quien la tenía
-  colgada la encuentra en el primer lugar libre del piso o guardada (`recursos/muebles.cuarto.js`); mientras tanto no se
-  dibuja en una zona que no le toca, tampoco en cuartos ajenos.
+- **Los 41 objetos premium de los paquetes 5 y 6 ya existían** en el juego con dibujo de JROV (misma ficha de nombre):
+  veinte muebles tenían uno por capas de v24.6, y la bufanda, el collar y las botas uno del paquete 1. Se compararon uno
+  por uno, el dibujo anterior junto al nuevo, y **solo 13 estrenan dibujo** (los de `datos/premium.json`): Chimenea dragón
+  dormido, Tocador espejo de luna llena, Tapete constelación viva, Carrusel de criaturas en caja de música, Teatro de
+  sombras kamishibai, Peluche nube dormilona, Tren de juguete Expreso Isla, Servicio de té dragón de jade, Fuente de
+  chocolate cascada, Gelatina acuario, Croissant media luna, Capa de plumas de fénix pastel y Bufanda de nube con arcoíris.
+  Conservan id, nombre, precio, tienda y lugar. Los otros 28 siguen con el dibujo publicado en v25.4, sin tocar: sus
+  ilustraciones nuevas quedaron fuera del sitio.
 - **Tapete constelación viva**: está dibujado desde arriba; en el cuarto se acuesta sobre el piso (`recursos/muebles.css`).
-- **Corona de aurora boreal y Sombrero de copa jardín secreto**: tenían capas hechas a la medida en v25.2 (`img/objetos/puestos`),
-  de otro diseño (tiara de cristales, sombrero morado). Para que lo que se compra sea lo que se ve puesto, ahora se visten
-  con el dibujo nuevo y esas capas se retiraron. El Monóculo de cuarzo rosa conserva las suyas: es el mismo diseño.
-- **Collar y botas**: el motor cuelga el dije de su propio cordón y pone una bota en cada pata, así que de cada dibujo se
-  saca esa pieza (`<id>-1.webp`). Las zonas y los puntos del recorte están en `datos/premium.json`.
 - Los interiores no entran a la copia sin conexión (pesan mucho; se guardan al visitarlos). Los escudos de 64 y 128 px sí.
 
 ## Para el siguiente paquete
@@ -108,5 +106,3 @@ Decisiones que conviene conocer:
 ## Pendiente de arte
 
 - Anfitriones de los lugares (hoy: retrato de la especie que sugiere la ficha).
-- Capas a la medida de la Corona de aurora boreal y del Sombrero de copa con el diseño nuevo, si se quiere que vuelvan a
-  ajustarse a cada cabeza como las otras doce piezas de v25.2.

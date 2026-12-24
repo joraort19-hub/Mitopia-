@@ -35,10 +35,8 @@ VERSION = '25.5'
 ANCHOS = (1280, 390)
 MOTORES = ('motor/arte-w.js', 'motor/arte.html', 'motor/juegos.html', 'motor/motor.html')
 TAMANOS_DE_PORTADA = {'': 320, '-2x': 640, '-3x': 960, '-4x': 1280, '-6x': 1920}
-LAMPARA = 'm24_lampara_medusa_de_cristal'
-TAPETE = 'm24_tapete_constelacion_viva'
-CORONA, SOMBRERO = 'o24_corona_de_aurora_boreal', 'o24_sombrero_de_copa_jardin_secret'
-COLLAR, BOTAS = 'o24_collar_constelacion_de_la_espe', 'o24_botas_de_charco_saltarin'
+CHIMENEA, TAPETE = 'm24_chimenea_dragon_dormido', 'm24_tapete_constelacion_viva'     # estrenan dibujo
+LAMPARA = 'm24_lampara_medusa_de_cristal'                                            # conserva el que ya tenía
 LUGAR_NUEVO = ('records.html', 'heroes-palacio-de-los-heroes', 'Palacio de los Héroes', 'ciudad-heroes.html')
 
 bien, mal = [], []
@@ -105,43 +103,47 @@ def revisa_escudos() -> None:
     revisa('escudos: portal.js define $escudo una sola vez', portal.count('function $escudo(') == 1 and portal.count('/* escudos */') == 1)
 
 
+def proporcion(relativa: str) -> float:
+    ancho, alto = medida(relativa)
+    return ancho / alto
+
+
 def revisa_muebles() -> None:
     portal = lee('portal.js')
     filas = {fila[0]: fila for fila in parches.lee_tabla(portal, 'MB243=')}
     halos = parches.lee_tabla(portal, 'var FX244=')
+    de_v246 = parches.lee_tabla(portal, 'var ASP=')              # proporción que v24.6 pone encima de la de MB243
     muebles = [info['objeto'] for info in dato('premium').values() if info['objeto'].startswith('m24_')]
     malos = []
     for mueble in muebles:
         dibujo, halo = 'img/objetos/arte/%s.webp' % mueble, 'img/objetos/fx/%s.webp' % mueble
         if not (SITIO / dibujo).is_file() or not (SITIO / halo).is_file():
             malos.append(mueble + ': falta un archivo')
-            continue
-        ancho, alto = medida(dibujo)
-        if abs(ancho / alto - filas[mueble][7]) > 0.01 or mueble not in halos or max(ancho, alto) > 560:
+        elif (abs(proporcion(dibujo) - filas[mueble][7]) > 0.01 or mueble in de_v246 or mueble not in halos
+              or max(medida(dibujo)) > 560):
             malos.append(mueble)
-    revisa('muebles: los 31 tienen dibujo, resplandor, su proporción en MB243 y su caja en FX244', len(muebles) == 31 and not malos, malos[:5])
-    revisa('muebles: la Lámpara medusa ahora va en el piso', filas[LAMPARA][3] == 'piso', filas[LAMPARA])
-    revisa('muebles: el reacomodo del cuarto está una sola vez y ya no queda la corrección de proporciones de v24.6',
-           portal.count('function reacomodaElCuarto(') == 1 and portal.count('reacomodaElCuarto();') == 1 and 'var ASP=' not in portal)
+    revisa('muebles: los que estrenan dibujo lo tienen, con su resplandor, su proporción en MB243 y su caja en FX244',
+           muebles and not malos, malos[:5])
+    desfasados = [mueble for mueble, aspecto in de_v246.items()
+                  if abs(proporcion('img/objetos/arte/%s.webp' % mueble) - aspecto) > 0.01]
+    revisa('muebles: los de v24.6 que conservan su dibujo conservan también su proporción', not desfasados, desfasados[:5])
+    revisa('muebles: la Lámpara medusa, que conserva su dibujo, sigue siendo de techo', filas[LAMPARA][3] == 'techo', filas[LAMPARA])
 
 
 def revisa_accesorios() -> None:
     accesorios = [info['objeto'] for info in dato('premium').values() if info['objeto'].startswith('o24_')]
     faltan = [objeto for objeto in accesorios if not (SITIO / 'img/objetos/arte' / (objeto + '.webp')).is_file()]
-    revisa('accesorios: los 10 tienen su dibujo nuevo', len(accesorios) == 10 and not faltan, faltan)
-    revisa('accesorios: el collar y las botas tienen su pieza para vestir',
-           all((SITIO / 'img/objetos/arte' / (objeto + '-1.webp')).is_file() for objeto in (COLLAR, BOTAS)))
-    capas = [ruta.name for objeto in (CORONA, SOMBRERO) for ruta in (SITIO / 'img/objetos/puestos').glob(objeto + '-*.webp')]
-    revisa('accesorios: la corona y el sombrero ya no guardan capas a la medida del diseño anterior', not capas, capas)
-    tablas = []
+    revisa('accesorios: los que estrenan dibujo lo tienen', accesorios and not faltan, faltan)
+    cajas_por_motor, sin_capas = [], []
     for motor in MOTORES:
         texto = lee(motor)
-        cajas, capas_del_motor = parches.lee_tabla(texto, 'var N24A='), parches.lee_tabla(texto, 'var N26=')
-        tablas.append(json.dumps([[cajas[objeto] for objeto in accesorios], parches.lee_tabla(texto, 'N25I='),
-                                  parches.lee_tabla(texto, 'var N25C='), sorted(capas_del_motor)], sort_keys=True))
-        revisa('accesorios: en %s la corona y el sombrero se visten con su dibujo' % motor.split('/')[1],
-               CORONA not in capas_del_motor and SOMBRERO not in capas_del_motor)
-    revisa('accesorios: los cuatro motores tienen las mismas tablas', len(set(tablas)) == 1)
+        cajas = parches.lee_tabla(texto, 'var N24A=')
+        cajas_por_motor.append(json.dumps({objeto: cajas[objeto] for objeto in accesorios}, sort_keys=True))
+        sin_capas += ['%s: %s-%s' % (motor, objeto, capa)                # N26: capas «d» (delante) y «t» (detrás; 0 si no tiene)
+                      for objeto, pieza in parches.lee_tabla(texto, 'var N26=').items() for capa in 'dt'
+                      if pieza[capa] and not (SITIO / 'img/objetos/puestos' / ('%s-%s.webp' % (objeto, capa))).is_file()]
+    revisa('accesorios: los cuatro motores les dan la misma caja sobre la criatura', len(set(cajas_por_motor)) == 1)
+    revisa('accesorios: cada pieza hecha a la medida (N26) conserva sus capas', not sin_capas, sin_capas[:5])
 
 
 def revisa_el_cierre() -> None:
@@ -193,10 +195,9 @@ DESBORDE = 'document.documentElement.scrollWidth - document.documentElement.clie
 EL_CUARTO = '''(ids) => { const cuarto = document.querySelector('.cuarto243'), alto = cuarto.getBoundingClientRect();
   const pieza = id => { const a = cuarto.querySelector('a.mb24[href$="id=' + id + '"]'); if (!a) return null;
     const caja = a.getBoundingClientRect(), halo = a.querySelector('img.fx244');
-    return { zona: [...a.classList].find(c => c.startsWith('t-')).slice(2), alto: caja.height / alto.height, base: (alto.bottom - caja.bottom) / alto.height,
+    return { zona: [...a.classList].find(c => c.startsWith('t-')).slice(2), base: (alto.bottom - caja.bottom) / alto.height,
              techo: (caja.top - alto.top) / alto.height, halo: !!halo && halo.naturalWidth > 0 }; };
-  const tarjeta = id => { const boton = document.querySelector('.tarjeta a[href*="id=' + id + '"]'); return boton ? boton.closest('.tarjeta').innerText : ''; };
-  return Object.fromEntries(ids.map(id => [id, { pieza: pieza(id), tarjeta: tarjeta(id) }])); }'''
+  return Object.fromEntries(ids.map(id => [id, pieza(id)])); }'''
 
 
 class Navegador:
@@ -276,38 +277,23 @@ async def revisa_las_paginas(navegador: Navegador, ancho: int, juego: str) -> No
 
 
 async def revisa_el_cuarto(navegador: Navegador, ancho: int) -> None:
-    filas = parches.lee_tabla(lee('portal.js'), 'MB243=')
     zonas = [lugar[3] for lugar in parches.lee_tabla(lee('portal.js'), 'LUG=')]
-    primer_techo = zonas.index('techo') + 1                      # en la partida, un lugar se guarda como su número + 1
-    de_piso = [fila[0] for fila in filas if fila[3] == 'piso' and fila[0] != LAMPARA]
-    lugares_de_piso = [numero + 1 for numero, zona in enumerate(zonas) if zona == 'piso']
     en = ' a %d px' % ancho
 
-    def con_la_lampara_colgada(partida: dict) -> None:
-        partida.setdefault('clasico', {})['cuarto'] = {LAMPARA: primer_techo, TAPETE: zonas.index('tapete') + 1}
+    def con_tres_piezas(partida: dict) -> None:                  # en la partida, un lugar se guarda como su número + 1
+        partida.setdefault('clasico', {})['cuarto'] = {
+            CHIMENEA: zonas.index('piso') + 1, TAPETE: zonas.index('tapete') + 1, LAMPARA: zonas.index('techo') + 1}
 
-    contexto, pagina = await navegador.pagina(ancho, navegador.estado_con(con_la_lampara_colgada))
+    contexto, pagina = await navegador.pagina(ancho, navegador.estado_con(con_tres_piezas))
     await abre(pagina, 'cuarto.html', 1200)
-    cuarto = await pagina.evaluate(EL_CUARTO, [LAMPARA, TAPETE])
-    lampara, tapete = cuarto[LAMPARA]['pieza'], cuarto[TAPETE]['pieza']
-    revisa('cuarto%s: la lámpara que estaba colgada pasa sola a un lugar del piso, con su resplandor' % en,
-           bool(lampara) and lampara['zona'] == 'piso' and lampara['halo'], cuarto[LAMPARA])
+    cuarto = await pagina.evaluate(EL_CUARTO, [CHIMENEA, TAPETE, LAMPARA])
+    chimenea, tapete, lampara = cuarto[CHIMENEA], cuarto[TAPETE], cuarto[LAMPARA]
+    revisa('cuarto%s: la chimenea, con dibujo nuevo, se ve en el piso con su resplandor' % en,
+           bool(chimenea) and chimenea['zona'] == 'piso' and chimenea['halo'], chimenea)
     revisa('cuarto%s: el tapete queda acostado en el piso (no sube de la mitad del cuarto)' % en,
            bool(tapete) and tapete['techo'] > 0.5 and 0 <= tapete['base'] < 0.1, tapete)
-    await abre(pagina, 'cuarto.html', 900)
-    otra_vez = (await pagina.evaluate(EL_CUARTO, [LAMPARA]))[LAMPARA]['pieza']
-    revisa('cuarto%s: al volver a entrar la lámpara sigue donde quedó' % en, otra_vez == lampara, otra_vez)
-    await contexto.close()
-
-    def con_el_piso_lleno(partida: dict) -> None:
-        ocupados = dict(zip(de_piso, lugares_de_piso))
-        partida.setdefault('clasico', {})['cuarto'] = dict(ocupados, **{LAMPARA: primer_techo})
-
-    contexto, pagina = await navegador.pagina(ancho, navegador.estado_con(con_el_piso_lleno))
-    await abre(pagina, 'cuarto.html', 1200)
-    lleno = (await pagina.evaluate(EL_CUARTO, [LAMPARA]))[LAMPARA]
-    revisa('cuarto%s: con el piso lleno la lámpara queda guardada, no dibujada en el techo' % en,
-           lleno['pieza'] is None and 'Guardado' in lleno['tarjeta'], lleno)
+    revisa('cuarto%s: la lámpara, que conserva su dibujo, sigue colgada del techo' % en,
+           bool(lampara) and lampara['zona'] == 'techo', lampara)
     revisa('cuarto%s: sin desbordar a lo ancho' % en, await pagina.evaluate(DESBORDE) <= 1)
     await contexto.close()
 
@@ -321,21 +307,10 @@ async def revisa_el_motor(navegador: Navegador) -> None:
     pedidos = [['%s|%s' % (especie, objeto), criatura(especie, {ranura_de[objeto]: objeto})] for especie in especies for objeto in sorted(accesorios)]
     dibujos = {id_: re.sub(r'href="data:[^"]*"', 'href=""', svg) for id_, svg in (await pagina.evaluate(DIBUJA_CON_EL_MOTOR, pedidos)).items()}
     rotos = [id_ for id_, svg in dibujos.items() if not svg.startswith('<svg') or 'NaN' in svg or 'undefined' in svg]
-    revisa('motor: los 10 accesorios se dibujan en %d especies, sin números rotos' % len(especies), len(dibujos) == 40 and not rotos, rotos[:5])
+    revisa('motor: los accesorios con dibujo nuevo se dibujan en %d especies, sin números rotos' % len(especies),
+           len(dibujos) == len(especies) * len(accesorios) and not rotos, rotos[:5])
     sin_vestir = [id_ for id_, svg in dibujos.items() if 'class="acc-%s"' % ranura_de[id_.split('|')[1]] not in svg]
     revisa('motor: cada accesorio queda puesto en su ranura', not sin_vestir, sin_vestir[:5])
-    en_capas = [id_ for id_, svg in dibujos.items() if id_.split('|')[1] in (CORONA, SOMBRERO) and svg.count('class="acc-cabeza"') != 1]
-    revisa('motor: la corona y el sombrero se visten con un solo dibujo (el nuevo)', not en_capas, en_capas)
-    proporcion_del_dije = parches.lee_tabla(lee('motor/arte.html'), 'var N25C=')[COLLAR]
-    mal_colgados = []
-    for especie in especies:
-        cuello = dibujos['%s|%s' % (especie, COLLAR)].split('class="acc-cuello"', 1)[-1]
-        dije = re.search(r'<image href="" x="[-\d.]+" y="[-\d.]+" width="([\d.]+)" height="([\d.]+)"', cuello)
-        if not dije or cuello.count('<path') < 2 or abs(float(dije.group(2)) / float(dije.group(1)) - proporcion_del_dije) > 0.02:
-            mal_colgados.append(especie)
-    revisa('motor: el collar cuelga de su cordón y usa el dije nuevo', not mal_colgados, mal_colgados)
-    sin_botas = [especie for especie in especies if dibujos['%s|%s' % (especie, BOTAS)].count('<image') < 3]
-    revisa('motor: las botas nuevas van una por pata', not sin_botas, sin_botas)
     await contexto.close()
 
 
