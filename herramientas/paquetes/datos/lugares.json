@@ -1,0 +1,14 @@
+{
+ "nombres": {
+  "dulce-villa-dulce": "Pastel gigante",
+  "isla-rio": "Muelle de pesca del río"
+ },
+ "postales": {
+  "isla-rio": "manantial",
+  "isla-orilla-del-rio": "playa"
+ },
+ "paginas_con_mapa": ["mapa.html", "gelatina.html", "sopa.html", "pan.html"],
+ "alias": {
+  "rueda.html": {"aurora": "aurora-carrito-de-la-suerte", "dulce": "dulce-torre-dona"}
+ }
+}

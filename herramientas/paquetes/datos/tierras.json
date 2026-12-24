@@ -1,0 +1,12 @@
+{
+ "isla": {"nombre": "Isla del Gran Árbol", "pagina": "isla.html", "color": "#3fae5a"},
+ "aurora": {"nombre": "Aldea Aurora", "pagina": "ciudad-aurora.html", "color": "#4aa8e0"},
+ "caldera": {"nombre": "Caldera de Engranes", "pagina": "ciudad-caldera.html", "color": "#e0703a"},
+ "coralina": {"nombre": "Ciudad Coralina", "pagina": "ciudad-coralina.html", "color": "#22a9c0"},
+ "cempasuchil": {"nombre": "Pueblo Cempasúchil", "pagina": "ciudad-cempasuchil.html", "color": "#f28a1c"},
+ "draco": {"nombre": "Isla Draco", "pagina": "ciudad-draco.html", "color": "#7b5cd6"},
+ "dulce": {"nombre": "Villa Dulce", "pagina": "ciudad-dulce.html", "color": "#ff6fa5"},
+ "heroes": {"nombre": "Ciudad de los Héroes", "pagina": "ciudad-heroes.html", "color": "#3a6fd8"},
+ "oasis": {"nombre": "Oasis Espejismo", "pagina": "ciudad-oasis.html", "color": "#d9a640"},
+ "central": {"nombre": "Mitopía", "pagina": "mapa.html", "color": "#5b7fd6"}
+}

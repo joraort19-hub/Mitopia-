@@ -6,10 +6,44 @@
 (function(){try{var p=JSON.parse(localStorage.getItem('mitopia_pref')||'{}'),h=document.documentElement,c='',H=new Date().getHours();if(p.letra==='grande')c+=' letra-grande';if(p.letra==='enorme')c+=' letra-enorme';if(p.quieto||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches&&p.quieto!==false))c+=' quieto';if(p.noche==='si'||(p.noche!=='no'&&(H>=20||H<6)))c+=' noche';if(p.ahorro||(navigator.connection&&navigator.connection.saveData&&p.ahorro!==false))c+=' ahorro';if(p.dens&&p.dens!=='comoda')c+=' dens-'+p.dens;if(p.contraste||(window.matchMedia&&matchMedia('(prefers-contrast: more)').matches&&p.contraste!==false))c+=' contraste';if(p.dalton)c+=' dalton';if(p.espacio)c+=' espacio';if(p.facil)c+=' facil';if(p.unamano)c+=' unamano';if(p.luci)c+=(c.indexOf(' noche')<0?' noche':'')+' luci';if(p.acento&&/^#[0-9a-fA-F]{6}$/.test(p.acentoC||'')){h.style.setProperty('--acento-p',p.acentoC);c+=' acento-p'}c+=H<6||H>=20?' m-noche':H<9?' m-amanecer':H<18?' m-dia':' m-tarde';h.className+=c}catch(e){}})();
 /* v23.0 · tema del portal antes de dibujar */
 (function(){try{var p=JSON.parse(localStorage.getItem('mitopia_pref')||'{}')||{},G=null;try{var o=JSON.parse(localStorage.getItem('mitopia_tema_global')||'null');G=o&&o.g;if(G&&(!G.piel||G.hasta&&Date.parse(G.hasta)<=Date.now()))G=null}catch(e){}var v=G&&G.modo==='forzar'?G.piel:p.piel||(G?G.piel:'principal'),h=document.documentElement,L=['principal','bosque','aurora','real','nevada','nochebuena','jengibre','clasico'];if(v==='auto'){var d=new Date(),m=d.getMonth();v=m===11||(m===0&&d.getDate()<=6)?'nevada':'principal'}if(L.indexOf(v)<0)v='principal';h.setAttribute('data-piel',v);if(p.pielFondo==='tema')h.className+=' piel-fondo'}catch(e){document.documentElement.setAttribute('data-piel','principal')}})();
-/* v25.4 · lugares de cada tierra: «?en=<lugar>» viste la página con la escena de ese lugar (lugares.js). Una acción o un
-   formulario que vuelve a la misma página te deja en el mismo lugar; pescar o buscar conchas en la Isla trae su postal. */
-(function(){try{var d=document,u=new URLSearchParams(location.search),f=location.pathname.split("/").pop()||"index.html",k=u.get("en")||"",S=sessionStorage,m=null,r=null;
-if(!k){try{m=JSON.parse(S.getItem("mitopia_lugar")||"null")}catch(e){}try{r=d.referrer?new URL(d.referrer):null}catch(e){}
- if(m&&m.p===f&&typeof m.k=="string"&&r&&r.origin===location.origin&&r.pathname===location.pathname){k=m.k;u.set("en",k);history.replaceState(null,"",location.pathname+"?"+u.toString()+location.hash)}else if(m)S.removeItem("mitopia_lugar")}
-if(f==="isla.html"&&/^(manantial|playa)$/.test(u.get("accion")||""))k=u.get("accion")==="playa"?"isla-orilla-del-rio":"isla-rio";
-if(f!=="buscar.html"&&/^[a-z0-9-]{3,48}$/.test(k)){d.documentElement.setAttribute("data-lq",k);d.write('<script src="lugares.js"><\/script>')}}catch(e){}})();
+/* lugares */
+/* Lugares de cada tierra: «?en=<lugar>» viste la página con la escena de ese lugar (lugares.js). Una acción o un
+   formulario que vuelve a la misma página te deja en el mismo lugar; pescar o buscar conchas en la Isla trae su postal.
+   Va en pref.js porque se decide antes de que la página se pinte. Fuente: herramientas/paquetes/recursos/lugares.pide.js */
+(function () {
+  var POSTAL_DE_LA_ACCION = {"isla.html":{"manantial":"isla-rio","playa":"isla-orilla-del-rio"}};      /* { página: { acción: lugar } } */
+  var PAGINAS_SIN_LUGARES = ["buscar.html"];   /* ahí «en» es un filtro de la búsqueda */
+  var CLAVE_VALIDA = /^[a-z0-9-]{3,48}$/;
+  var MEMORIA = "mitopia_lugar";               /* la escribe lugares.js */
+
+  /* El lugar donde estabas, solo si vienes de esta misma página (una acción o un formulario). */
+  function lugarRecordado(pagina) {
+    var nota = null, origen = null;
+    try { nota = JSON.parse(sessionStorage.getItem(MEMORIA) || "null"); } catch (e) { /* nota ilegible */ }
+    try { origen = document.referrer ? new URL(document.referrer) : null; } catch (e) { /* sin origen */ }
+    var vienesDeAqui = origen && origen.origin === location.origin && origen.pathname === location.pathname;
+    if (nota && nota.p === pagina && typeof nota.k === "string" && vienesDeAqui) return nota.k;
+    if (nota) sessionStorage.removeItem(MEMORIA);
+    return "";
+  }
+
+  try {
+    var consulta = new URLSearchParams(location.search);
+    var pagina = location.pathname.split("/").pop() || "index.html";
+    var lugar = consulta.get("en") || "";
+    if (!lugar) {
+      lugar = lugarRecordado(pagina);
+      if (lugar) {                             /* la dirección vuelve a decir dónde estás */
+        consulta.set("en", lugar);
+        history.replaceState(null, "", location.pathname + "?" + consulta.toString() + location.hash);
+      }
+    }
+    var postales = POSTAL_DE_LA_ACCION[pagina] || {}, accion = consulta.get("accion") || "";
+    if (Object.prototype.hasOwnProperty.call(postales, accion)) lugar = postales[accion];
+    if (PAGINAS_SIN_LUGARES.indexOf(pagina) < 0 && CLAVE_VALIDA.test(lugar)) {
+      document.documentElement.setAttribute("data-lq", lugar);
+      document.write('<script src="lugares.js"><\/script>');
+    }
+  } catch (e) { /* sin lugares la página funciona como siempre */ }
+})();
+/* fin lugares */

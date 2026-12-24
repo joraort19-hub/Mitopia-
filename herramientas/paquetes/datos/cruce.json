@@ -1,0 +1,1442 @@
+{
+ "mago": {
+  "paq": 1,
+  "archivo": "p01/Sombrero de mago - paquete 01.png",
+  "nombre": "Sombrero de mago",
+  "bloque": "Atuendos «ya puestos» · cierre de la tanda 1",
+  "detalle": "Cabeza",
+  "desc": "Qué dibujar: Ya llegó la parte de atrás del ala (morada). Falta «delante»: la copa, el listón y la mitad del ala que da hacia quien mira, dibujados sobre el mismo maniquí para que encajen con la parte de atrás que ya mandaste. La punta puede caer hacia atrás."
+ },
+ "o24_amuleto_de_ojo_celestial": {
+  "paq": 1,
+  "archivo": "p01/Amuleto de ojo celestial.png",
+  "nombre": "Amuleto de ojo celestial",
+  "bloque": "Atuendos «ya puestos» · cierre de la tanda 1",
+  "detalle": "Cuello",
+  "desc": "Qué dibujar: El cordón o la cadena baja por delante de los hombros y el dije descansa sobre el pecho: todo eso va en «delante». El tramo que pasa por la nuca va en «detrás»."
+ },
+ "o24_talisman_del_sol_y_luna": {
+  "paq": 1,
+  "archivo": "p01/Talismán del sol y luna.png",
+  "nombre": "Talismán del sol y luna",
+  "bloque": "Atuendos «ya puestos» · cierre de la tanda 1",
+  "detalle": "Cuello",
+  "desc": "Qué dibujar: El cordón o la cadena baja por delante de los hombros y el dije descansa sobre el pecho: todo eso va en «delante». El tramo que pasa por la nuca va en «detrás»."
+ },
+ "o24_amuleto_del_corazon_sagrado": {
+  "paq": 1,
+  "archivo": "p01/Amuleto del corazón sagrado.png",
+  "nombre": "Amuleto del corazón sagrado",
+  "bloque": "Atuendos «ya puestos» · cierre de la tanda 1",
+  "detalle": "Cuello",
+  "desc": "Qué dibujar: El cordón o la cadena baja por delante de los hombros y el dije descansa sobre el pecho: todo eso va en «delante». El tramo que pasa por la nuca va en «detrás»."
+ },
+ "o24_amuleto_de_concha": {
+  "paq": 1,
+  "archivo": "p01/Amuleto de concha.png",
+  "nombre": "Amuleto de concha",
+  "bloque": "Atuendos «ya puestos» · cierre de la tanda 1",
+  "detalle": "Cuello",
+  "desc": "Qué dibujar: El cordón o la cadena baja por delante de los hombros y el dije descansa sobre el pecho: todo eso va en «delante». El tramo que pasa por la nuca va en «detrás»."
+ },
+ "o24_silbato_de_madera": {
+  "paq": 1,
+  "archivo": "p01/Silbato de madera.png",
+  "nombre": "Silbato de madera",
+  "bloque": "Atuendos «ya puestos» · cierre de la tanda 1",
+  "detalle": "Cuello",
+  "desc": "Qué dibujar: El cordón o la cadena baja por delante de los hombros y el dije descansa sobre el pecho: todo eso va en «delante». El tramo que pasa por la nuca va en «detrás»."
+ },
+ "o24_medallon_solar": {
+  "paq": 1,
+  "archivo": "p01/Medallón solar.png",
+  "nombre": "Medallón solar",
+  "bloque": "Atuendos «ya puestos» · cierre de la tanda 1",
+  "detalle": "Cuello",
+  "desc": "Qué dibujar: El cordón o la cadena baja por delante de los hombros y el dije descansa sobre el pecho: todo eso va en «delante». El tramo que pasa por la nuca va en «detrás»."
+ },
+ "o24_bufanda_de_nube_con_arcoiris": {
+  "paq": 1,
+  "archivo": "p01/Bufanda de nube con arcoíris.png",
+  "nombre": "Bufanda de nube con arcoíris",
+  "bloque": "Atuendos «ya puestos» · cierre de la tanda 1",
+  "detalle": "Cuello",
+  "desc": "Qué dibujar: La vuelta delantera, el nudo y las dos puntas que cuelgan van en «delante». La vuelta que pasa por la nuca va en «detrás»."
+ },
+ "o24_collar_constelacion_de_la_espe": {
+  "paq": 1,
+  "archivo": "p01/Collar constelación.png",
+  "nombre": "Collar constelación",
+  "bloque": "Atuendos «ya puestos» · cierre de la tanda 1",
+  "detalle": "Cuello",
+  "desc": "Qué dibujar: El cordón o la cadena baja por delante de los hombros y las estrellas descansan sobre el pecho: todo eso va en «delante». El tramo que pasa por la nuca va en «detrás»."
+ },
+ "o24_botas_de_viajero": {
+  "paq": 1,
+  "archivo": "p01/Botas de viajero.png",
+  "nombre": "Botas de viajero",
+  "bloque": "Atuendos «ya puestos» · cierre de la tanda 1",
+  "detalle": "Pies",
+  "desc": "Qué dibujar: Dos archivos: la bota izquierda y la bota derecha, cada una sola, con la suela sobre la línea del piso y la boca de la bota abierta (que se vea el interior oscuro, para que la pata parezca entrar)."
+ },
+ "o24_botas_de_charco_saltarin": {
+  "paq": 1,
+  "archivo": "p01/Botas de charco saltarín.png",
+  "nombre": "Botas de charco saltarín",
+  "bloque": "Atuendos «ya puestos» · cierre de la tanda 1",
+  "detalle": "Pies",
+  "desc": "Qué dibujar: Dos archivos: la bota izquierda y la bota derecha, cada una sola, con la suela sobre la línea del piso y la boca de la bota abierta (que se vea el interior oscuro, para que la pata parezca entrar)."
+ },
+ "aeris-navideno": {
+  "paq": 1,
+  "archivo": "p01/Aeris navideño.png",
+  "nombre": "Aeris navideño",
+  "bloque": "Criaturas pintadas que faltan",
+  "detalle": "Pincel Navideño",
+  "desc": "Qué dibujar: Gorro de Santa rojo con pompón blanco y ramita de acebo; bufanda o suéter rojo de punto con copos, renos o rayas; a veces cascabeles. El cuerpo conserva sus colores. | Base: La misma pose, tamaño y posición que la ilustración de Aeris (img/especies/aeris). Solo cambia lo que agrega el pincel."
+ },
+ "burbu-abuelito": {
+  "paq": 1,
+  "archivo": "p01/Burbu viejito.png",
+  "nombre": "Burbu viejito",
+  "bloque": "Criaturas pintadas que faltan",
+  "detalle": "Pincel Viejito",
+  "desc": "Qué dibujar: Anteojos redondos, gorra plana o chal tejido, cárdigan o suéter de abuelito, bastón y pantuflas; mechones o cejas canosas. Postura un poco encorvada y tierna. | Base: La misma pose, tamaño y posición que la ilustración de Burbu (img/especies/burbu). Solo cambia lo que agrega el pincel."
+ },
+ "pas-comerciante": {
+  "paq": 1,
+  "archivo": "p01/Medalla Comerciante.png",
+  "nombre": "Medalla Comerciante",
+  "bloque": "Medallas del pasaporte",
+  "detalle": "Pasaporte · Medalla",
+  "desc": "Por qué existe: Se gana por: Abre tu tienda. | Qué se dibuja: Escudo con la parte de arriba en arco de toldo (5 ondas), borde de oro grueso con 6 remaches redondos. Tiendita kawaii de frente: toldo a rayas rosa y crema con borde ondulado, mostrador de madera con 3 frascos de dulces y una bolsa de monedas MP, letrero colgante en blanco (sin letras), un Mitpet pequeño asomado detrás del mostrador saludando. | Paleta: oro #ffcf3f, oro sombra #d99a1e, fondo #fff1d6, toldo #ff8fc6, toldo claro #fff8ef, madera #a8642e, frascos #7fd3ff, moneda #ffd84a | Material: Oro pulido con remaches | Efecto: Destellos dorados sobre el toldo y una moneda que brilla. Halo: #fff1a8 | Animación: Gira y destella al ganarla | Dónde se ve: pasaporte.html"
+ },
+ "pas-ahorro": {
+  "paq": 1,
+  "archivo": "p01/Medalla Ahorro.png",
+  "nombre": "Medalla Ahorro",
+  "bloque": "Medallas del pasaporte",
+  "detalle": "Pasaporte · Medalla",
+  "desc": "Por qué existe: Se gana por: Guarda 100,000 Mitopuntos en el banco. | Qué se dibuja: Octágono de oro con remache en cada esquina (8), como la puerta de una bóveda, borde interior en relieve. Bóveda redonda de frente con puerta entreabierta y volante de 6 radios, dentro pilas de monedas MP doradas y una bolsita con moño; dos monedas saltando al frente. Sin letras. | Paleta: oro #ffcf3f, oro sombra #d99a1e, fondo #dff3ff, acero #b8c4d6, acero oscuro #7f8ca3, monedas #ffd84a, moño #ff6b8a | Material: Oro pulido con remaches | Efecto: Monedas que destellan y un brillo que cruza la puerta de la bóveda. Halo: #fff1a8 | Animación: Gira y destella al ganarla | Dónde se ve: pasaporte.html"
+ },
+ "pas-constancia": {
+  "paq": 1,
+  "archivo": "p01/Medalla Constancia.png",
+  "nombre": "Medalla Constancia",
+  "bloque": "Medallas del pasaporte",
+  "detalle": "Pasaporte · Medalla",
+  "desc": "Por qué existe: Se gana por: Visita Mitopía 100 veces. | Qué se dibuja: Círculo de oro con borde de 10 ondas suaves (como flor), 4 remaches en los puntos cardinales. Calendario de taco gordo con argollas arriba, hojitas que se ven por capas (al menos 8 bordes visibles), la hoja de enfrente con un corazón y una estrellita en vez de número, hojita del Gran Árbol pegada en la esquina. Sin números ni letras. | Paleta: oro #ffcf3f, oro sombra #d99a1e, fondo #e6ffd9, hojas #fff8ef, encabezado #ff8fc6, argollas #b8c4d6, corazón #ff4f6b, hojita #7fd36a | Material: Oro pulido con remaches | Efecto: Hojitas que se levantan como si pasaran solas, con destellos. Halo: #e6ffd9 | Animación: Gira y destella al ganarla | Dónde se ve: pasaporte.html"
+ },
+ "pas-nivel-10": {
+  "paq": 1,
+  "archivo": "p01/Medalla Nivel 10.png",
+  "nombre": "Medalla Nivel 10",
+  "bloque": "Medallas del pasaporte",
+  "detalle": "Pasaporte · Medalla",
+  "desc": "Por qué existe: Se gana por: Llega al nivel 10. | Qué se dibuja: Estrella de oro de 10 picos redondeados, con un círculo interior y 5 remaches. Escalera de 10 escalones de colores del arcoíris subiendo en diagonal hacia la derecha, en la punta una banderita con estrella; un Mitpet pequeño celebrando en el último escalón con los brazos arriba. Sin números. | Paleta: oro #ffcf3f, oro sombra #d99a1e, fondo #e8f2ff, escalones #ff6b8a, escalones 2 #ffcf3f, escalones 3 #7fd36a, escalones 4 #7fd3ff, bandera #c9a7ff | Material: Oro pulido con remaches | Efecto: Confeti y destellos alrededor de la banderita. Halo: #ffe9a8 | Animación: Gira y destella al ganarla | Dónde se ve: pasaporte.html"
+ },
+ "mis-cap-1": {
+  "paq": 1,
+  "archivo": "p01/Capítulo 1 · La semilla que late.png",
+  "nombre": "Capítulo 1 · La semilla que late",
+  "bloque": "Gráficos · El misterio del Gran Árbol (historia oficial)",
+  "detalle": "Mundo vivo y eventos",
+  "desc": "Qué dibujar: Don Sabio, con los lentes en la punta, escucha latir la semilla dorada en su mano, en su estudio entre las raíces del Gran Árbol. Arriba, como recuerdo en una burbuja, las nueve tierras se pasan la semilla de mano en mano. | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (misterio.html): una escena por capítulo, y la Isla cuando se resuelve."
+ },
+ "mis-cap-2": {
+  "paq": 1,
+  "archivo": "p01/Capítulo 2 · Una promesa partida.png",
+  "nombre": "Capítulo 2 · Una promesa partida",
+  "bloque": "Gráficos · El misterio del Gran Árbol (historia oficial)",
+  "detalle": "Mundo vivo y eventos",
+  "desc": "Qué dibujar: Las dos mitades del estandarte (la morada de Draco y la azul de los Héroes) se juntan sobre una mesa; bordado, un árbol (sin letras). Al fondo, chiquita, la semilla rueda lejos mientras dos figuras discuten. | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (misterio.html): una escena por capítulo, y la Isla cuando se resuelve."
+ },
+ "mis-cap-3": {
+  "paq": 1,
+  "archivo": "p01/Capítulo 3 · Las estrellas que se.png",
+  "nombre": "Capítulo 3 · Las estrellas que se repiten",
+  "bloque": "Gráficos · El misterio del Gran Árbol (historia oficial)",
+  "detalle": "Mundo vivo y eventos",
+  "desc": "Qué dibujar: Noche: las estrellas bajo el hielo de Aurora y las que dibujó el viento en las dunas del Oasis forman la misma figura, una flecha que apunta al centro del mapa. Don Sabio susurra mirando arriba. | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (misterio.html): una escena por capítulo, y la Isla cuando se resuelve."
+ },
+ "mis-cap-4": {
+  "paq": 1,
+  "archivo": "p01/Capítulo 4 · Nueve tierras alrededor.png",
+  "nombre": "Capítulo 4 · Nueve tierras alrededor",
+  "bloque": "Gráficos · El misterio del Gran Árbol (historia oficial)",
+  "detalle": "Mundo vivo y eventos",
+  "desc": "Qué dibujar: Un papel picado de Cempasúchil enorme cuenta la historia (un árbol, una semilla, nueve tierras); delante, la brújula de nueve puntas con todas sus agujas apuntando al Gran Árbol. | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (misterio.html): una escena por capítulo, y la Isla cuando se resuelve."
+ },
+ "mis-final": {
+  "paq": 1,
+  "archivo": "p01/Final · La semilla vuelve a casa.png",
+  "nombre": "Final · La semilla vuelve a casa",
+  "bloque": "Gráficos · El misterio del Gran Árbol (historia oficial)",
+  "detalle": "Mundo vivo y eventos",
+  "desc": "Qué dibujar: La semilla dorada vuelve al Gran Árbol y florece con flores doradas; las nueve tierras alrededor celebran. | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (misterio.html): una escena por capítulo, y la Isla cuando se resuelve."
+ },
+ "mis-flores": {
+  "paq": 1,
+  "archivo": "p01/Flores doradas para la Isla.png",
+  "nombre": "Flores doradas para la Isla",
+  "bloque": "Gráficos · El misterio del Gran Árbol (historia oficial)",
+  "detalle": "Mundo vivo y eventos",
+  "desc": "Qué dibujar: Capa suelta con flores doradas que se pone ENCIMA del mapa de la Isla cuando el jugador termina el misterio (mismo lienzo que el mapa de la Isla: 1920×1320). | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (misterio.html): una escena por capítulo, y la Isla cuando se resuelve."
+ },
+ "relicario-semilla-dorada": {
+  "paq": 1,
+  "archivo": "p01/Relicario de la Semilla Dorada.png",
+  "nombre": "Relicario de la Semilla Dorada",
+  "bloque": "Objetos premium · Reliquias del misterio del Gran Árbol",
+  "detalle": "Premium 31 · Ultra legendario",
+  "desc": "Forma: Cápsula de cristal ovalada; raíces de oro que la abrazan; base de tronco cortado con anillos; semilla dentro. | Paleta: semilla #ffd76a, semilla sombra #ffb84d, vetas #fff1a8, raíces #c98a1e, base #6b4428, brote #9fd36a | Material: Oro viejo con pátina; cristal grueso; madera con anillos. | Luz y efecto: La semilla late con halo dorado y brotan hilos de luz verde. Halo: #ffd76a | Animación: Latido cada 2 s; hilos verdes que crecen y se apagan. | Dónde se ve: Casa, vitrina · Recompensa final del misterio"
+ },
+ "estandarte-partido": {
+  "paq": 1,
+  "archivo": "p01/Fragmento del Estandarte Partido.png",
+  "nombre": "Fragmento del Estandarte Partido",
+  "bloque": "Objetos premium · Reliquias del misterio del Gran Árbol",
+  "detalle": "Premium 32 · Legendario",
+  "desc": "Forma: Tela vertical en asta con remates de bellota; corte diagonal deshilachado; medio escudo y medio dragón bordados; borlas. | Paleta: tela azul #4a43c9, tela roja #c2362e, bordado #ffcf3f, borde roto #e8d5c4, asta #7a4420 | Material: Terciopelo gastado; bordado en hilo de oro; madera. | Luz y efecto: Brillo tenue en el bordado y polvo dorado en el borde roto. Halo: #ffcf3f | Animación: La tela ondea suave; el polvo dorado cae del borde. | Dónde se ve: Casa, pared · Encargo en cadena"
+ },
+ "farol-estrella-aurora": {
+  "paq": 1,
+  "archivo": "p01/Farol de la Estrella Aurora.png",
+  "nombre": "Farol de la Estrella Aurora",
+  "bloque": "Objetos premium · Reliquias del misterio del Gran Árbol",
+  "detalle": "Premium 33 · Mágico",
+  "desc": "Forma: Farol hexagonal con techo de cúpula y aro; estrella kawaii de 5 puntas flotando dentro. | Paleta: estructura #4a43c9, filos #ffcf3f, vidrios #b9f0ff, estrella #ffe066, mejillas #ff9ec7 | Material: Hierro esmaltado; vidrio biselado. | Luz y efecto: Luz de aurora verde agua a lavanda que gira en el vidrio. Halo: #7fffd4 | Animación: La estrella duerme de día y abre los ojos de noche; la aurora gira. | Dónde se ve: Casa o Terraza · Tienda de magia de Pelusi"
+ },
+ "reloj-arena-oasis": {
+  "paq": 1,
+  "archivo": "p01/Reloj de Arena del Oasis.png",
+  "nombre": "Reloj de Arena del Oasis",
+  "bloque": "Objetos premium · Reliquias del misterio del Gran Árbol",
+  "detalle": "Premium 34 · Mágico",
+  "desc": "Forma: Dos bulbos de vidrio; marco de tres columnas de palmera doradas; tapas con estrella; dunas de arena. | Paleta: arena #ffcf3f, brillos #fff1a8, vidrio #fff8ef, marco #c98a1e, palmas #5cc98a | Material: Vidrio soplado; latón cincelado. | Luz y efecto: La arena centellea al caer. Halo: #ffcf3f | Animación: La arena cae y forma dunas; al voltearlo gira 180° en 0.6 s. | Dónde se ve: Casa, mesa · Bazar de Kiko"
+ },
+ "mapa-corteza": {
+  "paq": 1,
+  "archivo": "p01/Mapa de Corteza que se Revela.png",
+  "nombre": "Mapa de Corteza que se Revela",
+  "bloque": "Objetos premium · Reliquias del misterio del Gran Árbol",
+  "detalle": "Premium 35 · Mega raro",
+  "desc": "Forma: Lámina de corteza medio enrollada atada con cordón verde; caminos punteados y una X. | Paleta: corteza #c9a98f, corteza oscura #a8642e, tinta #2a1830, rutas #ffcf3f, cordón #5cc98a | Material: Corteza con textura; tinta; cordón de fibra. | Luz y efecto: Las rutas descubiertas brillan dorado. Halo: #ffcf3f | Animación: Cada secreto encontrado traza una ruta nueva con brillo. | Dónde se ve: Mochila · Centro de Don Sabio"
+ },
+ "llave-raiz": {
+  "paq": 1,
+  "archivo": "p01/Llave de Raíz.png",
+  "nombre": "Llave de Raíz",
+  "bloque": "Objetos premium · Reliquias del misterio del Gran Árbol",
+  "detalle": "Premium 36 · Súper raro",
+  "desc": "Forma: Ojo de llave en forma de hoja; vástago de raíz trenzada; dientes de raicillas; piedra de luz en el centro. | Paleta: raíz #6b4428, raíz clara #8a5a36, hoja #9fd36a, piedra #7fffd4 | Material: Madera viva; piedra pulida. | Luz y efecto: Brillo verde agua en la piedra. Halo: #7fffd4 | Animación: La piedra pulsa cuando hay un cofre escondido cerca. | Dónde se ve: Mochila · Correo de Pipo"
+ },
+ "pluma-sello-juez": {
+  "paq": 1,
+  "archivo": "p01/Pluma y Sello del Juez.png",
+  "nombre": "Pluma y Sello del Juez",
+  "bloque": "Objetos premium · Reliquias del misterio del Gran Árbol",
+  "detalle": "Premium 37 · Mágico",
+  "desc": "Forma: Bandeja con tintero de bellota, pluma de hoja larga y sello circular con el árbol kawaii. | Paleta: sello #6a3fb5, papel #fffaf0, hoja #7fd6a0, tinta #2a1830, bandeja #c98a1e | Material: Lacre; vidrio; oro; hoja natural. | Luz y efecto: Gota de tinta brillante en la punta de la pluma. Halo: #7fd6a0 | Animación: La pluma escribe sola en el aire; el sello deja una marca que se desvanece. | Dónde se ve: Casa, escritorio · Centro de Don Sabio"
+ },
+ "brujula-savia": {
+  "paq": 2,
+  "archivo": "p02/Brújula de Savia.png",
+  "nombre": "Brújula de Savia",
+  "bloque": "Objetos premium · Reliquias del misterio del Gran Árbol",
+  "detalle": "Premium 38 · Mega raro",
+  "desc": "Forma: Caja redonda con tapa abierta; aguja de hoja; gota de savia flotando en el centro. | Paleta: caja #c47a3a, tapa interior #fff3d9, aguja #9be36a, savia #ffb84d | Material: Latón y madera; vidrio; ámbar líquido. | Luz y efecto: La gota de savia brilla cerca de un secreto. Halo: #ffb84d | Animación: La aguja tiembla y apunta; la gota pulsa más rápido al acercarse. | Dónde se ve: Mochila · Tienda de Peco (Plaza)"
+ },
+ "caliz-rocio-lunar": {
+  "paq": 2,
+  "archivo": "p02/Cáliz de Rocío Lunar.png",
+  "nombre": "Cáliz de Rocío Lunar",
+  "bloque": "Objetos premium · Reliquias del misterio del Gran Árbol",
+  "detalle": "Premium 39 · Legendario",
+  "desc": "Forma: Copa de tallo alto torcido como enredadera; cáliz de flor de cinco pétalos; gotas suspendidas. | Paleta: plata #b8c4d6, brillo #ffffff, rocío #b9f0ff, flor #e9dcff, luna #fff1a8 | Material: Plata pulida; cristal líquido. | Luz y efecto: Reflejo de una luna dentro del líquido. Halo: #b9f0ff | Animación: Las gotas suspendidas flotan; en luna llena el líquido sube. | Dónde se ve: Casa, vitrina · Panadería de Pelusa"
+ },
+ "corazon-ambar": {
+  "paq": 2,
+  "archivo": "p02/Corazón de Ámbar con Hoja Fósil.png",
+  "nombre": "Corazón de Ámbar con Hoja Fósil",
+  "bloque": "Objetos premium · Reliquias del misterio del Gran Árbol",
+  "detalle": "Premium 40 · Ultra raro",
+  "desc": "Forma: Corazón facetado grueso sobre soporte de tres ramitas de oro; hoja verde y burbujitas dentro. | Paleta: ámbar #ffb84d, ámbar oscuro #e07a1f, hoja #7cb45a, burbujitas #fff1a8, soporte #ffcf3f | Material: Ámbar translúcido; oro. | Luz y efecto: La luz atraviesa el ámbar y proyecta un corazón naranja. Halo: #ffb84d | Animación: Brillo que recorre las facetas cada 3 s. | Dónde se ve: Casa, vitrina · Casa de subastas de Barnaby"
+ },
+ "int-isla-museo": {
+  "paq": 2,
+  "archivo": "p02/Museo.jpeg",
+  "nombre": "Museo",
+  "bloque": "Interiores · Isla del Gran Árbol",
+  "detalle": "Isla del Gran Árbol · Edificio con tendero · tanda 1 «Las puertas que le faltan a la Isla»",
+  "desc": "Qué se ve: Gran sala de museo con techo de vigas y claraboya. Al centro, el pedestal de la estatua pública de la semana (vacío y elegante: el juego pone encima la criatura). Alrededor, vitrinas de cristal con estampas enmarcadas: una pared por tierra. | Debe tener: Pedestal redondo al centro con cordón de terciopelo; Nueve marcos grandes con los colores de cada tierra; Vitrinas con hojas del Gran Árbol, conchas y medallas; Banca acolchada para descansar; Lupa gigante sobre un atril | De fuera hacia adentro: En el mapa solo se ve la estatua de piedra junto al Centro de Arte: el museo es la sala que la resguarda. Repite esa piedra gris y el pedestal. | Efecto: Brillo suave que barre los marcos; motas de polvo dorado en el rayo de la claraboya. | Abre en el juego: Álbum de estampas y la estatua pública | Tendero: Doña Vitrina · especie sugerida: Plumas (grifo con alas de mariposa) · frase: «¡Cada estampa cuenta una historia!»"
+ },
+ "int-isla-globo-del-cielo": {
+  "paq": 2,
+  "archivo": "p02/Globo del cielo · observatorio.jpeg",
+  "nombre": "Globo del cielo · observatorio",
+  "bloque": "Interiores · Isla del Gran Árbol",
+  "detalle": "Isla del Gran Árbol · Edificio con tendero · tanda 1 «Las puertas que le faltan a la Isla»",
+  "desc": "Qué se ve: Cúpula de observatorio abierta a la noche. Un telescopio de latón enorme apunta al cielo; en las paredes, cartas de estrellas donde cada constelación tiene forma de una especie de Mitopía. | Debe tener: Cúpula con gajo abierto y cielo estrellado; Telescopio de latón con escalerita; Esfera armilar sobre una mesa; Cartas de constelaciones con siluetas de especies; Tazas de chocolate y una manta en un sillón | De fuera hacia adentro: En el mapa es el globo lila pequeño que flota en el cielo: el observatorio es su cabina-cúpula; usa ese lila en la tela de la cúpula. | Efecto: Estrellas que titilan; una estrella fugaz cada tanto (capa fx). | Abre en el juego: Cielo de constelaciones | Tendero: Lucerito · especie sugerida: Pip (pajarito con cola de pavo real) · frase: «¿Ya encontraste tu constelación?»"
+ },
+ "int-isla-globo": {
+  "paq": 2,
+  "archivo": "p02/Globo · estación del mapa del mundo.jpeg",
+  "nombre": "Globo · estación del mapa del mundo",
+  "bloque": "Interiores · Isla del Gran Árbol",
+  "detalle": "Isla del Gran Árbol · Edificio con tendero · tanda 1 «Las puertas que le faltan a la Isla»",
+  "desc": "Qué se ve: Sala de espera de la estación de globos aerostáticos. En la pared principal, un gran mapa ilustrado de las 9 tierras con alfileres. Por la ventana se ve la canasta del globo lista para despegar. | Debe tener: Mapa grande de las 9 tierras en la pared; Mostrador de boletos con sellos y timbres; Maletas apiladas con calcomanías de cada tierra; Reloj de salidas con nombres de tierras; Ventana con la canasta del globo amarrada | De fuera hacia adentro: En el mapa es el globo de rayas rojas y amarillas: las mismas rayas en cortinas, toldo y lona por la ventana. | Efecto: La lona del globo se infla y desinfla suavemente tras la ventana. | Abre en el juego: Mapa del mundo (viajar entre tierras) | Tendero: Capitana Brisa · especie sugerida: Pipín (pingüino aviador) · frase: «¡Abróchate el cinturón, nos vamos!»"
+ },
+ "int-isla-casitas-de-los-vecinos": {
+  "paq": 2,
+  "archivo": "p02/Casitas de los vecinos.jpeg",
+  "nombre": "Casitas de los vecinos",
+  "bloque": "Interiores · Isla del Gran Árbol",
+  "detalle": "Isla del Gran Árbol · Salón sin tendero · tanda 1 «Las puertas que le faltan a la Isla»",
+  "desc": "Qué se ve: Recibidor compartido de las casitas: un pasillo acogedor con varias puertitas de colores, cada una con su buzón de recados y su tapete. Es la entrada desde la que se visita el cuarto de cada vecino. | Debe tener: Cinco puertas de colores distintos con número; Buzoncitos con sobres asomando; Tapetes de bienvenida diferentes; Plantas en macetas y un perchero; Tablero de corcho con notitas | De fuera hacia adentro: Por fuera son casitas de techo de tejas: las mismas tejas en un alero interior. | Efecto: Un sobre que se asoma y se esconde en un buzón; luz de lámpara que parpadea suave. | Abre en el juego: Casas de los vecinos (visitar cuartos, dejar recados)"
+ },
+ "int-isla-fuente-de-los-deseos": {
+  "paq": 2,
+  "archivo": "p02/Fuente de los deseos.jpeg",
+  "nombre": "Fuente de los deseos",
+  "bloque": "Interiores · Isla del Gran Árbol",
+  "detalle": "Isla del Gran Árbol · Rincón al aire libre · tanda 2 «Rincones al aire libre de la Isla»",
+  "desc": "Qué se ve: Escena de cerca de la fuente de piedra con agua turquesa llena de monedas brillantes. Al borde, el lugar donde Monedita entrega el regalo del día (sin dibujar a Monedita: ya tiene su cartel). | Debe tener: Fuente de piedra crema de dos pisos; Monedas MP en el fondo del agua; Caja de regalo con moño junto al borde; Flores y bancas alrededor; El Gran Árbol al fondo, desenfocado | De fuera hacia adentro: Misma fuente que en el mapa de la Isla, vista de cerca. | Efecto: Chorros de agua animados y destellos en las monedas. | Abre en el juego: Regalo diario de Monedita"
+ },
+ "int-isla-fuente-del-reloj": {
+  "paq": 2,
+  "archivo": "p02/Fuente del reloj y Río.jpeg",
+  "nombre": "Fuente del reloj",
+  "bloque": "Interiores · Isla del Gran Árbol",
+  "detalle": "Isla del Gran Árbol · Rincón al aire libre · tanda 2 «Rincones al aire libre de la Isla»",
+  "desc": "Qué se ve: Plazoleta con una fuente coronada por un reloj de torre. Junto a ella, un pizarrón de madera donde se clavan las tareas del día. | Debe tener: Reloj de torre con números grandes; Pizarrón con papelitos clavados; Faroles de latón; Palomitas y flores; Camino de piedra que se pierde hacia el pueblo | De fuera hacia adentro: La misma fuente del mapa, vista de frente. | Efecto: Las manecillas avanzan; papelitos que se mueven con el viento. | Abre en el juego: Diarias (pendientes del día)"
+ },
+ "int-isla-rio": {
+  "paq": 2,
+  "archivo": "p02/muelle de pesca.jpeg",
+  "nombre": "Río · muelle de pesca",
+  "bloque": "Interiores · Isla del Gran Árbol",
+  "detalle": "Isla del Gran Árbol · Rincón al aire libre · tanda 2 «Rincones al aire libre de la Isla»",
+  "desc": "Qué se ve: Muelle de madera sobre el río tranquilo, con cañas, cubetas y una barquita amarrada. Peces de colores se ven bajo el agua clara. | Debe tener: Muelle de tablones con postes; Caña de pescar recargada; Cubeta y red; Barquita de remos; Nenúfares y libélulas | De fuera hacia adentro: El mismo río del mapa de la Isla. | Efecto: Ondas en el agua y un pez que salta de vez en cuando. | Abre en el juego: Pescar en el río"
+ },
+ "int-isla-orilla-del-rio": {
+  "paq": 2,
+  "archivo": "p02/Orilla del río · buscar conchas.jpeg",
+  "nombre": "Orilla del río · buscar conchas",
+  "bloque": "Interiores · Isla del Gran Árbol",
+  "detalle": "Isla del Gran Árbol · Rincón al aire libre · tanda 2 «Rincones al aire libre de la Isla»",
+  "desc": "Qué se ve: Orilla de arena fina donde el río se abre. Conchas, piedritas de colores y un castillito de arena a medio hacer. | Debe tener: Arena con conchas y piedritas; Cubetita y palita; Castillo de arena; Juncos y flores de orilla; Agua que llega en olitas | De fuera hacia adentro: Misma orilla del mapa, del lado de la piscina. | Efecto: Olitas que suben y bajan; brillo en las conchas. | Abre en el juego: Buscar conchas en la orilla"
+ },
+ "int-aurora-taller-de-regalos": {
+  "paq": 2,
+  "archivo": "p02/Taller de regalos.jpeg",
+  "nombre": "Taller de regalos",
+  "bloque": "Interiores · Aldea Aurora",
+  "detalle": "Aldea Aurora · Edificio con tendero · tanda 3 «Talleres y dulzuras de invierno»",
+  "desc": "Qué se ve: Taller de elfos tiernos: mesas largas con papel de envolver, listones y cajas. Una banda transportadora pequeña lleva regalos hacia un trineo. | Debe tener: Rollos de papel de envolver en un rack; Mesa con listones y moños; Montaña de cajas envueltas; Banda con regalos que avanzan; Chimenea con calcetines colgados | De fuera hacia adentro: Por fuera es un chalet nevado con molduras verdes y regalos en el porche: repite las molduras verdes y los regalos. | Efecto: Los regalos avanzan por la banda; chispitas de la chimenea. | Abre en el juego: Regalo diario | Tendero: Moñito · especie sugerida: Pompón (perrito pomerania) · frase: «¡Este lo envolví solo para ti!»"
+ },
+ "int-aurora-calendario-de-adviento": {
+  "paq": 2,
+  "archivo": "p02/Calendario de adviento.jpeg",
+  "nombre": "Calendario de adviento",
+  "bloque": "Interiores · Aldea Aurora",
+  "detalle": "Aldea Aurora · Edificio con tendero · tanda 3 «Talleres y dulzuras de invierno»",
+  "desc": "Qué se ve: Sala con una pared entera de 24 puertitas numeradas, como un gran calendario de madera. Una escalera rodante permite llegar a las de arriba. | Debe tener: Pared con 24 puertitas numeradas; Escalera rodante de biblioteca; Árbol de Navidad pequeño; Guirnaldas de luces; Mesa con galletas y leche | De fuera hacia adentro: Por fuera es la casona alpina grande del barrio alto: repite sus vigas oscuras, sus chimeneas y el techo nevado. | Efecto: Una puertita que se abre y suelta destellos; luces de guirnalda que parpadean. | Abre en el juego: Calendario de adviento (1 al 24 de diciembre) | Tendero: Abuela Copito · especie sugerida: Chispita · frase: «¡Una puertita más y llega la Navidad!»"
+ },
+ "int-aurora-neveria-copo-dulce": {
+  "paq": 2,
+  "archivo": "p02/Nevería Copo Dulce.jpeg",
+  "nombre": "Nevería Copo Dulce",
+  "bloque": "Interiores · Aldea Aurora",
+  "detalle": "Aldea Aurora · Edificio con tendero · tanda 3 «Talleres y dulzuras de invierno»",
+  "desc": "Qué se ve: Nevería alpina: mostrador de vidrio con helados de colores en tinas, conos en torre y bancos altos. Afuera nieva, adentro es tibio. | Debe tener: Vitrina con tinas de helado de colores; Torre de conos; Pizarrón con sabores (dibujitos, sin letras); Bancos altos de madera; Copas de helado con crema | De fuera hacia adentro: Por fuera es un chalet con un cono de helado gigante en el techo: repítelo como lámpara colgante. | Efecto: Vapor frío que sale de la vitrina; copos tras la ventana. | Abre en el juego: Mercado (nevería) | Tendero: Nieves · especie sugerida: Pipín (pingüino aviador) · frase: «¿Una bola o tres?»"
+ },
+ "int-aurora-raspados-del-polo": {
+  "paq": 2,
+  "archivo": "p02/Raspados del Polo.jpeg",
+  "nombre": "Raspados del Polo",
+  "bloque": "Interiores · Aldea Aurora",
+  "detalle": "Aldea Aurora · Edificio con tendero · tanda 3 «Talleres y dulzuras de invierno»",
+  "desc": "Qué se ve: Puesto cerrado de raspados: un gran bloque de hielo, botellas de jarabe de colores y vasos de papel. Ambiente de cabaña con banderines. | Debe tener: Bloque de hielo con raspador; Botellas de jarabe en escalera de colores; Vasos rayados; Banderines de colores; Ventanilla al exterior nevado | De fuera hacia adentro: Por fuera es una cabaña de piedra y madera con un vaso de raspado como letrero: ese vaso va también en la pared. | Efecto: Escarcha que brilla; gotitas de jarabe. | Abre en el juego: Mercado (raspados) | Tendero: Polo · especie sugerida: Pompón · frase: «¡Raspado de aurora, el favorito!»"
+ },
+ "int-aurora-taller-de-juguetes": {
+  "paq": 2,
+  "archivo": "p02/Taller de juguetes.jpeg",
+  "nombre": "Taller de juguetes",
+  "bloque": "Interiores · Aldea Aurora",
+  "detalle": "Aldea Aurora · Edificio con tendero · tanda 3 «Talleres y dulzuras de invierno»",
+  "desc": "Qué se ve: Taller de juguetes de madera: bancos de carpintero, trenes, soldaditos, muñecos de nieve de peluche. Estantes llenos de juguetes terminados. | Debe tener: Banco de carpintero con herramientas; Tren de juguete sobre una vía en el piso; Estantes de juguetes; Caballito de madera; Botes de pintura | De fuera hacia adentro: Por fuera es una casa con torre de reloj y rueda de molino de agua: la rueda mueve los engranes del taller por dentro. | Efecto: El tren de juguete da vueltas; virutas de madera. | Abre en el juego: Salón de juegos | Tendero: Maese Viruta · especie sugerida: Brotín (osito con jardín de musgo) · frase: «¡Cada juguete lleva un poquito de magia!»"
+ },
+ "int-aurora-chocolateria-alpina": {
+  "paq": 2,
+  "archivo": "p02/Chocolatería alpina.jpeg",
+  "nombre": "Chocolatería alpina",
+  "bloque": "Interiores · Aldea Aurora",
+  "detalle": "Aldea Aurora · Edificio con tendero · tanda 3 «Talleres y dulzuras de invierno»",
+  "desc": "Qué se ve: Chocolatería con ollas de cobre, fuente de chocolate y tazas humeantes. Mesitas junto a la ventana con mantel de cuadros. | Debe tener: Fuente de chocolate de tres pisos; Ollas de cobre colgadas; Tazas con malvaviscos; Mesitas con mantel de cuadros rojos; Tarros de galletas de jengibre | De fuera hacia adentro: Por fuera es una cabaña nevada con una taza humeante gigante en el techo: la misma taza en la pared. | Efecto: Vapor de las tazas; el chocolate que fluye en la fuente. | Abre en el juego: Cocina de recetas | Tendero: Cacao · especie sugerida: Chispita (zorrito de las nieves) · frase: «Mezcla y descubre una receta nueva.»"
+ },
+ "int-aurora-ropa-de-invierno": {
+  "paq": 2,
+  "archivo": "p02/Ropa de invierno.jpeg",
+  "nombre": "Ropa de invierno",
+  "bloque": "Interiores · Aldea Aurora",
+  "detalle": "Aldea Aurora · Edificio con tendero · tanda 4 «Bajo la aurora boreal»",
+  "desc": "Qué se ve: Tienda de ropa tejida: bufandas, gorros con pompón, guantes y suéteres en maniquíes. Un probador con cortina y un espejo de marco dorado. | Debe tener: Maniquíes con suéteres navideños; Cestas de bolas de estambre; Pared de gorros con pompón; Probador con cortina roja; Espejo de marco dorado | De fuera hacia adentro: Por fuera tiene suéteres colgados en el porche y un bastón de caramelo: repite los suéteres en el aparador. | Efecto: Bolas de estambre que ruedan un poquito; nieve tras la ventana. | Abre en el juego: Boutique de accesorios | Tendero: Lanita · especie sugerida: Pintas (vaca de cuernos) · frase: «¡Abrígate con estilo!»"
+ },
+ "int-aurora-criaturas-del-frio": {
+  "paq": 2,
+  "archivo": "p02/Criaturas del frío.jpeg",
+  "nombre": "Criaturas del frío",
+  "bloque": "Interiores · Aldea Aurora",
+  "detalle": "Aldea Aurora · Edificio con tendero · tanda 4 «Bajo la aurora boreal»",
+  "desc": "Qué se ve: Pabellón de naturalista: vitrinas con dibujos de criaturas, herbario de flores de nieve, un globo terráqueo y un gran libro abierto sobre un atril. | Debe tener: Gran libro abierto en atril; Láminas de criaturas en la pared; Herbario con flores de nieve; Globo terráqueo; Lupa y cuaderno de campo | De fuera hacia adentro: Por fuera es una casa redonda con domo nevado: el techo interior es esa cúpula de vigas. | Efecto: Las páginas del libro pasan solas; luz de lámpara verde. | Abre en el juego: Enciclopedia de Mitpets | Tendero: Profe Escarcha · especie sugerida: Aullo (lobo) · frase: «Hay una criatura para cada corazón.»"
+ },
+ "int-aurora-grutas-de-hielo": {
+  "paq": 2,
+  "archivo": "p02/Grutas de hielo.jpeg",
+  "nombre": "Grutas de hielo",
+  "bloque": "Interiores · Aldea Aurora",
+  "detalle": "Aldea Aurora · Salón sin tendero · tanda 4 «Bajo la aurora boreal»",
+  "desc": "Qué se ve: Caverna de hielo azul con estalactitas transparentes y una pista de juegos tallada en hielo: mesas de hockey, bolos de hielo y un tobogán. | Debe tener: Estalactitas de cristal; Mesa de hockey de aire; Bolos de hielo; Tobogán de hielo; Faroles de luz cálida | De fuera hacia adentro: Misma entrada de cueva de hielo del mapa. | Efecto: Brillos que recorren el hielo; gotitas que caen de las estalactitas. | Abre en el juego: Salón de juegos"
+ },
+ "int-aurora-mirador-de-auroras": {
+  "paq": 2,
+  "archivo": "p02/Mirador de auroras.jpeg",
+  "nombre": "Mirador de auroras",
+  "bloque": "Interiores · Aldea Aurora",
+  "detalle": "Aldea Aurora · Salón sin tendero · tanda 4 «Bajo la aurora boreal»",
+  "desc": "Qué se ve: Dentro de la cúpula de vidrio del mirador: un telescopio de madera y latón apunta a la aurora boreal que se ondula en verde y rosa sobre el vidrio. Mantas, cojines y una estufita de hierro. | Debe tener: Cúpula de vidrio con marcos de madera; Telescopio de madera y latón; Mantas y cojines tejidos; Estufita de hierro con tetera; Aurora gigante vista a través del vidrio | De fuera hacia adentro: Por fuera es un observatorio de madera con cúpula de vidrio y telescopio, junto a las grutas: la escena es dentro de esa cúpula. | Efecto: La aurora ondula (capa fx grande, muy suave). | Abre en el juego: Cielo de constelaciones"
+ },
+ "int-aurora-carrito-de-la-suerte": {
+  "paq": 2,
+  "archivo": "p02/Carrito de la suerte.jpeg",
+  "nombre": "Carrito de la suerte",
+  "bloque": "Interiores · Aldea Aurora",
+  "detalle": "Aldea Aurora · Rincón al aire libre · tanda 4 «Bajo la aurora boreal»",
+  "desc": "Qué se ve: Feria nevada: el carrito de la rueda con foquitos, rodeado de puestos con guirnaldas y un muñeco de nieve. | Debe tener: Carrito azul con sombrilla y foquitos; Guirnaldas de luces; Muñeco de nieve con bufanda; Puestos de feria cerrados; Nieve en el piso con huellas | De fuera hacia adentro: En el mapa es un carrito azul con sombrilla atendido por un pingüino: el mismo carrito, visto de cerca. | Efecto: Foquitos que se encienden en secuencia. | Abre en el juego: Rueda de la suerte (Aurora)"
+ },
+ "int-aurora-pinata-del-dia": {
+  "paq": 2,
+  "archivo": "p02/Piñata del día.jpeg",
+  "nombre": "Piñata del día",
+  "bloque": "Interiores · Aldea Aurora",
+  "detalle": "Aldea Aurora · Rincón al aire libre · tanda 4 «Bajo la aurora boreal»",
+  "desc": "Qué se ve: Plaza nevada con una cuerda entre dos postes donde cuelga la piñata (el juego dibuja la piñata). Niños criatura esperan con palos de madera. | Debe tener: Postes de madera con cuerda; Espacio libre al centro para la piñata; Dulces regados en la nieve; Banderines; Casitas nevadas al fondo | De fuera hacia adentro: La plaza junto a la casa alpina de chimenea grande donde está la piñata en el mapa. | Efecto: Confeti y copos que caen juntos. | Abre en el juego: Piñata del día"
+ },
+ "int-dulce-fabrica-de-caramelos": {
+  "paq": 2,
+  "archivo": "p02/Fábrica de caramelos.jpeg",
+  "nombre": "Fábrica de caramelos",
+  "bloque": "Interiores · Villa Dulce",
+  "detalle": "Villa Dulce · Edificio con tendero · tanda 5 «Obradores de azúcar»",
+  "desc": "Qué se ve: Fábrica de golosinas con tubos transparentes por donde viajan caramelos, una gran olla de jarabe y bandas que llevan paletas. | Debe tener: Tubos de vidrio con caramelos viajando; Olla gigante de jarabe; Banda con paletas; Moldes en forma de estrella y corazón; Palancas y botones de colores | De fuera hacia adentro: Por fuera es un castillo de galleta con torres rojas y chimeneas de bastón de caramelo: repite los bastones en las tuberías. | Efecto: Caramelos que avanzan por los tubos; vapor rosa. | Abre en el juego: Cocina de recetas | Tendero: Doña Melcocha · especie sugerida: Zumbis (abeja) · frase: «¡Dos ingredientes y… magia!»"
+ },
+ "int-dulce-heladeria-nube": {
+  "paq": 2,
+  "archivo": "p02/Heladería Nube.jpeg",
+  "nombre": "Heladería Nube",
+  "bloque": "Interiores · Villa Dulce",
+  "detalle": "Villa Dulce · Edificio con tendero · tanda 5 «Obradores de azúcar»",
+  "desc": "Qué se ve: Heladería donde todo parece nube: sillones de algodón de azúcar, mesas en forma de nube y copas de helado gigantes. | Debe tener: Sillones de algodón de azúcar; Mesas en forma de nube; Copa de helado gigante en el centro; Mostrador de barquillo; Lámparas de globo | De fuera hacia adentro: Por fuera es una casa coronada de helado suave con conos de barquillo como torres: usa esa crema como techo interior. | Efecto: Nubecitas que flotan; brillos de azúcar. | Abre en el juego: Comedor | Tendero: Nubi · especie sugerida: Celeste (unicornio con alas) · frase: «¡Siéntate en una nube!»"
+ },
+ "int-dulce-museo-de-gelatina": {
+  "paq": 2,
+  "archivo": "p02/Museo de gelatina.jpeg",
+  "nombre": "Museo de gelatina",
+  "bloque": "Interiores · Villa Dulce",
+  "detalle": "Villa Dulce · Edificio con tendero · tanda 5 «Obradores de azúcar»",
+  "desc": "Qué se ve: Museo de vitrinas con gelatinas de todas formas que tiemblan. Al centro, una maqueta de la gelatina gigante del Reino de Gelatina. | Debe tener: Vitrinas con gelatinas de colores; Maqueta de la gelatina gigante; Moldes históricos en la pared; Placas de bronce sin texto; Cucharas gigantes cruzadas | De fuera hacia adentro: Por fuera es un templo de columnas y cúpula de gelatina arcoíris: las mismas columnas translúcidas por dentro. | Efecto: Las gelatinas tiemblan; la luz atraviesa los colores. | Abre en el juego: Gelatina gigante | Tendero: Profe Temblín · especie sugerida: Croac (rana con aletas de río) · frase: «¡No la toques… bueno, solo un poquito!»"
+ },
+ "int-dulce-villa-dulce": {
+  "paq": 2,
+  "archivo": "p02/Villa Dulce · pastel gigante.jpeg",
+  "nombre": "Villa Dulce · pastel gigante",
+  "bloque": "Interiores · Villa Dulce",
+  "detalle": "Villa Dulce · Edificio con tendero · tanda 5 «Obradores de azúcar»",
+  "desc": "Qué se ve: Pastelería fina con el pastel gigante de varios pisos al centro y un pastelero subiendo una escalera para decorarlo. | Debe tener: Pastel gigante de pisos; Escalera con mangas de betún; Vitrinas de pastelitos; Platos y tenedores apilados; Cortinas de crema | De fuera hacia adentro: El pastel gigante del mapa, visto por dentro de la pastelería. | Efecto: Velitas que titilan; chispitas de azúcar. | Abre en el juego: Pastel gigante (rebanada diaria) | Tendero: Chef Merengue · especie sugerida: Pelusa (conejo) · frase: «Una rebanada al día, ¡recién hecha!»"
+ },
+ "int-dulce-castillo-de-azucar": {
+  "paq": 2,
+  "archivo": "p02/Castillo de Azúcar.jpeg",
+  "nombre": "Castillo de Azúcar",
+  "bloque": "Interiores · Villa Dulce",
+  "detalle": "Villa Dulce · Salón sin tendero · tanda 6 «Castillos y miradores de golosina»",
+  "desc": "Qué se ve: Salón del trono convertido en sala de juegos: piso de tablero de ajedrez de chocolate, maquinitas de dulce y un trono de caramelo. | Debe tener: Piso de tablero de chocolate; Maquinitas de dulces; Trono de caramelo; Columnas de bastón de menta; Candelabros de gomita | De fuera hacia adentro: El mismo castillo dorado de azúcar del mapa. | Efecto: Destellos en el caramelo; luces de maquinitas. | Abre en el juego: Salón de juegos"
+ },
+ "int-dulce-casa-barquillo": {
+  "paq": 2,
+  "archivo": "p02/Casa Barquillo.jpeg",
+  "nombre": "Casa Barquillo",
+  "bloque": "Interiores · Villa Dulce",
+  "detalle": "Villa Dulce · Salón sin tendero · tanda 6 «Castillos y miradores de golosina»",
+  "desc": "Qué se ve: Recibidor de casitas de barquillo: puertas de galleta con buzones de chocolate y tapetes de malvavisco. | Debe tener: Puertas de galleta numeradas; Buzones de chocolate; Tapetes de malvavisco; Lámparas de caramelo; Macetas con flores de gomita | De fuera hacia adentro: Por fuera es un cono de barquillo con helado encima: paredes de barquillo cuadriculado por dentro. | Efecto: Un sobre que asoma; brillo de azúcar. | Abre en el juego: Casas de los vecinos"
+ },
+ "int-dulce-torre-dona": {
+  "paq": 2,
+  "archivo": "p02/Torre Dona.jpeg",
+  "nombre": "Torre Dona",
+  "bloque": "Interiores · Villa Dulce",
+  "detalle": "Villa Dulce · Rincón al aire libre · tanda 6 «Castillos y miradores de golosina»",
+  "desc": "Qué se ve: Base de la Torre Dona: plaza con puestos de algodón de azúcar y la entrada a la rueda (el juego pone la rueda). | Debe tener: Torre con forma de dona glaseada; Puestos de algodón de azúcar; Banderines de chispas; Bancas de galleta; Espacio libre para la rueda | De fuera hacia adentro: La misma torre rayada coronada por una dona rosa del mapa. | Efecto: Chispas de colores que caen. | Abre en el juego: Rueda de la suerte (Dulce)"
+ },
+ "int-dulce-montana-de-gomitas": {
+  "paq": 3,
+  "archivo": "p03/Montaña de gomitas.jpeg",
+  "nombre": "Montaña de gomitas",
+  "bloque": "Interiores · Villa Dulce",
+  "detalle": "Villa Dulce · Rincón al aire libre · tanda 6 «Castillos y miradores de golosina»",
+  "desc": "Qué se ve: Ladera de gomitas de colores con un arco de caramelo donde se cuelga la piñata (el juego la dibuja). | Debe tener: Montaña de gomitas translúcidas; Arco de caramelo; Espacio libre para la piñata; Dulces regados; Río de jarabe al fondo | De fuera hacia adentro: La misma montaña de gomitas con un malvavisco en la punta. | Efecto: Las gomitas brillan y rebotan suave. | Abre en el juego: Piñata del día"
+ },
+ "int-coralina-acuario-de-perlas": {
+  "paq": 3,
+  "archivo": "p03/Acuario de perlas.jpeg",
+  "nombre": "Acuario de perlas",
+  "bloque": "Interiores · Ciudad Coralina",
+  "detalle": "Ciudad Coralina · Edificio con tendero · tanda 7 «Tesoros del arrecife»",
+  "desc": "Qué se ve: Galería submarina con nichos de concha donde se exhiben objetos sobre almohadones de perla, iluminados por medusas-lámpara. | Debe tener: Nichos de concha con pedestales; Almohadones de terciopelo; Medusas que sirven de lámparas; Perlas gigantes en cuencos; Arco de coral en la entrada | De fuera hacia adentro: Por fuera es una cúpula de cristal llena de perlas sobre una rampa: estás dentro de esa burbuja. | Efecto: Medusas que flotan arriba y abajo; burbujas. | Abre en el juego: Galería de objetos | Tendero: Perlina · especie sugerida: Keta (pez con plumas de agua) · frase: «Tus tesoros merecen brillar.»"
+ },
+ "int-coralina-biblioteca-coralina": {
+  "paq": 3,
+  "archivo": "p03/Biblioteca coralina.jpeg",
+  "nombre": "Biblioteca coralina",
+  "bloque": "Interiores · Ciudad Coralina",
+  "detalle": "Ciudad Coralina · Edificio con tendero · tanda 7 «Tesoros del arrecife»",
+  "desc": "Qué se ve: Biblioteca dentro de un caracol gigante: estanterías en espiral que suben, libros protegidos en burbujas y una escalera de coral. | Debe tener: Estanterías en espiral; Libros dentro de burbujas; Escalera de coral; Mesa de lectura con lámpara de anémona; Peces leyendo | De fuera hacia adentro: Por fuera es un palacio de caracolas con torres en espiral: las torres se ven como escaleras por dentro. | Efecto: Burbujas que suben; páginas que ondean como algas. | Abre en el juego: Biblioteca (librero y diario) | Tendero: Don Marea · especie sugerida: Krok (cocodrilo) · frase: «Shhh… aquí los cuentos se oyen como olas.»"
+ },
+ "int-coralina-taller-submarino": {
+  "paq": 3,
+  "archivo": "p03/Taller submarino.jpeg",
+  "nombre": "Taller submarino",
+  "bloque": "Interiores · Ciudad Coralina",
+  "detalle": "Ciudad Coralina · Edificio con tendero · tanda 7 «Tesoros del arrecife»",
+  "desc": "Qué se ve: Estudio de pintura bajo el agua: caballetes de coral, paletas de concha, pinturas que flotan como nubes de tinta de pulpo. | Debe tener: Caballetes de coral; Paletas de concha nacarada; Nubes de tinta de colores; Frascos de pigmento; Cuadros de paisajes marinos | De fuera hacia adentro: Por fuera es una casa-submarino de latón con hélice dentro de una cueva: ojos de buey, remaches y la hélice en la pared. | Efecto: Las nubes de tinta se mezclan lentamente. | Abre en el juego: Pinceles | Tendero: Tintín · especie sugerida: Nébulo (gatito con branquias de ajolote) · frase: «¡Pinta a tu criatura con el color del mar!»"
+ },
+ "int-coralina-refugio-del-arrecife": {
+  "paq": 3,
+  "archivo": "p03/Refugio del arrecife.jpeg",
+  "nombre": "Refugio del arrecife",
+  "bloque": "Interiores · Ciudad Coralina",
+  "detalle": "Ciudad Coralina · Edificio con tendero · tanda 7 «Tesoros del arrecife»",
+  "desc": "Qué se ve: Refugio con camas de anémona, cunas de concha y un pequeño estanque de juegos. Carteles de «adopta» sin letras (con corazones). | Debe tener: Camas de anémona; Cunas de concha; Estanque de juegos con pelotas; Corazones colgados; Biberones de algas | De fuera hacia adentro: Por fuera es un caracol nautilo gris con puerta y techito rojo: pared curva en espiral por dentro. | Efecto: Burbujas y corazoncitos que suben. | Abre en el juego: Adopciones | Tendero: Nana Coral · especie sugerida: Burbu (foca con cola de agua) · frase: «Aquí todos encuentran familia.»"
+ },
+ "int-coralina-baul-de-las-mareas": {
+  "paq": 3,
+  "archivo": "p03/Baúl de las mareas.jpeg",
+  "nombre": "Baúl de las mareas",
+  "bloque": "Interiores · Ciudad Coralina",
+  "detalle": "Ciudad Coralina · Edificio con tendero · tanda 8 «Mareas, sopas y caracolas»",
+  "desc": "Qué se ve: Tienda dentro de un barco hundido: baúles abiertos, botellas con mensaje, brújulas y mapas mojados. Muy acogedor, nada tétrico. | Debe tener: Baúles abiertos con tesoros; Botellas con mensaje; Timón en la pared; Mapas antiguos; Faroles de barco | De fuera hacia adentro: Por fuera es una concha gigante turquesa medio abierta con aleta dorada: el techo es la tapa de la concha. | Efecto: Monedas que brillan; burbujas de los baúles. | Abre en el juego: Curiosidades | Tendero: Capitán Ancla · especie sugerida: Zen (rana con aletas de loto) · frase: «¡El mar trae cosas curiosas!»"
+ },
+ "int-coralina-fonda-de-las-algas": {
+  "paq": 3,
+  "archivo": "p03/Fonda de las algas.jpeg",
+  "nombre": "Fonda de las algas",
+  "bloque": "Interiores · Ciudad Coralina",
+  "detalle": "Ciudad Coralina · Edificio con tendero · tanda 8 «Mareas, sopas y caracolas»",
+  "desc": "Qué se ve: Fonda marina con barra de concha, ollas de sopa de algas burbujeando y mesas de caparazón de tortuga. | Debe tener: Ollas de sopa burbujeante; Barra de concha; Mesas de caparazón; Cuencos de algas y perlas de tapioca; Menú dibujado en una concha | De fuera hacia adentro: Por fuera es una casa con techo de concha de abanico: las estrías de la concha se ven en el techo. | Efecto: Vapor que sube como burbujas. | Abre en el juego: Sopa gigante | Tendero: Doña Alga · especie sugerida: Siseo (serpiente con alas de hoja) · frase: «¡Una sopa calientita para el corazón!»"
+ },
+ "int-coralina-caracoles-de-coleccion": {
+  "paq": 3,
+  "archivo": "p03/Caracoles de colección.jpeg",
+  "nombre": "Caracoles de colección",
+  "bloque": "Interiores · Ciudad Coralina",
+  "detalle": "Ciudad Coralina · Edificio con tendero · tanda 8 «Mareas, sopas y caracolas»",
+  "desc": "Qué se ve: Pequeño gabinete con cajoneras de concha llenas de caracoles clasificados y un álbum gigante abierto. | Debe tener: Cajoneras con caracoles; Álbum gigante abierto; Lupa sobre brazo articulado; Etiquetas con dibujitos; Caracola de la que salen notas musicales | De fuera hacia adentro: Por fuera es un caracol lila con ventana redonda. | Efecto: Brillo nacarado en los caracoles. | Abre en el juego: Álbum de estampas | Tendero: Espirilla · especie sugerida: Rulito (erizo) · frase: «¡Te falta solo una para completarla!»"
+ },
+ "int-coralina-casitas-de-concha": {
+  "paq": 3,
+  "archivo": "p03/Casitas de concha.jpeg",
+  "nombre": "Casitas de concha",
+  "bloque": "Interiores · Ciudad Coralina",
+  "detalle": "Ciudad Coralina · Salón sin tendero · tanda 8 «Mareas, sopas y caracolas»",
+  "desc": "Qué se ve: Recibidor submarino: puertitas redondas de concha con buzones de botella y tapetes de esponja de mar. | Debe tener: Puertas redondas de concha; Buzones-botella; Tapetes de esponja; Algas en macetas; Peces mensajeros | De fuera hacia adentro: Por fuera son caracoles rosas con ventanas redondas. | Efecto: Un pez mensajero que entra y sale. | Abre en el juego: Casas de los vecinos"
+ },
+ "int-cempasuchil-botica-de-pociones": {
+  "paq": 3,
+  "archivo": "p03/Botica de pociones.jpeg",
+  "nombre": "Botica de pociones",
+  "bloque": "Interiores · Pueblo Cempasúchil",
+  "detalle": "Pueblo Cempasúchil · Edificio con tendero · tanda 9 «Pociones, pan y luna»",
+  "desc": "Qué se ve: Botica de frascos de colores, caldero burbujeante, hierbas colgando y talavera en los mostradores. | Debe tener: Estantes con frascos de colores; Caldero burbujeante; Hierbas colgadas a secar; Mostrador de talavera; Balanza de latón | De fuera hacia adentro: Por fuera es una casita morada con frascos gigantes de colores en el techo. | Efecto: Burbujas de colores del caldero; brillos en frascos. | Abre en el juego: Curiosidades | Tendero: Doña Ruda · especie sugerida: Ruko (mantis) · frase: «Para cada mal, una pócima dulce.»"
+ },
+ "int-cempasuchil-observatorio-de-la-luna": {
+  "paq": 3,
+  "archivo": "p03/Observatorio de la Luna.jpeg",
+  "nombre": "Observatorio de la Luna",
+  "bloque": "Interiores · Pueblo Cempasúchil",
+  "detalle": "Pueblo Cempasúchil · Edificio con tendero · tanda 9 «Pociones, pan y luna»",
+  "desc": "Qué se ve: Torre con un telescopio que apunta a una luna enorme; papel picado colgando y velas en el piso. | Debe tener: Telescopio de latón decorado; Luna gigante por la ventana; Papel picado azul y morado; Velas y flores de cempasúchil; Mapa de constelaciones | De fuera hacia adentro: Por fuera es una torre de piedra con un telescopio de latón en la cúpula. | Efecto: Luna que brilla suave; velas que titilan. | Abre en el juego: Cielo de constelaciones | Tendero: Don Lunario · especie sugerida: Aullo · frase: «La luna guarda a quien la mira.»"
+ },
+ "int-cempasuchil-panaderia-calabaza": {
+  "paq": 3,
+  "archivo": "p03/Panadería Calabaza.jpeg",
+  "nombre": "Panadería Calabaza",
+  "bloque": "Interiores · Pueblo Cempasúchil",
+  "detalle": "Pueblo Cempasúchil · Edificio con tendero · tanda 9 «Pociones, pan y luna»",
+  "desc": "Qué se ve: Panadería dentro de una calabaza: horno de leña, charolas de pan de muerto y conchas, canastos de mimbre. | Debe tener: Horno de leña con fuego; Charolas de pan de muerto; Canastos de conchas; Mostrador de madera tallada; Pared curva de calabaza | De fuera hacia adentro: Por fuera es una calabaza gigante con horno y chimenea. | Efecto: Vapor del pan recién horneado; fuego del horno. | Abre en el juego: Pan gigante | Tendero: Doña Hogaza · especie sugerida: Jabato (jabalí) · frase: «¡Pan calientito para las ánimas y los vivos!»"
+ },
+ "int-cempasuchil-tianguis-de-la-ofrenda": {
+  "paq": 3,
+  "archivo": "p03/Tianguis de la Ofrenda.jpeg",
+  "nombre": "Tianguis de la Ofrenda",
+  "bloque": "Interiores · Pueblo Cempasúchil",
+  "detalle": "Pueblo Cempasúchil · Edificio con tendero · tanda 9 «Pociones, pan y luna»",
+  "desc": "Qué se ve: Mercado techado con lonas de colores y puestos de fruta, flores y velas. Pasillo de piso de barro. | Debe tener: Lonas de colores; Puestos de fruta y flores; Velas en cajas; Básculas y canastos; Papel picado arriba | De fuera hacia adentro: Los mismos puestos de toldos de colores del mapa, vistos desde adentro del pasillo. | Efecto: Papel picado que se mece. | Abre en el juego: Mercado | Tendero: Marchanta Tula · especie sugerida: Kipo (ardilla rayada) · frase: «¡Pásele, pásele, marchante!»"
+ },
+ "int-cempasuchil-dulceria-calaverita": {
+  "paq": 3,
+  "archivo": "p03/Dulcería Calaverita.jpeg",
+  "nombre": "Dulcería Calaverita",
+  "bloque": "Interiores · Pueblo Cempasúchil",
+  "detalle": "Pueblo Cempasúchil · Edificio con tendero · tanda 10 «La noche de las ofrendas»",
+  "desc": "Qué se ve: Dulcería de calaveritas de azúcar, alfeñiques y frascos de dulces típicos. Todo sonriente y colorido. | Debe tener: Calaveritas de azúcar decoradas; Frascos de dulces; Mostrador de vidrio; Papel picado rosa; Charolas de alfeñique | De fuera hacia adentro: Por fuera es un puesto con una calaverita sonriente gigante de letrero. | Efecto: Brillos de azúcar. | Abre en el juego: Mercado (dulcería) | Tendero: Azuquita · especie sugerida: Pelusi (gato esponjoso) · frase: «¡Escoge tu calaverita con tu nombre!»"
+ },
+ "int-cempasuchil-casa-chueca": {
+  "paq": 3,
+  "archivo": "p03/Casa Chueca.jpeg",
+  "nombre": "Casa Chueca",
+  "bloque": "Interiores · Pueblo Cempasúchil",
+  "detalle": "Pueblo Cempasúchil · Salón sin tendero · tanda 10 «La noche de las ofrendas»",
+  "desc": "Qué se ve: Casa de cuartos inclinados: cuadros chuecos, piso de tablero, juegos de lotería y canicas. | Debe tener: Paredes y cuadros inclinados; Mesa de lotería; Canicas en el piso; Escalera torcida; Faroles colgados | De fuera hacia adentro: La misma casita roja y torcida del mapa. | Efecto: Un cuadro que se balancea; canicas que ruedan. | Abre en el juego: Salón de juegos"
+ },
+ "int-cempasuchil-panteon-de-las-ofrendas": {
+  "paq": 3,
+  "archivo": "p03/Panteón de las ofrendas.jpeg",
+  "nombre": "Panteón de las ofrendas",
+  "bloque": "Interiores · Pueblo Cempasúchil",
+  "detalle": "Pueblo Cempasúchil · Rincón al aire libre · tanda 10 «La noche de las ofrendas»",
+  "desc": "Qué se ve: Gran ofrenda de varios niveles con flores de cempasúchil, velas, pan y fotos (marcos vacíos). Es tierno y luminoso, nunca de miedo. | Debe tener: Altar de niveles con mantel; Flores de cempasúchil; Velas encendidas; Marcos vacíos; Camino de pétalos | De fuera hacia adentro: El mismo panteón del mapa, de frente. | Efecto: Velas y pétalos que flotan. | Abre en el juego: Árbol de donaciones"
+ },
+ "int-cempasuchil-mariachi-del-mas-alla": {
+  "paq": 3,
+  "archivo": "p03/Mariachi del Más Allá.jpeg",
+  "nombre": "Mariachi del Más Allá",
+  "bloque": "Interiores · Pueblo Cempasúchil",
+  "detalle": "Pueblo Cempasúchil · Rincón al aire libre · tanda 10 «La noche de las ofrendas»",
+  "desc": "Qué se ve: Esquina de la plaza donde tocan los mariachis esqueletitos tiernos, con mesitas, velas y luces colgadas. | Debe tener: Tarima de madera con sombreros; Instrumentos (guitarrón, violín, trompeta); Mesitas; Luces de colores; Papel picado | De fuera hacia adentro: La esquina de la plaza donde tocan los mariachis esqueletitos en el mapa. | Efecto: Notas musicales que flotan. | Abre en el juego: Salón de juegos"
+ },
+ "int-caldera-faroles-de-chispa": {
+  "paq": 3,
+  "archivo": "p03/Faroles de Chispa.jpeg",
+  "nombre": "Faroles de Chispa",
+  "bloque": "Interiores · Caldera de Engranes",
+  "detalle": "Caldera de Engranes · Edificio con tendero · tanda 11 «Faroles y vapor»",
+  "desc": "Qué se ve: Tienda de faroles: cientos de lámparas colgando del techo, engranes, frascos con luciérnagas mecánicas. | Debe tener: Techo lleno de faroles; Mostrador de latón; Frascos con luciérnagas mecánicas; Engranes en la pared; Banco de trabajo | De fuera hacia adentro: Usa el edificio de su recorte: tanques, tubos, ventilador y faroles. | Efecto: Los faroles se encienden en oleada. | Abre en el juego: Curiosidades | Tendero: Chispa · especie sugerida: Flamas (dragón con alas de fuego) · frase: «¡Una luz para cada rincón!»"
+ },
+ "int-caldera-casa-del-consejo": {
+  "paq": 3,
+  "archivo": "p03/Casa del Consejo.jpeg",
+  "nombre": "Casa del Consejo",
+  "bloque": "Interiores · Caldera de Engranes",
+  "detalle": "Caldera de Engranes · Edificio con tendero · tanda 11 «Faroles y vapor»",
+  "desc": "Qué se ve: Sala del consejo con mesa redonda de engranes, imprenta de vapor que saca periódicos y tubos neumáticos. | Debe tener: Mesa redonda de engranes; Imprenta de vapor; Tubos neumáticos con cápsulas; Tablero de avisos; Sillas altas remachadas | De fuera hacia adentro: Por fuera es una casa de techo de cobre con un gran balancín de bomba: el balancín se ve moverse por una ventana. | Efecto: Periódicos que salen de la imprenta; vapor. | Abre en el juego: El Heraldo | Tendero: Consejera Remache · especie sugerida: Rino (rinoceronte) · frase: «¡Últimas noticias de vapor!»"
+ },
+ "int-caldera-taller-del-hojalatero": {
+  "paq": 3,
+  "archivo": "p03/Taller del Hojalatero.jpeg",
+  "nombre": "Taller del Hojalatero",
+  "bloque": "Interiores · Caldera de Engranes",
+  "detalle": "Caldera de Engranes · Edificio con tendero · tanda 11 «Faroles y vapor»",
+  "desc": "Qué se ve: Taller lleno de objetos de lata, autómatas a medio hacer, un yunque y un horno. | Debe tener: Autómatas a medio hacer; Yunque y martillos; Repisas de objetos de lata; Horno con brasas; Planos clavados | De fuera hacia adentro: Por fuera es un taller de ventanas redondas naranjas y chimeneas: repite esas ventanas. | Efecto: Chispas del yunque. | Abre en el juego: Bazar | Tendero: Hojalín · especie sugerida: Zig (lagartija) · frase: «¡Lo raro de hoy no vuelve mañana!»"
+ },
+ "int-caldera-estacion-de-vapor": {
+  "paq": 3,
+  "archivo": "p03/Estación de vapor.jpeg",
+  "nombre": "Estación de vapor",
+  "bloque": "Interiores · Caldera de Engranes",
+  "detalle": "Caldera de Engranes · Edificio con tendero · tanda 11 «Faroles y vapor»",
+  "desc": "Qué se ve: Estación con locomotora de vapor, taquilla, relojes y un mapa de rutas a las 9 tierras. | Debe tener: Locomotora en el andén; Taquilla de boletos; Reloj de estación; Mapa de rutas a las 9 tierras; Bancas y maletas | De fuera hacia adentro: Por fuera es un edificio con torre de reloj y tranvía: el mismo reloj adentro. | Efecto: Vapor de la locomotora. | Abre en el juego: Mapa del mundo | Tendero: Jefe Pistón · especie sugerida: Ruge (tiranosaurio) · frase: «¡Pasajeros a bordo!»"
+ },
+ "int-caldera-cafe-de-lava": {
+  "paq": 3,
+  "archivo": "p03/Café de lava.jpeg",
+  "nombre": "Café de lava",
+  "bloque": "Interiores · Caldera de Engranes",
+  "detalle": "Caldera de Engranes · Edificio con tendero · tanda 11 «Faroles y vapor»",
+  "desc": "Qué se ve: Café junto a un ventanal hacia la lava: mesas de piedra volcánica, cafeteras de cobre y pasteles que humean. | Debe tener: Ventanal hacia la lava; Cafeteras de cobre; Mesas de piedra; Pasteles humeantes; Lámparas colgantes | De fuera hacia adentro: Por fuera es un domo de cobre como cafetera, con terraza junto al río de lava. | Efecto: Lava que se mueve lento tras el ventanal; vapor. | Abre en el juego: Comedor | Tendero: Magma · especie sugerida: Ignis (dragón) · frase: «¡Café a la temperatura de un volcán!»"
+ },
+ "int-caldera-fonda-del-fogon": {
+  "paq": 3,
+  "archivo": "p03/Fonda del Fogón.jpeg",
+  "nombre": "Fonda del Fogón",
+  "bloque": "Interiores · Caldera de Engranes",
+  "detalle": "Caldera de Engranes · Edificio con tendero · tanda 12 «Hilos, fogones y cristales»",
+  "desc": "Qué se ve: Fonda con fogones, comales y canastas de comida; estantes de frascos y ristras de chiles. | Debe tener: Fogones con ollas; Comal con tortillas; Ristras colgadas; Estantes con frascos; Barra con bancos | De fuera hacia adentro: Por fuera es una estufa gigante de hierro verde con olla humeante. | Efecto: Fuego y vapor. | Abre en el juego: Mercado | Tendero: Doña Brasa · especie sugerida: Gordis (dragón) · frase: «¡Siéntese, que ya está la comida!»"
+ },
+ "int-caldera-sastreria-de-tuercas": {
+  "paq": 3,
+  "archivo": "p03/Sastrería de Tuercas.jpeg",
+  "nombre": "Sastrería de Tuercas",
+  "bloque": "Interiores · Caldera de Engranes",
+  "detalle": "Caldera de Engranes · Edificio con tendero · tanda 12 «Hilos, fogones y cristales»",
+  "desc": "Qué se ve: Sastrería steampunk: maniquíes, máquina de coser de pedal, rollos de tela y espejo de tres hojas. | Debe tener: Maniquíes con chalecos; Máquina de coser de pedal; Rollos de tela; Espejo de tres hojas; Cinta métrica y tijeras | De fuera hacia adentro: Por fuera tiene un techo curvo de cobre con engranes: el mismo techo abovedado por dentro. | Efecto: Engranes que giran en la máquina. | Abre en el juego: Vestidor | Tendero: Maestro Puntada · especie sugerida: Zarpón · frase: «Pruébate lo que quieras, sin prisa.»"
+ },
+ "int-caldera-observatorio-de-cristales": {
+  "paq": 3,
+  "archivo": "p03/Observatorio de cristales.jpeg",
+  "nombre": "Observatorio de cristales",
+  "bloque": "Interiores · Caldera de Engranes",
+  "detalle": "Caldera de Engranes · Edificio con tendero · tanda 12 «Hilos, fogones y cristales»",
+  "desc": "Qué se ve: Observatorio dentro de una geoda: cristales de cuarzo forman el techo y proyectan estrellas. | Debe tener: Geoda con cristales; Telescopio mecánico; Proyector de estrellas; Cuadernos de notas; Escalera de caracol | De fuera hacia adentro: Por fuera es una cúpula de cristal rodeada de cuarzos morados. | Efecto: Los cristales proyectan puntos de luz que giran. | Abre en el juego: Cielo de constelaciones | Tendero: Cuarcita · especie sugerida: Trompo (elefante con alas y cuernos) · frase: «Hasta bajo tierra se ven las estrellas.»"
+ },
+ "int-caldera-grutas-de-cuarzo": {
+  "paq": 3,
+  "archivo": "p03/Grutas de cuarzo.jpeg",
+  "nombre": "Grutas de cuarzo",
+  "bloque": "Interiores · Caldera de Engranes",
+  "detalle": "Caldera de Engranes · Rincón al aire libre · tanda 12 «Hilos, fogones y cristales»",
+  "desc": "Qué se ve: Gruta con una bóveda tallada en roca y cristales; una puerta circular de caja fuerte al fondo. | Debe tener: Puerta circular de bóveda; Cristales de cuarzo; Vagoneta con gemas; Rieles; Faroles | De fuera hacia adentro: Las mismas grutas del mapa. | Efecto: Brillo de cristales. | Abre en el juego: Caja fuerte"
+ },
+ "int-draco-biblioteca-arcana": {
+  "paq": 3,
+  "archivo": "p03/Biblioteca arcana.jpeg",
+  "nombre": "Biblioteca arcana",
+  "bloque": "Interiores · Isla Draco",
+  "detalle": "Isla Draco · Edificio con tendero · tanda 13 «El castillo entre las nubes»",
+  "desc": "Qué se ve: Biblioteca de torre redonda, de tres pisos de altura, con estanterías curvas de madera oscura. Libros que vuelan como pájaros entre los pisos, escaleras que flotan y una esfera de cristal sobre un pedestal al centro. | Debe tener: Estanterías curvas de tres pisos; Libros volando con las tapas abiertas como alas; Escaleras flotantes sin apoyo; Esfera de cristal con nebulosa adentro; Velas flotando y un atril con libro de hechizos | De fuera hacia adentro: Por fuera es una torre de cúpula dorada con vitrales y una esfera en la punta: la cúpula es el techo. | Efecto: Libros que aletean; velas que suben y bajan; la nebulosa gira en la esfera. | Abre en el juego: Biblioteca (librero y diario) | Tendero: Archimaga Runa · especie sugerida: Aeris (dragoncito con alas de pluma) · frase: «Cada libro guarda un hechizo.»"
+ },
+ "int-draco-estudio-del-pintor": {
+  "paq": 3,
+  "archivo": "p03/Estudio del Pintor.jpeg",
+  "nombre": "Estudio del Pintor",
+  "bloque": "Interiores · Isla Draco",
+  "detalle": "Isla Draco · Edificio con tendero · tanda 13 «El castillo entre las nubes»",
+  "desc": "Qué se ve: Estudio en lo alto de una torre, con un gran ventanal redondo hacia el mar de nubes. Caballetes con contornos de especies listos para colorear, frascos de crayones y bocetos por todas partes. | Debe tener: Ventanal redondo al mar de nubes; Tres caballetes con contornos de especies (sin color); Mesa con crayones, lápices y frascos; Bocetos clavados con chinches; Cojín con un dragoncito dormido | De fuera hacia adentro: Por fuera tiene un caballete con un retrato junto a la puerta: ese retrato también cuelga adentro. | Efecto: Polvo de colores flotando en el rayo de luz del ventanal. | Abre en el juego: Páginas para colorear | Tendero: Maese Trazo · especie sugerida: Nébulo · frase: «¡Colorea sin salirte… o sí, también se vale!»"
+ },
+ "int-draco-forja-de-cristales": {
+  "paq": 3,
+  "archivo": "p03/Forja de cristales.jpeg",
+  "nombre": "Forja de cristales",
+  "bloque": "Interiores · Isla Draco",
+  "detalle": "Isla Draco · Edificio con tendero · tanda 13 «El castillo entre las nubes»",
+  "desc": "Qué se ve: Forja mágica abovedada: un horno donde arde fuego azul, un yunque de cristal y piezas brillantes que flotan esperando su forma. Vitrinas con joyas y espadas de cristal (decorativas, redondeadas). | Debe tener: Horno de piedra con fuego azul; Yunque de cristal transparente; Cristales flotando a medio forjar; Pinzas, martillos y fuelle; Vitrinas con joyas de cristal | De fuera hacia adentro: Por fuera es un castillito oscuro con cristales morados y fuego en la fragua. | Efecto: Chispas azules del yunque; los cristales giran despacio. | Abre en el juego: Bazar | Tendero: Forjador Brillo · especie sugerida: Draco (dragón) · frase: «Cada cristal es único, como tú.»"
+ },
+ "int-draco-capilla-de-los-vitrales": {
+  "paq": 3,
+  "archivo": "p03/Capilla de los Vitrales.jpeg",
+  "nombre": "Capilla de los Vitrales",
+  "bloque": "Interiores · Isla Draco",
+  "detalle": "Isla Draco · Edificio con tendero · tanda 13 «El castillo entre las nubes»",
+  "desc": "Qué se ve: Capilla luminosa de techo alto con nueve vitrales: cada vitral muestra la estampa de una tierra. Los rayos de color pintan el piso de mosaico. | Debe tener: Nueve vitrales, uno por tierra, con sus colores; Rosetón al fondo; Bancas de madera con cojines; Atril con un álbum enorme; Velas y flores en jarrones | De fuera hacia adentro: Por fuera es una capilla gótica oscura de ventanales dorados: ventanales altos y en punta por dentro. | Efecto: Rayos de color que se mueven lento con la luz del día. | Abre en el juego: Álbum de estampas | Tendero: Hermana Prisma · especie sugerida: Zarpón (lince atigrado) · frase: «Cada estampa es una ventana a otra tierra.»"
+ },
+ "int-draco-puerto-de-dirigibles": {
+  "paq": 4,
+  "archivo": "p04/Puerto de dirigibles.jpeg",
+  "nombre": "Puerto de dirigibles",
+  "bloque": "Interiores · Isla Draco",
+  "detalle": "Isla Draco · Edificio con tendero · tanda 13 «El castillo entre las nubes»",
+  "desc": "Qué se ve: Terminal de madera y hierro forjado sobre las nubes. Por el gran arco se ve un dirigible amarrado; adentro, taquilla, tablero de salidas y un mapa de rutas a las 9 tierras. | Debe tener: Arco abierto con dirigible amarrado; Taquilla con timbres y boletos; Tablero de salidas con iconos de tierras; Mapa de rutas a las 9 tierras; Maletas, sombrereras y un perico mensajero | De fuera hacia adentro: En el mapa es una plataforma flotante de madera con torres y un dirigible amarrado. | Efecto: El dirigible se mece; nubes que pasan detrás. | Abre en el juego: Mapa del mundo | Tendero: Capitán Nimbo · especie sugerida: Mono (mono) · frase: «¡Rumbo a las nubes!»"
+ },
+ "int-draco-barrio-de-las-gargolas": {
+  "paq": 4,
+  "archivo": "p04/Barrio de las Gárgolas.jpeg",
+  "nombre": "Barrio de las Gárgolas",
+  "bloque": "Interiores · Isla Draco",
+  "detalle": "Isla Draco · Rincón al aire libre · tanda 13 «El castillo entre las nubes»",
+  "desc": "Qué se ve: Calle empedrada en pendiente con casas de piedra lila, balcones con flores y gárgolas tiernas sentadas en los aleros como si fueran mascotas. | Debe tener: Casas de piedra lila con balcones; Cinco gárgolas tiernas en los aleros; Faroles de hierro forjado; Calle empedrada en pendiente; Banderines y macetas | De fuera hacia adentro: La misma calle de casitas de tejado azul oscuro bajo la montaña, con la gárgola grande de piedra. | Efecto: Las gárgolas parpadean y mueven la cola por turnos. | Abre en el juego: Vecinos"
+ },
+ "int-heroes-palacio-de-los-heroes": {
+  "paq": 4,
+  "archivo": "p04/Palacio de los Héroes.jpeg",
+  "nombre": "Palacio de los Héroes",
+  "bloque": "Interiores · Ciudad de los Héroes",
+  "detalle": "Ciudad de los Héroes · Edificio con tendero · tanda 14 «Mármol, laurel y mar»",
+  "desc": "Qué se ve: Gran salón del trono con columnas de mármol, estatuas de héroes criatura en pose victoriosa, vitrinas de trofeos y coronas de laurel. Al fondo, un podio de tres escalones. | Debe tener: Columnas de mármol con capiteles dorados; Estatuas de héroes criatura; Vitrinas de trofeos y medallas; Podio de tres escalones; Alfombra roja y estandartes | De fuera hacia adentro: Por fuera es un palacio de columnas con cúpulas doradas y fuentes: repite las cúpulas. | Efecto: Destellos en los trofeos; los estandartes ondean. | Abre en el juego: Salón de la fama (récords) | Tendero: General Laurel · especie sugerida: Peco (dinosaurio) · frase: «¡Supera tu récord y entra a la historia!»"
+ },
+ "int-heroes-templo-de-las-musas": {
+  "paq": 4,
+  "archivo": "p04/Templo de las Musas.jpeg",
+  "nombre": "Templo de las Musas",
+  "bloque": "Interiores · Ciudad de los Héroes",
+  "detalle": "Ciudad de los Héroes · Edificio con tendero · tanda 14 «Mármol, laurel y mar»",
+  "desc": "Qué se ve: Templo luminoso con nichos llenos de pergaminos enrollados, liras, máscaras de teatro y estatuas de musas. Piso de mosaico con olas. | Debe tener: Nichos con pergaminos; Liras y máscaras de teatro; Estatuas de musas tiernas; Mosaico de olas en el piso; Mesa de lectura con ánforas | De fuera hacia adentro: Por fuera es un templo de columnas con escalinata. | Efecto: Notas musicales que flotan de las liras. | Abre en el juego: Biblioteca (librero y diario) | Tendero: Musa Calíope · especie sugerida: Brinco (gacela) · frase: «Cada historia merece ser contada.»"
+ },
+ "int-heroes-observatorio-de-las-estrellas": {
+  "paq": 4,
+  "archivo": "p04/Observatorio de las Estrellas.jpeg",
+  "nombre": "Observatorio de las Estrellas",
+  "bloque": "Interiores · Ciudad de los Héroes",
+  "detalle": "Ciudad de los Héroes · Edificio con tendero · tanda 14 «Mármol, laurel y mar»",
+  "desc": "Qué se ve: Observatorio de cúpula de bronce con mosaico de estrellas. Al centro, una esfera armilar gigante; alrededor, mapas celestes y un telescopio largo. | Debe tener: Esfera armilar de bronce gigante; Cúpula con mosaico de estrellas; Telescopio largo hacia la abertura; Mapas celestes en mesas; Columnas con laureles | De fuera hacia adentro: Por fuera es un edificio de columnas con cúpulas doradas y esferas armilares en el patio. | Efecto: Los anillos de la esfera giran; estrellas que titilan. | Abre en el juego: Cielo de constelaciones | Tendero: Sabio Astro · especie sugerida: Pip (pajarito con cola de pavo real) · frase: «Las estrellas cuentan historias de héroes.»"
+ },
+ "int-heroes-faro-del-puerto": {
+  "paq": 4,
+  "archivo": "p04/Faro del Puerto.jpeg",
+  "nombre": "Faro del Puerto",
+  "bloque": "Interiores · Ciudad de los Héroes",
+  "detalle": "Ciudad de los Héroes · Edificio con tendero · tanda 14 «Mármol, laurel y mar»",
+  "desc": "Qué se ve: Cuarto de la linterna en lo alto del faro: escalera de caracol que sube, la gran lámpara con lente de cristal y mapas náuticos sobre una mesa redonda. Ventanales al mar. | Debe tener: Escalera de caracol de hierro; Gran lámpara con lente; Mesa redonda con mapas náuticos y compás; Catalejo y salvavidas; Ventanales al mar con barcos | De fuera hacia adentro: Por fuera es un faro de piedra crema sobre un islote: piedra crema y lámpara dorada. | Efecto: El haz de luz gira; olas tras los ventanales. | Abre en el juego: Mapa del mundo | Tendero: Guardiana Bruma · especie sugerida: Kipo · frase: «La luz siempre te guía a casa.»"
+ },
+ "int-heroes-puerto-viejo": {
+  "paq": 4,
+  "archivo": "p04/Puerto Viejo.jpeg",
+  "nombre": "Puerto Viejo",
+  "bloque": "Interiores · Ciudad de los Héroes",
+  "detalle": "Ciudad de los Héroes · Rincón al aire libre · tanda 14 «Mármol, laurel y mar»",
+  "desc": "Qué se ve: Muelle de piedra con puestos de toldo rojo: pescado, frutas, aceitunas y quesos. Barcas de colores amarradas y redes secándose. | Debe tener: Puestos con toldos rojos y blancos; Cajas de fruta y ánforas de aceite; Redes secándose; Barcas de colores; Gaviotas en los postes | De fuera hacia adentro: El mismo puerto del mapa. | Efecto: Gaviotas que vuelan; agua que brilla. | Abre en el juego: Mercado"
+ },
+ "int-heroes-huerto-de-olivos": {
+  "paq": 4,
+  "archivo": "p04/Huerto de olivos.jpeg",
+  "nombre": "Huerto de olivos",
+  "bloque": "Interiores · Ciudad de los Héroes",
+  "detalle": "Ciudad de los Héroes · Rincón al aire libre · tanda 14 «Mármol, laurel y mar»",
+  "desc": "Qué se ve: Huerto en terrazas con olivos, una pérgola de parra, ánforas y surcos listos para sembrar. | Debe tener: Olivos de tronco torcido; Pérgola con parra; Ánforas y canastos; Surcos de tierra para sembrar; Muros bajos de piedra | De fuera hacia adentro: El huerto de surcos junto a la casa de tejas rojas del mapa. | Efecto: Hojas que se mueven con la brisa del mar. | Abre en el juego: Jardín (sembrar y cosechar)"
+ },
+ "int-oasis-bazar-del-oasis": {
+  "paq": 4,
+  "archivo": "p04/Bazar del Oasis.jpeg",
+  "nombre": "Bazar del Oasis",
+  "bloque": "Interiores · Oasis Espejismo",
+  "detalle": "Oasis Espejismo · Edificio con tendero · tanda 15 «Espejismos del río»",
+  "desc": "Qué se ve: Bazar bajo toldos de rayas: alfombras colgadas, montañas de cojines, cofres abiertos y lámparas de cobre caladas que proyectan estrellitas. | Debe tener: Alfombras colgadas en capas; Lámparas de cobre caladas; Cofres abiertos con tesoros; Cojines y una mesa baja con té; Jarrones de mosaico turquesa | De fuera hacia adentro: Por fuera es una carpa de rayas: el mismo patrón en el techo. | Efecto: Estrellitas de luz de las lámparas que se mueven. | Abre en el juego: Bazar | Tendero: Mercader Dátil · especie sugerida: Siseo (serpiente con alas de hoja) · frase: «Lo raro del desierto, solo hoy.»"
+ },
+ "int-oasis-caravana-errante": {
+  "paq": 4,
+  "archivo": "p04/Caravana errante.jpeg",
+  "nombre": "Caravana errante",
+  "bloque": "Interiores · Oasis Espejismo",
+  "detalle": "Oasis Espejismo · Rincón al aire libre · tanda 15 «Espejismos del río»",
+  "desc": "Qué se ve: Caravana detenida junto al río: carretas con toldos convertidas en puestos, cada una con su mercancía y un farol. | Debe tener: Cuatro carretas-puesto con toldos distintos; Camellos de peluche descansando; Faroles colgados; Alfombras en la arena; Dunas y palmeras al fondo | De fuera hacia adentro: La misma caravana del mapa. | Efecto: Telas que ondean con el viento del desierto. | Abre en el juego: Tiendas de jugadores"
+ },
+ "int-oasis-puente-de-las-palmeras": {
+  "paq": 4,
+  "archivo": "p04/Puente de las Palmeras.jpeg",
+  "nombre": "Puente de las Palmeras",
+  "bloque": "Interiores · Oasis Espejismo",
+  "detalle": "Oasis Espejismo · Rincón al aire libre · tanda 15 «Espejismos del río»",
+  "desc": "Qué se ve: Puente de arenisca en arco sobre el río, con mesitas de juegos de mesa a lo largo, palmeras a los lados y faroles. | Debe tener: Puente de arenisca en arco; Mesitas con juegos de mesa; Palmeras; Río turquesa debajo; Faroles y cojines | De fuera hacia adentro: El mismo puente de arenisca en arco del mapa. | Efecto: El agua corre bajo el puente. | Abre en el juego: Salón de juegos"
+ },
+ "int-oasis-manantial-espejismo": {
+  "paq": 4,
+  "archivo": "p04/Manantial Espejismo.jpeg",
+  "nombre": "Manantial Espejismo",
+  "bloque": "Interiores · Oasis Espejismo",
+  "detalle": "Oasis Espejismo · Rincón al aire libre · tanda 15 «Espejismos del río»",
+  "desc": "Qué se ve: Manantial de agua turquesa rodeado de mosaicos y palmeras; sobre el agua flota un reflejo de arcoíris (como un espejismo). | Debe tener: Agua turquesa cristalina; Borde de mosaicos; Palmeras inclinadas; Cántaros de barro; Reflejo de arcoíris sobre el agua | De fuera hacia adentro: El mismo manantial del mapa. | Efecto: Reflejos que ondulan; el arcoíris aparece y se desvanece. | Abre en el juego: Piscina Arcoíris (pintar a tu criatura)"
+ },
+ "jue-juguetes": {
+  "paq": 4,
+  "archivo": "p04/Bolas de nieve (Aldea Aurora).jpeg",
+  "nombre": "Bolas de nieve (Aldea Aurora)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: bola de nieve, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-calaveritas": {
+  "paq": 4,
+  "archivo": "p04/Calaveritas traviesas (Pueblo.jpeg",
+  "nombre": "Calaveritas traviesas (Pueblo Cempasúchil)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: calaverita de azúcar, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-dunas": {
+  "paq": 4,
+  "archivo": "p04/Carrera de dunas (Oasis Espejismo).jpeg",
+  "nombre": "Carrera de dunas (Oasis Espejismo)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: duna con carrito, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-lava": {
+  "paq": 4,
+  "archivo": "p04/Carrera de lava (Caldera de Engranes).jpeg",
+  "nombre": "Carrera de lava (Caldera de Engranes)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: llamita corriendo, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-rebotelago": {
+  "paq": 4,
+  "archivo": "p04/Conchas saltarinas (Ciudad Coralina).jpeg",
+  "nombre": "Conchas saltarinas (Ciudad Coralina)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: concha saltando sobre el agua, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-coro": {
+  "paq": 4,
+  "archivo": "p04/Coro de caracolas (Ciudad Coralina).jpeg",
+  "nombre": "Coro de caracolas (Ciudad Coralina)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: caracola cantando, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-espiritus": {
+  "paq": 4,
+  "archivo": "p04/Espíritus de colores (Pueblo.jpeg",
+  "nombre": "Espíritus de colores (Pueblo Cempasúchil)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: fantasmita de colores, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-asteroides": {
+  "paq": 4,
+  "archivo": "p04/Estrellas fugaces (Oasis Espejismo).jpeg",
+  "nombre": "Estrellas fugaces (Oasis Espejismo)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: estrella fugaz, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-pelota": {
+  "paq": 4,
+  "archivo": "p04/Gol de héroe (Ciudad de los Héroes).jpeg",
+  "nombre": "Gol de héroe (Ciudad de los Héroes)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: balón y portería, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-guardianes": {
+  "paq": 4,
+  "archivo": "p04/Guardianes del castillo (Isla Draco).jpeg",
+  "nombre": "Guardianes del castillo (Isla Draco)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: escudo de castillo, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-fantasmas": {
+  "paq": 4,
+  "archivo": "p04/Linterna valiente (Pueblo Cempasúchil).jpeg",
+  "nombre": "Linterna valiente (Pueblo Cempasúchil)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: linterna, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-petalos": {
+  "paq": 4,
+  "archivo": "p04/Lluvia de dulces (Villa Dulce).jpeg",
+  "nombre": "Lluvia de dulces (Villa Dulce)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: dulces que caen, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-meteoritos": {
+  "paq": 4,
+  "archivo": "p04/Lluvia de meteoritos (Caldera de.jpeg",
+  "nombre": "Lluvia de meteoritos (Caldera de Engranes)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: meteorito, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-luciernagas": {
+  "paq": 4,
+  "archivo": "p04/Luciérnagas del castillo (Isla Draco).jpeg",
+  "nombre": "Luciérnagas del castillo (Isla Draco)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: luciérnaga, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-memoplaza": {
+  "paq": 4,
+  "archivo": "p04/Memorama de la plaza (Isla del Gran.jpeg",
+  "nombre": "Memorama de la plaza (Isla del Gran Árbol)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: dos cartas de memorama con hoja, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-memorama": {
+  "paq": 4,
+  "archivo": "p04/Memorama del oasis (Oasis Espejismo).jpeg",
+  "nombre": "Memorama del oasis (Oasis Espejismo)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: dos cartas de memorama con luna, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-nado": {
+  "paq": 4,
+  "archivo": "p04/Nado entre corales (Ciudad Coralina).jpeg",
+  "nombre": "Nado entre corales (Ciudad Coralina)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: coral y burbujas, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-patinaje": {
+  "paq": 4,
+  "archivo": "p04/Patinaje en la laguna (Aldea Aurora).jpeg",
+  "nombre": "Patinaje en la laguna (Aldea Aurora)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: patín de hielo, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-rebotecoco": {
+  "paq": 5,
+  "archivo": "p05/Pelota de la aldea (Isla del Gran Árbol).jpeg",
+  "nombre": "Pelota de la aldea (Isla del Gran Árbol)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: coco rebotando, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-ritmo": {
+  "paq": 5,
+  "archivo": "p05/Ritmo de caramelo (Villa Dulce).jpeg",
+  "nombre": "Ritmo de caramelo (Villa Dulce)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: nota musical de caramelo, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-coco": {
+  "paq": 5,
+  "archivo": "p05/Ritmo de tambores (Ciudad de los Héroes).jpeg",
+  "nombre": "Ritmo de tambores (Ciudad de los Héroes)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: tambor, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-saltos": {
+  "paq": 5,
+  "archivo": "p05/Saltos de héroe (Ciudad de los Héroes).jpeg",
+  "nombre": "Saltos de héroe (Ciudad de los Héroes)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: capa de héroe saltando, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-torre": {
+  "paq": 5,
+  "archivo": "p05/Torre de gelatina (Villa Dulce).jpeg",
+  "nombre": "Torre de gelatina (Villa Dulce)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: torre de gelatina, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-ascenso": {
+  "paq": 5,
+  "archivo": "p05/Torre del castillo (Isla Draco).jpeg",
+  "nombre": "Torre del castillo (Isla Draco)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: torre de castillo con banderín, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-trineo": {
+  "paq": 5,
+  "archivo": "p05/Trineo veloz (Aldea Aurora).jpeg",
+  "nombre": "Trineo veloz (Aldea Aurora)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: trineo, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-vagoneta": {
+  "paq": 5,
+  "archivo": "p05/Vagoneta de engranes (Caldera de Engranes).jpeg",
+  "nombre": "Vagoneta de engranes (Caldera de Engranes)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: vagoneta, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "jue-vuelohada": {
+  "paq": 5,
+  "archivo": "p05/Vuelo de hadas (Isla del Gran Árbol).jpeg",
+  "nombre": "Vuelo de hadas (Isla del Gran Árbol)",
+  "bloque": "Gráficos · Portadas de los 27 juegos",
+  "detalle": "Juegos y actividades",
+  "desc": "Qué dibujar: La criatura en plena partida: alas de hada, con el paisaje de su tierra. | Efecto: Ninguno (es una portada). | Dónde se ve: Salón de juegos (juegos.html), tarjetas de cada tierra, Salón de la fama y la pantalla de inicio de cada juego."
+ },
+ "esc-isla": {
+  "paq": 5,
+  "archivo": "p05/Isla del Gran Árbo.png",
+  "nombre": "Isla del Gran Árbol",
+  "bloque": "Gráficos · Escudos de las tierras",
+  "detalle": "Tierras y mapas",
+  "desc": "Qué dibujar: El Gran Árbol con raíces en círculo. Color de la tierra: #3fae5a. | Efecto: Brillo fijo. | Dónde se ve: Pasaporte, fama, torneo semanal (la tierra de la semana), tarjetas del mapa y el letrero «Hoy en…»."
+ },
+ "esc-aurora": {
+  "paq": 5,
+  "archivo": "p05/Aldea Aurora.png",
+  "nombre": "Aldea Aurora",
+  "bloque": "Gráficos · Escudos de las tierras",
+  "detalle": "Tierras y mapas",
+  "desc": "Qué dibujar: Copo de nieve con una aurora detrás. Color de la tierra: #4aa8e0. | Efecto: Brillo fijo. | Dónde se ve: Pasaporte, fama, torneo semanal (la tierra de la semana), tarjetas del mapa y el letrero «Hoy en…»."
+ },
+ "esc-caldera": {
+  "paq": 5,
+  "archivo": "p05/Caldera de Engranes.png",
+  "nombre": "Caldera de Engranes",
+  "bloque": "Gráficos · Escudos de las tierras",
+  "detalle": "Tierras y mapas",
+  "desc": "Qué dibujar: Engrane con una llamita al centro. Color de la tierra: #e0703a. | Efecto: Brillo fijo. | Dónde se ve: Pasaporte, fama, torneo semanal (la tierra de la semana), tarjetas del mapa y el letrero «Hoy en…»."
+ },
+ "esc-coralina": {
+  "paq": 5,
+  "archivo": "p05/Ciudad Coralina.png",
+  "nombre": "Ciudad Coralina",
+  "bloque": "Gráficos · Escudos de las tierras",
+  "detalle": "Tierras y mapas",
+  "desc": "Qué dibujar: Caracola con una perla. Color de la tierra: #22a9c0. | Efecto: Brillo fijo. | Dónde se ve: Pasaporte, fama, torneo semanal (la tierra de la semana), tarjetas del mapa y el letrero «Hoy en…»."
+ },
+ "esc-cempasuchil": {
+  "paq": 5,
+  "archivo": "p05/Pueblo Cempasúchil.png",
+  "nombre": "Pueblo Cempasúchil",
+  "bloque": "Gráficos · Escudos de las tierras",
+  "detalle": "Tierras y mapas",
+  "desc": "Qué dibujar: Flor de cempasúchil con una velita. Color de la tierra: #f28a1c. | Efecto: Brillo fijo. | Dónde se ve: Pasaporte, fama, torneo semanal (la tierra de la semana), tarjetas del mapa y el letrero «Hoy en…»."
+ },
+ "esc-draco": {
+  "paq": 5,
+  "archivo": "p05/Isla Draco.png",
+  "nombre": "Isla Draco",
+  "bloque": "Gráficos · Escudos de las tierras",
+  "detalle": "Tierras y mapas",
+  "desc": "Qué dibujar: Dragoncito amable enroscado en una torre. Color de la tierra: #7b5cd6. | Efecto: Brillo fijo. | Dónde se ve: Pasaporte, fama, torneo semanal (la tierra de la semana), tarjetas del mapa y el letrero «Hoy en…»."
+ },
+ "esc-dulce": {
+  "paq": 5,
+  "archivo": "p05/Villa Dulce.png",
+  "nombre": "Villa Dulce",
+  "bloque": "Gráficos · Escudos de las tierras",
+  "detalle": "Tierras y mapas",
+  "desc": "Qué dibujar: Dona con chispas y un bastón de caramelo. Color de la tierra: #ff6fa5. | Efecto: Brillo fijo. | Dónde se ve: Pasaporte, fama, torneo semanal (la tierra de la semana), tarjetas del mapa y el letrero «Hoy en…»."
+ },
+ "esc-heroes": {
+  "paq": 5,
+  "archivo": "p05/Ciudad de los Héroes.png",
+  "nombre": "Ciudad de los Héroes",
+  "bloque": "Gráficos · Escudos de las tierras",
+  "detalle": "Tierras y mapas",
+  "desc": "Qué dibujar: Escudo con laurel y estrella. Color de la tierra: #3a6fd8. | Efecto: Brillo fijo. | Dónde se ve: Pasaporte, fama, torneo semanal (la tierra de la semana), tarjetas del mapa y el letrero «Hoy en…»."
+ },
+ "esc-oasis": {
+  "paq": 5,
+  "archivo": "p05/Oasis Espejismo.png",
+  "nombre": "Oasis Espejismo",
+  "bloque": "Gráficos · Escudos de las tierras",
+  "detalle": "Tierras y mapas",
+  "desc": "Qué dibujar: Palmera con luna creciente. Color de la tierra: #d9a640. | Efecto: Brillo fijo. | Dónde se ve: Pasaporte, fama, torneo semanal (la tierra de la semana), tarjetas del mapa y el letrero «Hoy en…»."
+ },
+ "esc-central": {
+  "paq": 5,
+  "archivo": "p05/Mapa de Mitopía Central.png",
+  "nombre": "Mapa de Mitopía Central",
+  "bloque": "Gráficos · Escudos de las tierras",
+  "detalle": "Tierras y mapas",
+  "desc": "Qué dibujar: La brújula de nueve puntas. Color de la tierra: #5b7fd6. | Efecto: Brillo fijo. | Dónde se ve: Pasaporte, fama, torneo semanal (la tierra de la semana), tarjetas del mapa y el letrero «Hoy en…»."
+ },
+ "sofa-nube-lunar": {
+  "paq": 5,
+  "archivo": "p05/Sofá Nube de Algodón Lunar.png",
+  "nombre": "Sofá Nube de Algodón Lunar",
+  "bloque": "Objetos premium · Casa de autor",
+  "detalle": "Premium 1 · Mágico",
+  "desc": "Forma: Tres bultos redondos de nube como asiento; respaldo de luna creciente en media curva; patitas doradas en forma de gota; cojín de corazón; 3 estrellitas colgando de hilos dorados. | Paleta: nube #fff4fb, nube sombra #e9dcff, luna #ffe9a8, sombras #c9b4f0, cojín #ff8cc6, oro #ffcf3f | Material: Terciopelo mate en la nube (sombra suave, sin brillo duro); luna de esmalte nacarado; patas de oro pulido con brillo blanco. | Luz y efecto: Halo cálido alrededor de la luna y destello en las 3 estrellitas. Halo: #fff1b8 | Animación: De noche la luna se enciende (fundido 0.6 s); el cojín se hunde 4 % al sentarse; las estrellitas se mecen. | Dónde se ve: Casa, sala · Tienda de Aullo (Hotel)"
+ },
+ "biblioteca-arbol-paginas": {
+  "paq": 5,
+  "archivo": "p05/Biblioteca Árbol de Páginas.png",
+  "nombre": "Biblioteca Árbol de Páginas",
+  "bloque": "Objetos premium · Casa de autor",
+  "detalle": "Premium 2 · Legendario",
+  "desc": "Forma: Tronco central con ramas que forman 5 repisas curvas; copa de libros abiertos como hojas; raíces sobre base redonda; un libro volando. | Paleta: madera #a8642e, madera oscura #7a4420, lomo rosa #ff9ec7, lomo cielo #7fd3ff, lomo verde #9be36a, lomo amarillo #ffcf3f, páginas #fff8ef | Material: Madera tallada con vetas visibles; papel crema; separadores de listón de satín; filo dorado en las páginas. | Luz y efecto: Luciérnagas cálidas entre las ramas y brillo dorado en los filos de las páginas. Halo: #fff3b0 | Animación: Cada 8 s un libro sale volando, da una vuelta y regresa; luciérnagas que titilan. | Dónde se ve: Casa, pared · Librería de Aeris"
+ },
+ "lampara-medusa": {
+  "paq": 5,
+  "archivo": "p05/Lámpara Medusa de Cristal.png",
+  "nombre": "Lámpara Medusa de Cristal",
+  "bloque": "Objetos premium · Casa de autor",
+  "detalle": "Premium 3 · Mega raro",
+  "desc": "Forma: Campana redonda con faldón ondulado; 7 tentáculos de cuentas de cristal de distinto largo; gancho de cobre arriba. | Paleta: cristal #c9f3ff, halo #7fe3ff, interior #ffb8e0, cuentas #b48cff, cobre #c47a3a | Material: Cristal translúcido con burbujas atrapadas; cuentas facetadas con cara de luz y cara de sombra; gancho de cobre. | Luz y efecto: Bioluminiscencia desde dentro de la campana; ondas de luz turquesa proyectadas hacia abajo. Halo: #7fe3ff | Animación: Pulsa despacio como si nadara (escala 1 a 1.03, 2.4 s); los tentáculos ondulan; de noche alumbra el cuarto. | Dónde se ve: Casa, techo o mesa · Tienda de magia de Pelusi"
+ },
+ "cama-concha-perla": {
+  "paq": 5,
+  "archivo": "p05/Cama Concha de Perla.png",
+  "nombre": "Cama Concha de Perla",
+  "bloque": "Objetos premium · Casa de autor",
+  "detalle": "Premium 4 · Ultra raro",
+  "desc": "Forma: Concha de abanico con 9 costillas como cabecera; colchón ovalado; perla gigante como almohada; burbujitas en la base. | Paleta: concha #ffd9e8, concha sombra #ffb3d1, nácar #f2f0ff, reflejo #b9f0ff, sábana #7fd3ff | Material: Nácar iridiscente en la concha; seda en las sábanas; perla con reflejo arcoíris. | Luz y efecto: Destellos de agua en la cabecera y burbujas iridiscentes que suben. Halo: #b9f0ff | Animación: La concha se cierra a medias cuando la criatura duerme y se abre al amanecer; burbujas en bucle. | Dónde se ve: Casa, recámara · Piscina Arcoíris de Aria"
+ },
+ "reloj-cucu-estaciones": {
+  "paq": 5,
+  "archivo": "p05/Reloj Cucú de las Estaciones.png",
+  "nombre": "Reloj Cucú de las Estaciones",
+  "bloque": "Objetos premium · Casa de autor",
+  "detalle": "Premium 5 · Mágico",
+  "desc": "Forma: Casita de techo a dos aguas; carátula redonda; cuatro ventanitas en cruz (una por estación); péndulos de piña dorada; pajarito asomado. | Paleta: madera #c47a3a, techo #ff8fb5, nieve #ffffff, carátula #fff8ef, números #2a1830, oro #ffcf3f | Material: Madera tallada; techo esmaltado brillante; carátula de porcelana. | Luz y efecto: Luz cálida en la ventanita de la estación actual. Halo: #ffe9a8 | Animación: Cada hora real sale el pajarito de la estación y canta; péndulos que oscilan; con «menos movimiento» solo se enciende la ventanita. | Dónde se ve: Casa, pared · Juguetería de Pogu"
+ },
+ "chimenea-dragon": {
+  "paq": 5,
+  "archivo": "p05/Chimenea Dragón Dormido.png",
+  "nombre": "Chimenea Dragón Dormido",
+  "bloque": "Objetos premium · Casa de autor",
+  "detalle": "Premium 6 · Legendario",
+  "desc": "Forma: Dragón kawaii enroscado que forma el arco; cabeza apoyada en la cola; alitas plegadas arriba como repisa; fuego en la boca entreabierta. | Paleta: piedra #e8d5c4, piedra sombra #c9a98f, escamas #ff9a3d, fuego #ffcf3f, fuego medio #ff5f3d, fuego punta #ff9ec7, cuernitos #ffcf3f | Material: Piedra tallada mate; escamas de cerámica vidriada; cuernitos de oro. | Luz y efecto: Fuego de llamas redondas tipo caramelo, brasas que titilan y luz naranja en el piso. Halo: #ff9a3d | Animación: Las llamas ondulan en bucle de 1.2 s; el dragón ronca y suelta burbujitas de humo con forma de corazón. | Dónde se ve: Casa, sala · Bazar de Kiko"
+ },
+ "tocador-luna-llena": {
+  "paq": 5,
+  "archivo": "p05/Tocador Espejo de Luna Llena.png",
+  "nombre": "Tocador Espejo de Luna Llena",
+  "bloque": "Objetos premium · Casa de autor",
+  "detalle": "Premium 7 · Súper raro",
+  "desc": "Forma: Espejo circular grande con marco de flores; mesita de patas curvas con dos cajoncitos de pétalo; tiradores dorados. | Paleta: espejo #e6f4ff, reflejo #ffffff, flor rosa #ffc2dc, flor amarilla #fff1a8, flor lavanda #c9a7ff, mueble #fff4fb, oro #ffcf3f | Material: Porcelana pintada a mano; espejo plateado; tiradores de oro. | Luz y efecto: Reflejo diagonal en el espejo y 2 destellos. Halo: #ffffff | Animación: Al usarlo, el espejo muestra a la criatura y salen corazones. | Dónde se ve: Casa, recámara · Floristería de Pétalo"
+ },
+ "tapete-constelacion": {
+  "paq": 5,
+  "archivo": "p05/Tapete Constelación Viva.png",
+  "nombre": "Tapete Constelación Viva",
+  "bloque": "Objetos premium · Casa de autor",
+  "detalle": "Premium 8 · Mega raro",
+  "desc": "Forma: Círculo con borde de flecos dorados; constelaciones de animalitos bordadas. Vista más cenital (60°). | Paleta: fondo #2b2160, fondo claro #4a43c9, estrellas #ffe066, líneas #b9f0ff, flecos #ffcf3f | Material: Lana tejida con textura visible; hilo metálico en las estrellas. | Luz y efecto: Estrellas que brillan suave y una estrella fugaz que cruza. Halo: #ffe066 | Animación: Al pisarlo, la constelación más cercana se ilumina y dibuja la silueta de la especie de la criatura. | Dónde se ve: Casa, piso · Centro de arte de Pincelito"
+ },
+ "banera-loto": {
+  "paq": 5,
+  "archivo": "p05/Bañera Pétalo de Loto.png",
+  "nombre": "Bañera Pétalo de Loto",
+  "bloque": "Objetos premium · Casa de autor",
+  "detalle": "Premium 9 · Mágico",
+  "desc": "Forma: Pétalos exteriores grandes que forman la tina; pétalos interiores como respaldo; grifo de hoja enrollada; agua con espuma. | Paleta: pétalos #ffd1e6, puntas #ff8cc6, agua #b9f0ff, espuma #ffffff, hoja #9be36a | Material: Cerámica vidriada brillante; agua translúcida; espuma esponjada. | Luz y efecto: Burbujas con reflejo arcoíris y vapor suave en espiral. Halo: #b9f0ff | Animación: Las burbujas suben y revientan al tocarlas; vapor en bucle. | Dónde se ve: Casa, baño · Farmacia del Dr. Herbita"
+ },
+ "trono-gran-arbol": {
+  "paq": 5,
+  "archivo": "p05/Trono Gran Árbol en Miniatura.png",
+  "nombre": "Trono Gran Árbol en Miniatura",
+  "bloque": "Objetos premium · Casa de autor",
+  "detalle": "Premium 10 · Ultra legendario",
+  "desc": "Forma: Respaldo alto de corteza; raíces que forman los brazos; copa redonda encima; cojín de musgo; incrustaciones de ámbar. | Paleta: corteza #6b4428, copa #4f8a3c, copa clara #7cb45a, musgo #9fd36a, frutos #ffcf3f, savia #ffe9a8, ámbar #ffb84d | Material: Corteza tallada; hojas vivas; musgo afelpado; ámbar translúcido. | Luz y efecto: Frutos dorados que brillan, aura verde suave y hojas que caen. Halo: #9fd36a | Animación: Hojas que caen despacio; los frutos laten; la copa cambia de color con la estación. | Dónde se ve: Casa, sala · Casa de subastas de Barnaby"
+ },
+ "corona-aurora": {
+  "paq": 5,
+  "archivo": "p05/Corona de Aurora Boreal.png",
+  "nombre": "Corona de Aurora Boreal",
+  "bloque": "Objetos premium · Alta costura para criaturas",
+  "detalle": "Premium 11 · Ultra legendario",
+  "desc": "Forma: 5 picos ondulados de distinta altura, como llamas frías; base delgada de oro con 3 gemas en rombo. | Paleta: aurora verde #7fffd4, aurora azul #7fd3ff, aurora lila #c9a7ff, aurora rosa #ff9ec7, oro #ffd76a, gemas #b9f0ff | Material: Cristal holográfico; oro pulido; gemas facetadas con cara de luz y cara de sombra. | Luz y efecto: Degradado de aurora que se desplaza dentro de los picos y destellos de escarcha. Halo: #7fffd4 | Animación: El degradado recorre los picos en 4 s; de noche refleja aurora sobre la cabeza. | Dónde se ve: Ancla: cabeza · Boutique de Pelusi"
+ },
+ "capa-fenix-pastel": {
+  "paq": 6,
+  "archivo": "p06/Capa de Plumas de Fénix Pastel.png",
+  "nombre": "Capa de Plumas de Fénix Pastel",
+  "bloque": "Objetos premium · Alta costura para criaturas",
+  "detalle": "Premium 12 · Legendario",
+  "desc": "Forma: Capa semicircular hasta media espalda; 3 hileras de plumas en escamas; cuello alto de plumas finas; broche de sol. | Paleta: pluma amarilla #ffcf3f, pluma naranja #ff9a3d, pluma rosa #ff7aa8, puntas #fff1a8, broche #ffd76a | Material: Plumas sedosas con raquis visible; broche de oro con rayos. | Luz y efecto: Chispitas que suben desde las puntas y brillo cálido en el borde. Halo: #ff9a3d | Animación: Se mece al caminar; al saltar suelta lluvia de chispitas. | Dónde se ve: Ancla: cuerpo · Bazar de Kiko"
+ },
+ "monoculo-cuarzo": {
+  "paq": 6,
+  "archivo": "p06/Monóculo de Cuarzo Rosa.png",
+  "nombre": "Monóculo de Cuarzo Rosa",
+  "bloque": "Objetos premium · Alta costura para criaturas",
+  "detalle": "Premium 13 · Súper raro",
+  "desc": "Forma: Aro redondo grueso con filigrana; cadenita en curva; dije de moneda con estrella; corazoncito dentro de la lente. | Paleta: lente #ffd1e6, aro #ffcf3f, cadena #c98a1e, corazón #ff5fa2 | Material: Cuarzo pulido transparente; oro con filigrana. | Luz y efecto: Reflejo blanco curvo en la lente. Halo: #ffd1e6 | Animación: Brilla al ver un objeto raro en una tienda. | Dónde se ve: Ancla: cabeza (ojo) · Banco de Don Oro"
+ },
+ "bufanda-nube-arcoiris": {
+  "paq": 6,
+  "archivo": "p06/Bufanda de Nube con Arcoíris.png",
+  "nombre": "Bufanda de Nube con Arcoíris",
+  "bloque": "Objetos premium · Alta costura para criaturas",
+  "detalle": "Premium 14 · Mega raro",
+  "desc": "Forma: Vuelta gruesa alrededor del cuello; dos puntas que caen; de cada punta cuelga un arcoíris con gotitas. | Paleta: nube #ffffff, nube sombra #e9f3ff, rosa #ff8fb5, amarillo #ffcf3f, verde #9be36a, cielo #7fd3ff, lavanda #c9a7ff | Material: Tejido de punto grueso con textura de nube; arcoíris satinado. | Luz y efecto: Gotitas de color brillantes al final de cada franja. Halo: #e9f3ff | Animación: Bajo la lluvia, el arcoíris se alarga; las puntas se mecen. | Dónde se ve: Ancla: cuello · Tienda de Peco (Plaza)"
+ },
+ "alas-vitral": {
+  "paq": 6,
+  "archivo": "p06/Alas de Vitral de Catedral.png",
+  "nombre": "Alas de Vitral de Catedral",
+  "bloque": "Objetos premium · Alta costura para criaturas",
+  "detalle": "Premium 15 · Ultra raro",
+  "desc": "Forma: 4 alas de mariposa, las superiores más grandes; celdas de vidrio separadas por plomo de tinta; marco dorado. | Paleta: vidrio rosa #ff9ec7, vidrio amarillo #ffcf3f, vidrio cielo #7fd3ff, vidrio verde #9be36a, vidrio lavanda #c9a7ff, plomo #2a1830, marco #ffd76a | Material: Vidrio de color transparente; plomo; marco dorado. | Luz y efecto: La luz atraviesa el vidrio y proyecta manchas de color en el suelo. Halo: #ffcf3f | Animación: Aletean despacio; al sol dejan sombra de colores detrás de la criatura. | Dónde se ve: Ancla: cuerpo (espalda) · Centro de arte de Pincelito"
+ },
+ "sombrero-jardin": {
+  "paq": 6,
+  "archivo": "p06/Sombrero de Copa Jardín Secreto.png",
+  "nombre": "Sombrero de Copa Jardín Secreto",
+  "bloque": "Objetos premium · Alta costura para criaturas",
+  "detalle": "Premium 16 · Mágico",
+  "desc": "Forma: Copa alta un poco inclinada; ala curva; cinta con broche de mariposa; jardín diminuto con arco y florecitas encima. | Paleta: terciopelo #6a3fb5, cinta #ff8cc6, pasto #9be36a, hojas #5cc98a, flor amarilla #fff1a8, flor rosa #ffc2dc | Material: Terciopelo mate; cinta de satén; plantas vivas. | Luz y efecto: Una abejita y dos luciérnagas alrededor del jardín. Halo: #fff1a8 | Animación: Las flores abren de día y cierran de noche; la abejita vuela en ocho. | Dónde se ve: Ancla: cabeza · Floristería de Pétalo"
+ },
+ "collar-constelacion": {
+  "paq": 6,
+  "archivo": "p06/Collar Constelación de la Especie.png",
+  "nombre": "Collar Constelación de la Especie",
+  "bloque": "Objetos premium · Alta costura para criaturas",
+  "detalle": "Premium 17 · Mágico",
+  "desc": "Forma: Cadena fina de cuentas de estrella; medallón redondo de esmalte nocturno con tapa abierta y constelación. | Paleta: esmalte #2b2160, estrellas #ffe066, cadena #ffcf3f, borde #c98a1e | Material: Esmalte cloisonné; oro; estrellas de cristal. | Luz y efecto: Las estrellas del medallón titilan. Halo: #ffe066 | Animación: La constelación cambia según la especie; con vínculo alto aparece el nombre grabado. | Dónde se ve: Ancla: cuello · Tienda de Celeste (Mascotas)"
+ },
+ "botas-charco": {
+  "paq": 6,
+  "archivo": "p06/Botas de Charco Saltarín.png",
+  "nombre": "Botas de Charco Saltarín",
+  "bloque": "Objetos premium · Alta costura para criaturas",
+  "detalle": "Premium 18 · Mega raro",
+  "desc": "Forma: Par de botas redondas cortas; puntera bulbosa; agua hasta la mitad con un pececito; suela gruesa. | Paleta: gelatina #9be3ff, agua #7fd3ff, pez #ff9a3d, suela #ff5fa2 | Material: Gelatina brillante transparente; suela de goma mate. | Luz y efecto: Reflejos blancos fuertes de gelatina y burbujas. Halo: #9be3ff | Animación: Cada salto salpica gotitas; el pececito nada dentro. | Dónde se ve: Ancla: patas · Supermercado de Nutro"
+ },
+ "abanico-cerezo": {
+  "paq": 6,
+  "archivo": "p06/Abanico de Pétalos de Cerezo.png",
+  "nombre": "Abanico de Pétalos de Cerezo",
+  "bloque": "Objetos premium · Alta costura para criaturas",
+  "detalle": "Premium 19 · Legendario",
+  "desc": "Forma: Abanico abierto a 140°; varillas de bambú dorado; borde ondulado de pétalos; ramita con flores; borla. | Paleta: pétalo #ffd1e6, pétalo fuerte #ff9ec7, varillas #e0b45a, borla #ff5fa2, ramita #7a4420 | Material: Pétalo sedoso; bambú lacado en oro; borla de seda. | Luz y efecto: Pétalos sueltos que vuelan alrededor. Halo: #ffd1e6 | Animación: Al abanicar suelta pétalos que se quedan en el suelo unos segundos. | Dónde se ve: Ancla: mano · Cafetería de Misha"
+ },
+ "mochila-caracol": {
+  "paq": 6,
+  "archivo": "p06/Mochila Caracol Viajero.png",
+  "nombre": "Mochila Caracol Viajero",
+  "bloque": "Objetos premium · Alta costura para criaturas",
+  "detalle": "Premium 20 · Mágico",
+  "desc": "Forma: Espiral redonda grande; correas de cuero; bolsillo lateral con mapa enrollado y catalejo asomando. | Paleta: concha #ffcf3f, concha sombra #ff9a3d, espiral #c47a3a, correas #7a4420, mapa #fff3d9, latón #e0b45a | Material: Concha esmaltada; cuero cosido; latón en el catalejo. | Luz y efecto: Brillo curvo en la espiral y estrellita en el centro. Halo: #ffcf3f | Animación: Rebota al caminar; aparece en la postal de regreso de las expediciones. | Dónde se ve: Ancla: cuerpo (espalda) · Correo de Pipo"
+ },
+ "automata-pajarito": {
+  "paq": 6,
+  "archivo": "p06/Autómata Pajarito de Cuerda Cantor.png",
+  "nombre": "Autómata Pajarito de Cuerda Cantor",
+  "bloque": "Objetos premium · Autómatas y juguetes de colección",
+  "detalle": "Premium 21 · Mágico",
+  "desc": "Forma: Jaula de cúpula con puerta abierta; pajarito redondo en un columpio; llave de cuerda en la base de madera. | Paleta: hojalata cielo #7fd3ff, hojalata rosa #ff9ec7, jaula #ffcf3f, base #a8642e, mejillas #ff5fa2 | Material: Hojalata pintada con remaches; latón calado; madera. | Luz y efecto: Notas musicales doradas que salen del pico. Halo: #ffcf3f | Animación: La llave gira; el pajarito abre el pico y se columpia; notas en bucle. | Dónde se ve: Casa, mesa · Juguetería de Pogu"
+ },
+ "carrusel-caja-musica": {
+  "paq": 6,
+  "archivo": "p06/Carrusel de Criaturas en Caja de Música.png",
+  "nombre": "Carrusel de Criaturas en Caja de Música",
+  "bloque": "Objetos premium · Autómatas y juguetes de colección",
+  "detalle": "Premium 22 · Legendario",
+  "desc": "Forma: Techo de carpa a rayas con banderines; 6 postes torcidos; figuritas redondas de animalitos; base de caja de música; 12 foquitos. | Paleta: carpa #ff8fb5, carpa clara #fff8ef, postes #ffcf3f, base #6a3fb5, focos #fff3b0 | Material: Porcelana pintada; latón; espejitos en el techo. | Luz y efecto: 12 foquitos encendidos alrededor del techo. Halo: #fff3b0 | Animación: Gira al tocarlo; las figuritas suben y bajan; foquitos en secuencia. | Dónde se ve: Casa, mesa · Juguetería de Pogu"
+ },
+ "robotito-brote": {
+  "paq": 6,
+  "archivo": "p06/Robotito Jardinero Brote.png",
+  "nombre": "Robotito Jardinero Brote",
+  "bloque": "Objetos premium · Autómatas y juguetes de colección",
+  "detalle": "Premium 23 · Mega raro",
+  "desc": "Forma: Cuerpo de esfera; maceta con brote como cabeza; brazos de manguera; una sola rueda; ojos de pantalla. | Paleta: cuerpo #c9f5dc, maceta #c47a3a, brote #9be36a, pantalla #2a1830, ojos #7fffd4 | Material: Cerámica lisa; metal mate; barro. | Luz y efecto: Ojos de pantalla con brillo verde y gotitas de agua. Halo: #7fffd4 | Animación: Rueda de un lado a otro; parpadea en pantalla; riega con gotitas. | Dónde se ve: Mascotita de compañía · Supermercado de Nutro"
+ },
+ "teatro-kamishibai": {
+  "paq": 6,
+  "archivo": "p06/Teatro de Sombras Kamishibai.png",
+  "nombre": "Teatro de Sombras Kamishibai",
+  "bloque": "Objetos premium · Autómatas y juguetes de colección",
+  "detalle": "Premium 24 · Mágico",
+  "desc": "Forma: Marco de templo con techo curvo; dos puertas abiertas; escena de papel recortado con un bosque y una criatura. | Paleta: madera #c47a3a, techo #c2362e, papel #fff3d9, siluetas #2a1830, luz #ffe9a8 | Material: Madera lacada; papel washi; bisagras de latón. | Luz y efecto: Contraluz cálido que hace brillar el papel. Halo: #ffe9a8 | Animación: Las puertas se abren; las siluetas se deslizan al contar el cuento. | Dónde se ve: Casa, mesa · Librería de Aeris"
+ },
+ "trompo-galaxia": {
+  "paq": 6,
+  "archivo": "p06/Trompo Galaxia.png",
+  "nombre": "Trompo Galaxia",
+  "bloque": "Objetos premium · Autómatas y juguetes de colección",
+  "detalle": "Premium 25 · Súper raro",
+  "desc": "Forma: Trompo clásico en forma de pera con punta metálica; espiral de galaxia pintada. | Paleta: resina oscura #2b2160, resina morada #8a32c4, espiral #ff9ec7, estrellas #ffe066, punta #b8c4d6 | Material: Resina con brillantina; punta de acero. | Luz y efecto: Halo de estrellas alrededor cuando gira. Halo: #8a32c4 | Animación: Gira (rotación del patrón) mientras se mantiene presionado. | Dónde se ve: Juguete · Juguetería de Pogu"
+ },
+ "dragoncito-engranes": {
+  "paq": 6,
+  "archivo": "p06/Dragoncito de Engranes Chispa.png",
+  "nombre": "Dragoncito de Engranes Chispa",
+  "bloque": "Objetos premium · Autómatas y juguetes de colección",
+  "detalle": "Premium 26 · Ultra raro",
+  "desc": "Forma: Cuerpo redondo del tamaño de una taza; alas de abanico de latón; cola de eslabones; panza de vidrio con engranes y corazón. | Paleta: cobre #c47a3a, latón #e0b45a, corazón #ff5fa2, halo corazón #ffb8e0, ojos #7fd3ff | Material: Cobre envejecido; latón; vidrio; remaches. | Luz y efecto: El corazón late con luz rosa y sale vapor por la nariz. Halo: #ff5fa2 | Animación: Corazón que late (1 s); engranes que giran; alas que se abren. | Dónde se ve: Mascotita de compañía · Bazar de Kiko"
+ },
+ "casa-munecas-torre-dona": {
+  "paq": 6,
+  "archivo": "p06/Casa de Muñecas Torre Dona.png",
+  "nombre": "Casa de Muñecas Torre Dona",
+  "bloque": "Objetos premium · Autómatas y juguetes de colección",
+  "detalle": "Premium 27 · Legendario",
+  "desc": "Forma: 4 donas apiladas de mayor a menor con ventanitas; escalera de caramelo en espiral; cereza en la cima. | Paleta: pan #f6d3a8, glaseado rosa #ff9ec7, glaseado lila #c9a7ff, glaseado cielo #7fd3ff, glaseado amarillo #fff1a8, cereza #e8344a | Material: Pan horneado; glaseado brillante; caramelo transparente; chispas multicolor. | Luz y efecto: Ventanas encendidas en tono cálido. Halo: #ffe9a8 | Animación: Figuritas que cambian de cuarto según la hora; ventanas que se encienden de noche. | Dónde se ve: Casa, mesa · Panadería de Pelusa"
+ },
+ "peluche-nube": {
+  "paq": 6,
+  "archivo": "p06/Peluche Nube Dormilona.png",
+  "nombre": "Peluche Nube Dormilona",
+  "bloque": "Objetos premium · Autómatas y juguetes de colección",
+  "detalle": "Premium 28 · Mega raro",
+  "desc": "Forma: Nube gordita con bracitos; gorrito largo con pompón; cara dormida. | Paleta: felpa #f5f7ff, sombra #c9d4f0, gorro #c9a7ff, pompón #ffe066, mejillas #ffb3d1 | Material: Felpa suave con costuras visibles. | Luz y efecto: Gotitas de lluvia o un arcoíris diminuto según el humor de la criatura. Halo: #c9d4f0 | Animación: Respira; si la criatura está triste llueve, si está feliz sale arcoíris. | Dónde se ve: Casa, cama · Juguetería de Pogu"
+ },
+ "tren-expreso-isla": {
+  "paq": 6,
+  "archivo": "p06/Tren de Juguete Expreso Isla.png",
+  "nombre": "Tren de Juguete Expreso Isla",
+  "bloque": "Objetos premium · Autómatas y juguetes de colección",
+  "detalle": "Premium 29 · Mágico",
+  "desc": "Forma: Locomotora redonda con chimenea de copa; vagón de correo con sobres y otro vagón; vías en óvalo. | Paleta: locomotora #ff5fa2, vagón cielo #7fd3ff, vagón amarillo #ffcf3f, ruedas #2a1830, humo #ffffff | Material: Hojalata litografiada; ruedas de metal. | Luz y efecto: Humo en nubes redondas y farol delantero encendido. Halo: #fff1b8 | Animación: Recorre el óvalo; humo en bucle; trae las cartas de la criatura. | Dónde se ve: Casa, piso · Correo de Pipo"
+ },
+ "automata-mago-estrellas": {
+  "paq": 6,
+  "archivo": "p06/Gran Autómata Mago de las Estrellas.png",
+  "nombre": "Gran Autómata Mago de las Estrellas",
+  "bloque": "Objetos premium · Autómatas y juguetes de colección",
+  "detalle": "Premium 30 · Ultra legendario",
+  "desc": "Forma: Búho de pie sobre pedestal; túnica de placas; engranes visibles en el pecho; sostiene una esfera armilar. | Paleta: túnica #4a43c9, túnica oscura #2b2160, estrellas #ffd76a, plumas #e8d5c4, esfera #ffcf3f, ojos #7fe3ff | Material: Placas de metal esmaltado; engranes visibles; esfera de latón y cristal. | Luz y efecto: Los anillos de la esfera brillan y suben partículas de estrellas. Halo: #4a43c9 | Animación: Los anillos de la esfera giran; el búho parpadea y gira la cabeza. | Dónde se ve: Casa, sala · Casa de subastas de Barnaby"
+ },
+ "pastel-catedral": {
+  "paq": 6,
+  "archivo": "p06/Pastel Catedral de Siete Pisos.png",
+  "nombre": "Pastel Catedral de Siete Pisos",
+  "bloque": "Objetos premium · Alta cocina de colección",
+  "detalle": "Premium 41 · Ultra legendario",
+  "desc": "Forma: Siete pisos escalonados; ventanas de arco con caramelo; encaje y perlas; torrecita con estrella en la cima. | Paleta: fondant #fff4fb, encaje #ffd1e6, vitral rosa #ff9ec7, vitral cielo #7fd3ff, vitral amarillo #ffcf3f, perlas #f2f0ff, estrella #ffd76a | Material: Fondant mate; caramelo transparente; perlas de azúcar brillantes. | Luz y efecto: Luz que atraviesa los vitrales de caramelo y destellos de azúcar. Halo: #ffd1e6 | Animación: La estrella de la cima gira despacio; los vitrales titilan. | Dónde se ve: Comida de exhibición · Panadería de Pelusa"
+ },
+ "te-dragon-jade": {
+  "paq": 6,
+  "archivo": "p06/Servicio de Té Dragón de Jade.png",
+  "nombre": "Servicio de Té Dragón de Jade",
+  "bloque": "Objetos premium · Alta cocina de colección",
+  "detalle": "Premium 42 · Legendario",
+  "desc": "Forma: Tetera redonda con dragón enroscado como asa y pico; 4 tazas ovaladas como huevos; charola de hoja de loto. | Paleta: jade #7fd6a0, jade oscuro #3f9a6a, oro #ffcf3f, té #e0a25a, charola #c9f5dc | Material: Porcelana de jade vidriada; filos dorados. | Luz y efecto: Vapor en espiral con forma de dragoncito. Halo: #c9f5dc | Animación: Vapor en bucle; el dragón de la tetera parpadea. | Dónde se ve: Cocina, mesa · Cafetería de Misha"
+ },
+ "bento-jardin-zen": {
+  "paq": 6,
+  "archivo": "p06/Bento Jardín Zen.png",
+  "nombre": "Bento Jardín Zen",
+  "bloque": "Objetos premium · Alta cocina de colección",
+  "detalle": "Premium 43 · Mágico",
+  "desc": "Forma: Caja rectangular de tres compartimentos con tapa a un lado; arroz rastrillado; onigiris como piedras; puente de zanahoria; estanque de gelatina. | Paleta: caja #2a1830, interior #c2362e, arroz #fff8ef, verdes #9be36a, estanque #7fd3ff, flor #ffb3d1, zanahoria #ff9a3d | Material: Laca brillante; comida mate y fresca. | Luz y efecto: Brillo de laca en los bordes. Halo: #fff8ef | Animación: Un pececito de gelatina se mueve en el estanque. | Dónde se ve: Comida · Tienda de comida de Chispita"
+ },
+ "helado-nebulosa": {
+  "paq": 6,
+  "archivo": "p06/Helado Nebulosa en Copa de Cristal.png",
+  "nombre": "Helado Nebulosa en Copa de Cristal",
+  "bloque": "Objetos premium · Alta cocina de colección",
+  "detalle": "Premium 44 · Mega raro",
+  "desc": "Forma: Copa de pie alto; tres bolas apiladas; anillo de planeta de galleta en diagonal; cucharita. | Paleta: helado morado #8a32c4, helado índigo #4a43c9, helado rosa #ff9ec7, estrellas #ffe066, copa #e6f4ff, galleta #f6d3a8 | Material: Helado cremoso; cristal tallado; galleta. | Luz y efecto: Chispas de azúcar que brillan como estrellas. Halo: #8a32c4 | Animación: Una gotita se derrite y cae cada 5 s; las chispas titilan. | Dónde se ve: Comida · Cafetería de Misha"
+ },
+ "macarons-gemas": {
+  "paq": 6,
+  "archivo": "p06/Caja de Macarons Gemas del Tesoro.png",
+  "nombre": "Caja de Macarons Gemas del Tesoro",
+  "bloque": "Objetos premium · Alta cocina de colección",
+  "detalle": "Premium 45 · Mágico",
+  "desc": "Forma: Estuche abierto como el cofre azul y oro; 6 macarons facetados en dos filas sobre terciopelo. | Paleta: rosa #ff9ec7, cielo #7fd3ff, verde #9be36a, lavanda #c9a7ff, amarillo #ffcf3f, naranja #ff9a3d, estuche #2f6f9e, herrajes #ffcf3f | Material: Galleta mate con facetas pintadas; terciopelo dentro del estuche; herrajes de oro. | Luz y efecto: Cada macaron con cara de luz y de sombra, como las gemas. Halo: #ffcf3f | Animación: La tapa se abre y sale un destello; un macaron rebota. | Dónde se ve: Comida · Banco de Don Oro"
+ },
+ "ramen-luna-llena": {
+  "paq": 6,
+  "archivo": "p06/Ramen Luna Llena.png",
+  "nombre": "Ramen Luna Llena",
+  "bloque": "Objetos premium · Alta cocina de colección",
+  "detalle": "Premium 46 · Súper raro",
+  "desc": "Forma: Tazón hondo con borde de olas; fideos; huevo como luna; naruto de estrella; algas como nubes; palillos cruzados. | Paleta: tazón #ff8fb5, olas #fff8ef, caldo #e0a25a, yema #ffcf3f, algas #2a4a3a | Material: Cerámica vidriada; caldo brillante. | Luz y efecto: Vapor que forma una carita sonriente. Halo: #ffffff | Animación: Vapor en bucle de 2 s. | Dónde se ve: Comida · Tienda de comida de Chispita"
+ },
+ "fuente-chocolate": {
+  "paq": 6,
+  "archivo": "p06/Fuente de Chocolate Cascada.png",
+  "nombre": "Fuente de Chocolate Cascada",
+  "bloque": "Objetos premium · Alta cocina de colección",
+  "detalle": "Premium 47 · Legendario",
+  "desc": "Forma: Tres platos de oro escalonados; chocolate en cortinas; base con brochetas de fresas y bombones. | Paleta: chocolate #6b3a22, brillo #b06a3c, oro #ffcf3f, fresas #e8344a, bombones #fff4fb | Material: Chocolate líquido brillante; oro pulido. | Luz y efecto: Reflejos largos en el chocolate. Halo: #b06a3c | Animación: Las cortinas de chocolate caen en bucle. | Dónde se ve: Cocina, mesa · Panadería de Pelusa"
+ },
+ "gelatina-acuario": {
+  "paq": 6,
+  "archivo": "p06/Gelatina Acuario.png",
+  "nombre": "Gelatina Acuario",
+  "bloque": "Objetos premium · Alta cocina de colección",
+  "detalle": "Premium 48 · Mega raro",
+  "desc": "Forma: Cúpula transparente sobre plato; dentro coral de fruta, pececitos de dulce y burbujas. | Paleta: gelatina #9be3ff, coral #ff8fb5, pez naranja #ff9a3d, pez amarillo #ffcf3f, plato #fff8ef | Material: Gelatina temblorosa; dulce de goma. | Luz y efecto: Brillo fuerte de gelatina. Halo: #9be3ff | Animación: Tiembla al tocarla; los peces parecen nadar. | Dónde se ve: Comida · Supermercado de Nutro"
+ },
+ "croissant-media-luna": {
+  "paq": 6,
+  "archivo": "p06/Croissant Media Luna en Campana.png",
+  "nombre": "Croissant Media Luna en Campana",
+  "bloque": "Objetos premium · Alta cocina de colección",
+  "detalle": "Premium 49 · Mágico",
+  "desc": "Forma: Croissant curvo de luna creciente sobre base de mármol; campana de vidrio con asa de estrella. | Paleta: croissant #e8a85a, dorado #ffcf3f, hoja de oro #ffd76a, mármol #ffffff, mármol lila #e6dcff, campana #e6f4ff | Material: Hojaldre con capas visibles; hoja de oro comestible; cristal. | Luz y efecto: Vapor dentro de la campana y destellos de oro. Halo: #ffd76a | Animación: La campana se levanta y sale el vapor. | Dónde se ve: Comida · Panadería de Pelusa"
+ },
+ "boveda-bombones": {
+  "paq": 6,
+  "archivo": "p06/Bóveda de Bombones de Don Oro.png",
+  "nombre": "Bóveda de Bombones de Don Oro",
+  "bloque": "Objetos premium · Alta cocina de colección",
+  "detalle": "Premium 50 · Ultra raro",
+  "desc": "Forma: Caja fuerte redonda con puerta abierta y rueda de combinación; bombones de monedas y lingotes apilados dentro. | Paleta: bóveda #5cc98a, bóveda oscura #3f9a6a, oro #ffcf3f, oro cálido #ffb84d, chocolate #6b3a22, rueda #b8c4d6 | Material: Metal lacado menta; chocolate con lámina dorada. | Luz y efecto: Brillo de monedas y destello en la rueda. Halo: #ffcf3f | Animación: La rueda gira y la puerta se abre; brillo en las monedas. | Dónde se ve: Comida de exhibición · Banco de Don Oro"
+ },
+ "arpa-arcoiris": {
+  "paq": 6,
+  "archivo": "p06/Arpa Arcoíris de Cuerdas de Luz.png",
+  "nombre": "Arpa Arcoíris de Cuerdas de Luz",
+  "bloque": "Objetos premium · Instrumentos y objetos que suenan",
+  "detalle": "Premium 51 · Ultra legendario",
+  "desc": "Forma: Marco en media luna de nube; columna de cristal con espiral; 7 cuerdas de luz de colores; base de nube. | Paleta: rosa #ff8fb5, naranja #ff9a3d, amarillo #ffcf3f, verde #9be36a, cielo #7fd3ff, índigo #4a43c9, lavanda #c9a7ff, nube #fff4fb, columna #e6f4ff, oro #ffd76a | Material: Nube afelpada; cristal; cuerdas de luz pura. | Luz y efecto: Cada cuerda irradia su color y flotan notas de colores. Halo: #c9a7ff | Animación: Las cuerdas vibran al tocarlas; notas que suben. | Dónde se ve: Casa, sala · Casa de subastas de Barnaby"
+ }
+}

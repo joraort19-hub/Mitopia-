@@ -1,0 +1,15 @@
+{
+ "chimenea-dragon": {"objeto": "m24_chimenea_dragon_dormido", "halo": "#ff9a3d"},
+ "tocador-luna-llena": {"objeto": "m24_tocador_espejo_de_luna_llena", "halo": "#ffffff"},
+ "tapete-constelacion": {"objeto": "m24_tapete_constelacion_viva", "halo": "#ffe066"},
+ "capa-fenix-pastel": {"objeto": "o24_capa_de_plumas_de_fenix_pastel"},
+ "bufanda-nube-arcoiris": {"objeto": "o24_bufanda_de_nube_con_arcoiris"},
+ "carrusel-caja-musica": {"objeto": "m24_carrusel_de_criaturas_en_caja_", "halo": "#fff3b0"},
+ "teatro-kamishibai": {"objeto": "m24_teatro_de_sombras_kamishibai", "halo": "#ffe9a8"},
+ "peluche-nube": {"objeto": "m24_peluche_nube_dormilona", "halo": "#c9d4f0"},
+ "tren-expreso-isla": {"objeto": "m24_tren_de_juguete_expreso_isla", "halo": "#fff1b8"},
+ "te-dragon-jade": {"objeto": "m24_servicio_de_te_dragon_de_jade", "halo": "#c9f5dc"},
+ "fuente-chocolate": {"objeto": "m24_fuente_de_chocolate_cascada", "halo": "#b06a3c"},
+ "gelatina-acuario": {"objeto": "m24_gelatina_acuario", "halo": "#9be3ff"},
+ "croissant-media-luna": {"objeto": "m24_croissant_media_luna_en_campan", "halo": "#ffd76a"}
+}

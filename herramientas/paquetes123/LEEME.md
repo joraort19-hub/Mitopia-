@@ -18,8 +18,8 @@ Llegaron 90 archivos: 33 del paquete 1 y de las reliquias del 2, y **57 interior
 | 6 viñetas del misterio | Una por capítulo en `misterio.html`, la del final, y las flores en el aviso de la Isla |
 
 ### Lugares (`?en=`)
-- `lugares.js` (generado, no se edita a mano) trae la tabla `L`: clave → `[página, nombre, texto alternativo, anfitrión, clase]`.
-  Solo se carga cuando hace falta: lo pide el trozo que `lugares.py` agrega al final de `pref.js`.
+- `lugares.js` (generado, no se edita a mano; desde v25.5 lo genera `herramientas/paquetes`, ver su LEEME) trae la tabla de lugares:
+  clave → `[página, nombre, texto alternativo, anfitrión, clase]`. Solo se carga cuando hace falta: lo pide un trozo al final de `pref.js`.
 - Con un lugar válido: migas y flecha de volver apuntan a la tierra, sale una pastilla «Lugar · Tierra», la escena del lugar
   (`figure.escena22.lug254`) y, si la ficha trae tendero, una tira «**Nombre** te recibe: «frase»» con el retrato de la especie
   (provisional mientras JROV no dibuje a esos personajes). La escena y el tendero propios de la página se ocultan fuera de la Isla.
@@ -38,9 +38,12 @@ Llegaron 90 archivos: 33 del paquete 1 y de las reliquias del 2, y **57 interior
 ## Orden para rehacerlo todo
 
 ```
-python3 -I mapa.py     <carpeta con p01 p02 p03> <carpeta de fichas (CSV)>   # archivo → ficha (mapa.json)
-python3 -I imagenes.py <arte> <sitio>           # 57 interiores → img/interiores/int-<tierra>-<lugar>-{640,1280,1920}.{avif,webp} y -2688.avif
-python3 -I lugares.py  <sitio>                  # lugares.js, letreros de 7 mapas, pref.js, estilos
+# Los tres primeros pasos (cruce de archivos con fichas, interiores y lugares) pasaron en v25.5 a herramientas/paquetes,
+# que sirve para todos los paquetes. Desde esa carpeta:
+python3 -I integra.py cruza      --arte <arte> --listas <carpeta de fichas (CSV)> --paquetes 1 2 3   # archivo → ficha (datos/cruce.json)
+python3 -I integra.py interiores --arte <arte>   # interiores → img/interiores/int-<tierra>-<lugar>-{640,1280,1920}.{avif,webp} y -2688.avif
+python3 -I integra.py lugares                    # lugares.js, letreros de los mapas, pref.js, estilos
+# Lo propio de los paquetes 1 a 3 sigue aquí (lee el cruce de ../paquetes/datos/cruce.json):
 python3 -I pintadas.py <arte> <sitio>           # 2 criaturas pintadas (alineadas con SIFT al dibujo base)
 python3 -I corta.py    <arte> <recortes>        # dijes sin cordón, una bota, sombrero sin busto
 python3 -I objetos.py  <arte> <recortes> <sitio> # 21 objetos: arte, íconos y motores (N24A, N25I, N25C)
@@ -53,5 +56,5 @@ Todos se pueden correr varias veces. Necesitan Pillow (con AVIF), numpy y opencv
 
 ## Pendiente de arte
 - Anfitriones de los lugares de otras tierras (hoy: retrato de la especie sugerida en la ficha).
-- Interiores de Oasis, Héroes y los que faltan de Draco (vienen en paquetes siguientes): esos letreros siguen como antes.
+- ~~Interiores de Oasis, Héroes y los que faltan de Draco~~: llegaron en el paquete 4 (v25.5, `herramientas/paquetes`).
 - La ficha de «Flores doradas para la Isla» pedía una capa del tamaño del mapa; llegó un ramo suelto, que se usa en el aviso de la Isla.

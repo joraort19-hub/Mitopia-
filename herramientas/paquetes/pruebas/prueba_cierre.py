@@ -1,0 +1,58 @@
+import unittest
+
+from comun import parches
+from pasos import cierre
+
+
+def noticia(id_):
+    return '<article class="noticia tema-isla" id="%s"><h3>%s</h3></article>' % (id_, id_)
+
+
+PAGINA = '<main><div id="hoy"></div>' + noticia('n25-4') + noticia('n25-3') + noticia('n25-2') + '</main>'
+
+
+class Noticia(unittest.TestCase):
+    def test_la_nueva_queda_primera(self):
+        html = cierre.pon_la_noticia(PAGINA, noticia('n25-5'))
+        self.assertLess(html.index('id="n25-5"'), html.index('id="n25-4"'))
+        self.assertTrue(html.startswith('<main><div id="hoy"></div><article'))
+
+    def test_la_portada_conserva_solo_las_mas_nuevas(self):
+        html = cierre.pon_la_noticia(PAGINA, noticia('n25-5'), 3)
+        self.assertEqual(html.count('<article'), 3)
+        self.assertNotIn('id="n25-2"', html)
+
+    def test_correr_dos_veces_no_la_duplica(self):
+        una_vez = cierre.pon_la_noticia(PAGINA, noticia('n25-5'), 3)
+        self.assertEqual(cierre.pon_la_noticia(una_vez, noticia('n25-5'), 3), una_vez)
+
+    def test_el_texto_de_la_noticia_se_puede_corregir(self):
+        html = cierre.pon_la_noticia(PAGINA, noticia('n25-5'))
+        corregida = noticia('n25-5').replace('<h3>n25-5</h3>', '<h3>Escudos</h3>')
+        html = cierre.pon_la_noticia(html, corregida)
+        self.assertEqual(html.count('id="n25-5"'), 1)
+        self.assertIn('<h3>Escudos</h3>', html)
+
+
+class Version(unittest.TestCase):
+    PORTAL = (r'function aa(a,e){return De(["a191",a.species])}x.replace(/v2(?:4\.[0-9]|5\.[0123])/,"v25.4");'
+              r'aa=function(a,e){var t=a.needs||{};return De(["a254",a.species,a.c1])}')
+
+    def test_el_pie_y_la_clave_de_retratos_pasan_a_la_version_nueva(self):
+        portal = cierre.pon_la_version_en_el_portal(self.PORTAL, '25.5')
+        self.assertIn(r'5\.[01234])/,"v25.5")', portal)
+        self.assertIn('return De(["a255",a.species,a.c1])', portal)
+        self.assertIn('return De(["a191",a.species])', portal)          # la función antigua no se toca
+        self.assertEqual(cierre.pon_la_version_en_el_portal(portal, '25.5'), portal)
+
+    def test_una_version_que_el_pie_no_reconoce_es_un_error(self):
+        with self.assertRaises(ValueError):
+            cierre.pon_la_version_en_el_portal(self.PORTAL, '26.0')
+
+    def test_falla_si_el_portal_no_trae_el_pie(self):
+        with self.assertRaises(parches.ParcheNoAplica):
+            cierre.pon_la_version_en_el_portal('nada', '25.5')
+
+
+if __name__ == '__main__':
+    unittest.main()

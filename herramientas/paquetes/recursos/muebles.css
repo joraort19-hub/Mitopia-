@@ -1,0 +1,4 @@
+/* El tapete está dibujado visto desde arriba: en el cuarto se acuesta sobre el piso en vez de quedar parado contra la pared. */
+.mb24.t-tapete{transform:translateX(-50%) scaleY(.5);transform-origin:50% 100%}
+/* En pantallas angostas el cuarto ya no se sale de la página: su alto mínimo de 200 px lo obligaba a medir 400 de ancho. */
+.cuarto.cuarto243{min-height:0}
