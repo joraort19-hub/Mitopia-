@@ -25,7 +25,7 @@ async def main():
       r=await ev('({m:document.querySelectorAll(".logro236 .med247").length,l:document.querySelectorAll(".logro236").length,rg:document.querySelectorAll(".rangos247 li, .rangos247 > *").length})')
       chk('%d: cada logro con su medalla de JROV y franja de rangos'%w,r['m']==r['l'] and r['l']>=14 and r['rg']>=5,r)
       await ir('pasaporte.html')
-      r=await ev('document.querySelectorAll("img.pas247").length');chk('%d: 8 medallas del pasaporte'%w,r==8,r)
+      r=await ev('document.querySelectorAll("img.pas247").length');chk('%d: 12 medallas del pasaporte (8 de v24.7 + 4 de v25.4)'%w,r==12,r)
       # aviso que llega con la página a la vista: flota, no empuja
       await ir('foto.html')
       y=await ev('(()=>{var b=[...document.querySelectorAll("button")].find(x=>/Guardar foto/.test(x.innerText));b.scrollIntoView({block:"center"});return [Math.round(scrollY),Math.round(b.getBoundingClientRect().top)]})()')
