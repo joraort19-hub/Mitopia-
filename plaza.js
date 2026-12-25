@@ -35,7 +35,6 @@
 
   /* ---------- limpieza de lo que llega y de lo que sale ---------- */
   var RE_ID = /^[a-z0-9_-]{1,40}$/, RE_COL = /^#[0-9a-fA-F]{3,8}$/;
-  var HUECOS = ["cabeza", "cara", "cuello", "espalda", "mano", "pies", "aura", "ropa"];
   function nombre(s, n) { return String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f<>&"'`]/g, "").replace(/\s+/g, " ").trim().slice(0, n); }
   function limpiaPet(p) {
     if (!p || typeof p !== "object" || !RE_ID.test(p.species || "")) return null;
@@ -44,7 +43,7 @@
     ["pattern", "eyes", "mouth", "persona"].forEach(function (k) { if (RE_ID.test(p[k] || "")) o[k] = p[k]; });
     o.cheeks = !!p.cheeks;
     o.size = Math.min(1.4, Math.max(.6, +p.size || 1)); o.build = Math.min(1.4, Math.max(.6, +p.build || 1));
-    if (p.acc && typeof p.acc === "object") HUECOS.forEach(function (h) { if (typeof p.acc[h] === "string" && RE_ID.test(p.acc[h])) o.acc[h] = p.acc[h]; });
+    /* v25.6: los Mitpets ya no llevan nada puesto; «acc» viaja siempre vacío */
     return o;
   }
   var FEO = /\b(put[oa]s?|pendej[oa]s?|cabr[oó]n(?:es)?|ching\w*|verga\w*|mierda\w*|culer[oa]s?|maric\w*|zorra|perra|idiota|est[uú]pid[oa]s?|imb[eé]cil(?:es)?|fuck\w*|shit\w*|bitch\w*|asshole\w*|nigg\w*|porn\w*|sexo)\b/gi;

@@ -1,4 +1,6 @@
-# Prueba de v24.9: atuendos bien puestos (motor N25) y aviso del Vestidor
+# Prueba de v24.9: atuendos bien puestos (motor N25).
+# Desde v25.6 los Mitpets no se visten y el Vestidor se retiró: el motor se queda en el sitio, apagado, y aquí se
+# sigue comprobando que coloca bien cada pieza por si JROV lo vuelve a encender. El aviso del Vestidor ya no se prueba.
 import asyncio,sys,json,re,importlib.util
 sp=importlib.util.spec_from_file_location('sitio','/root/w/tools/site.py');S=importlib.util.module_from_spec(sp);sp.loader.exec_module(S)
 from playwright.async_api import async_playwright
@@ -67,14 +69,6 @@ async def portal(p):
     pg=await ctx.new_page(); pg.on('pageerror',lambda e:err.append(str(e)[:200]))
     async def ir(u):
       await pg.goto(S.ORI+'/'+u,wait_until='load'); await pg.wait_for_timeout(2200); await pg.evaluate('document.querySelectorAll(".dlg,.avisos236").forEach(function(e){e.remove()})')
-    q='({a:(document.querySelector(".aviso249")||{}).textContent||"",n:[...document.querySelectorAll("#vestidor-dyn table.tabla small.nota")].length,x:document.documentElement.scrollWidth-innerWidth,img:!!document.querySelector("#vestidor-dyn .dos img")})'
-    await ir('vestidor.html?i=0'); r=await pg.evaluate(q)
-    chk('%d: Vestidor sin aviso cuando todo se dibuja'%w,r['a']=='' and r['n']==0 and r['img'],r)
-    await ir('vestidor.html?i=1'); r=await pg.evaluate(q)
-    chk('%d: Vestidor avisa con el pincel Faraón (6 piezas guardadas)'%w,'Faraón' in r['a'] and 'guardadas' in r['a'] and r['n']==6,r)
-    chk('%d: el aviso no ensancha la página'%w,r['x']<=1,r)
-    await ir('vestidor.html?i=2'); r=await pg.evaluate(q)
-    chk('%d: Vestidor avisa en Pipín (gorro y bufanda de su dibujo)'%w,'gorro' in r['a'] and r['n']==2,r)
     await ir('index.html'); v=await pg.evaluate('document.body.innerText.match(/v2\\d\\.\\d/g)')
     chk('%d: el pie dice v24.9 o posterior'%w,bool(v) and any(float(x[1:])>=24.9 for x in v),v)
     await ir('noticias.html'); chk('%d: noticia de v24.9'%w,await pg.evaluate('!!document.getElementById("n24-9")'))

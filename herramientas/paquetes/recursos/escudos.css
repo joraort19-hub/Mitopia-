@@ -10,5 +10,5 @@
 .pasaporte .sello .escudo{display:block;margin:0 auto 4px}
 .pasaporte .sello.vacio-s .escudo{filter:brightness(0);opacity:.16}
 html.noche .pasaporte .sello.vacio-s .escudo{filter:brightness(0) invert(1);opacity:.22}
-/* letrero «Hoy en…» y fama por tierra */
-.clima238 .escudo,.fama240 .escudo,.tierra240 .escudo{margin:-4px 6px -2px 0}
+/* fama por tierra */
+.fama240 .escudo,.tierra240 .escudo{margin:-4px 6px -2px 0}

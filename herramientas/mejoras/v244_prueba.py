@@ -25,16 +25,16 @@ async def main():
     # 1) reembolso de accesorios y curiosidades; especie retirada
     await fija('c.owned.push(%s,%s);c.pets[0].acc.cabeza=%s;c.cajaFuerte["acc:%s"]=2;c.clasico.cosas={"juguete-pelota":2,"lla-nieve":1,"rec-isla":1,"cof-bosque":1};c.clasico.frutales=[{id:"x"}];c.pets[0].species="tilo";c.clasico.m244={}'%(json.dumps(viejo),json.dumps(viejo2),json.dumps(viejo),viejo2))
     m0=await ev('MITOPIA_V236.mp()')
-    await ir('vestidor.html',1500)
+    await ir('mochila.html',1500)
     st=await ev('(()=>{var c=MITOPIA_V244.estado();return{mp:c.coins,owned:c.owned.filter(i=>MITOPIA_V244.quita[i]!==undefined).length,acc:c.pets[0].acc.cabeza||"",caja:Object.keys(c.cajaFuerte).filter(k=>k.indexOf("acc:")===0&&MITOPIA_V244.quita[k.slice(4)]!==undefined).length,cosas:c.clasico.cosas,fr:c.clasico.frutales.length,sp:c.pets[0].species,antes:c.pets[0].antes}})()')
     esper=q[viejo]+q[viejo2]*3
-    chk('accesorios viejos fuera (vestidor, criatura y caja fuerte)',st['owned']==0 and st['acc']=='' and st['caja']==0,st)
+    chk('accesorios viejos fuera (mochila, criatura y caja fuerte)',st['owned']==0 and st['acc']=='' and st['caja']==0,st)
     chk('se devolvió lo que costaron los accesorios + curiosidades',st['mp']-m0>=esper and st['mp']-m0<=esper+40000,(st['mp']-m0,esper))
     chk('Curiosidades: quedan recuerdos y cofres (arte de JROV); llaves fuera',st['cosas']=={'rec-isla':1,'cof-bosque':1} and st['fr']==0,st)
     chk('Tilo pasa a Nébulo',st['sp']=='nebulo' and st['antes']=='tilo',st)
     avs=await ev('[...document.querySelectorAll(".avisos236,.aviso236,[class*=avisos]")].map(e=>e.innerText).join(" | ")')
     chk('avisos de retiro y de especie',('Accesorios con arte nuevo' in avs) and ('nueva especie' in avs) and ('Curiosidades' in avs),avs[:400])
-    await ir('vestidor.html',1200);m1=await ev('MITOPIA_V236.mp()');chk('el reembolso no se repite',m1==st['mp'],(m1,st['mp']))
+    await ir('mochila.html',1200);m1=await ev('MITOPIA_V236.mp()');chk('el reembolso no se repite',m1==st['mp'],(m1,st['mp']))
     # 2) puestos con piezas de autor
     await fija('c.coins=2e6')
     await ir('puesto.html?t=isla',1800);nacc=await ev('Object.keys(MDAT.acc||{}).length');chk('481 accesorios en el catálogo',nacc==481,nacc)

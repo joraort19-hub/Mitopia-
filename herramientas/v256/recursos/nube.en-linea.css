@@ -1,0 +1,4 @@
+/* v25.6 · aviso del respaldo: la partida ya se bajó de la nube; solo ofrece recuperar la que tenía el dispositivo */
+.nube-respaldo{border:2px solid var(--borde,#666);margin-bottom:16px}
+.nube-respaldo .btn{margin:6px 6px 0 0;min-height:40px}
+.nube-respaldo-msg{margin:8px 0 0;font-weight:700}

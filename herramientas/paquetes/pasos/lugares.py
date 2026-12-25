@@ -8,6 +8,7 @@
 Un lugar existe cuando hay una ficha «int-<tierra>-<lugar>» con su escena exportada (paso «interiores»).
 Las excepciones están en datos/lugares.json:
   nombres            lugares que no se llaman como su letrero
+  frases             lugares cuyo anfitrión dice otra cosa que la frase de su ficha
   postales           lugares sin página: un toque del mapa de su tierra («?accion=…») muestra su escena como postal
   paginas_con_mapa   páginas cuyo contenido ya es un mapa grande: ahí la escena va en tamaño medio
   alias              páginas que ya usaban «?en=» con otro valor: a qué lugar corresponde cada uno
@@ -113,15 +114,18 @@ def _descripcion(nombre: str, ficha: dict) -> str:
     return re.sub(r'\s+', ' ', texto).rstrip('.')
 
 
-def _anfitrion(sitio: Sitio, ficha: dict):
-    """``[nombre, especie, frase]`` de quien recibe en el lugar, o 0 si la ficha no trae tendero."""
+def _anfitrion(sitio: Sitio, ficha: dict, frase_propia: str | None = None):
+    """``[nombre, especie, frase]`` de quien recibe en el lugar, o 0 si la ficha no trae tendero.
+
+    La frase es la de la ficha, salvo que el lugar tenga una propia (``frases`` en datos/lugares.json).
+    """
     tendero = re.search(r'Tendero: (.+?) · especie sugerida: (\w+).*?frase: «(.*?)»', ficha['desc'])
     if not tendero:
         return 0
     nombre, especie, frase = tendero.group(1), clave(tendero.group(2)), tendero.group(3)
     if not sitio.existe('img/especies/%s.svg' % especie):
         raise FileNotFoundError('no hay retrato de la especie «%s» (%s)' % (especie, ficha['nombre']))
-    return [nombre, especie, frase]
+    return [nombre, especie, frase_propia or frase]
 
 
 def tabla_de_lugares(sitio: Sitio, interiores: dict, pagina_de: dict, reglas: dict) -> dict:
@@ -133,7 +137,8 @@ def tabla_de_lugares(sitio: Sitio, interiores: dict, pagina_de: dict, reglas: di
                 raise FileNotFoundError('falta la escena de %s a %d px: corre antes el paso «interiores»' % (lugar, ancho))
         nombre = _nombre(lugar, ficha, reglas)
         tamano = 'chica' if pagina_de[lugar] in reglas['paginas_con_mapa'] else 0
-        tabla[lugar] = [pagina_de[lugar], nombre, _descripcion(nombre, ficha), _anfitrion(sitio, ficha), tamano]
+        anfitrion = _anfitrion(sitio, ficha, reglas['frases'].get(lugar))
+        tabla[lugar] = [pagina_de[lugar], nombre, _descripcion(nombre, ficha), anfitrion, tamano]
     return tabla
 
 

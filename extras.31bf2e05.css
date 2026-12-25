@@ -64,7 +64,7 @@ a.sello small{font:600 .72rem var(--sans);display:block;margin-top:4px;color:#5a
 .recetario{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 .recetario li{display:grid;grid-template-columns:44px 1fr;gap:0 8px;align-items:center;border-bottom:1px dashed var(--borde2);padding-bottom:4px}.recetario li .ico{grid-row:1/3}.recetario li span{font-size:.72rem;color:#6a5a50}
 
-/* --- sexta capa: cuarto, foto, piñata, avisos con dibujo, guía, enciclopedia en cartas, bazar, vestidor, Gran Árbol --- */
+/* --- sexta capa: cuarto, foto, piñata, avisos con dibujo, guía, enciclopedia en cartas, bazar, Gran Árbol --- */
 .cuarto{position:relative;height:340px;margin:0 0 16px;border:4px solid #7a4a1e;border-radius:16px;overflow:hidden;background:linear-gradient(#0000 0 66%,#d9a066 66%),repeating-linear-gradient(90deg,#ffe8f0 0 36px,#ffdbe8 36px 72px);box-shadow:var(--sombra-b)}
 .cuarto .hab{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:5}.cuarto .hab img{display:block;width:150px;height:auto}
 .mb{position:absolute;display:block;z-index:2}.mb.mini{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:scale(.42);transform-origin:50% 50%;margin:-32px}

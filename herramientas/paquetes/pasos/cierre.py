@@ -7,6 +7,8 @@
     (datos/version.json) y nombre nuevo de la copia; version.json y LEEME.txt.
 
 La versión y lo que entra al manifiesto se leen de datos/version.json. Se puede correr varias veces.
+
+``cierra`` hace esos pasos con los datos que le den: la usa también el cierre de otras versiones (herramientas/v256).
 """
 import hashlib
 import json
@@ -52,13 +54,23 @@ def pon_la_noticia(html: str, noticia: str, cuantas: int | None = None) -> str:
     return html
 
 
-def pon_la_version_en_el_portal(portal: str, version: str) -> str:
+def pon_la_version_en_el_pie(portal: str, version: str) -> str:
+    """El pie de cada página dice la versión nueva (portal.js reescribe ahí cualquiera de las anteriores)."""
     mayor, menor = version.split('.')
     if mayor != '25' or not 1 <= int(menor) <= 9:
         raise ValueError('el pie del portal reconoce las versiones 25.1 a 25.9; para otra hay que ampliar su patrón')
     anteriores = ''.join(str(numero) for numero in range(int(menor)))
-    portal = _uno(_PIE, '5\\.[%s])/,"v%s")' % (anteriores, version), portal, 'versión del pie')
+    return _uno(_PIE, '5\\.[%s])/,"v%s")' % (anteriores, version), portal, 'versión del pie')
+
+
+def pon_la_clave_de_los_retratos(portal: str, version: str) -> str:
+    """Clave nueva para los retratos guardados en cada navegador: los de versiones anteriores se vuelven a dibujar."""
     return _uno(_CLAVE_DE_RETRATOS, '"a%s"' % version.replace('.', ''), portal, 'clave de los retratos')
+
+
+def pon_la_version_en_el_portal(portal: str, version: str) -> str:
+    """La versión en el pie y en la clave de los retratos: el cierre de una versión que trae dibujos nuevos."""
+    return pon_la_clave_de_los_retratos(pon_la_version_en_el_pie(portal, version), version)
 
 
 def pon_el_manifiesto(sitio: Sitio, entran: list[str]) -> str:
@@ -88,17 +100,32 @@ def pon_el_manifiesto(sitio: Sitio, entran: list[str]) -> str:
     return huella
 
 
-def ejecuta(opciones) -> None:
-    sitio = Sitio(opciones.sitio)
-    de_la_version = datos.lee('version')
-    version = de_la_version['version']
-    noticia = datos.recurso('noticia.html').strip().format(
-        id='n' + version.replace('.', '-'), fecha=opciones.fecha, hora=opciones.hora)
+def llena_la_noticia(plantilla: str, version: str, fecha: str, hora: str) -> str:
+    """La noticia de la versión, con su identificador («n25-6») y su fecha y hora de publicación."""
+    return plantilla.strip().format(id='n' + version.replace('.', '-'), fecha=fecha, hora=hora)
 
+
+def cierra(sitio: Sitio, de_la_version: dict, noticia: str, retratos_nuevos: bool) -> str:
+    """Cierra la versión en el sitio y devuelve su huella.
+
+    ``de_la_version`` es el contenido de un ``datos/version.json``: «version», «noticias_en_la_portada» y
+    «al_manifiesto» (patrones de los archivos nuevos que entran a la copia sin conexión).
+    ``retratos_nuevos``: la versión cambia dibujos con los que se arman los retratos de las criaturas, así que
+    los retratos que cada navegador tiene guardados dejan de valer.
+    """
+    version = de_la_version['version']
+    en_el_portal = pon_la_version_en_el_portal if retratos_nuevos else pon_la_version_en_el_pie
     sitio.cambia('noticias.html', lambda html: pon_la_noticia(html, noticia))
     sitio.cambia('index.html', lambda html: pon_la_noticia(html, noticia, de_la_version['noticias_en_la_portada']))
-    sitio.cambia('portal.js', lambda portal: pon_la_version_en_el_portal(portal, version))
+    sitio.cambia('portal.js', lambda portal: en_el_portal(portal, version))
     sitio.cambia('LEEME.txt', lambda leeme: _VERSION_EN_EL_LEEME.sub('(v%s)' % version, leeme, count=1))
     huella = pon_el_manifiesto(sitio, de_la_version['al_manifiesto'])
     sitio.escribe('version.json', json.dumps({'version': version, 'huella': huella}))
-    print('cierre: v%s · huella %s' % (version, huella))
+    return huella
+
+
+def ejecuta(opciones) -> None:
+    de_la_version = datos.lee('version')
+    noticia = llena_la_noticia(datos.recurso('noticia.html'), de_la_version['version'], opciones.fecha, opciones.hora)
+    huella = cierra(Sitio(opciones.sitio), de_la_version, noticia, retratos_nuevos=True)
+    print('cierre: v%s · huella %s' % (de_la_version['version'], huella))

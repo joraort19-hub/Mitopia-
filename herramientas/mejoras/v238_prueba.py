@@ -1,4 +1,5 @@
-# Prueba de v23.8: mapas con vida, clima, noche, zoom, rareza, ambiente, identidad por tierra, mochila en cuadrícula
+# Prueba de v23.8: mapas con vida, zoom, rareza, ambiente, identidad por tierra, mochila en cuadrícula
+# Desde v25.6 los mapas no tienen clima ni modo nocturno: aquí solo se comprueba que de noche se ven como de día.
 import asyncio,sys,json
 sys.path.insert(0,'/root/w/volver')
 from prueba import ctx_,O
@@ -17,15 +18,12 @@ async def main():
     async def limpia(): await pg.evaluate('document.querySelectorAll(".dlg,.avisos236").forEach(e=>e.remove())')
     for k in TIERRAS+['central']:
       await ir('mapa.html' if k=='central' else ('isla.html' if k=='isla' else 'ciudad-%s.html'%k))
-      d=await pg.evaluate('({t:document.body.dataset.tierra,v:document.querySelectorAll(".mapa .vida238").length,p:document.querySelectorAll(".mapa .p238").length,m:!!document.querySelector(".mapa .marco238"),cl:(document.querySelector(".clima238")||{}).innerText||"",a:!!document.querySelector(".amb238")})')
+      d=await pg.evaluate('({t:document.body.dataset.tierra,v:document.querySelectorAll(".mapa .vida238").length,p:document.querySelectorAll(".mapa .p238").length,m:!!document.querySelector(".mapa .marco238"),a:!!document.querySelector(".amb238")})')
       chk('%s: capa de vida con partículas'%k,d['v']==1 and d['p']>=6,d)
       chk('%s: identidad y marco'%k,d['t']==k and d['m'],d)
-      chk('%s: clima del día'%k,'Hoy en' in d['cl'],d)
       chk('%s: botón de ambiente'%k,d['a'],d)
       if k in('aurora','coralina','cempasuchil','central'):
         await limpia();await pg.locator('.mapa').first.screenshot(path='/tmp/v238-mapa-%s.png'%k)
-    cl1=await pg.evaluate('MITOPIA_V238.clima("aurora")');cl2=await pg.evaluate('MITOPIA_V238.clima("aurora")')
-    chk('clima estable en el día',cl1==cl2,(cl1,cl2))
     # juego toma la tierra
     await ir('juego-trineo.html',1500);chk('juego de Aurora con identidad de Aurora',await pg.evaluate('document.body.dataset.tierra')=='aurora')
     # ambiente: encender y apagar
@@ -47,8 +45,7 @@ async def main():
     # noche (hora 22)
     c3=await ctx_(b,False,1280,850,device_scale_factor=1);await c3.add_init_script('(()=>{const D=Date;const f=new D();f.setHours(22,0,0,0);const off=f-D.now();class X extends D{constructor(...a){a.length?super(...a):super(D.now()+off)}static now(){return D.now()+off}};window.Date=X})()')
     p3=await c3.new_page();await p3.goto(O+'/ciudad-dulce.html');await p3.wait_for_timeout(1000)
-    chk('de noche: tinte y lucecitas',await p3.evaluate('document.querySelector(".mapa").classList.contains("noche238")&&document.querySelectorAll(".luz238").length>=10'))
-    chk('de noche: letrero dice noche','noche' in await p3.evaluate('document.querySelector(".clima238").innerText'))
+    chk('de noche: el mapa se ve como de día (sin tinte, lucecitas ni letrero del clima)',await p3.evaluate('!document.querySelector(".mapa").classList.contains("noche238")&&!document.querySelector(".luz238,.clima238")'))
     await p3.evaluate('document.querySelectorAll(".dlg,.avisos236").forEach(e=>e.remove())');await p3.locator('.mapa').first.screenshot(path='/tmp/v238-mapa-dulce-noche.png')
     # carta por rareza
     await ir('boutique.html');await limpia()
@@ -81,10 +78,9 @@ async def main():
       await p2.goto(O+'/'+u+'.html');await p2.wait_for_timeout(900)
       w=await p2.evaluate('document.documentElement.scrollWidth');chk('celular %s sin desborde'%u,w<=392,w)
     await p2.goto(O+'/mochila.html');await p2.wait_for_timeout(900);await p2.evaluate('document.querySelectorAll(".dlg,.avisos236").forEach(e=>e.remove())');await p2.screenshot(path='/tmp/v238-cel-mochila.png')
-    bt=await p2.evaluate('(()=>{var a=document.querySelector(".amb238"),ab=document.querySelector("#abajo");if(!a||!ab)return null;return a.getBoundingClientRect().bottom<=ab.getBoundingClientRect().top+1})()')
     await p2.goto(O+'/isla.html');await p2.wait_for_timeout(900)
-    bt=await p2.evaluate('(()=>{var a=document.querySelector(".amb238"),ab=document.querySelector("#abajo");if(!a)return "sin botón";if(!ab)return true;return a.getBoundingClientRect().bottom<=ab.getBoundingClientRect().top+1})()')
-    chk('celular: botón de ambiente encima de la barra',bt is True,bt)
+    bt=await p2.evaluate('(()=>{var a=document.querySelector(".amb238");return a?getComputedStyle(a).position:"sin botón"})()')
+    chk('celular: el botón de ambiente va con la página, sin flotar sobre la barra (v25.6)',bt not in('fixed','sticky','sin botón'),bt)
     chk('sin errores de JS',not err,err)
     print('\n%d bien, %d mal'%(len(ok),len(mal)));await b.close()
 asyncio.run(main())

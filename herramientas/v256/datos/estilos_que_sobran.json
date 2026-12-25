@@ -1,0 +1,40 @@
+{
+ "_": "Reglas de las hojas de estilo que ya nadie usa al quitar el clima y el modo nocturno de los lugares (v25.6). Cada texto es la regla exacta, tal como está en el archivo; el paso «lugares» las quita una por una.",
+ "portal.*.css": [
+  "/* --- 5 · tiempo del día en Mitopía --- */\n.tiempo-hoy{gap:4px}.tiempo-hoy .ic{width:16px;height:16px}\n@keyframes llueve{to{background-position:-40px 160px}}@keyframes pasa-niebla{50%{transform:translateX(24px)}}\nbody[data-tiempo=lluvia] .estandarte .nubes:after,body[data-tiempo=lluvia] .mapa:after{content:\"\";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(104deg,#fff0 0 14px,#d9ecff8c 14px 15px,#fff0 15px 31px);background-size:40px 160px}\nhtml:not(.quieto) body[data-tiempo=lluvia] .estandarte .nubes:after,html:not(.quieto) body[data-tiempo=lluvia] .mapa:after{animation:llueve .7s linear infinite}\nbody[data-tiempo=lluvia] .estandarte .cielo,body[data-tiempo=nublado] .estandarte .cielo{filter:saturate(.72) brightness(.94)}\nbody[data-tiempo=niebla] .estandarte .nubes:after,body[data-tiempo=niebla] .mapa:after{content:\"\";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(#ffffff80,#ffffff26 40%,#ffffff8c)}\nhtml:not(.quieto) body[data-tiempo=niebla] .mapa:after{animation:pasa-niebla 9s ease-in-out infinite}\nhtml:not(.quieto) body[data-tiempo=viento] .estandarte .banderin i{animation-duration:.6s}\n",
+  "html.noche .interior .ventana{filter:brightness(.55) saturate(.8) hue-rotate(20deg)}\n",
+  "html.noche .escena22 img,html.noche main .interior.int-foto img{filter:brightness(.84) saturate(1.05)}",
+  "@keyframes isla-luz{0%,100%{opacity:.1;transform:translate(0,0)}50%{opacity:1;transform:translate(8px,-10px)}}\n",
+  "@keyframes isla-gira{to{transform:rotate(360deg)}}\n",
+  "@keyframes isla-gota{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(900%);opacity:0}}\n",
+  "@keyframes isla-niebla{from{transform:translateX(-3%)}to{transform:translateX(3%)}}\n",
+  ".p238.m-lluvia{--an:ll238}",
+  "@keyframes ll238{0%{transform:translate(0,0)}100%{transform:translate(-30px,0);top:106%}}\n",
+  ".p238.gota{width:2px;height:14px;border-radius:1px;background:linear-gradient(rgba(255,255,255,0),rgba(210,235,255,.9))}\n",
+  ".aurora238{position:absolute;left:-10%;right:-10%;top:-5%;height:40%;background:linear-gradient(100deg,transparent 10%,rgba(120,255,200,.35) 30%,rgba(140,160,255,.35) 55%,rgba(255,140,230,.28) 75%,transparent 90%);filter:blur(10px);animation:au238 14s ease-in-out infinite alternate;mix-blend-mode:screen}\n",
+  "@keyframes au238{0%{transform:skewX(-10deg) translateX(-6%)}100%{transform:skewX(10deg) translateX(6%)}}\n",
+  ".arco238{position:absolute;left:10%;right:10%;top:6%;height:80%;border-radius:50% 50% 0 0/100% 100% 0 0;border:18px solid transparent;border-top-color:rgba(255,120,120,.22);box-shadow:inset 0 14px 0 -2px rgba(255,220,120,.2),inset 0 28px 0 -4px rgba(140,230,140,.18),inset 0 42px 0 -6px rgba(120,180,255,.18);filter:blur(2px)}\n",
+  ".niebla238{position:absolute;inset:40% -20% -10%;background:radial-gradient(ellipse at 30% 60%,rgba(255,255,255,.4),transparent 60%),radial-gradient(ellipse at 75% 70%,rgba(255,255,255,.35),transparent 60%);animation:ni238 20s ease-in-out infinite alternate}\n",
+  "@keyframes ni238{to{transform:translateX(8%)}}\n",
+  ".rayo238{position:absolute;inset:0;background:#fff;opacity:0;animation:ra238 11s linear infinite}\n",
+  "@keyframes ra238{0%,92%,96%,100%{opacity:0}93%{opacity:.35}95%{opacity:.12}}\n",
+  ".mapa.noche238 .lienzo>img,.mapa.noche238>img{filter:brightness(.62) saturate(.85) hue-rotate(-8deg)}\n",
+  ".mapa.noche238 .vida238:before{content:\"\";position:absolute;inset:0;background:linear-gradient(rgba(40,55,150,.55),rgba(60,40,130,.45));mix-blend-mode:multiply}\n",
+  ".mapa.noche238 .nube238{opacity:.18;filter:brightness(.5)}\n",
+  ".luz238{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe08a;box-shadow:0 0 6px 2px rgba(255,200,90,.8);animation:lz238 var(--d,3s) ease-in-out infinite alternate}\n",
+  "@keyframes lz238{from{opacity:.35}to{opacity:1}}\n",
+  ".clima238{text-align:center;margin:-4px 0 10px;font-size:14px}\n",
+  ".clima238 .ic{width:18px;height:18px;color:var(--t238,var(--borde))}\n",
+  "@media (max-width:640px){.amb238{left:10px}}\n",
+  ".huella-clima.charcos{background:radial-gradient(40px 6px at 18% 60%,#a5d8ffcc 98%,#0000),radial-gradient(64px 8px at 56% 40%,#a5d8ffb3 98%,#0000),radial-gradient(34px 5px at 84% 70%,#a5d8ffcc 98%,#0000)}\n"
+ ],
+ "nuevo.*.css": [
+  ".lucecita{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff3a8;box-shadow:0 0 8px 3px #ffe66d;pointer-events:none;z-index:2;animation:isla-luz 4s ease-in-out infinite}\n",
+  ".haz{position:absolute;width:26%;aspect-ratio:1;margin:-13% 0 0 -13%;border-radius:50%;pointer-events:none;z-index:2;background:conic-gradient(from 0deg,#fff6b0bb 0 22deg,#0000 30deg 360deg);-webkit-mask:radial-gradient(circle,#000 0 20%,#0000 70%);mask:radial-gradient(circle,#000 0 20%,#0000 70%);animation:isla-gira 9s linear infinite}\n",
+  ".gotas{position:absolute;width:2px;height:1.6%;background:#bfe6ff;border-radius:2px;pointer-events:none;z-index:2;animation:isla-gota 1.6s linear infinite}\n",
+  ".arco-i{position:absolute;width:16%;aspect-ratio:2/1;margin:-9% 0 0 -8%;border-radius:999px 999px 0 0;pointer-events:none;z-index:2;background:radial-gradient(circle at 50% 100%,#0000 0 52%,#c264d9aa 53% 58%,#4dabf7aa 59% 64%,#3ecf8eaa 65% 70%,#ffd23faa 71% 76%,#ff7a5caa 77% 82%,#0000 83%)}\n",
+  ".niebla-r{position:absolute;left:8%;right:8%;top:48%;height:22%;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 50%,#fffd 0,#fff0 70%);filter:blur(6px);animation:isla-niebla 12s ease-in-out infinite alternate}\n",
+  ".mirador.de-noche{background:linear-gradient(#1b1740 0,#3a3470 38%,#243a78 38.2%,#16224e 100%)}\n",
+  ".mirador.de-noche .mir-sol{background:#f4f1ff;box-shadow:0 0 30px 10px #c9c4ff66}\n"
+ ]
+}

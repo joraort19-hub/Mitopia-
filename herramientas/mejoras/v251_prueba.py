@@ -1,4 +1,4 @@
-# Prueba de v25.1 (blindaje): puerta de acciones, avisos falsos, incrustado en otros sitios, motores, Vestidor,
+# Prueba de v25.1 (blindaje): puerta de acciones, avisos falsos, incrustado en otros sitios, motores,
 # nombres reservados, contraseña que no queda escrita, política de contenido en todas las páginas.
 import asyncio,sys,json,re,hashlib,pathlib,importlib.util
 sp=importlib.util.spec_from_file_location('sitio','/root/w/tools/site.py');S=importlib.util.module_from_spec(sp);sp.loader.exec_module(S)
@@ -10,7 +10,6 @@ def chk(n,c,x=''):
     if c: bien+=1; print('  ✓',n)
     else: mal+=1; print('  ✗',n,str(x)[:300])
 EST=json.load(open('/root/w/mejoras/v249_estado.json')); UID='Lmxl46cnx1egqwq'
-CARGA='"\'><img src=x id=inj777 onerror="window.__xss=1"><b id=inj778>x</b>'
 LEE='(function(){var c=JSON.parse(localStorage.getItem("mitopia_v1:%s"));return {coins:c.coins,boveda:(c.banco||{}).boveda||0,sesion:localStorage.getItem("mitopia_sesion")}})()'%UID
 AVISO='(function(){var a=document.getElementById("aviso");return a&&!a.hidden?a.textContent:""})()'
 
@@ -66,7 +65,7 @@ async def puerta(b):
     chk('…y la dirección queda limpia','accion' not in pg.url and 'n=100' not in pg.url,pg.url)
     await ir('ajustes.html?accion=salir',referer='https://otro-sitio.example/pagina'); a2=await pg.evaluate(LEE)
     chk('enlace desde otro sitio con ?accion=salir: la sesión sigue abierta',a2['sesion']==UID and 'entrar.html' not in pg.url,(a2,pg.url))
-    await ir('vestidor.html?accion=quitar_todo&i=0',referer='https://joraort19-hub.github.io/otro-proyecto/x.html')
+    await ir('banco.html?accion=depositar&n=100',referer='https://joraort19-hub.github.io/otro-proyecto/x.html')
     chk('enlace desde otra carpeta del mismo dominio: tampoco cuenta','Por seguridad' in await pg.evaluate(AVISO))
     await ir('index.html?aviso='+'Tu%20cuenta%20fue%20suspendida.%20Escribe%20tu%20clave'); av=await pg.evaluate(AVISO)
     chk('aviso falso en un enlace de fuera: no se muestra','suspendida' not in av and 'suspendida' not in await pg.evaluate('document.body.innerText'),av)
@@ -90,12 +89,9 @@ async def puerta(b):
     await ir('banco.html?accion=retirar&n=10'); a8=await pg.evaluate(LEE); chk('un pase de otra acción no vale',a8==a6,(a6,a8))
     await ir('noticias.html'); n0=await pg.evaluate('+document.querySelector(\'.meg[data-post="n25-1"] span\').textContent'); await pg.click('.meg[data-post="n25-1"]'); await pg.wait_for_timeout(1800)
     n1=await pg.evaluate('+document.querySelector(\'.meg[data-post="n25-1"] span\').textContent'); chk('«me gusta» de una noticia sigue funcionando',n1==n0+1,(n0,n1))
-    print('3) Vestidor y página de entrada')
-    await ir('vestidor.html?i=0&r='+__import__('urllib.parse').parse.quote(CARGA)); r=await pg.evaluate('({x:window.__xss||0,n:document.querySelectorAll("#inj777,#inj778").length,t:document.querySelectorAll("#vestidor-dyn a").length})')
-    chk('Vestidor: un parámetro con HTML ya no se cuela en la página',r['x']==0 and r['n']==0 and r['t']>3,r)
-    await ir('vestidor.html?i=0&r=cabeza'); chk('Vestidor: el filtro por ranura sigue funcionando',await pg.evaluate('!!document.querySelector(\'.ir-a a[aria-current="page"][href*="r=cabeza"]\')'))
     chk('sin errores de JavaScript ni bloqueos de la política de contenido',not err and not csp,(err[:3],csp[:3]))
     await ctx.close()
+    print('3) Página de entrada')
     ctx=await b.new_context(viewport={'width':390,'height':800},service_workers='block'); await ctx.route(S.ORI+'/**',S.serve)
     async def cfg(r): await r.fulfill(status=200,content_type='text/javascript',body='window.MITOPIA_SOCIAL={url:"https://prueba.supabase.co",clave:"sb_publishable_prueba",dominio:"jugadores.mitopia.app"};')
     async def lib(r): await r.fulfill(status=200,content_type='text/javascript',body='window.supabase={createClient:function(){var n=function(){return new Promise(function(){})};return{auth:{getSession:n,signInWithPassword:n,signUp:n,signOut:n},from:function(){return{select:function(){return{eq:function(){return{maybeSingle:n}}}}}},channel:function(){return{on:function(){return this},subscribe:function(){return this}}},rpc:n}}};')
