@@ -73,7 +73,6 @@ async def portal(p):
     chk('%d: Mis criaturas dibuja a las 7 sin imágenes rotas'%w,r['n']>=7 and not r['rotas'],r)
     for i in (0,3,5):
       await ir('criatura.html?i=%d'%i); r=await pg.evaluate('[...document.images].filter(function(i){return i.complete&&!i.naturalWidth}).map(function(i){return i.src.slice(-50)})'); chk('%d: ficha de la criatura %d sin imágenes rotas'%(w,i),not r,r)
-    await ir('vestidor.html?i=0'); r=await pg.evaluate('!!document.querySelector("#vestidor-dyn .dos img")'); chk('%d: el Vestidor abre con la criatura migrada'%w,r)
     await ir('adoptar.html'); n=await pg.evaluate('document.querySelectorAll("a.tarjeta.cuna").length'); chk('%d: adoptar muestra 37 especies (o el aviso de máximo)'%w,n in (0,37),n)
     await ir('especies.html'); r=await pg.evaluate('({n:document.querySelectorAll("a.mp245").length,t:(document.querySelector(".mp245-cuenta")||{}).textContent,x:["boti","ardita","melenas","pogu","velo","zafir"].filter(function(k){return document.getElementById(k)})})')
     chk('%d: la Enciclopedia tiene 37 Mitpets y ninguna de las seis'%w,r['n']==37 and '37' in (r['t'] or '') and not r['x'],r)

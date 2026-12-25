@@ -85,6 +85,17 @@ su postgres -c "/usr/lib/postgresql/16/bin/initdb -D /tmp/pgd"
 su postgres -c "/usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pgd -o '-p 5499 -k /tmp' start"
 ```
 
-Pruebas de versiones anteriores que ya no aplican, por diseño: las que visten a una criatura o abren el Vestidor
-(`../mejoras/v249_prueba.py`, `v252_prueba.py`, `v253_prueba.py`), las del clima (`v238_prueba.py`), el recuadro de
-elegir partida (`../prueba-nube/escenario2.py`, paso 6) y las que esperan una versión anterior en el pie.
+Las pruebas de versiones anteriores siguen sirviendo. Las que revisaban algo que esta versión retira se pusieron al
+día en el mismo cambio, para que ninguna falle «porque sí»:
+
+| Prueba | Qué se le cambió |
+|---|---|
+| `../mejoras/v238_prueba.py` | Ya no busca el letrero del clima; de noche comprueba que el mapa se ve como de día y que el botón de ambiente no flota sobre la barra. |
+| `../mejoras/v244_prueba.py` | Leía la partida abriendo el Vestidor; ahora abre la mochila. |
+| `../mejoras/v249_prueba.py`, `v250_prueba.py`, `v251_prueba.py` | Sin las revisiones del Vestidor. El motor de atuendos se sigue probando (`v249`, `v252`, `v253`), porque se queda en el sitio. |
+| `../paquetes/pruebas/v255_prueba.py` | El número de versión se comprueba como «25.5 o posterior», igual que ya hacía la de v25.4. |
+
+Lo único que deja de aplicar es el paso 6 de `../prueba-nube/escenario2.py` (el recuadro de elegir partida ya no
+existe; lo cubre `v256_nube.py`). `v251_prueba.py` señala `SUPABASE.md` cuando se corre sobre el repositorio: es la
+advertencia del manual, no una llave. Conviene correrlas de una en una: dos pruebas de navegador a la vez se quitan
+tiempo y alguna revisión con esperas cortas puede fallar sin motivo.

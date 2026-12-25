@@ -1,6 +1,8 @@
 """Revisión de v25.5 (paquetes 4, 5 y 6): lugares nuevos, portadas, escudos, muebles y accesorios premium, cierre.
 
 Primero revisa los archivos del sitio y después lo abre en Chrome, en escritorio (1280) y en móvil (390).
+Sigue sirviendo en versiones posteriores: lo que cambia con cada versión (su número, la noticia que va primero en la
+portada, la clave de los retratos) se comprueba como «al menos lo de v25.5».
 
 Uso:  python3 v255_prueba.py
       SITIO=<raíz> para revisar otra copia del sitio · CHROME=<ejecutable> si Chrome no está en /usr/bin/google-chrome
@@ -154,16 +156,19 @@ def revisa_el_cierre() -> None:
     revisa('cierre: el manifiesto sin conexión está al día', not viejos, viejos[:6])
     huella = hashlib.sha256(parches.json_compacto(manifiesto).encode()).hexdigest()[:10]
     version = json.loads(lee('version.json'))
-    revisa('cierre: versión %s y huella iguales en sw.js y version.json' % VERSION,
-           version == {'version': VERSION, 'huella': huella} and "CACHE='mitopia-clasica-%s'" % huella in trabajador, version)
+    revisa('cierre: versión %s o posterior y huella iguales en sw.js y version.json' % VERSION,
+           float(version['version']) >= float(VERSION) and version['huella'] == huella
+           and "CACHE='mitopia-clasica-%s'" % huella in trabajador, version)
     revisa('cierre: los escudos chicos entran a la copia sin conexión y los interiores nuevos no',
            'img/escudos/esc-heroes-64.webp' in manifiesto and not any('int-heroes-' in archivo or 'int-oasis-' in archivo for archivo in manifiesto))
     noticia = 'id="n%s"' % VERSION.replace('.', '-')
     portada = lee('index.html')
-    revisa('cierre: la noticia está en noticias y en la portada, que conserva 3',
-           noticia in lee('noticias.html') and noticia in portada and len(re.findall(r'<article class="noticia', portada)) == 3)
-    revisa('cierre: el pie y la clave de retratos son de la versión',
-           '"v%s"' % VERSION in lee('portal.js') and '"a%s",a.species' % VERSION.replace('.', '') in lee('portal.js'))
+    revisa('cierre: la noticia sigue en noticias y la portada conserva las 3 más nuevas',
+           noticia in lee('noticias.html') and len(re.findall(r'<article class="noticia', portada)) == 3)
+    claves_de_retratos = [int(clave) for clave in re.findall(r'"a(\d+)",a\.species', lee('portal.js'))]
+    revisa('cierre: el pie dice la versión publicada y la clave de retratos es la de v%s o una posterior' % VERSION,
+           '"v%s"' % version['version'] in lee('portal.js')
+           and max(claves_de_retratos, default=0) >= int(VERSION.replace('.', '')), claves_de_retratos)
 
 
 # ---------------------------------------------------------------- navegador
@@ -271,8 +276,9 @@ async def revisa_las_paginas(navegador: Navegador, ancho: int, juego: str) -> No
 
     await abre(pagina, 'index.html')
     portada = await pagina.evaluate('''() => ({ primera: (document.querySelector('article.noticia[id]') || {}).id || '', pie: (document.querySelector('footer') || document.body).innerText })''')
-    revisa('portada%s: la noticia de la versión va primero y el pie dice v%s' % (en, VERSION),
-           portada['primera'] == 'n' + VERSION.replace('.', '-') and 'v' + VERSION in portada['pie'], portada['primera'])
+    publicada = json.loads(lee('version.json'))['version']
+    revisa('portada%s: la noticia de la versión publicada va primero y el pie dice esa versión' % en,
+           portada['primera'] == 'n' + publicada.replace('.', '-') and 'v' + publicada in portada['pie'], portada['primera'])
     await contexto.close()
 
 
