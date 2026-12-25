@@ -45,6 +45,17 @@ class Version(unittest.TestCase):
         self.assertIn('return De(["a191",a.species])', portal)          # la función antigua no se toca
         self.assertEqual(cierre.pon_la_version_en_el_portal(portal, '25.5'), portal)
 
+    def test_una_version_sin_dibujos_nuevos_cambia_el_pie_y_conserva_los_retratos_guardados(self):
+        portal = cierre.pon_la_version_en_el_pie(self.PORTAL, '25.5')
+        self.assertIn(r'5\.[01234])/,"v25.5")', portal)
+        self.assertIn('return De(["a254",a.species,a.c1])', portal)
+        self.assertEqual(cierre.pon_la_version_en_el_pie(portal, '25.5'), portal)
+
+    def test_la_noticia_lleva_el_identificador_de_su_version(self):
+        plantilla = '\n<article id="{id}"><time data-fecha="{fecha}">{fecha}</time> a las {hora}</article>\n'
+        self.assertEqual(cierre.llena_la_noticia(plantilla, '25.6', '2026-12-25', '15:00'),
+                         '<article id="n25-6"><time data-fecha="2026-12-25">2026-12-25</time> a las 15:00</article>')
+
     def test_una_version_que_el_pie_no_reconoce_es_un_error(self):
         with self.assertRaises(ValueError):
             cierre.pon_la_version_en_el_portal(self.PORTAL, '26.0')

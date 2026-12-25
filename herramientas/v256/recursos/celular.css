@@ -1,0 +1,39 @@
+/* Celular (v25.6): lo que se reacomoda en pantallas angostas para que nada tape el contenido.
+   Fuente: herramientas/v256/recursos/celular.css */
+@media (max-width:820px){
+ /* Barra del jugador: un renglón con lo esencial (retrato, nombre, diarias, hora y Mitopuntos). La mochila ya
+    está en la barra de abajo. Si la criatura necesita algo, su aviso ocupa un segundo renglón. */
+ .jugador{min-height:56px;padding:6px 10px;gap:2px 8px}
+ .jugador .avatar{width:40px;height:40px}
+ .jugador .quien{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:4px}
+ .jugador .quien b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .jugador .quien br,.jugador .esp,.jugador .reloj .ss,.jugador .pildora[href="mochila.html"]{display:none}
+ .jugador .campana{display:grid;place-items:center;min-width:36px;min-height:40px}
+ .jugador .reloj{padding:4px 8px;gap:4px}
+ .jugador .pildora{min-height:36px;padding:2px 10px}
+ .jugador .necesidad{order:1;flex:1 0 100%;text-align:center;line-height:1.3}
+ /* Visitante: retrato, «Entrar», «Crear cuenta» y la hora. */
+ .jugador.visita .quien{display:none}
+ .jugador.visita .esp{display:block}
+
+ /* La criatura que acompaña se queda en la esquina de abajo a la derecha en vez de cruzar la pantalla. */
+ #comp,#comp.asoma,#comp.duerme,#comp.fija{left:auto;right:6px;width:48px}
+ #comp img{width:48px;height:48px}
+ #comp.anda,#comp.anda img,#comp.anda .glo{animation:none}
+ #comp .glo{left:auto;right:0;bottom:54px;max-width:min(200px,62vw)}
+ #comp .glo:after{left:auto;right:16px}
+
+ /* «Ir a»: un solo renglón que se desliza de lado, en vez de varias filas que empujan la página hacia abajo. */
+ .ir-a{flex-wrap:nowrap;justify-content:flex-start;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px 28px 6px 10px;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),#0000)}
+ .ir-a::-webkit-scrollbar{display:none}
+ .ir-a:before,.ir-a:after{content:none}
+ .ir-a>*{flex:none}
+ .ir-a a{display:inline-flex;align-items:center;min-height:36px}
+
+ /* Tamaños cómodos para el dedo (los de la barra de arriba van con los temas, en pieles.css). */
+ .btn.chico,button.chico{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+ .migas a,.migas span{display:inline-flex;align-items:center;min-height:30px}
+}
+/* Pantalla angosta y muy baja (celular acostado): la barra del jugador no se queda pegada arriba. */
+@media (max-width:820px) and (max-height:480px){.jugador{position:static}}

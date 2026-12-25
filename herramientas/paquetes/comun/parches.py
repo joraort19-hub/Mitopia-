@@ -29,6 +29,28 @@ def reemplaza(texto: str, viejo: str, nuevo: str, veces: int = 1) -> str:
     return texto.replace(viejo, nuevo)
 
 
+def quita(texto: str, sobra: str) -> str:
+    """Quita la única aparición de ``sobra``. Si ya no está, devuelve el texto igual."""
+    hallados = texto.count(sobra)
+    if hallados > 1:
+        raise ParcheNoAplica('«%s…» aparece %d veces y se esperaba 1' % (sobra[:60], hallados))
+    return texto.replace(sobra, '')
+
+
+def sustituye_entre(texto: str, inicio: str, fin: str, nuevo: str) -> str:
+    """Deja ``nuevo`` como lo único que hay entre ``inicio`` y ``fin``, que se conservan.
+
+    ``inicio`` debe aparecer una sola vez; ``fin`` es su primera aparición después de ``inicio``.
+    """
+    if texto.count(inicio) != 1:
+        raise ParcheNoAplica('«%s…» aparece %d veces y se esperaba 1' % (inicio[:60], texto.count(inicio)))
+    desde = texto.index(inicio) + len(inicio)
+    hasta = texto.find(fin, desde)
+    if hasta < 0:
+        raise ParcheNoAplica('después de «%s…» no está «%s…»' % (inicio[:40], fin[:40]))
+    return texto[:desde] + nuevo + texto[hasta:]
+
+
 def quita_entre(texto: str, inicio: str, fin: str) -> str:
     """Quita el tramo que va de ``inicio`` a ``fin`` (ambos incluidos). Sin ``inicio`` devuelve el texto igual."""
     desde = texto.find(inicio)
@@ -40,24 +62,44 @@ def quita_entre(texto: str, inicio: str, fin: str) -> str:
     return texto[:desde] + texto[hasta + len(fin):]
 
 
-def pon_bloque(texto: str, nombre: str, contenido: str) -> str:
-    """Deja al final del texto un bloque con marcas ``/* <nombre> */ … /* fin <nombre> */``.
+def _marcas_de_bloque(nombre: str) -> tuple[str, str]:
+    return '/* %s */\n' % nombre, '/* fin %s */\n' % nombre
 
-    Si el bloque ya existía lo sustituye: correr dos veces deja un solo bloque. Sirve para CSS y para JavaScript.
+
+def _renueva_bloque(texto: str, abre: str, cierra: str, bloque: str) -> str | None:
+    """Si el bloque ya está en el texto lo sustituye donde está; si no está, devuelve ``None``."""
+    desde = texto.find(abre)
+    if desde < 0:
+        return None
+    hasta = texto.find(cierra, desde)
+    if hasta < 0:
+        raise ParcheNoAplica('hay «%s» pero no su cierre «%s»' % (abre.strip(), cierra.strip()))
+    return texto[:desde] + bloque + texto[hasta + len(cierra):]
+
+
+def pon_bloque(texto: str, nombre: str, contenido: str) -> str:
+    """Deja en el texto un bloque con marcas ``/* <nombre> */ … /* fin <nombre> */``; la primera vez, al final.
+
+    Si el bloque ya existía lo sustituye donde está: volver a correr un paso deja un solo bloque y no cambia
+    el orden de los bloques (en una hoja de estilo, el orden decide qué regla gana). Sirve para CSS y JavaScript.
     """
-    abre, cierra = '/* %s */\n' % nombre, '/* fin %s */\n' % nombre
-    sin_bloque = quita_entre(texto, abre, cierra).rstrip('\n')
-    return '%s\n%s%s\n%s' % (sin_bloque, abre, contenido.strip('\n'), cierra)
+    abre, cierra = _marcas_de_bloque(nombre)
+    bloque = '%s%s\n%s' % (abre, contenido.strip('\n'), cierra)
+    renovado = _renueva_bloque(texto, abre, cierra, bloque)
+    return renovado if renovado is not None else '%s\n%s' % (texto.rstrip('\n'), bloque)
 
 
 def pon_bloque_antes(texto: str, ancla: str, nombre: str, contenido: str) -> str:
-    """Como ``pon_bloque``, pero el bloque queda justo antes de ``ancla`` (que debe aparecer una sola vez)."""
-    abre, cierra = '/* %s */\n' % nombre, '/* fin %s */\n' % nombre
-    sin_bloque = quita_entre(texto, abre, cierra)
-    if sin_bloque.count(ancla) != 1:
-        raise ParcheNoAplica('«%s…» aparece %d veces y se esperaba 1' % (ancla[:60], sin_bloque.count(ancla)))
-    donde = sin_bloque.index(ancla)
-    return '%s%s%s\n%s%s' % (sin_bloque[:donde], abre, contenido.strip('\n'), cierra, sin_bloque[donde:])
+    """Como ``pon_bloque``, pero la primera vez el bloque queda justo antes de ``ancla`` (que debe estar una vez)."""
+    abre, cierra = _marcas_de_bloque(nombre)
+    bloque = '%s%s\n%s' % (abre, contenido.strip('\n'), cierra)
+    renovado = _renueva_bloque(texto, abre, cierra, bloque)
+    if renovado is not None:
+        return renovado
+    if texto.count(ancla) != 1:
+        raise ParcheNoAplica('«%s…» aparece %d veces y se esperaba 1' % (ancla[:60], texto.count(ancla)))
+    donde = texto.index(ancla)
+    return texto[:donde] + bloque + texto[donde:]
 
 
 def _tramo_de_tabla(texto: str, marca: str) -> tuple[object, int, int]:

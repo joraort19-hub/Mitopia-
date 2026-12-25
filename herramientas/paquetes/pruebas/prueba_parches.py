@@ -20,6 +20,36 @@ class Reemplaza(unittest.TestCase):
             parches.reemplaza('x;x;', 'x;', 'y;')
 
 
+class Quita(unittest.TestCase):
+    def test_quita_lo_que_sobra(self):
+        self.assertEqual(parches.quita('a{}b{}c{}', 'b{}'), 'a{}c{}')
+
+    def test_si_ya_no_esta_no_cambia_nada(self):
+        self.assertEqual(parches.quita('a{}c{}', 'b{}'), 'a{}c{}')
+
+    def test_no_adivina_si_esta_repetido(self):
+        with self.assertRaises(parches.ParcheNoAplica):
+            parches.quita('b{}a{}b{}', 'b{}')
+
+
+class SustituyeEntre(unittest.TestCase):
+    def test_cambia_solo_lo_que_hay_entre_las_dos_marcas(self):
+        self.assertEqual(parches.sustituye_entre('a;/*x*/viejo();/*y*/b;', '/*x*/', '/*y*/', 'nuevo();'), 'a;/*x*/nuevo();/*y*/b;')
+
+    def test_correr_dos_veces_da_lo_mismo(self):
+        una_vez = parches.sustituye_entre('/*x*/viejo();/*y*/', '/*x*/', '/*y*/', 'nuevo();')
+        self.assertEqual(parches.sustituye_entre(una_vez, '/*x*/', '/*y*/', 'nuevo();'), una_vez)
+
+    def test_el_fin_es_el_primero_que_sigue_al_inicio(self):
+        self.assertEqual(parches.sustituye_entre('};/*x*/viejo();};otro();};', '/*x*/', '};', 'nuevo();'), '};/*x*/nuevo();};otro();};')
+
+    def test_falla_si_falta_una_marca_o_estan_al_reves(self):
+        with self.assertRaises(parches.ParcheNoAplica):
+            parches.sustituye_entre('/*x*/viejo();', '/*x*/', '/*y*/', '')
+        with self.assertRaises(parches.ParcheNoAplica):
+            parches.sustituye_entre('/*y*/viejo();/*x*/', '/*x*/', '/*y*/', '')
+
+
 class Bloques(unittest.TestCase):
     def test_el_bloque_queda_al_final_con_sus_marcas(self):
         texto = parches.pon_bloque('a{}\n', 'escudos', '.escudo{}')
@@ -31,6 +61,21 @@ class Bloques(unittest.TestCase):
         self.assertEqual(texto.count('/* escudos */'), 1)
         self.assertIn('.escudo{width:1em}', texto)
         self.assertNotIn('.escudo{}', texto)
+
+    def test_un_bloque_que_ya_existe_se_renueva_sin_cambiar_de_lugar(self):
+        texto = parches.pon_bloque(parches.pon_bloque('a{}\n', 'uno', '.uno{}'), 'dos', '.dos{}')
+        renovado = parches.pon_bloque(texto, 'uno', '.uno{width:1em}')
+        self.assertLess(renovado.index('/* uno */'), renovado.index('/* dos */'))
+        self.assertIn('.uno{width:1em}', renovado)
+        self.assertNotIn('.uno{}', renovado)
+        self.assertEqual(parches.pon_bloque(texto, 'uno', '.uno{}'), texto)
+
+    def test_un_bloque_puesto_antes_de_un_ancla_tampoco_cambia_de_lugar(self):
+        texto = parches.pon_bloque_antes('uno();fin();', 'fin();', 'a', 'function a(){}')
+        texto = parches.pon_bloque_antes(texto, 'fin();', 'b', 'function b(){}')
+        renovado = parches.pon_bloque_antes(texto, 'fin();', 'a', 'function a(){return 1}')
+        self.assertLess(renovado.index('/* a */'), renovado.index('/* b */'))
+        self.assertIn('function a(){return 1}', renovado)
 
     def test_bloque_antes_de_un_ancla(self):
         texto = parches.pon_bloque_antes('uno();dos();', 'dos();', 'nuevo', 'function f(){}')

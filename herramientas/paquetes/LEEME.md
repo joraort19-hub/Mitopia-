@@ -23,7 +23,7 @@ comun/            lo que comparten los pasos
 datos/            lo que cambia de un paquete a otro (JSON): ningún id ni medida de un objeto vive en el código
   cruce.json        ficha → archivo entregado (lo escribe el paso «cruza»)
   tierras.json      las 9 tierras y Mitopía: nombre, página y color
-  lugares.json      nombres, postales y alias de los lugares
+  lugares.json      nombres, postales, alias y frases propias de los lugares
   premium.json      ficha de objeto premium que estrena dibujo → objeto del juego y color de su resplandor
   version.json      versión que se cierra y qué archivos nuevos entran a la copia sin conexión
 recursos/         lo que se copia al sitio, escrito legible: JavaScript, CSS y la noticia
@@ -65,7 +65,7 @@ python3 -I integra.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versi
 ## Pruebas
 
 ```
-python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"    # 40 pruebas de las herramientas, sin sitio ni navegador
+python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"    # 55 pruebas de las herramientas, sin sitio ni navegador
 python3 pruebas/v255_prueba.py                                   # el sitio en Chrome, a 1280 y a 390 px (necesita playwright)
 ```
 
