@@ -94,7 +94,7 @@
       var b = el("button", "btn", "Recibir " + (rs.length === 1 ? "el regalo" : "los " + rs.length + " regalos")); b.type = "button"; cont.appendChild(b);
       b.addEventListener("click", function () {
         b.disabled = true;
-        N.sincronizaAhora().then(function () { return C.rpc("reclamar_regalos"); }).then(function (x) {
+        N.sincronizaAhora().then(function (alDia) { return alDia ? C.rpc("reclamar_regalos") : { error: { message: "tu partida se está poniendo al día con la nube, intenta otra vez en un momento" } }; }).then(function (x) {
           if (x.error || !x.data || !x.data.ok) { aviso("No se pudieron recibir: " + ((x.error || {}).message || "intenta de nuevo"), true); b.disabled = false; return; }
           var L = N.local(), M = window.MITOPIA_CLASICA, d = M.lee(L.uid), n = 0;
           (x.data.regalos || []).forEach(function (g) { n += g.cantidad | 0; });
@@ -175,7 +175,7 @@
       if (((d2.inv || {})[k] | 0) < n) { aviso("No tienes suficientes.", true); return; }
       b.disabled = true;
       N.sincronizaAhora().then(function (ok) {
-        if (!ok) { b.disabled = false; aviso("Primero hay que poner al día tu partida en la nube. Revisa el aviso de arriba e intenta otra vez.", true); return; }
+        if (!ok) { b.disabled = false; aviso("No se pudo poner al día tu partida con la nube. Intenta otra vez en un momento.", true); return; }
         return C.rpc("enviar_regalo", { p_para: p.id, p_objeto: k, p_cantidad: n, p_nota: N.amable(nt.value, 80) }).then(function (x) {
           if (x.error || !x.data || !x.data.ok) { b.disabled = false; aviso((x.error || {}).message || "No se pudo enviar.", true); return; }
           var d3 = window.MITOPIA_CLASICA.lee(L.uid); d3.inv = d3.inv || {};

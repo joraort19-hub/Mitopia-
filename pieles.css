@@ -155,3 +155,22 @@ html.noche .mn-temas button{background:#241b3d;color:#f4eeff}
 @media (min-width:1100px){#comp.duerme,#comp.asoma,#comp.fija{left:auto;right:18px}#comp.duerme .glo,#comp.asoma .glo,#comp.fija .glo{left:auto;right:6px;text-align:center}#comp.duerme .glo:after,#comp.asoma .glo:after,#comp.fija .glo:after{left:auto;right:18px}}
 /* v23.2 · moneda pintada (no de pixel art) en las ruedas */
 .r22-disco span .moneda{flex:none;width:5.6cqi;height:5.6cqi;filter:drop-shadow(0 0 .4cqi rgba(0,0,0,.55))}
+/* celular256 */
+/* Celular (v25.6), lo que depende de los temas. Fuente: herramientas/v256/recursos/celular.pieles.css */
+@media (max-width:820px){
+ /* Con un tema puesto la barra del jugador era transparente; como en el celular se queda pegada arriba, el
+    contenido se veía pasar por detrás. Ahora lleva el mismo fondo que la página. */
+ html[data-piel]:not([data-piel=clasico]) .jugador{background:var(--p-fondo)}
+ html.noche[data-piel]:not([data-piel=clasico]) .jugador{background:#1d1938}
+
+ /* Barra de arriba en un renglón: buscador y cuenta. Los Mitopuntos y las diarias ya están en la barra del
+    jugador, así que aquí sobran; los enlaces que quedan miden lo que pide un dedo. */
+ .barra-piel .busca{flex:1 1 auto;min-width:0}
+ .barra-piel .busca input{flex:1 1 auto;width:auto;min-width:56px}
+ .barra-piel .busca button{min-width:40px;min-height:30px}
+ .barra-piel .enlaces{flex:none;flex-wrap:nowrap;gap:0 6px}
+ .barra-piel .enlaces a{display:inline-flex;align-items:center;min-height:38px;padding:0 6px;white-space:nowrap}
+ .barra-piel .enlaces a[href="banco.html"],.barra-piel .enlaces a[href="banco.html"]+i,
+ .barra-piel .enlaces a[href="diarias.html"],.barra-piel .enlaces a[href="diarias.html"]+i{display:none}
+}
+/* fin celular256 */

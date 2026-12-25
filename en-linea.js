@@ -27,7 +27,7 @@
   }
 
   /* ---------- limpieza ---------- */
-  var RE_ID = /^[a-z0-9_-]{1,40}$/, RE_COL = /^#[0-9a-fA-F]{3,8}$/, HUECOS = ["cabeza", "cara", "cuello", "espalda", "mano", "pies", "aura", "ropa"];
+  var RE_ID = /^[a-z0-9_-]{1,40}$/, RE_COL = /^#[0-9a-fA-F]{3,8}$/;
   function texto(s, n) { return String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f<>&"'`​-‏‪-‮]/g, "").replace(/\s+/g, " ").trim().slice(0, n); }
   function limpiaPet(p) {
     if (!p || typeof p !== "object" || !RE_ID.test(p.species || "")) return null;
@@ -35,7 +35,7 @@
     ["c1", "c2", "c3", "eye"].forEach(function (k) { if (RE_COL.test(p[k] || "")) o[k] = p[k]; });
     ["pattern", "eyes", "mouth", "persona"].forEach(function (k) { if (RE_ID.test(p[k] || "")) o[k] = p[k]; });
     o.cheeks = !!p.cheeks; o.size = Math.min(1.4, Math.max(.6, +p.size || 1)); o.build = Math.min(1.4, Math.max(.6, +p.build || 1));
-    if (p.acc && typeof p.acc === "object") HUECOS.forEach(function (h) { if (typeof p.acc[h] === "string" && RE_ID.test(p.acc[h])) o.acc[h] = p.acc[h]; });
+    /* v25.6: los Mitpets ya no llevan nada puesto; «acc» viaja siempre vacío */
     return o;
   }
   var FEO = /\b(put[oa]s?|pendej[oa]s?|cabr[oó]n(?:es)?|ching\w*|verga\w*|mierda\w*|culer[oa]s?|maric\w*|zorra|perra|idiota|est[uú]pid[oa]s?|imb[eé]cil(?:es)?|fuck\w*|shit\w*|bitch\w*|asshole\w*|nigg\w*|porn\w*|sexo)\b/gi;
@@ -183,15 +183,16 @@
     return p1.then(function () {
       ponEstado("conectado");
       presencia(L, perfil);
-      sincroniza(L);
+      sincroniza(L).then(function (alDia) { if (alDia) ofreceElRespaldo(L); });
       /* cada cambio guardado en el dispositivo sube a la nube en unos segundos */
       setInterval(function () {
-        if (avisado || subiendo || document.hidden && Math.random() < .5) return;
+        if (subiendo || document.hidden && Math.random() < .5) return;
         var raw = null; try { raw = localStorage.getItem("mitopia_v1:" + L.uid); } catch (e) {}
         var m = raw && /"last":(\d+)/.exec(raw), last = m ? +m[1] : 0, meta = lee(metaK()) || { v: 0, last: 0 };
-        if (last > meta.last) sincroniza(local() || L, true);
+        if (last > meta.last) sincroniza(local() || L);
       }, 4000);
-      document.addEventListener("visibilitychange", function () { if (document.hidden) sincroniza(local() || L, true); });
+      /* al salir de la página sube lo pendiente; al volver, trae lo que otro dispositivo haya subido */
+      document.addEventListener("visibilitychange", function () { sincroniza(local() || L); });
       vigilaJuegos();
       revisaRegalos();
       if (L.uid !== "admin-jrov") revisaPremios();
@@ -238,7 +239,7 @@
   var M = function () { return window.MITOPIA_CLASICA || {}; };
   function metaK() { return "mitopia_nube_sync:" + yo.id; }
   function dispositivo() { var u = navigator.userAgent || ""; return /iPhone|iPad/.test(u) ? "iPhone o iPad" : /Android/.test(u) ? "Android" : /Windows/.test(u) ? "Windows" : /Mac/.test(u) ? "Mac" : /Linux/.test(u) ? "Linux" : "otro"; }
-  var subiendo = null, avisado = false;
+  var subiendo = null;
   /* huella de la partida sin lo que cambia solo con mirar páginas (visitas, hambre, hora del último guardado) */
   function canon(x) {
     if (Array.isArray(x)) return "[" + x.map(canon).join(",") + "]";
@@ -254,66 +255,114 @@
     for (var i = 0; i < t.length; i++) { var k = t.charCodeAt(i); h1 = Math.imul(h1 ^ k, 16777619); h2 = Math.imul(h2, 33) ^ k; }
     return (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16) + ":" + t.length;
   }
-  function subir(L, version) {
-    var S = M().lee && M().lee(L.uid); if (!S) return Promise.resolve(false);
-    var cuenta = L.cuenta || (lee("mitopia_cuentas") || {})[L.uid]; if (!cuenta) return Promise.resolve(false);
-    var last = +S.last || 0;
+  /* Manda `S` a la nube como la versión que sigue a `version`. Responde { ok, version }: `ok` es falso cuando la
+     nube ya iba en otra versión. Sin conexión (o sin cuenta) responde { error }. */
+  function guardaEnLaNube(L, S, version) {
+    var cuenta = L.cuenta || (lee("mitopia_cuentas") || {})[L.uid]; if (!cuenta) return Promise.resolve({ error: true });
     return cliente.rpc("guardar_partida", { p_datos: S, p_cuenta: cuenta, p_version: version, p_dispositivo: dispositivo() }).then(function (r) {
-      if (r.error) { console.warn("Mitopía nube:", r.error.message); return false; }
-      if (r.data && r.data.ok) { guarda(metaK(), { v: r.data.version, last: last, h: huella(S) }); emite("partida", "subida"); return true; }
-      return conflicto(L, null);
+      if (r.error || !r.data) { console.warn("Mitopía nube:", (r.error || {}).message); return { error: true }; }
+      return r.data;
     });
   }
-  function bajar(L, recarga) {
-    return cliente.from("partidas").select("datos,cuenta,version").eq("id", yo.id).maybeSingle().then(function (r) {
-      var f = r && r.data; if (!f || !f.datos) return false;
-      var S = f.datos; if (!S.last) S.last = Date.now();
-      M().escribe(L.uid, S);
-      guarda(metaK(), { v: f.version, last: +S.last || 0, h: huella(S) });
-      /* si el portal tenía un guardado pendiente al salir, la partida bajada se vuelve a escribir encima */
-      addEventListener("pagehide", function () { try { M().escribe(L.uid, S); } catch (e) {} });
-      if (recarga !== false) { try { sessionStorage.setItem("mitopia_nube_bajada", String(Date.now())); } catch (e) {} location.reload(); }
+  function subir(L, version) {
+    var S = M().lee && M().lee(L.uid); if (!S) return Promise.resolve(false);
+    var last = +S.last || 0;
+    return guardaEnLaNube(L, S, version).then(function (r) {
+      if (r.error) return false;
+      if (!r.ok) return bajar(L);
+      guarda(metaK(), { v: r.version, last: last, h: huella(S) }); emite("partida", "subida");
       return true;
     });
   }
-  function resumen(x) { return "nivel " + (x.level || 1) + ", " + Number(x.coins || 0).toLocaleString("es-MX") + " Mitopuntos y " + (function (n) { return n + (n === 1 ? " criatura" : " criaturas"); })(x.criaturas != null ? x.criaturas : (x.pets || []).length); }
-  function conflicto(L, info) {
-    if (avisado) return Promise.resolve(false); avisado = true;
-    var pi = info ? Promise.resolve({ data: info }) : cliente.rpc("estado_partida");
-    return pi.then(function (r) {
-      var n = r && r.data; if (!n) return false;
-      var S = M().lee(L.uid) || {}, main = document.querySelector("main") || document.body;
-      var c = el("div", "caja nube-choque"); c.setAttribute("role", "alertdialog"); c.setAttribute("aria-label", "Elegir partida");
-      c.appendChild(el("h2", null, "Tu partida cambió en dos lugares"));
-      var i = el("div", "in"); c.appendChild(i);
-      i.appendChild(el("p", null, "En la nube hay una partida guardada desde " + (n.dispositivo || "otro dispositivo") + " (" + resumen(n) + "), y en este dispositivo tienes otra (" + resumen(S) + "). ¿Cuál quieres conservar? La otra se reemplaza."));
-      var b1 = el("button", "btn", "Usar la de la nube"), b2 = el("button", "btn", "Conservar la de este dispositivo");
-      b1.type = b2.type = "button"; i.appendChild(b1); i.appendChild(document.createTextNode(" ")); i.appendChild(b2);
-      b1.addEventListener("click", function () { b1.disabled = b2.disabled = true; bajar(L); });
-      b2.addEventListener("click", function () { b1.disabled = b2.disabled = true; subir(L, n.version).then(function (ok) { c.remove(); avisado = false; }); });
-      main.insertBefore(c, main.firstChild);
-      emite("partida", "conflicto");
+
+  /* v25.6 · La nube manda. Si la partida de la nube es más nueva que la última que este dispositivo vio, se baja
+     sola, sin preguntar. (Antes salía el recuadro «Tu partida cambió en dos lugares» casi en cada cambio de
+     dispositivo: el portal anota cosas con solo abrir una página, como estampas y visitas, y eso contaba como un
+     cambio hecho aquí.)
+     Para no perder avance de verdad: si este dispositivo ya traía guardados sin subir desde antes de abrir la
+     página (por ejemplo, se jugó sin conexión), esa partida se guarda aparte unos días y un aviso ofrece
+     recuperarla. Lo que el portal anota al abrir la página no cuenta como avance propio. */
+  var DIAS_DE_RESPALDO = 7, MS_POR_DIA = 864e5;
+  function respaldoK() { return "mitopia_nube_respaldo:" + yo.id; }
+  function traiaAvanceSinSubir() {
+    var meta = lee(metaK()) || {}, alAbrir = M().alAbrir ? M().alAbrir() : 0;
+    return alAbrir > (+meta.last || 0);
+  }
+  function olvidaElRespaldo() { try { localStorage.removeItem(respaldoK()); } catch (e) {} }
+  function respaldo(L) {
+    var r = lee(respaldoK());
+    if (r && r.uid === L.uid && r.datos && Date.now() - r.cuando < DIAS_DE_RESPALDO * MS_POR_DIA) return r;
+    if (r) olvidaElRespaldo();
+    return null;
+  }
+  /* Deja `S` como la partida de este dispositivo, al día con la versión `version` de la nube, y recarga la página
+     para que el portal la muestre. Si el portal tenía un guardado pendiente al salir, `S` se vuelve a escribir. */
+  function estrena(L, S, version) {
+    if (!M().escribe(L.uid, S)) return false;
+    guarda(metaK(), { v: version, last: +S.last || 0, h: huella(S) });
+    /* sin espacio para anotar la versión, cada recarga volvería a bajar la partida: mejor no recargar */
+    if ((lee(metaK()) || {}).v !== version) return false;
+    addEventListener("pagehide", function () { try { M().escribe(L.uid, S); } catch (e) {} });
+    location.reload();
+    return true;
+  }
+  /* Responde falso: la partida todavía no está al día, lo estará cuando la página termine de recargarse. */
+  function bajar(L) {
+    return cliente.from("partidas").select("datos,cuenta,version").eq("id", yo.id).maybeSingle().then(function (r) {
+      var f = r && r.data; if (!f || !f.datos) return false;
+      var S = f.datos, deAqui = M().lee(L.uid); if (!S.last) S.last = Date.now();
+      if (deAqui && traiaAvanceSinSubir()) guarda(respaldoK(), { uid: L.uid, cuando: Date.now(), datos: deAqui });
+      estrena(L, S, f.version);
       return false;
     });
   }
-  function sincroniza(L, soloSubir) {
+  function sincroniza(L) {
     if (!M().lee || !yo) return Promise.resolve(false);
     if (subiendo) return subiendo;
     subiendo = cliente.rpc("estado_partida").then(function (r) {
       if (r.error) return false;
       var info = r.data, meta = lee(metaK()) || { v: 0, last: 0 }, S = M().lee(L.uid) || {}, last = +S.last || 0;
       if (!info) return subir(L, 0);
-      if (info.version === meta.v) {
-        if (meta.h && huella(S) === meta.h) { if (last > meta.last) guarda(metaK(), { v: meta.v, last: last, h: meta.h }); return true; }
-        return last > meta.last || !meta.h ? subir(L, meta.v) : true;
-      }
-      if (soloSubir && !(meta.h && huella(S) === meta.h)) return conflicto(L, info);
-      var recien = 0; try { recien = +sessionStorage.getItem("mitopia_nube_bajada") || 0; } catch (e) {}
-      var sinCambios = meta.h ? huella(S) === meta.h : last <= meta.last;
-      if (meta.v > 0 && sinCambios && Date.now() - recien > 5000) return bajar(L);
-      return conflicto(L, info);
+      if (info.version !== meta.v) return bajar(L);
+      if (meta.h && huella(S) === meta.h) { if (last > meta.last) guarda(metaK(), { v: meta.v, last: last, h: meta.h }); return true; }
+      return last > meta.last || !meta.h ? subir(L, meta.v) : true;
     }).then(function (x) { subiendo = null; return x; }, function (e) { subiendo = null; return false; });
     return subiendo;
+  }
+
+  /* El aviso del respaldo no pregunta nada para seguir jugando: la partida de la nube ya está puesta. */
+  function resumen(S) {
+    var criaturas = (S.pets || []).length;
+    return "nivel " + (S.level || 1) + ", " + Number(S.coins || 0).toLocaleString("es-MX") + " Mitopuntos y " + criaturas + (criaturas === 1 ? " criatura" : " criaturas");
+  }
+  function recupera(L, r) {
+    var meta = lee(metaK()) || { v: 0 };
+    return guardaEnLaNube(L, r.datos, meta.v).then(function (res) {
+      if (res.error) return false;
+      /* la nube volvió a cambiar: se baja, y el aviso sale otra vez con el respaldo intacto */
+      if (!res.ok) { bajar(L); return true; }
+      olvidaElRespaldo();
+      return estrena(L, r.datos, res.version);
+    });
+  }
+  function ofreceElRespaldo(L) {
+    var r = respaldo(L), main = document.querySelector("main"); if (!r || !main) return;
+    var c = el("div", "caja nube-respaldo"); c.setAttribute("role", "status");
+    c.appendChild(el("h2", null, "Tu partida se actualizó desde la nube"));
+    var i = el("div", "in"); c.appendChild(i);
+    i.appendChild(el("p", null, "Este dispositivo tenía avance que no se había subido (" + resumen(r.datos) + "). Lo guardamos aparte " + DIAS_DE_RESPALDO + " días por si lo quieres de vuelta."));
+    var sigue = el("button", "btn", "Seguir con la de la nube"), vuelve = el("button", "btn", "Recuperar la de este dispositivo"), msg = el("p", "nube-respaldo-msg");
+    sigue.type = vuelve.type = "button"; msg.hidden = true; msg.setAttribute("role", "alert");
+    i.appendChild(sigue); i.appendChild(document.createTextNode(" ")); i.appendChild(vuelve); i.appendChild(msg);
+    sigue.addEventListener("click", function () { olvidaElRespaldo(); c.remove(); });
+    vuelve.addEventListener("click", function () {
+      sigue.disabled = vuelve.disabled = true; msg.hidden = true;
+      recupera(L, r).then(function (hecho) {
+        if (hecho) return;
+        sigue.disabled = vuelve.disabled = false; msg.textContent = "No se pudo conectar con la nube. Intenta de nuevo."; msg.hidden = false;
+      });
+    });
+    main.insertBefore(c, main.firstChild);
   }
   /* entrar desde otro dispositivo: si la cuenta no existe aquí, se trae de la nube */
   function entrarDesdeNube(f) {
@@ -450,10 +499,10 @@
     var b = el("button", "nube-pildora"); b.type = "button"; b.setAttribute("aria-expanded", abierto ? "true" : "false");
     var punto = el("i", "nube-punto " + (estado === "conectado" ? "si" : estado === "conectando" ? "medio" : "no")); punto.setAttribute("aria-hidden", "true"); b.appendChild(punto);
     if (estado === "conectado") {
-      b.appendChild(el("span", null, ids.length + " en línea"));
+      b.appendChild(el("span", "nube-cuenta", ids.length)); b.appendChild(el("span", "nube-texto", " en línea"));
       aqui.slice(0, 4).forEach(function (k) { var im = el("img", "nube-mini"); im.alt = ""; im.width = 26; im.height = 26; retrato(gente[k].pet, im); b.appendChild(im); });
       if (pendientes) b.appendChild(el("span", "nube-regalo", "🎁 " + pendientes));
-    } else b.appendChild(el("span", null, estado === "conectando" ? "Conectando…" : "Sin conectar"));
+    } else b.appendChild(el("span", "nube-texto", estado === "conectando" ? "Conectando…" : "Sin conectar"));
     b.addEventListener("click", function () { abierto = !abierto; pinta(); });
     caja.appendChild(b);
     if (!abierto) return;
@@ -483,7 +532,7 @@
     entrarAdmin: entrarAdmin, revisaPremios: function () { if (cliente && yo) revisaPremios(); }, aviso: avisoMundo, tema: temaMundo,
     salir: function () { return cliente ? cliente.auth.signOut({ scope: "local" }) : Promise.resolve(); },
     revisaRegalos: function () { if (cliente && yo) revisaRegalos(); },
-    sincronizaAhora: function () { var L = local(); return L && yo ? sincroniza(L, true) : Promise.resolve(false); },
+    sincronizaAhora: function () { var L = local(); return L && yo ? sincroniza(L) : Promise.resolve(false); },
     anotaVersion: function (v) { var L = local(), S = L && M().lee(L.uid); if (S && yo) guarda(metaK(), { v: v, last: +S.last || 0, h: huella(S) }); }
   };
   if (!activo) avisaInicio();
