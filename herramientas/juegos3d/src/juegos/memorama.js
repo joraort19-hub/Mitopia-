@@ -1,6 +1,7 @@
 // Oasis Espejismo · Memorama del oasis
 import { memoria, caraDibujo } from '../plantillas/memoria.js';
-import { arbol, azar, elige, malla, toon } from '../kit.js';
+import { arbol, azar, elige, malla } from '../kit.js';
+import { aguaDelOasis, arenaConViento } from '../firmas/oasis.js';
 export const meta = { titulo: 'Memorama del oasis', ayuda: 'Las arenas del oasis esconden tesoros por pares. Encuéntralos antes de que se acabe el tiempo.', tiempo: 75, factor: 9, tope: 30000, musica: [[0, 1, 4, 5, 7, 5, 4, 1], 262, 96] };
 const D = {
   luna: (g) => { g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(0, 0, 70, 0, 7); g.fill(); g.fillStyle = '#fffaf0'; g.beginPath(); g.arc(30, -20, 62, 0, 7); g.fill(); },
@@ -17,6 +18,6 @@ export function iniciar(J) {
   return memoria(J, {
     caras, mesa: '#f3cf86', chispas: ['#ffd23f', '#ff9f1c', '#fff'],
     ambiente: { cielo: ['#57b8ff', '#ffe3b0', '#ffd08a'], niebla: '#ffe1b3', cerca: 18, lejos: 60, sol: 0xfff0c0 },
-    extraEscena: (J) => { for (let i = 0; i < 8; i++) { const a = arbol('palmera', '#3fae7a', '#a8703a', azar(1.2, 1.8)); a.position.set(elige([-1, 1]) * azar(5.5, 9), -0.4, azar(-6, 6)); J.escena.add(a); } const s = malla('cil', toon('#f3cf86'), [0, -0.6, 0], [30, 0.4, 30], false); J.escena.add(s); const ag = malla('cil', toon('#4fd1e5', { emisivo: '#4fd1e5', intensidad: 0.2 }), [0, -0.45, -9], [5, 0.2, 2.5], false); J.escena.add(ag); },
+    extraEscena: (J) => { for (let i = 0; i < 8; i++) { const a = arbol('palmera', '#3fae7a', '#a8703a', azar(1.2, 1.8)); a.position.set(elige([-1, 1]) * azar(5.5, 9), -0.4, azar(-6, 6)); J.escena.add(a); } const s = malla('cil', arenaConViento().material, [0, -0.6, 0], [30, 0.4, 30], false); J.escena.add(s); const ag = malla('cil', aguaDelOasis(), [0, -0.45, -9], [5, 0.2, 2.5], false); J.escena.add(ag); },
   });
 }

@@ -70,6 +70,12 @@ async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto
   return { pagina, errores, cierra: () => contexto.close() };
 }
 
+/** Con cuenta, al llegar salen cartas y tarjetitas de premio que tapan la página: se apartan para tocar lo de abajo. */
+async function apartaLosAvisos(pagina) {
+  await pagina.waitForSelector('.dlg, .avisos236', { timeout: 4000 }).catch(() => { /* hoy no salió ninguno */ });
+  await pagina.evaluate(() => document.querySelectorAll('.dlg, .avisos236').forEach((aviso) => aviso.remove()));
+}
+
 /** El juego ya se puede jugar (o falló al arrancar). `marco` es la página del juego o el marco donde vive. */
 const esperaElJuego = (marco) => marco.waitForFunction(() => window.__mj && (window.__mj.estado === 'jugando' || window.__mj.error), null, { timeout: 90000 });
 
@@ -90,4 +96,4 @@ const JUEGOS = [
   'memorama', 'asteroides', 'dunas',
 ];
 
-module.exports = { ORIGEN, SITIO, JUEGOS, abreNavegador, abrePagina, abreJuego, esperaElJuego, cuentaDePrueba };
+module.exports = { ORIGEN, SITIO, JUEGOS, abreNavegador, abrePagina, abreJuego, esperaElJuego, cuentaDePrueba, apartaLosAvisos };

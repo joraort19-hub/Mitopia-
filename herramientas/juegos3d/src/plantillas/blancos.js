@@ -14,7 +14,7 @@ const _centro = new THREE.Vector3();
 /**
  * @param {object} J la partida
  * @param {object} cfg
- *   ambiente, colorSuelo, camara [x, y, z], mira [x, y, z], posMascota, extraEscena(J): el lugar
+ *   ambiente, colorSuelo, materialDelSuelo (uno propio: un suelo con firma), camara [x, y, z], mira [x, y, z], posMascota, extraEscena(J): el lugar
  *   lugares: lista de [x, y, z] (uno por blanco a la vez) o función que devuelve una posición
  *   buenos, malos: [{ crear(J), anima(blanco, dt, t, asomo), datos(J), alturaClic, pts, color, alTocar(J, blanco) }]
  *   especial: uno de premio mayor · probMalo · vida (segundos a la vista) · sep (segundos entre blancos)
@@ -26,7 +26,7 @@ const _centro = new THREE.Vector3();
 export function blancos(J, cfg) {
   const m = J.m, escena = J.escena;
   ambiente(m, cfg.ambiente || {});
-  suelo(m, cfg.colorSuelo || '#9ee39b');
+  suelo(m, cfg.colorSuelo || '#9ee39b', { material: cfg.materialDelSuelo });
   if (cfg.extraEscena) cfg.extraEscena(J);
   m.camara.position.set(...(cfg.camara || [0, 5.5, 10]));
   m.camara.lookAt(...(cfg.mira || [0, 1.5, 0]));

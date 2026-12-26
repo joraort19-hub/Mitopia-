@@ -4,7 +4,7 @@
 //   · con cuenta: la partida paga sus Mitopuntos, cuenta como partida con premio y «Jugar otra vez» no recarga.
 //
 //   NODE_PATH=<donde esté playwright> node portal.cjs
-const { ORIGEN, abreNavegador, abrePagina, esperaElJuego, cuentaDePrueba } = require('../../juegos3d/prueba/arnes.cjs');
+const { ORIGEN, abreNavegador, abrePagina, esperaElJuego, cuentaDePrueba, apartaLosAvisos } = require('../../juegos3d/prueba/arnes.cjs');
 
 const JUEGO = 'trineo';
 // Lo que el portal le pasa al juego (?j3d=…): sin cuenta atrás, sin sonido, por WebGL2 y con partidas de 5 segundos.
@@ -16,12 +16,6 @@ const revisa = (condicion, queSeEsperaba) => { if (!condicion) fallas.push(queSe
 
 const marcoDelJuego = async (pagina) => (await (await pagina.waitForSelector('#applet iframe')).contentFrame());
 const texto = (pagina, selector) => pagina.evaluate((s) => { const e = document.querySelector(s); return e && !e.hidden ? e.textContent : ''; }, selector);
-
-/** Con cuenta, al llegar salen cartas y tarjetitas de premio que tapan la página: se apartan para tocar lo de abajo. */
-async function apartaLosAvisos(pagina) {
-  await pagina.waitForSelector('.dlg, .avisos236', { timeout: 4000 }).catch(() => { /* hoy no salió ninguno */ });
-  await pagina.evaluate(() => document.querySelectorAll('.dlg, .avisos236').forEach((aviso) => aviso.remove()));
-}
 
 /** Pulsa «Jugar», espera a que el juego arranque y devuelve su marco. */
 async function empiezaAJugar(pagina) {

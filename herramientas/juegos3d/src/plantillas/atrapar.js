@@ -15,14 +15,14 @@ const BONO_MAXIMO_DE_RACHA = 10;
 /**
  * @param {object} J la partida
  * @param {object} cfg
- *   ambiente, colorSuelo, extraEscena(J): el lugar
+ *   ambiente, colorSuelo, materialDelSuelo (uno propio: un suelo con firma), extraEscena(J): el lugar
  *   buenos: [{ crear(J), pts, color }], especial: { crear(J), pts }, malos: [{ crear(J), color }], maxMalos
  *   update(J, dt, t): efectos propios del juego en cada cuadro
  */
 export function atrapar(J, cfg) {
   const m = J.m, escena = J.escena;
   ambiente(m, cfg.ambiente || {});
-  suelo(m, cfg.colorSuelo || '#9ee39b');
+  suelo(m, cfg.colorSuelo || '#9ee39b', { material: cfg.materialDelSuelo });
   if (cfg.extraEscena) cfg.extraEscena(J);
   m.camara.position.set(0, 4.2, 11);
   m.camara.lookAt(0, 3.2, 0);
@@ -34,6 +34,12 @@ export function atrapar(J, cfg) {
 
   J.ent.on((evento) => { if (evento.tipo === 'toque' && J.jugando) meta = evento.nx * MEDIO_ANCHO; });
   J.ayuda('Mueve a tu criatura con el dedo, el ratón o las flechas');
+  // Para las pruebas: tocar la pantalla justo debajo de lo bueno que esté más cerca del suelo.
+  J.bot = () => {
+    let buena = null;
+    for (const cosa of cayendo) if (!cosa.malo && (!buena || cosa.o.position.y < buena.o.position.y)) buena = cosa;
+    return buena && { x: ((buena.o.position.x / MEDIO_ANCHO + 1) / 2) * m.ancho, y: m.alto / 2 };
+  };
 
   function suelta() {
     const proporcionDeMalos = Math.min(cfg.maxMalos ?? MALOS.tope, MALOS.alInicio + jugado / 160);

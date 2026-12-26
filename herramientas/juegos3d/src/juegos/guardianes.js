@@ -2,13 +2,16 @@
 import { ambiente, suelo, malla, toon, brillante, arbol, cristal, azar, elige } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { retira } from '../motor/recursos.js';
+import { brumaEncantada, cieloDeDraco } from '../firmas/draco.js';
 
 const _punto = new THREE.Vector3();
+const CIELO = ['#3a2d6b', '#8a6bc0', '#ffc7a0'];
 export const meta = { titulo: 'Guardianes del castillo', ayuda: 'Unas nubecitas traviesas quieren apagar las antorchas del castillo: tócalas antes de que lleguen a la muralla.', tiempo: 60, vidas: 3, factor: 10, tope: 30000, musica: [[0, 3, 7, 3, 8, 7, 3, 2], 196, 116] };
 export function iniciar(J) {
   const m = J.m, e = J.escena;
-  ambiente(m, { cielo: ['#3a2d6b', '#8a6bc0', '#ffc7a0'], niebla: '#7a5ca8', cerca: 18, lejos: 60, luzCielo: 0xffe0f0, luzSuelo: 0x5a4080, hemi: 1.3 });
+  ambiente(m, { cielo: CIELO, cieloVivo: cieloDeDraco(CIELO, { desde: 0.56 }), niebla: '#7a5ca8', cerca: 18, lejos: 60, luzCielo: 0xffe0f0, luzSuelo: 0x5a4080, hemi: 1.3 });
   suelo(m, '#6a8a6a');
+  brumaEncantada(J, { alturas: [0.1], fuerza: 0.3, centro: [0, -6] }); // una sola capa, baja: no tapa a las nubecitas
   m.camara.position.set(0, 11, 12); m.camara.lookAt(0, 0, -2);
   const muro = new THREE.Group(); const p = toon('#a8a0c0');
   muro.add(malla('caja', p, [0, 0.9, 0], [14, 1.8, 1])); for (let i = -6; i <= 6; i += 1.5) muro.add(malla('caja', p, [i, 2, 0], [0.8, 0.6, 1.1]));

@@ -1,17 +1,23 @@
 // Aldea Aurora · Patinaje en la laguna
-import { ambiente, suelo, malla, toon, brillante, arbol, estrellaGema, texCanvas, azar, elige, limita } from '../kit.js';
+import { ambiente, suelo, malla, toon, arbol, estrellaGema, texCanvas, azar, elige, limita } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { retira } from '../motor/recursos.js';
+import { hieloPulido, huella, nevada, nieveQueBrilla } from '../firmas/aurora.js';
 
 const _punto = new THREE.Vector3(), _empuje = new THREE.Vector2(), _borde = new THREE.Vector2();
+/** La raya que dejan los patines: dos líneas finas y blancas. */
+const RAYA_DE_PATIN = { separacion: 0.24, ancho: 0.07, color: '#ffffff', fuerza: 0.9, altura: 0.04, puntos: 64, paso: 0.22 };
+/** Nevada ligera sobre la laguna y el bosque que la rodea. */
+const NEVADA_LIGERA = { copos: 22, viento: -0.8, caida: -2.2, ancho: 14, alturas: [5, 11], fondo: [-12, 8] };
 const HIELO_RASPADO = { color: '#ffffff', n: 1, vel: 0.5, gravedad: 0, vida: 0.6, tam: 0.25, normal: true, brillo: 1 };
 export const meta = { titulo: 'Patinaje en la laguna', ayuda: 'Patina sobre la laguna congelada: junta las estrellas y no caigas en las grietas del hielo.', tiempo: 60, vidas: 3, factor: 12, tope: 30000, musica: [[0, 4, 7, 11, 12, 11, 7, 4], 392, 104] };
 export function iniciar(J) {
   const m = J.m, e = J.escena, R = 8.5;
   ambiente(m, { cielo: ['#8ec5ff', '#dcecff', '#ffffff'], niebla: '#e8f3ff', cerca: 25, lejos: 80, luzSuelo: 0xcfe3ff });
-  suelo(m, '#f4f9ff');
+  suelo(m, '#f4f9ff', { material: nieveQueBrilla({ tinte: '#f4f9ff' }).material });
+  const raya = huella(J, RAYA_DE_PATIN), nieva = nevada(J, NEVADA_LIGERA);
   const tex = texCanvas(512, 512, (g) => { const r = g.createRadialGradient(256, 256, 40, 256, 256, 256); r.addColorStop(0, '#d8f1ff'); r.addColorStop(1, '#9fd8f5'); g.fillStyle = r; g.fillRect(0, 0, 512, 512); g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 3; for (let i = 0; i < 40; i++) { g.beginPath(); const x = Math.random() * 512, y = Math.random() * 512; g.moveTo(x, y); g.lineTo(x + Math.random() * 80 - 40, y + Math.random() * 30 - 15); g.stroke(); } });
-  const hielo = new THREE.Mesh(new THREE.CircleGeometry(R + 0.6, 64), new THREE.MeshToonMaterial({ map: tex })); hielo.rotation.x = -Math.PI / 2; hielo.position.y = 0.02; hielo.receiveShadow = true; e.add(hielo);
+  const hielo = new THREE.Mesh(new THREE.CircleGeometry(R + 0.6, 64), hieloPulido(tex)); hielo.rotation.x = -Math.PI / 2; hielo.position.y = 0.02; hielo.receiveShadow = true; e.add(hielo);
   for (let i = 0; i < 26; i++) { const a = i / 26 * 6.28; const p = arbol('pino', elige(['#3fae7a', '#5cc98a', '#2f9e6e']), '#7a4f2e', azar(1, 1.7)); p.position.set(Math.cos(a) * azar(R + 2, R + 6), 0, Math.sin(a) * azar(R + 2, R + 6)); e.add(p); }
   m.camara.position.set(0, 13, 10.5); m.camara.lookAt(0, 0, 0.5);
   const yo = J.criatura(J.texPet, 1.5);
@@ -35,6 +41,7 @@ export function iniciar(J) {
       vel.addScaledVector(acc, 14 * dt); vel.multiplyScalar(Math.pow(0.55, dt)); if (vel.length() > 8) vel.setLength(8);
       pos.addScaledVector(vel, dt);
       if (pos.length() > R) { pos.setLength(R); const n = _borde.copy(pos).normalize(); vel.sub(n.multiplyScalar(2 * vel.dot(n))).multiplyScalar(0.6); J.son.fx('tic'); }
+      raya.pisa(pos.x, pos.y); nieva(dt);
       yo.g.position.set(pos.x, 0, pos.y); yo.pivote.rotation.z = limita(-vel.x * 0.05, -0.3, 0.3); if (Math.abs(vel.x) > 0.3) yo.mira = vel.x < 0 ? -1 : 1;
       yo.ritmo = Math.min(1, vel.length() / 8);
       if (vel.length() > 2 && Math.random() < dt * 20) J.part.emite(_punto.set(pos.x, 0.1, pos.y), HIELO_RASPADO);

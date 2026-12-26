@@ -2,6 +2,7 @@
 import { ambiente, malla, toon, brillante, nube, estrellaGema, azar, elige, limita, suaviza } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { retira } from '../motor/recursos.js';
+import { cieloDeDraco } from '../firmas/draco.js';
 
 export const meta = { titulo: 'Torre del castillo', ayuda: 'Sube saltando por las plataformas de la torre de Isla Draco. Muévete a los lados y junta estrellas.', tiempo: 60, vidas: 3, factor: 11, tope: 30000, musica: [[0, 2, 4, 7, 9, 7, 4, 2], 294, 132] };
 
@@ -12,10 +13,11 @@ const COLOR_DE_PLATAFORMA = { fija: '#ff8fc5', mueve: '#7ee08a', rompe: '#ffb347
 const PUNTOS = { porMetro: 6, estrella: 25 };
 
 const _punto = new THREE.Vector3();
+const CIELO = ['#3a2d6b', '#9a7bd0', '#ffd6ec'];
 
 export function iniciar(J) {
   const m = J.m, escena = J.escena;
-  ambiente(m, { cielo: ['#3a2d6b', '#9a7bd0', '#ffd6ec'], niebla: '#b8a0e0', cerca: 18, lejos: 60, sombras: false });
+  ambiente(m, { cielo: CIELO, cieloVivo: cieloDeDraco(CIELO, { desde: 0.52 }), niebla: '#b8a0e0', cerca: 18, lejos: 60, sombras: false });
   escena.add(malla('cil', toon('#a8a0c0'), [0, 50, -3.2], [3.4, 120, 3.4], false));
   for (let i = 0; i < 40; i++) escena.add(malla('caja', brillante('#ffd08a', 1.4), [azar(-2.5, 2.5), i * 3 + 2, -0.2], [0.4, 0.7, 0.05], false)); // ventanas
   for (let i = 0; i < 14; i++) {

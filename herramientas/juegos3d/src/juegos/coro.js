@@ -1,14 +1,17 @@
 // Ciudad Coralina · Coro de caracolas
 import { ambiente, suelo, malla, fundidas, toon, azar, elige, texPatron } from '../kit.js';
 import { THREE } from '../nucleo.js';
+import { bajoElMar, cieloBajoElAgua } from '../firmas/coralina.js';
 
 const _punto = new THREE.Vector3();
 const BURBUJA = { color: '#ffffff', n: 1, vel: 0.6, sube: 1, gravedad: -1.5, vida: 2, tam: 0.14 };
+const CIELO = ['#0a6b9c', '#2fb3d9', '#9ff0ff'];
 export const meta = { titulo: 'Coro de caracolas', ayuda: 'Las caracolas cantan una melodía: escucha, mira cuáles brillan y repítela en el mismo orden.', tiempo: 120, vidas: 3, factor: 9, tope: 30000 };
 export function iniciar(J) {
   const m = J.m, e = J.escena;
-  ambiente(m, { cielo: ['#0a6b9c', '#2fb3d9', '#9ff0ff'], niebla: '#3fb8d9', cerca: 12, lejos: 50, luzCielo: 0xc8f6ff, luzSuelo: 0x2a6f8f, sol: 0xc8f6ff, hemi: 1.8 });
-  suelo(m, '#f0d9a8', { map: texPatron('#f0d9a8', ['#e6c98f', '#ffffff', '#ffb3c1'], 256, 70, 6) });
+  ambiente(m, { cielo: CIELO, cieloVivo: cieloBajoElAgua(CIELO), niebla: '#3fb8d9', cerca: 12, lejos: 50, luzCielo: 0xc8f6ff, luzSuelo: 0x2a6f8f, sol: 0xc8f6ff, hemi: 1.8 });
+  const arena = texPatron('#f0d9a8', ['#e6c98f', '#ffffff', '#ffb3c1'], 256, 70, 6);
+  suelo(m, '#f0d9a8', { map: arena, material: bajoElMar(J, { arena }).material });
   m.camara.position.set(0, 6.5, 8.5); m.camara.lookAt(0, 0.6, 0);
   const COL = ['#ff8fc5', '#ffd23f', '#7ee08a', '#b197fc'], NOT = [392, 494, 587, 698];
   const POS = [[-3, 0, 0.6], [-1, 0, -1.2], [1, 0, -1.2], [3, 0, 0.6]];

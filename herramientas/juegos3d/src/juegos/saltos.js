@@ -2,6 +2,7 @@
 import { ambiente, suelo, malla, toon, brillante, nube, estrellaGema, azar, elige } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { retira } from '../motor/recursos.js';
+import { cieloDeHeroes } from '../firmas/heroes.js';
 
 export const meta = { titulo: 'Saltos de héroe', ayuda: 'Mantén presionado para cargar el salto y suelta para brincar a la siguiente columna. Caer en el centro da puntos dobles.', tiempo: 60, vidas: 3, factor: 11, tope: 30000, musica: [[0, 4, 7, 11, 12, 7, 4, 2], 294, 110] };
 
@@ -10,6 +11,7 @@ const CARGA_POR_SEGUNDO = 0.75;
 const ALTURA_DE_PIE = 0.2;
 const RADIO_DEL_CENTRO = 0.28;    // caer así de cerca del centro da puntos dobles
 const PUNTOS = { columna: 20, centro: 40, estrella: 25 };
+const CIELO = ['#4f9dff', '#d6ecff', '#fff7e0'];
 const COLORES_DE_COLUMNA = ['#ffd23f', '#ff8fc5', '#8fd3ff', '#b197fc'];
 const ESTILO_DE_BARRA = 'position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:40%;height:3.4vmin;border-radius:99px;background:rgba(255,255,255,.85);border:.5vmin solid #fff;overflow:hidden;box-shadow:0 .6vmin 0 rgba(74,53,82,.25)';
 const ESTILO_DE_CARGA = 'display:block;height:100%;width:0;background:linear-gradient(90deg,#7ee08a,#ffd23f,#ff6b6b)';
@@ -18,7 +20,7 @@ const _punto = new THREE.Vector3();
 
 export function iniciar(J) {
   const m = J.m, escena = J.escena;
-  ambiente(m, { cielo: ['#4f9dff', '#d6ecff', '#fff7e0'], niebla: '#e6f2ff', cerca: 18, lejos: 70, sombraTam: 16 });
+  ambiente(m, { cielo: CIELO, cieloVivo: cieloDeHeroes(CIELO), niebla: '#e6f2ff', cerca: 18, lejos: 70, sombraTam: 16 });
   suelo(m, '#7fd17f', { y: -6 });
   for (let i = 0; i < 10; i++) {
     const n = nube(azar(2, 3.5));

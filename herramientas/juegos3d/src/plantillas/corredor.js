@@ -35,6 +35,7 @@ const _punto = new THREE.Vector3();
  *   modo: 'correr' (por omisión), 'volar' o 'nadar' · trote: false si va en vehículo · montura(J): el vehículo
  *   ambiente, suelo, motas, pisoY, pista, pistaMotas, pistaVisible: el terreno
  *   texSuelo, repiteSuelo, texPista: texturas propias para el suelo (y cuántas veces se repite) y para la pista
+ *   materialDelSuelo(texSuelo): material propio para el suelo (un suelo con firma); recibe su textura
  *   obstaculos: [{ crear(J), alto (se salta si se pasa de ahí), salta: false (no se puede saltar), largo, anima(o, t, dt) }]
  *   premio(J), animaPremio(o, t, dt) (por omisión gira), aro(J), ptsPremio, colorBrillo
  *   decorar(J, lado), decorY, decoradoOrientado: true si las piezas ya vienen giradas · extraEscena(J)
@@ -51,7 +52,8 @@ export function corredor(J, cfg) {
   const texSuelo = cfg.texSuelo || texPatron(cfg.suelo || '#bfe6ff', cfg.motas || ['#ffffff'], 256, 60, 6);
   const repiteSuelo = cfg.repiteSuelo || REPITE_EL_SUELO;
   texSuelo.repeat.set(repiteSuelo, repiteSuelo);
-  suelo(m, '#ffffff', { map: texSuelo, y: pisoY, ancho: LADO_DEL_SUELO, largo: LADO_DEL_SUELO });
+  const material = cfg.materialDelSuelo ? cfg.materialDelSuelo(texSuelo) : null;
+  suelo(m, '#ffffff', { map: texSuelo, material, y: pisoY, ancho: LADO_DEL_SUELO, largo: LADO_DEL_SUELO });
   const texPista = cfg.texPista || texPatron(cfg.pista || '#ffffff', cfg.pistaMotas || ['#ffe3f1'], 128, 20, 5);
   texPista.repeat.set(1, 40);
   if (cfg.pistaVisible !== false) {

@@ -5,7 +5,7 @@
 //   2. lógica del juego y de sus actores                    5. dibujo
 //   3. música, partículas y cámara de cine                  6. medida de rendimiento
 import * as THREE from 'three/webgpu';
-import { pass } from 'three/tsl';
+import { pass, screenUV } from 'three/tsl';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 import { guardaAjustes, leeAjustes } from './motor/ajustes.js';
 import { Cine } from './motor/cine.js';
@@ -46,6 +46,8 @@ export class Motor {
     this.tiempoReal = 0;
     this.pausa = false;
     this.sol = this.domo = this.hemi = null;
+    this.post = null;       // pase de pantalla completa: { tuberia, escena, resplandor }
+    this._deforma = null;   // ver ponDeformacion
     this._rayo = new THREE.Raycaster();
     this._rayo.layers.enableAll(); // también alcanza a las mallas que se dibujan por lote
     this._ultimoCuadro = 0;
@@ -93,19 +95,34 @@ export class Motor {
     }
   }
 
-  /** El resplandor (bloom) es un pase de pantalla completa: solo se arma si el perfil lo pide. */
+  /**
+   * El pase de pantalla completa: el resplandor (bloom) y, si el juego la pidió, la imagen que tiembla.
+   * Solo se arma si el perfil de calidad lo permite.
+   */
   _preparaResplandor(encendido) {
-    if (!encendido) { this.post = null; return; }
+    if (!encendido) { this._sueltaElPase(); return; }
     if (this.post) return;
     try {
       const tuberia = new THREE.RenderPipeline(this.render);
-      const color = pass(this.escena, this.vista).getTextureNode('output');
-      tuberia.outputNode = color.add(bloom(color, RESPLANDOR.fuerza, RESPLANDOR.radio, RESPLANDOR.umbral));
-      this.post = tuberia;
+      const escena = pass(this.escena, this.vista);
+      let color = escena.getTextureNode('output');
+      if (this._deforma) color = color.sample(this._deforma(screenUV));
+      const resplandor = bloom(color, RESPLANDOR.fuerza, RESPLANDOR.radio, RESPLANDOR.umbral);
+      tuberia.outputNode = color.add(resplandor);
+      this.post = { tuberia, escena, resplandor };
     } catch (error) {
       console.warn('Sin resplandor:', error);
       this.post = null;
     }
+  }
+
+  _sueltaElPase() {
+    if (!this.post) return;
+    const { tuberia, escena, resplandor } = this.post;
+    resplandor.dispose();
+    escena.dispose();
+    tuberia.dispose();
+    this.post = null;
   }
 
   _ajustaTamano() {
@@ -134,6 +151,19 @@ export class Motor {
     this.domo = domo;
     this.hemi = hemi;
     this._ajustaSombraDelSol();
+  }
+
+  /**
+   * Hace temblar la imagen final (aire caliente, agua, espejismo). `deforma` recibe el punto de la pantalla (nodo
+   * de dos números, de 0 a 1) y devuelve de qué punto tomar el color; `null` la deja quieta.
+   * Viaja en el pase de pantalla completa, así que en la calidad más baja no se ve: el juego sigue igual.
+   */
+  ponDeformacion(deforma) {
+    if (deforma === this._deforma) return;
+    this._deforma = deforma;
+    this._sueltaElPase();
+    this._preparaResplandor(this.rendimiento.perfil.resplandor);
+    this._redibuja = true;
   }
 
   agrega(actor) { this.activos.push(actor); return actor; }
@@ -166,6 +196,7 @@ export class Motor {
     this.son.alto();
     this.hud.reinicia();
     liberaEscena(this.escena);
+    this.ponDeformacion(null);
     this.sol = this.domo = this.hemi = null;
     this.lotes.reinicia();
     this.particulas.reinicia();
@@ -212,7 +243,7 @@ export class Motor {
 
     this.escena.updateMatrixWorld();
     this.lotes.sincroniza();
-    if (this.post) this.post.render(); else this.render.render(this.escena, this.vista);
+    if (this.post) this.post.tuberia.render(); else this.render.render(this.escena, this.vista);
     this._redibuja = false;
     if (this.alDibujar) { const avisa = this.alDibujar; this.alDibujar = null; avisa(this.canvas); }
     if (!this.pausa) this.rendimiento.mide(dtReal);

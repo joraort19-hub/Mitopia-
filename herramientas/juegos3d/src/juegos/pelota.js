@@ -2,11 +2,15 @@
 import { ambiente, suelo, malla, toon, brillante, texImagen, azar, elige, limita, texCanvas } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { comparte, retira } from '../motor/recursos.js';
+import { banderines, cieloDeHeroes } from '../firmas/heroes.js';
 
 export const meta = { titulo: 'Gol de héroe', ayuda: 'Toca dentro de la portería para patear. Al portero le cuesta llegar a las esquinas, y los aros dorados dan puntos extra.', tiempo: 60, factor: 10, tope: 30000, musica: [[0, 4, 7, 4, 9, 7, 4, 2], 262, 120] };
 
 const PORTERIA = { ancho: 7, alto: 2.8, z: -8 };
 const PORTEROS = ['zarpon', 'rino', 'trompo', 'krok', 'jabato'];
+const CIELO = ['#4f9dff', '#cfe8ff', '#fff7e0'];
+/** Dos cordones de banderines sobre la tribuna, que se juntan al centro. */
+const TENDIDOS = [[[-15, 7.4, -15.2], [0, 6.2, -15.2]], [[0, 6.2, -15.2], [15, 7.4, -15.2]]];
 const COLORES_DE_TRIBUNA = ['#ff6b6b', '#4dabf7', '#ffd23f', '#7ee08a'];
 const DURACION_DEL_TIRO = 0.62;  // segundos de vuelo del balón
 const ALCANCE_DEL_PORTERO = 1.05;          // metros a cada lado
@@ -40,7 +44,8 @@ function creaBalon() {
 export async function iniciar(J) {
   const m = J.m, escena = J.escena;
   const { ancho, alto, z: fondo } = PORTERIA;
-  ambiente(m, { cielo: ['#4f9dff', '#cfe8ff', '#fff7e0'], niebla: '#e6f2ff', cerca: 30, lejos: 100, solPos: [6, 20, 14] });
+  ambiente(m, { cielo: CIELO, cieloVivo: cieloDeHeroes(CIELO), niebla: '#e6f2ff', cerca: 30, lejos: 100, solPos: [6, 20, 14] });
+  banderines(J, TENDIDOS);
   suelo(m, '#ffffff', { map: texturaDePasto() });
 
   // Portería, red y tribuna

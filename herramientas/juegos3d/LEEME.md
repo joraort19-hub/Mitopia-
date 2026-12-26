@@ -25,7 +25,7 @@ src/motor/         un módulo por oficio
   entrada.js         teclado, ratón y toque en un solo idioma
   ajustes.js         preferencias que se guardan en el aparato (calidad, ahorro de batería, vibración)
   recursos.js        qué se comparte entre partidas y qué se libera al terminar cada una
-src/firmas/        efectos con firma, un archivo por tierra (aurora.js: la aurora que ondea y la nevada)
+src/firmas/        efectos con firma: un archivo por tierra y dos compartidos, ruido.js y cielo.js (ver abajo)
 src/plantillas/    cinco moldes (corredor, atrapar, blancos, memoria, ritmo) que usan 17 de los juegos
 src/juegos/        un archivo por juego
 src/tablero/       el Gran Tablero
@@ -80,6 +80,49 @@ primero es Trineo veloz (`src/juegos/trineo.js`).
   la pieza por `"archivo": "<ruta>"` y se quita `"provisional"`, y se corre `arma.py`. El código del juego no cambia:
   solo conoce el nombre de la pieza. Después toca cerrar la versión, porque la copia sin conexión lista cada pieza.
 - **Pruebas de la herramienta** (desde `teatro/`): `python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"`.
+
+## Efectos con firma
+
+Cada tierra tiene un efecto que la distingue, escrito una sola vez con nodos (TSL), que sirven igual en WebGPU y en
+WebGL2. Viven en `src/firmas/`, un archivo por tierra, y un juego los pide con una o dos líneas.
+
+| Archivo | Tierra | Qué da |
+|---|---|---|
+| `aurora.js` | Aldea Aurora | `cieloConAuroraViva`, `nevada`, `nieveQueBrilla`, `hieloPulido`, `huella` (los surcos del trineo y la raya de los patines) |
+| `coralina.js` | Ciudad Coralina | `bajoElMar` (fondo con luz que baila, rayos de sol y corriente), `cieloBajoElAgua`, `laguna` |
+| `caldera.js` | Caldera de Engranes | `campoDeLava`, `lavaDeCharco`, `laderaConLava`, `aireCaliente`, `brasas` |
+| `oasis.js` | Oasis Espejismo | `arenaConViento`, `aguaDelOasis`, `espejismo`, `polvoAlViento` |
+| `cempasuchil.js` | Pueblo Cempasúchil | `espectral` (espíritus con borde luminoso), `tapeteDePetalos`, `petalosAlViento` |
+| `draco.js` | Isla Draco | `cieloDeDraco`, `brumaEncantada` |
+| `granarbol.js` | Isla del Gran Árbol | `pradera` (pasto que se mece), `follaje` (copas que se ladean), `hojasQueCaen` |
+| `dulce.js` | Villa Dulce | `gelatinas` (se bambolean juntas), `caramelo`, `sueloDeAzucar` |
+| `heroes.js` | Ciudad de los Héroes | `cieloDeHeroes` (sol de rayos que giran), `banderines` |
+| `cielo.js` | las tierras de noche | `cieloEstrellado`: estrellas que titilan, bruma de color y estrellas fugaces |
+| `ruido.js` | todas | la textura de ruido compartida (`ruido`, `hilos`) y los `destellos` |
+
+Cómo se enchufan:
+
+- **Un cielo:** `ambiente(m, { cielo: CIELO, cieloVivo: cieloEstrellado(CIELO) })`. El efecto se calcula en la bóveda
+  de siempre: no agrega figuras.
+- **Un suelo:** `suelo(m, color, { material })` o, en los moldes, la opción `materialDelSuelo`. Los suelos que corren
+  bajo el jugador devuelven `{ material, avanza }` y el juego llama `avanza(velocidad * dt)` en cada cuadro.
+- **Algo que flota o cae** (brasas, pétalos, hojas, nieve, polvo): la función devuelve otra que se llama en cada
+  cuadro con `dt`. Usa las partículas del motor, así que no agrega llamadas de dibujo.
+- **La imagen que tiembla** (aire caliente, corriente del mar, espejismo): `J.m.ponDeformacion(deforma)` tuerce la
+  imagen final. Viaja en el pase del resplandor: en la calidad más baja no se ve y el juego sigue igual. Se quita
+  sola al terminar la partida.
+- **Los moldes** aceptan un `update(J, dt, t)` propio para avanzar estos efectos.
+
+Reglas de la casa:
+
+- Las medidas de cada efecto (colores, tamaños, ritmos) van en una constante con nombre al inicio de su archivo.
+- El ruido sale de una textura pequeña que se pinta una vez (`ruido.js`), no de cuentas largas en el sombreador:
+  cuesta menos en un celular.
+- Un material que varios objetos comparten se guarda con `comparte` y así sigue entrando a los lotes; uno que
+  cambia por objeto (un espíritu que se desvanece) es propio y se libera con la partida.
+- Un efecto nuevo se prueba en las dos vías: `node prueba/juegos.cjs <juego>` y otra vez con `--webgpu`.
+
+Pendiente de la propuesta original: el contorno de tinta y los reflejos con mapa de entorno.
 
 ## Compilar
 

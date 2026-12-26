@@ -2,6 +2,7 @@
 import { ambiente, malla, toon, arbol, azar, elige } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { comparte, retira } from '../motor/recursos.js';
+import { laguna } from '../firmas/coralina.js';
 
 export const meta = { titulo: 'Conchas saltarinas', ayuda: 'Lanza conchas planas sobre la laguna. Detén la barra de fuerza en la zona dorada para que reboten muchas veces.', tiempo: 60, factor: 11, tope: 30000, musica: [[0, 2, 4, 7, 9, 12, 9, 7], 262, 96] };
 
@@ -10,6 +11,8 @@ const COLORES_DE_CONCHA = ['#ff8fc5', '#ffd23f', '#b197fc', '#ffffff'];
 const GEOMETRIA_DE_ONDA = comparte(new THREE.RingGeometry(0.3, 0.42, 32));
 const ESTILO_DE_BARRA = 'position:absolute;left:50%;bottom:13%;transform:translateX(-50%);width:56%;height:4.5vmin;border-radius:99px;background:linear-gradient(90deg,#9ee39b 0 62%,#ffd23f 62% 78%,#ff8fc5 78% 100%);border:.6vmin solid #fff;box-shadow:0 .6vmin 0 rgba(74,53,82,.25)';
 const ESTILO_DE_AGUJA = 'position:absolute;top:-1.2vmin;width:1.4vmin;height:6.5vmin;background:#5a4566;border-radius:99px;border:.4vmin solid #fff;left:0';
+
+const Z_DE_LA_ORILLA = 2; // donde la arena de la playa toca el agua
 
 const _punto = new THREE.Vector3();
 
@@ -24,10 +27,10 @@ function rebotesCon(fuerza) {
 export function iniciar(J) {
   const m = J.m, escena = J.escena;
   ambiente(m, { cielo: ['#57b8ff', '#bdeaff', '#fff4e0'], niebla: '#cdeeff', cerca: 30, lejos: 120 });
-  const agua = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshToonMaterial({ color: '#4fc3e8', emissive: new THREE.Color('#1a6f9a'), emissiveIntensity: 0.15 }));
+  const agua = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), laguna(Z_DE_LA_ORILLA));
   agua.rotation.x = -Math.PI / 2;
   agua.receiveShadow = true;
-  const playa = malla('caja', toon('#f3dca0'), [0, -0.3, 6], [40, 0.8, 8], false);
+  const playa = malla('caja', toon('#f3dca0'), [0, -0.3, Z_DE_LA_ORILLA + 4], [40, 0.8, 8], false);
   playa.receiveShadow = true;
   escena.add(agua, playa);
   for (let i = 0; i < 10; i++) {
@@ -113,7 +116,6 @@ export function iniciar(J) {
         onda.o.material.opacity = 1 - onda.edad;
         if (onda.edad > 1) { retira(onda.o); ondas.splice(i, 1); }
       }
-      agua.material.emissiveIntensity = 0.15 + Math.sin(t) * 0.03;
     },
   };
 }

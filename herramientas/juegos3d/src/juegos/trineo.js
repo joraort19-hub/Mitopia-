@@ -5,7 +5,7 @@ import { corredor } from '../plantillas/corredor.js';
 import { malla, toon, azar, elige, texCanvas } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { abreTeatro } from '../motor/teatro.js';
-import { cieloConAuroraViva, nevada } from '../firmas/aurora.js';
+import { cieloConAuroraViva, huella, nevada, nieveQueBrilla } from '../firmas/aurora.js';
 
 export const meta = { titulo: 'Trineo veloz', ayuda: 'Baja la colina nevada: esquiva pinos y muñecos, salta los troncos y junta estrellas.', tiempo: 70, vidas: 3, factor: 14, tope: 30000, musica: [[0, 4, 7, 12, 7, 4, 9, 7], 330, 132] };
 
@@ -23,6 +23,7 @@ const TELON_DE_LA_SIERRA = { radio: 150, alto: 30, base: -9.5 };
 const GIRO_HACIA_LA_PISTA = 0.5;      // radianes que el decorado de los lados se vuelve hacia quien baja
 const BOSQUE_DE_ATRAS = 0.65;         // de cada 10 pinos del borde, cuántos llevan otro más lejos
 const HALO_DE_ESTRELLA = '#ffcf5c';
+const ALTURA_QUE_DEJA_HUELLA = 0.05;  // por encima de esto el trineo va en el aire
 const FAROL = { alto: 3.5, cada: 13, alturaDeLaLlama: 0.83, luz: '#ffb261' };
 
 /** El trineo: dos patines curvos, travesaños y asiento. Va pegado a la criatura. */
@@ -97,11 +98,13 @@ const NIEVE_AL_PASO = { color: '#ffffff', n: 1, vel: 2, dir: new THREE.Vector3(0
 
 export async function iniciar(J) {
   const teatro = await abreTeatro('trineo', PIEZAS, LUZ_DE_LUNA);
-  const nieva = nevada(J);
+  const nieva = nevada(J), surcos = huella(J);
+  let nieve;
   return corredor(J, {
     trote: false, montura: trineo,
     ambiente: NOCHE,
     texSuelo: teatro.mosaico('nieve'), repiteSuelo: 9, texPista: texturaDeLaPista(),
+    materialDelSuelo: (dibujo) => (nieve = nieveQueBrilla({ dibujo })).material,
     obstaculos: [
       { crear: () => teatro.recorte('pino-a', 3.2), salta: false },
       { crear: () => teatro.recorte('muneco-de-nieve', 2.1), salta: false },
@@ -120,8 +123,12 @@ export async function iniciar(J) {
     },
     colorBrillo: ['#ffffff', '#bfe6ff', '#ffd23f'],
     update: (_, dt, t, s) => {
+      const avance = s.vel * dt;
       nieva(dt, s.vel);
-      if (J.jugando && s.y < 0.05 && Math.random() < dt * (20 + s.vel)) J.part.emite(_rocio.set(s.x + (Math.random() - 0.5) * 0.9, 0.12, 0.5), NIEVE_AL_PASO);
+      nieve.avanza(avance);
+      surcos.corre(avance);
+      surcos.pisa(s.x, 0, s.y < ALTURA_QUE_DEJA_HUELLA);
+      if (J.jugando && s.y < ALTURA_QUE_DEJA_HUELLA && Math.random() < dt * (20 + s.vel)) J.part.emite(_rocio.set(s.x + (Math.random() - 0.5) * 0.9, 0.12, 0.5), NIEVE_AL_PASO);
     },
   });
 }

@@ -2,6 +2,7 @@
 import { ambiente, suelo, malla, toon, arbol, hongo, nube, azar, elige } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { retira } from '../motor/recursos.js';
+import { caramelo, gelatinas, sueloDeAzucar } from '../firmas/dulce.js';
 
 export const meta = { titulo: 'Torre de gelatina', ayuda: 'Apila gelatinas lo más alto que puedas: toca para soltar cada una. Lo que sobresale, se cae. ¡Si atinas exacto, crece!', tiempo: 90, factor: 10, tope: 30000, musica: [[0, 4, 7, 9, 12, 9, 7, 4], 349, 112] };
 
@@ -18,9 +19,10 @@ const _punto = new THREE.Vector3();
 export function iniciar(J) {
   const m = J.m, escena = J.escena;
   ambiente(m, { cielo: ['#ff9ad1', '#ffd6ec', '#fff3c4'], niebla: '#ffe0f0', cerca: 20, lejos: 70, luzSuelo: 0xffb6d5, sombraTam: 14 });
-  suelo(m, '#ffd6ec');
+  suelo(m, '#ffd6ec', { material: sueloDeAzucar('#ffd6ec') });
+  const tarro = gelatinas(); // todas las gelatinas de la torre se bambolean juntas
   for (let i = 0; i < 14; i++) {
-    const adorno = Math.random() < 0.5 ? arbol('dulce', elige(COLORES), '#fff', azar(1.2, 2)) : hongo(elige(['#ff6fa5', '#ffb347', '#b197fc']), azar(1.2, 2.2));
+    const adorno = Math.random() < 0.5 ? arbol('dulce', caramelo(elige(COLORES)), '#fff', azar(1.2, 2)) : hongo(elige(['#ff6fa5', '#ffb347', '#b197fc']), azar(1.2, 2.2));
     const angulo = azar(Math.PI + 0.35, 2 * Math.PI - 0.35), radio = azar(7, 14);
     adorno.position.set(Math.cos(angulo) * radio, 0, Math.sin(angulo) * radio - 3);
     escena.add(adorno);
@@ -34,11 +36,9 @@ export function iniciar(J) {
   const yo = J.criatura(J.texPet, 1.5);
   yo.g.position.set(-3.6, 0, 2);
 
-  /** Una gelatina: caja translúcida con un brillo arriba. Su tamaño va en la escala, así todas comparten figura. */
+  /** Una gelatina: caja translúcida. Su tamaño va en la escala, así todas comparten figura. */
   function creaGelatina(ancho, fondo, color) {
-    const material = toon(color, { emisivo: color, intensidad: 0.12, transparente: true, opacidad: 0.92, unico: true });
-    const caja = malla('caja', material, [0, 0, 0], [ancho, ALTO_DE_GELATINA, fondo]);
-    caja.add(malla('caja', toon('#ffffff', { transparente: true, opacidad: 0.35 }), [0, 0.32, 0], [0.92, 0.12, 0.92], false));
+    const caja = malla('caja', tarro.de(color), [0, 0, 0], [ancho, ALTO_DE_GELATINA, fondo]);
     escena.add(caja);
     return { caja, ancho, fondo, color };
   }
@@ -107,6 +107,8 @@ export function iniciar(J) {
     }
     actual.ancho = ancho;
     actual.fondo = fondo;
+    actual.caja.scale.set(ancho, ALTO_DE_GELATINA, fondo); // si se recortó, ya con su medida nueva
+    tarro.sacude();
     J.sumar(10 + piso);
     yo.apretar(0.8);
     J.part.emite(_punto.copy(posicion).setY(posicion.y + ALTO_DE_GELATINA / 2), { color: [actual.color, '#ffffff'], n: 10, vel: 3, forma: 'estrella' });
@@ -140,10 +142,7 @@ export function iniciar(J) {
         trozo.caja.rotation.z += trozo.giro * dt;
         if (trozo.caja.position.y < -6) { retira(trozo.caja); cayendo.splice(i, 1); }
       }
-      for (let i = 0; i < pila.length; i++) { // la torre tiembla como gelatina
-        const gelatina = pila[i], temblor = 1 + Math.sin(t * 6 - i * 0.6) * 0.012;
-        gelatina.caja.scale.set(gelatina.ancho * temblor, ALTO_DE_GELATINA / temblor, gelatina.fondo * temblor);
-      }
+      tarro.avanza(t);
       camaraY += (alturaDelPiso(piso) + 2.7 - camaraY) * Math.min(1, dt * 3);
       m.camara.position.set(Math.sin(t * 0.25) * 2 + 6, camaraY + 3.5, 9);
       m.camara.lookAt(0, camaraY - 1.5, 0);

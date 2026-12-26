@@ -11,7 +11,7 @@ import { Titere } from './motor/titere.js';
 // ---------------------------------------------------------------- materiales con sombreado de caricatura
 let _degradado = null;
 /** Cuatro tonos de luz, sin transición entre ellos: da el sombreado plano de caricatura. */
-function degradado() {
+export function degradado() {
   if (_degradado) return _degradado;
   const tonos = new Uint8Array([90, 90, 90, 255, 175, 175, 175, 255, 235, 235, 235, 255, 255, 255, 255, 255]);
   _degradado = new THREE.DataTexture(tonos, 4, 1, THREE.RGBAFormat);
@@ -77,15 +77,21 @@ export function texPatron(base, puntos, tam = 256, n = 40, r = 8, forma = 'circu
 }
 
 // ---------------------------------------------------------------- escena base: cielo, luces, niebla
+export const RADIO_DE_LA_BOVEDA = 180;
+
 /**
  * Cielo, niebla y luces de una escena: luz de cielo y de rebote del suelo más un sol con sombra suave.
- * Opciones: cielo [arriba, medio, abajo], niebla, cerca, lejos, luzCielo, luzSuelo, hemi, sol, solFuerza, solPos,
- * sombras (false las quita) y sombraTam (medio lado del área que recibe sombra).
+ * Opciones: cielo [arriba, medio, abajo], cieloVivo (material propio para la bóveda: un cielo con firma), niebla,
+ * cerca, lejos, luzCielo, luzSuelo, hemi, sol, solFuerza, solPos, sombras (false las quita) y sombraTam (medio lado
+ * del área que recibe sombra).
  */
 export function ambiente(m, op = {}) {
   const escena = m.escena;
   const cielo = op.cielo || ['#7ec8ff', '#cdeaff', '#fff2fa'];
-  const domo = new THREE.Mesh(new THREE.SphereGeometry(180, 32, 16), new THREE.MeshBasicMaterial({ map: texCielo(...cielo), side: THREE.BackSide, fog: false, depthWrite: false }));
+  const materialDelCielo = op.cieloVivo || new THREE.MeshBasicMaterial({ map: texCielo(...cielo) });
+  // La bóveda se ve por dentro, queda detrás de todo y la niebla no la tapa.
+  Object.assign(materialDelCielo, { side: THREE.BackSide, fog: false, depthWrite: false });
+  const domo = new THREE.Mesh(new THREE.SphereGeometry(RADIO_DE_LA_BOVEDA, 32, 16), materialDelCielo);
   domo.renderOrder = -1;
   escena.add(domo);
   escena.fog = new THREE.Fog(op.niebla || cielo[1], op.cerca ?? 30, op.lejos ?? 120);
@@ -104,8 +110,9 @@ export function ambiente(m, op = {}) {
   return { domo, sol, hemi };
 }
 
+/** Piso de la escena. Opciones: map (textura), material (uno propio: un suelo con firma), ancho, largo, y. */
 export function suelo(m, color, op = {}) {
-  const material = op.map ? new THREE.MeshToonMaterial({ color, map: op.map, gradientMap: degradado() }) : toon(color);
+  const material = op.material || (op.map ? new THREE.MeshToonMaterial({ color, map: op.map, gradientMap: degradado() }) : toon(color));
   const piso = new THREE.Mesh(new THREE.PlaneGeometry(op.ancho || 200, op.largo || 200), material);
   piso.rotation.x = -Math.PI / 2;
   piso.receiveShadow = true;
@@ -169,13 +176,21 @@ export function fundidas(piezas) {
   geometria.setIndex(indices);
   return geometria;
 }
+/**
+ * Árbol de figuras simples.
+ * @param {string} tipo 'pino', 'bola', 'palmera' o 'dulce'
+ * @param {string|THREE.Material} c1 color de la copa, o un material propio para ella (una copa con firma)
+ * @param {string} c2 color del tronco
+ * @param {number} s tamaño
+ */
 export function arbol(tipo = 'pino', c1 = '#5cc98a', c2 = '#8a5a3c', s = 1) {
   const g = new THREE.Group();
+  const copa = typeof c1 === 'string' ? toon(c1) : c1;
   g.add(malla('cil', toon(c2), [0, 0.5 * s, 0], [0.18 * s, 1 * s, 0.18 * s]));
-  if (tipo === 'pino') { for (let i = 0; i < 3; i++) g.add(malla('cono', toon(c1), [0, (1.1 + i * 0.7) * s, 0], [(1.1 - i * 0.28) * s, 1.1 * s, (1.1 - i * 0.28) * s])); }
-  else if (tipo === 'bola') { g.add(malla('esferaB', toon(c1), [0, 1.6 * s, 0], 0.9 * s)); g.add(malla('esferaB', toon(c1), [0.5 * s, 1.3 * s, 0.2 * s], 0.6 * s)); g.add(malla('esferaB', toon(c1), [-0.45 * s, 1.35 * s, -0.1 * s], 0.55 * s)); }
-  else if (tipo === 'palmera') { g.children[0].scale.set(0.14 * s, 2.4 * s, 0.14 * s); g.children[0].position.y = 1.2 * s; for (let i = 0; i < 6; i++) { const h = malla('esfera', toon(c1), [0, 2.4 * s, 0], [1.2 * s, 0.12 * s, 0.35 * s]); h.rotation.y = (i / 6) * Math.PI * 2; h.rotation.z = -0.35; h.geometry = G.esfera; h.position.x = Math.cos(h.rotation.y) * 0.6 * s; h.position.z = -Math.sin(h.rotation.y) * 0.6 * s; g.add(h); } }
-  else if (tipo === 'dulce') { g.children[0].material = toon('#fff'); g.add(malla('esfera', toon(c1), [0, 1.5 * s, 0], [0.9 * s, 0.9 * s, 0.25 * s])); g.add(malla('toro', toon('#fff'), [0, 1.5 * s, 0.05 * s], [0.6 * s, 0.6 * s, 0.6 * s])); }
+  if (tipo === 'pino') { for (let i = 0; i < 3; i++) g.add(malla('cono', copa, [0, (1.1 + i * 0.7) * s, 0], [(1.1 - i * 0.28) * s, 1.1 * s, (1.1 - i * 0.28) * s])); }
+  else if (tipo === 'bola') { g.add(malla('esferaB', copa, [0, 1.6 * s, 0], 0.9 * s)); g.add(malla('esferaB', copa, [0.5 * s, 1.3 * s, 0.2 * s], 0.6 * s)); g.add(malla('esferaB', copa, [-0.45 * s, 1.35 * s, -0.1 * s], 0.55 * s)); }
+  else if (tipo === 'palmera') { g.children[0].scale.set(0.14 * s, 2.4 * s, 0.14 * s); g.children[0].position.y = 1.2 * s; for (let i = 0; i < 6; i++) { const h = malla('esfera', copa, [0, 2.4 * s, 0], [1.2 * s, 0.12 * s, 0.35 * s]); h.rotation.y = (i / 6) * Math.PI * 2; h.rotation.z = -0.35; h.geometry = G.esfera; h.position.x = Math.cos(h.rotation.y) * 0.6 * s; h.position.z = -Math.sin(h.rotation.y) * 0.6 * s; g.add(h); } }
+  else if (tipo === 'dulce') { g.children[0].material = toon('#fff'); g.add(malla('esfera', copa, [0, 1.5 * s, 0], [0.9 * s, 0.9 * s, 0.25 * s])); g.add(malla('toro', toon('#fff'), [0, 1.5 * s, 0.05 * s], [0.6 * s, 0.6 * s, 0.6 * s])); }
   return g;
 }
 export function roca(color = '#a99bb8', s = 1) { const r = malla('dodeca', toon(color), [0, 0.4 * s, 0], [s, 0.75 * s, s * 0.9]); r.rotation.set(Math.random(), Math.random() * 3, 0); return r; }

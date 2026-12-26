@@ -68,7 +68,8 @@ function texturaDelDorso() {
 
 /**
  * @param {object} J la partida
- * @param {object} cfg caras (una textura por pareja), mesa (color), chispas (colores), ambiente, extraEscena(J)
+ * @param {object} cfg caras (una textura por pareja), mesa (color), chispas (colores), ambiente, extraEscena(J),
+ *   update(J, dt, t): efectos propios del juego en cada cuadro
  */
 export function memoria(J, cfg) {
   const m = J.m, escena = J.escena;
@@ -161,6 +162,7 @@ export function memoria(J, cfg) {
       }
       m.camara.position.x = Math.sin(t * 0.3) * 0.4; // la cámara se mece apenas
       m.camara.lookAt(0, 0, 0.3);
+      if (cfg.update) cfg.update(J, dt, t);
     },
   };
 }

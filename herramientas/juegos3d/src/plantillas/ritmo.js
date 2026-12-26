@@ -33,7 +33,8 @@ function componeCancion(duracion, tiempoPorNota) {
 /**
  * @param {object} J la partida
  * @param {object} cfg bpm, vel (unidades por segundo), notas (cuatro frecuencias), timbre, colores, pista (color),
- *   crearNota(carril, J), golpeSonido(J, carril), amigo (textura de una criatura que acompaña), ambiente, extraEscena(J)
+ *   crearNota(carril, J), golpeSonido(J, carril), amigo (textura de una criatura que acompaña), ambiente, extraEscena(J),
+ *   update(J, dt, t): efectos propios del juego en cada cuadro
  */
 export function ritmo(J, cfg) {
   const m = J.m, escena = J.escena;
@@ -101,7 +102,7 @@ export function ritmo(J, cfg) {
 
   return {
     empieza() { inicio = m.tiempo; },
-    update(dt) {
+    update(dt, t) {
       const ahora = reloj();
       for (const nota of notas) {
         if (nota.lista) continue;
@@ -125,6 +126,7 @@ export function ritmo(J, cfg) {
         circulo.boton.scale.set(0.62 + circulo.luz * 0.12, 0.12, 0.62 + circulo.luz * 0.12);
       }
       if (J.jugando && pendientes === 0) J.fin('meta');
+      if (cfg.update) cfg.update(J, dt, t);
     },
   };
 }

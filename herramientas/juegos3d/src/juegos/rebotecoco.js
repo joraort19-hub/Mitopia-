@@ -1,7 +1,8 @@
 // Isla del Gran Árbol · Pelota de la aldea
-import { ambiente, suelo, malla, toon, brillante, arbol, hongo, nube, estrellaGema, azar, elige, limita, suaviza } from '../kit.js';
+import { ambiente, suelo, malla, toon, arbol, hongo, nube, estrellaGema, azar, elige, limita, suaviza } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { retira } from '../motor/recursos.js';
+import { follaje, hojasQueCaen, pradera } from '../firmas/granarbol.js';
 
 const _bajoLaPelota = new THREE.Vector3();
 export const meta = { titulo: 'Pelota de la aldea', ayuda: 'Que la pelota no toque el pasto: muévete debajo para rebotarla con la cabeza. Si la pelota toca una estrella, ¡puntos extra!', tiempo: 60, vidas: 3, factor: 12, tope: 30000, musica: [[0, 4, 7, 12, 9, 7, 4, 2], 330, 118] };
@@ -9,7 +10,10 @@ export function iniciar(J) {
   const m = J.m, e = J.escena, ANCHO = 6.5;
   ambiente(m, { cielo: ['#7ec8ff', '#d6f0ff', '#fff6d6'], niebla: '#e6f6ff', cerca: 20, lejos: 70 });
   suelo(m, '#9ee39b');
-  for (let i = 0; i < 12; i++) { const a = elige([() => arbol('bola', elige(['#5cc98a', '#7fd17f', '#ff8fc5']), '#8a5a3c', azar(1.2, 2)), () => hongo(elige(['#ff6fa5', '#ffb347']), azar(1, 1.8))])(); a.position.set(azar(-14, 14), 0, azar(-16, -5)); e.add(a); }
+  // El pasto deja libre la franja donde corre la criatura, para que se le vean las patas.
+  pradera(J, { matas: 3500, x: [-18, 18], z: [-26, 5], libre: (x, z) => z > -0.8 && z < 2.2 });
+  const caen = hojasQueCaen(J, { z: [-12, -2] });
+  for (let i = 0; i < 12; i++) { const a = elige([() => arbol('bola', follaje(elige(['#5cc98a', '#7fd17f', '#ff8fc5'])), '#8a5a3c', azar(1.2, 2)), () => hongo(elige(['#ff6fa5', '#ffb347']), azar(1, 1.8))])(); a.position.set(azar(-14, 14), 0, azar(-16, -5)); e.add(a); }
   for (let i = 0; i < 5; i++) { const n = nube(azar(1.5, 2.5)); n.position.set(azar(-16, 16), azar(10, 14), azar(-20, -10)); e.add(n); }
   m.camara.position.set(0, 4.5, 12); m.camara.lookAt(0, 4, 0);
   const yo = J.criatura(J.texPet, 1.7); yo.mirarCamara = false;
@@ -22,6 +26,7 @@ export function iniciar(J) {
   return {
     empieza() { nuevaPelota(); },
     update(dt, t) {
+      caen(dt);
       if (J.jugando) t0 += dt;
       const k = J.ent.k; if (k.izq) meta -= 13 * dt; if (k.der) meta += 13 * dt; if (J.ent.puntero.abajo) meta = J.ent.puntero.nx * ANCHO * 1.1;
       meta = limita(meta, -ANCHO, ANCHO); const xa = x; x = suaviza(x, meta, 14, dt); yo.g.position.x = x; yo.ritmo = Math.min(1, Math.abs(x - xa) / dt / 8);
