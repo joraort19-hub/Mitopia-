@@ -72,7 +72,8 @@ navegador necesitan Playwright para Node (`NODE_PATH` apuntando a donde esté in
 ## Lo que no entró
 
 - **De los efectos con firma:** el contorno de tinta y los reflejos con mapa de entorno, que la propuesta pedía
-  para todos los juegos.
+  para todos los juegos. La curva de color sigue siendo la neutra del motor, que respeta los colores de las
+  ilustraciones; no se le agregó una gradación «de cine».
 - **De los mapas con profundidad:** los otros 9 mapas y los interiores. En iPhone, inclinar el celular no mueve el
   mapa (Safari pide un permiso que no se solicita); queda el vaivén lento.
 - **Del teatro de papel:** las demás tierras, que esperan a que JROV vea la muestra.

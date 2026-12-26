@@ -34,6 +34,7 @@ datos/anclas.py    vuelve a medir esas anclas sobre las ilustraciones (img/espec
 teatro/            arma las piezas del teatro de papel de cada juego y las deja en img/teatro/<juego>/
 web/               juego.html y juego.css, las plantillas de la página
 prueba/            pruebas con Chromium (ver abajo)
+eslint.config.mjs  qué revisa `npm run revisa` en el código
 portal/            guiones antiguos que generaron las páginas juego-*.html (ya no se corren)
 ```
 
@@ -122,7 +123,9 @@ Reglas de la casa:
   cambia por objeto (un espíritu que se desvanece) es propio y se libera con la partida.
 - Un efecto nuevo se prueba en las dos vías: `node prueba/juegos.cjs <juego>` y otra vez con `--webgpu`.
 
-Pendiente de la propuesta original: el contorno de tinta y los reflejos con mapa de entorno.
+Pendiente de la propuesta original: el contorno de tinta y los reflejos con mapa de entorno. La curva de color
+sigue siendo la neutra del motor (`NeutralToneMapping`), que respeta los colores de las ilustraciones; no se le
+agregó una gradación «de cine».
 
 ## Compilar
 
@@ -146,7 +149,11 @@ node prueba/juegos.cjs trineo,coro        # solo algunos
 node prueba/juegos.cjs --webgpu           # lo mismo por WebGPU (sin la opción corren por WebGL2; tarda unos 30 minutos)
 node prueba/tablero.cjs                   # una partida completa del Gran Tablero
 node prueba/mira.cjs trineo --captura /tmp/trineo.png    # abre un juego, guarda una captura e imprime sus medidas
+npm run revisa                            # nombres sin definir o sin usar en src/ y prueba/ (unos segundos)
 ```
+
+`npm run revisa` (ESLint, con las reglas de `eslint.config.mjs`) se corre antes de compilar una versión: una
+importación que falta no la marca el compilador, y el juego que la usa no abre.
 
 `juegos.cjs` revisa en cada juego que no haya errores, que la partida dé premio, que ningún cuadro pase del
 presupuesto de llamadas de dibujo, que «Jugar otra vez» arranque sin recargar la página y que la segunda partida
