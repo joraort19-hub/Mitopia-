@@ -20,6 +20,21 @@ class Reemplaza(unittest.TestCase):
             parches.reemplaza('x;x;', 'x;', 'y;')
 
 
+class CambiosExactos(unittest.TestCase):
+    CAMBIOS = (('la variable vale 2', 'var a=1;', 'var a=2;'), ('pintar vale 3', 'S.pintar=2;', 'S.pintar=3;'))
+
+    def test_se_aplican_en_orden(self):
+        self.assertEqual(parches.aplica_cambios('var a=1;S.pintar=2;', self.CAMBIOS), 'var a=2;S.pintar=3;')
+
+    def test_correr_dos_veces_da_lo_mismo(self):
+        una_vez = parches.aplica_cambios('var a=1;S.pintar=2;', self.CAMBIOS)
+        self.assertEqual(parches.aplica_cambios(una_vez, self.CAMBIOS), una_vez)
+
+    def test_si_un_cambio_no_encuentra_su_texto_el_error_dice_cual(self):
+        with self.assertRaisesRegex(parches.ParcheNoAplica, 'pintar vale 3'):
+            parches.aplica_cambios('var a=1;', self.CAMBIOS)
+
+
 class Quita(unittest.TestCase):
     def test_quita_lo_que_sobra(self):
         self.assertEqual(parches.quita('a{}b{}c{}', 'b{}'), 'a{}c{}')

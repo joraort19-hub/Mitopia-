@@ -1,6 +1,9 @@
 // Isla del Gran Árbol · Pelota de la aldea
 import { ambiente, suelo, malla, toon, brillante, arbol, hongo, nube, estrellaGema, azar, elige, limita, suaviza } from '../kit.js';
 import { THREE } from '../nucleo.js';
+import { retira } from '../motor/recursos.js';
+
+const _bajoLaPelota = new THREE.Vector3();
 export const meta = { titulo: 'Pelota de la aldea', ayuda: 'Que la pelota no toque el pasto: muévete debajo para rebotarla con la cabeza. Si la pelota toca una estrella, ¡puntos extra!', tiempo: 60, vidas: 3, factor: 12, tope: 30000, musica: [[0, 4, 7, 12, 9, 7, 4, 2], 330, 118] };
 export function iniciar(J) {
   const m = J.m, e = J.escena, ANCHO = 6.5;
@@ -14,13 +17,14 @@ export function iniciar(J) {
   const nuevaPelota = () => { const b = new THREE.Group(); const s = malla('esfera', toon('#ffffff'), [0, 0, 0], 0.42); b.add(s); for (let i = 0; i < 3; i++) { const r = malla('toro', toon(['#ff6fa5', '#4dabf7', '#ffd23f'][i]), [0, 0, 0], [0.42, 0.42, 0.42]); r.rotation.set(i, i * 1.3, 0); r.scale.setScalar(0.43); b.add(r); } b.position.set(azar(-3, 3), 8, 0); e.add(b); pelotas.push({ o: b, v: new THREE.Vector2(azar(-1.5, 1.5), 0) }); };
   let x = 0, meta = 0, t0 = 0, rebotes = 0, estProx = 3;
   J.ent.on((ev) => { if (ev.tipo === 'toque' && J.jugando) meta = ev.nx * ANCHO * 1.1; });
-  J.hud.ayuda('Mueve a tu criatura con el dedo o las flechas'); setTimeout(() => J.hud.ayuda(''), 5000);
+  J.ayuda('Mueve a tu criatura con el dedo o las flechas');
+  J.bot = () => pelotas[0] && { p: _bajoLaPelota.set(pelotas[0].o.position.x, 1.2, 0) };   // para las pruebas: ponerse debajo
   return {
     empieza() { nuevaPelota(); },
     update(dt, t) {
       if (J.jugando) t0 += dt;
       const k = J.ent.k; if (k.izq) meta -= 13 * dt; if (k.der) meta += 13 * dt; if (J.ent.puntero.abajo) meta = J.ent.puntero.nx * ANCHO * 1.1;
-      meta = limita(meta, -ANCHO, ANCHO); const xa = x; x = suaviza(x, meta, 14, dt); yo.g.position.x = x; yo.pivote.rotation.z = limita((xa - x) * 2, -0.3, 0.3);
+      meta = limita(meta, -ANCHO, ANCHO); const xa = x; x = suaviza(x, meta, 14, dt); yo.g.position.x = x; yo.ritmo = Math.min(1, Math.abs(x - xa) / dt / 8);
       if (J.jugando && t0 > 20 && pelotas.length < 2 && Math.random() < dt * 0.15) nuevaPelota();
       const G = 9 + Math.min(5, t0 / 12);
       for (let i = pelotas.length - 1; i >= 0; i--) {
@@ -28,15 +32,15 @@ export function iniciar(J) {
         if (Math.abs(p.o.position.x) > ANCHO + 0.5) { p.v.x *= -1; p.o.position.x = Math.sign(p.o.position.x) * (ANCHO + 0.5); }
         const dx = p.o.position.x - x;
         if (p.v.y < 0 && p.o.position.y < 2.0 && p.o.position.y > 1.1 && Math.abs(dx) < 1.0 && J.jugando) {
-          p.v.y = azar(9.5, 11) + Math.min(2, t0 / 20); p.v.x = dx * 4 + azar(-0.6, 0.6); rebotes++; J.sumar(10 + Math.min(10, rebotes)); J.son.fx('salto'); yo.apretar(1);
+          p.v.y = azar(9.5, 11) + Math.min(2, t0 / 20); p.v.x = dx * 4 + azar(-0.6, 0.6); rebotes++; J.acierto(); J.sumar(10 + Math.min(10, rebotes)); J.son.fx('salto'); yo.apretar(1);
           J.part.emite(p.o.position, { color: ['#ffffff', '#ffd23f'], n: 8, vel: 3, forma: 'estrella' });
           if (rebotes % 10 === 0) J.hud.aviso(rebotes + ' rebotes', 'oro');
         }
-        for (let k2 = estrellas.length - 1; k2 >= 0; k2--) { const s = estrellas[k2]; if (s.position.distanceTo(p.o.position) < 0.9) { e.remove(s); estrellas.splice(k2, 1); J.sumar(30, s.position.clone()); J.son.fx('brillo'); J.part.emite(s.position, { color: ['#ffd23f', '#fff'], n: 16, vel: 4, forma: 'estrella' }); } }
-        if (p.o.position.y < 0.4) { e.remove(p.o); pelotas.splice(i, 1); rebotes = 0; J.golpe(p.o.position.clone()); if (J.jugando && !pelotas.length) setTimeout(() => { if (J.jugando) nuevaPelota(); }, 700); }
+        for (let k2 = estrellas.length - 1; k2 >= 0; k2--) { const s = estrellas[k2]; if (s.position.distanceTo(p.o.position) < 0.9) { estrellas.splice(k2, 1); J.sumar(30, s.position); J.son.fx('brillo'); J.part.emite(s.position, { color: ['#ffd23f', '#fff'], n: 16, vel: 4, forma: 'estrella' }); retira(s); } }
+        if (p.o.position.y < 0.4) { pelotas.splice(i, 1); rebotes = 0; J.golpe(p.o.position); retira(p.o); if (J.jugando && !pelotas.length) J.luego(0.7, () => { if (J.jugando) nuevaPelota(); }); }
       }
       if (J.jugando) { estProx -= dt; if (estProx <= 0 && estrellas.length < 3) { const s = estrellaGema('#ffd23f', 0.4); s.position.set(azar(-ANCHO, ANCHO), azar(3.5, 7), 0); e.add(s); estrellas.push(s); estProx = azar(2.5, 4.5); } }
-      estrellas.forEach((s) => (s.rotation.y += dt * 2));
+      for (const s of estrellas) s.rotation.y += dt * 2;
     },
   };
 }

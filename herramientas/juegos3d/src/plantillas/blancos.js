@@ -1,57 +1,128 @@
-// Plantilla: blancos que aparecen y se tocan (puede ser «pegarle», «iluminar» o «atrapar»)
+// Mitopía · molde de blancos: cosas que aparecen un momento y hay que tocar (pegarles, alumbrarlas o atraparlas).
 import { THREE } from '../nucleo.js';
-import { ambiente, suelo, malla, toon, azar, elige } from '../kit.js';
+import { ambiente, suelo, elige } from '../kit.js';
+import { retira } from '../motor/recursos.js';
 
+const PROBABILIDAD_DE_ESPECIAL = 0.08;
+const CADA = { alInicio: 1.0, minimo: 0.35 };  // segundos entre un blanco y el siguiente
+const TIEMPO_DE_SALIDA = 0.17;                 // lo que tarda en esconderse al acabarse su vida
+const PUNTOS_BASE = 10;
+const BONO_MAXIMO_DE_RACHA = 15;
+
+const _centro = new THREE.Vector3();
+
+/**
+ * @param {object} J la partida
+ * @param {object} cfg
+ *   ambiente, colorSuelo, camara [x, y, z], mira [x, y, z], posMascota, extraEscena(J): el lugar
+ *   lugares: lista de [x, y, z] (uno por blanco a la vez) o función que devuelve una posición
+ *   buenos, malos: [{ crear(J), anima(blanco, dt, t, asomo), datos(J), alturaClic, pts, color, alTocar(J, blanco) }]
+ *   especial: uno de premio mayor · probMalo · vida (segundos a la vista) · sep (segundos entre blancos)
+ *   multiples: a veces salen dos juntos · tolerancia: qué tan cerca hay que tocar · sonido, forma: del acierto
+ *   alTocar(J, evento): en cada toque, haya dado o no · update(J, dt, t)
+ *
+ * Cada blanco es { o, def, malo, lugar, base, edad, vida, tocado, desdeTocado, ...datos }.
+ */
 export function blancos(J, cfg) {
-  const m = J.m, e = J.escena;
+  const m = J.m, escena = J.escena;
   ambiente(m, cfg.ambiente || {});
-  if (cfg.suelo !== false) suelo(m, cfg.colorSuelo || '#9ee39b', { map: cfg.texSuelo });
+  suelo(m, cfg.colorSuelo || '#9ee39b');
   if (cfg.extraEscena) cfg.extraEscena(J);
-  const cam = cfg.camara || [0, 5.5, 10], mira = cfg.mira || [0, 1.5, 0];
-  m.camara.position.set(...cam); m.camara.lookAt(...mira);
-  const lugares = cfg.lugares; // [[x,y,z],...] o función que devuelve una posición
-  const vivos = []; let prox = 0.8, t0 = 0, combo = 0;
-  const rc = new THREE.Raycaster();
-  if (cfg.mascota !== false) { const yo = J.criatura(J.texPet, 1.6); yo.g.position.set(...(cfg.posMascota || [-5.5, 0, 3])); J.extra.yo = yo; }
+  m.camara.position.set(...(cfg.camara || [0, 5.5, 10]));
+  m.camara.lookAt(...(cfg.mira || [0, 1.5, 0]));
+  const yo = J.criatura(J.texPet, 1.6);
+  yo.g.position.set(...(cfg.posMascota || [-5.5, 0, 3]));
+
+  const vivos = [];
+  let faltaParaNacer = 0.8, jugado = 0;
+  const alturaDeToque = (blanco) => blanco.def.alturaClic ?? 0.5;
+
+  function lugarLibre() {
+    if (typeof cfg.lugares === 'function') return cfg.lugares(J);
+    const libres = cfg.lugares.filter((lugar) => !vivos.some((blanco) => blanco.lugar === lugar));
+    return libres.length ? elige(libres) : null;
+  }
+
   function nace() {
-    const malo = cfg.malos && Math.random() < (cfg.probMalo ?? 0.2);
-    const def = malo ? elige(cfg.malos) : (cfg.especial && Math.random() < (cfg.probEspecial ?? 0.08) ? cfg.especial : elige(cfg.buenos));
-    let pos;
-    if (typeof lugares === 'function') pos = lugares(J);
-    else { const libres = lugares.filter((l) => !vivos.some((v) => v.lugar === l)); if (!libres.length) return; pos = elige(libres); }
-    const o = def.crear(J); o.position.set(...pos); e.add(o);
-    const vida = (def.vida ?? cfg.vida ?? 1.6) * Math.max(0.55, 1 - t0 / 120);
-    vivos.push({ o, def, malo, lugar: pos, t: 0, vida, base: new THREE.Vector3(...pos), muerto: false, ...(def.datos ? def.datos(J) : {}) });
+    const lugar = lugarLibre();
+    if (!lugar) return;
+    const malo = !!cfg.malos && Math.random() < (cfg.probMalo ?? 0.2);
+    const def = malo ? elige(cfg.malos) : (cfg.especial && Math.random() < PROBABILIDAD_DE_ESPECIAL ? cfg.especial : elige(cfg.buenos));
+    const o = def.crear(J);
+    o.position.set(...lugar);
+    escena.add(o);
+    const vida = (cfg.vida ?? 1.6) * Math.max(0.55, 1 - jugado / 120); // cada vez se esconden más pronto
+    vivos.push({ o, def, malo, lugar, base: new THREE.Vector3(...lugar), edad: 0, vida, tocado: false, desdeTocado: 0, ...(def.datos ? def.datos(J) : {}) });
   }
-  function toca(nx, ny) {
-    rc.setFromCamera(new THREE.Vector2(nx, ny), m.camara);
-    let mejor = null, md = cfg.tolerancia ?? 0.9;
-    for (const v of vivos) { if (v.muerto) continue; const d = rc.ray.distanceToPoint(v.o.position.clone().add(new THREE.Vector3(0, v.def.alturaClic ?? 0.5, 0))); if (d < md * (v.def.radio ?? 1)) { md = d; mejor = v; } }
-    if (!mejor) { combo = 0; if (cfg.alFallar) cfg.alFallar(J, rc); return; }
-    mejor.muerto = true; mejor.tm = 0;
-    if (mejor.malo) { combo = 0; J.golpe(mejor.o.position.clone()); if (mejor.def.alTocar) mejor.def.alTocar(J, mejor); }
-    else {
-      combo++; const pts = (mejor.def.pts ?? 10) + Math.min(15, combo * 2); J.sumar(pts, mejor.o.position.clone().add(new THREE.Vector3(0, 1, 0)));
-      J.son.fx(mejor.def === cfg.especial ? 'brillo' : (cfg.sonido || 'pop'));
-      J.part.emite(mejor.o.position.clone().add(new THREE.Vector3(0, 0.6, 0)), { color: mejor.def.color || ['#ffd23f', '#fff'], n: 14, vel: 4, forma: cfg.forma || 'estrella' });
-      if (mejor.def.alTocar) mejor.def.alTocar(J, mejor);
-      if (J.extra.yo) J.extra.yo.apretar(0.7);
-      if (combo > 0 && combo % 8 === 0) J.hud.aviso('¡Racha ×' + combo + '!', 'oro');
+
+  /** El blanco vivo más cercano al rayo del toque, si alguno queda dentro de la tolerancia. */
+  function blancoBajo(rayo) {
+    let elegido = null, distanciaMenor = cfg.tolerancia ?? 0.9;
+    for (const blanco of vivos) {
+      if (blanco.tocado) continue;
+      _centro.copy(blanco.o.position);
+      _centro.y += alturaDeToque(blanco);
+      const distancia = rayo.distanceToPoint(_centro);
+      if (distancia < distanciaMenor) { distanciaMenor = distancia; elegido = blanco; }
     }
+    return elegido;
   }
-  J.ent.on((ev) => { if (ev.tipo === 'toque' && J.jugando) { toca(ev.nx, ev.ny); if (cfg.alTocar) cfg.alTocar(J, ev); } });
-  J.bot = () => { const v = vivos.find((v) => !v.muerto && !v.malo && v.t > 0.12 && v.t < v.vida); return v && { p: v.o.position.clone().add(new THREE.Vector3(0, v.def.alturaClic ?? 0.5, 0)) }; };
-  if (cfg.ayuda) { J.hud.ayuda(cfg.ayuda); setTimeout(() => J.hud.ayuda(''), 5500); }
+
+  function toca(nx, ny) {
+    const blanco = blancoBajo(m.rayo(nx, ny).ray);
+    if (!blanco) { J.fallo(); return; }
+    blanco.tocado = true;
+    const posicion = blanco.o.position;
+    if (blanco.malo) J.golpe(posicion);
+    else {
+      J.acierto();
+      J.sumar((blanco.def.pts ?? PUNTOS_BASE) + Math.min(BONO_MAXIMO_DE_RACHA, J.racha * 2), _centro.copy(posicion).setY(posicion.y + 1));
+      J.son.fx(blanco.def === cfg.especial ? 'brillo' : (cfg.sonido || 'pop'));
+      J.part.emite(_centro.setY(posicion.y + 0.6), { color: blanco.def.color || ['#ffd23f', '#ffffff'], n: 14, vel: 4, forma: cfg.forma || 'estrella' });
+      yo.apretar(0.7);
+      if (J.racha % 8 === 0) J.hud.aviso('¡Racha ×' + J.racha + '!', 'oro');
+    }
+    if (blanco.def.alTocar) blanco.def.alTocar(J, blanco);
+  }
+
+  J.ent.on((evento) => {
+    if (evento.tipo !== 'toque' || !J.jugando) return;
+    toca(evento.nx, evento.ny);
+    if (cfg.alTocar) cfg.alTocar(J, evento);
+  });
+  J.bot = () => {
+    const blanco = vivos.find((v) => !v.tocado && !v.malo && v.edad > 0.12 && v.edad < v.vida);
+    return blanco && { p: blanco.o.position.clone().setY(blanco.o.position.y + alturaDeToque(blanco)) };
+  };
+
   return {
-    vivos,
     update(dt, t) {
-      if (J.jugando) { t0 += dt; prox -= dt; if (prox <= 0) { const n = cfg.multiples && t0 > 15 && Math.random() < 0.3 ? 2 : 1; for (let i = 0; i < n; i++) nace(); prox = Math.max(cfg.sepMin ?? 0.35, (cfg.sep ?? 1.0) - t0 / 70); } }
+      if (J.jugando) {
+        jugado += dt;
+        faltaParaNacer -= dt;
+        if (faltaParaNacer <= 0) {
+          nace();
+          if (cfg.multiples && jugado > 15 && Math.random() < 0.3) nace();
+          faltaParaNacer = Math.max(CADA.minimo, (cfg.sep ?? CADA.alInicio) - jugado / 70);
+        }
+      }
       for (let i = vivos.length - 1; i >= 0; i--) {
-        const v = vivos[i]; v.t += dt;
-        if (v.muerto) { v.tm += dt; const k = Math.max(0, 1 - v.tm * 5); v.o.scale.setScalar(Math.max(0.001, k * (v.def.escala ?? 1))); if (k <= 0) { e.remove(v.o); vivos.splice(i, 1); } continue; }
-        const ap = Math.min(1, v.t * 6), des = v.t > v.vida ? Math.max(0, 1 - (v.t - v.vida) * 6) : 1;
-        if (v.def.anima) v.def.anima(v, dt, t, ap * des); else v.o.scale.setScalar(Math.max(0.001, ap * des * (v.def.escala ?? 1)));
-        if (v.t > v.vida + 0.17) { e.remove(v.o); vivos.splice(i, 1); if (!v.malo && cfg.alEscapar) cfg.alEscapar(J, v); }
+        const blanco = vivos[i];
+        blanco.edad += dt;
+        if (blanco.tocado) { // se encoge y desaparece
+          blanco.desdeTocado += dt;
+          const queda = Math.max(0, 1 - blanco.desdeTocado * 5);
+          blanco.o.scale.setScalar(Math.max(0.001, queda));
+          if (queda <= 0) { retira(blanco.o); vivos.splice(i, 1); }
+          continue;
+        }
+        // «asomo» va de 0 a 1 al aparecer y vuelve a 0 al esconderse.
+        const entrando = Math.min(1, blanco.edad * 6);
+        const saliendo = blanco.edad > blanco.vida ? Math.max(0, 1 - (blanco.edad - blanco.vida) * 6) : 1;
+        const asomo = entrando * saliendo;
+        if (blanco.def.anima) blanco.def.anima(blanco, dt, t, asomo);
+        else blanco.o.scale.setScalar(Math.max(0.001, asomo));
+        if (blanco.edad > blanco.vida + TIEMPO_DE_SALIDA) { retira(blanco.o); vivos.splice(i, 1); }
       }
       if (cfg.update) cfg.update(J, dt, t);
     },

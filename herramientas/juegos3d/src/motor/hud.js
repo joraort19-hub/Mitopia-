@@ -1,0 +1,217 @@
+// Mitopía · interfaz sobre el juego: marcadores, avisos, portada, pausa y tarjeta final.
+import { CALIDADES, NOMBRE_DE_CALIDAD } from './ajustes.js';
+
+export const espera = (ms) => new Promise((resuelve) => setTimeout(resuelve, ms));
+
+const ESQUELETO = `
+<div class="hud-sup">
+  <div class="chip" id="h-pts"><i>★</i><b>0</b></div>
+  <div class="chip racha" id="h-racha" hidden><i>✦</i><b></b></div>
+  <div class="chip" id="h-extra" hidden></div>
+  <div class="chip" id="h-tiempo" hidden><i>⏱</i><b>0</b></div>
+  <div class="chip" id="h-vidas" hidden></div>
+</div>
+<div id="h-portada" hidden><b></b><p></p></div>
+<div id="h-centro"></div>
+<div id="h-aviso"></div>
+<div id="h-ayuda"></div>
+<button id="h-pausa" title="Pausa" aria-label="Pausa" hidden>Ⅱ</button>
+<button id="h-son" title="Sonido" aria-label="Sonido">♪</button>
+<button id="h-pant" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+<div id="h-menu" hidden></div>`;
+
+const numero = (n) => Math.floor(n).toLocaleString('es-MX');
+const siNo = (valor) => (valor ? 'Sí' : 'No');
+
+export class Hud {
+  constructor(raiz) {
+    this.raiz = raiz;
+    raiz.innerHTML = ESQUELETO;
+    this.$ = (selector) => raiz.querySelector(selector);
+    this._puntosVistos = null;
+    this._propios = new Set(raiz.children); // lo demás lo agrega cada juego y se va con él
+    this.$('#h-pant').onclick = () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    };
+  }
+
+  // ------------------------------------------------------------ marcadores
+
+  puntos(n) {
+    const valor = Math.floor(n);
+    if (valor === this._puntosVistos) return;
+    this._puntosVistos = valor;
+    const chip = this.$('#h-pts');
+    chip.querySelector('b').textContent = numero(valor);
+    chip.classList.remove('late');
+    void chip.offsetWidth; // reinicia la animación del latido
+    chip.classList.add('late');
+  }
+
+  tiempo(segundos) {
+    const chip = this.$('#h-tiempo');
+    chip.hidden = segundos == null;
+    if (segundos == null) return;
+    const entero = Math.max(0, Math.ceil(segundos));
+    if (entero === this._tiempoVisto) return;
+    this._tiempoVisto = entero;
+    chip.querySelector('b').textContent = entero;
+    chip.classList.toggle('urge', segundos < 6);
+  }
+
+  vidas(n, maximo = 3) {
+    const chip = this.$('#h-vidas');
+    chip.hidden = n == null;
+    if (n == null) return;
+    chip.innerHTML = '<i>' + '♥'.repeat(Math.max(0, n)) + '<s>' + '♥'.repeat(Math.max(0, maximo - n)) + '</s></i>';
+  }
+
+  /** Medidor de racha: aparece a partir de 3 aciertos seguidos y se enciende más con cada nivel. */
+  racha(seguidos, nivel = 0) {
+    const chip = this.$('#h-racha');
+    chip.hidden = seguidos < 3;
+    if (seguidos < 3) return;
+    chip.querySelector('b').textContent = '×' + seguidos;
+    chip.dataset.nivel = nivel;
+  }
+
+  extra(html) {
+    const chip = this.$('#h-extra');
+    chip.hidden = !html;
+    chip.innerHTML = html || '';
+  }
+
+  // ------------------------------------------------------------ avisos
+
+  ayuda(texto) {
+    const caja = this.$('#h-ayuda');
+    caja.textContent = texto || '';
+    caja.classList.toggle('ver', !!texto);
+  }
+
+  aviso(texto, clase = '') {
+    const flota = document.createElement('div');
+    flota.className = 'flota ' + clase;
+    flota.textContent = texto;
+    this.$('#h-aviso').appendChild(flota);
+    setTimeout(() => flota.remove(), 1300);
+  }
+
+  flotaEn(texto, x, y, clase = '') {
+    const flota = document.createElement('div');
+    flota.className = 'flota-xy ' + clase;
+    flota.textContent = texto;
+    flota.style.left = x + 'px';
+    flota.style.top = y + 'px';
+    this.raiz.appendChild(flota);
+    setTimeout(() => flota.remove(), 1000);
+  }
+
+  centro(html) {
+    const caja = this.$('#h-centro');
+    caja.innerHTML = html || '';
+    caja.classList.toggle('ver', !!html);
+  }
+
+  // ------------------------------------------------------------ portada, cuenta, pausa y final
+
+  /** Portada viva: el título va abajo, sobre el escenario en movimiento, sin taparlo. */
+  portada(titulo, ayuda) {
+    const caja = this.$('#h-portada');
+    caja.hidden = !titulo;
+    this.raiz.classList.toggle('en-portada', !!titulo);   // mientras se ve, la pista de cómo jugar espera su turno
+    caja.querySelector('b').textContent = titulo || '';
+    caja.querySelector('p').textContent = ayuda || '';
+  }
+
+  /** Cuenta «3, 2, 1, ¡Ya!». `sigue()` deja de ser cierto si la partida se canceló a media cuenta. */
+  async cuenta(sonido, sigue = () => true) {
+    for (const numeroDeCuenta of ['3', '2', '1']) {
+      if (!sigue()) return;
+      this.centro('<div class="cuenta">' + numeroDeCuenta + '</div>');
+      sonido.fx('tic');
+      await espera(650);
+    }
+    if (!sigue()) return;
+    this.centro('<div class="cuenta go">¡Ya!</div>');
+    sonido.fx('go');
+    await espera(500);
+    if (sigue()) this.centro('');
+  }
+
+  botonDePausa(visible, alPulsar) {
+    const boton = this.$('#h-pausa');
+    boton.hidden = !visible;
+    if (alPulsar) boton.onclick = alPulsar;
+  }
+
+  /**
+   * Menú de pausa. `acciones`: continuar(), reiniciar() y cambia(ajustes) cuando el jugador toca un ajuste.
+   * @param {{calidad: string, ahorro: boolean, vibrar: boolean}} ajustes
+   */
+  menuDePausa(ajustes, acciones) {
+    const menu = this.$('#h-menu');
+    menu.hidden = false;
+    menu.innerHTML = `
+<div class="tarjeta pausa" role="dialog" aria-label="Juego en pausa">
+  <b>Pausa</b>
+  <button data-accion="continuar" class="principal">Continuar</button>
+  <button data-accion="reiniciar" class="secundario">Empezar de nuevo</button>
+  <div class="ajustes">
+    <button data-accion="calidad" class="ajuste">Calidad: <span>${NOMBRE_DE_CALIDAD[ajustes.calidad]}</span></button>
+    <button data-accion="ahorro" class="ajuste">Ahorro de batería: <span>${siNo(ajustes.ahorro)}</span></button>
+    <button data-accion="vibrar" class="ajuste">Vibración: <span>${siNo(ajustes.vibrar)}</span></button>
+  </div>
+</div>`;
+    menu.onclick = (evento) => {
+      const boton = evento.target.closest('button[data-accion]');
+      if (!boton) return;
+      const accion = boton.dataset.accion;
+      if (accion === 'continuar') { acciones.continuar(); return; }
+      if (accion === 'reiniciar') { acciones.reiniciar(); return; }
+      if (accion === 'calidad') ajustes.calidad = CALIDADES[(CALIDADES.indexOf(ajustes.calidad) + 1) % CALIDADES.length];
+      else ajustes[accion] = !ajustes[accion];
+      acciones.cambia(ajustes);
+      boton.querySelector('span').textContent = accion === 'calidad' ? NOMBRE_DE_CALIDAD[ajustes.calidad] : siNo(ajustes[accion]);
+    };
+    menu.querySelector('.principal').focus();
+  }
+
+  cierraMenu() {
+    const menu = this.$('#h-menu');
+    menu.hidden = true;
+    menu.innerHTML = '';
+  }
+
+  /**
+   * Tarjeta final. `datos`: { titulo, puntos (o null), mitopuntos, hasta (bool), nota, foto (URL o null) }.
+   * @param {() => void} alRepetir «Jugar otra vez»
+   */
+  tarjetaFinal(datos, alRepetir) {
+    const partes = ['<div class="tarjeta fin"><b>' + datos.titulo + '</b>'];
+    if (datos.foto) partes.push('<a class="foto" download="mitopia-foto.jpg" href="' + datos.foto + '" title="Guardar la foto"><img alt="Foto de tu partida" src="' + datos.foto + '"><span>Guardar foto</span></a>');
+    if (datos.puntos != null) partes.push('<p class="pts">' + numero(datos.puntos) + ' puntos</p>');
+    if (datos.mitopuntos > 0) partes.push('<p class="mp"><span class="moneda"></span> ' + (datos.hasta ? 'hasta ' : '') + numero(datos.mitopuntos) + ' Mitopuntos</p>');
+    if (datos.nota) partes.push('<p class="nota">' + datos.nota + '</p>');
+    partes.push('<button id="otra">Jugar otra vez</button></div>');
+    this.centro(partes.join(''));
+    this.$('#otra').onclick = alRepetir;
+  }
+
+  /** Entre partidas: marcadores en cero y nada flotando. */
+  reinicia() {
+    this._puntosVistos = this._tiempoVisto = null;
+    this.puntos(0);
+    this.tiempo(null);
+    this.vidas(null);
+    this.racha(0);
+    this.extra('');
+    this.ayuda('');
+    this.centro('');
+    this.portada('');
+    this.cierraMenu();
+    this.$('#h-aviso').innerHTML = '';
+    for (const hijo of [...this.raiz.children]) if (!this._propios.has(hijo)) hijo.remove();
+  }
+}
