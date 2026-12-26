@@ -6,7 +6,7 @@
 import * as THREE from 'three/webgpu';
 import { abs, length, mix, smoothstep, texture, uniform, uv, vec2, vec3, vec4 } from 'three/tsl';
 import ANCLAS from '../datos/anclas.json';
-import { comparte } from './recursos.js';
+import { texturaDeMancha } from './sombras.js';
 
 const COLUMNAS = 10;
 const FILAS = 14;
@@ -15,6 +15,7 @@ const ANCLAS_GENERICAS = Object.freeze({ cabeza: [0.5, 0.3, 0.27], cuello: [0.5,
 /** Proporción del retrato que manda el portal (ancho / alto de su vista). */
 const PROPORCION_DEL_RETRATO = 260 / 250;
 const BLANCO_DE_CALCOMANIA = 0.93;
+const SOMBRA = { color: '#28143c', fuerza: 0.45 };
 
 // Carácter del movimiento. Subir la rigidez lo hace más nervioso; subir el freno, más pesado.
 const RESORTE_DE_CUERPO = { rigidez: 150, freno: 13 };
@@ -38,21 +39,6 @@ class Resorte {
   }
 
   empuja(impulso) { this.v += impulso; }
-}
-
-let sombraCompartida = null;
-function texturaDeSombra() {
-  if (sombraCompartida) return sombraCompartida;
-  const lienzo = document.createElement('canvas');
-  lienzo.width = lienzo.height = 64;
-  const g = lienzo.getContext('2d');
-  const degradado = g.createRadialGradient(32, 32, 2, 32, 32, 30);
-  degradado.addColorStop(0, 'rgba(40,20,60,.45)');
-  degradado.addColorStop(1, 'rgba(40,20,60,0)');
-  g.fillStyle = degradado;
-  g.fillRect(0, 0, 64, 64);
-  sombraCompartida = comparte(new THREE.CanvasTexture(lienzo));
-  return sombraCompartida;
 }
 
 const suaviza = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -136,7 +122,7 @@ export class Titere {
     this.borde.scale.setScalar(1.06);
     this.borde.position.set(0, -alto * 0.03, -0.02);
 
-    this.sombra = new THREE.Mesh(new THREE.PlaneGeometry(alto * 0.9, alto * 0.45), new THREE.MeshBasicMaterial({ map: texturaDeSombra(), transparent: true, depthWrite: false }));
+    this.sombra = new THREE.Mesh(new THREE.PlaneGeometry(alto * 0.9, alto * 0.45), new THREE.MeshBasicMaterial({ map: texturaDeMancha(), color: SOMBRA.color, transparent: true, depthWrite: false }));
     this.sombra.rotation.x = -Math.PI / 2;
     this.sombra.position.y = 0.02;
 
@@ -265,7 +251,7 @@ export class Titere {
     }
     const cerca = Math.max(0.3, 1 - (this.alturaY + saltito) * 0.25);
     this.sombra.scale.setScalar(cerca);
-    this.sombra.material.opacity = cerca;
+    this.sombra.material.opacity = cerca * SOMBRA.fuerza;
   }
 
   /** Mueve los vértices de la malla según los resortes. No crea memoria. */

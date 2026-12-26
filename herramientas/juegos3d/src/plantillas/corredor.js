@@ -11,6 +11,9 @@ const ALTURAS = [0, 1.7, 3.4];     // filas de quien vuela o nada
 const Z_DE_ENTRADA = -95;          // donde aparecen obstáculos y premios
 const Z_DE_SALIDA = 10;            // detrás de la cámara: ahí se retiran
 const Z_DEL_DECORADO = -110;
+const ORILLA_DE_LA_PISTA = 5.2;     // distancia del centro a la que van las piezas del borde
+const LADO_DEL_SUELO = 200;
+const REPITE_EL_SUELO = 20;        // veces que cabe su textura a lo largo y a lo ancho
 const DECORADO_CADA = 5;           // unidades de avance entre dos piezas de decorado
 const RAPIDEZ = { inicial: 12, maxima: 26, aumento: 0.22, dePaseo: 4 }; // unidades por segundo
 const FILAS_CADA = { alInicio: 14, minimo: 8 };
@@ -30,9 +33,12 @@ const _punto = new THREE.Vector3();
  * @param {object} J la partida
  * @param {object} cfg
  *   modo: 'correr' (por omisión), 'volar' o 'nadar' · trote: false si va en vehículo · montura(J): el vehículo
- *   ambiente, suelo, motas, pisoY, pista, pistaMotas, texPista, pistaVisible: el terreno
+ *   ambiente, suelo, motas, pisoY, pista, pistaMotas, pistaVisible: el terreno
+ *   texSuelo, repiteSuelo, texPista: texturas propias para el suelo (y cuántas veces se repite) y para la pista
  *   obstaculos: [{ crear(J), alto (se salta si se pasa de ahí), salta: false (no se puede saltar), largo, anima(o, t, dt) }]
- *   premio(J), aro(J), ptsPremio, colorBrillo · decorar(J, lado), decorY, extraEscena(J)
+ *   premio(J), animaPremio(o, t, dt) (por omisión gira), aro(J), ptsPremio, colorBrillo
+ *   decorar(J, lado), decorY, decoradoOrientado: true si las piezas ya vienen giradas · extraEscena(J)
+ *   borde: { crear(J, lado), cada, x }: piezas a la orilla de la pista (faroles, postes), una cada tantas unidades
  *   update(J, dt, t, { x, y, vel }): efectos propios del juego en cada cuadro
  */
 export function corredor(J, cfg) {
@@ -42,9 +48,10 @@ export function corredor(J, cfg) {
 
   // ---------------------------------------------------------------- terreno
   ambiente(m, cfg.ambiente || {});
-  const texSuelo = texPatron(cfg.suelo || '#bfe6ff', cfg.motas || ['#ffffff'], 256, 60, 6);
-  texSuelo.repeat.set(20, 20);
-  suelo(m, '#ffffff', { map: texSuelo, y: pisoY });
+  const texSuelo = cfg.texSuelo || texPatron(cfg.suelo || '#bfe6ff', cfg.motas || ['#ffffff'], 256, 60, 6);
+  const repiteSuelo = cfg.repiteSuelo || REPITE_EL_SUELO;
+  texSuelo.repeat.set(repiteSuelo, repiteSuelo);
+  suelo(m, '#ffffff', { map: texSuelo, y: pisoY, ancho: LADO_DEL_SUELO, largo: LADO_DEL_SUELO });
   const texPista = cfg.texPista || texPatron(cfg.pista || '#ffffff', cfg.pistaMotas || ['#ffe3f1'], 128, 20, 5);
   texPista.repeat.set(1, 40);
   if (cfg.pistaVisible !== false) {
@@ -150,12 +157,25 @@ export function corredor(J, cfg) {
       pieza.position.x = lado * azar(6, 16);
       pieza.position.z = z + azar(-2, 2);
       if (cfg.decorY != null) pieza.position.y = cfg.decorY;
-      pieza.rotation.y = azar(0, Math.PI * 2);
+      if (!cfg.decoradoOrientado) pieza.rotation.y = azar(0, Math.PI * 2);
       escena.add(pieza);
       decorado.push(pieza);
     }
   }
   for (let z = Z_DEL_DECORADO; z < Z_DE_SALIDA; z += DECORADO_CADA) decora(z);
+
+  /** Una pieza a la orilla de la pista. Los dos lados van alternados, como postes de un camino. */
+  const borde = cfg.borde;
+  let ladoDelBorde = 1, faltaParaBorde = 0;
+  function bordea(z = Z_DEL_DECORADO) {
+    const pieza = borde.crear(J, ladoDelBorde);
+    pieza.position.x = ladoDelBorde * (borde.x ?? ORILLA_DE_LA_PISTA);
+    pieza.position.z = z;
+    escena.add(pieza);
+    decorado.push(pieza);
+    ladoDelBorde = -ladoDelBorde;
+  }
+  if (borde) for (let z = Z_DEL_DECORADO; z < Z_DE_SALIDA; z += borde.cada) bordea(z);
 
   /** ¿La altura del jugador coincide con la del objeto? (En el suelo, un obstáculo se libra saltando más alto que él.) */
   function coincideEnAltura(objeto) {
@@ -200,11 +220,13 @@ export function corredor(J, cfg) {
     o.visible = false;
   }
 
+  const animaPremio = cfg.animaPremio || ((o, t, dt) => { o.rotation.y += dt * 4; });
+
   function mueveObjetos(avance, dt, t) {
     for (let i = objetos.length - 1; i >= 0; i--) {
       const objeto = objetos[i], o = objeto.o;
       o.position.z += avance;
-      if (objeto.tipo === 'premio') o.rotation.y += dt * 4;
+      if (objeto.tipo === 'premio') animaPremio(o, t, dt);
       else if (objeto.tipo === 'aro') o.rotation.z += dt;
       else if (objeto.def.anima) objeto.def.anima(o, t, dt);
       if (o.position.z > Z_DE_SALIDA) { retira(o); objetos.splice(i, 1); continue; }
@@ -236,8 +258,8 @@ export function corredor(J, cfg) {
         maniobra.desdeFila += dt;
         maniobra.desdeSalto += dt;
       }
-      texSuelo.offset.y += avance / 10;
-      texPista.offset.y += avance / 5;
+      texSuelo.offset.y = (texSuelo.offset.y + avance * repiteSuelo / LADO_DEL_SUELO) % 1;
+      texPista.offset.y = (texPista.offset.y + avance / 5) % 1;
 
       // Jugador
       x = suaviza(x, CARRILES[carril], 14, dt);
@@ -267,6 +289,10 @@ export function corredor(J, cfg) {
       }
       faltaParaDecorado -= avance;
       if (faltaParaDecorado <= 0) { decora(); faltaParaDecorado = DECORADO_CADA; }
+      if (borde) {
+        faltaParaBorde -= avance;
+        if (faltaParaBorde <= 0) { bordea(); faltaParaBorde += borde.cada; }
+      }
       for (let i = decorado.length - 1; i >= 0; i--) {
         const pieza = decorado[i];
         pieza.position.z += avance;

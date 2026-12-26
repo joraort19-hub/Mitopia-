@@ -1,0 +1,43 @@
+{
+  "carpeta": "img/teatro/trineo",
+  "orilla": 0.016,
+  "piezas": {
+    "cielo": {
+      "de": "img/interiores/int-aurora-mirador-de-auroras-2688.avif", "caja": [1190, 0, 2688, 670],
+      "entera": true, "alto": 574, "provisional": "recorte del Mirador de auroras"
+    },
+    "sierra": {
+      "de": "img/interiores/int-aurora-mirador-de-auroras-2688.avif", "caja": [1960, 650, 2688, 990],
+      "fondo": [[0, 0, 1, 0.08]], "figura": [[0, 0.5, 1, 1]], "orilla": 0, "alto": 340,
+      "provisional": "recorte del Mirador de auroras"
+    },
+    "nieve": {
+      "de": "img/juegos/trineo-6x.webp", "caja": [1210, 900, 1650, 1075],
+      "entera": true, "mosaico": true, "alto": 256, "provisional": "recorte de la portada de Trineo veloz"
+    },
+    "pino-a": {
+      "de": "img/juegos/trineo-6x.webp", "caja": [0, 70, 262, 505], "alto": 640,
+      "fondo": [[0, 0, 0.3, 0.2], [0, 0.2, 0.16, 0.34], [0, 0.34, 0.07, 0.5], [0, 0.5, 0.09, 0.62], [0, 0.7, 0.025, 0.76], [0.64, 0, 1, 0.2], [0.72, 0.2, 1, 0.34], [0.84, 0.34, 1, 0.56],
+                [0.83, 0.72, 1, 0.795], [0.8, 0.91, 1, 1], [0, 0.93, 0.3, 1]],
+      "figura": [[0.42, 0.3, 0.55, 0.85]],
+      "provisional": "recorte de la portada de Trineo veloz"
+    },
+    "pino-b": {
+      "de": "img/interiores/int-aurora-mirador-de-auroras-2688.avif", "caja": [2270, 880, 2688, 1512], "alto": 640,
+      "provisional": "recorte del Mirador de auroras"
+    },
+    "tronco": {
+      "de": "img/interiores/int-aurora-mirador-de-auroras-2688.avif", "caja": [236, 1150, 410, 1340], "alto": 300,
+      "provisional": "recorte del Mirador de auroras (leña)"
+    },
+    "farol": {
+      "de": "img/interiores/int-aurora-carrito-de-la-suerte-2688.avif", "caja": [70, 420, 225, 865], "alto": 520,
+      "figura": [[0.44, 0.3, 0.6, 1], [0.3, 0.1, 0.72, 0.3]],
+      "fondo": [[0, 0.42, 0.3, 1], [0.78, 0.42, 1, 1], [0, 0, 0.13, 0.4], [0.88, 0, 1, 0.4], [0, 0, 0.35, 0.06], [0.65, 0, 1, 0.06]],
+      "provisional": "recorte del Carrito de la suerte"
+    },
+    "muneco-de-nieve": { "dibujo": "muneco-de-nieve", "alto": 512, "provisional": "figura sencilla hecha por código" },
+    "roca-nevada": { "dibujo": "roca-nevada", "alto": 320, "provisional": "figura sencilla hecha por código" },
+    "estrella": { "dibujo": "estrella", "alto": 256, "provisional": "figura sencilla hecha por código" }
+  }
+}

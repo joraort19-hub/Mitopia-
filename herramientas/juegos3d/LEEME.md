@@ -17,17 +17,21 @@ src/motor/         un módulo por oficio
   render.js          cielo, sombras y resplandor
   cine.js            la cámara que se dibuja: velocidad, sacudidas, cámara lenta, acercamientos y el encuadre final
   titere.js          el Mitpet con vida: su ilustración sobre una malla flexible, con parpadeo
+  teatro.js          teatro de papel: escenarios hechos con recortes de ilustración (ver abajo)
+  sombras.js         la mancha suave que hace de sombra de contacto bajo el Mitpet y los recortes
   hud.js             marcador, portada, menú de pausa y tarjeta final
   foto.js            la foto del final de la partida
   sonido.js          efectos y música por código
   entrada.js         teclado, ratón y toque en un solo idioma
   ajustes.js         preferencias que se guardan en el aparato (calidad, ahorro de batería, vibración)
   recursos.js        qué se comparte entre partidas y qué se libera al terminar cada una
+src/firmas/        efectos con firma, un archivo por tierra (aurora.js: la aurora que ondea y la nevada)
 src/plantillas/    cinco moldes (corredor, atrapar, blancos, memoria, ritmo) que usan 17 de los juegos
 src/juegos/        un archivo por juego
 src/tablero/       el Gran Tablero
 src/datos/         anclas.json: cabeza, cuello, pies y ojos de cada especie, para el títere
 datos/anclas.py    vuelve a medir esas anclas sobre las ilustraciones (img/especies)
+teatro/            arma las piezas del teatro de papel de cada juego y las deja en img/teatro/<juego>/
 web/               juego.html y juego.css, las plantillas de la página
 prueba/            pruebas con Chromium (ver abajo)
 portal/            guiones antiguos que generaron las páginas juego-*.html (ya no se corren)
@@ -50,6 +54,32 @@ portal/            guiones antiguos que generaron las páginas juego-*.html (ya 
 
 El Gran Tablero es, por ahora, la excepción: conserva sus propios temporizadores, vuelve a cargar la página al
 repetir y hace unas 145 llamadas de dibujo. Le toca ponerse al día cuando se trabaje en él.
+
+## Teatro de papel
+
+Un juego con teatro de papel arma su escenario con ilustraciones en vez de figuras 3D: cada pieza es una imagen
+con transparencia parada en el mundo como un recorte de cartón, con orilla de papel y sombra de contacto. El
+primero es Trineo veloz (`src/juegos/trineo.js`).
+
+- **En el juego:** `const teatro = await abreTeatro('trineo', PIEZAS, luz)` carga las piezas (viven toda la
+  sesión). `teatro.recorte(nombre, alto)` da un recorte parado en el suelo; `teatro.telon(nombre, {...})`, una tira
+  curva de fondo que repite su imagen en espejo; `teatro.mosaico(nombre)`, una textura para el suelo;
+  `teatro.halo(...)` y `teatro.luzEnElSuelo(...)`, la luz de un premio o un farol. Todas las copias de una pieza se
+  dibujan en una sola llamada.
+- **Las piezas** viven en el sitio, en `img/teatro/<juego>/<pieza>.webp`, y las arma `teatro/arma.py` a partir de
+  la receta `teatro/<juego>.json`:
+
+  ```
+  python3 -I teatro/arma.py trineo        # vuelve a armar las piezas de Trineo veloz
+  ```
+
+  Una pieza sale de un dibujo ya recortado de JROV (`"archivo"`), de un trozo de una ilustración suya que ya está en
+  el sitio (`"de"` + `"caja"`, provisional; necesita `pip install opencv-python-headless`) o de una figura sencilla
+  hecha por código (`"dibujo"`, provisional). Las provisionales llevan en la receta de dónde salieron.
+- **Cuando llega el dibujo de una pieza:** se guarda el PNG en el repositorio, en la receta se cambia el origen de
+  la pieza por `"archivo": "<ruta>"` y se quita `"provisional"`, y se corre `arma.py`. El código del juego no cambia:
+  solo conoce el nombre de la pieza. Después toca cerrar la versión, porque la copia sin conexión lista cada pieza.
+- **Pruebas de la herramienta** (desde `teatro/`): `python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"`.
 
 ## Compilar
 
