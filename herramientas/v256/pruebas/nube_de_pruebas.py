@@ -43,16 +43,24 @@ def _version(reglas: pathlib.Path) -> tuple[int, ...]:
     return tuple(int(numero) for numero in re.findall(r'\d+', reglas.name)[:2])
 
 
-def base_nueva() -> None:
+def base_nueva(salvo: tuple[str, ...] = ()) -> None:
     """Deja la base de pruebas recién creada y vacía, con las reglas SQL del repositorio en su orden.
 
     Cada corrida empieza así: la prueba crea su cuenta, y una cuenta que quedara de la corrida anterior se lo impide.
+    ``salvo`` nombra archivos de reglas que no se corren: así una prueba deja la base como estaba antes de una
+    versión, le pone datos y después corre esa versión con ``aplica_reglas``.
     """
     _psql('postgres', '-c', 'drop database if exists ' + BASE_DE_PRUEBAS, '-c', 'create database ' + BASE_DE_PRUEBAS)
     for de_fabrica in (PRUEBA_NUBE / 'stub.sql', REGLAS_SQL / 'mitopia.sql'):       # traen sentencias propias de Supabase,
         _psql(BASE_DE_PRUEBAS, '-f', str(de_fabrica), estricto=False)               # que un Postgres a secas rechaza
     for reglas in sorted(REGLAS_SQL.glob('v*.sql'), key=_version):
-        _psql(BASE_DE_PRUEBAS, '-f', str(reglas))
+        if reglas.name not in salvo:
+            _psql(BASE_DE_PRUEBAS, '-f', str(reglas))
+
+
+def aplica_reglas(nombre: str) -> None:
+    """Corre un archivo de reglas de ``supabase/`` sobre la base de pruebas; si una sentencia falla, se detiene."""
+    _psql(BASE_DE_PRUEBAS, '-f', str(REGLAS_SQL / nombre))
 
 
 class Dispositivo:
