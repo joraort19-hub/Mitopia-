@@ -1,0 +1,43 @@
+/* Talentos de especie (v25.9). Fuente: herramientas/v259/recursos/talentos.css */
+
+/* La etiqueta de un talento: icono y nombre, con el color del talento en --tal. */
+.tal-ico{flex:none;vertical-align:-4px}
+.tal-chip{display:inline-flex;align-items:center;gap:4px;padding:0 8px 0 3px;border:2px solid var(--tal,#9775fa);border-radius:16px;
+  background:#fff;background:color-mix(in srgb,var(--tal,#9775fa) 14%,#fff);font:600 .72rem/1.5 var(--red);color:#3a2a4a;white-space:nowrap;vertical-align:middle}
+.tal-chip .tal-ico{vertical-align:0}
+.tal-leyenda{margin:0 0 12px}
+
+/* En las tarjetas del Salón de juegos, del Refugio y de la Enciclopedia. Con «cuenta», ahí vale el talento de la
+   criatura que acompaña. */
+.tal-linea{margin:4px 0 2px}
+.mp245-txt .tal-linea{margin-top:6px;opacity:1}
+.tal-linea.cuenta .tal-chip{background:color-mix(in srgb,var(--tal,#9775fa) 34%,#fff);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--tal,#9775fa)}
+.tal-linea.cuenta .tal-chip::after{content:"✔";margin-left:2px;color:#2a7a1c}
+
+/* El recuadro «Talento que conviene» de la página de un juego. */
+.talento259{margin-top:16px}
+.talento259>h2{display:flex;align-items:center;gap:8px}
+.talento259>h2 .tal-ico{padding:2px;border-radius:50%;background:#fff}
+.tal-grados{margin:0 0 8px;padding-left:20px}
+.tal-grados li{margin:2px 0}
+#talento-dyn{min-height:64px}
+.tal-entra{display:flex;align-items:center;gap:12px}
+.tal-entra>img{flex:none}
+.tal-entra>p{margin:0}
+.tal-sin{font-weight:700;cursor:pointer}
+.tal-otras-t{margin:12px 0 4px;font-weight:700}
+.tal-otras{display:flex;flex-wrap:wrap;gap:8px}
+.tal-opc{display:flex;flex:1 1 220px;align-items:center;gap:8px;max-width:340px;padding:6px 10px;border:2px solid #e8d9b8;
+  border-color:color-mix(in srgb,var(--borde2) 60%,#e8d9b8);border-radius:12px;background:#fbf3e3;background:var(--tarjeta,#fbf3e3);
+  box-shadow:var(--sombra);color:inherit;text-decoration:none;transition:transform .12s}
+.tal-opc.cuenta{border-color:#3fb34f}
+.tal-opc:hover,.tal-opc:focus-visible{transform:translateY(-2px)}
+.tal-opc>img{flex:none}
+.tal-opc>span{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.tal-opc b{font:600 .82rem/1.2 var(--red);color:#333}
+.tal-opc small{font-size:.72rem;color:#666}
+html.noche .tal-opc b,html.noche .tal-opc small{color:var(--texto)}
+
+/* La ficha de la criatura y las pestañas del Salón de la fama. */
+.tal-ficha{margin:8px 0 0}
+.tal-pestanas{margin:0 0 8px;text-align:center}
