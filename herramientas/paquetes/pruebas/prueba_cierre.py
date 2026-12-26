@@ -1,3 +1,4 @@
+import re
 import unittest
 
 from comun import parches
@@ -56,9 +57,29 @@ class Version(unittest.TestCase):
         self.assertEqual(cierre.llena_la_noticia(plantilla, '25.6', '2026-12-25', '15:00'),
                          '<article id="n25-6"><time data-fecha="2026-12-25">2026-12-25</time> a las 15:00</article>')
 
+    def test_al_pasar_a_la_26_el_pie_sigue_reconociendo_todas_las_25(self):
+        portal = cierre.pon_la_version_en_el_pie(self.PORTAL, '26.0')
+        self.assertIn(r'x.replace(/v2(?:4\.[0-9]|5\.[0123456789])/,"v26.0");', portal)
+        self.assertEqual(cierre.pon_la_version_en_el_pie(portal, '26.0'), portal)
+
+    def test_cada_version_reconoce_a_las_anteriores_de_su_decena_y_de_las_pasadas(self):
+        portal = cierre.pon_la_version_en_el_pie(cierre.pon_la_version_en_el_pie(self.PORTAL, '26.0'), '26.1')
+        self.assertIn(r'x.replace(/v2(?:4\.[0-9]|5\.[0123456789]|6\.[0])/,"v26.1");', portal)
+        portal = cierre.pon_la_version_en_el_pie(portal, '27.3')
+        self.assertIn(r'x.replace(/v2(?:4\.[0-9]|5\.[0123456789]|6\.[0123456789]|7\.[012])/,"v27.3");', portal)
+        self.assertEqual(cierre.pon_la_version_en_el_pie(portal, '27.3'), portal)
+
+    def test_el_patron_que_queda_en_el_portal_reconoce_las_versiones_anteriores_y_no_la_nueva(self):
+        portal = cierre.pon_la_version_en_el_pie(self.PORTAL, '26.1')
+        del_portal = re.compile(re.search(r'x\.replace\(/(.+?)/,', portal).group(1))
+        for anterior in ('v24.7', 'v25.0', 'v25.9', 'v26.0'):
+            self.assertTrue(del_portal.fullmatch(anterior), anterior)
+        self.assertIsNone(del_portal.fullmatch('v26.1'))
+
     def test_una_version_que_el_pie_no_reconoce_es_un_error(self):
-        with self.assertRaises(ValueError):
-            cierre.pon_la_version_en_el_portal(self.PORTAL, '26.0')
+        for fuera_del_pie in ('24.9', '25.0', '30.0', '26.10'):
+            with self.assertRaises(ValueError, msg=fuera_del_pie):
+                cierre.pon_la_version_en_el_portal(self.PORTAL, fuera_del_pie)
 
     def test_falla_si_el_portal_no_trae_el_pie(self):
         with self.assertRaises(parches.ParcheNoAplica):

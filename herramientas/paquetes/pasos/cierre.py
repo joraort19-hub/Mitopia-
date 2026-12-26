@@ -18,7 +18,14 @@ from comun import datos, parches
 from comun.sitio import Sitio
 
 _ARTICULO = re.compile(r'<article class="noticia[^>]*\bid="(n[\d-]+)".*?</article>', re.S)
-_PIE = re.compile(r'5\\\.\[\d+\]\)/,"v25\.\d+"\)')              # …|5\.[0123])/,"v25.4")
+# El final del patrón con el que el portal reconoce las versiones anteriores, y la que pone en su lugar:
+#   …|5\.[0123])/,"v25.4")      …|5\.[0123456789]|6\.[0])/,"v26.1")
+_PIE = re.compile(r'5\\\.\[\d+\](?:\|\d\\\.\[\d+\])*\)/,"v2\d\.\d+"\)')
+# El patrón del portal empieza en «v2» y trae fijas las versiones hasta la 24.9: el cierre lleva la cuenta de la 25.0
+# en adelante, y la primera que puede cerrar es la 25.1.
+_PRIMERA_MAYOR_DEL_PIE = 25
+_ULTIMA_MAYOR_DEL_PIE = 29
+_CIFRAS = '0123456789'
 # La función vigente que arma la clave de un retrato guardado (más arriba queda otra, antigua, que esta sustituye).
 _CLAVE_DE_RETRATOS = re.compile(r'(?<=aa=function\(a,e\)\{var t=a\.needs\|\|\{\};return De\(\[)"a\d{3}"')
 _COPIA_SIN_CONEXION = re.compile(r"CACHE='mitopia-clasica-[0-9a-f]+'")
@@ -54,13 +61,22 @@ def pon_la_noticia(html: str, noticia: str, cuantas: int | None = None) -> str:
     return html
 
 
+def _anteriores_en_el_pie(mayor: int, menor: int) -> str:
+    """Las versiones de la 25.0 a la anterior a ``mayor.menor``, como las alternativas del patrón del pie."""
+    por_mayor = [(completa, _CIFRAS) for completa in range(_PRIMERA_MAYOR_DEL_PIE, mayor)]
+    if menor:
+        por_mayor.append((mayor, _CIFRAS[:menor]))
+    return '|'.join('%d\\.[%s]' % (cada_mayor % 10, menores) for cada_mayor, menores in por_mayor)
+
+
 def pon_la_version_en_el_pie(portal: str, version: str) -> str:
     """El pie de cada página dice la versión nueva (portal.js reescribe ahí cualquiera de las anteriores)."""
-    mayor, menor = version.split('.')
-    if mayor != '25' or not 1 <= int(menor) <= 9:
-        raise ValueError('el pie del portal reconoce las versiones 25.1 a 25.9; para otra hay que ampliar su patrón')
-    anteriores = ''.join(str(numero) for numero in range(int(menor)))
-    return _uno(_PIE, '5\\.[%s])/,"v%s")' % (anteriores, version), portal, 'versión del pie')
+    mayor, menor = (int(parte) for parte in version.split('.'))
+    en_el_patron = _PRIMERA_MAYOR_DEL_PIE <= mayor <= _ULTIMA_MAYOR_DEL_PIE and 0 <= menor <= 9
+    if not en_el_patron or (mayor, menor) == (_PRIMERA_MAYOR_DEL_PIE, 0):
+        raise ValueError('el pie del portal reconoce las versiones 25.1 a %d.9; para otra hay que ampliar su patrón'
+                         % _ULTIMA_MAYOR_DEL_PIE)
+    return _uno(_PIE, '%s)/,"v%s")' % (_anteriores_en_el_pie(mayor, menor), version), portal, 'versión del pie')
 
 
 def pon_la_clave_de_los_retratos(portal: str, version: str) -> str:
