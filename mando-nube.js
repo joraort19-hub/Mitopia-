@@ -228,7 +228,7 @@
       var bf = h("button", { class: "btn chico gris", type: "button", text: "Quitar la cuenta familiar (PIN olvidado)" }); bf.addEventListener("click", function () { if (confirm("¿Quitar la cuenta familiar de " + pf.nick + "? Solo hazlo si un adulto de su casa lo pidió.")) rpc("adm_familiar_quitar", { p_id: id }).then(function (x) { aviso(x.habia ? "Se quitó la cuenta familiar." : "Esa cuenta no tenía cuenta familiar."); }).catch(function (e) { aviso(e.message, true); }); }); c2.cuerpo.appendChild(h("p", {}, [bf]));
       dos.appendChild(c2); ficha.appendChild(dos);
       var tres = h("div", { class: "dos" });
-      tres.appendChild(lista3("Récords", d.records, function (r) { return [nombreJuego(r.juego), num(r.puntos) + " pts", cuando(r.fecha)]; }));
+      tres.appendChild(lista3("Récords", d.records, function (r) { return [nombreJuego(r.juego) + (r.talento ? " (con talento)" : ""), num(r.puntos) + " pts", cuando(r.fecha)]; }));
       tres.appendChild(lista3("Regalos recientes", d.regalos, function (g) { return [(g.de || "?") + " → " + (g.para || "?"), g.cantidad + " × " + nombreObj("com", g.objeto), cuando(g.creado)]; }));
       tres.appendChild(lista3("Alertas", d.alertas, function (a) { return [a.tipo + (a.revisada ? " (revisada)" : ""), detalle(a), cuando(a.creado)]; }));
       tres.appendChild(lista3("Reportes sobre esta cuenta", d.reportes, function (r) { return [r.motivo + " · de " + (r.de || "?") + (r.atendido ? " (atendido)" : ""), r.texto || "", cuando(r.creado)]; }));
@@ -360,10 +360,10 @@
       rpc("adm_records", { p_juego: "" }).then(function (rs) {
         cRe.cuerpo.innerHTML = "";
         if (!rs.length) { cRe.cuerpo.appendChild(h("p", { class: "nota", text: "Todavía no hay récords mundiales." })); return; }
-        var t = h("table", { class: "tabla" }, [h("tr", null, ["Juego", "Lugar", "Jugador", "Puntos", "Fecha", ""].map(function (x) { return h("th", { text: x }); }))]);
+        var t = h("table", { class: "tabla" }, [h("tr", null, ["Juego", "Tabla", "Lugar", "Jugador", "Puntos", "Fecha", ""].map(function (x) { return h("th", { text: x }); }))]);
         rs.forEach(function (r) {
-          t.appendChild(h("tr", null, [h("td", { text: nombreJuego(r.juego) }), h("td", { class: "c", text: ["", "🥇", "🥈", "🥉"][r.lugar] || String(r.lugar) }), h("td", { text: r.nick || "?" }), h("td", { class: "n", text: num(r.puntos) }), h("td", { text: cuando(r.fecha) }),
-            h("td", null, [boton("Quitar", "gris", function () { if (!confirm("¿Quitar el récord de " + r.nick + " en " + nombreJuego(r.juego) + "?")) return; rpc("adm_borrar_record", { p_jugador: r.jugador, p_juego: r.juego }).then(function () { aviso("Récord quitado."); records(); }); })])]));
+          t.appendChild(h("tr", null, [h("td", { text: nombreJuego(r.juego) }), h("td", { text: r.talento ? "Con talento" : "Sin talento" }), h("td", { class: "c", text: ["", "🥇", "🥈", "🥉"][r.lugar] || String(r.lugar) }), h("td", { text: r.nick || "?" }), h("td", { class: "n", text: num(r.puntos) }), h("td", { text: cuando(r.fecha) }),
+            h("td", null, [boton("Quitar", "gris", function () { if (!confirm("¿Quitar el récord " + (r.talento ? "con talento" : "sin talento") + " de " + r.nick + " en " + nombreJuego(r.juego) + "?")) return; rpc("adm_borrar_record", { p_jugador: r.jugador, p_juego: r.juego, p_talento: r.talento || "" }).then(function () { aviso("Récord quitado."); records(); }); })])]));
         });
         cRe.cuerpo.appendChild(h("div", { class: "mn-desliza" }, [t]));
       }).catch(function (e) { fallo(cRe.cuerpo, e); });

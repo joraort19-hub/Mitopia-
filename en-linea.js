@@ -400,7 +400,7 @@
       if (d.tipo === "listo") sesion = cliente.rpc("iniciar_juego", { p_juego: juego }).then(function (r) { return r.error ? null : r.data; });
       if (d.tipo === "fin" && d.juego === juego && sesion) {
         var pts = Math.max(0, Math.floor(+d.puntos || 0)), s0 = sesion; sesion = null;
-        s0.then(function (id) { if (!id) return; return cliente.rpc("registrar_record", { p_sesion: id, p_puntos: pts }).then(function (r) { emite("record", r.data); }); });
+        s0.then(function (id) { if (!id) return; return cliente.rpc("registrar_record", { p_sesion: id, p_puntos: pts, p_talento: typeof d.talento === "string" ? d.talento : "" }).then(function (r) { emite("record", r.data); }); });
       }
     });
   }

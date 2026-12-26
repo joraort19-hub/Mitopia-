@@ -74,12 +74,13 @@
     var rc = caja("Llegaron hace poco"), rg = el("div", "jug-grid"); rc.appendChild(rg);
     C.from("perfiles").select("id,nick,nivel,criatura,visto").order("visto", { ascending: false }).limit(24).then(function (r) { (r.data || []).forEach(function (p) { if (p.id !== YO.id) rg.appendChild(tarjeta(p, hace(p.visto))); }); if (!rg.children.length) rg.appendChild(el("p", "plz-nota", "Aún no hay más jugadores registrados.")); });
 
-    var fm = caja("Salón de la fama mundial"), sel = el("select"); sel.setAttribute("aria-label", "Juego");
+    var fm = caja("Salón de la fama mundial"), sel = el("select"), cat = el("select"); sel.setAttribute("aria-label", "Juego"); cat.setAttribute("aria-label", "Tabla");
+    [["", "Sin talento"], ["1", "Con talento"]].forEach(function (c) { var o = el("option", null, c[1]); o.value = c[0]; cat.appendChild(o); });
     Object.keys(MD.juegos || {}).forEach(function (j) { var o = el("option", null, nombreJuego(j)); o.value = j; sel.appendChild(o); });
-    fm.appendChild(sel); var tb = el("ol", "jug-fama"); fm.appendChild(tb);
-    fm.appendChild(el("p", "plz-nota", "Cada partida la cronometra el servidor: solo entran los récords que se juegan conectado y que son posibles en el tiempo jugado."));
-    function fama() { C.from("records").select("puntos,fecha,jugador,perfiles(nick,nivel)").eq("juego", sel.value).order("puntos", { ascending: false }).limit(10).then(function (r) { tb.innerHTML = ""; (r.data || []).forEach(function (x) { var li = el("li"); var a = el("a", null, (x.perfiles || {}).nick || "Jugador"); a.href = "jugadores.html?j=" + x.jugador; li.appendChild(a); li.appendChild(el("b", null, Number(x.puntos).toLocaleString("es-MX") + " pts")); if (x.jugador === YO.id) li.classList.add("yo"); tb.appendChild(li); }); if (!tb.children.length) tb.appendChild(el("li", "vacio", "Nadie ha marcado récord aquí todavía. ¡Sé la primera persona!")); }); }
-    sel.addEventListener("change", fama); fama();
+    fm.appendChild(sel); fm.appendChild(cat); var tb = el("ol", "jug-fama"); fm.appendChild(tb);
+    fm.appendChild(el("p", "plz-nota", "Cada partida la cronometra el servidor: solo entran los récords que se juegan conectado y que son posibles en el tiempo jugado. Las partidas con talento tienen su propia tabla."));
+    function fama() { C.from("records").select("puntos,fecha,jugador,perfiles(nick,nivel)").eq("juego", sel.value)[cat.value ? "neq" : "eq"]("talento", "").order("puntos", { ascending: false }).limit(10).then(function (r) { tb.innerHTML = ""; (r.data || []).forEach(function (x) { var li = el("li"); var a = el("a", null, (x.perfiles || {}).nick || "Jugador"); a.href = "jugadores.html?j=" + x.jugador; li.appendChild(a); li.appendChild(el("b", null, Number(x.puntos).toLocaleString("es-MX") + " pts")); if (x.jugador === YO.id) li.classList.add("yo"); tb.appendChild(li); }); if (!tb.children.length) tb.appendChild(el("li", "vacio", "Nadie ha marcado récord aquí todavía. ¡Sé la primera persona!")); }); }
+    sel.addEventListener("change", fama); cat.addEventListener("change", fama); fama();
     if (location.hash === "#buzon") setTimeout(function () { var b = document.getElementById("buzon"); b && b.scrollIntoView(); }, 300);
   }
 
