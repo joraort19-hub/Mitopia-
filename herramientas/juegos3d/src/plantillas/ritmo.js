@@ -1,70 +1,130 @@
-// Plantilla: ritmo de 4 carriles (las notas llegan hasta la línea y se tocan a tiempo)
+// Mitopía · molde de ritmo: las notas bajan por cuatro carriles y se tocan al llegar a su círculo.
 import { THREE } from '../nucleo.js';
-import { ambiente, suelo, malla, toon, brillante, azar, elige, texCanvas } from '../kit.js';
+import { ambiente, malla, toon, brillante } from '../kit.js';
+import { comparte, retira } from '../motor/recursos.js';
 
+const CARRILES = [-2.4, -0.8, 0.8, 2.4];
+const COLORES = ['#ff6fa5', '#ffd23f', '#7ee08a', '#4dabf7'];
+const TECLA_DE_CARRIL = { izq: 0, abajo: 1, arriba: 2, der: 3 };
+const PATRON = [[0], [2], [1], [3], [0, 3], [1], [2], [1, 2]]; // carriles de cada tiempo; se repite
+const PRIMERA_NOTA = 2.0;         // segundos desde que empieza la partida
+const VENTANA = { perfecto: 0.085, bien: 0.2, perdida: 0.22 }; // segundos de diferencia con el momento exacto
+const PUNTOS = { perfecto: 30, bien: 15, bonoMaximoDeRacha: 20 };
+const Z_DE_APARICION = -42;
+const Z_DE_SALIDA = 4;
+const GEOMETRIA_DE_ARO = comparte(new THREE.TorusGeometry(0.66, 0.06, 8, 32));
+
+const _punto = new THREE.Vector3();
+
+/** La canción: una lista de notas { momento, carril } que se aprieta después de los primeros 15 segundos. */
+function componeCancion(duracion, tiempoPorNota) {
+  const notas = [];
+  let momento = PRIMERA_NOTA;
+  for (let compas = 0; momento < duracion; compas++) {
+    const carriles = Math.random() < 0.15 ? [Math.floor(Math.random() * 4)] : PATRON[compas % PATRON.length];
+    for (const carril of carriles) notas.push({ momento, carril, o: null, lista: false, perdida: false });
+    const denso = momento >= 15 ? 0.5 : 1;
+    const redoble = momento > 20 && Math.random() < 0.15 ? 0.5 : 1;
+    momento += tiempoPorNota * denso * redoble;
+  }
+  return notas;
+}
+
+/**
+ * @param {object} J la partida
+ * @param {object} cfg bpm, vel (unidades por segundo), notas (cuatro frecuencias), timbre, colores, pista (color),
+ *   crearNota(carril, J), golpeSonido(J, carril), amigo (textura de una criatura que acompaña), ambiente, extraEscena(J)
+ */
 export function ritmo(J, cfg) {
-  const m = J.m, e = J.escena;
+  const m = J.m, escena = J.escena;
   ambiente(m, cfg.ambiente || {});
   if (cfg.extraEscena) cfg.extraEscena(J);
-  const X = [-2.4, -0.8, 0.8, 2.4], COL = cfg.colores || ['#ff6fa5', '#ffd23f', '#7ee08a', '#4dabf7'];
-  const VEL = cfg.vel || 9, BPM = cfg.bpm || 112, BEAT = 60 / BPM;
-  const NOTAS = cfg.notas || [523, 587, 659, 784];
-  m.camara.position.set(0, 5.2, 6.4); m.camara.lookAt(0, 0, -6);
-  // pista
-  const pista = malla('caja', toon(cfg.pista || '#ffffff'), [0, -0.1, -18], [7, 0.2, 44]); e.add(pista);
-  X.forEach((x, i) => { const l = malla('caja', toon(COL[i], { transparente: true, opacidad: 0.25 }), [x, 0.01, -18], [1.3, 0.02, 44], false); e.add(l); });
-  const pads = X.map((x, i) => { const p = malla('cil', toon(COL[i], { emisivo: COL[i], intensidad: 0.25, unico: true }), [x, 0.05, 0], [0.62, 0.12, 0.62]); e.add(p); const r = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.06, 8, 32), brillante('#ffffff', 1.4)); r.rotation.x = -Math.PI / 2; r.position.set(x, 0.14, 0); e.add(r); return { p, r, luz: 0 }; });
-  const yo = J.criatura(J.texPet, 1.8); yo.g.position.set(-5, 0, -1.5);
-  if (cfg.amigo) { const a = J.criatura(cfg.amigo, 1.6); a.g.position.set(5, 0, -1.5); J.extra.amigo = a; }
-  // canción: patrón generado
-  const notas = []; let tt = 2.0; const dur = (J.restante || 60) - 1;
-  const patron = cfg.patron || [[0], [2], [1], [3], [0, 3], [1], [2], [1, 2]];
-  let k = 0;
-  while (tt < dur) {
-    const dens = tt < 15 ? 1 : tt < 35 ? 0.5 : 0.5;
-    const p = patron[k % patron.length];
-    for (const c of (Math.random() < 0.15 ? [Math.floor(Math.random() * 4)] : p)) notas.push({ t: tt, c, o: null, ok: false, pasada: false });
-    tt += BEAT * dens * (Math.random() < 0.15 && tt > 20 ? 0.5 : 1) * (tt < 15 ? 1 : 1);
-    k++;
+  const colores = cfg.colores || COLORES, tonos = cfg.notas || [523, 587, 659, 784];
+  const rapidez = cfg.vel || 9, tiempoPorNota = 60 / (cfg.bpm || 112);
+  m.camara.position.set(0, 5.2, 6.4);
+  m.camara.lookAt(0, 0, -6);
+
+  // Pista, carriles y los cuatro círculos donde se tocan las notas
+  escena.add(malla('caja', toon(cfg.pista || '#ffffff'), [0, -0.1, -18], [7, 0.2, 44]));
+  const circulos = CARRILES.map((x, carril) => {
+    escena.add(malla('caja', toon(colores[carril], { transparente: true, opacidad: 0.25 }), [x, 0.01, -18], [1.3, 0.02, 44], false));
+    const boton = malla('cil', toon(colores[carril], { emisivo: colores[carril], intensidad: 0.25, unico: true }), [x, 0.05, 0], [0.62, 0.12, 0.62]);
+    const aro = malla(GEOMETRIA_DE_ARO, brillante('#ffffff', 1.4), [x, 0.14, 0], 1, false);
+    aro.rotation.x = -Math.PI / 2;
+    escena.add(boton, aro);
+    return { boton, luz: 0 };
+  });
+
+  const yo = J.criatura(J.texPet, 1.8);
+  yo.g.position.set(-5, 0, -1.5);
+  let amigo = null;
+  if (cfg.amigo) { amigo = J.criatura(cfg.amigo, 1.6); amigo.g.position.set(5, 0, -1.5); }
+
+  const notas = componeCancion((J.restante || 60) - 1, tiempoPorNota);
+  const creaNota = cfg.crearNota || ((carril) => malla('esfera', toon(colores[carril], { emisivo: colores[carril], intensidad: 0.3 }), [0, 0, 0], 0.42));
+  let inicio = null, pendientes = notas.length, tiempos = 0;
+  const reloj = () => (inicio == null ? -99 : m.tiempo - inicio);
+
+  function cierra(nota) {
+    if (nota.o) { retira(nota.o); nota.o = null; }
+    if (!nota.lista) { nota.lista = true; pendientes--; }
   }
-  const crear = cfg.crearNota || ((c) => malla('esfera', toon(COL[c], { emisivo: COL[c], intensidad: 0.3 }), [0, 0, 0], 0.42));
-  let t0 = null, combo = 0, sigBeat = 0, mejor = 0;
-  const textoCal = (txt, cls) => J.hud.aviso(txt, cls);
-  function toca(c) {
-    if (!J.jugando || t0 == null) return;
-    const ahora = m.tiempo - t0; pads[c].luz = 1;
-    let mejorN = null, md = 9;
-    for (const n of notas) { if (n.c !== c || n.ok || n.pasada) continue; const d = Math.abs(n.t - ahora); if (d < md) { md = d; mejorN = n; } }
-    if (mejorN && md < 0.2) {
-      mejorN.ok = true; if (mejorN.o) { e.remove(mejorN.o); }
-      combo++; mejor = Math.max(mejor, combo);
-      const perfecto = md < 0.085; const pts = (perfecto ? 30 : 15) + Math.min(20, combo);
-      J.sumar(pts); J.son.nota(NOTAS[c], 0, 0.25, cfg.timbre || 'triangle', 0.12); if (cfg.golpeSonido) cfg.golpeSonido(J, c);
-      J.part.emite(new THREE.Vector3(X[c], 0.5, 0), { color: [COL[c], '#ffffff'], n: perfecto ? 16 : 8, vel: 4, forma: 'estrella' });
-      if (perfecto && combo % 4 === 0) textoCal('¡Perfecto!', 'oro'); else if (combo % 10 === 0) textoCal('Combo ×' + combo, 'oro');
-      yo.apretar(1);
-    } else { combo = 0; J.son.nota(180, 0, 0.12, 'square', 0.05); }
+
+  function toca(carril) {
+    if (!J.jugando || inicio == null) return;
+    const ahora = reloj();
+    circulos[carril].luz = 1;
+    let cercana = null, diferencia = VENTANA.bien;
+    for (const nota of notas) {
+      if (nota.carril !== carril || nota.lista || nota.perdida) continue;
+      const d = Math.abs(nota.momento - ahora);
+      if (d < diferencia) { diferencia = d; cercana = nota; }
+    }
+    if (!cercana) { J.fallo(); J.son.nota(180, 0, 0.12, 'square', 0.05); return; }
+    cierra(cercana);
+    J.acierto();
+    const perfecto = diferencia < VENTANA.perfecto;
+    J.sumar((perfecto ? PUNTOS.perfecto : PUNTOS.bien) + Math.min(PUNTOS.bonoMaximoDeRacha, J.racha));
+    J.son.nota(tonos[carril], 0, 0.25, cfg.timbre || 'triangle', 0.12);
+    if (cfg.golpeSonido) cfg.golpeSonido(J, carril);
+    J.part.emite(_punto.set(CARRILES[carril], 0.5, 0), { color: [colores[carril], '#ffffff'], n: perfecto ? 16 : 8, vel: 4, forma: 'estrella' });
+    if (perfecto && J.racha % 4 === 0) J.hud.aviso('¡Perfecto!', 'oro');
+    else if (J.racha % 10 === 0) J.hud.aviso('Combo ×' + J.racha, 'oro');
+    yo.apretar(1);
   }
-  const TECLAS = { izq: 0, abajo: 1, arriba: 2, der: 3 };
-  J.ent.on((ev) => { if (ev.tipo === 'tecla' && ev.k in TECLAS) toca(TECLAS[ev.k]); if (ev.tipo === 'toque') toca(Math.max(0, Math.min(3, Math.floor((ev.nx + 1) / 2 * 4)))); });
-  J.hud.ayuda('Toca cada carril cuando la nota llegue al círculo (o usa ← ↓ ↑ →)'); setTimeout(() => J.hud.ayuda(''), 6000);
+
+  J.ent.on((evento) => {
+    if (evento.tipo === 'tecla' && evento.k in TECLA_DE_CARRIL) toca(TECLA_DE_CARRIL[evento.k]);
+    else if (evento.tipo === 'toque') toca(Math.max(0, Math.min(3, Math.floor(((evento.nx + 1) / 2) * 4))));
+  });
+  J.ayuda('Toca cada carril cuando la nota llegue al círculo (o usa ← ↓ ↑ →)', 6);
+
   return {
-    empieza() { t0 = m.tiempo; },
-    update(dt, t) {
-      const ahora = t0 == null ? -99 : m.tiempo - t0;
-      for (const n of notas) {
-        if (n.ok) continue;
-        const z = -(n.t - ahora) * VEL;
-        if (z < -42) continue;
-        if (!n.o) { n.o = crear(n.c, J); e.add(n.o); }
-        n.o.position.set(X[n.c], 0.45, z); n.o.rotation.y += dt * 2;
-        if (!n.pasada && ahora - n.t > 0.22) { n.pasada = true; combo = 0; if (n.o.material && n.o.material.transparent !== undefined) {} }
-        if (z > 4) { e.remove(n.o); n.ok = true; }
+    empieza() { inicio = m.tiempo; },
+    update(dt) {
+      const ahora = reloj();
+      for (const nota of notas) {
+        if (nota.lista) continue;
+        const z = -(nota.momento - ahora) * rapidez;
+        if (z < Z_DE_APARICION) break; // las notas van en orden: las siguientes tampoco se ven aún
+        if (!nota.o) { nota.o = creaNota(nota.carril, J); escena.add(nota.o); }
+        nota.o.position.set(CARRILES[nota.carril], 0.45, z);
+        nota.o.rotation.y += dt * 2;
+        if (!nota.perdida && ahora - nota.momento > VENTANA.perdida) { nota.perdida = true; J.fallo(); }
+        if (z > Z_DE_SALIDA) cierra(nota);
       }
-      if (t0 != null && ahora > sigBeat * BEAT + 2 - 0.001 && J.jugando) { if (cfg.bombo !== false) J.son.nota(sigBeat % 2 ? 98 : 65, 0, 0.18, 'sine', 0.16); if (sigBeat % 2 === 0) { yo.apretar(0.5); if (J.extra.amigo) J.extra.amigo.apretar(0.5); } sigBeat++; }
-      pads.forEach((p, i) => { p.luz = Math.max(0, p.luz - dt * 5); p.p.material.emissiveIntensity = 0.25 + p.luz * 1.6; p.p.scale.set(0.62 + p.luz * 0.12, 0.12, 0.62 + p.luz * 0.12); });
-      if (t0 != null && J.jugando && notas.every((n) => n.ok || n.pasada) && ahora > (notas.length ? notas[notas.length - 1].t + 1 : 0)) J.fin('meta');
-      if (cfg.update) cfg.update(J, dt, t);
+      // Bombo y baile al compás
+      if (J.jugando && ahora > tiempos * tiempoPorNota + PRIMERA_NOTA) {
+        J.son.nota(tiempos % 2 ? 98 : 65, 0, 0.18, 'sine', 0.16);
+        if (tiempos % 2 === 0) { yo.apretar(0.5); if (amigo) amigo.apretar(0.5); }
+        tiempos++;
+      }
+      for (const circulo of circulos) {
+        circulo.luz = Math.max(0, circulo.luz - dt * 5);
+        circulo.boton.material.emissiveIntensity = 0.25 + circulo.luz * 1.6;
+        circulo.boton.scale.set(0.62 + circulo.luz * 0.12, 0.12, 0.62 + circulo.luz * 0.12);
+      }
+      if (J.jugando && pendientes === 0) J.fin('meta');
     },
   };
 }

@@ -4,24 +4,26 @@ import { malla, toon, brillante, linterna, arbol, azar, elige } from '../kit.js'
 import { THREE } from '../nucleo.js';
 export const meta = { titulo: 'Linterna valiente', ayuda: 'Fantasmitas juguetones flotan por el panteón florido: alúmbralos con tu linterna para que se vuelvan pétalos.', tiempo: 60, factor: 10, tope: 30000, musica: [[0, 3, 7, 8, 7, 3, 2, 3], 220, 100] };
 const fantasma = (col = '#ffffff') => () => { const g = new THREE.Group(); const m = toon(col, { emisivo: col, intensidad: 0.45, transparente: true, opacidad: 0.88, unico: true }); g.add(malla('esfera', m, [0, 0.9, 0], [0.55, 0.62, 0.5])); g.add(malla('cono', m, [0, 0.4, 0], [0.55, 0.7, 0.5])); g.children[1].rotation.x = Math.PI; for (const s of [-1, 1]) g.add(malla('esfera', toon('#3a2a52'), [s * 0.18, 1.0, 0.43], [0.08, 0.11, 0.05], false)); g.add(malla('esfera', toon('#ff8fc5'), [0, 0.82, 0.46], [0.07, 0.05, 0.03], false)); return g; };
-const anima = (v, dt, t, k) => { v.o.position.set(v.base.x + Math.sin(t * 1.3 + v.base.z) * 1.2, v.base.y + Math.sin(t * 2.4 + v.base.x) * 0.35, v.base.z); v.o.scale.setScalar(Math.max(0.001, k)); v.o.traverse((c) => { if (c.material && c.material.transparent) c.material.opacity = 0.88 * k; }); };
+// El cuerpo (las dos primeras piezas) comparte un material propio de cada fantasma: basta con desvanecer ese.
+const anima = (v, dt, t, k) => { v.o.position.set(v.base.x + Math.sin(t * 1.3 + v.base.z) * 1.2, v.base.y + Math.sin(t * 2.4 + v.base.x) * 0.35, v.base.z); v.o.scale.setScalar(Math.max(0.001, k)); v.o.children[0].material.opacity = 0.88 * k; };
+const _meta = new THREE.Vector3(), _mota = new THREE.Vector3();
+const MOTA_DE_LUZ = { color: '#ffd8a8', n: 1, vel: 0.3, gravedad: -0.2, vida: 2.5, tam: 0.12 };
 export function iniciar(J) {
   let foco, punto;
-  const b = blancos(J, {
+  return blancos(J, {
     colorSuelo: '#3a2a52', camara: [0, 4.2, 10], mira: [0, 2, 0], posMascota: [-5.5, 0, 4], sep: 0.9, vida: 2.4, tolerancia: 1.1, probMalo: 0,
     lugares: () => [azar(-6, 6), azar(0.6, 3.6), azar(-4, 1.5)],
     ambiente: { cielo: ['#1a1440', '#3e2c78', '#8a5aa8'], niebla: '#2e2258', cerca: 14, lejos: 45, luzCielo: 0xa898e8, luzSuelo: 0x4a2a68, hemi: 1.4, solFuerza: 0.8, sol: 0x9fb4ff },
     buenos: [ { crear: fantasma('#ffffff'), anima, alturaClic: 0.9 }, { crear: fantasma('#d0bfff'), anima, alturaClic: 0.9, pts: 12 }, { crear: fantasma('#bfe9ff'), anima, alturaClic: 0.9 } ],
     especial: { crear: fantasma('#ffd23f'), anima, pts: 40, color: ['#ffd23f', '#ff9f1c'] },
     forma: 'corazon', sonido: 'brillo',
-    alTocar: (J, ev) => { const r = J.m.rayo(ev.nx, ev.ny); punto = r.ray.at(10, new THREE.Vector3()); },
+    alTocar: (J, ev) => { J.m.rayo(ev.nx, ev.ny).ray.at(10, punto); },
     extraEscena: (J) => {
       foco = new THREE.SpotLight(0xfff1c4, 60, 30, 0.42, 0.6, 1.4); foco.position.set(0, 3, 9); J.escena.add(foco); J.escena.add(foco.target); punto = new THREE.Vector3(0, 2, 0);
       for (let i = 0; i < 9; i++) { const l = malla('caja', toon('#8a7fa8'), [-7 + i * 1.8, 0.6, -4.5 + (i % 2) * 0.6], [0.9, 1.2, 0.25]); J.escena.add(l); for (let k = 0; k < 4; k++) J.escena.add(malla('esfera', brillante('#ff9f1c', 1.3), [-7 + i * 1.8 + azar(-0.4, 0.4), 0.15, -4 + (i % 2) * 0.6], 0.14, false)); }
       for (let i = 0; i < 8; i++) { const l = linterna('#ffb347', azar(1.2, 1.7)); l.position.set(elige([-1, 1]) * azar(6, 9), 0, azar(-6, 3)); J.escena.add(l); }
       for (let i = 0; i < 5; i++) { const a = arbol('bola', '#3a2a52', '#2b1d3a', azar(1.5, 2.2)); a.position.set(elige([-1, 1]) * azar(8, 12), 0, azar(-10, -4)); J.escena.add(a); }
     },
-    update: (J, dt) => { const p = J.ent.puntero; const r = J.m.rayo(p.nx, p.ny); const meta = r.ray.at(10, new THREE.Vector3()); punto.lerp(meta, Math.min(1, dt * 8)); foco.target.position.copy(punto); if (Math.random() < dt * 4) J.part.emite(new THREE.Vector3(azar(-8, 8), azar(0, 4), azar(-5, 2)), { color: '#ffd8a8', n: 1, vel: 0.3, gravedad: -0.2, vida: 2.5, tam: 0.12 }); },
+    update: (J, dt) => { const p = J.ent.puntero; J.m.rayo(p.nx, p.ny).ray.at(10, _meta); punto.lerp(_meta, Math.min(1, dt * 8)); foco.target.position.copy(punto); if (Math.random() < dt * 4) J.part.emite(_mota.set(azar(-8, 8), azar(0, 4), azar(-5, 2)), MOTA_DE_LUZ); },
   });
-  return b;
 }

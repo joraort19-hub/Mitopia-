@@ -1,0 +1,162 @@
+// Mitopía · una partida: el objeto `J` que recibe cada juego, con su marcador, su racha y sus temporizadores.
+//
+// Una partida nace al empezar a jugar y muere al terminar o al reiniciar. Todo lo que el juego deja pendiente
+// (temporizadores, esperas) vive aquí y corre con el reloj del juego, así que se detiene en pausa y desaparece
+// con la partida: «Otra vez» puede arrancar una nueva sin recargar la página.
+import { THREE } from './nucleo.js';
+import { Criatura } from './kit.js';
+import { CAPAS_MAXIMAS } from './motor/sonido.js';
+
+const INVENCIBLE_TRAS_GOLPE = 1.2;  // segundos sin recibir otro golpe
+const ACIERTOS_POR_NIVEL_DE_RACHA = 5;
+const TOPE_DE_PREMIO = 30000;
+
+const _puntoDeGolpe = new THREE.Vector3();
+
+/**
+ * @param {object} c contexto: { id, motor, datos, modulo, texPet, duracion (segundos o null), alTerminar(resultado) }
+ */
+export function creaPartida(c) {
+  const m = c.motor, meta = c.modulo.meta || {};
+  const pendientes = [];   // temporizadores: { falta, hacer }
+  const animaciones = [];  // movimientos en curso: { transcurrido, dura, paso, alTerminar }
+
+  const J = {
+    id: c.id, m, son: m.son, hud: m.hud, ent: m.ent, escena: m.escena, camara: m.camara, cine: m.cine, part: m.particulas,
+    datos: c.datos, meta, THREE, texPet: c.texPet,
+    puntos: 0,
+    vidas: meta.vidas ?? null,
+    restante: c.duracion ?? meta.tiempo ?? null,
+    jugando: false,
+    terminado: false,
+    viva: true,
+    invencible: 0,
+    racha: 0,
+    protagonista: null, // la criatura del jugador: recibe los sustos y celebra al final
+    extraFin: null,
+
+    /** Crea una criatura en la escena. La primera con la imagen del jugador es la protagonista. */
+    criatura(tex = c.texPet, alto = 1.6) {
+      const criatura = new Criatura(m, tex, alto);
+      m.agrega(criatura);
+      if (!J.protagonista && tex === c.texPet) J.protagonista = criatura;
+      return criatura;
+    },
+
+    /** Suma (o resta) puntos. Con `pos`, el número flota sobre ese punto del mundo. */
+    sumar(n, pos) {
+      if (!J.jugando) return;
+      J.puntos = Math.max(0, J.puntos + n);
+      m.hud.puntos(J.puntos);
+      if (pos) {
+        const p = m.aPantalla(pos);
+        m.hud.flotaEn((n > 0 ? '+' : '') + n, p.x, p.y, n < 0 ? 'mal' : '');
+      }
+    },
+
+    /** Un acierto más en la racha: enciende el medidor y suma capas a la música. */
+    acierto() {
+      if (!J.jugando) return;
+      J.racha++;
+      const nivel = Math.min(CAPAS_MAXIMAS, Math.floor(J.racha / ACIERTOS_POR_NIVEL_DE_RACHA));
+      if (nivel > m.son.capas) m.son.fx('racha');
+      m.son.capas = nivel;
+      m.hud.racha(J.racha, nivel);
+    },
+
+    /** Se rompe la racha. */
+    fallo() {
+      J.racha = 0;
+      m.son.capas = 0;
+      m.hud.racha(0);
+    },
+
+    /** Golpe al jugador. Devuelve si contó (tras un golpe hay un instante de invencibilidad). */
+    golpe(pos) {
+      if (!J.jugando || J.invencible > 0) return false;
+      J.invencible = INVENCIBLE_TRAS_GOLPE;
+      J.fallo();
+      m.son.fx('golpe');
+      m.cine.impacto(0.7);
+      if (J.protagonista) { J.protagonista.susto(); J.protagonista.titila(INVENCIBLE_TRAS_GOLPE); }
+      if (pos) {
+        m.particulas.emite(pos, { color: ['#ff5c7a', '#ffd23f'], n: 18, vel: 5 });
+        m.particulas.anillo(_puntoDeGolpe.copy(pos), '#ffffff', 2.6);
+      }
+      if (J.vidas != null) {
+        J.vidas--;
+        m.hud.vidas(J.vidas, meta.vidas);
+        if (J.vidas <= 0) J.fin();
+      }
+      return true;
+    },
+
+    /** Termina la partida. `motivo`: 'meta' (se logró el objetivo), 'tiempo' o nada (se acabaron las vidas). */
+    fin(motivo) {
+      if (J.terminado || !J.viva) return;
+      J.terminado = true;
+      J.jugando = false;
+      const puntos = Math.floor(J.puntos);
+      const mitopuntos = c.modulo.premio
+        ? c.modulo.premio(puntos, J)
+        : Math.min(meta.tope ?? TOPE_DE_PREMIO, Math.round((puntos * (meta.factor ?? 10)) / 50) * 50);
+      c.alTerminar({ motivo, puntos, mitopuntos, extra: J.extraFin || {} });
+    },
+
+    /** Hace algo dentro de `segundos` de juego. Si la partida termina antes, no se hace. */
+    luego(segundos, hacer) { pendientes.push({ falta: segundos, hacer }); },
+
+    /** Promesa que se cumple dentro de `segundos` de juego (nunca, si la partida se va antes). */
+    espera(segundos) { return new Promise((resuelve) => J.luego(segundos, resuelve)); },
+
+    /**
+     * Movimiento de `segundos` de juego: llama `paso(k)` en cada cuadro con k de 0 a 1.
+     * La promesa se cumple al llegar a 1 (nunca, si la partida se va antes).
+     */
+    anima(segundos, paso) {
+      return new Promise((resuelve) => animaciones.push({ transcurrido: 0, dura: segundos, paso, alTerminar: resuelve }));
+    },
+
+    /** Muestra un consejo abajo de la pantalla y lo quita solo. */
+    ayuda(texto, segundos = 5) {
+      m.hud.ayuda(texto);
+      J.luego(segundos, () => m.hud.ayuda(''));
+    },
+
+    /** Lo llama el bucle en cada cuadro, antes de la lógica del juego. */
+    avanza(dt) {
+      if (J.invencible > 0) J.invencible -= dt;
+      if (J.jugando && J.restante != null) {
+        J.restante -= dt;
+        m.hud.tiempo(J.restante);
+        if (J.restante <= 0) J.fin('tiempo');
+      }
+      for (let i = pendientes.length - 1; i >= 0; i--) {
+        const pendiente = pendientes[i];
+        pendiente.falta -= dt;
+        if (pendiente.falta > 0) continue;
+        pendientes.splice(i, 1);
+        try { pendiente.hacer(); } catch (error) { console.error(error); }
+      }
+      for (let i = animaciones.length - 1; i >= 0; i--) {
+        const animacion = animaciones[i];
+        animacion.transcurrido += dt;
+        const k = Math.min(1, animacion.transcurrido / animacion.dura);
+        try { animacion.paso(k); } catch (error) { console.error(error); }
+        if (k < 1) continue;
+        animaciones.splice(i, 1);
+        animacion.alTerminar();
+      }
+    },
+
+    /** La partida se va: nada de lo que dejó pendiente vuelve a correr. */
+    cancela() {
+      J.viva = false;
+      J.jugando = false;
+      J.terminado = true;
+      pendientes.length = 0;
+      animaciones.length = 0;
+    },
+  };
+  return J;
+}

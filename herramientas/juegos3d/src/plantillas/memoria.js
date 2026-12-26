@@ -1,74 +1,166 @@
-// Plantilla: memorama de cartas en 3D
+// Mitopía · molde de memorama: cartas en 3D que se voltean de dos en dos.
 import { THREE } from '../nucleo.js';
-import { ambiente, suelo, malla, toon, texCanvas, azar } from '../kit.js';
-import { espera as esp } from '../nucleo.js';
+import { ambiente, malla, toon, texCanvas } from '../kit.js';
 
+const COLUMNAS = 4, FILAS = 4;
+const CARTA = { ancho: 1.5, alto: 1.9, grueso: 0.08, separacion: 0.28 };
+const VISTAZO_INICIAL = 1.4;      // segundos con todas las cartas a la vista al empezar
+const PAUSA_AL_COMPARAR = 0.52;
+const PUNTOS = { pareja: 100, porRacha: 20, porSegundoRestante: 8 };
+
+const _punto = new THREE.Vector3();
+
+/**
+ * La figura de una carta: una caja con tres tramos de dibujo en vez de los seis de `BoxGeometry` (uno por lado).
+ * Tramo 0 = los cuatro cantos, 1 = el lado +y (el dorso), 2 = el lado −y (la imagen). Así cada carta cuesta
+ * tres llamadas de dibujo y no seis.
+ */
+function figuraDeCarta() {
+  const figura = new THREE.BoxGeometry(CARTA.ancho, CARTA.grueso, CARTA.alto);
+  const porLado = 6, indices = Array.from(figura.index.array);
+  const lado = (n) => indices.slice(n * porLado, (n + 1) * porLado);   // orden de BoxGeometry: +x −x +y −y +z −z
+  figura.setIndex([...lado(0), ...lado(1), ...lado(4), ...lado(5), ...lado(2), ...lado(3)]);
+  figura.clearGroups();
+  figura.addGroup(0, porLado * 4, 0);
+  figura.addGroup(porLado * 4, porLado, 1);
+  figura.addGroup(porLado * 5, porLado, 2);
+  return figura;
+}
+
+/** Marco común de las caras: fondo, borde y un dibujo al centro. */
+function cara(fondo, borde, pintaCentro) {
+  return texCanvas(256, 320, (g) => {
+    g.fillStyle = fondo;
+    g.fillRect(0, 0, 256, 320);
+    g.strokeStyle = borde;
+    g.lineWidth = 14;
+    g.strokeRect(10, 10, 236, 300);
+    pintaCentro(g);
+  });
+}
+
+/** Cara de carta con una imagen (la ilustración de una criatura). */
+export function caraImagen(imagen, fondo = '#fff6fb', borde = '#ff8fc5') {
+  return cara(fondo, borde, (g) => {
+    if (!imagen) return;
+    const escala = Math.min(200 / imagen.width, 240 / imagen.height);
+    const ancho = imagen.width * escala, alto = imagen.height * escala;
+    g.drawImage(imagen, (256 - ancho) / 2, (320 - alto) / 2, ancho, alto);
+  });
+}
+
+/** Cara de carta con un dibujo hecho por código; `pinta(g)` dibuja alrededor del origen. */
+export function caraDibujo(pinta, fondo = '#fffaf0', borde = '#ffb347') {
+  return cara(fondo, borde, (g) => { g.save(); g.translate(128, 160); pinta(g); g.restore(); });
+}
+
+function texturaDelDorso() {
+  return cara('#b197fc', '#ffffff', (g) => {
+    g.fillStyle = 'rgba(255,255,255,.35)';
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 11; j++) { g.beginPath(); g.arc(i * 32 + (j % 2) * 16, j * 32, 7, 0, 7); g.fill(); }
+    g.fillStyle = '#ffffff';
+    g.font = '700 120px Fredoka, sans-serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText('M', 128, 168);
+  });
+}
+
+/**
+ * @param {object} J la partida
+ * @param {object} cfg caras (una textura por pareja), mesa (color), chispas (colores), ambiente, extraEscena(J)
+ */
 export function memoria(J, cfg) {
-  const m = J.m, e = J.escena;
+  const m = J.m, escena = J.escena;
   ambiente(m, cfg.ambiente || {});
   if (cfg.extraEscena) cfg.extraEscena(J);
-  const COL = cfg.columnas || 4, FIL = cfg.filas || 4, W = 1.5, H = 1.9, GAP = 0.28;
-  m.camara.position.set(0, 9.5, 5.2); m.camara.lookAt(0, 0, 0.3);
-  const mesa = malla('caja', toon(cfg.mesa || '#ffe3f1'), [0, -0.25, 0], [COL * (W + GAP) + 1.2, 0.4, FIL * (H + GAP) + 1.2]); e.add(mesa);
-  const dorso = cfg.dorso || texCanvas(256, 320, (g) => { g.fillStyle = '#b197fc'; g.fillRect(0, 0, 256, 320); g.fillStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i < 9; i++) for (let j = 0; j < 11; j++) { g.beginPath(); g.arc(i * 32 + (j % 2) * 16, j * 32, 7, 0, 7); g.fill(); } g.strokeStyle = '#fff'; g.lineWidth = 14; g.strokeRect(10, 10, 236, 300); g.fillStyle = '#fff'; g.font = '700 120px Fredoka, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('M', 128, 168); });
-  const pares = cfg.caras.slice(0, (COL * FIL) / 2);
-  const mazo = [...pares, ...pares].map((c, i) => ({ c, k: pares.indexOf(c) })).sort(() => Math.random() - 0.5);
-  const geo = new THREE.BoxGeometry(W, 0.08, H);
-  const cartas = mazo.map((d, i) => {
-    const matCara = new THREE.MeshToonMaterial({ map: d.c, color: '#ffffff' });
-    const matDorso = new THREE.MeshToonMaterial({ map: dorso });
-    const lado = toon('#ffffff');
-    const o = new THREE.Mesh(geo, [lado, lado, matDorso, matCara, lado, lado]);
-    // cara 2 (+y) = dorso visible al inicio; cara 3 (−y) = imagen
-    const cx = (i % COL - (COL - 1) / 2) * (W + GAP), cz = (Math.floor(i / COL) - (FIL - 1) / 2) * (H + GAP);
-    o.position.set(cx, 0.05, cz); o.castShadow = true; o.receiveShadow = true; e.add(o);
-    return { o, k: d.k, abierta: false, hecha: false, giro: 0, meta: 0, salto: 0 };
+  m.camara.position.set(0, 9.5, 5.2);
+  m.camara.lookAt(0, 0, 0.3);
+  const pasoX = CARTA.ancho + CARTA.separacion, pasoZ = CARTA.alto + CARTA.separacion;
+  escena.add(malla('caja', toon(cfg.mesa || '#ffe3f1'), [0, -0.25, 0], [COLUMNAS * pasoX + 1.2, 0.4, FILAS * pasoZ + 1.2]));
+
+  // Las cartas: cada pareja comparte la textura de su cara; todas comparten figura, canto y dorso.
+  const parejas = cfg.caras.slice(0, (COLUMNAS * FILAS) / 2);
+  const mazo = [...parejas, ...parejas].map((textura) => ({ textura, pareja: parejas.indexOf(textura) })).sort(() => Math.random() - 0.5);
+  const figura = figuraDeCarta();
+  const canto = toon('#ffffff'), dorso = new THREE.MeshToonMaterial({ map: texturaDelDorso() });
+  const imagenes = parejas.map((textura) => new THREE.MeshToonMaterial({ map: textura }));
+  const cartas = mazo.map((naipe, i) => {
+    // El dorso es lo que se ve al inicio; la imagen queda boca abajo hasta que la carta se voltea.
+    const o = new THREE.Mesh(figura, [canto, dorso, imagenes[naipe.pareja]]);
+    o.position.set((i % COLUMNAS - (COLUMNAS - 1) / 2) * pasoX, 0.05, (Math.floor(i / COLUMNAS) - (FILAS - 1) / 2) * pasoZ);
+    o.receiveShadow = true;
+    escena.add(o);
+    return { o, pareja: naipe.pareja, abierta: false, hecha: false, giro: 0, meta: 0, salto: 0 };
   });
-  let sel = [], bloqueo = false, hechas = 0, errores = 0, combo = 0;
-  const rc = new THREE.Raycaster();
-  J.ent.on(async (ev) => {
-    if (ev.tipo !== 'toque' || !J.jugando || bloqueo) return;
-    rc.setFromCamera(new THREE.Vector2(ev.nx, ev.ny), m.camara);
-    const hit = rc.intersectObjects(cartas.map((c) => c.o))[0]; if (!hit) return;
-    const c = cartas.find((k) => k.o === hit.object); if (!c || c.abierta || c.hecha) return;
-    c.abierta = true; c.meta = Math.PI; c.salto = 1; J.son.fx('pop'); sel.push(c);
-    if (sel.length === 2) {
-      bloqueo = true; await esp(520);
-      const [a, b] = sel; sel = [];
-      if (a.k === b.k) {
-        a.hecha = b.hecha = true; hechas++; combo++; const pts = 100 + combo * 20; J.sumar(pts, a.o.position.clone().add(b.o.position).multiplyScalar(0.5));
-        J.son.fx('brillo'); [a, b].forEach((c) => J.part.emite(c.o.position.clone().setY(0.6), { color: cfg.chispas || ['#ffd23f', '#ff8fc5', '#fff'], n: 16, vel: 4, forma: 'estrella' }));
-        if (hechas === pares.length) { J.sumar(Math.max(0, Math.round((J.restante || 0) * 8)), null); J.hud.aviso('¡Tablero completo!', 'oro'); setTimeout(() => J.fin('meta'), 500); }
-      } else { errores++; combo = 0; J.son.fx('mal'); a.abierta = b.abierta = false; a.meta = b.meta = 0; }
-      bloqueo = false;
+  const mallas = cartas.map((carta) => carta.o);
+
+  let elegidas = [], bloqueado = false, hechas = 0;
+
+  function celebraPareja(a, b) {
+    a.hecha = b.hecha = true;
+    hechas++;
+    J.acierto();
+    J.sumar(PUNTOS.pareja + J.racha * PUNTOS.porRacha, _punto.copy(a.o.position).add(b.o.position).multiplyScalar(0.5));
+    J.son.fx('brillo');
+    for (const carta of [a, b]) J.part.emite(_punto.copy(carta.o.position).setY(0.6), { color: cfg.chispas || ['#ffd23f', '#ff8fc5', '#ffffff'], n: 16, vel: 4, forma: 'estrella' });
+    if (hechas < parejas.length) return;
+    J.sumar(Math.max(0, Math.round((J.restante || 0) * PUNTOS.porSegundoRestante))); // premio por rapidez
+    J.hud.aviso('¡Tablero completo!', 'oro');
+    J.luego(0.5, () => J.fin('meta'));
+  }
+
+  async function voltea(carta) {
+    carta.abierta = true;
+    carta.meta = Math.PI;
+    carta.salto = 1;
+    J.son.fx('pop');
+    elegidas.push(carta);
+    if (elegidas.length < 2) return;
+    bloqueado = true;
+    await J.espera(PAUSA_AL_COMPARAR);
+    const [a, b] = elegidas;
+    elegidas = [];
+    if (a.pareja === b.pareja) celebraPareja(a, b);
+    else {
+      J.fallo();
+      J.son.fx('mal');
+      a.abierta = b.abierta = false;
+      a.meta = b.meta = 0;
     }
+    bloqueado = false;
+  }
+
+  J.ent.on((evento) => {
+    if (evento.tipo !== 'toque' || !J.jugando || bloqueado) return;
+    const tocada = m.rayo(evento.nx, evento.ny).intersectObjects(mallas, false)[0];
+    const carta = tocada && cartas[mallas.indexOf(tocada.object)];
+    if (carta && !carta.abierta && !carta.hecha) voltea(carta);
   });
-  J.bot = () => { if (bloqueo) return null; const libres = cartas.filter((c) => !c.hecha && !c.abierta); const c = sel.length ? libres.find((c) => c.k === sel[0].k) : libres[0]; return c && { p: c.o.position.clone() }; };
-  J.hud.ayuda('Toca dos cartas: si son iguales, se quedan abiertas'); setTimeout(() => J.hud.ayuda(''), 5000);
+  J.bot = () => {
+    if (bloqueado) return null;
+    const cerradas = cartas.filter((carta) => !carta.hecha && !carta.abierta);
+    const carta = elegidas.length ? cerradas.find((candidata) => candidata.pareja === elegidas[0].pareja) : cerradas[0];
+    return carta && { p: carta.o.position.clone() };
+  };
+  J.ayuda('Toca dos cartas: si son iguales, se quedan abiertas');
+
   return {
-    empieza() { // vistazo inicial
-      cartas.forEach((c) => (c.meta = Math.PI)); bloqueo = true;
-      setTimeout(() => { cartas.forEach((c) => (c.meta = 0)); bloqueo = false; }, cfg.vistazo ?? 1400);
+    empieza() { // vistazo inicial: todas boca arriba un momento
+      for (const carta of cartas) carta.meta = Math.PI;
+      bloqueado = true;
+      J.luego(VISTAZO_INICIAL, () => { for (const carta of cartas) carta.meta = 0; bloqueado = false; });
     },
     update(dt, t) {
-      for (const c of cartas) {
-        c.giro += (c.meta - c.giro) * Math.min(1, dt * 12); c.o.rotation.z = c.giro;
-        c.salto = Math.max(0, c.salto - dt * 3); c.o.position.y = 0.05 + Math.sin(c.salto * Math.PI) * 0.6 + (c.hecha ? Math.sin(t * 3 + c.o.position.x) * 0.04 : 0);
+      for (const carta of cartas) {
+        carta.giro += (carta.meta - carta.giro) * Math.min(1, dt * 12);
+        carta.salto = Math.max(0, carta.salto - dt * 3);
+        carta.o.rotation.z = carta.giro;
+        carta.o.castShadow = carta.salto > 0;       // pegada a la mesa no hace sombra que se vea: solo mientras salta
+        carta.o.position.y = 0.05 + Math.sin(carta.salto * Math.PI) * 0.6 + (carta.hecha ? Math.sin(t * 3 + carta.o.position.x) * 0.04 : 0);
       }
-      m.camara.position.x = Math.sin(t * 0.3) * 0.4;
+      m.camara.position.x = Math.sin(t * 0.3) * 0.4; // la cámara se mece apenas
       m.camara.lookAt(0, 0, 0.3);
     },
   };
-}
-
-// cara de carta con una imagen (criatura) o un dibujo
-export function caraImagen(img, fondo = '#fff6fb', borde = '#ff8fc5') {
-  return texCanvas(256, 320, (g) => {
-    g.fillStyle = fondo; g.fillRect(0, 0, 256, 320); g.strokeStyle = borde; g.lineWidth = 14; g.strokeRect(10, 10, 236, 300);
-    if (img) { const r = Math.min(200 / img.width, 240 / img.height); const w = img.width * r, h = img.height * r; g.drawImage(img, (256 - w) / 2, (320 - h) / 2, w, h); }
-  });
-}
-export function caraDibujo(pinta, fondo = '#fffaf0', borde = '#ffb347') {
-  const t = texCanvas(256, 320, (g) => { g.fillStyle = fondo; g.fillRect(0, 0, 256, 320); g.strokeStyle = borde; g.lineWidth = 14; g.strokeRect(10, 10, 236, 300); g.save(); g.translate(128, 160); pinta(g); g.restore(); });
-  return t;
 }

@@ -29,6 +29,20 @@ def reemplaza(texto: str, viejo: str, nuevo: str, veces: int = 1) -> str:
     return texto.replace(viejo, nuevo)
 
 
+# Un cambio exacto: (qué es, texto de antes, texto nuevo).
+Cambio = tuple[str, str, str]
+
+
+def aplica_cambios(texto: str, cambios: tuple[Cambio, ...]) -> str:
+    """Aplica en orden una lista de cambios exactos. Si uno no encuentra su texto de partida, dice cuál fue."""
+    for que_es, viejo, nuevo in cambios:
+        try:
+            texto = reemplaza(texto, viejo, nuevo)
+        except ParcheNoAplica as error:
+            raise ParcheNoAplica('%s: %s' % (que_es, error)) from None
+    return texto
+
+
 def quita(texto: str, sobra: str) -> str:
     """Quita la única aparición de ``sobra``. Si ya no está, devuelve el texto igual."""
     hallados = texto.count(sobra)

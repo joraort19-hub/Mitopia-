@@ -1,6 +1,13 @@
-// Mitopía · arranque de un juego dentro del portal
-import { Motor, espera, THREE } from './nucleo.js';
-import { Particulas, Criatura, texCriatura } from './kit.js';
+// Mitopía · arranque de un juego 3D y ciclo de sus partidas.
+//
+// La página vive dentro del portal (o suelta, con ?demo). Protocolo con quien la aloja:
+//   juego → «listo»  cada vez que una partida está por empezar (el portal contesta «jugar» la primera vez)
+//   juego → «fin»    al terminar, con puntos y Mitopuntos
+// Estados de una partida: preparando → intro (portada viva) → jugando ⇄ pausa → fin → otra partida.
+import { Motor, espera } from './nucleo.js';
+import { texCriatura } from './kit.js';
+import { tomaFoto } from './motor/foto.js';
+import { creaPartida } from './partida.js';
 
 const JUEGOS = {
   vuelohada: () => import('./juegos/vuelohada.js'), memoplaza: () => import('./juegos/memoplaza.js'), rebotecoco: () => import('./juegos/rebotecoco.js'),
@@ -15,84 +22,206 @@ const JUEGOS = {
   tablero: () => import('./tablero/tablero.js'),
 };
 
-const qs = new URLSearchParams(location.search);
-const id = qs.get('j') || 'trineo';
-const enPortal = window.parent !== window && !qs.has('demo');
-const avisa = (o) => { try { window.parent.postMessage(o, '*'); } catch (e) {} };
+const DURACION_DE_PORTADA = 3400; // milisegundos que se ve el título sobre el escenario (un toque lo salta)
+const ESPERA_ANTES_DE_LA_FOTO = 1200;
+const NOTA_DE_PREMIO = 'El premio se suma si te quedan partidas con premio hoy.';
+const NOTA_DE_VISITA = 'Juegas de visita. Crea tu cuenta gratis para ganar Mitopuntos y guardar tus récords.';
 
+const parametros = new URLSearchParams(location.search);
+const id = JUEGOS[parametros.get('j')] ? parametros.get('j') : 'trineo';
+const enPortal = window.parent !== window && !parametros.has('demo');
+
+/** Lo que leen las pruebas automáticas. */
+const publico = (window.__mj = { estado: 'cargando', fin: null, error: null, errorJs: null });
+
+function avisaAlPortal(mensaje) {
+  if (!enPortal) return;
+  try { window.parent.postMessage(mensaje, location.origin); } catch (error) { /* el portal ya no está */ }
+}
+
+/** Espera el mensaje «jugar» del portal, con la criatura del jugador. Suelto (demo) se juega con una de muestra. */
 function esperaJugar() {
-  if (!enPortal) return Promise.resolve({ tipo: 'jugar', juego: id, pet: { species: qs.get('esp') || 'pelusi', name: 'Pelusi' }, sonido: !qs.has('mudo'), musica: !qs.has('mudo') });
-  return new Promise((res) => {
-    addEventListener('message', function f(e) { const d = e.data || {}; if (e.source === window.parent && e.origin === location.origin && d.tipo === 'jugar') { removeEventListener('message', f); res(d); } });
-    avisa({ tipo: 'listo' });
+  if (!enPortal) {
+    const mudo = parametros.has('mudo');
+    return Promise.resolve({ tipo: 'jugar', juego: id, pet: { species: parametros.get('esp') || 'pelusi', name: 'Pelusi' }, sonido: !mudo, musica: !mudo });
+  }
+  return new Promise((resuelve) => {
+    addEventListener('message', function alRecibir(evento) {
+      const datos = evento.data || {};
+      if (evento.source !== window.parent || evento.origin !== location.origin || datos.tipo !== 'jugar') return;
+      removeEventListener('message', alRecibir);
+      resuelve(datos);
+    });
+    avisaAlPortal({ tipo: 'listo' });
   });
 }
 
-function falla(txt) {
-  const c = document.getElementById('cargando');
-  c.hidden = false; c.innerHTML = '<div class="tarjeta"><b>¡Ups!</b><p>' + txt + '</p><button onclick="location.reload()">Intentar otra vez</button></div>';
-  window.__mj = Object.assign(window.__mj || {}, { error: txt });
+function falla(texto) {
+  const caja = document.getElementById('cargando');
+  caja.hidden = false;
+  caja.innerHTML = '<div class="tarjeta"><b>¡Ups!</b><p></p><button>Intentar otra vez</button></div>';
+  caja.querySelector('p').textContent = texto;
+  caja.querySelector('button').onclick = () => location.reload();
+  publico.error = texto;
+}
+
+/** Lleva las partidas sucesivas de un juego: la primera y cada «Jugar otra vez». */
+class Sesion {
+  constructor(motor, modulo, datos, texPet) {
+    this.m = motor;
+    this.modulo = modulo;
+    this.meta = modulo.meta || {};
+    this.datos = datos;
+    this.texPet = texPet;
+    this.J = null;
+    this.logica = null;
+    this.turno = 0; // cada partida tiene su turno: lo que una anterior dejó a medias se descarta
+    this.foto = null;
+    motor.alPedirPausa = () => this.pausa();
+    motor.alFallar = () => { if (publico.estado !== 'fin') falla('El juego tuvo un problema. Vuelve a intentarlo.'); motor.alFallar = null; };
+  }
+
+  estado(nombre) { publico.estado = nombre; }
+
+  /** Lógica de cada cuadro: primero la partida (reloj, temporizadores) y luego el juego. */
+  cuadro(dt, tiempo) {
+    if (!this.J || !this.logica) return;
+    this.J.avanza(dt);
+    if (this.logica.update) this.logica.update(dt, tiempo);
+  }
+
+  async nueva() {
+    const m = this.m, meta = this.meta;
+    const turno = ++this.turno, sigue = () => turno === this.turno;
+    const esLaPrimera = turno === 1;
+    if (this.J) this.J.cancela();
+    this.logica = null;
+    if (!esLaPrimera) {
+      m.limpia();
+      if (this.foto) { URL.revokeObjectURL(this.foto); this.foto = null; }
+      avisaAlPortal({ tipo: 'listo' }); // el portal vuelve a cronometrar la partida
+    }
+    this.estado('preparando');
+    publico.fin = null;
+
+    const J = creaPartida({
+      id, motor: m, datos: this.datos, modulo: this.modulo, texPet: this.texPet,
+      duracion: parametros.has('dur') ? +parametros.get('dur') : null,
+      alTerminar: (resultado) => this.termina(J, resultado, sigue),
+    });
+    this.J = publico.J = J;
+    let logica;
+    try { logica = await this.modulo.iniciar(J); } catch (error) { console.error(error); falla('No se pudo preparar el juego.'); return; }
+    if (!sigue()) return;
+    this.logica = logica || {};
+    m.hud.puntos(0);
+    if (J.vidas != null) m.hud.vidas(J.vidas, meta.vidas);
+    m.hud.tiempo(J.restante);
+    document.getElementById('cargando').hidden = true;
+
+    if (!meta.sinIntro) {
+      this.estado('intro');
+      m.cine.enfoca();
+      m.hud.portada(meta.titulo, meta.ayuda);
+      const toque = new Promise((resuelve) => m.ent.on((evento) => { if (evento.tipo === 'toque' || evento.tipo === 'tecla') resuelve(); }));
+      await Promise.race([espera(parametros.has('rapido') ? 200 : DURACION_DE_PORTADA), toque]);
+      if (!sigue()) return;
+      m.hud.portada('');
+      m.cine.suelta();
+      await m.hud.cuenta(m.son, sigue);
+      if (!sigue()) return;
+    }
+    J.jugando = true;
+    this.estado('jugando');
+    m.hud.botonDePausa(!meta.sinPausa, () => this.pausa());
+    if (meta.musica) m.son.tema(...meta.musica);
+    if (this.logica.empieza) this.logica.empieza();
+  }
+
+  pausa() {
+    const m = this.m;
+    if (publico.estado !== 'jugando' || m.pausa || this.meta.sinPausa) return;
+    m.pausa = true;
+    this.estado('pausa');
+    m.hud.menuDePausa({ ...m.ajustes }, {
+      continuar: () => this.continua(),
+      reiniciar: () => this.nueva(),
+      cambia: (ajustes) => m.cambiaAjustes(ajustes),
+    });
+  }
+
+  continua() {
+    if (!this.m.pausa) return;
+    this.m.hud.cierraMenu();
+    this.m.pausa = false;
+    this.estado('jugando');
+    this.m.canvas.focus();
+  }
+
+  /** Cierre de cine: la criatura celebra (o se entristece), la cámara se le acerca y sale la tarjeta con su foto. */
+  async termina(J, resultado, sigue) {
+    const m = this.m, meta = this.meta;
+    const { motivo, puntos, mitopuntos } = resultado;
+    const loLogro = motivo === 'meta', completo = loLogro || motivo === 'tiempo';
+    publico.fin = { puntos, mitopuntos };
+    this.estado('fin');
+    m.son.alto();
+    m.son.fx(loLogro ? 'gana' : 'fin');
+    m.hud.botonDePausa(false);
+    m.hud.racha(0);
+
+    const estrella = J.protagonista;
+    if (estrella) {
+      const pecho = estrella.g.position.clone();
+      pecho.y += estrella.alturaY + estrella.alto * 0.55;
+      m.cine.enfoca({ centro: pecho, radio: Math.max(3.2, estrella.alto * 2.6), altura: estrella.alto * 0.35, vaiven: 0.4, ritmo: 0.9 });
+      if (completo) { estrella.celebra(); m.particulas.confeti(pecho); m.cine.vibra(60); } else estrella.triste();
+    }
+    await espera(parametros.has('rapido') ? 150 : ESPERA_ANTES_DE_LA_FOTO);
+    if (!sigue()) return;
+    const renglon = meta.sinPuntos ? 'Mitopía' : puntos.toLocaleString('es-MX') + ' puntos';
+    this.foto = estrella ? await new Promise((resuelve) => { m.alDibujar = (lienzo) => tomaFoto(lienzo, { titulo: meta.titulo || '', renglon }).then(resuelve); }) : null;
+    if (!sigue()) return;
+
+    const deVisita = this.datos.visita === true;      // el portal lo dice cuando quien juega no tiene cuenta
+    m.hud.tarjetaFinal({
+      titulo: loLogro ? '¡Lo lograste!' : '¡Fin del juego!',
+      puntos: meta.sinPuntos ? null : puntos,
+      mitopuntos: deVisita ? 0 : mitopuntos,          // de visita no hay premio que anunciar
+      hasta: !meta.premioFijo,
+      nota: deVisita ? NOTA_DE_VISITA : enPortal ? meta.notaFin || NOTA_DE_PREMIO : '',
+      foto: this.foto,
+    }, () => (meta.recargaAlRepetir ? location.reload() : this.nueva()));
+    avisaAlPortal({ tipo: 'fin', juego: id, puntos, mitopuntos, ...resultado.extra });
+  }
 }
 
 async function arranca() {
-  const m = new Motor();
-  try { await m.init(); } catch (e) { console.error(e); falla('Tu navegador no pudo encender los gráficos 3D. Prueba con Chrome, Edge, Safari o Firefox actualizados.'); avisa({ tipo: 'sin3d' }); return; }
-  const [datos, mod] = await Promise.all([esperaJugar(), (JUEGOS[id] || JUEGOS.trineo)()]);
-  const meta = mod.meta || {};
-  m.son.on = datos.sonido !== false; m.son.musica = datos.musica !== false;
-  const hudSon = document.getElementById('h-son');
-  const pintaSon = () => { hudSon.textContent = m.son.on ? '♪' : '✕'; hudSon.classList.toggle('apagado', !m.son.on); };
-  hudSon.onclick = () => { m.son.on = !m.son.on; if (!m.son.on) m.son.alto(); else if (J.jugando && meta.musica) m.son.tema(...meta.musica); pintaSon(); };
-  pintaSon();
+  const motor = new Motor();
+  try { await motor.init(); } catch (error) {
+    console.error(error);
+    falla('Tu navegador no pudo encender los gráficos 3D. Prueba con Chrome, Edge, Safari o Firefox actualizados.');
+    avisaAlPortal({ tipo: 'sin3d' });
+    return;
+  }
+  publico.backend = motor.backend;
+  publico.medidas = () => motor.medidas();
+
+  const [datos, modulo] = await Promise.all([esperaJugar(), JUEGOS[id]()]);
+  const sonido = motor.son;
+  sonido.on = datos.sonido !== false;
+  sonido.musica = datos.musica !== false;
+  const botonDeSonido = document.getElementById('h-son');
+  const pintaSonido = () => { botonDeSonido.textContent = sonido.on ? '♪' : '✕'; botonDeSonido.classList.toggle('apagado', !sonido.on); };
+  botonDeSonido.onclick = () => { sonido.on = !sonido.on; pintaSonido(); };
+  pintaSonido();
 
   const texPet = await texCriatura(datos, datos.pet && datos.pet.species);
-  const J = {
-    id, m, son: m.son, hud: m.hud, ent: m.ent, escena: m.escena, camara: m.camara, datos, meta, THREE,
-    part: new Particulas(m), texPet, puntos: 0, vidas: meta.vidas ?? null, restante: qs.has('dur') ? +qs.get('dur') : (meta.tiempo ?? null),
-    jugando: false, terminado: false, invencible: 0, extra: {},
-    criatura(tex = texPet, alto = 1.6) { const c = new Criatura(m, tex, alto); m.agrega(c); return c; },
-    sumar(n, pos) {
-      if (!J.jugando) return; J.puntos = Math.max(0, J.puntos + n); m.hud.puntos(J.puntos);
-      if (pos) { const p = m.aPantalla(pos); m.hud.flotaEn((n > 0 ? '+' : '') + n, p.x, p.y, n < 0 ? 'mal' : ''); }
-    },
-    golpe(pos) {
-      if (!J.jugando || J.invencible > 0) return false;
-      m.son.fx('golpe'); m.sacude(0.35); J.invencible = 1.2;
-      if (pos) J.part.emite(pos, { color: ['#ff5c7a', '#ffd23f'], n: 18, vel: 5 });
-      if (J.vidas != null) { J.vidas--; m.hud.vidas(J.vidas, meta.vidas); if (J.vidas <= 0) J.fin(); }
-      return true;
-    },
-    fin(motivo) {
-      if (J.terminado) return; J.terminado = true; J.jugando = false; m.son.alto(); m.son.fx(motivo === 'meta' ? 'gana' : 'fin');
-      const pts = Math.floor(J.puntos);
-      const mp = mod.premio ? mod.premio(pts, J) : Math.min(meta.tope ?? 30000, Math.round(pts * (meta.factor ?? 10) / 50) * 50);
-      window.__mj.fin = { puntos: pts, mitopuntos: mp };
-      setTimeout(() => {
-        m.hud.centro('<div class="tarjeta fin"><b>' + (motivo === 'meta' ? '¡Lo lograste!' : '¡Fin del juego!') + '</b>' + (meta.sinPuntos ? '' : '<p class="pts">' + pts.toLocaleString('es-MX') + ' puntos</p>') + (mp > 0 ? '<p class="mp"><span class="moneda"></span> ' + (meta.premioFijo ? '' : 'hasta ') + mp.toLocaleString('es-MX') + ' Mitopuntos</p>' : '') + (enPortal ? '<p class="nota">' + (meta.notaFin || 'El premio se suma si te quedan partidas con premio hoy.') + '</p>' : '') + '<button id="otra">Jugar otra vez</button></div>');
-        document.getElementById('otra').onclick = () => location.reload();
-        avisa({ tipo: 'fin', juego: id, puntos: pts, mitopuntos: mp, ...(J.extraFin || {}) });
-      }, 900);
-    },
-  };
-  window.__mj = { J, estado: 'preparando', backend: m.backend, terminar: () => J.fin() };
-  let logica;
-  try { logica = await mod.iniciar(J); } catch (e) { console.error(e); falla('No se pudo preparar el juego.'); return; }
-  m.hud.puntos(0); if (J.vidas != null) m.hud.vidas(J.vidas, meta.vidas); m.hud.tiempo(J.restante);
-  m.bucle((dt, t) => {
-    if (J.invencible > 0) J.invencible -= dt;
-    if (J.jugando && J.restante != null) { J.restante -= dt; m.hud.tiempo(J.restante); if (J.restante <= 0) J.fin('tiempo'); }
-    if (logica && logica.update) logica.update(dt, t);
-  });
-  document.getElementById('cargando').hidden = true;
-  window.__mj.estado = 'intro';
-  if (meta.sinIntro) { J.jugando = true; window.__mj.estado = 'jugando'; logica && logica.empieza && logica.empieza(); return; }
-  m.hud.centro('<div class="tarjeta intro"><b>' + (meta.titulo || '') + '</b><p>' + (meta.ayuda || '') + '</p></div>');
-  await espera(qs.has('rapido') ? 200 : 2300);
-  await m.hud.cuenta(m.son);
-  J.jugando = true; window.__mj.estado = 'jugando';
-  if (meta.musica) m.son.tema(...meta.musica);
-  logica && logica.empieza && logica.empieza();
+  const sesion = new Sesion(motor, modulo, datos, texPet);
+  publico.terminar = () => sesion.J && sesion.J.fin();
+  motor.bucle((dt, tiempo) => sesion.cuadro(dt, tiempo));
+  await sesion.nueva();
 }
 
-addEventListener('error', (e) => { window.__mj = Object.assign(window.__mj || {}, { errorJs: String(e.message) }); });
+addEventListener('error', (evento) => { publico.errorJs = String(evento.message); });
 arranca();
