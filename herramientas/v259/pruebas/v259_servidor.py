@@ -13,71 +13,14 @@ import sys
 import unittest
 
 import psycopg2
-import psycopg2.extras
 
 HERRAMIENTAS = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(HERRAMIENTAS / 'v256' / 'pruebas'))
 
-from nube_de_pruebas import aplica_reglas, base_nueva, supabase_falso  # noqa: E402  (va después de poner la ruta)
+from nube_de_pruebas import aplica_reglas, base_nueva  # noqa: E402  (va después de poner la ruta)
+from servidor_de_pruebas import SIN_TALENTO, Servidor  # noqa: E402
 
 REGLAS_DE_TALENTOS = 'v25.9-talentos.sql'
-UN_MINUTO_JUGADO = "interval '60 seconds'"      # con un minuto el servidor acepta hasta 11,000 puntos
-SIN_TALENTO = ''
-
-
-class Servidor:
-    """La base de pruebas: quién pregunta (su ``auth.uid()``) y con qué permisos."""
-
-    def __init__(self):
-        self.db = psycopg2.connect(supabase_falso.DSN)
-
-    def cierra(self) -> None:
-        self.db.close()
-
-    def raiz(self, sql: str, *argumentos) -> list:
-        """Como dueño de la base, sin las reglas de seguridad: para preparar el escenario y para mirar el resultado."""
-        with self.db.cursor() as cursor:
-            cursor.execute(sql, argumentos)
-            filas = cursor.fetchall() if cursor.description else []
-        self.db.commit()
-        return filas
-
-    def como(self, jugador: str | None, sql: str, *argumentos):
-        """Como lo pide el sitio: con la sesión de ``jugador`` (o sin sesión, si es ``None``). Devuelve el primer valor."""
-        try:
-            with self.db.cursor() as cursor:
-                cursor.execute('set local role %s' % ('authenticated' if jugador else 'anon'))
-                cursor.execute("select set_config('request.jwt.claim.sub', %s, true)", (jugador or '',))
-                cursor.execute(sql, argumentos)
-                fila = cursor.fetchone() if cursor.description else None
-            self.db.commit()
-            return fila[0] if fila else None
-        except psycopg2.Error:
-            self.db.rollback()
-            raise
-
-    def jugador(self, nombre: str) -> str:
-        """Crea una cuenta con su perfil y devuelve su id."""
-        (quien,), = self.raiz('insert into auth.users(id) values (gen_random_uuid()) returning id::text')
-        self.como(quien, 'insert into perfiles(id, nick) values (auth.uid(), %s)', nombre)
-        return quien
-
-    def juega(self, jugador: str, juego: str, puntos: int, talento: str | None = SIN_TALENTO) -> dict:
-        """Una partida completa. Con ``talento=None`` registra como las páginas de antes, sin decir el talento."""
-        sesion = self.como(jugador, 'select iniciar_juego(%s)', juego)
-        self.raiz('update juegos_sesiones set inicio = now() - %s where id = %%s' % UN_MINUTO_JUGADO, sesion)
-        if talento is None:
-            return self.como(jugador, 'select registrar_record(%s, %s)', sesion, puntos)
-        return self.como(jugador, 'select registrar_record(%s, %s, %s)', sesion, puntos, talento)
-
-    def marcas(self, tabla: str, jugador: str, juego: str) -> dict:
-        """Las marcas de un jugador en un juego: {talento: puntos}."""
-        return dict(self.raiz('select talento, puntos from %s where jugador = %%s and juego = %%s' % tabla, jugador, juego))
-
-    def vacia(self) -> None:
-        """Quita cuentas, marcas y retos: cada prueba arma su propio escenario."""
-        self.raiz('truncate public.perfiles, public.admins cascade')
-        self.raiz('delete from auth.users')
 
 
 class MarcasDeAntes(unittest.TestCase):
