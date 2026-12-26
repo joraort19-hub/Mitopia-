@@ -169,6 +169,7 @@ class Sesion {
     m.son.fx(loLogro ? 'gana' : 'fin');
     m.hud.botonDePausa(false);
     m.hud.racha(0);
+    m.hud.ayuda('');      // la indicación de cómo jugar no acompaña al cierre
 
     const estrella = J.protagonista;
     if (estrella) {

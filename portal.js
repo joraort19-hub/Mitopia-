@@ -1747,48 +1747,17 @@ function $centraIrA(tira) {
 $centraIrA(p(".ir-a"));
 /* fin celular256 */
 /* visita257 */
-  var ventana = null;    /* el marco del juego, desde que se pulsa «Jugar» */
-
-  /* Abre el juego en su marco. Pulsar «Jugar» otra vez lo abre de nuevo. */
-  function abre(marco, juego) {
-    ventana = z.createElement("iframe");
-    marco.innerHTML = '<div class="cargando">Cargando…</div>';
-    ventana.src = Jg(juego);
-    ventana.title = "Minijuego";
-    ventana.setAttribute("allow", "autoplay; fullscreen");
-    ventana.setAttribute("allowfullscreen", "");
-    ventana.style.visibility = "hidden";
-    marco.appendChild(ventana);
-  }
-
-  /* Lo que el juego le avisa a la página: que ya cargó (se le manda con quién se juega) y cómo acabó la partida. */
-  function escucha(marco, juego) {
-    addEventListener("message", function (evento) {
-      if (!ventana || evento.source !== ventana.contentWindow) return;
-      var mensaje = evento.data || {};
-      if (mensaje.tipo === "listo") {
-        var cargando = p(".cargando", marco);
-        if (cargando) cargando.remove();
-        ventana.style.visibility = "visible";
-        ventana.contentWindow.postMessage({ tipo: "jugar", juego: juego, pet: mitpetDeMuestra(), sonido: true, musica: true, visita: true }, location.origin);
-        ventana.focus();
-      }
-      if (mensaje.tipo === "fin" && mensaje.juego === juego) {
-        se("Hiciste " + q(Math.max(0, Math.floor(+mensaje.puntos || 0))) + " puntos. Crea tu cuenta gratis para ganar Mitopuntos y guardar tus récords.");
-      }
-    });
-  }
-
 /* Jugar de visita (v25.7): quien todavía no tiene cuenta puede entrar al Salón de juegos y jugar, con un Mitpet de
    muestra. De visita no se guarda nada, ni en el aparato ni en la nube: los Mitopuntos, los récords y el Gran
    Tablero (que reparte el Cofre del Gran Árbol) siguen pidiendo cuenta, y cada página lo dice junto al botón para
    crearla.
-   Del portal usa: p (busca un elemento), z (document), h.esp (las especies), q (número con comas), se (aviso de
-   la página) y Jg (dirección del juego dentro de su marco).
+   Del portal usa: p (busca un elemento), z (document), h.esp (las especies) y Jg (dirección del juego dentro de
+   su marco).
    Fuente: herramientas/v257/recursos/visita.portal.js */
 function $visita() {
   var CLAVE_DEL_MITPET = "mitopia_visita_mitpet";    /* sessionStorage: la misma criatura mientras dure la visita */
   var JUEGO_QUE_PIDE_CUENTA = "tablero";
+  var ventana = null;                                /* el marco del juego, desde que se pulsa «Jugar» */
 
   function paraCrearCuenta(volverA) {
     return "entrar.html?volver=" + encodeURIComponent(volverA);
@@ -1820,30 +1789,29 @@ function $visita() {
     if (donde) donde.textContent = texto;
   }
 
-  /* Abre el juego en su marco y, cuando avisa que está listo, le manda con quién se juega. */
+  /* Abre el juego en su marco. Pulsar «Jugar» otra vez lo abre de nuevo. */
   function abre(marco, juego) {
-    var ventana = z.createElement("iframe");
+    ventana = z.createElement("iframe");
     marco.innerHTML = '<div class="cargando">Cargando…</div>';
     ventana.src = Jg(juego);
     ventana.title = "Minijuego";
     ventana.setAttribute("allow", "autoplay; fullscreen");
     ventana.setAttribute("allowfullscreen", "");
     ventana.style.visibility = "hidden";
-    addEventListener("message", function (evento) {
-      if (evento.source !== ventana.contentWindow) return;
-      var mensaje = evento.data || {};
-      if (mensaje.tipo === "listo") {
-        var cargando = p(".cargando", marco);
-        if (cargando) cargando.remove();
-        ventana.style.visibility = "visible";
-        ventana.contentWindow.postMessage({ tipo: "jugar", juego: juego, pet: mitpetDeMuestra(), sonido: true, musica: true, visita: true }, location.origin);
-        ventana.focus();
-      }
-      if (mensaje.tipo === "fin" && mensaje.juego === juego) {
-        se("Hiciste " + q(Math.max(0, Math.floor(+mensaje.puntos || 0))) + " puntos. Crea tu cuenta gratis para ganar Mitopuntos y guardar tus récords.");
-      }
-    });
     marco.appendChild(ventana);
+  }
+
+  /* Cuando el juego avisa que ya cargó, se le manda con quién se juega. Del final no hay nada que anotar: de
+     visita no se guarda nada, y la invitación a crear la cuenta ya va en la tarjeta final del juego. */
+  function escucha(marco, juego) {
+    addEventListener("message", function (evento) {
+      if (!ventana || evento.source !== ventana.contentWindow || (evento.data || {}).tipo !== "listo") return;
+      var cargando = p(".cargando", marco);
+      if (cargando) cargando.remove();
+      ventana.style.visibility = "visible";
+      ventana.contentWindow.postMessage({ tipo: "jugar", juego: juego, pet: mitpetDeMuestra(), sonido: true, musica: true, visita: true }, location.origin);
+      ventana.focus();
+    });
   }
 
   return {

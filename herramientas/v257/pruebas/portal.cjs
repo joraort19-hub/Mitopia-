@@ -53,7 +53,7 @@ async function deVisita(navegador) {
   await terminaLaPartida(marco);
   revisa(/de visita/.test(await marco.textContent('.tarjeta.fin .nota')), 'la tarjeta final dice que se jugó de visita');
   revisa((await marco.locator('.tarjeta.fin .mp').count()) === 0, 'de visita la tarjeta final no anuncia Mitopuntos');
-  revisa(/Crea tu cuenta gratis/.test(await texto(pagina, '#aviso')), 'al terminar, la página invita a crear cuenta');
+  revisa(await pagina.locator('#aviso').isHidden(), 'al terminar, la página no pone otro aviso encima de la tarjeta final');
   const guardado = await pagina.evaluate(() => Object.keys(localStorage).filter((clave) => /^mitopia_(v1:|sesion|cuentas)/.test(clave)));
   revisa(guardado.length === 0, 'de visita no se guarda cuenta ni partida: ' + guardado.join(', '));
   revisa(juego.errores.length === 0, 'juego de visita sin errores: ' + juego.errores.join(' | '));

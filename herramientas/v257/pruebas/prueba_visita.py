@@ -52,6 +52,14 @@ class DatosYRecursos(unittest.TestCase):
         for hueco in ('{id}', '{fecha}', '{hora}'):
             self.assertIn(hueco, noticia)
 
+    def test_el_codigo_de_la_visita_es_una_sola_funcion(self):
+        """Va al nivel principal de portal.js: fuera de ``$visita`` no puede quedar nada suelto."""
+        codigo = cambios.recurso('visita.portal.js')
+        renglones = codigo[codigo.index('*/') + 2:].strip().splitlines()
+        self.assertEqual(renglones[0], 'function $visita() {')
+        self.assertEqual(renglones[-1], '}')
+        self.assertEqual([renglon for renglon in renglones[1:-1] if renglon.strip() and not renglon.startswith('  ')], [])
+
 
 if __name__ == '__main__':
     unittest.main()
