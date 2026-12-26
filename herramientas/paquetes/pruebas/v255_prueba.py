@@ -37,6 +37,8 @@ VERSION = '25.5'
 ANCHOS = (1280, 390)
 MOTORES = ('motor/arte-w.js', 'motor/arte.html', 'motor/juegos.html', 'motor/motor.html')
 TAMANOS_DE_PORTADA = {'': 320, '-2x': 640, '-3x': 960, '-4x': 1280, '-6x': 1920}
+# Tienen portada y página de juego, pero no son de los 27 del Salón: se llega a ellos por un recuadro aparte (v26.0).
+MODOS_APARTE = ('escalada',)
 CHIMENEA, TAPETE = 'm24_chimenea_dragon_dormido', 'm24_tapete_constelacion_viva'     # estrenan dibujo
 LAMPARA = 'm24_lampara_medusa_de_cristal'                                            # conserva el que ya tenía
 LUGAR_NUEVO = ('records.html', 'heroes-palacio-de-los-heroes', 'Palacio de los Héroes', 'ciudad-heroes.html')
@@ -79,17 +81,19 @@ def revisa_lugares() -> None:
 
 
 def revisa_portadas() -> list[str]:
-    juegos = sorted(ruta.name[:-len('-6x.webp')] for ruta in (SITIO / 'img/juegos').glob('*-6x.webp'))
-    malas = [juego + sufijo for juego in juegos for sufijo, ancho in TAMANOS_DE_PORTADA.items()
+    """Revisa las portadas y devuelve los juegos del Salón."""
+    con_portada = sorted(ruta.name[:-len('-6x.webp')] for ruta in (SITIO / 'img/juegos').glob('*-6x.webp'))
+    del_salon = [juego for juego in con_portada if juego not in MODOS_APARTE]
+    malas = [juego + sufijo for juego in con_portada for sufijo, ancho in TAMANOS_DE_PORTADA.items()
              if not (SITIO / 'img/juegos' / (juego + sufijo + '.webp')).is_file()
              or medida('img/juegos/%s%s.webp' % (juego, sufijo)) != (ancho, ancho * 9 // 16)]
-    revisa('portadas: 27 juegos, cada uno en 5 tamaños de 16:9', len(juegos) == 27 and not malas, malas[:5])
-    sin_inicio = [juego for juego in juegos
+    revisa('portadas: 27 juegos del Salón, y cada portada en 5 tamaños de 16:9', len(del_salon) == 27 and not malas, malas[:5] or len(del_salon))
+    sin_inicio = [juego for juego in con_portada
                   if not re.search(r'<div class="portada-juego"><img src="img/juegos/%s-2x\.webp" srcset="[^"]*-6x\.webp 1920w"' % juego, lee('juego-%s.html' % juego))]
     revisa('portadas: cada juego abre con su portada antes de «¡Jugar!»', not sin_inicio, sin_inicio)
     tarjetas = re.findall(r'<div class="marco-obj portada"><img src="img/juegos/([a-z0-9-]+)\.webp"', lee('juegos.html'))
-    revisa('portadas: el Salón de juegos muestra los 27 en tarjetas con portada', sorted(set(tarjetas)) == juegos, len(set(tarjetas)))
-    return juegos
+    revisa('portadas: el Salón de juegos muestra los 27 en tarjetas con portada', sorted(set(tarjetas)) == del_salon, len(set(tarjetas)))
+    return del_salon
 
 
 def revisa_escudos() -> None:
