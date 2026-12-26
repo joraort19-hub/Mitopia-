@@ -20,6 +20,7 @@
   const GRADOS_DE_INCLINACION = 22;  // inclinar el celular esto lleva el desplazamiento al tope
   const VAIVEN = { espera: 2.5, amplitud: 0.3, ritmo: [0.09, 0.07] }; // si nadie lo mueve: segundos de espera, tope y vueltas por segundo
   const VIGIA = { cuadros: 45, lento: 0.07, tolerados: 0.5 };          // si la mitad de los primeros cuadros tarda, se apaga
+  const LENTO = 'mapa-vivo:lento';   // en sessionStorage: el aparato no pudo con el diorama, y no se insiste en esta visita al sitio
   const HORA = 3600;                 // el reloj del sombreador da la vuelta cada hora, para no perder precisión
 
   const VERTICES = `#version 300 es
@@ -135,6 +136,15 @@ void main() {
   color = vec4(tinta, 1.0);
 }`;
 
+  /** ¿Ya se vio, en esta visita al sitio, que el aparato no puede con el diorama? */
+  function fueLento() {
+    try { return sessionStorage.getItem(LENTO) === '1'; } catch (sinAlmacen) { return false; }
+  }
+
+  function anotaQueFueLento() {
+    try { sessionStorage.setItem(LENTO, '1'); } catch (sinAlmacen) { /* sin almacén, se vuelve a medir en la página que sigue */ }
+  }
+
   /** Un aparato que pidió menos movimiento, que ahorra datos o que anda justo de fuerzas se queda con la imagen. */
   function convieneLaImagen() {
     const conexion = navigator.connection;
@@ -142,7 +152,8 @@ void main() {
       || matchMedia('(prefers-reduced-motion: reduce)').matches
       || (conexion && conexion.saveData)
       || navigator.deviceMemory <= 2
-      || navigator.hardwareConcurrency <= 2;
+      || navigator.hardwareConcurrency <= 2
+      || fueLento();
   }
 
   /** Carga una imagen de datos; la promesa se rechaza si no llega. */
@@ -282,16 +293,21 @@ void main() {
     const inclina = [0, 0];
     let pendiente = 0, ultimoCuadro = 0, aLaVista = true, apagado = false;
     let medidos = 0, lentos = 0;
+    let ancho = 0, alto = 0;           // los puntos del lienzo; en cero hasta que se le da tamaño
+
+    /** Pinta con la inclinación y el tiempo que el sombreador ya tiene. */
+    const pinta = () => gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     function ajustaElTamano() {
       const marco = lienzo.getBoundingClientRect();
       const nitidez = Math.min(devicePixelRatio || 1, NITIDEZ_MAXIMA, ANCHO_MAXIMO / Math.max(1, marco.width));
-      const ancho = Math.max(1, Math.round(marco.width * nitidez)), alto = Math.max(1, Math.round(marco.height * nitidez));
-      if (lienzo.width === ancho && lienzo.height === alto) return;
-      lienzo.width = ancho;
-      lienzo.height = alto;
+      const anchoNuevo = Math.max(1, Math.round(marco.width * nitidez)), altoNuevo = Math.max(1, Math.round(marco.height * nitidez));
+      if (anchoNuevo === ancho && altoNuevo === alto) return;
+      lienzo.width = ancho = anchoNuevo;
+      lienzo.height = alto = altoNuevo;
       gl.viewport(0, 0, ancho, alto);
       gl.uniform1f(uAspecto, ancho / alto);
+      pinta(); // cambiar de tamaño borra el lienzo: se pinta en el acto para que no parpadee en negro
     }
 
     function apaga() {
@@ -304,6 +320,7 @@ void main() {
       document.removeEventListener('visibilitychange', alCambiarDeVista);
       ilustracion.removeEventListener('load', alCambiarLaIlustracion);
       lienzo.remove();
+      delete caja.dataset.vivoListo;
       const suelta = gl.getExtension('WEBGL_lose_context');
       if (suelta) suelta.loseContext();
     }
@@ -317,7 +334,7 @@ void main() {
         if (ultimoCuadro && medidos < VIGIA.cuadros) {
           medidos++;
           if (segundos - ultimoCuadro > VIGIA.lento) lentos++;
-          if (medidos === VIGIA.cuadros && lentos > VIGIA.cuadros * VIGIA.tolerados) { apaga(); return; }
+          if (medidos === VIGIA.cuadros && lentos > VIGIA.cuadros * VIGIA.tolerados) { anotaQueFueLento(); apaga(); return; }
         }
         ultimoCuadro = segundos;
         const paso = 1 - Math.exp(-pasaron * SUAVIDAD);
@@ -325,7 +342,7 @@ void main() {
         inclina[1] += (destino[1] - inclina[1]) * paso;
         gl.uniform2f(uInclina, inclina[0], inclina[1]);
         gl.uniform1f(uTiempo, segundos % HORA);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        pinta();
       }
       pide();
     }
@@ -345,10 +362,9 @@ void main() {
 
     lienzo.addEventListener('webglcontextlost', apaga);
     ilustracion.insertAdjacentElement('afterend', lienzo);
-    ajustaElTamano();
     gl.uniform2f(uInclina, 0, 0);
     gl.uniform1f(uTiempo, 0);
-    gl.drawArrays(gl.TRIANGLES, 0, 3); // el primer cuadro, igual a la imagen: el cambio no se nota
+    ajustaElTamano();                  // pinta el primer cuadro, igual a la imagen: el cambio no se nota
     vigiaDeTamano.observe(lienzo);
     vigiaDeVista.observe(lienzo);
     document.addEventListener('visibilitychange', alCambiarDeVista);

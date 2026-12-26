@@ -1,8 +1,10 @@
 // Prueba de punta a punta de los mapas con profundidad (v25.8), con el sitio tal como se publica:
 //   · el mapa de la Isla enciende su lienzo justo encima de la ilustración, sin estorbar los toques;
 //   · con el ratón quieto, el río corre y un letrero no se mueve; al mover el ratón, el cielo se desplaza;
+//   · con «Acercar», el lienzo crece con la ilustración y la sigue cubriendo;
 //   · tocar un edificio sigue llevando a su página;
-//   · con «menos movimiento» no hay lienzo: queda la imagen de siempre.
+//   · al cambiar de tamaño, el lienzo no se queda en negro ni un cuadro;
+//   · con «menos movimiento», o si el aparato ya se vio lento, no hay lienzo: queda la imagen de siempre.
 //
 //   NODE_PATH=<donde esté playwright> node mapas.cjs
 const { ORIGEN, abreNavegador, abrePagina, cuentaDePrueba, apartaLosAvisos } = require('../../juegos3d/prueba/arnes.cjs');
@@ -12,9 +14,13 @@ const BASE = { ancho: 960, alto: 720 };           // las medidas de la ilustraci
 // Trozos del mapa, en esas medidas: [x0, y0, x1, y1].
 const RIO = [603, 500, 643, 524];
 const GLOBO = [176, 14, 230, 80];
+const CENTRO = [240, 180, 720, 540];               // un trozo grande: ahí un pixel de desplazamiento casi no pesa
 const EDIFICIO = 'banco.html';                     // el que se toca para probar que los toques pasan
+const ACERCAR = '#isla-zoom';                      // el botón que agranda el mapa dentro de su cuadro
 const SE_NOTA = 3;                                 // diferencia media por color (de 0 a 255) que ya es movimiento
 const QUIETO = 1;                                  // por debajo de esto, la imagen no cambió
+const PARECIDO = 25;                               // por debajo de esto, el lienzo muestra la ilustración (en negro pasaría de 100)
+const LENTO = 'mapa-vivo:lento';                   // lo que mapa-vivo.js anota en sessionStorage cuando el aparato no puede
 // Lo demás que se mueve sobre el mapa (nubes, hojas, vecinos, humo, resalte de zonas) se oculta para medir solo el lienzo.
 const SOLO_EL_LIENZO = '.vida238,.nube-i,.hojas-pp,.habitante,.humo,.luz,.animalito,.mi-cria{display:none!important}';
 
@@ -46,16 +52,22 @@ function diferencia(pagina, una, otra) {
   }, [una, otra]);
 }
 
-async function conProfundidad(navegador) {
-  const isla = await abrePagina(navegador, PAGINA, { ancho: 1300, alto: 950, estado: cuentaDePrueba() });
-  const { pagina } = isla;
-  await pagina.waitForSelector('.mapa[data-vivo-listo]', { timeout: 30000 });
-  await apartaLosAvisos(pagina);
-  await pagina.addStyleTag({ content: SOLO_EL_LIENZO });
-  await pagina.evaluate(() => document.querySelector('.mapa').scrollIntoView({ block: 'center' }));
+/** Deja el mapa a la vista: las fotos y los toques van por coordenadas de la pantalla. */
+const centraElMapa = (pagina) => pagina.evaluate(() => document.querySelector('.mapa').scrollIntoView({ block: 'center' }));
 
-  const puesto = await pagina.evaluate(() => {
+/** El interior del letrero de un edificio, en medidas de la base: lo dice su zona en la página. */
+function letreroDe(pagina, destino) {
+  return pagina.evaluate((href) => {
+    const [x, y, ancho, alto] = document.querySelector(`area[href="${href}"]`).dataset.etq.split('|').map(Number);
+    return [x + 8, y + 5, x + ancho - 8, y + alto - 5];
+  }, destino);
+}
+
+/** Dónde quedó el lienzo respecto a la ilustración, y cuántos puntos tiene de ancho. */
+function comoQuedaElLienzo(pagina) {
+  return pagina.evaluate(() => {
     const ilustracion = document.querySelector('.mapa img[usemap]'), lienzo = document.querySelector('.mapa-vivo');
+    if (!lienzo) return { pegado: false };
     const a = ilustracion.getBoundingClientRect(), b = lienzo.getBoundingClientRect();
     return {
       pegado: ilustracion.nextElementSibling === lienzo,
@@ -63,15 +75,23 @@ async function conProfundidad(navegador) {
       toques: getComputedStyle(lienzo).pointerEvents, oculto: lienzo.getAttribute('aria-hidden'), puntos: lienzo.width,
     };
   });
+}
+
+async function conProfundidad(navegador) {
+  const isla = await abrePagina(navegador, PAGINA, { ancho: 1300, alto: 950, estado: cuentaDePrueba() });
+  const { pagina } = isla;
+  await pagina.waitForSelector('.mapa[data-vivo-listo]', { timeout: 30000 });
+  await apartaLosAvisos(pagina);
+  await pagina.addStyleTag({ content: SOLO_EL_LIENZO });
+  await centraElMapa(pagina);
+
+  const puesto = await comoQuedaElLienzo(pagina);
   revisa(puesto.pegado && puesto.desfase < 1, 'el lienzo va justo encima de la ilustración: ' + JSON.stringify(puesto));
   revisa(puesto.toques === 'none' && puesto.oculto === 'true', 'el lienzo no recibe toques ni lo anuncia el lector de pantalla');
   revisa(puesto.puntos > 300, 'el lienzo tiene tamaño');
 
-  const marco = await pagina.locator('.mapa img[usemap]').boundingBox();
-  const letrero = await pagina.evaluate((destino) => {
-    const [x, y, ancho, alto] = document.querySelector(`area[href="${destino}"]`).dataset.etq.split('|').map(Number);
-    return [x + 8, y + 5, x + ancho - 8, y + alto - 5];
-  }, EDIFICIO);
+  let marco = await pagina.locator('.mapa img[usemap]').boundingBox();
+  const letrero = await letreroDe(pagina, EDIFICIO);
   const centro = { x: marco.x + marco.width / 2, y: marco.y + marco.height / 2 };
 
   // Con el ratón quieto en el centro: el río corre y el letrero no se mueve.
@@ -93,7 +113,19 @@ async function conProfundidad(navegador) {
   const desplazado = await diferencia(pagina, aLaIzquierda, await foto(pagina, enPantalla(marco, GLOBO)));
   revisa(desplazado > SE_NOTA, `el cielo se desplaza al mover el ratón (cambió ${desplazado.toFixed(1)})`);
 
+  // «Acercar» agranda la ilustración dentro de su cuadro: el lienzo crece con ella. «Alejar» lo deja como estaba.
+  await pagina.click(ACERCAR);
+  await pagina.waitForTimeout(1200);
+  const acercado = await comoQuedaElLienzo(pagina);
+  revisa(acercado.pegado && acercado.desfase < 1 && acercado.puntos > puesto.puntos, 'con «Acercar», el lienzo crece con la ilustración: ' + JSON.stringify(acercado));
+  await pagina.click(ACERCAR);
+  await pagina.waitForTimeout(1200);
+  const alejado = await comoQuedaElLienzo(pagina);
+  revisa(alejado.pegado && alejado.desfase < 1 && alejado.puntos === puesto.puntos, 'con «Alejar», el lienzo vuelve a su tamaño: ' + JSON.stringify(alejado));
+
   // Tocar un edificio sigue llevando a su página.
+  await centraElMapa(pagina);
+  marco = await pagina.locator('.mapa img[usemap]').boundingBox();
   const zona = await pagina.evaluate((destino) => document.querySelector(`area[href="${destino}"]`).coords.split(',').map(Number), EDIFICIO);
   const puerta = enPantalla(marco, zona);
   await pagina.mouse.click(puerta.x + puerta.width / 2, puerta.y + puerta.height / 2);
@@ -103,16 +135,44 @@ async function conProfundidad(navegador) {
   await isla.cierra();
 }
 
-async function conMenosMovimiento(navegador) {
+/** Cambiar de tamaño borra un lienzo: mapa-vivo.js lo pinta en el acto, sin esperar al cuadro que sigue. */
+async function alCambiarDeTamano(navegador) {
+  const isla = await abrePagina(navegador, PAGINA, { ancho: 1300, alto: 950, estado: cuentaDePrueba() });
+  const { pagina } = isla;
+  await pagina.clock.install();                    // el reloj de la página queda en manos de la prueba…
+  await pagina.reload();
+  await pagina.clock.runFor(1500);
+  await pagina.waitForSelector('.mapa[data-vivo-listo]', { timeout: 30000 });
+  await pagina.clock.pauseAt(await pagina.evaluate(() => Date.now() + 1000)); // …y aquí se detiene: no corre ni un cuadro más
+  await apartaLosAvisos(pagina);
+  await pagina.addStyleTag({ content: SOLO_EL_LIENZO });
+  const antes = await comoQuedaElLienzo(pagina);
+
+  await pagina.evaluate(() => { document.querySelector('.mapa').style.width = '80%'; });
+  await centraElMapa(pagina);
+  const marco = await pagina.locator('.mapa img[usemap]').boundingBox();
+  const centro = enPantalla(marco, CENTRO);
+  const conLienzo = await foto(pagina, centro);
+  const despues = await comoQuedaElLienzo(pagina);
+  await pagina.addStyleTag({ content: '.mapa-vivo{visibility:hidden}' });
+  const cambio = await diferencia(pagina, conLienzo, await foto(pagina, centro));
+  revisa(despues.puntos < antes.puntos, 'al angostar el mapa, el lienzo cambia de tamaño: ' + JSON.stringify([antes.puntos, despues.puntos]));
+  revisa(cambio < PARECIDO, `recién cambiado de tamaño, el lienzo sigue pintado (se aparta ${cambio.toFixed(1)} de la ilustración)`);
+  revisa(isla.errores.length === 0, 'al cambiar de tamaño, sin errores: ' + isla.errores.join(' | '));
+  await isla.cierra();
+}
+
+/** Tras `prepara` y volver a cargar la página no debe haber lienzo: queda la imagen de siempre. */
+async function quedaLaImagen(navegador, caso, prepara) {
   const isla = await abrePagina(navegador, PAGINA, { estado: cuentaDePrueba() });
   const { pagina } = isla;
-  await pagina.emulateMedia({ reducedMotion: 'reduce' });
+  await prepara(pagina);
   await pagina.reload();
   await pagina.waitForSelector('.mapa img[usemap]');
   await pagina.waitForTimeout(1500);
   const estado = await pagina.evaluate(() => ({ lienzo: !!document.querySelector('.mapa-vivo'), ilustracion: document.querySelector('.mapa img[usemap]').naturalWidth > 0 }));
-  revisa(!estado.lienzo && estado.ilustracion, 'con «menos movimiento» queda la imagen de siempre, sin lienzo');
-  revisa(isla.errores.length === 0, 'con «menos movimiento», sin errores: ' + isla.errores.join(' | '));
+  revisa(!estado.lienzo && estado.ilustracion, caso + ' queda la imagen de siempre, sin lienzo');
+  revisa(isla.errores.length === 0, caso + ', sin errores: ' + isla.errores.join(' | '));
   await isla.cierra();
 }
 
@@ -120,12 +180,14 @@ async function conMenosMovimiento(navegador) {
   const navegador = await abreNavegador();
   try {
     await conProfundidad(navegador);
-    await conMenosMovimiento(navegador);
+    await alCambiarDeTamano(navegador);
+    await quedaLaImagen(navegador, 'con «menos movimiento»', (pagina) => pagina.emulateMedia({ reducedMotion: 'reduce' }));
+    await quedaLaImagen(navegador, 'en un aparato que ya se vio lento', (pagina) => pagina.evaluate((aviso) => sessionStorage.setItem(aviso, '1'), LENTO));
   } catch (error) {
     fallas.push(String(error).slice(0, 400));
   } finally {
     await navegador.close();
   }
-  console.log(fallas.length ? 'MAL\n · ' + fallas.join('\n · ') : 'OK: el mapa de la Isla con profundidad y con «menos movimiento»');
+  console.log(fallas.length ? 'MAL\n · ' + fallas.join('\n · ') : 'OK: el mapa de la Isla con profundidad, al cambiar de tamaño y cuando debe quedar la imagen');
   process.exit(fallas.length ? 1 : 0);
 })();

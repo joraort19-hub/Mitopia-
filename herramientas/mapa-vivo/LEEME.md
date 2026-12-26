@@ -65,7 +65,7 @@ y lo que esté de pie.
   hace que un letrero se deforme o que un toque caiga en el edificio de al lado, está mal.
 - **Quien no puede o no quiere, ve la imagen de siempre:** con «menos movimiento» (del sistema o del sitio), con
   ahorro de datos, en aparatos de poca memoria o pocos núcleos y donde no hay WebGL2, `mapa-vivo.js` no hace nada.
-  Si los primeros cuadros salen lentos, se apaga solo y no vuelve a intentarlo en esa visita a la página.
+  Si los primeros cuadros salen lentos, se apaga solo y no vuelve a intentarlo mientras dure la visita al sitio.
 - **No gasta de más:** dibuja a 30 cuadros por segundo en calma, se detiene si el mapa sale de la pantalla o la
   pestaña queda oculta, y no crea objetos en cada cuadro.
 - **No trae de vuelta el clima ni la noche.** Los lugares se ven siempre igual; solo se mueve lo que ya estaba
