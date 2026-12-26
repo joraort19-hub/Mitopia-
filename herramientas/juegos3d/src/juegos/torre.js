@@ -112,6 +112,7 @@ export function iniciar(J) {
     actual.caja.scale.set(ancho, ALTO_DE_GELATINA, fondo); // si se recortó, ya con su medida nueva
     tarro.sacude();
     J.sumar(10 + piso);
+    J.paso();
     yo.apretar(0.8);
     J.part.emite(_punto.copy(posicion).setY(posicion.y + ALTO_DE_GELATINA / 2), { color: [actual.color, '#ffffff'], n: 10, vel: 3, forma: 'estrella' });
     pila.push(actual);

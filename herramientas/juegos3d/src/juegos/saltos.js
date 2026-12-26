@@ -76,6 +76,7 @@ export function iniciar(J) {
     yo.apretar(1);
     const alCentro = Math.abs(columna.x - x) < RADIO_DEL_CENTRO;
     J.sumar(alCentro ? PUNTOS.centro : PUNTOS.columna, _punto.set(x, 1.6, 0));
+    J.paso();
     J.son.fx(alCentro ? 'brillo' : 'punto');
     if (alCentro) { J.acierto(); J.hud.aviso('¡Al centro!', 'oro'); } else J.fallo();
     J.part.emite(_punto.set(x, 0.3, 0), { color: alCentro ? ['#ffd23f', '#ffffff'] : ['#ffffff'], n: alCentro ? 18 : 8, vel: 3, forma: 'estrella' });

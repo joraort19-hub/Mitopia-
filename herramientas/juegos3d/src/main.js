@@ -5,6 +5,9 @@
 //   portal → «jugar» con la criatura (`pet`), su retrato (`img`), su nivel de vínculo (`vinculo`, de 1 a 6) y, si
 //            el jugador pidió entrar sin talento, `sinTalento`
 //   juego → «fin»    al terminar, con puntos, Mitopuntos y el talento que contó en la partida ('' si ninguno)
+//            La Escalada agrega `escalada`: { dia, pisos, registro }, lo que el servidor repite para validarla.
+// Demo: ?j=<juego>&demo y, a gusto, mudo, rapido, esp, vin, sintalento, dur (segundos) y, en la Escalada, dia (AAAA-MM-DD)
+//       u orden (juegos separados por comas).
 // Estados de una partida: preparando → intro (portada viva) → jugando ⇄ pausa → fin → otra partida.
 import { Motor, espera } from './nucleo.js';
 import { texCriatura } from './kit.js';
@@ -22,6 +25,7 @@ const JUEGOS = {
   pelota: () => import('./juegos/pelota.js'), saltos: () => import('./juegos/saltos.js'), coco: () => import('./juegos/coco.js'),
   memorama: () => import('./juegos/memorama.js'), asteroides: () => import('./juegos/asteroides.js'), dunas: () => import('./juegos/dunas.js'),
   tablero: () => import('./tablero/tablero.js'),
+  escalada: () => import('./escalada/escalada.js'),
 };
 
 const DURACION_DE_PORTADA = 3400; // milisegundos que se ve el título sobre el escenario (un toque lo salta)
@@ -59,6 +63,19 @@ function esperaJugar() {
     });
     avisaAlPortal({ tipo: 'listo' });
   });
+}
+
+/**
+ * Lo que la demostración y las pruebas le pueden pedir a un juego hecho de otros juegos (la Escalada). Dentro del
+ * portal no vale nada de esto: ahí todos juegan con las mismas reglas.
+ */
+function opcionesDeDemostracion() {
+  return {
+    rapido: parametros.has('rapido'),
+    duracion: parametros.has('dur') ? +parametros.get('dur') : null,
+    dia: parametros.get('dia'),
+    orden: parametros.has('orden') ? parametros.get('orden').split(',').filter((juego) => JUEGOS[juego]) : null,
+  };
 }
 
 function falla(texto) {
@@ -224,7 +241,13 @@ async function arranca() {
   pintaSonido();
 
   const texPet = await texCriatura(datos, datos.pet && datos.pet.species);
-  const sesion = new Sesion(motor, modulo, datos, texPet);
+  // Un juego lleva sus partidas con `Sesion`; uno hecho de otros juegos (la Escalada) trae su propio director.
+  const sesion = modulo.dirige
+    ? modulo.dirige({
+      motor, datos, texPet, juegos: JUEGOS, publico, enPortal, avisaAlPortal, falla,
+      opciones: enPortal ? {} : opcionesDeDemostracion(),
+    })
+    : new Sesion(motor, modulo, datos, texPet);
   publico.terminar = () => sesion.J && sesion.J.fin();
   motor.bucle((dt, tiempo) => sesion.cuadro(dt, tiempo));
   await sesion.nueva();

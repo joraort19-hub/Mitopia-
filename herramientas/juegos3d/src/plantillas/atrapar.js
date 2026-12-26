@@ -10,6 +10,7 @@ const CADA = { alInicio: 0.9, minimo: 0.32 };          // segundos entre una cos
 const CAIDA_INICIAL = 3.2;                             // unidades por segundo
 const PUNTOS_BASE = 10;
 const BONO_MAXIMO_DE_RACHA = 10;
+const CALENTAMIENTO_QUE_SE_SALTA = 18;                  // segundos: una partida breve empieza como si ya llevara ese rato
 
 // Lo que cambia cada talento, por grado: [sin talento, activo, mejorado] (ver talentos.js).
 const RADIO_DE_ATRAPE = [1.15, 1.5, 1.8];      // suerte: atrapa desde más lejos
@@ -33,7 +34,7 @@ export function atrapar(J, cfg) {
 
   const yo = J.criatura(J.texPet, 1.7);
   yo.mirarCamara = false;
-  let x = 0, meta = 0, faltaParaSoltar = 0.6, jugado = 0;
+  let x = 0, meta = 0, faltaParaSoltar = 0.6, jugado = J.breve ? CALENTAMIENTO_QUE_SE_SALTA : 0;
   const cayendo = []; // { o, def, malo, rapidez, giro }
   const suerte = J.talento.de('suerte'), zancada = J.talento.de('zancada');
   const radioDeAtrape = RADIO_DE_ATRAPE[suerte], alcanceDelIman = IMAN.alcance[suerte];

@@ -11,6 +11,7 @@ const CALMA_DE_LA_MELODIA = [1, 1.3, 1.3];  // cuánto más despacio suena la me
 const PISTAS = [0, 3, 6];                   // veces que la caracola que sigue brilla si el jugador duda
 const DUDA_ANTES_DE_LA_PISTA = 2.5;         // segundos sin tocar nada en su turno
 const BRILLO_DE_LA_PISTA = 0.55;
+const NOTAS_AL_EMPEZAR_BREVE = 4;            // partida breve: la primera melodía ya viene así de larga
 export const meta = { titulo: 'Coro de caracolas', ayuda: 'Las caracolas cantan una melodía: escucha, mira cuáles brillan y repítela en el mismo orden.', tiempo: 120, vidas: 3, factor: 9, tope: 30000 };
 export function iniciar(J) {
   const m = J.m, e = J.escena;
@@ -59,7 +60,10 @@ export function iniciar(J) {
     if (ev.tipo === 'toque') { const rayo = m.rayo(ev.nx, ev.ny).ray; let mejor = -1, md = 1.4; conchas.forEach((c, i) => { const d = rayo.distanceToPoint(_punto.copy(c.g.position).setY(0.7)); if (d < md) { md = d; mejor = i; } }); if (mejor >= 0) elige_(mejor); }
   });
   return {
-    empieza() { nuevaRonda(); },
+    empieza() {
+      if (J.breve) while (sec.length < NOTAS_AL_EMPEZAR_BREVE - 1) sec.push(Math.floor(Math.random() * 4));
+      nuevaRonda();
+    },
     update(dt, t) {
       if (pistas > 0 && turno && J.jugando) { // talento Memoria: si duda, la caracola que sigue brilla un poco, sin sonar
         duda += dt;

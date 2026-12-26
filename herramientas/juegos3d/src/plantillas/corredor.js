@@ -17,6 +17,7 @@ const REPITE_EL_SUELO = 20;        // veces que cabe su textura a lo largo y a l
 const DECORADO_CADA = 5;           // unidades de avance entre dos piezas de decorado
 const RAPIDEZ = { inicial: 12, maxima: 26, aumento: 0.22, dePaseo: 4 }; // unidades por segundo
 const FILAS_CADA = { alInicio: 14, minimo: 8 };
+const RELAMPAGO = { primeraFila: -30, obstaculos: 0.75 }; // partida breve: la pista ya viene poblada desde ahí y casi cada fila estorba
 const GRAVEDAD = 26;
 const IMPULSO_DE_SALTO = 9.5;
 const ANCHO_DE_CHOQUE = 1.05;      // distancia lateral a la que algo toca al jugador
@@ -26,6 +27,7 @@ const PUNTOS = { porUnidad: 0.5, premio: 10, aro: 30, porPoco: 15 };
 const PREMIOS_EN_FILA = 4;
 const SEPARACION_DE_PREMIOS = 2.2;
 const NUNCA = 99;                  // segundos «desde hace mucho»
+const VISTA_DEL_BOT = 16;          // unidades hacia adelante que mira el bot de las pruebas
 
 // Lo que cambia cada talento, por grado: [sin talento, activo, mejorado] (ver talentos.js).
 const SALTOS_EN_EL_AIRE = [0, 1, 1];           // alas, corriendo: doble salto
@@ -143,16 +145,19 @@ export function corredor(J, cfg) {
   const objetos = []; // { o, carril, fila, tipo: 'obstaculo' | 'premio' | 'aro', def, vivo, cruzo }
   const decorado = [];
 
+  let zDeLaFila = Z_DE_ENTRADA; // dónde nace la fila que se está armando
+
   function coloca(o, enCarril, enFila, tipo, def = null, atras = 0) {
-    o.position.set(CARRILES[enCarril], enElAire ? ALTURAS[enFila] : o.position.y, Z_DE_ENTRADA - atras);
+    o.position.set(CARRILES[enCarril], enElAire ? ALTURAS[enFila] : o.position.y, zDeLaFila - atras);
     escena.add(o);
     objetos.push({ o, carril: enCarril, fila: enFila, tipo, def, vivo: true, cruzo: false });
   }
 
-  /** Una fila nueva: hasta dos obstáculos y, en un carril libre, un aro o una hilera de premios. */
-  function nuevaFila() {
+  /** Una fila nueva en `z`: hasta dos obstáculos y, en un carril libre, un aro o una hilera de premios. */
+  function nuevaFila(z = Z_DE_ENTRADA) {
+    zDeLaFila = z;
     const libres = [0, 1, 2];
-    const probabilidad = Math.min(0.75, 0.35 + distancia / 1500);
+    const probabilidad = J.breve ? RELAMPAGO.obstaculos : Math.min(0.75, 0.35 + distancia / 1500);
     const cuantos = Math.random() < probabilidad ? (Math.random() < 0.35 ? 2 : 1) : 0;
     for (let i = 0; i < cuantos; i++) {
       const enCarril = libres.splice(Math.floor(Math.random() * libres.length), 1)[0];
@@ -241,6 +246,23 @@ export function corredor(J, cfg) {
 
   const animaPremio = cfg.animaPremio || ((o, t, dt) => { o.rotation.y += dt * 4; });
 
+  // Para las pruebas: quitarse de lo que estorba y, si el camino está libre, ir por el premio más cercano.
+  J.bot = () => {
+    const cerca = objetos.filter((objeto) => objeto.vivo && objeto.o.position.z > -VISTA_DEL_BOT && objeto.o.position.z < 1);
+    const estorba = (enCarril) => cerca.some((objeto) => objeto.tipo === 'obstaculo' && objeto.carril === enCarril && (!enElAire || objeto.fila === fila));
+    const toque = (nx, ny) => ({ x: ((nx + 1) / 2) * m.ancho, y: ((1 - ny) / 2) * m.alto });
+    const haciaElCarril = (destino) => toque(destino < carril ? -0.8 : 0.8, 0);
+    if (estorba(carril)) {
+      const libre = [carril - 1, carril + 1].find((vecino) => vecino >= 0 && vecino <= 2 && !estorba(vecino));
+      return libre == null ? null : haciaElCarril(libre);
+    }
+    let premio = null;
+    for (const objeto of cerca) if (objeto.tipo !== 'obstaculo' && (!premio || objeto.o.position.z > premio.o.position.z)) premio = objeto;
+    if (!premio) return null;
+    if (premio.carril !== carril) return estorba(carril + Math.sign(premio.carril - carril)) ? null : haciaElCarril(premio.carril);
+    return enElAire && premio.fila !== fila ? toque(0, premio.fila > fila ? 0.5 : -0.5) : null;
+  };
+
   function mueveObjetos(avance, dt, t) {
     for (let i = objetos.length - 1; i >= 0; i--) {
       const objeto = objetos[i], o = objeto.o;
@@ -273,6 +295,11 @@ export function corredor(J, cfg) {
     empieza() {
       arranque = ARRANQUE_VELOZ[talento.de('zancada')];
       if (arranque > 0) J.hud.aviso('¡Arranque veloz!', 'oro');
+      if (!J.breve) return;
+      // Sin tramo de calentamiento: lo primero llega a los dos segundos y no a los ocho.
+      let z = RELAMPAGO.primeraFila;
+      for (; z > Z_DE_ENTRADA; z -= FILAS_CADA.alInicio) nuevaFila(z);
+      faltaParaFila = Z_DE_ENTRADA - z; // la que sigue nace cuando le toca pasar por la entrada
     },
     update(dt, t) {
       const enArranque = J.jugando && arranque > 0;

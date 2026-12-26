@@ -10,6 +10,7 @@ const ZONA_DORADA = { desde: 0.62, hasta: 0.78, centro: 0.70, exacto: 0.03 };
 // Talento Aletas, por grado: [sin talento, activo, mejorado].
 const FRENO_EN_LA_ZONA = [1, 0.6, 0.45];  // fracción de su rapidez con que la aguja cruza la zona dorada
 const REBOTES_EXTRA = [0, 0, 1];
+const ADELANTO_DEL_BOT = 0.04; // cuánto avanza la aguja mientras llega el toque del bot de las pruebas
 const COLORES_DE_CONCHA = ['#ff8fc5', '#ffd23f', '#b197fc', '#ffffff'];
 const GEOMETRIA_DE_ONDA = comparte(new THREE.RingGeometry(0.3, 0.42, 32));
 const ESTILO_DE_BARRA = 'position:absolute;left:50%;bottom:13%;transform:translateX(-50%);width:56%;height:4.5vmin;border-radius:99px;background:linear-gradient(90deg,#9ee39b 0 62%,#ffd23f 62% 78%,#ff8fc5 78% 100%);border:.6vmin solid #fff;box-shadow:0 .6vmin 0 rgba(74,53,82,.25)';
@@ -89,6 +90,7 @@ export function iniciar(J) {
         J.son.nota(660 + rebote * 60, 0, 0.12, 'sine', 0.1);
         J.part.emite(_punto.set(x, 0.1, z), { color: '#ffffff', n: 6, vel: 2, sube: 1, normal: true, brillo: 1 });
         J.sumar(15 + rebote * 3, _punto.set(x, 0.6, z));
+        J.paso();
       }
       paso *= 0.86;
       alto *= 0.7;
@@ -103,6 +105,12 @@ export function iniciar(J) {
 
   J.ent.on((evento) => { if (evento.tipo === 'toque' || (evento.tipo === 'tecla' && evento.k === 'accion')) lanza(); });
   J.ayuda('Toca para lanzar cuando la aguja esté en lo dorado');
+
+  // Para las pruebas: lanzar cuando la aguja va a quedar dentro de la zona dorada.
+  J.bot = () => {
+    const alLlegarElToque = fuerza + sentido * ADELANTO_DEL_BOT;
+    return !lanzando && alLlegarElToque >= ZONA_DORADA.desde && alLlegarElToque <= ZONA_DORADA.hasta ? { k: 'accion' } : null;
+  };
 
   return {
     update(dt, t) {

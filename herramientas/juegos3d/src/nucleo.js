@@ -44,6 +44,7 @@ export class Motor {
     this.activos = [];
     this.tiempo = 0;
     this.tiempoReal = 0;
+    this.ritmo = 1;         // cuánto más rápido corre el tiempo de juego (los pisos altos de la Escalada)
     this.pausa = false;
     this.sol = this.domo = this.hemi = null;
     this.post = null;       // pase de pantalla completa: { tuberia, escena, resplandor }
@@ -206,6 +207,7 @@ export class Motor {
     this.camara.rotation.set(0, 0, 0);
     this.camara.updateProjectionMatrix();
     this.tiempo = 0;
+    this.ritmo = 1;
     this.pausa = false;
     this._redibuja = true;
   }
@@ -228,7 +230,8 @@ export class Motor {
     const dtCuadro = this.pausa ? 0 : Math.min(PASO_MAXIMO, dtReal);
     this.tiempoReal += dtCuadro;
 
-    const dt = this.cine.tiempoDeJuego(dtCuadro);
+    // Con ritmo, el paso sigue acotado: en un equipo lento el juego se acelera menos, pero nada atraviesa nada.
+    const dt = Math.min(PASO_MAXIMO, this.cine.tiempoDeJuego(dtCuadro) * this.ritmo);
     this.tiempo += dt;
     if (dt > 0) {
       try { if (this.logica) this.logica(dt, this.tiempo); } catch (error) { console.error(error); if (this.alFallar) this.alFallar(error); }

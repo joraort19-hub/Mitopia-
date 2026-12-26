@@ -16,6 +16,7 @@ const MARGEN_CON_SUERTE = [1, 1.3, 1.55];  // suerte: las ventanas de «perfecto
 const NOTAS_QUE_PERDONA_LA_MEMORIA = [0, 3, 6]; // memoria: notas que se escapan sin romper la racha
 const Z_DE_APARICION = -42;
 const Z_DE_SALIDA = 4;
+const OIDO_DEL_BOT = 0.1;          // segundos alrededor del momento exacto en que el bot de las pruebas toca la nota
 const GEOMETRIA_DE_ARO = comparte(new THREE.TorusGeometry(0.66, 0.06, 8, 32));
 
 const _punto = new THREE.Vector3();
@@ -106,6 +107,13 @@ export function ritmo(J, cfg) {
     else if (evento.tipo === 'toque') toca(Math.max(0, Math.min(3, Math.floor(((evento.nx + 1) / 2) * 4))));
   });
   J.ayuda('Toca cada carril cuando la nota llegue al círculo (o usa ← ↓ ↑ →)', 6);
+
+  // Para las pruebas: tocar el carril de la nota que está pasando por su círculo.
+  J.bot = () => {
+    const ahora = reloj();
+    const nota = notas.find((candidata) => !candidata.lista && !candidata.perdida && Math.abs(candidata.momento - ahora) < OIDO_DEL_BOT);
+    return nota ? { x: ((nota.carril + 0.5) / CARRILES.length) * m.ancho, y: m.alto * 0.6 } : null;
+  };
 
   return {
     empieza() { inicio = m.tiempo; },

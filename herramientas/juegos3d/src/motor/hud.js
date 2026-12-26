@@ -5,6 +5,8 @@ export const espera = (ms) => new Promise((resuelve) => setTimeout(resuelve, ms)
 
 const ESQUELETO = `
 <div class="hud-sup">
+  <div class="chip" id="h-marcha" hidden></div>
+  <div class="chip" id="h-reto" hidden><span></span><i><b></b></i></div>
   <div class="chip" id="h-pts"><i>★</i><b>0</b></div>
   <div class="chip racha" id="h-racha" hidden><i>✦</i><b></b></div>
   <div class="chip" id="h-extra" hidden></div>
@@ -95,6 +97,34 @@ export class Hud {
     nombre.textContent = ficha.nombre;
     chip.style.setProperty('--talento', ficha.color);
     chip.append(icono, nombre);
+  }
+
+  /**
+   * La meta de la partida (reto.js): la frase y una barra con lo que se lleva. Sin texto, se quita.
+   * Con meta a la vista, el marcador de puntos del juego se guarda: lo que cuenta es la barra.
+   */
+  reto(texto) {
+    const chip = this.$('#h-reto');
+    chip.hidden = !texto;
+    this.raiz.classList.toggle('con-reto', !!texto);
+    chip.querySelector('span').textContent = texto || '';
+    this._avanceVisto = null;
+    this.avanceDelReto(0);
+  }
+
+  /** Lo que se lleva de algo más largo que una partida (la Escalada: piso, fallos y puntos). Sin nada, se quita. */
+  marcha(html) {
+    const chip = this.$('#h-marcha');
+    chip.hidden = !html;
+    chip.innerHTML = html || '';
+  }
+
+  /** Llena la barra de la meta: `fraccion` va de 0 a 1. */
+  avanceDelReto(fraccion) {
+    const centesimas = Math.round(100 * Math.max(0, Math.min(1, fraccion)));
+    if (centesimas === this._avanceVisto) return;
+    this._avanceVisto = centesimas;
+    this.$('#h-reto b').style.transform = 'scaleX(' + centesimas / 100 + ')';
   }
 
   // ------------------------------------------------------------ avisos
@@ -204,11 +234,13 @@ export class Hud {
   }
 
   /**
-   * Tarjeta final. `datos`: { titulo, puntos (o null), mitopuntos, hasta (bool), nota, foto (URL o null) }.
+   * Tarjeta final. `datos`: { titulo, detalle (un renglón bajo el título), puntos (o null), mitopuntos, hasta (bool),
+   * nota, foto (URL o null) }.
    * @param {() => void} alRepetir «Jugar otra vez»
    */
   tarjetaFinal(datos, alRepetir) {
     const partes = ['<div class="tarjeta fin"><b>' + datos.titulo + '</b>'];
+    if (datos.detalle) partes.push('<p class="detalle">' + datos.detalle + '</p>');
     if (datos.foto) partes.push('<a class="foto" download="mitopia-foto.jpg" href="' + datos.foto + '" title="Guardar la foto"><img alt="Foto de tu partida" src="' + datos.foto + '"><span>Guardar foto</span></a>');
     if (datos.puntos != null) partes.push('<p class="pts">' + numero(datos.puntos) + ' puntos</p>');
     if (datos.mitopuntos > 0) partes.push('<p class="mp"><span class="moneda"></span> ' + (datos.hasta ? 'hasta ' : '') + numero(datos.mitopuntos) + ' Mitopuntos</p>');
@@ -227,6 +259,8 @@ export class Hud {
     this.racha(0);
     this.extra('');
     this.talento(null);
+    this.marcha('');
+    this.reto('');
     this.ayuda('');
     this.centro('');
     this.portada('');

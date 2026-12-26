@@ -2,7 +2,8 @@
 import { THREE } from '../nucleo.js';
 import { ambiente, malla, toon, texCanvas } from '../kit.js';
 
-const COLUMNAS = 4, FILAS = 4;
+// El tablero breve: 3 parejas para una partida de segundos, con la cámara más cerca (`camara` es fracción de la distancia).
+const TABLERO = { completo: { columnas: 4, filas: 4, camara: 1 }, breve: { columnas: 3, filas: 2, camara: 0.7 } };
 const CARTA = { ancho: 1.5, alto: 1.9, grueso: 0.08, separacion: 0.28 };
 const PAUSA_AL_COMPARAR = 0.52;
 const PUNTOS = { pareja: 100, porRacha: 20, porSegundoRestante: 8 };
@@ -79,13 +80,14 @@ export function memoria(J, cfg) {
   const m = J.m, escena = J.escena;
   ambiente(m, cfg.ambiente || {});
   if (cfg.extraEscena) cfg.extraEscena(J);
-  m.camara.position.set(0, 9.5, 5.2);
+  const { columnas, filas, camara } = J.breve ? TABLERO.breve : TABLERO.completo;
+  m.camara.position.set(0, 9.5 * camara, 5.2 * camara);
   m.camara.lookAt(0, 0, 0.3);
   const pasoX = CARTA.ancho + CARTA.separacion, pasoZ = CARTA.alto + CARTA.separacion;
-  escena.add(malla('caja', toon(cfg.mesa || '#ffe3f1'), [0, -0.25, 0], [COLUMNAS * pasoX + 1.2, 0.4, FILAS * pasoZ + 1.2]));
+  escena.add(malla('caja', toon(cfg.mesa || '#ffe3f1'), [0, -0.25, 0], [columnas * pasoX + 1.2, 0.4, filas * pasoZ + 1.2]));
 
   // Las cartas: cada pareja comparte la textura de su cara; todas comparten figura, canto y dorso.
-  const parejas = cfg.caras.slice(0, (COLUMNAS * FILAS) / 2);
+  const parejas = cfg.caras.slice(0, (columnas * filas) / 2);
   const mazo = [...parejas, ...parejas].map((textura) => ({ textura, pareja: parejas.indexOf(textura) })).sort(() => Math.random() - 0.5);
   const figura = figuraDeCarta();
   const canto = toon('#ffffff'), dorso = new THREE.MeshToonMaterial({ map: texturaDelDorso() });
@@ -93,7 +95,7 @@ export function memoria(J, cfg) {
   const cartas = mazo.map((naipe, i) => {
     // El dorso es lo que se ve al inicio; la imagen queda boca abajo hasta que la carta se voltea.
     const o = new THREE.Mesh(figura, [canto, dorso, imagenes[naipe.pareja]]);
-    o.position.set((i % COLUMNAS - (COLUMNAS - 1) / 2) * pasoX, 0.05, (Math.floor(i / COLUMNAS) - (FILAS - 1) / 2) * pasoZ);
+    o.position.set((i % columnas - (columnas - 1) / 2) * pasoX, 0.05, (Math.floor(i / columnas) - (filas - 1) / 2) * pasoZ);
     o.receiveShadow = true;
     escena.add(o);
     return { o, pareja: naipe.pareja, abierta: false, hecha: false, giro: 0, meta: 0, salto: 0 };
