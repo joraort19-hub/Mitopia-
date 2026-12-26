@@ -10,6 +10,10 @@ const PATRON = [[0], [2], [1], [3], [0, 3], [1], [2], [1, 2]]; // carriles de ca
 const PRIMERA_NOTA = 2.0;         // segundos desde que empieza la partida
 const VENTANA = { perfecto: 0.085, bien: 0.2, perdida: 0.22 }; // segundos de diferencia con el momento exacto
 const PUNTOS = { perfecto: 30, bien: 15, bonoMaximoDeRacha: 20 };
+
+// Lo que cambia cada talento, por grado: [sin talento, activo, mejorado] (ver talentos.js).
+const MARGEN_CON_SUERTE = [1, 1.3, 1.55];  // suerte: las ventanas de «perfecto» y «bien» se ensanchan
+const NOTAS_QUE_PERDONA_LA_MEMORIA = [0, 3, 6]; // memoria: notas que se escapan sin romper la racha
 const Z_DE_APARICION = -42;
 const Z_DE_SALIDA = 4;
 const GEOMETRIA_DE_ARO = comparte(new THREE.TorusGeometry(0.66, 0.06, 8, 32));
@@ -41,6 +45,9 @@ export function ritmo(J, cfg) {
   ambiente(m, cfg.ambiente || {});
   if (cfg.extraEscena) cfg.extraEscena(J);
   const colores = cfg.colores || COLORES, tonos = cfg.notas || [523, 587, 659, 784];
+  const margen = J.talento.segun('suerte', MARGEN_CON_SUERTE);
+  const ventana = { perfecto: VENTANA.perfecto * margen, bien: VENTANA.bien * margen, perdida: Math.max(VENTANA.perdida, VENTANA.bien * margen + 0.02) };
+  let notasPerdonadas = J.talento.segun('memoria', NOTAS_QUE_PERDONA_LA_MEMORIA);
   const rapidez = cfg.vel || 9, tiempoPorNota = 60 / (cfg.bpm || 112);
   m.camara.position.set(0, 5.2, 6.4);
   m.camara.lookAt(0, 0, -6);
@@ -75,7 +82,7 @@ export function ritmo(J, cfg) {
     if (!J.jugando || inicio == null) return;
     const ahora = reloj();
     circulos[carril].luz = 1;
-    let cercana = null, diferencia = VENTANA.bien;
+    let cercana = null, diferencia = ventana.bien;
     for (const nota of notas) {
       if (nota.carril !== carril || nota.lista || nota.perdida) continue;
       const d = Math.abs(nota.momento - ahora);
@@ -84,7 +91,7 @@ export function ritmo(J, cfg) {
     if (!cercana) { J.fallo(); J.son.nota(180, 0, 0.12, 'square', 0.05); return; }
     cierra(cercana);
     J.acierto();
-    const perfecto = diferencia < VENTANA.perfecto;
+    const perfecto = diferencia < ventana.perfecto;
     J.sumar((perfecto ? PUNTOS.perfecto : PUNTOS.bien) + Math.min(PUNTOS.bonoMaximoDeRacha, J.racha));
     J.son.nota(tonos[carril], 0, 0.25, cfg.timbre || 'triangle', 0.12);
     if (cfg.golpeSonido) cfg.golpeSonido(J, carril);
@@ -111,7 +118,10 @@ export function ritmo(J, cfg) {
         if (!nota.o) { nota.o = creaNota(nota.carril, J); escena.add(nota.o); }
         nota.o.position.set(CARRILES[nota.carril], 0.45, z);
         nota.o.rotation.y += dt * 2;
-        if (!nota.perdida && ahora - nota.momento > VENTANA.perdida) { nota.perdida = true; J.fallo(); }
+        if (!nota.perdida && ahora - nota.momento > ventana.perdida) {
+          nota.perdida = true;
+          if (notasPerdonadas > 0) notasPerdonadas--; else J.fallo();
+        }
         if (z > Z_DE_SALIDA) cierra(nota);
       }
       // Bombo y baile al compás

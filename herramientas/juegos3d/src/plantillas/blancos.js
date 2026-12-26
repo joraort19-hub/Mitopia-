@@ -9,6 +9,11 @@ const TIEMPO_DE_SALIDA = 0.17;                 // lo que tarda en esconderse al 
 const PUNTOS_BASE = 10;
 const BONO_MAXIMO_DE_RACHA = 15;
 
+// Lo que cambia cada talento, por grado: [sin talento, activo, mejorado] (ver talentos.js).
+const TOLERANCIA_CON_SUERTE = [1, 1.35, 1.6];  // suerte: el toque vale aunque caiga más lejos del blanco
+const ALCANCE_DE_LA_FUERZA = [0, 2.4, 3.6];    // fuerza: el golpe llega también a los blancos buenos a esta distancia
+const VIDA_CON_MEMORIA = [1, 1.25, 1.45];      // memoria: los blancos se quedan a la vista más tiempo
+
 const _centro = new THREE.Vector3();
 
 /**
@@ -36,6 +41,9 @@ export function blancos(J, cfg) {
   const vivos = [];
   let faltaParaNacer = 0.8, jugado = 0;
   const alturaDeToque = (blanco) => blanco.def.alturaClic ?? 0.5;
+  const tolerancia = (cfg.tolerancia ?? 0.9) * J.talento.segun('suerte', TOLERANCIA_CON_SUERTE);
+  const alcanceDeLaFuerza = J.talento.segun('fuerza', ALCANCE_DE_LA_FUERZA);
+  const vidaALaVista = (cfg.vida ?? 1.6) * J.talento.segun('memoria', VIDA_CON_MEMORIA);
 
   function lugarLibre() {
     if (typeof cfg.lugares === 'function') return cfg.lugares(J);
@@ -51,13 +59,13 @@ export function blancos(J, cfg) {
     const o = def.crear(J);
     o.position.set(...lugar);
     escena.add(o);
-    const vida = (cfg.vida ?? 1.6) * Math.max(0.55, 1 - jugado / 120); // cada vez se esconden más pronto
+    const vida = vidaALaVista * Math.max(0.55, 1 - jugado / 120); // cada vez se esconden más pronto
     vivos.push({ o, def, malo, lugar, base: new THREE.Vector3(...lugar), edad: 0, vida, tocado: false, desdeTocado: 0, ...(def.datos ? def.datos(J) : {}) });
   }
 
   /** El blanco vivo más cercano al rayo del toque, si alguno queda dentro de la tolerancia. */
   function blancoBajo(rayo) {
-    let elegido = null, distanciaMenor = cfg.tolerancia ?? 0.9;
+    let elegido = null, distanciaMenor = tolerancia;
     for (const blanco of vivos) {
       if (blanco.tocado) continue;
       _centro.copy(blanco.o.position);
@@ -68,20 +76,37 @@ export function blancos(J, cfg) {
     return elegido;
   }
 
+  /** Un blanco bueno, tocado: puntos, racha y chispas. */
+  function acierta(blanco) {
+    const posicion = blanco.o.position;
+    blanco.tocado = true;
+    J.acierto();
+    J.sumar((blanco.def.pts ?? PUNTOS_BASE) + Math.min(BONO_MAXIMO_DE_RACHA, J.racha * 2), _centro.copy(posicion).setY(posicion.y + 1));
+    J.son.fx(blanco.def === cfg.especial ? 'brillo' : (cfg.sonido || 'pop'));
+    J.part.emite(_centro.setY(posicion.y + 0.6), { color: blanco.def.color || ['#ffd23f', '#ffffff'], n: 14, vel: 4, forma: cfg.forma || 'estrella' });
+    yo.apretar(0.7);
+    if (J.racha % 8 === 0) J.hud.aviso('¡Racha ×' + J.racha + '!', 'oro');
+    if (blanco.def.alTocar) blanco.def.alTocar(J, blanco);
+  }
+
+  /** Talento Fuerza: el golpe alcanza también a los blancos buenos que están cerca del que se tocó. */
+  function alcanzaALosVecinos(origen) {
+    for (const vecino of vivos) {
+      if (vecino.tocado || vecino.malo || vecino.o.position.distanceTo(origen.o.position) > alcanceDeLaFuerza) continue;
+      acierta(vecino);
+    }
+  }
+
   function toca(nx, ny) {
     const blanco = blancoBajo(m.rayo(nx, ny).ray);
     if (!blanco) { J.fallo(); return; }
-    blanco.tocado = true;
-    const posicion = blanco.o.position;
-    if (blanco.malo) J.golpe(posicion);
-    else {
-      J.acierto();
-      J.sumar((blanco.def.pts ?? PUNTOS_BASE) + Math.min(BONO_MAXIMO_DE_RACHA, J.racha * 2), _centro.copy(posicion).setY(posicion.y + 1));
-      J.son.fx(blanco.def === cfg.especial ? 'brillo' : (cfg.sonido || 'pop'));
-      J.part.emite(_centro.setY(posicion.y + 0.6), { color: blanco.def.color || ['#ffd23f', '#ffffff'], n: 14, vel: 4, forma: cfg.forma || 'estrella' });
-      yo.apretar(0.7);
-      if (J.racha % 8 === 0) J.hud.aviso('¡Racha ×' + J.racha + '!', 'oro');
+    if (!blanco.malo) {
+      acierta(blanco);
+      if (alcanceDeLaFuerza > 0) alcanzaALosVecinos(blanco);
+      return;
     }
+    blanco.tocado = true;
+    J.golpe(blanco.o.position);
     if (blanco.def.alTocar) blanco.def.alTocar(J, blanco);
   }
 

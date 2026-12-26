@@ -9,6 +9,7 @@ donde no. Lo que el sitio publica en su carpeta `juegos3d/` sale de aquí, compi
 src/main.js        arranque de la página y ciclo de las partidas (portada viva, jugar, pausa, final, otra vez)
 src/nucleo.js      el motor: escena, luces, las dos cámaras, el bucle y la limpieza entre partidas
 src/partida.js     la partida `J` que recibe cada juego: marcador, racha, vidas y temporizadores con el reloj del juego
+src/talentos.js    talentos de especie: con qué talento entra una criatura a un juego y cuánto cuenta (ver abajo)
 src/kit.js         piezas compartidas: materiales, texturas pintadas, decorados, figuras fundidas
 src/motor/         un módulo por oficio
   lotes.js           todo lo repetido se dibuja junto (InstancedMesh), sin que los juegos cambien su código
@@ -30,6 +31,7 @@ src/plantillas/    cinco moldes (corredor, atrapar, blancos, memoria, ritmo) que
 src/juegos/        un archivo por juego
 src/tablero/       el Gran Tablero
 src/datos/         anclas.json: cabeza, cuello, pies y ojos de cada especie, para el títere
+                   talentos.json: los 6 talentos, el de cada especie y el que le conviene a cada juego
 datos/anclas.py    vuelve a medir esas anclas sobre las ilustraciones (img/especies)
 teatro/            arma las piezas del teatro de papel de cada juego y las deja en img/teatro/<juego>/
 web/               juego.html y juego.css, las plantillas de la página
@@ -127,6 +129,41 @@ Pendiente de la propuesta original: el contorno de tinta y los reflejos con mapa
 sigue siendo la neutra del motor (`NeutralToneMapping`), que respeta los colores de las ilustraciones; no se le
 agregó una gradación «de cine».
 
+## Talentos de especie
+
+Cada especie tiene uno de seis talentos (Alas, Aletas, Zancada, Fuerza, Suerte, Memoria) y a cada juego le conviene
+uno. El talento cuenta solo cuando los dos coinciden, y crece con el vínculo entre la criatura y su jugador:
+
+| Vínculo | Grado | Qué pasa |
+|---|---|---|
+| nivel 1 | 0, dormido | se juega como siempre |
+| niveles 2 y 3 | 1, activo | el talento hace su efecto |
+| niveles 4 y 5 | 2, mejorado | el efecto crece |
+| nivel 6 | 2, mejorado | además la criatura deja una estela de su color |
+
+Todo el reparto está en `src/datos/talentos.json`, que es la única tabla: la leen los juegos al compilarse y el
+portal por medio de `../v259/aplica.py talentos`. Para cambiar el talento de una especie o de un juego, o los
+textos que explican qué hace, se edita ahí y se vuelven a correr los pasos de la versión.
+
+Cómo lo usa un juego: la partida trae `J.talento` (lo arma `src/talentos.js`). Cada efecto es una tabla con tres
+valores, uno por grado, y el juego pide el que toca:
+
+```js
+const SALTOS_EN_EL_AIRE = [0, 1, 1];                       // sin talento, activo, mejorado
+const saltosEnElAire = SALTOS_EN_EL_AIRE[J.talento.de('alas')];
+```
+
+`J.talento.de('alas')` da el grado si la criatura entró con Alas activo y 0 en cualquier otro caso, así que el
+valor de «sin talento» es siempre el juego de antes. La Fuerza de los juegos con vidas y los segundos extra de
+Memoria viven en `partida.js` (`J.rompe`, la duración), porque valen igual para todos. El marcador muestra el
+talento activo (`hud.talento`) y la portada dice en un renglón lo que hace (`J.talento.loQueHace()`).
+
+Quien pide «Entrar sin talento» en el portal juega con el talento dormido (`sinTalento` en el mensaje «jugar»).
+Al terminar, el juego dice en `fin` qué talento contó (`talento`, o `''`): con eso el portal y el servidor guardan
+la marca en su categoría, para que las tablas con talento y sin talento no se mezclen.
+
+Los iconos (`img/talentos/*.svg`) son provisionales, hechos por código; los definitivos los dibuja JROV.
+
 ## Compilar
 
 ```
@@ -149,6 +186,8 @@ node prueba/juegos.cjs trineo,coro        # solo algunos
 node prueba/juegos.cjs --webgpu           # lo mismo por WebGPU (sin la opción corren por WebGL2; tarda unos 30 minutos)
 node prueba/tablero.cjs                   # una partida completa del Gran Tablero
 node prueba/mira.cjs trineo --captura /tmp/trineo.png    # abre un juego, guarda una captura e imprime sus medidas
+node prueba/juegos.cjs --talento          # los 27, cada uno con una criatura de su talento y vínculo de nivel 6
+npm run prueba                            # la tabla de talentos y sus reglas, sin navegador (un segundo)
 npm run revisa                            # nombres sin definir o sin usar en src/ y prueba/ (unos segundos)
 ```
 
@@ -163,11 +202,13 @@ ganar premio, el juego trae un jugador automático (`J.bot`) que la prueba consu
 juego dentro del portal está en `../v257/pruebas/portal.cjs`.
 
 Para abrir un juego suelto, sin portal ni cuenta: `juegos3d/juego.html?j=<juego>&demo`. Otros parámetros:
-`rapido` (sin cuenta atrás), `mudo`, `gl` (fuerza WebGL2), `calidad=alta|media|baja`, `dur=<segundos>`, `esp=<especie>`.
+`rapido` (sin cuenta atrás), `mudo`, `gl` (fuerza WebGL2), `calidad=alta|media|baja`, `dur=<segundos>`, `esp=<especie>`,
+`vin=<1 a 6>` (nivel de vínculo, para ver el talento) y `sintalento`.
 
 ## El juego y el portal
 
 El portal abre `juegos3d/juego.html?j=<juego>` dentro de un marco. El juego avisa `listo`; el portal contesta
-`jugar` con la criatura del jugador, su retrato y sus preferencias de sonido (o con `visita: true` y un Mitpet de
-muestra si quien juega no tiene cuenta); al terminar, el juego avisa `fin` con los puntos y los Mitopuntos. El
-portal decide el premio; el servidor cronometra la partida y valida el récord.
+`jugar` con la criatura del jugador, su retrato, su nivel de vínculo (`vinculo`), si pidió entrar sin talento
+(`sinTalento`) y sus preferencias de sonido (o con `visita: true` y un Mitpet de muestra si quien juega no tiene
+cuenta); al terminar, el juego avisa `fin` con los puntos, los Mitopuntos y el talento que contó. El portal decide
+el premio; el servidor cronometra la partida y valida el récord, que guarda en su categoría (con o sin talento).

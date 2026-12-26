@@ -11,7 +11,9 @@ const ALTO_DE_GELATINA = 0.55;
 const LADO_INICIAL = 2.6;
 const ALTURA_DEL_PLATO = 0.3;
 const RECORRIDO = 4.5;            // qué tan lejos del centro va y viene la gelatina antes de soltarla
-const MARGEN_EXACTO = 0.08;       // soltarla así de centrada cuenta como «¡Exacto!»
+// Soltarla así de centrada cuenta como «¡Exacto!». Con el talento Suerte la gelatina se acomoda sola desde más
+// lejos: los valores van por grado, [sin talento, activo, mejorado].
+const MARGEN_EXACTO = [0.08, 0.15, 0.22];
 const EXACTOS_PARA_CRECER = 3;
 
 const _punto = new THREE.Vector3();
@@ -90,7 +92,7 @@ export function iniciar(J) {
       J.fin();
       return;
     }
-    if (Math.abs(desfase) < MARGEN_EXACTO) {
+    if (Math.abs(desfase) < J.talento.segun('suerte', MARGEN_EXACTO)) {
       if (eje === 'x') posicion.x = centroX; else posicion.z = centroZ;
       exactosSeguidos++;
       J.acierto();

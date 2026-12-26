@@ -2,7 +2,9 @@
 //
 // La página vive dentro del portal (o suelta, con ?demo). Protocolo con quien la aloja:
 //   juego → «listo»  cada vez que una partida está por empezar (el portal contesta «jugar» la primera vez)
-//   juego → «fin»    al terminar, con puntos y Mitopuntos
+//   portal → «jugar» con la criatura (`pet`), su retrato (`img`), su nivel de vínculo (`vinculo`, de 1 a 6) y, si
+//            el jugador pidió entrar sin talento, `sinTalento`
+//   juego → «fin»    al terminar, con puntos, Mitopuntos y el talento que contó en la partida ('' si ninguno)
 // Estados de una partida: preparando → intro (portada viva) → jugando ⇄ pausa → fin → otra partida.
 import { Motor, espera } from './nucleo.js';
 import { texCriatura } from './kit.js';
@@ -43,7 +45,10 @@ function avisaAlPortal(mensaje) {
 function esperaJugar() {
   if (!enPortal) {
     const mudo = parametros.has('mudo');
-    return Promise.resolve({ tipo: 'jugar', juego: id, pet: { species: parametros.get('esp') || 'pelusi', name: 'Pelusi' }, sonido: !mudo, musica: !mudo });
+    return Promise.resolve({
+      tipo: 'jugar', juego: id, pet: { species: parametros.get('esp') || 'pelusi', name: 'Pelusi' },
+      vinculo: +parametros.get('vin') || 1, sinTalento: parametros.has('sintalento'), sonido: !mudo, musica: !mudo,
+    });
   }
   return new Promise((resuelve) => {
     addEventListener('message', function alRecibir(evento) {
@@ -117,12 +122,13 @@ class Sesion {
     m.hud.puntos(0);
     if (J.vidas != null) m.hud.vidas(J.vidas, meta.vidas);
     m.hud.tiempo(J.restante);
+    m.hud.talento(J.talento.grado > 0 ? J.talento.ficha : null);
     document.getElementById('cargando').hidden = true;
 
     if (!meta.sinIntro) {
       this.estado('intro');
       m.cine.enfoca();
-      m.hud.portada(meta.titulo, meta.ayuda);
+      m.hud.portada(meta.titulo, meta.ayuda, J.talento.loQueHace());
       const toque = new Promise((resuelve) => m.ent.on((evento) => { if (evento.tipo === 'toque' || evento.tipo === 'tecla') resuelve(); }));
       await Promise.race([espera(parametros.has('rapido') ? 200 : DURACION_DE_PORTADA), toque]);
       if (!sigue()) return;
@@ -193,7 +199,7 @@ class Sesion {
       nota: deVisita ? NOTA_DE_VISITA : enPortal ? meta.notaFin || NOTA_DE_PREMIO : '',
       foto: this.foto,
     }, () => (meta.recargaAlRepetir ? location.reload() : this.nueva()));
-    avisaAlPortal({ tipo: 'fin', juego: id, puntos, mitopuntos, ...resultado.extra });
+    avisaAlPortal({ tipo: 'fin', juego: id, puntos, mitopuntos, talento: J.talento.grado > 0 ? J.talento.id : '', ...resultado.extra });
   }
 }
 

@@ -12,6 +12,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 @keyframes late{40%{transform:scale(1.18)}}
 #h-tiempo.urge{background:#ffe1e8;color:#d6336c;animation:late .5s infinite}
 #h-vidas i{color:#ff4f7b;letter-spacing:.3vmin}#h-vidas s{color:#d9cfe0;text-decoration:none}
+/* el talento con el que se juega: su icono y su nombre, con el color del talento */
+#h-talento{border-color:var(--talento,#fff);font-size:3.4vmin;padding-left:1vmin}
+#h-talento img{width:4.6vmin;height:4.6vmin;display:block}
 #h-pant,#h-son,#h-pausa{position:absolute;top:2.2%;pointer-events:auto;width:7.5vmin;height:7.5vmin;border-radius:50%;border:.5vmin solid #fff;background:rgba(255,255,255,.85);font:700 4vmin Fredoka,sans-serif;color:#7a4fd8;cursor:pointer;box-shadow:0 .6vmin 0 rgba(74,53,82,.25)}
 #h-pant{right:2.2%}#h-son{right:11%}#h-pausa{right:19.8%}#h-son.apagado{color:#b9adc4}
 #h-centro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
@@ -53,7 +56,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 #h-portada{position:absolute;left:0;right:0;bottom:7%;padding:0 6%;text-align:center;animation:entra .5s cubic-bezier(.3,1.6,.5,1)}
 #h-portada b{display:block;font-size:9vmin;line-height:1.05;color:#fff;-webkit-text-stroke:1.4vmin #7a4fd8;paint-order:stroke;text-shadow:0 1vmin 0 rgba(74,53,82,.35)}
 #h-portada p{display:inline-block;margin:1.6vmin 0 0;max-width:88%;background:rgba(74,53,82,.72);color:#fff;border-radius:3vmin;padding:1.2vmin 3vmin;font-size:3.4vmin;line-height:1.25}
-#h-portada p:empty{display:none}
+#h-portada p:empty,#h-portada small:empty{display:none}
+#h-portada small{display:block;width:fit-content;max-width:88%;margin:1.2vmin auto 0;background:rgba(255,255,255,.92);color:#4a3552;border-radius:3vmin;padding:.9vmin 2.6vmin;font-size:2.9vmin;font-weight:600;line-height:1.25}
 /* pausa y ajustes */
 #h-menu{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(27,21,48,.55);pointer-events:auto}
 .tarjeta.pausa{min-width:56vmin}

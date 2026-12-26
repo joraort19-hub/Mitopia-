@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "revisa": "eslint src prueba"
+    "revisa": "eslint src prueba",
+    "prueba": "node --test prueba/*.test.mjs"
   },
   "keywords": [],
   "author": "",

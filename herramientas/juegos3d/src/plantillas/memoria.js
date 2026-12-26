@@ -4,9 +4,13 @@ import { ambiente, malla, toon, texCanvas } from '../kit.js';
 
 const COLUMNAS = 4, FILAS = 4;
 const CARTA = { ancho: 1.5, alto: 1.9, grueso: 0.08, separacion: 0.28 };
-const VISTAZO_INICIAL = 1.4;      // segundos con todas las cartas a la vista al empezar
 const PAUSA_AL_COMPARAR = 0.52;
 const PUNTOS = { pareja: 100, porRacha: 20, porSegundoRestante: 8 };
+
+// Lo que cambia el talento Memoria, por grado: [sin talento, activo, mejorado] (ver talentos.js).
+const VISTAZO_INICIAL = [1.4, 2.4, 3.2];  // segundos con todas las cartas a la vista al empezar
+const PISTAS = [0, 3, 6];                 // veces que la pareja de la carta abierta se delata con un brinco
+const DUDA_ANTES_DE_LA_PISTA = 2.2;       // segundos con una sola carta abierta antes de que llegue la pista
 
 const _punto = new THREE.Vector3();
 
@@ -97,6 +101,17 @@ export function memoria(J, cfg) {
   const mallas = cartas.map((carta) => carta.o);
 
   let elegidas = [], bloqueado = false, hechas = 0;
+  const memoria = J.talento.de('memoria');
+  let pistas = PISTAS[memoria], dudando = 0;
+
+  /** La pareja de la carta abierta da un brinco, para quien no recuerda dónde estaba. */
+  function daLaPista() {
+    const pareja = cartas.find((carta) => carta !== elegidas[0] && carta.pareja === elegidas[0].pareja);
+    pistas--;
+    pareja.salto = 1;
+    J.son.fx('tic');
+    J.part.emite(_punto.copy(pareja.o.position).setY(0.6), { color: [J.talento.ficha.color, '#ffffff'], n: 8, vel: 2.5, forma: 'estrella' });
+  }
 
   function celebraPareja(a, b) {
     a.hecha = b.hecha = true;
@@ -112,6 +127,7 @@ export function memoria(J, cfg) {
   }
 
   async function voltea(carta) {
+    dudando = 0;
     carta.abierta = true;
     carta.meta = Math.PI;
     carta.salto = 1;
@@ -150,9 +166,13 @@ export function memoria(J, cfg) {
     empieza() { // vistazo inicial: todas boca arriba un momento
       for (const carta of cartas) carta.meta = Math.PI;
       bloqueado = true;
-      J.luego(VISTAZO_INICIAL, () => { for (const carta of cartas) carta.meta = 0; bloqueado = false; });
+      J.luego(VISTAZO_INICIAL[memoria], () => { for (const carta of cartas) carta.meta = 0; bloqueado = false; });
     },
     update(dt, t) {
+      if (pistas > 0 && J.jugando && elegidas.length === 1 && !bloqueado) {
+        dudando += dt;
+        if (dudando > DUDA_ANTES_DE_LA_PISTA) { daLaPista(); dudando = -Infinity; } // una pista por carta abierta
+      }
       for (const carta of cartas) {
         carta.giro += (carta.meta - carta.giro) * Math.min(1, dt * 12);
         carta.salto = Math.max(0, carta.salto - dt * 3);

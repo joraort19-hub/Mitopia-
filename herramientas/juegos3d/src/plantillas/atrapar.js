@@ -4,13 +4,17 @@ import { retira } from '../motor/recursos.js';
 
 const MEDIO_ANCHO = 7;             // el campo va de −7 a 7
 const ALTURA_DE_SALIDA = 12;
-const RADIO_DE_ATRAPE = 1.15;
 const PROBABILIDAD_DE_ESPECIAL = 0.08;
 const MALOS = { alInicio: 0.18, tope: 0.42 };          // proporción de cosas malas; sube con el tiempo
 const CADA = { alInicio: 0.9, minimo: 0.32 };          // segundos entre una cosa y la siguiente
 const CAIDA_INICIAL = 3.2;                             // unidades por segundo
 const PUNTOS_BASE = 10;
 const BONO_MAXIMO_DE_RACHA = 10;
+
+// Lo que cambia cada talento, por grado: [sin talento, activo, mejorado] (ver talentos.js).
+const RADIO_DE_ATRAPE = [1.15, 1.5, 1.8];      // suerte: atrapa desde más lejos
+const IMAN = { alcance: [0, 3, 4.5], altura: 6, rapidez: 2.4 }; // suerte: lo bueno que cae cerca se le acerca
+const PRONTITUD = { alDedo: [12, 20, 26], conTeclas: [12, 18, 22] }; // zancada: qué tan rápido llega a donde se le pide
 
 /**
  * @param {object} J la partida
@@ -31,6 +35,8 @@ export function atrapar(J, cfg) {
   yo.mirarCamara = false;
   let x = 0, meta = 0, faltaParaSoltar = 0.6, jugado = 0;
   const cayendo = []; // { o, def, malo, rapidez, giro }
+  const suerte = J.talento.de('suerte'), zancada = J.talento.de('zancada');
+  const radioDeAtrape = RADIO_DE_ATRAPE[suerte], alcanceDelIman = IMAN.alcance[suerte];
 
   J.ent.on((evento) => { if (evento.tipo === 'toque' && J.jugando) meta = evento.nx * MEDIO_ANCHO; });
   J.ayuda('Mueve a tu criatura con el dedo, el ratón o las flechas');
@@ -72,12 +78,12 @@ export function atrapar(J, cfg) {
     update(dt, t) {
       if (J.jugando) jugado += dt;
       const teclas = J.ent.k;
-      if (teclas.izq) meta -= 12 * dt;
-      if (teclas.der) meta += 12 * dt;
+      if (teclas.izq) meta -= PRONTITUD.conTeclas[zancada] * dt;
+      if (teclas.der) meta += PRONTITUD.conTeclas[zancada] * dt;
       if (J.ent.puntero.abajo) meta = J.ent.puntero.nx * MEDIO_ANCHO;
       meta = limita(meta, -MEDIO_ANCHO, MEDIO_ANCHO);
       const xAntes = x;
-      x = suaviza(x, meta, 12, dt);
+      x = suaviza(x, meta, PRONTITUD.alDedo[zancada], dt);
       yo.g.position.x = x;
       yo.ritmo = Math.min(1, Math.abs(x - xAntes) / dt / 8);
       if (Math.abs(x - xAntes) > 0.01) yo.mira = x < xAntes ? -1 : 1;
@@ -91,7 +97,9 @@ export function atrapar(J, cfg) {
         posicion.y -= cosa.rapidez * dt;
         cosa.o.rotation.y += cosa.giro * dt;
         cosa.o.rotation.z += cosa.giro * 0.5 * dt;
-        const alAlcance = J.jugando && posicion.y < 2.2 && posicion.y > 0.4 && Math.abs(posicion.x - x) < RADIO_DE_ATRAPE;
+        const lejos = posicion.x - x;
+        if (!cosa.malo && posicion.y < IMAN.altura && Math.abs(lejos) < alcanceDelIman) posicion.x -= Math.sign(lejos) * Math.min(Math.abs(lejos), IMAN.rapidez * dt);
+        const alAlcance = J.jugando && posicion.y < 2.2 && posicion.y > 0.4 && Math.abs(posicion.x - x) < radioDeAtrape;
         if (alAlcance) atrapa(cosa);
         else if (posicion.y < -0.5) tocaElSuelo(cosa);
         else continue;

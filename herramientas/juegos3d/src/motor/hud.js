@@ -10,8 +10,9 @@ const ESQUELETO = `
   <div class="chip" id="h-extra" hidden></div>
   <div class="chip" id="h-tiempo" hidden><i>⏱</i><b>0</b></div>
   <div class="chip" id="h-vidas" hidden></div>
+  <div class="chip" id="h-talento" hidden></div>
 </div>
-<div id="h-portada" hidden><b></b><p></p></div>
+<div id="h-portada" hidden><b></b><p></p><small></small></div>
 <div id="h-centro"></div>
 <div id="h-aviso"></div>
 <div id="h-ayuda"></div>
@@ -82,6 +83,20 @@ export class Hud {
     chip.innerHTML = html || '';
   }
 
+  /** El talento con el que se juega esta partida. `ficha`: { nombre, color, icono }; sin ella, el chip se quita. */
+  talento(ficha) {
+    const chip = this.$('#h-talento');
+    chip.hidden = !ficha;
+    chip.textContent = '';
+    if (!ficha) return;
+    const icono = document.createElement('img'), nombre = document.createElement('b');
+    icono.src = '../' + ficha.icono;   // la página del juego vive en juegos3d/ y los iconos en img/ del sitio
+    icono.alt = '';
+    nombre.textContent = ficha.nombre;
+    chip.style.setProperty('--talento', ficha.color);
+    chip.append(icono, nombre);
+  }
+
   // ------------------------------------------------------------ avisos
 
   ayuda(texto) {
@@ -116,13 +131,17 @@ export class Hud {
 
   // ------------------------------------------------------------ portada, cuenta, pausa y final
 
-  /** Portada viva: el título va abajo, sobre el escenario en movimiento, sin taparlo. */
-  portada(titulo, ayuda) {
+  /**
+   * Portada viva: el título va abajo, sobre el escenario en movimiento, sin taparlo.
+   * `nota` es un renglón aparte, debajo de la ayuda: lo que hace el talento de la criatura en este juego.
+   */
+  portada(titulo, ayuda, nota) {
     const caja = this.$('#h-portada');
     caja.hidden = !titulo;
     this.raiz.classList.toggle('en-portada', !!titulo);   // mientras se ve, la pista de cómo jugar espera su turno
     caja.querySelector('b').textContent = titulo || '';
     caja.querySelector('p').textContent = ayuda || '';
+    caja.querySelector('small').textContent = nota || '';
   }
 
   /** Cuenta «3, 2, 1, ¡Ya!». `sigue()` deja de ser cierto si la partida se canceló a media cuenta. */
@@ -207,6 +226,7 @@ export class Hud {
     this.vidas(null);
     this.racha(0);
     this.extra('');
+    this.talento(null);
     this.ayuda('');
     this.centro('');
     this.portada('');

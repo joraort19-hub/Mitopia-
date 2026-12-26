@@ -37,7 +37,7 @@ export function iniciar(J) {
   return {
     update(dt, t) {
       if (J.jugando) { t0 += dt; prox -= dt; if (prox <= 0) { nace(); if (t0 > 25 && Math.random() < 0.3) nace(); prox = Math.max(0.45, 1.3 - t0 / 50); } }
-      for (let i = bichos.length - 1; i >= 0; i--) { const b = bichos[i]; b.g.position.z += b.v * dt; b.g.position.x += Math.sin(t * 2 + b.f) * dt; b.g.position.y = Math.abs(Math.sin(t * 6 + b.f)) * 0.3; if (b.g.position.z > 3) { bichos.splice(i, 1); if (J.jugando && !b.dorado) { J.golpe(_punto.copy(b.g.position).setY(1)); const a = antorchas[Math.floor(Math.random() * antorchas.length)]; a.scale.setScalar(0.5); J.luego(1.5, () => a.scale.set(0.2, 0.32, 0.2)); } retira(b.g); } }
+      for (let i = bichos.length - 1; i >= 0; i--) { const b = bichos[i]; b.g.position.z += b.v * dt; b.g.position.x += Math.sin(t * 2 + b.f) * dt; b.g.position.y = Math.abs(Math.sin(t * 6 + b.f)) * 0.3; if (b.g.position.z > 3) { bichos.splice(i, 1); if (J.jugando && !b.dorado && J.golpe(_punto.copy(b.g.position).setY(1))) { const a = antorchas[Math.floor(Math.random() * antorchas.length)]; a.scale.setScalar(0.5); J.luego(1.5, () => a.scale.set(0.2, 0.32, 0.2)); } retira(b.g); } } // con el talento Fuerza, `golpe` no cuenta: la muralla aguanta y la antorcha sigue encendida
       for (let i = 0; i < antorchas.length; i++) antorchas[i].scale.y = 0.32 + Math.sin(t * 18 + i) * 0.04;
     },
   };

@@ -7,6 +7,9 @@ import { laguna } from '../firmas/coralina.js';
 export const meta = { titulo: 'Conchas saltarinas', ayuda: 'Lanza conchas planas sobre la laguna. Detén la barra de fuerza en la zona dorada para que reboten muchas veces.', tiempo: 60, factor: 11, tope: 30000, musica: [[0, 2, 4, 7, 9, 12, 9, 7], 262, 96] };
 
 const ZONA_DORADA = { desde: 0.62, hasta: 0.78, centro: 0.70, exacto: 0.03 };
+// Talento Aletas, por grado: [sin talento, activo, mejorado].
+const FRENO_EN_LA_ZONA = [1, 0.6, 0.45];  // fracción de su rapidez con que la aguja cruza la zona dorada
+const REBOTES_EXTRA = [0, 0, 1];
 const COLORES_DE_CONCHA = ['#ff8fc5', '#ffd23f', '#b197fc', '#ffffff'];
 const GEOMETRIA_DE_ONDA = comparte(new THREE.RingGeometry(0.3, 0.42, 32));
 const ESTILO_DE_BARRA = 'position:absolute;left:50%;bottom:13%;transform:translateX(-50%);width:56%;height:4.5vmin;border-radius:99px;background:linear-gradient(90deg,#9ee39b 0 62%,#ffd23f 62% 78%,#ff8fc5 78% 100%);border:.6vmin solid #fff;box-shadow:0 .6vmin 0 rgba(74,53,82,.25)';
@@ -52,6 +55,7 @@ export function iniciar(J) {
   J.hud.raiz.appendChild(barra);
 
   let fuerza = 0, sentido = 1, lanzando = false, tiros = 0;
+  const aletas = J.talento.de('aletas');
   const ondas = []; // { o, edad }
   function ponOnda(x, z) {
     const o = new THREE.Mesh(GEOMETRIA_DE_ONDA, new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, side: THREE.DoubleSide }));
@@ -65,7 +69,7 @@ export function iniciar(J) {
     if (lanzando || !J.jugando) return;
     lanzando = true;
     tiros++;
-    const conFuerza = fuerza, rebotes = rebotesCon(conFuerza);
+    const conFuerza = fuerza, rebotes = rebotesCon(conFuerza) + REBOTES_EXTRA[aletas];
     const exacto = Math.abs(conFuerza - ZONA_DORADA.centro) < ZONA_DORADA.exacto;
     J.son.fx('salto');
     yo.apretar(1);
@@ -103,7 +107,8 @@ export function iniciar(J) {
   return {
     update(dt, t) {
       if (!lanzando) {
-        fuerza += sentido * dt * (0.9 + tiros * 0.04); // cada tiro la aguja va más rápido
+        const enLaZona = fuerza >= ZONA_DORADA.desde && fuerza <= ZONA_DORADA.hasta;
+        fuerza += sentido * dt * (0.9 + tiros * 0.04) * (enLaZona ? FRENO_EN_LA_ZONA[aletas] : 1); // cada tiro la aguja va más rápido
         if (fuerza > 1) { fuerza = 1; sentido = -1; }
         if (fuerza < 0) { fuerza = 0; sentido = 1; }
         aguja.style.left = 'calc(' + (fuerza * 100).toFixed(1) + '% - .7vmin)';

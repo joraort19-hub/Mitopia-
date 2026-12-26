@@ -6,12 +6,18 @@
 import { THREE } from './nucleo.js';
 import { Criatura } from './kit.js';
 import { CAPAS_MAXIMAS } from './motor/sonido.js';
+import { creaTalento } from './talentos.js';
 
 const INVENCIBLE_TRAS_GOLPE = 1.2;  // segundos sin recibir otro golpe
 const ACIERTOS_POR_NIVEL_DE_RACHA = 5;
 const TOPE_DE_PREMIO = 30000;
 
-const _puntoDeGolpe = new THREE.Vector3();
+// Talentos que valen igual en cualquier juego al que le convengan. Los valores van por grado: [sin talento, activo, mejorado].
+const SEGUNDOS_DE_MEMORIA = [0, 6, 10];         // tiempo extra en los juegos con reloj
+const GOLPES_QUE_PARA_LA_FUERZA = [0, 1, 2];    // en los juegos con vidas, los primeros golpes los recibe el obstáculo
+const ESTELA_CADA = 0.2;                        // segundos entre dos chispas de la estela (vínculo nivel 6)
+
+const _puntoDeGolpe = new THREE.Vector3(), _puntoDeEstela = new THREE.Vector3();
 
 /**
  * @param {object} c contexto: { id, motor, datos, modulo, texPet, duracion (segundos o null), alTerminar(resultado) }
@@ -20,13 +26,20 @@ export function creaPartida(c) {
   const m = c.motor, meta = c.modulo.meta || {};
   const pendientes = [];   // temporizadores: { falta, hacer }
   const animaciones = [];  // movimientos en curso: { transcurrido, dura, paso, alTerminar }
+  const talento = creaTalento({
+    juego: c.id, especie: (c.datos.pet || {}).species, vinculo: c.datos.vinculo, sinTalento: c.datos.sinTalento === true,
+  });
+  const chispaDeEstela = talento.brilla ? { color: [talento.ficha.color, '#ffffff'], n: 1, vel: 0.7, gravedad: -0.6, vida: 0.7, tam: 0.16, forma: 'estrella' } : null;
+  const duracion = c.duracion ?? meta.tiempo ?? null;
+  let golpesQueParaLaFuerza = GOLPES_QUE_PARA_LA_FUERZA[talento.de('fuerza')], faltaParaEstela = 0;
 
   const J = {
     id: c.id, m, son: m.son, hud: m.hud, ent: m.ent, escena: m.escena, camara: m.camara, cine: m.cine, part: m.particulas,
     datos: c.datos, meta, THREE, texPet: c.texPet,
+    talento,            // con qué talento entra la criatura y cuánto cuenta en este juego (ver talentos.js)
     puntos: 0,
     vidas: meta.vidas ?? null,
-    restante: c.duracion ?? meta.tiempo ?? null,
+    restante: duracion == null ? null : duracion + SEGUNDOS_DE_MEMORIA[talento.de('memoria')],
     jugando: false,
     terminado: false,
     viva: true,
@@ -71,9 +84,29 @@ export function creaPartida(c) {
       m.hud.racha(0);
     },
 
+    /**
+     * Talento Fuerza: el golpe lo recibe el obstáculo. Devuelve si lo paró; cada partida para uno o dos.
+     * `golpe` ya lo intenta en los juegos con vidas; un juego lo llama aparte cuando además quiere quitar el obstáculo.
+     */
+    rompe(pos) {
+      if (!J.jugando || J.invencible > 0 || golpesQueParaLaFuerza <= 0) return false;
+      golpesQueParaLaFuerza--;
+      J.invencible = INVENCIBLE_TRAS_GOLPE;
+      m.son.fx('golpe');
+      m.cine.impacto(0.4);
+      m.hud.aviso('¡Fuerza!', 'oro');
+      if (J.protagonista) J.protagonista.apretar(1);
+      if (pos) {
+        m.particulas.emite(pos, { color: [talento.ficha.color, '#ffffff'], n: 22, vel: 6, forma: 'estrella' });
+        m.particulas.anillo(_puntoDeGolpe.copy(pos), talento.ficha.color, 2.6);
+      }
+      return true;
+    },
+
     /** Golpe al jugador. Devuelve si contó (tras un golpe hay un instante de invencibilidad). */
     golpe(pos) {
       if (!J.jugando || J.invencible > 0) return false;
+      if (J.vidas != null && J.rompe(pos)) return false;
       J.invencible = INVENCIBLE_TRAS_GOLPE;
       J.fallo();
       m.son.fx('golpe');
@@ -126,6 +159,16 @@ export function creaPartida(c) {
     /** Lo llama el bucle en cada cuadro, antes de la lógica del juego. */
     avanza(dt) {
       if (J.invencible > 0) J.invencible -= dt;
+      if (chispaDeEstela && J.jugando && J.protagonista) {
+        faltaParaEstela -= dt;
+        if (faltaParaEstela <= 0) {
+          faltaParaEstela = ESTELA_CADA;
+          const estrella = J.protagonista;
+          _puntoDeEstela.copy(estrella.g.position);
+          _puntoDeEstela.y += estrella.alturaY + estrella.alto * 0.5;
+          m.particulas.emite(_puntoDeEstela, chispaDeEstela);
+        }
+      }
       if (J.jugando && J.restante != null) {
         J.restante -= dt;
         m.hud.tiempo(J.restante);

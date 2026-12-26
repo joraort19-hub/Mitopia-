@@ -5,6 +5,8 @@ import { retira } from '../motor/recursos.js';
 import { follaje, hojasQueCaen, pradera } from '../firmas/granarbol.js';
 
 const _bajoLaPelota = new THREE.Vector3();
+// Talento Zancada, por grado: [sin talento, activo, mejorado]: qué tan rápido llega la criatura a donde se le pide.
+const PRONTITUD = { alDedo: [14, 22, 28], conTeclas: [13, 18, 22] };
 export const meta = { titulo: 'Pelota de la aldea', ayuda: 'Que la pelota no toque el pasto: muévete debajo para rebotarla con la cabeza. Si la pelota toca una estrella, ¡puntos extra!', tiempo: 60, vidas: 3, factor: 12, tope: 30000, musica: [[0, 4, 7, 12, 9, 7, 4, 2], 330, 118] };
 export function iniciar(J) {
   const m = J.m, e = J.escena, ANCHO = 6.5;
@@ -20,6 +22,7 @@ export function iniciar(J) {
   const pelotas = [], estrellas = [];
   const nuevaPelota = () => { const b = new THREE.Group(); const s = malla('esfera', toon('#ffffff'), [0, 0, 0], 0.42); b.add(s); for (let i = 0; i < 3; i++) { const r = malla('toro', toon(['#ff6fa5', '#4dabf7', '#ffd23f'][i]), [0, 0, 0], [0.42, 0.42, 0.42]); r.rotation.set(i, i * 1.3, 0); r.scale.setScalar(0.43); b.add(r); } b.position.set(azar(-3, 3), 8, 0); e.add(b); pelotas.push({ o: b, v: new THREE.Vector2(azar(-1.5, 1.5), 0) }); };
   let x = 0, meta = 0, t0 = 0, rebotes = 0, estProx = 3;
+  const zancada = J.talento.de('zancada');
   J.ent.on((ev) => { if (ev.tipo === 'toque' && J.jugando) meta = ev.nx * ANCHO * 1.1; });
   J.ayuda('Mueve a tu criatura con el dedo o las flechas');
   J.bot = () => pelotas[0] && { p: _bajoLaPelota.set(pelotas[0].o.position.x, 1.2, 0) };   // para las pruebas: ponerse debajo
@@ -28,8 +31,8 @@ export function iniciar(J) {
     update(dt, t) {
       caen(dt);
       if (J.jugando) t0 += dt;
-      const k = J.ent.k; if (k.izq) meta -= 13 * dt; if (k.der) meta += 13 * dt; if (J.ent.puntero.abajo) meta = J.ent.puntero.nx * ANCHO * 1.1;
-      meta = limita(meta, -ANCHO, ANCHO); const xa = x; x = suaviza(x, meta, 14, dt); yo.g.position.x = x; yo.ritmo = Math.min(1, Math.abs(x - xa) / dt / 8);
+      const k = J.ent.k; if (k.izq) meta -= PRONTITUD.conTeclas[zancada] * dt; if (k.der) meta += PRONTITUD.conTeclas[zancada] * dt; if (J.ent.puntero.abajo) meta = J.ent.puntero.nx * ANCHO * 1.1;
+      meta = limita(meta, -ANCHO, ANCHO); const xa = x; x = suaviza(x, meta, PRONTITUD.alDedo[zancada], dt); yo.g.position.x = x; yo.ritmo = Math.min(1, Math.abs(x - xa) / dt / 8);
       if (J.jugando && t0 > 20 && pelotas.length < 2 && Math.random() < dt * 0.15) nuevaPelota();
       const G = 9 + Math.min(5, t0 / 12);
       for (let i = pelotas.length - 1; i >= 0; i--) {
