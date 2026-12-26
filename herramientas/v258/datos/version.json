@@ -1,0 +1,5 @@
+{
+ "version": "25.8",
+ "noticias_en_la_portada": 3,
+ "al_manifiesto": ["juegos3d/*", "img/teatro/trineo/*", "img/vivo/*", "mapa-vivo.js"]
+}
