@@ -83,6 +83,9 @@ test('la portada dice lo que hace el talento, según el caso', () => {
   const frase = (especie, vinculo, juego = 'trineo') => creaTalento({ juego, especie, vinculo }).loQueHace();
   assert.equal(frase('aeris', 2), 'Alas · ' + TABLA.juegos.trineo.efecto);
   assert.equal(frase('aeris', 4), 'Alas · ' + TABLA.juegos.trineo.efecto + ' ' + TABLA.juegos.trineo.mejora);
+  // Donde la mejora cambia un número del efecto, pegarlas se contradice: el juego trae la frase completa.
+  assert.equal(frase('zig', 4, 'lava'), 'Zancada · ' + TABLA.juegos.lava.mejorado);
+  assert.doesNotMatch(frase('zig', 4, 'lava'), /4 segundos/);
   assert.equal(frase('aeris', 1), 'Alas despierta cuando el vínculo llega al nivel 2.');
   assert.equal(frase('pelusi', 6), 'Aquí conviene el talento Alas.');
   assert.equal(frase('aeris', 6, 'tablero'), '');

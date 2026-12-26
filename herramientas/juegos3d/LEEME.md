@@ -156,7 +156,9 @@ const saltosEnElAire = SALTOS_EN_EL_AIRE[J.talento.de('alas')];
 `J.talento.de('alas')` da el grado si la criatura entró con Alas activo y 0 en cualquier otro caso, así que el
 valor de «sin talento» es siempre el juego de antes. La Fuerza de los juegos con vidas y los segundos extra de
 Memoria viven en `partida.js` (`J.rompe`, la duración), porque valen igual para todos. El marcador muestra el
-talento activo (`hud.talento`) y la portada dice en un renglón lo que hace (`J.talento.loQueHace()`).
+talento activo (`hud.talento`) y la portada dice en un renglón lo que hace (`J.talento.loQueHace()`): el texto
+`efecto` del juego y, ya mejorado, `efecto` más `mejora`. Donde la mejora cambia un número del efecto («4 segundos»
+pasa a «7 segundos»), pegar las dos frases se contradice: ese juego trae además `mejorado`, la frase completa.
 
 Quien pide «Entrar sin talento» en el portal juega con el talento dormido (`sinTalento` en el mensaje «jugar»).
 Al terminar, el juego dice en `fin` qué talento contó (`talento`, o `''`): con eso el portal y el servidor guardan

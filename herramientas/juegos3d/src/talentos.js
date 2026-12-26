@@ -50,7 +50,7 @@ export function creaTalento({ juego, especie, vinculo, sinTalento = false }) {
     loQueHace() {
       if (!delJuego) return '';
       const nombre = TALENTOS[delJuego].nombre, textos = TABLA.juegos[juego];
-      if (grado === GRADO.mejorado) return nombre + ' · ' + textos.efecto + ' ' + textos.mejora;
+      if (grado === GRADO.mejorado) return nombre + ' · ' + (textos.mejorado || textos.efecto + ' ' + textos.mejora);
       if (grado === GRADO.activo) return nombre + ' · ' + textos.efecto;
       if (conviene && sinTalento) return 'Entras sin talento: esta partida va a la tabla sin talento.';
       if (conviene) return nombre + ' despierta cuando el vínculo llega al nivel ' + NIVELES.activa + '.';

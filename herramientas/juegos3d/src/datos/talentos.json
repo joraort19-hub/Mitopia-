@@ -24,12 +24,12 @@
     "nado": { "talento": "aletas", "efecto": "Nada más rápido: cambia de lado y de altura en un parpadeo.", "mejora": "Todavía más rápido, y los aros de burbujas valen más." },
     "rebotelago": { "talento": "aletas", "efecto": "Conoce el agua: la aguja va más lenta en la zona dorada.", "mejora": "Más lenta todavía, y cada concha da un rebote extra." },
     "patinaje": { "talento": "aletas", "efecto": "Se desliza con control: frena y gira mucho mejor sobre el hielo.", "mejora": "Todavía más control y más velocidad." },
-    "lava": { "talento": "zancada", "efecto": "Arranque veloz: empieza con 4 segundos de carrera en los que nada lo detiene.", "mejora": "El arranque dura 7 segundos." },
-    "dunas": { "talento": "zancada", "efecto": "Arranque veloz: empieza con 4 segundos de carrera en los que nada lo detiene.", "mejora": "El arranque dura 7 segundos." },
+    "lava": { "talento": "zancada", "efecto": "Arranque veloz: empieza con 4 segundos de carrera en los que nada lo detiene.", "mejora": "El arranque dura 7 segundos.", "mejorado": "Arranque veloz: empieza con 7 segundos de carrera en los que nada lo detiene." },
+    "dunas": { "talento": "zancada", "efecto": "Arranque veloz: empieza con 4 segundos de carrera en los que nada lo detiene.", "mejora": "El arranque dura 7 segundos.", "mejorado": "Arranque veloz: empieza con 7 segundos de carrera en los que nada lo detiene." },
     "meteoritos": { "talento": "zancada", "efecto": "Pies ligeros: se mueve mucho más rápido de lado a lado.", "mejora": "Todavía más rápido." },
     "rebotecoco": { "talento": "zancada", "efecto": "Pies ligeros: llega más rápido a donde cae la pelota.", "mejora": "Todavía más rápido." },
-    "vagoneta": { "talento": "fuerza", "efecto": "Rompe el primer obstáculo con el que choca, sin perder vida.", "mejora": "Rompe dos obstáculos." },
-    "guardianes": { "talento": "fuerza", "efecto": "Sostiene la muralla: la primera nubecita que llega no apaga nada.", "mejora": "Aguanta a dos nubecitas." },
+    "vagoneta": { "talento": "fuerza", "efecto": "Rompe el primer obstáculo con el que choca, sin perder vida.", "mejora": "Rompe dos obstáculos.", "mejorado": "Rompe los dos primeros obstáculos con los que choca, sin perder vida." },
+    "guardianes": { "talento": "fuerza", "efecto": "Sostiene la muralla: la primera nubecita que llega no apaga nada.", "mejora": "Aguanta a dos nubecitas.", "mejorado": "Sostiene la muralla: las dos primeras nubecitas que llegan no apagan nada." },
     "pelota": { "talento": "fuerza", "efecto": "Tiro potente: el balón vuela más rápido y al portero le cuesta atajarlo.", "mejora": "Tiro todavía más potente." },
     "juguetes": { "talento": "fuerza", "efecto": "Bola de nieve con fuerza: tumba también a los juguetes de al lado.", "mejora": "Llega a juguetes más lejanos." },
     "fantasmas": { "talento": "fuerza", "efecto": "Linterna potente: alumbra también a los fantasmitas de al lado.", "mejora": "Alumbra más lejos." },
@@ -38,11 +38,11 @@
     "asteroides": { "talento": "suerte", "efecto": "Deseo concedido: la estrella cuenta aunque el toque caiga cerca.", "mejora": "Cuenta desde más lejos." },
     "torre": { "talento": "suerte", "efecto": "La gelatina se acomoda sola al centro si la sueltas cerca.", "mejora": "Se acomoda desde más lejos." },
     "ritmo": { "talento": "suerte", "efecto": "Las notas cuentan aunque las toques un poquito antes o después.", "mejora": "Todavía más margen." },
-    "memoplaza": { "talento": "memoria", "efecto": "Ve las cartas más tiempo al empezar, tiene segundos extra y recibe 3 pistas.", "mejora": "Más tiempo, más segundos y 6 pistas." },
-    "memorama": { "talento": "memoria", "efecto": "Ve las cartas más tiempo al empezar, tiene segundos extra y recibe 3 pistas.", "mejora": "Más tiempo, más segundos y 6 pistas." },
-    "coro": { "talento": "memoria", "efecto": "La melodía suena más despacio y, si dudas, la caracola que sigue brilla (3 pistas).", "mejora": "6 pistas por partida." },
+    "memoplaza": { "talento": "memoria", "efecto": "Ve las cartas más tiempo al empezar, tiene segundos extra y recibe 3 pistas.", "mejora": "Más tiempo, más segundos y 6 pistas.", "mejorado": "Ve las cartas todavía más tiempo al empezar, tiene más segundos extra y recibe 6 pistas." },
+    "memorama": { "talento": "memoria", "efecto": "Ve las cartas más tiempo al empezar, tiene segundos extra y recibe 3 pistas.", "mejora": "Más tiempo, más segundos y 6 pistas.", "mejorado": "Ve las cartas todavía más tiempo al empezar, tiene más segundos extra y recibe 6 pistas." },
+    "coro": { "talento": "memoria", "efecto": "La melodía suena más despacio y, si dudas, la caracola que sigue brilla (3 pistas).", "mejora": "6 pistas por partida.", "mejorado": "La melodía suena más despacio y, si dudas, la caracola que sigue brilla (6 pistas)." },
     "espiritus": { "talento": "memoria", "efecto": "Segundos extra, y los espíritus del color de la vela laten para distinguirlos.", "mejora": "Más segundos, y equivocarse ya no resta puntos." },
     "calaveritas": { "talento": "memoria", "efecto": "Segundos extra, y las calaveritas se quedan asomadas más tiempo.", "mejora": "Más segundos y más tiempo asomadas." },
-    "coco": { "talento": "memoria", "efecto": "Se sabe la canción: segundos extra y las primeras 3 notas que se escapan no rompen la racha.", "mejora": "Perdona 6 notas." }
+    "coco": { "talento": "memoria", "efecto": "Se sabe la canción: segundos extra y las primeras 3 notas que se escapan no rompen la racha.", "mejora": "Perdona 6 notas.", "mejorado": "Se sabe la canción: segundos extra y las primeras 6 notas que se escapan no rompen la racha." }
   }
 }
