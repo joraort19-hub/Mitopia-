@@ -16,6 +16,8 @@ RETIRADO, PRINCIPAL = 'principal', 'bosque'
 CAJA = '.mn-tema-caja'
 ELIGE = 'piel => localStorage.setItem("mitopia_pref", JSON.stringify({...JSON.parse(localStorage.getItem("mitopia_pref") || "{}"), piel}))'
 ELEGIDO = 'JSON.parse(localStorage.getItem("mitopia_pref")).piel'
+YA_VENCIO = """localStorage.setItem('mitopia_tema_global', JSON.stringify(
+    {t: Date.now(), g: {piel: 'jengibre', modo: 'forzar', hasta: new Date(Date.now() - 1000).toISOString()}}))"""
 MARCADO = '[...document.querySelectorAll(".piel-modal [data-p][aria-pressed=true]")].map(b => b.dataset.p).join()'
 DIBUJOS_ROTOS = 's => Promise.all([...document.querySelectorAll(s + " img")].map(async i => { i.loading = "eager"; await i.decode().catch(() => {}); return i.naturalWidth ? "" : i.src; })).then(r => r.filter(Boolean))'
 
@@ -84,6 +86,10 @@ async def recorrido(e: Escenario) -> None:
     await luna.pagina.click('.piel-modal [data-p=jengibre]')
     revisa('lo que se elige en el evento se guarda sin cambiar lo que se ve', await pintado(luna) == 'nochebuena' and await luna.pagina.evaluate(ELEGIDO) == 'jengibre')
     await luna.pagina.evaluate(ELIGE, RETIRADO)
+    await e.abre(luna, 'ajustes.html', 2500)
+    revisa('Ajustes también avisa del evento', await dice(luna, '#pieles-dyn', 'JROV puso el tema', 'Nochebuena'), await luna.ve('#pieles-dyn'))
+    await visita.pagina.evaluate(YA_VENCIO)
+    revisa('un evento guardado que ya venció no se aplica', await visita.pagina.evaluate('MITOPIA_TEMAS.puesto()') == PRINCIPAL)
 
     await pone(jrov, 'aurora', 'omision', '0')
     await ven(e, 'solo quien no ha elegido', Luna=(luna, 'aurora'), Sol=(sol, 'real'), visita=(visita, 'aurora'))
