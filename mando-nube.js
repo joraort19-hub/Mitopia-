@@ -639,15 +639,15 @@
   APARTE.forEach(function (p) { CARGA[p.id] = function () { p.carga(piezas(), paneles[p.id]); }; });
 
   /* ---------- arranque: el servidor confirma que esta sesión es de JROV ---------- */
-  function sinNube(t) {
+  function sinNube(t, motivo) {
     barra.querySelector(".mn-punto").className = "mn-punto no"; barra.querySelector(".mn-estado-t").textContent = t;
-    PEST.forEach(function (p) { if (p[0] !== "local") { MITOPIA_ESTADO.fallo(paneles[p[0]], new Error(t), { titulo: "Sin conexión con el servidor", chica: true }); } });
+    PEST.forEach(function (p) { if (p[0] !== "local") { MITOPIA_ESTADO.fallo(paneles[p[0]], motivo || new Error(t), { titulo: "Sin conexión con el servidor", chica: true }); } });
   }
   (function espera(n) {
     if (window.MitopiaNube) {
       if (!MitopiaNube.activo) return sinNube("Esta copia de Mitopía no tiene conexión con el Mundo en línea. Solo funciona la pestaña «Este dispositivo».");
       return MitopiaNube.listo().then(function (r) {
-        if (!r || !r.cliente) { var e = MitopiaNube.estado(); return sinNube("No se pudo conectar con el servidor" + (e.detalle ? ": " + e.detalle : ".")); }
+        if (!r || !r.cliente) { var e = MitopiaNube.estado(); return sinNube(e.detalle || "No se pudo conectar con el servidor.", e.detalle); }
         C = r.cliente; cache.yo = r.yo && r.yo.id;
         return rpc("es_admin").then(function (si) {
           if (si !== true) return sinNube("El servidor no reconoce esta sesión como administradora.");
@@ -656,7 +656,7 @@
           var act = PEST.filter(function (p) { return !paneles[p[0]].hidden; })[0][0]; abre(act, false);
           if (act !== "resumen") rpc("adm_resumen").then(function (x) { cache.resumen = x; marca("moderacion", (x.alertas | 0) + (x.reportes | 0)); }).catch(function () {});
         });
-      }).catch(function (e) { sinNube("No se pudo conectar con el servidor: " + (e && e.message || e)); });
+      }).catch(function (e) { sinNube(MITOPIA_ESTADO.dicho(e), e); });
     }
     if (n > 80) return sinNube("No se pudo cargar la conexión con el Mundo en línea.");
     setTimeout(function () { espera(n + 1); }, 100);

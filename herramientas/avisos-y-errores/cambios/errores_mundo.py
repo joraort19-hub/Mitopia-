@@ -112,5 +112,12 @@ CAMBIOS_EN_EL_MANDO: tuple[Cambio, ...] = (
      'function fallo(el, e) { MITOPIA_ESTADO.fallo(el, e, { titulo: "Esta parte no cargó", chica: true }); }'),
     ('sin conexión con el servidor',
      'paneles[p[0]].innerHTML = ""; paneles[p[0]].appendChild(h("p", { class: "mn-error", text: t }));',
-     'MITOPIA_ESTADO.fallo(paneles[p[0]], new Error(t), { titulo: "Sin conexión con el servidor", chica: true });'),
+     'MITOPIA_ESTADO.fallo(paneles[p[0]], motivo || new Error(t), { titulo: "Sin conexión con el servidor", chica: true });'),
+    ('y su motivo, para distinguir la señal de una falla', '  function sinNube(t) {', '  function sinNube(t, motivo) {'),
+    ('el motivo si no se conecta',
+     'sinNube("No se pudo conectar con el servidor" + (e.detalle ? ": " + e.detalle : ".")); }',
+     'sinNube(e.detalle || "No se pudo conectar con el servidor.", e.detalle); }'),
+    ('el motivo si no contesta',
+     'sinNube("No se pudo conectar con el servidor: " + (e && e.message || e)); });',
+     'sinNube(MITOPIA_ESTADO.dicho(e), e); });'),
 )
