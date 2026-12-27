@@ -5,8 +5,9 @@
         <item name="android:colorPrimary">@color/noche</item>
         <item name="android:colorAccent">@color/noche</item>
         <item name="android:statusBarColor">@color/ambar</item>
-        <item name="android:navigationBarColor">@color/noche</item>
+        <item name="android:navigationBarColor">@color/crema</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>
 

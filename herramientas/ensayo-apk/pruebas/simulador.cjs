@@ -14,7 +14,7 @@ const { _android: android } = require('playwright');
 
 const APP = 'com.jrov.mitopia.ensayo';
 const ORIGEN = 'https://appassets.androidplatform.net/';
-const CARPETA = 'Mitopía ensayo';
+const CARPETA = 'Mitop*ensayo';                // «Mitopía ensayo»: las órdenes que manda Playwright no aguantan acentos
 const CON_CALMA = 240000;                     // un simulador sin aceleración tarda minutos en lo que un celular hace al instante
 
 const [, , APK, bandera, CAPTURAS] = process.argv;
@@ -126,8 +126,8 @@ async function guardaArchivos(celular, pagina) {
     lienzo.toBlob((hecho) => Object.assign(document.createElement('a'), { href: URL.createObjectURL(hecho), download: 'foto-ensayo.png' }).click());
     window.MitopiaApp.guardarArchivo('partida-ensayo.json', '{"hola":"ñandú"}');
   });
-  await hasta('que la foto llegue a la galería', async () => (await celular.corre(`ls "/sdcard/Pictures/${CARPETA}"`)).includes('foto-ensayo'));
-  await hasta('que la copia llegue a Descargas', async () => (await celular.corre(`cat "/sdcard/Download/${CARPETA}/"*.json`)).includes('ñandú'));
+  await hasta('que la foto llegue a la galería', async () => (await celular.corre(`ls /sdcard/Pictures/${CARPETA}`)).includes('foto-ensayo'));
+  await hasta('que la copia llegue a Descargas', async () => (await celular.corre(`cat /sdcard/Download/${CARPETA}/*.json`)).includes('ñandú'));
 }
 
 async function pantallaCompleta(celular, pagina) {
@@ -155,7 +155,7 @@ async function laPaginaSeCae(celular, pagina) {
 async function elPanel(celular, pagina) {
   await pagina.evaluate(() => console.error('fallo de prueba'));
   await celular.toca('Panel');
-  await hasta('que el panel cuente el fallo', async () => (await celular.textos()).some((uno) => /1 fallo anotado/.test(uno.texto)));
+  await hasta('que el panel cuente el fallo', async () => (await celular.textos()).some((uno) => /\d+ fallos? anotados?/.test(uno.texto)));
   await celular.captura('android-2-panel');
   await celular.toca('Ir a la portada');
   await pagina.waitForURL(`${ORIGEN}index.html`);

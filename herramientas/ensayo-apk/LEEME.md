@@ -66,3 +66,28 @@ pruebas/         prueba_app.py (reglas), navegador.cjs (el APK por dentro), simu
 - Sin `sw.js`: dentro de la app sobra, y podría enseñar páginas guardadas de la versión anterior.
 - Android 10 o más nuevo: es lo mínimo que hoy pide Chrome.
 - El número interno de la app son los minutos del reloj: siempre crece, así que cualquier APK nuevo se instala encima.
+
+## Probarla en Android sin un celular
+
+`pruebas/simulador.cjs <apk>` instala la app y la usa: cuenta, galería, Descargas, panel, pantalla completa y una página
+que se cae. Sirve igual con un celular conectado por USB o con el simulador de Google (paquetes `emulator`,
+`platform-tools` y `system-images;android-35;default;x86_64`, de dl.google.com).
+
+Donde el simulador no tiene aceleración (la nube no trae `/dev/kvm`) sirve para probar **la app**, no la lógica de las
+páginas: calcula mal algunas cuentas (`undefined | 0` le da -1), así que un error de JavaScript que solo salga ahí se
+comprueba antes en un Chrome normal. Tarda minutos en cada paso y pide tres cuidados:
+
+1. Encenderlo con `ANDROID_I_WANT_MY_TCG=yes emulator -avd <nombre> -accel off -no-window -no-audio -no-snapshot -gpu
+   swiftshader_indirect`.
+2. Darle más paciencia a Android, que si no se reinicia solo: `adb root`, `adb shell stop`,
+   `adb shell setprop ro.hw_timeout_multiplier 50` y `adb shell start`.
+3. **Su navegador (WebView 124.0.6367.219) se cierra con cualquier página, hasta con una vacía.** Al arrancar revisa la
+   suma de un archivo suyo con instrucciones que el simulador calcula mal sin aceleración. No es un fallo de la app. Se
+   arregla solo en el simulador, haciendo que use la suma sencilla, antes del `adb shell start` del paso 2:
+
+```
+cd /data/local/tmp && cp /product/app/webview/webview.apk wv.apk
+printf '\353' | dd of=wv.apk bs=1 seek=$((0x7428000+0x1797449)) count=1 conv=notrunc     # antes decía 74 (je); queda EB (jmp)
+chmod 644 wv.apk && chcon u:object_r:system_file:s0 wv.apk
+mount -o bind /data/local/tmp/wv.apk /product/app/webview/webview.apk
+```

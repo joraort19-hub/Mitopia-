@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- La franja dice siempre qué versión se está probando. Va fuera de la página para no tapar nada de Mitopía. -->
+<!-- La franja dice siempre qué versión se está probando. Va fuera de la página para no tapar nada de Mitopía.
+     El fondo es lo que se ve detrás de los botones de Android: el mismo crema del menú de Mitopía. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/pantalla"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/noche"
+    android:background="@color/crema"
     android:orientation="vertical">
 
     <LinearLayout
