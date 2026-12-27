@@ -4,7 +4,7 @@ import { busca } from '../nucleo/dom.js';
 import { azarDe } from '../nucleo/numeros.js';
 import { DATOS } from '../nucleo/pagina.js';
 import { DIA, estacion } from '../nucleo/tiempo.js';
-import { comidaAlAzar } from '../partida/objetos.js';
+import { comidaAlAzar, guardaEnLaMochila } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
 
 export const LO_QUE_TARDA = DIA * 2;
@@ -44,8 +44,8 @@ export function cosecha(datos) {
   const azar = azarDe(`fruto${siembra.s}`);
   const comida = comidaAlAzar(azar);
   const otroComida = comidaAlAzar(azar);
-  partida.inv[comida] = (partida.inv[comida] | 0) + 1;
-  partida.inv[otroComida] = (partida.inv[otroComida] | 0) + 1;
+  guardaEnLaMochila(comida);
+  guardaEnLaMochila(otroComida);
   jardin[numero] = null;
   avance.cosechas = (avance.cosechas | 0) + 1;
   escribeEnElDiario('Cosechamos en el jardín.');

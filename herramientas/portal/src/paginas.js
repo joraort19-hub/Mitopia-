@@ -9,14 +9,7 @@ import {
   ponAjustesDeVista,
 } from './cuenta/preferencias.js';
 import { llenaLaPila, pintaBanco, ponLaGraficaDelBanco } from './economia/banco.js';
-import {
-  pegaLasCalcomanias,
-  pintaBiblioteca,
-  pintaCuriosidades,
-  ponLaMarcaDelTesoro,
-  ponLosFrutales,
-  ponRecuerdosEnElPasaporte,
-} from './economia/curiosidades.js';
+import { pintaCuriosidades, ponRecuerdosEnElPasaporte } from './economia/curiosidades.js';
 import { pintaRueda, ponLosSignosDeLaRueda } from './economia/ruedas.js';
 import { pintaBiblia } from './economia/surtido.js';
 import {
@@ -61,6 +54,7 @@ import { pintaHallazgos } from './mundo/hallazgos.js';
 import { pintaArbol, pintaElDiaEnElCentro, pintaMirador } from './mundo/isla.js';
 import { ambientaLaTierra } from './mundo/mapas.js';
 import { pintaMisterio } from './mundo/misterio.js';
+import { ponLaMarcaDelTesoro } from './mundo/tesoro-enterrado.js';
 import { ponElSecretoDelDia } from './mundo/tierras.js';
 import { pintaElMundoVivo, pintaMundo } from './mundo/vivo.js';
 import {
@@ -69,7 +63,6 @@ import {
   animaLaPagina,
   muestraLosAvisosPendientes,
   ponAvisosYGuia,
-  ponEfectosPuestos,
   ponEncargoYVendedor,
   ponLuzYVitrinas,
   ponMascotaYEstante,
@@ -78,6 +71,7 @@ import {
   respondeALosGestos,
 } from './nucleo/pasos.js';
 import { pintaAlbum } from './paginas/album.js';
+import { pintaBiblioteca } from './paginas/biblioteca.js';
 import { pintaCielo } from './paginas/cielo.js';
 import { eligeLosIngredientes, pintaCocina } from './paginas/cocina.js';
 import { pintaCuarto } from './paginas/cuarto.js';
@@ -93,14 +87,7 @@ import {
   pintaRegalo,
   ponLaCasitaDeAdviento,
 } from './paginas/diarias.js';
-import {
-  pintaColorear,
-  pintaFondos,
-  pintaFoto,
-  ponLaPoseSentada,
-  ponLasVistas,
-  ponMarcosYCalcomanias,
-} from './paginas/foto.js';
+import { pintaColorear, pintaFondos, pintaFoto, ponLaPoseSentada, ponLasVistas } from './paginas/foto.js';
 import { ponInsigniasEnElPasaporte, ponInsigniasEnLogros, ponInsigniasEnMisiones } from './paginas/insignias.js';
 import { pintaInstalar } from './paginas/instalar.js';
 import { pintaJardin } from './paginas/jardin.js';
@@ -134,7 +121,7 @@ export const PAGINAS = {
   calculadora: [pintaCalculadora],
   reabastecimiento: [pintaReabastecimiento],
   tiendas: [pintaTiendas],
-  tienda: [pintaTienda, ponElLetreroDeLaTienda, pegaLasCalcomanias],
+  tienda: [pintaTienda, ponElLetreroDeLaTienda],
   'tienda-editar': [pintaTiendaEditar, ponVistaPrevia],
   'tienda-existencias': [pintaTiendaExistencias],
   'tienda-caja': [pintaTiendaCaja],
@@ -162,9 +149,9 @@ export const PAGINAS = {
   isla: [ponElSecretoDelDia, pintaElDiaEnElCentro, ponLaMarcaDelTesoro],
   especies: [anotaLaEspecieVista],
   album: [pintaAlbum],
-  jardin: [pintaJardin, ponLosFrutales],
+  jardin: [pintaJardin],
   cocina: [pintaCocina, eligeLosIngredientes],
-  foto: [pintaFoto, ponLaPoseSentada, ponLasVistas, ponMarcosYCalcomanias],
+  foto: [pintaFoto, ponLaPoseSentada, ponLasVistas],
   pinata: [pintaPinata],
   casa: [pintaCasa],
   arbol: [pintaArbol],
@@ -203,7 +190,6 @@ export const EN_TODAS = [
   ponMotivosYComida,
   ponLuzYVitrinas,
   ponTablasYRotulos,
-  ponEfectosPuestos,
   respondeALosGestos,
   muestraLosAvisosPendientes,
   ponBrillosYCartas,

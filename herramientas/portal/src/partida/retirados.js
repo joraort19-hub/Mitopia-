@@ -1,10 +1,11 @@
 import { cuentaId } from '../cuenta/sesion.js';
-import { SE_QUEDAN } from '../economia/curiosidades.js';
+import { sigueEnElBaul } from '../economia/curiosidades.js';
 import { avisaJunto, muestraLosAvisos } from '../nucleo/avisos.js';
 import { signo } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { DATOS } from '../nucleo/pagina.js';
 import { guardaLaPartida, partida } from './partida.js';
+import CURIOSIDADES_RETIRADAS from '../datos/curiosidades-retiradas.json' with { type: 'json' };
 import OBJETOS_RETIRADOS from '../datos/objetos-retirados.json' with { type: 'json' };
 
 const ESPECIES_CAMBIADAS = {
@@ -12,8 +13,6 @@ const ESPECIES_CAMBIADAS = {
   lanitas: 'pompon',
   tilo: 'nebulo',
 };
-
-export const precioDeRetirado = {};
 
 export function cambiaObjetosRetirados() {
   if (!cuentaId || !partida || !partida.clasico || !partida.owned) {
@@ -59,15 +58,15 @@ export function cambiaObjetosRetirados() {
   let numero = 0;
   let otroCuenta = 0;
   for (clave in cosas) {
-    if (!SE_QUEDAN.test(clave)) {
+    if (!sigueEnElBaul(clave)) {
       const cosa = cosas[clave] | 0;
-      numero += (precioDeRetirado[clave] || 5000) * cosa;
+      numero += (CURIOSIDADES_RETIRADAS[clave] || 5000) * cosa;
       otroCuenta += cosa;
       delete cosas[clave];
     }
   }
   (avance.frutales || []).forEach(frutal => {
-    numero += precioDeRetirado[frutal.id] || 16000;
+    numero += CURIOSIDADES_RETIRADAS[frutal.id] || 16000;
     otroCuenta++;
   });
   avance.frutales = [];

@@ -1,10 +1,10 @@
 import { ACCIONES } from '../acciones.js';
 import { PAGINAS } from '../paginas.js';
 import { intenta } from './intenta.js';
-import { tiene } from './tablas.js';
+import { tieneLaClave } from './tablas.js';
 
 export function hayPagina(pagina) {
-  return tiene(PAGINAS, pagina);
+  return tieneLaClave(PAGINAS, pagina);
 }
 
 export function pintaLaPagina(pagina) {
@@ -12,7 +12,7 @@ export function pintaLaPagina(pagina) {
 }
 
 export function existeLaAccion(nombre) {
-  return tiene(ACCIONES, nombre);
+  return tieneLaClave(ACCIONES, nombre);
 }
 
 /* Lo que va antes puede impedir la acción: si contesta algo, esa es la respuesta. Lo que va después solo corre si salió bien. */

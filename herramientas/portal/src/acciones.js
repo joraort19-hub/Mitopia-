@@ -3,14 +3,7 @@ import { cambiaElAvatar, guardaElEmblema } from './cuenta/pasaporte.js';
 import { guardaLasPreferencias } from './cuenta/preferencias.js';
 import { saleDeLaCuenta } from './cuenta/sesion.js';
 import { cobraLosIntereses, deposita, retira } from './economia/banco.js';
-import {
-  compraLaCosa,
-  cortaDelFrutal,
-  excava,
-  lee,
-  sumaLoDeLasHerramientas,
-  usaLaCosa,
-} from './economia/curiosidades.js';
+import { abreUnCofre, compraUnaCuriosidad } from './economia/curiosidades.js';
 import { giraLaRueda } from './economia/ruedas.js';
 import {
   almacenRapido,
@@ -61,6 +54,7 @@ import {
 } from './mundo/isla.js';
 import { plantaLaSemilla, resuelveElCapitulo } from './mundo/misterio.js';
 import { pideUnDeseo } from './mundo/noches.js';
+import { daAlgoDeMas, excava } from './mundo/tesoro-enterrado.js';
 import { completaLaVitrina, descubreElSecreto, recogeElHuevo } from './mundo/tierras.js';
 import { saludaAlViajero } from './mundo/vivo.js';
 import { cocina } from './paginas/cocina.js';
@@ -218,7 +212,7 @@ export const ACCIONES = {
   },
   cosechar: {
     hace: cosecha,
-    siSaleBien: [sumaLoDeLasHerramientas],
+    siSaleBien: [daAlgoDeMas],
   },
   cocinar: {
     hace: cocina,
@@ -235,19 +229,19 @@ export const ACCIONES = {
   },
   fruto: {
     hace: comeElFruto,
-    siSaleBien: [sumaLoDeLasHerramientas],
+    siSaleBien: [daAlgoDeMas],
   },
   manantial: {
     hace: pideAlManantial,
-    siSaleBien: [sumaLoDeLasHerramientas],
+    siSaleBien: [daAlgoDeMas],
   },
   playa: {
     hace: buscaEnLaPlaya,
-    siSaleBien: [sumaLoDeLasHerramientas],
+    siSaleBien: [daAlgoDeMas],
   },
   rincon: {
     hace: miraEnElRincon,
-    siSaleBien: [sumaLoDeLasHerramientas],
+    siSaleBien: [daAlgoDeMas],
   },
   liston: {
     hace: cuelgaUnListon,
@@ -256,16 +250,10 @@ export const ACCIONES = {
     hace: descuelgaElListon,
   },
   cosa_compra: {
-    hace: compraLaCosa,
+    hace: compraUnaCuriosidad,
   },
   cosa_usa: {
-    hace: usaLaCosa,
-  },
-  leer: {
-    hace: lee,
-  },
-  frutal: {
-    hace: cortaDelFrutal,
+    hace: abreUnCofre,
   },
   excavar: {
     hace: excava,

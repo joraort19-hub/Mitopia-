@@ -3,7 +3,6 @@
 import { avisaDeLosTextosNuevos } from './cuenta/avisos-de-la-cuenta.js';
 import { cierraSiLaBorraron } from './cuenta/cuentas.js';
 import { empiezaLaSesion } from './cuenta/sesion.js';
-import { quitaLasRetiradas } from './economia/curiosidades.js';
 import { atiendeAlMundo } from './economia/libro.js';
 import { traeElMundoEnLinea } from './enlinea/carga.js';
 import { cuentaLosToquesAlReloj, vibraAlTocar } from './marco/gestos.js';
@@ -43,7 +42,6 @@ recargaAlVolverConElBoton();
 sirveSinConexion();
 escuchaLaInvitacion();
 preparaLosMuebles();
-quitaLasRetiradas();
 recuerdaLaAlturaAlActuar();
 recuerdaLaPosicion();
 acercaElMapaAlTocar();

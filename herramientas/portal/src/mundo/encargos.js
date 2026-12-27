@@ -8,7 +8,7 @@ import { avisaJunto } from '../nucleo/avisos.js';
 import { barraDeAvance, busca, escapa, pideCuenta } from '../nucleo/dom.js';
 import { masMitopuntos, miles } from '../nucleo/numeros.js';
 import { DATOS } from '../nucleo/pagina.js';
-import { comidaAlAzar, regalaObjetoDeColeccion } from '../partida/objetos.js';
+import { ganaUnaComida, guardaEnLaMochila, regalaObjetoDeColeccion } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
 
 /* ---------- encargos en cadena ---------- */
@@ -221,12 +221,11 @@ export function terminaElPaso(guardado, cadena, estado, msg) {
       html = objeto ? ` y ${objeto}` : '';
     } else if (premio[1] === 'sorpresa') {
       for (let vez = 0; vez < premio[2]; vez++) {
-        const comida = comidaAlAzar();
-        partida.inv[comida] = (partida.inv[comida] | 0) + 1;
+        const comida = ganaUnaComida();
         html += (vez ? ', ' : ' y ') + DATOS.com[comida][0];
       }
     } else if (premio[1]) {
-      partida.inv[premio[1]] = (partida.inv[premio[1]] | 0) + premio[2];
+      guardaEnLaMochila(premio[1], premio[2]);
       html = ` y ${premio[2]} × ${DATOS.com[premio[1]][0]}`;
     }
     escribeEnElDiario(`Terminamos el encargo «${cadena[4]}» de ${cadena[1]}.`);

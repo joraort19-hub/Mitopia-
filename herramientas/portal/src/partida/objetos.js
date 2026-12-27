@@ -215,3 +215,14 @@ export function comidaODePremio(id, azar) {
     return comidasDePremio()[Math.floor((azar || Math.random)() * comidasDePremio().length)];
   }
 }
+
+export function guardaEnLaMochila(comida, cuantas = 1) {
+  partida.inv[comida] = (partida.inv[comida] | 0) + cuantas;
+}
+
+/* Una comida cualquiera, ya en la mochila. Contesta cuál fue. */
+export function ganaUnaComida(azar) {
+  const comida = comidaAlAzar(azar);
+  guardaEnLaMochila(comida);
+  return comida;
+}

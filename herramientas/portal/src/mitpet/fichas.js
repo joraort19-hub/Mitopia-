@@ -5,18 +5,19 @@ import { cuentaId } from '../cuenta/sesion.js';
 import { graficaDelBanco } from '../economia/banco.js';
 import { MAXIMO_DE_MITPETS } from '../economia/surtido.js';
 import { pintaLaBarra } from '../marco/barra.js';
-import { crecimiento, etapa, expresion, imagenDe, mascotaDePapel, pintaLosRetratos, quejas } from './retrato.js';
-import { talentos } from './talentos.js';
 import { diaEspecialDeHoy } from '../mundo/fiestas.js';
 import { avisoDeLaPagina } from '../nucleo/avisos.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { acota, azarDe } from '../nucleo/numeros.js';
 import { consulta, DATOS, PAGINA, QUIETO } from '../nucleo/pagina.js';
+import { tieneLaClave } from '../nucleo/tablas.js';
 import { claveDelDia, HOY } from '../nucleo/tiempo.js';
 import { confeti } from '../nucleo/ventanas.js';
 import { icono, quita } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
 import { especieDeHoy } from '../partida/retirados.js';
+import { crecimiento, etapa, expresion, imagenDe, mascotaDePapel, pintaLosRetratos, quejas } from './retrato.js';
+import { talentos } from './talentos.js';
 
 function mitpetNuevo(especie, nombre) {
   especie = (DATOS.n22m && DATOS.n22m[especie]) || especie;
@@ -274,7 +275,7 @@ export function pintaAdoptar() {
       return;
     }
     const clave = especieDeHoy(consulta.get('especie'));
-    if (clave && Object.prototype.hasOwnProperty.call(DATOS.esp, clave)) {
+    if (clave && tieneLaClave(DATOS.esp, clave)) {
       const adoptarForm = busca('#adoptar-form');
       if (adoptarForm) {
         adoptarForm.hidden = false;

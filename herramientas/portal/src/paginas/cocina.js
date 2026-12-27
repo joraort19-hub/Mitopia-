@@ -4,7 +4,7 @@ import { vacio } from '../mitpet/fichas.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { azarDe } from '../nucleo/numeros.js';
 import { consulta, DATOS } from '../nucleo/pagina.js';
-import { icono } from '../partida/objetos.js';
+import { guardaEnLaMochila, icono } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
 
 function resultadoDe(clave, otroClave) {
@@ -63,7 +63,7 @@ export function cocina(datos) {
   const si = !recetas[resultado[0]];
   partida.inv[clave]--;
   partida.inv[otroClave]--;
-  partida.inv[resultado[1]] = (partida.inv[resultado[1]] | 0) + 1;
+  guardaEnLaMochila(resultado[1]);
   recetas[resultado[0]] = resultado[1];
   escribeEnElDiario('Cocinamos algo nuevo.');
   return [

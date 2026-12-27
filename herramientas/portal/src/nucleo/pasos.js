@@ -1,8 +1,6 @@
-import { clasico } from '../cuenta/diario.js';
 import { preferencias } from '../cuenta/preferencias.js';
 import { tituloDeNivel } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
-import { efectoActivo } from '../economia/curiosidades.js';
 import {
   adornaElEstante,
   etiquetaElEstante,
@@ -33,6 +31,11 @@ import { parpadea, pintaLosRetratos, trucosAlTocar } from '../mitpet/retrato.js'
 import { adornaElEstandarte, luzDelDia } from '../mundo/fiestas.js';
 import { daVidaALaIsla } from '../mundo/isla.js';
 import { nieblaDelMundo } from '../mundo/mapas.js';
+import { vistePinata } from '../paginas/diarias.js';
+import { comprime, descomprime } from '../partida/almacen.js';
+import { mitpetActivo, partida } from '../partida/partida.js';
+import { heraldoTuyo } from '../portada/portada.js';
+import { sonido } from '../sonido/efectos.js';
 import { almacen } from './almacen.js';
 import { enUnRato } from './arranque.js';
 import { companera, muestraLosAvisos } from './avisos.js';
@@ -41,11 +44,6 @@ import { miles } from './numeros.js';
 import { consulta, cuerpo, DE_NOCHE, PAGINA, QUIETO, raiz } from './pagina.js';
 import { estacion } from './tiempo.js';
 import { confeti, vuelaALaMochila } from './ventanas.js';
-import { vistePinata } from '../paginas/diarias.js';
-import { comprime, descomprime } from '../partida/almacen.js';
-import { mitpetActivo, partida } from '../partida/partida.js';
-import { heraldoTuyo } from '../portada/portada.js';
-import { sonido } from '../sonido/efectos.js';
 
 export function animaLaPagina() {
   enUnRato().then(() => {
@@ -158,19 +156,6 @@ export function ponTablasYRotulos() {
   gestosDelTendero();
   rotulaElJuego();
   tablasQueSeDeslizan();
-}
-
-export function ponEfectosPuestos() {
-  const avance = clasico();
-  if (!cuentaId || !avance) {
-    return;
-  }
-  if (efectoActivo('brillo')) {
-    cuerpo.classList.add('con-brillo');
-  }
-  if (avance.transporte) {
-    cuerpo.dataset.tra = avance.transporte.slice(4);
-  }
 }
 
 export function respondeALosGestos() {

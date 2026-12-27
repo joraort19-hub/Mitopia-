@@ -44,7 +44,8 @@ function apuntaEstaPagina() {
 function ponLaFlecha() {
   const ruta = apuntaEstaPagina();
   document.querySelectorAll('a.volver').forEach(flecha => {
-    if (!flecha.hasAttribute('data-padre')) flecha.setAttribute('data-padre', flecha.getAttribute('href') || 'index.html');
+    if (!flecha.hasAttribute('data-padre'))
+      flecha.setAttribute('data-padre', flecha.getAttribute('href') || 'index.html');
     flecha.setAttribute('href', ruta.length > 1 ? ruta[ruta.length - 2] : flecha.getAttribute('data-padre'));
   });
 }

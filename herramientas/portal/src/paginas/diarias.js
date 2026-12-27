@@ -14,6 +14,7 @@ import { claveDelDia, MES } from '../nucleo/tiempo.js';
 import {
   comidaAlAzar,
   da,
+  guardaEnLaMochila,
   icono,
   iconoDe,
   nombreDe,
@@ -473,8 +474,8 @@ export function rompeLaPinata(datos) {
   const comida = comidaAlAzar();
   const otroComida = comidaAlAzar();
   const suma = 3000 + Math.floor(Math.random() * 4000);
-  partida.inv[comida] = (partida.inv[comida] | 0) + 1;
-  partida.inv[otroComida] = (partida.inv[otroComida] | 0) + 1;
+  guardaEnLaMochila(comida);
+  guardaEnLaMochila(otroComida);
   partida.coins += suma;
   escribeEnElDiario('Rompimos la piñata.');
   return [
@@ -608,16 +609,6 @@ export function pintaCalendario() {
             ) {
               lista.push(['cosecha', 'Cosecha del jardín']);
             }
-          }
-        });
-        (avance.frutales || []).forEach(frutal => {
-          const fecha = new Date(frutal.t + 345600000);
-          if (
-            fecha.getMonth() === esteFecha.getMonth() &&
-            fecha.getDate() === otroCuenta &&
-            fecha.getFullYear() === esteFecha.getFullYear()
-          ) {
-            lista.push(['cosecha', 'Fruto del frutal']);
           }
         });
       }

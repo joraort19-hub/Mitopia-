@@ -1,17 +1,17 @@
 import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
 import { marcasDeHoy, medallas } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
-import { ANIMALITOS, DIBUJO_DE_LA_RAMA, DIBUJO_DEL_PUESTO, RINCONES_DE_ANTES } from '../economia/curiosidades.js';
 import { hayBazar } from '../economia/surtido.js';
 import { imagenDe, pintaLosRetratos } from '../mitpet/retrato.js';
-import { fiestasDeLaFecha } from './fiestas.js';
-import { enElLienzo, leeLosDatosDeLaIsla } from './mapas.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
 import { cuantasTierras, DATOS, dibujoDeTierra, PAGINA, paginaDeTierra, QUIETO, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia, estacion, HOY } from '../nucleo/tiempo.js';
-import { comidaAlAzar } from '../partida/objetos.js';
+import { ganaUnaComida } from '../partida/objetos.js';
 import { guardaLaPartida, mitpetActivo, partida } from '../partida/partida.js';
+import { ANIMALITOS, DIBUJO_DE_LA_RAMA, DIBUJO_DEL_PUESTO } from './dibujos-del-mapa.js';
+import { fiestasDeLaFecha } from './fiestas.js';
+import { enElLienzo, leeLosDatosDeLaIsla } from './mapas.js';
 
 const SUSURROS = [
   'Lo que se cuida, crece.',
@@ -102,9 +102,9 @@ const DESEOS_DEL_ARBOL = [
   ],
   [
     'libros',
-    'Leer 3 libros de la Biblioteca',
+    'Llenar 7 días de tu diario',
     function () {
-      return Object.keys(clasico().leidos || {}).length >= 3;
+      return (clasico().diario || []).length >= 7;
     },
   ],
   [
@@ -161,8 +161,7 @@ export function comeElFruto() {
   const avance = partida.clasico;
   avance.frutos = (avance.frutos | 0) + 1;
   if (Math.random() < 0.6) {
-    const comida = comidaAlAzar();
-    partida.inv[comida] = (partida.inv[comida] | 0) + 1;
+    const comida = ganaUnaComida();
     escribeEnElDiario('Cayó un fruto del Gran Árbol.');
     return [`El fruto cayó en tus manos: dentro venía ${DATOS.com[comida][0]}. Ya está en tu mochila.`];
   }
@@ -185,8 +184,7 @@ export function pideAlManantial() {
   const azar = Math.random();
   avance.pescas = (avance.pescas | 0) + 1;
   if (azar < 0.55) {
-    const comida = comidaAlAzar();
-    partida.inv[comida] = (partida.inv[comida] | 0) + 1;
+    const comida = ganaUnaComida();
     escribeEnElDiario('Pescamos en el manantial de las raíces.');
     return [`¡Picó! Del manantial salió ${DATOS.com[comida][0]}. Ya está en tu mochila.`];
   }
@@ -382,9 +380,6 @@ export function daVidaALaIsla() {
                   ? '¡Llegó mercancía!'
                   : 'Abierto';
           html += `<span class="estado-t${/mercancía/.test(texto) ? ' nuevo' : ''}" style="${enElLienzo(puerta[0] - 14, puerta[1] - 78)}">${texto}</span>`;
-        }
-        if (RINCONES_DE_ANTES[clave]) {
-          html += `<span class="rot-isla" style="${enElLienzo(puerta[0], puerta[1] + 4)}">${RINCONES_DE_ANTES[clave]}</span>`;
         }
       });
       lienzo.insertAdjacentHTML('beforeend', html);

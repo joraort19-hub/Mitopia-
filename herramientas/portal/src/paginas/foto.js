@@ -1,10 +1,8 @@
 import { cuentaId } from '../cuenta/sesion.js';
-import { COSAS, misCosas } from '../economia/curiosidades.js';
 import { pideDibujo } from '../mitpet/dibujante.js';
 import { retrato } from '../mitpet/retrato.js';
 import { avisoDeLaPagina } from '../nucleo/avisos.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
-import { azarDe } from '../nucleo/numeros.js';
 import { consulta, cuerpo, DATOS, DE_NOCHE, TIERRAS } from '../nucleo/pagina.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
 
@@ -133,98 +131,6 @@ export function ponLasVistas() {
     busca('#f-vis').addEventListener('change', () => {
       fPos.dispatchEvent(new Event('change'));
     });
-  }
-}
-
-export function ponMarcosYCalcomanias() {
-  const fForm = busca('#f-form');
-  const fLienzo = busca('#f-lienzo');
-  if (!!fForm && !!fLienzo && !busca('#f-marco')) {
-    const cosas = misCosas();
-    const lista = COSAS.L.filter(cada => cada.f === 'mar' && cosas[cada.id]);
-    const otroLista = COSAS.L.filter(cada => cada.f === 'dec' && cosas[cada.id]);
-    if (!lista.length && !otroLista.length) {
-      return;
-    }
-    fForm.insertAdjacentHTML(
-      'beforeend',
-      `<label>Marco <select id="f-marco"><option value="">Sin marco</option>${lista.map(uno => `<option value="${uno.id}">${escapa(uno.n)}</option>`).join('')}</select></label><label>Decorado <select id="f-dec"><option value="">Ninguno</option>${otroLista.map(cada => `<option value="${cada.id}">${escapa(cada.n)}</option>`).join('')}</select></label>`,
-    );
-    const pincel = fLienzo.getContext('2d');
-    function adorna() {
-      const marco = COSAS.I[busca('#f-marco').value];
-      const decorado = COSAS.I[busca('#f-dec').value];
-      const azar = azarDe(`foto${fLienzo.dataset.listo}`);
-      let cuenta;
-      if (decorado) {
-        for (cuenta = 0; cuenta < 26; cuenta++) {
-          const x = azar() * 860;
-          const y = azar() * 430;
-          const suma = 5 + azar() * 9;
-          pincel.save();
-          pincel.translate(x, y);
-          pincel.globalAlpha = 0.55 + azar() * 0.4;
-          pincel.fillStyle = decorado.x.d === 'nieve' ? '#fff' : decorado.x.d === 'corazones' ? '#ff6fa5' : '#ffd23f';
-          pincel.beginPath();
-          if (decorado.x.d === 'nieve') {
-            pincel.arc(0, 0, suma * 0.5, 0, 7);
-          } else if (decorado.x.d === 'corazones') {
-            pincel.moveTo(0, suma * 0.6);
-            pincel.bezierCurveTo(-suma * 1.4, -suma * 0.3, -suma * 0.5, -suma * 1.2, 0, -suma * 0.4);
-            pincel.bezierCurveTo(suma * 0.5, -suma * 1.2, suma * 1.4, -suma * 0.3, 0, suma * 0.6);
-          } else {
-            for (let otroCuenta = 0; otroCuenta < 8; otroCuenta++) {
-              const angulo = otroCuenta * 0.785;
-              const radio = otroCuenta % 2 ? suma * 0.35 : suma;
-              pincel.lineTo(Math.cos(angulo) * radio, Math.sin(angulo) * radio);
-            }
-          }
-          pincel.fill();
-          pincel.restore();
-        }
-      }
-      if (marco) {
-        pincel.save();
-        pincel.lineWidth = 26;
-        pincel.strokeStyle = marco.x.c;
-        pincel.strokeRect(13, 13, 834, 404);
-        pincel.lineWidth = 4;
-        pincel.strokeStyle = '#3b2416';
-        pincel.strokeRect(2, 2, 856, 426);
-        pincel.strokeRect(26, 26, 808, 378);
-        pincel.fillStyle = '#ffd23f';
-        [
-          [13, 13],
-          [847, 13],
-          [13, 417],
-          [847, 417],
-        ].forEach(cada => {
-          pincel.beginPath();
-          pincel.arc(cada[0], cada[1], 7, 0, 7);
-          pincel.fill();
-          pincel.stroke();
-        });
-        pincel.restore();
-      }
-    }
-    new MutationObserver(() => {
-      setTimeout(adorna, 0);
-    }).observe(fLienzo, {
-      attributes: true,
-      attributeFilter: ['data-listo'],
-    });
-    function repite() {
-      const fEsc = busca('#f-esc');
-      if (fEsc) {
-        fEsc.dispatchEvent(
-          new Event('change', {
-            bubbles: true,
-          }),
-        );
-      }
-    }
-    busca('#f-marco').addEventListener('change', repite);
-    busca('#f-dec').addEventListener('change', repite);
   }
 }
 

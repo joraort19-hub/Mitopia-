@@ -8,10 +8,10 @@ import { barraDeAvance, busca, escapa, pideCuenta, signo, todos } from '../nucle
 import { azarDe, masMitopuntos, miles } from '../nucleo/numeros.js';
 import { cuantasTierras, DATOS, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
-import { pedazosDeHoy } from './diarias.js';
-import { comidaAlAzar, icono } from '../partida/objetos.js';
+import { comidaAlAzar, guardaEnLaMochila, icono } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
 import { mudanzaGuion, mudanzaPremio, mudanzaTermina } from '../portada/mudanza.js';
+import { pedazosDeHoy } from './diarias.js';
 
 export function progreso() {
   const avance = partida.clasico;
@@ -465,7 +465,7 @@ export function revisaElProgreso() {
     mis.cofre = 1;
     regala(10000);
     const comidas = mis.com && DATOS.com[mis.com] ? mis.com : comidaAlAzar();
-    partida.inv[comidas] = (partida.inv[comidas] | 0) + 1;
+    guardaEnLaMochila(comidas);
     mis.com = comidas;
     daExperiencia(10, msg);
     apuntaElAviso(

@@ -1,17 +1,18 @@
-import { libro, origenDe } from './libro.js';
-import { tarjetaDeObjeto } from './tarjetas.js';
 import { COMIDAS_ESPECIALES } from '../mitpet/cuidados.js';
 import { escudo } from '../mundo/tierras.js';
 import { almacen } from '../nucleo/almacen.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
 import { consulta, DATOS, PAGINA, TIERRAS } from '../nucleo/pagina.js';
+import { tieneLaClave } from '../nucleo/tablas.js';
 import { claveDelDia, claveDeTurno } from '../nucleo/tiempo.js';
 import { fraseDelObjeto } from '../nucleo/ventanas.js';
 import { MUEBLES, mueblesDeHoy, RAREZA_DE_MUEBLE } from '../paginas/cuarto.js';
 import { cartaDeMueble } from '../paginas/muebles-de-tierra.js';
 import { icono, nivelPorNombre, pedazoDe, RAREZAS } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
+import { libro, origenDe } from './libro.js';
+import { tarjetaDeObjeto } from './tarjetas.js';
 
 export const MAXIMO_DE_MITPETS = 5;
 
@@ -58,7 +59,7 @@ function surtidoDe(mundo) {
     vendedores = null,
     delDia = {};
   function tienda(clave) {
-    return Object.prototype.hasOwnProperty.call(tiendas, clave) ? tiendas[clave] : null;
+    return tieneLaClave(tiendas, clave) ? tiendas[clave] : null;
   }
   function fila(tipo, id) {
     return tipo === 'pz' ? mundo.pieza(id) : (mundo.catalogo()[tipo] || {})[id] || null;

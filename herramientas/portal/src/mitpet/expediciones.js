@@ -2,18 +2,18 @@ import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { regala } from '../economia/libro.js';
-import { sinMitpets } from './fichas.js';
-import { imagenDe } from './retrato.js';
-import { sumaVinculo, vida } from './vinculo.js';
 import { CADENAS, empiezaElPaso, estadoDeCadena, pasoListo, terminaElPaso } from '../mundo/encargos.js';
 import { avisaJunto } from '../nucleo/avisos.js';
 import { barraDeAvance, busca, escapa, pideCuenta, signo, todos } from '../nucleo/dom.js';
 import { acota, azarDe, miles } from '../nucleo/numeros.js';
 import { conLugar, DATOS, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia, cuantoFalta, HORA, MINUTO } from '../nucleo/tiempo.js';
-import { comidasDeTienda, regalaObjetoDeColeccion } from '../partida/objetos.js';
+import { comidasDeTienda, guardaEnLaMochila, regalaObjetoDeColeccion } from '../partida/objetos.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
 import { tesorosAlVolver } from '../tesoros/tesoros.js';
+import { sinMitpets } from './fichas.js';
+import { imagenDe } from './retrato.js';
+import { sumaVinculo, vida } from './vinculo.js';
 
 /* ---------- expediciones ---------- */
 export const VIAJES = {
@@ -54,7 +54,7 @@ export function alVolver() {
     out.push(`${miles(exp.mp)} MP`);
     (exp.com || []).forEach(clave => {
       if (DATOS.com[clave]) {
-        partida.inv[clave] = (partida.inv[clave] | 0) + 1;
+        guardaEnLaMochila(clave);
         out.push(DATOS.com[clave][0]);
       }
     });

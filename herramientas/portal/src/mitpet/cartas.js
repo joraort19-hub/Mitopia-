@@ -1,14 +1,15 @@
 import { cuentaId } from '../cuenta/sesion.js';
-import { estaDeViaje } from './expediciones.js';
-import { gustosDe, vida } from './vinculo.js';
 import { ponLosBrillos } from '../mundo/hallazgos.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { azarDe } from '../nucleo/numeros.js';
 import { conLugar, consulta, DATOS, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia, HORA } from '../nucleo/tiempo.js';
 import { ventana } from '../nucleo/ventanas.js';
+import { guardaEnLaMochila } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
 import { especieDeHoy } from '../partida/retirados.js';
+import { estaDeViaje } from './expediciones.js';
+import { gustosDe, vida } from './vinculo.js';
 
 /* ---------- cartas ---------- */
 const FRASES_DE_CARTA = {
@@ -47,7 +48,7 @@ function escribeUnaCarta(guardado, gap) {
   const txt = `${FRASES_DE_CARTA.ini[vivo.persona] || FRASES_DE_CARTA.ini.juguetona} ${FRASES_DE_CARTA.mid[Math.floor(azar() * FRASES_DE_CARTA.mid.length)].replace(/(\S+) \{T\}/, (todo, parte) => conLugar(parte, tie))} ${FRASES_DE_CARTA.fin[Math.floor(azar() * FRASES_DE_CARTA.fin.length)]}`;
   let reg = '';
   if (azar() < 0.5) {
-    partida.inv[gustos.com] = (partida.inv[gustos.com] | 0) + 1;
+    guardaEnLaMochila(gustos.com);
     reg = `com:${gustos.com}`;
   } else {
     partida.coins += 2000;

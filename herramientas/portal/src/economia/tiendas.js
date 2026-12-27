@@ -1,14 +1,14 @@
 import { cuentas } from '../cuenta/cuentas.js';
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { cuentaId } from '../cuenta/sesion.js';
-import { compraEnTienda, piezasEnVenta, surtido } from './surtido.js';
 import { almacen } from '../nucleo/almacen.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
 import { consulta, DATOS, PAGINA, QUIETO } from '../nucleo/pagina.js';
 import { claveDelDia, claveDeTurno, enHorasYMinutos, faltaParaElTurno } from '../nucleo/tiempo.js';
-import { comidaAlAzar, da, icono, regalaObjetoDeColeccion } from '../partida/objetos.js';
+import { comidaAlAzar, da, guardaEnLaMochila, icono, regalaObjetoDeColeccion } from '../partida/objetos.js';
 import { llaveDePartida, partida } from '../partida/partida.js';
+import { compraEnTienda, piezasEnVenta, surtido } from './surtido.js';
 
 export function compra(datos) {
   const tipo = datos.get('t');
@@ -152,7 +152,7 @@ export function compraAlVendedor(datos) {
     return ['Te faltan Mitopuntos para esa oferta.', 1];
   } else {
     partida.coins -= oferta.p;
-    partida.inv[oferta.id] = (partida.inv[oferta.id] | 0) + 1;
+    guardaEnLaMochila(oferta.id);
     avance.ambu = oferta.v;
     return [`Compraste ${DATOS.com[oferta.id][0]} por ${miles(oferta.p)} Mitopuntos, a mitad de precio.`];
   }
