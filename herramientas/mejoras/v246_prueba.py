@@ -35,7 +35,7 @@ async def main():
         await ir('cuarto.html?accion=mueble&id='+pid,1200);a=await ev('(document.querySelector("#aviso")||{}).textContent||""');chk('un Único no se compra dos veces','Ya tienes' in a,a)
         asp=await ev('MITOPIA_V246.mb.filter(m=>m[0]==="m24_sofa_nube_de_algodon_lunar")[0][7]');chk('sofá nube redibujado con su nueva proporción',abs(asp-0.937)<0.01,asp)
         fx=await ev('Object.keys(FX244||{}).length') if await ev('typeof FX244!="undefined"') else -1
-        await ir('noticias.html');chk('noticia de v24.6',await ev('!!document.getElementById("n24-6")'))
+        await ir('heraldo-2026-12.html');chk('noticia de v24.6',await ev('!!document.getElementById("n24-6")'))
         chk('pie con v24.6 o posterior',await ev('/v2(4\\.[6-9]|[5-9]\\.\\d)/.test(document.body.innerText)'))
       chk('%d: sin errores de JavaScript'%w,not err,err[:3]);chk('%d: sin archivos rotos'%w,not [u for u in rotas if 'mitopia.test' in u],rotas[:3])
       await c.close()

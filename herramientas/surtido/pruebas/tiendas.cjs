@@ -129,5 +129,15 @@ corre('tiendas', async (navegador, pantalla) => {
     await captura(pagina, `buscar-helado-${pantalla}`);
   });
 
+  // La Guía de estilo enseña una tarjeta de cada rareza, con objetos que existen y su dibujo.
+  await con('estilo.html', async (pagina) => {
+    await pagina.locator('#rarezas-dyn .tarjeta').first().waitFor();
+    assert.deepEqual(await pagina.$$eval('#rarezas-dyn .tarjeta', (tarjetas) => tarjetas.map((una) => una.dataset.rz)), ['0', '1', '2', '3', '4']);
+    assert.deepEqual(await pagina.$$eval('#rarezas-dyn .tarjeta', (tarjetas) => tarjetas.filter((una) => !window.MDAT.acc[una.dataset.id]).map((una) => una.dataset.n)), []);
+    await sinDesborde(pagina, 'estilo');
+    await pagina.locator('#rarezas-dyn').scrollIntoViewIfNeeded();
+    await captura(pagina, `guia-de-estilo-${pantalla}`);
+  });
+
   return errores;
 });

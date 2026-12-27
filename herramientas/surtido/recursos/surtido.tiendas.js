@@ -186,7 +186,21 @@ var $surtido = (function () {
     z.title = tienda.nombre + " · Mitopía";
   }
 
-  function pinta() {
+  /* La Guía de estilo enseña una tarjeta de cada rareza: objetos que hoy están a la venta, en la tienda que los tiene. */
+  function pintaLasRarezas() {
+    var hueco = p("#rarezas-dyn"), deCada = [];
+    if (!hueco) return;
+    reglas.claves().forEach(function (clave) {
+      reglas.hoy(clave).giros.concat({ tipo: "acc", ids: reglas.hoy(clave).leyenda }).forEach(function (estante) {
+        if (estante.tipo === "acc") estante.ids.forEach(function (id) { var rareza = Ga(h.acc[id][3]); deCada[rareza] = deCada[rareza] || carta(clave, "acc", id); });
+      });
+    });
+    hueco.innerHTML = deCada.join("");
+  }
+
+  function pinta() { pintaLasRarezas(); pintaLaTienda(); }
+
+  function pintaLaTienda() {
     var hueco = p("#surtido-dyn"), clave = hueco && aqui();
     if (!hueco) return;
     if (!clave) { hueco.remove(); return; }

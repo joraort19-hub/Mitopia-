@@ -167,8 +167,8 @@ def revisa_el_cierre() -> None:
            'img/escudos/esc-heroes-64.webp' in manifiesto and not any('int-heroes-' in archivo or 'int-oasis-' in archivo for archivo in manifiesto))
     noticia = 'id="n%s"' % VERSION.replace('.', '-')
     portada = lee('index.html')
-    revisa('cierre: la noticia sigue en noticias y la portada conserva las 3 más nuevas',
-           noticia in lee('noticias.html') and len(re.findall(r'<article class="noticia', portada)) == 3)
+    revisa('cierre: la noticia sigue en su mes y la portada conserva las 3 más nuevas',
+           noticia in lee('heraldo-2026-12.html') and len(re.findall(r'<article class="noticia', portada)) == 3)
     claves_de_retratos = [int(clave) for clave in re.findall(r'"a(\d+)",a\.species', lee('portal.js'))]
     revisa('cierre: el pie dice la versión publicada y la clave de retratos es la de v%s o una posterior' % VERSION,
            '"v%s"' % version['version'] in lee('portal.js')

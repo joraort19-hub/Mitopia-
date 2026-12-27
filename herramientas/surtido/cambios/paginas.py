@@ -9,7 +9,7 @@
  3. Las páginas que ya no hacen falta (los pasillos del mercado y de la boutique) llevan a la de hoy (``mudadas``).
  4. Mapas y noticias: cada letrero, botón o enlace de una tienda abre su dirección y dice lo que vende (la Farmacia
     abría las curiosidades, y la Juguetería del Dragón, un juego).
- 5. Menú, buscador, Primeros pasos, Mapa del sitio y Guía de reabastecimiento.
+ 5. Menú, buscador, Primeros pasos, Mapa del sitio, Guía de reabastecimiento y Guía de estilo.
 
 Después de este paso se corren, en este orden, los que leen los mapas: ``paquetes/integra.py lugares`` (las escenas de
 cada lugar) y ``primera-pantalla/aplica.py moverse`` (las tiras «Ir a» y la lista de lugares del Mapa del sitio).
@@ -28,6 +28,7 @@ from reglas.catalogo import ACCESORIO
 from reglas.tabla import tabla_del_sitio
 
 HUECO = '<div id="surtido-dyn"></div>'
+HUECO_DE_LAS_RAREZAS = '<div class="tarjetas" id="rarezas-dyn"></div>'
 FIN_DE_QUIEN_ATIENDE = '</span>»</p></div>'
 FIN_DEL_CONTENIDO = '\n</main>'
 GUION_DEL_PORTAL = '<script src="portal.js"></script>'
@@ -117,6 +118,14 @@ def con_hueco(pagina: str, es_entera: bool) -> str:
     encargo = _ENCARGO.match(pagina, donde)
     donde = encargo.end() if encargo else donde
     return pagina[:donde] + '\n' + HUECO + (pagina[pagina.index(FIN_DEL_CONTENIDO, donde):] if es_entera else pagina[donde:])
+
+
+def con_las_rarezas(pagina: str) -> str:
+    """La Guía de estilo con el hueco donde el portal pinta una tarjeta de cada rareza.
+
+    Traía cinco tarjetas escritas a mano, de objetos que ya no existen: salían sin dibujo.
+    """
+    return parches.sustituye_entre(pagina, '<span class="rz rz4">Legendario</span></p>', '</div></div><div class="caja"><h2>Avisos</h2>', HUECO_DE_LAS_RAREZAS)
 
 
 def con_catalogo(pagina: str, guion: str) -> str:
@@ -213,6 +222,7 @@ def ejecuta(opciones) -> None:
 
     sitio.cambia(sitio.unico(MENU), con_menu)
     sitio.cambia('guia.html', lambda pagina: parches.aplica_cambios(pagina, EN_PRIMEROS_PASOS))
+    sitio.cambia('estilo.html', con_las_rarezas)
     sitio.cambia('reabastecimiento.html', lambda pagina: parches.sustituye_entre(pagina, '<h2>¿Cuándo llegan objetos nuevos?</h2><div class="in">', '<p>Los reabastecimientos', recurso('reabastecimiento.html').strip()))
     sitio.cambia('sitio.html', lambda pagina: parches.aplica_cambios(parches.quita(pagina, PASILLOS_DEL_SUPERMERCADO), EN_EL_MAPA_DEL_SITIO))
     sitio.cambia(sitio.unico('catalogo.*.js'), lambda guion: con_buscador(guion, de_las_paginas['buscador'], de_las_paginas['mudadas']))
