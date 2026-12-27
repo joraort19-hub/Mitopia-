@@ -208,7 +208,8 @@ def ejecuta(opciones) -> None:
         for archivo in sitio.archivos(patron):
             tierra = archivo.removesuffix('.html').removeprefix('ciudad-')
             sitio.cambia(archivo, lambda mapa: con_letreros(direcciones.al_dia(mapa), direcciones, tierra))
-    sitio.cambia('noticias.html', lambda pagina: sin_mudadas(direcciones.al_dia(pagina), de_las_paginas['mudadas']))
+    for con_noticias in ('noticias.html', *sitio.archivos('heraldo-*.html')):
+        sitio.cambia(con_noticias, lambda pagina: sin_mudadas(direcciones.al_dia(pagina), de_las_paginas['mudadas']))
 
     sitio.cambia(sitio.unico(MENU), con_menu)
     sitio.cambia('guia.html', lambda pagina: parches.aplica_cambios(pagina, EN_PRIMEROS_PASOS))

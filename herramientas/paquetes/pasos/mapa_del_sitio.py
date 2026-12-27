@@ -9,6 +9,8 @@ PAGINA = 'sitio.html'
 _CUANTAS_PAGINAS = re.compile(r'(Todas las páginas de Mitopía \()\d+(\)\.)')
 # Las de error, la de «sin conexión» y el Centro de mando no son lugares a los que se vaya.
 _NO_SE_VISITAN = {'404.html', 'sin-conexion.html', 'mando.html'}
+# Una dirección vieja que solo lleva a la de hoy tampoco cuenta (herramientas/surtido, «mudadas»).
+_SOLO_LLEVA_A_OTRA = '<script src="mudada.js">'
 
 
 def con_pagina(mapa: str, archivo: str, titulo: str, tras: str) -> str:
@@ -23,8 +25,8 @@ def con_pagina(mapa: str, archivo: str, titulo: str, tras: str) -> str:
 
 
 def con_la_cuenta(mapa: str, sitio: Sitio) -> str:
-    """El mapa con el número de páginas que hay en el sitio (antes se sumaba a mano y ya no cuadraba)."""
-    cuantas = len(set(sitio.archivos('*.html')) - _NO_SE_VISITAN)
+    """El mapa con el número de páginas que se pueden visitar."""
+    cuantas = sum(archivo not in _NO_SE_VISITAN and _SOLO_LLEVA_A_OTRA not in sitio.lee(archivo) for archivo in sitio.archivos('*.html'))
     mapa, veces = _CUANTAS_PAGINAS.subn(lambda cuenta: '%s%d%s' % (cuenta.group(1), cuantas, cuenta.group(2)), mapa)
     if veces != 1:
         raise parches.ParcheNoAplica('la cuenta de páginas del Mapa del sitio aparece %d veces y se esperaba 1' % veces)

@@ -3,12 +3,13 @@ import argparse
 import re
 import unicodedata
 import unittest
+from unittest import mock
 
 from comun import catalogo, parches
 from comun.sitio import Sitio
-from pasos import heraldo
+from pasos import cierre as cierre_de_todas, heraldo, mapa_del_sitio
 
-from cambios import cierre, dato, mapa_del_sitio
+from cambios import cierre, dato
 from cambios.paginas import PAGINAS
 
 from pruebas.copia_del_sitio import RAIZ_DEL_SITIO, ConLosPasos
@@ -83,7 +84,8 @@ class YaCerrada(ConLosPasos):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cierre.ejecuta(argparse.Namespace(sitio=cls.carpeta.name, fecha='2026-12-28', hora='10:00'))
+        with mock.patch.object(cierre_de_todas, 'revisa_la_coherencia'):      # la copia no trae los dibujos que el Revisor mira
+            cierre.ejecuta(argparse.Namespace(sitio=cls.carpeta.name, fecha='2026-12-28', hora='10:00'))
 
     def test_la_noticia_queda_en_la_portada_en_las_noticias_en_su_mes_y_en_las_novedades(self):
         numero = dato('version')['version']

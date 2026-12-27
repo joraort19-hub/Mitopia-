@@ -16,7 +16,7 @@ import re
 from comun import catalogo, parches
 from comun.sitio import Sitio
 from comun.texto import sin_acentos
-from pasos import paginas
+from pasos import mapa_del_sitio, paginas
 
 from cambios import dato, recurso, reparto_de_hoy
 from cambios.reparto import PRINCIPIO_DE_LA_API
@@ -29,7 +29,6 @@ GUIONES = ('tesoros/base.js', 'tesoros/maleta.js', 'tesoros/duelo.js', DATOS, GU
 BLOQUE = 'biblia'
 TABLA = 'window.MITOPIA_BIBLIA_DATOS='                # dónde quedan los datos, en biblia.datos.js
 GUION_DEL_PORTAL = '<script src="portal.js"></script>'
-_CUANTAS_PAGINAS = re.compile(r'Todas las páginas de Mitopía \(\d+\)')
 _DE_LA_TIERRA = re.compile(r'<a class="tierra" href="(?:isla|ciudad-([a-z]+))\.html".*?<small[^>]*>([^<]*)</small>', re.S)
 
 EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
@@ -90,8 +89,7 @@ def ejecuta(opciones) -> None:
     for archivo in (GUION, HOJA):
         sitio.escribe(archivo, recurso(archivo))
     sitio.escribe(PAGINA, pagina(sitio))
-    cuantas = len(sitio.archivos('*.html')) - len(dato('paginas')['mudadas'])
-    sitio.cambia('sitio.html', lambda mapa: _CUANTAS_PAGINAS.sub('Todas las páginas de Mitopía (%d)' % cuantas, mapa))
+    sitio.cambia(mapa_del_sitio.PAGINA, lambda mapa: mapa_del_sitio.con_la_cuenta(mapa, sitio))
     sitio.cambia('portal.js', con_la_puerta)
     sitio.cambia(sitio.unico('catalogo.*.js'), lambda guion: catalogo.con_pagina(guion, PAGINA, textos['pagina']['titulo'], sin_acentos('%(titulo)s %(palabras)s' % textos['pagina'])))
     sitio.cambia(sitio.unico('datos.[0-9a-f]*.js'), lambda guion: catalogo.con_la_clave_de_la_copia(guion, dato('version')['version']))
