@@ -18,7 +18,8 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 # En el orden en que se corren.
 PASOS = {
     'quita': 'las tres especies salen de los datos, el motor de dibujo, el portal, las páginas y las imágenes',
-    'dibujos': 'rehace las dos ilustraciones donde salían: la Panadería y el Comedor (pide la lámina de JROV)',
+    'filas': 'rehace las filas de cinco Mitpets del tema «Clásico» y del Comedor',
+    'panaderia': 'rehace la lámina de la Panadería (pide el original de JROV)',
     'cierre': 'noticia, versión y copia sin conexión (siempre al final)',
 }
 

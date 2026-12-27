@@ -27,6 +27,7 @@ De los tres **solo queda su id en esas tablas de equivalencia**, que nadie ve: `
 | Brotín, el cuentacuentos que visita los mapas | Rulito |
 | Los retratos de Chef Merengue, Maese Viruta y Consejera Remache | Pompón, Rulito y Jabato |
 | Un portero de Pelota | Jabato |
+| Las filas de cinco Mitpets del estandarte del tema «Clásico» y del Comedor | las de `datos/filas.json` |
 | Los iconos de cuatro logros | Zumbis, Gordis, Rulito y Nutro |
 | Las noticias donde se les nombraba | la especie que los recibe, o Pompón Dulce |
 
@@ -40,7 +41,8 @@ corren las que las leen (desde `herramientas/`, unos diez segundos; los juegos, 
 
 ```
 (cd especies-retiradas && python3 -I aplica.py quita)
-(cd especies-retiradas && python3 -I aplica.py dibujos --lamina <original> --letra <Merriweather-Bold.ttf>)      # solo si cambia el dibujo
+(cd especies-retiradas && python3 -I aplica.py filas)
+(cd especies-retiradas && python3 -I aplica.py panaderia --lamina <original> --letra <Merriweather-Bold.ttf>)      # solo si cambia el dibujo
 (cd juegos3d && python3 build.py)
 (cd surtido && python3 -I aplica.py reparto && python3 -I aplica.py paginas)
 (cd paquetes && python3 -I integra.py lugares)

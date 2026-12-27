@@ -1,5 +1,5 @@
 {
  "version": "28.0",
  "noticias_en_la_portada": 3,
- "al_manifiesto": ["juegos3d/*"]
+ "al_manifiesto": ["juegos3d/*", "img/criaturas/e-*.webp"]
 }
