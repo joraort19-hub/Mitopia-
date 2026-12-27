@@ -124,8 +124,8 @@ async def recorrido(e: Escenario) -> None:
     luna = await quien_llega(e)
     await quien_no_se_cuenta(e)
     await una_pagina_truena(e, luna)
-    await e.abre(luna, 'acerca.html')
-    revisa('la Privacidad explica qué se cuenta', await dice(luna, '[id=privacidad]', 'Mitopía lleva cuentas, no nombres', 'no se cuenta nada'))
+    await e.abre(luna, 'privacidad.html')
+    revisa('la Privacidad explica qué se cuenta', await dice(luna, '#cuentas-sin-nombre', 'Nada de eso lleva tu nombre', 'no se cuenta nada'))
     await captura(luna, 'privacidad')
     await lo_que_ve_jrov(e)
 

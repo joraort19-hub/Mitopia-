@@ -1,5 +1,5 @@
 """Lo que dejan los pasos, sobre una copia del sitio."""
-import os
+import argparse
 import re
 import unittest
 
@@ -12,7 +12,6 @@ from cambios.paginas import PAGINAS
 
 from pruebas.copia_del_sitio import RAIZ_DEL_SITIO, ConLosPasos
 
-RESPONSABLE = {'nombre': 'Persona de Prueba', 'correo': 'contacto@ejemplo.invalid', 'domicilio': ''}
 LAS_NUEVAS = [pagina.archivo for pagina in PAGINAS] + [heraldo.NOVEDADES]
 
 
@@ -73,27 +72,11 @@ class LaTiraDeCadaPagina(ConLosPasos):
             self.assertLessEqual(tira.count('<a '), 6, archivo)
 
 
-class ElCierre(ConLosPasos):
-    def test_sin_responsable_no_se_cierra(self):
-        with self.assertRaisesRegex(cierre.FaltaElResponsable, 'nombre y correo'):
-            cierre.cierra(self.sitio, {'nombre': ' ', 'correo': '', 'domicilio': ''}, '2026-12-28', '10:00')
-
-    def test_con_los_datos_dados_pero_las_paginas_sin_llenar_tampoco(self):
-        self.sitio.cambia('terminos.html', lambda texto: texto + '<!--[falta: correo]-->')
-        self.addCleanup(self.sitio.cambia, 'terminos.html', lambda texto: texto.replace('<!--[falta: correo]-->', ''))
-        with self.assertRaisesRegex(cierre.FaltaElResponsable, 'terminos.html'):
-            cierre.cierra(self.sitio, RESPONSABLE, '2026-12-28', '10:00')
-
-
 class YaCerrada(ConLosPasos):
-    """El cierre completo, con un responsable inventado."""
-
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        for pagina in PAGINAS:
-            cls.sitio.cambia(pagina.archivo, lambda texto: re.sub(r'\[falta: \w+\]', 'dato de prueba', texto))
-        cierre.cierra(cls.sitio, RESPONSABLE, '2026-12-28', '10:00')
+        cierre.ejecuta(argparse.Namespace(sitio=cls.carpeta.name, fecha='2026-12-28', hora='10:00'))
 
     def test_la_noticia_queda_en_la_portada_en_las_noticias_en_su_mes_y_en_las_novedades(self):
         numero = dato('version')['version']

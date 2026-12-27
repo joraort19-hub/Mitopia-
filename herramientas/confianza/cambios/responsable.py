@@ -1,18 +1,27 @@
 """Quién responde por los datos de Mitopía y desde cuándo valen los textos, en un solo lugar.
 
-Las páginas legales llevan huecos (``{{nombre}}``, ``{{domicilio}}``, ``{{correo}}``, ``{{vigente}}``) que aquí se
-llenan con ``datos/responsable.json`` y ``datos/textos.json``. Mientras JROV no dé su nombre público y su correo de
-contacto, el hueco queda a la vista («[falta: correo]») y el paso ``cierre`` se niega a cerrar la versión.
+``datos/responsable.json`` guarda el nombre público, el correo de contacto y el domicilio; ``datos/textos.json``, la fecha.
+Los tres datos los decide JROV y pueden faltar: los textos traen escrita la frase que vale con cada dato y la que vale
+sin él, así que nunca queda un hueco a la vista ni se promete contestar donde no hay a dónde escribir.
+
+En ``recursos/*.html``:
+    ``{{correo}}``                            el dato
+    ``{{con correo}}…{{fin}}``                solo si está
+    ``{{sin correo}}…{{fin}}``                solo si falta
+
+Para sumar un dato: escribirlo en el JSON y correr otra vez ``paginas`` y ``cierre``.
 """
 import datetime
 import html
+import re
 
 from cambios import dato
 
-FALTA = '[falta: '                            # así empieza un hueco que sigue vacío
-OBLIGATORIOS = ('nombre', 'correo')          # el domicilio lo pide la ley, pero publicarlo lo decide JROV
+DATOS = ('nombre', 'correo', 'domicilio')
 _MESES = ('enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre',
           'noviembre', 'diciembre')
+# Un tramo sin otro dentro: al resolverlos de adentro hacia afuera se pueden anidar.
+_TRAMO = re.compile(r'\{\{(con|sin) (\w+)\}\}((?:(?!\{\{(?:con|sin) ).)*?)\{\{fin\}\}', re.S)
 
 
 def fecha_con_letra(fecha: str) -> str:
@@ -22,20 +31,24 @@ def fecha_con_letra(fecha: str) -> str:
 
 
 def lo_que_falta(responsable: dict) -> list[str]:
-    """Los datos obligatorios que siguen vacíos."""
-    return [campo for campo in OBLIGATORIOS if not responsable[campo].strip()]
+    """Los datos que JROV todavía no da."""
+    return [campo for campo in DATOS if not responsable[campo].strip()]
 
 
 def con_sus_datos(texto: str, responsable: dict | None = None, vigentes_desde: str | None = None) -> str:
-    """El texto con los huecos llenos."""
+    """El texto con lo que se sabe del responsable y sin las frases que dependen de lo que falta."""
     responsable = responsable or dato('responsable')
-    vigentes_desde = vigentes_desde or dato('textos')['vigentes_desde']
     faltan = lo_que_falta(responsable)
-    huecos = {campo: FALTA + campo + ']' if campo in faltan else html.escape(responsable[campo].strip())
-              for campo in OBLIGATORIOS}
-    domicilio = html.escape(responsable['domicilio'].strip())
-    huecos['domicilio'] = ', con domicilio en %s' % domicilio if domicilio else ''
-    huecos['vigente'] = fecha_con_letra(vigentes_desde)
-    for hueco, valor in huecos.items():
-        texto = texto.replace('{{%s}}' % hueco, valor)
-    return texto
+
+    def resuelve(tramo: re.Match) -> str:
+        cuando, campo, contenido = tramo.groups()
+        if campo not in DATOS:
+            raise ValueError('los textos preguntan por «%s», que no es un dato del responsable' % campo)
+        return contenido if (campo in faltan) == (cuando == 'sin') else ''
+
+    veces = 1
+    while veces:
+        texto, veces = _TRAMO.subn(resuelve, texto)
+    for campo in DATOS:
+        texto = texto.replace('{{%s}}' % campo, html.escape(responsable[campo].strip()))
+    return texto.replace('{{vigente}}', fecha_con_letra(vigentes_desde or dato('textos')['vigentes_desde']))

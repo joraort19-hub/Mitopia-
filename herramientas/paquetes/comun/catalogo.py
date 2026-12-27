@@ -41,7 +41,9 @@ def con_pagina(guion: str, archivo: str, titulo: str, palabras: str) -> str:
         catalogo['pags'].append([archivo, titulo])
     numero = archivos.index(archivo)
     catalogo['pags'][numero] = [archivo, titulo]
-    catalogo['idx']['pag'] = [entrada for entrada in catalogo['idx']['pag'] if entrada[0] != numero] + [[numero, palabras]]
+    en_el_buscador = catalogo['idx']['pag']
+    donde = next((lugar for lugar, entrada in enumerate(en_el_buscador) if entrada[0] == numero), len(en_el_buscador))
+    en_el_buscador[donde:donde + 1] = [[numero, palabras]]
     return escribe(catalogo)
 
 

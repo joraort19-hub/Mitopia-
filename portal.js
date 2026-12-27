@@ -4382,10 +4382,10 @@ var $CUENTA={
 window.MITOPIA_CUENTA=$CUENTA;
 /* si la cuenta se borró en otra pestaña, ésta deja de guardar y regresa a la portada */
 addEventListener("storage",function(e){if(e.key===Qt&&x&&!He&&!te()[x]){x=null;location.replace("index.html")}});
-/* quien ya tenía cuenta se entera en la portada de que los textos son nuevos; se dice una vez por versión */
+/* quien ya tenía cuenta se entera en la portada, debajo de «Hoy en Mitopía», de que los textos son nuevos; se dice una vez por versión */
 (function(cuando){z.readyState==="loading"?z.addEventListener("DOMContentLoaded",cuando):cuando()})(function(){
   var hoy=_==="portada"&&p("#hoy");if(!hoy||$CUENTA.alDia())return;
-  hoy.insertAdjacentHTML("beforebegin",'<aside class="textos-nuevos" aria-label="Términos y privacidad"><img src="img/tenderos22/centro-retrato.webp" width="56" height="56" alt="Don Sabio"><div><p><b>Mitopía estrena sus Términos y su Aviso de privacidad.</b> Dicen qué guardamos, quién lo ve y cómo cuidamos a quien juega. Si tienes menos de 18 años, léelos con tu mamá, tu papá o quien te cuida.</p><p class="fila"><a class="btn chico azul" href="terminos.html">Leer los Términos</a><a class="btn chico azul" href="privacidad.html">Leer el Aviso</a><button type="button" class="btn chico verde-b">Entendido</button></p></div></aside>');
+  hoy.insertAdjacentHTML("afterend",'<aside class="textos-nuevos" aria-label="Términos y privacidad"><img src="img/tenderos22/centro-retrato.webp" width="56" height="56" alt="Don Sabio"><div><p><b>Mitopía estrena sus Términos y su Aviso de privacidad.</b> Dicen qué guardamos, quién lo ve y cómo cuidamos a quien juega. Si tienes menos de 18 años, léelos con tu mamá, tu papá o quien te cuida.</p><p class="fila"><a class="btn chico azul" href="terminos.html">Leer los Términos</a><a class="btn chico azul" href="privacidad.html">Leer el Aviso</a><button type="button" class="btn chico verde-b">Entendido</button></p></div></aside>');
   p(".textos-nuevos button").addEventListener("click",function(){$CUENTA.acepta();this.closest(".textos-nuevos").remove()})
 });
 /* fin cuenta */
