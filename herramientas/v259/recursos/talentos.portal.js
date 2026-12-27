@@ -64,7 +64,7 @@ function $talentos() {
     var otras = c.pets.map(function (criatura, i) { return { criatura: criatura, i: i }; })
       .filter(function (otra) { return otra.i !== c.active; });
     if (!otras.length) return "";
-    return '<p class="tal-otras-t">O entra con otra de tus criaturas:</p><div class="tal-otras">' + otras.map(function (otra) {
+    return '<p class="tal-otras-t">O entra con otro de tus Mitpets:</p><div class="tal-otras">' + otras.map(function (otra) {
       var suyo = talentoDe(otra.criatura), cuenta = grado(otra.criatura, juego) > GRADO.dormido;
       return '<a class="tal-opc' + (cuenta ? " cuenta" : "") + '" href="juego-' + b(juego) + ".html?accion=activa&i=" + otra.i + '">'
         + ne(otra.i, 48, "Retrato de " + otra.criatura.name) + "<span><b>" + b(otra.criatura.name) + "</b>"

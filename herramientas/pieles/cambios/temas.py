@@ -37,7 +37,7 @@ _LO_QUE_QUEDA = '''var TEMAS=window.MITOPIA_TEMAS,HT=document.documentElement;
 function pref(){try{return JSON.parse(localStorage.getItem("mitopia_pref")||"{}")||{}}catch(e){return{}}}
 /* el recado de JROV cuando puso un tema para todos: a quien ya eligió el suyo solo le interesa si es un evento */
 function nota(){var g=TEMAS.paraTodos();if(!g)return"";
-if(TEMAS.evento())return'<p class="piel-evento">🎉 JROV puso el tema <b>'+b(TEMAS.nombre(g.piel))+"</b> para todo Mitopía"+(g.hasta?" hasta el "+new Date(g.hasta).toLocaleString("es-MX",{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"}).replace(/\\.$/,""):"")+". Lo que elijas aquí se guarda y vuelve a verse cuando termine el evento.</p>";
+if(TEMAS.evento())return'<p class="piel-evento">🎉 JROV puso el tema <b>'+b(TEMAS.nombre(g.piel))+"</b> para todo Mitopía"+(g.hasta?" hasta el "+MITOPIA_VOZ.diaYHora(g.hasta):".")+" Lo que elijas aquí se guarda y vuelve a verse cuando termine el evento.</p>";
 return TEMAS.elegido()?"":'<p class="piel-evento">✨ Estás viendo el tema que JROV eligió para Mitopía: <b>'+b(TEMAS.nombre(g.piel))+"</b>. Si eliges otro, verás el tuyo.</p>"}
 '''
 

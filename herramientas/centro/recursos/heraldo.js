@@ -25,7 +25,7 @@
     a.id = "h" + n.id;
     cara.src = quien[1]; cara.alt = ""; cara.width = 50; cara.height = 50;
     pie.appendChild(document.createTextNode("Publicado por ")); pie.appendChild(crea("b", null, quien[0]));
-    pie.appendChild(document.createTextNode(" el " + cuando.slice(0, 10) + " a las " + cuando.slice(11) + " HM"));
+    pie.appendChild(document.createTextNode(" el " + MITOPIA_VOZ.diaYHora(cuando)));
     titulos.appendChild(crea("h3", null, n.titulo)); titulos.appendChild(pie);
     cab.appendChild(cara); cab.appendChild(titulos); a.appendChild(cab);
     if (n.entrada) { var entrada = crea("div", "verde"); entrada.appendChild(crea("b", null, n.entrada)); cuerpo.appendChild(entrada); }

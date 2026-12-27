@@ -17,7 +17,7 @@ corre('resonancias', async (navegador, pantalla) => {
   // La pista cuesta 500 MP y dice el lugar exacto.
   const antes = await partida(pagina);
   const regadera = libro.locator('.ts-hoja', { hasText: 'Regadera' });
-  assert.match(await regadera.textContent(), /algún rincón de Centro de Mitopía/);
+  assert.match(await regadera.textContent(), /algún rincón del Centro de Mitopía/);
   await regadera.locator('.ts-pista').click();
   assert.match(await libro.locator('.ts-hoja', { hasText: 'Regadera' }).textContent(), /Despierta en la Floristería/);
   assert.equal((await partida(pagina)).coins, antes.coins - 500);

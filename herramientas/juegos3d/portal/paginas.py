@@ -10,7 +10,7 @@ CORR = 'Flechas ← → para cambiar de carril, ↑ o la barra espaciadora para 
 AIRE = 'Flechas ← → para cambiar de carril y ↑ ↓ para subir o bajar. En el celular toca los lados para cambiar de carril, o desliza el dedo hacia arriba y abajo.'
 MOV = 'Muévete con las flechas ← → o toca la pantalla del lado al que quieras ir.'
 TAP = 'Toca la pantalla del juego (o haz clic) justo sobre cada uno.'
-RIT = 'Usa las flechas ← ↓ ↑ → o toca el carril de cada círculo cuando el dulce llegue a él.'
+RIT = 'Usa las flechas ← ↓ ↑ → o toca el carril de cada círculo cuando el %s llegue a él.'
 J = [  # id, tierra, nombre, segundos, controles
  ('vuelohada', 'isla', 'Vuelo de hadas', 70, AIRE), ('memoplaza', 'isla', 'Memorama de la plaza', 75, 'Toca o haz clic en dos cartas para voltearlas.'), ('rebotecoco', 'isla', 'Pelota de la aldea', 60, MOV),
  ('trineo', 'aurora', 'Trineo veloz', 70, CORR), ('patinaje', 'aurora', 'Patinaje en la laguna', 60, 'Usa las flechas para patinar hacia cualquier lado. En el celular mantén el dedo hacia donde quieras ir.'), ('juguetes', 'aurora', 'Bolas de nieve', 60, TAP),
@@ -18,8 +18,8 @@ J = [  # id, tierra, nombre, segundos, controles
  ('nado', 'coralina', 'Nado entre corales', 70, AIRE), ('coro', 'coralina', 'Coro de caracolas', 120, 'Toca las caracolas en orden, o usa las flechas: ← la rosa, ↑ la amarilla, ↓ la verde y → la morada.'), ('rebotelago', 'coralina', 'Conchas saltarinas', 60, 'Toca la pantalla o pulsa la barra espaciadora para detener la barra de fuerza.'),
  ('calaveritas', 'cempasuchil', 'Calaveritas traviesas', 60, TAP), ('fantasmas', 'cempasuchil', 'Linterna valiente', 60, TAP), ('espiritus', 'cempasuchil', 'Espíritus de colores', 60, TAP),
  ('guardianes', 'draco', 'Guardianes del castillo', 60, TAP), ('ascenso', 'draco', 'Torre del castillo', 60, MOV), ('luciernagas', 'draco', 'Luciérnagas del castillo', 60, TAP),
- ('petalos', 'dulce', 'Lluvia de dulces', 60, MOV), ('ritmo', 'dulce', 'Ritmo de caramelo', 60, RIT), ('torre', 'dulce', 'Torre de gelatina', 90, 'Toca la pantalla o pulsa la barra espaciadora para soltar cada gelatina.'),
- ('pelota', 'heroes', 'Gol de héroe', 60, 'Toca o haz clic dentro de la portería, justo donde quieras patear.'), ('saltos', 'heroes', 'Saltos de héroe', 60, 'Mantén presionado (con el dedo, el ratón o la barra espaciadora) y suelta para saltar.'), ('coco', 'heroes', 'Ritmo de tambores', 60, RIT),
+ ('petalos', 'dulce', 'Lluvia de dulces', 60, MOV), ('ritmo', 'dulce', 'Ritmo de caramelo', 60, RIT % 'dulce'), ('torre', 'dulce', 'Torre de gelatina', 90, 'Toca la pantalla o pulsa la barra espaciadora para soltar cada gelatina.'),
+ ('pelota', 'heroes', 'Gol de héroe', 60, 'Toca o haz clic dentro de la portería, justo donde quieras patear.'), ('saltos', 'heroes', 'Saltos de héroe', 60, 'Mantén presionado (con el dedo, el ratón o la barra espaciadora) y suelta para saltar.'), ('coco', 'heroes', 'Ritmo de tambores', 60, RIT % 'tambor'),
  ('memorama', 'oasis', 'Memorama del oasis', 75, 'Toca o haz clic en dos cartas para voltearlas.'), ('asteroides', 'oasis', 'Estrellas fugaces', 60, TAP), ('dunas', 'oasis', 'Carrera de dunas', 70, CORR),
 ]
 AYUDA = {}

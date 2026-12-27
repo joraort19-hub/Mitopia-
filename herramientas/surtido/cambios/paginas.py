@@ -21,7 +21,7 @@ import re
 from comun import catalogo, parches
 from comun.sitio import Sitio
 from comun.texto import sin_acentos
-from pasos import paginas
+from pasos import mapa_del_sitio, paginas
 
 from cambios import dato, recurso, reparto_de_hoy
 from reglas.catalogo import ACCESORIO
@@ -60,16 +60,6 @@ EN_PRIMEROS_PASOS: tuple[parches.Cambio, ...] = (
     ('dónde se compra la comida', 'Compra comida en el <a href="mercado.html">Mercado</a> y dásela desde tu',
      'Compra comida: la fruta está en el <a href="mercado.html">Supermercado</a>, el pan en la <a href="pastel.html">Panadería</a> '
      'y lo demás en <a href="biblia.html?ver=tiendas">la tienda que lo prepara</a>. Dásela desde tu'),
-)
-# El Supermercado tenía tres renglones en el Mapa del sitio, uno por pasillo.
-PASILLOS_DEL_SUPERMERCADO = '<li><a href="mercado-2.html">Supermercado de Nutro</a></li><li><a href="mercado-3.html">Supermercado de Nutro</a></li>'
-EN_EL_MAPA_DEL_SITIO: tuple[parches.Cambio, ...] = (
-    ('la Tienda de Magia con su nombre', '<li><a href="boutique.html">Boutique de Pelusi</a></li>', '<li><a href="boutique.html">Tienda de Magia de Pelusi</a></li>'),
-    ('el Centro de Arte con su nombre', '<li><a href="pinceles.html">Pinceles de Pincelito</a></li>', '<li><a href="pinceles.html">Centro de Arte de Pincelito</a></li>'),
-    ('la Biblia de Mitopía', '<li><a href="biblioteca.html">Biblioteca</a></li><li><a href="boutique.html">',
-     '<li><a href="biblia.html">Biblia de Mitopía</a></li><li><a href="biblioteca.html">Biblioteca</a></li><li><a href="boutique.html">'),
-    ('la Farmacia y el Baúl', '<li><a href="hallazgos.html">Libro de hallazgos</a></li>',
-     '<li><a href="farmacia.html">Farmacia del Dr. Herbita</a></li>\n<li><a href="curiosidades.html">El Baúl de las Curiosidades</a></li>\n<li><a href="hallazgos.html">Libro de hallazgos</a></li>'),
 )
 
 
@@ -224,7 +214,7 @@ def ejecuta(opciones) -> None:
     sitio.cambia('guia.html', lambda pagina: parches.aplica_cambios(pagina, EN_PRIMEROS_PASOS))
     sitio.cambia('estilo.html', con_las_rarezas)
     sitio.cambia('reabastecimiento.html', lambda pagina: parches.sustituye_entre(pagina, '<h2>¿Cuándo llegan objetos nuevos?</h2><div class="in">', '<p>Los reabastecimientos', recurso('reabastecimiento.html').strip()))
-    sitio.cambia('sitio.html', lambda pagina: parches.aplica_cambios(parches.quita(pagina, PASILLOS_DEL_SUPERMERCADO), EN_EL_MAPA_DEL_SITIO))
+    mapa_del_sitio.al_dia(sitio)
     sitio.cambia(sitio.unico('catalogo.*.js'), lambda guion: con_buscador(guion, de_las_paginas['buscador'], de_las_paginas['mudadas']))
     sitio.cambia(sitio.unico('datos.[0-9a-f]*.js'), lambda datos: catalogo.con_la_clave_de_la_copia(datos, version))
     print('paginas: %d tiendas en %d páginas, %d páginas mudadas' % (len(tabla['tiendas']), len({t['pagina'] for t in tabla['tiendas'].values()}), len(de_las_paginas['mudadas'])))

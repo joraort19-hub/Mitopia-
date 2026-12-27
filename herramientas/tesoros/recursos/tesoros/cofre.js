@@ -135,14 +135,14 @@
       const habilidad = HABILIDADES[ficha.familia], lugar = base.RUEDA.findIndex(([tierra]) => tierra === ficha.tierra);
       const vencida = lugar >= 0 ? base.RUEDA[(lugar + 1) % base.RUEDA.length][0] : '';
       return `<b>En el duelo:</b> fuerza ${ficha.nivel}${base.tesoroDe(ficha.id) ? ` (+${POR_TESORO} por ser un tesoro)` : ''}.` +
-        (vencida ? ` Suma ${VENTAJA} contra cartas de ${escapa(tierras[vencida])}.` : '') + ` <b>${habilidad.nombre}:</b> ${habilidad.dice}`;
+        (vencida ? ` Suma ${VENTAJA} contra cartas ${escapa(portal.enFrase('de', vencida))}.` : '') + ` <b>${habilidad.nombre}:</b> ${habilidad.dice}`;
     }
 
     function suRincon(ficha) {
       const lugar = rincones.rinconDe(ficha), eco = mio.ecos[ficha.id], seSabe = mio.pistas[ficha.id] && mio.pistas[ficha.id] <= Date.now();
       if (eco) return `<b>Su rincón:</b> despertó en ${escapa(rincones.nombreDe(lugar))}.`;
       if (seSabe) return `<b>Su rincón:</b> despierta en ${escapa(rincones.nombreDe(lugar))}. <a href="${rincones.direccionDe(lugar)}">Ir allá</a>`;
-      return `<b>Su rincón:</b> despierta en algún lugar de ${escapa(tierras[rincones.tierraDe(lugar)])}. <a href="resonancias.html">Ver el Libro de resonancias</a>`;
+      return `<b>Su rincón:</b> despierta en algún lugar ${escapa(portal.enFrase('de', rincones.tierraDe(lugar)))}. <a href="resonancias.html">Ver el Libro de resonancias</a>`;
     }
 
     function enCapsula(ficha) {
@@ -161,7 +161,7 @@
       const grado = `<p class="ts-grado"><b>${plural(historia.puntos, 'punto', 'puntos')} de historia</b>${historia.grado ? `: es una pieza <b>${historia.grado}</b> y vale ${historia.porHistoria} % más` : ''}. ` +
         (siguiente ? `Con ${siguiente[0]} será «${siguiente[2]}» (+${siguiente[1]} %).` : 'Ya no hay grado más alto.') + '</p>';
       const renglones = hoja && hoja.n.length ? `<ol class="ts-bitacora">${[...hoja.n].reverse().map(([dia, tipo, dato]) => `<li><time datetime="${escapa(dia)}">${base.fechaLarga(dia)}</time>` +
-        `<span>${escapa(base.SUCESOS[tipo] ? base.SUCESOS[tipo].cuenta(dato, tierras) : '')}</span></li>`).join('')}</ol>` :
+        `<span>${escapa(base.SUCESOS[tipo] ? portal.conArticulos(base.SUCESOS[tipo].cuenta(dato, tierras)) : '')}</span></li>`).join('')}</ol>` :
         '<p class="nota">Todavía no ha vivido nada contigo. Llévala de expedición, gana un duelo con ella o despiértala en su rincón.</p>';
       return `${cuentas ? `<p class="ts-nota">${cuentas.charAt(0).toUpperCase() + cuentas.slice(1)}.</p>` : ''}${grado}${renglones}`;
     }

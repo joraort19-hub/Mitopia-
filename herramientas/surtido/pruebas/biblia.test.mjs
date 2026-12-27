@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const fuente = readFileSync(new URL('../recursos/biblia.js', import.meta.url), 'utf8');
+const voz = readFileSync(new URL('../../voz/recursos/voz.pref.js', import.meta.url), 'utf8');
 const window = {};
+new Function('window', voz)(window);
 new Function('window', fuente)(window);
 const { reglasCon, sinAcentos, enLista } = window.MITOPIA_BIBLIA;
 
@@ -24,6 +26,7 @@ const NOMBRES = {
 const mundo = {
   nombres: () => NOMBRES,
   tierras: { isla: 'Centro de Mitopía', draco: 'Isla Draco', dulce: 'Villa Dulce' },
+  enFrase: window.MITOPIA_VOZ.lugar,
   tiendas: TIENDAS,
   giros: { fresco: ['com', 'Frutas'], manjar: ['com', 'Manjares'], magia: ['acc', 'Objetos mágicos'], armas: ['acc', 'Escudos y espadas'], ropa: ['acc', 'Capas y abrigos'], juguete: ['acc', 'Juguetes'], cuarto: ['pz', 'Piezas para tu cuarto'] },
   donde: (tipo, id) => ({ 'com:manzana': ['mercado'], 'com:pz_oro': ['forja'], 'com:nectar': ['bazar'], 'acc:varita': ['magia'], 'acc:vara': ['magia'], 'acc:escudo': ['forja'], 'acc:capa': ['puesto'], 'acc:trompo': ['juguetes', 'dragon'], 'pz:silla': ['mercado'], 'pz:carta': ['mercado'] }[`${tipo}:${id}`] || []),

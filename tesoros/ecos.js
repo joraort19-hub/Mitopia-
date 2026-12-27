@@ -26,7 +26,7 @@
     mercado: ['mercado', 'el Supermercado', ['mochilas', 'oficios'], ['Una fila de manzanas rueda por el pasillo y se detiene formando una flecha.', 'La báscula marca un peso aunque no tiene nada encima.']],
     pastel: ['pastel', 'la Panadería', ['mochilas', 'juguetes'], ['El horno hace «¡pum!» y sale un panecillo con una carita sonriente.', 'El azúcar glas del mostrador se levanta en una nubecita y dibuja un corazón.']],
     bazar: ['bazar', 'el Bazar', ['guias', 'joyas', 'defensas'], ['En el fondo de un baúl de Kiko algo responde con el mismo brillo.', 'Una alfombra enrollada se desenrolla sola y enseña un bordado que parece mapa.']],
-    adoptar: ['adoptar', 'la Tienda de Mascotas', ['juguetes', 'abrigos'], ['Todas las criaturas del refugio se asoman al mismo tiempo, curiosas.', 'Un cascabel suena debajo de una camita y de ahí sale rodando una canica.']],
+    adoptar: ['adoptar', 'la Tienda de Mascotas', ['juguetes', 'abrigos'], ['Todos los Mitpets del refugio se asoman al mismo tiempo, llenos de curiosidad.', 'Un cascabel suena debajo de una camita y de ahí sale rodando una canica.']],
     jardin: ['jardin', 'la Floristería', ['oficios', 'alas', 'luces'], ['Una flor que estaba cerrada se abre de golpe y suelta una mariposa de luz.', 'La tierra de una maceta se mueve y asoma un brote que no estaba sembrado.']],
     fuente: ['fuente', 'la Piscina Arcoíris', ['alas', 'abrigos'], ['El agua salpica hacia arriba y deja en el aire un arcoíris chiquito.', 'Una burbuja de siete colores sube despacio y estalla en confeti.']],
     noticias: ['noticias', 'El Heraldo', ['guias', 'oficios', 'instrumentos'], ['La imprenta echa a andar sola y saca una hoja con un titular: «¡Despertó un tesoro!».', 'Don Sabio levanta la vista de su periódico y asiente, como si ya lo supiera.']],
@@ -156,7 +156,7 @@
     o24_caracola_marina: ['coralina-casitas-de-concha', 'Soplas tu caracola marina frente a las Casitas de concha y todas las ventanas se abren. Los vecinos salen a ver quién llama al mar.'],
     o24_cana_de_pescar: ['coralina-fonda-de-las-algas', 'Tu caña de pescar se dobla en la Fonda de las algas: algo picó en la sopa del día. Es una cuchara de plata, perdida hace cien años.'],
     o24_martillo_de_herrero: ['caldera-taller-del-hojalatero', 'Tu martillo de herrero golpea solo en el Taller del Hojalatero: tres golpes y un pajarito de hojalata echa a volar por la ventana.'],
-    o24_mapa_del_tesoro: ['oasis-caravana-errante', 'La equis de tu mapa del tesoro se mueve sola hasta quedar justo donde estás parado, junto a la Caravana errante. Los camellos ya lo sabían.'],
+    o24_mapa_del_tesoro: ['oasis-caravana-errante', 'La equis de tu mapa del tesoro se mueve sola hasta quedar justo bajo tus pies, junto a la Caravana errante. Los camellos ya lo sabían.'],
     o24_pluma_y_sello_del_juez: ['caldera-casa-del-consejo', 'Tu pluma firma sola un pergamino en la Casa del Consejo y el sello cae encima con un golpe seco. Desde hoy es ley: los domingos se desayuna postre.'],
     o24_mapa_de_corteza_que_se_revela: ['arbol', 'Acercas tu mapa de corteza al tronco del Gran Árbol y las líneas se unen con las de la madera. El mapa no enseñaba un camino: enseñaba el Árbol por dentro.'],
   };

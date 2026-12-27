@@ -389,7 +389,7 @@
   "nombre": "Criaturas del frío",
   "bloque": "Interiores · Aldea Aurora",
   "detalle": "Aldea Aurora · Edificio con tendero · tanda 4 «Bajo la aurora boreal»",
-  "desc": "Qué se ve: Pabellón de naturalista: vitrinas con dibujos de criaturas, herbario de flores de nieve, un globo terráqueo y un gran libro abierto sobre un atril. | Debe tener: Gran libro abierto en atril; Láminas de criaturas en la pared; Herbario con flores de nieve; Globo terráqueo; Lupa y cuaderno de campo | De fuera hacia adentro: Por fuera es una casa redonda con domo nevado: el techo interior es esa cúpula de vigas. | Efecto: Las páginas del libro pasan solas; luz de lámpara verde. | Abre en el juego: Enciclopedia de Mitpets | Tendero: Profe Escarcha · especie sugerida: Aullo (lobo) · frase: «Hay una criatura para cada corazón.»"
+  "desc": "Qué se ve: Pabellón de naturalista: vitrinas con dibujos de criaturas, herbario de flores de nieve, un globo terráqueo y un gran libro abierto sobre un atril. | Debe tener: Gran libro abierto en atril; Láminas de criaturas en la pared; Herbario con flores de nieve; Globo terráqueo; Lupa y cuaderno de campo | De fuera hacia adentro: Por fuera es una casa redonda con domo nevado: el techo interior es esa cúpula de vigas. | Efecto: Las páginas del libro pasan solas; luz de lámpara verde. | Abre en el juego: Enciclopedia de Mitpets | Tendero: Profe Escarcha · especie sugerida: Aullo (lobo) · frase: «Hay un Mitpet para cada corazón.»"
  },
  "int-aurora-grutas-de-hielo": {
   "paq": 2,
@@ -509,7 +509,7 @@
   "nombre": "Taller submarino",
   "bloque": "Interiores · Ciudad Coralina",
   "detalle": "Ciudad Coralina · Edificio con tendero · tanda 7 «Tesoros del arrecife»",
-  "desc": "Qué se ve: Estudio de pintura bajo el agua: caballetes de coral, paletas de concha, pinturas que flotan como nubes de tinta de pulpo. | Debe tener: Caballetes de coral; Paletas de concha nacarada; Nubes de tinta de colores; Frascos de pigmento; Cuadros de paisajes marinos | De fuera hacia adentro: Por fuera es una casa-submarino de latón con hélice dentro de una cueva: ojos de buey, remaches y la hélice en la pared. | Efecto: Las nubes de tinta se mezclan lentamente. | Abre en el juego: Pinceles | Tendero: Tintín · especie sugerida: Nébulo (gatito con branquias de ajolote) · frase: «¡Pinta a tu criatura con el color del mar!»"
+  "desc": "Qué se ve: Estudio de pintura bajo el agua: caballetes de coral, paletas de concha, pinturas que flotan como nubes de tinta de pulpo. | Debe tener: Caballetes de coral; Paletas de concha nacarada; Nubes de tinta de colores; Frascos de pigmento; Cuadros de paisajes marinos | De fuera hacia adentro: Por fuera es una casa-submarino de latón con hélice dentro de una cueva: ojos de buey, remaches y la hélice en la pared. | Efecto: Las nubes de tinta se mezclan lentamente. | Abre en el juego: Pinceles | Tendero: Tintín · especie sugerida: Nébulo (gatito con branquias de ajolote) · frase: «¡Pinta a tu Mitpet con el color del mar!»"
  },
  "int-coralina-refugio-del-arrecife": {
   "paq": 3,
@@ -581,7 +581,7 @@
   "nombre": "Tianguis de la Ofrenda",
   "bloque": "Interiores · Pueblo Cempasúchil",
   "detalle": "Pueblo Cempasúchil · Edificio con tendero · tanda 9 «Pociones, pan y luna»",
-  "desc": "Qué se ve: Mercado techado con lonas de colores y puestos de fruta, flores y velas. Pasillo de piso de barro. | Debe tener: Lonas de colores; Puestos de fruta y flores; Velas en cajas; Básculas y canastos; Papel picado arriba | De fuera hacia adentro: Los mismos puestos de toldos de colores del mapa, vistos desde adentro del pasillo. | Efecto: Papel picado que se mece. | Abre en el juego: Mercado | Tendero: Marchanta Tula · especie sugerida: Kipo (ardilla rayada) · frase: «¡Pásele, pásele, marchante!»"
+  "desc": "Qué se ve: Mercado techado con lonas de colores y puestos de fruta, flores y velas. Pasillo de piso de barro. | Debe tener: Lonas de colores; Puestos de fruta y flores; Velas en cajas; Básculas y canastos; Papel picado arriba | De fuera hacia adentro: Los mismos puestos de toldos de colores del mapa, vistos desde adentro del pasillo. | Efecto: Papel picado que se mece. | Abre en el juego: Mercado | Tendero: Marchanta Tula · especie sugerida: Kipo (ardilla rayada) · frase: «¡Pásale, pásale, que hay de todo!»"
  },
  "int-cempasuchil-dulceria-calaverita": {
   "paq": 3,
@@ -661,7 +661,7 @@
   "nombre": "Fonda del Fogón",
   "bloque": "Interiores · Caldera de Engranes",
   "detalle": "Caldera de Engranes · Edificio con tendero · tanda 12 «Hilos, fogones y cristales»",
-  "desc": "Qué se ve: Fonda con fogones, comales y canastas de comida; estantes de frascos y ristras de chiles. | Debe tener: Fogones con ollas; Comal con tortillas; Ristras colgadas; Estantes con frascos; Barra con bancos | De fuera hacia adentro: Por fuera es una estufa gigante de hierro verde con olla humeante. | Efecto: Fuego y vapor. | Abre en el juego: Mercado | Tendero: Doña Brasa · especie sugerida: Gordis (dragón) · frase: «¡Siéntese, que ya está la comida!»"
+  "desc": "Qué se ve: Fonda con fogones, comales y canastas de comida; estantes de frascos y ristras de chiles. | Debe tener: Fogones con ollas; Comal con tortillas; Ristras colgadas; Estantes con frascos; Barra con bancos | De fuera hacia adentro: Por fuera es una estufa gigante de hierro verde con olla humeante. | Efecto: Fuego y vapor. | Abre en el juego: Mercado | Tendero: Doña Brasa · especie sugerida: Gordis (dragón) · frase: «¡Siéntate, que ya está la comida!»"
  },
  "int-caldera-sastreria-de-tuercas": {
   "paq": 3,
@@ -741,7 +741,7 @@
   "nombre": "Palacio de los Héroes",
   "bloque": "Interiores · Ciudad de los Héroes",
   "detalle": "Ciudad de los Héroes · Edificio con tendero · tanda 14 «Mármol, laurel y mar»",
-  "desc": "Qué se ve: Gran salón del trono con columnas de mármol, estatuas de héroes criatura en pose victoriosa, vitrinas de trofeos y coronas de laurel. Al fondo, un podio de tres escalones. | Debe tener: Columnas de mármol con capiteles dorados; Estatuas de héroes criatura; Vitrinas de trofeos y medallas; Podio de tres escalones; Alfombra roja y estandartes | De fuera hacia adentro: Por fuera es un palacio de columnas con cúpulas doradas y fuentes: repite las cúpulas. | Efecto: Destellos en los trofeos; los estandartes ondean. | Abre en el juego: Salón de la fama (récords) | Tendero: General Laurel · especie sugerida: Peco (dinosaurio) · frase: «¡Supera tu récord y entra a la historia!»"
+  "desc": "Qué se ve: Gran salón del trono con columnas de mármol, estatuas de Mitpets héroes en pose victoriosa, vitrinas de trofeos y coronas de laurel. Al fondo, un podio de tres escalones. | Debe tener: Columnas de mármol con capiteles dorados; Estatuas de héroes criatura; Vitrinas de trofeos y medallas; Podio de tres escalones; Alfombra roja y estandartes | De fuera hacia adentro: Por fuera es un palacio de columnas con cúpulas doradas y fuentes: repite las cúpulas. | Efecto: Destellos en los trofeos; los estandartes ondean. | Abre en el juego: Salón de la fama (récords) | Tendero: General Laurel · especie sugerida: Peco (dinosaurio) · frase: «¡Supera tu récord y entra a la historia!»"
  },
  "int-heroes-templo-de-las-musas": {
   "paq": 4,

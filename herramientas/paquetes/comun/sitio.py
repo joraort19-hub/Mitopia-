@@ -34,8 +34,8 @@ class Sitio:
         return self.escribe(relativa, cambio(self.lee(relativa)))
 
     def archivos(self, patron: str) -> list[str]:
-        """Archivos del sitio que cumplen un patrón («juego-*.html»), como rutas relativas y en orden."""
-        return sorted(os.path.relpath(ruta, self.raiz) for ruta in glob.glob(self.ruta(patron)))
+        """Archivos del sitio que cumplen un patrón («juego-*.html», «secretos/**/*.js»), como rutas relativas y en orden."""
+        return sorted(os.path.relpath(ruta, self.raiz) for ruta in glob.glob(self.ruta(patron), recursive=True))
 
     def unico(self, patron: str) -> str:
         """El único archivo que cumple el patrón: sirve para los que llevan huella («portal.*.css»)."""

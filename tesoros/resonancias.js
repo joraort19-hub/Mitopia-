@@ -126,10 +126,10 @@
     }
 
     function hojaDormida(ficha) {
-      const lugar = reglas.rinconDe(ficha), tierra = portal.tierras[reglas.tierraDe(lugar)], viajera = base.quienLaLleva(ficha.id);
+      const lugar = reglas.rinconDe(ficha), tierra = portal.enFrase('de', reglas.tierraDe(lugar)), viajera = base.quienLaLleva(ficha.id);
       let pista;
       if (seSabeSuRincon(ficha.id)) pista = `<span>Despierta en <b>${escapa(reglas.nombreDe(lugar))}</b>.</span>${viajera ? `<small class="nota">Ahora está de viaje con ${escapa(viajera.name)}.</small>` : `<a class="btn chico verde-b" href="${escapa(reglas.direccionDe(lugar))}">Ir</a>`}`;
-      else pista = `<span>Despierta en algún rincón de <b>${escapa(tierra)}</b>.</span><button type="button" class="chico ts-pista" data-id="${escapa(ficha.id)}">Pista · ${portal.numero(PISTA)} MP</button>`;
+      else pista = `<span>Despierta en algún rincón <b>${escapa(tierra)}</b>.</span><button type="button" class="chico ts-pista" data-id="${escapa(ficha.id)}">Pista · ${portal.numero(PISTA)} MP</button>`;
       return `<li class="ts-hoja dormida">${portal.icono(ficha.id, 48)}<div><b class="ts-nombre">${escapa(ficha.nombre)}</b>${pista}</div></li>`;
     }
 

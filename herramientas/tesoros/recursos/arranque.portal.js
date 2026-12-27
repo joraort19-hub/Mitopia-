@@ -167,6 +167,9 @@ function $tesoros() {
   function puerta() {
     return {
       cuenta: x, pagina: _, id: A, consulta: R, datos: h, tierras: $tt, lugar: lugar,
+      /* «de la Caldera de Engranes», «al Centro de Mitopía»: el nombre de una tierra dentro de una frase. */
+      enFrase: function (preposicion, tierra) { return MITOPIA_VOZ.lugar(preposicion, $tt[tierra]); },
+      conArticulos: function (texto) { return MITOPIA_VOZ.conArticulos(texto); },
       partida: function () { return c; },
       guarda: function () { return Le(); },
       hoy: D, azar: X, escapa: b, numero: q, uno: p, todos: O,
@@ -175,7 +178,7 @@ function $tesoros() {
       tiendasDe: function (id) {
         return $surtido.reglas.donde("acc", id).map(function (clave) {
           var tienda = $surtido.reglas.tienda(clave);
-          return { nombre: tienda.nombre, tierra: $surtido.nombreDeTierra(tienda.tierra), enlace: $surtido.reglas.direccion(clave), deVezEnCuando: $surtido.reglas.venta("acc", id) === "leyenda" };
+          return { nombre: tienda.nombre, tierra: $surtido.conArticulo(tienda.tierra), enlace: $surtido.reglas.direccion(clave), deVezEnCuando: $surtido.reglas.venta("acc", id) === "leyenda" };
         });
       },
       retrato: ne, pintaRetratos: ke,

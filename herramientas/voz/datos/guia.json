@@ -1,0 +1,98 @@
+[
+ {
+  "regla": "Quien vive contigo es un Mitpet",
+  "patron": "\\b[Cc]riaturas?\\b",
+  "en_vez": "el Mitpet, los Mitpets",
+  "noticias_desde": "24.5",
+  "permitido": [
+   {"texto": "criaturas míticas kawaii", "porque": "es el lema del sitio"},
+   {"texto": "cuidar criaturas, los Mitpets", "porque": "así se presentan a quien no juega"},
+   {"texto": "criaturas inventadas", "porque": "dice de qué clase son los originales de Mitopía"},
+   {"texto": "[Cc]riaturas del frío", "porque": "es el nombre de un lugar"},
+   {"en": "^secretos/historias/aurora\\.js$", "porque": "la historia del refugio trata de un ser que nadie ha visto, no de un Mitpet"},
+   {"texto": "vitrinas con dibujos de criaturas", "porque": "son láminas de naturalista"},
+   {"texto": "Carrusel de criaturas en caja de música", "porque": "es el nombre de un objeto de JROV"},
+   {"texto": "Nuestras criaturas ya tienen nombre oficial", "porque": "es la noticia en la que cambiaron de nombre"},
+   {"en": "^portal\\.js$", "texto": "img\\[data-pet\\].*|adviento casa criaturas cuarto", "porque": "es código"}
+  ]
+ },
+ {
+  "regla": "«Mitpet» es masculino",
+  "patron": "\\b(?:[Ll]as?|[Uu]nas?|[Tt]odas|[Ee]sas?|[Ee]stas?|[Nn]uestras?|[Oo]tras?|[Mm]uchas) Mitpets?\\b|\\b(?:es|está|anda|quedó) (?:muy |más )?(?:adulta|cansada|contenta|despeinada|sucia)\\b",
+  "en_vez": "el Mitpet, un Mitpet, los Mitpets; con el nombre de uno, algo que sirva para cualquiera: «tiene sueño», «es mayor»",
+  "noticias_desde": "24.5"
+ },
+ {
+  "regla": "El mismo saludo para todas las personas",
+  "patron": "(?<!\\bla )(?<!\\bde )\\b[Bb]ienvenid[oa]s?\\b",
+  "en_vez": "«¡Hola!» o «Te damos la bienvenida»",
+  "permitido": [
+   {"texto": "\\ABienvenida\\Z|Salón de juegos y Bienvenida", "porque": "es el nombre de una sala de la Plaza"},
+   {"texto": "todas las personas son bienvenidas", "porque": "incluye a cualquiera"}
+  ]
+ },
+ {
+  "regla": "De tú, nunca de usted",
+  "patron": "\\b[Uu]sted\\b|\\b(?:[Ss]iénte|[Pp]áse|[Ll]léve|[Pp]ruébe|[Vv]éa|[Mm]íre|[Ee]scója)(?:se|le|lo|la)\\b",
+  "en_vez": "el tú: «siéntate», «pásale», «llévatelo»"
+ },
+ {
+  "regla": "Los Mitopuntos se escriben MP",
+  "patron": "(?<![\\w+/=])\\d[\\d,.]* ?M(?![\\w+/=])",
+  "en_vez": "«1,500 MP»; en una frase, «Mitopuntos»"
+ },
+ {
+  "regla": "Los miles llevan coma",
+  "patron": "(?<![\\w.,#+/=-])[1-9]\\d{4,}(?![\\w%+/=])",
+  "en_vez": "«10,000»",
+  "noticias_desde": "24.5"
+ },
+ {
+  "regla": "Las fechas se dicen con palabras",
+  "patron": "\\b\\d{4}-\\d\\d-\\d\\d\\b|\\b\\d{1,2}/\\d{1,2}/\\d{2,4}\\b",
+  "en_vez": "«27 de diciembre»; en una tabla, «27 dic»"
+ },
+ {
+  "regla": "Las horas se dicen como se platican",
+  "patron": "(?<![\\d:T])(?:0\\d|1[3-9]|2[0-3]):[0-5]\\d\\b|\\d ?(?:am|pm|AM|PM|hrs?|a\\.m\\.|p\\.m\\.)(?!\\w)|\\bHM\\b",
+  "en_vez": "«7:12 a. m.»"
+ },
+ {
+  "regla": "Los lugares, con su artículo",
+  "patron": "\\b(?:de|a|en|por|la) (?:Centro de Mitopía|Oasis Espejismo)\\b|\\b(?:de|a|en|por) (?:Caldera de Engranes|Ciudad de los Héroes)\\b",
+  "en_vez": "«el Centro de Mitopía», «la Caldera de Engranes», «la Ciudad de los Héroes», «el Oasis Espejismo»"
+ },
+ {
+  "regla": "Cada cosa, con su nombre de hoy",
+  "patron": "[íÍ]conos?\\b|\\b[Mm]inijuegos?\\b|\\bMitopía Central\\b|\\bIsla del Gran Árbol\\b|\\bOasis Dorado\\b|\\bNébulo\\b|\\bPipin\\b|\\bBoutique\\b",
+  "en_vez": "icono, juego, mapa del mundo, Centro de Mitopía, Oasis Espejismo, Nebulo, Pipín, Tienda de Magia",
+  "noticias_desde": "24.5",
+  "permitido": [
+   {"texto": "donde antes decía «Isla del Gran Árbol»", "porque": "es la noticia en la que cambió de nombre"}
+  ]
+ },
+ {
+  "regla": "Las rarezas, con un solo nombre",
+  "patron": "\\AComún\\Z|\\bde Común\\b",
+  "en_vez": "«Normal»: es el primer nivel de los objetos y de los pedazos de platillo"
+ },
+ {
+  "regla": "Sin rayas a media frase",
+  "patron": "—",
+  "en_vez": "coma, punto o dos puntos",
+  "noticias_desde": "24.5",
+  "permitido": [
+   {"en": "^secretos/", "porque": "en las historias, la raya dice quién habla"}
+  ]
+ },
+ {
+  "regla": "Los signos, completos y de los nuestros",
+  "patron": "\\.\\.\\.|[“”]|\\w  +\\w|(?:\\A|[.!»…] )[A-ZÁÉÍÓÚÑ][^¿?.!]{3,}\\?|(?:\\A|[.?»…] )[A-ZÁÉÍÓÚÑ][^¡!.?]{3,}!",
+  "en_vez": "«…», comillas «», y ¿ ¡ al empezar"
+ },
+ {
+  "regla": "Los ordinales llevan punto",
+  "patron": "\\b\\d+(?:er|era|ro|do|da|ra|vo|va|to|ta)\\b|\\d[ºª]",
+  "en_vez": "«1.er», «2.º», «3.ª»"
+ }
+]

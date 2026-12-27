@@ -104,7 +104,7 @@
   var TONOS = [["info", "📢 Aviso"], ["fiesta", "🎉 Fiesta"], ["alerta", "⚠️ Importante"]];
   /* la hora de México como la escribe un campo de fecha: 2026-12-27T09:30 */
   function paraElCampo(cuando) { return new Date(cuando).toLocaleString("sv-SE", { timeZone: HORA_DE_MEXICO }).replace(" ", "T").slice(0, 16); }
-  function enMexico(cuando) { return new Date(cuando).toLocaleString("es-MX", { timeZone: HORA_DE_MEXICO, weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }); }
+  function enMexico(cuando) { return new Date(cuando).toLocaleString("es-MX", { timeZone: HORA_DE_MEXICO, weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).replace(/\s?([ap])\.\s?m\./, "\u00a0$1.\u00a0m."); }
 
   function calendario(u) {
     var h = u.h, c = u.caja("Calendario de eventos"), lista = h("div", { class: "mn-eventos" }), formulario = h("div");

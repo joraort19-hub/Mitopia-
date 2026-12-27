@@ -1,10 +1,10 @@
-MITOPÍA · MUNDO VIRTUAL CLÁSICO (v27.8)
+MITOPÍA · MUNDO VIRTUAL CLÁSICO (v27.9)
 ===================================
 
 Qué es
   Un mundo virtual de páginas completas al estilo de los portales de mascotas de los 2000:
-  estandarte ilustrado, menús desplegables, tiendas con tendera, mapas para tocar
-  y minijuegos dentro de su página. Cada clic carga una página nueva.
+  estandarte ilustrado, menús desplegables, tiendas con quien las atiende, mapas para tocar
+  y juegos dentro de su página. Cada clic carga una página nueva.
 
 Cómo abrirlo
   - En tu computadora: doble clic en index.html (se abre en tu navegador).
@@ -30,7 +30,7 @@ Centro de mando
   - La sesión de JROV dura mientras la pestaña esté abierta.
 
 Carpetas
-  motor/      el dibujante de criaturas y los minijuegos (se abre oculto dentro de las páginas)
+  motor/      el dibujante de los Mitpets y los juegos en 2D (se abre oculto dentro de las páginas)
   img/        ilustraciones, hojas de objetos y GIF
   fuentes/    licencias de las letras (SIL Open Font License); las letras van dentro del CSS
   *.br        copias comprimidas con Brotli para servidores que las sirven directamente (opcionales)

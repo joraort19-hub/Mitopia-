@@ -129,8 +129,8 @@
       var cab = caja(soy ? "Así te ven los demás" : "Perfil de " + p.nick), fila = el("div", "jug-perfil"); cab.appendChild(fila);
       var im = el("img"); im.alt = (p.criatura && p.criatura.name) || ""; im.width = 200; im.height = 200; N.retrato(p.criatura, im); fila.appendChild(im);
       var dd = el("div"); fila.appendChild(dd);
-      dd.appendChild(el("h3", null, p.nick)); dd.appendChild(el("p", null, "Nivel " + p.nivel + " · " + p.criaturas + (p.criaturas === 1 ? " criatura" : " criaturas") + (p.criatura ? " · con " + p.criatura.name : "")));
-      dd.appendChild(el("p", "plz-nota", enl ? "🟢 En línea ahora: " + (enl.t || enl.p) : "Visto " + hace(p.visto) + " · en Mitopía desde " + new Date(p.creado).toLocaleDateString("es-MX")));
+      dd.appendChild(el("h3", null, p.nick)); dd.appendChild(el("p", null, "Nivel " + p.nivel + " · " + p.criaturas + (p.criaturas === 1 ? " Mitpet" : " Mitpets") + (p.criatura ? " · con " + p.criatura.name : "")));
+      dd.appendChild(el("p", "plz-nota", enl ? "🟢 En línea ahora: " + (enl.t || enl.p) : "Visto " + hace(p.visto) + " · en Mitopía desde el " + MITOPIA_VOZ.dia(p.creado)));
       if (p.lema) dd.appendChild(el("p", "jug-lema", "«" + N.amable(p.lema, 80) + "»"));
       if (soy) {
         var fl = el("form", "plz-form"), il = el("input"); il.maxLength = 80; il.value = p.lema || ""; il.placeholder = "Tu lema (lo verán los demás)"; il.setAttribute("aria-label", "Tu lema");
@@ -175,7 +175,7 @@
   function regalar(C, YO, p) {
     var g = caja("Enviar un regalo a " + p.nick), L = N.local(), d = window.MITOPIA_CLASICA.lee(L.uid) || {}, inv = d.inv || {};
     var ids = Object.keys(inv).filter(function (k) { return (inv[k] | 0) > 0 && (MD.com || {})[k]; });
-    if (!ids.length) { g.appendChild(el("p", "plz-nota", "No tienes comida en tu mochila para regalar. Consigue algo en el mercado o en las diarias.")); return; }
+    if (!ids.length) { g.appendChild(el("p", "plz-nota", "No tienes comida en tu mochila para regalar. Consigue algo en el Supermercado o en las diarias.")); return; }
     var f = el("form", "jug-regalo"), s = el("select"); s.setAttribute("aria-label", "Objeto");
     ids.forEach(function (k) { var o = el("option", null, nombreObjeto(k) + " (tienes " + inv[k] + ")"); o.value = k; s.appendChild(o); });
     var cn = el("select"); cn.setAttribute("aria-label", "Cantidad"); [1, 2, 3, 4, 5].forEach(function (n) { var o = el("option", null, "× " + n); o.value = n; cn.appendChild(o); });

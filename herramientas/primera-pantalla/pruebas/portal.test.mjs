@@ -22,8 +22,8 @@ const HORA = 36e5, DIA = 24 * HORA, AHORA = Date.UTC(2026, 11, 27, 18, 0, 0);
 
 const cabecera = monta('cabecera.portal.js', ['$pestanasDeAbajo', '$barraDeAbajoNoVa']);
 
-test('con cuenta, la barra lleva a Inicio, Criatura, Mochila, Mapa y Menú', () => {
-  assert.deepEqual(cabecera.$pestanasDeAbajo(true).map((pestana) => pestana.nombre), ['Inicio', 'Criatura', 'Mochila', 'Mapa', 'Menú']);
+test('con cuenta, la barra lleva a Inicio, Mitpet, Mochila, Mapa y Menú', () => {
+  assert.deepEqual(cabecera.$pestanasDeAbajo(true).map((pestana) => pestana.nombre), ['Inicio', 'Mitpet', 'Mochila', 'Mapa', 'Menú']);
 });
 
 test('de visita, la barra cambia la criatura y la mochila por Juegos y Entrar', () => {
@@ -43,7 +43,10 @@ test('la barra no va en las páginas de juego ni al entrar', () => {
 
 // ------------------------------------------------------------ «Hoy en Mitopía»
 
-const portada = monta('portada.portal.js', ['$hoyFalta', '$hoyDe', '$hoyTarjetas', '$hoySaludo']);
+const ventana = {};
+new Function('window', readFileSync(new URL('../../voz/recursos/voz.pref.js', import.meta.url), 'utf8'))(ventana);
+const { MITOPIA_VOZ } = ventana;
+const portada = monta('portada.portal.js', ['$hoyFalta', '$hoyDe', '$hoyTarjetas', '$hoySaludo'], { MITOPIA_VOZ });
 const TIERRAS = { isla: 'Centro de Mitopía', aurora: 'Aldea Aurora' };
 const partida = (cambios = {}) => ({ viajes: [], regresos: [], macetas: [], caja: 0, misiones: [], diarias: 0, fiestas: [], aventuras: {},
   ultimaAventura: '', tierras: TIERRAS, companera: 'Grifito', ...cambios });
@@ -58,9 +61,10 @@ test('lo que falta se dice corto: minutos, horas y días', () => {
   assert.equal(portada.$hoyFalta(2 * DIA), '2 días');
 });
 
-test('el Centro lleva «del» y las demás tierras «de»', () => {
+test('cada tierra lleva su artículo, si lo tiene', () => {
   assert.equal(portada.$hoyDe('Centro de Mitopía'), 'del Centro de Mitopía');
   assert.equal(portada.$hoyDe('Aldea Aurora'), 'de Aldea Aurora');
+  assert.equal(portada.$hoyDe('Caldera de Engranes'), 'de la Caldera de Engranes');
 });
 
 test('«lo que volvió»: primero la expedición que regresó hoy, con lo que trajo', () => {

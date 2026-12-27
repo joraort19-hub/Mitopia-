@@ -16,6 +16,7 @@ otras herramientas: después de este paso se corren los que dice LEEME.md. Se pu
 """
 from comun import catalogo, parches
 from comun.sitio import Sitio
+from pasos import mapa_del_sitio
 
 from cambios import dato
 
@@ -82,11 +83,6 @@ def cambia_el_menu(marco: str) -> str:
     return parches.reemplaza(marco, SUPERMERCADO, SUPERMERCADO + EN_TIENDAS)
 
 
-PASAPORTE = '<li><a href="pasaporte.html">Pasaporte y medallas</a></li>'
-EN_EL_MAPA_DEL_SITIO: tuple[parches.Cambio, ...] = (
-    ('la Panadería, en orden alfabético',
-     PASAPORTE + '<li><a href="pastel.html">Pastel gigante</a></li>', '<li><a href="pastel.html">%s</a></li>%s' % (PANADERIA, PASAPORTE)),
-)
 # La noticia de noviembre se queda como se publicó; solo deja de llevar a donde ya no hay rebanada.
 EN_EL_HERALDO: tuple[parches.Cambio, ...] = (
     ('la noticia que estrenó el Pastel gigante', 'rebanada del <a href="pastel.html">Pastel gigante</a>', 'rebanada del Pastel gigante'),
@@ -103,7 +99,7 @@ def ejecuta(opciones) -> None:
     sitio.cambia('pastel.html', cambia_la_panaderia)
     sitio.cambia('comedor.html', cambia_el_comedor)
     sitio.cambia(sitio.unico('marco.*.js'), cambia_el_menu)
-    sitio.cambia('sitio.html', lambda pagina: parches.aplica_cambios(pagina, EN_EL_MAPA_DEL_SITIO))
+    mapa_del_sitio.al_dia(sitio)
     sitio.cambia('heraldo-2026-11.html', lambda pagina: parches.aplica_cambios(pagina, EN_EL_HERALDO))
     sitio.cambia(sitio.unico('datos.[0-9a-f]*.js'), lambda datos: catalogo.con_la_clave_de_la_copia(datos, dato('version')['version']))
     print('quita: el Pastel gigante salió de las diarias y del Comedor; pastel.html es la ' + PANADERIA)

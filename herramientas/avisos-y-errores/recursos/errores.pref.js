@@ -30,7 +30,7 @@ window.MITOPIA_ESTADO = (function () {
     },
     "sin-senal": {
       titulo: "Se fue la señal", texto: "Revisa tu conexión a internet y vuelve a intentarlo. Lo que ya tenías guardado sigue en su lugar.",
-      dibujo: "Pipin señala una nube que se quedó sin ondas", salidas: [REINTENTAR, AL_MAPA]
+      dibujo: "Pipín señala una nube que se quedó sin ondas", salidas: [REINTENTAR, AL_MAPA]
     },
     cuenta: {
       titulo: "Aquí hace falta tu cuenta", texto: "Entra con tu nombre y contraseña y vuelves a este mismo lugar.",

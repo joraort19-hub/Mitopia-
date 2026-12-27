@@ -20,6 +20,7 @@ import re
 from typing import NamedTuple
 
 from comun import parches
+from comun.lugares import con_articulo
 from comun.sitio import Sitio
 
 from cambios import dato, recurso
@@ -179,11 +180,9 @@ def clave_de_la_tierra(pagina: str) -> str:
     return pagina.removesuffix('.html').removeprefix('ciudad-')
 
 
-def nombre_con_articulo(pagina: str, texto: str, excepciones: dict[str, str]) -> str:
+def nombre_con_articulo(texto: str) -> str:
     """«de Aldea Aurora», «del Centro de Mitopía»: el nombre de la tierra como va después de «lugares»."""
-    if pagina in excepciones:
-        return excepciones[pagina]
-    return 'de ' + html.unescape(TITULO.search(texto).group(1)).strip()
+    return con_articulo('de', html.unescape(TITULO.search(texto).group(1)).strip())
 
 
 def caja_de_lugares(clave: str, de_la_tierra: str, pagina: str, lugares: list[Lugar]) -> str:
@@ -218,7 +217,7 @@ def arregla_las_tierras(sitio: Sitio, de_las_tierras: dict) -> list[str]:
     for pagina, fijos in tiras_de_las_tierras(sitio, de_las_tierras).items():
         texto = sitio.lee(pagina)
         clave = clave_de_la_tierra(pagina)
-        de_la_tierra = nombre_con_articulo(pagina, texto, de_las_tierras['nombre_con_articulo'])
+        de_la_tierra = nombre_con_articulo(texto)
         if not LISTA_DE_ZONAS.search(texto):
             raise parches.ParcheNoAplica('%s no tiene la lista de lugares bajo su mapa' % pagina)
         cajas.append(caja_de_lugares(clave, de_la_tierra, pagina, lugares_del_mapa(texto)))

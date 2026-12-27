@@ -81,7 +81,7 @@ function $aventuraAvance(niveles, premios) {
 
 function $aventura() {
   var EXPERIENCIA_POR_NIVEL = 6;          /* la misma que da una partida con premio en el Salón de juegos */
-  var SIN_CRIATURA = "Necesitas una criatura para jugar. Adopta una en el Refugio.";
+  var SIN_CRIATURA = "Necesitas un Mitpet para jugar. Adopta uno en el Refugio.";
   var INVITACION = "<b>Estás de visita.</b> Puedes jugar los niveles; con tu cuenta se guardan tus estrellas y ganas Mitopuntos por cada una.";
 
   var tierra = "";              /* la tierra de esta página */

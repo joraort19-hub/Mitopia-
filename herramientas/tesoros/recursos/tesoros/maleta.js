@@ -207,7 +207,7 @@
           Number(Boolean(base.ocupada(una.id))) - Number(Boolean(base.ocupada(otra.id))) ||
           nivelDe(otra, tierra, esTesoro(otra.id)) - nivelDe(una, tierra, esTesoro(una.id)) || otra.nivel - una.nivel || una.nombre.localeCompare(otra.nombre, 'es'));
         cuerpo.innerHTML =
-          `<p class="ts-nota">Va a <b>${escapa(portal.tierras[tierra])}</b>. Caben ${CABEN} piezas, una de cada familia. Una pieza rinde más si es de esa tierra, si es Súper rara o mejor, o si es el tesoro de ${escapa(criatura.name)}.</p>` +
+          `<p class="ts-nota">Va <b>${escapa(portal.enFrase('a', tierra))}</b>. Caben ${CABEN} piezas, una de cada familia. Una pieza rinde más si es de esa tierra, si es Súper rara o mejor, o si es el tesoro de ${escapa(criatura.name)}.</p>` +
           `<div class="ts-familias">${base.FAMILIAS.filter((una) => porFamilia.get(una.clave).length).map((una) => `<button type="button" class="ts-plano ts-familia${una.clave === abierta ? ' abierta' : ''}" data-familia="${una.clave}" aria-pressed="${una.clave === abierta}">` +
             `${base.dibujo(una.clave, 18)} ${una.nombre} <small>${porFamilia.get(una.clave).length}</small></button>`).join('')}</div>` +
           `<p class="ts-lema">${base.dibujo(abierta, 20)} <b>${familia.nombre} · ${regla.lema}.</b> Con ${familia.una} en la maleta, ${escapa(criatura.name)} ${regla.dice(regla.valores[0])}. A nivel 3, ${regla.dice(regla.valores[NIVEL_MAXIMO - 1])}.</p>` +
@@ -266,7 +266,7 @@
           mio.descanso[ficha.id] = viaje.fin + base.DIA;
           base.anota(ficha.id, 'viaje', tierra);
         }
-        dicho = `${criatura.name} salió de ${fila[0].toLowerCase()} a ${portal.tierras[tierra]} con ${base.enSerie(fichas.map((ficha) => base.enFrase(ficha.nombre)))} en la maleta. Vuelve en ${base.cuantoFalta(viaje.fin - Date.now())}.`;
+        dicho = `${criatura.name} salió de ${fila[0].toLowerCase()} ${portal.enFrase('a', tierra)} con ${base.enSerie(fichas.map((ficha) => base.enFrase(ficha.nombre)))} en la maleta. Vuelve en ${base.cuantoFalta(viaje.fin - Date.now())}.`;
       }
       elegidas.delete(indice);
       portal.guarda();

@@ -111,8 +111,8 @@ class LaMasAlta(unittest.TestCase):
         self.assertEqual(self.dice(None, '27.4'), '27.4')
 
 
-class ElRevisorDeCoherencia(unittest.TestCase):
-    """Ninguna versión se cierra si el revisor (herramientas/surtido, paso «revisa») encuentra algo mal."""
+class LosRevisores(unittest.TestCase):
+    """Ninguna versión se cierra si un revisor (REVISORES: coherencia y voz) encuentra algo mal."""
 
     def setUp(self):
         carpeta = tempfile.TemporaryDirectory()
@@ -120,20 +120,29 @@ class ElRevisorDeCoherencia(unittest.TestCase):
         self.sitio = Sitio(carpeta.name)
         self.sitio.escribe('noticias.html', PAGINA)
 
+    def revisor(self, nombre: str, guion: str) -> list[str]:
+        self.sitio.escribe(nombre, guion)
+        return [self.sitio.ruta(nombre)]
+
     def test_con_una_falla_no_se_cierra_ni_se_escribe_nada(self):
         with self.assertRaises(cierre.NoSePuedeCerrar):                       # un sitio sin tiendas ni catálogo no puede pasar
             cierre.cierra(self.sitio, {'version': '27.2', 'noticias_en_la_portada': 3, 'al_manifiesto': []}, noticia('n27-2'), retratos_nuevos=False)
         self.assertEqual(self.sitio.lee('noticias.html'), PAGINA)
 
-    def test_lo_que_encuentra_se_lee_en_el_error(self):
-        revisor = self.sitio.ruta('revisor.py')
-        self.sitio.escribe('revisor.py', 'print("✗ dibujo · Farol: no tiene dibujo")\nraise SystemExit("1 falla")')
-        with self.assertRaisesRegex(cierre.NoSePuedeCerrar, '(?s)Farol: no tiene dibujo.*1 falla'):
-            cierre.revisa_la_coherencia(self.sitio, [revisor])
+    def test_lo_que_encuentra_cada_uno_se_lee_en_el_error(self):
+        dibujos = self.revisor('dibujos.py', 'print("✗ dibujo · Farol: no tiene dibujo")\nraise SystemExit("1 falla")')
+        voz = self.revisor('voz.py', 'raise SystemExit("✗ portada: dice «aparato»")')
+        with self.assertRaisesRegex(cierre.NoSePuedeCerrar, '(?s)Farol: no tiene dibujo.*1 falla.*dice «aparato»'):
+            cierre.pasa_por_los_revisores(self.sitio, '', [dibujos, voz])
+
+    def test_revisan_tambien_la_noticia_que_va_a_entrar(self):
+        lee_la_noticia = self.revisor('voz.py', 'import sys\nraise SystemExit(1 if "criatura" in sys.stdin.read() else 0)')
+        cierre.pasa_por_los_revisores(self.sitio, 'Tu Mitpet estrena casa', [lee_la_noticia])
+        with self.assertRaises(cierre.NoSePuedeCerrar):
+            cierre.pasa_por_los_revisores(self.sitio, 'Tu criatura estrena casa', [lee_la_noticia])
 
     def test_si_todo_esta_en_su_lugar_sigue(self):
-        self.sitio.escribe('revisor.py', '')
-        cierre.revisa_la_coherencia(self.sitio, [self.sitio.ruta('revisor.py')])
+        cierre.pasa_por_los_revisores(self.sitio, '', [self.revisor('conforme.py', '')])
 
 
 if __name__ == '__main__':

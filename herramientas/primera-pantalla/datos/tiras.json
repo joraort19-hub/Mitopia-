@@ -23,8 +23,8 @@
    "paginas": ["ajustes.html"]
   },
   {
-   "lugar": "Tus criaturas",
-   "tira": [["criaturas.html", "Mis criaturas"], ["criatura.html", "Perfil"], ["mochila.html", "Mochila"], ["cuarto.html", "Cuarto"], ["fuente.html", "Piscina Arcoíris"]],
+   "lugar": "Tus Mitpets",
+   "tira": [["criaturas.html", "Mis Mitpets"], ["criatura.html", "Perfil"], ["mochila.html", "Mochila"], ["cuarto.html", "Cuarto"], ["fuente.html", "Piscina Arcoíris"]],
    "paginas": ["criaturas.html", "criatura.html", "mochila.html", "cuarto.html", "fuente.html", "adoptar.html", "especies.html", "jardin.html", "cocina.html", "fondos.html", "colorear.html", "foto.html"]
   },
   {
@@ -72,7 +72,6 @@
   "tiras": {
    "isla.html": [["mapa.html", "Mapa del mundo"], ["arbol.html", "Dentro del árbol"], ["mirador.html", "Mirador"], ["pasaporte.html", "Pasaporte"]],
    "ciudad-*.html": [["mapa.html", "Mapa del mundo"], ["isla.html", "Centro de Mitopía"], ["pasaporte.html", "Pasaporte"]]
-  },
-  "nombre_con_articulo": {"isla.html": "del Centro de Mitopía"}
+  }
  }
 }

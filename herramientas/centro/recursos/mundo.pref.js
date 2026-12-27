@@ -33,8 +33,8 @@
     /* « hasta las 9:00 p. m.», o el día y la hora si no es hoy */
     hastaCuando: function (f) {
       if (!f) return "";
-      var d = new Date(f), hora = (d.getHours() % 12 === 1 ? "la " : "las ") + d.toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit" });
-      return d.toDateString() === new Date().toDateString() ? " hasta " + hora : " hasta el " + d.toLocaleDateString("es-MX", { day: "numeric", month: "long" }) + " a " + hora;
+      var d = new Date(f), hora = (d.getHours() % 12 === 1 ? "la " : "las ") + MITOPIA_VOZ.hora(d);
+      return d.toDateString() === new Date().toDateString() ? " hasta " + hora : " hasta el " + MITOPIA_VOZ.dia(d) + " a " + hora;
     },
     /* ¿hay algo para mundo.js? */
     hayQueVer: function () {

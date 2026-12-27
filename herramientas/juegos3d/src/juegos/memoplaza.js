@@ -2,7 +2,7 @@
 import { memoria, arboleda, caraImagen } from '../plantillas/memoria.js';
 import { ESPECIES, NOMBRES, nube, arbol, azar, elige, malla, texImagen, toon } from '../kit.js';
 import { follaje, hojasQueCaen, pradera } from '../firmas/granarbol.js';
-export const meta = { titulo: 'Memorama de la plaza', ayuda: 'Encuentra las parejas de criaturas de Mitopía. ¡Mientras más rápido, más puntos! El letrero dice a quién se busca: su pareja vale más.', tiempo: 75, factor: 9, tope: 30000, musica: 'isla' };
+export const meta = { titulo: 'Memorama de la plaza', ayuda: 'Encuentra las parejas de Mitpets. ¡Mientras más rápido, más puntos! El letrero dice a quién se busca: su pareja vale más.', tiempo: 75, factor: 9, tope: 30000, musica: 'isla' };
 const ARBOLES = { tamanos: [1, 1.6], copas: ['#5cc98a', '#ff8fc5', '#7fd17f'], tronco: '#8a5a3c' };
 const PRADO = { centro: [0, -0.6, 0], medidas: [30, 0.4, 30], color: '#9ee39b', suelo: -0.4 };
 /** La regla propia de la plaza: «Se busca». El letrero pide a una criatura y, mientras la pide, su pareja vale más. */

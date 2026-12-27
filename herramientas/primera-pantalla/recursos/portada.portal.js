@@ -35,7 +35,7 @@ function $hoyFalta(milisegundos) {
 
 /* «de Aldea Aurora», «del Centro de Mitopía». */
 function $hoyDe(nombre) {
-  return (/^Centro\b/.test(nombre) ? "del " : "de ") + nombre;
+  return MITOPIA_VOZ.lugar("de", nombre);
 }
 
 /* «Trajo 12,000 MP, Bollo de niebla y la estampa 3 de Aldea Aurora.» */
@@ -154,9 +154,9 @@ function $hoySaludo(nombre, animo, falta, deViaje) {
     return { titulo: nombre + " anda de expedición", dice: "Vuelve " + deViaje + ". Mientras, mira lo que hay para hoy.", boton: "Ver su viaje", pagina: "expediciones.html" };
   }
   if (animo === "eat") return { titulo: nombre + " tiene hambre", dice: "Dale algo rico de tu mochila y se pone feliz.", boton: "Darle de comer", pagina: "mochila.html" };
-  if (animo === "sleep") return { titulo: nombre + " tiene sueño", dice: "Un descanso en su perfil y vuelve con energía.", boton: "Cuidarla", pagina: "criatura.html" };
-  if (animo === "sad") return { titulo: nombre + " te extrañó", dice: "Ahora " + $hoyEnLista(falta) + ". Un apapacho lo arregla.", boton: "Cuidarla", pagina: "criatura.html" };
-  return { titulo: nombre + " te estaba esperando", dice: "Está contenta y con ganas de salir a jugar.", boton: "Ver a " + nombre, pagina: "criatura.html" };
+  if (animo === "sleep") return { titulo: nombre + " tiene sueño", dice: "Un descanso en su perfil y vuelve con energía.", boton: "Ir a cuidar", pagina: "criatura.html" };
+  if (animo === "sad") return { titulo: nombre + " te extrañó", dice: "Ahora " + $hoyEnLista(falta) + ". Un apapacho lo arregla.", boton: "Ir a cuidar", pagina: "criatura.html" };
+  return { titulo: nombre + " te estaba esperando", dice: "Se siente feliz y con ganas de salir a jugar.", boton: "Ver a " + nombre, pagina: "criatura.html" };
 }
 
 function $hoyEnMitopia() {

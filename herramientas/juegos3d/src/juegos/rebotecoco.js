@@ -30,7 +30,7 @@ export function iniciar(J) {
   let x = 0, meta = 0, t0 = 0, rebotes = 0, estProx = 3, estrellasPuestas = 0;
   const zancada = J.talento.de('zancada');
   J.ent.on((ev) => { if (ev.tipo === 'toque' && J.jugando) meta = ev.nx * ANCHO * 1.1; });
-  J.ayuda('Mueve a tu criatura con el dedo o las flechas');
+  J.ayuda('Mueve a tu Mitpet con el dedo o las flechas');
   J.bot = () => pelotas[0] && { p: _bajoLaPelota.set(pelotas[0].o.position.x, 1.2, 0) };   // para las pruebas: ponerse debajo
   return {
     empieza() { nuevaPelota(); },

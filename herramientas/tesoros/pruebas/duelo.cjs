@@ -108,7 +108,7 @@ corre('duelo', async (navegador, pantalla) => {
   await zona.locator('.ts-ve-mazo[data-rival="floristeria"]').click();
   let ventana = pagina.locator('dialog.ts-ventana[open]');
   assert.equal(await ventana.locator('.ts-carta').count(), 6);
-  assert.match(await ventana.textContent(), /Centro de Mitopía.*Les ganan las de Oasis Espejismo/s);
+  assert.match(await ventana.textContent(), /Centro de Mitopía.*Les ganan las del Oasis Espejismo/s);
   await captura(pagina, `duelo-2-mazo-rival-${pantalla}`, { completa: false });
   await ventana.locator('.ts-cierra').click();
 

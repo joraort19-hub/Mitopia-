@@ -71,7 +71,7 @@ function $avisosDeHoy(portada) {
 
   function enciende() {
     return Notification.requestPermission().then(function (permiso) {
-      if (permiso !== "granted") throw new Error("el aparato no dio permiso para avisos");
+      if (permiso !== "granted") throw new Error("el dispositivo no dio permiso para avisos");
       return navigator.serviceWorker.ready;
     }).then(function (registro) {
       return registro.periodicSync.register($AVISOS.NOMBRE, { minInterval: $AVISOS.CADA_CUANTO });
@@ -104,7 +104,7 @@ function $avisosDeHoy(portada) {
       enciende().then(function () {
         renglon.textContent = "Listo: te aviso " + QUE_AVISA + ". Se apaga cuando quieras en Ajustes.";
       }, function () {
-        renglon.innerHTML = 'Este aparato no dejó encender los avisos. Puedes intentarlo otra vez en <a href="ajustes.html#avisos-de-hoy">Ajustes</a>.';
+        renglon.innerHTML = 'Este dispositivo no dejó encender los avisos. Puedes intentarlo otra vez en <a href="ajustes.html#avisos-de-hoy">Ajustes</a>.';
       });
     });
   }
@@ -123,7 +123,7 @@ function $avisosDeHoy(portada) {
       '<button type="button" class="' + (si ? "gris" : "verde-b") + '">' + (si ? "Apagar avisos" : "Encender avisos") + '</button><p class="nota" role="status"></p>';
     p("button", recuadro).addEventListener("click", function () {
       (si ? apaga() : enciende()).then(function () { pintaLosAjustes(recuadro); }, function () {
-        p(".nota", recuadro).textContent = "Este aparato no dejó encender los avisos. Revisa en los ajustes de tu celular que Mitopía tenga permiso de notificaciones.";
+        p(".nota", recuadro).textContent = "Este dispositivo no dejó encender los avisos. Revisa en los ajustes de tu celular que Mitopía tenga permiso de notificaciones.";
       });
     });
   }

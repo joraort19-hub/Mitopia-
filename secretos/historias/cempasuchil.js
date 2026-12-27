@@ -40,7 +40,7 @@ export default {
  "cempasuchil-casa-chueca": {
   "lugar": "la Casa Chueca",
   "escena": "int-cempasuchil-casa-chueca",
-  "leyenda": "En la Casa Chueca cuelga el retrato de cada persona y cada criatura que ha jugado en su mesa. El Visitante sin nombre juega todos los años y casi siempre gana. Como nadie supo dibujarle la cara, colgaron otra cosa en su lugar.",
+  "leyenda": "En la Casa Chueca cuelga el retrato de cada persona y cada Mitpet que ha jugado en su mesa. El Visitante sin nombre juega todos los años y casi siempre gana. Como nadie supo dibujarle la cara, colgaron otra cosa en su lugar.",
   "acertijo": [
    "Entre gatos y entre flores",
    "soy el retrato del cielo;",

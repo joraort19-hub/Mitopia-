@@ -45,7 +45,7 @@ function $visita() {
     ventana = z.createElement("iframe");
     marco.innerHTML = '<div class="cargando">Cargando…</div>';
     ventana.src = Jg(juego);
-    ventana.title = "Minijuego";
+    ventana.title = "Juego";
     ventana.setAttribute("allow", "autoplay; fullscreen");
     ventana.setAttribute("allowfullscreen", "");
     ventana.style.visibility = "hidden";

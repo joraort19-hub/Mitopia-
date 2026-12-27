@@ -56,7 +56,7 @@ async function deVisita(navegador) {
   const { pagina } = juego;
   await pagina.waitForSelector('.invita-visita');
   revisa(/Talento que conviene: Zancada/.test(await texto(pagina, '.talento259 h2')), 'de visita, la página dice qué talento conviene');
-  revisa(/Entra con una criatura de este talento/.test(await texto(pagina, '#talento-dyn')), 'de visita, explica cómo se consigue el talento');
+  revisa(/Entra con un Mitpet de este talento/.test(await texto(pagina, '#talento-dyn')), 'de visita, explica cómo se consigue el talento');
   const entro = await comoEntro(await empiezaAJugar(pagina));
   revisa(entro.grado === 0 && entro.chip === '', 'de visita se juega sin talento: ' + JSON.stringify(entro));
   revisa(juego.errores.length === 0, 'juego de visita sin errores: ' + juego.errores.join(' | '));

@@ -180,7 +180,7 @@
     if (volver) {
       volver.setAttribute("href", tierra.pagina);
       volver.setAttribute("data-padre", tierra.pagina);   /* el portal respeta este destino al reescribir la flecha */
-      volver.setAttribute("aria-label", "Volver a " + tierra.nombre);
+      volver.setAttribute("aria-label", MITOPIA_VOZ.lugar("Volver a", tierra.nombre));
     }
     if (!encabezado) return;
     pastilla = crea("div", "lugar254");

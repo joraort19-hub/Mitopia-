@@ -7,11 +7,9 @@
 
 Se puede volver a correr: no duplica nada, y lo que ya estaba queda con el texto de hoy.
 """
-import re
-
 from comun import catalogo, parches
 from comun.sitio import Sitio
-from pasos import paginas
+from pasos import mapa_del_sitio, paginas
 
 from cambios import CARPETA_EN_EL_SITIO, dato, recurso
 
@@ -43,10 +41,6 @@ EN_LAS_PAGINAS: dict[str, tuple[parches.Cambio, ...]] = {
     ),
 }
 
-_CUANTAS_PAGINAS = re.compile(r'(Todas las páginas de Mitopía \()(\d+)(\)\.)')
-_ANCLA_EN_EL_SITIO = '<a href="hallazgos.html">Libro de hallazgos</a></li>'
-_EN_EL_SITIO = '<li><a href="secretos.html">Álbum de secretos</a></li>'
-
 
 def configura(argumentos) -> None:
     """Este paso no tiene opciones propias."""
@@ -57,14 +51,6 @@ def la_pagina(molde: str) -> str:
     pagina = paginas.con_identidad(paginas.con_titulo(molde, TITULO, DESCRIPCION), 'secretos', '')
     pagina = paginas.con_contenido(pagina, recurso('pagina.html'))
     return pagina if HOJA in pagina else parches.reemplaza(pagina, HOJA_DEL_PORTAL, HOJA_DEL_PORTAL + HOJA)
-
-
-def en_el_mapa_del_sitio(html: str) -> str:
-    """La página en el mapa del sitio y una más en la cuenta. Si ya estaba, todo queda igual."""
-    if _EN_EL_SITIO in html:
-        return html
-    html = parches.reemplaza(html, _ANCLA_EN_EL_SITIO, _ANCLA_EN_EL_SITIO + _EN_EL_SITIO)
-    return _CUANTAS_PAGINAS.sub(lambda cuenta: '%s%d%s' % (cuenta.group(1), int(cuenta.group(2)) + 1, cuenta.group(3)), html)
 
 
 def en_la_ayuda(html: str) -> str:
@@ -80,7 +66,7 @@ def ejecuta(opciones) -> None:
     cambios.append((marco, sitio.cambia(marco, lambda texto: parches.aplica_cambios(texto, EN_EL_MARCO))))
     cambios += [(pagina, sitio.cambia(pagina, lambda texto, los_suyos=los_suyos: parches.aplica_cambios(texto, los_suyos)))
                 for pagina, los_suyos in EN_LAS_PAGINAS.items()]
-    cambios.append(('sitio.html', sitio.cambia('sitio.html', en_el_mapa_del_sitio)))
+    cambios.append((mapa_del_sitio.PAGINA, mapa_del_sitio.al_dia(sitio)))
     cambios.append(('ayuda.html', sitio.cambia('ayuda.html', en_la_ayuda)))
     cambios.append((buscador, sitio.cambia(buscador, lambda guion: catalogo.con_pagina(guion, PAGINA, TITULO, PALABRAS_DEL_BUSCADOR))))
     cambios.append((datos, sitio.cambia(datos, lambda texto: catalogo.con_la_clave_de_la_copia(texto, version))))

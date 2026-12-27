@@ -33,18 +33,17 @@
 
   /**
    * Lo que la Biblia responde. `mundo` es lo que sabe el sitio:
-   * { nombres(): { 'com:pan': 'Pan' }, tierras: { isla: 'Centro de Mitopía' }, tiendas, giros (MDAT.surtido), donde(tipo, id),
+   * { nombres(): { 'com:pan': 'Pan' }, tierras: { isla: 'Centro de Mitopía' }, enFrase('de', nombre): 'del Centro de Mitopía', tiendas, giros (MDAT.surtido), donde(tipo, id),
    *   precio(tipo, id), hoy(tienda), estaHoy(tienda, tipo, id), piezas(tienda, tipo, id), familia(idDePieza), datos (biblia.datos.js) }.
    */
   biblia.reglasCon = function (mundo) {
-    const { tierras, tiendas, giros, datos } = mundo;
+    const { tierras, tiendas, giros, datos, enFrase } = mundo;
     const nombreDeTienda = (clave) => tiendas[clave].nombre;
     const unir = (tipo, id) => `${tipo}:${id}`;
 
     /** «Isla Draco y el Centro de Mitopía», y con `de`: «de Isla Draco y el Centro de Mitopía». */
     function enTierras(claves, de) {
-      const nombres = claves.map((clave) => (clave === 'isla' ? 'el ' : '') + tierras[clave]);
-      return de ? `de ${enSerie(nombres)}`.replace(/^de el /, 'del ') : enSerie(nombres);
+      return enSerie(claves.map((clave, lugar) => enFrase(de && !lugar ? 'de' : '', tierras[clave])));
     }
 
     // ---- los productos
@@ -223,7 +222,7 @@
     }
 
     const reglas = biblia.reglasCon({
-      nombres: todosLosNombres, tierras, tiendas: tabla.tiendas, giros: tabla.giros, datos,
+      nombres: todosLosNombres, enFrase: window.MITOPIA_VOZ.lugar, tierras, tiendas: tabla.tiendas, giros: tabla.giros, datos,
       donde: surtido.donde, precio: surtido.precio, hoy: surtido.hoy, piezas: surtido.piezas,
       estaHoy: portal.estaHoy, familia: (id) => piezas[id][6],
     });
@@ -316,7 +315,7 @@
     function usosDeUnObjeto(id) {
       const ficha = base.pieza(id), { tierra } = ficha, efecto = maleta.EFECTOS[ficha.familia], habilidad = duelo.HABILIDADES[ficha.familia];
       const loQueHace = (destino) => efecto.dice(efecto.valores[maleta.nivelDe(ficha, destino, false) - 1]);
-      const enSuTierra = tierra && loQueHace(tierra) !== loQueHace('') ? ` Si viaja a su tierra, ${escapa(tierras[tierra])}, ${loQueHace(tierra)}.` : '';
+      const enSuTierra = tierra && loQueHace(tierra) !== loQueHace('') ? ` Si viaja a su tierra, ${escapa(reglas.enTierras([tierra]))}, ${loQueHace(tierra)}.` : '';
       const vencida = deTodas.find((otra) => base.vence(tierra, otra));
       const ventaja = vencida ? ` Como es ${deTierra(tierra)}, puede más que las ${deTierra(vencida)}.` : '';
       const usos = [
