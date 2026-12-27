@@ -31,7 +31,7 @@ var POOL=[
   ["cocinar","Cocina una receta en la Cocina de la Isla","plato","cocina.html",[1],function(b,m){return m.ev.cocinar|0}],
   ["probar","Prueba un sabor que nunca habías probado","libro","sabores.html",[1],function(b){return nSab()-b.sab},function(){return c.pets.length>0&&nSab()<TOT()}],
   ["comprar","Compra algo en las tiendas de la Isla","bolsa","isla.html",[1,2],function(b,m){return m.ev.comprar|0}],
-  ["platillo","Come un pedazo de un platillo gigante","pastel","mapa.html",[1],function(){return jt()}],
+  ["platillo","Come un pedazo de un platillo gigante","plato","mapa.html",[1],function(){return jt()}],
   ["estampa","Consigue una estampa nueva para tu álbum","cuadro","mapa.html",[1],function(b){return estampas()-b.est},function(){return estampas()<Object.keys($tt).length*4}]
 ];
 function poolDe(id){for(var i=0;i<POOL.length;i++)if(POOL[i][0]===id)return POOL[i];return null}

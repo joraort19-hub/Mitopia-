@@ -13,6 +13,7 @@ Las excepciones están en datos/lugares.json:
   postales           lugares sin página: un toque del mapa de su tierra («?accion=…») muestra su escena como postal
   paginas_con_mapa   páginas cuyo contenido ya es un mapa grande: ahí la escena va en tamaño medio
   con_su_nombre      páginas sin nombre propio: el título, las migas y la pestaña dicen el nombre del lugar
+  sin_nombre_propio  de esas, las que ahí no son nada más: su nombre tampoco sale en la pastilla ni en la barra «IR A»
   lugar_de_la_pagina páginas que están siempre en un lugar, aunque la dirección no lo pida
   alias              páginas que ya usaban «?en=» con otro valor: a qué lugar corresponde cada uno
 """

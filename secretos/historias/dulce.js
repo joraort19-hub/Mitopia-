@@ -260,9 +260,9 @@ export default {
   ]
  },
  "dulce-villa-dulce": {
-  "lugar": "el Pastel gigante",
+  "lugar": "la Pastelería de Villa Dulce",
   "escena": "int-dulce-villa-dulce",
-  "leyenda": "Estás adentro del pastel: el primero, el de la Bisabuela Azúcar. Creció tanto que hubo que ponerle puertas. El Chef Merengue conoce cada rincón y dice que el último ingrediente no está en la cocina: está arriba, encendido, y hay que soplarlo con mucho cuidado.",
+  "leyenda": "La Bisabuela Azúcar quería una pastelería que se sintiera como estar adentro de un pastel, así que la levantó con una receta en vez de planos: columnas de barquillo, techo de betún y mucha paciencia. El Chef Merengue conoce cada rincón y dice que el último ingrediente no está en la cocina: está arriba, encendido, y hay que soplarlo con mucho cuidado.",
   "acertijo": [
    "Soy pastel visto por dentro,",
    "mis velitas van colgadas;",
