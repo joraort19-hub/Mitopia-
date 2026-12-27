@@ -3,6 +3,7 @@ import { ambiente, malla, toon, arbol, azar, elige } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { comparte, retira } from '../motor/recursos.js';
 import { laguna } from '../firmas/coralina.js';
+import { SOBRE_LA_AYUDA } from '../motor/hud.js';
 
 export const meta = { titulo: 'Conchas saltarinas', ayuda: 'Lanza conchas planas sobre la laguna. Detén la barra de fuerza en la zona dorada para que reboten muchas veces.', tiempo: 60, factor: 11, tope: 30000, musica: 'coralina' };
 
@@ -16,7 +17,7 @@ const MANO = new THREE.Vector3(0.4, 1.1, -0.4); // de dónde sale la concha, con
 const ADELANTO_DEL_BOT = 0.04; // cuánto avanza la aguja mientras llega el toque del bot de las pruebas
 const COLORES_DE_CONCHA = ['#ff8fc5', '#ffd23f', '#b197fc', '#ffffff'];
 const GEOMETRIA_DE_ONDA = comparte(new THREE.RingGeometry(0.3, 0.42, 32));
-const ESTILO_DE_BARRA = 'position:absolute;left:50%;bottom:11%;transform:translateX(-50%);width:56%;height:4.5vmin;border-radius:99px;background:linear-gradient(90deg,#9ee39b 0 62%,#ffd23f 62% 78%,#ff8fc5 78% 100%);border:.6vmin solid #fff;box-shadow:0 .6vmin 0 rgba(74,53,82,.25)';
+const ESTILO_DE_BARRA = 'position:absolute;left:50%;bottom:' + SOBRE_LA_AYUDA + ';transform:translateX(-50%);width:56%;height:4.5vmin;border-radius:99px;background:linear-gradient(90deg,#9ee39b 0 62%,#ffd23f 62% 78%,#ff8fc5 78% 100%);border:.6vmin solid #fff;box-shadow:0 .6vmin 0 rgba(74,53,82,.25)';
 const ESTILO_DE_AGUJA = 'position:absolute;top:-1.2vmin;width:1.4vmin;height:6.5vmin;background:#5a4566;border-radius:99px;border:.4vmin solid #fff;left:0';
 
 const Z_DE_LA_ORILLA = 2; // donde la arena de la playa toca el agua

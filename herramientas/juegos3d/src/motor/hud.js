@@ -4,20 +4,28 @@ import { alternaPantallaCompleta } from './pantalla.js';
 
 export const espera = (ms) => new Promise((resuelve) => setTimeout(resuelve, ms));
 
+/**
+ * A qué altura, contada desde abajo, va lo que un juego pone al pie de la pantalla (su barra de fuerza o de carga):
+ * arriba del letrero de ayuda, también cuando el letrero dobla a dos renglones en una pantalla angosta.
+ */
+export const SOBRE_LA_AYUDA = '11%';
+
 const ESQUELETO = `
-<div class="hud-sup">
-  <div class="chip" id="h-marcha" hidden></div>
-  <div class="chip" id="h-reto" hidden><span></span><i><b></b><u hidden></u></i></div>
-  <div class="chip" id="h-pts"><i>★</i><b>0</b></div>
-  <div class="chip racha" id="h-racha" hidden><i>✦</i><b></b></div>
-  <div class="chip" id="h-extra" hidden></div>
-  <div class="chip" id="h-tiempo" hidden><i>⏱</i><b>0</b></div>
-  <div class="chip" id="h-vidas" hidden></div>
-  <div class="chip" id="h-talento" hidden></div>
+<div class="hud-arriba">
+  <div class="hud-sup">
+    <div class="chip" id="h-marcha" hidden></div>
+    <div class="chip" id="h-reto" hidden><span></span><i><b></b><u hidden></u></i></div>
+    <div class="chip" id="h-pts"><i>★</i><b>0</b></div>
+    <div class="chip racha" id="h-racha" hidden><i>✦</i><b></b></div>
+    <div class="chip" id="h-extra" hidden></div>
+    <div class="chip" id="h-tiempo" hidden><i>⏱</i><b>0</b></div>
+    <div class="chip" id="h-vidas" hidden></div>
+    <div class="chip" id="h-talento" hidden></div>
+  </div>
+  <div id="h-aviso"></div>
 </div>
 <div id="h-portada" hidden><b></b><p></p><small></small></div>
 <div id="h-centro"></div>
-<div id="h-aviso"></div>
 <div id="h-ayuda"></div>
 <button id="h-pausa" title="Pausa" aria-label="Pausa" hidden>Ⅱ</button>
 <button id="h-son" title="Sonido" aria-label="Sonido">♪</button>

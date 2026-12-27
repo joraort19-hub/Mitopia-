@@ -3,6 +3,7 @@ import { ambiente, suelo, malla, toon, brillante, nube, estrellaGema, azar, elig
 import { THREE } from '../nucleo.js';
 import { retira } from '../motor/recursos.js';
 import { cieloDeHeroes } from '../firmas/heroes.js';
+import { SOBRE_LA_AYUDA } from '../motor/hud.js';
 
 export const meta = { titulo: 'Saltos de héroe', ayuda: 'Mantén presionado para cargar el salto y suelta para brincar a la siguiente columna. Caer en el centro da puntos dobles.', tiempo: 60, vidas: 3, factor: 11, tope: 30000, musica: 'heroes' };
 
@@ -16,7 +17,7 @@ const MARGEN_DE_LA_ORILLA = 0.15; // cuánto más allá del radio de la columna 
 const ALCANCE_DEL_PLANEO = [0, 0.5, 0.9];
 const CIELO = ['#4f9dff', '#d6ecff', '#fff7e0'];
 const COLORES_DE_COLUMNA = ['#ffd23f', '#ff8fc5', '#8fd3ff', '#b197fc'];
-const ESTILO_DE_BARRA = 'position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:40%;height:3.4vmin;border-radius:99px;background:rgba(255,255,255,.85);border:.5vmin solid #fff;overflow:hidden;box-shadow:0 .6vmin 0 rgba(74,53,82,.25)';
+const ESTILO_DE_BARRA = 'position:absolute;left:50%;bottom:' + SOBRE_LA_AYUDA + ';transform:translateX(-50%);width:40%;height:3.4vmin;border-radius:99px;background:rgba(255,255,255,.85);border:.5vmin solid #fff;overflow:hidden;box-shadow:0 .6vmin 0 rgba(74,53,82,.25)';
 const ESTILO_DE_CARGA = 'display:block;height:100%;width:0;background:linear-gradient(90deg,#7ee08a,#ffd23f,#ff6b6b)';
 
 const _punto = new THREE.Vector3();

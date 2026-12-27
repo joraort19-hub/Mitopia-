@@ -70,7 +70,8 @@ async function prueba(navegador, juego, tierra, compilado) {
       await pagina.waitForTimeout(ENTRE_JUGADAS);
     });
     if (medido.jugando < SE_OYE) fallas.push('jugando no se oye nada (pico ' + medido.jugando.toFixed(4) + ')');
-    if (Math.max(medido.jugando, medido.tema || 0) > TOPE) fallas.push('el sonido llega al tope y se rompe (pico ' + medido.jugando.toFixed(3) + ')');
+    const masFuerte = Math.max(medido.jugando, medido.tema || 0);
+    if (masFuerte > TOPE) fallas.push('el sonido llega al tope y se rompe (pico ' + masFuerte.toFixed(3) + ')');
     if (errores.length) fallas.push('consola: ' + errores.slice(0, 3).join(' | '));
   } catch (error) {
     fallas.push(String(error).slice(0, 300));
@@ -94,6 +95,6 @@ async function prueba(navegador, juego, tierra, compilado) {
   }
   await navegador.close();
   const suenan = pedidos.length === 1 ? 'El juego suena' : `Los ${pedidos.length} juegos suenan`;
-  console.log(mal ? `${mal} juegos con fallas de sonido` : `${suenan} como deben`);
+  console.log(mal ? `Con fallas de sonido: ${mal} de ${pedidos.length}` : `${suenan} como deben`);
   process.exit(mal ? 1 : 0);
 })();
