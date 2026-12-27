@@ -4,7 +4,7 @@ import { THREE } from '../nucleo.js';
 import { retira } from '../motor/recursos.js';
 import { caramelo, gelatinas, sueloDeAzucar } from '../firmas/dulce.js';
 
-export const meta = { titulo: 'Torre de gelatina', ayuda: 'Apila gelatinas lo más alto que puedas: toca para soltar cada una. Lo que sobresale, se cae. ¡Si atinas exacto, crece!', tiempo: 90, factor: 10, tope: 30000, musica: [[0, 4, 7, 9, 12, 9, 7, 4], 349, 112] };
+export const meta = { titulo: 'Torre de gelatina', ayuda: 'Apila gelatinas lo más alto que puedas: toca para soltar cada una. Lo que sobresale, se cae. ¡Si atinas exacto, crece!', tiempo: 90, factor: 10, tope: 30000, musica: 'dulce' };
 
 const COLORES = ['#ff6fa5', '#ffd23f', '#7ee08a', '#4dabf7', '#b197fc', '#ff9f1c'];
 const ALTO_DE_GELATINA = 0.55;
@@ -17,6 +17,8 @@ const MARGEN_EXACTO = [0.08, 0.15, 0.22];
 const EXACTOS_PARA_CRECER = 3;
 
 const _punto = new THREE.Vector3();
+
+const cuantosPisos = (n) => (n === 1 ? '1 piso' : n + ' pisos');
 
 export function iniciar(J) {
   const m = J.m, escena = J.escena;
@@ -150,7 +152,7 @@ export function iniciar(J) {
       m.camara.position.set(Math.sin(t * 0.25) * 2 + 6, camaraY + 3.5, 9);
       m.camara.lookAt(0, camaraY - 1.5, 0);
       if (m.sol) { m.sol.position.set(6, camaraY + 16, 8); m.sol.target.position.set(0, camaraY - 2, 0); }
-      if (piso !== pisoVisto) { pisoVisto = piso; J.hud.extra('<i>▲</i> ' + piso + ' pisos'); }
+      if (piso !== pisoVisto) { pisoVisto = piso; J.hud.extra('<i>▲</i> ' + cuantosPisos(piso)); }
     },
   };
 }

@@ -2,13 +2,21 @@
 //
 // Las cartas se reparten al azar, salvo en un nivel de Aventura: ahí `J.nivel.tablero` trae su tamaño y su reparto
 // ({ columnas, filas, camara, reparto }), que es siempre el mismo.
+//
+// Cada juego trae además su regla propia (una criatura buscada, un viento que cambia cartas de lugar): el molde le
+// avisa de lo que pasa y le deja pedir cosas por medio de `mesa` (ver `memoria`).
 import { THREE } from '../nucleo.js';
-import { ambiente, malla, toon, texCanvas } from '../kit.js';
+import { ambiente, azar, elige, malla, suaviza, toon, texCanvas, COPA_DE_ARBOL } from '../kit.js';
+import { daSombraEn } from '../motor/sombra.js';
 
 // El tablero breve: 3 parejas para una partida de segundos, con la cámara más cerca (`camara` es fracción de la distancia).
 const TABLERO = { completo: { columnas: 4, filas: 4, camara: 1 }, breve: { columnas: 3, filas: 2, camara: 0.7 } };
 const CARTA = { ancho: 1.5, alto: 1.9, grueso: 0.08, separacion: 0.28 };
+// Los árboles que rodean la mesa: cuántos, por dónde (a cada lado, y de fondo a frente), a qué altura va su pie y
+// cuántos lugares se le buscan a cada uno antes de dejarlo sin plantar.
+const ARBOLEDA = { arboles: 8, lado: [5.5, 9], fondo: [-6, 6], pie: -0.4, intentos: 12 };
 const PAUSA_AL_COMPARAR = 0.52;
+const PRONTITUD_AL_MUDARSE = 7;           // qué tan aprisa llega una carta a su lugar nuevo
 const PUNTOS = { pareja: 100, porRacha: 20, porSegundoRestante: 8 };
 
 // Lo que cambia el talento Memoria, por grado: [sin talento, activo, mejorado] (ver talentos.js).
@@ -86,10 +94,47 @@ function texturaDelDorso() {
   });
 }
 
+/** Lo que ocupan en el suelo las cartas del tablero completo: ahí no debe caer la sombra de ningún adorno. */
+function zonaDeCartas() {
+  const { columnas, filas } = TABLERO.completo;
+  return {
+    medioAncho: (columnas * (CARTA.ancho + CARTA.separacion) - CARTA.separacion) / 2,
+    medioFondo: (filas * (CARTA.alto + CARTA.separacion) - CARTA.separacion) / 2,
+  };
+}
+
+/**
+ * Planta los árboles que rodean la mesa, cada uno donde su sombra no cae sobre las cartas: una carta en sombra se
+ * lee peor. Del lado del sol eso los deja más lejos de la mesa; si a uno no se le halla lugar, no se planta.
+ * Se llama desde `extraEscena`, con el sol del ambiente ya puesto.
+ * @param {'bola'|'palmera'} tipo el árbol de `arbol` que se planta: de él salen las medidas de su copa
+ * @param {[number, number]} tamanos del más chico al más grande
+ * @param {(tamano: number) => THREE.Object3D} crea hace un árbol de ese tamaño
+ */
+export function arboleda(J, tipo, tamanos, crea) {
+  const cartas = zonaDeCartas(), copa = COPA_DE_ARBOL[tipo], sol = J.m.sol && J.m.sol.position;
+  for (let i = 0; i < ARBOLEDA.arboles; i++) {
+    const tamano = azar(...tamanos), lado = elige([-1, 1]);
+    for (let intento = 0; intento < ARBOLEDA.intentos; intento++) {
+      const x = lado * azar(...ARBOLEDA.lado), z = azar(...ARBOLEDA.fondo);
+      if (daSombraEn(cartas, sol, { x, z, alto: copa.alto * tamano, alcance: copa.alcance * tamano })) continue;
+      const arbol = crea(tamano);
+      arbol.position.set(x, ARBOLEDA.pie, z);
+      J.escena.add(arbol);
+      break;
+    }
+  }
+}
+
 /**
  * @param {object} J la partida
  * @param {object} cfg caras (una textura por pareja), mesa (color), chispas (colores), ambiente, extraEscena(J),
- *   update(J, dt, t): efectos propios del juego en cada cuadro
+ *   update(J, dt, t, mesa): efectos propios del juego en cada cuadro
+ *   La regla propia del juego:
+ *     alEmpezar(J, mesa): al empezar la partida, con las cartas todavía a la vista
+ *     alHacerPareja(J, pareja, mesa, punto): al encontrar una pareja (su número es el lugar de su cara en `caras`)
+ *   mesa: lo que el juego puede pedirle a la mesa:
+ *     { pendientes(): las parejas que faltan, intercambia(): dos cartas boca abajo cambian de lugar }
  */
 export function memoria(J, cfg) {
   const m = J.m, escena = J.escena;
@@ -114,13 +159,33 @@ export function memoria(J, cfg) {
     o.position.set((i % columnas - (columnas - 1) / 2) * pasoX, 0.05, (Math.floor(i / columnas) - (filas - 1) / 2) * pasoZ);
     o.receiveShadow = true;
     escena.add(o);
-    return { o, pareja: naipe.pareja, abierta: false, hecha: false, giro: 0, meta: 0, salto: 0 };
+    return { o, pareja: naipe.pareja, lugar: { x: o.position.x, z: o.position.z }, abierta: false, hecha: false, giro: 0, meta: 0, salto: 0 };
   });
   const mallas = cartas.map((carta) => carta.o);
 
   let elegidas = [], bloqueado = false, hechas = 0;
   const memoria = J.talento.de('memoria');
   let pistas = PISTAS[memoria], dudando = 0;
+
+  /**
+   * Dos cartas boca abajo cambian de lugar con un brinco, a la vista de todos. No lo hace mientras hay una carta
+   * abierta o se están comparando dos. Devuelve de dónde salió cada una, o null si no se pudo.
+   */
+  function intercambia() {
+    if (bloqueado || elegidas.length) return null;
+    const cerradas = cartas.filter((carta) => !carta.hecha && !carta.abierta);
+    if (cerradas.length < 2) return null;
+    const a = cerradas.splice(Math.floor(Math.random() * cerradas.length), 1)[0], b = elige(cerradas);
+    [a.lugar, b.lugar] = [b.lugar, a.lugar];
+    a.salto = b.salto = 1;
+    return [a.o.position, b.o.position];
+  }
+
+  /** Lo que el juego puede pedirle a la mesa para su regla propia. */
+  const mesa = {
+    pendientes: () => parejas.map((_, pareja) => pareja).filter((pareja) => !cartas.some((carta) => carta.hecha && carta.pareja === pareja)),
+    intercambia,
+  };
 
   /** La pareja de la carta abierta da un brinco, para quien no recuerda dónde estaba. */
   function daLaPista() {
@@ -137,6 +202,7 @@ export function memoria(J, cfg) {
     const completo = hechas === parejas.length;
     // Los puntos van antes del acierto: si con él se logra la meta de la partida, termina ahí y ya no sumaría.
     J.sumar(PUNTOS.pareja + (J.racha + 1) * PUNTOS.porRacha, _punto.copy(a.o.position).add(b.o.position).multiplyScalar(0.5));
+    if (cfg.alHacerPareja) cfg.alHacerPareja(J, a.pareja, mesa, _punto.copy(a.o.position).setY(1.2));
     if (completo) J.sumar(Math.max(0, Math.round((J.restante || 0) * PUNTOS.porSegundoRestante))); // premio por rapidez
     J.son.fx('brillo');
     for (const carta of [a, b]) J.part.emite(_punto.copy(carta.o.position).setY(0.6), { color: cfg.chispas || ['#ffd23f', '#ff8fc5', '#ffffff'], n: 16, vel: 4, forma: 'estrella' });
@@ -186,6 +252,7 @@ export function memoria(J, cfg) {
     empieza() { // vistazo inicial: todas boca arriba un momento
       for (const carta of cartas) carta.meta = Math.PI;
       bloqueado = true;
+      if (cfg.alEmpezar) cfg.alEmpezar(J, mesa);
       J.luego(VISTAZO_INICIAL[memoria], () => { for (const carta of cartas) carta.meta = 0; bloqueado = false; });
     },
     update(dt, t) {
@@ -197,12 +264,14 @@ export function memoria(J, cfg) {
         carta.giro += (carta.meta - carta.giro) * Math.min(1, dt * 12);
         carta.salto = Math.max(0, carta.salto - dt * 3);
         carta.o.rotation.z = carta.giro;
+        carta.o.position.x = suaviza(carta.o.position.x, carta.lugar.x, PRONTITUD_AL_MUDARSE, dt);
+        carta.o.position.z = suaviza(carta.o.position.z, carta.lugar.z, PRONTITUD_AL_MUDARSE, dt);
         carta.o.castShadow = carta.salto > 0;       // pegada a la mesa no hace sombra que se vea: solo mientras salta
         carta.o.position.y = 0.05 + Math.sin(carta.salto * Math.PI) * 0.6 + (carta.hecha ? Math.sin(t * 3 + carta.o.position.x) * 0.04 : 0);
       }
       m.camara.position.x = Math.sin(t * 0.3) * 0.4; // la cámara se mece apenas
       m.camara.lookAt(0, 0, 0.3);
-      if (cfg.update) cfg.update(J, dt, t);
+      if (cfg.update) cfg.update(J, dt, t, mesa);
     },
   };
 }

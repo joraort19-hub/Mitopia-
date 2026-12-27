@@ -6,6 +6,9 @@ export const meta = { titulo: 'El Gran Tablero de Mitopía', ayuda: '', sinIntro
 // Premio que se muestra al final: cofre + bolsa (0 si hoy ya se cobró)
 export const premio = (pts, J) => { const t = J.extraFin && J.extraFin.tablero; return t ? t.premio + t.bolsa : 0; };
 
+// El tablero recorre las 9 tierras: suena el tema del mapa del mundo (ver ../../../paisaje-sonoro)
+const TEMA_DEL_TABLERO = 'central';
+
 // Cuando llegue la ilustración de JROV: poner aquí su ruta (cuadrada, vista cenital, mismas casillas del esquema)
 const ILUSTRACION = qs0().has('provisional') ? null : '../img/tablero/gran-tablero-3d.webp';
 function qs0() { return new URLSearchParams(location.search); }
@@ -383,7 +386,7 @@ export async function iniciar(J) {
   const bucle = async () => {
     J.hud.centro('<div class="tarjeta intro"><b>El Gran Tablero</b><p>Recorre las 9 tierras de Mitopía tirando el dado. Cada casilla trae una sorpresa. Al llegar a la meta, el Cofre del Gran Árbol da de 10,000 a 100,000 Mitopuntos.</p><p class="nota">Juegas contra 3 criaturas. El premio del cofre es uno por día.</p></div>');
     await espera(4200); J.hud.centro('');
-    window.__mj.estado = 'jugando'; J.son.tema([0, 4, 7, 12, 9, 7, 5, 4], 330, 108);
+    window.__mj.estado = 'jugando'; J.son.tema(TEMA_DEL_TABLERO);
     let llegados = 0, turno = 0;
     while (!J.terminado) {
       const j = jug[turno % 4]; turno++;

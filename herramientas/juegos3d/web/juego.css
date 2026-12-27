@@ -5,13 +5,18 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fredoka,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 #lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;outline:0}
 #hud{position:absolute;inset:0;pointer-events:none;color:#4a3552}
-.hud-sup{position:absolute;top:2.2%;left:2.2%;right:29%;display:flex;gap:1.4vmin;flex-wrap:wrap}
+/* Lo de arriba va en columna: el marcador y, debajo, los avisos. Así un aviso nace siempre bajo el marcador, lleve
+   los renglones que lleve, y al subir no lo pisa: sube 12vmin y nace 13vmin abajo. */
+.hud-arriba{position:absolute;top:2.2%;left:0;right:0;display:flex;flex-direction:column}
+.hud-sup{margin:0 29% 0 2.2%;display:flex;gap:1.4vmin;flex-wrap:wrap}
 .chip{display:inline-flex;align-items:center;gap:.8vmin;background:rgba(255,255,255,.92);border:.5vmin solid #fff;box-shadow:0 .6vmin 0 rgba(74,53,82,.25),inset 0 -.6vmin 0 rgba(255,182,213,.45);border-radius:99px;padding:.6vmin 2.2vmin .6vmin 1.4vmin;font-weight:700;font-size:4.2vmin;line-height:1}
 .chip i{font-style:normal;color:#ff6fa5}
 .chip.late{animation:late .35s}
 @keyframes late{40%{transform:scale(1.18)}}
 #h-tiempo.urge{background:#ffe1e8;color:#d6336c;animation:late .5s infinite}
 #h-vidas i{color:#ff4f7b;letter-spacing:.3vmin}#h-vidas s{color:#d9cfe0;text-decoration:none}
+/* El letrero propio del juego va al final de la fila: si es largo baja solo a otro renglón y los demás no se mueven. */
+#h-extra{order:1}#h-extra img{width:5.4vmin;height:5.4vmin;object-fit:contain}
 /* el talento con el que se juega: su icono y su nombre, con el color del talento */
 #h-talento{border-color:var(--talento,#fff);font-size:3.4vmin;padding-left:1vmin}
 #h-talento img{width:4.6vmin;height:4.6vmin;display:block}
@@ -37,15 +42,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 .cuenta{font-size:26vmin;font-weight:700;color:#fff;-webkit-text-stroke:1.6vmin #7a4fd8;paint-order:stroke;text-shadow:0 2vmin 0 rgba(74,53,82,.35);animation:pum .6s ease-out}
 .cuenta.go{color:#ffd23f}
 @keyframes pum{from{transform:scale(2.2);opacity:0}30%{opacity:1}to{transform:scale(1)}}
-#h-aviso{position:absolute;left:0;right:0;top:20%;display:flex;flex-direction:column;align-items:center;gap:1vmin}
-.flota{font-weight:700;font-size:6vmin;color:#fff;-webkit-text-stroke:.9vmin #ff6fa5;paint-order:stroke;animation:sube 1.3s ease-out forwards}
+#h-aviso{margin-top:13vmin;display:flex;flex-direction:column;align-items:center;gap:1vmin}
+.flota{max-width:96%;text-align:center;font-weight:700;font-size:6vmin;color:#fff;-webkit-text-stroke:.9vmin #ff6fa5;paint-order:stroke;animation:sube-al-centro 1.3s ease-out forwards}
 .flota.oro{-webkit-text-stroke-color:#e8a317;color:#fff6bf}.flota.mal{-webkit-text-stroke-color:#5a4566}
 .flota-xy{position:absolute;transform:translate(-50%,-50%);font-weight:700;font-size:5vmin;color:#fff;-webkit-text-stroke:.8vmin #e8a317;paint-order:stroke;animation:sube 1s ease-out forwards;pointer-events:none}
 .flota-xy.mal{-webkit-text-stroke-color:#d6336c}
 .flota-xy.oro{color:#fff6bf;font-size:5.6vmin}
 @keyframes sube{from{transform:translate(-50%,0) scale(.6);opacity:0}20%{transform:translate(-50%,-2vmin) scale(1.1);opacity:1}to{transform:translate(-50%,-12vmin) scale(1);opacity:0}}
-.flota{transform:none}@keyframes sube2{}
-#h-ayuda{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);background:rgba(74,53,82,.75);color:#fff;border-radius:99px;padding:1vmin 3vmin;font-size:3.2vmin;opacity:0;transition:opacity .4s;white-space:nowrap}
+/* El aviso del centro ya está centrado por su caja: sube sin correrse a un lado (con «sube» se salía por la izquierda). */
+@keyframes sube-al-centro{from{transform:translateY(0) scale(.6);opacity:0}20%{transform:translateY(-2vmin) scale(1.1);opacity:1}to{transform:translateY(-12vmin) scale(1);opacity:0}}
+/* La indicación de cómo jugar: un renglón centrado; en una pantalla angosta dobla a dos en vez de salirse. */
+#h-ayuda{position:absolute;bottom:3%;left:4%;right:4%;width:fit-content;margin:0 auto;text-align:center;background:rgba(74,53,82,.75);color:#fff;border-radius:4vmin;padding:1vmin 3vmin;font-size:3.2vmin;opacity:0;transition:opacity .4s}
 #h-ayuda.ver{opacity:1}
 .en-portada #h-ayuda.ver{opacity:0}
 #cargando{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#3a2d63,#1b1530);color:#fff;font-size:4vmin}

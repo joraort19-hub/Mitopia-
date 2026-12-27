@@ -26,17 +26,18 @@ src/motor/         un módulo por oficio
   rendimiento.js     niveles de calidad y nitidez que se ajusta sola para sostener el ritmo
   render.js          cielo, sombras y resplandor
   cine.js            la cámara que se dibuja: velocidad, sacudidas, cámara lenta, acercamientos y el encuadre final
+  pantalla.js        que un juego compuesto para 4:3 se vea entero en pantallas angostas, y la pantalla completa
   titere.js          el Mitpet con vida: su ilustración sobre una malla flexible, con parpadeo
   teatro.js          teatro de papel: escenarios hechos con recortes de ilustración (ver abajo)
   sombras.js         la mancha suave que hace de sombra de contacto bajo el Mitpet y los recortes
   hud.js             marcador, portada, menú de pausa y tarjeta final
   foto.js            la foto del final de la partida
-  sonido.js          efectos y música por código
+  sonido.js          efectos por código y el tema de la tierra (la partitura es la del paisaje sonoro del sitio)
   entrada.js         teclado, ratón y toque en un solo idioma
   ajustes.js         preferencias que se guardan en el aparato (calidad, ahorro de batería, vibración)
   recursos.js        qué se comparte entre partidas y qué se libera al terminar cada una
 src/firmas/        efectos con firma: un archivo por tierra y dos compartidos, ruido.js y cielo.js (ver abajo)
-src/plantillas/    cinco moldes (corredor, atrapar, blancos, memoria, ritmo) que usan 17 de los juegos
+src/plantillas/    cinco moldes (corredor, atrapar, blancos, memoria, ritmo) que usan 17 de los juegos; cada juego les suma su regla propia
   recorrido.js       pistas fijas, escritas a mano fila por fila, para el molde corredor; no depende del motor
 src/juegos/        un archivo por juego
 src/tablero/       el Gran Tablero
@@ -57,6 +58,20 @@ portal/            guiones antiguos que generaron las páginas juego-*.html (ya 
 - **Dos cámaras.** El juego mueve `m.camara` como si fuera un trípode; `Cine` la sigue con `m.vista`, que es la
   que se dibuja, y le suma sacudidas, acercamientos y el encuadre del final. Para proyectar a pantalla o lanzar un
   rayo se usan `m.aPantalla(punto)` y `m.rayo(nx, ny)`.
+- **Se compone por lo que se ve.** Lo que debe quedar en un lugar de la pantalla se pone con
+  `m.sueloEn(nx, ny, destino)`: el punto del suelo que se ve ahí, con `nx` y `ny` de −1 a 1 sobre la pantalla
+  de diseño (4:3). Así se para la mascota en los moldes (`mascotaEn: [nx, ny]`) y así espera el balón. La
+  pregunta contraria, «¿dónde de la pantalla se ve este punto?», es `m.enDiseno(punto, destino)`. Con
+  coordenadas del mundo puestas a ojo, la mascota acababa cortada en cuanto cambiaba la cámara o la pantalla.
+- **Lo que se toca, nace a la vista.** En el molde de blancos, un lugar al azar (`lugares` como función) solo
+  se usa si el blanco se ve en la pantalla de diseño; si el blanco se mueve, el juego dice cuánto se aleja de
+  su lugar (`vuelo: [x, y]`) y también eso cuenta.
+- **La mascota mira a la pantalla.** El títere gira sobre su eje para dar la cara a la cámara y, cuando la
+  cámara lo mira desde arriba (Calaveritas), se inclina hacia ella: de pie y de canto se vería aplastado.
+- **Lo que adorna no tapa lo que se lee.** Ni con su sombra: los árboles de los memoramas se plantan con
+  `arboleda()` (molde de memoria), que busca para cada uno un lugar donde su sombra no caiga sobre las cartas
+  (`motor/sombra.js` hace la cuenta con el sol del ambiente y las medidas de `COPA_DE_ARBOL`). En el marcador,
+  los avisos del centro nacen debajo de las fichas, lleven uno o dos renglones, y al subir no las pisan.
 - **Lo repetido va por lote.** Una malla hecha con `malla()` que use una figura de `G` y un material guardado
   (`toon`, `brillante`) se dibuja junto con sus iguales en una sola llamada. Un material que se anima se pide con
   `unico: true`; si el objeto tiene muchas piezas, se funden con `fundidas()`.
@@ -291,6 +306,108 @@ cada intento.
 tabla entera), un módulo para su duelo en `src/aventura/` dado de alta en `main.js`, y su sendero en
 `../v261/datos/senderos.json` (o en la herramienta de la versión que toque).
 
+## La regla propia de cada juego de molde
+
+Diecisiete juegos salen de cinco moldes. Para que no se sientan como el mismo juego con otro decorado, cada uno
+trae una regla que solo él tiene. El molde no sabe de rampas ni de piñatas: avisa de lo que pasa (ganchos) y deja
+pedirle cosas a la partida por medio de un objeto (`ruta` en las carreras, `mesa` en los demás). La regla vive en
+el archivo del juego, junto a sus números, con un comentario que empieza por «La regla propia».
+
+| Juego | Su regla | Con qué la hace |
+|---|---|---|
+| Trineo veloz | Rampas: lanzan al trineo por los aires, donde nada le estorba, con estrellas a lo largo del vuelo | `especial` con `vuelo`, `ruta.lanza` |
+| Carrera de lava | A todo vapor: cada 12 cristales se corre imparable y valen doble | `alRecoger`, `ruta.acelera`, `ruta.valePor` |
+| Vagoneta de engranes | El imán: por unos segundos los cristales de los tres rieles vienen solos | `especial`, `ruta.iman` |
+| Nado entre corales | El aire: las burbujas se gastan y un aro de burbujas las repone; sin aire se pierde una vida | `alRecoger` |
+| Carrera de dunas | Espejismos: lo que tiembla y no hace sombra se atraviesa, y da premio | obstáculo con `alAtravesar` |
+| Vuelo de hadas | Aros seguidos: cada aro sin dejar pasar ninguno vale más | `alRecoger`, `alDejarPasar` |
+| Lluvia de meteoritos | Cráteres al rojo vivo donde cae un meteorito | `alCaer`, `peligroEn` |
+| Lluvia de dulces | La piñata: se llena con dulces y, al romperse, llueven puros dulces que valen doble | `alAtrapar`, `mesa.lluvia`, `mesa.valePor` |
+| Estrellas fugaces | Constelaciones: seis aciertos seguidos dibujan una figura en el cielo | `alAcertar`, `alFallar` |
+| Calaveritas traviesas | La calaverita que se escapa brinca a otra maceta y ahí vale doble | `seMuda` |
+| Linterna valiente | La luz se queda un momento donde se tocó y atrapa al fantasma que pase | `alTocar`, `mesa.blancoBajo`, `mesa.acierta` |
+| Bolas de nieve | Tercias: tres juguetes iguales seguidos | `alAcertar` |
+| Luciérnagas del castillo | El frasco: lleno, se toca para atrapar de un golpe todas las que vuelan | `alAcertar`, `alTocar`, `bot` |
+| Memorama de la plaza | «Se busca»: la pareja de la criatura que pide el letrero vale más | `alEmpezar`, `alHacerPareja`, `mesa.pendientes` |
+| Memorama del oasis | El viento: cada tanto dos cartas boca abajo cambian de lugar | `mesa.intercambia` |
+| Ritmo de tambores | El redoble: el tambor dorado abre unos segundos en que cualquier toque cuenta | `preparaCancion`, `alAcertar`, `alTocarEnVano`, `bot` |
+| Ritmo de caramelo | Dulces saltarines: bajan por el carril de al lado y brincan al suyo; el color dice a cuál | `preparaCancion`, `mueveNota` |
+
+Los ganchos de cada molde están descritos en el comentario de su función (`corredor`, `atrapar`, `blancos`,
+`memoria`, `ritmo`). Lo que conviene saber:
+
+- **Un gancho que da puntos va antes del acierto.** Con una meta (un piso de la Escalada), el acierto que la logra
+  termina la partida y lo que se sume después ya no cuenta. Los moldes llaman a la regla en ese orden.
+- **Una pista fija no lleva piezas especiales.** En un nivel de Aventura el recorrido trae escrito todo lo que
+  hay en la pista; la rampa o el imán solo salen en pistas al azar. Las demás reglas sí cuentan en un nivel.
+- **Cada regla anota cuando actúa** con `J.anotaRegla('rampa')`. No cambia nada del juego: es lo que lee la prueba
+  para saber que la regla de verdad pasó (`J.reglas`).
+- **Las piezas de una regla siguen las reglas del motor:** materiales compartidos de `kit.js` para que entren al
+  lote, nada nuevo por cuadro, y lo que avisa de un peligro se ve antes de que cuente (el cráter crece antes de
+  quemar, la última burbuja se encoge antes de reventar).
+
+`node prueba/reglas.cjs` juega cada uno de los 17 con su bot hasta ver actuar su regla. Algunas piden algo que el
+bot no hace solo y la prueba lo pone: un rato sin jugar (para que una calaverita se escape o sople el viento) o un
+toque donde no hay nada (la linterna). Las que dependen del azar tienen dos intentos.
+
+**Para darle regla a otro juego de molde:** escribirla en su archivo con los ganchos que ya hay; si falta uno,
+sumarlo al molde con su renglón en el comentario de la función; anotar con `J.anotaRegla`, darla de alta en
+`REGLAS` de `prueba/reglas.cjs`, contarla en la ayuda del juego (`meta.ayuda`) y en la tabla de arriba.
+
+## La música de cada tierra
+
+Un juego no trae música propia: toca el tema de su tierra, el mismo que suena en el mapa y en los edificios de esa
+tierra. La partitura y la forma de sonar cada nota viven en `../paisaje-sonoro` (ver su LEEME); `motor/sonido.js`
+las importa, así que un tema se corrige en un solo lugar y suena igual en el portal y en los juegos.
+
+- **Cada juego nombra su tierra** en `meta.musica` (`'isla'`, `'aurora'`…), la misma de la tabla del portal que
+  dice qué juego es de qué tierra. El Gran Tablero toca `'central'`, el tema del mapa del mundo.
+- **Tres juegos no tienen tema** (Coro de sirenas, Ritmo de caramelo y Coco musical): en ellos el sonido es el
+  juego, y un tema encima estorbaría.
+- **Capas.** En el portal el tema crece conforme el jugador se adentra: la base en el mapa y la melodía dentro de
+  un edificio. En un juego suena completo, con su ritmo, y la racha le suma hasta tres adornos (`J.son.capas`).
+- **El reloj.** El tema entra en el paso que marca el reloj del mundo (por eso continúa donde iba en el portal) y
+  de ahí avanza con el tiempo del juego: en pausa calla y en cámara lenta va más despacio.
+
+`prueba/musica.test.mjs` cuida que cada juego nombre un tema que existe, que los tres juegos de una tierra
+compartan el suyo y que el tema calle en pausa y con la música o el sonido apagados.
+
+Las pruebas de navegador abren los juegos en silencio (`mudo`), así que ninguna de ellas oye la música. La que
+la oye es `node prueba/sonido.cjs`: abre cada juego con el sonido encendido, mide lo que sale a las bocinas y
+revisa que el tema sea el de la tierra que dice el portal, que avance y que el sonido nunca llegue al tope.
+Para que una prueba pueda saber qué va sonando, el sonido lo dice en `m.son.sonando`.
+
+## Pantallas angostas
+
+Los juegos se compusieron mirando una pantalla 4:3, la del marco del portal. En pantalla completa manda la pantalla
+del aparato, y en un celular de pie lo de los lados se quedaba fuera. `motor/pantalla.js` lo atiende de dos maneras:
+
+- **El botón de pantalla completa acuesta el celular** cuando el navegador lo permite. Donde no (una computadora, un
+  iPad) el juego entra a pantalla completa como siempre.
+- **La cámara abre su campo de visión** en pantallas más angostas que 4:3, lo justo para mostrar el mismo ancho:
+  lo que se podía tocar en 4:3 se puede tocar en cualquier celular de pie. El juego no se entera: sigue moviendo
+  su trípode y `Cine` aplica la apertura a la vista.
+
+De pie se ve más cielo y más suelo que en 4:3: la cámara llega a ver más del doble hacia arriba y hacia abajo.
+Lo que en 4:3 terminaba fuera de cuadro ahí se asoma, así que:
+
+- Un telón pintado no alcanza a cubrirlo: el del cielo se desvanece arriba y deja ver la bóveda, que lleva ahí
+  su mismo color (`cieloConAuroraViva`, en `firmas/aurora.js`).
+- Lo que no debe tener fin va con la cámara, como la bóveda: la torre de «Torre del castillo» no tiene base ni
+  punta que se le pueda ver.
+- Lo que nace o se retira fuera de la vista se cuenta con la pantalla más alta, no con la de 4:3 (`FUERA_DE_VISTA`
+  en `juegos/ascenso.js`).
+
+El letrero de ayuda de abajo dobla a dos renglones en vez de salirse. Lo que un juego ponga al pie de la pantalla
+(una barra de fuerza o de carga) va a la altura `SOBRE_LA_AYUDA` de `motor/hud.js`, que libra el letrero también
+cuando dobla.
+
+Un juego nuevo se compone para 4:3 y se mira también de pie (`node prueba/mira.cjs <juego> --ancho 390 --alto 844`).
+`node prueba/encuadre.cjs` lo vigila en los 27: abre cada uno en 4:3 y en un celular de pie y falla si la
+mascota no se ve entera, si algo tapa el letrero de ayuda, si un aviso pisa el marcador o si el jugador automático
+quiere tocar algo que quedó fuera de la pantalla. Lo que la prueba no ve (un borde del mundo que se asoma) se busca a ojo en sus capturas:
+`--capturas <carpeta>`.
+
 ## Compilar
 
 ```
@@ -317,7 +434,10 @@ node prueba/juegos.cjs --talento          # los 27, cada uno con una criatura de
 node prueba/escalada.cjs                  # una escalada guiada de 9 pisos: reglas, letreros, mejoras, final y «Jugar otra vez»
 node prueba/escalada.cjs --pisos          # los 27 pisos de verdad: el bot de cada juego intenta su meta (--intentos N)
 node prueba/aventura.cjs isla             # los 10 niveles de una Aventura, cada uno tres veces con el bot de su juego
-npm run prueba                            # talentos, retos, Escalada y Aventuras (reglas, pistas y tablas), sin navegador
+node prueba/reglas.cjs                    # los 17 juegos de molde, hasta ver actuar la regla propia de cada uno
+node prueba/encuadre.cjs                  # los 27 en 4:3 y en celular de pie: mascota entera, ayuda a la vista y nada jugable fuera de cuadro
+node prueba/sonido.cjs                    # los 27 con el sonido encendido: el tema de su tierra suena, avanza y no satura
+npm run prueba                            # talentos, retos, Escalada, Aventuras, música y pantalla, sin navegador
 npm run revisa                            # nombres sin definir o sin usar en src/ y prueba/ (unos segundos)
 ```
 

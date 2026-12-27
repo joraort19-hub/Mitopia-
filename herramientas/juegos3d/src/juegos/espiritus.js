@@ -6,12 +6,13 @@ import { espectral, petalosAlViento, tapeteDePetalos } from '../firmas/cempasuch
 import { retira } from '../motor/recursos.js';
 
 const _punto = new THREE.Vector3();
-export const meta = { titulo: 'Espíritus de colores', ayuda: 'Los espíritus suben desde el altar. Toca solo los que son del color de la vela encendida.', tiempo: 60, factor: 10, tope: 30000, musica: [[0, 3, 7, 10, 12, 10, 7, 5], 233, 108] };
+export const meta = { titulo: 'Espíritus de colores', ayuda: 'Los espíritus suben desde el altar. Toca solo los que son del color de la vela encendida.', tiempo: 60, factor: 10, tope: 30000, musica: 'cempasuchil' };
 const CIELO = ['#1c1240', '#5a2f78', '#ff9f6b'];
 const COLS = [['rosa', '#ff6fa5'], ['naranja', '#ff9f1c'], ['morado', '#b197fc'], ['azul', '#4dabf7']];
 // Talento Memoria, por grado: [sin talento, activo, mejorado].
 const LATIDO_DEL_COLOR_DE_LA_VELA = [0, 0.16, 0.16]; // cuánto crecen y se encogen los espíritus que sí hay que tocar
 const RESTA_AL_EQUIVOCARSE = [15, 15, 0];
+const MASCOTA_EN = [-0.6, -0.7];   // lugar de la pantalla (−1 a 1): abajo a la izquierda, entera y sin tapar el altar
 export function iniciar(J) {
   const m = J.m, e = J.escena;
   ambiente(m, { cielo: CIELO, cieloVivo: cieloEstrellado(CIELO, { desde: 0.6, bruma: null }), niebla: '#4a2a68', cerca: 14, lejos: 50, luzCielo: 0xffd7a8, luzSuelo: 0x5a3080, hemi: 1.2, solFuerza: 1 });
@@ -24,7 +25,7 @@ export function iniciar(J) {
   for (let i = 0; i < 8; i++) { const l = linterna(elige(['#ffb347', '#ff6fa5']), azar(1.2, 1.6)); l.position.set(elige([-1, 1]) * azar(6, 10), 0, azar(-6, 3)); e.add(l); }
   // vela indicadora
   const vela = new THREE.Group(); const cuerpo = malla('cil', toon('#fff4e6'), [0, 0.6, 0], [0.35, 1.2, 0.35]); vela.add(cuerpo); const llama = malla('esfera', brillante('#ff6fa5', 2.6, { unico: true }), [0, 1.45, 0], [0.22, 0.38, 0.22], false); vela.add(llama); vela.position.set(0, 1.8, -2.3); e.add(vela);
-  const yo = J.criatura(J.texPet, 1.6); yo.g.position.set(-5.5, 0, 3);
+  const yo = J.criatura(J.texPet, 1.6); m.sueloEn(...MASCOTA_EN, yo.g.position);
   let actual = 0, cambio = 6, prox = 0.5, t0 = 0;
   const latido = J.talento.segun('memoria', LATIDO_DEL_COLOR_DE_LA_VELA), resta = J.talento.segun('memoria', RESTA_AL_EQUIVOCARSE);
   const ponColor = (i) => { actual = i; llama.material.color.set(COLS[i][1]).multiplyScalar(2.6); J.hud.extra('<i style="color:' + COLS[i][1] + '">●</i> ' + COLS[i][0]); J.part.emite(llama.getWorldPosition(_punto), { color: COLS[i][1], n: 20, vel: 3, forma: 'estrella' }); };

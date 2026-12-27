@@ -188,7 +188,7 @@ class Sesion {
     J.jugando = true;
     this.estado('jugando');
     m.hud.botonDePausa(!meta.sinPausa, () => this.pausa());
-    if (meta.musica) m.son.tema(...meta.musica);
+    if (meta.musica) m.son.tema(meta.musica);
     if (this.logica.empieza) this.logica.empieza();
   }
 

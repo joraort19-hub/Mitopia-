@@ -14,7 +14,7 @@ const HIELO_RASPADO = { color: '#ffffff', n: 1, vel: 0.5, gravedad: 0, vida: 0.6
 const EMPUJE = [14, 19, 23];          // aceleración hacia donde se le pide ir
 const DESLIZ = [0.55, 0.4, 0.3];      // fracción de la velocidad que conserva cada segundo: menos es más agarre
 const RAPIDEZ_MAXIMA = [8, 8, 9.5];
-export const meta = { titulo: 'Patinaje en la laguna', ayuda: 'Patina sobre la laguna congelada: junta las estrellas y no caigas en las grietas del hielo.', tiempo: 60, vidas: 3, factor: 12, tope: 30000, musica: [[0, 4, 7, 11, 12, 11, 7, 4], 392, 104] };
+export const meta = { titulo: 'Patinaje en la laguna', ayuda: 'Patina sobre la laguna congelada: junta las estrellas y no caigas en las grietas del hielo.', tiempo: 60, vidas: 3, factor: 12, tope: 30000, musica: 'aurora' };
 export function iniciar(J) {
   const m = J.m, e = J.escena, R = 8.5;
   ambiente(m, { cielo: ['#8ec5ff', '#dcecff', '#ffffff'], niebla: '#e8f3ff', cerca: 25, lejos: 80, luzSuelo: 0xcfe3ff });

@@ -3,17 +3,21 @@ import { ambiente, malla, toon, arbol, azar, elige } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { comparte, retira } from '../motor/recursos.js';
 import { laguna } from '../firmas/coralina.js';
+import { SOBRE_LA_AYUDA } from '../motor/hud.js';
 
-export const meta = { titulo: 'Conchas saltarinas', ayuda: 'Lanza conchas planas sobre la laguna. Detén la barra de fuerza en la zona dorada para que reboten muchas veces.', tiempo: 60, factor: 11, tope: 30000, musica: [[0, 2, 4, 7, 9, 12, 9, 7], 262, 96] };
+export const meta = { titulo: 'Conchas saltarinas', ayuda: 'Lanza conchas planas sobre la laguna. Detén la barra de fuerza en la zona dorada para que reboten muchas veces.', tiempo: 60, factor: 11, tope: 30000, musica: 'coralina' };
 
 const ZONA_DORADA = { desde: 0.62, hasta: 0.78, centro: 0.70, exacto: 0.03 };
 // Talento Aletas, por grado: [sin talento, activo, mejorado].
 const FRENO_EN_LA_ZONA = [1, 0.6, 0.45];  // fracción de su rapidez con que la aguja cruza la zona dorada
 const REBOTES_EXTRA = [0, 0, 1];
+const ALTURA_DE_LA_ARENA = 0.1;
+const MASCOTA_EN = [-0.36, -0.63];  // lugar de la pantalla (−1 a 1): en la orilla, justo arriba de la barra de fuerza
+const MANO = new THREE.Vector3(0.4, 1.1, -0.4); // de dónde sale la concha, contado desde los pies de la mascota
 const ADELANTO_DEL_BOT = 0.04; // cuánto avanza la aguja mientras llega el toque del bot de las pruebas
 const COLORES_DE_CONCHA = ['#ff8fc5', '#ffd23f', '#b197fc', '#ffffff'];
 const GEOMETRIA_DE_ONDA = comparte(new THREE.RingGeometry(0.3, 0.42, 32));
-const ESTILO_DE_BARRA = 'position:absolute;left:50%;bottom:13%;transform:translateX(-50%);width:56%;height:4.5vmin;border-radius:99px;background:linear-gradient(90deg,#9ee39b 0 62%,#ffd23f 62% 78%,#ff8fc5 78% 100%);border:.6vmin solid #fff;box-shadow:0 .6vmin 0 rgba(74,53,82,.25)';
+const ESTILO_DE_BARRA = 'position:absolute;left:50%;bottom:' + SOBRE_LA_AYUDA + ';transform:translateX(-50%);width:56%;height:4.5vmin;border-radius:99px;background:linear-gradient(90deg,#9ee39b 0 62%,#ffd23f 62% 78%,#ff8fc5 78% 100%);border:.6vmin solid #fff;box-shadow:0 .6vmin 0 rgba(74,53,82,.25)';
 const ESTILO_DE_AGUJA = 'position:absolute;top:-1.2vmin;width:1.4vmin;height:6.5vmin;background:#5a4566;border-radius:99px;border:.4vmin solid #fff;left:0';
 
 const Z_DE_LA_ORILLA = 2; // donde la arena de la playa toca el agua
@@ -46,7 +50,7 @@ export function iniciar(J) {
   m.camara.position.set(0, 3.2, 9);
   m.camara.lookAt(0, 0.5, -8);
   const yo = J.criatura(J.texPet, 1.6);
-  yo.g.position.set(-1.2, 0.1, 4.2);
+  m.sueloEn(...MASCOTA_EN, yo.g.position).y = ALTURA_DE_LA_ARENA;
 
   // Barra de fuerza: la aguja va y viene; el HUD la retira al terminar la partida.
   const barra = document.createElement('div'), aguja = document.createElement('i');
@@ -74,10 +78,11 @@ export function iniciar(J) {
     const exacto = Math.abs(conFuerza - ZONA_DORADA.centro) < ZONA_DORADA.exacto;
     J.son.fx('salto');
     yo.apretar(1);
-    const concha = malla('cil', toon(elige(COLORES_DE_CONCHA)), [-0.8, 1.2, 3.8], [0.32, 0.08, 0.26]);
+    const sale = _punto.copy(yo.g.position).add(MANO);
+    const concha = malla('cil', toon(elige(COLORES_DE_CONCHA)), sale.toArray(), [0.32, 0.08, 0.26]);
     escena.add(concha);
 
-    let x = -0.8, z = 3.8, y = 1.2, paso = 2.6 + conFuerza * 2.2, alto = 1.2;
+    let x = sale.x, z = sale.z, y = sale.y, paso = 2.6 + conFuerza * 2.2, alto = 1.2;
     for (let rebote = 0; rebote <= rebotes; rebote++) {
       const x0 = x, z0 = z, y0 = y, x1 = x + azar(-0.5, 0.5), z1 = z - paso, altoDelArco = alto;
       await J.anima(0.26 + paso * 0.04, (k) => {

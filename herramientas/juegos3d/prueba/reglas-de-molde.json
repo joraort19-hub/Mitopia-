@@ -1,0 +1,22 @@
+{
+ "nota": "La regla propia de cada juego de molde, para las pruebas. Por juego: espera (lo que el juego anota con J.anotaRegla cuando su regla actúa), quieto (segundos sin jugar al principio, cuando la regla pide que algo se escape o pase un rato) y alAire (true: de vez en cuando hay que tocar donde no hay nada). Las usa prueba/reglas.cjs y las revisa prueba/reglas.test.mjs.",
+ "juegos": {
+  "trineo": { "espera": ["rampa"] },
+  "lava": { "espera": ["vapor"] },
+  "vagoneta": { "espera": ["iman"] },
+  "nado": { "espera": ["aire repuesto"] },
+  "dunas": { "espera": ["espejismo"] },
+  "vuelohada": { "espera": ["aros seguidos"] },
+  "meteoritos": { "espera": ["crater"] },
+  "petalos": { "espera": ["pinata"] },
+  "asteroides": { "espera": ["constelacion"] },
+  "calaveritas": { "espera": ["brinco"], "quieto": 4 },
+  "fantasmas": { "espera": ["luz"], "alAire": true },
+  "juguetes": { "espera": ["tercia"] },
+  "luciernagas": { "espera": ["frasco"] },
+  "memoplaza": { "espera": ["buscada"] },
+  "memorama": { "espera": ["viento"], "quieto": 9 },
+  "ritmo": { "espera": ["saltarin"] },
+  "coco": { "espera": ["redoble", "toque de redoble"] }
+ }
+}

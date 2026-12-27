@@ -12,6 +12,7 @@ import { Cine } from './motor/cine.js';
 import { Entrada } from './motor/entrada.js';
 import { Hud, espera } from './motor/hud.js';
 import { Lotes } from './motor/lotes.js';
+import { ASPECTO_DE_DISENO } from './motor/pantalla.js';
 import { Particulas } from './motor/particulas.js';
 import { liberaEscena } from './motor/recursos.js';
 import { creaRender, recuerdaSoloGL } from './motor/render.js';
@@ -26,6 +27,8 @@ const RESPLANDOR = { fuerza: 0.32, radio: 0.45, umbral: 0.96 }; // solo brilla l
 const _proyectado = new THREE.Vector3();
 const _enPantalla = { x: 0, y: 0 };
 const _puntero = new THREE.Vector2();
+const _deDiseno = new THREE.PerspectiveCamera();   // el trípode, visto en la pantalla para la que se compone
+const _suelo = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 
 export class Motor {
   constructor() {
@@ -188,6 +191,36 @@ export class Motor {
   rayo(nx, ny) {
     this._rayo.setFromCamera(_puntero.set(nx, ny), this.vista);
     return this._rayo;
+  }
+
+  /**
+   * El punto del suelo (y = 0) que se ve en ese lugar de la pantalla de diseño, con el trípode como está ahora.
+   * `nx` y `ny` van de −1 a 1, de izquierda a derecha y de abajo a arriba. Sirve para componer por lo que se ve
+   * («la mascota, abajo a la izquierda») y no por coordenadas del mundo: así nada queda fuera de cuadro.
+   * Lo deja en `destino` y lo devuelve; si en ese lugar se ve el cielo, devuelve null.
+   */
+  sueloEn(nx, ny, destino) {
+    this._rayo.setFromCamera(_puntero.set(nx, ny), this._camaraDeDiseno());
+    return this._rayo.ray.intersectPlane(_suelo, destino);
+  }
+
+  /**
+   * En qué lugar de la pantalla de diseño se ve ese punto del mundo, con el trípode como está ahora: `x` y `y` de
+   * −1 a 1 (fuera de ese tramo, no se ve). Es la pregunta contraria a `sueloEn`. Lo deja en `destino` y lo devuelve.
+   */
+  enDiseno(punto, destino) {
+    return destino.copy(punto).project(this._camaraDeDiseno());
+  }
+
+  /** El trípode, con la forma de la pantalla de diseño en vez de la del lienzo. Se reutiliza: no lo guardes. */
+  _camaraDeDiseno() {
+    const tripode = this.camara;
+    _deDiseno.fov = tripode.fov; _deDiseno.aspect = ASPECTO_DE_DISENO; _deDiseno.near = tripode.near; _deDiseno.far = tripode.far;
+    _deDiseno.updateProjectionMatrix();
+    _deDiseno.position.copy(tripode.position);
+    _deDiseno.quaternion.copy(tripode.quaternion);
+    _deDiseno.updateMatrixWorld();
+    return _deDiseno;
   }
 
   /** Entre partidas: escena vacía y recursos liberados; lo que es del motor se repone. */

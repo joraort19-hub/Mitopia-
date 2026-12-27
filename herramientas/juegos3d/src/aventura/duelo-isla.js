@@ -15,7 +15,7 @@ import { largoDelRecorrido } from '../plantillas/recorrido.js';
 export const meta = {
   titulo: 'Duelo con Monedita',
   ayuda: 'Una carrera por el cielo del Gran Árbol: cada aro de luz te impulsa y cada choque te frena. ¡Cruza la meta antes que Monedita!',
-  factor: 10, tope: 30000, musica: [[0, 4, 7, 9, 12, 9, 7, 4], 440, 132],
+  factor: 10, tope: 30000, musica: 'isla',
 };
 
 const RETRATO_DEL_GUARDIAN = '../img/tenderos22/arbol-retrato.webp';

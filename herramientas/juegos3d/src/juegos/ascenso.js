@@ -4,13 +4,18 @@ import { THREE } from '../nucleo.js';
 import { retira } from '../motor/recursos.js';
 import { cieloDeDraco } from '../firmas/draco.js';
 
-export const meta = { titulo: 'Torre del castillo', ayuda: 'Sube saltando por las plataformas de la torre de Isla Draco. Muévete a los lados y junta estrellas.', tiempo: 60, vidas: 3, factor: 11, tope: 30000, musica: [[0, 2, 4, 7, 9, 7, 4, 2], 294, 132] };
+export const meta = { titulo: 'Torre del castillo', ayuda: 'Sube saltando por las plataformas de la torre de Isla Draco. Muévete a los lados y junta estrellas.', tiempo: 60, vidas: 3, factor: 11, tope: 30000, musica: 'draco' };
 
 const ANCHO = 4.6;                 // medio ancho de la torre por donde se puede saltar
 const GRAVEDAD = 22;
 const IMPULSO = 12.2;              // rebote en cada plataforma
 const COLOR_DE_PLATAFORMA = { fija: '#ff8fc5', mueve: '#7ee08a', rompe: '#ffb347' };
 const PUNTOS = { porMetro: 6, estrella: 25 };
+// La torre no tiene base ni punta: va con la cámara. Así de alta, ninguna pantalla le alcanza a ver el fin.
+const TORRE = { radio: 3.4, alto: 120, fondo: -3.2 };
+// Metros arriba o abajo de la cámara que ninguna pantalla alcanza a ver (un celular de pie ve hasta 19): ahí nacen
+// y se retiran las plataformas, para que nadie las vea aparecer ni desaparecer.
+const FUERA_DE_VISTA = 22;
 const ALCANCE_DEL_DEDO = ANCHO * 1.2; // hasta dónde lleva a la criatura un dedo puesto en la orilla de la pantalla
 // Talento Alas, por grado: [sin talento, activo, mejorado].
 const GRAVEDAD_AL_PLANEAR = [1, 0.8, 0.7];  // fracción de la gravedad mientras cae
@@ -24,7 +29,8 @@ const CIELO = ['#3a2d6b', '#9a7bd0', '#ffd6ec'];
 export function iniciar(J) {
   const m = J.m, escena = J.escena;
   ambiente(m, { cielo: CIELO, cieloVivo: cieloDeDraco(CIELO, { desde: 0.52 }), niebla: '#b8a0e0', cerca: 18, lejos: 60, sombras: false });
-  escena.add(malla('cil', toon('#a8a0c0'), [0, 50, -3.2], [3.4, 120, 3.4], false));
+  const torre = malla('cil', toon('#a8a0c0'), [0, 0, TORRE.fondo], [TORRE.radio, TORRE.alto, TORRE.radio], false);
+  escena.add(torre);
   for (let i = 0; i < 40; i++) escena.add(malla('caja', brillante('#ffd08a', 1.4), [azar(-2.5, 2.5), i * 3 + 2, -0.2], [0.4, 0.7, 0.05], false)); // ventanas
   for (let i = 0; i < 14; i++) {
     const n = nube(azar(1.4, 2.4));
@@ -136,7 +142,7 @@ export function iniciar(J) {
       for (const plataforma of plataformas) {
         if (plataforma.tipo === 'mueve') plataforma.p.position.x = limita(plataforma.x0 + Math.sin(t * 1.4 + plataforma.fase) * 2, -ANCHO, ANCHO);
       }
-      while (siguienteY < camaraY + 22) { ponPlataforma(siguienteY); siguienteY += azar(1.7, 2.5) + Math.min(0.9, siguienteY / 120); }
+      while (siguienteY < camaraY + FUERA_DE_VISTA) { ponPlataforma(siguienteY); siguienteY += azar(1.7, 2.5) + Math.min(0.9, siguienteY / 120); }
 
       _punto.set(x, y + 0.6, 0);
       for (let i = estrellas.length - 1; i >= 0; i--) {
@@ -157,7 +163,7 @@ export function iniciar(J) {
         if (J.jugando) reaparece();
       }
       for (let i = plataformas.length - 1; i >= 0; i--) {
-        if (plataformas[i].p.position.y < camaraY - 14) { retira(plataformas[i].p); plataformas.splice(i, 1); }
+        if (plataformas[i].p.position.y < camaraY - FUERA_DE_VISTA) { retira(plataformas[i].p); plataformas.splice(i, 1); }
       }
 
       yo.g.position.set(x, y, 0.4);
@@ -165,6 +171,7 @@ export function iniciar(J) {
       m.camara.position.set(0, camaraY + 1, 11);
       m.camara.lookAt(0, camaraY, 0);
       if (m.domo) m.domo.position.y = camaraY;
+      torre.position.y = camaraY;
       if (m.sol) { m.sol.position.set(8, camaraY + 18, 10); m.sol.target.position.set(0, camaraY, 0); }
       const metros = Math.floor(cima);
       if (metros !== metrosVistos) { metrosVistos = metros; J.hud.extra('<i>▲</i> ' + metros + ' m'); }

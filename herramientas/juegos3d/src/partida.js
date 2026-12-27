@@ -64,6 +64,7 @@ export function creaPartida(c) {
     invencible: 0,
     racha: 0,
     protagonista: null, // la criatura del jugador: recibe los sustos y celebra al final
+    reglas: {},         // cuántas veces actuó la regla propia del juego, por nombre (lo leen las pruebas)
     extraFin: null,
 
     /** Crea una criatura en la escena. La primera con la imagen del jugador es la protagonista. */
@@ -72,6 +73,11 @@ export function creaPartida(c) {
       m.agrega(criatura);
       if (!J.protagonista && tex === c.texPet) J.protagonista = criatura;
       return criatura;
+    },
+
+    /** Anota que la regla propia del juego actuó (`que`: 'rampa', 'espejismo'…). Ver prueba/reglas.cjs. */
+    anotaRegla(que) {
+      J.reglas[que] = (J.reglas[que] || 0) + 1;
     },
 
     /** Suma (o resta) puntos. Con `pos`, el número flota sobre ese punto del mundo. */

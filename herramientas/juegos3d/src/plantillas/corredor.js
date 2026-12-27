@@ -5,6 +5,9 @@
 //
 // La pista se arma al azar, salvo en un nivel de Aventura: ahí `J.nivel.recorrido` trae una pista fija, escrita a
 // mano, que se recorre a paso constante y termina en un arco de meta (ver recorrido.js).
+//
+// Cada juego trae además su regla propia (una rampa, un imán, espejismos…): el molde le avisa de lo que pasa y le
+// deja pedir cosas a la carrera por medio de `ruta` (ver `corredor`).
 import { THREE } from '../nucleo.js';
 import { ambiente, suelo, ficha, azar, elige, malla, suaviza, texPatron, toon } from '../kit.js';
 import { retira } from '../motor/recursos.js';
@@ -33,6 +36,9 @@ const SEPARACION_DE_PREMIOS = 2.2;
 const ALTURA_DE_UN_PREMIO = 0.8;   // sobre el suelo, para quien corre
 const ARCO_DE_META = { poste: 4.3, alto: 6.4, grosor: 0.32, colores: ['#ff6fa5', '#ffffff'] };
 const NUNCA = 99;                  // segundos «desde hace mucho»
+const DESPUES_DEL_ESPECIAL = 3;    // unidades entre la pieza especial de un juego y el primer premio que la sigue
+const PRIMER_ESPECIAL = 0.25;      // el primero llega pronto: a esta fracción de lo que separa a los demás
+const IMAN = { alcance: 16, fuerza: 9 }; // desde qué tan lejos vienen los premios y qué tan aprisa
 const VISTA_DEL_BOT = 16;          // unidades hacia adelante que mira el bot de las pruebas
 
 // Lo que cambia cada talento, por grado: [sin talento, activo, mejorado] (ver talentos.js).
@@ -44,6 +50,9 @@ const CHISPA_DE_ARRANQUE = { color: ['#ff9f43', '#ffffff'], n: 1, vel: 1.2, grav
 
 const _punto = new THREE.Vector3();
 
+/** Altura a la que va, `segundos` después de salir, quien fue lanzado con `impulso` (sirve para poner premios en su camino). */
+export const alturaDelVuelo = (impulso, segundos) => Math.max(0, impulso * segundos - (GRAVEDAD * segundos * segundos) / 2);
+
 /**
  * @param {object} J la partida
  * @param {object} cfg
@@ -51,11 +60,20 @@ const _punto = new THREE.Vector3();
  *   ambiente, suelo, motas, pisoY, pista, pistaMotas, pistaVisible: el terreno
  *   texSuelo, repiteSuelo, texPista: texturas propias para el suelo (y cuántas veces se repite) y para la pista
  *   materialDelSuelo(texSuelo): material propio para el suelo (un suelo con firma); recibe su textura
- *   obstaculos: [{ crear(J), alto (se salta si se pasa de ahí), salta: false (no se puede saltar), largo, anima(o, t, dt) }]
+ *   obstaculos: [{ crear(J), alto (se salta si se pasa de ahí), salta: false (no se puede saltar), largo, anima(o, t, dt),
+ *     alAtravesar(J, punto, ruta): si lo trae, tocarlo no es chocar (un espejismo) }]
  *   premio(J), animaPremio(o, t, dt) (por omisión gira), aro(J), ptsPremio, colorBrillo
  *   decorar(J, lado), decorY, decoradoOrientado: true si las piezas ya vienen giradas · extraEscena(J)
  *   borde: { crear(J, lado), cada, x }: piezas a la orilla de la pista (faroles, postes), una cada tantas unidades
- *   update(J, dt, t, { x, y, vel, distancia }): efectos propios del juego en cada cuadro
+ *   update(J, dt, t, ruta): efectos propios del juego en cada cuadro
+ *   La regla propia del juego (en una pista al azar; una pista fija trae escrito todo lo que lleva):
+ *     especial: { crear(J), cada, seQueda, anima(o, t, dt), alTocar(J, ruta, punto), vuelo(distancia, rapidez) }: una
+ *       pieza que sale en un carril libre cada `cada` unidades (una rampa, un imán). `seQueda`: no desaparece al
+ *       tocarla. `vuelo` pone premios detrás de ella: dice a qué altura irá quien juega a esa distancia de la pieza
+ *     alRecoger(J, tipo, ruta, punto), alDejarPasar(J, tipo, ruta): al juntar un premio o un aro, o al dejarlo ir
+ *   ruta: lo que el juego ve de la carrera y lo que puede pedirle:
+ *     { x, y, vel, distancia, valePor (por cuánto se multiplica lo que se junta), iman (segundos en que los premios
+ *       cercanos vienen solos), acelera(segundos), lanza(impulso) }
  *   carrera: para una pista fija en la que la rapidez cambia y llegar no es ganar (un duelo de Aventura):
  *     { factor(): por cuánto se multiplica la rapidez, alChocar(), alRecoger(tipo), alLlegar() }
  */
@@ -103,7 +121,24 @@ export function corredor(J, cfg) {
   let saltosEnElAire = 0, arranque = 0; // `arranque`: segundos que le quedan a la carrera imparable
   /** Última maniobra de cada tipo: de dónde salió y hace cuánto, para reconocer un esquive de último momento. */
   const maniobra = { carrilAnterior: 1, desdeCarril: NUNCA, filaAnterior: fila, desdeFila: NUNCA, desdeSalto: NUNCA };
-  const estado = { x: 0, y: 0, vel: 0, distancia: 0 }; // lo que recibe cfg.update; se reutiliza
+  let porLosAires = false;              // va en el vuelo de una rampa: hasta que toque el suelo, nada le estorba
+  /** Lo que el juego ve de la carrera y lo que puede pedirle para su regla propia. Es siempre el mismo objeto. */
+  const ruta = {
+    x: 0, y: 0, vel: 0, distancia: 0,
+    valePor: 1,
+    iman: 0,
+    /** Carrera imparable por unos segundos, como la del talento Zancada. */
+    acelera(segundos) { arranque = Math.max(arranque, segundos); },
+    /** Lanza por los aires a quien corre (quien vuela o nada no salta). */
+    lanza(impulso) {
+      if (enElAire) return;
+      velY = impulso;
+      porLosAires = true;
+      maniobra.desdeSalto = 0;
+      J.son.fx('salto');
+      yo.apretar(1);
+    },
+  };
 
   function cambiaDeCarril(paso) {
     const destino = Math.max(0, Math.min(2, carril + paso));
@@ -167,7 +202,19 @@ export function corredor(J, cfg) {
     objetos.push({ o, carril: enCarril, fila: enFila, tipo, def, vivo: true, cruzo: false });
   }
 
-  /** Una fila nueva en `z`: hasta dos obstáculos y, en un carril libre, un aro o una hilera de premios. */
+  const especial = recorrido ? null : cfg.especial || null;
+  let proximoEspecial = especial ? especial.cada * PRIMER_ESPECIAL : 0; // distancia recorrida a la que toca poner otro
+
+  /** La pieza especial del juego y, si trae `vuelo`, los premios que la siguen por el aire. */
+  function ponEspecial(enCarril, enFila) {
+    proximoEspecial = distancia + especial.cada;
+    coloca(especial.crear(J), enCarril, enFila, 'especial');
+    if (!especial.vuelo) return;
+    const altura = (k) => ALTURA_DE_UN_PREMIO + especial.vuelo(DESPUES_DEL_ESPECIAL + k * SEPARACION_DE_PREMIOS, rapidez);
+    ponPremios(enCarril, enFila, altura, DESPUES_DEL_ESPECIAL);
+  }
+
+  /** Una fila nueva en `z`: hasta dos obstáculos y, en un carril libre, la pieza especial, un aro o una hilera de premios. */
   function nuevaFila(z = Z_DE_ENTRADA) {
     zDeLaFila = z;
     const libres = [0, 1, 2];
@@ -180,16 +227,20 @@ export function corredor(J, cfg) {
     }
     if (!libres.length) return;
     const enCarril = elige(libres), enFila = enElAire ? Math.floor(Math.random() * 3) : 0;
+    if (especial && distancia >= proximoEspecial) { ponEspecial(enCarril, enFila); return; }
     if (cfg.aro && Math.random() < 0.3) { coloca(cfg.aro(J), enCarril, enFila, 'aro'); return; }
     ponPremios(enCarril, enFila, () => ALTURA_DE_UN_PREMIO + (Math.random() < 0.2 ? 1.6 : 0)); // algunos piden salto
   }
 
-  /** Una hilera de premios, uno detrás de otro. `alturaEnElSuelo()` dice a qué altura va cada uno si se corre. */
-  function ponPremios(enCarril, enFila, alturaEnElSuelo = () => ALTURA_DE_UN_PREMIO) {
+  /**
+   * Una hilera de premios, uno detrás de otro, que empieza `atras` unidades después de la fila.
+   * `alturaEnElSuelo(k)` dice a qué altura va el premio número `k` si se corre.
+   */
+  function ponPremios(enCarril, enFila, alturaEnElSuelo = () => ALTURA_DE_UN_PREMIO, atras = 0) {
     for (let k = 0; k < PREMIOS_EN_FILA; k++) {
       const premio = cfg.premio ? cfg.premio(J) : ficha(0.38);
-      if (!enElAire) premio.position.y = alturaEnElSuelo();
-      coloca(premio, enCarril, enFila, 'premio', null, k * SEPARACION_DE_PREMIOS);
+      if (!enElAire) premio.position.y = alturaEnElSuelo(k);
+      coloca(premio, enCarril, enFila, 'premio', null, atras + k * SEPARACION_DE_PREMIOS);
     }
   }
 
@@ -292,21 +343,36 @@ export function corredor(J, cfg) {
     const o = objeto.o;
     objeto.vivo = false;
     if (carrera) carrera.alRecoger(objeto.tipo);
+    // La regla del juego va antes del acierto: si con él se logra la meta de la partida, termina ahí y ya no sumaría.
+    if (cfg.alRecoger) cfg.alRecoger(J, objeto.tipo, ruta, o.position);
     // Un nivel dice si su meta cuenta aros o premios.
     const daElPaso = () => { if (recorrido && J.nivel.cuenta === objeto.tipo) J.paso(); };
     J.acierto();
     if (objeto.tipo === 'aro') {
-      J.sumar(PUNTOS.aro + AGILIDAD.bonoDeAro[agilidad], o.position);
+      J.sumar((PUNTOS.aro + AGILIDAD.bonoDeAro[agilidad]) * ruta.valePor, o.position);
       J.son.fx('brillo');
       J.part.emite(o.position, { color: ['#ff6fa5', '#b197fc', '#ffffff'], n: 24, vel: 5, forma: 'estrella' });
       daElPaso();
       return;
     }
-    J.sumar(cfg.ptsPremio || PUNTOS.premio);
+    J.sumar((cfg.ptsPremio || PUNTOS.premio) * ruta.valePor);
     J.son.fx('punto');
     J.part.emite(o.position, { color: cfg.colorBrillo || ['#ffd23f', '#fff6bf'], n: 8, vel: 3, forma: 'estrella' });
     o.visible = false;
     daElPaso();
+  }
+
+  /** Quien juega tocó la pieza especial del juego: lo que pase lo decide su regla. */
+  function tocaElEspecial(objeto) {
+    objeto.vivo = false;
+    if (!especial.seQueda) objeto.o.visible = false;
+    especial.alTocar(J, ruta, objeto.o.position);
+  }
+
+  /** Con el imán encendido, un premio cercano deja su carril y viene a quien juega. */
+  function vieneAlIman(o, dt) {
+    o.position.x = suaviza(o.position.x, x, IMAN.fuerza, dt);
+    o.position.y = suaviza(o.position.y, enElAire ? altura : altura + ALTURA_DE_UN_PREMIO, IMAN.fuerza, dt);
   }
 
   const animaPremio = cfg.animaPremio || ((o, t, dt) => { o.rotation.y += dt * 4; });
@@ -314,7 +380,7 @@ export function corredor(J, cfg) {
   // Para las pruebas: quitarse de lo que estorba y, si el camino está libre, ir por el premio más cercano.
   J.bot = () => {
     const cerca = objetos.filter((objeto) => objeto.vivo && objeto.o.position.z > -VISTA_DEL_BOT && objeto.o.position.z < 1);
-    const estorba = (enCarril) => cerca.some((objeto) => objeto.tipo === 'obstaculo' && objeto.carril === enCarril && (!enElAire || objeto.fila === fila));
+    const estorba = (enCarril) => cerca.some((objeto) => objeto.tipo === 'obstaculo' && !objeto.def.alAtravesar && objeto.carril === enCarril && (!enElAire || objeto.fila === fila));
     const toque = (nx, ny) => ({ x: ((nx + 1) / 2) * m.ancho, y: ((1 - ny) / 2) * m.alto });
     const haciaElCarril = (destino) => toque(destino < carril ? -0.8 : 0.8, 0);
     if (estorba(carril)) {
@@ -332,8 +398,11 @@ export function corredor(J, cfg) {
     for (let i = objetos.length - 1; i >= 0; i--) {
       const objeto = objetos[i], o = objeto.o;
       o.position.z += avance;
-      if (objeto.tipo === 'premio') animaPremio(o, t, dt);
-      else if (objeto.tipo === 'aro') o.rotation.z += dt;
+      if (objeto.tipo === 'premio') {
+        animaPremio(o, t, dt);
+        if (ruta.iman > 0 && objeto.vivo && o.position.z > -IMAN.alcance) vieneAlIman(o, dt);
+      } else if (objeto.tipo === 'aro') o.rotation.z += dt;
+      else if (objeto.tipo === 'especial' && especial.anima) especial.anima(o, t, dt);
       else if (objeto.tipo === 'obstaculo' && objeto.def.anima) objeto.def.anima(o, t, dt);
       if (o.position.z > Z_DE_SALIDA) { retira(o); objetos.splice(i, 1); continue; }
       if (!objeto.vivo || !J.jugando) continue;
@@ -347,13 +416,21 @@ export function corredor(J, cfg) {
         objeto.cruzo = true;
         if (fuePorPoco(objeto)) celebraPorPoco();
       }
+      if (!esObstaculo && !objeto.cruzo && o.position.z > LARGO_DE_CHOQUE) {   // se fue sin que lo juntaran
+        objeto.cruzo = true;
+        if (cfg.alDejarPasar) cfg.alDejarPasar(J, objeto.tipo, ruta);
+        continue;
+      }
+      if (esObstaculo && porLosAires) continue;
       const largo = esObstaculo ? (objeto.def.largo || LARGO_DE_CHOQUE) : LARGO_DE_CHOQUE;
       const loToca = Math.abs(o.position.z) < largo && Math.abs(o.position.x - x) < ANCHO_DE_CHOQUE && coincideEnAltura(objeto);
       if (!loToca) continue;
+      if (objeto.tipo === 'especial') { tocaElEspecial(objeto); continue; }
       if (!esObstaculo) { recoge(objeto); continue; }
       // Un choque: en pleno arranque veloz o con el talento Fuerza, el que sale volando es el obstáculo.
       const choque = _punto.set(o.position.x, altura + 0.8, o.position.z);
-      if (arranque > 0) J.part.emite(choque, { color: ['#ff9f43', '#ffffff'], n: 14, vel: 6, forma: 'estrella' });
+      if (objeto.def.alAtravesar) objeto.def.alAtravesar(J, choque, ruta);
+      else if (arranque > 0) J.part.emite(choque, { color: ['#ff9f43', '#ffffff'], n: 14, vel: 6, forma: 'estrella' });
       else if (!J.rompe(choque) && !J.golpe(choque)) continue;
       else if (carrera) carrera.alChocar();
       objeto.vivo = false;
@@ -389,6 +466,7 @@ export function corredor(J, cfg) {
         maniobra.desdeCarril += dt;
         maniobra.desdeFila += dt;
         maniobra.desdeSalto += dt;
+        ruta.iman = Math.max(0, ruta.iman - dt);
       }
       texSuelo.offset.y = (texSuelo.offset.y + avance * repiteSuelo / LADO_DEL_SUELO) % 1;
       texPista.offset.y = (texPista.offset.y + avance / 5) % 1;
@@ -399,7 +477,7 @@ export function corredor(J, cfg) {
       else {
         velY -= GRAVEDAD * (velY < 0 ? GRAVEDAD_AL_PLANEAR[alas] : 1) * dt;
         altura = Math.max(0, altura + velY * dt);
-        if (altura === 0) { velY = 0; saltosEnElAire = 0; }
+        if (altura === 0) { velY = 0; saltosEnElAire = 0; porLosAires = false; }
       }
       const ladeo = (CARRILES[carril] - x) * 0.12;
       yo.g.position.set(x, 0, 0);
@@ -434,8 +512,8 @@ export function corredor(J, cfg) {
       mueveObjetos(avance, dt, t);
 
       if (cfg.update) {
-        estado.x = x; estado.y = altura; estado.vel = avanza; estado.distancia = distancia;
-        cfg.update(J, dt, t, estado);
+        ruta.x = x; ruta.y = altura; ruta.vel = avanza; ruta.distancia = distancia;
+        cfg.update(J, dt, t, ruta);
       }
     },
   };

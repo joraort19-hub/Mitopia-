@@ -6,7 +6,7 @@ import { brumaEncantada, cieloDeDraco } from '../firmas/draco.js';
 
 const _punto = new THREE.Vector3();
 const CIELO = ['#3a2d6b', '#8a6bc0', '#ffc7a0'];
-export const meta = { titulo: 'Guardianes del castillo', ayuda: 'Unas nubecitas traviesas quieren apagar las antorchas del castillo: tócalas antes de que lleguen a la muralla.', tiempo: 60, vidas: 3, factor: 10, tope: 30000, musica: [[0, 3, 7, 3, 8, 7, 3, 2], 196, 116] };
+export const meta = { titulo: 'Guardianes del castillo', ayuda: 'Unas nubecitas traviesas quieren apagar las antorchas del castillo: tócalas antes de que lleguen a la muralla.', tiempo: 60, vidas: 3, factor: 10, tope: 30000, musica: 'draco' };
 export function iniciar(J) {
   const m = J.m, e = J.escena;
   ambiente(m, { cielo: CIELO, cieloVivo: cieloDeDraco(CIELO, { desde: 0.56 }), niebla: '#7a5ca8', cerca: 18, lejos: 60, luzCielo: 0xffe0f0, luzSuelo: 0x5a4080, hemi: 1.3 });
