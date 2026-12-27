@@ -25,7 +25,6 @@ export const JUEGOS_DE_LA_ESCALADA = Object.keys(PISOS).sort();
 // Milisegundos de cada letrero. Con `rapido` (las pruebas) todo dura un instante.
 const TIEMPOS = { portada: 3400, letrero: 1300, telonAbierto: 1300, ya: 450, resultado: 1500 };
 const INSTANTE = 120;
-const NOTA_DE_PREMIO = 'El premio se suma si te quedan partidas con premio hoy.';
 const NOTA_DE_VISITA = 'Juegas de visita. Crea tu cuenta gratis para ganar Mitopuntos y entrar a la tabla del día.';
 const superados = (n) => (n === 1 ? 'Superaste 1 piso' : 'Superaste ' + n + ' pisos');
 
@@ -38,8 +37,9 @@ function pechoDe(criatura) {
 
 /**
  * @param {object} c lo que da el arranque (main.js):
- *   motor, datos (el mensaje «jugar» del portal), texPet, juegos ({ id: () => import(...) }), publico (lo que leen
- *   las pruebas), enPortal, avisaAlPortal(mensaje), falla(texto)
+ *   motor, datos (el mensaje «jugar» del portal), texPet, medidor (cuánto del premio admite el medidor del día; ver
+ *   medidor.js), juegos ({ id: () => import(...) }), publico (lo que leen las pruebas), enPortal,
+ *   avisaAlPortal(mensaje), falla(texto)
  *   opciones: { rapido (letreros de un instante), duracion (segundos de cada piso), dia ('AAAA-MM-DD'), orden (juegos
  *   en un orden fijo, en vez de la baraja del día) }: todas son para las pruebas y la demostración
  * @returns {{J: object|null, cuadro: (dt: number, tiempo: number) => void, nueva: () => Promise<void>}}
@@ -193,13 +193,14 @@ export function dirige(c) {
     estado('fin');
     const estrella = J.protagonista;
     if (estrella) m.cine.enfoca({ centro: pechoDe(estrella), radio: Math.max(3.2, estrella.alto * 2.6), altura: estrella.alto * 0.35, vaiven: 0.4, ritmo: 0.9 });
+    const premio = c.medidor.anuncia(mitopuntos);
     hud.tarjetaFinal({
       titulo: '¡Fin de la escalada!',
       detalle: superados(escalada.logrados),
       puntos,
-      mitopuntos: deVisita ? 0 : mitopuntos,
-      hasta: true,
-      nota: deVisita ? NOTA_DE_VISITA : c.enPortal ? NOTA_DE_PREMIO : '',
+      mitopuntos: deVisita ? 0 : premio.mitopuntos,
+      hasta: premio.hasta,
+      nota: deVisita ? NOTA_DE_VISITA : c.enPortal ? premio.nota : '',
       foto: null,
     }, () => director.nueva());
     c.avisaAlPortal({ tipo: 'fin', juego: 'escalada', puntos, mitopuntos, talento: '', escalada: { dia, pisos: escalada.logrados, registro: escalada.registro } });

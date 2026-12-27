@@ -10,6 +10,7 @@ src/main.js        arranque de la página y ciclo de las partidas (portada viva,
 src/nucleo.js      el motor: escena, luces, las dos cámaras, el bucle y la limpieza entre partidas
 src/partida.js     la partida `J` que recibe cada juego: marcador, racha, vidas y temporizadores con el reloj del juego
 src/talentos.js    talentos de especie: con qué talento entra una criatura a un juego y cuánto cuenta (ver abajo)
+src/medidor.js     el medidor del día visto desde un juego: cuánto del premio anuncia la tarjeta final; no depende del motor
 src/sorteo.js      el azar de una partida: al azar de verdad o, en un nivel de Aventura, siempre el mismo
 src/reto.js        retos: una meta concreta para una partida de segundos («junta 5 estrellas»); no depende del motor
 src/escalada/      la Escalada del Gran Árbol (ver abajo)
@@ -516,6 +517,9 @@ El portal abre `juegos3d/juego.html?j=<juego>` dentro de un marco. El juego avis
 (`sinTalento`) y sus preferencias de sonido (o con `visita: true` y un Mitpet de muestra si quien juega no tiene
 cuenta); al terminar, el juego avisa `fin` con los puntos, los Mitopuntos y el talento que contó. El portal decide
 el premio; el servidor cronometra la partida y valida el récord, que guarda en su categoría (con o sin talento).
+Los Mitopuntos de `fin` son los que la partida ganó; cuántos se pagan lo decide el medidor del día, que lleva el
+portal (`../v268`): en `jugar` va `medidor: { queda }` y, después de cada `fin`, el portal manda `medidor` con lo que
+queda. Con eso la tarjeta final anuncia lo mismo que el portal paga (`src/medidor.js`).
 La Escalada agrega a `fin` su registro (`escalada`), y el servidor no valida su puntaje: lo calcula.
 Para un nivel de Aventura el portal agrega a `jugar` `aventura: { tierra, nivel }` y el juego contesta en `fin` con
 `aventura: { tierra, nivel, estrellas }` y sin Mitopuntos: los da el portal por cada estrella nueva.
