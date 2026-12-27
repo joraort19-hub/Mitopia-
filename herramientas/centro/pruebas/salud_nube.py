@@ -9,7 +9,7 @@ Uso:  MITOPIA_BASE=<base> python3 salud_nube.py [carpeta para las capturas]     
 import glob
 
 import siembra
-from escenario import RAIZ_DEL_SITIO, Dispositivo, Escenario, ORIGEN, SOBRA_A_LO_ANCHO, captura, corre, dice, en_la_pestana, revisa
+from escenario import APARTA_LOS_AVISOS, RAIZ_DEL_SITIO, Dispositivo, Escenario, ORIGEN, SOBRA_A_LO_ANCHO, captura, corre, dice, en_la_pestana, revisa
 
 OTRO_DIA = '''() => {
     const nota = JSON.parse(localStorage.getItem('mitopia_conteos'));
@@ -55,6 +55,12 @@ async def quien_llega(e: Escenario) -> Dispositivo:
     await nuevo.pagina.evaluate(OTRO_DIA)
     await nuevo.abre('index.html', 1500)
     revisa('volver otro día cierra el embudo', conteos(e).get('embudo:regresa') == 1, conteos(e))
+    await nuevo.abre('duelo.html', 1500)
+    revisa('abrir el Duelo de tesoros todavía no es jugarlo', 'juego:duelo' not in conteos(e))
+    await nuevo.pagina.evaluate(APARTA_LOS_AVISOS)
+    await nuevo.pagina.locator('.ts-reta:enabled').first.click()
+    await nuevo.pagina.wait_for_timeout(500)
+    revisa('empezar un duelo sí cuenta', conteos(e).get('juego:duelo') == 1, conteos(e))
     return nuevo
 
 

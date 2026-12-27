@@ -1,7 +1,7 @@
 """Revisión en navegador · pestaña Mundo: los interruptores y el mantenimiento les llegan a quienes juegan (opciones 20 y 21).
 
-JROV cierra y abre la Plaza, los regalos, las cuentas nuevas y un juego, y cierra y abre Mitopía por mantenimiento. Luna (computadora) tiene cuenta en la nube; alguien
-más mira desde un celular, sin cuenta.
+JROV cierra y abre la Plaza, los regalos, los trueques, las cuentas nuevas y un juego, y cierra y abre Mitopía por
+mantenimiento. Luna (computadora) tiene cuenta en la nube; alguien más mira desde un celular, sin cuenta.
 
 Uso:  MITOPIA_BASE=<base> python3 mundo_nube.py [carpeta para las capturas]        (ver escenario.py)
 """
@@ -56,6 +56,22 @@ async def interruptores(e: Escenario, jrov: Dispositivo, luna: Dispositivo, visi
     revisa('la página abierta vuelve a dejar crear cuentas sin recargar', not await visita.pagina.evaluate(ESTAN_QUIETOS, '#form-crear') and not await visita.pagina.locator('.nube-silencio:visible').count())
 
 
+async def trueques_y_botellas(e: Escenario, jrov: Dispositivo, luna: Dispositivo) -> None:
+    """Una botella al mar es un trueque a ciegas: con los trueques en pausa, el mar es solo de los habitantes."""
+    await e.abre(luna, 'botellas.html', 4500)
+    revisa('el mar está conectado con los demás jugadores', await dice(luna, '#ts-estado-mar', 'conectado con el Mundo en línea'), await luna.ve('#ts-estado-mar'))
+    await en_la_pestana(jrov, 'mundo')
+    await mueve_la_llave(jrov, 'Los trueques')
+    await luna.pagina.evaluate('MitopiaNube.mundo(true)')
+    await luna.pagina.wait_for_timeout(500)
+    revisa('con los trueques en pausa, la página abierta ya solo cuenta con los habitantes', await dice(luna, '#ts-estado-mar', 'une a los habitantes de Mitopía'), await luna.ve('#ts-estado-mar'))
+    await e.abre(luna, 'trueques.html', 4500)
+    revisa('los trueques dicen que están en pausa', await dice(luna, 'main', 'Los trueques están en pausa por ahora.'))
+    await mueve_la_llave(jrov, 'Los trueques')
+    await e.abre(luna, 'botellas.html', 4500)
+    revisa('al abrirlos, el mar vuelve a conectarse', await dice(luna, '#ts-estado-mar', 'conectado con el Mundo en línea'), await luna.ve('#ts-estado-mar'))
+
+
 async def mantenimiento(e: Escenario, jrov: Dispositivo, visita: Dispositivo) -> None:
     await en_la_pestana(jrov, 'mundo')
     await jrov.pagina.click('button:has-text("Cerrar Mitopía…")')
@@ -85,6 +101,7 @@ async def recorrido(e: Escenario) -> None:
     siembra.vecinos(e)
     jrov = await e.entra_jrov()
     await interruptores(e, jrov, luna, visita)
+    await trueques_y_botellas(e, jrov, luna)
     await mantenimiento(e, jrov, visita)
 
 

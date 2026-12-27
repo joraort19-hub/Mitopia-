@@ -49,7 +49,7 @@ async def calendario(e: Escenario, jrov: Dispositivo, luna: Dispositivo) -> None
     revisa('el que viene sale en «Próximos» con su premio', await dice(jrov, '.mn-eventos', 'Próximos', 'Regalo de Reyes', '5,000 MP'), await jrov.ve('.mn-eventos'))
     await captura(jrov, 'mundo-calendario')
 
-    for pagina, donde in (('juego-trineo.html', 'en los juegos'), ('rueda.html', 'en las ruedas'), ('index.html', 'en los juegos y en las ruedas')):
+    for pagina, donde in (('juego-trineo.html', 'en los juegos'), ('duelo.html', 'en los juegos'), ('rueda.html', 'en las ruedas'), ('index.html', 'en los juegos y en las ruedas')):
         await e.abre(luna, pagina)
         revisa('%s anuncia el premio doble y el aviso' % pagina, await dice(luna, '#aviso-general', '¡Premio doble ' + donde, 'Hoy hay fiesta en la Plaza'), await luna.ve('#aviso-general'))
     await captura(luna, 'jugador-avisos', entera=False)
