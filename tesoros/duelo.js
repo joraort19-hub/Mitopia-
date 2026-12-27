@@ -343,7 +343,7 @@
         '<li>Si empatan, el punto se queda en la mesa y la ronda siguiente vale uno más.</li>' +
         `<li>Se juegan las ${MAZO} cartas y gana el duelo quien junte más puntos. Si quedan iguales, gana quien se llevó la última ronda.</li></ol>` +
         '<p><a href="tesoros.html#familias">Ver las once habilidades y la rueda de las tierras</a></p></details>' +
-        (cartas.length ? '' : '<p class="ts-novedad">Todavía no tienes objetos de colección: jugarás con cartas de práctica. Los objetos se consiguen en la Boutique, en el puesto de cada tierra y en las expediciones.</p>') +
+        (cartas.length ? '' : '<p class="ts-novedad">Todavía no tienes objetos de colección: jugarás con cartas de práctica. Los objetos se consiguen en la Tienda de Magia, en las tiendas de cada tierra y en las expediciones.</p>') +
         `<p class="ts-nota centro">Duelos jugados: ${elMarcador.jugados | 0} · ganados: ${elMarcador.ganados | 0}. Vencer a un rival por primera vez da el premio de su liga; ` +
         `después, las ${PAGADOS_AL_DIA} primeras victorias del día dan Mitopuntos, que entran a tu medidor de los juegos ` +
         `(hoy te ${pagos === 1 ? 'queda 1' : `quedan ${Math.max(0, pagos)}`}).</p>${ligas}`;
@@ -363,7 +363,7 @@
       const cartas = misCartas().sort((una, otra) => otra.nivel - una.nivel || una.nombre.localeCompare(otra.nombre, 'es'));
       if (!cartas.length) {
         base.ventana('Armar mi mazo', '<p class="ts-vacio">Todavía no tienes objetos de colección. Mientras tanto juegas con cartas de práctica.</p>' +
-          '<div class="ts-pie"><span></span><a class="btn verde-b" href="boutique.html">Ir a la Boutique</a></div>');
+          '<div class="ts-pie"><span></span><a class="btn verde-b" href="boutique.html">Ir a la Tienda de Magia</a></div>');
         return;
       }
       let elegidas = miMazo(liga).map((laCarta) => laCarta.id);

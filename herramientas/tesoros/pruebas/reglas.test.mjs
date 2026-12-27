@@ -183,6 +183,18 @@ test('los sueños: uno nuevo cuando no hay, cuando pasaron sus noches o cuando s
   assert.equal(tocaOtro({ id: 'x', d: '2026-12-26', ok: '2026-12-26' }, HOY, existe), true);
 });
 
+// ------------------------------------------------------------ dónde se consigue una pieza
+
+test('dónde se consigue una pieza: la tienda que la vende hoy, no la fuente del catálogo', () => {
+  const sastreria = { nombre: 'Sastrería de Tuercas', tierra: 'Caldera de Engranes', enlace: 'puesto.html?en=caldera-sastreria-de-tuercas', deVezEnCuando: false };
+  const kiko = { nombre: 'Bazar', tierra: 'Centro de Mitopía', enlace: 'bazar.html', deVezEnCuando: true };
+  const donde = (fuente, ...tiendas) => baseCon({}, { tiendasDe: (id) => (id === 'capa' ? tiendas : []) }).dondeSeConsigue({ id: 'capa', fuente });
+  igual(donde('b:espalda-1', sastreria), { texto: 'Sastrería de Tuercas, en Caldera de Engranes', enlace: sastreria.enlace });
+  igual(donde('z', kiko), { texto: 'Bazar, en Centro de Mitopía, el día que llegue a su vitrina', enlace: 'bazar.html' });
+  igual(donde('g:arbol'), { texto: 'el misterio del Gran Árbol', enlace: 'misterio.html' });
+  assert.equal(donde('g:rueda').enlace, '', 'un premio no tiene tienda a dónde ir');
+});
+
 // ------------------------------------------------------------ los rincones
 
 const ECOS = TESOROS.ecos();
@@ -202,6 +214,11 @@ test('los rincones: cada lugar es una página del sitio y cada pieza despierta e
     const historia = RINCONES.historiaDe(ficha, BASE.tu, BASE.enFrase);
     assert.ok(historia.length > 30 && !/\{|undefined/.test(historia), `${ficha.id}: ${historia}`);
   }
+});
+
+test('los rincones: los que son tiendas abren la página de esa tienda', () => {
+  const tiendas = MDAT.surtido.tiendas;
+  for (const [clave, [pagina]] of Object.entries(ECOS.LUGARES)) if (tiendas[clave]) assert.equal(`${pagina}.html`, tiendas[clave].pagina, clave);
 });
 
 test('los rincones: las piezas con historia propia existen y su lugar también', () => {

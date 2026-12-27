@@ -4,9 +4,9 @@ import unittest
 from reglas.catalogo import Producto
 from reglas.reparto import Reparto, SinLugar, Tablas
 
-LETRERO = {'nombre': '', 'tendero': '', 'pagina': 'puesto.html', 'forma': 'tienda'}      # lo que el reparto no mira
+LETRERO = {'nombre': '', 'tendero': '', 'lema': '', 'escena': '', 'pagina': 'puesto.html', 'forma': 'tienda'}      # lo que el reparto no mira
 TIENDAS = [
-    {'clave': 'mercado', 'nombre': 'Mercado', 'tendero': 'Nutro', 'pagina': 'mercado.html', 'forma': 'tienda',
+    {'clave': 'mercado', 'nombre': 'Mercado', 'tendero': 'Nutro', 'lema': 'fruta', 'escena': 'supermercado', 'pagina': 'mercado.html', 'forma': 'tienda',
      'tierra': 'isla', 'propios': ['fresco'], 'comunes': ['fresco']},
     {'clave': 'magia', **LETRERO, 'tierra': 'isla', 'propios': ['magia', 'ropa'], 'comunes': ['magia']},
     {'clave': 'puesto-isla', **LETRERO, 'tierra': 'isla', 'propios': [], 'comunes': [], 'puesto': True},

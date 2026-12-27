@@ -76,6 +76,15 @@ test('un lugar que no se parece a su página tiene su propio ambiente, aunque la
   assert.deepEqual(de('isla', { mapaDe: 'isla', lugar: 'isla-rio' }), { tierra: 'isla', sitio: 'lugar', ambiente: 'agua' });
 });
 
+test('las tiendas que comparten página suenan cada una como lo que vende', () => {
+  assert.equal(de('puesto', { lugar: 'aurora-ropa-de-invierno' }).ambiente, 'costura');
+  assert.equal(de('puesto', { lugar: 'coralina-taller-submarino' }).ambiente, 'pintura');
+  assert.equal(de('puesto', { lugar: 'heroes-puerto-viejo' }).ambiente, 'mar');
+  assert.equal(de('puesto', { lugar: 'aurora-neveria-copo-dulce' }).ambiente, 'mercado');
+  assert.equal(de('curiosidades', { lugar: 'coralina-baul-de-las-mareas' }).ambiente, 'submarino');
+  assert.equal(de('farmacia').ambiente, 'biblioteca');
+});
+
 test('un edificio sin «?en=» suena como lo que es, con lo de la última tierra por la que pasaste', () => {
   assert.deepEqual(de('banco', { recordada: 'heroes' }), { tierra: 'heroes', sitio: 'lugar', ambiente: 'monedas' });
   assert.deepEqual(de('pastel'), { tierra: 'isla', sitio: 'lugar', ambiente: 'horno' });

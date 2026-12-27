@@ -100,8 +100,8 @@
     function coleccion() {
       const todas = base.mias().sort((una, otra) => otra.nivel - una.nivel || una.nombre.localeCompare(otra.nombre, 'es'));
       if (!todas.length) {
-        return '<div class="caja" id="coleccion"><h2>Tu colección</h2><div class="in"><p class="ts-vacio">Todavía no tienes objetos de colección. Los consigues en la Boutique, en el puesto de cada tierra, ' +
-          'en el Bazar y como premio de las expediciones.</p><p class="centro"><a class="btn verde-b" href="boutique.html">Ir a la Boutique</a></p></div></div>';
+        return '<div class="caja" id="coleccion"><h2>Tu colección</h2><div class="in"><p class="ts-vacio">Todavía no tienes objetos de colección. Los consigues en la Tienda de Magia, en las tiendas de cada tierra, ' +
+          'en el Bazar y como premio de las expediciones.</p><p class="centro"><a class="btn verde-b" href="boutique.html">Ir a la Tienda de Magia</a></p></div></div>';
       }
       const porFamilia = {};
       for (const ficha of todas) porFamilia[ficha.familia] = (porFamilia[ficha.familia] | 0) + 1;

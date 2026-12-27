@@ -117,20 +117,13 @@
     return EN_PLURAL.test(nombre) ? 'tus' : 'tu';
   }
 
-  // Dónde se consigue una pieza, según lo que el catálogo dice de su origen.
-  const ORIGENES = [
-    [/^b:(.+)$/, () => 'la Boutique', (pagina) => `boutique-${pagina}.html`],
-    [/^t:(.+)$/, (tierra, tierras) => `el puesto de ${tierras[tierra] || 'su tierra'}`, (tierra) => `puesto.html?t=${tierra}`],
-    [/^z$/, () => 'el Bazar, algunos días', () => 'bazar.html'],
-    [/^g:arbol$/, () => 'el misterio del Gran Árbol', () => 'misterio.html'],
-  ];
-
-  /** Dónde se consigue una pieza: { texto: «la Boutique», enlace: «boutique-mano-1.html» } (sin enlace si es un premio). */
-  function dondeSeConsigueCon(tierras, ficha) {
-    for (const [forma, texto, enlace] of ORIGENES) {
-      const hallado = forma.exec(ficha.fuente);
-      if (hallado) return { texto: texto(hallado[1], tierras), enlace: enlace(hallado[1]) };
-    }
+  /**
+   * Dónde se consigue una pieza: { texto: «Sastrería de Tuercas, en Caldera de Engranes», enlace } (sin enlace si es un
+   * premio). `tiendas` son las que la venden, como las da la puerta del portal.
+   */
+  function dondeSeConsigueCon([tienda], ficha) {
+    if (tienda) return { texto: `${tienda.nombre}, en ${tienda.tierra}${tienda.deVezEnCuando ? ', el día que llegue a su vitrina' : ''}`, enlace: tienda.enlace };
+    if (ficha.fuente === 'g:arbol') return { texto: 'el misterio del Gran Árbol', enlace: 'misterio.html' };
     return { texto: 'los premios de explorar, del adviento y de la rueda', enlace: '' };
   }
 
@@ -292,7 +285,7 @@
       familia: (clave) => POR_CLAVE[clave] || POR_CLAVE.joyas,
       dibujo, ic, su, tu, enFrase, cuantoFalta, fechaLarga, enSerie, ventana, numeroDe,
       tono: (nivel) => TONOS[nivel] || 0,
-      dondeSeConsigue: (ficha) => dondeSeConsigueCon(portal.tierras, ficha),
+      dondeSeConsigue: (ficha) => dondeSeConsigueCon(portal.tiendasDe(ficha.id), ficha),
       pieza, vence, guardado, mias, tengo, quienLaLleva, descansaHasta, ocupada, limpiaDescansos, tesoroDe, hoja, anota,
     };
   };

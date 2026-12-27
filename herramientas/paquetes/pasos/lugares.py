@@ -11,6 +11,8 @@ Las excepciones están en datos/lugares.json:
   frases             lugares cuyo anfitrión dice otra cosa que la frase de su ficha
   postales           lugares sin página: un toque del mapa de su tierra («?accion=…») muestra su escena como postal
   paginas_con_mapa   páginas cuyo contenido ya es un mapa grande: ahí la escena va en tamaño medio
+  con_su_nombre      páginas sin nombre propio: el título, las migas y la pestaña dicen el nombre del lugar
+  lugar_de_la_pagina páginas que están siempre en un lugar, aunque la dirección no lo pida
   alias              páginas que ya usaban «?en=» con otro valor: a qué lugar corresponde cada uno
 """
 import re
@@ -156,6 +158,8 @@ def escribe_lugares_js(sitio: Sitio, tierras: dict, lugares: dict, reglas: dict)
                     for tierra, dato in tierras.items() if tierra in con_lugares},
         'LUGARES': lugares,
         'ALIAS': reglas['alias'],
+        'CON_SU_NOMBRE': {pagina: 1 for pagina in reglas['con_su_nombre']},
+        'SIN_NOMBRE_PROPIO': {pagina: 1 for pagina in reglas['sin_nombre_propio']},
         'POSTALES': {lugar: 1 for lugar in reglas['postales']},
     }
     sitio.escribe('lugares.js', _rellena(datos.recurso('lugares.fuente.js'), tablas))
@@ -168,7 +172,7 @@ def pide_lugares_en_pref(sitio: Sitio, tierras: dict, reglas: dict) -> None:
     for lugar, accion in reglas['postales'].items():
         pagina = tierras[lugar.split('-')[0]]['pagina']
         postales_por_pagina.setdefault(pagina, {})[accion] = lugar
-    trozo = _rellena(datos.recurso('lugares.pide.js'), {'POSTALES': postales_por_pagina})
+    trozo = _rellena(datos.recurso('lugares.pide.js'), {'POSTALES': postales_por_pagina, 'LUGAR_DE_LA_PAGINA': reglas['lugar_de_la_pagina']})
 
     def cambio(pref: str) -> str:
         # v25.4 dejó este trozo con otras marcas: se quita para que quede uno solo.

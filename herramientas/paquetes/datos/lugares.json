@@ -11,6 +11,11 @@
   "isla-orilla-del-rio": "playa"
  },
  "paginas_con_mapa": ["mapa.html", "gelatina.html", "sopa.html", "pan.html"],
+ "con_su_nombre": ["puesto.html", "cocina.html", "comedor.html", "juegos.html", "pan.html", "sopa.html", "gelatina.html", "pastel.html", "curiosidades.html"],
+ "sin_nombre_propio": ["puesto.html"],
+ "lugar_de_la_pagina": {
+  "curiosidades.html": "coralina-baul-de-las-mareas"
+ },
  "alias": {
   "rueda.html": {"aurora": "aurora-carrito-de-la-suerte", "dulce": "dulce-torre-dona"}
  }

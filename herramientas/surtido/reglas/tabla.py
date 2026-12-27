@@ -3,15 +3,15 @@ from reglas.catalogo import ACCESORIO, COMIDA, PIEZA, PINCEL
 from reglas.reparto import Reparto
 
 _TIPO_DE_LA_CLASE = {'comida': COMIDA, 'accesorio': ACCESORIO, 'pincel': PINCEL, 'pieza': PIEZA}
-_DEL_LETRERO = ('nombre', 'tierra', 'tendero', 'pagina', 'forma')
+_DEL_LETRERO = ('nombre', 'tierra', 'tendero', 'lema', 'escena', 'pagina', 'forma')
 _MARCAS = ('puesto', 'caravana')                       # solo viajan si la tienda las tiene
 
 
 def tabla_del_sitio(reparto: Reparto) -> dict:
     """``{"giros": {giro: [tipo, nombre]}, "tiendas": {clave: {letrero…, "vende": {giro: "id id id"}}}}``.
 
-    Los giros van en el orden de ``datos/giros.json``, que es el orden en que una tienda los acomoda; los productos,
-    del más barato al más caro.
+    Cada tienda empieza por los giros de su oficio (``propios``, en su orden) y sigue con los demás en el orden de
+    ``datos/giros.json``; los productos van del más barato al más caro.
     """
     orden = {giro: [_TIPO_DE_LA_CLASE[clase], dato['nombre']]
              for clase, giros in reparto.tablas.giros.items() if clase in _TIPO_DE_LA_CLASE for giro, dato in giros.items()}
@@ -24,6 +24,6 @@ def tabla_del_sitio(reparto: Reparto) -> dict:
         tiendas[tienda['clave']] = {
             **{campo: tienda[campo] for campo in _DEL_LETRERO},
             **{campo: 1 for campo in _MARCAS if tienda.get(campo)},
-            'vende': {giro: ' '.join(por_giro[giro]) for giro in orden if giro in por_giro},
+            'vende': {giro: ' '.join(por_giro[giro]) for giro in dict.fromkeys([*tienda['propios'], *orden]) if giro in por_giro},
         }
     return {'giros': {giro: dato for giro, dato in orden.items() if giro in con_venta}, 'tiendas': tiendas}

@@ -184,7 +184,7 @@
       const criatura = criaturas()[indice], tierra = destinoDe(tarjeta), esTesoro = esTesoroDe(criatura);
       const todas = base.mias();
       if (!todas.length) {
-        base.ventana(`La maleta de ${escapa(criatura.name)}`, '<p>Todavía no tienes objetos de colección. Los venden en la <a href="boutique.html">Boutique</a>, en el <a href="bazar.html">Bazar</a> y en los puestos de cada tierra.</p>');
+        base.ventana(`La maleta de ${escapa(criatura.name)}`, '<p>Todavía no tienes objetos de colección. Los venden en la <a href="boutique.html">Tienda de Magia</a>, en el <a href="bazar.html">Bazar</a> y en <a href="biblia.html?ver=tiendas">las tiendas de cada tierra</a>.</p>');
         return;
       }
       const porFamilia = new Map(base.FAMILIAS.map((familia) => [familia.clave, todas.filter((ficha) => ficha.familia === familia.clave)]));
