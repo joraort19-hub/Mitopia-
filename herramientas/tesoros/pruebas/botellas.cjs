@@ -8,7 +8,7 @@ const { COLECCION, abre, partida, cambiaLaPartida, esperaLosTesoros, captura, si
 const { apartaLosAvisos } = require('../../juegos3d/prueba/arnes.cjs');
 
 const HORA = 3600e3;
-const VECINOS = ['Pétalo', 'Pelusa Hada', 'Nutro', 'Pogu Peluche', 'Pincelito', 'Dr. Herbita', 'Misha', 'Aria', 'Kiko', 'Barnaby', 'Don Oro', 'Don Sabio'];
+const VECINOS = ['Pétalo', 'Pompón Dulce', 'Nutro', 'Pogu Peluche', 'Pincelito', 'Dr. Herbita', 'Misha', 'Aria', 'Kiko', 'Barnaby', 'Don Oro', 'Don Sabio'];
 const hoy = () => new Date().toLocaleDateString('sv-SE');
 
 /** Corre en la página antes que el sitio: pone un Mundo en línea que contesta lo que diga `localStorage.prueba_mundo`. */

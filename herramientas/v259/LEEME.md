@@ -3,7 +3,7 @@
 Primera parte de la tercera etapa del pedido de JROV del 26 de diciembre de 2026 («mejora la calidad, gráficos,
 motor y jugabilidad en los juegos»): la propuesta 1 de las 20, que él aprobó con «aplica estos cambios».
 
-Cada una de las 37 especies recibe uno de seis talentos que cambia la forma de jugar, y cada uno de los 27 juegos
+Cada especie recibe uno de seis talentos que cambia la forma de jugar, y cada uno de los 27 juegos
 dice qué talento le conviene. El talento crece con el vínculo que ya existía: despierta en el nivel 2, mejora en
 el 4 y en el 6 deja una estela. Los récords se guardan aparte con y sin talento, para que las tablas sigan justas.
 
@@ -11,9 +11,9 @@ el 4 y en el 6 deja una estela. Los récords se guardan aparte con y sin talento
 |---|---|---|
 | Alas | planea y da doble salto | Aeris, Celeste, Flamas, Pip, Plumas, Siseo, Zumbis |
 | Aletas | nada más rápido y aguanta las corrientes | Burbu, Croac, Keta, Nebulo, Nutro, Pipín |
-| Zancada | arranca veloz | Aullo, Brinco, Chispita, Pelusa, Zarpón, Zig |
-| Fuerza | rompe un obstáculo por partida | Gordis, Jabato, Krok, Pintas, Rino, Ruge |
-| Suerte | atrae lo que brilla cerca | Brotín, Kipo, Peco, Pelusi, Pompón, Rulito |
+| Zancada | arranca veloz | Aullo, Brinco, Chispita, Zarpón, Zig |
+| Fuerza | rompe un obstáculo por partida | Gordis, Jabato, Krok, Pintas, Ruge |
+| Suerte | atrae lo que brilla cerca | Kipo, Peco, Pelusi, Pompón, Rulito |
 | Memoria | segundos extra y una pista | Draco, Ignis, Mono, Ruko, Trompo, Zen |
 
 El reparto (qué especie, qué juego, qué texto) es una sola tabla: `../juegos3d/src/datos/talentos.json`. Lo que el

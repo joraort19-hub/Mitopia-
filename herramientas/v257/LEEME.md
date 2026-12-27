@@ -54,7 +54,7 @@ Decisiones que conviene conocer:
   le dice al juego que quien juega está de visita (`visita: true` en el mensaje «jugar») y el juego no anuncia premio.
 - **El Gran Tablero sigue pidiendo cuenta.** Su premio es el Cofre del Gran Árbol, que se abre una vez al día por
   cuenta; de visita, su botón lleva a crear la cuenta y la página explica por qué.
-- **El Mitpet de muestra** es una de las 37 especies, al azar, la misma mientras dure la visita. Se dibuja con la
+- **El Mitpet de muestra** es de una especie al azar, la misma mientras dure la visita. Se dibuja con la
   ilustración de su especie, sin pasar por el taller de retratos.
 - **Con cuenta, nada cambia en las reglas:** tres partidas con premio al día por juego, y el servidor sigue
   cronometrando la partida y validando el récord.

@@ -19,7 +19,7 @@ cuida quien escribe.
 |---|---|
 | ¡Hola! Qué gusto verte. | ¡Bienvenida a mi tienda! |
 | Te damos la bienvenida. | Bienvenido, amigo. |
-| Te atiende Pelusa Hada. | Tu vendedora, Pelusa Hada |
+| Te atiende Pompón Dulce. | Tu vendedora, Pompón Dulce |
 | Siéntate, ya va tu sopa. | Siéntese usted. |
 
 ## 2. Quien vive contigo es un Mitpet

@@ -151,7 +151,7 @@ arma «Armarlo solo». Con 400 duelos por rival y 30 objetos:
 | Rival | Liga | Gana jugando al azar | Gana jugando la más fuerte | Gana pensando |
 |---|---|---|---|---|
 | Pétalo | 1 | 53 % | 57 % | 66 % |
-| Pelusa Hada | 1 | 78 % | 76 % | 79 % |
+| Pompón Dulce | 1 | 78 % | 76 % | 79 % |
 | Nutro | 1 | 72 % | 50 % | 67 % |
 | Pogu Peluche | 1 | 62 % | 56 % | 64 % |
 | Pincelito | 2 | 67 % | 62 % | 70 % |

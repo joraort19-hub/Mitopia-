@@ -1,0 +1,5 @@
+{
+ "pelusa": {"nombre": "Pelusa", "pasa_a": "chispita", "nombre_nuevo": "Chispita"},
+ "brotin": {"nombre": "Brotín", "pasa_a": "rulito", "nombre_nuevo": "Rulito"},
+ "rino": {"nombre": "Rino", "pasa_a": "jabato", "nombre_nuevo": "Jabato"}
+}

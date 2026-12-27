@@ -5,7 +5,7 @@ gigantes (omelette, gelatina, sopa y pan) siguen igual. Lo que daba no se pierde
 la mochila de quien las tenga y cada una se vende donde dice el reparto (herramientas/surtido).
 
 1. portal.js: la acción y el recuadro de la rebanada, su renglón en las diarias y su lugar en la cuenta de pendientes.
-2. pastel.html: queda como lo que siempre fue, la Panadería de Pelusa Hada. Conserva su dirección, porque ahí llevan
+2. pastel.html: queda como lo que siempre fue, la Panadería de Pompón Dulce. Conserva su dirección, porque ahí llevan
    el mapa, los secretos, los enlaces guardados y la pastelería de Villa Dulce («?en=dulce-villa-dulce»).
 3. comedor.html: su tarjeta entre los platillos gigantes.
 4. El menú (la Panadería pasa de «Diarias» a «Tiendas»), el Mapa del sitio y un enlace viejo de El Heraldo.
@@ -20,7 +20,7 @@ from pasos import mapa_del_sitio
 
 from cambios import dato
 
-PANADERIA = 'Panadería de Pelusa Hada'
+PANADERIA = 'Panadería de Pompón Dulce'
 QUE_HAY = 'Todo recién salido del horno'            # vale también para la pastelería de Villa Dulce, que comparte la página
 
 # ------------------------------------------------------------------------------------------------ portal.js
