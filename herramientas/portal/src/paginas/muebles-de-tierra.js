@@ -10,7 +10,7 @@ function nombreDeLaTierra(tierra) {
   const otroTierra = TIERRAS[tierra];
   if (tierra === 'isla') {
     return 'Centro de Mitopía';
-  } else if (typeof otroTierra == 'string') {
+  } else if (typeof otroTierra === 'string') {
     return otroTierra;
   } else {
     return (otroTierra && otroTierra[0]) || tierra;

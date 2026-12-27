@@ -30,8 +30,8 @@ const DISCOS = {
 /* Los juegos de cada disco y los que al jugador le faltan, sin página: se prueba suelto.
    juegos: los del sitio ({ trineo: ["Trineo veloz", "aurora"] }). marcas: los récords del jugador ({ trineo: … }). */
 function discosDe(juegos, marcas) {
-  const DEL_MUNDO = 'tablero',
-    DE_TODAS = 'escalada'; // el Gran Tablero recorre el mundo y la Escalada mezcla todos los juegos
+  const DEL_MUNDO = 'tablero';
+  const DE_TODAS = 'escalada'; // el Gran Tablero recorre el mundo y la Escalada mezcla todos los juegos
   const deCual = juego => (juego === DEL_MUNDO ? 'central' : juego === DE_TODAS ? '' : juegos[juego][1]);
   return Object.keys(DISCOS).map(tierra => {
     const suyos = Object.keys(juegos).filter(juego => deCual(juego) === tierra);
@@ -87,15 +87,15 @@ export function discos(paisaje) {
 
   /* La funda con el escudo de la tierra y su disco asomado. La de uno que falta va vacía. */
   function tarjeta(disco) {
-    const es = ganado(disco),
-      marca = es ? 'button' : 'div';
+    const es = ganado(disco);
+    const marca = es ? 'button' : 'div';
     return `<${marca} class="disco${es ? '' : ' falta'}" data-tierra="${disco.tierra}"${es ? ' type="button"' : ''}><span class="disco-funda" aria-hidden="true">${es ? `<i class="disco-vinilo" data-tierra="${disco.tierra}"></i>` : ''}<span class="disco-tapa">${escudo(disco.tierra, 60)}</span></span><b>${escapa(disco.titulo)}</b><small>${escapa(deDonde(disco))}</small><small class="disco-estado">${es ? '' : queFalta(disco)}</small></${marca}>`;
   }
 
   /* Deja el estante y el cuarto como lo que suena: el disco puesto da vueltas y del cuarto salen notas. */
   function pinta() {
-    const suyo = puesto(),
-      suena = !!suyo && paisaje.musicaEncendida();
+    const suyo = puesto();
+    const suena = !!suyo && paisaje.musicaEncendida();
     todos('#discos button.disco').forEach(boton => {
       const es = !!suyo && boton.dataset.tierra === suyo.tierra;
       boton.setAttribute('aria-pressed', es ? 'true' : 'false');
@@ -105,8 +105,8 @@ export function discos(paisaje) {
     busca('#cuarto-dyn .cuarto').classList.toggle('con-disco', suena);
   }
   function toca(tierra) {
-    const suyo = puesto(),
-      quita = !!suyo && suyo.tierra === tierra && paisaje.musicaEncendida();
+    const suyo = puesto();
+    const quita = !!suyo && suyo.tierra === tierra && paisaje.musicaEncendida();
     guardado().suena = quita ? '' : tierra;
     guardaLaPartida();
     paisaje.ponDisco(puesto());
@@ -114,8 +114,8 @@ export function discos(paisaje) {
     pinta();
   }
   function ponElEstante(cuarto) {
-    let notas = '',
-      cuenta;
+    let notas = '';
+    let cuenta;
     for (cuenta = 0; cuenta < NOTAS_AL_AIRE; cuenta++)
       notas += `<i class="disco-nota" aria-hidden="true">${cuenta % 2 ? '♫' : '♪'}</i>`;
     cuarto.insertAdjacentHTML('beforeend', notas);

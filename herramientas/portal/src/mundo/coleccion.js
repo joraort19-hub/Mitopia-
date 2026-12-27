@@ -186,7 +186,7 @@ export function titulosGanados() {
   return lista;
 }
 
-export function usaElTitulo(datos, mensajes) {
+export function usaElTitulo(datos) {
   const texto = String(datos.get('t') || '');
   const mundo = mundoVivo();
   if (texto && titulosGanados().indexOf(texto) < 0) {

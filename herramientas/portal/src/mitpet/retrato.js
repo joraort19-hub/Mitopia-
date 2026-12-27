@@ -187,7 +187,7 @@ export function pintaLosRetratos() {
 }
 
 export function imagenDe(mitpet, ancho, alterno, extra) {
-  return `<img data-criatura="${escapa(typeof mitpet == 'object' ? JSON.stringify(mitpet) : mitpet)}" src="${PIXEL_VACIO}" width="${ancho}" height="${ancho}" alt="${escapa(alterno || 'Retrato de tu Mitpet')}"${extra || ''}>`;
+  return `<img data-criatura="${escapa(typeof mitpet === 'object' ? JSON.stringify(mitpet) : mitpet)}" src="${PIXEL_VACIO}" width="${ancho}" height="${ancho}" alt="${escapa(alterno || 'Retrato de tu Mitpet')}"${extra || ''}>`;
 }
 
 export function ponLosTrucos() {

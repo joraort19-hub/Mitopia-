@@ -1,33 +1,69 @@
 {
   "isla": [
-    ["La hoja que canta", "Entre las raíces del Gran Árbol hay una hoja que tararea bajito. Dicen que el árbol canta cada vez que alguien nuevo llega a Mitopía."],
-    ["Iniciales en la banca", "Alguien talló dos iniciales y la fecha del primer día de Mitopía. Nadie recuerda quiénes fueron."],
-    ["La puertecita del tronco", "Al pie del Gran Árbol hay una puerta del tamaño de un ratón. Está cerrada, pero del otro lado se oye una risa."]
+    [
+      "La hoja que canta",
+      "Entre las raíces del Gran Árbol hay una hoja que tararea bajito. Dicen que el árbol canta cada vez que alguien nuevo llega a Mitopía."
+    ],
+    [
+      "Iniciales en la banca",
+      "Alguien talló dos iniciales y la fecha del primer día de Mitopía. Nadie recuerda quiénes fueron."
+    ],
+    [
+      "La puertecita del tronco",
+      "Al pie del Gran Árbol hay una puerta del tamaño de un ratón. Está cerrada, pero del otro lado se oye una risa."
+    ]
   ],
   "aurora": [
-    ["El trineo olvidado", "Un trineo pequeño con cascabeles que ya no suenan. En la tabla dice: «Para quien llegue más lejos»."],
-    ["Hielo con estrellas", "Bajo el hielo del lago brillan estrellas que no están en el cielo. Si las cuentas, siempre te sale un número distinto."],
-    ["Guantes de mil colores", "Unos guantes tejidos con hilos de aurora. Están tibios, como si alguien se los acabara de quitar."]
+    [
+      "El trineo olvidado",
+      "Un trineo pequeño con cascabeles que ya no suenan. En la tabla dice: «Para quien llegue más lejos»."
+    ],
+    [
+      "Hielo con estrellas",
+      "Bajo el hielo del lago brillan estrellas que no están en el cielo. Si las cuentas, siempre te sale un número distinto."
+    ],
+    [
+      "Guantes de mil colores",
+      "Unos guantes tejidos con hilos de aurora. Están tibios, como si alguien se los acabara de quitar."
+    ]
   ],
   "caldera": [
-    ["El engrane que late", "Un engrane suelto da vueltas solo, al ritmo de un corazón. Los mineros dicen que es el reloj de la montaña."],
+    [
+      "El engrane que late",
+      "Un engrane suelto da vueltas solo, al ritmo de un corazón. Los mineros dicen que es el reloj de la montaña."
+    ],
     ["Mapa de túneles", "En la roca alguien dibujó túneles que bajan y bajan… y terminan en un dibujo del Gran Árbol."],
-    ["Lámpara de lava", "Una lámpara que no quema y nunca se apaga. Al acercarla, las sombras forman letras que no alcanzas a leer."]
+    [
+      "Lámpara de lava",
+      "Una lámpara que no quema y nunca se apaga. Al acercarla, las sombras forman letras que no alcanzas a leer."
+    ]
   ],
   "coralina": [
     ["Botella con mensaje", "Dentro hay un papel mojado: «Si encuentras esto, la marea ya sabe tu nombre»."],
-    ["La caracola que responde", "Le preguntas algo a la caracola y contesta con el sonido de una ola. Parece que dijo «sí»."],
+    [
+      "La caracola que responde",
+      "Le preguntas algo a la caracola y contesta con el sonido de una ola. Parece que dijo «sí»."
+    ],
     ["Perla de dos colores", "Mitad rosa, mitad azul. En Coralina dicen que es la mitad de un regalo."]
   ],
   "cempasuchil": [
-    ["Pétalos que señalan", "Un camino de pétalos naranjas lleva a una vela encendida. Nadie la prendió, pero huele a pan recién hecho."],
+    [
+      "Pétalos que señalan",
+      "Un camino de pétalos naranjas lleva a una vela encendida. Nadie la prendió, pero huele a pan recién hecho."
+    ],
     ["La calaverita sonriente", "Una calaverita de azúcar con tu nombre escrito. Te guiña un ojo cuando no la miras."],
-    ["Papel picado con historia", "Las figuras del papel picado cuentan una historia: un árbol, una semilla y nueve tierras alrededor."]
+    [
+      "Papel picado con historia",
+      "Las figuras del papel picado cuentan una historia: un árbol, una semilla y nueve tierras alrededor."
+    ]
   ],
   "draco": [
     ["Escama de dragón", "Una escama tibia y brillante. Si la acercas al oído se escucha un ronroneo enorme y lejano."],
     ["Huevo de piedra", "Parece una piedra, pero tiene grietas doradas. Mejor dejarlo donde está… por ahora."],
-    ["El estandarte roto", "La mitad de un estandarte con un árbol bordado. La otra mitad, dicen, está en la Ciudad de los Héroes."]
+    [
+      "El estandarte roto",
+      "La mitad de un estandarte con un árbol bordado. La otra mitad, dicen, está en la Ciudad de los Héroes."
+    ]
   ],
   "dulce": [
     ["Chicle de cristal", "Un chicle tan viejo que ya se volvió cristal. Todavía sabe a fresa."],
@@ -36,17 +72,32 @@
   ],
   "heroes": [
     ["La medalla sin dueño", "Una medalla con un árbol grabado y la palabra «gracias». No dice a quién."],
-    ["La otra mitad del estandarte", "Aquí está la otra mitad del estandarte de Isla Draco. Juntas, dicen, forman una promesa."],
+    [
+      "La otra mitad del estandarte",
+      "Aquí está la otra mitad del estandarte de Isla Draco. Juntas, dicen, forman una promesa."
+    ],
     ["Huellas de capa", "Unas huellas que se detienen de golpe, como si alguien hubiera salido volando."]
   ],
   "oasis": [
-    ["El espejismo amable", "Ves un lago que no existe. Al acercarte, el espejismo te deja una gota de agua fresca en la mano."],
-    ["Reloj de arena al revés", "La arena sube en vez de bajar. Los viajeros dicen que así se cuenta el tiempo en los sueños."],
+    [
+      "El espejismo amable",
+      "Ves un lago que no existe. Al acercarte, el espejismo te deja una gota de agua fresca en la mano."
+    ],
+    [
+      "Reloj de arena al revés",
+      "La arena sube en vez de bajar. Los viajeros dicen que así se cuenta el tiempo en los sueños."
+    ],
     ["Constelación en la duna", "El viento dibujó en la arena las mismas estrellas que viste bajo el hielo de Aurora."]
   ],
   "central": [
-    ["La brújula de nueve puntas", "Una brújula con nueve agujas, una por tierra. Todas apuntan, poco a poco, hacia el Gran Árbol."],
+    [
+      "La brújula de nueve puntas",
+      "Una brújula con nueve agujas, una por tierra. Todas apuntan, poco a poco, hacia el Gran Árbol."
+    ],
     ["Nube con forma de Mitpet", "Una nube con la forma de tu Mitpet pasa sobre el mapa y te saluda."],
-    ["Semilla dorada", "Una semilla dorada que late suave. ¿Será del Gran Árbol? Guárdala: tal vez algún día sepas qué hacer con ella."]
+    [
+      "Semilla dorada",
+      "Una semilla dorada que late suave. ¿Será del Gran Árbol? Guárdala: tal vez algún día sepas qué hacer con ella."
+    ]
   ]
 }

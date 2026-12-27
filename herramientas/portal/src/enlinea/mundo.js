@@ -56,7 +56,7 @@ function ponElEstado(est) {
   }
   const antes = foto();
   ['fama', 'famaN', 'visD', 'propD', 'jueD', 'vis', 'fi', 'mis', 'col'].forEach(clave => {
-    mundo[clave] = est[clave] && typeof est[clave] == 'object' && !Array.isArray(est[clave]) ? est[clave] : {};
+    mundo[clave] = est[clave] && typeof est[clave] === 'object' && !Array.isArray(est[clave]) ? est[clave] : {};
   });
   mundo.noche = est.noche || '';
   mundo.tit = est.tit || '';

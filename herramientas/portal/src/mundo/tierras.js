@@ -77,7 +77,7 @@ const TIERRAS_DE_AGUA = {
   polonorte: 1,
 };
 
-export function descubreElSecreto(datos) {
+export function descubreElSecreto() {
   const secreto = secretoDeAqui();
   const avance = partida.clasico;
   if (secreto) {

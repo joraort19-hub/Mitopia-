@@ -1,23 +1,25 @@
-import { ADMIN, bloqueados, cuentas } from './cuentas.js';
 import { almacen, almacenDePestana } from '../nucleo/almacen.js';
+import { HORA } from '../nucleo/tiempo.js';
+import { ADMIN, bloqueados, cuentas } from './cuentas.js';
 
+/* Quien entró como JROV: la nube lo reconoció en esta pestaña y es la misma cuenta que abrió el Centro de mando. */
 export function esAdmin() {
   try {
-    const datos = JSON.parse(almacenDePestana.get('mitopia_adm') || 'null');
-    const otroDatos = JSON.parse(almacenDePestana.get('mitopia_nube') || 'null');
-    const user = otroDatos && (otroDatos.user || (otroDatos.currentSession && otroDatos.currentSession.user));
-    return !!datos && !!user && typeof datos.u == 'string' && !!/^[0-9a-f-]{36}$/.test(datos.u) && user.id === datos.u;
+    const mando = JSON.parse(almacenDePestana.get('mitopia_adm') || 'null');
+    const nube = JSON.parse(almacenDePestana.get('mitopia_nube') || 'null');
+    const usuario = nube?.user || nube?.currentSession?.user;
+    return /^[0-9a-f-]{36}$/.test(mando?.u ?? '') && usuario?.id === mando.u;
   } catch (error) {
     return false;
   }
 }
 
+/* El Centro de mando se cierra solo después de un rato sin usarlo. */
+const LO_QUE_DURA_LA_LLAVE = 3 * HORA;
+
 export function tieneLlaveDeMando() {
-  if (!soyAdmin) {
-    return false;
-  }
-  const admLlave = +almacenDePestana.get('mitopia_adm_llave') || 0;
-  return Date.now() - admLlave < 10800000;
+  const abierta = +almacenDePestana.get('mitopia_adm_llave') || 0;
+  return soyAdmin && Date.now() - abierta < LO_QUE_DURA_LA_LLAVE;
 }
 
 export function esperaALaNube() {
@@ -45,6 +47,10 @@ export function cierraLaCuenta(valor) {
 export let nombreDeCuenta = '';
 export let soyAdmin = false;
 
+function cierraElMando() {
+  ['mitopia_adm', 'mitopia_adm_llave', 'mitopia_nube'].forEach(llave => almacenDePestana.del(llave));
+}
+
 export function empiezaLaSesion() {
   if (esAdmin()) {
     cuentaId = 'admin-jrov';
@@ -52,9 +58,7 @@ export function empiezaLaSesion() {
     soyAdmin = true;
     return;
   }
-  almacenDePestana.del('mitopia_adm');
-  almacenDePestana.del('mitopia_adm_llave');
-  almacenDePestana.del('mitopia_nube');
+  cierraElMando();
   const sesionTmp = almacenDePestana.get('mitopia_sesion_tmp') || almacen.raw('mitopia_sesion');
   const lasCuentas = cuentas();
   if (sesionTmp && lasCuentas[sesionTmp] && bloqueados().indexOf(sesionTmp) < 0) {
@@ -65,9 +69,7 @@ export function empiezaLaSesion() {
 
 export function saleDeLaCuenta() {
   almacenDePestana.del('mitopia_sesion_tmp');
-  almacenDePestana.del('mitopia_adm');
-  almacenDePestana.del('mitopia_adm_llave');
-  almacenDePestana.del('mitopia_nube');
+  cierraElMando();
   almacen.del('mitopia_sesion');
   cuentaId = null;
   return ['Cerraste tu sesión. ¡Vuelve pronto!', 0, 'index.html'];

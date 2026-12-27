@@ -73,9 +73,9 @@ export function atiendeAlMundo() {
     const delBanco = busca('#interes-del-banco');
     if (delBanco) delBanco.textContent = interesDeHoy();
     if (!busca('#medidor-dia')) return; /* solo lo hay en el Salón y en cada juego */
-    const elMedidor = medidor(),
-      recuadro = busca('#applet'),
-      juego = recuadro && busca('iframe', recuadro);
+    const elMedidor = medidor();
+    const recuadro = busca('#applet');
+    const juego = recuadro && busca('iframe', recuadro);
     recuadro ? elMedidor.juego() : elMedidor.salon();
     if (juego) elMedidor.avisa(juego.contentWindow);
   });
@@ -139,9 +139,9 @@ export function origenDe(pagina) {
 }
 
 export function libro(partida, origen) {
-  const tiene = (+partida.coins || 0) + (+(partida.banco || {}).boveda || 0),
-    caja = +(partida.tienda || {}).caja || 0,
-    libro = partida.libro;
+  const tiene = (+partida.coins || 0) + (+(partida.banco || {}).boveda || 0);
+  const caja = +(partida.tienda || {}).caja || 0;
+  const libro = partida.libro;
   if (!libro || !libro.dias || !Number.isFinite(libro.tiene) || !Number.isFinite(libro.caja)) {
     partida.libro = {
       tiene: tiene,
@@ -150,9 +150,9 @@ export function libro(partida, origen) {
     };
     return;
   }
-  const ventas = Math.max(0, caja - libro.caja),
-    cambio = tiene + caja - libro.tiene - libro.caja - ventas,
-    hoy = claveDelDia();
+  const ventas = Math.max(0, caja - libro.caja);
+  const cambio = tiene + caja - libro.tiene - libro.caja - ventas;
+  const hoy = claveDelDia();
   libro.tiene = tiene;
   libro.caja = caja;
   [
@@ -160,8 +160,8 @@ export function libro(partida, origen) {
     [origen, cambio],
   ].forEach(cada => {
     if (!cada[1]) return;
-    const dia = (libro.dias[hoy] = libro.dias[hoy] || {}),
-      renglon = (dia[cada[0]] = dia[cada[0]] || [0, 0]);
+    const dia = (libro.dias[hoy] = libro.dias[hoy] || {});
+    const renglon = (dia[cada[0]] = dia[cada[0]] || [0, 0]);
     renglon[cada[1] > 0 ? 0 : 1] += Math.abs(cada[1]);
   });
   Object.keys(libro.dias)

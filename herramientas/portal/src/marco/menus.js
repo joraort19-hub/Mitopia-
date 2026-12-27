@@ -205,8 +205,8 @@ function menuCompleto(tira, boton, hayCuenta) {
     return document.getElementById(HOJA);
   }
   function secciones() {
-    const nombres = todos(':scope > div > button', tira),
-      paneles = todos(':scope > div > .mega', tira);
+    const nombres = todos(':scope > div > button', tira);
+    const paneles = todos(':scope > div > .mega', tira);
     return paneles
       .map((panel, indice) => {
         const nombre = nombres[indice] ? nombres[indice].textContent.trim() : '';
@@ -296,8 +296,8 @@ export function barraDeAbajoNoVa() {
 function barraDeAbajo() {
   const BARRA = 'abajo';
   const ADELANTADA = 'data-adelantada'; /* la marca que le pone pref.js */
-  let noVa = barraDeAbajoNoVa(),
-    barra = document.getElementById(BARRA);
+  const noVa = barraDeAbajoNoVa();
+  let barra = document.getElementById(BARRA);
   if (barra && !barra.hasAttribute(ADELANTADA)) return;
   if (location.pathname.indexOf(noVa.direccion) >= 0 || PAGINA === noVa.tipo) {
     if (barra) barra.remove();

@@ -5,20 +5,6 @@ import { azarDe } from '../nucleo/numeros.js';
 import { CUAL, cuerpo, PAGINA, paginaDeTierra, QUIETO, sinMovimiento, TIERRA } from '../nucleo/pagina.js';
 import { partida } from '../partida/partida.js';
 
-const PARTICULAS_DEL_CLIMA = {
-  nieve: ['#fff', 26, 7, 'cae'],
-  petalos: ['#ffb7d5', 16, 8, 'cae'],
-  'petalos-n': ['#ff9f1c', 16, 8, 'cae'],
-  lluvia: ['#9fd0ff', 30, 1.6, 'cae'],
-  hojas: ['#e8892f', 14, 9, 'cae'],
-  luciernagas: ['#ffe66b', 14, 10, 'sube'],
-  estrellas: ['#fff', 16, 12, 'sube'],
-  brasas: ['#ff7a3c', 18, 6, 'sube'],
-  burbujas: ['#d6f3ff', 16, 8, 'sube'],
-  polvo: ['#f3d9a0', 12, 11, 'cae'],
-  confeti: ['#ff6fa5', 18, 7, 'cae'],
-};
-
 export function preparaLosMapas() {
   todos('img[usemap]').forEach(elemento => {
     const dentroDe = document.querySelector(`map[name="${elemento.useMap.replace('#', '')}"]`);
@@ -26,8 +12,6 @@ export function preparaLosMapas() {
       const numero = +elemento.dataset.w || elemento.naturalWidth;
       const atributo = +elemento.getAttribute('height') || numero / 2;
       const padre = elemento.parentNode;
-      const cuenta = 0;
-      const otroCuenta = 0;
       const elementos = todos('area', dentroDe);
       let esteCuenta = 0;
       elementos.forEach(elemento => {
@@ -211,7 +195,6 @@ export function preparaLosMapas() {
             }
           });
       }
-      const particula = PARTICULAS_DEL_CLIMA[cuerpo.dataset.clima];
       if (TIERRA && cuentaId && !(partida.clasico.huevos || {})[TIERRA]) {
         const azar = azarDe(`huevo${TIERRA}${cuentaId}`);
         padre.insertAdjacentHTML(

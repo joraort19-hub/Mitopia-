@@ -22,7 +22,6 @@ export function ajustesDelSitio() {
     bazarDias: Array.isArray(cfgClasico.bazarDias) ? cfgClasico.bazarDias : [2, 4, 6],
     regalo: cfgClasico.regalo !== false,
     aviso: String(cfgClasico.aviso || ''),
-    copia: String(DATOS.copia || ''),
   };
 }
 
@@ -54,10 +53,10 @@ function surtidoDe(mundo) {
     sinRotar: 3,
   }; /* con tres productos o menos, todos están siempre */
   const TESOROS_DE_LA_CARAVANA = 12;
-  let tiendas = mundo.tabla.tiendas,
-    giros = mundo.tabla.giros,
-    vendedores = null,
-    delDia = {};
+  const tiendas = mundo.tabla.tiendas;
+  const giros = mundo.tabla.giros;
+  let vendedores = null;
+  const delDia = {};
   function tienda(clave) {
     return tieneLaClave(tiendas, clave) ? tiendas[clave] : null;
   }
@@ -111,9 +110,9 @@ function surtidoDe(mundo) {
 
   /* `cuantos` de `ids`, al azar con esa semilla y en el orden en que venían. */
   function escoge(ids, cuantos, semilla) {
-    const quedan = ids.slice(),
-      azar = mundo.azar(semilla),
-      salen = {};
+    const quedan = ids.slice();
+    const azar = mundo.azar(semilla);
+    const salen = {};
     for (let cuenta = 0; cuenta < cuantos && quedan.length; cuenta++)
       salen[quedan.splice(Math.floor(azar() * quedan.length), 1)[0]] = 1;
     return ids.filter(id => salen[id]);
@@ -122,8 +121,8 @@ function surtidoDe(mundo) {
   /* Lo que hay hoy: { cerrado, giros: [{ giro, nombre, tipo, ids }], leyenda: [ids], otroDia: [ids que hoy no llegaron] }.
      Se calcula una vez por tienda y día. */
   function hoy(clave) {
-    const esLaCaravana = !!tiendas[clave].caravana,
-      llave = `${clave}|${mundo.dia()}`;
+    const esLaCaravana = !!tiendas[clave].caravana;
+    const llave = `${clave}|${mundo.dia()}`;
     if (esLaCaravana && !mundo.bazarAbierto())
       return {
         cerrado: true,
@@ -132,13 +131,13 @@ function surtidoDe(mundo) {
         otroDia: [],
       };
     if (delDia[llave]) return delDia[llave];
-    let rotan = [],
-      leyendas = [],
-      enElEstante = [],
-      faltan = false;
+    const rotan = [];
+    const leyendas = [];
+    const enElEstante = [];
+    let faltan = false;
     Object.keys(tiendas[clave].vende).forEach(giro => {
-      const tipo = giros[giro][0],
-        quedan = [];
+      const tipo = giros[giro][0];
+      const quedan = [];
       idsDe(clave, giro).forEach(id => {
         if (!fila(tipo, id)) {
           faltan = true;
@@ -186,9 +185,9 @@ function surtidoDe(mundo) {
   /* Piezas que le quedan a la tienda hasta el próximo reabastecimiento. La legendaria del día nunca amanece agotada. */
   function piezas(clave, tipo, id) {
     if (!fila(tipo, id)) return 0;
-    const semilla = `${clave}|${id}|${mundo.turno()}`,
-      como = venta(tipo, id),
-      tope = PIEZAS[tipo] || PIEZAS[como];
+    const semilla = `${clave}|${id}|${mundo.turno()}`;
+    const como = venta(tipo, id);
+    const tope = PIEZAS[tipo] || PIEZAS[como];
     const llegan =
       como !== 'leyenda' && mundo.azar(semilla)() < SE_AGOTA ? 0 : 1 + Math.floor(mundo.azar(`${semilla}b`)() * tope);
     return Math.max(0, llegan - mundo.comprado(clave, id));
@@ -200,8 +199,8 @@ function surtidoDe(mundo) {
   /* "" si esa tienda lo vende ahora; si no, por qué no y dónde está. */
   function impide(clave, tipo, id) {
     if (!fila(tipo, id)) return 'Ese objeto no está a la venta.';
-    const nombre = nombreDe(tipo, id),
-      venden = donde(tipo, id);
+    const nombre = nombreDe(tipo, id);
+    const venden = donde(tipo, id);
     if (tipo === 'acc' && venta(tipo, id) === 'premio')
       return `${nombre} es un premio especial: no se vende. Sale en la Rueda de la suerte, en los cofres y en el Gran Tablero.`;
     if (!venden.length) return `${nombre} no está a la venta.`;
@@ -248,8 +247,8 @@ export const surtido = (function () {
     manjar:
       'Kiko los trae del otro lado del mar. Quien los prueba queda con <b>Hambre, Energía, Felicidad y Limpieza al 100 % durante 5 días hábiles</b>.',
   };
-  const FALTAN_QUE_SE_NOMBRAN = 6,
-    TIENDAS_QUE_SE_NOMBRAN = 2;
+  const FALTAN_QUE_SE_NOMBRAN = 6;
+  const TIENDAS_QUE_SE_NOMBRAN = 2;
   const POCOS = 12; /* con pocos productos la tienda no se parte en estantes: van juntos, cada uno con su giro */
   const PAGINA_DE_LA_TIENDA = `${(location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '')}.html`;
   let piezas = null;
@@ -311,8 +310,8 @@ export const surtido = (function () {
 
   /* El lugar que viste la página manda; sin lugar, la del Centro que lleva el nombre de la página o la única que abre en ella. */
   function aqui() {
-    const lugar = document.documentElement.getAttribute('data-lugar'),
-      pedida = lugar || consulta.get('en');
+    const lugar = document.documentElement.getAttribute('data-lugar');
+    const pedida = lugar || consulta.get('en');
     if (abreAqui(pedida)) return pedida;
     if (lugar) return '';
     if (PAGINA === 'puesto') return reglas.puestoDe(consulta.get('t')) || reglas.puestoDe('isla');
@@ -335,8 +334,8 @@ export const surtido = (function () {
   /* «Nevería Copo Dulce (Aldea Aurora) o Heladería Nube (Villa Dulce)»: dónde se vende algo, con enlaces. Si son muchas,
      nombra las primeras y dice cuántas más hay. */
   function enlaces(tipo, id) {
-    const venden = reglas.donde(tipo, id),
-      sobran = venden.length - TIENDAS_QUE_SE_NOMBRAN;
+    const venden = reglas.donde(tipo, id);
+    const sobran = venden.length - TIENDAS_QUE_SE_NOMBRAN;
     return (
       venden
         .slice(0, TIENDAS_QUE_SE_NOMBRAN)
@@ -376,8 +375,8 @@ export const surtido = (function () {
   }
   function noLlegaron(clave, ids) {
     if (!ids.length) return '';
-    const nombres = ids.slice(0, FALTAN_QUE_SE_NOMBRAN).map(id => escapa(reglas.nombreDe('acc', id))),
-      sobran = ids.length - nombres.length;
+    const nombres = ids.slice(0, FALTAN_QUE_SE_NOMBRAN).map(id => escapa(reglas.nombreDe('acc', id)));
+    const sobran = ids.length - nombres.length;
     return `<p class="nota surt-faltan">Hoy no llegaron: ${nombres.join(', ')}${sobran ? ` y ${sobran} más` : ''}. El surtido de cada tierra cambia cada día.</p>`;
   }
 
@@ -403,8 +402,8 @@ export const surtido = (function () {
   /* El juego del Salón que se abre desde la tienda (la Juguetería del Dragón guarda la Torre del castillo). */
   function juegoDeLaTienda(id) {
     if (!id) return '';
-    const pagina = `juego-${id}.html`,
-      nombre = escapa(DATOS.juegos[id][0]);
+    const pagina = `juego-${id}.html`;
+    const nombre = escapa(DATOS.juegos[id][0]);
     return `<section class="surt-juego" aria-label="${nombre}"><img src="img/juegos/${id}-2x.webp" width="640" height="360" alt="" loading="lazy"><div><h2>${nombre}</h2><p>También se juega aquí.</p><a class="btn verde-b" href="${pagina}">${icono('control')} Jugar</a></div></section>`;
   }
   function cuantos(surtido) {
@@ -469,11 +468,11 @@ export const surtido = (function () {
   /* El puesto de una tierra no es un lugar de su mapa: su nombre, su pastilla y el camino de vuelta se ponen aquí (los de
      los demás los pone lugares.js antes de pintar). */
   function ponElNombre(tienda) {
-    const tierra = nombreDeTierra(tienda.tierra),
-      mapa = tienda.tierra === 'isla' ? 'isla.html' : `ciudad-${tienda.tierra}.html`;
-    const migaja = busca('.migas [aria-current]'),
-      volver = busca('.titulo-pag a.volver'),
-      pastilla = busca('.titulo-pag .lugar22 a');
+    const tierra = nombreDeTierra(tienda.tierra);
+    const mapa = tienda.tierra === 'isla' ? 'isla.html' : `ciudad-${tienda.tierra}.html`;
+    const migaja = busca('.migas [aria-current]');
+    const volver = busca('.titulo-pag a.volver');
+    const pastilla = busca('.titulo-pag .lugar22 a');
     busca('h1').textContent = migaja.textContent = tienda.nombre;
     migaja.insertAdjacentHTML('beforebegin', `<a href="${mapa}">${escapa(tierra)}</a><i></i>`);
     pastilla.href = volver.href = mapa;
@@ -485,8 +484,8 @@ export const surtido = (function () {
 
   /* La Guía de estilo enseña una tarjeta de cada rareza: objetos que hoy están a la venta, en la tienda que los tiene. */
   function pintaLasRarezas() {
-    const hueco = busca('#rarezas-dyn'),
-      deCada = [];
+    const hueco = busca('#rarezas-dyn');
+    const deCada = [];
     if (!hueco) return;
     reglas.claves().forEach(clave => {
       reglas
@@ -510,15 +509,15 @@ export const surtido = (function () {
     pintaLaTienda();
   }
   function pintaLaTienda() {
-    const hueco = busca('#surtido-dyn'),
-      clave = hueco && aqui();
+    const hueco = busca('#surtido-dyn');
+    const clave = hueco && aqui();
     if (!hueco) return;
     if (!clave) {
       hueco.remove();
       return;
     }
-    const tienda = reglas.tienda(clave),
-      surtido = reglas.hoy(clave);
+    const tienda = reglas.tienda(clave);
+    const surtido = reglas.hoy(clave);
     if (PAGINA === 'puesto' && !document.documentElement.hasAttribute('data-lugar')) ponElNombre(tienda);
     hueco.innerHTML = surtido.cerrado ? cerrada() + vecinas(clave) : FORMAS[tienda.forma](clave, surtido);
   }
@@ -545,10 +544,10 @@ export function compraEnTienda(monto) {
 
 /* La puerta de la Biblia de Mitopía: lo que el portal le presta a biblia.js para pintar sus fichas (qué es cada cosa, ahí). */
 export function pintaBiblia() {
-  const ficheros = window.MITOPIA_BIBLIA,
-    tesoros = window.MITOPIA_TESOROS,
-    reglas = surtido.reglas,
-    piezas = {};
+  const ficheros = window.MITOPIA_BIBLIA;
+  const tesoros = window.MITOPIA_TESOROS;
+  const reglas = surtido.reglas;
+  const piezas = {};
   if (!ficheros || !tesoros.maleta || !tesoros.duelo) return;
   MUEBLES.forEach(fila => {
     piezas[fila[0]] = fila;

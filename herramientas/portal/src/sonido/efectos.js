@@ -47,14 +47,10 @@ export const sonido = {
     if (!audio) {
       return null;
     }
-    for (
-      var muestras = Math.floor(audio.sampleRate * dura),
-        trozo = audio.createBuffer(1, muestras, audio.sampleRate),
-        datos = trozo.getChannelData(0),
-        cuenta = 0;
-      cuenta < muestras;
-      cuenta++
-    ) {
+    const muestras = Math.floor(audio.sampleRate * dura);
+    const trozo = audio.createBuffer(1, muestras, audio.sampleRate);
+    const datos = trozo.getChannelData(0);
+    for (let cuenta = 0; cuenta < muestras; cuenta++) {
       datos[cuenta] = Math.random() * 2 - 1;
     }
     const fuente = audio.createBufferSource();
@@ -111,7 +107,7 @@ export const sonido = {
         MITOPIA_CLASICA.son = yo;
       }
     } catch (error) {}
-    function suena(evento) {
+    function suena() {
       if (!tocado && !!yo.ctx()) {
         tocado = true;
         try {

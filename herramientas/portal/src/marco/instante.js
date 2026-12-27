@@ -135,8 +135,8 @@ export function marcoFijo() {
     const direccion = imagen.currentSrc || imagen.src;
     if (!/^blob:/.test(direccion)) return '';
     if (!copias[direccion] && imagen.complete && imagen.naturalWidth) {
-      const lado = (+imagen.getAttribute('width') || imagen.width) * MARCO.NITIDEZ,
-        lienzo = document.createElement('canvas');
+      const lado = (+imagen.getAttribute('width') || imagen.width) * MARCO.NITIDEZ;
+      const lienzo = document.createElement('canvas');
       lienzo.width = lienzo.height = lado;
       try {
         lienzo.getContext('2d').drawImage(imagen, 0, 0, lado, lado);
@@ -150,8 +150,8 @@ export function marcoFijo() {
 
   /* El html de una parte como debe llegar a la página siguiente: con sus retratos en datos y sin menús abiertos. */
   function htmlDe(parte, retratosGuardados) {
-    const gemela = parte.cloneNode(true),
-      originales = retratos(parte);
+    const gemela = parte.cloneNode(true);
+    const originales = retratos(parte);
     retratos(gemela).forEach((imagen, indice) => {
       const guardado = copia(originales[indice]);
       if (guardado) {
@@ -197,12 +197,12 @@ export function marcoFijo() {
   }
   function guarda() {
     const marco = {
-        de: sesion(),
-        activa: marcoFirma(partida && mitpetActivo()),
-        partes: {},
-        retratos: {},
-      },
-      barra = busca(MARCO.BARRA);
+      de: sesion(),
+      activa: marcoFirma(partida && mitpetActivo()),
+      partes: {},
+      retratos: {},
+    };
+    const barra = busca(MARCO.BARRA);
     guardadoPendiente = false;
     partes().forEach(par => {
       marco.partes[par[0]] = htmlDe(par[1], marco.retratos);
@@ -285,7 +285,8 @@ export function marcoFijo() {
 /* De una dirección, la página que hay que preparar: su dirección sin consulta ni ancla, o "" si no es una página de
    esta misma carpeta, si pide una acción o si es la página donde ya estás. `aqui` es la dirección actual. */
 function paginaPorPreparar(direccion, aqui) {
-  let destino, actual;
+  let destino;
+  let actual;
   try {
     destino = new URL(direccion, aqui);
     actual = new URL(aqui);
@@ -301,7 +302,8 @@ function paginaPorPreparar(direccion, aqui) {
 
 /* ¿Tocar este enlace lleva a otra página de Mitopía en esta misma pestaña? `aqui` es la dirección actual. */
 function enlaceQueLleva(enlace, aqui) {
-  let destino, actual;
+  let destino;
+  let actual;
   if (enlace.target === '_blank' || enlace.hasAttribute('download')) return false;
   try {
     destino = new URL(enlace.getAttribute('href'), aqui);
@@ -324,8 +326,8 @@ function paginasAlInstante() {
   const YENDO = 'yendo'; /* clase del enlace tocado mientras llega su página */
   const ILUSTRACIONES = 2; /* cuántas ilustraciones de la página siguiente se adelantan */
   const ANCHO_DE_ILUSTRACION = 300; /* px: de ahí para arriba es una ilustración, no un icono */
-  const PEDIDA = 1,
-    COMPLETA = 2; /* hasta dónde se preparó una página: solo ella, o también lo que trae */
+  const PEDIDA = 1;
+  const COMPLETA = 2; /* hasta dónde se preparó una página: solo ella, o también lo que trae */
   const preparadas = {}; /* dirección de la página → PEDIDA | COMPLETA */
   const vistos = new WeakSet(); /* enlaces por los que ya pasó el ratón o el teclado */
 
@@ -363,8 +365,8 @@ function paginasAlInstante() {
   /* Prepara la página de esa dirección. Con el ratón o el teclado encima de su enlace basta pedirla; con el dedo o
      el botón ya abajo (`completa`) se piden también sus hojas de estilo y sus primeras ilustraciones. */
   function prepara(direccion, completa) {
-    const pagina = paginaPorPreparar(direccion, location.href),
-      hasta = completa ? COMPLETA : PEDIDA;
+    const pagina = paginaPorPreparar(direccion, location.href);
+    const hasta = completa ? COMPLETA : PEDIDA;
     if (!pagina || preparadas[pagina] >= hasta || conAhorro()) return;
     preparadas[pagina] = hasta;
     trae(pagina)

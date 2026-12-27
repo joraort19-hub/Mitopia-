@@ -29,8 +29,8 @@ export function visita() {
 
   /* El Mitpet de muestra: una especie al azar, con el nombre de su especie. */
   function mitpetDeMuestra() {
-    let especies = Object.keys(DATOS.esp),
-      especie = null;
+    const especies = Object.keys(DATOS.esp);
+    let especie = null;
     try {
       especie = sessionStorage.getItem(CLAVE_DEL_MITPET);
     } catch (error) {
@@ -87,9 +87,9 @@ export function visita() {
     mitpet: mitpetDeMuestra,
     /* Página de un juego. `marco` es el recuadro donde se abre. */
     juego: function (marco, juego) {
-      const pagina = `juego-${juego}.html`,
-        boton = busca('#jugar'),
-        pideCuenta = juego === JUEGO_QUE_PIDE_CUENTA;
+      const pagina = `juego-${juego}.html`;
+      const boton = busca('#jugar');
+      const pideCuenta = juego === JUEGO_QUE_PIDE_CUENTA;
       ponTexto('#premios-hoy', 'Los premios piden cuenta');
       ponTexto('#record', 'Se guarda con tu cuenta');
       invita(

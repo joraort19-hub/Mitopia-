@@ -34,7 +34,7 @@ export function leePartidaDe(id) {
   } catch (error) {
     return null;
   }
-  if (!datos || typeof datos != 'object') {
+  if (!datos || typeof datos !== 'object') {
     return null;
   }
   let cambio = false;
@@ -55,7 +55,7 @@ export function leePartidaDe(id) {
     for (const parte in PARTES) {
       const suCrudo = almacen.raw(`${texto}:${parte}`);
       if (suCrudo != null) {
-        var otroDatos;
+        let otroDatos;
         try {
           otroDatos = JSON.parse(suCrudo);
         } catch (error) {
@@ -130,7 +130,7 @@ export function escribePartidaDe(id, suPartida) {
 export function escribeEnCrudo(clave, valor) {
   try {
     let texto = JSON.stringify(valor);
-    if (ES_PARTE.test(clave) && valor && typeof valor == 'object' && texto.length > 1200) {
+    if (ES_PARTE.test(clave) && valor && typeof valor === 'object' && texto.length > 1200) {
       const comprimido = comprime(texto);
       if (comprimido.length < texto.length * 0.85 && descomprime(comprimido) === texto) {
         texto = MARCA_DE_COMPRIMIDO + comprimido;

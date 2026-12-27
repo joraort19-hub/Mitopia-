@@ -56,7 +56,7 @@ function leeElPase(clave) {
     datos = JSON.parse(sessionStorage.getItem(clave) || 'null');
     sessionStorage.removeItem(clave);
   } catch (error) {}
-  if (datos && typeof datos == 'object' && Date.now() - datos.t < 60000) {
+  if (datos && typeof datos === 'object' && Date.now() - datos.t < 60000) {
     return datos;
   } else {
     return null;

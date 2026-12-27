@@ -79,9 +79,9 @@ export const marcoDelJuego = (function () {
 export function avisaSiSeVaLaSenal() {
   /* La señal se va o vuelve con Mitopía abierta: se dice una vez, en el rincón. */
 
-  const YA_SE_DIJO = 'mitopia_sin_senal',
-    UN_RATO = 5000,
-    UN_RATO_LARGO = 12000;
+  const YA_SE_DIJO = 'mitopia_sin_senal';
+  const UN_RATO = 5000;
+  const UN_RATO_LARGO = 12000;
   let tarjeta = null;
   function yaSeDijo(si) {
     try {

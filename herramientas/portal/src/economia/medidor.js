@@ -47,8 +47,8 @@ export function medidorCuentas(reglas) {
   /* Lo guardado, ordenado, venga como venga. Si es de otro día o no hay nada, el medidor empieza vacío. */
   function delDia(guardado, dia) {
     const deHoy = guardado && typeof guardado === 'object' && guardado.d === dia ? guardado : {};
-    const guardados = deHoy.j && typeof deHoy.j === 'object' ? deHoy.j : {},
-      porJuego = {};
+    const guardados = deHoy.j && typeof deHoy.j === 'object' ? deHoy.j : {};
+    const porJuego = {};
     Object.keys(guardados).forEach(juego => {
       if (entero(guardados[juego]) > 0) porJuego[juego] = entero(guardados[juego]);
     });
@@ -69,9 +69,9 @@ export function medidorCuentas(reglas) {
      Devuelve { hoy: lo guardado ya con esta partida, premio: lo que la partida ganó, pagado: lo que entró al medidor,
      experiencia, yaEstabaLleno, seLleno }. */
   function cobra(hoy, juego, premio) {
-    const lugar = queda(hoy),
-      ganado = entero(premio),
-      pagado = Math.min(ganado, lugar);
+    const lugar = queda(hoy);
+    const ganado = entero(premio);
+    const pagado = Math.min(ganado, lugar);
     const daExperiencia = pagado > 0 && hoy.p < reglas.partidasConExperiencia;
     const porJuego = {};
     Object.keys(hoy.j).forEach(otro => {
@@ -149,8 +149,8 @@ export function medidor() {
   function pintaLaTira(medidor) {
     const tira = busca('#medidor-dia');
     if (!tira) return;
-    const barra = busca('.md-barra', tira),
-      deCien = medidor.tope ? (100 * medidor.pagado) / medidor.tope : 100;
+    const barra = busca('.md-barra', tira);
+    const deCien = medidor.tope ? (100 * medidor.pagado) / medidor.tope : 100;
     barra.setAttribute('aria-valuemax', medidor.tope);
     barra.setAttribute('aria-valuenow', medidor.pagado);
     barra.setAttribute('aria-valuetext', `${miles(medidor.pagado)} de ${miles(medidor.tope)} Mitopuntos`);
@@ -190,8 +190,8 @@ export function medidor() {
     /* Cobra el premio de una partida (doble, si hoy toca): Mitopuntos y experiencia a la partida guardada, y a `avisos`
        lo que pasó. */
     cobra: function (juego, puntos, premio, avisos) {
-      const medidor = ahora(),
-        cuenta = medidor.cuentas.cobra(medidor.hoy, juego, premio * porDoble('juegos'));
+      const medidor = ahora();
+      const cuenta = medidor.cuentas.cobra(medidor.hoy, juego, premio * porDoble('juegos'));
       partida.clasico.medidor = cuenta.hoy;
       partida.coins += cuenta.pagado;
       avisos.push(loQuePaso(puntos, cuenta));
@@ -199,8 +199,8 @@ export function medidor() {
     },
     /* Página de un juego: la tira bajo el juego y la casilla «Hoy» de «Tus premios». */
     juego: function () {
-      const medidor = ahora(),
-        casilla = busca('#premios-hoy');
+      const medidor = ahora();
+      const casilla = busca('#premios-hoy');
       pintaLaTira(medidor);
       if (casilla) {
         casilla.innerHTML = medidor.queda

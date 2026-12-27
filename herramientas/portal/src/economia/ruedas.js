@@ -80,9 +80,9 @@ export function giraLaRueda(datos, mensajes) {
       break;
     }
   }
-  const $mp = premiosDeEstaRueda()[lugar];
-  let dicho = dichoDeLaRueda(lugar, $mp);
-  partida.coins += $mp;
+  const premio = premiosDeEstaRueda()[lugar];
+  let dicho = dichoDeLaRueda(lugar, premio);
+  partida.coins += premio;
   if (lugar === 2) {
     const objeto = unoDe(Object.keys(DATOS.com).filter(clave => DATOS.com[clave][5] <= 4500));
     da(partida, `com:${objeto}`);
@@ -116,23 +116,25 @@ export function giraLaRueda(datos, mensajes) {
   ];
 }
 
+/* La rueda que se está girando, para volver a la misma después de cada vuelta. */
+const LLAVE_DE_LA_RUEDA = 'mitopia_rueda_en';
+
 export function pintaRueda() {
   const rueda = busca('#rueda');
   const ruedaDyn = busca('#rueda-dyn');
   if (rueda) {
     let donde = consulta.get('en');
-    var texto = 'mitopia_rueda_en';
     const datos = {
       dulce: ['dulce', 'Rueda de la Torre Dona', 'Villa Dulce · tres vueltas gratis al día'],
       aurora: ['neon', 'Rueda del Carrito de la suerte', 'Aldea Aurora · tres vueltas gratis al día'],
     };
     try {
       if (donde && datos[donde]) {
-        sessionStorage.setItem(texto, donde);
+        sessionStorage.setItem(LLAVE_DE_LA_RUEDA, donde);
       } else if (consulta.has('gira') || consulta.has('accion')) {
-        donde = sessionStorage.getItem(texto);
+        donde = sessionStorage.getItem(LLAVE_DE_LA_RUEDA);
       } else {
-        sessionStorage.removeItem(texto);
+        sessionStorage.removeItem(LLAVE_DE_LA_RUEDA);
       }
     } catch (error) {}
     const dato = datos[donde] || ['fantasia'];
@@ -166,11 +168,11 @@ export function pintaRueda() {
           lista.map(uno => `<b></b>${otroLista[uno]}`),
         ),
     );
-    function $rotula() {
+    function rotula() {
       rotulaLaRueda(rueda, lista);
     }
-    $rotula();
-    addEventListener('mitopia-mundo', $rotula);
+    rotula();
+    addEventListener('mitopia-mundo', rotula);
     if (!cuentaId) {
       MITOPIA_ESTADO.faltaCuenta(ruedaDyn, 'girar la rueda');
       return;
@@ -198,12 +200,12 @@ export function pintaRueda() {
         });
       }, 150);
     }
-    var texto = claveDeRueda(donde);
-    const quedan = VUELTAS_AL_DIA - vueltasDeHoy(texto);
-    const claves = Object.keys(RUEDAS).filter(clave => clave !== texto && vueltasDeHoy(clave) < VUELTAS_AL_DIA);
+    const estaRueda = claveDeRueda(donde);
+    const quedan = VUELTAS_AL_DIA - vueltasDeHoy(estaRueda);
+    const claves = Object.keys(RUEDAS).filter(clave => clave !== estaRueda && vueltasDeHoy(clave) < VUELTAS_AL_DIA);
     ruedaDyn.innerHTML =
       (quedan > 0
-        ? `<p><a class="btn grande verde-b" href="rueda.html?accion=rueda${texto === 'arbol' ? '' : `&en=${texto}`}">¡Girar la rueda!</a></p><p class="mini">Te quedan <b>${quedan} de ${VUELTAS_AL_DIA}</b> vueltas hoy en esta rueda.</p>`
+        ? `<p><a class="btn grande verde-b" href="rueda.html?accion=rueda${estaRueda === 'arbol' ? '' : `&en=${estaRueda}`}">¡Girar la rueda!</a></p><p class="mini">Te quedan <b>${quedan} de ${VUELTAS_AL_DIA}</b> vueltas hoy en esta rueda.</p>`
         : `<p>Ya diste tus ${VUELTAS_AL_DIA} vueltas de hoy en esta rueda. ¡Vuelve mañana!</p>`) +
       (claves.length
         ? `<p class="mini">Cada rueda tiene sus propias vueltas. También puedes girar: ${claves.map(clave => `<a href="${RUEDAS[clave][1]}">${RUEDAS[clave][0]}</a> (${VUELTAS_AL_DIA - vueltasDeHoy(clave)})`).join(' · ')}</p>`
@@ -273,8 +275,8 @@ export function dichoDeLaRueda(lugar, monto, objeto) {
 
 /* `rebanadas`: qué lugar le toca a cada una de las doce */
 function rotulosDeLaRueda(rebanadas) {
-  const lista = premiosDeEstaRueda().map(miles),
-    dice = [lista[0], lista[1], 'Comida', lista[3], '¡Nada!', 'Pincel', lista[6], lista[7]];
+  const lista = premiosDeEstaRueda().map(miles);
+  const dice = [lista[0], lista[1], 'Comida', lista[3], '¡Nada!', 'Pincel', lista[6], lista[7]];
   return {
     rebanadas: rebanadas.map(lugar => dice[lugar]),
     todo: `Rueda de premios: ${[lista[0], lista[1], lista[3]].join(', ')} y ${lista[6]} Mitopuntos, algo de comer, un pincel, nada o el premio mayor de ${lista[7]} Mitopuntos`,

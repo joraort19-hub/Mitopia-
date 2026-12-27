@@ -112,7 +112,7 @@ export function svgAImagen(svg, lado) {
 }
 
 export function aDireccion(imagen) {
-  if (typeof imagen == 'string') {
+  if (typeof imagen === 'string') {
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(imagen)}`;
   } else {
     return URL.createObjectURL(imagen);

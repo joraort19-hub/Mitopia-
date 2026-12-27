@@ -34,9 +34,9 @@ function hoyMiles(numero) {
 
 /* «35 min», «2 h 10 min», «1 día y 3 h»: cuánto falta, dicho corto. */
 function hoyFalta(milisegundos) {
-  const minutos = Math.max(1, Math.ceil(milisegundos / TARJETAS_DE_HOY.UN_MINUTO)),
-    horas = Math.floor(minutos / 60),
-    dias = Math.floor(horas / 24);
+  const minutos = Math.max(1, Math.ceil(milisegundos / TARJETAS_DE_HOY.UN_MINUTO));
+  const horas = Math.floor(minutos / 60);
+  const dias = Math.floor(horas / 24);
   if (dias) return (dias === 1 ? '1 día' : `${dias} días`) + (horas % 24 ? ` y ${horas % 24} h` : '');
   if (horas) return `${horas} h${minutos % 60 ? ` ${minutos % 60} min` : ''}`;
   return `${minutos} min`;
@@ -211,9 +211,9 @@ function hoyTarjetas(partida, ahora) {
         ? partida.ultimaAventura
         : pendientes[0];
     if (tierra) {
-      let niveles = partida.aventuras[tierra],
-        sinJugar = -1,
-        cuenta;
+      const niveles = partida.aventuras[tierra];
+      let sinJugar = -1;
+      let cuenta;
       for (cuenta = 0; cuenta < TARJETAS_DE_HOY.NIVELES_POR_AVENTURA && sinJugar < 0; cuenta++)
         if (!(+niveles[cuenta] > 0)) sinJugar = cuenta;
       return tarjeta(
@@ -327,8 +327,8 @@ export function hoyEnMitopia() {
 
   /* Lo que la portada sabe de tu partida (ver $hoyTarjetas). */
   function leeLaPartida(ahora) {
-    let expediciones = partida.clasico.m237 || {},
-      misiones = [];
+    const expediciones = partida.clasico.m237 || {};
+    let misiones = [];
     try {
       misiones = misionesDeHoy();
     } catch (error) {
@@ -365,15 +365,15 @@ export function hoyEnMitopia() {
 
   /* El encabezado del recuadro: «Hoy en Mitopía», la fecha y, si hay, la fiesta del día. */
   function escribeElEncabezado(fiestas) {
-    const hoy = new Date(),
-      fecha = `${DIAS[hoy.getDay()]} ${hoy.getDate()} de ${MESES[hoy.getMonth()]}`;
+    const hoy = new Date();
+    const fecha = `${DIAS[hoy.getDay()]} ${hoy.getDate()} de ${MESES[hoy.getMonth()]}`;
     return `<div class="hoy-cab"><p class="hoy-rotulo"><b>Hoy en Mitopía</b><span>${fecha}</span>${fiestas.length ? `<a href="noticias.html#fiestas">${escapa(fiestas[0])}</a>` : ''}</p></div>`;
   }
 
   /* Tu Mitpet en grande y cómo está. Si anda de expedición, su retrato sale desvanecido. */
   function escribeLaEscena(partida, ahora) {
-    const criatura = mitpetActivo(),
-      viaje = partida.viajes.filter(uno => uno.quien === criatura.name)[0];
+    const criatura = mitpetActivo();
+    const viaje = partida.viajes.filter(uno => uno.quien === criatura.name)[0];
     const saludo = hoySaludo(
       criatura.name,
       expresion(criatura),
@@ -395,9 +395,9 @@ export function hoyEnMitopia() {
     if (sonido) busca('.hoy-cab', caja).appendChild(sonido);
   }
   function pintaLaPortada(caja) {
-    let ahora = Date.now(),
-      laPartida,
-      tarjetas;
+    const ahora = Date.now();
+    let laPartida;
+    let tarjetas;
     if (!partida.pets.length) {
       caja.innerHTML = escribeElEncabezado(fiestasDeLaFecha().map(fiesta => fiesta[1])) + escribeLaInvitacion();
     } else {
@@ -502,8 +502,8 @@ export function avisosDeHoy(portada) {
   /* ---------- encender, apagar y dejar escrito lo pendiente ---------- */
 
   function guardaLoPendiente() {
-    const ahora = Date.now(),
-      pendientes = partida.pets.length ? avisosPendientes(portada.partida(ahora), ahora) : [];
+    const ahora = Date.now();
+    const pendientes = partida.pets.length ? avisosPendientes(portada.partida(ahora), ahora) : [];
     return caches.open(AVISOS_DE_LA_APP.NOMBRE).then(cache =>
       cache.put(
         AVISOS_DE_LA_APP.GUARDADO,
@@ -603,8 +603,8 @@ export function avisosDeHoy(portada) {
   return {
     /* Al cargar una página, después de la portada. */
     empieza: function () {
-      const hoy = busca('#hoy'),
-        ajustes = busca('#ajustes-dyn');
+      const hoy = busca('#hoy');
+      const ajustes = busca('#ajustes-dyn');
       if (!cuentaId || !partida || !partida.clasico) return;
       if (PAGINA === 'ajustes' && ajustes && !busca('#avisos-de-hoy')) ponLosAjustes(ajustes);
       if (PAGINA === 'portada' && hoy && !hoy.hidden && partida.pets.length && sePuede() && elegido() === undefined)

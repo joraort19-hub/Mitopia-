@@ -61,8 +61,8 @@ function tesorosGuardado() {
 /* Cuántos ejemplares de una pieza tienes: en la mochila, en la caja fuerte, en el mostrador de tu tienda y enterrados
    en cápsulas del tiempo. */
 export function tesorosEjemplares(id) {
-  const clave = `acc:${id}`,
-    enVenta = partida.tienda && partida.tienda.stock && partida.tienda.stock[clave];
+  const clave = `acc:${id}`;
+  const enVenta = partida.tienda && partida.tienda.stock && partida.tienda.stock[clave];
   return (
     (partida.owned.indexOf(id) >= 0 ? 1 : 0) +
     ((partida.cajaFuerte || {})[clave] | 0) +
@@ -74,11 +74,11 @@ export function tesorosEjemplares(id) {
 /* La historia de una pieza en números: sus puntos, su grado y cuánto vale de más (en por ciento). Los puntos salen
    de su bitácora, con lo que vale cada cosa en $TESOROS_PUNTOS. */
 export function tesorosHistoria(id) {
-  const mio = tesorosGuardado(),
-    hoja = (mio.bitacora || {})[id],
-    anejo = (mio.anejo || {})[id];
-  let puntos = 0,
-    grado = null;
+  const mio = tesorosGuardado();
+  const hoja = (mio.bitacora || {})[id];
+  const anejo = (mio.anejo || {})[id];
+  let puntos = 0;
+  let grado = null;
   if (hoja) {
     puntos =
       TESOROS_PUNTOS.viaje * (hoja.v | 0) +
@@ -141,8 +141,8 @@ function tesorosCobraDelDia(juego, premio) {
 }
 
 export function tesoros() {
-  const CARPETA = 'tesoros/',
-    HOJA = `${CARPETA}tesoros.css`;
+  const CARPETA = 'tesoros/';
+  const HOJA = `${CARPETA}tesoros.css`;
   const CATALOGO = 'datos-obj.b6dae286.js'; // el paso «modulos» escribe aquí el nombre que tiene en el sitio
   /* Los módulos de cada página (base.js va siempre). Las que no están aquí solo piden algo si una pieza despierta
      en ese lugar o si toca contar el sueño de hoy. */
@@ -207,9 +207,9 @@ export function tesoros() {
      cuenta con que la página se recargue: aquí se le devuelven el retrato, el reloj que ya andaba y el título del
      jugador, y se corrige la barra de hasta arriba, que el portal pinta una sola vez. */
   function ponLaCabecera() {
-    const cabecera = busca('#jugador'),
-      titulo = busca('.titulo-j', cabecera),
-      barra = busca('.enlaces a[href="banco.html"] b');
+    const cabecera = busca('#jugador');
+    const titulo = busca('.titulo-j', cabecera);
+    const barra = busca('.enlaces a[href="banco.html"] b');
     const seQuedan = ['.avatar', '#reloj'].map(cual => [cual, busca(cual, cabecera)]);
     pintaLaBarra();
     seQuedan.forEach(par => {
@@ -347,21 +347,21 @@ export function tesoros() {
 
   /* Lo que esta página pide, por grupos: cada grupo se descarga por su cuenta, para que si uno falla sigan los demás. */
   function quePide() {
-    const mio = tesorosGuardado(),
-      deLaPagina = DE_LA_PAGINA[PAGINA] || [],
-      grupos = deLaPagina.length ? [deLaPagina] : [];
+    const mio = tesorosGuardado();
+    const deLaPagina = DE_LA_PAGINA[PAGINA] || [];
+    const grupos = deLaPagina.length ? [deLaPagina] : [];
     const falta = nombre => deLaPagina.indexOf(nombre) < 0;
     if (SIN_AVISOS[PAGINA]) return grupos;
-    const hayPiezaNueva = (mio.cuenta | 0) !== partida.owned.length,
-      despiertaAqui = (mio.llamadas || []).indexOf(lugar()) >= 0;
+    const hayPiezaNueva = (mio.cuenta | 0) !== partida.owned.length;
+    const despiertaAqui = (mio.llamadas || []).indexOf(lugar()) >= 0;
     if (falta('resonancias') && (hayPiezaNueva || despiertaAqui)) grupos.push(['ecos', 'resonancias']);
     if (falta('suenos') && partida.pets.length && mio.suenoContado !== claveDelDia()) grupos.push(['suenos']);
     return grupos;
   }
 
   /* Descarga y pone en marcha los módulos pedidos, una vez cada uno. Devuelve una promesa con lo que publican. */
-  let enMarcha = null,
-    publicado = {};
+  let enMarcha = null;
+  const publicado = {};
   function pideModulos(nombres) {
     const nuevos = nombres.filter(nombre => !(nombre in publicado));
     const descargas = [pideHoja(), pideCatalogo(), pideGuion(`${CARPETA}base.js`)].concat(
@@ -373,8 +373,8 @@ export function tesoros() {
         })
       : null;
     enMarcha = Promise.all([anterior].concat(descargas)).then(() => {
-      const tesoros = window.MITOPIA_TESOROS,
-        entrada = puerta();
+      const tesoros = window.MITOPIA_TESOROS;
+      const entrada = puerta();
       publicado.base = publicado.base || tesoros.base(entrada);
       nuevos.forEach(nombre => {
         if (!(nombre in publicado)) publicado[nombre] = tesoros[nombre](entrada, publicado.base, publicado) || true;

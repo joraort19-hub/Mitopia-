@@ -81,12 +81,12 @@ const AMBIENTE_DEL_LUGAR = {
    página lo lleva el juego. */
 function paisajeDe(pagina, muestra, deLaPagina, lugar, tierras, recordada) {
   const LO_LLEVA_EL_JUEGO = {
-      juego: 1,
-      aventura: 1,
-    },
-    DE_CASA = 'isla';
-  const clave = String(lugar || ''),
-    delLugar = clave.split('-')[0];
+    juego: 1,
+    aventura: 1,
+  };
+  const DE_CASA = 'isla';
+  const clave = String(lugar || '');
+  const delLugar = clave.split('-')[0];
   const conocida = tierra => tierras.indexOf(tierra) >= 0;
   const busca = (tabla, que) =>
     Object.keys(tabla).filter(ambiente => tabla[ambiente].split(' ').indexOf(que) >= 0)[0] || '';
@@ -115,15 +115,15 @@ function paisajeDe(pagina, muestra, deLaPagina, lugar, tierras, recordada) {
 }
 
 export function paisaje() {
-  const GUION = 'paisaje-sonoro.js',
-    PREFERENCIAS = 'mitopia_pref',
-    RECORDADA = 'mitopia_tierra_sonora';
+  const GUION = 'paisaje-sonoro.js';
+  const PREFERENCIAS = 'mitopia_pref';
+  const RECORDADA = 'mitopia_tierra_sonora';
   const MUNDO = 'central'; // el tema del mapa del mundo, que no es de ninguna tierra
   const GESTOS = ['pointerdown', 'keydown']; // los navegadores solo dejan sonar después de uno
-  let que = null,
-    disco = null,
-    pedido = null,
-    alCambiar = null;
+  let que = null;
+  let disco = null;
+  let pedido = null;
+  let alCambiar = null;
 
   /* Las dos cosas que suenan. La clave es el nombre de su preferencia y de su parte en paisaje-sonoro.js. */
   const musica = {
@@ -246,9 +246,9 @@ export function paisaje() {
 
   /* Los botones van al final del caminito de migas, que está en todas las páginas menos la portada: ahí van arriba. */
   function ponLosBotones() {
-    const migas = busca('.migas'),
-      contenido = busca('#contenido'),
-      fila = document.createElement('div');
+    const migas = busca('.migas');
+    const contenido = busca('#contenido');
+    const fila = document.createElement('div');
     fila.className = 'sonidos';
     if (que.ambiente) ponBoton(ambiente, fila);
     ponBoton(musica, fila);

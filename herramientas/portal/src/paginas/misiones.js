@@ -16,22 +16,22 @@ import { pedazosDeHoy } from './diarias.js';
 export function progreso() {
   const avance = partida.clasico;
   let guardado = avance.m236;
-  if (!guardado || typeof guardado != 'object') {
+  if (!guardado || typeof guardado !== 'object') {
     guardado = avance.m236 = {};
   }
   guardado.dias = guardado.dias | 0;
   guardado.misTot = guardado.misTot | 0;
   guardado.ruedasTot = guardado.ruedasTot | 0;
-  if (!guardado.sab || typeof guardado.sab != 'object') {
+  if (!guardado.sab || typeof guardado.sab !== 'object') {
     guardado.sab = {};
   }
-  if (!guardado.log || typeof guardado.log != 'object') {
+  if (!guardado.log || typeof guardado.log !== 'object') {
     guardado.log = {};
   }
-  if (!guardado.guia || typeof guardado.guia != 'object') {
+  if (!guardado.guia || typeof guardado.guia !== 'object') {
     guardado.guia = {};
   }
-  if (!guardado.ev || typeof guardado.ev != 'object' || guardado.evd !== claveDelDia()) {
+  if (!guardado.ev || typeof guardado.ev !== 'object' || guardado.evd !== claveDelDia()) {
     guardado.ev = {};
     guardado.evd = claveDelDia();
   }
@@ -494,7 +494,7 @@ export function revisaElProgreso() {
     }
   });
   /* cofres del camino de niveles (cada 5 niveles) */
-  if (typeof avance.nc != 'number') {
+  if (typeof avance.nc !== 'number') {
     avance.nc = Math.floor(partida.level / 5) * 5;
   }
   while (partida.level >= avance.nc + 5) {
@@ -636,7 +636,7 @@ export function pintaLogros() {
   logrosDyn.innerHTML = `${top + cam}<h2 class="centro">Medallas</h2>${lst}<p class="centro"><a class="btn" href="avatares.html">${signo('feliz')} Ver mis avatares</a> <a class="btn" href="misiones.html">${signo('calendario')} Misiones del día</a></p>`;
 }
 
-function pistaDeCocina(guardado) {
+function pistaDeCocina() {
   const rec = partida.clasico.recetas || {};
   const azar = azarDe(`pista236${claveDelDia()}${cuentaId || ''}`);
   const tengo = Object.keys(partida.inv).filter(

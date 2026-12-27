@@ -15,11 +15,11 @@ import { partida } from '../partida/partida.js';
 export function vida() {
   const avance = partida.clasico;
   let guardado = avance.m237;
-  if (!guardado || typeof guardado != 'object') {
+  if (!guardado || typeof guardado !== 'object') {
     guardado = avance.m237 = {};
   }
   ['cnt', 'hz', 'cad', 'expD'].forEach(clave => {
-    if (!guardado[clave] || typeof guardado[clave] != 'object') {
+    if (!guardado[clave] || typeof guardado[clave] !== 'object') {
       guardado[clave] = {};
     }
   });

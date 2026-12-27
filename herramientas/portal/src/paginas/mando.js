@@ -97,18 +97,6 @@ export function mandaAviso(datos) {
   return [cfgClasico.aviso ? 'Aviso general publicado.' : 'Aviso general retirado.'];
 }
 
-export function mandaCopia(datos) {
-  const cfgClasico = almacen.get('mitopia_cfg_clasico', {}) || {};
-  const texto = String(datos.get('url') || '').trim();
-  if (texto && !/^https?:\/\/[^\s]+$/.test(texto)) {
-    return ['Escribe una dirección que empiece con https://', 1];
-  } else {
-    cfgClasico.copia = texto.replace(/\/+$/, '');
-    almacen.set('mitopia_cfg_clasico', cfgClasico);
-    return [texto ? 'Servidor de copias guardado.' : 'Servidor de copias quitado.'];
-  }
-}
-
 export function mandaBorraVisita(datos) {
   const tipo = +datos.get('t');
   almacen.set(

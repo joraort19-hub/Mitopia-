@@ -143,7 +143,7 @@ function ensenaElPremio(casilla, obj, msg, clave, monto) {
   });
 }
 
-function giraHasta(casilla, rueda) {
+function giraHasta(casilla) {
   const lista = CASILLAS.map((otroCasilla, indice) => {
     if (otroCasilla === casilla) {
       return indice;

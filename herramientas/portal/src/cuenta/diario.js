@@ -30,14 +30,12 @@ const FRASES_DEL_DIARIO = {
   comer: 'Comí algo rico.',
   pintar: 'Estrené color en la Piscina Arcoíris.',
   adoptar: 'Llegué a mi nuevo hogar.',
-  huevo: function () {
-    return `¡Encontramos una sorpresa escondida ${conLugar('en', TIERRA)}!`;
-  },
+  huevo: () => `¡Encontramos una sorpresa escondida ${conLugar('en', TIERRA)}!`,
 };
 
 export function apuntaEnElDiario(respuesta, consulta, mensajes, nombre) {
   const frase = FRASES_DEL_DIARIO[nombre];
-  escribeEnElDiario(typeof frase == 'function' ? frase() : frase);
+  escribeEnElDiario(typeof frase === 'function' ? frase() : frase);
 }
 
 export function apuntaElCuidado(respuesta, datos) {

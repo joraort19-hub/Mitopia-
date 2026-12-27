@@ -1,9 +1,7 @@
-import { claveDeLlave } from '../cuenta/copias.js';
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { visita } from '../cuenta/visita.js';
 import { medidor } from '../economia/medidor.js';
-import { escalada } from './escalada.js';
 import { pintaLaBarra, ponElReloj } from '../marco/barra.js';
 import { catalogoCompleto } from '../marco/buscador.js';
 import { pintaLosRetratos, retrato } from '../mitpet/retrato.js';
@@ -17,6 +15,7 @@ import { consulta, CUAL, cuerpo, DATOS } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { da, RAREZAS } from '../partida/objetos.js';
 import { guardaLaPartida, leeLaPartida, mitpetActivo, partida } from '../partida/partida.js';
+import { escalada } from './escalada.js';
 
 export function pintaJuegos() {
   if (!cuentaId) {
@@ -24,6 +23,13 @@ export function pintaJuegos() {
   }
   talentos().salon();
   medidor().salon();
+}
+
+function loQueDiceElCofre() {
+  const { dia } = partida.clasico.tablero || {};
+  return dia === claveDelDia()
+    ? 'Ya abriste el Cofre del Gran Árbol hoy. ¡Vuelve mañana por otro premio!'
+    : 'El Cofre del Gran Árbol te espera: <b>1</b> premio hoy (de 10,000 a 100,000 Mitopuntos).';
 }
 
 export function pintaJuego() {
@@ -39,7 +45,7 @@ export function pintaJuego() {
     const elMedidor = medidor();
     function pinta() {
       if (clave === 'tablero') {
-        llena('#premios-hoy', claveDeLlave());
+        llena('#premios-hoy', loQueDiceElCofre());
       } else {
         elMedidor.juego();
       }
@@ -146,7 +152,7 @@ export function saludaAlJuego(juego, pet, msg) {
       pose: 'stand',
     }).then(
       respuesta => {
-        manda(typeof respuesta == 'string' ? respuesta : null);
+        manda(typeof respuesta === 'string' ? respuesta : null);
       },
       () => {
         manda(null);
@@ -324,7 +330,7 @@ function premioDelTablero(mensaje, juego) {
   }
   guardaLaPartida();
   avisoDeLaPagina(lista.join(' '));
-  llena('#premios-hoy', claveDeLlave());
+  llena('#premios-hoy', loQueDiceElCofre());
   pintaLaBarra();
   ponElReloj();
   pintaLosRetratos();

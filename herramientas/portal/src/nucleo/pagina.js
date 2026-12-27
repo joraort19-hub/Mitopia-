@@ -1,4 +1,3 @@
-const z = document;
 export const cuerpo = document.body;
 export const PAGINA = cuerpo.dataset.pagina || '';
 export const CUAL = cuerpo.dataset.id || '';

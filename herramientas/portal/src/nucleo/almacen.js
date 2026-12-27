@@ -26,7 +26,7 @@ export const almacen = {
     }
   },
   set: function (clave, suPartida) {
-    if (ES_PARTIDA.test(clave) && suPartida && typeof suPartida == 'object') {
+    if (ES_PARTIDA.test(clave) && suPartida && typeof suPartida === 'object') {
       return escribePartidaDe(clave.slice(11), suPartida);
     }
     return escribeEnCrudo(clave, suPartida);

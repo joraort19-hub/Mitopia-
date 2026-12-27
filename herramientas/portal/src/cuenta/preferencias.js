@@ -1,14 +1,13 @@
-import { pintaLaCopia, restauraDesdeTexto } from './copias.js';
-import { COLORES_DE_EMBLEMA, emblemaDe, FORMAS_DE_EMBLEMA, SIGNOS_DE_EMBLEMA } from './cuentas.js';
-import { clasico } from './diario.js';
-import { cuentaId, nombreDeCuenta } from './sesion.js';
-import { ajustesDelSitio } from '../economia/surtido.js';
 import { almacen } from '../nucleo/almacen.js';
 import { avisoDeLaPagina } from '../nucleo/avisos.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { cuerpo, DATOS } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { partida } from '../partida/partida.js';
+import { restauraDesdeTexto } from './copia-en-archivo.js';
+import { COLORES_DE_EMBLEMA, emblemaDe, FORMAS_DE_EMBLEMA, SIGNOS_DE_EMBLEMA } from './cuentas.js';
+import { clasico } from './diario.js';
+import { cuentaId, nombreDeCuenta } from './sesion.js';
 
 export function preferencias() {
   return almacen.get('mitopia_pref', {}) || {};
@@ -56,8 +55,7 @@ export function pintaAjustes() {
   const ajustesDyn = busca('#ajustes-dyn');
   if (ajustesDyn) {
     const gustos = preferencias();
-    const ajustes = ajustesDelSitio();
-    ajustesDyn.innerHTML = `<div class="dos"><fieldset><legend>Sonido de los juegos</legend><p>Ahora está <b>${partida.sound !== false ? 'encendido' : 'apagado'}</b>.</p><a class="btn ${partida.sound !== false ? 'gris' : 'verde-b'}" href="ajustes.html?accion=sonido&v=${partida.sound !== false ? '0' : '1'}">${partida.sound !== false ? 'Apagar sonido' : 'Encender sonido'}</a></fieldset><fieldset><legend>Letra y movimiento</legend><form action="ajustes.html" method="get"><input type="hidden" name="accion" value="pref"><p class="fila"><label><input type="radio" name="letra" value="normal"${!gustos.letra || gustos.letra === 'normal' ? ' checked' : ''}> Normal</label><label><input type="radio" name="letra" value="grande"${gustos.letra === 'grande' ? ' checked' : ''}> Grande</label><label><input type="radio" name="letra" value="enorme"${gustos.letra === 'enorme' ? ' checked' : ''}> Enorme</label></p><p><label><input type="checkbox" name="quieto" value="1"${gustos.quieto ? ' checked' : ''}> Menos movimiento (sin marquesinas ni brincos)</label><input type="hidden" name="quieto" value="0"></p><button class="chico azul">Guardar</button></form></fieldset></div><fieldset><legend>Copia de tu partida en un archivo</legend><p class="fila"><button class="azul" id="exportar">Descargar mi partida</button> <label for="importar">o cargar una copia (.json):</label> <input type="file" id="importar" accept="application/json,.json"></p><p class="nota">Cargar una copia reemplaza la partida actual de <b>${escapa(nombreDeCuenta)}</b>.</p></fieldset><fieldset id="copia"><legend>Copia en línea</legend><div id="copia-dyn"></div></fieldset><fieldset><legend>Sesión</legend><a class="btn gris" href="ajustes.html?accion=salir">Cerrar sesión</a></fieldset>`;
+    ajustesDyn.innerHTML = `<div class="dos"><fieldset><legend>Sonido de los juegos</legend><p>Ahora está <b>${partida.sound !== false ? 'encendido' : 'apagado'}</b>.</p><a class="btn ${partida.sound !== false ? 'gris' : 'verde-b'}" href="ajustes.html?accion=sonido&v=${partida.sound !== false ? '0' : '1'}">${partida.sound !== false ? 'Apagar sonido' : 'Encender sonido'}</a></fieldset><fieldset><legend>Letra y movimiento</legend><form action="ajustes.html" method="get"><input type="hidden" name="accion" value="pref"><p class="fila"><label><input type="radio" name="letra" value="normal"${!gustos.letra || gustos.letra === 'normal' ? ' checked' : ''}> Normal</label><label><input type="radio" name="letra" value="grande"${gustos.letra === 'grande' ? ' checked' : ''}> Grande</label><label><input type="radio" name="letra" value="enorme"${gustos.letra === 'enorme' ? ' checked' : ''}> Enorme</label></p><p><label><input type="checkbox" name="quieto" value="1"${gustos.quieto ? ' checked' : ''}> Menos movimiento (sin marquesinas ni brincos)</label><input type="hidden" name="quieto" value="0"></p><button class="chico azul">Guardar</button></form></fieldset></div><fieldset><legend>Copia de tu partida en un archivo</legend><p class="fila"><button class="azul" id="exportar">Descargar mi partida</button> <label for="importar">o cargar una copia (.json):</label> <input type="file" id="importar" accept="application/json,.json"></p><p class="nota">Cargar una copia reemplaza la partida actual de <b>${escapa(nombreDeCuenta)}</b>.</p></fieldset><fieldset id="copia"><legend>Copia en línea</legend><div id="copia-dyn"><p class="nota">Las copias en línea ahora viajan por la nube de Mitopía: con tu cuenta conectada, tu partida se guarda sola mientras juegas.</p></div></fieldset><fieldset><legend>Sesión</legend><a class="btn gris" href="ajustes.html?accion=salir">Cerrar sesión</a></fieldset>`;
     busca('#exportar').addEventListener('click', () => {
       const texto = `mitopia-${nombreDeCuenta.replace(/[^\w-]+/g, '_')}-${claveDelDia()}.json`;
       const otroTexto = JSON.stringify(
@@ -102,7 +100,6 @@ export function pintaAjustes() {
         lector.readAsText(fil);
       }
     });
-    pintaLaCopia(ajustes.copia);
   }
 }
 

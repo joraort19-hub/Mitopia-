@@ -208,8 +208,8 @@ export function talentos() {
 
   /* Cuánto cuenta el talento de una criatura en un juego: dormido, activo o mejorado. */
   function grado(criatura, juego) {
-    const suyo = talentoDe(criatura),
-      nivel = vinculo(criatura);
+    const suyo = talentoDe(criatura);
+    const nivel = vinculo(criatura);
     if (!suyo || suyo !== talentoDelJuego(juego) || nivel < NIVELES.activa) return GRADO.dormido;
     return nivel >= NIVELES.mejora ? GRADO.mejorado : GRADO.activo;
   }
@@ -222,8 +222,8 @@ export function talentos() {
 
   /* Cómo le va a una criatura en un juego, en una frase corta. */
   function comoLeVa(criatura, juego) {
-    const nivel = vinculo(criatura),
-      cuenta = grado(criatura, juego);
+    const nivel = vinculo(criatura);
+    const cuenta = grado(criatura, juego);
     if (talentoDe(criatura) !== talentoDelJuego(juego)) return 'su talento no cuenta en este juego';
     if (cuenta === GRADO.dormido)
       return `su talento despierta con el vínculo en nivel ${NIVELES.activa} (va en el ${nivel})`;
@@ -233,8 +233,8 @@ export function talentos() {
 
   /* La criatura que entra a jugar, con su retrato y cómo le va aquí. */
   function quienEntra(criatura, juego) {
-    const suyo = talentoDe(criatura),
-      cuenta = grado(criatura, juego) > GRADO.dormido;
+    const suyo = talentoDe(criatura);
+    const cuenta = grado(criatura, juego) > GRADO.dormido;
     return `<div class="tal-entra">${imagenDe(partida.active, 64, `Retrato de ${criatura.name}`)}<p><b>${escapa(criatura.name)} entra a jugar.</b> ${suyo ? `${etiqueta(suyo)} ` : ''}${escapa(comoLeVa(criatura, juego))}.${cuenta ? ' <span class="nota">Las partidas con talento tienen su propia tabla de récords.</span>' : ''}</p></div>${cuenta ? `<p><label class="tal-sin"><input type="checkbox" id="${SIN_TALENTO}"> Entrar sin talento</label> <span class="nota">Así la partida va a la tabla sin talento y sirve para los retos entre jugadores.</span></p>` : ''}`;
   }
 
@@ -249,8 +249,8 @@ export function talentos() {
     if (!otras.length) return '';
     return `<p class="tal-otras-t">O entra con otro de tus Mitpets:</p><div class="tal-otras">${otras
       .map(otra => {
-        const suyo = talentoDe(otra.criatura),
-          cuenta = grado(otra.criatura, juego) > GRADO.dormido;
+        const suyo = talentoDe(otra.criatura);
+        const cuenta = grado(otra.criatura, juego) > GRADO.dormido;
         return `<a class="tal-opc${cuenta ? ' cuenta' : ''}" href="juego-${escapa(juego)}.html?accion=activa&i=${otra.i}">${imagenDe(otra.i, 48, `Retrato de ${otra.criatura.name}`)}<span><b>${escapa(otra.criatura.name)}</b>${suyo ? etiqueta(suyo) : ''}<small>${escapa(comoLeVa(otra.criatura, juego))}</small></span></a>`;
       })
       .join('')}</div>`;
@@ -275,8 +275,8 @@ export function talentos() {
     },
     /* Página de un juego, con cuenta: quién entra y con quién más se podría entrar. */
     juego: function (juego) {
-      const lugar = busca('#talento-dyn'),
-        acompana = cuentaId ? mitpetActivo() : null;
+      const lugar = busca('#talento-dyn');
+      const acompana = cuentaId ? mitpetActivo() : null;
       if (lugar && acompana) lugar.innerHTML = quienEntra(acompana, juego) + otrasCriaturas(juego);
     },
     /* Salón de juegos: resalta los juegos donde cuenta el talento de la criatura que acompaña. */
@@ -291,8 +291,8 @@ export function talentos() {
     },
     /* Ficha de una criatura: su talento, cómo va y en qué juegos conviene. */
     deCriatura: function (criatura) {
-      const talento = talentoDe(criatura),
-        nivel = vinculo(criatura);
+      const talento = talentoDe(criatura);
+      const nivel = vinculo(criatura);
       if (!talento) return '';
       const juegos = Object.keys(TABLA.juegos).filter(juego => TABLA.juegos[juego].talento === talento);
       const estado =
@@ -309,8 +309,8 @@ export function talentos() {
     },
     /* «Tu récord» en la página de un juego: la marca sin talento y, si la hay, la marca con talento. */
     recordDe: function (juego) {
-      const sinTalento = marcas(partida.clasico, false)[juego],
-        conTalento = marcas(partida.clasico, true)[juego];
+      const sinTalento = marcas(partida.clasico, false)[juego];
+      const conTalento = marcas(partida.clasico, true)[juego];
       if (!sinTalento && !conTalento) return 'aún no tienes récord';
       return (
         (sinTalento ? `${miles(sinTalento.p)} puntos` : 'sin talento: aún no') +

@@ -174,8 +174,8 @@ function mudanzaHayTesoros() {
 
 /* Entrega el regalo del final en la partida y dice cuál fue: "mochila", "mueble" o "" si ya lo tenía. */
 function mudanzaRegala(partida, hayTesoros) {
-  let regalos = mudanzaGuion().REGALOS,
-    cuarto;
+  const regalos = mudanzaGuion().REGALOS;
+  let cuarto;
   if (hayTesoros) return da(partida, regalos.mochila.objeto) ? 'mochila' : '';
   cuarto = partida.clasico.cuarto = partida.clasico.cuarto || {};
   if (cuarto[regalos.mueble.objeto] !== undefined) return '';
@@ -196,8 +196,8 @@ export function mudanzaTermina(guia, premio) {
 }
 
 export function mudanza() {
-  const RETRATO = 96,
-    RETRATO_DE_TIRA = 44;
+  const RETRATO = 96;
+  const RETRATO_DE_TIRA = 44;
   const total = mudanzaGuion().PASOS.length;
   function guia() {
     return partida.clasico.m236 && partida.clasico.m236.guia;
@@ -243,8 +243,8 @@ export function mudanza() {
 
   /* El paso recién cumplido: el Mitpet festeja y dice qué sigue. */
   function festejo(indice, sigue) {
-    const paso = mudanzaGuion().PASOS[indice],
-      siguiente = mudanzaGuion().PASOS[sigue];
+    const paso = mudanzaGuion().PASOS[indice];
+    const siguiente = mudanzaGuion().PASOS[sigue];
     return `${retrato(paso.festejo, RETRATO)}<div>${encabezado(`paso ${indice + 1} de ${total} cumplido`)}<h3 class="mud-dice">«${escapa(paso.logro)}»</h3><p>Sigue: <b>${escapa(siguiente.titulo)}</b>. ${escapa(siguiente.cuenta)}</p><p class="fila"><a class="btn chico verde-b" href="${siguiente.pagina}">${escapa(siguiente.boton)}</a></p>${puntos(sigue)}</div>`;
   }
 
@@ -264,10 +264,10 @@ export function mudanza() {
   /* ---------- en la página ---------- */
 
   function ponLaTarjeta(clase, contenido) {
-    const tarjeta = document.createElement('aside'),
-      principal = busca('#contenido'),
-      hoy = busca('#hoy'),
-      tituloDeLaPagina = busca('.titulo-pag', principal);
+    const tarjeta = document.createElement('aside');
+    const principal = busca('#contenido');
+    const hoy = busca('#hoy');
+    const tituloDeLaPagina = busca('.titulo-pag', principal);
     tarjeta.className = `mudanza ${clase}`;
     tarjeta.setAttribute('aria-label', titulo());
     tarjeta.innerHTML = contenido;
@@ -293,8 +293,8 @@ export function mudanza() {
     guardaLaPartida();
   }
   function ponElFinal() {
-    const tarjeta = ponLaTarjeta('mud-escena mud-final', final()),
-      guardaLaFoto = busca('#f-guarda');
+    const tarjeta = ponLaTarjeta('mud-escena mud-final', final());
+    const guardaLaFoto = busca('#f-guarda');
     busca('.mud-cierra', tarjeta).addEventListener('click', () => {
       cierraElFinal();
       quita(tarjeta);
@@ -315,8 +315,8 @@ export function mudanza() {
   /* En la portada el paso va como la tercera tarjeta de «Hoy en Mitopía» (antes de adoptar, la portada ya invita al
      Refugio). */
   function ponElPasoEnLaPortada(indice) {
-    const paso = mudanzaGuion().PASOS[indice],
-      donde = busca('#hoy .hoy-tarjeta[data-que="sigue"]');
+    const paso = mudanzaGuion().PASOS[indice];
+    const donde = busca('#hoy .hoy-tarjeta[data-que="sigue"]');
     if (!donde) return;
     donde.href = paso.pagina;
     donde.classList.add('de-mudanza');

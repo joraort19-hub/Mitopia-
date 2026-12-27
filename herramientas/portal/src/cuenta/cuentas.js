@@ -144,12 +144,12 @@ export const CUENTA = {
   },
   /* «si», «no» o «espera»: lleva la misma cuenta de fallas que «Entrar» */
   esSuClave: function (clave) {
-    const cuenta = this.abierta(),
-      cerrojo = `mitopia_lock:${cuenta.nick.toLowerCase()}`,
-      fallas = almacen.get(cerrojo, null) || {
-        n: 0,
-        until: 0,
-      };
+    const cuenta = this.abierta();
+    const cerrojo = `mitopia_lock:${cuenta.nick.toLowerCase()}`;
+    const fallas = almacen.get(cerrojo, null) || {
+      n: 0,
+      until: 0,
+    };
     if (fallas.until > Date.now()) return 'espera';
     if (huellaDeLaClave(cuenta.uid, clave, cuenta.salt) === cuenta.hash) {
       almacen.del(cerrojo);
@@ -166,9 +166,9 @@ export const CUENTA = {
   olvida: function (idDeLaNube) {
     const cuenta = this.abierta();
     if (!cuenta) return;
-    const suyas = [cuenta.uid].concat(idDeLaNube || []),
-      deLaSesion = this.DE_LA_SESION,
-      lasCuentas = cuentas();
+    const suyas = [cuenta.uid].concat(idDeLaNube || []);
+    const deLaSesion = this.DE_LA_SESION;
+    const lasCuentas = cuentas();
     cierraLaCuenta(null); /* desde aquí el portal ya no guarda nada */
     delete lasCuentas[cuenta.uid];
     almacen.set(LLAVE_DE_CUENTAS, lasCuentas);

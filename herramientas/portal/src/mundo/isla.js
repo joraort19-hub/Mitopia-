@@ -285,8 +285,6 @@ export function daVidaALaIsla() {
       const laEstacion = estacion();
       const cumple = Date.now() % 21600000 < 3600000;
       let cuenta;
-      let vuelta;
-      let indice;
       if (laEstacion !== 'verano' && suPuntos.copa) {
         const copa = suPuntos.copa;
         const texto = `img/copa-${laEstacion}`;

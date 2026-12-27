@@ -22,7 +22,7 @@ export function catalogoCompleto() {
     return true;
   }
   DATOS.__cat = leeRetrato(`cat:${DATOS.ver}`).then(respuesta => {
-    if (respuesta && typeof respuesta == 'string') {
+    if (respuesta && typeof respuesta === 'string') {
       try {
         DATOS.__catIdb = 1;
         return normaliza(JSON.parse(respuesta));
@@ -30,13 +30,7 @@ export function catalogoCompleto() {
     }
     return new Promise(listo => {
       try {
-        for (
-          var texto = atob(DATOS.cat), octetos = new Uint8Array(texto.length), cuenta = 0;
-          cuenta < texto.length;
-          cuenta++
-        ) {
-          octetos[cuenta] = texto.charCodeAt(cuenta);
-        }
+        const octetos = Uint8Array.from(atob(DATOS.cat), letra => letra.charCodeAt(0));
         new Response(new Blob([octetos]).stream().pipeThrough(new DecompressionStream('gzip')))
           .json()
           .then(respuesta => {
@@ -178,15 +172,13 @@ function buscaEnElIndice(texto, tipo) {
           .sort()
           .map(clave => [clave, otroTabla[clave]]);
       }
-      if (!texto) {
-        tabla[clave] = lista.map(uno => uno[0]);
-        return;
-      }
       const esteTabla = {};
       const otroLista = [];
       if (partes.length) {
         const parte = partes[0];
-        for (var cuenta = 0, cuantos = previa.length; cuenta < cuantos;) {
+        let cuenta = 0;
+        let cuantos = previa.length;
+        while (cuenta < cuantos) {
           const otroClave = (cuenta + cuantos) >> 1;
           if (previa[otroClave][0] < parte) {
             cuenta = otroClave + 1;

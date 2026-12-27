@@ -70,10 +70,6 @@ function rangoDe() {
 
 function insigniaDeRango(clave, gris, tam) {
   const id = `rng-${clave}${gris && CAJAS_DE_INSIGNIAS[`rng-${clave}-gris`] ? '-gris' : ''}`;
-  const caja = CAJAS_DE_INSIGNIAS[id] || {
-    w: 1,
-    h: 1,
-  };
   return `<img class="rng247${gris ? ' no' : ''}" src="${CARPETA}${id}.webp" width="${tam}" height="${tam}" alt="${escapa(TITULOS_POR_NIVEL[clave][1])}" decoding="async" style="object-fit:contain">`;
 }
 

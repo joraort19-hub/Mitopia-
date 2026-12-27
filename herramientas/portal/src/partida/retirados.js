@@ -22,7 +22,6 @@ export function cambiaObjetosRetirados() {
   const marcas = (avance.m244 = avance.m244 || {});
   let dev = 0;
   let cuenta = 0;
-  let indice;
   let clave;
   /* accesorios */
   partida.owned = partida.owned.filter(id => {

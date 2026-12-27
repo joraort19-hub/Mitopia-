@@ -11,7 +11,7 @@ import { busca, escapa, signo } from '../nucleo/dom.js';
 import { acota, azarDe } from '../nucleo/numeros.js';
 import { consulta, DATOS, PAGINA, QUIETO } from '../nucleo/pagina.js';
 import { tieneLaClave } from '../nucleo/tablas.js';
-import { claveDelDia, HOY } from '../nucleo/tiempo.js';
+import { claveDelDia, DIA, HOY } from '../nucleo/tiempo.js';
 import { confeti } from '../nucleo/ventanas.js';
 import { icono, quita } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
@@ -531,20 +531,13 @@ export function ponLaConvivencia() {
   const regla = busca('#criatura-dyn .regla');
   const esteMitpet = partida.pets[cualMitpet()];
   if (regla && esteMitpet && esteMitpet.born && !busca('.crayon', regla.parentNode)) {
-    for (
-      var tope = Math.max(7, Math.min(30, Math.ceil((Date.now() - esteMitpet.born) / 86400000) + 1)),
-        lista = [],
-        cuenta = 0;
-      cuenta < tope;
-      cuenta++
-    ) {
-      lista.push(
-        cuenta < 2 ? 40 + cuenta * 6 : cuenta < 6 ? 58 + (cuenta - 2) * 5 : Math.min(100, 80 + (cuenta - 6) * 1.5),
-      );
-    }
+    const dias = Math.max(7, Math.min(30, Math.ceil((Date.now() - esteMitpet.born) / DIA) + 1));
+    const alturas = Array.from({ length: dias }, (_, dia) =>
+      dia < 2 ? 40 + dia * 6 : dia < 6 ? 58 + (dia - 2) * 5 : Math.min(100, 80 + (dia - 6) * 1.5),
+    );
     regla.insertAdjacentHTML(
       'afterend',
-      graficaDelBanco(lista, '#e64980')
+      graficaDelBanco(alturas, '#e64980')
         .replace('M</text>', '</text>')
         .replace(/aria-label="[^"]*"/, 'aria-label="Gráfica de crecimiento: bebé, joven y mayor"'),
     );

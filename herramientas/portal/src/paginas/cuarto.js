@@ -322,7 +322,7 @@ export function compraElMueble(datos, mensajes) {
   ];
 }
 
-export function mueveElMueble(datos, mensajes) {
+export function mueveElMueble(datos) {
   const id = datos.get('id');
   const mueble = MUEBLE_POR_ID[id];
   if (!mueble) {

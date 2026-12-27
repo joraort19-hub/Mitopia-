@@ -67,10 +67,10 @@ export function avisaYa(icono, titulo, texto) {
 
 /* Cuánto dura a la vista un texto para que dé tiempo de leerlo, en milisegundos. */
 function tiempoDeLectura(texto) {
-  const MINIMO = 6500,
-    MAXIMO = 14000,
-    SALUDO = 4000,
-    POR_LETRA = 55;
+  const MINIMO = 6500;
+  const MAXIMO = 14000;
+  const SALUDO = 4000;
+  const POR_LETRA = 55;
   return Math.max(MINIMO, Math.min(MAXIMO, SALUDO + POR_LETRA * String(texto || '').trim().length));
 }
 
@@ -86,8 +86,8 @@ export function rincon() {
   /* Lo que pide toda la atención: lo que cubre la página entera y un duelo a la mitad. Mientras tanto, los avisos esperan. */
   const VENTANAS = '[aria-modal="true"]:not([hidden]),dialog[open],.manta-mundo,.ts-mesa:not([data-fase="final"])';
   const ALTO_MAXIMO = 0.55; /* parte de la pantalla que puede ocupar la lista */
-  const LATIDO = 250,
-    SALIDA = 260;
+  const LATIDO = 250;
+  const SALIDA = 260;
   const DURA_EL_GLOBO = 6500;
   const SE_LEYO = 2000; /* con este tiempo a la vista, un aviso ya se leyó */
   const SE_VA = 'se-va';
@@ -104,15 +104,15 @@ export function rincon() {
   /* Lo que se toca: si está debajo de la base, la base se quita. */
   const SE_TOCA =
     'a[href],button,input,select,textarea,summary,label,area,iframe,canvas,video,img[usemap],[role="button"]';
-  let caja = null,
-    lista = null,
-    globo = null,
-    base = null;
-  let aLaVista = [],
-    enFila = [],
-    esperan = []; /* avisos a la vista, avisos en espera y funciones que esperan */
-  let reloj = 0,
-    relojDelGlobo = 0;
+  let caja = null;
+  let lista = null;
+  let globo = null;
+  let base = null;
+  let aLaVista = [];
+  const enFila = [];
+  const esperan = []; /* avisos a la vista, avisos en espera y funciones que esperan */
+  let reloj = 0;
+  let relojDelGlobo = 0;
 
   /* ---------- la columna ---------- */
 
@@ -226,8 +226,8 @@ export function rincon() {
     if (avisa) avisa();
   }
   function quita(elemento) {
-    const enEspera = encuentra(enFila, elemento),
-      uno = encuentra(aLaVista, elemento);
+    const enEspera = encuentra(enFila, elemento);
+    const uno = encuentra(aLaVista, elemento);
     if (enEspera) enFila.splice(enFila.indexOf(enEspera), 1);
     if (!uno || elemento.classList.contains(SE_VA)) return;
     yaSeLeyo(uno);
@@ -293,8 +293,8 @@ export function rincon() {
     globo = null;
   }
   function seVeTuMitpet() {
-    const enLaBarra = busca('#abajo .ab-cara'),
-      enLaBase = busca('#comp');
+    const enLaBarra = busca('#abajo .ab-cara');
+    const enLaBase = busca('#comp');
     if (enLaBarra && enLaBarra.getClientRects().length) return true;
     return !!enLaBase && enLaBase.getClientRects().length > 0 && !base.classList.contains(MITPET.sinLugar);
   }
@@ -343,19 +343,19 @@ export function rincon() {
 
   /* De `desde` a `hasta` sin saltos de más de unos pixeles: por ahí no cabe un botón ni una palabra sin que se note. */
   function pasos(desde, hasta) {
-    const SALTO = 12,
-      ORILLA = 1;
-    const largo = hasta - desde - 2 * ORILLA,
-      cuantos = Math.max(1, Math.ceil(largo / SALTO)),
-      puntos = [];
+    const SALTO = 12;
+    const ORILLA = 1;
+    const largo = hasta - desde - 2 * ORILLA;
+    const cuantos = Math.max(1, Math.ceil(largo / SALTO));
+    const puntos = [];
     for (let vuelta = 0; vuelta <= cuantos; vuelta++) puntos.push(desde + ORILLA + (largo * vuelta) / cuantos);
     return puntos;
   }
 
   /* Debajo de `zona` hay algo que cumple `importa`. */
   function hayDebajo(zona, importa) {
-    let columnas = pasos(zona.left, zona.right),
-      anterior = null;
+    const columnas = pasos(zona.left, zona.right);
+    let anterior = null;
     return pasos(zona.top, zona.bottom).some(alto =>
       columnas.some(ancho => {
         const debajo = loDeAbajo(ancho, alto);
@@ -382,8 +382,8 @@ export function rincon() {
     apartaLaBarra();
     if (document.documentElement.classList.contains('cargando245')) return;
     [CONEXION, MITPET].forEach(parte => {
-      const pieza = base.querySelector(parte.pieza),
-        zona = pieza && pieza.getBoundingClientRect();
+      const pieza = base.querySelector(parte.pieza);
+      const zona = pieza && pieza.getBoundingClientRect();
       if (zona && zona.width) base.classList.toggle(parte.sinLugar, !laEstanUsando() && hayDebajo(zona, seTocaOSeLee));
     });
     if (globo && (!seVeTuMitpet() || hayDebajo(globo.getBoundingClientRect(), seToca))) callaElGlobo();
@@ -391,8 +391,8 @@ export function rincon() {
 
   /* Se vuelve a acomodar cuando la página queda quieta: al deslizar, al cambiar de tamaño, al llenarse, al tocar algo. */
   function vigilaLaPagina() {
-    let QUIETA = 140,
-      pendiente = 0;
+    const QUIETA = 140;
+    let pendiente = 0;
     const pronto = () => {
       clearTimeout(pendiente);
       pendiente = setTimeout(acomoda, QUIETA);
@@ -484,9 +484,9 @@ function repartePremios(lista, cuantas) {
 
 /* Las tarjetitas de premio. */
 function premios(nuevos) {
-  const EN_EL_CELULAR = 1,
-    EN_COMPUTADORA = 2,
-    UNA_TRAS_OTRA = 600;
+  const EN_EL_CELULAR = 1;
+  const EN_COMPUTADORA = 2;
+  const UNA_TRAS_OTRA = 600;
   const reparto = repartePremios(
     porLeer().suma(nuevos),
     matchMedia('(max-width:820px)').matches ? EN_EL_CELULAR : EN_COMPUTADORA,
@@ -525,8 +525,8 @@ function premios(nuevos) {
    vista. Al irse vuelve a su lugar, escondido. */
 export function avisoDeAccion() {
   if (avisoDeAccion.unico) return avisoDeAccion.unico;
-  const aviso = document.getElementById('aviso'),
-    raiz = document.documentElement;
+  const aviso = document.getElementById('aviso');
+  const raiz = document.documentElement;
   let lugar = null; /* de dónde salió el aviso; ahí vuelve */
   let altoArriba = 0; /* lo que ocupa el aviso con el que llegaste, mientras siga arriba */
   if (!aviso)
@@ -642,24 +642,24 @@ export function caraEnLaBarra(icono) {
 
 /* La conexión con el mundo en línea, como primer renglón del menú del celular: quiénes están y si te espera un regalo. */
 export function conexionEnElMenu() {
-  const nube = window.MitopiaNube,
-    ahora = nube ? nube.estado().estado : 'apagado';
+  const nube = window.MitopiaNube;
+  const ahora = nube ? nube.estado().estado : 'apagado';
   if (ahora === 'apagado' || ahora === 'sin-cuenta') return '';
-  const conectado = ahora === 'conectado',
-    cuantos = Object.keys(nube.gente()).length,
-    regalos = nube.pendientes();
+  const conectado = ahora === 'conectado';
+  const cuantos = Object.keys(nube.gente()).length;
+  const regalos = nube.pendientes();
   const dice = conectado ? `${cuantos} en línea` : ahora === 'conectando' ? 'Conectando…' : 'Sin conectar';
   return `<a class="menu-conexion" href="jugadores.html${regalos ? '#buzon' : ''}"><i class="nube-punto ${conectado ? 'si' : ahora === 'conectando' ? 'medio' : 'no'}" aria-hidden="true"></i><b>${dice}</b><span>${regalos ? `🎁 ${regalos}${regalos === 1 ? ' regalo te espera' : ' regalos te esperan'}` : 'Mundo en línea'}</span></a>`;
 }
 
 /* Tu Mitpet en el rincón y lo que dice al llegar. No sale en una página de juego ni al entrar. */
 export function companera() {
-  const TARDA_EN_HABLAR = 900,
-    GANAS_DE_HABLAR = 0.75;
+  const TARDA_EN_HABLAR = 900;
+  const GANAS_DE_HABLAR = 0.75;
   if (!teAcompana() || PAGINA === 'juego' || PAGINA === 'entrar' || busca('#comp')) return;
-  const mitpet = mitpetActivo(),
-    estaDormida = duerme(mitpet),
-    necesita = mitpet.needs || {};
+  const mitpet = mitpetActivo();
+  const estaDormida = duerme(mitpet);
+  const necesita = mitpet.needs || {};
   const enlace = document.createElement('a');
   enlace.id = 'comp';
   enlace.href = 'criatura.html';

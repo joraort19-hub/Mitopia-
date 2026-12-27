@@ -58,12 +58,12 @@ function aventuraAvance(niveles, premios) {
      Devuelve { estrellas: las de esta partida, ganadas: la lista ya anotada, nuevas, vencioAlGuardian, mitopuntos,
      seAbrieron: los niveles que esta partida abrió }. */
   function anota(numero, ganadas, estrellas) {
-    const antes = ganadas[numero - 1],
-      estaVez = unaMarca(estrellas),
-      despues = ganadas.slice();
+    const antes = ganadas[numero - 1];
+    const estaVez = unaMarca(estrellas);
+    const despues = ganadas.slice();
     despues[numero - 1] = Math.max(antes, estaVez);
-    const nuevas = despues[numero - 1] - antes,
-      vencioAlGuardian = numero === niveles.length && antes === 0 && nuevas > 0;
+    const nuevas = despues[numero - 1] - antes;
+    const vencioAlGuardian = numero === niveles.length && antes === 0 && nuevas > 0;
     return {
       estrellas: estaVez,
       ganadas: despues,
@@ -157,9 +157,9 @@ function aventura() {
   function pintaElSendero(mias) {
     const sigue = avance.elQueSigue(mias);
     niveles.forEach(nivel => {
-      const tengo = mias[nivel.numero - 1],
-        abierto = avance.abierto(nivel.numero, mias),
-        parada = nivel.parada;
+      const tengo = mias[nivel.numero - 1];
+      const abierto = avance.abierto(nivel.numero, mias);
+      const parada = nivel.parada;
       parada.classList.toggle('cerrada', !abierto);
       parada.classList.toggle('ganada', tengo > 0);
       parada.classList.toggle('sigue', nivel.numero === sigue && tengo === 0);
@@ -177,11 +177,11 @@ function aventura() {
     });
   }
   function pintaLaFicha(mias) {
-    const nivel = elegido,
-      tengo = mias[nivel.numero - 1],
-      abierto = avance.abierto(nivel.numero, mias);
-    const siguiente = niveles[nivel.numero],
-      portada = busca('#av-portada', caja);
+    const nivel = elegido;
+    const tengo = mias[nivel.numero - 1];
+    const abierto = avance.abierto(nivel.numero, mias);
+    const siguiente = niveles[nivel.numero];
+    const portada = busca('#av-portada', caja);
     ponTexto('#av-titulo', `Nivel ${nivel.numero} · ${nivel.titulo}`);
     ponTexto('#av-meta', nivel.meta);
     ponTexto('#av-de', nivel.nombre ? `Juego: ${nivel.nombre}` : `El duelo con ${caja.dataset.guardian}`);
@@ -197,9 +197,9 @@ function aventura() {
     busca('#av-siguiente', caja).hidden = !(tengo > 0 && siguiente && avance.abierto(siguiente.numero, mias));
   }
   function pintaElAvance(mias) {
-    const juntas = avance.juntas(mias),
-      guardian = caja.dataset.guardian,
-      ultimo = niveles[niveles.length - 1];
+    const juntas = avance.juntas(mias);
+    const guardian = caja.dataset.guardian;
+    const ultimo = niveles[niveles.length - 1];
     const cerrado = niveles.filter(nivel => !avance.abierto(nivel.numero, mias))[0];
     let falta;
     if (cerrado)
@@ -235,8 +235,8 @@ function aventura() {
 
   /* Abre el nivel elegido en su marco. Con cuenta se juega con la criatura que acompaña; de visita, con la de muestra. */
   function abre() {
-    const nivel = elegido,
-      criatura = cuentaId ? mitpetActivo() : visita().mitpet();
+    const nivel = elegido;
+    const criatura = cuentaId ? mitpetActivo() : visita().mitpet();
     if (!criatura) {
       avisoDeLaPagina(SIN_CRIATURA, true);
       return;
@@ -262,8 +262,8 @@ function aventura() {
 
   /* El juego ya cargó: se le dice con quién se juega y qué nivel es. */
   function empieza() {
-    const nivel = enJuego.nivel,
-      ventana = enJuego.ventana;
+    const nivel = enJuego.nivel;
+    const ventana = enJuego.ventana;
     const mensaje = {
       tipo: 'jugar',
       juego: nivel.juego,
@@ -301,8 +301,8 @@ function aventura() {
 
   /* Lo que se le dice al jugador al terminar un nivel. */
   function cuenta(nivel, anotado) {
-    const guardian = caja.dataset.guardian,
-      estrellas = anotado.estrellas;
+    const guardian = caja.dataset.guardian;
+    const estrellas = anotado.estrellas;
     if (estrellas === 0) return [`No se logró la meta del nivel ${nivel.numero}. ¡Inténtalo otra vez!`];
     const dice = [
       `${anotado.vencioAlGuardian ? `¡Venciste a ${guardian}! ` : `¡Nivel ${nivel.numero} superado! `}Ganaste ${cuantas(estrellas)}.`,
@@ -331,8 +331,8 @@ function aventura() {
   function termina(estrellas) {
     const nivel = enJuego.nivel;
     if (cuentaId) leeLaPartida();
-    const anotado = avance.anota(nivel.numero, ganadas(), estrellas),
-      dice = cuenta(nivel, anotado);
+    const anotado = avance.anota(nivel.numero, ganadas(), estrellas);
+    const dice = cuenta(nivel, anotado);
     guarda(anotado.ganadas);
     if (cuentaId) {
       partida.stats.games = (partida.stats.games | 0) + 1;
@@ -349,8 +349,8 @@ function aventura() {
 
   /* Los mensajes del juego abierto: «listo» al cargar y «fin» al terminar cada partida del nivel. */
   function escucha(evento) {
-    const datos = evento.data || {},
-      delNivel = datos.aventura || {};
+    const datos = evento.data || {};
+    const delNivel = datos.aventura || {};
     if (!enJuego || evento.source !== enJuego.ventana.contentWindow) return;
     if (datos.tipo === 'listo') {
       empieza();

@@ -99,7 +99,7 @@ export function alVolver() {
   });
   /* vínculo por partidas jugadas (máx. 10 al día) */
   const games = partida.stats.games | 0;
-  if (typeof otroVida.g != 'number') {
+  if (typeof otroVida.g !== 'number') {
     otroVida.g = games;
   }
   if (games > otroVida.g) {
@@ -140,7 +140,7 @@ export function alVolver() {
 }
 
 /* ---------- acciones ---------- */
-export function saleDeExpedicion(datos, mensajes) {
+export function saleDeExpedicion(datos) {
   const otroVida = vida();
   const cual = +datos.get('i');
   const mitpet = partida.pets[cual];

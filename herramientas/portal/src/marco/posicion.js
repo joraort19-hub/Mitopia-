@@ -233,15 +233,8 @@ function buscaPorRuta(ruta) {
       cuerpo = document.getElementById(tramo.slice(1));
       continue;
     }
-    var van = -1;
-    var hallado = null;
-    [].some.call(cuerpo.children, elemento => {
-      if (`${elemento.tagName}.${elemento.classList[0] || ''}` === tramo[0] && ++van === tramo[1]) {
-        hallado = elemento;
-        return true;
-      }
-    });
-    cuerpo = hallado;
+    const [comoEs, cualDeEllos] = tramo;
+    cuerpo = [...cuerpo.children].filter(hijo => `${hijo.tagName}.${hijo.classList[0] || ''}` === comoEs)[cualDeEllos];
   }
   return cuerpo;
 }

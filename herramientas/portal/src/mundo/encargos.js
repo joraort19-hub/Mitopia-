@@ -163,7 +163,7 @@ const MP_POR_PASO = 3000;
 
 export function estadoDeCadena(guardado, cadena) {
   let estado = guardado.cad[cadena[0]];
-  if (!estado || typeof estado != 'object') {
+  if (!estado || typeof estado !== 'object') {
     estado = guardado.cad[cadena[0]] = {
       p: 0,
     };

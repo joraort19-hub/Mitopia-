@@ -372,31 +372,26 @@ export function ponLaCasitaDeAdviento() {
   }
 }
 
+/* Dónde sale cada mordida del platillo, en porcentaje de su dibujo. */
+const MORDIDAS = [
+  [86, 30],
+  [2, 36],
+  [74, 8],
+  [12, 10],
+  [90, 58],
+  [-2, 62],
+  [44, -4],
+  [60, 2],
+  [26, 0],
+];
+
 export function pintaLasMordidas() {
   const platoWrap = busca('.plato-wrap');
   if (platoWrap) {
-    for (
-      var tope = Math.min(9, ((almacen.get('mitopia_mordidas', {}) || {})[claveDelDia()] || {})[CUAL] | 0),
-        lista = [
-          [86, 30],
-          [2, 36],
-          [74, 8],
-          [12, 10],
-          [90, 58],
-          [-2, 62],
-          [44, -4],
-          [60, 2],
-          [26, 0],
-        ],
-        cuenta = 0;
-      cuenta < tope;
-      cuenta++
-    ) {
-      platoWrap.insertAdjacentHTML(
-        'beforeend',
-        `<i class="mordida" style="left:${lista[cuenta][0]}%;top:${lista[cuenta][1]}%"></i>`,
-      );
-    }
+    const tope = Math.min(9, ((almacen.get('mitopia_mordidas', {}) || {})[claveDelDia()] || {})[CUAL] | 0);
+    MORDIDAS.slice(0, tope).forEach(([x, y]) => {
+      platoWrap.insertAdjacentHTML('beforeend', `<i class="mordida" style="left:${x}%;top:${y}%"></i>`);
+    });
     if (tope) {
       busca('#platillo-dyn').insertAdjacentHTML(
         'afterbegin',
@@ -491,7 +486,6 @@ export function pintaPinata() {
       return;
     }
     const pinata = (partida.clasico.premios[claveDelDia()] || {}).pinata;
-    const fiestaHoy = busca('.estandarte [class*=fiesta], #fiesta-hoy');
     let cuenta = 0;
     pinataDyn.innerHTML = `<div class="pinata-zona${pinata ? ' rota' : ''}"><button type="button" id="pinata" aria-label="Piñata: dale siete golpes"${pinata ? ' disabled' : ''}><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button><p id="pinata-t">${pinata ? 'La de hoy ya se rompió. ¡Vuelve mañana!' : 'Dale siete golpes para romperla.'}</p></div>`;
     const otroPinata = busca('#pinata');
@@ -571,7 +565,7 @@ export function pintaCalendario() {
     for (let cuenta = 0; cuenta < (otroFecha.getDay() + 6) % 7; cuenta++) {
       html += '<span class="cal-c vacio"></span>';
     }
-    for (var otroCuenta = 1; otroCuenta <= diasDelMes; otroCuenta++) {
+    for (let otroCuenta = 1; otroCuenta <= diasDelMes; otroCuenta++) {
       const textoDeAqui = `${suFiestas}-${fiestasDelMes(otroCuenta)}`;
       const lista = [];
       const esteFecha = new Date(otroFecha.getFullYear(), otroFecha.getMonth(), otroCuenta);

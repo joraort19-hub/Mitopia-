@@ -74,7 +74,6 @@ import {
   mandaBazar,
   mandaBloquear,
   mandaBorraVisita,
-  mandaCopia,
   mandaDesbloqueo,
   mandaMonedas,
   mandaPerdona,
@@ -326,6 +325,5 @@ export const DE_MANDO = {
   adm_bazar: mandaBazar,
   adm_regalo: mandaRegalo,
   adm_aviso: mandaAviso,
-  adm_copia: mandaCopia,
   adm_borra_visita: mandaBorraVisita,
 };

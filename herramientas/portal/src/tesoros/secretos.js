@@ -52,8 +52,8 @@ const SECRETOS_TITULOS = {
 
 /* Los títulos que ya ganó el jugador (los suma la lista de títulos de Mundo vivo). */
 export function titulosDeSecretos() {
-  const mio = partida && partida.clasico && partida.clasico.secretos,
-    ganados = [];
+  const mio = partida && partida.clasico && partida.clasico.secretos;
+  const ganados = [];
   if (!mio) return ganados;
   for (const tierra in SECRETOS_TITULOS) {
     if (tierra === 'fin' ? mio.fin : (mio.tesoros || {})[tierra]) ganados.push(SECRETOS_TITULOS[tierra]);
