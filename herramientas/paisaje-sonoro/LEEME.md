@@ -17,7 +17,7 @@ La música de Mitopía, hecha por código y sin un solo archivo de sonido (propu
 | Tierra | Tónica y escala | Compás y paso | Voz | Carácter |
 |---|---|---|---|---|
 | Mapa del mundo (`central`) | si bemol mayor | 4/4 a 84 | flauta | ancho y tranquilo, para mirar a dónde ir |
-| Isla del Gran Árbol | do mayor | 4/4 a 92 | flauta | de campo, la casa |
+| Centro de Mitopía | do mayor | 4/4 a 92 | flauta | de campo, la casa |
 | Aldea Aurora | re mayor | 4/4 a 80 | campana | campanas despacio sobre la nieve |
 | Caldera de Engranes | mi dórico | 4/4 a 112 | metal | una máquina que no se detiene |
 | Ciudad Coralina | fa lidio | 4/4 a 76 | arpa | sube y baja como el agua |

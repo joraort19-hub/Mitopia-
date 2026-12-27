@@ -6,7 +6,7 @@ jugabilidad en los juegos». La primera (v25.7) cambió el motor; esta cambia c�
 - **Teatro de papel** (propuesta 11): Trineo veloz estrena escenario hecho con ilustraciones de Aldea Aurora. Es la
   muestra para decidir si se lleva a las demás tierras.
 - **Efectos con firma** (propuesta 13): cada una de las 9 tierras tiene un efecto propio en sus juegos.
-- **Mapas con profundidad** (propuesta 6): el mapa de la Isla del Gran Árbol se dibuja como un diorama vivo.
+- **Mapas con profundidad** (propuesta 6): el mapa del Centro de Mitopía se dibuja como un diorama vivo.
 
 El código vive en otras carpetas, cada una con su LEEME: los juegos en `../juegos3d` (secciones «Teatro de papel» y
 «Efectos con firma») y los mapas en `../mapa-vivo`. Esta carpeta es la herramienta que lleva la versión al sitio:
@@ -19,7 +19,7 @@ aplica.py         único punto de entrada: python3 -I aplica.py <paso> [--sitio 
 cambios/          un módulo por paso; cada uno explica arriba qué cambia
 recursos/         la noticia de la portada
 datos/            la versión que se cierra y lo que entra a la copia sin conexión
-pruebas/          prueba_*.py (de unidad) y mapas.cjs (el mapa de la Isla en Chromium)
+pruebas/          prueba_*.py (de unidad) y mapas.cjs (el mapa del Centro de Mitopía en Chromium)
 ```
 
 `comun/` (cambios sobre texto, el sitio como carpeta, la carpeta de una versión), `pasos/cierre.py` y
@@ -30,7 +30,7 @@ pasó a `pasos/juegos3d.py` para que las dos versiones usen el mismo.
 
 ```
 python3 -I aplica.py juegos      # compila ../juegos3d y reemplaza juegos3d/ del sitio (antes: npm install ahí)
-python3 -I aplica.py mapas       # relieve y zonas de la Isla, mapa-vivo.js y la marca en isla.html
+python3 -I aplica.py mapas       # relieve y zonas del Centro de Mitopía, mapa-vivo.js y la marca en isla.html
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
 
@@ -43,7 +43,7 @@ las arma esta herramienta sino `../juegos3d/teatro/arma.py trineo`; el cierre so
 |---|---|---|
 | Escenario de Trineo veloz | Figuras de colores planos que no se parecían a las ilustraciones del sitio | Recortes de las ilustraciones de Aldea Aurora, parados como en un teatro de papel, con sombra, luz de faroles y una aurora que ondea (`juegos3d/src/motor/teatro.js`) |
 | Las tierras se veían iguales | Los 27 juegos compartían cielo, suelo y materiales; solo cambiaban los colores | Un efecto propio por tierra, en `juegos3d/src/firmas/`: luz que baila bajo el mar, lava que fluye, arena con viento, espíritus luminosos, estrellas fugaces, pasto que se mece, gelatina que se bambolea, banderines y nieve que guarda la huella |
-| El mapa de la Isla | Una imagen quieta con adornos encima | La misma ilustración dibujada con profundidad: los planos se desplazan al mover el ratón o inclinar el celular, el río corre, la copa se mece, los globos flotan y pasan pájaros (`mapa-vivo/`) |
+| El mapa del Centro de Mitopía | Una imagen quieta con adornos encima | La misma ilustración dibujada con profundidad: los planos se desplazan al mover el ratón o inclinar el celular, el río corre, la copa se mece, los globos flotan y pasan pájaros (`mapa-vivo/`) |
 
 Decisiones que conviene conocer:
 
@@ -60,7 +60,7 @@ Decisiones que conviene conocer:
 
 ```
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"     # de unidad (desde esta carpeta)
-node pruebas/mapas.cjs                                             # el mapa de la Isla en Chromium
+node pruebas/mapas.cjs                                             # el mapa del Centro de Mitopía en Chromium
 node ../juegos3d/prueba/juegos.cjs                                 # los 27 juegos, dos partidas cada uno
 node ../juegos3d/prueba/tablero.cjs                                # una partida completa del Gran Tablero
 node ../v257/pruebas/portal.cjs                                    # el sitio de visita y con cuenta

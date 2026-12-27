@@ -46,7 +46,7 @@ function $paisaje() {
   }
 
   function recuerda(tierra) {
-    try { sessionStorage.setItem(RECORDADA, tierra); } catch (error) { /* sin guardado, las páginas sin tierra suenan a la Isla */ }
+    try { sessionStorage.setItem(RECORDADA, tierra); } catch (error) { /* sin guardado, las páginas sin tierra suenan al Centro de Mitopía */ }
   }
 
   /* Pide el guion de la música, una sola vez. */

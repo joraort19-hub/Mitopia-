@@ -43,9 +43,9 @@ export const TEMAS = Object.freeze({
     ritmo: { grave: 'x.......', agudo: '....x...' },
   },
 
-  // La Isla del Gran Árbol: casa. Una flauta de campo sobre hojas.
+  // El Centro de Mitopía: casa. Una flauta de campo sobre hojas.
   isla: {
-    nombre: 'Isla del Gran Árbol', tonica: TONICA.do, modo: 'mayor', pulso: 92, compas: 4,
+    nombre: 'Centro de Mitopía', tonica: TONICA.do, modo: 'mayor', pulso: 92, compas: 4,
     acordes: [1, 5, 6, 4, 1, 5, 4, 5], voz: 'flauta', colchon: 'triada',
     melodia: [
       "3 - 5 6 5 - 3 -", "2 - 3 2 5, - - .", "1 - 3 5 6 - 5 3", "4 - 3 1 6, - - .",

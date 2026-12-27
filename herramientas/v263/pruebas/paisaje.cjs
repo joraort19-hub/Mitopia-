@@ -21,7 +21,7 @@ const fallas = [];
 const revisa = (condicion, queSeEsperaba) => { if (!condicion) fallas.push(queSeEsperaba); };
 
 /**
- * Corre en cada página antes que el sitio. El mapa del mundo y el de la Isla traen su ambiente (olas, pájaros), que
+ * Corre en cada página antes que el sitio. El mapa del mundo y el del Centro de Mitopía traen su ambiente (olas, pájaros), que
  * sale por las mismas bocinas: aquí se apaga, para que lo único que pueda sonar sea la música.
  */
 function apagaElAmbiente() {
@@ -60,9 +60,9 @@ async function conCuenta(navegador) {
 
   // Recién llegado: apagada, con su botón, sin descargar nada.
   let suBoton = await boton(pagina);
-  revisa(suBoton && suBoton.seVe && suBoton.enLasMigas, `el mapa de la Isla trae el botón de la música en sus migas: ${JSON.stringify(suBoton)}`);
+  revisa(suBoton && suBoton.seVe && suBoton.enLasMigas, `el mapa del Centro de Mitopía trae el botón de la música en sus migas: ${JSON.stringify(suBoton)}`);
   revisa(suBoton && !suBoton.encendido && suBoton.dice === '♪ Música (apagada)', `la música viene apagada: ${JSON.stringify(suBoton)}`);
-  revisa(suBoton && /Isla del Gran Árbol/.test(suBoton.ayuda), `el botón dice de qué tierra es el tema: ${suBoton && suBoton.ayuda}`);
+  revisa(suBoton && /Centro de Mitopía/.test(suBoton.ayuda), `el botón dice de qué tierra es el tema: ${suBoton && suBoton.ayuda}`);
   revisa(!(await pidioElGuion(pagina)) && (await estado(pagina)) === undefined, 'apagada, la música ni se descarga');
   const altos = await pagina.evaluate((selector) => {
     const migas = document.querySelector('.migas'), b = document.querySelector(selector), con = migas.getBoundingClientRect().height;
@@ -80,7 +80,7 @@ async function conCuenta(navegador) {
   let toca = await estado(pagina);
   revisa(suBoton.encendido && suBoton.dice === '♪ Música', `al tocarlo el botón queda encendido: ${JSON.stringify(suBoton)}`);
   revisa((await preferencia(pagina)) === true, 'la preferencia de música se guarda encendida');
-  revisa(toca && toca.tierra === MAPA.tierra && toca.sitio === MAPA.sitio, `en el mapa de la Isla suena la base de su tema: ${JSON.stringify(toca)}`);
+  revisa(toca && toca.tierra === MAPA.tierra && toca.sitio === MAPA.sitio, `en el mapa del Centro de Mitopía suena la base de su tema: ${JSON.stringify(toca)}`);
   const pico = await escucha(pagina, 3000);
   revisa(pico > SE_OYE, `la música sale a las bocinas (pico ${pico.toFixed(4)})`);
   const avance = await pagina.evaluate(async () => {

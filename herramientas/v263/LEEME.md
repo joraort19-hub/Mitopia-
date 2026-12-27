@@ -67,11 +67,11 @@ Correr un paso dos veces deja lo mismo que correrlo una. **El servidor no cambia
 - **Dónde va el botón.** Al final del caminito de migas, que está en todas las páginas menos la portada; en la
   portada tiene su propio renglón. Donde el botón no se ve, la música tampoco suena.
 - **Páginas sin tierra** (Mi cuenta, la Mochila…): sigue el tema de la última tierra por la que pasó el jugador, y
-  el de la Isla si aún no pasó por ninguna.
+  el del Centro de Mitopía si aún no pasó por ninguna.
 - **En las páginas de juego y de Aventura el portal calla:** ahí el tema lo lleva el juego, para que no suenen dos.
 - **En los juegos la música sigue como estaba:** encendida de inicio, con su botón de sonido y el menú de pausa.
 - **El «Ambiente» de los mapas** (viento, mar, campanas) es otra cosa y no cambia: tiene su propio botón. Tampoco
-  cambia el ambiente de página que ya había (olas en el mapa del mundo, pájaros en la Isla): suena junto con la
+  cambia el ambiente de página que ya había (olas en el mapa del mundo, pájaros en el Centro de Mitopía): suena junto con la
   música, y la prueba de navegador lo apaga para medir solo la música.
 - **El bloque del portal solo usa lo que alcanza.** Va al nivel principal de `portal.js`; las tablas de tierras
   del ambiente (`TI`, `tierra()`) viven dentro de otro bloque y desde ahí no existen. Por eso la tierra de la

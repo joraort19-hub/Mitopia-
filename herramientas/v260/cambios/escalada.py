@@ -7,7 +7,7 @@ para el portal es un juego más, así que casi todo lo hace lo que ya había: ab
 Qué deja este paso en el sitio:
  1. La portada (``img/juegos/escalada*.webp``, en los tamaños de las demás portadas): una franja de la ilustración
     del interior del Gran Árbol que ya estaba en el sitio. No es un dibujo nuevo.
- 2. ``juego-escalada.html``: una página de juego de la Isla sirve de molde (de ahí salen el marco, las hojas de
+ 2. ``juego-escalada.html``: una página de juego del Centro de Mitopía sirve de molde (de ahí salen el marco, las hojas de
     estilo y los guiones, con sus huellas) y el contenido es ``recursos/pagina.html``.
  3. El recuadro del reto del día en el Salón de juegos (``juegos.html``), después del Gran Tablero.
  4. La Escalada en la lista de juegos del sitio (``datos.*.js``): con eso tiene rótulo en su página y sale en el
@@ -42,7 +42,7 @@ FRANJA_DE_LA_PORTADA = (0, 300, 1280, 1020)    # izquierda, arriba, derecha y ab
 # ---------- la página ----------
 
 PAGINA = 'juego-%s.html' % JUEGO
-MOLDE_DE_LA_PAGINA = 'juego-vuelohada.html'    # una página de juego de la Isla
+MOLDE_DE_LA_PAGINA = 'juego-vuelohada.html'    # una página de juego del Centro de Mitopía
 HUECO_DE_LA_PORTADA = '<!--portada-->'
 BOTON_DE_JUGAR = '<p><button id="jugar" class="verde-b grande">▶ ¡Jugar!</button></p>'
 
@@ -55,7 +55,7 @@ DESPUES_DEL_RECUADRO = '<p class="centro nota tal-leyenda">'   # la leyenda de l
 # ---------- la lista de juegos del sitio (datos.*.js) ----------
 
 EN_LA_LISTA_DE_JUEGOS: parches.Cambio = (
-    'la Escalada entra a la lista de juegos, en la Isla',
+    'la Escalada entra a la lista de juegos, en el Centro de Mitopía',
     '"tablero":["El Gran Tablero","isla"]},"tierras":',
     '"tablero":["El Gran Tablero","isla"],"%s":[%s,"isla"]},"tierras":' % (JUEGO, parches.json_compacto(TITULO)))
 

@@ -1,8 +1,8 @@
-# Aventuras por tierra: la Isla (v26.1)
+# Aventuras por tierra: el Centro de Mitopía (v26.1)
 
 Tercera parte de la tercera etapa del pedido de JROV del 26 de diciembre de 2026 («mejora la calidad, gráficos,
 motor y jugabilidad en los juegos»): la propuesta 2 de las 20, que él aprobó con «aplica estos cambios». La
-propuesta decía que se podía estrenar tierra por tierra, empezando por la Isla; esta versión trae la Isla.
+propuesta decía que se podía estrenar tierra por tierra, empezando por el Centro de Mitopía; esta versión trae el Centro de Mitopía.
 
 Hasta ahora cada juego era una partida suelta, al azar y sin final. Una Aventura es un camino con principio y meta:
 10 niveles sobre el mapa de la tierra, 9 con sus tres juegos y, al final, el duelo con su guardián. Cada nivel tiene
@@ -51,14 +51,14 @@ engancha en lo que ellos dejaron. **El servidor no cambia en esta versión.**
 
 | Tema | Qué se hizo |
 |---|---|
-| Un camino con final | `aventura-isla.html`: el mapa de la Isla con un sendero de 10 paradas. Cada parada dice si está abierta, cuántas estrellas tiene y cuál toca |
+| Un camino con final | `aventura-isla.html`: el mapa del Centro de Mitopía con un sendero de 10 paradas. Cada parada dice si está abierta, cuántas estrellas tiene y cuál toca |
 | Niveles con meta | El motor de los juegos aprende pistas fijas, tableros fijos y metas por nivel; la tarjeta final muestra las estrellas |
 | El guardián | El nivel 10 es un duelo con mecánica propia: una carrera contra Monedita, con impulso por cada aro y freno por cada choque |
 | Lo que se guarda | Las mejores estrellas de cada nivel, en la partida guardada (`clasico.aventuras`). Repetir un nivel nunca las baja |
 | Premios | 1,000 Mitopuntos por cada estrella nueva y 10,000 por vencer al guardián la primera vez: 40,000 en total por tierra, una sola vez |
-| Dónde se encuentra | Un botón arriba del mapa de la Isla y un recuadro en el Salón de juegos, después de la Escalada |
+| Dónde se encuentra | Un botón arriba del mapa del Centro de Mitopía y un recuadro en el Salón de juegos, después de la Escalada |
 | De visita | La página se abre sin cuenta y los niveles se juegan con el Mitpet de muestra; las estrellas duran mientras la página siga abierta |
-| Ilustración | Ningún dibujo nuevo: el sendero va sobre el mapa de la Isla, el guardián usa el retrato de Monedita y la ficha del duelo, su ilustración del Árbol del Dinero |
+| Ilustración | Ningún dibujo nuevo: el sendero va sobre el mapa del Centro de Mitopía, el guardián usa el retrato de Monedita y la ficha del duelo, su ilustración del Árbol del Dinero |
 
 Quién decide qué, para que ninguna regla esté escrita dos veces:
 
@@ -72,7 +72,7 @@ Quién decide qué, para que ninguna regla esté escrita dos veces:
 
 Decisiones que conviene conocer:
 
-- **El guardián de la Isla es Monedita**, del Árbol del Dinero, porque ya tiene retrato e ilustración de JROV. La
+- **El guardián del Centro de Mitopía es Monedita**, del Árbol del Dinero, porque ya tiene retrato e ilustración de JROV. La
   propuesta dejaba los guardianes ilustrados a su elección («si JROV quiere, 9 guardianes ilustrados»).
 - **El duelo es una carrera.** La propuesta ponía de ejemplo «una carrera contra él o repetir su melodía».
 - **Las estrellas se ganan por puntos:** 1 por lograr la meta y las otras dos por llegar a ciertos puntos. La
@@ -85,7 +85,7 @@ Decisiones que conviene conocer:
   criatura es parte del juego.
 - **Los niveles no tocan el Salón de juegos:** no gastan las partidas con premio del día, no cambian los récords y
   no se registran en el servidor.
-- **El sendero va en su propia página** y no encima del mapa de la Isla, que tiene sus edificios para tocar y su
+- **El sendero va en su propia página** y no encima del mapa del Centro de Mitopía, que tiene sus edificios para tocar y su
   movimiento. El mapa de la Aventura es la misma ilustración, un poco apagada para que el camino se lea.
 - **Con una estrella por nivel no se llega al duelo:** hay que volver por más. Con dos por nivel se llega sin
   repetir. Lo vigila `pruebas/aventura_portal.test.mjs`.
@@ -115,7 +115,7 @@ Las de navegador necesitan Playwright (`NODE_PATH`) y se corren de una en una.
 
 ## Lo que no entró
 
-- **Las otras 8 tierras.** La propuesta decía que se podía estrenar tierra por tierra; esta versión trae la Isla.
+- **Las otras 8 tierras.** La propuesta decía que se podía estrenar tierra por tierra; esta versión trae el Centro de Mitopía.
   Todo lo demás (el paso, la página, el módulo del portal y las pruebas) ya recorre las tierras que haya en la tabla.
 - **Guardianes ilustrados.** Monedita sale con el retrato que ya estaba en el sitio. Si JROV quiere un dibujo propio
   para cada guardián, se le pide con una ficha, como el resto del arte.

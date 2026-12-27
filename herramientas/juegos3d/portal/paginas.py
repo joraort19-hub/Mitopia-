@@ -2,7 +2,7 @@
 """Páginas de los 27 juegos 3D + Gran Tablero, salón de juegos, juegos en cada ciudad, MDAT.juegos y textos."""
 import pathlib, re, json, html, glob
 W = pathlib.Path('/root/w/web/mitopia-web'); BAK = pathlib.Path('/root/w/mj/bak')
-TIERRAS = [('isla', 'Isla del Gran Árbol', 'isla.html'), ('aurora', 'Aldea Aurora', 'ciudad-aurora.html'), ('caldera', 'Caldera de Engranes', 'ciudad-caldera.html'),
+TIERRAS = [('isla', 'Centro de Mitopía', 'isla.html'), ('aurora', 'Aldea Aurora', 'ciudad-aurora.html'), ('caldera', 'Caldera de Engranes', 'ciudad-caldera.html'),
            ('coralina', 'Ciudad Coralina', 'ciudad-coralina.html'), ('cempasuchil', 'Pueblo Cempasúchil', 'ciudad-cempasuchil.html'), ('draco', 'Isla Draco', 'ciudad-draco.html'),
            ('dulce', 'Villa Dulce', 'ciudad-dulce.html'), ('heroes', 'Ciudad de los Héroes', 'ciudad-heroes.html'), ('oasis', 'Oasis Espejismo', 'ciudad-oasis.html')]
 TN = {t[0]: t[1] for t in TIERRAS}; TP = {t[0]: t[2] for t in TIERRAS}

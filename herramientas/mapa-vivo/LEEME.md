@@ -11,7 +11,7 @@ nuevo: todo sale de la ilustración que ya está en el sitio.
   `<area>`), es lo que lee un lector de pantalla y es lo que se ve si el lienzo no llega a encenderse. El
   acercamiento al tocar un edificio es el que ya tenía el portal (`zoom238`); el lienzo lo acompaña.
 
-Hoy lo tiene un mapa: la Isla del Gran Árbol.
+Hoy lo tiene un mapa: el Centro de Mitopía.
 
 ## Cómo está ordenado
 
@@ -77,7 +77,7 @@ y lo que esté de pie.
 
 ```
 python3 -W error -m unittest discover -s pruebas -t . -p "prueba_*.py"   # 17 de unidad (desde esta carpeta)
-node ../v258/pruebas/mapas.cjs                                          # el mapa de la Isla en Chromium
+node ../v258/pruebas/mapas.cjs                                          # el mapa del Centro de Mitopía en Chromium
 ```
 
 La de navegador comprueba que el lienzo queda justo encima de la imagen y no estorba los toques, que el río se

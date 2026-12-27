@@ -1,4 +1,4 @@
-// Isla del Gran Árbol · Memorama de la plaza (con las criaturas de Mitopía)
+// Centro de Mitopía · Memorama de la plaza (con las criaturas de Mitopía)
 import { memoria, arboleda, caraImagen } from '../plantillas/memoria.js';
 import { ESPECIES, NOMBRES, nube, arbol, azar, elige, malla, texImagen, toon } from '../kit.js';
 import { follaje, hojasQueCaen, pradera } from '../firmas/granarbol.js';

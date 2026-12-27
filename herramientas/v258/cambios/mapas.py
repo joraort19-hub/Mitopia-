@@ -1,4 +1,4 @@
-"""Mapas con profundidad: el mapa de la Isla del Gran Árbol se dibuja como un diorama vivo.
+"""Mapas con profundidad: el mapa del Centro de Mitopía se dibuja como un diorama vivo.
 
 Qué cambia: la ilustración del mapa se dibuja con el motor gráfico (WebGL2) encima de la imagen de siempre. Los
 planos (cielo, colinas, suelo, edificios) se desplazan apenas al mover el ratón o inclinar el celular, el río

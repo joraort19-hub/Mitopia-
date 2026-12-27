@@ -22,13 +22,13 @@ EN_LINEA = (
     'p_talento: typeof d.talento === "string" ? d.talento : "" }).then(function (r) { emite("record", r.data); }); });\n')
 
 DATOS = ('window.MDAT={"reg":{},"juegos":{"vuelohada":["Vuelo de hadas","isla"],"tablero":["El Gran Tablero","isla"]},'
-         '"tierras":{"isla":"Isla del Gran Árbol"},"motores":{"arte":1,"juegos":1}};')
+         '"tierras":{"isla":"Centro de Mitopía"},"motores":{"arte":1,"juegos":1}};')
 
 # Una página de juego como las del sitio: de ella la Escalada toma el marco y los archivos con huella.
 MOLDE = (
     '<!DOCTYPE html>\n<html lang="es-MX">\n<head>\n<title>Vuelo de hadas · Mitopía</title>\n'
-    '<meta name="description" content="Juego de Isla del Gran Árbol">\n'
-    '<meta property="og:title" content="Vuelo de hadas · Mitopía"><meta property="og:description" content="Juego de Isla del Gran Árbol">'
+    '<meta name="description" content="Juego de Centro de Mitopía">\n'
+    '<meta property="og:title" content="Vuelo de hadas · Mitopía"><meta property="og:description" content="Juego de Centro de Mitopía">'
     '<meta property="og:image" content="compartir.jpg">\n'
     '<link rel="stylesheet" href="portal.401d75d6.css">\n</head>\n'
     '<body class="tema-isla tema-emb-estrella" data-pagina="juego" data-id="vuelohada">\n<main id="contenido" tabindex="-1">\n'
@@ -40,7 +40,7 @@ MOLDE = (
 
 SALON = ('<div class="caja destacado-tablero"><h2>★ El Gran Tablero de Mitopía</h2><p><a class="btn verde-b" href="juego-tablero.html">'
          '🎲 Jugar al Gran Tablero</a></p></div><p class="centro nota tal-leyenda">Cada juego dice qué <b>talento</b> le conviene.</p>'
-         '<div class="caja"><h2>Isla del Gran Árbol</h2></div>')
+         '<div class="caja"><h2>Centro de Mitopía</h2></div>')
 
 
 class LaEscaladaEnElPortal(unittest.TestCase):

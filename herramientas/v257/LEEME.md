@@ -77,7 +77,7 @@ en una: dos a la vez se estorban y dan fallos falsos.
 ## Lo que sigue
 
 - **Etapa 2, el salto visual:** muestra de Teatro de papel en Trineo veloz con arte de JROV, efectos con firma por
-  tierra y mapas con profundidad, empezando por la Isla.
+  tierra y mapas con profundidad, empezando por el Centro de Mitopía.
 - **Etapa 3, motivos para volver:** Talentos de especie, la Escalada del Gran Árbol, Aventuras por tierra,
   mecánicas propias para los juegos que hoy comparten molde y paisaje sonoro por código. Ahí también se pone al
   día el Gran Tablero, que conserva sus temporizadores propios.

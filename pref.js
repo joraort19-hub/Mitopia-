@@ -8,7 +8,7 @@
 (function(){try{var p=JSON.parse(localStorage.getItem('mitopia_pref')||'{}')||{},G=null;try{var o=JSON.parse(localStorage.getItem('mitopia_tema_global')||'null');G=o&&o.g;if(G&&(!G.piel||G.hasta&&Date.parse(G.hasta)<=Date.now()))G=null}catch(e){}var v=G&&G.modo==='forzar'?G.piel:p.piel||(G?G.piel:'principal'),h=document.documentElement,L=['principal','bosque','aurora','real','nevada','nochebuena','jengibre','clasico'];if(v==='auto'){var d=new Date(),m=d.getMonth();v=m===11||(m===0&&d.getDate()<=6)?'nevada':'principal'}if(L.indexOf(v)<0)v='principal';h.setAttribute('data-piel',v);if(p.pielFondo==='tema')h.className+=' piel-fondo'}catch(e){document.documentElement.setAttribute('data-piel','principal')}})();
 /* lugares */
 /* Lugares de cada tierra: «?en=<lugar>» viste la página con la escena de ese lugar (lugares.js). Una acción o un
-   formulario que vuelve a la misma página te deja en el mismo lugar; pescar o buscar conchas en la Isla trae su postal.
+   formulario que vuelve a la misma página te deja en el mismo lugar; pescar o buscar conchas en el Centro de Mitopía trae su postal.
    Va en pref.js porque se decide antes de que la página se pinte. Fuente: herramientas/paquetes/recursos/lugares.pide.js */
 (function () {
   var POSTAL_DE_LA_ACCION = {"isla.html":{"manantial":"isla-rio","playa":"isla-orilla-del-rio"}};      /* { página: { acción: lugar } } */

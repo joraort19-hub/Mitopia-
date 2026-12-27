@@ -1,4 +1,4 @@
-// Mitopía · efectos con firma de la Isla del Gran Árbol: el pasto, las copas que se mecen y las hojas que caen.
+// Mitopía · efectos con firma del Centro de Mitopía: el pasto, las copas que se mecen y las hojas que caen.
 import * as THREE from 'three/webgpu';
 import { color, cos, instancedBufferAttribute, mix, mod, positionLocal, sin, time, uniform, uv, vec3 } from 'three/tsl';
 import { degradado } from '../kit.js';

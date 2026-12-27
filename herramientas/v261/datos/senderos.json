@@ -3,9 +3,9 @@
  "isla": {
   "pagina": "aventura-isla.html",
   "molde": "juego-vuelohada.html",
-  "nombre": "Aventura de la Isla",
-  "descripcion": "Diez niveles por la Isla del Gran Árbol y un duelo con su guardián",
-  "tierra": "Isla del Gran Árbol",
+  "nombre": "Aventura del Centro de Mitopía",
+  "descripcion": "Diez niveles por el Centro de Mitopía y un duelo con su guardián",
+  "tierra": "Centro de Mitopía",
   "enElMapa": "isla.html",
   "mapa": {
    "imagen": "img/isla.webp",

@@ -105,5 +105,5 @@ Python necesitan psycopg2 y un Postgres local; cómo levantarlo está en `../v25
 
 ## Lo que sigue
 
-La Escalada del Gran Árbol, Aventuras por tierra (empezando por la Isla), mecánicas propias para los juegos que hoy
+La Escalada del Gran Árbol, Aventuras por tierra (empezando por el Centro de Mitopía), mecánicas propias para los juegos que hoy
 comparten molde, paisaje sonoro por código y poner al día el Gran Tablero.

@@ -28,8 +28,8 @@ PORTAL = (
 # Una página de juego como las del sitio: de ella la Aventura toma el marco y los archivos con huella.
 MOLDE = (
     '<!DOCTYPE html>\n<html lang="es-MX">\n<head>\n<title>Vuelo de hadas · Mitopía</title>\n'
-    '<meta name="description" content="Juego de Isla del Gran Árbol">\n'
-    '<meta property="og:title" content="Vuelo de hadas · Mitopía"><meta property="og:description" content="Juego de Isla del Gran Árbol">'
+    '<meta name="description" content="Juego de Centro de Mitopía">\n'
+    '<meta property="og:title" content="Vuelo de hadas · Mitopía"><meta property="og:description" content="Juego de Centro de Mitopía">'
     '<meta property="og:image" content="compartir.jpg">\n'
     '<link rel="stylesheet" href="portal.401d75d6.css">\n</head>\n'
     '<body class="tema-isla tema-emb-estrella" data-pagina="juego" data-id="vuelohada">\n<main id="contenido" tabindex="-1">\n'
@@ -39,10 +39,10 @@ MOLDE = (
     '</main>\n<footer id="pie"></footer>\n<script src="portal.js"></script>\n</body>\n</html>\n')
 
 MAPA = ('<nav class="ir-a"><a href="arbol.html">Dentro del árbol</a></nav><p class="puesto243"><a class="btn verde-b" href="puesto.html?t=isla">'
-        'Puesto de Isla del Gran Árbol</a></p>\n<div class="mapa isla-m" data-vivo="isla"></div>')
+        'Puesto de Centro de Mitopía</a></p>\n<div class="mapa isla-m" data-vivo="isla"></div>')
 
 SALON = ('<div class="caja destacado-escalada"><h2>★ La Escalada del Gran Árbol</h2></div><!--/escalada260-->'
-         '<p class="centro nota tal-leyenda">Cada juego dice qué <b>talento</b> le conviene.</p><div class="caja"><h2>Isla del Gran Árbol</h2></div>')
+         '<p class="centro nota tal-leyenda">Cada juego dice qué <b>talento</b> le conviene.</p><div class="caja"><h2>Centro de Mitopía</h2></div>')
 
 PIDEN = (0, 0, 0, 4, 4, 4, 10, 10, 10, 18)
 NIVELES = [{'juego': 'vuelohada', 'titulo': 'Nivel "%d" & más' % numero, 'di': 'Llega a la <meta>', 'pide': pide}
@@ -50,8 +50,8 @@ NIVELES = [{'juego': 'vuelohada', 'titulo': 'Nivel "%d" & más' % numero, 'di': 
 AVENTURA = {'guardian': {'nombre': 'Monedita', 'retrato': 'img/tenderos22/arbol-retrato.webp'}, 'niveles': NIVELES}
 PREMIOS = {'porEstrella': 1000, 'porGuardian': 10000}
 SENDERO = {
-    'pagina': 'aventura-isla.html', 'molde': 'juego-vuelohada.html', 'nombre': 'Aventura de la Isla', 'descripcion': 'Diez niveles por la Isla',
-    'tierra': 'Isla del Gran Árbol', 'enElMapa': 'isla.html',
+    'pagina': 'aventura-isla.html', 'molde': 'juego-vuelohada.html', 'nombre': 'Aventura del Centro de Mitopía', 'descripcion': 'Diez niveles por el Centro de Mitopía',
+    'tierra': 'Centro de Mitopía', 'enElMapa': 'isla.html',
     'mapa': {'imagen': 'img/isla.webp', 'tamanos': 'img/isla-480.webp 480w, img/isla.webp 960w', 'chico': 'img/isla-480.webp', 'ancho': 960, 'alto': 720},
     'paradas': [[96 * numero, 72 * numero] for numero in range(1, 11)],
     'portadaDelDuelo': {'imagen': 'img/duelo.webp', 'tamanos': 'img/duelo.webp 800w'},
@@ -189,9 +189,9 @@ class LaPaginaDeLaAventura(unittest.TestCase):
         self.pagina = aventura.arma_la_pagina(MOLDE, cambios.recurso('pagina.html'), 'isla', AVENTURA, PREMIOS, SENDERO, DE_CADA_NIVEL)
 
     def test_lleva_su_titulo_y_su_descripcion(self):
-        self.assertIn('<title>Aventura de la Isla · Mitopía</title>', self.pagina)
-        self.assertIn('<meta name="description" content="Diez niveles por la Isla">', self.pagina)
-        self.assertIn('<h1>Aventura de la Isla</h1>', self.pagina)
+        self.assertIn('<title>Aventura del Centro de Mitopía · Mitopía</title>', self.pagina)
+        self.assertIn('<meta name="description" content="Diez niveles por el Centro de Mitopía">', self.pagina)
+        self.assertIn('<h1>Aventura del Centro de Mitopía</h1>', self.pagina)
 
     def test_el_portal_la_reconoce_como_la_aventura_de_esa_tierra(self):
         self.assertIn('<body class="tema-isla tema-emb-estrella" data-pagina="aventura" data-id="isla">', self.pagina)
@@ -238,11 +238,11 @@ class LaPaginaDeLaAventura(unittest.TestCase):
 
 
 class LasEntradas(unittest.TestCase):
-    HUECOS = {'nombre': 'Aventura de la Isla', 'guardian': 'Monedita', 'cuantos': '10', 'pagina': 'aventura-isla.html'}
+    HUECOS = {'nombre': 'Aventura del Centro de Mitopía', 'guardian': 'Monedita', 'cuantos': '10', 'pagina': 'aventura-isla.html'}
 
     def setUp(self):
         self.entrada = aventura.llena(cambios.recurso('entrada.html'), self.HUECOS)
-        self.recuadro = aventura.llena(cambios.recurso('salon.html'), {**self.HUECOS, 'tierra': 'Isla del Gran Árbol', 'mapa-chico': 'img/isla-480.webp'}).strip('\n')
+        self.recuadro = aventura.llena(cambios.recurso('salon.html'), {**self.HUECOS, 'tierra': 'Centro de Mitopía', 'mapa-chico': 'img/isla-480.webp'}).strip('\n')
 
     def test_el_boton_del_mapa_queda_arriba_del_de_su_puesto(self):
         mapa = aventura.pon_la_entrada_del_mapa(MAPA, self.entrada)

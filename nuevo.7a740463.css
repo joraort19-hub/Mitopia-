@@ -1,6 +1,6 @@
 /* Mitopía v20.7 · isla nueva, árbol por dentro, mirador, biblioteca, curiosidades, calendario, colorear y fondos */
 
-/* ===== v20.7 · undécima capa: la Isla del Gran Árbol viva, el árbol por dentro y el mirador ===== */
+/* ===== v20.7 · undécima capa: el Centro de Mitopía vivo, el árbol por dentro y el mirador ===== */
 .isla-m{--px:0;--py:0;max-width:960px}
 .isla-m.zoom{overflow:auto;max-height:82vh;cursor:grab;overscroll-behavior:contain}
 .isla-m.zoom .lienzo{width:200%}

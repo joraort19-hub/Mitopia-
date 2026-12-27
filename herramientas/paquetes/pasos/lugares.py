@@ -77,7 +77,7 @@ class Letreros:
         return self._enlaces_sueltos(pagina)
 
     def _enlaces_sueltos(self, pagina: str) -> str:
-        """La Isla repite cada letrero como enlace de texto bajo el mapa, con el mismo rótulo completo."""
+        """El Centro de Mitopía repite cada letrero como enlace de texto bajo el mapa, con el mismo rótulo completo."""
         for etiqueta in re.findall(r'<area[^>]*>', pagina):
             direccion = re.search(r'href="([^"]*)"', etiqueta).group(1)
             if '?en=' + self.tierra + '-' not in direccion:

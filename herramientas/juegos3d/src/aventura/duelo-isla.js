@@ -1,6 +1,6 @@
-// Isla del Gran Árbol · Duelo con su guardián: una carrera por el cielo del Gran Árbol.
+// Centro de Mitopía · Duelo con su guardián: una carrera por el cielo del Gran Árbol.
 //
-// Es el último nivel de la Aventura de la Isla y tiene mecánica propia: los dos vuelan la misma pista fija, cada
+// Es el último nivel de la Aventura del Centro de Mitopía y tiene mecánica propia: los dos vuelan la misma pista fija, cada
 // aro de luz da un impulso y cada choque frena. El guardián vuela a paso parejo, un poco más rápido que quien no
 // toma ningún aro. Gana quien cruza antes el arco de meta.
 //

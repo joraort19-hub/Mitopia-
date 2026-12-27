@@ -25,7 +25,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 #h-reto i{display:block;position:relative;height:1.5vmin;border-radius:99px;background:rgba(74,53,82,.16);overflow:hidden}
 #h-reto i u{position:absolute;top:0;bottom:0;width:1.1vmin;margin-left:-.55vmin;border-radius:99px;background:#7a4fd8;transition:left .2s}
 #h-reto i b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd23f,#ff9f43);transform-origin:left center;transform:scaleX(0);transition:transform .2s}
-.con-reto #h-pts{display:none}
+.con-reto #h-pts,.sin-puntos #h-pts{display:none}
 #h-pant,#h-son,#h-pausa{position:absolute;top:2.2%;pointer-events:auto;width:7.5vmin;height:7.5vmin;border-radius:50%;border:.5vmin solid #fff;background:rgba(255,255,255,.85);font:700 4vmin Fredoka,sans-serif;color:#7a4fd8;cursor:pointer;box-shadow:0 .6vmin 0 rgba(74,53,82,.25)}
 #h-pant{right:2.2%}#h-son{right:11%}#h-pausa{right:19.8%}#h-son.apagado{color:#b9adc4}
 #h-centro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
@@ -85,22 +85,45 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 .foto{display:block;position:relative;margin:1.5vmin auto;width:46vmin;max-width:100%;border:.8vmin solid #fff;border-radius:2.4vmin;overflow:hidden;box-shadow:0 .8vmin 0 rgba(74,53,82,.2);transform:rotate(-2deg)}
 .foto img{display:block;width:100%;max-height:38vmin;object-fit:cover}
 .foto span{position:absolute;right:1vmin;bottom:1vmin;background:rgba(255,255,255,.92);border-radius:99px;padding:.4vmin 1.6vmin;font-size:2.4vmin;font-weight:700;color:#7a4fd8}
-@media (prefers-reduced-motion:reduce){.chip.late,#h-racha[data-nivel="3"],.dado-btn,.tarjeta .estrellas .si{animation:none}}
-/* tablero */
-.panel-t{position:absolute;pointer-events:auto}
-.dado-btn{font:700 5vmin Fredoka,sans-serif;color:#fff;background:linear-gradient(#ffb36b,#ff7a5c);border:.7vmin solid #fff;border-radius:3vmin;padding:1.6vmin 4.5vmin;box-shadow:0 1vmin 0 #c2493a;cursor:pointer;animation:late 1.2s infinite}
-.dado-btn[disabled]{filter:grayscale(.7);animation:none;opacity:.7}
-.turnos{position:absolute;left:2.2%;bottom:3%;display:flex;flex-direction:column;gap:1vmin}
-.turno{display:flex;align-items:center;gap:1vmin;background:rgba(255,255,255,.85);border:.4vmin solid #fff;border-radius:99px;padding:.4vmin 2vmin .4vmin .4vmin;font-size:3vmin;font-weight:700;box-shadow:0 .5vmin 0 rgba(74,53,82,.2)}
-.turno img{width:6vmin;height:6vmin;object-fit:contain;border-radius:50%;background:#fff4fb}
-.turno.activo{outline:.6vmin solid #ffd23f;transform:scale(1.06)}
-.turno small{color:#8a7896;font-weight:600}
-.evento{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.chip.late,#h-racha[data-nivel="3"],.tab-dado,.tab-cofre.abre,.tarjeta .estrellas .si{animation:none}}
+/* El Gran Tablero (src/tablero/interfaz.js). Al pie: quién va y el botón del dado. Al centro: la tarjeta de cada
+   casilla, la ruleta y el cofre. El pie deja pasar los toques, salvo en el botón. */
+.tab-pie{position:absolute;left:2.2%;right:2.2%;bottom:3%;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:2vmin;pointer-events:none}
+.tab-quien{justify-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:1.4vmin}
+.tab-turno{background:rgba(74,53,82,.75);color:#fff;border-radius:99px;padding:.6vmin 2.4vmin;font-size:3vmin;font-weight:700}
+.tab-fichas{display:flex;gap:2.4vmin;padding:0 1.4vmin 1vmin .4vmin}
+/* Cada jugador: su retrato con el aro del color de su pedestal y, en la esquina, la casilla por la que va. */
+.tab-ficha{position:relative;width:8.4vmin;height:8.4vmin;border-radius:50%;background:#fff;border:.7vmin solid var(--color);box-shadow:0 .5vmin 0 rgba(74,53,82,.25);transition:transform .2s}
+.tab-ficha img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
+.tab-ficha b{position:absolute;right:-1.6vmin;bottom:-1.2vmin;min-width:4.2vmin;padding:0 .8vmin;border-radius:99px;background:#fff;border:.4vmin solid var(--color);font-size:2.5vmin;line-height:3.2vmin;text-align:center}
+.tab-ficha.activa{transform:scale(1.2);box-shadow:0 0 0 .6vmin #ffd23f,0 .9vmin 0 rgba(74,53,82,.25)}
+.tab-dado{grid-column:2;pointer-events:auto;font:700 5vmin Fredoka,sans-serif;color:#fff;background:linear-gradient(#ffb36b,#ff7a5c);border:.7vmin solid #fff;border-radius:3vmin;padding:1.6vmin 4.5vmin;box-shadow:0 1vmin 0 #c2493a;cursor:pointer;animation:late 1.2s infinite}
+.tab-dado:focus-visible{outline:.6vmin solid #7a4fd8;outline-offset:.4vmin}
+.tab-moneda{width:3.6vmin;height:3.6vmin}
+/* En una pantalla de pie no caben lado a lado: el botón va arriba y los jugadores, centrados, debajo. */
+@media (max-aspect-ratio:1/1){.tab-pie{grid-template-columns:1fr;justify-items:center;gap:3vmin}.tab-quien{grid-row:2;justify-self:center;align-items:center}.tab-fichas{padding:0 0 1vmin}.tab-dado{grid-column:1;grid-row:1}}
+.evento{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.evento .tarjeta{pointer-events:auto;max-height:96%;overflow:auto}
+/* La tarjeta de una casilla sale arriba, bajo el marcador, para no tapar a la ficha que cayó en ella, y se cierra al tocarla. */
+.evento.breve{align-items:flex-start;padding-top:12vh}
+.evento.breve .tarjeta{cursor:pointer}
 .evento .tarjeta b{font-size:6vmin}
 .evento .ico{font-size:12vmin;line-height:1;display:block}
+/* La rueda «Clásica» de JROV: el disco gira dentro de su marco. Las medidas salen del dibujo: el marco mide 0.9737
+   de ancho por 1 de alto, el disco ocupa el 83.31 % del ancho con centro en (49.92 %, 51.23 %), y los letreros van
+   del borde del botón central al del disco. Las unidades cqi son centésimas del ancho de la rueda. */
+.tab-rueda{position:relative;width:min(56vmin,420px);aspect-ratio:.9737;margin:1vmin auto;container-type:inline-size;filter:drop-shadow(0 1.2vmin 1.4vmin rgba(40,20,60,.3))}
+.tab-rueda-disco{position:absolute;left:49.92%;top:51.23%;width:83.31%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:center/100% 100% no-repeat url(../img/ruedas/disco-clasica.webp);background-image:image-set(url(../img/ruedas/disco-clasica.webp) 1x,url(../img/ruedas/disco-clasica-2x.webp) 2x)}
+.tab-rueda-marco{position:absolute;inset:0;width:100%;height:100%}
+.tab-rueda-disco span{position:absolute;left:50%;top:50%;width:22.77cqi;height:7.4cqi;margin-top:-3.7cqi;transform-origin:0 50%;transform:rotate(calc(var(--a) - 90deg)) translateX(14.72cqi);display:flex;align-items:center;justify-content:flex-end}
+.tarjeta .tab-rueda-disco span b{display:inline;font:700 4.4cqi/1 Fredoka,sans-serif;color:#fff;text-shadow:0 0 .5cqi #3a1d0a,.3cqi .3cqi 0 #3a1d0a,-.3cqi -.3cqi 0 #3a1d0a,.3cqi -.3cqi 0 #3a1d0a,-.3cqi .3cqi 0 #3a1d0a}
+.tab-cofre{display:block;width:min(34vmin,260px);height:auto;margin:1vmin auto;filter:drop-shadow(0 1.2vmin 1.2vmin rgba(60,30,10,.3))}
+.tab-cofre.abre{animation:tab-cofre-abre .7s cubic-bezier(.2,1.7,.4,1)}
+@keyframes tab-cofre-abre{0%{transform:scale(.6) rotate(-5deg);opacity:.2}}
 .cofre-premios{display:flex;flex-wrap:wrap;gap:1.2vmin;justify-content:center;margin:2vmin auto;max-width:62vmin}
 .cofre-premios span{background:#fff6d6;border:.4vmin solid #ffd23f;border-radius:2vmin;padding:1vmin 1.6vmin;font-weight:700;font-size:3.2vmin;color:#c47a00;transition:transform .15s}
 .cofre-premios span.luz{background:#ffd23f;color:#fff;transform:scale(1.25);box-shadow:0 0 3vmin #ffd23f}
+.cofre-gana{color:#c47a00}
 /* La Escalada del Gran Árbol: la marcha (piso, fallos y puntos) y los letreros entre piso y piso.
    El telón usa la ilustración del interior del árbol, que ya está en el sitio (img/arbol-dentro.webp). */
 #h-marcha{border-color:#b197fc;gap:1.4vmin}
