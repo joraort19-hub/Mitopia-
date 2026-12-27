@@ -46,8 +46,7 @@ EN_EL_MARCO: tuple[parches.Cambio, ...] = (
      r'<a href=\"ayuda.html\"><i class=\"ic ic-ayuda\" aria-hidden=\"true\"></i>Preguntas frecuentes</a>'
      r'<a href=\"reglamento.html\"><i class=\"ic ic-arbol\" aria-hidden=\"true\"></i>Reglamento</a>'),
     ('el pie de cada página',
-     r'<a href=\"acerca.html#privacidad\">Privacidad</a><br>',
-     r'<a href=\"acerca.html#privacidad\">Privacidad</a><br><a href=\"reglamento.html\">Reglamento</a><br>'),
+     r'Privacidad</a><br>', r'Privacidad</a><br><a href=\"reglamento.html\">Reglamento</a><br>'),
 )
 EN_LAS_PAGINAS: dict[str, tuple[parches.Cambio, ...]] = {
     'arbol.html': (

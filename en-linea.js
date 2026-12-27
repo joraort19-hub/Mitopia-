@@ -197,7 +197,7 @@
       revisaRegalos();
       if (L.uid !== "admin-jrov") { revisaPremios(); revisaRespuestas(); }
       return { cliente: cliente, yo: yo };
-    }).catch(function (e) { ponEstado("error", /duplicate|unique/i.test(e && e.message || "") ? "Ese nombre ya lo usa otra persona en el mundo en línea." : texto(e && e.message, 80)); return null; });
+    }).catch(function (e) { ponEstado("error", /duplicate|unique/i.test(e && e.message || "") ? "Ese nombre ya lo usa otra persona en el mundo en línea." : /foreign key/i.test(e && e.message || "") ? "Esta cuenta se borró del mundo en línea. Lo que ves solo está en este dispositivo; para quitarlo también de aquí, ve a Ajustes." : texto(e && e.message, 80)); return null; });
   }
   function pagina() {
     var p = (document.body && document.body.dataset.pagina) || (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
@@ -573,6 +573,50 @@
     document.body.appendChild(c);
   }
 /* fin moderación */
+/* borrar cuenta */
+  /* ---------- borrar mi cuenta ----------
+     La pide Ajustes (borrar-cuenta.js), que ya comprobó la contraseña contra la de este dispositivo. Aquí se vuelve a
+     entrar con ella, porque el servidor solo borra a quien acaba de escribirla, y se le pide que quite la cuenta.
+     Responde { ok, id } (`id` falta si la cuenta no estaba en línea) o { ok: false, motivo }; el motivo es «red»,
+     «espera», «clave», «falta_pin», «pin» o «servidor», este con lo que dijo el servidor en `detalle`.
+     Mientras se borra no sube nada: una partida que llegara después volvería a dejar datos en la nube. */
+  var NADA_MAS_SUBE = new Promise(function () {});
+  function motivoDe(error) {
+    var m = String(error && error.message || "");
+    if (error && error.status === 429 || /rate limit|too many/i.test(m)) return { ok: false, motivo: "espera" };
+    if (/fetch|network|load failed|biblioteca/i.test(m)) return { ok: false, motivo: "red" };
+    return { ok: false, motivo: "servidor", detalle: texto(m, 160) };
+  }
+  /* ¿el perfil con el que está conectada esta página sigue en el servidor? */
+  function sigueEnLinea() {
+    if (estado !== "conectado" || !yo) return Promise.resolve(false);
+    return cliente.from("perfiles").select("id").eq("id", yo.id).maybeSingle().then(function (r) { if (r.error) throw r.error; return !!r.data; });
+  }
+  function borraLaCuenta(clave, pin) {
+    var L = local();
+    if (!activo) return Promise.resolve({ ok: true });
+    return biblioteca().then(function () {
+      crea(false);
+      return Promise.all([credenciales(L.nick, clave), subiendo]);
+    }).then(function (x) {
+      subiendo = NADA_MAS_SUBE;
+      return cliente.auth.signInWithPassword(x[0]);
+    }).then(function (r) {
+      if (r.error) {
+        if (!/invalid login|invalid credentials/i.test(r.error.message || "")) throw r.error;
+        /* con esa contraseña no hay cuenta en línea: nunca se conectó o ya se había borrado desde otro dispositivo */
+        return sigueEnLinea().then(function (sigue) { return sigue ? { ok: false, motivo: "clave" } : { ok: true }; });
+      }
+      var id = r.data.session.user.id;
+      return cliente.rpc("borrar_mi_cuenta", { p_confirma: L.nick, p_pin: pin || null }).then(function (s) {
+        if (s.error) throw s.error;
+        if (!s.data || !s.data.ok) return { ok: false, motivo: s.data && s.data.motivo || "servidor" };
+        var listo = { ok: true, id: id };
+        return cliente.auth.signOut({ scope: "local" }).then(function () { return listo; }, function () { return listo; });
+      });
+    }).catch(motivoDe).then(function (final) { if (!final.ok) subiendo = null; return final; });
+  }
+/* fin borrar cuenta */
   /* ---------- aviso flotante ---------- */
   var caja = null, abierto = false;
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
@@ -620,6 +664,7 @@
     on: function (ev, f) { (oyentes[ev] = oyentes[ev] || []).push(f); },
     conectar: function (clave) { var L = local(); if (!L) return Promise.resolve(null); esperando = biblioteca().then(function () { crea(L.uid === "admin-jrov"); return conectarCon(L, clave); }); return esperando; },
     entrarAdmin: entrarAdmin, revisaPremios: function () { if (cliente && yo) revisaPremios(); }, mundo: elMundo, consulta: consulta, respeta: respeta,
+    borraLaCuenta: borraLaCuenta,
     misReportes: misReportes, leiMisRespuestas: leiMisRespuestas,
     salir: function () { return cliente ? cliente.auth.signOut({ scope: "local" }) : Promise.resolve(); },
     revisaRegalos: function () { if (cliente && yo) revisaRegalos(); },
@@ -627,18 +672,9 @@
     anotaVersion: function (v) { var L = local(), S = L && M().lee(L.uid); if (S && yo) guarda(metaK(), { v: v, last: +S.last || 0, h: huella(S) }); }
   };
   if (!activo) avisaInicio();
-  /* con el mundo en línea encendido, los textos de privacidad dicen la verdad completa */
-  function privacidad() {
-    try {
-      var c = document.querySelector(".copy");
-      if (c && c.firstChild && c.firstChild.nodeValue) c.firstChild.nodeValue = c.firstChild.nodeValue.replace(/Tus cuentas y partidas se guardan solo en este dispositivo/, "Tus partidas se guardan en este dispositivo; tu perfil, muro, regalos y récords se comparten en el Mundo en línea");
-      Array.prototype.forEach.call(document.querySelectorAll("main p"), function (p) { if (/se guardan solo en este navegador/.test(p.textContent)) p.textContent = "No hay anuncios ni rastreo. Tus partidas se guardan en este navegador. Si te conectas al Mundo en línea, se comparten tu nombre de jugador, tu criatura principal, tu nivel, tus récords, tu lema y lo que escribas en los muros, y se guardan en el servidor de Mitopía (Supabase). Tu contraseña nunca sale tal cual: viaja convertida en una llave cifrada. Los mensajes de la Plaza en vivo no se guardan."; });
-    } catch (e) {}
-  }
   if (activo) {
     var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "en-linea.css"; document.head.appendChild(css);
     document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", inicia) : setTimeout(inicia, 0);
-    setTimeout(privacidad, 50); setTimeout(privacidad, 1500);
     setTimeout(sigueAlMundo, 30);
   }
 })();

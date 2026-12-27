@@ -78,8 +78,16 @@ El APK y el AAB no van en el repositorio (están excluidos en `.gitignore`). Lo 
 
 ## Cuentas y Centro de mando
 
-Cada persona crea su cuenta en su propio navegador; las contraseñas se guardan como huella cifrada. Con el mundo en línea encendido, la partida se guarda también en la nube (solo la ve su dueño) y se comparten el perfil público, los muros, los regalos y los récords (detalle en SUPABASE.md); la contraseña nunca viaja tal cual. El Centro de mando es solo para la cuenta administradora. Más detalles en `LEEME.txt`.
+Cada persona crea su cuenta en su propio navegador; las contraseñas se guardan como huella cifrada. Con el mundo en línea encendido, la partida se guarda también en la nube (la ven su dueño y quien administra) y se comparten el perfil público, los muros, los regalos y los récords (detalle en SUPABASE.md); la contraseña nunca viaja tal cual. El Centro de mando es solo para la cuenta administradora. Más detalles en `LEEME.txt`.
 
 ## Licencia
 
-El código se publica con la licencia MIT del repositorio (ver `LICENSE`). Las tipografías incluidas conservan su propia licencia (ver `fuentes/`) y el cliente de Supabase en `lib/` es MIT.
+Mitopía lleva tres licencias, que están completas en `LICENSE`:
+
+| Qué | Licencia |
+|---|---|
+| El código (JavaScript, CSS, HTML, SQL y Python) | MIT |
+| Los dibujos, personajes, música, historias y nombres | Todos los derechos reservados, © 2026 JROV |
+| Las tipografías (`fuentes/`), supabase-js (`lib/`) y three.js (dentro de `juegos3d/`) | La de cada autor: SIL Open Font License 1.1 y MIT |
+
+Los Términos de uso para quien juega están en `terminos.html` y el Aviso de privacidad, en `privacidad.html`.

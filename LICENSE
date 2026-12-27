@@ -1,3 +1,24 @@
+MITOPÍA · LICENCIA
+
+Mitopía tiene tres clases de contenido y cada una lleva su propia licencia:
+
+  Parte A. El código, con licencia MIT: se puede usar, copiar y modificar.
+  Parte B. Los dibujos, los personajes, la música, las historias y los nombres:
+           todos los derechos reservados. No se pueden usar sin permiso.
+  Parte C. Lo que hicieron otras personas: conserva la licencia de cada quien.
+
+Esta división vale desde la versión 27.5. Si un archivo mezcla código y obra
+(por ejemplo, un guion que lleva adentro un cuento o un dibujo), el código sigue
+la parte A y la obra, la parte B.
+
+
+================================================================================
+PARTE A · EL CÓDIGO
+================================================================================
+
+Comprende el código fuente en JavaScript, CSS, HTML, SQL y Python de este
+repositorio, sin la obra que describe la parte B.
+
 MIT License
 
 Copyright (c) 2026 joraort19-hub
@@ -19,3 +40,49 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+================================================================================
+PARTE B · LA OBRA (todos los derechos reservados)
+================================================================================
+
+Copyright (c) 2026 JROV. Todos los derechos reservados.
+
+Comprende, esté donde esté dentro de este repositorio:
+
+  - los dibujos, ilustraciones, iconos, mapas, escenarios, animaciones y
+    logotipos (entre otras, las carpetas img/ y las imágenes de la raíz);
+  - los personajes y las criaturas: su aspecto, su nombre y su historia;
+  - las tierras, los lugares, los objetos y sus nombres;
+  - la música, los ambientes y los sonidos originales;
+  - los cuentos, los diálogos, las noticias y los demás textos del mundo;
+  - el nombre «Mitopía» y su identidad visual.
+
+La licencia MIT de la parte A NO se aplica a nada de esto. Sin un permiso por
+escrito de JROV no se puede copiar, modificar, distribuir, vender, hacer productos,
+publicar en otro juego o sitio, ni usar para entrenar modelos que generen imágenes.
+
+Lo que sí se puede hacer sin pedir permiso, siempre que no se venda y que se diga
+que es de Mitopía:
+
+  - compartir capturas y videos de una partida propia;
+  - dibujar a las criaturas y compartir esos dibujos;
+  - imprimir las hojas para colorear para uso personal o de una escuela.
+
+Quien parta del código de la parte A para hacer otro sitio debe poner sus propios
+dibujos, personajes, textos y nombre.
+
+Para pedir permiso: el correo de contacto está en terminos.html, dentro del sitio.
+
+
+================================================================================
+PARTE C · LO QUE HICIERON OTRAS PERSONAS
+================================================================================
+
+  - Letras Fredoka, Comic Neue y VT323: SIL Open Font License 1.1.
+    El texto de cada licencia está en la carpeta fuentes/.
+  - supabase-js (carpeta lib/): licencia MIT, Copyright (c) 2020 Supabase.
+  - three.js (dentro de los archivos de juegos3d/): licencia MIT,
+    Copyright (c) 2010-2026 three.js authors.
+
+El texto de la licencia MIT de supabase-js y de three.js es el mismo de la parte A.

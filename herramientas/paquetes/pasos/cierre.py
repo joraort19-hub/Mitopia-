@@ -1,6 +1,7 @@
 """Cierre de una versión: lo último que se corre, cuando el sitio ya tiene todo lo demás.
 
- 1. Noticia de la versión (recursos/noticia.html) en noticias.html y en la portada, que conserva las más nuevas.
+ 1. Noticia de la versión (recursos/noticia.html) en noticias.html y en la portada, que conserva las más nuevas. Desde la
+    v27.5, además, El Heraldo queda ordenado (pasos/heraldo.py): la noticia entra a la página de su mes y a novedades.html.
  2. portal.js: el pie dice la versión nueva y cambia la clave de los retratos guardados (hay dibujos nuevos
     de accesorios, así que los retratos viejos ya no valen).
  3. sw.js: huella de cada archivo del manifiesto sin conexión, los archivos nuevos que entran a él
@@ -16,6 +17,7 @@ import re
 
 from comun import datos, parches
 from comun.sitio import Sitio
+from pasos import heraldo
 
 _ARTICULO = re.compile(r'<article class="noticia[^>]*\bid="(n[\d-]+)".*?</article>', re.S)
 # El final del patrón con el que el portal reconoce las versiones anteriores, y la que pone en su lugar:
@@ -133,9 +135,13 @@ def cierra(sitio: Sitio, de_la_version: dict, noticia: str, retratos_nuevos: boo
     en_el_portal = pon_la_version_en_el_portal if retratos_nuevos else pon_la_version_en_el_pie
     sitio.cambia('noticias.html', lambda html: pon_la_noticia(html, noticia))
     sitio.cambia('index.html', lambda html: pon_la_noticia(html, noticia, de_la_version['noticias_en_la_portada']))
+    al_manifiesto = list(de_la_version['al_manifiesto'])
+    if sitio.existe(heraldo.NOVEDADES):
+        heraldo.al_dia(sitio)
+        al_manifiesto += heraldo.AL_MANIFIESTO
     sitio.cambia('portal.js', lambda portal: en_el_portal(portal, version))
     sitio.cambia('LEEME.txt', lambda leeme: _VERSION_EN_EL_LEEME.sub('(v%s)' % version, leeme, count=1))
-    huella = pon_el_manifiesto(sitio, de_la_version['al_manifiesto'])
+    huella = pon_el_manifiesto(sitio, al_manifiesto)
     sitio.escribe('version.json', json.dumps({'version': version, 'huella': huella}))
     return huella
 

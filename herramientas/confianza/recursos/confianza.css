@@ -1,0 +1,57 @@
+/* Mitopía · Aviso de privacidad, Términos de uso y página para familias. Fuente: herramientas/confianza/recursos/confianza.css */
+/* el resumen de arriba: un papel claro con el filo del color de la tierra */
+.papel{margin:0 0 16px;padding:16px 20px 18px;border:2px solid var(--borde2);border-left:8px solid var(--borde);border-radius:14px;background:#fff;box-shadow:var(--sombra)}
+.papel h2{margin:0 0 10px;font:700 1.3rem var(--red);color:var(--titulo)}
+.papel p{margin:0;max-width:84ch;line-height:1.55}
+.papel p+p{margin-top:8px}
+.papel.con-guia{display:flex;gap:18px;align-items:center}
+.papel.con-guia>img{flex:none;border:3px solid var(--borde2);border-radius:50%;background:var(--tinte1)}
+.en-corto{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.en-corto li{display:flex;gap:12px;align-items:flex-start;line-height:1.45}
+.en-corto li>.ic{flex:none;width:26px;height:26px;color:var(--borde)}
+/* lectura larga: renglones que no se estiran y aire entre puntos */
+#contenido .caja .in>p{max-width:84ch;line-height:1.6}
+#contenido .caja .in>:is(ul,ol):not([class]){margin:0 0 10px;padding-left:22px;max-width:84ch;line-height:1.55}
+#contenido .caja .in>:is(ul,ol):not([class]) li+li{margin-top:6px}
+#contenido .caja .in>:last-child{margin-bottom:0}
+#contenido .caja[id]{scroll-margin-top:16px}
+#contenido a[href^=mailto]{overflow-wrap:anywhere}
+/* qué guardamos: cada dato con quién lo ve al lado */
+.datos-guardados{margin:0}
+.datos-guardados>div{display:grid;grid-template:auto 1fr/minmax(0,1fr) 230px;gap:2px 20px;padding:12px 0;border-top:1px dashed var(--borde2)}
+.datos-guardados>div:first-child{border-top:0;padding-top:2px}
+.datos-guardados dt{font-weight:700;color:var(--titulo)}
+.datos-guardados dd{margin:0;line-height:1.5}
+.datos-guardados .quien-ve{grid-column:2;grid-row:1/3;align-self:start;padding:8px 12px;border-radius:10px;background:var(--tinte1);font-size:.88rem;line-height:1.35}
+.datos-guardados .quien-ve::before{content:"Quién lo ve";display:block;font-weight:700;color:var(--titulo)}
+/* las cuatro promesas para las familias */
+.promesas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px;padding:0;list-style:none}
+.promesas li{display:grid;justify-items:center;align-content:start;gap:6px;padding:14px 12px;border:2px solid var(--borde2);border-radius:14px;background:#fff;box-shadow:var(--sombra);text-align:center;line-height:1.4}
+.promesas .ic{width:34px;height:34px;color:var(--borde)}
+.promesas b{font:600 1.05rem var(--red);color:var(--titulo)}
+.promesas span{font-size:.9rem}
+/* pasos numerados */
+.pasos{display:grid;gap:10px;margin:0 0 14px;padding:0;list-style:none;counter-reset:paso}
+.pasos li{position:relative;min-height:32px;padding:4px 0 0 46px;max-width:80ch;line-height:1.5;counter-increment:paso}
+.pasos li::before{content:counter(paso);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--borde);color:#fff;font:700 1rem/32px var(--red);text-align:center}
+/* preguntas que se abren */
+.preguntas details{border-top:1px dashed var(--borde2)}
+.preguntas details:first-child{border-top:0}
+.preguntas summary{min-height:44px;padding:10px 0;box-sizing:border-box;font-weight:700;cursor:pointer}
+.preguntas summary:focus-visible{outline:3px solid #ffb703;outline-offset:2px;border-radius:6px}
+#contenido .preguntas details>p{margin:0 0 14px;padding-left:18px;max-width:80ch;line-height:1.55}
+@media (max-width:760px){
+ .papel{padding:14px 14px 16px}
+ .papel.con-guia{align-items:flex-start;gap:12px}.papel.con-guia>img{width:64px;height:64px}
+ .promesas{grid-template-columns:1fr 1fr;gap:10px}
+ .datos-guardados>div{grid-template:none/1fr}
+ .datos-guardados .quien-ve{grid-column:1;grid-row:auto;margin-top:6px}
+ .datos-guardados .quien-ve::before{content:"Quién lo ve: ";display:inline}
+}
+html.noche :is(.papel,.promesas li){background:var(--papel);color:var(--texto)}
+html.noche :is(.papel h2,.promesas b,.datos-guardados dt,.datos-guardados .quien-ve::before){color:inherit}
+html.noche .datos-guardados .quien-ve{background:#ffffff14}
+html.noche :is(.en-corto,.promesas) .ic{color:color-mix(in srgb,var(--borde) 45%,#fff)}
+html.contraste :is(.papel,.promesas li){background:#fff;border-color:#000;color:#000}
+html.contraste.noche :is(.papel,.promesas li){background:#000;border-color:#fff;color:#fff}
+@media print{.barra-piel,.estandarte,#lateral,#jugador,#pie,.ir-a{display:none!important}.papel,.promesas li,.caja{box-shadow:none}}

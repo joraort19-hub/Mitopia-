@@ -36,16 +36,17 @@
     a.appendChild(cuerpo);
     return a;
   }
-  /* cada noticia va antes de la primera del sitio que no sea más nueva; en el archivo, si todas lo son, va al final. La
+  /* Cada noticia va antes de la primera del sitio que no sea más nueva; en noticias.html, si todas lo son, va al final. La
      portada enseña siempre las mismas: por cada noticia de JROV que entra, sale la más vieja. */
   function pon(noticias) {
     Array.prototype.forEach.call(document.querySelectorAll("main .del-centro"), function (x) { x.remove(); });
     var delSitio = Array.prototype.filter.call(document.querySelectorAll("main article.noticia"), function (x) { return x.querySelector("time[data-fecha]"); });
     if (!delSitio.length) return;
-    var caben = portada ? Math.min(EN_LA_PORTADA, noticias.length) : noticias.length;
+    var caben = portada ? Math.min(EN_LA_PORTADA, noticias.length) : noticias.length, ultima = delSitio[delSitio.length - 1];
     noticias.slice(0, caben).forEach(function (n) {
       var suDia = enMexico(n.creado).slice(0, 10), siguiente = delSitio.filter(function (x) { return x.querySelector("time").dataset.fecha <= suDia; })[0];
-      if (siguiente) siguiente.before(noticia(n)); else if (!portada) delSitio[delSitio.length - 1].after(noticia(n));
+      if (siguiente) siguiente.before(noticia(n));
+      else if (!portada) { ultima.after(noticia(n)); ultima = ultima.nextElementSibling; }      /* las más viejas, en su orden */
     });
     if (portada) delSitio.forEach(function (x, i) { x.hidden = i >= delSitio.length - document.querySelectorAll("main .del-centro").length; });
   }
