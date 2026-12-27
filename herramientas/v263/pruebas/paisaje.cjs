@@ -6,7 +6,7 @@
 //   · al apagarla calla y así se queda; en celular el botón cabe, no mueve el renglón y el dedo lo alcanza.
 //
 //   NODE_PATH=<donde esté playwright> node paisaje.cjs
-const { abreNavegador, abrePagina, cuentaDePrueba, apartaLosAvisos } = require('../../juegos3d/prueba/arnes.cjs');
+const { abreNavegador, abrePagina, cuentaDePrueba, apartaLosAvisos, ponElOido, escucha } = require('../../juegos3d/prueba/arnes.cjs');
 
 const MAPA = { pagina: 'isla.html', tierra: 'isla', sitio: 'mapa' };
 const LUGAR = { pagina: 'cocina.html?en=aurora-chocolateria-alpina', tierra: 'aurora', sitio: 'lugar' };
@@ -21,38 +21,14 @@ const fallas = [];
 const revisa = (condicion, queSeEsperaba) => { if (!condicion) fallas.push(queSeEsperaba); };
 
 /**
- * Corre en cada página antes que el sitio: todo lo que va a las bocinas pasa también por un medidor (window.__oido).
- * El mapa del mundo y el de la Isla traen su ambiente (olas, pájaros), que va por las mismas bocinas: aquí se apaga,
- * para que lo único que pueda sonar sea la música.
+ * Corre en cada página antes que el sitio. El mapa del mundo y el de la Isla traen su ambiente (olas, pájaros), que
+ * sale por las mismas bocinas: aquí se apaga, para que lo único que pueda sonar sea la música.
  */
-function ponElOido() {
+function apagaElAmbiente() {
   const guardadas = JSON.parse(localStorage.getItem('mitopia_pref') || '{}');
   localStorage.setItem('mitopia_pref', JSON.stringify({ ...guardadas, ambiente: false }));
-  const conecta = AudioNode.prototype.connect, medidores = new Map();
-  AudioNode.prototype.connect = function (destino, ...resto) {
-    if (destino instanceof AudioDestinationNode) {
-      if (!medidores.has(destino.context)) medidores.set(destino.context, new AnalyserNode(destino.context, { fftSize: 2048 }));
-      conecta.call(this, medidores.get(destino.context));
-    }
-    return conecta.call(this, destino, ...resto);
-  };
-  window.__oido = () => {
-    const onda = new Float32Array(2048);
-    let pico = 0;
-    for (const medidor of medidores.values()) {
-      medidor.getFloatTimeDomainData(onda);
-      for (const valor of onda) pico = Math.max(pico, Math.abs(valor));
-    }
-    return pico;
-  };
 }
-
-/** Lo más fuerte que sonó durante ese rato. */
-async function escucha(pagina, milisegundos = 1500) {
-  let pico = 0;
-  for (const hasta = Date.now() + milisegundos; Date.now() < hasta; await pagina.waitForTimeout(40)) pico = Math.max(pico, await pagina.evaluate(() => window.__oido()));
-  return pico;
-}
+const SOLO_LA_MUSICA = [apagaElAmbiente, ponElOido];
 
 const boton = (pagina) => pagina.evaluate((selector) => {
   const b = document.querySelector(selector);
@@ -78,7 +54,7 @@ async function revisaQueToca(pagina, { pagina: ruta, tierra, sitio }) {
 }
 
 async function conCuenta(navegador) {
-  const abierta = await abrePagina(navegador, MAPA.pagina, { ancho: 1000, alto: 800, estado: cuentaDePrueba(), antes: ponElOido });
+  const abierta = await abrePagina(navegador, MAPA.pagina, { ancho: 1000, alto: 800, estado: cuentaDePrueba(), antes: SOLO_LA_MUSICA });
   const { pagina } = abierta;
   await apartaLosAvisos(pagina);
 
@@ -147,7 +123,7 @@ async function conCuenta(navegador) {
 }
 
 async function enCelularYDeVisita(navegador) {
-  const abierta = await abrePagina(navegador, MUNDO.pagina, { ancho: 390, alto: 844, celular: true, antes: ponElOido });
+  const abierta = await abrePagina(navegador, MUNDO.pagina, { ancho: 390, alto: 844, celular: true, antes: SOLO_LA_MUSICA });
   const { pagina } = abierta;
   // El portal pinta la página antes de mostrarla: hasta entonces nada de ella se puede tocar.
   await pagina.waitForSelector(BOTON, { state: 'visible', timeout: 8000 }).catch(() => { /* lo dice la revisión de abajo */ });

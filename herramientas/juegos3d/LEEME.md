@@ -368,6 +368,11 @@ las importa, así que un tema se corrige en un solo lugar y suena igual en el po
 `prueba/musica.test.mjs` cuida que cada juego nombre un tema que existe, que los tres juegos de una tierra
 compartan el suyo y que el tema calle en pausa y con la música o el sonido apagados.
 
+Las pruebas de navegador abren los juegos en silencio (`mudo`), así que ninguna de ellas oye la música. La que
+la oye es `node prueba/sonido.cjs`: abre cada juego con el sonido encendido, mide lo que sale a las bocinas y
+revisa que el tema sea el de la tierra que dice el portal, que avance y que el sonido nunca llegue al tope.
+Para que una prueba pueda saber qué va sonando, el sonido lo dice en `m.son.sonando`.
+
 ## Pantallas angostas
 
 Los juegos se compusieron mirando una pantalla 4:3, la del marco del portal. En pantalla completa manda la pantalla
@@ -415,6 +420,7 @@ node prueba/escalada.cjs --pisos          # los 27 pisos de verdad: el bot de ca
 node prueba/aventura.cjs isla             # los 10 niveles de una Aventura, cada uno tres veces con el bot de su juego
 node prueba/reglas.cjs                    # los 17 juegos de molde, hasta ver actuar la regla propia de cada uno
 node prueba/encuadre.cjs                  # los 27 en 4:3 y en celular de pie: mascota entera y nada jugable fuera de cuadro
+node prueba/sonido.cjs                    # los 27 con el sonido encendido: el tema de su tierra suena, avanza y no satura
 npm run prueba                            # talentos, retos, Escalada, Aventuras, música y pantalla, sin navegador
 npm run revisa                            # nombres sin definir o sin usar en src/ y prueba/ (unos segundos)
 ```

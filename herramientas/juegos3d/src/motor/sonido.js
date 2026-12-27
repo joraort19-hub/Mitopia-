@@ -75,8 +75,11 @@ export class Sonido {
    */
   tema(tierra) {
     const partitura = partituraDe(tierra);
-    this._tema = { partitura, i: pasoDelReloj(partitura, Date.now()), falta: 0 };
+    this._tema = { tierra, partitura, i: pasoDelReloj(partitura, Date.now()), falta: 0 };
   }
+
+  /** Lo que va sonando del tema ({ tierra, paso }), o null si el juego no lleva tema. Lo leen las pruebas. */
+  get sonando() { return this._tema && { tierra: this._tema.tierra, paso: this._tema.i }; }
 
   alto() { this._tema = null; this.capas = 0; }
 

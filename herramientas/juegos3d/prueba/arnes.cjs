@@ -49,7 +49,8 @@ function sirve(compilado) {
  * @param {string} ruta la página, con sus parámetros: «juegos.html», «juegos3d/juego.html?j=trineo»
  * @param {object} opciones compilado (carpeta que reemplaza a juegos3d/), ancho, alto, celular (pantalla táctil),
  *   estado (lo guardado en el navegador, por ejemplo `cuentaDePrueba()`), densidad (pixeles por punto: 2 para
- *   capturas que verá una persona), antes (función que corre en cada página antes que el código del sitio)
+ *   capturas que verá una persona), antes (función, o lista de funciones, que corre en cada página antes que el
+ *   código del sitio)
  * @returns {Promise<{pagina, errores: string[], cierra: () => Promise<void>}>}
  */
 async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto = 600, celular = false, estado = undefined, densidad = 1, antes = null } = {}) {
@@ -59,7 +60,7 @@ async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto
   });
   await contexto.route(esDeAfuera, (peticion) => peticion.abort());
   await contexto.route(ORIGEN + '/**', sirve(compilado && path.resolve(compilado)));
-  if (antes) await contexto.addInitScript(antes);
+  for (const guion of [].concat(antes || [])) await contexto.addInitScript(guion);
   const pagina = await contexto.newPage();
   const errores = [];
   pagina.on('console', (mensaje) => {
@@ -88,6 +89,42 @@ async function abreJuego(navegador, { juego, parametros = 'demo&rapido&mudo&gl',
   const abierta = await abrePagina(navegador, `juegos3d/juego.html?j=${juego}&${parametros}`, opciones);
   await esperaElJuego(abierta.pagina);
   return abierta;
+}
+
+// ------------------------------------------------------------ lo que se oye
+
+/**
+ * Para pasar en `antes`: todo lo que la página manda a las bocinas pasa también por un medidor, y `window.__oido()`
+ * dice el pico de la onda que está saliendo (0 es silencio; 1, el tope, donde el sonido se rompe).
+ */
+function ponElOido() {
+  const conecta = AudioNode.prototype.connect, medidores = new Map();
+  AudioNode.prototype.connect = function (destino, ...resto) {
+    if (destino instanceof AudioDestinationNode) {
+      if (!medidores.has(destino.context)) medidores.set(destino.context, new AnalyserNode(destino.context, { fftSize: 2048 }));
+      conecta.call(this, medidores.get(destino.context));
+    }
+    return conecta.call(this, destino, ...resto);
+  };
+  window.__oido = () => {
+    const onda = new Float32Array(2048);
+    let pico = 0;
+    for (const medidor of medidores.values()) {
+      medidor.getFloatTimeDomainData(onda);
+      for (const valor of onda) pico = Math.max(pico, Math.abs(valor));
+    }
+    return pico;
+  };
+}
+
+/** Lo más fuerte que sonó durante ese rato, en una página abierta con `ponElOido`. `mientras` se llama entre una escucha y otra. */
+async function escucha(pagina, milisegundos = 1500, mientras = null) {
+  let pico = 0;
+  for (const hasta = Date.now() + milisegundos; Date.now() < hasta; await pagina.waitForTimeout(40)) {
+    pico = Math.max(pico, await pagina.evaluate(() => window.__oido()));
+    if (mientras) await mientras();
+  }
+  return pico;
 }
 
 // ------------------------------------------------------------ el jugador automático
@@ -142,4 +179,7 @@ const JUEGOS = [
   'memorama', 'asteroides', 'dunas',
 ];
 
-module.exports = { ORIGEN, SITIO, JUEGOS, SIN_BOT, abreNavegador, abrePagina, abreJuego, esperaElJuego, juegaElBot, cuentaDePrueba, apartaLosAvisos };
+module.exports = {
+  ORIGEN, SITIO, JUEGOS, SIN_BOT, abreNavegador, abrePagina, abreJuego, esperaElJuego, juegaElBot, cuentaDePrueba, apartaLosAvisos,
+  ponElOido, escucha,
+};
