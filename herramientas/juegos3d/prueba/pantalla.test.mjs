@@ -5,8 +5,9 @@ import { alternaPantallaCompleta, campoParaPantalla } from '../src/motor/pantall
 
 const CAMPO = 55;
 const DE_DISENO = 4 / 3;
-const CELULAR_DE_PIE = 9 / 19.5;
+const CELULARES_DE_PIE = [9 / 16, 9 / 19.5, 9 / 21];
 const TABLETA_DE_PIE = 3 / 4;
+const RENDIJA = 0.25;               // una ventana tan angosta que ningún aparato la tiene
 
 /** Los grados que se ven a lo ancho con ese campo vertical en una pantalla de ese aspecto. */
 function anchoVisto(campo, aspecto) {
@@ -53,10 +54,16 @@ test('el campo se abre de corrido: una pantalla apenas más angosta apenas lo mu
   assert.ok(campoParaPantalla(CAMPO, DE_DISENO - 0.001) - CAMPO < 0.1);
 });
 
-test('en un celular de pie el campo llega a su tope y aun así se ve más ancho que sin abrirlo', () => {
-  const campo = campoParaPantalla(CAMPO, CELULAR_DE_PIE);
-  assert.equal(campo, 100);
-  assert.ok(anchoVisto(campo, CELULAR_DE_PIE) > anchoVisto(CAMPO, CELULAR_DE_PIE) * 2);
+test('en un celular de pie, por alargado que sea, se ve todo el ancho de la pantalla de diseño', () => {
+  for (const aspecto of CELULARES_DE_PIE) {
+    const campo = campoParaPantalla(CAMPO, aspecto);
+    assert.ok(Math.abs(anchoVisto(campo, aspecto) - anchoVisto(CAMPO, DE_DISENO)) < 1e-9, 'aspecto ' + aspecto);
+  }
+});
+
+test('en una rendija el campo llega a su tope y no pasa de ahí', () => {
+  assert.equal(campoParaPantalla(CAMPO, RENDIJA), 120);
+  assert.equal(campoParaPantalla(CAMPO, RENDIJA / 2), 120);
 });
 
 test('al entrar a pantalla completa se pide acostar la pantalla', async () => {

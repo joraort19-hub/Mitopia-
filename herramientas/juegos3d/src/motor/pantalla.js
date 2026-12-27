@@ -7,8 +7,10 @@
 //   · al pedir pantalla completa, el celular se acuesta si el navegador lo permite;
 //   · donde la pantalla sigue angosta, la cámara abre su campo de visión hasta mostrar el mismo ancho.
 
-const ASPECTO_DE_DISENO = 4 / 3;
-const CAMPO_MAXIMO = 100;            // grados; más abierto que esto, lo de arriba y lo de abajo se deforma
+export const ASPECTO_DE_DISENO = 4 / 3;
+// Tope de la apertura, en grados. Un celular de pie pide hasta unos 117; con menos tope, lo que está en las orillas
+// (un blanco, un carril) quedaría fuera y no se podría tocar. El tope solo frena ventanas absurdamente angostas.
+const CAMPO_MAXIMO = 120;
 const ACOSTADA = 'landscape';
 
 const aRadianes = (grados) => grados * Math.PI / 180;
