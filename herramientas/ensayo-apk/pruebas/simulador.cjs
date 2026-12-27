@@ -153,12 +153,12 @@ async function laPaginaSeCae(celular, pagina) {
 }
 
 async function elPanel(celular, pagina) {
-  await pagina.evaluate(() => console.error('fallo de prueba'));
+  await pagina.evaluate(() => { window.antesDelPanel = true; console.error('fallo de prueba'); });
   await celular.toca('Panel');
-  await hasta('que el panel cuente el fallo', async () => (await celular.textos()).some((uno) => /\d+ fallos? anotados?/.test(uno.texto)));
+  await hasta('que el panel cuente el fallo', async () => (await celular.textos()).some((uno) => /\(\d+ fallos?\)/.test(uno.texto)));
   await celular.captura('android-2-panel');
   await celular.toca('Ir a la portada');
-  await pagina.waitForURL(`${ORIGEN}index.html`);
+  await pagina.waitForFunction((portada) => location.href === portada && !window.antesDelPanel && document.readyState === 'complete', `${ORIGEN}index.html`);
 }
 
 async function main() {

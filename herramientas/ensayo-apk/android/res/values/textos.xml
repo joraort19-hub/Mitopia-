@@ -12,10 +12,10 @@
     <string name="panel_portada">Ir a la portada</string>
     <string name="panel_recargar">Volver a cargar esta página</string>
     <plurals name="panel_informe">
-        <item quantity="one">Mandar un informe (1 fallo anotado)</item>
-        <item quantity="other">Mandar un informe (%1$d fallos anotados)</item>
+        <item quantity="one">Mandar un informe (1 fallo)</item>
+        <item quantity="other">Mandar un informe (%1$d fallos)</item>
     </plurals>
-    <string name="panel_informe_limpio">Mandar un informe (sin fallos anotados)</string>
+    <string name="panel_informe_limpio">Mandar un informe (sin fallos)</string>
     <string name="panel_de_cero">Empezar de cero</string>
     <string name="panel_cerrar">Cerrar</string>
 
