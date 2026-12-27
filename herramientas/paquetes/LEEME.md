@@ -60,6 +60,9 @@ python3 -I integra.py accesorios --arte <arte>      # accesorios: dibujo, ícono
 python3 -I integra.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
 
+El cierre pasa primero por el Revisor de coherencia (`herramientas/surtido`, paso `revisa`): si algo no tiene dibujo,
+uso o la tienda que le toca, la versión no se cierra y el error dice qué arreglar.
+
 `python3 -I integra.py <paso> --help` explica cada uno. Necesitan Pillow (con AVIF) y numpy.
 
 ## Pruebas
