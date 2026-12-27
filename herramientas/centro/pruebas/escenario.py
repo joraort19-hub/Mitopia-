@@ -25,7 +25,11 @@ RAIZ_DEL_SITIO = pathlib.Path(__file__).resolve().parents[3]
 CLAVE_INVENTADA = 'clave-de-prueba'
 ID_DE_JROV = '00000000-0000-4000-8000-0000000000a1'
 CONSULTAS_SIN_CUENTA = 'https://prueba.supabase.co/rest/v1/rpc/*'
-APARTA_LOS_AVISOS = 'document.querySelectorAll(".dlg, .avisos236, .carta237").forEach(aviso => aviso.remove())'
+# cierra ventanas y avisos; la respuesta a un reporte se queda, porque es lo que miran las pruebas
+APARTA_LOS_AVISOS = '''() => {
+    document.querySelectorAll('.dlg, .carta237').forEach(ventana => ventana.remove());
+    document.querySelectorAll('.ra-lista > :not(.nube-respuesta)').forEach(aviso => MITOPIA_AVISOS.quita(aviso));
+}'''
 # lo que el sitio guarda por unos minutos para no volver a preguntar
 OLVIDA_LO_PREGUNTADO = '''() => {
     localStorage.removeItem('mitopia_mundo');

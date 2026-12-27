@@ -558,7 +558,7 @@ window.MITOPIA_NUBE245={nube:nube,rpc:rpc,sube:sube,aplica:aplica,err:err};
 var alineaRuedas=function(){nube(6000).then(function(ctx){if(!ctx)return;rpc(ctx,"ruedas_hoy").then(function(g){var t=c.clasico,cambio=!1;t.ruedas&&t.ruedas.d===D()||(t.ruedas={d:D(),n:{}});for(var k in g)if((g[k]|0)>(t.ruedas.n[k]|0)){t.ruedas.n[k]=g[k]|0;cambio=!0}if(cambio){t.ruedas.n.arbol>=$rmax&&(t.rueda=D());Le()}},function(){})})};
 /* ---------- Torneo de la semana ---------- */
 M.torneo=function(){var e=p("#torneo-dyn");if(!e)return;MITOPIA_ESTADO.pon(e,"espera",{alReintentar:M.torneo});
-  nube().then(function(ctx){if(!ctx){MITOPIA_ESTADO.sinMundo(e,{alReintentar:M.torneo});return}var llama=function(n,a){return rpc(ctx,n,a)};
+  nube().then(function(ctx){if(!ctx){MITOPIA_ESTADO.sinMundo(e,{para:"competir en el torneo",alReintentar:M.torneo});return}var llama=function(n,a){return rpc(ctx,n,a)};
     Promise.all([llama("torneo_semana"),llama("meta_comunidad")]).then(function(r){var T=r[0],Mc=r[1],t=T.tierra,yo=T.yo;
       var h1='<div class="torneo239" style="--t239:var(--t-'+b(t.id)+',#8a5cd6)">'+caja($escudo(t.id,30)+"Torneo de la semana · "+b(t.nombre),"trofeo","tor-cab")
         +'<p>Del lunes '+b(fecha(T.semana))+' al domingo '+b(fecha(T.semana,6))+'. Juega los tres juegos de '+b(t.nombre)+' con tu cuenta: en cada uno ganas hasta <b>1,000 puntos</b> según qué tan cerca estés de la mejor marca de la semana. Con talento te mides contra la mejor de todas; sin talento, contra la mejor sin talento.</p>'
@@ -585,7 +585,7 @@ var eligeCosas=function(cls,ids,max){var op='<option value="">— nada —</opti
 var leeCosas=function(f,cls){var s=O("."+cls,f),n=O("."+cls+"-n",f),r=[],v={};s.forEach(function(x2,i){if(x2.value&&!v[x2.value]){v[x2.value]=1;r.push({o:x2.value,n:de(parseInt(n[i].value,10)||1,1,5)})}});return r};
 var buscaNick=function(ctx,nick){return ctx.cl.from("perfiles").select("id,nick").ilike("nick",nick.trim()).maybeSingle().then(function(r){if(r.error||!r.data)throw new Error("No encontramos a nadie llamado «"+nick.trim()+"».");if(r.data.id===ctx.yo.id)throw new Error("Ese eres tú.");return r.data})};
 M.trueques=function(){var e=p("#trueques-dyn");if(!e)return;MITOPIA_ESTADO.pon(e,"espera",{alReintentar:M.trueques});
-  nube().then(function(ctx){if(!ctx){MITOPIA_ESTADO.sinMundo(e,{alReintentar:M.trueques});return}
+  nube().then(function(ctx){if(!ctx){MITOPIA_ESTADO.sinMundo(e,{para:"intercambiar con otras personas",alReintentar:M.trueques});return}
     /* primero se recibe lo que haya llegado: trueques cerrados y retos terminados */
     sube(ctx).then(function(){return Promise.all([rpc(ctx,"trueque_cobrar"),rpc(ctx,"retos_cobrar")])}).then(function(r){var a=r[0],g=r[1];
       if(a&&a.lista&&a.lista.length){aplica(ctx,a);a.lista.forEach(function(t){av("regalo",t.estado==="aceptado"?"¡Trueque aceptado!":"Te regresamos tu oferta",cosasTxt(t.cosas))})}
@@ -620,7 +620,7 @@ M.trueques=function(){var e=p("#trueques-dyn");if(!e)return;MITOPIA_ESTADO.pon(e
     }).catch(function(er){MITOPIA_ESTADO.fallo(e,er,{alReintentar:M.trueques})})})};
 /* ---------- Cuenta familiar ---------- */
 M.familia=function(){var e=p("#familia-dyn");if(!e)return;MITOPIA_ESTADO.pon(e,"espera",{alReintentar:M.familia});
-  nube().then(function(ctx){if(!ctx){MITOPIA_ESTADO.sinMundo(e,{alReintentar:M.familia});return}rpc(ctx,"familiar_estado").then(function(F){F.t=Date.now();famPon(F);
+  nube().then(function(ctx){if(!ctx){MITOPIA_ESTADO.sinMundo(e,{para:"ver tu cuenta familiar",alReintentar:M.familia});return}rpc(ctx,"familiar_estado").then(function(F){F.t=Date.now();famPon(F);
     var chk=function(k,t,s){return'<label class="fam-op"><input type="checkbox" name="'+k+'"'+(F.activo?F[k]?" checked":"":s?" checked":"")+"> "+t+"</label>"};
     var mins=[0,30,45,60,90,120,180],ms='<label class="fam-op">Tiempo de juego al día: <select name="minutos">'+mins.map(function(m){return'<option value="'+m+'"'+((F.minutos|0)===m?" selected":"")+">"+(m?m+" minutos":"Sin límite")+"</option>"}).join("")+"</select></label>";
     var ops=chk("sin_trueques","Apagar los trueques (nadie le propone trueques)",!0)+chk("sin_retos","Apagar los retos entre jugadores")+chk("sin_muro","Cerrar el muro (nadie le escribe y no escribe en otros muros)")+chk("sin_plaza","Apagar la Plaza en vivo y los clubes")+chk("sin_chat","Apagar el chat de los clubes (viene apagado: un adulto decide si lo prende)",!0)+ms;
@@ -928,7 +928,7 @@ M.clubes=function(){
   var el=p("#clubes-dyn");if(!el)return;if(!x)return entra(el,"los clubes");MITOPIA_ESTADO.pon(el,"espera",{alReintentar:M.clubes});
   var msg=function(t,mal){var s=p(".club-msg",el);s&&(s.textContent=t,s.className="club-msg "+(mal?"mal":"bien"))};
   nube().then(function(ctx){
-    if(!ctx){MITOPIA_ESTADO.sinMundo(el,{alReintentar:M.clubes});return}
+    if(!ctx){MITOPIA_ESTADO.sinMundo(el,{para:"entrar a los clubes, que se juegan con otras personas",alReintentar:M.clubes});return}
     Promise.all([PAL?Promise.resolve(PAL):rpc(ctx,"club_palabras"),rpc(ctx,"mi_club"),rpc(ctx,"clubes_lista")]).then(function(r){
       var w=PAL=r[0],mi=r[1],lista=r[2]||[],hh="";
       if(mi.club){var cl=mi.club,lleno=cl.avance>=cl.meta;

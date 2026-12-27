@@ -55,8 +55,8 @@ v27.3 y la v27.5. Los juegos no pasan por aquí: si choca `juegos3d/`, se vuelve
 |---|---|
 | `pon(lugar, cual, opciones)` | Pinta un estado: `espera`, `falla`, `sin-senal` o `cuenta` |
 | `fallo(lugar, error, opciones)` | El de una falla. Si lo que falló fue la conexión, sale «Se fue la señal» |
-| `sinMundo(lugar, opciones)` | Por qué no hay Mundo en línea: falta la cuenta, falta conectarla o no hay señal |
-| `faltaCuenta(lugar, para)` | El de una página que pide cuenta |
+| `sinMundo(lugar, opciones)` | Por qué no hay Mundo en línea: falta la cuenta, falta conectarla o no hay señal. `opciones.para` dice qué se gana con la cuenta («…para entrar a los clubes») |
+| `faltaCuenta(lugar, para, opciones)` | El de una página que pide cuenta |
 | `dicho(error)` | Un error en palabras para quien juega; nunca el texto en inglés del navegador |
 
 `opciones`: `titulo`, `texto`, `chica` (dentro de un recuadro), `salidas` y `alReintentar`.

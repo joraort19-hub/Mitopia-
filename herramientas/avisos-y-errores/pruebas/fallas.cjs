@@ -128,7 +128,7 @@ const FALLAS = [
   { nombre: 'va-y-vuelve-visita', que: 'la señal se va y vuelve, de visita', ruta: 'juegos.html', visita: true, guion: vaYVuelve },
   { nombre: 'conecta', que: 'la cuenta no está conectada', ruta: 'torneo.html', nube: { ...CON_NUBE, sinSesion: true }, estado: 'cuenta', dice: /contraseña/ },
   // --- de visita: las páginas que piden cuenta llevan a Entrar y recuerdan a dónde se iba
-  { nombre: 'reglamento-visita', que: 'tus reportes, de visita', ruta: 'reglamento.html', visita: true, estado: 'cuenta', chica: true },
+  { nombre: 'reglamento-visita', que: 'tus reportes, de visita', ruta: 'reglamento.html', visita: true, estado: 'cuenta', chica: true, dice: /la respuesta de cada reporte/ },
   ...['jardin', 'torneo', 'tesoros', 'plaza', 'jugadores'].map((pagina) =>
     ({ nombre: `${pagina}-visita`, que: 'sin cuenta lleva a Entrar', ruta: `${pagina}.html`, visita: true, estado: null, lleva: `entrar.html?volver=${pagina}.html` })),
 ];

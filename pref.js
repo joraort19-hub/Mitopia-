@@ -142,8 +142,9 @@ window.MITOPIA_ESTADO = (function () {
     return esDeLaRed(error) ? pon(lugar, "sin-senal", opciones) : pon(lugar, "falla", con(opciones, { texto: dicho(error) }));
   }
 
-  function faltaCuenta(lugar, para) {
-    return pon(lugar, "cuenta", { texto: "Entra con tu nombre y contraseña para " + para + "." });
+  /* `para` completa la frase «Entra con tu nombre y contraseña para…». */
+  function faltaCuenta(lugar, para, opciones) {
+    return pon(lugar, "cuenta", para ? con(opciones, { texto: "Entra con tu nombre y contraseña para " + para + "." }) : opciones);
   }
 
   function hayCuenta() {
@@ -151,10 +152,10 @@ window.MITOPIA_ESTADO = (function () {
   }
 
   function sinMundo(lugar, opciones) {
-    var nube = window.MitopiaNube, como = nube && nube.activo ? nube.estado() : null;
-    if (!hayCuenta()) return pon(lugar, "cuenta", opciones);
+    var nube = window.MitopiaNube, como = nube && nube.activo ? nube.estado() : null, para = opciones && opciones.para;
+    if (!hayCuenta()) return faltaCuenta(lugar, para, opciones);
     if (nube && !nube.activo) return pon(lugar, "falla", con(opciones, { titulo: "El Mundo en línea está apagado", texto: "Esto se juega con otras personas y en este momento no está disponible." }));
-    if (como && como.estado === "sin-cuenta") return pon(lugar, "cuenta", opciones);
+    if (como && como.estado === "sin-cuenta") return faltaCuenta(lugar, para, opciones);
     if (como && como.estado === "falta-clave") {
       return pon(lugar, "cuenta", con(opciones, {
         titulo: "Conecta tu cuenta", texto: como.detalle || "Escribe una vez tu contraseña en Mundo en línea y vuelve aquí.",

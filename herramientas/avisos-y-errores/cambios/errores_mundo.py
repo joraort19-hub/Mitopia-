@@ -56,7 +56,7 @@ CAMBIOS_EN_JUGADORES: tuple[Cambio, ...] = (
      '    N.listo().then(function (r) {\n'
      '      var st = N.estado();\n'
      '      if (!r && st.estado === "falta-clave") return pideClave(st.detalle);\n'
-     '      if (!r) { ESTADO.sinMundo(raiz, { alReintentar: empieza }); return; }\n'
+     '      if (!r) { ESTADO.sinMundo(raiz, { para: "conocer a otros jugadores", alReintentar: empieza }); return; }\n'
      '      raiz.innerHTML = "";\n'
      '      if (Q.get("j")) return perfil(r.cliente, r.yo, Q.get("j"));\n'
      '      portada(r.cliente, r.yo);\n'
@@ -86,7 +86,7 @@ CAMBIOS_EN_LA_PLAZA: tuple[Cambio, ...] = (
     ('por qué no se puede entrar a la Plaza',
      'else if (e === "sin-nube") { var st = NUBE.estado(); linea("sis", null, (st.detalle ? st.detalle + " " : "") + "Para entrar a la plaza, conecta tu cuenta en Mundo en línea."); '
      'var ln = el("p", "plz-l sis"); var la = el("a", null, "Conectar mi cuenta →"); la.href = "jugadores.html"; ln.appendChild(la); log.appendChild(ln); }',
-     'else if (e === "sin-nube") MITOPIA_ESTADO.sinMundo(log, { chica: true, alReintentar: function () { sala(id); } });'),
+     'else if (e === "sin-nube") MITOPIA_ESTADO.sinMundo(log, { para: "platicar en la Plaza", chica: true, alReintentar: function () { sala(id); } });'),
 )
 
 CAMBIOS_EN_EL_REGLAMENTO: tuple[Cambio, ...] = (
@@ -95,7 +95,7 @@ CAMBIOS_EN_EL_REGLAMENTO: tuple[Cambio, ...] = (
      '  N.listo().then(function (r) {\n    if (!r) { nota.apply(null, SIN_CONEXION); return; }\n'
      '    return N.misReportes().then(function (reportes) { pinta(reportes); N.leiMisRespuestas(); });\n'
      '  }).catch(function () { nota("No se pudieron cargar tus reportes. Vuelve a abrir esta página en un momento."); });\n',
-     '  function pide() {\n    var estado = window.MITOPIA_ESTADO, opciones = { chica: true, alReintentar: pide };\n'
+     '  function pide() {\n    var estado = window.MITOPIA_ESTADO, opciones = { para: "ver aquí la respuesta de cada reporte que envíes", chica: true, alReintentar: pide };\n'
      '    estado.pon(raiz, "espera", { chica: true, texto: "Buscamos tus reportes.", alReintentar: pide });\n'
      '    N.listo().then(function (r) {\n      if (!r) { estado.sinMundo(raiz, opciones); return; }\n'
      '      return N.misReportes().then(function (reportes) { pinta(reportes); N.leiMisRespuestas(); });\n'

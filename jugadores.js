@@ -51,7 +51,7 @@
     N.listo().then(function (r) {
       var st = N.estado();
       if (!r && st.estado === "falta-clave") return pideClave(st.detalle);
-      if (!r) { ESTADO.sinMundo(raiz, { alReintentar: empieza }); return; }
+      if (!r) { ESTADO.sinMundo(raiz, { para: "conocer a otros jugadores", alReintentar: empieza }); return; }
       raiz.innerHTML = "";
       if (Q.get("j")) return perfil(r.cliente, r.yo, Q.get("j"));
       portada(r.cliente, r.yo);

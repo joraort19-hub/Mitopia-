@@ -29,7 +29,7 @@
 
   if (!N || !N.activo) { nota("El mundo en línea está apagado en esta copia de Mitopía, así que no hay reportes."); return; }
   function pide() {
-    var estado = window.MITOPIA_ESTADO, opciones = { chica: true, alReintentar: pide };
+    var estado = window.MITOPIA_ESTADO, opciones = { para: "ver aquí la respuesta de cada reporte que envíes", chica: true, alReintentar: pide };
     estado.pon(raiz, "espera", { chica: true, texto: "Buscamos tus reportes.", alReintentar: pide });
     N.listo().then(function (r) {
       if (!r) { estado.sinMundo(raiz, opciones); return; }
