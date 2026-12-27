@@ -24,6 +24,18 @@ async function cadaUna(lista, tarea) {
 
 const delMostrador = (pagina) => pagina.$$eval('#surtido-dyn .tarjeta[data-t]', (tarjetas) => tarjetas.map((una) => ({ clase: `${una.dataset.t}:${una.dataset.id}`, tienda: una.dataset.tienda })));
 
+/** En una tarjeta, la lupa, el listón «Tuyo», el nombre y el precio no se tapan entre sí. */
+async function nadaSeTapa(pagina, donde) {
+  const tapadas = await pagina.$$eval('#surtido-dyn .tarjeta', (tarjetas) => tarjetas.flatMap((tarjeta) => {
+    const cajas = ['.ver', '.sello', ':scope > b', '.precio'].map((cual) => [cual, tarjeta.querySelector(cual)]).filter(([, parte]) => parte)
+      .map(([cual, parte]) => ({ cual, caja: parte.getBoundingClientRect() }));
+    return cajas.flatMap((una, lugar) => cajas.slice(lugar + 1)
+      .filter((otra) => una.caja.left < otra.caja.right - 1 && otra.caja.left < una.caja.right - 1 && una.caja.top < otra.caja.bottom - 1 && otra.caja.top < una.caja.bottom - 1)
+      .map((otra) => `${tarjeta.querySelector('b').textContent}: ${una.cual} y ${otra.cual}`));
+  }));
+  assert.deepEqual(tapadas, [], `${donde}: hay partes encimadas`);
+}
+
 corre('tiendas', async (navegador, pantalla) => {
   const errores = [];
   const con = async (ruta, revisa, opciones = {}) => {
@@ -57,6 +69,7 @@ corre('tiendas', async (navegador, pantalla) => {
       assert.ok(suyos.has(clase.split(':')[1]), `${clase} no es de esta tienda`);
     }
     await sinDesborde(pagina, clave);
+    await nadaSeTapa(pagina, clave);
     if (pantalla === 'celular') await botonesAlDedo(pagina, '.surt-indice .btn, .surt-vecinas .btn, .surt-mostrador > summary', clave);
     await captura(pagina, `tienda-${clave}-${pantalla}`);
   }));
