@@ -22,7 +22,7 @@ dialog.ts-ventana::backdrop{background:#1a1230b3}
 .ts-ventana-caja{display:flex;flex-direction:column;max-height:calc(100dvh - 16px);background:#fff;border:3px solid var(--borde,#3c4ac3);border-radius:16px;overflow:hidden;box-shadow:0 10px 0 #0003}
 .ts-ventana-cab{display:flex;align-items:center;justify-content:space-between;gap:var(--e2);background:var(--borde,#3c4ac3);color:#fff;padding:var(--e2) var(--e2) var(--e2) var(--e3)}
 .ts-ventana-cab h2{margin:0;font:600 var(--t4) var(--red);color:#fff}
-.ts-ventana button.ts-cierra{flex:none;width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center}
+.ts-ventana-cab button.ts-cierra{flex:none;width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center}
 .ts-ventana-cuerpo{padding:var(--e3);overflow:auto;overscroll-behavior:contain}
 .ts-ventana-cuerpo>p:first-child{margin-top:0}
 .ts-pie{position:sticky;bottom:calc(-1 * var(--e3));display:flex;justify-content:space-between;align-items:center;gap:var(--e2);margin:var(--e2) calc(-1 * var(--e3)) calc(-1 * var(--e3));padding:var(--e2) var(--e3);background:#fff;border-top:2px solid var(--borde2,#aab2f8);font:600 var(--t2) var(--red)}
@@ -203,6 +203,7 @@ button.ts-naipe.elegida .ts-carta{outline:4px solid #2a7a1c;outline-offset:1px;t
 /* La mesa. */
 .ts-mesa{max-width:760px;margin:0 auto;display:grid;gap:var(--e2)}
 #duelo-dyn{scroll-margin-top:96px}
+.ts-en-la-mesa #comp{display:none}
 .ts-lado{display:flex;align-items:center;gap:var(--e2);padding:var(--e1) var(--e2);background:#fffdf6;border:2px solid #e8d9b8;border-radius:16px}
 .ts-lado>span:not(.ts-puntos){flex:1;min-width:0}
 .ts-lado .ts-nombre{display:block;font:600 var(--t3) var(--red);color:var(--titulo,#20286f)}
@@ -229,7 +230,7 @@ button.ts-naipe.elegida .ts-carta{outline:4px solid #2a7a1c;outline-offset:1px;t
 .ts-mano-rotulo{margin:0;font:600 var(--t2) var(--red);color:var(--titulo,#20286f);text-align:center}
 .ts-mano-rotulo b{color:#1d6b2a}
 .ts-mano{list-style:none;margin:0;padding:var(--e2) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,140px));justify-content:center;gap:var(--e3)}
-.ts-detalle{display:grid;justify-items:center;gap:var(--e2);min-height:96px;padding:var(--e2) var(--e3);background:var(--tinte1,#f3f4fe);border-radius:12px;font:var(--t2) var(--sans);text-align:center}
+.ts-detalle{display:grid;justify-items:center;gap:var(--e2);min-height:96px;padding:var(--e2) var(--e3);background:var(--tinte1,#f3f4fe);border-radius:12px;font:var(--t2) var(--sans);text-align:center;scroll-margin-bottom:var(--e3)}
 .ts-detalle p{margin:0}
 .ts-final{display:grid;grid-template-columns:72px 1fr;gap:var(--e3);align-items:start;padding:var(--e3);border:3px solid #e8d9b8;border-radius:16px;background:#fffdf6}
 .ts-final.yo{border-color:#f0c419;background:linear-gradient(135deg,#fffbe0,#e7f9ec)}
@@ -246,6 +247,8 @@ button.ts-naipe.elegida .ts-carta{outline:4px solid #2a7a1c;outline-offset:1px;t
   .ts-jugada>.ts-carta{width:min(104px,100%)}
   .ts-mano{gap:var(--e2)}
   .ts-lado button{min-height:44px}
+  /* La barra de abajo del celular mide 64 px (lo mismo que el portal le guarda al pie de la página). */
+  .ts-detalle{scroll-margin-bottom:calc(64px + env(safe-area-inset-bottom,0px) + var(--e3))}
   .ts-liga h2 small{font-size:var(--t1)}
   .ts-abanico{grid-template-columns:repeat(3,minmax(0,1fr))}
 }

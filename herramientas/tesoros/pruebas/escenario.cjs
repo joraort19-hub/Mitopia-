@@ -34,18 +34,47 @@ function cambiaLaPartida(pagina, cambia, dato) {
 /** La partida guardada, tal como quedó. */
 const partida = (pagina) => pagina.evaluate(() => window.MITOPIA_CLASICA.lee(localStorage.getItem('mitopia_sesion')));
 
-/** Espera a que los módulos de los tesoros que esa página pide estén en marcha. */
-const esperaLosTesoros = (pagina, modulo) => pagina.waitForFunction(
-  (nombre) => window.MITOPIA_TESOROS && (window.MITOPIA_TESOROS.enMarcha || []).includes(nombre), modulo, { timeout: 15000 });
+/**
+ * Corre en cada página antes que el código del sitio. El sitio guarda el contenido invisible mientras se arma (la
+ * clase «cargando245») y lo muestra de golpe: aquí se anota qué módulos de los tesoros estaban ya en marcha en ese
+ * momento, en `window.__alMostrarse`.
+ */
+function anotaComoSeMuestra() {
+  let seArmaba = false;
+  // A esta hora el documento todavía no tiene su raíz: se vigila el documento entero y se mira solo la raíz.
+  new MutationObserver((cambios, vigia) => {
+    const raiz = document.documentElement;
+    if (!cambios.some((cambio) => cambio.target === raiz)) return;
+    if (raiz.classList.contains('cargando245')) { seArmaba = true; return; }
+    if (!seArmaba) return;
+    vigia.disconnect();
+    window.__alMostrarse = ((window.MITOPIA_TESOROS || {}).enMarcha || []).slice();
+  }).observe(document, { attributes: true, attributeFilter: ['class'], subtree: true });
+}
 
 /**
- * Abre una página con la cuenta de prueba y su colección. `prepara(partida, dato)` deja la partida como la prueba la
- * necesita antes de abrir la página; con `conAvisos` no se cierran las tarjetas de aviso que salgan al abrirla;
- * `antes` es una función que corre en cada página antes que el código del sitio.
+ * Espera a que la página recién abierta se muestre, con ese módulo de los tesoros ya en marcha. Falla si se mostró
+ * antes de que el módulo pintara: su parte llegaría empujando lo que ya se estaba viendo.
+ */
+async function esperaLosTesoros(pagina, modulo) {
+  await pagina.waitForFunction(([nombre]) => Array.isArray(window.__alMostrarse) &&
+    (!nombre || ((window.MITOPIA_TESOROS || {}).enMarcha || []).includes(nombre)), [modulo], { timeout: 15000 });
+  if (!modulo) return;
+  const enMarcha = await pagina.evaluate(() => window.__alMostrarse);
+  assert.ok(enMarcha.includes(modulo), `la página se mostró antes de que «${modulo}» pintara su parte (estaban: ${enMarcha.join(', ') || 'ninguno'})`);
+}
+
+/**
+ * Abre una página con la cuenta de prueba y su colección, y espera a que se muestre. `prepara(partida, dato)` deja
+ * la partida como la prueba la necesita antes de abrir la página; `modulo` es el de los tesoros que pinta parte de
+ * ella; con `conAvisos` no se cierran las tarjetas de aviso que salgan al abrirla; `antes` es una función que corre
+ * en cada página antes que el código del sitio.
  * Devuelve { pagina, errores, cierra }.
  */
 async function abre(navegador, ruta, pantalla, { prepara = null, dato = null, modulo = '', conAvisos = false, antes = null } = {}) {
-  const abierta = await abrePagina(navegador, 'ayuda.html', { ...PANTALLAS[pantalla], estado: cuentaDePrueba(), densidad: CAPTURAS ? 2 : 1, antes });
+  const abierta = await abrePagina(navegador, 'ayuda.html', {
+    ...PANTALLAS[pantalla], estado: cuentaDePrueba(), densidad: CAPTURAS ? 2 : 1, antes: [anotaComoSeMuestra].concat(antes || []),
+  });
   await soloGuardaLaPrueba(abierta.pagina);
   await cambiaLaPartida(abierta.pagina, (laPartida, coleccion) => {
     laPartida.owned = coleccion.slice();
@@ -53,16 +82,31 @@ async function abre(navegador, ruta, pantalla, { prepara = null, dato = null, mo
   }, COLECCION);
   if (prepara) await cambiaLaPartida(abierta.pagina, prepara, dato);
   await abierta.pagina.goto(new URL(ruta, abierta.pagina.url()).href);
-  if (modulo) await esperaLosTesoros(abierta.pagina, modulo);
+  await esperaLosTesoros(abierta.pagina, modulo);
   if (!conAvisos) await apartaLosAvisos(abierta.pagina);
   return abierta;
 }
 
-/** Guarda una captura si la prueba se corrió con --capturas. */
+/**
+ * Eso se ve entero y se puede tocar sin arrastrar la página: nada lo tapa (la cabecera pegada, la barra de abajo del
+ * celular, la criatura que acompaña) y no queda fuera de la pantalla. Se mira arriba, en medio y abajo.
+ */
+async function aLaVista(pagina, selector, que) {
+  const libre = await pagina.evaluate((elSelector) => {
+    const nodo = document.querySelector(elSelector), caja = nodo.getBoundingClientRect();
+    return [caja.top + 2, caja.top + caja.height / 2, caja.bottom - 2].map((y) => {
+      const encima = document.elementFromPoint(caja.left + caja.width / 2, y);
+      return !!encima && nodo.contains(encima);
+    });
+  }, selector);
+  assert.ok(libre.every(Boolean), `${que} no se ve entero, o algo lo tapa (arriba, en medio, abajo: ${libre.join(', ')})`);
+}
+
+/** Guarda una captura si la prueba se corrió con --capturas: con las tarjetas y ventanas ya abiertas del todo. */
 async function captura(pagina, nombre, { completa = true } = {}) {
   if (!CAPTURAS) return;
   fs.mkdirSync(CAPTURAS, { recursive: true });
-  await pagina.screenshot({ path: path.join(CAPTURAS, `${nombre}.png`), fullPage: completa });
+  await pagina.screenshot({ path: path.join(CAPTURAS, `${nombre}.png`), fullPage: completa, animations: 'disabled' });
 }
 
 /** Nada se sale de la pantalla a lo ancho (la página no se puede arrastrar de lado). */
@@ -71,13 +115,33 @@ async function sinDesborde(pagina, donde) {
   assert.ok(sobra <= 1, `${donde}: la página se sale ${sobra} px a lo ancho`);
 }
 
-/** Lo que se toca con el dedo mide al menos 40 px en el celular. */
+/**
+ * Después de cobrar o pagar sin recargar la página, la cabecera sigue completa: los Mitopuntos nuevos en sus dos
+ * lugares (la barra de hasta arriba solo se ve en computadora), el retrato de la criatura y el reloj andando.
+ */
+async function cabeceraAlDia(pagina, donde) {
+  const mitopuntos = (await partida(pagina)).coins.toLocaleString('en-US');
+  await pagina.waitForFunction((cuantos) => document.querySelector('#jugador a.pildora[href="banco.html"]').textContent === cuantos, mitopuntos, { timeout: 5000 });
+  const cabecera = await pagina.evaluate(() => ({
+    barra: document.querySelector('.enlaces a[href="banco.html"]').textContent,
+    retrato: !!document.querySelector('#jugador .avatar img').dataset.listo2,
+    titulo: !!document.querySelector('#jugador .titulo-j'),
+    reloj: document.querySelector('#reloj').textContent,
+  }));
+  assert.equal(cabecera.barra, `Mitopuntos: ${mitopuntos} MP`, `${donde}: la barra de arriba se quedó con los Mitopuntos de antes`);
+  assert.ok(cabecera.retrato && cabecera.titulo, `${donde}: la cabecera perdió el retrato o el título del jugador`);
+  await pagina.waitForFunction((antes) => document.querySelector('#reloj').textContent !== antes, cabecera.reloj, { timeout: 5000 });
+}
+
+/** Lo que se toca con el dedo mide al menos 40 px en el celular, y su letrero cabe adentro. */
 async function botonesAlDedo(pagina, selector, donde) {
   const chicos = await pagina.$$eval(selector, (botones) => botones.filter((boton) => boton.offsetParent).map((boton) => {
     const caja = boton.getBoundingClientRect();
     return { texto: (boton.textContent || boton.getAttribute('aria-label') || '').trim().slice(0, 30), ancho: Math.round(caja.width), alto: Math.round(caja.height) };
   }).filter((boton) => boton.ancho < 40 || boton.alto < 40));
   assert.deepEqual(chicos, [], `${donde}: hay botones de menos de 40 px`);
+  const apretados = await pagina.$$eval(selector, (botones) => botones.filter((boton) => boton.offsetParent && boton.scrollWidth > boton.clientWidth + 1).map((boton) => boton.textContent.trim().slice(0, 30)));
+  assert.deepEqual(apretados, [], `${donde}: hay letreros que no caben en su botón`);
 }
 
 /** Corre la prueba en computadora y en celular y dice cómo le fue. */
@@ -98,4 +162,4 @@ async function corre(nombre, prueba) {
   process.exitCode = fallas ? 1 : 0;
 }
 
-module.exports = { COLECCION, abre, cambiaLaPartida, partida, esperaLosTesoros, captura, sinDesborde, botonesAlDedo, corre };
+module.exports = { COLECCION, abre, cambiaLaPartida, partida, esperaLosTesoros, captura, sinDesborde, botonesAlDedo, aLaVista, cabeceraAlDia, corre };

@@ -2,7 +2,7 @@
 // entran al medidor del día los Mitopuntos de las victorias repetidas.
 //   node herramientas/tesoros/pruebas/duelo.cjs [--capturas <carpeta>]
 const assert = require('node:assert/strict');
-const { abre, partida, captura, sinDesborde, botonesAlDedo, corre } = require('./escenario.cjs');
+const { abre, partida, captura, sinDesborde, botonesAlDedo, aLaVista, cabeceraAlDia, corre } = require('./escenario.cjs');
 
 const TOPE_DEL_DIA = require('../../v268/datos/medidor.json').tope;
 const PREMIO_DIARIO = 500;                // el de la primera liga
@@ -135,13 +135,18 @@ corre('duelo', async (navegador, pantalla) => {
 
   // Un duelo completo.
   const antes = await partida(pagina);
+  const companera = pagina.locator('#comp');
+  assert.ok(await companera.isVisible(), 'en la sala, tu criatura te acompaña como en el resto del sitio');
   await zona.locator('.ts-reta[data-rival="floristeria"]').click();
   await pagina.waitForSelector('.ts-mesa[data-fase="elige"]');
   assert.equal(await zona.locator('.ts-mano .ts-naipe').count(), 3);
+  assert.ok(await companera.isHidden(), 'en la mesa no pasea tu criatura: taparía las cartas de tu mano');
   await sinDesborde(pagina, 'la mesa');
   if (pantalla === 'celular') await botonesAlDedo(pagina, '#duelo-dyn button', 'la mesa');
-  await zona.locator('.ts-mano .ts-naipe').nth(1).click();
+  // El toque va directo a la carta, sin que la prueba acomode la página: lo que se ve después lo decide el sitio.
+  await zona.locator('.ts-mano .ts-naipe').nth(1).dispatchEvent('click');
   assert.match(await zona.locator('.ts-detalle').textContent(), /fuerza \d+.*(Es de|No tiene tierra)/s);
+  await aLaVista(pagina, '.ts-juega', 'al elegir una carta, «Jugar esta carta»');
   await captura(pagina, `duelo-4-mesa-${pantalla}`, { completa: false });
   const rondas = await juegaHastaElFinal(pagina, async (ronda) => {
     assert.equal(await zona.locator('.ts-cuenta').count(), 2, 'cada lado enseña su cuenta');
@@ -159,12 +164,14 @@ corre('duelo', async (navegador, pantalla) => {
   const gane = /Ganaste/.test(await final.locator('h3').textContent());
   assert.equal(despues.coins - antes.coins, gane ? 2000 : 0, 'vencer a un rival de la primera liga por primera vez da 2,000 MP');
   assert.equal(!!despues.clasico.tesoros.duelo.vencidos.floristeria, gane);
+  await cabeceraAlDia(pagina, 'al terminar un duelo');
 
   // Revancha y vuelta a la sala.
   await final.locator('.ts-reta').click();
   await pagina.waitForSelector('.ts-mesa[data-fase="elige"]');
   await zona.locator('.ts-sale').click();
   assert.equal(await zona.locator('.ts-liga').count(), 3, 'dejar el duelo regresa a la sala');
+  assert.ok(await companera.isVisible(), 'de vuelta en la sala, tu criatura regresa');
   assert.equal((await partida(pagina)).clasico.tesoros.duelo.jugados, 1, 'un duelo que se deja no cuenta');
   await cierra();
 

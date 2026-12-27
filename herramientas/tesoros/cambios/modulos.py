@@ -5,8 +5,8 @@
  2. Pone en portal.js el bloque ``tesoros`` (``recursos/arranque.portal.js``): la puerta por la que esos módulos usan
     el portal, lo que vale de más una pieza con historia y quién pide qué.
  3. Cambia en el portal lo poco que no se puede hacer desde fuera: el regreso de una expedición entrega lo que dejó
-    la maleta y cuenta su relato, el portal publica cómo sumar vínculo y cuánto dura cada viaje, y la mochila dice
-    para qué sirven ahora los accesorios.
+    la maleta y cuenta su relato, el portal publica cómo sumar vínculo y cuánto dura cada viaje, la mochila dice
+    para qué sirven ahora los accesorios, y la página espera a que los tesoros pinten antes de mostrarse.
 
 Se puede volver a correr: no duplica nada.
 """
@@ -37,6 +37,9 @@ CAMBIOS_EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
     ('el portal publica cómo sumar vínculo y cuánto dura y qué da cada viaje',
      'nivelDeVinculo:function(t){return nivelVin(t.vin|0)+1}};',
      'nivelDeVinculo:function(t){return nivelVin(t.vin|0)+1},sumaVinculo:sumaVin,duraciones:DUR};'),
+    ('la página se muestra cuando los tesoros ya pintaron lo suyo, para que nada brinque',
+     'esp.push(h.__cat.then(function(){return new Promise(function(r){setTimeout(r,0)})}));',
+     'esp.push(h.__cat.then(function(){return new Promise(function(r){setTimeout(r,0)})}));esp.push($tesorosYaPintaron);'),
     ('la mochila dice para qué sirven ahora los accesorios',
      'Son piezas de colección para comerciar: ponlas a la venta en tu tienda o cámbialas en un trueque.',
      'Son piezas de colección: van en la maleta de las expediciones, pelean en el Duelo de tesoros y despiertan en su rincón de Mitopía. '
