@@ -5,10 +5,11 @@ Qué deja este paso en el sitio:
     ruedas y el premio doble. Antes cada número estaba escrito donde se usaba (tres veces el interés, siete los premios).
  2. El libro del día: al guardar una partida se anota cuánto ganó y gastó, y en qué parte de Mitopía
     (``datos/origenes.json``). De ahí sale el tablero de la pestaña Economía.
- 3. calculadora.html y rueda.html dicen los números que valen hoy.
+ 3. en-linea.js: los premios de JROV se anotan aparte en el libro, y el libro por sí solo no hace subir la partida.
+ 4. calculadora.html y rueda.html dicen los números que valen hoy.
 
 ``datos/palancas.json`` son los números de fábrica, los mismos que ``mitopia_ajuste`` en el servidor
-(``pruebas/prueba_economia.py`` revisa que coincidan). El tope diario de los juegos y su premio doble viven en el medidor
+(``pruebas/prueba_datos.py`` revisa que coincidan). El tope diario de los juegos y su premio doble viven en el medidor
 (``../v268/recursos/medidor.portal.js``), que usa ``$palanca`` y ``$porDoble`` de este bloque: después de este paso hay que
 volver a correr ``medidor`` de ``../v268``.
 """
@@ -84,6 +85,10 @@ EL_DICHO = 'var s=$dichoDeLaRueda(o,d.mp,d.objeto)'
 
 EN_LINEA: tuple[parches.Cambio, ...] = (
     ('los premios de JROV se anotan aparte', '          S.last = Date.now(); M().escribe(L.uid, S);', '          M().anota(S, "premios"); S.last = Date.now(); M().escribe(L.uid, S);'),
+    # El libro se deduce de lo demás. Si contara como un cambio, abrir una página en un dispositivo haría que la nube
+    # tirara lo que otro está por subir.
+    ('el libro solo no hace que la partida suba', 'hambre, hora del último guardado) */', 'hambre, hora del último guardado, libro del día) */'),
+    ('el libro queda fuera de la huella', 'delete c.last; delete c.firma; delete c._f;', 'delete c.last; delete c.firma; delete c._f; delete c.libro;'),
 )
 EN_LA_CALCULADORA = ('El banco paga 1 % diario, hasta 50,000 Mitopuntos por día.', 'El banco paga <span id="interes-hoy">1 % diario, hasta 50,000 Mitopuntos por día</span>.')
 

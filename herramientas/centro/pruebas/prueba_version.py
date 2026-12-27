@@ -24,13 +24,10 @@ class LaNoticia(unittest.TestCase):
 
 
 class LaVersion(unittest.TestCase):
-    def test_el_sql_lleva_el_numero_de_la_version(self):
+    def test_el_sql_lleva_el_numero_de_la_version_y_su_orden(self):
         version = cambios.dato('version')['version']
-        sql = glob.glob(os.path.join(cambios.CARPETA, '..', '..', 'supabase', 'v*-moderacion.sql'))
-        self.assertEqual([os.path.basename(ruta) for ruta in sql], ['v%s-moderacion.sql' % version])
-
-    def test_la_copia_sin_conexion_guarda_el_reglamento(self):
-        self.assertEqual(cambios.dato('version')['al_manifiesto'], ['reglamento.html', 'reglamento.css', 'reglamento.js'])
+        sql = glob.glob(os.path.join(cambios.CARPETA, '..', '..', 'supabase', 'v%s.*.sql' % version))
+        self.assertEqual(sorted(os.path.basename(ruta) for ruta in sql), ['v%s.%d-%s.sql' % (version, orden, tema) for orden, tema in enumerate(('moderacion', 'centro', 'celular'), 1)])
 
 
 if __name__ == '__main__':

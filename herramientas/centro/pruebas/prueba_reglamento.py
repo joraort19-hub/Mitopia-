@@ -1,52 +1,17 @@
-"""El Reglamento y los otros dos pasos sobre una copia de los archivos del sitio que tocan."""
-import argparse
-import glob
+"""La página del Reglamento y cómo se llega a ella, sobre una copia del sitio."""
 import os
 import re
-import shutil
-import tempfile
 import unittest
 
 from comun import catalogo
-from comun.sitio import Sitio
 
 import cambios
-from cambios import mando, reglamento, respuesta
+from cambios import reglamento
 
-RAIZ_DEL_SITIO = os.path.dirname(os.path.dirname(cambios.CARPETA))
-LO_QUE_TOCAN = ('*.html', '*.js', 'en-linea.css', 'portal.*.css')
-PASOS = (reglamento, respuesta, mando)
+from pruebas.copia_del_sitio import RAIZ_DEL_SITIO, ConLosPasos
 
 
-def archivos(carpeta: str) -> dict[str, str]:
-    contenido = {}
-    for ruta in glob.glob(os.path.join(carpeta, '*.*')):
-        with open(ruta, encoding='utf8') as archivo:
-            contenido[os.path.basename(ruta)] = archivo.read()
-    return contenido
-
-
-class LosPasos(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.carpeta = tempfile.TemporaryDirectory()
-        cls.addClassCleanup(cls.carpeta.cleanup)
-        for patron in LO_QUE_TOCAN:
-            for ruta in glob.glob(os.path.join(RAIZ_DEL_SITIO, patron)):
-                shutil.copy(ruta, cls.carpeta.name)
-        cls.aplica()
-        cls.sitio = Sitio(cls.carpeta.name)
-
-    @classmethod
-    def aplica(cls):
-        for paso in PASOS:
-            paso.ejecuta(argparse.Namespace(sitio=cls.carpeta.name))
-
-    def test_correrlos_otra_vez_no_cambia_nada(self):
-        antes = archivos(self.carpeta.name)
-        self.aplica()
-        self.assertEqual(archivos(self.carpeta.name), antes)
-
+class LaPagina(ConLosPasos):
     def test_la_pagina_es_del_reglamento_y_no_le_queda_nada_del_molde(self):
         pagina = self.sitio.lee('reglamento.html')
         self.assertIn('<title>Reglamento de Mitopía', pagina)
@@ -74,11 +39,6 @@ class LosPasos(unittest.TestCase):
 
     def test_el_buscador_lo_encuentra(self):
         self.assertIn('reglamento.html', str(catalogo.lee(self.sitio.lee(self.sitio.unico('catalogo.*.js')))))
-
-    def test_la_cola_sustituye_a_la_lista_de_antes(self):
-        centro = self.sitio.lee('mando-nube.js')
-        self.assertEqual(len(re.findall(r'function reportes\(', centro)), 1)
-        self.assertNotIn('"Atendido"', centro)
 
 
 class LaCuentaDelMapaDelSitio(unittest.TestCase):

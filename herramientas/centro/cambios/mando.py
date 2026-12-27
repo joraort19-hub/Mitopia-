@@ -5,11 +5,11 @@ Qué cambia en mando-nube.js:
     se tarda en contestar. «Responder…» muestra las respuestas con las palabras exactas que leerá quien avisó (los textos
     viven en el servidor, ``mitopia_respuestas``) y sustituye al botón «Atendido», que no le decía nada a nadie.
  2. Silencio general: ponerlo, cambiarlo y quitarlo. El Resumen también lo dice mientras dura.
-
  3. Las alertas salen agrupadas por jugador y con medidas que JROV puede cambiar; en la ficha de cada jugador se puede
     congelar su partida o regresarla a una de sus copias.
  4. Las pestañas Mundo, Heraldo, Economía y Salud. Cada una vive en su archivo (``recursos/mando-<nombre>.js``), que se
-    apunta en ``window.MITOPIA_PANELES`` antes de que mando-nube.js arme el Centro y recibe de él sus piezas.
+    apunta en ``window.MITOPIA_PANELES`` antes de que mando-nube.js arme el Centro y recibe de él sus piezas. Salud lleva
+    además la caja «Avisos en tu celular» (``mando-celular.js``); lo demás de esos avisos lo pone el paso ``celular``.
 
 Los bloques son ``recursos/moderacion.mando.js`` y ``recursos/centro.mando.js``; los estilos, sus ``.portal.css``.
 """
@@ -20,7 +20,8 @@ from cambios import recurso
 
 BLOQUE = 'moderación'
 BLOQUE_DEL_CENTRO = 'centro'
-PESTANAS = ('mundo', 'heraldo', 'economia', 'salud')
+# Cada archivo ``mando-<nombre>.js``, en el orden en que se cargan. Todos son una pestaña menos «celular», que es una caja de Salud.
+PIEZAS = ('mundo', 'heraldo', 'economia', 'celular', 'salud')
 GUION_DEL_CENTRO = '<script src="mando-nube.js"></script>'
 ANTES_DE_LA_PESTANA = '  /* ---------- Moderación ---------- */\n'
 
@@ -118,10 +119,10 @@ def el_centro(texto: str) -> str:
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
     sitio.cambia('mando-nube.js', el_centro)
-    for pestana in PESTANAS:
-        sitio.escribe('mando-%s.js' % pestana, recurso('mando-%s.js' % pestana))
-    guiones = ''.join('<script src="mando-%s.js"></script>' % pestana for pestana in PESTANAS)
+    for pieza in PIEZAS:
+        sitio.escribe('mando-%s.js' % pieza, recurso('mando-%s.js' % pieza))
+    guiones = ''.join('<script src="mando-%s.js"></script>' % pieza for pieza in PIEZAS)
     sitio.cambia('mando.html', lambda pagina: parches.reemplaza(pagina, GUION_DEL_CENTRO, guiones + GUION_DEL_CENTRO))
     for bloque, hoja_de in ((BLOQUE, 'moderacion.portal.css'), (BLOQUE_DEL_CENTRO, 'centro.portal.css')):
         sitio.cambia(sitio.unico('portal.*.css'), lambda hoja, bloque=bloque, hoja_de=hoja_de: parches.pon_bloque(hoja, bloque, recurso(hoja_de)))
-    print('mando: cola de reportes, silencio, alertas por jugador, partidas congeladas y las pestañas %s' % ', '.join(PESTANAS))
+    print('mando: cola de reportes, silencio, alertas por jugador, partidas congeladas y las piezas %s' % ', '.join(PIEZAS))

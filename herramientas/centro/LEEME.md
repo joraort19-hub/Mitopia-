@@ -1,51 +1,108 @@
-# Reglas a la vista y moderación que responde (mejora 30)
+# Moderación y Centro de mando (versión 27.1)
 
-Aprobada por JROV el 27 de diciembre de 2026: «reglamento a la vista, respuesta a quien reporta y silencio general en el
-Centro de mando».
+Aprobado por JROV el 27 de diciembre de 2026: la mejora 30 («reglas y moderación que responde») y, de las 30 opciones para
+reforzar el Centro de mando, la 14 a la 27 y la 29.
 
-- **Reglamento** (`reglamento.html`): diez reglas talladas en el tronco del Gran Árbol, qué pasa con un reporte, qué pasa
-  si alguien rompe una regla y la lista «Tus reportes». Se lee sin cuenta y sin conexión.
-- **Respuesta a quien reporta:** al contestar JROV, una tarjeta lo dice en la página donde esté quien avisó.
-- **Cola de reportes** en el Centro de mando: primero el que más ha esperado, con cuánto lleva; arriba, cuántos esperan y
-  cuánto se tarda en contestar.
-- **Silencio general:** nadie escribe en la Plaza, los muros, los clubes ni los lemas, y los regalos y trueques van sin
-  nota. Se puede seguir jugando.
+| Opción | Qué es | Dónde se ve |
+|---|---|---|
+| Mejora 30 | Reglamento, respuesta a quien reporta, cola de reportes y silencio general | `reglamento.html` · Moderación |
+| 14, 15 | Tablero de la economía y sus palancas (tope diario, interés del Banco, premios de las ruedas) | Economía |
+| 16, 17, 18 | Alertas con medidas propias, partida congelada y copias de cada día | Moderación · ficha del jugador |
+| 19, 20, 21, 22 | Calendario de eventos, interruptores, mantenimiento y destacados | Mundo |
+| 23, 24 | Noticias escritas por JROV, encuestas y buzón | Heraldo · `noticias.html` |
+| 25, 26, 27 | Semáforo, camino de los jugadores nuevos y qué se usa | Salud |
+| 29 | Aviso en el celular: resumen de cada mañana y reporte grave | Salud |
 
 ## Los pasos, en el orden en que se corren
 
 ```
 python3 -I aplica.py reglamento   # la página y sus enlaces por todo el mundo
-python3 -I aplica.py respuesta    # la tarjeta con la respuesta y el letrero del silencio donde se escribe
-python3 -I aplica.py mando        # la cola de reportes y el silencio en el Centro de mando
+python3 -I aplica.py mundo        # lo que JROV decide y vale para todos: avisos, premio doble, cierres, destacados
+python3 -I aplica.py respuesta    # la tarjeta con la respuesta a quien reporta
+python3 -I aplica.py economia     # palancas, premio doble y libro del día
+(cd ../v268 && python3 -I aplica.py medidor)    # el tope de los juegos toma su palanca de «economia»
+python3 -I aplica.py heraldo      # noticias de JROV, encuesta y buzón
+python3 -I aplica.py conteos      # conteos anónimos y errores de las páginas
+python3 -I aplica.py mando        # el Centro de mando y sus pestañas
+python3 -I aplica.py celular      # los avisos en el celular de JROV
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
 
-Correr un paso dos veces deja lo mismo que correrlo una. Antes de publicar el sitio hay que aplicar en Supabase
-`supabase/v*-moderacion.sql`, que también se puede correr dos veces.
+Correr un paso dos veces deja lo mismo que correrlo una. Cada archivo de `cambios/` dice arriba qué deja en el sitio.
+
+## Antes de publicar el sitio: Supabase
+
+1. `supabase/v27.1.1-moderacion.sql`, `v27.1.2-centro.sql` y `v27.1.3-celular.sql`, en ese orden. También se pueden correr
+   dos veces. La tercera enciende las extensiones `pg_net` y `pg_cron`.
+2. La función `supabase/functions/avisa-celular/` (`index.js` y `empuje.js`), **sin revisión de JWT**: la llama el propio
+   servidor con un pase de un solo uso que caduca a los 10 minutos.
+
+No hay que guardar ningún secreto a mano: las llaves de los avisos se hacen en el navegador de JROV la primera vez que
+activa un dispositivo y se quedan en el Vault de Supabase.
+
+## Cómo está armado
+
+- **`MITOPIA_MUNDO` (`mundo.pref.js`) es el único que lee lo que manda el servidor** (`mundo_vigente`): silencio, cierres,
+  mantenimiento, palancas, premio doble, destacados, encuesta. Avisa con el evento `mitopia-mundo`.
+- **`$palanca(nombre, de fábrica)` y `$porDoble(qué)`** (`economia.portal.js`) son el único lugar de donde el portal saca un
+  número que JROV puede mover. Los de fábrica están en `datos/palancas.json`.
+- **`MITOPIA_CONTEOS.cuenta(clave)`** (`conteos.js`) es el único que cuenta usos. Las claves válidas las decide el servidor.
+- **Cada pestaña del Centro vive en su archivo** (`mando-<nombre>.js`) y se apunta en `window.MITOPIA_PANELES`.
 
 ## Decisiones que conviene conocer
 
-- **El que manda es el servidor.** El letrero del silencio evita que alguien escriba en balde, pero quien rechaza el texto
-  es un disparador de cada tabla. A quien administra no lo calla.
-- **Las respuestas son tres textos fijos** (`mitopia_respuestas()` en el SQL): «ya lo revisamos», «tomamos medidas» y «no
-  encontramos falta». El Centro muestra las palabras exactas que se leerán. Contestar no sanciona a nadie: eso se hace
-  antes, desde la ficha del jugador.
-- **Nunca se dice quién avisó**, ni al reportado ni en la tarjeta.
-- **No se prometen plazos.** En la cola, la espera se pone amarilla a las 24 horas y roja a los 3 días para que JROV lo
-  note; quien reportó no ve ese tiempo.
-- **Los reportes no se pierden** si se elimina la cuenta de quien fue reportado: se guarda su nombre y se contestan solos
-  con «tomamos medidas».
-- **El orden de las reglas:** primero cómo tratar a los demás (1, 2), luego lo que protege (3, 4, 5), el juego limpio
-  (6, 7), la cuenta (8, 9) y al final qué hacer si algo sale mal (10). Salen del Reglamento de la Isla que escribió JROV.
-- **Sin dibujos nuevos:** los iconos y el retrato de Don Sabio ya estaban en el sitio.
+**Manda el servidor.** Los letreros evitan que alguien escriba en balde, pero quien rechaza el texto, el regalo o el
+trueque es un disparador de cada tabla. A quien administra no lo detiene nada de esto.
+
+Reportes y Reglamento
+- Las respuestas son tres textos fijos (`mitopia_respuestas()`). El Centro muestra las palabras exactas que se leerán.
+  Contestar no sanciona a nadie: eso se hace antes, desde la ficha del jugador.
+- Nunca se dice quién avisó, ni al reportado ni en la tarjeta. No se prometen plazos: en la cola, la espera se pone
+  amarilla a las 24 horas y roja a los 3 días, y eso solo lo ve JROV.
+- Los reportes no se pierden si se elimina la cuenta reportada: se guarda su nombre y se contestan solos.
+- Las reglas salen del reglamento que JROV escribió para el Centro de Mitopía.
+
+Mundo
+- Quien juega ve un cambio en menos de un minuto, sin recargar.
+- El mantenimiento cierra las páginas, no el guardado: nadie pierde lo que ya jugó.
+- Los días de premio doble duplican también el tope diario; si no, quien ya juega mucho no ganaría nada ese día.
+- Cancelar o rechazar un trueque se puede siempre, aunque los trueques estén apagados.
+
+Economía y partidas
+- El libro cuenta desde esta versión y sin la cuenta de JROV. Los premios automáticos van en «Regalos y diarias».
+- Una partida congelada se sigue jugando, pero no regala, no cambia objetos y sale de las tablas de récords. Al
+  descongelarla, sus marcas vuelven.
+- La copia diaria guarda cómo estaba la partida antes del primer cambio del día; se conservan las últimas 10. Regresar a una
+  copia guarda antes cómo está ahora, así que también se puede deshacer.
+
+Heraldo
+- La encuesta y el buzón son de opciones fijas, sin texto libre: no hay nada que moderar ni datos que se puedan escapar.
+
+Salud y conteos
+- Se cuentan dispositivos, no personas, sin nombre, cuenta ni número que los distinga. Si el navegador pide que no lo
+  rastreen, no se cuenta nada. Lo dice Acerca de, en Privacidad.
+
+Avisos en el celular
+- Grave es acoso o datos personales; máximo 6 avisos por hora. El resumen llega a las 8:00, hora de México.
+- Los avisos no llevan nombres ni textos de nadie: se leen en la pantalla bloqueada.
+- En iPhone hay que añadir antes Mitopía a la pantalla de inicio: es regla de Apple.
+- Tocar un aviso no se salta la entrada: si la sesión se cerró, pide entrar como siempre y recuerda la pestaña.
+
+**Sin dibujos nuevos:** los iconos y retratos ya estaban en el sitio.
 
 ## Pruebas
 
 ```
-python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"      # de unidad (desde esta carpeta)
-python3 pruebas/moderacion_servidor.py                              # las reglas del servidor, en un Postgres local
-python3 pruebas/moderacion_nube.py [carpeta para las capturas]      # tres cuentas en Chromium: Luna, Sol y JROV
+python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"   # de unidad (desde esta carpeta)
+node --test pruebas/empuje.test.mjs                             # el cifrado de los avisos, con el ejemplo del RFC 8291
+python3 pruebas/moderacion_servidor.py                          # las reglas del servidor, en un Postgres local
+python3 pruebas/centro_servidor.py
+DENO=<ruta de deno> python3 pruebas/celular_servidor.py         # además, la función de los avisos de punta a punta
+pruebas/todas_las_de_navegador.sh [-c <capturas>] [revisión…]   # jugadores y JROV en Chromium, tres revisiones a la vez
 ```
 
-Las dos últimas piden el Postgres local que se describe en `../v256/LEEME.md`. La contraseña de JROV que usan es
-inventada: ninguna prueba trae la verdadera.
+Las del servidor y las de navegador piden el Postgres local que se describe en `../v256/LEEME.md`; `celular_servidor.py`,
+también Deno y `pip install cryptography`. La contraseña de JROV que usan es inventada: ninguna prueba trae la verdadera.
+
+Lo que ninguna prueba de aquí puede ver es un aviso llegando a un celular de verdad: se revisa al publicar, con el botón
+«Mandar un aviso de prueba» de la pestaña Salud.

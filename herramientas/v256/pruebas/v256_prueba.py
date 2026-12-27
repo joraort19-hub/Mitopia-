@@ -94,7 +94,8 @@ def revisa_los_archivos() -> None:
     catalogo = buscador.lee_el_catalogo(lee(next(SITIO.glob('catalogo.*.js')).name))
     faltan = [archivo for archivo, _ in catalogo['pags'] if not existe(archivo)]
     revisa('archivos: las %d páginas que ofrece el buscador existen' % len(catalogo['pags']), not faltan, faltan)
-    corridas = [(numero, texto) for numero, texto in catalogo['idx']['pag'] if sin_acentos(catalogo['pags'][numero][1]) != texto]
+    # empieza por el título; después puede llevar otras palabras con las que alguien la buscaría
+    corridas = [(numero, texto) for numero, texto in catalogo['idx']['pag'] if not texto.startswith(sin_acentos(catalogo['pags'][numero][1]))]
     revisa('archivos: en el buscador, cada texto de búsqueda apunta a su página', not corridas, corridas[:4])
     revisa('archivos: el catálogo se guarda en el navegador con la clave de la versión',
            '"ver":"%s"' % VERSION in lee(next(SITIO.glob('datos.[0-9a-f]*.js')).name))
