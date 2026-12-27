@@ -109,6 +109,7 @@ def ejecuta(opciones) -> None:
     sitio.cambia('portal.js', lambda texto: parches.aplica_cambios(texto, EN_EL_PORTAL))
     sitio.cambia(sitio.unico('marco.*.js'), lambda texto: parches.aplica_cambios(texto, EN_EL_MARCO))
     sitio.cambia('pieles.css', lambda hoja: parches.pon_bloque(hoja, 'pie', recurso('pie.pieles.css')))
+    sitio.cambia('pieles.css', lambda hoja: parches.pon_bloque(hoja, 'noticias', recurso('noticias.pieles.css')))
     sitio.cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(hoja, 'menus anchos', recurso('menus.portal.css')))
     sitio.cambia('plaza.js', lambda texto: parches.aplica_cambios(texto, EN_LA_PLAZA))
     for pagina, cambios in EN_LAS_PAGINAS.items():
