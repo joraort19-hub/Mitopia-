@@ -48,6 +48,12 @@ correr el paso lo renueva en su lugar.
 
 Esta versión va **encima de la v26.8** (el medidor del día): el bloque usa `$medidorCuentas` y `$topeDelDia`.
 
+**La página se muestra cuando los tesoros ya pintaron.** El portal guarda el contenido invisible mientras se arma
+(la clase `cargando245`) y lo muestra de golpe. Como los módulos llegan después de que el portal pinta, el bloque
+publica la promesa `$tesorosYaPintaron` y el paso `modulos` la suma a lo que el portal espera (junto con las letras y
+el catálogo). Así el sueño, la maleta, las cápsulas o el aviso de un rincón no empujan lo que ya se estaba viendo. La
+promesa se cumple siempre, también si un módulo no llega, y el portal conserva su límite de 2.4 segundos.
+
 ## Lo que comparten todos los usos (`base.js`)
 
 - **Once familias**, que salen del nombre de la pieza: relojes, alas, mochilas y cofres, luces,
@@ -166,8 +172,8 @@ cifras son de un jugador automático: **con niños no se ha medido**.
 De unidad, desde esta carpeta:
 
 ```
-python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"     # los pasos (40)
-node --test pruebas/*.test.mjs                                    # las reglas contra los 481 objetos y el bloque del portal (39)
+python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"     # los pasos (41)
+node --test pruebas/*.test.mjs                                    # las reglas contra los 481 objetos y el bloque del portal (41)
 node /opt/node-tools/node_modules/eslint/bin/eslint.js .          # revisión del código
 ```
 
@@ -179,7 +185,8 @@ NODE_PATH=/opt/node-tools/node_modules node herramientas/tesoros/pruebas/<uso>.c
 ```
 
 `<uso>` es `maleta`, `suenos`, `resonancias`, `capsulas`, `duelo`, `cofre` o `botellas`. La de las botellas tarda
-unos tres minutos: prueba el muelle con los habitantes y con un Mundo en línea de mentira.
+unos tres minutos: prueba el muelle con los habitantes y con un Mundo en línea de mentira. Todas abren la página con
+`abre()` de `escenario.cjs`, que espera a que se muestre y falla si lo hizo antes de que el módulo pintara su parte.
 
 El servidor de las botellas, en un Postgres local (cómo levantarlo está en `../v256/LEEME.md`):
 
