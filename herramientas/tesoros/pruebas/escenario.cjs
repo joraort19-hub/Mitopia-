@@ -5,7 +5,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { abreNavegador, abrePagina, esperaElPortal, cuentaDePrueba, apartaLosAvisos } = require('../../juegos3d/prueba/arnes.cjs');
+const { abreNavegador, abrePagina, soloGuardaLaPrueba, cuentaDePrueba, apartaLosAvisos } = require('../../juegos3d/prueba/arnes.cjs');
 
 // Una pieza de cada familia, con tres legendarias (capa_estelar, mago y o24_diadema_de_estrellas).
 const COLECCION = ['hada', 'murcielago', 'r_cohete_escarcha', 'o24_brujula_dorada', 'e24_peluche_oso', 'o24_reloj_de_bolsillo',
@@ -46,7 +46,7 @@ const esperaLosTesoros = (pagina, modulo) => pagina.waitForFunction(
  */
 async function abre(navegador, ruta, pantalla, { prepara = null, dato = null, modulo = '', conAvisos = false, antes = null } = {}) {
   const abierta = await abrePagina(navegador, 'ayuda.html', { ...PANTALLAS[pantalla], estado: cuentaDePrueba(), densidad: CAPTURAS ? 2 : 1, antes });
-  await esperaElPortal(abierta.pagina);
+  await soloGuardaLaPrueba(abierta.pagina);
   await cambiaLaPartida(abierta.pagina, (laPartida, coleccion) => {
     laPartida.owned = coleccion.slice();
     laPartida.coins = 50000;

@@ -87,15 +87,20 @@ async function apartaLosAvisos(pagina) {
 }
 
 /**
- * Espera a que la página termine de arrancar, antes de cambiarle la partida guardada: lo que se descarga después de
- * pintarla (los usos de los objetos, en tesoros/) también guarda, y pisaría lo que la prueba escribiera antes.
+ * Deja la página de paso para que solo la prueba cambie la partida guardada: el portal la guarda varias veces al
+ * arrancar (y los usos de los objetos, al descargarse) y pisaría lo que la prueba escriba con MITOPIA_CLASICA.
  */
-const esperaElPortal = (pagina) => pagina.waitForFunction(() => {
-  if (!window.MITOPIA_CLASICA || !window.MITOPIA_CLASICA.lee) return false;
-  const pedidos = [...document.scripts].map((guion) => (/\/tesoros\/(\w+)\.js/.exec(guion.src) || [])[1]).filter(Boolean);
-  const enMarcha = (window.MITOPIA_TESOROS || {}).enMarcha || [];
-  return pedidos.every((modulo) => enMarcha.includes(modulo));
-}, null, { timeout: 15000 });
+async function soloGuardaLaPrueba(pagina) {
+  await pagina.waitForFunction(() => window.MITOPIA_CLASICA && window.MITOPIA_CLASICA.escribe, null, { timeout: 15000 });
+  await pagina.evaluate(() => {
+    const deSiempre = Storage.prototype.setItem, nada = () => {}, escribe = window.MITOPIA_CLASICA.escribe;
+    Storage.prototype.setItem = nada;
+    window.MITOPIA_CLASICA.escribe = (...partida) => {
+      Storage.prototype.setItem = deSiempre;
+      try { return escribe(...partida); } finally { Storage.prototype.setItem = nada; }
+    };
+  });
+}
 
 /** El juego ya se puede jugar (o falló al arrancar). `marco` es la página del juego o el marco donde vive. */
 const esperaElJuego = (marco) => marco.waitForFunction(() => window.__mj && (window.__mj.estado === 'jugando' || window.__mj.error), null, { timeout: 90000 });
@@ -252,6 +257,6 @@ const JUEGOS = [
 ];
 
 module.exports = {
-  ORIGEN, SITIO, JUEGOS, SIN_BOT, abreNavegador, abrePagina, abreJuego, esperaElJuego, esperaElPortal, juegaElBot, cuentaDePrueba, apartaLosAvisos,
+  ORIGEN, SITIO, JUEGOS, SIN_BOT, abreNavegador, abrePagina, abreJuego, esperaElJuego, soloGuardaLaPrueba, juegaElBot, cuentaDePrueba, apartaLosAvisos,
   ponElOido, escucha, juegaSinDibujar,
 };

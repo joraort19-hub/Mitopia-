@@ -12,7 +12,7 @@
 //   NODE_PATH=<donde esté playwright> node pruebas/primera_pantalla.cjs [--solo <mejora>] [carpeta para las capturas]
 const fs = require('fs');
 const path = require('path');
-const { ORIGEN, abreNavegador, abrePagina, esperaElPortal, cuentaDePrueba, apartaLosAvisos } = require('../../juegos3d/prueba/arnes.cjs');
+const { ORIGEN, abreNavegador, abrePagina, soloGuardaLaPrueba, cuentaDePrueba, apartaLosAvisos } = require('../../juegos3d/prueba/arnes.cjs');
 
 const CELULAR = { ancho: 390, alto: 780, celular: true };
 const ANGOSTO = { ancho: 360, alto: 640, celular: true };
@@ -73,7 +73,7 @@ const RECIEN_LLEGADA = 'c.level=1;c.xp=0;c.clasico.visitas=2;c.clasico.tour=unde
 /** Abre el sitio con la cuenta de prueba y deja la partida como diga `cambio`. */
 async function abreConCuenta(navegador, medidas, cambio, dato = null, opciones = {}) {
   const abierta = await abrePagina(navegador, 'ayuda.html', { ...medidas, estado: cuentaDePrueba(), ...opciones });
-  await esperaElPortal(abierta.pagina);
+  await soloGuardaLaPrueba(abierta.pagina);
   await cambiaLaPartida(abierta.pagina, cambio, dato);
   return abierta;
 }
