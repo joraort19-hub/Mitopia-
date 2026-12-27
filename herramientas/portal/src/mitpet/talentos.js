@@ -1,12 +1,4 @@
-import { cuentaId } from '../cuenta/sesion.js';
-import { imagenDe } from './retrato.js';
-import { nivelDelVinculo } from './vinculo.js';
-import { busca, escapa, todos } from '../nucleo/dom.js';
-import { miles } from '../nucleo/numeros.js';
-import { consulta, DATOS } from '../nucleo/pagina.js';
-import { mitpetActivo, partida } from '../partida/partida.js';
-
-/* Talentos de especie (v25.9): cada especie tiene uno de seis talentos y a cada juego le conviene uno. El talento
+/* Talentos de especie: cada especie tiene uno de seis talentos y a cada juego le conviene uno. El talento
    cuenta cuando los dos coinciden y el vínculo con la criatura llegó al nivel 2; mejora en el 4 y en el 6 deja una
    estela. Aquí va lo que el portal sabe de eso según quién juega: en la página de cada juego (con quién se entra,
    con cuál otra criatura se podría entrar y si se entra sin talento), en el Salón de juegos (dónde cuenta el de la
@@ -16,7 +8,15 @@ import { mitpetActivo, partida } from '../partida/partida.js';
    La tabla (talentos, especies y juegos) es herramientas/juegos3d/src/datos/talentos.json: la pone aquí el paso
    «talentos» de herramientas/v259, para que el portal y los juegos lean lo mismo. Ese paso también deja en las
    páginas lo que es igual para todos (el recuadro «Talento que conviene» de cada juego y las etiquetas del Salón
-   y del Refugio); las etiquetas de aquí se escriben igual que las suyas (ver `etiqueta` en cambios/talentos.py).*/
+   y del Refugio); las etiquetas de aquí se escriben igual que las suyas (ver `etiqueta` en cambios/talentos.py). */
+import { cuentaId } from '../cuenta/sesion.js';
+import { imagenDe } from './retrato.js';
+import { nivelDelVinculo } from './vinculo.js';
+import { busca, escapa, todos } from '../nucleo/dom.js';
+import { miles } from '../nucleo/numeros.js';
+import { consulta, DATOS } from '../nucleo/pagina.js';
+import { mitpetActivo, partida } from '../partida/partida.js';
+
 export function talentos() {
   const TABLA = {
     niveles: {

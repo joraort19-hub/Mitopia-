@@ -1,3 +1,4 @@
+/* El Centro de Mitopía: el Gran Árbol, su fruto, el manantial, la playa, los rincones y los listones de deseo. */
 import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
 import { marcasDeHoy, medallas } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
@@ -204,12 +205,12 @@ export function buscaEnLaPlaya() {
   marcas['isla:playa'] = 1;
   const avance = partida.clasico;
   const suma = 1 + Math.floor(Math.random() * 3);
-  const otroSuma = 500 + Math.floor(Math.random() * 1600);
+  const monedas = 500 + Math.floor(Math.random() * 1600);
   avance.conchas = (avance.conchas | 0) + suma;
-  partida.coins += otroSuma;
+  partida.coins += monedas;
   escribeEnElDiario('Juntamos conchas en la playa.');
   return [
-    `Encontraste ${suma}${suma === 1 ? ' concha' : ' conchas'} y ${miles(otroSuma)} Mitopuntos que dejó la marea. Llevas ${avance.conchas} conchas.`,
+    `Encontraste ${suma}${suma === 1 ? ' concha' : ' conchas'} y ${miles(monedas)} Mitopuntos que dejó la marea. Llevas ${avance.conchas} conchas.`,
   ];
 }
 
@@ -302,10 +303,10 @@ export function daVidaALaIsla() {
         for (cuenta = 0; cuenta < tope; cuenta++) {
           html += `<i class="farolito" style="${enElLienzo(ramaX[0] + ((liston[0] - ramaX[0]) * (cuenta + 0.5)) / 10, ramaX[1] + ((liston[1] - ramaX[1]) * (cuenta + 0.5)) / 10 + 10)}"></i>`;
         }
-        const otroListon = puntos.listones[1];
+        const puntaDelListon = puntos.listones[1];
         const ramaY = puntos.rama[1];
         (avance.listones || []).slice(-6).forEach((liston, indice) => {
-          html += `<i class="liston l${indice % 6}${liston.ok ? ' ok' : ''}" style="${enElLienzo(otroListon[0] + ((ramaY[0] - otroListon[0]) * (indice + 0.5)) / 6, otroListon[1] + ((ramaY[1] - otroListon[1]) * (indice + 0.5)) / 6 + 8)}"></i>`;
+          html += `<i class="liston l${indice % 6}${liston.ok ? ' ok' : ''}" style="${enElLienzo(puntaDelListon[0] + ((ramaY[0] - puntaDelListon[0]) * (indice + 0.5)) / 6, puntaDelListon[1] + ((ramaY[1] - puntaDelListon[1]) * (indice + 0.5)) / 6 + 8)}"></i>`;
         });
       }
       if (cuentaId && !marcas['isla:fruto']) {
@@ -324,13 +325,13 @@ export function daVidaALaIsla() {
       });
       if (!QUIETO) {
         const claves = Object.keys(suPuntos.senderos);
-        const otroClaves = Object.keys(DATOS.esp);
-        const otroCuenta = hora >= 9 && hora < 19 ? 6 : 4;
-        for (cuenta = 0; cuenta < otroCuenta; cuenta++) {
+        const especies = Object.keys(DATOS.esp);
+        const cuantos = hora >= 9 && hora < 19 ? 6 : 4;
+        for (cuenta = 0; cuenta < cuantos; cuenta++) {
           const sendero = suPuntos.senderos[claves[Math.floor(azar() * claves.length)]];
           const desde = sendero[0];
           const hasta = sendero[sendero.length - 1];
-          const clave = otroClaves[Math.floor(azar() * otroClaves.length)];
+          const clave = especies[Math.floor(azar() * especies.length)];
           html += `<i class="habitante" title="${escapa(DATOS.esp[clave][0])}" style="--x0:${((desde[0] / suPuntos.w) * 100).toFixed(1)}%;--y0:${((desde[1] / suPuntos.h) * 100).toFixed(1)}%;--x1:${((hasta[0] / suPuntos.w) * 100).toFixed(1)}%;--y1:${((hasta[1] / suPuntos.h) * 100).toFixed(1)}%;animation-duration:${(16 + azar() * 14).toFixed(0)}s;animation-delay:-${(azar() * 12).toFixed(0)}s;background-image:url(img/criaturas/b-${clave}.webp)${hasta[0] < desde[0] ? ';--giro:-1' : ''}"></i>`;
         }
       }
@@ -348,14 +349,14 @@ export function daVidaALaIsla() {
       const fiestas = fiestasDeLaFecha();
       if (fiestas.length) {
         const fiesta = fiestas[0][0];
-        const otroTexto = /navidad|invierno|posada|nieve|reyes/.test(fiesta)
+        const adorno = /navidad|invierno|posada|nieve|reyes/.test(fiesta)
           ? 'nieve'
           : /muert|ofrenda|hallow/.test(fiesta)
             ? 'ofrenda'
             : /faro|luna|linterna/.test(fiesta)
               ? 'faroles'
               : 'picado';
-        html += `<i class="fiesta-esc fe-${otroTexto} isla-fiesta" title="Hoy: ${escapa(fiestas[0][1])}"></i>`;
+        html += `<i class="fiesta-esc fe-${adorno} isla-fiesta" title="Hoy: ${escapa(fiestas[0][1])}"></i>`;
       }
       const datos = {
         mercado: 1,

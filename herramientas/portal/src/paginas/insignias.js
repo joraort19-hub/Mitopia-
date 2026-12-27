@@ -1,3 +1,4 @@
+/* Los dibujos de escudos de antigüedad, medallas de logros e insignias de rango. */
 import { TITULOS_POR_NIVEL } from '../cuenta/progreso.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { partida } from '../partida/partida.js';

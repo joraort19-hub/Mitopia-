@@ -1,3 +1,4 @@
+/* Días, turnos, estaciones y cómo se dice cuánto falta. */
 import { dosCifras } from './numeros.js';
 
 export function claveDelDia(fecha) {
@@ -12,9 +13,9 @@ export function claveDeTurno(fecha) {
 
 export function faltaParaElTurno() {
   const fecha = new Date();
-  const otroFecha = new Date(fecha);
-  otroFecha.setHours((Math.floor(fecha.getHours() / 6) + 1) * 6, 0, 0, 0);
-  return otroFecha - fecha;
+  const siguiente = new Date(fecha);
+  siguiente.setHours((Math.floor(fecha.getHours() / 6) + 1) * 6, 0, 0, 0);
+  return siguiente - fecha;
 }
 
 export function enHorasYMinutos(milisegundos) {
@@ -40,8 +41,6 @@ export function estacion() {
 
 export const DIA = 86400000;
 
-/* v23.7 · Tu criatura: expediciones, encargos en cadena de los tenderos, personalidad y vínculo,
-   cartas de la criatura al volver y secretos en los mapas (libro de hallazgos).6. */
 export const HORA = 3600000;
 
 export const MINUTO = 60000;
@@ -58,11 +57,11 @@ export function cuantoFalta(milisegundos) {
 
 export function fechaConDias(fecha, mas) {
   try {
-    const otroFecha = new Date(String(fecha).length === 10 ? `${fecha}T12:00:00` : fecha);
+    const dia = new Date(String(fecha).length === 10 ? `${fecha}T12:00:00` : fecha);
     if (mas) {
-      otroFecha.setDate(otroFecha.getDate() + mas);
+      dia.setDate(dia.getDate() + mas);
     }
-    return otroFecha.toLocaleDateString('es-MX', {
+    return dia.toLocaleDateString('es-MX', {
       day: 'numeric',
       month: 'long',
     });
@@ -114,7 +113,6 @@ export function mesYDiaEnFrase(texto) {
   return `${+partes[1]} de ${MESES[+partes[0] - 1]}`;
 }
 
-/* ---------- clubes del barrio (en línea) ---------- */
 export function haceCuanto(fecha) {
   if (!fecha) {
     return '';
@@ -131,9 +129,6 @@ export function haceCuanto(fecha) {
   }
 }
 
-/* v24.1 · El mundo vivo en el servidor (fama, viajeros, noches especiales, fiestas, misterio y Gran Colección),
-   estatuas de la Plaza para todos y chat de texto libre en los clubes (con filtro en el servidor).
-   Con cuenta del Mundo en línea, el servidor decide cada premio; sin cuenta, todo sigue en el dispositivo.js. */
 export function zonaHoraria() {
   return new Date().getTimezoneOffset();
 }
@@ -158,6 +153,6 @@ export function sumaDiasHabiles(desde, dias) {
 }
 
 export function diaDeLaSemanaEnFrase(fecha) {
-  const otroFecha = new Date(fecha);
-  return `${DIAS_DE_LA_SEMANA[otroFecha.getDay()]} ${otroFecha.getDate()} de ${MESES[otroFecha.getMonth()]}`;
+  const dia = new Date(fecha);
+  return `${DIAS_DE_LA_SEMANA[dia.getDay()]} ${dia.getDate()} de ${MESES[dia.getMonth()]}`;
 }

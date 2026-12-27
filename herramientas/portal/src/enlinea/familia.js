@@ -1,3 +1,4 @@
+/* La cuenta familiar: el PIN del adulto y el reloj de cuánto se juega al día. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { conectaConLaNube, enPalabras, llamaAlServidor, tieneSesion } from './nube.js';
 import { alineaLasVueltas, giraEnElServidor } from './ruedas.js';
@@ -134,13 +135,13 @@ function vigilaElReloj() {
   let ult = Date.now();
   setInterval(() => {
     const ahora = Date.now();
-    const otroTope = Math.min(60, (ahora - ult) / 1000);
+    const segundos = Math.min(60, (ahora - ult) / 1000);
     ult = ahora;
     if (document.hidden) {
       return;
     }
     const reloj = relojDeHoy();
-    reloj.s += otroTope;
+    reloj.s += segundos;
     anotaElReloj(reloj);
     if (tope()) {
       horaDeDescansar(familia);

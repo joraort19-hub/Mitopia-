@@ -1,3 +1,4 @@
+/* La página Entrar: iniciar sesión, crear cuenta y el acceso de JROV. */
 import {
   bloqueados,
   cuentaPorNombre,
@@ -114,8 +115,8 @@ export function pintaEntrar() {
             return;
           }
           const cuenta = cuentaPorNombre(texto);
-          const otroTexto = `mitopia_lock:${texto.toLowerCase()}`;
-          const datos = almacen.get(otroTexto, {
+          const candado = `mitopia_lock:${texto.toLowerCase()}`;
+          const datos = almacen.get(candado, {
             n: 0,
             until: 0,
           }) || {
@@ -126,14 +127,14 @@ export function pintaEntrar() {
             return volverA('#msg-entrar', 'Demasiados intentos. Espera 5 minutos.');
           }
           if (!cuenta || huellaDeLaClave(cuenta.uid, valor, cuenta.salt) !== cuenta.hash) {
-            almacen.set(otroTexto, {
+            almacen.set(candado, {
               n: datos.n + 1,
               until: datos.n + 1 >= 5 ? Date.now() + 300000 : 0,
             });
             formEntrar.clave.value = '';
             return volverA('#msg-entrar', 'Nombre o contraseña incorrectos.');
           }
-          almacen.del(otroTexto);
+          almacen.del(candado);
           if (bloqueados().indexOf(cuenta.uid) >= 0) {
             return volverA('#msg-entrar', 'Esta cuenta está bloqueada en este dispositivo.');
           }
@@ -159,7 +160,7 @@ export function pintaEntrar() {
       evento.preventDefault();
       const texto = formCrear.nick.value.trim();
       const valor = formCrear.clave.value;
-      const otroValor = formCrear.clave2.value;
+      const repetida = formCrear.clave2.value;
       if (!esNombreValido(texto)) {
         return volverA(
           '#msg-crear',
@@ -177,7 +178,7 @@ export function pintaEntrar() {
       if (valor.length < 4) {
         return volverA('#msg-crear', 'La contraseña debe tener al menos 4 caracteres.');
       }
-      if (valor !== otroValor) {
+      if (valor !== repetida) {
         return volverA('#msg-crear', 'Las contraseñas no coinciden.');
       }
       if (!formCrear.reglas.checked) {
@@ -190,14 +191,14 @@ export function pintaEntrar() {
       falla(formCrear, true);
       setTimeout(() => {
         try {
-          const otroTexto = `L${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+          const nuevaCuenta = `L${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
           const suma = Math.random().toString(36).slice(2) + Date.now().toString(36);
           const lasCuentas = cuentas();
-          lasCuentas[otroTexto] = {
-            uid: otroTexto,
+          lasCuentas[nuevaCuenta] = {
+            uid: nuevaCuenta,
             nick: texto,
             salt: suma,
-            hash: huellaDeLaClave(otroTexto, valor, suma),
+            hash: huellaDeLaClave(nuevaCuenta, valor, suma),
             creado: Date.now(),
             terminos: TEXTOS_LEGALES,
           };
@@ -205,7 +206,7 @@ export function pintaEntrar() {
             return volverA('#msg-crear', 'No se pudo guardar la cuenta: el almacenamiento está lleno.');
           }
           almacenDePestana.del('mitopia_adm');
-          localStorage.setItem('mitopia_sesion', otroTexto);
+          localStorage.setItem('mitopia_sesion', nuevaCuenta);
           formCrear.clave.value = formCrear.clave2.value = '';
           marcaElAviso();
           location.href = `adoptar.html?aviso=${encodeURIComponent(`¡Cuenta creada! Te damos la bienvenida a Mitopía, ${texto}. Adopta tu primer Mitpet.`)}`;

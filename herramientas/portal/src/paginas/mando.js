@@ -1,3 +1,4 @@
+/* El Centro de mando de JROV, la parte de este dispositivo. Lo que toca a todos vive en los archivos mando-*.js. */
 import { bloqueados, cuentas } from '../cuenta/cuentas.js';
 import { cuentaId, soyAdmin, tieneLlaveDeMando } from '../cuenta/sesion.js';
 import { ajustesDelSitio } from '../economia/surtido.js';
@@ -140,18 +141,18 @@ export function pintaElResumenDelMando() {
     const lasCuentas = cuentas();
     const claves = Object.keys(lasCuentas);
     let cuenta = 0;
-    let otroCuenta = 0;
-    let esteCuenta = 0;
+    let tiendas = 0;
+    let visitas = 0;
     claves.forEach(clave => {
       const tabla = almacen.get(llaveDePartida(clave), null) || {};
       cuenta += tabla.coins | 0;
       if (tabla.tienda) {
-        otroCuenta++;
+        tiendas++;
       }
-      esteCuenta += (tabla.clasico && tabla.clasico.visitas) | 0;
+      visitas += (tabla.clasico && tabla.clasico.visitas) | 0;
     });
     const perf = almacen.get('mitopia_perf', {}) || {};
-    const otroClaves = Object.keys(perf)
+    const masLentas = Object.keys(perf)
       .sort((una, otra) => perf[otra][1] / perf[otra][0] - perf[una][1] / perf[una][0])
       .slice(0, 12);
     function campo(clave, numero, rotulo) {
@@ -159,7 +160,7 @@ export function pintaElResumenDelMando() {
     }
     mandoDyn.insertAdjacentHTML(
       'afterbegin',
-      `<div class="cabina"><div class="relojes">${campo('cuentas', claves.length, 20)}${campo('Mitopuntos en juego', cuenta, 10000000)}${campo('tiendas abiertas', otroCuenta, Math.max(1, claves.length))}${campo('páginas vistas', esteCuenta, 5000)}</div><div class="caja" style="margin-top:16px"><h2>Tiempos de carga medidos en este dispositivo</h2><div class="in">${otroClaves.length ? `<table class="tabla" id="tiempos"><tr><th>Página</th><th>Visitas</th><th>Promedio</th><th>Más lenta</th></tr>${otroClaves.map(clave => `<tr><td>${escapa(clave)}</td><td class="n">${perf[clave][0]}</td><td class="n">${Math.round(perf[clave][1] / perf[clave][0])} ms</td><td class="n">${Math.round(perf[clave][2])} ms</td></tr>`).join('')}</table>` : '<p>Aún no hay mediciones.</p>'}</div></div></div>`,
+      `<div class="cabina"><div class="relojes">${campo('cuentas', claves.length, 20)}${campo('Mitopuntos en juego', cuenta, 10000000)}${campo('tiendas abiertas', tiendas, Math.max(1, claves.length))}${campo('páginas vistas', visitas, 5000)}</div><div class="caja" style="margin-top:16px"><h2>Tiempos de carga medidos en este dispositivo</h2><div class="in">${masLentas.length ? `<table class="tabla" id="tiempos"><tr><th>Página</th><th>Visitas</th><th>Promedio</th><th>Más lenta</th></tr>${masLentas.map(clave => `<tr><td>${escapa(clave)}</td><td class="n">${perf[clave][0]}</td><td class="n">${Math.round(perf[clave][1] / perf[clave][0])} ms</td><td class="n">${Math.round(perf[clave][2])} ms</td></tr>`).join('')}</table>` : '<p>Aún no hay mediciones.</p>'}</div></div></div>`,
     );
   }
 }

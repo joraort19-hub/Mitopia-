@@ -1,3 +1,4 @@
+/* Las noches especiales: luna llena, lluvias de estrellas y solsticios. */
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { mundoVivo } from './vivo.js';

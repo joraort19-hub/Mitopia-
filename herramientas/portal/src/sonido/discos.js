@@ -1,11 +1,4 @@
-import { cuentaId } from '../cuenta/sesion.js';
-import { escudo } from '../mundo/tierras.js';
-import { avisaJunto, muestraLosAvisos } from '../nucleo/avisos.js';
-import { busca, escapa, todos } from '../nucleo/dom.js';
-import { DATOS, TIERRAS } from '../nucleo/pagina.js';
-import { guardaLaPartida, partida } from '../partida/partida.js';
-
-/* Los discos del Cuarto (v26.5): cada tierra tiene el suyo, con su tema completo.
+/* Los discos del Cuarto: cada tierra tiene el suyo, con su tema completo.
 
    Un disco se gana jugando los juegos donde suena su tema: los tres de la tierra o, para el del mapa del mundo, el
    Gran Tablero. No hay nada que comprar ni que reclamar: qué discos tiene un jugador se calcula de sus récords, así que
@@ -13,6 +6,12 @@ import { guardaLaPartida, partida } from '../partida/partida.js';
    (vistos) y cuál puso (suena).
 
    En el Cuarto hay un estante con los diez. Tocar uno lo pone y enciende la música; tocar el que suena lo quita. */
+import { cuentaId } from '../cuenta/sesion.js';
+import { escudo } from '../mundo/tierras.js';
+import { avisaJunto, muestraLosAvisos } from '../nucleo/avisos.js';
+import { busca, escapa, todos } from '../nucleo/dom.js';
+import { DATOS, TIERRAS } from '../nucleo/pagina.js';
+import { guardaLaPartida, partida } from '../partida/partida.js';
 
 const DISCOS = {
   isla: 'Hojas del Gran Árbol',
@@ -132,7 +131,7 @@ export function discos(paisaje) {
     pinta();
   }
   return {
-    /* Al cargar una página, después de que $paisaje empezó. */
+    /* Al cargar una página, después de que paisaje empezó. */
     empieza: function () {
       const cuarto = busca('#cuarto-dyn .cuarto');
       if (!cuentaId || !partida || !partida.clasico) return;

@@ -1,3 +1,4 @@
+/* La personalidad de cada Mitpet, sus gustos y el vínculo que crece al cuidarlo. */
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { regala } from '../economia/libro.js';
@@ -84,11 +85,11 @@ export function gustosDe(mitpet) {
   const azar = azarDe(`gusto${mitpet.species}${mitpet.born || mitpet.name}`);
   const comidas = comidasDeTienda();
   const claves = Object.keys(TIERRAS);
-  const otroClaves = Object.keys(GUSTOS_DE_CUIDADO);
+  const cuidados = Object.keys(GUSTOS_DE_CUIDADO);
   return {
     com: comidas[Math.floor(azar() * comidas.length)],
     tie: claves[Math.floor(azar() * claves.length)],
-    act: otroClaves[Math.floor(azar() * otroClaves.length)],
+    act: cuidados[Math.floor(azar() * cuidados.length)],
   };
 }
 
@@ -161,14 +162,14 @@ export function estrechaElVinculoAlCuidar(respuesta, datos, mensajes) {
 function cajaDelVinculo(clave) {
   const mitpet = partida.pets[clave];
   const vin = mitpet.vin | 0;
-  const otroClave = nivelDeVinculo(vin);
-  const sig = NIVELES_DE_VINCULO[otroClave + 1];
+  const nivel = nivelDeVinculo(vin);
+  const sig = NIVELES_DE_VINCULO[nivel + 1];
   const gustos = gustosDe(mitpet);
   const per = PERSONALIDADES[mitpet.persona] || '';
   function fila(leGusta, etiqueta, val) {
     return `<li><b>${etiqueta}:</b> ${leGusta ? escapa(val) : '<span class="nota">??? <small>(se descubre con más vínculo)</small></span>'}</li>`;
   }
-  return `<div class="caja vinculo237"><h2>${signo('corazon')} Vínculo y gustos</h2><div class="in"><p><b>${escapa(mitpet.name)} y tú:</b> ${NIVELES_DE_VINCULO[otroClave][1]}${sig ? ` · faltan ${sig[0] - vin} puntos para «${sig[1]}»` : ' · ¡el vínculo más fuerte que existe!'}</p>${barraDeAvance(sig ? vin - NIVELES_DE_VINCULO[otroClave][0] : 1, sig ? sig[0] - NIVELES_DE_VINCULO[otroClave][0] : 1)}<ol class="vin237">${NIVELES_DE_VINCULO.map((nivele, indice) => `<li class="${indice <= otroClave ? 'ok' : ''}">${nivele[1]}</li>`).join('')}</ol><ul>${per ? `<li><b>Personalidad:</b> ${escapa(per)}</li>` : ''}${fila(otroClave >= 1 || mitpet.favVista, 'Comida favorita', DATOS.com[gustos.com][0])}${fila(otroClave >= 2, 'Tierra favorita', TIERRAS[gustos.tie])}${fila(otroClave >= 3, 'Lo que más le gusta', GUSTOS_DE_CUIDADO[gustos.act])}</ul><small class="nota">El vínculo crece al darle de comer, darle cuidados, jugar partidas y salir de expedición. Con su comida favorita y lo que más le gusta crece más rápido.</small><p class="fila"><a class="btn chico" href="expediciones.html">${signo('mapa')} Expediciones</a><a class="btn chico" href="encargos.html">${signo('tienda')} Encargos de los tenderos</a></p></div></div>`;
+  return `<div class="caja vinculo237"><h2>${signo('corazon')} Vínculo y gustos</h2><div class="in"><p><b>${escapa(mitpet.name)} y tú:</b> ${NIVELES_DE_VINCULO[nivel][1]}${sig ? ` · faltan ${sig[0] - vin} puntos para «${sig[1]}»` : ' · ¡el vínculo más fuerte que existe!'}</p>${barraDeAvance(sig ? vin - NIVELES_DE_VINCULO[nivel][0] : 1, sig ? sig[0] - NIVELES_DE_VINCULO[nivel][0] : 1)}<ol class="vin237">${NIVELES_DE_VINCULO.map((nivele, indice) => `<li class="${indice <= nivel ? 'ok' : ''}">${nivele[1]}</li>`).join('')}</ol><ul>${per ? `<li><b>Personalidad:</b> ${escapa(per)}</li>` : ''}${fila(nivel >= 1 || mitpet.favVista, 'Comida favorita', DATOS.com[gustos.com][0])}${fila(nivel >= 2, 'Tierra favorita', TIERRAS[gustos.tie])}${fila(nivel >= 3, 'Lo que más le gusta', GUSTOS_DE_CUIDADO[gustos.act])}</ul><small class="nota">El vínculo crece al darle de comer, darle cuidados, jugar partidas y salir de expedición. Con su comida favorita y lo que más le gusta crece más rápido.</small><p class="fila"><a class="btn chico" href="expediciones.html">${signo('mapa')} Expediciones</a><a class="btn chico" href="encargos.html">${signo('tienda')} Encargos de los tenderos</a></p></div></div>`;
 }
 
 export function pintaElVinculo() {

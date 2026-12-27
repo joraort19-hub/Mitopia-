@@ -1,3 +1,4 @@
+/* Lo que se va juntando: medallas, avatares, experiencia, niveles y lo que se anota con solo mirar. */
 import { clasico } from './diario.js';
 import { cuentaId } from './sesion.js';
 import { regala } from '../economia/libro.js';
@@ -311,7 +312,7 @@ export function medallas() {
    Mitopía») y hasta qué paso de la mudanza ya se festejó (festejo). Va todo junto en clasico.mirado porque no es
    avance: la nube lo deja fuera de la huella con la que compara partidas (huella() en en-linea.js), así que mirar
    páginas en un aparato nunca le gana a lo que se jugó en otro y todavía no subía. Viaja con la partida en la
-   siguiente subida, y lo que se anote aquí debe poder perderse sin que nadie pierda nada.*/
+   siguiente subida, y lo que se anote aquí debe poder perderse sin que nadie pierda nada. */
 export function loMirado(partida) {
   return (partida.clasico.mirado = partida.clasico.mirado || {});
 }

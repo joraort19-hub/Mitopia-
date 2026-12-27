@@ -1,3 +1,4 @@
+/* El diario del Mitpet: una línea por cada cosa que hacen juntos, hasta cuatro al día y treinta días. */
 import { conLugar, TIERRA } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { partida } from '../partida/partida.js';

@@ -1,3 +1,4 @@
+/* El banco: depósitos, retiros, intereses y la gráfica del saldo. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { anotaEnElLibro, interesDe, interesDeHoy } from './libro.js';
 import { busca } from '../nucleo/dom.js';
@@ -82,12 +83,12 @@ export function graficaDelBanco(saldos, color) {
   const numero = Math.max.apply(0, saldos) || 1;
   const menor = Math.min.apply(0, saldos);
   const cuenta = 320;
-  const otroCuenta = 110;
+  const alto = 110;
   function enX(indice) {
     return 12 + (indice * (cuenta - 24)) / (saldos.length - 1);
   }
   function enY(saldo) {
-    return otroCuenta - 14 - ((saldo - menor) / (numero - menor || 1)) * (otroCuenta - 30);
+    return alto - 14 - ((saldo - menor) / (numero - menor || 1)) * (alto - 30);
   }
   const azar = azarDe(`cr${saldos.length}${numero}`);
   const texto = saldos
@@ -96,7 +97,7 @@ export function graficaDelBanco(saldos, color) {
         `${(enX(indice) + (azar() - 0.5) * 2).toFixed(1)},${(enY(saldo) + (azar() - 0.5) * 2).toFixed(1)}`,
     )
     .join(' ');
-  return `<svg class="crayon" viewBox="0 0 ${cuenta} ${otroCuenta}" role="img" aria-label="Gráfica: de ${miles(saldos[0])} a ${miles(saldos[saldos.length - 1])}"><path d="M10 ${otroCuenta - 12}h${cuenta - 20}M12 8v${otroCuenta - 20}" stroke="#3b2416" stroke-width="2" fill="none" stroke-linecap="round"/><polyline points="${texto}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><polyline points="${texto}" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="1 5" opacity=".7"/><text x="${cuenta - 12}" y="14" text-anchor="end" font-size="11" font-weight="700" fill="#3b2416">${miles(numero)} MP</text></svg>`;
+  return `<svg class="crayon" viewBox="0 0 ${cuenta} ${alto}" role="img" aria-label="Gráfica: de ${miles(saldos[0])} a ${miles(saldos[saldos.length - 1])}"><path d="M10 ${alto - 12}h${cuenta - 20}M12 8v${alto - 20}" stroke="#3b2416" stroke-width="2" fill="none" stroke-linecap="round"/><polyline points="${texto}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><polyline points="${texto}" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="1 5" opacity=".7"/><text x="${cuenta - 12}" y="14" text-anchor="end" font-size="11" font-weight="700" fill="#3b2416">${miles(numero)} MP</text></svg>`;
 }
 
 export function ponLaGraficaDelBanco() {

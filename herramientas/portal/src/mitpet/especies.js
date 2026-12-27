@@ -1,3 +1,4 @@
+/* La Enciclopedia de Mitpets: filtros, fichas y las especies que ya viste. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { cuerpo, DATOS, PAGINA } from '../nucleo/pagina.js';
@@ -115,8 +116,8 @@ export function enciclopedia() {
   todos('.mp245-filtros button', raiz).forEach(elemento => {
     elemento.addEventListener('click', () => {
       fil = elemento.dataset.f || '';
-      todos('.mp245-filtros button', raiz).forEach(otroElemento => {
-        otroElemento.setAttribute('aria-pressed', otroElemento === elemento ? 'true' : 'false');
+      todos('.mp245-filtros button', raiz).forEach(cadaUno => {
+        cadaUno.setAttribute('aria-pressed', cadaUno === elemento ? 'true' : 'false');
       });
       aplica();
     });

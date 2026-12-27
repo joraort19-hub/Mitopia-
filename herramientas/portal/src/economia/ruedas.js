@@ -1,3 +1,4 @@
+/* Las ruedas de la suerte: qué premia cada una, cuántas vueltas quedan hoy y cómo se pinta su página. */
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { DE_FABRICA, palanca, porDoble } from './libro.js';
@@ -89,9 +90,9 @@ export function giraLaRueda(datos, mensajes) {
     dicho = dichoDeLaRueda(lugar, 0, objeto);
   }
   if (lugar === 5) {
-    const otroObjeto = unoDe(Object.keys(DATOS.pin).filter(clave => DATOS.pin[clave][1] <= 40000));
-    da(partida, `pin:${otroObjeto}`);
-    dicho = dichoDeLaRueda(lugar, 0, otroObjeto);
+    const pincel = unoDe(Object.keys(DATOS.pin).filter(clave => DATOS.pin[clave][1] <= 40000));
+    da(partida, `pin:${pincel}`);
+    dicho = dichoDeLaRueda(lugar, 0, pincel);
   }
   if (lugar === 7) {
     avance.ruedaGrande = 1;
@@ -150,7 +151,7 @@ export function pintaRueda() {
     }
     const lista = [0, 1, 2, 3, 4, 5, 0, 1, 2, 6, 4, 7];
     const html = '<i class="moneda" aria-hidden="true"></i>';
-    const otroLista = [
+    const SIGNOS = [
       html,
       html,
       '<i class="ic ic-comida"></i>',
@@ -165,7 +166,7 @@ export function pintaRueda() {
         Rueda22.crea(
           rueda,
           dato[0],
-          lista.map(uno => `<b></b>${otroLista[uno]}`),
+          lista.map(uno => `<b></b>${SIGNOS[uno]}`),
         ),
     );
     function rotula() {
@@ -180,7 +181,7 @@ export function pintaRueda() {
     const gira = consulta.get('gira');
     if (laRueda && gira != null && partida.clasico.ruedaRes === +gira) {
       const aviso = busca('#aviso');
-      const esteLista = lista
+      const casillas = lista
         .map((uno, indice) => {
           if (uno === +gira) {
             return indice;
@@ -193,7 +194,7 @@ export function pintaRueda() {
         aviso.hidden = true;
       }
       setTimeout(() => {
-        laRueda.gira(esteLista[Math.floor(Math.random() * esteLista.length)], 4200).then(() => {
+        laRueda.gira(casillas[Math.floor(Math.random() * casillas.length)], 4200).then(() => {
           if (aviso) {
             aviso.hidden = false;
           }

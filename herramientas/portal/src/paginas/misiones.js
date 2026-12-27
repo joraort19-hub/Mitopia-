@@ -1,3 +1,4 @@
+/* Misiones del día, logros por niveles, libro de sabores y la primera hora con Don Sabio. */
 import { daExperiencia, experienciaQuePide, tituloDeNivel, TITULOS_POR_NIVEL } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { regala } from '../economia/libro.js';
@@ -10,7 +11,8 @@ import { cuantasTierras, DATOS, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { comidaAlAzar, guardaEnLaMochila, icono } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
-import { mudanzaGuion, mudanzaPremio, mudanzaTermina } from '../portada/mudanza.js';
+import { MUDANZA } from '../portada/guion-de-la-mudanza.js';
+import { mudanzaPremio, mudanzaTermina } from '../portada/mudanza.js';
 import { pedazosDeHoy } from './diarias.js';
 
 export function progreso() {
@@ -404,7 +406,7 @@ const PASOS_DE_DON_SABIO = [
     return (partida.clasico.m236.misTot | 0) > 0;
   },
 ].map((cumplido, indice) => {
-  const paso = mudanzaGuion().PASOS[indice];
+  const paso = MUDANZA.PASOS[indice];
   return [paso.titulo, paso.cuenta, paso.pagina, paso.boton, cumplido];
 });
 
@@ -570,9 +572,9 @@ export function pintaMisiones() {
   const guia = avance.guia;
   const trozo = `<div class="caja"><h2>${signo('libro')} La mudanza de tu Mitpet</h2><div class="in fila-sabio">${SABIO}<div>${guia.fin ? `<p>${guia.vet ? 'Ya conoces Mitopía de sobra, así que Don Sabio te deja explorar a tu ritmo.' : '¡Terminaron la mudanza! Tu Mitpet ya vive en Mitopía.'}</p>` : `<p>Vas en el paso <b>${guia.p + 1} de ${PASOS_DE_DON_SABIO.length}</b>: ${escapa(PASOS_DE_DON_SABIO[guia.p][0])}.</p>${guia.oculta ? '<p><button type="button" class="chico verde-b" id="guia236">Seguir con la mudanza</button></p>' : ''}`}<ol class="pasos236">${PASOS_DE_DON_SABIO.map((paso, indice) => `<li class="${guia.fin || indice < guia.p ? 'ok' : ''}">${escapa(paso[0])}</li>`).join('')}</ol></div></div></div>`;
   misionesDyn.innerHTML = `<p class="centro">${hechas === 3 ? '¡Cumpliste todas las misiones de hoy! ' : 'Tres misiones nuevas cada día. '}Cada una da Mitopuntos y experiencia.</p>${html}${cof}<p class="centro fila"><a class="btn" href="logros.html">${signo('trofeo')} Mis logros</a> <a class="btn" href="sabores.html">${signo('libro')} Libro de sabores</a></p>${sel}${trozo}`;
-  const otroGuia = busca('#guia236');
-  if (otroGuia) {
-    otroGuia.addEventListener('click', () => {
+  const laGuia = busca('#guia236');
+  if (laGuia) {
+    laGuia.addEventListener('click', () => {
       guia.oculta = 0;
       guardaLaPartida();
       location.reload();
@@ -648,13 +650,13 @@ function pistaDeCocina() {
   for (let cuenta = 0; cuenta < 60; cuenta++) {
     const opciones = tengo.length > 1 && cuenta < 40 ? tengo : todos;
     const clave = opciones[Math.floor(azar() * opciones.length)];
-    const otroClave = opciones[Math.floor(azar() * opciones.length)];
-    if (!clave || !otroClave || clave === otroClave) {
+    const conCual = opciones[Math.floor(azar() * opciones.length)];
+    if (!clave || !conCual || clave === conCual) {
       continue;
     }
-    const texto = [clave, otroClave].sort().join('+');
+    const texto = [clave, conCual].sort().join('+');
     if (!rec[texto]) {
-      return [clave, otroClave, partida.inv[clave] > 0 && partida.inv[otroClave] > 0];
+      return [clave, conCual, partida.inv[clave] > 0 && partida.inv[conCual] > 0];
     }
   }
   return null;
@@ -699,9 +701,9 @@ export function pintaSabores() {
   saboresDyn.innerHTML = `<p class="centro">Cada comida que le das a tu Mitpet queda anotada aquí. Llevas <b>${valor}</b> de ${cuantos} sabores y <b>${cuantasRecetas()}</b> recetas descubiertas en la Cocina.</p>${barraDeAvance(valor, cuantos)}${trozo}<p class="centro filtros236" role="group" aria-label="Filtrar"><button type="button" class="chico azul" data-f="">Todos</button><button type="button" class="chico gris" data-f="1">Probados (${valor})</button><button type="button" class="chico gris" data-f="0">Por probar (${cuantos - valor})</button></p>${html}<p class="centro"><a class="btn" href="cocina.html">${signo('plato')} Ir a la Cocina</a> <a class="btn" href="mercado.html">${signo('bolsa')} Ir al Supermercado</a></p>`;
   todos('.filtros236 button', saboresDyn).forEach(elemento => {
     elemento.addEventListener('click', () => {
-      todos('.filtros236 button', saboresDyn).forEach(otroElemento => {
-        otroElemento.classList.toggle('azul', otroElemento === elemento);
-        otroElemento.classList.toggle('gris', otroElemento !== elemento);
+      todos('.filtros236 button', saboresDyn).forEach(cadaUno => {
+        cadaUno.classList.toggle('azul', cadaUno === elemento);
+        cadaUno.classList.toggle('gris', cadaUno !== elemento);
       });
       const atributo = elemento.getAttribute('data-f');
       todos('.sabor236', saboresDyn).forEach(elemento => {

@@ -1,3 +1,4 @@
+/* Los muebles de autor de cada tierra, que respiran en el Cuarto. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { surtido } from '../economia/surtido.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
@@ -7,18 +8,15 @@ import { miCuarto, MUEBLES, RAREZA_DE_MUEBLE, RESPLANDORES } from './cuarto.js';
 import { partida } from '../partida/partida.js';
 
 function nombreDeLaTierra(tierra) {
-  const otroTierra = TIERRAS[tierra];
+  const datos = TIERRAS[tierra];
   if (tierra === 'isla') {
     return 'Centro de Mitopía';
-  } else if (typeof otroTierra === 'string') {
-    return otroTierra;
+  } else if (typeof datos === 'string') {
+    return datos;
   } else {
-    return (otroTierra && otroTierra[0]) || tierra;
+    return (datos && datos[0]) || tierra;
   }
 }
-
-/* v24.4 · piezas de autor de las tierras: 40 objetos nuevos de JROV (familias 7–10) con su capa de efecto que respira.
-   Se venden siempre (sin cuenta regresiva) en el puesto de su tierra y se acomodan en el Cuarto. */
 
 const MUEBLES_DE_TIERRA = MUEBLES.filter(mueble => mueble[5].indexOf('t:') === 0);
 

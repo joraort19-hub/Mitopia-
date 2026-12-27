@@ -1,3 +1,4 @@
+/* Busca en las tablas de páginas y de acciones, y las hace. */
 import { ACCIONES } from '../acciones.js';
 import { PAGINAS } from '../paginas.js';
 import { intenta } from './intenta.js';

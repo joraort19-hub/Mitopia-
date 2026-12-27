@@ -1,3 +1,4 @@
+/* El pasaporte del viajero, los avatares y la credencial. */
 import { COLORES_DE_EMBLEMA, cuentas, emblemaDe, FORMAS_DE_EMBLEMA, SIGNOS_DE_EMBLEMA } from './cuentas.js';
 import { clasico } from './diario.js';
 import { LOGROS, medallas, tituloDeNivel } from './progreso.js';

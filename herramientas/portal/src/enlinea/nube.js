@@ -1,3 +1,4 @@
+/* Hablar con la nube (en-linea.js): esperarla, llamar a sus funciones y saber si la cuenta está bloqueada. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { cuerpo, PAGINA } from '../nucleo/pagina.js';

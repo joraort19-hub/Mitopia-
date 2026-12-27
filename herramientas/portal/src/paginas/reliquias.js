@@ -1,3 +1,4 @@
+/* Las reliquias del misterio del Gran Árbol. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { albumesDeLaColeccion, porCientoDe } from '../mundo/coleccion.js';
 import { mundoVivo } from '../mundo/vivo.js';

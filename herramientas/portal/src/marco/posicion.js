@@ -1,3 +1,4 @@
+/* Quedarse donde estabas: al volver, al recargar y después de una acción, la página regresa a la misma altura. */
 import { mismoSalvoLaCuenta } from './instante.js';
 import { avisoDeAccion } from '../nucleo/avisos.js';
 
@@ -88,7 +89,7 @@ export function vuelve() {
   if (!datos || datos.p !== location.pathname || Date.now() - datos.t > 20000 || !(datos.y > 40)) {
     return;
   }
-  /* v24.7: si hay ancla (el botón que tocaste), la posición la pone restaura() al revelar, por elemento y no por píxeles */
+  /* Si hay ancla (el botón que tocaste), la posición la pone restaura() al revelar, por elemento y no por píxeles */
   try {
     const ultima = JSON.parse(sessionStorage.getItem(LLAVE_DE_POSICION) || '{}').__ult;
     if (ultima && ultima.p === location.pathname && Date.now() - ultima.ts < 20000 && ultima.v && ultima.v.r) {
@@ -114,7 +115,7 @@ export function vuelve() {
   }
 }
 
-/* v24.6: la posición al recargar o volver la pone el portal, no el navegador: el navegador la ponía antes de que la página estuviera completa y quedaba unos píxeles (o media página) movida */
+/* La posición al recargar o volver la pone el portal, no el navegador: el navegador la ponía antes de que la página estuviera completa y quedaba unos píxeles (o media página) movida */
 let vuelveAEsta = 0;
 
 const LLAVE_DE_POSICION = 'mitopia_pos246';
@@ -134,25 +135,25 @@ export function recuerdaLaPosicion() {
   addEventListener('pagehide', () => {
     try {
       const datos = JSON.parse(sessionStorage.getItem(LLAVE_DE_POSICION) || '{}');
-      const otroDatos = {
+      const ancla = {
         y: Math.round(scrollY),
       };
       let elemento = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
       elemento = elemento && bloqueFijo(elemento);
       if (elemento && elemento !== document.body && elemento !== document.documentElement) {
-        otroDatos.r = rutaDe(elemento);
-        otroDatos.t = Math.round(alturaDe(elemento) - scrollY);
-        otroDatos.f = textoDe(elemento);
+        ancla.r = rutaDe(elemento);
+        ancla.t = Math.round(alturaDe(elemento) - scrollY);
+        ancla.f = textoDe(elemento);
       }
       delete datos[claveDePosicion()];
-      datos[claveDePosicion()] = otroDatos;
-      let esteDatos = otroDatos;
+      datos[claveDePosicion()] = ancla;
+      let queGuarda = ancla;
       const toque = window.__toque247;
       if (toque && Date.now() - toque.t < 5000 && toque.e.isConnected) {
         const recuadro = toque.e.getBoundingClientRect();
         if (recuadro.height && recuadro.bottom > 0 && recuadro.top < innerHeight) {
-          esteDatos = {
-            y: otroDatos.y,
+          queGuarda = {
+            y: ancla.y,
             r: rutaDe(toque.e),
             t: Math.round(alturaDe(toque.e) - scrollY),
             f: textoDe(toque.e),
@@ -163,7 +164,7 @@ export function recuerdaLaPosicion() {
         delete datos.__ult;
         datos.__ult = {
           p: location.pathname,
-          v: esteDatos,
+          v: queGuarda,
           ts: Date.now(),
         };
       }
@@ -174,7 +175,7 @@ export function recuerdaLaPosicion() {
       sessionStorage.setItem(LLAVE_DE_POSICION, JSON.stringify(datos));
     } catch (error) {}
   });
-  /* v24.7: el botón que tocaste es el ancla si la acción vuelve a esta misma página */
+  /* El botón que tocaste es el ancla si la acción vuelve a esta misma página */
   addEventListener(
     'click',
     evento => {
@@ -213,9 +214,9 @@ function rutaDe(elemento) {
     }
     const texto = `${elemento.tagName}.${elemento.classList[0] || ''}`;
     let cuenta = 0;
-    let previousElementSibling = elemento;
-    while ((previousElementSibling = previousElementSibling.previousElementSibling)) {
-      if (`${previousElementSibling.tagName}.${previousElementSibling.classList[0] || ''}` === texto) {
+    let anterior = elemento;
+    while ((anterior = anterior.previousElementSibling)) {
+      if (`${anterior.tagName}.${anterior.classList[0] || ''}` === texto) {
         cuenta++;
       }
     }
@@ -291,7 +292,7 @@ export function vuelveALaPosicion() {
   try {
     tabla = JSON.parse(sessionStorage.getItem(LLAVE_DE_POSICION) || '{}');
   } catch (error) {}
-  /* v24.7: una acción que vuelve a la misma página con su aviso (guardar, me gusta, cocinar, colgar un listón…) te deja donde estabas; el aviso flota abajo */
+  /* Una acción que vuelve a la misma página con su aviso (guardar, me gusta, cocinar, colgar un listón…) te deja donde estabas; el aviso flota abajo */
   if (html === 'navigate') {
     const busqueda = new URLSearchParams(location.search);
     const ultima = tabla.__ult;
@@ -320,22 +321,22 @@ export function vuelveALaPosicion() {
   }
   if (guardada.r) {
     let elemento = buscaPorRuta(guardada.r);
-    /* v24.7: si arriba apareció algo nuevo (tu listón, una receta) el camino cambia: se busca el mismo elemento por su texto dentro del mismo bloque, el más cercano a donde estaba */
+    /* Si arriba apareció algo nuevo (tu listón, una receta) el camino cambia: se busca el mismo elemento por su texto dentro del mismo bloque, el más cercano a donde estaba */
     const enSuLugar = elemento;
     if ((!elemento || textoDe(elemento) !== guardada.f) && guardada.f) {
       elemento = null;
-      const otroElemento =
+      const contenedor =
         typeof guardada.r[0] === 'string' ? document.getElementById(guardada.r[0].slice(1)) : document.body;
       const fin = guardada.r[guardada.r.length - 1];
       const parte = fin && typeof fin !== 'string' ? fin[0].split('.')[0] : '';
-      if (otroElemento && parte) {
+      if (contenedor && parte) {
         let cuenta = 1000000000;
-        [].forEach.call(otroElemento.getElementsByTagName(parte), otroElemento => {
-          if (textoDe(otroElemento) === guardada.f) {
-            const distancia = Math.abs(alturaDe(otroElemento) - guardada.t - alto);
+        [].forEach.call(contenedor.getElementsByTagName(parte), parecido => {
+          if (textoDe(parecido) === guardada.f) {
+            const distancia = Math.abs(alturaDe(parecido) - guardada.t - alto);
             if (distancia < cuenta) {
               cuenta = distancia;
-              elemento = otroElemento;
+              elemento = parecido;
             }
           }
         });

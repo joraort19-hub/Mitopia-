@@ -1,3 +1,4 @@
+/* Los mapas: sus zonas que se tocan, los letreros, el ambiente de cada tierra y el acercamiento al entrar. */
 import { clasico } from '../cuenta/diario.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { busca, todos } from '../nucleo/dom.js';
@@ -13,7 +14,7 @@ export function preparaLosMapas() {
       const atributo = +elemento.getAttribute('height') || numero / 2;
       const padre = elemento.parentNode;
       const elementos = todos('area', dentroDe);
-      let esteCuenta = 0;
+      let anchoAnterior = 0;
       elementos.forEach(elemento => {
         elemento.dataset.orig = elemento.coords;
         elemento.removeAttribute('title');
@@ -40,29 +41,29 @@ export function preparaLosMapas() {
           etiqueta.className = 'luz';
           etiqueta.style.cssText = `left:${(etq[0] / numero) * 100}%;top:${(etq[1] / atributo) * 100}%;width:${(etq[2] / numero) * 100}%;height:${(etq[3] / atributo) * 100}%;border-radius:${((etq[4] / etq[2]) * 100).toFixed(2)}%/${((etq[4] / etq[3]) * 100).toFixed(2)}%`;
         } else {
-          const otroLista = elemento.dataset.orig.split(',').map(Number);
+          const medidas = elemento.dataset.orig.split(',').map(Number);
           let inicioX;
           let inicioY;
           let suma;
-          let otroSuma;
-          let esteLista;
-          let listaDeAqui;
+          let finY;
+          let equis;
+          let yes;
           if (elemento.shape === 'circle') {
-            inicioX = otroLista[0] - otroLista[2];
-            inicioY = otroLista[1] - otroLista[2];
-            suma = otroLista[0] + otroLista[2];
-            otroSuma = otroLista[1] + otroLista[2];
+            inicioX = medidas[0] - medidas[2];
+            inicioY = medidas[1] - medidas[2];
+            suma = medidas[0] + medidas[2];
+            finY = medidas[1] + medidas[2];
           } else {
-            esteLista = otroLista.filter((cada, indice) => indice % 2 === 0);
-            listaDeAqui = otroLista.filter((cada, indice) => indice % 2 === 1);
-            inicioX = Math.min.apply(0, esteLista);
-            suma = Math.max.apply(0, esteLista);
-            inicioY = Math.min.apply(0, listaDeAqui);
-            otroSuma = Math.max.apply(0, listaDeAqui);
+            equis = medidas.filter((cada, indice) => indice % 2 === 0);
+            yes = medidas.filter((cada, indice) => indice % 2 === 1);
+            inicioX = Math.min.apply(0, equis);
+            suma = Math.max.apply(0, equis);
+            inicioY = Math.min.apply(0, yes);
+            finY = Math.max.apply(0, yes);
           }
           etiqueta.className = 'luz flota';
           etiqueta.textContent = alt.split(' · ')[0];
-          etiqueta._b = [inicioX, inicioY, suma, otroSuma];
+          etiqueta._b = [inicioX, inicioY, suma, finY];
           etiqueta.style.left = `${((inicioX + suma) / 2 / numero) * 100}%`;
           etiqueta.style.top = `${(inicioY / atributo) * 100}%`;
         }
@@ -72,60 +73,60 @@ export function preparaLosMapas() {
           lista.push([etq[0], etq[1], etq[0] + etq[2], etq[1] + etq[3]]);
         }
       });
-      function acomodaLosLetreros(otroElemento) {
+      function acomodaLosLetreros(cual) {
         const escala = elemento.clientWidth / numero;
-        if (!escala || !otroElemento._b) {
+        if (!escala || !cual._b) {
           return;
         }
-        otroElemento.style.fontSize = `${Math.max(8.5, Math.min(14.5, escala * 15))}px`;
-        otroElemento.style.padding = `${Math.max(1, escala * 2 * 1.4)}px ${Math.max(5, escala * 10)}px`;
-        const caja = otroElemento._b;
-        const ancho = otroElemento.offsetWidth / escala;
-        const alto = otroElemento.offsetHeight / escala;
+        cual.style.fontSize = `${Math.max(8.5, Math.min(14.5, escala * 15))}px`;
+        cual.style.padding = `${Math.max(1, escala * 2 * 1.4)}px ${Math.max(5, escala * 10)}px`;
+        const caja = cual._b;
+        const ancho = cual.offsetWidth / escala;
+        const alto = cual.offsetHeight / escala;
         const margen = 5 / escala;
         const centroX = (caja[0] + caja[2]) / 2;
         const centroY = (caja[1] + caja[3]) / 2;
-        const otroLista = [
+        const opciones = [
           [centroX, caja[1] - margen - alto],
           [centroX, caja[3] + margen],
           [caja[0] - margen - ancho / 2, centroY - alto / 2],
           [caja[2] + margen + ancho / 2, centroY - alto / 2],
           [centroX, centroY - alto / 2],
         ];
-        let esteLista = null;
+        let mejor = null;
         let cuenta = 1000000000;
-        otroLista.forEach((cada, indice) => {
+        opciones.forEach((cada, indice) => {
           const tope = Math.min(Math.max(cada[0], ancho / 2 + 2), numero - ancho / 2 - 2);
-          const otroTope = Math.min(Math.max(cada[1], 1), atributo - alto - 1);
-          let suma = Math.abs(otroTope - cada[1]) * ancho * 3 + indice;
+          const arriba = Math.min(Math.max(cada[1], 1), atributo - alto - 1);
+          let suma = Math.abs(arriba - cada[1]) * ancho * 3 + indice;
           for (let vuelta = 0; vuelta < lista.length; vuelta++) {
             const uno = lista[vuelta];
             const encimaX = Math.min(tope + ancho / 2, uno[2] + 2) - Math.max(tope - ancho / 2, uno[0] - 2);
-            const encimaY = Math.min(otroTope + alto, uno[3] + 2) - Math.max(otroTope, uno[1] - 2);
+            const encimaY = Math.min(arriba + alto, uno[3] + 2) - Math.max(arriba, uno[1] - 2);
             if (encimaX > 0 && encimaY > 0) {
               suma += encimaX * encimaY * 4;
             }
           }
           if (suma < cuenta) {
             cuenta = suma;
-            esteLista = [tope, otroTope];
+            mejor = [tope, arriba];
           }
         });
-        otroElemento.style.left = `${(esteLista[0] / numero) * 100}%`;
-        otroElemento.style.top = `${(esteLista[1] / atributo) * 100}%`;
+        cual.style.left = `${(mejor[0] / numero) * 100}%`;
+        cual.style.top = `${(mejor[1] / atributo) * 100}%`;
       }
       function acercaLaVista(clave) {
         if (clave && tabla[clave]) {
           acomodaLosLetreros(tabla[clave]);
         }
-        for (const otroClave in tabla) {
-          tabla[otroClave].classList.toggle('on', otroClave === clave);
+        for (const una in tabla) {
+          tabla[una].classList.toggle('on', una === clave);
         }
       }
       function mide() {
         const ancho = elemento.clientWidth;
-        if (!!ancho && ancho !== esteCuenta) {
-          esteCuenta = ancho;
+        if (!!ancho && ancho !== anchoAnterior) {
+          anchoAnterior = ancho;
           const escala = ancho / numero;
           elementos.forEach(elemento => {
             elemento.coords = elemento.dataset.orig
@@ -357,7 +358,7 @@ function tierraDeLaPagina() {
 
 /* ---------- mapas con vida ---------- */
 /* Cada mapa se ve igual a cualquier hora y cualquier día: la ilustración tal cual, con las partículas de su tierra.
-   (v25.6: se quitaron los estados del tiempo y el tinte de noche, que oscurecían los dibujos.)*/
+   Los estados del tiempo y el tinte de noche se quitaron porque oscurecían los dibujos. */
 const PARTICULAS = {
   hojas: ['hoja', 14, 'cae'],
   nieve: ['copo', 26, 'cae'],

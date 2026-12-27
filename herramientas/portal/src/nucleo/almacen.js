@@ -1,12 +1,13 @@
+/* localStorage y sessionStorage sin sustos: si el navegador no deja guardar, el portal sigue. */
 import {
   borraEnCrudo,
-  descomprime,
   escribeEnCrudo,
   escribePartidaDe,
   firmasDePartes,
   leePartidaDe,
   PARTES,
 } from '../partida/almacen.js';
+import { descomprime } from '../partida/compresion.js';
 
 const ES_PARTIDA = /^mitopia_v1:[^:]+$/;
 export const ES_PARTE = /^mitopia_v1:[^:]+:[a-z]+$/;

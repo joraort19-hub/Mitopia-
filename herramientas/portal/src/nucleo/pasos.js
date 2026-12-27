@@ -1,3 +1,4 @@
+/* Los pasos que se dan en todas las páginas después de pintarlas. */
 import { preferencias } from '../cuenta/preferencias.js';
 import { tituloDeNivel } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
@@ -32,7 +33,7 @@ import { adornaElEstandarte, luzDelDia } from '../mundo/fiestas.js';
 import { daVidaALaIsla } from '../mundo/isla.js';
 import { nieblaDelMundo } from '../mundo/mapas.js';
 import { vistePinata } from '../paginas/diarias.js';
-import { comprime, descomprime } from '../partida/almacen.js';
+import { comprime, descomprime } from '../partida/compresion.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
 import { heraldoTuyo } from '../portada/portada.js';
 import { sonido } from '../sonido/efectos.js';
@@ -210,13 +211,13 @@ export function respondeALosGestos() {
     const lista = todos('#abajo a').map(elemento => elemento.getAttribute('href'));
     const texto = location.pathname.split('/').pop() || 'index.html';
     const lugar = lista.indexOf(texto);
-    let otroLista = null;
+    let empezo = null;
     if (lista.length) {
       addEventListener(
         'touchstart',
         evento => {
           const touche = evento.touches[0];
-          otroLista =
+          empezo =
             evento.touches.length === 1 &&
             !evento.target.closest('.mapa,.pano-v,.tabla-rueda,input,select,textarea,canvas,#applet')
               ? [touche.clientX, touche.clientY]
@@ -229,11 +230,11 @@ export function respondeALosGestos() {
       addEventListener(
         'touchend',
         evento => {
-          if (otroLista) {
-            const otroEvento = evento.changedTouches[0];
-            const dx = otroEvento.clientX - otroLista[0];
-            const dy = otroEvento.clientY - otroLista[1];
-            otroLista = null;
+          if (empezo) {
+            const dedo = evento.changedTouches[0];
+            const dx = dedo.clientX - empezo[0];
+            const dy = dedo.clientY - empezo[1];
+            empezo = null;
             if (!(Math.abs(dx) < 90) && !(Math.abs(dy) > 50)) {
               const cuenta =
                 lugar < 0 ? (dx < 0 ? 0 : lista.length - 1) : (lugar + (dx < 0 ? 1 : -1) + lista.length) % lista.length;

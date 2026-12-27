@@ -1,3 +1,4 @@
+/* Comidas, pinceles y accesorios: qué son, cuánto valen, darlos y quitarlos. */
 import { escapa } from '../nucleo/dom.js';
 import { DATOS } from '../nucleo/pagina.js';
 import { partida } from './partida.js';
@@ -5,21 +6,21 @@ import { tesorosEjemplares, tesorosHistoria } from '../tesoros/tesoros.js';
 
 export function queEs(cosa) {
   const parte = cosa.slice(0, 3);
-  let otroParte = cosa.slice(4);
-  if (parte === 'pin' && DATOS.pinM && DATOS.pinM[otroParte]) {
-    otroParte = DATOS.pinM[otroParte];
+  let id = cosa.slice(4);
+  if (parte === 'pin' && DATOS.pinM && DATOS.pinM[id]) {
+    id = DATOS.pinM[id];
   }
   return {
     t: parte,
-    id: otroParte,
-    r: (parte === 'acc' ? DATOS.acc || {} : parte === 'com' ? DATOS.com : DATOS.pin)[otroParte],
+    id: id,
+    r: (parte === 'acc' ? DATOS.acc || {} : parte === 'com' ? DATOS.com : DATOS.pin)[id],
   };
 }
 
 export function nombreDe(cosa) {
-  const otroCosa = queEs(cosa);
-  if (otroCosa.r) {
-    return otroCosa.r[0];
+  const objeto = queEs(cosa);
+  if (objeto.r) {
+    return objeto.r[0];
   } else {
     return 'objeto';
   }
@@ -51,38 +52,38 @@ export function icono(tipo, id, ancho) {
 }
 
 export function iconoDe(cosa, ancho) {
-  const otroCosa = queEs(cosa);
-  return icono(otroCosa.t, otroCosa.id, ancho);
+  const objeto = queEs(cosa);
+  return icono(objeto.t, objeto.id, ancho);
 }
 
 export function tiene(suPartida, cosa) {
-  const otroCosa = queEs(cosa);
-  if (otroCosa.t === 'acc') {
-    return suPartida.owned.indexOf(otroCosa.id) >= 0;
-  } else if (otroCosa.t === 'com') {
-    return (suPartida.inv[otroCosa.id] | 0) > 0;
+  const objeto = queEs(cosa);
+  if (objeto.t === 'acc') {
+    return suPartida.owned.indexOf(objeto.id) >= 0;
+  } else if (objeto.t === 'com') {
+    return (suPartida.inv[objeto.id] | 0) > 0;
   } else {
-    return (suPartida.brushes[otroCosa.id] | 0) > 0;
+    return (suPartida.brushes[objeto.id] | 0) > 0;
   }
 }
 
 export function quita(suPartida, cosa) {
-  const otroCosa = queEs(cosa);
-  if (otroCosa.t === 'acc') {
-    const lugar = suPartida.owned.indexOf(otroCosa.id);
+  const objeto = queEs(cosa);
+  if (objeto.t === 'acc') {
+    const lugar = suPartida.owned.indexOf(objeto.id);
     if (lugar < 0) {
       return false;
     } else {
       suPartida.owned.splice(lugar, 1);
-      suPartida.galeria = suPartida.galeria.filter(cada => cada !== otroCosa.id);
+      suPartida.galeria = suPartida.galeria.filter(cada => cada !== objeto.id);
       return true;
     }
   }
-  const mochila = otroCosa.t === 'com' ? suPartida.inv : suPartida.brushes;
-  if (mochila[otroCosa.id] > 0) {
-    mochila[otroCosa.id]--;
-    if (mochila[otroCosa.id] <= 0) {
-      delete mochila[otroCosa.id];
+  const mochila = objeto.t === 'com' ? suPartida.inv : suPartida.brushes;
+  if (mochila[objeto.id] > 0) {
+    mochila[objeto.id]--;
+    if (mochila[objeto.id] <= 0) {
+      delete mochila[objeto.id];
     }
     return true;
   } else {
@@ -91,17 +92,17 @@ export function quita(suPartida, cosa) {
 }
 
 export function da(suPartida, cosa) {
-  const otroCosa = queEs(cosa);
-  if (otroCosa.t === 'acc') {
-    if (suPartida.owned.indexOf(otroCosa.id) >= 0) {
+  const objeto = queEs(cosa);
+  if (objeto.t === 'acc') {
+    if (suPartida.owned.indexOf(objeto.id) >= 0) {
       return false;
     } else {
-      suPartida.owned.push(otroCosa.id);
+      suPartida.owned.push(objeto.id);
       return true;
     }
   }
-  const mochila = otroCosa.t === 'com' ? suPartida.inv : suPartida.brushes;
-  mochila[otroCosa.id] = (mochila[otroCosa.id] | 0) + 1;
+  const mochila = objeto.t === 'com' ? suPartida.inv : suPartida.brushes;
+  mochila[objeto.id] = (mochila[objeto.id] | 0) + 1;
   return true;
 }
 
@@ -128,14 +129,14 @@ export function todoLoQueTiene(suPartida) {
 export const RAREZAS = ['Normal', 'Poco común', 'Raro', 'Muy raro', 'Legendario'];
 
 export function pedazoDe(clave) {
-  const otroClave = DATOS.platoDe && DATOS.platoDe[clave];
-  if (!otroClave) {
+  const plato = DATOS.platoDe && DATOS.platoDe[clave];
+  if (!plato) {
     return null;
   }
-  for (let premios = DATOS.platos[otroClave][1], cuenta = 0; cuenta < premios.length; cuenta++) {
+  for (let premios = DATOS.platos[plato][1], cuenta = 0; cuenta < premios.length; cuenta++) {
     if (premios[cuenta][0] === clave) {
       return {
-        plato: otroClave,
+        plato: plato,
         tier: premios[cuenta][1],
       };
     }

@@ -1,3 +1,4 @@
+/* El jardín: sembrar y cosechar. */
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { busca } from '../nucleo/dom.js';
@@ -43,13 +44,13 @@ export function cosecha(datos) {
   }
   const azar = azarDe(`fruto${siembra.s}`);
   const comida = comidaAlAzar(azar);
-  const otroComida = comidaAlAzar(azar);
+  const segunda = comidaAlAzar(azar);
   guardaEnLaMochila(comida);
-  guardaEnLaMochila(otroComida);
+  guardaEnLaMochila(segunda);
   jardin[numero] = null;
   avance.cosechas = (avance.cosechas | 0) + 1;
   escribeEnElDiario('Cosechamos en el jardín.');
-  return [`¡Cosecha! Tu planta dio ${DATOS.com[comida][0]} y ${DATOS.com[otroComida][0]}.`];
+  return [`¡Cosecha! Tu planta dio ${DATOS.com[comida][0]} y ${DATOS.com[segunda][0]}.`];
 }
 
 export function pintaJardin() {
@@ -64,9 +65,9 @@ export function pintaJardin() {
       .map(clave => {
         const maceta = jardin[clave];
         const cuenta = maceta ? Date.now() - maceta.t : 0;
-        const otroCuenta = maceta ? (cuenta < DIA ? 1 : cuenta < LO_QUE_TARDA ? 2 : 3) : 0;
+        const etapa = maceta ? (cuenta < DIA ? 1 : cuenta < LO_QUE_TARDA ? 2 : 3) : 0;
         const tope = maceta ? Math.max(0, Math.ceil((LO_QUE_TARDA - cuenta) / 3600000)) : 0;
-        return `<div class="maceta e${otroCuenta}"><div class="planta" role="img" aria-label="${['Maceta vacía', 'Brote', 'Planta creciendo', 'Planta con fruto'][otroCuenta]}"><i></i><i></i><i></i></div><b>${['Vacía', 'Brote', 'Creciendo', '¡Con fruto!'][otroCuenta]}</b>${otroCuenta === 0 ? `<a class="btn chico verde-b" href="jardin.html?accion=sembrar&n=${clave}">Sembrar (2,500 MP)</a>` : otroCuenta === 3 ? `<a class="btn chico azul" href="jardin.html?accion=cosechar&n=${clave}">Cosechar</a>` : `<small>Faltan unas ${tope} h</small>`}</div>`;
+        return `<div class="maceta e${etapa}"><div class="planta" role="img" aria-label="${['Maceta vacía', 'Brote', 'Planta creciendo', 'Planta con fruto'][etapa]}"><i></i><i></i><i></i></div><b>${['Vacía', 'Brote', 'Creciendo', '¡Con fruto!'][etapa]}</b>${etapa === 0 ? `<a class="btn chico verde-b" href="jardin.html?accion=sembrar&n=${clave}">Sembrar (2,500 MP)</a>` : etapa === 3 ? `<a class="btn chico azul" href="jardin.html?accion=cosechar&n=${clave}">Cosechar</a>` : `<small>Faltan unas ${tope} h</small>`}</div>`;
       })
       .join(
         '',

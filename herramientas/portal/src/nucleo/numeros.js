@@ -1,3 +1,4 @@
+/* Cifras, azar que se repite (el mismo texto da siempre la misma suerte) y huellas cortas. */
 export function acota(valor, minimo, maximo) {
   return Math.max(minimo, Math.min(maximo, valor));
 }
@@ -12,8 +13,8 @@ export function enteroAlAzar(minimo, maximo) {
 
 export function azarDe(texto) {
   let cuenta = 2166136261;
-  for (let otroCuenta = 0; otroCuenta < texto.length; otroCuenta++) {
-    cuenta ^= texto.charCodeAt(otroCuenta);
+  for (let lugar = 0; lugar < texto.length; lugar++) {
+    cuenta ^= texto.charCodeAt(lugar);
     cuenta = Math.imul(cuenta, 16777619);
   }
   return function () {
@@ -27,8 +28,8 @@ export function azarDe(texto) {
 export function huellaDe(texto) {
   let cuenta = 2166136261;
   let segunda = -1623754710;
-  for (let otroCuenta = 0; otroCuenta < texto.length; otroCuenta++) {
-    const codigo = texto.charCodeAt(otroCuenta);
+  for (let lugar = 0; lugar < texto.length; lugar++) {
+    const codigo = texto.charCodeAt(lugar);
     cuenta = Math.imul(cuenta ^ codigo, 16777619);
     segunda = Math.imul(segunda ^ codigo, 2246822519);
   }
@@ -47,7 +48,7 @@ export function dosCifras(numero) {
   return `0${numero}`.slice(-2);
 }
 
-/* (v24.1) el mismo hash FNV-1a que usa el servidor: la hora dorada y los viajeros coinciden en los dos lados */
+/* El mismo hash FNV-1a que usa el servidor: la hora dorada y los viajeros coinciden en los dos lados */
 export function huellaFnv(texto) {
   let cuenta = 2166136261;
   for (let lugar = 0; lugar < texto.length; lugar++) {

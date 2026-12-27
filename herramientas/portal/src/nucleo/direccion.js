@@ -1,3 +1,4 @@
+/* Las direcciones de Mitopía y la puerta de las acciones: solo cuentan las que se piden desde Mitopía misma. */
 import { cambiaLaConsulta, consulta } from './pagina.js';
 
 /* Lo único de la dirección que dice qué se está viendo; lo demás son acciones y avisos de una sola vez. */
@@ -12,7 +13,6 @@ export function vuelveA(pagina, aviso, esMalo, mas) {
   location.replace(direccion.href);
 }
 
-/* ---------- v25.1 · blindaje ---------- */
 /* Puerta de acciones: una acción (?accion=…) o un aviso (?aviso=…) solo cuentan cuando la visita viene de Mitopía misma
    (de una página del portal, o de un botón o formulario que se tocó aquí hace un momento). Un enlace llegado de fuera
    (un mensaje, otra página, un correo) abre la página sin hacer nada en la cuenta. */
@@ -110,8 +110,8 @@ function marcaElFormulario(elemento) {
   if (!elemento || !elemento.querySelector) {
     return;
   }
-  const otroElemento = elemento.querySelector('[name="accion"]');
-  if (!otroElemento) {
+  const campo = elemento.querySelector('[name="accion"]');
+  if (!campo) {
     return;
   }
   let direccion;
@@ -121,7 +121,7 @@ function marcaElFormulario(elemento) {
     return;
   }
   if (direccion.origin === location.origin) {
-    marcaElPase(direccion.pathname, otroElemento.value);
+    marcaElPase(direccion.pathname, campo.value);
   }
 }
 

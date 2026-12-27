@@ -1,3 +1,4 @@
+/* El álbum de estampas de las tierras. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { conLugar, dibujoDeTierra, paginaDeTierra, TIERRAS } from '../nucleo/pagina.js';

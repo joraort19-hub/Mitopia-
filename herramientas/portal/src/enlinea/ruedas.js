@@ -1,3 +1,4 @@
+/* Con cuenta del Mundo en línea, el premio de las ruedas lo sortea el servidor. */
 import { daExperiencia } from '../cuenta/progreso.js';
 import { claveDeRueda, dichoDeLaRueda, VUELTAS_AL_DIA, vueltasDeHoy } from '../economia/ruedas.js';
 import {
@@ -53,8 +54,8 @@ export function giraEnElServidor() {
       busqueda.set('mal', '1');
     }
     if (extra) {
-      for (const otroClave in extra) {
-        busqueda.set(otroClave, extra[otroClave]);
+      for (const dato in extra) {
+        busqueda.set(dato, extra[dato]);
       }
     }
     location.replace(`rueda.html?${busqueda.toString()}`);

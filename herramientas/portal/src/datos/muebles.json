@@ -1039,7 +1039,7 @@
   ["m24_reloj_de_sol", "Reloj de sol", 20000, "repisa", 0.62, "mb", "Mueblería", 1.184],
   ["m24_bote_de_remos", "Bote de remos", 23500, "piso", 1, "mb", "Mueblería", 1.57],
   ["m24_baul_de_viaje", "Baúl de viaje", 19000, "repisa", 0.62, "mb", "Mueblería", 1.203],
-  ["m24_sofa_nube_de_algodon_lunar", "Sofá nube de algodón lunar", 190000, "piso", 1.15, "au", "Casa de autor", 1.197],
+  ["m24_sofa_nube_de_algodon_lunar", "Sofá nube de algodón lunar", 190000, "piso", 1.15, "au", "Casa de autor", 0.937],
   [
     "m24_biblioteca_arbol_de_paginas",
     "Biblioteca árbol de páginas",
@@ -1048,10 +1048,10 @@
     1.35,
     "au",
     "Casa de autor",
-    0.845
+    0.814
   ],
-  ["m24_lampara_medusa_de_cristal", "Lámpara medusa de cristal", 195000, "techo", 0.9, "au", "Casa de autor", 0.55],
-  ["m24_cama_concha_de_perla", "Cama concha de perla", 370000, "piso", 1.1, "au", "Casa de autor", 1.043],
+  ["m24_lampara_medusa_de_cristal", "Lámpara medusa de cristal", 195000, "techo", 0.9, "au", "Casa de autor", 0.484],
+  ["m24_cama_concha_de_perla", "Cama concha de perla", 370000, "piso", 1.1, "au", "Casa de autor", 0.987],
   [
     "m24_reloj_cucu_de_las_estaciones",
     "Reloj cucú de las estaciones",
@@ -1060,7 +1060,7 @@
     0.75,
     "au",
     "Casa de autor",
-    0.789
+    0.733
   ],
   ["m24_chimenea_dragon_dormido", "Chimenea dragón dormido", 270000, "piso", 1.15, "au", "Casa de autor", 1.004],
   [
@@ -1074,7 +1074,7 @@
     0.721
   ],
   ["m24_tapete_constelacion_viva", "Tapete constelación viva", 230000, "tapete", 1, "au", "Casa de autor", 1.373],
-  ["m24_banera_petalo_de_loto", "Bañera pétalo de loto", 330000, "piso", 1, "au", "Casa de autor", 1.152],
+  ["m24_banera_petalo_de_loto", "Bañera pétalo de loto", 330000, "piso", 1, "au", "Casa de autor", 1.218],
   [
     "m24_trono_gran_arbol_en_miniatura",
     "Trono Gran Árbol en miniatura",
@@ -1083,7 +1083,7 @@
     1.3,
     "au",
     "Casa de autor",
-    0.787
+    0.73
   ],
   [
     "m24_automata_pajarito_de_cuerda_ca",
@@ -1093,7 +1093,7 @@
     0.62,
     "au",
     "Autómatas y juguetes de colección",
-    0.711
+    0.737
   ],
   [
     "m24_carrusel_de_criaturas_en_caja_",
@@ -1113,7 +1113,7 @@
     0.62,
     "au",
     "Autómatas y juguetes de colección",
-    0.829
+    0.783
   ],
   [
     "m24_teatro_de_sombras_kamishibai",
@@ -1125,7 +1125,7 @@
     "Autómatas y juguetes de colección",
     1.15
   ],
-  ["m24_trompo_galaxia", "Trompo galaxia", 90000, "repisa", 0.62, "au", "Autómatas y juguetes de colección", 0.741],
+  ["m24_trompo_galaxia", "Trompo galaxia", 90000, "repisa", 0.62, "au", "Autómatas y juguetes de colección", 0.678],
   [
     "m24_dragoncito_de_engranes_chispa",
     "Dragoncito de engranes Chispa",
@@ -1134,7 +1134,7 @@
     0.62,
     "au",
     "Autómatas y juguetes de colección",
-    1.02
+    0.855
   ],
   [
     "m24_casa_de_munecas_torre_dona",
@@ -1144,7 +1144,7 @@
     1.05,
     "au",
     "Autómatas y juguetes de colección",
-    0.73
+    0.759
   ],
   [
     "m24_peluche_nube_dormilona",
@@ -1174,7 +1174,7 @@
     1,
     "au",
     "Autómatas y juguetes de colección",
-    0.891
+    0.788
   ],
   [
     "m24_pastel_catedral_de_siete_pisos",

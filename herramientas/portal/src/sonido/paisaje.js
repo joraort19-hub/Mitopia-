@@ -1,14 +1,8 @@
-import { preferencias } from '../cuenta/preferencias.js';
-import { almacen } from '../nucleo/almacen.js';
-import { busca } from '../nucleo/dom.js';
-import { consulta, CUAL, PAGINA, TIERRA, TIERRAS } from '../nucleo/pagina.js';
-import { sonido } from './efectos.js';
-
-/* Paisaje sonoro: la música de cada tierra (v26.3) y el ambiente de cada lugar (v26.5).
+/* Paisaje sonoro: la música de cada tierra y el ambiente de cada lugar.
 
    Cada tierra tiene su tema. En su mapa suena la base; dentro de un edificio entra la melodía; en un juego entra el
    ritmo, y eso lo toca el juego mismo con la misma partitura. El tema sigue el reloj del mundo: al cambiar de
-   página retoma donde iba. En el Cuarto puede sonar uno de los discos ganados ($discos).
+   página retoma donde iba. En el Cuarto puede sonar uno de los discos ganados (discos).
 
    Y cada lugar tiene su ambiente: el horno y la campanita en la panadería, monedas en el banco, burbujas en Coralina.
    Una página que no es un lugar (Ajustes, la mochila) no tiene ambiente.
@@ -19,7 +13,12 @@ import { sonido } from './efectos.js';
    Cómo suenan vive en paisaje-sonoro.js (fuente: herramientas/paisaje-sonoro/src), que solo se pide si algo está
    encendido. Aquí va lo que decide el portal: qué le toca a cada página, las preferencias y los botones.
 
-   Solo eso: lo demás del portal vive dentro de otros bloques y desde aquí no se alcanza (lo vigila pruebas/portal.test.mjs).*/
+   Solo eso: lo demás del portal vive dentro de otros bloques y desde aquí no se alcanza (lo vigila pruebas/portal.test.mjs). */
+import { preferencias } from '../cuenta/preferencias.js';
+import { almacen } from '../nucleo/almacen.js';
+import { busca } from '../nucleo/dom.js';
+import { consulta, CUAL, PAGINA, TIERRA, TIERRAS } from '../nucleo/pagina.js';
+import { sonido } from './efectos.js';
 
 /* El ambiente de cada mapa, por su tierra. */
 const AMBIENTE_DEL_MAPA = {

@@ -1,3 +1,4 @@
+/* Cómo se ven los objetos en tiendas y estantes: su tarjeta, su rareza, su insignia y su etiqueta. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { piezasEnVenta, surtido } from './surtido.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
@@ -85,10 +86,9 @@ export function etiquetaElEstante() {
     if (!busca('.etq-p', elemento)) {
       const ico = busca('.ico', elemento);
       const atributo = ico && ico.getAttribute('aria-label');
-      const otroElemento =
-        atributo && todos('.tarjeta.comprable').filter(elemento => elemento.dataset.n === atributo)[0];
-      if (otroElemento) {
-        elemento.insertAdjacentHTML('beforeend', `<small class="etq-p">${miles(+otroElemento.dataset.p)} MP</small>`);
+      const boton = atributo && todos('.tarjeta.comprable').filter(elemento => elemento.dataset.n === atributo)[0];
+      if (boton) {
+        elemento.insertAdjacentHTML('beforeend', `<small class="etq-p">${miles(+boton.dataset.p)} MP</small>`);
       }
     }
   });

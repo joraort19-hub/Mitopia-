@@ -1,3 +1,4 @@
+/* La Gran Colección: los álbumes, sus premios y los títulos que se ganan. */
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { capitulosResueltos } from './misterio.js';

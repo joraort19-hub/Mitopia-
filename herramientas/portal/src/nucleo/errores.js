@@ -1,10 +1,10 @@
+/* Fallas con salida, la parte del portal. Las tarjetas (espera, falla, sin señal, falta tu cuenta) son de
+   window.MITOPIA_ESTADO, que está en pref.js. Aquí va lo que solo sabe el portal: que una página no terminó de
+   dibujarse, el marco donde se abre un juego y el aviso de que se fue la señal mientras jugabas. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { rincon } from './avisos.js';
 import { busca } from './dom.js';
 
-/* Fallas con salida, la parte del portal. Las tarjetas (espera, falla, sin señal, falta tu cuenta) son de
-   window.MITOPIA_ESTADO, que está en pref.js. Aquí va lo que solo sabe el portal: que una página no terminó de
-   dibujarse, el marco donde se abre un juego y el aviso de que se fue la señal mientras jugabas.*/
 /* La página no terminó de dibujarse: se dice arriba, junto a lo que sí alcanzó a salir. */
 export function laPaginaFallo(error) {
   console.error(error);

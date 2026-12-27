@@ -1,3 +1,4 @@
+/* Los encargos en cadena de los tenderos: varios pasos seguidos con un premio al final. */
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
@@ -251,12 +252,12 @@ function retratoDelTendero(cadena, ancho) {
 }
 
 export function empiezaElEncargo(datos, mensajes) {
-  const otroVida = vida();
+  const suVida = vida();
   const cadena = CADENAS.filter(cadena => cadena[0] === datos.get('t'))[0];
   if (!cadena) {
     return ['Ese encargo no existe.', 1];
   }
-  const estado = estadoDeCadena(otroVida, cadena);
+  const estado = estadoDeCadena(suVida, cadena);
   if (estado.fin) {
     return ['Ya terminaste ese encargo. ¡Gracias!', 1];
   }
@@ -269,7 +270,7 @@ export function empiezaElEncargo(datos, mensajes) {
       1,
     ];
   }
-  terminaElPaso(otroVida, cadena, estado, mensajes);
+  terminaElPaso(suVida, cadena, estado, mensajes);
   return [`¡${cadena[1]} está feliz!`, 0];
 }
 
@@ -289,10 +290,10 @@ export function pintaEncargos() {
   if (!cuentaId) {
     return pideCuenta(encargosDyn, 'los encargos');
   }
-  const otroVida = vida();
+  const suVida = vida();
   let hechos = 0;
   const texto = CADENAS.map(cadena => {
-    const estado = estadoDeCadena(otroVida, cadena);
+    const estado = estadoDeCadena(suVida, cadena);
     if (estado.fin) {
       hechos++;
     }

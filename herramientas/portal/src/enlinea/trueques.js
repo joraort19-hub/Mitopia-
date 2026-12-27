@@ -1,3 +1,4 @@
+/* Trueques entre jugadores y retos de puntos. */
 import { refrescaLaFamilia } from './familia.js';
 import { aplicaLoDelServidor, conectaConLaNube, enPalabras, llamaAlServidor, subeLaPartida } from './nube.js';
 import { NOMBRES_DE_JUEGOS } from './torneo.js';
@@ -27,7 +28,7 @@ function eligeComidas(cls, ids, max) {
 
 function leeLasComidas(formulario, cls) {
   const elementos = todos(`.${cls}`, formulario);
-  const otroElementos = todos(`.${cls}-n`, formulario);
+  const cuantas = todos(`.${cls}-n`, formulario);
   const lista = [];
   const tabla = {};
   elementos.forEach((elemento, indice) => {
@@ -35,7 +36,7 @@ function leeLasComidas(formulario, cls) {
       tabla[elemento.value] = 1;
       lista.push({
         o: elemento.value,
-        n: acota(parseInt(otroElementos[indice].value, 10) || 1, 1, 5),
+        n: acota(parseInt(cuantas[indice].value, 10) || 1, 1, 5),
       });
     }
   });
@@ -79,11 +80,11 @@ export function pintaTrueques() {
     subeLaPartida(ctx)
       .then(() => Promise.all([llamaAlServidor(ctx, 'trueque_cobrar'), llamaAlServidor(ctx, 'retos_cobrar')]))
       .then(respuesta => {
-        const otroRespuesta = respuesta[0];
-        const esteRespuesta = respuesta[1];
-        if (otroRespuesta && otroRespuesta.lista && otroRespuesta.lista.length) {
-          aplicaLoDelServidor(ctx, otroRespuesta);
-          otroRespuesta.lista.forEach(uno => {
+        const cambios = respuesta[0];
+        const retos = respuesta[1];
+        if (cambios && cambios.lista && cambios.lista.length) {
+          aplicaLoDelServidor(ctx, cambios);
+          cambios.lista.forEach(uno => {
             avisaYa(
               'regalo',
               uno.estado === 'aceptado' ? '¡Trueque aceptado!' : 'Te regresamos tu oferta',
@@ -91,12 +92,12 @@ export function pintaTrueques() {
             );
           });
         }
-        if (esteRespuesta && esteRespuesta.mp > 0) {
-          aplicaLoDelServidor(ctx, esteRespuesta);
+        if (retos && retos.mp > 0) {
+          aplicaLoDelServidor(ctx, retos);
           avisaYa(
             'trofeo',
             'Retos',
-            `+${miles(esteRespuesta.mp)} MP${esteRespuesta.ganados ? ` · superaste ${esteRespuesta.ganados}` : ''}${esteRespuesta.resistieron ? ` · tu marca resistió ${esteRespuesta.resistieron}` : ''}`,
+            `+${miles(retos.mp)} MP${retos.ganados ? ` · superaste ${retos.ganados}` : ''}${retos.resistieron ? ` · tu marca resistió ${retos.resistieron}` : ''}`,
           );
         }
       })
@@ -112,7 +113,7 @@ export function pintaTrueques() {
       )
       .then(respuesta => {
         const lista = respuesta[0] || [];
-        const otroLista = respuesta[1] || [];
+        const losRetos = respuesta[1] || [];
         const tabla = respuesta[2] || {};
         const con = consulta.get('nick') || '';
         const inv = partida.inv || {};
@@ -139,13 +140,13 @@ export function pintaTrueques() {
           html += `${cajaAbierta('Proponer un trueque', 'regalo') + (mias.length ? `<form class="tq-form"><p><label>¿Con quién? <input class="tq-nick" maxlength="20" required placeholder="Nombre de jugador" value="${escapa(con)}"></label></p><div class="tq-lados"><fieldset><legend>Tú das</legend>${eligeComidas('tq-da', mias, inv)}</fieldset><fieldset><legend>Tú pides</legend>${eligeComidas('tq-pide', todas)}</fieldset></div><p><label>Nota (opcional): <input class="tq-nota" maxlength="80" placeholder="¡Hola! ¿Cambiamos?"></label></p><p><button class="btn verde-b" type="submit">Proponer trueque</button></p><p class="mini">Puedes tener hasta 5 trueques esperando y proponer 10 al día.</p></form>` : '<p class="vacio">No tienes comida en tu mochila para ofrecer. Consigue algo en el <a href="mercado.html">Supermercado</a>.</p>')}</div></div>`;
         }
         html += `${cajaAbierta('Tus trueques enviados', 'flecha') + (env.length ? `<ul class="lista239">${env.map(cada => `<li data-id="${cada.id}"><p>A <b>${escapa(cada.otro)}</b>: das <b>${escapa(cosasEnFrase(cada.da))}</b>, pides <b>${escapa(cosasEnFrase(cada.pide))}</b> <small>(${horasQueQuedan(cada.vence)})</small></p><p><button type="button" class="btn chico gris tq-cancela">Cancelar y recuperar</button></p></li>`).join('')}</ul>` : '<p class="vacio">No tienes trueques esperando.</p>') + (hist.length ? `<details><summary>Últimos trueques</summary><ul class="lista239 hist">${hist.map(cada => `<li>${cada.yo_propuse ? 'A ' : 'De '}<b>${escapa(cada.otro)}</b>: ${escapa(cosasEnFrase(cada.da))} ⇄ ${escapa(cosasEnFrase(cada.pide))} · ${est[cada.estado] || cada.estado}</li>`).join('')}</ul></details>` : '')}</div></div>`;
-        const esteLista = otroLista.filter(cada => !cada.yo_rete && cada.estado === 'abierto');
-        const listaDeAqui = otroLista.filter(cada => cada.yo_rete && cada.estado === 'abierto');
-        const parte = otroLista.filter(cada => cada.estado !== 'abierto').slice(0, 10);
+        const meRetaron = losRetos.filter(cada => !cada.yo_rete && cada.estado === 'abierto');
+        const mandados = losRetos.filter(cada => cada.yo_rete && cada.estado === 'abierto');
+        const parte = losRetos.filter(cada => cada.estado !== 'abierto').slice(0, 10);
         html += `${
           cajaAbierta('Retos', 'trofeo') +
-          (esteLista.length
-            ? `<ul class="lista239">${esteLista.map(cada => `<li><p><b>${escapa(cada.otro)}</b> te reta a superar <b>${miles(cada.meta)}</b> puntos en <b>${escapa(NOMBRES_DE_JUEGOS[cada.juego] || cada.juego)}</b> <small>(${horasQueQuedan(cada.vence)})</small></p><p><a class="btn chico verde-b" href="juego-${escapa(cada.juego)}.html">Jugar</a></p></li>`).join('')}</ul>`
+          (meRetaron.length
+            ? `<ul class="lista239">${meRetaron.map(cada => `<li><p><b>${escapa(cada.otro)}</b> te reta a superar <b>${miles(cada.meta)}</b> puntos en <b>${escapa(NOMBRES_DE_JUEGOS[cada.juego] || cada.juego)}</b> <small>(${horasQueQuedan(cada.vence)})</small></p><p><a class="btn chico verde-b" href="juego-${escapa(cada.juego)}.html">Jugar</a></p></li>`).join('')}</ul>`
             : '<p class="vacio">Nadie te ha retado. ¡Reta tú a alguien!</p>') +
           (tabla.activo && tabla.sin_retos
             ? '<p class="aviso-fam">Los retos están apagados por la cuenta familiar.</p>'
@@ -157,8 +158,8 @@ export function pintaTrueques() {
                 .join(
                   '',
                 )}</select></label> <button class="btn verde-b" type="submit">Retar</button></p><p class="mini">La meta es tu mejor marca sin talento (de la semana o de siempre) y se supera jugando sin talento. Hasta 5 retos al día.</p></form>`) +
-          (listaDeAqui.length
-            ? `<p><b>Tus retos esperando:</b></p><ul class="lista239">${listaDeAqui.map(uno => `<li><b>${escapa(uno.otro)}</b> · ${escapa(NOMBRES_DE_JUEGOS[uno.juego] || uno.juego)} · meta ${miles(uno.meta)} <small>(${horasQueQuedan(uno.vence)})</small></li>`).join('')}</ul>`
+          (mandados.length
+            ? `<p><b>Tus retos esperando:</b></p><ul class="lista239">${mandados.map(uno => `<li><b>${escapa(uno.otro)}</b> · ${escapa(NOMBRES_DE_JUEGOS[uno.juego] || uno.juego)} · meta ${miles(uno.meta)} <small>(${horasQueQuedan(uno.vence)})</small></li>`).join('')}</ul>`
             : '') +
           (parte.length
             ? `<details><summary>Resultados</summary><ul class="lista239 hist">${parte.map(cada => `<li>${cada.yo_rete ? 'Retaste a ' : 'Te retó '}<b>${escapa(cada.otro)}</b> en ${escapa(NOMBRES_DE_JUEGOS[cada.juego] || cada.juego)}: ${cada.estado === 'ganado' ? `lo superó con ${miles(cada.logrado)}` : `la marca de ${miles(cada.meta)} resistió`}</li>`).join('')}</ul></details>`
@@ -248,8 +249,8 @@ export function pintaTrueques() {
                       p_nota: ctx.n.amable(busca('.tq-nota', tqForm).value, 80),
                     }),
                   )
-                  .then(otroRespuesta => {
-                    aplicaLoDelServidor(ctx, otroRespuesta);
+                  .then(delServidor => {
+                    aplicaLoDelServidor(ctx, delServidor);
                     avisaYa(
                       'regalo',
                       `Trueque enviado a ${respuesta.nick}`,
@@ -270,11 +271,11 @@ export function pintaTrueques() {
                 llamaAlServidor(ctx, 'reto_lanzar', {
                   p_para: respuesta.id,
                   p_juego: busca('.rt-juego', rtForm).value,
-                }).then(otroRespuesta => {
+                }).then(reto => {
                   avisaYa(
                     'trofeo',
                     `Reto enviado a ${respuesta.nick}`,
-                    `Tiene 48 h para superar ${miles(otroRespuesta.meta)} puntos`,
+                    `Tiene 48 h para superar ${miles(reto.meta)} puntos`,
                   );
                 }),
               ),

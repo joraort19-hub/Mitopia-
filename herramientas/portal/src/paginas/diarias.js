@@ -1,3 +1,4 @@
+/* Lo de todos los días: regalo, comedor, platillos gigantes, adviento, árbol de donaciones, piñata y calendario. */
 import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia, marcasDeHoy } from '../cuenta/progreso.js';
 import { cuentaId, nombreDeCuenta } from '../cuenta/sesion.js';
@@ -30,8 +31,8 @@ import { sonido } from '../sonido/efectos.js';
 export function pedazosDeHoy() {
   const plato = partida.clasico.platosDia[claveDelDia()] || {};
   let cuenta = 0;
-  for (const otroPlato in DATOS.platos) {
-    if (plato[otroPlato]) {
+  for (const cada in DATOS.platos) {
+    if (plato[cada]) {
       cuenta++;
     }
   }
@@ -80,10 +81,10 @@ export function tomaUnPedazo(datos, mensajes) {
     cuenta += cada[2];
   });
   vuelta = Math.random() * cuenta;
-  for (let otroCuenta = 0; otroCuenta < plato[1].length; otroCuenta++) {
-    vuelta -= plato[1][otroCuenta][2];
+  for (let lugar = 0; lugar < plato[1].length; lugar++) {
+    vuelta -= plato[1][lugar][2];
     if (vuelta < 0) {
-      comida = plato[1][otroCuenta];
+      comida = plato[1][lugar];
       break;
     }
   }
@@ -182,9 +183,9 @@ export function abreLaPuertaDeHoy(datos, mensajes) {
     html = ` ¡y ${DATOS.acc[uno][0]}!`;
   } else {
     const claves = Object.keys(DATOS.com);
-    const otroClave = claves[Math.floor(azar() * claves.length)];
-    da(partida, `com:${otroClave}`);
-    html = ` y ${DATOS.com[otroClave][0]}.`;
+    const comida = claves[Math.floor(azar() * claves.length)];
+    da(partida, `com:${comida}`);
+    html = ` y ${DATOS.com[comida][0]}.`;
   }
   daExperiencia(4, mensajes);
   return [`Puertita ${clave}: ${miles(suma)} Mitopuntos${html}`];
@@ -422,7 +423,7 @@ export function pintaDonaciones() {
       } catch (error) {}
     }
     const cuantos = (partida.clasico.donTomadas[claveDelDia()] || {}).n | 0;
-    const otroLista = [
+    const DONDE_CUELGA = [
       [44, 8],
       [24, 22],
       [64, 20],
@@ -434,16 +435,16 @@ export function pintaDonaciones() {
       [50, 56],
       [74, 60],
     ];
-    const esteLista = arbol.filter(cada => queEs(cada.k).r);
-    let html = `<p class="centro">Puedes tomar hasta <b>5</b> objetos al día (llevas ${cuantos}). Lo que dones cuelga de las ramas para quien lo necesite.</p><div class="arbol-don">${esteLista
+    const donados = arbol.filter(cada => queEs(cada.k).r);
+    let html = `<p class="centro">Puedes tomar hasta <b>5</b> objetos al día (llevas ${cuantos}). Lo que dones cuelga de las ramas para quien lo necesite.</p><div class="arbol-don">${donados
       .slice(0, 10)
       .map(
         (cada, indice) =>
-          `<div class="cuelga" style="left:${otroLista[indice][0]}%;top:${otroLista[indice][1]}%;animation-delay:-${indice * 0.4}s"><a href="donaciones.html?accion=tomar&t=${cada.t}" title="${escapa(nombreDe(cada.k))} · de ${escapa(cada.de)}" aria-label="Tomar ${escapa(nombreDe(cada.k))}">${iconoDe(cada.k, 48)}</a></div>`,
+          `<div class="cuelga" style="left:${DONDE_CUELGA[indice][0]}%;top:${DONDE_CUELGA[indice][1]}%;animation-delay:-${indice * 0.4}s"><a href="donaciones.html?accion=tomar&t=${cada.t}" title="${escapa(nombreDe(cada.k))} · de ${escapa(cada.de)}" aria-label="Tomar ${escapa(nombreDe(cada.k))}">${iconoDe(cada.k, 48)}</a></div>`,
       )
       .join('')}</div>`;
-    html += esteLista.length
-      ? `<div class="tarjetas">${esteLista
+    html += donados.length
+      ? `<div class="tarjetas">${donados
           .slice(0, 48)
           .map(
             cada =>
@@ -467,14 +468,14 @@ export function rompeLaPinata(datos) {
   }
   marcas.pinata = 1;
   const comida = comidaAlAzar();
-  const otroComida = comidaAlAzar();
+  const segunda = comidaAlAzar();
   const suma = 3000 + Math.floor(Math.random() * 4000);
   guardaEnLaMochila(comida);
-  guardaEnLaMochila(otroComida);
+  guardaEnLaMochila(segunda);
   partida.coins += suma;
   escribeEnElDiario('Rompimos la piñata.');
   return [
-    `¡Se rompió la piñata! Cayeron ${DATOS.com[comida][0]}, ${DATOS.com[otroComida][0]} y ${miles(suma)} Mitopuntos.`,
+    `¡Se rompió la piñata! Cayeron ${DATOS.com[comida][0]}, ${DATOS.com[segunda][0]} y ${miles(suma)} Mitopuntos.`,
   ];
 }
 
@@ -488,13 +489,13 @@ export function pintaPinata() {
     const pinata = (partida.clasico.premios[claveDelDia()] || {}).pinata;
     let cuenta = 0;
     pinataDyn.innerHTML = `<div class="pinata-zona${pinata ? ' rota' : ''}"><button type="button" id="pinata" aria-label="Piñata: dale siete golpes"${pinata ? ' disabled' : ''}><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button><p id="pinata-t">${pinata ? 'La de hoy ya se rompió. ¡Vuelve mañana!' : 'Dale siete golpes para romperla.'}</p></div>`;
-    const otroPinata = busca('#pinata');
+    const laPinata = busca('#pinata');
     if (!pinata) {
-      otroPinata.addEventListener('click', () => {
+      laPinata.addEventListener('click', () => {
         cuenta++;
-        otroPinata.classList.remove('golpe');
-        otroPinata.offsetWidth;
-        otroPinata.classList.add('golpe');
+        laPinata.classList.remove('golpe');
+        laPinata.offsetWidth;
+        laPinata.classList.add('golpe');
         sonido.fx('clic');
         busca('#pinata-t').textContent = cuenta < 7 ? `¡Dale, dale, dale! Llevas ${cuenta} de 7.` : '¡Crac!';
         if (cuenta >= 7) {
@@ -547,33 +548,33 @@ export function pintaCalendario() {
     const fecha = new Date();
     const anio = fecha.getFullYear();
     const texto = fecha.getMonth() + (+consulta.get('m') || 0);
-    const otroFecha = new Date(anio, texto, 1);
-    const diasDelMes = new Date(otroFecha.getFullYear(), otroFecha.getMonth() + 1, 0).getDate();
+    const primerDia = new Date(anio, texto, 1);
+    const diasDelMes = new Date(primerDia.getFullYear(), primerDia.getMonth() + 1, 0).getDate();
     const avance = cuentaId ? clasico() : {};
     let html = '';
     function fiestasDelMes(mes) {
       return `0${mes}`.slice(-2);
     }
-    const suFiestas = fiestasDelMes(otroFecha.getMonth() + 1);
+    const suFiestas = fiestasDelMes(primerDia.getMonth() + 1);
     const fiestas = DATOS.fiestas || [];
-    const otroTexto = `${fecha.getFullYear()}-${fecha.getMonth()}-${fecha.getDate()}`;
-    const esteTexto = otroFecha.toLocaleDateString('es-MX', {
+    const hoy = `${fecha.getFullYear()}-${fecha.getMonth()}-${fecha.getDate()}`;
+    const nombreDelMes = primerDia.toLocaleDateString('es-MX', {
       month: 'long',
       year: 'numeric',
     });
-    html += `<p class="fila centro cal-nav"><a class="btn chico gris" href="calendario.html?m=${(+consulta.get('m') || 0) - 1}">‹ Mes anterior</a><b class="cal-mes">${escapa(esteTexto.charAt(0).toUpperCase() + esteTexto.slice(1))}</b><a class="btn chico gris" href="calendario.html?m=${(+consulta.get('m') || 0) + 1}">Mes siguiente ›</a></p><div class="cal-g" role="table" aria-label="Calendario de ${escapa(esteTexto)}"><div class="cal-s" role="row">${['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map(cada => `<b role="columnheader">${cada}</b>`).join('')}</div><div class="cal-d">`;
-    for (let cuenta = 0; cuenta < (otroFecha.getDay() + 6) % 7; cuenta++) {
+    html += `<p class="fila centro cal-nav"><a class="btn chico gris" href="calendario.html?m=${(+consulta.get('m') || 0) - 1}">‹ Mes anterior</a><b class="cal-mes">${escapa(nombreDelMes.charAt(0).toUpperCase() + nombreDelMes.slice(1))}</b><a class="btn chico gris" href="calendario.html?m=${(+consulta.get('m') || 0) + 1}">Mes siguiente ›</a></p><div class="cal-g" role="table" aria-label="Calendario de ${escapa(nombreDelMes)}"><div class="cal-s" role="row">${['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map(cada => `<b role="columnheader">${cada}</b>`).join('')}</div><div class="cal-d">`;
+    for (let cuenta = 0; cuenta < (primerDia.getDay() + 6) % 7; cuenta++) {
       html += '<span class="cal-c vacio"></span>';
     }
-    for (let otroCuenta = 1; otroCuenta <= diasDelMes; otroCuenta++) {
-      const textoDeAqui = `${suFiestas}-${fiestasDelMes(otroCuenta)}`;
+    for (let dia = 1; dia <= diasDelMes; dia++) {
+      const mesYDia = `${suFiestas}-${fiestasDelMes(dia)}`;
       const lista = [];
-      const esteFecha = new Date(otroFecha.getFullYear(), otroFecha.getMonth(), otroCuenta);
+      const esteDia = new Date(primerDia.getFullYear(), primerDia.getMonth(), dia);
       fiestas.forEach(fiesta => {
         if (
           fiesta[2] <= fiesta[3]
-            ? textoDeAqui >= fiesta[2] && textoDeAqui <= fiesta[3]
-            : textoDeAqui >= fiesta[2] || textoDeAqui <= fiesta[3]
+            ? mesYDia >= fiesta[2] && mesYDia <= fiesta[3]
+            : mesYDia >= fiesta[2] || mesYDia <= fiesta[3]
         ) {
           lista.push(['fiesta', fiesta[1]]);
         }
@@ -583,9 +584,9 @@ export function pintaCalendario() {
           if (mitpet.born) {
             const fecha = new Date(mitpet.born);
             if (
-              fecha.getMonth() === esteFecha.getMonth() &&
-              fecha.getDate() === otroCuenta &&
-              fecha.getFullYear() < esteFecha.getFullYear()
+              fecha.getMonth() === esteDia.getMonth() &&
+              fecha.getDate() === dia &&
+              fecha.getFullYear() < esteDia.getFullYear()
             ) {
               lista.push(['cumple', `Cumpleaños de ${mitpet.name}`]);
             }
@@ -597,19 +598,19 @@ export function pintaCalendario() {
           if (cada) {
             const fecha = new Date(cada.t + 172800000);
             if (
-              fecha.getMonth() === esteFecha.getMonth() &&
-              fecha.getDate() === otroCuenta &&
-              fecha.getFullYear() === esteFecha.getFullYear()
+              fecha.getMonth() === esteDia.getMonth() &&
+              fecha.getDate() === dia &&
+              fecha.getFullYear() === esteDia.getFullYear()
             ) {
               lista.push(['cosecha', 'Cosecha del jardín']);
             }
           }
         });
       }
-      if (esteFecha.getDay() === 0 || esteFecha.getDay() === 6) {
+      if (esteDia.getDay() === 0 || esteDia.getDay() === 6) {
         lista.push(['puesto', 'Puestos en la plaza']);
       }
-      html += `<div class="cal-c${`${esteFecha.getFullYear()}-${esteFecha.getMonth()}-${otroCuenta}` === otroTexto ? ' hoy' : ''}${lista.some(uno => uno[0] === 'fiesta') ? ' con-fiesta' : ''}" role="cell"><b>${otroCuenta}</b>${lista.map(uno => `<span class="cal-e e-${uno[0]}" title="${escapa(uno[1])}">${escapa(uno[1])}</span>`).join('')}</div>`;
+      html += `<div class="cal-c${`${esteDia.getFullYear()}-${esteDia.getMonth()}-${dia}` === hoy ? ' hoy' : ''}${lista.some(uno => uno[0] === 'fiesta') ? ' con-fiesta' : ''}" role="cell"><b>${dia}</b>${lista.map(uno => `<span class="cal-e e-${uno[0]}" title="${escapa(uno[1])}">${escapa(uno[1])}</span>`).join('')}</div>`;
     }
     calendarioDyn.innerHTML = `${html}</div></div><p class="cal-ley mini centro"><span class="cal-e e-fiesta">Fiesta</span> <span class="cal-e e-cumple">Cumpleaños</span> <span class="cal-e e-cosecha">Cosecha</span> <span class="cal-e e-puesto">Puestos de fin de semana</span></p>`;
   }

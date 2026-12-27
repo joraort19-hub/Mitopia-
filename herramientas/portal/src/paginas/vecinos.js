@@ -1,3 +1,4 @@
+/* Los vecinos de este dispositivo: sus casas y sus recados. */
 import { cuentas } from '../cuenta/cuentas.js';
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { LOGROS, marcasDeHoy } from '../cuenta/progreso.js';

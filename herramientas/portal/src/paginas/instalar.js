@@ -1,3 +1,4 @@
+/* Instalar Mitopía como aplicación. */
 import { avisoDeLaPagina } from '../nucleo/avisos.js';
 import { busca, caja, escapa } from '../nucleo/dom.js';
 

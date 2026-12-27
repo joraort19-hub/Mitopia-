@@ -1,3 +1,6 @@
+/* Las palancas que JROV mueve en el Centro de mando, el premio doble y el libro del día.
+   Las palancas y el doble llegan en MITOPIA_MUNDO (pref.js), que no los cree para siempre: sin noticias del servidor, o si
+   lo guardado no tiene la forma esperada, vale el número de fábrica que dé quien pregunta. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { medidor } from './medidor.js';
 import { busca } from '../nucleo/dom.js';
@@ -20,10 +23,6 @@ export function anotaEnElLibro(tipo, monto) {
   }
 }
 
-/* economía */
-/* Las palancas que JROV mueve en el Centro de mando, el premio doble y el libro del día.
-   Las palancas y el doble llegan en MITOPIA_MUNDO (pref.js), que no los cree para siempre: sin noticias del servidor, o si
-   lo guardado no tiene la forma esperada, vale el número de fábrica que dé quien pregunta. */
 export const DE_FABRICA = {
   interes: 1,
   interes_max: 50000,

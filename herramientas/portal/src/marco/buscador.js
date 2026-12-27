@@ -1,3 +1,4 @@
+/* La página Buscar y el catálogo completo de objetos que se descarga para ella. */
 import { surtido } from '../economia/surtido.js';
 import { guardaRetrato, leeRetrato } from '../mitpet/almacen-de-retratos.js';
 import { vacio } from '../mitpet/fichas.js';
@@ -72,14 +73,14 @@ export function pintaBuscar() {
       return;
     }
     buscarDyn.innerHTML = '<p class="centro"><span class="andar"></span><br>Buscando…</p>';
-    const otroTexto = String(texto).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const sinAcentosNiMayusculas = String(texto).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     const ahora = performance.now();
     catalogoCompleto().then(respuesta => {
       if (!respuesta) {
         buscarDyn.innerHTML = '<div class="aviso mal">Este navegador no pudo abrir la base de datos.</div>';
         return;
       }
-      return buscaEnElIndice(otroTexto, donde).then(mitpet => {
+      return buscaEnElIndice(sinAcentosNiMayusculas, donde).then(mitpet => {
         let html = '';
         let numero = 0;
         function sinAcentos(uno, otro) {
@@ -125,8 +126,8 @@ export function pintaBuscar() {
           elemento.addEventListener('click', () => {
             const resultado = resultados[+elemento.dataset.k];
             let numero = +elemento.dataset.n;
-            const previousElementSibling = elemento.parentNode.previousElementSibling;
-            previousElementSibling.insertAdjacentHTML(
+            const tablaDeArriba = elemento.parentNode.previousElementSibling;
+            tablaDeArriba.insertAdjacentHTML(
               'beforeend',
               resultado[0]
                 .slice(numero, numero + 20)
@@ -160,47 +161,47 @@ function buscaEnElIndice(texto, tipo) {
       DATOS.pre = DATOS.pre || {};
       let previa = DATOS.pre[clave];
       if (!previa) {
-        const otroTabla = {};
+        const porPalabra = {};
         lista.forEach((uno, indice) => {
           (uno[1].match(/[a-z0-9]{2,}/g) || []).forEach(clave => {
-            if ((otroTabla[clave] = otroTabla[clave] || []).indexOf(indice) < 0) {
-              otroTabla[clave].push(indice);
+            if ((porPalabra[clave] = porPalabra[clave] || []).indexOf(indice) < 0) {
+              porPalabra[clave].push(indice);
             }
           });
         });
-        previa = DATOS.pre[clave] = Object.keys(otroTabla)
+        previa = DATOS.pre[clave] = Object.keys(porPalabra)
           .sort()
-          .map(clave => [clave, otroTabla[clave]]);
+          .map(clave => [clave, porPalabra[clave]]);
       }
-      const esteTabla = {};
-      const otroLista = [];
+      const yaEsta = {};
+      const hallados = [];
       if (partes.length) {
         const parte = partes[0];
         let cuenta = 0;
         let cuantos = previa.length;
         while (cuenta < cuantos) {
-          const otroClave = (cuenta + cuantos) >> 1;
-          if (previa[otroClave][0] < parte) {
-            cuenta = otroClave + 1;
+          const medio = (cuenta + cuantos) >> 1;
+          if (previa[medio][0] < parte) {
+            cuenta = medio + 1;
           } else {
-            cuantos = otroClave;
+            cuantos = medio;
           }
         }
         for (; cuenta < previa.length && previa[cuenta][0].lastIndexOf(parte, 0) === 0; cuenta++) {
           previa[cuenta][1].forEach(clave => {
-            if (!esteTabla[clave] && partes.every(parte => lista[clave][1].indexOf(parte) >= 0)) {
-              esteTabla[clave] = 1;
-              otroLista.push(lista[clave][0]);
+            if (!yaEsta[clave] && partes.every(parte => lista[clave][1].indexOf(parte) >= 0)) {
+              yaEsta[clave] = 1;
+              hallados.push(lista[clave][0]);
             }
           });
         }
       }
-      for (let otroCuenta = 0; otroCuenta < lista.length; otroCuenta++) {
-        if (!esteTabla[otroCuenta] && lista[otroCuenta][1].indexOf(texto) >= 0) {
-          otroLista.push(lista[otroCuenta][0]);
+      for (let lugar = 0; lugar < lista.length; lugar++) {
+        if (!yaEsta[lugar] && lista[lugar][1].indexOf(texto) >= 0) {
+          hallados.push(lista[lugar][0]);
         }
       }
-      tabla[clave] = otroLista;
+      tabla[clave] = hallados;
     }
   });
   return Promise.resolve(tabla);

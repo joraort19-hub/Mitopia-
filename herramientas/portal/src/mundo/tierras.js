@@ -1,3 +1,4 @@
+/* Lo que cada tierra lleva: visitas, estampas, secreto del día y escudo. */
 import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
@@ -56,9 +57,9 @@ export function cuentaLaVisita() {
     avance.visTieF[TIERRA] ||= claveDelDia();
     const estampas = (avance.estampas = avance.estampas || {});
     const lista = (estampas[TIERRA] = estampas[TIERRA] || []);
-    const otroLista = [1, 2, 3, 4].filter(cada => lista.indexOf(cada) < 0);
-    if (otroLista.length) {
-      anotaLaEstampaNueva(otroLista[Math.floor(Math.random() * otroLista.length)]);
+    const faltan = [1, 2, 3, 4].filter(cada => lista.indexOf(cada) < 0);
+    if (faltan.length) {
+      anotaLaEstampaNueva(faltan[Math.floor(Math.random() * faltan.length)]);
       lista.push(estampaNueva);
     }
   }
@@ -158,10 +159,10 @@ export function motivoDe(clave) {
   }
 }
 
-/*@LEGIBLE*/
+/*@LEGIBLE */
 /* Escudos de las tierras (ilustraciones de JROV en img/escudos/).
-   $escudo(tierra, lado) devuelve la imagen del escudo lista para ir dentro de una cadena de HTML; «lado» es su
-   tamaño en pantalla, en px. Una tierra sin escudo no pinta nada, así que se puede llamar con datos que llegan de fuera.*/
+   escudo(tierra, lado) devuelve la imagen del escudo lista para ir dentro de una cadena de HTML; «lado» es su
+   tamaño en pantalla, en px. Una tierra sin escudo no pinta nada, así que se puede llamar con datos que llegan de fuera. */
 export function escudo(tierra, lado) {
   const CON_ESCUDO = [
     'aurora',

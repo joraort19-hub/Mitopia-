@@ -1,3 +1,14 @@
+/* Aventuras por tierra: el camino de 10 niveles de una tierra. Cada nivel es uno de los juegos de la tierra
+   con una pista fija y una meta, y da de 1 a 3 estrellas; el último es el duelo con el guardián. Las estrellas
+   juntadas abren los niveles que siguen.
+
+   Cuántas estrellas da una partida lo decide el juego (herramientas/juegos3d, src/aventura/). Aquí va lo que se
+   guarda: las mejores estrellas de cada nivel, qué niveles están abiertos y los Mitopuntos por cada estrella nueva.
+   Los niveles los trae la página: cada parada del sendero dice su juego, su meta y cuántas estrellas pide (los
+   escribe herramientas/v266/cambios/aventura.py a partir de la tabla de niveles del juego).
+
+   Con cuenta, las estrellas van en la partida guardada (clasico.aventuras). De visita se juega igual, pero las
+   estrellas duran lo que dure abierta la página. */
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { visita } from '../cuenta/visita.js';
@@ -15,18 +26,6 @@ import { guardaLaPartida, leeLaPartida, mitpetActivo, partida } from '../partida
 export function pintaAventura() {
   aventura().pagina(CUAL);
 }
-
-/* Aventuras por tierra (v26.1): el camino de 10 niveles de una tierra. Cada nivel es uno de los juegos de la tierra
-   con una pista fija y una meta, y da de 1 a 3 estrellas; el último es el duelo con el guardián. Las estrellas
-   juntadas abren los niveles que siguen.
-
-   Cuántas estrellas da una partida lo decide el juego (herramientas/juegos3d, src/aventura/). Aquí va lo que se
-   guarda: las mejores estrellas de cada nivel, qué niveles están abiertos y los Mitopuntos por cada estrella nueva.
-   Los niveles los trae la página: cada parada del sendero dice su juego, su meta y cuántas estrellas pide (los
-   escribe herramientas/v266/cambios/aventura.py a partir de la tabla de niveles del juego).
-
-   Con cuenta, las estrellas van en la partida guardada (clasico.aventuras). De visita se juega igual, pero las
-   estrellas duran lo que dure abierta la página. */
 
 /* Lo que se guarda de una Aventura y lo que eso abre, sin página.
    niveles: [{ pide }], en orden; `pide` son las estrellas de la tierra que abren ese nivel.

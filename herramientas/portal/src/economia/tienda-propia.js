@@ -1,3 +1,4 @@
+/* Tu tienda: poner objetos a la venta, su letrero, la caja, el almacén, la caja fuerte y la galería. */
 import { cuentas } from '../cuenta/cuentas.js';
 import { cuentaId, nombreDeCuenta } from '../cuenta/sesion.js';
 import { tarjetaDeObjeto } from './tarjetas.js';
@@ -28,12 +29,12 @@ export function vendeEnAusencia(suPartida) {
         const relacion = puesto.p / valorDe(clave);
         const cuenta =
           relacion <= 0.8 ? 0.35 : relacion <= 1 ? 0.22 : relacion <= 1.3 ? 0.1 : relacion <= 2 ? 0.03 : 0.004;
-        for (let otroCuenta = 0; otroCuenta < entero && puesto.n > 0; otroCuenta++) {
+        for (let vez = 0; vez < entero && puesto.n > 0; vez++) {
           if (Math.random() < cuenta) {
             puesto.n--;
             tienda.caja = (tienda.caja | 0) + puesto.p;
             tienda.ventas.unshift({
-              t: tienda.ultima + (otroCuenta + 1) * 3600000,
+              t: tienda.ultima + (vez + 1) * 3600000,
               k: clave,
               p: puesto.p,
               c: unoDe(lista),
@@ -152,18 +153,18 @@ export function retiraLaCaja() {
 export function almacenRapido(lista) {
   const tienda = partida.tienda;
   let cuenta = 0;
-  const otroLista = [];
+  const consejos = [];
   lista.forEach((uno, indice) => {
     if (indice.indexOf('m_') === 0 && uno !== 'quedar') {
       const parte = indice.slice(2);
       if (!!queEs(parte).r && !!tiene(partida, parte)) {
         if (uno === 'tienda') {
           if (!tienda) {
-            otroLista.push('Abre tu tienda para poner objetos a la venta.');
+            consejos.push('Abre tu tienda para poner objetos a la venta.');
             return;
           }
           if (!tienda.stock[parte] && Object.keys(tienda.stock).length >= espaciosDeTienda(tienda)) {
-            otroLista.push('Tu tienda está llena.');
+            consejos.push('Tu tienda está llena.');
             return;
           }
           quita(partida, parte);
@@ -194,7 +195,7 @@ export function almacenRapido(lista) {
   });
   return [
     (cuenta ? `Moviste ${cuenta} objeto${cuenta > 1 ? 's' : ''}.` : 'No moviste nada.') +
-      (otroLista.length ? ` ${otroLista[0]}` : ''),
+      (consejos.length ? ` ${consejos[0]}` : ''),
     !cuenta,
   ];
 }

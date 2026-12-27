@@ -1,3 +1,4 @@
+/* Los menús del celular: la tira «Ir a», el cajón y la barra de abajo. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { caraEnLaBarra, conexionEnElMenu } from '../nucleo/avisos.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
@@ -33,7 +34,7 @@ export function ponLasMigas() {
    Un toque o un clic en el botón abre su panel y lo deja abierto; el siguiente toque elige una opción. Se cierra
    con el mismo botón, con la tecla Escape, al tocar fuera o al llevar el foco a otra parte. Al tocar, el panel
    nunca se abre por «pasar encima»: así no aparece bajo el dedo ni se elige una opción sin querer.
-   La hoja de estilo decide cómo se ve (menus.css); aquí solo se decide cuál está abierto.*/
+   La hoja de estilo decide cómo se ve (menus.css); aquí solo se decide cuál está abierto. */
 export function menus(tira) {
   if (!tira) return;
   const ABIERTO = 'abierto'; /* clase del menú abierto */
@@ -105,7 +106,6 @@ export function menus(tira) {
   });
 }
 
-/* Celular (v25.6).*/
 /* La barra «Ir a» se desliza de lado en pantallas angostas: si la página actual queda fuera de la vista,
    la tira se recorre para dejarla al centro. */
 export function centraIrA(tira) {

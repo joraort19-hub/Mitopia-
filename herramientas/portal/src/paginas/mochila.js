@@ -1,3 +1,4 @@
+/* La mochila, con su cuadrícula y sus filtros. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { cualMitpet, eligeMitpet } from '../mitpet/fichas.js';
 import { gustosDelMitpet } from '../mitpet/vinculo.js';
@@ -59,22 +60,22 @@ export function pintaMochila() {
     const clave = claves.length
       ? claves.slice().sort((una, otra) => Math.abs(DATOS.com[una][1] - tope) - Math.abs(DATOS.com[otra][1] - tope))[0]
       : null;
-    const otroClaves = claves.filter(clave => clave.indexOf('pz_') === 0);
-    const esteClaves = claves.filter(clave => clave.indexOf('pz_') !== 0);
+    const platillos = claves.filter(clave => clave.indexOf('pz_') === 0);
+    const comidas = claves.filter(clave => clave.indexOf('pz_') !== 0);
     function opcion(texto) {
       return `<option value="${escapa(texto)}"${texto === clave ? ' selected' : ''}>${escapa(DATOS.com[texto][0])} (×${partida.inv[texto]})${texto === clave && mitpet != null ? ' ★' : ''} · ${escapa(mitpets(texto))}</option>`;
     }
     html += `<div class="caja"><h2>Tu comida</h2><div class="in">${mitpet != null ? `${eligeMitpet('mochila.html', mitpet)}<p class="centro">${escapa(partida.pets[mitpet].name)} tiene ${Math.round(partida.pets[mitpet].needs.h)} de hambre (100 = no le cabe ni un bocado más).</p>` : ''}`;
     if (claves.length) {
       const suma = claves.reduce((suma, clave) => suma + (partida.inv[clave] | 0), 0);
-      html += `<form class="comedor" action="mochila.html" method="get"><input type="hidden" name="accion" value="comer"><input type="hidden" name="i" value="${mitpet ?? ''}"><div class="comedor-vista" aria-hidden="true"><span class="comedor-ico">${icono('com', clave, 72)}</span><div><b class="comedor-nom">${escapa(DATOS.com[clave][0])}</b><small class="comedor-ef">${escapa(mitpets(clave))}</small><span class="etiq comedor-n">Tienes ${partida.inv[clave]}</span></div></div><label for="sel-comida" class="comedor-et">Elige qué comida le das <small>(${claves.length}${claves.length === 1 ? ' tipo, ' : ' tipos, '}${suma} en total)</small></label><select id="sel-comida" name="comida" required>${esteClaves.length && otroClaves.length ? `<optgroup label="Comida">${esteClaves.map(opcion).join('')}</optgroup><optgroup label="Pedazos de platillos gigantes">${otroClaves.map(opcion).join('')}</optgroup>` : claves.map(opcion).join('')}</select>${mitpet != null ? `<p class="nota comedor-sug">★ = la que mejor llena la pancita de ${escapa(partida.pets[mitpet].name)} sin desperdiciar.</p>` : ''}<button class="verde-b"${mitpet != null ? '' : ' disabled'}>${signo('comida')}${mitpet != null ? ` Darle de comer a ${escapa(partida.pets[mitpet].name)}` : ' Adopta un Mitpet para darle de comer'}</button></form><details class="comedor-todo"><summary>Ver toda mi comida en tabla</summary><table class="tabla"><tr><th></th><th>Comida</th><th>Tienes</th><th></th></tr>${claves.map(clave => filaDeComida(mitpet, clave, partida.inv[clave])).join('')}</table></details>`;
+      html += `<form class="comedor" action="mochila.html" method="get"><input type="hidden" name="accion" value="comer"><input type="hidden" name="i" value="${mitpet ?? ''}"><div class="comedor-vista" aria-hidden="true"><span class="comedor-ico">${icono('com', clave, 72)}</span><div><b class="comedor-nom">${escapa(DATOS.com[clave][0])}</b><small class="comedor-ef">${escapa(mitpets(clave))}</small><span class="etiq comedor-n">Tienes ${partida.inv[clave]}</span></div></div><label for="sel-comida" class="comedor-et">Elige qué comida le das <small>(${claves.length}${claves.length === 1 ? ' tipo, ' : ' tipos, '}${suma} en total)</small></label><select id="sel-comida" name="comida" required>${comidas.length && platillos.length ? `<optgroup label="Comida">${comidas.map(opcion).join('')}</optgroup><optgroup label="Pedazos de platillos gigantes">${platillos.map(opcion).join('')}</optgroup>` : claves.map(opcion).join('')}</select>${mitpet != null ? `<p class="nota comedor-sug">★ = la que mejor llena la pancita de ${escapa(partida.pets[mitpet].name)} sin desperdiciar.</p>` : ''}<button class="verde-b"${mitpet != null ? '' : ' disabled'}>${signo('comida')}${mitpet != null ? ` Darle de comer a ${escapa(partida.pets[mitpet].name)}` : ' Adopta un Mitpet para darle de comer'}</button></form><details class="comedor-todo"><summary>Ver toda mi comida en tabla</summary><table class="tabla"><tr><th></th><th>Comida</th><th>Tienes</th><th></th></tr>${claves.map(clave => filaDeComida(mitpet, clave, partida.inv[clave])).join('')}</table></details>`;
     } else {
       html +=
         '<p class="centro">No tienes comida. Visita el <a href="mercado.html">Supermercado</a> o la <a href="pastel.html">Panadería</a>.</p>';
     }
     html += '</div></div>';
-    const clavesDeAqui = Object.keys(partida.brushes).filter(clave => DATOS.pin[clave] && partida.brushes[clave] > 0);
-    html += `<div class="caja"><h2>Pinceles mágicos</h2><div class="in">${clavesDeAqui.length ? `<div class="tarjetas">${clavesDeAqui.map(clave => `<a class="tarjeta" href="fuente.html"><div class="marco-obj">${icono('pin', clave, 64)}</div><b>${escapa(DATOS.pin[clave][0])}</b><small>× ${partida.brushes[clave]}</small></a>`).join('')}</div>` : '<p>No tienes pinceles. Mira la <a href="pinceles.html">tienda del Centro de Arte</a>.</p>'}</div></div>`;
+    const pinceles = Object.keys(partida.brushes).filter(clave => DATOS.pin[clave] && partida.brushes[clave] > 0);
+    html += `<div class="caja"><h2>Pinceles mágicos</h2><div class="in">${pinceles.length ? `<div class="tarjetas">${pinceles.map(clave => `<a class="tarjeta" href="fuente.html"><div class="marco-obj">${icono('pin', clave, 64)}</div><b>${escapa(DATOS.pin[clave][0])}</b><small>× ${partida.brushes[clave]}</small></a>`).join('')}</div>` : '<p>No tienes pinceles. Mira la <a href="pinceles.html">tienda del Centro de Arte</a>.</p>'}</div></div>`;
     html += `<div class="caja"><h2>Accesorios (${partida.owned.length})</h2><div class="in"><p class="nota">Son piezas de colección: van en la maleta de las expediciones, pelean en el Duelo de tesoros y despiertan en su rincón de Mitopía. También puedes venderlas en tu tienda o cambiarlas en un trueque. <a href="tesoros.html">Ver tus tesoros</a></p><div class="tarjetas">${partida.owned
       .map(accesorio => {
         const suAccesorio = (DATOS.acc || {})[accesorio];
@@ -154,9 +155,9 @@ export function pintaLaMochilaConFiltros() {
   todos('.m238-filtros button', mochila).forEach(elemento => {
     elemento.addEventListener('click', () => {
       html = elemento.getAttribute('data-f');
-      todos('.m238-filtros button', mochila).forEach(otroElemento => {
-        otroElemento.classList.toggle('azul', otroElemento === elemento);
-        otroElemento.classList.toggle('gris', otroElemento !== elemento);
+      todos('.m238-filtros button', mochila).forEach(cadaUno => {
+        cadaUno.classList.toggle('azul', cadaUno === elemento);
+        cadaUno.classList.toggle('gris', cadaUno !== elemento);
       });
       filtra();
     });
@@ -168,8 +169,8 @@ export function pintaLaMochilaConFiltros() {
   todos('.m238-it', mochila).forEach(elemento => {
     elemento.addEventListener('click', () => {
       const id = elemento.getAttribute('data-id');
-      todos('.m238-it', mochila).forEach(otroElemento => {
-        otroElemento.classList.toggle('elegido', otroElemento === elemento);
+      todos('.m238-it', mochila).forEach(cadaUno => {
+        cadaUno.classList.toggle('elegido', cadaUno === elemento);
       });
       sel.value = id;
       acc.hidden = false;

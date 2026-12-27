@@ -1,3 +1,4 @@
+/* Las cartas que el Mitpet te escribe cuando tardas en volver. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { ponLosBrillos } from '../mundo/hallazgos.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
@@ -79,11 +80,11 @@ function regaloDeLaCarta(carta) {
 }
 
 export function cajaDeCartas() {
-  const otroVida = vida();
-  if (!otroVida.cartas.length) {
+  const suVida = vida();
+  if (!suVida.cartas.length) {
     return `<div class="caja cartas237"><h2>${signo('pluma')} Cartas de tus Mitpets</h2><div class="in"><p class="nota">Cuando vuelvas después de un día o más, uno de tus Mitpets te dejará una carta.</p></div></div>`;
   }
-  return `<div class="caja cartas237"><h2>${signo('pluma')} Cartas de tus Mitpets</h2><div class="in">${otroVida.cartas.map((carta, indice) => `<details${indice ? '' : ' open'}><summary><b>${escapa(carta.de)}</b> · ${MITOPIA_VOZ.dia(carta.d)}</summary><p class="carta237">${escapa(carta.txt)}<br><small>Regalo: ${escapa(regaloDeLaCarta(carta))}</small></p></details>`).join('')}</div></div>`;
+  return `<div class="caja cartas237"><h2>${signo('pluma')} Cartas de tus Mitpets</h2><div class="in">${suVida.cartas.map((carta, indice) => `<details${indice ? '' : ' open'}><summary><b>${escapa(carta.de)}</b> · ${MITOPIA_VOZ.dia(carta.d)}</summary><p class="carta237">${escapa(carta.txt)}<br><small>Regalo: ${escapa(regaloDeLaCarta(carta))}</small></p></details>`).join('')}</div></div>`;
 }
 
 function ensenaLaCarta() {
@@ -125,9 +126,9 @@ export function ponBrillosYCartas() {
 }
 
 export function saludaConUnaCarta() {
-  const otroVida = vida();
+  const suVida = vida();
   const gap = Date.now() - (partida.last || Date.now());
-  if (gap >= HORA * 18 && otroVida.cartaD !== claveDelDia() && partida.pets.length) {
-    escribeUnaCarta(otroVida, gap);
+  if (gap >= HORA * 18 && suVida.cartaD !== claveDelDia() && partida.pets.length) {
+    escribeUnaCarta(suVida, gap);
   }
 }

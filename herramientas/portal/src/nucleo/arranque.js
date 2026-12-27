@@ -1,3 +1,4 @@
+/* Cómo se abre una página: quién entra, qué acción se pidió, qué se pinta y cuándo se muestra. */
 import { logrosNuevos } from '../cuenta/progreso.js';
 import { cuentaId, soyAdmin, tieneLlaveDeMando } from '../cuenta/sesion.js';
 import { escuchaElBoton } from '../economia/rueda-que-gira.js';

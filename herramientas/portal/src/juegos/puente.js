@@ -1,3 +1,4 @@
+/* El trato entre las páginas y los juegos 3D: abrirlos, decirles con quién se juega y anotar el resultado. */
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { visita } from '../cuenta/visita.js';
@@ -173,12 +174,12 @@ const PESOS_DEL_TABLERO = {
 };
 
 function premioDelTablero(mensaje, juego) {
-  const otroHoy = claveDelDia();
+  const elDia = claveDelDia();
   let suTablero = (partida.clasico.tablero = partida.clasico.tablero || {});
   if (mensaje.tipo === 'premioTablero') {
     const clave = acota(mensaje.lugar | 0, 1, 4);
     function resp() {
-      const hoy = suTablero.dia !== otroHoy && !!suTablero.pend && suTablero.pend.dia === otroHoy;
+      const hoy = suTablero.dia !== elDia && !!suTablero.pend && suTablero.pend.dia === elDia;
       try {
         juego.contentWindow.postMessage(
           {
@@ -192,7 +193,7 @@ function premioDelTablero(mensaje, juego) {
       } catch (error) {}
     }
     function local() {
-      if (suTablero.dia !== otroHoy && (!suTablero.pend || suTablero.pend.dia !== otroHoy)) {
+      if (suTablero.dia !== elDia && (!suTablero.pend || suTablero.pend.dia !== elDia)) {
         const peso = PESOS_DEL_TABLERO[clave];
         let tot = 0;
         let cuantos;
@@ -203,7 +204,7 @@ function premioDelTablero(mensaje, juego) {
         cuantos = Math.random() * tot;
         for (cuenta = 0; cuenta < 4 && (cuantos -= peso[cuenta]) >= 0; cuenta++);
         suTablero.pend = {
-          dia: otroHoy,
+          dia: elDia,
           premio: PREMIOS_DEL_TABLERO[cuenta],
           lugar: clave,
         };
@@ -213,7 +214,7 @@ function premioDelTablero(mensaje, juego) {
     }
     const nube = window.MitopiaNube;
     const cliente = nube && nube.cliente && nube.cliente();
-    if (suTablero.dia === otroHoy || !cliente || !nube.yo || !nube.yo()) {
+    if (suTablero.dia === elDia || !cliente || !nube.yo || !nube.yo()) {
       local();
       return true;
     }
@@ -227,11 +228,11 @@ function premioDelTablero(mensaje, juego) {
           return;
         }
         if (respuesta.data.cobrado) {
-          suTablero.dia = otroHoy;
+          suTablero.dia = elDia;
           suTablero.pend = null;
         } else {
           suTablero.pend = {
-            dia: otroHoy,
+            dia: elDia,
             premio: +respuesta.data.premio,
             lugar: clave,
             nube: 1,
@@ -259,7 +260,7 @@ function premioDelTablero(mensaje, juego) {
       t: Date.now(),
     };
   }
-  if (suTablero.pend && suTablero.pend.dia === otroHoy && suTablero.dia !== otroHoy) {
+  if (suTablero.pend && suTablero.pend.dia === elDia && suTablero.dia !== elDia) {
     const premio = suTablero.pend.premio;
     const numero = acota(Math.floor(+tablero.bolsa || 0), 0, 30000);
     const cuantas = acota(tablero.comidas | 0, 0, 8);
@@ -272,7 +273,7 @@ function premioDelTablero(mensaje, juego) {
           () => {},
         );
     }
-    suTablero.dia = otroHoy;
+    suTablero.dia = elDia;
     suTablero.pend = null;
     suTablero.veces = (suTablero.veces | 0) + 1;
     partida.coins += premio + numero;

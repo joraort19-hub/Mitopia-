@@ -1,13 +1,13 @@
+/* Jugar de visita: quien todavía no tiene cuenta puede entrar al Salón de juegos y jugar, con un Mitpet de
+   muestra. De visita no se guarda nada, ni en el aparato ni en la nube: los Mitopuntos, los récords y el Gran
+   Tablero (que reparte el Cofre del Gran Árbol) siguen pidiendo cuenta, y cada página lo dice junto al botón para
+   crearla. */
 import { paginaDelJuego } from '../juegos/puente.js';
 import { avisoDeAccion } from '../nucleo/avisos.js';
 import { busca } from '../nucleo/dom.js';
 import { marcoDelJuego } from '../nucleo/errores.js';
 import { DATOS } from '../nucleo/pagina.js';
 
-/* Jugar de visita (v25.7): quien todavía no tiene cuenta puede entrar al Salón de juegos y jugar, con un Mitpet de
-   muestra. De visita no se guarda nada, ni en el aparato ni en la nube: los Mitopuntos, los récords y el Gran
-   Tablero (que reparte el Cofre del Gran Árbol) siguen pidiendo cuenta, y cada página lo dice junto al botón para
-   crearla.*/
 export function visita() {
   const CLAVE_DEL_MITPET = 'mitopia_visita_mitpet'; /* sessionStorage: la misma criatura mientras dure la visita */
   const JUEGO_QUE_PIDE_CUENTA = 'tablero';
@@ -82,7 +82,7 @@ export function visita() {
     });
   }
   return {
-    /* Para las otras páginas que se abren de visita (la Aventura, en $aventura). */
+    /* Para las otras páginas que se abren de visita (la Aventura, en aventura). */
     invita: invita,
     mitpet: mitpetDeMuestra,
     /* Página de un juego. `marco` es el recuadro donde se abre. */

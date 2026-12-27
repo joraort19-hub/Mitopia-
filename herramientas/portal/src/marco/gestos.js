@@ -1,3 +1,4 @@
+/* La vibración corta al tocar y los cinco toques al reloj que abren la puerta de JROV. */
 import { preferencias } from '../cuenta/preferencias.js';
 import { soyAdmin } from '../cuenta/sesion.js';
 import { almacenDePestana } from '../nucleo/almacen.js';

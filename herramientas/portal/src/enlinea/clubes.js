@@ -1,3 +1,4 @@
+/* Los clubes del barrio: buscarlos, entrar, salir y su página. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { chatDelClub } from './chat.js';
 import { aplicaLoDelServidor, conectaConLaNube, enPalabras, llamaAlServidor, subeLaPartida } from './nube.js';

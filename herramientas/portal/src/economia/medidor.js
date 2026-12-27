@@ -1,12 +1,4 @@
-import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
-import { palanca, porDoble } from './libro.js';
-import { busca, todos } from '../nucleo/dom.js';
-import { miles } from '../nucleo/numeros.js';
-import { claveDelDia } from '../nucleo/tiempo.js';
-import { partida } from '../partida/partida.js';
-
-/* El medidor del día (v26.8): cuántos Mitopuntos pagan los juegos en un día. Es uno solo para los 27 juegos del Salón
+/* El medidor del día: cuántos Mitopuntos pagan los juegos en un día. Es uno solo para los 27 juegos del Salón
    y la Escalada: cada partida paga su premio mientras el medidor tenga lugar, y la que ya no cabe entera paga lo que
    quepa. Con el medidor lleno los juegos siguen dando récords, estrellas y discos, pero ya no Mitopuntos. Empieza de
    cero cada día.
@@ -19,6 +11,13 @@ import { partida } from '../partida/partida.js';
    Lo guardado va en la partida (clasico.medidor), como los Mitopuntos mismos. El juego recibe cuánto queda en el
    mensaje «jugar» y, después de cada partida, en un mensaje «medidor»: con eso su tarjeta final anuncia lo mismo que
    aquí se paga (herramientas/juegos3d/src/medidor.js). */
+import { daExperiencia } from '../cuenta/progreso.js';
+import { cuentaId } from '../cuenta/sesion.js';
+import { palanca, porDoble } from './libro.js';
+import { busca, todos } from '../nucleo/dom.js';
+import { miles } from '../nucleo/numeros.js';
+import { claveDelDia } from '../nucleo/tiempo.js';
+import { partida } from '../partida/partida.js';
 
 /* Las reglas del medidor, como están en herramientas/v268/datos/medidor.json. */
 const REGLAS_DEL_MEDIDOR = {
@@ -103,7 +102,7 @@ export function medidorCuentas(reglas) {
 /* El medidor en las páginas: lo cobra al terminar una partida y lo pinta en el Salón, en cada juego y en las diarias.
    El premio de toda partida pasa por `cobra`, y por ningún otro lugar, antes de medirse con el tope.
    Todo lo que lee lo lee al momento: el portal vuelve a cargar la partida antes de anotar cada juego, y el tope se
-   le pide a $topeDelDia cada vez. */
+   le pide a topeDelDia cada vez. */
 export function medidor() {
   /* El medidor en este momento: { cuentas (con el tope de ahora), hoy (lo guardado del día), tope, pagado, queda }. */
   function ahora() {

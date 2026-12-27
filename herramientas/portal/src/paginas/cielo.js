@@ -1,3 +1,4 @@
+/* El cielo de Mitopía: una constelación por especie. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { especiesConocidas } from '../mitpet/especies.js';
 import { busca, escapa } from '../nucleo/dom.js';

@@ -1,3 +1,4 @@
+/* Las estatuas de la Plaza: pedir la tuya y ver las de los demás. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { elMundo, mundoActivo } from './mundo.js';
 import { conectaConLaNube, laNube, llamaAlServidor, tieneSesion } from './nube.js';

@@ -1,3 +1,4 @@
+/* Los retratos de los Mitpets en las páginas: cuál toca, con qué gesto y los trucos que hace al tocarlo. */
 import { CLAVE_DE_LOS_RETRATOS } from '../version.js';
 import { preferencias } from '../cuenta/preferencias.js';
 import {
@@ -85,7 +86,7 @@ export function claveDeRetrato(mitpet, opciones) {
   );
 }
 
-/* v25.6: los Mitpets ya no llevan ropa ni objetos puestos. Toda criatura que se manda a dibujar pasa por aquí, venga de la partida, de otra jugadora o de una estatua. */
+/* Los Mitpets ya no llevan ropa ni objetos puestos. Toda criatura que se manda a dibujar pasa por aquí, venga de la partida, de otra jugadora o de una estatua. */
 export function sinNadaPuesto(mitpet) {
   return Object.assign({}, mitpet, {
     acc: {},
@@ -202,25 +203,25 @@ export function ponLosTrucos() {
       ['bailar', 60],
     ];
     const img = busca('img[data-pet], .retrato img, #criatura-dyn img', criaturaDyn) || busca('#criatura-dyn img');
-    const otroLista = lista.filter(uno => totalCuid >= uno[1]);
+    const aprendidos = lista.filter(uno => totalCuid >= uno[1]);
     const uno = lista.filter(uno => totalCuid < uno[1])[0];
-    let html = `<div class="caja"><h2>Trucos</h2><div class="in"><p>${otroLista.length ? `${escapa(otroMitpet.name)} ya sabe: <b>${otroLista.map(cada => cada[0]).join(', ')}</b>. Toca su retrato para verlos.` : `${escapa(otroMitpet.name)} todavía no aprende trucos.`}${uno ? ` Con ${uno[1] - totalCuid} cuidados más aprenderá a <b>${uno[0]}</b>.` : ''}</p>`;
+    let html = `<div class="caja"><h2>Trucos</h2><div class="in"><p>${aprendidos.length ? `${escapa(otroMitpet.name)} ya sabe: <b>${aprendidos.map(cada => cada[0]).join(', ')}</b>. Toca su retrato para verlos.` : `${escapa(otroMitpet.name)} todavía no aprende trucos.`}${uno ? ` Con ${uno[1] - totalCuid} cuidados más aprenderá a <b>${uno[0]}</b>.` : ''}</p>`;
     if (partida.pets.length > 1) {
-      const esteMitpet =
+      const elActivo =
         partida.pets[
           (mitpet + 1 + Math.floor(azarDe(`amiga${claveDelDia()}${mitpet}`)() * (partida.pets.length - 1))) %
             partida.pets.length
         ];
-      if (esteMitpet !== otroMitpet) {
-        html += `<p class="conviven">${signo('corazon')} Hoy ${escapa(otroMitpet.name)} ${['jugó a las escondidas con', 'durmió la siesta junto a', 'compartió su comida con', 'le enseñó un truco a'][Math.floor(azarDe(`conv${claveDelDia()}${mitpet}`)() * 4)]} <b>${escapa(esteMitpet.name)}</b>.</p>`;
+      if (elActivo !== otroMitpet) {
+        html += `<p class="conviven">${signo('corazon')} Hoy ${escapa(otroMitpet.name)} ${['jugó a las escondidas con', 'durmió la siesta junto a', 'compartió su comida con', 'le enseñó un truco a'][Math.floor(azarDe(`conv${claveDelDia()}${mitpet}`)() * 4)]} <b>${escapa(elActivo.name)}</b>.</p>`;
       }
     }
     criaturaDyn.insertAdjacentHTML('beforeend', `${html}</div></div>`);
     let cuenta = 0;
-    if (img && otroLista.length) {
+    if (img && aprendidos.length) {
       img.style.cursor = 'pointer';
       img.addEventListener('click', () => {
-        const gesto = otroLista[cuenta++ % otroLista.length][0];
+        const gesto = aprendidos[cuenta++ % aprendidos.length][0];
         img.classList.remove('t-saludar', 't-girar', 't-bailar');
         img.offsetWidth;
         img.classList.add(`t-${gesto}`);

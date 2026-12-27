@@ -1,3 +1,4 @@
+/* El calendario de fiestas y lo que se celebra hoy. */
 import { daExperiencia } from '../cuenta/progreso.js';
 import { mundoVivo } from './vivo.js';
 import { busca, escapa } from '../nucleo/dom.js';

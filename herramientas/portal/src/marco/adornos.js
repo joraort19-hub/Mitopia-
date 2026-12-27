@@ -1,3 +1,5 @@
+/* Detalles de todas las páginas: globos con explicación, «me gusta», contadores que suben, tablas que se deslizan, el
+   puente con la app y lo que mide cuánto tardan en cargar y en responder. */
 import { cuantoFaltaHoy } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { claveDeRetrato, mascotaDePapel, retrato } from '../mitpet/retrato.js';
@@ -114,10 +116,10 @@ export function globoDeAyuda() {
         globo = cercano;
         recuadro.textContent = ayuda;
         recuadro.hidden = false;
-        const otroRecuadro = cercano.getBoundingClientRect();
+        const delEnlace = cercano.getBoundingClientRect();
         const ancho = recuadro.offsetWidth;
-        recuadro.style.left = `${Math.max(4, Math.min(innerWidth - ancho - 4, otroRecuadro.left + otroRecuadro.width / 2 - ancho / 2))}px`;
-        recuadro.style.top = `${(otroRecuadro.top > 48 ? otroRecuadro.top - recuadro.offsetHeight - 8 : otroRecuadro.bottom + 8) + scrollY}px`;
+        recuadro.style.left = `${Math.max(4, Math.min(innerWidth - ancho - 4, delEnlace.left + delEnlace.width / 2 - ancho / 2))}px`;
+        recuadro.style.top = `${(delEnlace.top > 48 ? delEnlace.top - recuadro.offsetHeight - 8 : delEnlace.bottom + 8) + scrollY}px`;
       }
     }
   }
@@ -149,7 +151,7 @@ export function globoDeAyuda() {
 export function mideLaCarga() {
   try {
     let cuenta = 0;
-    let otroCuenta = 0;
+    let saltos = 0;
     new PerformanceObserver(respuesta => {
       respuesta.getEntries().forEach(cada => {
         cuenta = cada.startTime;
@@ -161,7 +163,7 @@ export function mideLaCarga() {
     new PerformanceObserver(versiones => {
       versiones.getEntries().forEach(cada => {
         if (!cada.hadRecentInput) {
-          otroCuenta += cada.value;
+          saltos += cada.value;
         }
       });
     }).observe({
@@ -179,7 +181,7 @@ export function mideLaCarga() {
         const lista = vit[texto] || [0, 0, 0];
         lista[0]++;
         lista[1] += cuenta;
-        lista[2] += otroCuenta;
+        lista[2] += saltos;
         if (lista[0] > 300) {
           lista[1] = (lista[1] / lista[0]) * 100;
           lista[2] = (lista[2] / lista[0]) * 100;
@@ -187,7 +189,7 @@ export function mideLaCarga() {
         }
         vit[texto] = lista;
         almacen.set('mitopia_vit', vit);
-        window.__vit = [cuenta, otroCuenta];
+        window.__vit = [cuenta, saltos];
       }
     }
     document.addEventListener('visibilitychange', () => {

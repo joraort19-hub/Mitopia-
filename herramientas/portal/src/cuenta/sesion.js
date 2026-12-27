@@ -1,3 +1,4 @@
+/* Quién está jugando en esta página: una cuenta de este dispositivo, JROV o nadie. */
 import { almacen, almacenDePestana } from '../nucleo/almacen.js';
 import { HORA } from '../nucleo/tiempo.js';
 import { ADMIN, bloqueados, cuentas } from './cuentas.js';

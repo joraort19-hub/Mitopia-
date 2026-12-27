@@ -1,3 +1,4 @@
+/* Los usos de los objetos de colección: lo que hace falta en todas las páginas y la puerta de la carpeta tesoros/ del sitio. */
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
@@ -72,7 +73,7 @@ export function tesorosEjemplares(id) {
 }
 
 /* La historia de una pieza en números: sus puntos, su grado y cuánto vale de más (en por ciento). Los puntos salen
-   de su bitácora, con lo que vale cada cosa en $TESOROS_PUNTOS. */
+   de su bitácora, con lo que vale cada cosa en TESOROS_PUNTOS. */
 export function tesorosHistoria(id) {
   const mio = tesorosGuardado();
   const hoja = (mio.bitacora || {})[id];

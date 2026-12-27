@@ -1,3 +1,4 @@
+/* Lo que ya no está en Mitopía: a quien lo tenía se le devuelve lo que costó y se le cuenta, una sola vez. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { sigueEnElBaul } from '../economia/curiosidades.js';
 import { avisaJunto, muestraLosAvisos } from '../nucleo/avisos.js';
@@ -55,18 +56,18 @@ export function cambiaObjetosRetirados() {
   /* curiosidades */
   const cosas = avance.cosas || {};
   let numero = 0;
-  let otroCuenta = 0;
+  let curiosidades = 0;
   for (clave in cosas) {
     if (!sigueEnElBaul(clave)) {
       const cosa = cosas[clave] | 0;
       numero += (CURIOSIDADES_RETIRADAS[clave] || 5000) * cosa;
-      otroCuenta += cosa;
+      curiosidades += cosa;
       delete cosas[clave];
     }
   }
   (avance.frutales || []).forEach(frutal => {
     numero += CURIOSIDADES_RETIRADAS[frutal.id] || 16000;
-    otroCuenta++;
+    curiosidades++;
   });
   avance.frutales = [];
   avance.pegadas = (avance.pegadas || []).filter(pegada => pegada.indexOf('rec-') === 0);
@@ -88,7 +89,7 @@ export function cambiaObjetosRetirados() {
       avisaJunto(
         signo('tienda'),
         'El Baúl de las mareas cambió',
-        `Los juguetes, libros, remedios, herramientas, llaves y demás objetos de dibujo simple se retiraron. Te devolvimos lo que costaron (${otroCuenta}). Pescar, excavar y cosechar dan su premio sin herramientas, y los cofres se abren al visitar su tierra.`,
+        `Los juguetes, libros, remedios, herramientas, llaves y demás objetos de dibujo simple se retiraron. Te devolvimos lo que costaron (${curiosidades}). Pescar, excavar y cosechar dan su premio sin herramientas, y los cofres se abren al visitar su tierra.`,
         `+${miles(numero)} MP`,
       );
     }
@@ -115,10 +116,8 @@ export function cambiaObjetosRetirados() {
   muestraLosAvisos();
 }
 
-/* Mitopía v25.0 · seis especies se despiden: Boti, Ardita, Melenas, Pogu, Velo y Zafir.
-   El cambio de especie lo hace MDAT.n22m al cargar la partida (la criatura conserva nombre, accesorios, pincel e historia);
-   aquí solo se le cuenta a quien tenía una, una sola vez por criatura. */
-/* una especie retirada que llegue en datos guardados o de otra persona (cartas, estatuas, casas, perfiles) se dibuja con la actual */
+/* Una especie retirada que llegue en datos guardados o de otra persona (cartas, estatuas, casas, perfiles) se dibuja con
+   la actual. A la partida propia el cambio se lo hace MDAT.n22m al cargarla. */
 export function especieDeHoy(clave) {
   clave = String(clave || '');
   if (DATOS.n22m && Object.prototype.hasOwnProperty.call(DATOS.n22m, clave)) {

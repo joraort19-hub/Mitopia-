@@ -1,3 +1,4 @@
+/* El rincón de los avisos: un solo lugar para lo que Mitopía dice, en fila y sin tapar lo que se toca. */
 import { preferencias } from '../cuenta/preferencias.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { loQuePiensa } from '../mitpet/fichas.js';
@@ -14,10 +15,6 @@ export function avisoDeLaPagina(texto, esMalo) {
     aviso.hidden = false;
   }
 }
-
-/* v23.6 · Progreso: misiones del día, visitas que suman, libro de sabores, logros bronce/plata/oro,
-   camino de niveles y primera hora guiada con Don Sabio. Se inyecta dentro del IIFE de portal.js
-  , justo antes del arranque, así que ve c, h, S, M, fe, W, q, D, K, X, b, p, O, Le… */
 
 const porAvisar = [];
 

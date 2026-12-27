@@ -1,3 +1,4 @@
+/* Qué pinta cada página (por el `data-pagina` de su <body>, en orden) y lo que se pone en todas. */
 import { pintaEntrar } from './cuenta/entrar.js';
 import { pintaAvatares, pintaPasaporte, ponLaCredencial } from './cuenta/pasaporte.js';
 import {

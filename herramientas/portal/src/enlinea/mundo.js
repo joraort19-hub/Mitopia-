@@ -1,3 +1,5 @@
+/* Con cuenta del Mundo en línea, el servidor decide los premios del mundo vivo; aquí se piden y se copian en la partida
+   para que todo se pinte igual que sin conexión. */
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { estatuaDelPerfil, estatuasDeLaPlaza } from './estatuas.js';
@@ -266,14 +268,14 @@ function famaEnElServidor(ctx) {
         aplicaLoDelServidor(ctx, respuesta);
         ponElEstado(respuesta.estado);
         avisosDelServidor(respuesta);
-        hazlo0 = 1;
+        pendiente = 1;
         return hazlo();
       });
   }
-  let hazlo0 = 0;
+  let pendiente = 0;
   return hazlo()
     .then(() => {
-      if (hazlo0) {
+      if (pendiente) {
         repintaElMundo();
         muestraLosAvisos();
       }

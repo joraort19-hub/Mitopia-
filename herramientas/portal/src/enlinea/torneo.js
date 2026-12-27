@@ -1,3 +1,4 @@
+/* El torneo de la semana y la meta de la comunidad. */
 import { aplicaLoDelServidor, conectaConLaNube, enPalabras, llamaAlServidor, subeLaPartida } from './nube.js';
 import { cajaAbierta } from './trueques.js';
 import { escudo } from '../mundo/tierras.js';
@@ -7,7 +8,6 @@ import { miles } from '../nucleo/numeros.js';
 import { pintaLaPagina } from '../nucleo/registro.js';
 import { fechaConDias } from '../nucleo/tiempo.js';
 
-/* ===== v23.9 · En línea: ruedas sorteadas en el servidor, torneo de la semana, trueques, retos, meta de la comunidad y cuenta familiar ===== */
 export const NOMBRES_DE_JUEGOS = {
   ascenso: 'Torre del castillo',
   asteroides: 'Estrellas fugaces',
@@ -76,7 +76,7 @@ export function pintaTorneo() {
         const cumple = marcas.avance >= marcas.meta;
         const meta = METAS_DE_LA_COMUNIDAD[marcas.tipo] || [marcas.tipo, ''];
         const renglones = `${cajaAbierta('Meta de la comunidad', 'personas', 'meta239')}<p><b>${escapa(meta[0])}</b>: entre todos, <b>${miles(marcas.meta)}</b> esta semana. Para sumar, ${escapa(meta[1])}.</p><div class="barra239" role="progressbar" aria-valuemin="0" aria-valuemax="${marcas.meta}" aria-valuenow="${marcas.avance}"><i style="width:${tope}%"></i><span>${miles(marcas.avance)} / ${miles(marcas.meta)}</span></div><p>${marcas.gente} jugadores han aportado${marcas.mio > 0 ? `; tú llevas <b>${marcas.mio}</b>` : ''}. Premio para cada quien que aporte: <b>${miles(marcas.premio)} MP</b>.</p>${cumple && marcas.mio > 0 && !marcas.cobrado ? `<p><button type="button" class="btn grande verde-b meta-cobra">¡Lo logramos! Cobrar ${miles(marcas.premio)} MP</button></p>` : cumple && marcas.cobrado ? '<p class="verde">¡Lo logramos y ya cobraste tu premio!</p>' : cumple ? '<p class="mini">¡La comunidad lo logró! Aporta una vez esta semana para recibir el premio.</p>' : ''}</div></div>`;
-        const otroHtml = `${cajaAbierta('Tablas de la semana', 'calendario')}<p><label>Juego: <select class="sel239">${Object.keys(
+        const tablas = `${cajaAbierta('Tablas de la semana', 'calendario')}<p><label>Juego: <select class="sel239">${Object.keys(
           NOMBRES_DE_JUEGOS,
         )
           .sort((una, otra) => NOMBRES_DE_JUEGOS[una].localeCompare(NOMBRES_DE_JUEGOS[otra]))
@@ -87,7 +87,7 @@ export function pintaTorneo() {
           .join(
             '',
           )}</select></label> <label>Tabla: <select class="cat259"><option value="">Sin talento</option><option value="1">Con talento</option></select></label></p><div class="ts239"></div><p class="mini">Se reinician cada lunes. Tu récord de siempre sigue en el <a href="records.html">Salón de la fama</a>.</p></div></div>`;
-        torneoDyn.innerHTML = html + renglones + trozo + otroHtml;
+        torneoDyn.innerHTML = html + renglones + trozo + tablas;
         const sel = busca('.sel239', torneoDyn);
         const cat = busca('.cat259', torneoDyn);
         const out = busca('.ts239', torneoDyn);

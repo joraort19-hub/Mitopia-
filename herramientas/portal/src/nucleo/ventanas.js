@@ -1,3 +1,4 @@
+/* Las ventanas del portal: confirmar, premio, compra y carta de objeto nuevo. */
 import { surtido } from '../economia/surtido.js';
 import { pideDibujo } from '../mitpet/dibujante.js';
 import { busca, escapa, signo, todos } from './dom.js';
@@ -65,14 +66,14 @@ export function confeti() {
     const ancho = (lienzo.width = innerWidth);
     const alto = (lienzo.height = innerHeight);
     const pincel = lienzo.getContext('2d');
-    const otroLista = [];
+    const esperan = [];
     const ahora = performance.now();
     lienzo.id = 'confeti-l';
     lienzo.setAttribute('aria-hidden', 'true');
     lienzo.style.cssText = 'position:fixed;inset:0;z-index:150;pointer-events:none';
     cuerpo.appendChild(lienzo);
     for (let cuenta = 0; cuenta < 40; cuenta++) {
-      otroLista.push([
+      esperan.push([
         ancho / 2,
         alto * 0.42,
         (Math.random() * 2 - 1) * 7,
@@ -90,7 +91,7 @@ export function confeti() {
         return;
       }
       pincel.globalAlpha = 1 - avance * avance;
-      otroLista.forEach(cada => {
+      esperan.forEach(cada => {
         cada[0] += cada[2];
         cada[1] += cada[3];
         cada[3] += 0.32;
@@ -163,9 +164,9 @@ export function ventana(opciones) {
   });
   document.addEventListener('keydown', alTeclear);
   cuerpo.appendChild(recuadro);
-  const otroDlgPie = busca('.dlg-pie>*:last-child', recuadro);
-  if (otroDlgPie) {
-    otroDlgPie.focus();
+  const ultimoBoton = busca('.dlg-pie>*:last-child', recuadro);
+  if (ultimoBoton) {
+    ultimoBoton.focus();
   }
   return recuadro;
 }
@@ -301,14 +302,14 @@ export function vuelaALaMochila() {
       evento => {
         if (!!evento.target.closest('button') || evento.target === cercano) {
           const recuadro = ico.getBoundingClientRect();
-          const otroRecuadro = aPildora.getBoundingClientRect();
+          const deLaPildora = aPildora.getBoundingClientRect();
           const elemento = ico.cloneNode(true);
           elemento.classList.add('vuela');
           elemento.style.left = `${recuadro.left}px`;
           elemento.style.top = `${recuadro.top}px`;
           cuerpo.appendChild(elemento);
           requestAnimationFrame(() => {
-            elemento.style.transform = `translate(${otroRecuadro.left - recuadro.left}px,${otroRecuadro.top - recuadro.top}px) scale(.25)`;
+            elemento.style.transform = `translate(${deLaPildora.left - recuadro.left}px,${deLaPildora.top - recuadro.top}px) scale(.25)`;
             elemento.style.opacity = '.2';
           });
           setTimeout(() => {
@@ -363,14 +364,14 @@ function nivelDeRareza(tipo, id) {
     }
   }
   if (tipo === 'pin') {
-    const otroCuantos = ((DATOS.pin || {})[id] || [])[1] | 0;
-    if (otroCuantos >= 300000) {
+    const precio = ((DATOS.pin || {})[id] || [])[1] | 0;
+    if (precio >= 300000) {
       return 4;
-    } else if (otroCuantos >= 150000) {
+    } else if (precio >= 150000) {
       return 3;
-    } else if (otroCuantos >= 60000) {
+    } else if (precio >= 60000) {
       return 2;
-    } else if (otroCuantos >= 20000) {
+    } else if (precio >= 20000) {
       return 1;
     } else {
       return 0;
@@ -458,11 +459,11 @@ function agrandaElDibujo(tipo, id, donde) {
 
 function despideAlComprador(tipo, id) {
   const elemento = busca('.interior .dice b');
-  const otroElemento = todos('.dlg .dlg-cuerpo').pop();
-  if (otroElemento) {
-    otroElemento.classList.add('comprado');
+  const ultimaVentana = todos('.dlg .dlg-cuerpo').pop();
+  if (ultimaVentana) {
+    ultimaVentana.classList.add('comprado');
   }
-  if (!elemento || !otroElemento) {
+  if (!elemento || !ultimaVentana) {
     return;
   }
   function escoge(semilla, frases) {
@@ -484,7 +485,7 @@ function despideAlComprador(tipo, id) {
             '¡Pieza de colección! Cuídala, que luego vale más.',
           ],
   );
-  otroElemento.insertAdjacentHTML(
+  ultimaVentana.insertAdjacentHTML(
     'beforeend',
     `<p class="voz"><b>${escapa(elemento.textContent)}:</b> ${escoge(`mul${elemento.textContent}`, MULETILLAS)} «${frase}»</p>`,
   );

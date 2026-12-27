@@ -1,3 +1,4 @@
+/* Los récords, el Salón de la Fama y la calculadora. */
 import { cuentas } from '../cuenta/cuentas.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { diceElInteres, interesDe } from '../economia/libro.js';
@@ -68,12 +69,12 @@ export function pintaElSalon() {
     for (const juego in DATOS.juegos) {
       let mejor = null;
       let clave = null;
-      for (const otroClave in lasCuentas) {
-        const suPartida = almacen.get(llaveDePartida(otroClave), null);
+      for (const cuenta in lasCuentas) {
+        const suPartida = almacen.get(llaveDePartida(cuenta), null);
         const marcas = suPartida && suPartida.clasico && talentos().marcasDelSalon(suPartida.clasico)[juego];
         if (marcas && (!mejor || marcas.p > mejor)) {
           mejor = marcas.p;
-          clave = otroClave;
+          clave = cuenta;
         }
       }
       if (clave) {

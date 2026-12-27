@@ -1,10 +1,10 @@
+/* Temas del portal (ilustraciones de JROV): barra superior, estandarte, menú lateral y criatura activa */
 import { cuentaId, nombreDeCuenta } from '../cuenta/sesion.js';
 import { imagenDe, pintaLosRetratos } from '../mitpet/retrato.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
 
-/* v23.0 · temas del portal (ilustraciones de JROV): barra superior, estandarte, menú lateral y criatura activa */
 export function temas() {
   try {
     const TEMAS = window.MITOPIA_TEMAS;
@@ -95,7 +95,7 @@ export function temas() {
     sitioBarraPiel.className = 'barra-piel';
     sitioBarraPiel.setAttribute('role', 'navigation');
     sitioBarraPiel.setAttribute('aria-label', 'Tu cuenta');
-    const otroBusca = busca('.estandarte .busca');
+    const buscador = busca('.estandarte .busca');
     function barra() {
       let html = '';
       if (cuentaId && partida) {
@@ -107,8 +107,8 @@ export function temas() {
           '<span class="hola">¡Hola, visitante!</span><i></i><a href="entrar.html">Entrar</a><i></i><a href="entrar.html#form-crear">Crear cuenta</a>';
       }
       sitioBarraPiel.innerHTML = `<div class="enlaces">${html}</div>`;
-      if (otroBusca) {
-        sitioBarraPiel.insertBefore(otroBusca, sitioBarraPiel.firstChild);
+      if (buscador) {
+        sitioBarraPiel.insertBefore(buscador, sitioBarraPiel.firstChild);
       }
     }
     barra();
@@ -160,7 +160,7 @@ export function temas() {
     pinta();
     // selector de temas
     function selector() {
-      const quien247 = document.activeElement;
+      const teniaElFoco = document.activeElement;
       const gustos = pref();
       const act = TEMAS.suyo();
       const recuadro = document.createElement('div');
@@ -179,7 +179,9 @@ export function temas() {
       function cierra() {
         recuadro.remove();
         const eligePiel =
-          quien247 && quien247.isConnected && quien247 !== document.body ? quien247 : busca('.elige-piel', lateral);
+          teniaElFoco && teniaElFoco.isConnected && teniaElFoco !== document.body
+            ? teniaElFoco
+            : busca('.elige-piel', lateral);
         if (eligePiel) {
           eligePiel.focus({
             preventScroll: true,

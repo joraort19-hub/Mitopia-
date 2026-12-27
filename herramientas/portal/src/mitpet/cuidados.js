@@ -1,3 +1,4 @@
+/* Cuidar al Mitpet: el panel de su página y las comidas especiales, que lo dejan al cien por varios días. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { cualMitpet, NECESIDADES } from './fichas.js';
 import { busca, todos } from '../nucleo/dom.js';
@@ -5,14 +6,8 @@ import { acota } from '../nucleo/numeros.js';
 import { diaDeLaSemanaEnFrase, sumaDiasHabiles } from '../nucleo/tiempo.js';
 import { partida } from '../partida/partida.js';
 
-/* Mitopía v24.5.
-   - 6 comidas especiales: dejan Hambre, Energía, Felicidad y Limpieza al 100 % durante 5 días hábiles.
-     Ambrosía y Néctar estelar se venden solo en el Bazar de Kiko (Ultra legendario).
-   - Perfil: el panel de cuidados va justo debajo de la criatura.
-   - Ruedas: se gira sin recargar la página y el premio sale en una ventana al centro.
-   - Acciones que vuelven a la misma página: la página se queda donde estaba y el aviso flota.
-   - Enciclopedia de Mitpets: tarjetas con el dibujo completo y una vista completa.
-   - Cuenta bloqueada por la administración: pantalla de bloqueo. */
+/* Dejan hambre, energía, felicidad y limpieza al cien durante cinco días hábiles. Ambrosía y Néctar estelar se venden solo
+   en el Bazar de Kiko; las demás son la pieza más rara de cada platillo gigante. */
 export const COMIDAS_ESPECIALES = {
   pz_omelette_oro: 1,
   pz_gelatina_oro: 1,

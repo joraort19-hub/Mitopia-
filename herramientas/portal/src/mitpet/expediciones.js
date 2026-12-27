@@ -1,3 +1,4 @@
+/* Las expediciones: mandar a un Mitpet de viaje y recibirlo con lo que trajo. */
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
@@ -38,7 +39,7 @@ function expedicionesDeHoy(guardado) {
 
 /* ---------- revisión en cada carga ---------- */
 export function alVolver() {
-  const otroVida = vida();
+  const suVida = vida();
   const msg = [];
   const now = Date.now();
   /* vuelven las expediciones */
@@ -79,15 +80,15 @@ export function alVolver() {
     tesorosAlVolver(mitpet, exp);
     sumaVinculo(mitpet, viaje[6] + (exp.vin | 0), msg);
     daExperiencia(4, msg);
-    otroVida.hist.unshift({
+    suVida.hist.unshift({
       de: mitpet.name,
       tie: exp.tie,
       dur: exp.dur,
       t: now,
       out: out,
     });
-    if (otroVida.hist.length > 12) {
-      otroVida.hist.length = 12;
+    if (suVida.hist.length > 12) {
+      suVida.hist.length = 12;
     }
     escribeEnElDiario(`Volví de mi ${viaje[0].toLowerCase()} ${conLugar('por', exp.tie)}.`);
     avisaJunto(
@@ -99,27 +100,27 @@ export function alVolver() {
   });
   /* vínculo por partidas jugadas (máx. 10 al día) */
   const games = partida.stats.games | 0;
-  if (typeof otroVida.g !== 'number') {
-    otroVida.g = games;
+  if (typeof suVida.g !== 'number') {
+    suVida.g = games;
   }
-  if (games > otroVida.g) {
+  if (games > suVida.g) {
     const mitpet = mitpetActivo();
     if (mitpet && !estaDeViaje(mitpet)) {
-      if (otroVida.vgD !== claveDelDia()) {
-        otroVida.vgD = claveDelDia();
-        otroVida.vgN = 0;
+      if (suVida.vgD !== claveDelDia()) {
+        suVida.vgD = claveDelDia();
+        suVida.vgN = 0;
       }
-      const tope = Math.min(games - otroVida.g, 10 - (otroVida.vgN | 0));
+      const tope = Math.min(games - suVida.g, 10 - (suVida.vgN | 0));
       if (tope > 0) {
-        otroVida.vgN = (otroVida.vgN | 0) + tope;
+        suVida.vgN = (suVida.vgN | 0) + tope;
         sumaVinculo(mitpet, tope, msg);
       }
     }
-    otroVida.g = games;
+    suVida.g = games;
   }
   /* encargos en cadena: los pasos que no son de entregar se cumplen solos */
   CADENAS.forEach(cadena => {
-    const estado = estadoDeCadena(otroVida, cadena);
+    const estado = estadoDeCadena(suVida, cadena);
     if (estado.fin) {
       return;
     }
@@ -129,7 +130,7 @@ export function alVolver() {
     }
     const paso = cadena[6][estado.p];
     if (paso && paso[1] !== 'dar' && pasoListo(paso, estado)) {
-      terminaElPaso(otroVida, cadena, estado, msg);
+      terminaElPaso(suVida, cadena, estado, msg);
     }
   });
   msg.forEach(texto => {
@@ -141,7 +142,7 @@ export function alVolver() {
 
 /* ---------- acciones ---------- */
 export function saleDeExpedicion(datos) {
-  const otroVida = vida();
+  const suVida = vida();
   const cual = +datos.get('i');
   const mitpet = partida.pets[cual];
   const viaje = VIAJES[datos.get('dur')];
@@ -158,7 +159,7 @@ export function saleDeExpedicion(datos) {
   if (mitpet.exp) {
     return [`${mitpet.name} ya está de expedición.`, 1];
   }
-  if (expedicionesDeHoy(otroVida) >= EXPEDICIONES_AL_DIA) {
+  if (expedicionesDeHoy(suVida) >= EXPEDICIONES_AL_DIA) {
     return [`Hoy ya salieron ${EXPEDICIONES_AL_DIA} expediciones. Mañana puedes mandar más.`, 1];
   }
   const azar = azarDe(`exp237${mitpet.born || mitpet.name}${Date.now()}`);
@@ -179,11 +180,11 @@ export function saleDeExpedicion(datos) {
     est: azar() < viaje[4],
     acc: azar() < viaje[5],
   };
-  otroVida.expD = {
+  suVida.expD = {
     d: claveDelDia(),
-    n: expedicionesDeHoy(otroVida) + 1,
+    n: expedicionesDeHoy(suVida) + 1,
   };
-  otroVida.expTot++;
+  suVida.expTot++;
   escribeEnElDiario(`Salí de ${viaje[0].toLowerCase()} ${conLugar('a', tie)}.`);
   return [
     `${mitpet.name} salió de ${viaje[0].toLowerCase()} ${conLugar('a', tie)}. Vuelve en ${cuantoFalta(viaje[1])}.`,
@@ -211,12 +212,12 @@ export function pintaExpediciones() {
   if (!cuentaId) {
     return pideCuenta(expedicionesDyn, 'tus expediciones');
   }
-  const otroVida = vida();
+  const suVida = vida();
   if (!partida.pets.length) {
     expedicionesDyn.innerHTML = sinMitpets();
     return;
   }
-  const quedan = EXPEDICIONES_AL_DIA - expedicionesDeHoy(otroVida);
+  const quedan = EXPEDICIONES_AL_DIA - expedicionesDeHoy(suVida);
   const opT = Object.keys(TIERRAS)
     .map(clave => `<option value="${clave}">${escapa(TIERRAS[clave])}</option>`)
     .join('');
@@ -238,8 +239,8 @@ export function pintaExpediciones() {
       return `<div class="exp237"><span class="exp-ret">${ret}</span><div><b>${escapa(mitpet.name)}</b>${quedan > 0 ? `<form class="fila exp-form" action="expediciones.html" method="get"><input type="hidden" name="accion" value="expedicion"><input type="hidden" name="i" value="${indice}"><label>Tierra<br><select name="tierra">${opT}</select></label><label>Duración<br><select name="dur">${opD}</select></label><button class="verde-b chico">¡Que se vaya de viaje!</button></form>` : '<p class="nota">Está en casa. Mañana podrá salir de expedición.</p>'}</div></div>`;
     })
     .join('');
-  const hist = otroVida.hist.length
-    ? `<div class="caja"><h2>${signo('libro')} Diario de viajes</h2><div class="in"><ul class="hist237">${otroVida.hist.map(cada => `<li><b>${escapa(cada.de)}</b> volvió de ${escapa((VIAJES[cada.dur] || VIAJES.paseo)[0].toLowerCase())} ${escapa(conLugar('en', cada.tie))}: ${escapa(cada.out.join(', '))}.</li>`).join('')}</ul></div></div>`
+  const hist = suVida.hist.length
+    ? `<div class="caja"><h2>${signo('libro')} Diario de viajes</h2><div class="in"><ul class="hist237">${suVida.hist.map(cada => `<li><b>${escapa(cada.de)}</b> volvió de ${escapa((VIAJES[cada.dur] || VIAJES.paseo)[0].toLowerCase())} ${escapa(conLugar('en', cada.tie))}: ${escapa(cada.out.join(', '))}.</li>`).join('')}</ul></div></div>`
     : '';
   expedicionesDyn.innerHTML = `<p class="centro">Manda a tus Mitpets a explorar las tierras de Mitopía. Regresan por su cuenta, con Mitopuntos, comida y a veces estampas u objetos de colección. Hoy pueden salir <b>${Math.max(0, quedan)}</b> de ${EXPEDICIONES_AL_DIA} expediciones más.</p><p class="centro nota">Mientras viajan no se les puede dar de comer ni cuidar; al volver llegan felices.</p><div class="exps237">${tarj}</div>${hist}`;
   cuentasAtras();

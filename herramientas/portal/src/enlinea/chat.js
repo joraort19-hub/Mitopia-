@@ -1,3 +1,4 @@
+/* El chat de los clubes, con reportes y silencios. Lo que se puede decir lo decide el servidor. */
 import { enPalabras, laNube, llamaAlServidor } from './nube.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { horaEnFrase } from '../nucleo/tiempo.js';
@@ -133,8 +134,8 @@ export function chatDelClub(box, ctx) {
     if (!cercano) {
       return;
     }
-    const otroCercano = cercano.closest('li');
-    const id = +otroCercano.dataset.id;
+    const renglon = cercano.closest('li');
+    const id = +renglon.dataset.id;
     if (cercano.classList.contains('chat-borra')) {
       ventana({
         titulo: '¿Borrar tu mensaje?',
@@ -148,7 +149,7 @@ export function chatDelClub(box, ctx) {
                 p_id: id,
               })
                 .then(() => {
-                  otroCercano.remove();
+                  renglon.remove();
                   msg('Borraste tu mensaje.');
                 })
                 .catch(error => {
@@ -177,7 +178,7 @@ export function chatDelClub(box, ctx) {
             })
               .then(respuesta => {
                 if (respuesta.oculto) {
-                  otroCercano.remove();
+                  renglon.remove();
                 }
                 msg(
                   respuesta.repetido

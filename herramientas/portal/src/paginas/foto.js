@@ -1,3 +1,4 @@
+/* El Modo foto, las páginas para colorear y los fondos de pantalla. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { pideDibujo } from '../mitpet/dibujante.js';
 import { retrato } from '../mitpet/retrato.js';
@@ -24,7 +25,7 @@ export function pintaFoto() {
       ['love', 'Amor'],
       ['sleep', 'Sueño'],
     ];
-    const otroLista = [
+    const POSES = [
       ['stand', 'De pie'],
       ['wave', 'Saludando'],
       ['jump', 'Saltando'],
@@ -33,7 +34,7 @@ export function pintaFoto() {
     function carga(direccion, lista) {
       return `<label>${direccion[1]} <select id="f-${direccion[0]}">${lista.map(uno => `<option value="${uno[0]}">${escapa(uno[1])}</option>`).join('')}</select></label>`;
     }
-    fotoDyn.innerHTML = `<form class="fila centro" id="f-form">${carga(['esc', 'Escenario'], [['isla', 'Centro de Mitopía']].concat(Object.keys(DATOS.reg).map(clave => [clave, DATOS.reg[clave][0]])))}${carga(['ges', 'Gesto'], lista)}${carga(['pos', 'Pose'], otroLista)}<label>Lado <select id="f-lado"><option value="0">Izquierda</option><option value="1">Centro</option><option value="2">Derecha</option></select></label></form><canvas id="f-lienzo" width="860" height="430" class="foto-lienzo" role="img" aria-label="Vista previa de la foto"></canvas><p class="centro"><button type="button" class="verde-b" id="f-guarda">${signo('cuadro')} Guardar foto</button></p>`;
+    fotoDyn.innerHTML = `<form class="fila centro" id="f-form">${carga(['esc', 'Escenario'], [['isla', 'Centro de Mitopía']].concat(Object.keys(DATOS.reg).map(clave => [clave, DATOS.reg[clave][0]])))}${carga(['ges', 'Gesto'], lista)}${carga(['pos', 'Pose'], POSES)}<label>Lado <select id="f-lado"><option value="0">Izquierda</option><option value="1">Centro</option><option value="2">Derecha</option></select></label></form><canvas id="f-lienzo" width="860" height="430" class="foto-lienzo" role="img" aria-label="Vista previa de la foto"></canvas><p class="centro"><button type="button" class="verde-b" id="f-guarda">${signo('cuadro')} Guardar foto</button></p>`;
     const fLienzo = busca('#f-lienzo');
     const pincel = fLienzo.getContext('2d');
     let cuenta = 0;
@@ -41,10 +42,10 @@ export function pintaFoto() {
       const vuelta = ++cuenta;
       const valor = busca('#f-esc').value;
       const imagen = new Image();
-      const otroImagen = new Image();
-      let otroCuenta = 0;
+      const mitpetDibujado = new Image();
+      let listas = 0;
       function acaba() {
-        if (!(++otroCuenta < 2) && vuelta === cuenta) {
+        if (!(++listas < 2) && vuelta === cuenta) {
           pincel.clearRect(0, 0, 860, 430);
           try {
             const naturalWidth = imagen.naturalWidth;
@@ -73,19 +74,19 @@ export function pintaFoto() {
           pincel.ellipse(lugarX + 100, 396, 62, 10, 0, 0, 7);
           pincel.fill();
           try {
-            pincel.drawImage(otroImagen, lugarX, 200, 200, 200);
+            pincel.drawImage(mitpetDibujado, lugarX, 200, 200, 200);
           } catch (error) {}
           fLienzo.dataset.listo = vuelta;
         }
       }
       imagen.onload = imagen.onerror = acaba;
-      otroImagen.onload = otroImagen.onerror = acaba;
+      mitpetDibujado.onload = mitpetDibujado.onerror = acaba;
       imagen.src = valor === 'isla' ? 'img/isla.webp' : `img/regiones/${valor}${DE_NOCHE ? '-n' : ''}.webp`;
       retrato(mitpet, {
         expr: busca('#f-ges').value,
         pose: busca('#f-pos').value,
       }).then(respuesta => {
-        otroImagen.src = respuesta || `img/especies/${mitpet.species}.svg`;
+        mitpetDibujado.src = respuesta || `img/especies/${mitpet.species}.svg`;
       });
     }
     todos('#f-form select').forEach(elemento => {
@@ -139,7 +140,7 @@ export function pintaColorear() {
   if (colorearDyn) {
     const claves = Object.keys(DATOS.esp);
     const clave = consulta.get('e') && DATOS.esp[consulta.get('e')] ? consulta.get('e') : claves[0];
-    colorearDyn.innerHTML = `<form class="fila centro no-imprime"><label for="col-e">Especie</label> <select id="col-e">${claves.map(otroClave => `<option value="${otroClave}"${otroClave === clave ? ' selected' : ''}>${escapa(DATOS.esp[otroClave][0])}</option>`).join('')}</select> <button type="button" class="btn chico azul" id="col-imp">Imprimir</button></form><div class="colorear-hoja" id="col-hoja" aria-live="polite"></div><p class="mini centro no-imprime">Se imprime solo el dibujo. Dibujos para colorear trazados de las ilustraciones de cada especie.</p>`;
+    colorearDyn.innerHTML = `<form class="fila centro no-imprime"><label for="col-e">Especie</label> <select id="col-e">${claves.map(especie => `<option value="${especie}"${especie === clave ? ' selected' : ''}>${escapa(DATOS.esp[especie][0])}</option>`).join('')}</select> <button type="button" class="btn chico azul" id="col-imp">Imprimir</button></form><div class="colorear-hoja" id="col-hoja" aria-live="polite"></div><p class="mini centro no-imprime">Se imprime solo el dibujo. Dibujos para colorear trazados de las ilustraciones de cada especie.</p>`;
     function carga() {
       const valor = busca('#col-e').value;
       const colHoja = busca('#col-hoja');
@@ -205,36 +206,34 @@ export function pintaFondos() {
     });
     function pinta() {
       const vuelta = ++cuenta;
-      const partes = busca('#fp-t').value.split('x');
-      const parte = +partes[0];
-      const otroParte = +partes[1];
+      const [ancho, alto] = busca('#fp-t').value.split('x').map(Number);
       const valor = busca('#fp-r').value;
       const imagen = new Image();
-      fpC.width = parte;
-      fpC.height = otroParte;
+      fpC.width = ancho;
+      fpC.height = alto;
       fpC.dataset.listo = '';
       imagen.onload = imagen.onerror = () => {
         if (vuelta === cuenta) {
-          const degradado = pincel.createLinearGradient(0, 0, 0, otroParte);
+          const degradado = pincel.createLinearGradient(0, 0, 0, alto);
           degradado.addColorStop(0, '#bfe6ff');
           degradado.addColorStop(1, '#ffd6e6');
           pincel.fillStyle = degradado;
-          pincel.fillRect(0, 0, parte, otroParte);
+          pincel.fillRect(0, 0, ancho, alto);
           if (imagen.naturalWidth) {
-            const tope = Math.max(parte / imagen.naturalWidth, otroParte / imagen.naturalHeight);
-            const ancho = imagen.naturalWidth * tope;
-            const alto = imagen.naturalHeight * tope;
-            pincel.drawImage(imagen, (parte - ancho) / 2, (otroParte - alto) / 2, ancho, alto);
+            const tope = Math.max(ancho / imagen.naturalWidth, alto / imagen.naturalHeight);
+            const suAncho = imagen.naturalWidth * tope;
+            const suAlto = imagen.naturalHeight * tope;
+            pincel.drawImage(imagen, (ancho - suAncho) / 2, (alto - suAlto) / 2, suAncho, suAlto);
           }
           dibujo.then(texto => {
             if (vuelta === cuenta) {
-              const entero = Math.round(Math.min(parte, otroParte) * 0.5);
-              const centroX = parte / 2;
-              const lado = otroParte * (otroParte > parte ? 0.66 : 0.64);
+              const entero = Math.round(Math.min(ancho, alto) * 0.5);
+              const centroX = ancho / 2;
+              const lado = alto * (alto > ancho ? 0.66 : 0.64);
               function acaba() {
                 pincel.fillStyle = '#fff';
                 pincel.strokeStyle = '#3b2416';
-                pincel.lineWidth = Math.max(6, parte / 180);
+                pincel.lineWidth = Math.max(6, ancho / 180);
                 pincel.font = `700 ${Math.round(entero * 0.13)}px Fredoka, system-ui, sans-serif`;
                 pincel.textAlign = 'center';
                 pincel.strokeText(mitpet.name, centroX, lado + entero * 0.62);

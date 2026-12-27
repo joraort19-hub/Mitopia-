@@ -1,3 +1,4 @@
+/* El mundo vivo: los viajeros que pasan por los mapas y la página que lo reúne todo. */
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { pintaLosPremios } from '../economia/ruedas.js';
@@ -137,11 +138,11 @@ export function pintaMundo() {
   const fam = `${caja('Tu fama en las tierras', 'estrella')}<p class="mini">Ganas fama al visitar cada tierra (una vez al día), al jugar sus juegos, al saludar a los viajeros y al encontrar sus secretos. En la <b>hora dorada</b> de cada tierra la visita vale el doble y te dan una propina de 2,000 MP.</p><table class="tabla239 fama240"><thead><tr><th>Tierra</th><th>Hora dorada de hoy</th><th>Tu fama</th></tr></thead><tbody>${clavesDeTierras()
     .map(clave => {
       const cuantos = mundo.fama[clave] | 0;
-      const otroClave = nivelDeFama(cuantos);
-      const sig = NIVELES_DE_FAMA[otroClave + 1];
+      const nivel = nivelDeFama(cuantos);
+      const sig = NIVELES_DE_FAMA[nivel + 1];
       const desde = horaDorada(clave);
       const esDorada = esHoraDorada(clave);
-      return `<tr><td><a href="${paginaDeTierra(clave)}">${escudo(clave, 28)}${escapa(TIERRAS[clave])}</a></td><td${esDorada ? ' class="dorada240"' : ''}>${deHoraAHora(desde)}${esDorada ? ' · <b>¡ahora!</b>' : ''}</td><td><b>${NIVELES_DE_FAMA[otroClave][1]}</b> ${sig ? `${barraDeAvance(cuantos - NIVELES_DE_FAMA[otroClave][0], sig[0] - NIVELES_DE_FAMA[otroClave][0])}<small class="nota">${cuantos} de ${sig[0]}</small>` : '<small class="ok240">Máximo</small>'}</td></tr>`;
+      return `<tr><td><a href="${paginaDeTierra(clave)}">${escudo(clave, 28)}${escapa(TIERRAS[clave])}</a></td><td${esDorada ? ' class="dorada240"' : ''}>${deHoraAHora(desde)}${esDorada ? ' · <b>¡ahora!</b>' : ''}</td><td><b>${NIVELES_DE_FAMA[nivel][1]}</b> ${sig ? `${barraDeAvance(cuantos - NIVELES_DE_FAMA[nivel][0], sig[0] - NIVELES_DE_FAMA[nivel][0])}<small class="nota">${cuantos} de ${sig[0]}</small>` : '<small class="ok240">Máximo</small>'}</td></tr>`;
     })
     .join('')}</tbody></table></div></div>`;
   const dia = mesYDia();

@@ -1,3 +1,4 @@
+/* «Hoy en Mitopía», lo primero de la portada: lo que tu partida tiene para ti en este momento. */
 import { preferencias } from '../cuenta/preferencias.js';
 import { cuantoFaltaHoy, loMirado } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
@@ -325,7 +326,7 @@ export function hoyEnMitopia() {
     return nombres;
   }
 
-  /* Lo que la portada sabe de tu partida (ver $hoyTarjetas). */
+  /* Lo que la portada sabe de tu partida (ver hoyTarjetas). */
   function leeLaPartida(ahora) {
     const expediciones = partida.clasico.m237 || {};
     let misiones = [];
@@ -418,7 +419,7 @@ export function hoyEnMitopia() {
     guardaLaPartida();
   }
   return {
-    /* Lo que la portada sabe de tu partida en ese momento (para $hoyTarjetas y $avisosPendientes). */
+    /* Lo que la portada sabe de tu partida en ese momento (para hoyTarjetas y avisosPendientes). */
     partida: leeLaPartida,
     /* Al cargar una página, ya pintada por el portal. */
     empieza: function () {
@@ -449,7 +450,7 @@ const AVISOS_DE_LA_APP = {
 };
 
 /* Lo que va a estar listo y cuándo, sin página: [{ cuando, titulo, texto, pagina }], lo más próximo primero.
-   `partida` es la misma que usa $hoyTarjetas. Lo que ya está listo no entra: eso lo dice la portada. */
+   `partida` es la misma que usa hoyTarjetas. Lo que ya está listo no entra: eso lo dice la portada. */
 function avisosPendientes(partida, ahora) {
   const pendientes = [];
   partida.viajes.forEach(viaje => {

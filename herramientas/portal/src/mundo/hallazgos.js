@@ -1,3 +1,4 @@
+/* Los secretos escondidos en los mapas y el libro donde se guardan. */
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
@@ -48,29 +49,29 @@ function dondeEsta(mapa, cual) {
 }
 
 export function encuentraElSecreto(datos, mensajes) {
-  const otroVida = vida();
+  const suVida = vida();
   const texto = String(datos.get('k') || '');
   const lug = texto.split('-')[0];
   const parte = +texto.split('-')[1];
   if (!HALLAZGOS[lug] || !HALLAZGOS[lug][parte] || lug !== mapaDeAqui()) {
     return ['Aquí no hay nada escondido.', 1];
   }
-  if (otroVida.hz[texto]) {
+  if (suVida.hz[texto]) {
     return ['Ya encontraste este secreto.', 1];
   }
-  otroVida.hz[texto] = claveDelDia();
+  suVida.hz[texto] = claveDelDia();
   partida.coins += 2000;
   daExperiencia(3, mensajes);
   const hallazgo = HALLAZGOS[lug][parte];
-  const todos = HALLAZGOS[lug].every((cada, indice) => otroVida.hz[`${lug}-${indice}`]);
+  const todos = HALLAZGOS[lug].every((cada, indice) => suVida.hz[`${lug}-${indice}`]);
   let html = '';
   if (todos) {
     partida.coins += 5000;
     html = ` ¡Encontraste los 3 secretos ${conLugar('de', lug)}! Premio extra: 5,000 MP.`;
   }
-  const tot = Object.keys(otroVida.hz).length;
-  if (tot === cuantosHallazgos() && !otroVida.hzFin) {
-    otroVida.hzFin = 1;
+  const tot = Object.keys(suVida.hz).length;
+  if (tot === cuantosHallazgos() && !suVida.hzFin) {
+    suVida.hzFin = 1;
     partida.coins += 50000;
     html += ' ¡Y completaste el libro de hallazgos! 50,000 MP.';
   }
@@ -86,17 +87,17 @@ export function pintaHallazgos() {
   if (!cuentaId) {
     return pideCuenta(hallazgosDyn, 'tu libro de hallazgos');
   }
-  const otroVida = vida();
-  const cuantos = Object.keys(otroVida.hz).length;
+  const suVida = vida();
+  const cuantos = Object.keys(suVida.hz).length;
   const meta = cuantosHallazgos();
   const texto = Object.keys(HALLAZGOS)
     .map(clave => {
-      const cuantos = HALLAZGOS[clave].filter((cada, indice) => otroVida.hz[`${clave}-${indice}`]).length;
+      const cuantos = HALLAZGOS[clave].filter((cada, indice) => suVida.hz[`${clave}-${indice}`]).length;
       return `<div class="caja hz237"><h2><a href="${paginaDelMapa(clave)}">${escapa(nombreDelMapa(clave))}</a> <small>${cuantos}/${HALLAZGOS[clave].length}</small></h2><div class="in"><ul>${HALLAZGOS[
         clave
       ]
         .map((cada, indice) => {
-          const cuando = otroVida.hz[`${clave}-${indice}`];
+          const cuando = suVida.hz[`${clave}-${indice}`];
           if (cuando) {
             return `<li class="ok"><b>✦ ${escapa(cada[0])}</b><br>${escapa(cada[1])} <small class="nota">(${MITOPIA_VOZ.dia(cuando)})</small></li>`;
           } else {
@@ -118,17 +119,17 @@ export function ponLosBrillos() {
   if (!mapa) {
     return;
   }
-  const otroVida = vida();
+  const suVida = vida();
   const texto = location.pathname.split('/').pop() || 'index.html';
   HALLAZGOS[lug].forEach((cada, indice) => {
-    const otroTexto = `${lug}-${indice}`;
-    if (otroVida.hz[otroTexto]) {
+    const cual = `${lug}-${indice}`;
+    if (suVida.hz[cual]) {
       return;
     }
     const lugar = dondeEsta(lug, indice);
     const enlace = document.createElement('a');
     enlace.className = 'brillo237';
-    enlace.href = `${texto}?accion=hallazgo&k=${otroTexto}`;
+    enlace.href = `${texto}?accion=hallazgo&k=${cual}`;
     enlace.style.left = `${lugar[0].toFixed(1)}%`;
     enlace.style.top = `${lugar[1].toFixed(1)}%`;
     enlace.setAttribute('aria-label', 'Algo brilla aquí');

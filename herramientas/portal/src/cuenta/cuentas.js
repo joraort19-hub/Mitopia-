@@ -1,3 +1,4 @@
+/* Las cuentas guardadas en este dispositivo: crearlas, entrar, cambiar la contraseña y borrarlas. */
 import { clasico } from './diario.js';
 import { cierraLaCuenta, cuentaId, soyAdmin } from './sesion.js';
 import { derivaLaClave } from './sha256.js';
@@ -118,11 +119,11 @@ export function esNombreReservado(apodo) {
   );
 }
 
-/* La cuenta de quien juega: qué versión de los textos aceptó y lo que hace falta para borrarla de este dispositivo.
-   Lo usan «Crear cuenta» (portal), la portada (abajo) y Ajustes (borrar-cuenta.js).*/
+/* Qué versión de los Términos y del Aviso de privacidad está vigente. */
 export const TEXTOS_LEGALES = '2026-12-27';
 
-/* los Términos y el Aviso de privacidad vigentes */
+/* Qué versión de los textos aceptó quien juega y lo que hace falta para borrar su cuenta de este dispositivo. Lo usan
+   «Crear cuenta», la portada y borrar-cuenta.js. */
 export const CUENTA = {
   FALLAS_SEGUIDAS: 5,
   CASTIGO: 3e5,

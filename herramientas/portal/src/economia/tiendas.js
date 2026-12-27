@@ -1,3 +1,4 @@
+/* Comprar en las tiendas, los encargos de los tenderos y el vendedor ambulante. */
 import { cuentas } from '../cuenta/cuentas.js';
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { cuentaId } from '../cuenta/sesion.js';
@@ -199,10 +200,10 @@ export function pintaElEncargo() {
   const encargo = busca('#encargo');
   if (!!suEncargo && !!encargo && !!cuentaId) {
     const avance = partida.clasico;
-    const otroEncargo = (avance.encargos || {})[suEncargo.k];
+    const entregado = (avance.encargos || {})[suEncargo.k];
     const elemento = busca('.interior .dice b');
     const cumple = partida.inv[suEncargo.id] > 0;
-    encargo.outerHTML = `<div class="encargo${otroEncargo ? ' hecho' : ''}" id="encargo">${icono('com', suEncargo.id, 40)}<p><b>Encargo de ${escapa(elemento ? elemento.textContent : 'la tienda')}:</b> ${otroEncargo ? '¡Gracias por traérmelo! Mañana te pido otra cosa.' : `«¿Me consigues <b>${escapa(DATOS.com[suEncargo.id][0])}</b>? Te lo cambio por algo que no se vende.»<br><small>Se vende en ${surtido.enlaces('com', suEncargo.id)}.</small>`}</p>${otroEncargo ? '' : cumple ? `<a class="btn chico verde-b" href="${location.pathname.split('/').pop()}?accion=encargo&t=${PAGINA}">Entregar</a>` : `<a class="btn chico gris" href="${surtido.reglas.direccion(surtido.reglas.donde('com', suEncargo.id)[0])}">Buscarlo</a>`}</div>`;
+    encargo.outerHTML = `<div class="encargo${entregado ? ' hecho' : ''}" id="encargo">${icono('com', suEncargo.id, 40)}<p><b>Encargo de ${escapa(elemento ? elemento.textContent : 'la tienda')}:</b> ${entregado ? '¡Gracias por traérmelo! Mañana te pido otra cosa.' : `«¿Me consigues <b>${escapa(DATOS.com[suEncargo.id][0])}</b>? Te lo cambio por algo que no se vende.»<br><small>Se vende en ${surtido.enlaces('com', suEncargo.id)}.</small>`}</p>${entregado ? '' : cumple ? `<a class="btn chico verde-b" href="${location.pathname.split('/').pop()}?accion=encargo&t=${PAGINA}">Entregar</a>` : `<a class="btn chico gris" href="${surtido.reglas.direccion(surtido.reglas.donde('com', suEncargo.id)[0])}">Buscarlo</a>`}</div>`;
   }
 }
 

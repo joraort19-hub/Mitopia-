@@ -1,15 +1,15 @@
-import { cuentaId } from '../cuenta/sesion.js';
-import { conectaConLaNube, llamaAlServidor } from '../enlinea/nube.js';
-import { busca, escapa } from '../nucleo/dom.js';
-import { miles } from '../nucleo/numeros.js';
-
-/* La Escalada del Gran Árbol (v26.0): el reto del día. Se sube el Gran Árbol piso por piso, cada piso es uno de los
+/* La Escalada del Gran Árbol: el reto del día. Se sube el Gran Árbol piso por piso, cada piso es uno de los
    juegos del Salón en versión relámpago, y todos reciben la misma escalada cada día. El juego en sí vive en
    herramientas/juegos3d (src/escalada/); para el portal es un juego más: se abre, premia y guarda su récord con lo
    mismo que los demás (M.juego). Aquí va lo único que es suyo: la tabla del día, que guarda el servidor.
 
    El servidor vuelve a sacar los puntos de cada escalada antes de anotarla (supabase/v26.0-escalada.sql). La manda
    en-linea.js al terminar la partida, y cuando el servidor contesta avisa con «record»: ahí se vuelve a pintar. */
+import { cuentaId } from '../cuenta/sesion.js';
+import { conectaConLaNube, llamaAlServidor } from '../enlinea/nube.js';
+import { busca, escapa } from '../nucleo/dom.js';
+import { miles } from '../nucleo/numeros.js';
+
 export function escalada() {
   const JUEGO = 'escalada';
   const MESES = [

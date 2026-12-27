@@ -1,3 +1,4 @@
+/* La partida de quien juega: cargarla, ponerla al día y guardarla. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { libro, origenDe } from '../economia/libro.js';
 import { vendeEnAusencia } from '../economia/tienda-propia.js';
@@ -87,25 +88,25 @@ function cambiaPincelesRetirados(suPartida) {
   const cajaFuerte = suPartida.cajaFuerte;
   if (cajaFuerte) {
     for (const clave in cajaFuerte) {
-      const otroClave = nuevaClave(clave);
-      if (otroClave !== clave) {
-        cajaFuerte[otroClave] = (cajaFuerte[otroClave] | 0) + (cajaFuerte[clave] | 0);
+      const nueva = nuevaClave(clave);
+      if (nueva !== clave) {
+        cajaFuerte[nueva] = (cajaFuerte[nueva] | 0) + (cajaFuerte[clave] | 0);
         delete cajaFuerte[clave];
       }
     }
   }
   const tienda = suPartida.tienda;
   if (tienda && tienda.stock) {
-    for (const esteClave in tienda.stock) {
-      const claveDeAqui = nuevaClave(esteClave);
-      if (claveDeAqui !== esteClave) {
-        const puesto = tienda.stock[esteClave];
-        if (tienda.stock[claveDeAqui]) {
-          tienda.stock[claveDeAqui].n = (tienda.stock[claveDeAqui].n | 0) + (puesto && puesto.n | 0);
+    for (const vieja in tienda.stock) {
+      const nueva = nuevaClave(vieja);
+      if (nueva !== vieja) {
+        const puesto = tienda.stock[vieja];
+        if (tienda.stock[nueva]) {
+          tienda.stock[nueva].n = (tienda.stock[nueva].n | 0) + (puesto && puesto.n | 0);
         } else {
-          tienda.stock[claveDeAqui] = puesto;
+          tienda.stock[nueva] = puesto;
         }
-        delete tienda.stock[esteClave];
+        delete tienda.stock[vieja];
       }
     }
   }
@@ -199,7 +200,7 @@ export function mitpetActivo() {
   return (partida && partida.pets[partida.active]) || null;
 }
 
-/* v25.6: hora del último guardado al abrir la página, antes de lo que anota la visita (la usa en-linea.js) */
+/* Hora del último guardado al abrir la página, antes de lo que anota la visita (la usa en-linea.js) */
 export let vistaAlAbrir = -1;
 
 export function leeLaPartida() {
@@ -258,9 +259,9 @@ function olvidaLoDeAyer(suPartida) {
   const hoy = claveDelDia();
   suPartida.huevos = suPartida.huevos || {};
   ['premios', 'explora', 'cuidados', 'donTomadas', 'platosDia'].forEach(clave => {
-    for (const otroClave in suPartida[clave]) {
-      if (otroClave !== hoy) {
-        delete suPartida[clave][otroClave];
+    for (const dia in suPartida[clave]) {
+      if (dia !== hoy) {
+        delete suPartida[clave][dia];
       }
     }
   });

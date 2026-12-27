@@ -1,3 +1,4 @@
+/* La barra del jugador: tu Mitpet, tus Mitopuntos, el reloj y las monedas que suben contando. */
 import { emblemaDe } from '../cuenta/cuentas.js';
 import { cuantoFaltaHoy, experienciaQuePide, LOGROS } from '../cuenta/progreso.js';
 import { cuentaId, nombreDeCuenta, soyAdmin } from '../cuenta/sesion.js';
@@ -41,17 +42,17 @@ export function ponElReloj() {
         const fecha = new Date();
         const horas = fecha.getHours();
         const texto = `${horas % 12 || 12}:${`0${fecha.getMinutes()}`.slice(-2)}`;
-        const otroTexto = `:${`0${fecha.getSeconds()}`.slice(-2)}${MITOPIA_VOZ.mitadDelDia(horas)}`;
-        const esteTexto = horas >= 6 && horas < 19 ? 'sol' : 'luna';
+        const cola = `:${`0${fecha.getSeconds()}`.slice(-2)}${MITOPIA_VOZ.mitadDelDia(horas)}`;
+        const astro = horas >= 6 && horas < 19 ? 'sol' : 'luna';
         if (texto !== html) {
           horaYMinuto.textContent = html = texto;
         }
-        if (otroTexto !== trozo) {
-          segundos.textContent = trozo = otroTexto;
+        if (cola !== trozo) {
+          segundos.textContent = trozo = cola;
         }
-        if (esteTexto !== renglones && icono) {
-          icono.className = `ic ic-${esteTexto}`;
-          renglones = esteTexto;
+        if (astro !== renglones && icono) {
+          icono.className = `ic ic-${astro}`;
+          renglones = astro;
         }
       }
       actualiza();

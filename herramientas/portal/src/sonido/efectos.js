@@ -1,3 +1,4 @@
+/* Los sonidos cortos del portal, hechos con código. */
 import { preferencias } from '../cuenta/preferencias.js';
 import { busca } from '../nucleo/dom.js';
 import { consulta } from '../nucleo/pagina.js';

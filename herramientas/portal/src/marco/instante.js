@@ -1,3 +1,19 @@
+/* Páginas que abren al instante (mejora 5). Mitopía carga una página completa en cada toque; para que se sienta
+   como caminar y no como esperar:
+
+   1. El marco no parpadea. Lo que es igual en todas las páginas (la barra de la cuenta, el listón, la barra del
+      jugador con tu Mitpet y tus Mitopuntos, el menú lateral y la barra de abajo) se guarda al salir de cada página
+      y pref.js lo pone en la siguiente antes del primer cuadro. Aquí se guarda, y al cargar se siembran los
+      retratos, que el portal vuelve a pedir en cada página y tardan un instante en llegar.
+   2. La página siguiente se prepara cuando el dedo toca el enlace: se pide la página y, de lo que trae, las hojas
+      de estilo y las primeras ilustraciones, para que ya estén guardadas cuando abra. Con ratón o teclado, la
+      página se pide desde que pasan por su enlace (lo que el portal ya hacía) y lo demás al bajar el botón. Con el
+      ahorro de datos encendido no se adelanta nada.
+   3. La página anterior se queda a la vista hasta que la nueva está dibujada (lo hace la hoja de estilo,
+      instante.css); mientras, el enlace tocado queda hundido para que se note que el toque sí entró.
+
+   No se dibuja la página siguiente por adelantado: al abrir, cada página cuenta la visita y hace lo que su
+   dirección le pide, y eso solo puede pasar cuando de verdad se abre. */
 import { barraDeAbajoNoVa } from './menus.js';
 import { almacen } from '../nucleo/almacen.js';
 import { enUnRato } from '../nucleo/arranque.js';
@@ -64,23 +80,6 @@ export function preparaLaSiguiente() {
     }, 0);
   });
 }
-
-/* Páginas que abren al instante (mejora 5). Mitopía carga una página completa en cada toque; para que se sienta
-   como caminar y no como esperar:
-
-   1. El marco no parpadea. Lo que es igual en todas las páginas (la barra de la cuenta, el listón, la barra del
-      jugador con tu Mitpet y tus Mitopuntos, el menú lateral y la barra de abajo) se guarda al salir de cada página
-      y pref.js lo pone en la siguiente antes del primer cuadro. Aquí se guarda, y al cargar se siembran los
-      retratos, que el portal vuelve a pedir en cada página y tardan un instante en llegar.
-   2. La página siguiente se prepara cuando el dedo toca el enlace: se pide la página y, de lo que trae, las hojas
-      de estilo y las primeras ilustraciones, para que ya estén guardadas cuando abra. Con ratón o teclado, la
-      página se pide desde que pasan por su enlace (lo que el portal ya hacía) y lo demás al bajar el botón. Con el
-      ahorro de datos encendido no se adelanta nada.
-   3. La página anterior se queda a la vista hasta que la nueva está dibujada (lo hace la hoja de estilo,
-      instante.css); mientras, el enlace tocado queda hundido para que se note que el toque sí entró.
-
-   No se dibuja la página siguiente por adelantado: al abrir, cada página cuenta la visita y hace lo que su
-   dirección le pide, y eso solo puede pasar cuando de verdad se abre. */
 
 const MARCO = {
   GUARDADO: 'mitopia_marco',
@@ -316,7 +315,7 @@ function enlaceQueLleva(enlace, aqui) {
 }
 
 /* ¿Es el mismo elemento? Por su texto, sin contar las cifras: el botón que tocaste puede volver con su cuenta cambiada
-   («me gusta»: de 4 a 5). Lo usa el regreso a tu lugar después de una acción (v24.7). */
+   («me gusta»: de 4 a 5). Lo usa el regreso a tu lugar después de una acción. */
 export function mismoSalvoLaCuenta(antes, ahora) {
   const sinCifras = texto => texto.replace(/\d[\d.,]*/g, '#');
   return sinCifras(antes) === sinCifras(ahora);

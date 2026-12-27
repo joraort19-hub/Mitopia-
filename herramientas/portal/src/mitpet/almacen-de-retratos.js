@@ -1,3 +1,4 @@
+/* Los retratos ya dibujados se guardan en IndexedDB para no repetirlos; los más viejos salen cuando son muchos. */
 import { almacen } from '../nucleo/almacen.js';
 
 export const enMemoria = {};
@@ -136,10 +137,10 @@ export function anotaElUso(clave) {
     });
     claves = Object.keys(tabla).sort((una, otra) => tabla[una] - tabla[otra]);
     while (claves.length > 90) {
-      const otroClave = claves.shift();
-      borraRetrato(otroClave);
-      borraRetrato(`${otroClave}:s`);
-      delete tabla[otroClave];
+      const masVieja = claves.shift();
+      borraRetrato(masVieja);
+      borraRetrato(`${masVieja}:s`);
+      delete tabla[masVieja];
     }
     almacen.set(INDICE_DE_RETRATOS, tabla);
   }

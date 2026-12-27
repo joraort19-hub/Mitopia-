@@ -1,3 +1,4 @@
+/* La fama en cada tierra y la hora dorada, cuando sube más rápido. */
 import { regala } from '../economia/libro.js';
 import { hallazgoEnElServidor, mundoActivo } from '../enlinea/mundo.js';
 import { hayFiestaEn } from './fiestas.js';

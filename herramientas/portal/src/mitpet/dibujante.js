@@ -1,3 +1,5 @@
+/* El dibujante de Mitpets corre aparte (en motor/), para que la página no se detenga: aquí se le pide cada retrato, uno
+   por uno, y se recibe como imagen. */
 import { pendientes } from './almacen-de-retratos.js';
 import { sinNadaPuesto } from './retrato.js';
 import { almacen } from '../nucleo/almacen.js';

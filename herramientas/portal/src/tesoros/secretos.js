@@ -1,3 +1,4 @@
+/* Los secretos de los interiores: lo que hace falta en todas las páginas y la puerta de la carpeta secretos/ del sitio. */
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';

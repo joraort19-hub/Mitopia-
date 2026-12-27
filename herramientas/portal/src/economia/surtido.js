@@ -1,3 +1,4 @@
+/* Qué se vende en cada tienda, cuántas piezas quedan y cómo se pintan sus estantes y las fichas de la Biblia. */
 import { COMIDAS_ESPECIALES } from '../mitpet/cuidados.js';
 import { escudo } from '../mundo/tierras.js';
 import { almacen } from '../nucleo/almacen.js';

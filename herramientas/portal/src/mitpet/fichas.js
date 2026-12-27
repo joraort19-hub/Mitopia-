@@ -1,3 +1,4 @@
+/* Las páginas de tus Mitpets: la lista, el Refugio, la ficha de cada uno, darle de comer y la Piscina Arcoíris. */
 import { cuentas } from '../cuenta/cuentas.js';
 import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia, marcasDeHoy } from '../cuenta/progreso.js';
@@ -370,7 +371,7 @@ export function pintaCriatura() {
     const reac = consulta.get('reac');
     const texto = (DATOS.per.filter(cada => cada[0] === otroMitpet.persona)[0] || ['', ''])[1];
     const tope = Math.max(0, Math.floor((Date.now() - (otroMitpet.born || Date.now())) / 86400000));
-    const otroLista = quejas(otroMitpet);
+    const loQueLeFalta = quejas(otroMitpet);
     const gestos = {
       acariciar: 'love',
       comer: 'eat',
@@ -379,7 +380,7 @@ export function pintaCriatura() {
       descansar: 'sleep',
     }[reac];
     const si = expresion(otroMitpet) === 'happy' && !gestos;
-    let html = `${eligeMitpet('criatura.html', mitpet)}<div class="dos"><div class="centro"><span class="retrato-vivo${QUIETO ? '' : ' respira'}">${imagenDe(mitpet, 240, `Retrato de ${otroMitpet.name}`, gestos ? ` data-expr="${gestos}"` : si ? ' data-expr="normal"' : '')}${si && !QUIETO ? imagenDe(mitpet, 240, '', ' class="parpadeo" data-expr="happy" aria-hidden="true"') : ''}<span id="reacs"></span></span><h2 style="font:700 var(--t5) var(--red);margin:4px 0">${escapa(otroMitpet.name)}</h2><p>${otroLista.length ? otroLista.map(cada => `<span class="estado">${signo(cada[0])}${escapa(cada[1])}</span>`).join(' ') : `<span class="estado" style="background:#e1f3dc;border-color:#bfe2b5;color:#2f5f2a">${signo('feliz')}está feliz</span>`}</p></div><div class="caja"><h2>Datos</h2><div class="in"><p><b>Especie:</b> <a href="especies.html#${escapa(otroMitpet.species)}">${escapa(lista[0])}</a> (${escapa(lista[1])})<br><b>Personalidad:</b> ${escapa(texto)}<br><b>Etapa:</b> ${etapa(otroMitpet)}${crecimiento(otroMitpet) < 200 ? ' <small class="nota">(crece con los días)</small>' : ''}<br><b>Días contigo:</b> ${tope}<br><b>Pintura:</b> ${otroMitpet.paint && DATOS.pin[otroMitpet.paint] ? escapa(DATOS.pin[otroMitpet.paint][0]) : 'colores originales'}</p>${talentos().deCriatura(otroMitpet)}${barritas(otroMitpet)}</div></div></div>`;
+    let html = `${eligeMitpet('criatura.html', mitpet)}<div class="dos"><div class="centro"><span class="retrato-vivo${QUIETO ? '' : ' respira'}">${imagenDe(mitpet, 240, `Retrato de ${otroMitpet.name}`, gestos ? ` data-expr="${gestos}"` : si ? ' data-expr="normal"' : '')}${si && !QUIETO ? imagenDe(mitpet, 240, '', ' class="parpadeo" data-expr="happy" aria-hidden="true"') : ''}<span id="reacs"></span></span><h2 style="font:700 var(--t5) var(--red);margin:4px 0">${escapa(otroMitpet.name)}</h2><p>${loQueLeFalta.length ? loQueLeFalta.map(cada => `<span class="estado">${signo(cada[0])}${escapa(cada[1])}</span>`).join(' ') : `<span class="estado" style="background:#e1f3dc;border-color:#bfe2b5;color:#2f5f2a">${signo('feliz')}está feliz</span>`}</p></div><div class="caja"><h2>Datos</h2><div class="in"><p><b>Especie:</b> <a href="especies.html#${escapa(otroMitpet.species)}">${escapa(lista[0])}</a> (${escapa(lista[1])})<br><b>Personalidad:</b> ${escapa(texto)}<br><b>Etapa:</b> ${etapa(otroMitpet)}${crecimiento(otroMitpet) < 200 ? ' <small class="nota">(crece con los días)</small>' : ''}<br><b>Días contigo:</b> ${tope}<br><b>Pintura:</b> ${otroMitpet.paint && DATOS.pin[otroMitpet.paint] ? escapa(DATOS.pin[otroMitpet.paint][0]) : 'colores originales'}</p>${talentos().deCriatura(otroMitpet)}${barritas(otroMitpet)}</div></div></div>`;
     html += `<div class="caja"><h2>Cuidados</h2><div class="in fila" style="justify-content:center"><a class="btn rosa" href="criatura.html?accion=cuidar&tipo=acariciar&i=${mitpet}">${signo('corazon')} Acariciar</a><a class="btn azul" href="criatura.html?accion=cuidar&tipo=banar&i=${mitpet}">${signo('gota')} Bañar</a><a class="btn" href="criatura.html?accion=cuidar&tipo=descansar&i=${mitpet}">${signo('zzz')} Siesta</a><a class="btn verde-b" href="criatura.html?accion=cuidar&tipo=jugar&i=${mitpet}">${signo('control')} Jugar a la pelota</a><a class="btn" href="mochila.html?i=${mitpet}">${signo('comida')} Darle de comer</a></div></div>`;
     html += `<div class="caja"><h2>Más opciones</h2><div class="in"><form action="criatura.html" method="get" class="fila"><input type="hidden" name="accion" value="renombrar"><input type="hidden" name="i" value="${mitpet}"><label for="nn">Nuevo nombre:</label><input id="nn" type="text" name="nombre" maxlength="20" value="${escapa(otroMitpet.name)}" required><button class="chico azul">Cambiar nombre</button></form><p class="fila">${mitpet !== partida.active ? `<a class="btn chico" href="criatura.html?accion=activa&i=${mitpet}">Que me acompañe</a>` : '<span class="etiq">Te acompaña</span>'}<a class="btn chico azul" href="fuente.html?i=${mitpet}">Piscina Arcoíris</a></p></div></div>`;
     criaturaDyn.innerHTML = html;
@@ -529,9 +530,9 @@ export function ponLaConvivencia() {
     }
   }
   const regla = busca('#criatura-dyn .regla');
-  const esteMitpet = partida.pets[cualMitpet()];
-  if (regla && esteMitpet && esteMitpet.born && !busca('.crayon', regla.parentNode)) {
-    const dias = Math.max(7, Math.min(30, Math.ceil((Date.now() - esteMitpet.born) / DIA) + 1));
+  const elDeLaFicha = partida.pets[cualMitpet()];
+  if (regla && elDeLaFicha && elDeLaFicha.born && !busca('.crayon', regla.parentNode)) {
+    const dias = Math.max(7, Math.min(30, Math.ceil((Date.now() - elDeLaFicha.born) / DIA) + 1));
     const alturas = Array.from({ length: dias }, (_, dia) =>
       dia < 2 ? 40 + dia * 6 : dia < 6 ? 58 + (dia - 2) * 5 : Math.min(100, 80 + (dia - 6) * 1.5),
     );

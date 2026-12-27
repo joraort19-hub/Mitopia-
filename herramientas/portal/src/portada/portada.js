@@ -1,3 +1,4 @@
+/* La portada: tu resumen, el Heraldo y lo destacado. */
 import { clasico } from '../cuenta/diario.js';
 import { cuantoFaltaHoy } from '../cuenta/progreso.js';
 import { cuentaId, nombreDeCuenta } from '../cuenta/sesion.js';
@@ -52,8 +53,8 @@ export function pintaPortada() {
 
 export function heraldoTuyo() {
   if (PAGINA === 'portada') {
-    const otroIn = busca('#heraldo-tuyo .in');
-    if (!!cuentaId && !!partida && !!otroIn) {
+    const deTuHeraldo = busca('#heraldo-tuyo .in');
+    if (!!cuentaId && !!partida && !!deTuHeraldo) {
       const avance = clasico();
       const mitpet = mitpetActivo();
       const lista = [];
@@ -91,16 +92,16 @@ export function heraldoTuyo() {
         `Sorpresas encontradas: <b>${sorpresas}</b> de ${Object.keys(TIERRAS).length}. <a href="pasaporte.html">Ver tu pasaporte</a>.`,
       );
       const fiestas = FECHAS_DEL_ANO.map(fecha => {
-        const otroFecha = new Date(HOY.getFullYear(), +fecha[0].slice(0, 2) - 1, +fecha[0].slice(3));
+        const cuando = new Date(HOY.getFullYear(), +fecha[0].slice(0, 2) - 1, +fecha[0].slice(3));
         if (fecha[0] < texto) {
-          otroFecha.setFullYear(otroFecha.getFullYear() + 1);
+          cuando.setFullYear(cuando.getFullYear() + 1);
         }
-        return [Math.round((otroFecha - new Date(HOY.getFullYear(), MES, HOY.getDate())) / 86400000), fecha[1]];
+        return [Math.round((cuando - new Date(HOY.getFullYear(), MES, HOY.getDate())) / 86400000), fecha[1]];
       }).sort((una, otra) => una[0] - otra[0])[0];
       lista.push(
         fiestas[0] === 0 ? `¡Hoy es <b>${fiestas[1]}</b>!` : `Faltan <b>${fiestas[0]}</b> días para ${fiestas[1]}.`,
       );
-      otroIn.innerHTML = `<ul>${lista.map(uno => `<li>${uno}</li>`).join('')}</ul>`;
+      deTuHeraldo.innerHTML = `<ul>${lista.map(uno => `<li>${uno}</li>`).join('')}</ul>`;
     }
   }
 }

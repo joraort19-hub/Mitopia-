@@ -1,3 +1,4 @@
+/* Las ruedas de la suerte giran sin salir de la página y el premio sale en una ventana. */
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { claveDeRueda, dichoDeLaRueda, premiosDeEstaRueda, RUEDAS, VUELTAS_AL_DIA, vueltasDeHoy } from './ruedas.js';
@@ -144,8 +145,8 @@ function ensenaElPremio(casilla, obj, msg, clave, monto) {
 }
 
 function giraHasta(casilla) {
-  const lista = CASILLAS.map((otroCasilla, indice) => {
-    if (otroCasilla === casilla) {
+  const lista = CASILLAS.map((una, indice) => {
+    if (una === casilla) {
       return indice;
     } else {
       return -1;
