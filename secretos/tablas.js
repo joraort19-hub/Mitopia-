@@ -198,11 +198,11 @@ export const LUGARES = {
   "enFrase": "el Correo",
   "pagina": "jugadores.html"
  },
- "curiosidades": {
+ "farmacia": {
   "tierra": "isla",
   "nombre": "Farmacia",
   "enFrase": "la Farmacia",
-  "pagina": "curiosidades.html"
+  "pagina": "farmacia.html"
  },
  "jardin": {
   "tierra": "isla",

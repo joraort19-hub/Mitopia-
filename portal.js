@@ -2914,7 +2914,9 @@ function $tesoros() {
     empieza: function () {
       var grupos = x && c ? quePide() : [];
       return Promise.all(grupos.map(function (modulos) {
-        return pideModulos(modulos).catch(function (error) { console.error(error); });
+        return pideModulos(modulos).catch(function (error) {
+          if (modulos === DE_LA_PAGINA[_] && !M[_]) $laPaginaFallo(error); else console.error(error);
+        });
       }));
     }
   };
@@ -2942,7 +2944,7 @@ function $tesoros() {
 window.MITOPIA_SECRETOS = window.MITOPIA_SECRETOS || {};
 
 /* Los edificios del Centro que tienen ilustración, por su tipo de página. Los demás lugares llegan con «?en=…». */
-var $SECRETOS_EDIFICIOS = {"banco":1,"donaciones":1,"pinceles":1,"bazar":1,"cocina":1,"noticias":1,"comedor":1,"jugadores":1,"curiosidades":1,"jardin":1,"criaturas":1,"juegos":1,"biblioteca":1,"boutique":1,"adoptar":1,"pastel":1,"fuente":1,"plaza":1,"tiendas":1,"mercado":1};
+var $SECRETOS_EDIFICIOS = {"banco":1,"donaciones":1,"pinceles":1,"bazar":1,"cocina":1,"noticias":1,"comedor":1,"jugadores":1,"farmacia":1,"jardin":1,"criaturas":1,"juegos":1,"biblioteca":1,"boutique":1,"adoptar":1,"pastel":1,"fuente":1,"plaza":1,"tiendas":1,"mercado":1};
 /* El título que se gana al completar la historia de cada tierra, y el de las nueve (clave «fin»). */
 var $SECRETOS_TITULOS = {"isla":"Alma de los Primeros Días","aurora":"Amistad de la Aurora","caldera":"Décima Pieza de la Gran Máquina","cempasuchil":"Manos de Cempasúchil","coralina":"Familia de la Abuela","draco":"Confianza de Brasita","dulce":"Ingrediente Secreto de Villa Dulce","heroes":"Cualquiera lo Habría Hecho","oasis":"Vecindad del Espejismo","fin":"Cronista de Mitopía"};
 

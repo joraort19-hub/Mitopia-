@@ -182,6 +182,20 @@ window.MITOPIA_ESTADO = (function () {
 
   function seVe() { raiz.classList.remove("cargando245"); }
 
+  function noLlego(hueco) {
+    pon(hueco, navigator.onLine === false ? "sin-senal" : "falla", { texto: "Una parte de esta página no llegó. Vuelve a intentarlo: lo que ya tenías guardado sigue en su lugar." });
+  }
+
+  /* Un guion que solo usa esta página (biblia.js) no llegó: si el lugar que él dibuja quedó vacío, ahí se dice. */
+  var faltoUnGuion = false;
+  addEventListener("error", function (e) {
+    if (e.target.tagName === "SCRIPT" && e.target.parentNode === document.body) faltoUnGuion = true;
+  }, true);
+
+  function loQueQuedoVacio() {
+    return [].filter.call(document.querySelectorAll('#contenido [id$="-dyn"]'), function (hueco) { return !hueco.firstChild; })[0];
+  }
+
   /* Los guiones y la hoja ya llegaron o ya fallaron: el portal dibuja, o se dice qué pasó. */
   function alTerminarDeLlegar() {
     if (window.MITOPIA_CLASICA && llegoLaHoja()) {
@@ -192,10 +206,12 @@ window.MITOPIA_ESTADO = (function () {
           pon(hueco, hueco.getAttribute("data-espera") || "espera");
         }
       });
+      var vacio = faltoUnGuion && loQueQuedoVacio();
+      if (vacio) noLlego(vacio);
       return;
     }
     var hueco = enLaPagina();
-    if (hueco) pon(hueco, navigator.onLine === false ? "sin-senal" : "falla", { texto: "Una parte de esta página no llegó. Vuelve a intentarlo: lo que ya tenías guardado sigue en su lugar." });
+    if (hueco) noLlego(hueco);
     seVe();
   }
 

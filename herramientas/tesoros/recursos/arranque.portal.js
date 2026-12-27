@@ -251,7 +251,9 @@ function $tesoros() {
     empieza: function () {
       var grupos = x && c ? quePide() : [];
       return Promise.all(grupos.map(function (modulos) {
-        return pideModulos(modulos).catch(function (error) { console.error(error); });
+        return pideModulos(modulos).catch(function (error) {
+          if (modulos === DE_LA_PAGINA[_] && !M[_]) $laPaginaFallo(error); else console.error(error);
+        });
       }));
     }
   };

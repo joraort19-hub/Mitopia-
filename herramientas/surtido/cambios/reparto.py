@@ -60,8 +60,7 @@ EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
      '+K(a,e,76)+"</div><b>"+b(o[0])+"</b><small>"+(a==="acc"?b(ea(o[1])):"")+\'</small><small class="exist">',
      '+K(a,e,76)+"</div><b>"+b(o[0])+"</b><small>"+b(nota!=null?nota:a==="acc"?ea(o[1]):"")+\'</small><small class="exist">'),
     # ---- pintar
-    ('la tienda se pinta antes de revisar sus tarjetas', 'se("Esta página tuvo un problema al mostrarse. Recárgala.",!0)}Aa(),gn(),er()',
-     'se("Esta página tuvo un problema al mostrarse. Recárgala.",!0)}$surtido.pinta(),Aa(),gn(),er()'),
+    ('la tienda se pinta antes de revisar sus tarjetas', 'Aa(),gn(),er(),ke()', '$surtido.pinta(),Aa(),gn(),er(),ke()'),
     ('las piezas de autor las pone cada tienda con su propia tarjeta', 'window.MITOPIA_V244.piezas=MBT;\n', 'window.MITOPIA_V244.piezas=MBT;window.MITOPIA_V244.carta=carta;\n'),
     ('el surtido de los puestos ya no se ofrece aparte', 'REL:REL243,puesto:P243,autor:hoyAutor}', 'REL:REL243,autor:hoyAutor}'),
     ('la caravana ya no lleva su propia lista de comidas', 'ambrosia:1,nectar:1},BAZ245={ambrosia:1,nectar:1};', 'ambrosia:1,nectar:1};'),
