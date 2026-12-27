@@ -1,4 +1,5 @@
 # Prueba de v23.8: mapas con vida, zoom, rareza, ambiente, identidad por tierra, mochila en cuadrícula
+# (desde la v26.5 el botón «≈ Ambiente» va en las migas, con el de la música: paisaje-sonoro)
 # Desde v25.6 los mapas no tienen clima ni modo nocturno: aquí solo se comprueba que de noche se ven como de día.
 import asyncio,sys,json
 sys.path.insert(0,'/root/w/volver')
@@ -18,7 +19,7 @@ async def main():
     async def limpia(): await pg.evaluate('document.querySelectorAll(".dlg,.avisos236").forEach(e=>e.remove())')
     for k in TIERRAS+['central']:
       await ir('mapa.html' if k=='central' else ('isla.html' if k=='isla' else 'ciudad-%s.html'%k))
-      d=await pg.evaluate('({t:document.body.dataset.tierra,v:document.querySelectorAll(".mapa .vida238").length,p:document.querySelectorAll(".mapa .p238").length,m:!!document.querySelector(".mapa .marco238"),a:!!document.querySelector(".amb238")})')
+      d=await pg.evaluate('({t:document.body.dataset.tierra,v:document.querySelectorAll(".mapa .vida238").length,p:document.querySelectorAll(".mapa .p238").length,m:!!document.querySelector(".mapa .marco238"),a:[...document.querySelectorAll(".sonidos button")].some(b=>/Ambiente/.test(b.textContent))})')
       chk('%s: capa de vida con partículas'%k,d['v']==1 and d['p']>=6,d)
       chk('%s: identidad y marco'%k,d['t']==k and d['m'],d)
       chk('%s: botón de ambiente'%k,d['a'],d)
@@ -28,11 +29,13 @@ async def main():
     await ir('juego-trineo.html',1500);chk('juego de Aurora con identidad de Aurora',await pg.evaluate('document.body.dataset.tierra')=='aurora')
     # ambiente: encender y apagar
     await ir('ciudad-coralina.html');await limpia()
-    await pg.click('.amb238');await pg.wait_for_timeout(400)
-    chk('ambiente encendido',await pg.evaluate('MITOPIA_V238.amb()') and 'on' in await pg.evaluate('document.querySelector(".amb238").className'))
+    AMBIENTE='.sonidos button:has-text("Ambiente")'
+    async def suena(): return await pg.locator(AMBIENTE).get_attribute('aria-pressed')=='true'
+    await pg.click(AMBIENTE);await pg.wait_for_timeout(400)
+    chk('ambiente encendido',await suena())
     chk('preferencia guardada',await pg.evaluate('JSON.parse(localStorage.getItem("mitopia_pref")||"{}").ambiente')==True)
-    await pg.click('.amb238');await pg.wait_for_timeout(200)
-    chk('ambiente apagado',not await pg.evaluate('MITOPIA_V238.amb()'))
+    await pg.click(AMBIENTE);await pg.wait_for_timeout(200)
+    chk('ambiente apagado',not await suena())
     # zoom al tocar un lugar del mapa
     await ir('mapa.html');await limpia()
     href=await pg.evaluate('(document.querySelector(".mapa area[href$=\'.html\']")||{}).getAttribute&&document.querySelector(".mapa area[href$=\'.html\']").getAttribute("href")')
@@ -79,7 +82,7 @@ async def main():
       w=await p2.evaluate('document.documentElement.scrollWidth');chk('celular %s sin desborde'%u,w<=392,w)
     await p2.goto(O+'/mochila.html');await p2.wait_for_timeout(900);await p2.evaluate('document.querySelectorAll(".dlg,.avisos236").forEach(e=>e.remove())');await p2.screenshot(path='/tmp/v238-cel-mochila.png')
     await p2.goto(O+'/isla.html');await p2.wait_for_timeout(900)
-    bt=await p2.evaluate('(()=>{var a=document.querySelector(".amb238");return a?getComputedStyle(a).position:"sin botón"})()')
+    bt=await p2.evaluate('(()=>{var a=document.querySelector(".sonidos");return a?getComputedStyle(a).position:"sin botón"})()')
     chk('celular: el botón de ambiente va con la página, sin flotar sobre la barra (v25.6)',bt not in('fixed','sticky','sin botón'),bt)
     chk('sin errores de JS',not err,err)
     print('\n%d bien, %d mal'%(len(ok),len(mal)));await b.close()

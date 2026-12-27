@@ -186,8 +186,8 @@ html.noche .mn-temas button{background:#241b3d;color:#f4eeff}
  html[data-piel]:not([data-piel=clasico]) body:not([data-pagina=portada]) .estandarte:before{aspect-ratio:var(--p-r);background-image:var(--p-ban);border-radius:10px}
  html[data-piel=jengibre] body:not([data-pagina=portada]) .estandarte{margin:0}
  html[data-piel=jengibre] body:not([data-pagina=portada]) .estandarte:before{border-radius:0}
- /* Sin listón debajo, todo el estandarte lleva a la portada. */
- html[data-piel]:not([data-piel=clasico]) .estandarte .logo{left:0;right:0;bottom:0}
+ /* Sin listón debajo, todo el estandarte lleva a la portada; su dibujo, que no se ve, no debe salirse y tapar lo que sigue. */
+ html[data-piel]:not([data-piel=clasico]) .estandarte .logo{left:0;right:0;bottom:0;overflow:hidden}
  html[data-piel]:not([data-piel=clasico]) .estandarte{margin-bottom:0}
 
  /* Tema clásico: una franja con el nombre de Mitopía, sin criaturas, banderines ni adornos de fiesta, que no caben. */
@@ -213,6 +213,14 @@ html[data-piel]:not([data-piel=clasico]) #pie :is(h4,.copy){color:inherit}
 html.noche #pie :is(input,select){background:#2a2450;color:#fff}
 html.noche #pie input::placeholder{color:#cfc6e8}
 /* fin pie */
+/* noticias */
+/* En computadora, el listón de cada noticia abraza el marco de la página: asoma 7 px por cada lado. De 821 a 1099 px el
+   marco ocupa toda la ventana y no hay hacia dónde asomar, así que la página se ensanchaba: ahí llega justo a las orillas.
+   Fuente: herramientas/centro/recursos/noticias.pieles.css */
+@media (min-width:821px) and (max-width:1099px){
+ html[data-piel]:not([data-piel=clasico]) .noticia{margin-inline:-18px}
+}
+/* fin noticias */
 /* cuenta */
 /* la cinta de la portada que avisa de textos nuevos y la caja «Borrar mi cuenta» de Ajustes.
    Fuente: herramientas/confianza/recursos/cuenta.portal.css */

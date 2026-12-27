@@ -1,0 +1,9 @@
+/* Los menús «Juegos» y «Tiendas» están a la mitad del listón y sus paneles son anchos: pegados a su botón se salían de
+   la pantalla en tabletas y ventanas medianas, y la página entera se ensanchaba. Se abren al centro del listón y, si no
+   caben, se angostan. Los 4 px son el relleno del listón: sin ellos el ratón perdería el menú al bajar al panel.
+   Fuente: herramientas/centro/recursos/menus.portal.css */
+@media (min-width:821px){
+ .tira>div:is(:nth-child(5),:nth-child(6)){position:static}
+ .tira>div:is(:nth-child(5),:nth-child(6))>.mega{top:calc(100% - 4px);left:0;right:0;width:max-content;max-width:100%;margin:auto;box-sizing:border-box}
+ .tira>div:is(:nth-child(5),:nth-child(6))>.mega a{white-space:normal}
+}

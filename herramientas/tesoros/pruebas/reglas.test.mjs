@@ -306,6 +306,15 @@ test('el duelo: los empates dejan su punto en la mesa y, con los mismos puntos, 
   assert.equal(DUELO.terminado({ ...parejo, yo: { ...parejo.yo, puntos: 0 }, el: { ...parejo.el, puntos: 0 }, ultima: '' }), 'empate');
 });
 
+test('el duelo: el final dice por qué se ganó cuando los puntos quedaron iguales', () => {
+  const dice = (mios, suyos, ultima) => ({ ...DUELO.comoTermino({ yo: { puntos: mios }, el: { puntos: suyos }, ultima }, mios > suyos ? 'yo' : mios < suyos ? 'el' : ultima || 'empate', 'Pétalo') });
+  igual(dice(4, 1, 'yo'), { titulo: '¡Ganaste 4 a 1!', porque: '' });
+  igual(dice(1, 4, 'el'), { titulo: 'Ganó Pétalo, 4 a 1', porque: '' });
+  igual(dice(3, 3, 'yo'), { titulo: '¡Ganaste en el desempate!', porque: 'Quedaron 3 a 3 y la última ronda con ganador fue tuya.' });
+  igual(dice(3, 3, 'el'), { titulo: 'Ganó Pétalo en el desempate', porque: 'Quedaron 3 a 3 y la última ronda con ganador fue de Pétalo.' });
+  igual(dice(0, 0, ''), { titulo: 'Empate', porque: 'Ninguna ronda tuvo ganador.' });
+});
+
 test('el duelo: un duelo entero se juega hasta el final con cualquier rival, y siempre termina', () => {
   const mias = DUELO.armaSolo(['hada', 'murcielago', 'r_cohete_escarcha', 'o24_brujula_dorada', 'e24_peluche_oso', 'escudo', 'o24_campanilla', 'o24_regadera'].map((id) => DUELO.cartaDe(pieza(id))), LIGAS[1].peso);
   for (const rival of RIVALES) {

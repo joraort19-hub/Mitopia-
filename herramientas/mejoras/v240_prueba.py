@@ -84,7 +84,7 @@ async def main():
     for k in TIERRAS: await ir(pag(k),500)
     await ir('misterio.html?accion=misterio240&cap=3&r=1',1000);chk('capítulo 4 resuelto','Capítulo resuelto' in await aviso(),await aviso())
     await ir('isla.html',1000);chk('la isla ofrece plantar la semilla',await pg.evaluate('!!document.querySelector(".florece240-txt a[href*=plantar240]")'))
-    await ir('mapa.html?accion=plantar240',1000);chk('solo se planta en la isla','Isla' in await aviso(),await aviso())
+    await ir('mapa.html?accion=plantar240',1000);chk('solo se planta en el Centro de Mitopía','Centro de Mitopía' in await aviso(),await aviso())
     await ir('isla.html?accion=plantar240',1200);a=await aviso();chk('plantar la semilla: final del misterio','Guardián del Gran Árbol' in a and '50,000' in a,a)
     await ir('isla.html',1000);chk('el Gran Árbol florece',await pg.evaluate('document.querySelector(".mapa").classList.contains("florece240")&&!!document.querySelector(".florece240-txt")'))
     await limpia();await pg.locator('.mapa').first.screenshot(path='/tmp/v240/isla-florece.png')

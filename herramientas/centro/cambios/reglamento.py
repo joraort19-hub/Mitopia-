@@ -8,6 +8,7 @@ Qué deja este paso en el sitio:
  3. Los enlaces: el pie y el menú Ayuda de cada página, el Gran Árbol, Ayuda, el Mapa del sitio, el buscador, la casilla
     de la cuenta nueva y las reglas de la Plaza y del chat de los clubes.
  4. pieles.css: el pie, donde queda el enlace, se lee con cualquier tema.
+ 5. portal.*.css: los paneles de los menús Juegos y Tiendas ya no se salen de la pantalla en tabletas.
 
 El orden de las reglas y los porqués están en LEEME.md. No hay dibujos nuevos: la cara de Don Sabio y los iconos de cada
 regla ya estaban en el sitio.
@@ -107,6 +108,8 @@ def ejecuta(opciones) -> None:
     sitio.cambia('portal.js', lambda texto: parches.aplica_cambios(texto, EN_EL_PORTAL))
     sitio.cambia(sitio.unico('marco.*.js'), lambda texto: parches.aplica_cambios(texto, EN_EL_MARCO))
     sitio.cambia('pieles.css', lambda hoja: parches.pon_bloque(hoja, 'pie', recurso('pie.pieles.css')))
+    sitio.cambia('pieles.css', lambda hoja: parches.pon_bloque(hoja, 'noticias', recurso('noticias.pieles.css')))
+    sitio.cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(hoja, 'menus anchos', recurso('menus.portal.css')))
     sitio.cambia('plaza.js', lambda texto: parches.aplica_cambios(texto, EN_LA_PLAZA))
     for pagina, cambios in EN_LAS_PAGINAS.items():
         sitio.cambia(pagina, lambda texto, cambios=cambios: parches.aplica_cambios(texto, cambios))
