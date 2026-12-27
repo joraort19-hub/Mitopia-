@@ -14,7 +14,7 @@ class Falso:
             c.execute(sql, args); rows = c.fetchall() if c.description else []
             s.db.commit(); return rows, None
         except Exception as e:
-            s.db.rollback(); return None, {'message': str(e).split('\n')[0]}
+            s.db.rollback(); return None, {'message': str(e).split('\n')[0], 'code': getattr(e, 'pgcode', None)}
     def q(s, a):
         t, uid = a['t'], a.get('uid'); assert re.match(r'^[a-z]+$', t)
         w, args = [], []

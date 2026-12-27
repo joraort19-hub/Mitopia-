@@ -1,0 +1,42 @@
+// Lo que comparten las pruebas de Node de los tesoros: una página de mentira con el catálogo de objetos que el sitio
+// tiene hoy y los módulos de recursos/tesoros/ cargados como en el navegador, y un azar que se repite.
+import { readFileSync, readdirSync } from 'node:fs';
+import vm from 'node:vm';
+
+export const SITIO = new URL('../../../', import.meta.url);
+export const RECURSOS = new URL('../recursos/', import.meta.url);
+export const HOY = '2026-12-27';
+const MODULOS = ['base', 'maleta', 'suenos', 'ecos', 'resonancias', 'capsulas', 'rivales', 'duelo', 'botellas'];
+
+const delSitio = (patron) => {
+  const [nombre] = readdirSync(SITIO).filter((archivo) => patron.test(archivo));
+  return readFileSync(new URL(nombre, SITIO), 'utf8');
+};
+
+/** La página de mentira: su `window` trae MDAT (los datos del sitio) y MITOPIA_TESOROS (los módulos). */
+function abreElSitio() {
+  const ventana = vm.createContext({ console });
+  ventana.window = ventana;
+  vm.runInContext(delSitio(/^datos\.[0-9a-f]+\.js$/), ventana);
+  vm.runInContext(delSitio(/^datos-obj\.[0-9a-f]+\.js$/), ventana);
+  for (const modulo of MODULOS) vm.runInContext(readFileSync(new URL(`tesoros/${modulo}.js`, RECURSOS), 'utf8'), ventana, { filename: `${modulo}.js` });
+  return ventana;
+}
+
+const VENTANA = abreElSitio();
+export const TESOROS = VENTANA.MITOPIA_TESOROS, MDAT = VENTANA.MDAT;
+
+/** La base de los tesoros con un portal de mentira: `partida` es lo que el jugador tiene guardado. */
+export function baseCon(partida = {}) {
+  const guardada = { owned: [], pets: [], clasico: {}, ...partida };
+  return TESOROS.base({ datos: MDAT, tierras: MDAT.tierras, partida: () => guardada, hoy: () => HOY });
+}
+
+/** Un generador de números entre 0 y 1 que siempre da la misma serie. */
+export function azarFijo(semilla = 1) {
+  let estado = semilla;
+  return () => {
+    estado = (estado * 1103515245 + 12345) % 2147483648;
+    return estado / 2147483648;
+  };
+}
