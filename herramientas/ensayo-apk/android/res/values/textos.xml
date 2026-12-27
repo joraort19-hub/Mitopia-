@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nombre">Mitopía Ensayo</string>
+
+    <string name="franja">ENSAYO · versión %1$s</string>
+    <string name="franja_panel">Panel</string>
+    <string name="franja_descripcion">Abrir el panel de ensayo</string>
+
+    <string name="panel_titulo">Mitopía de ensayo</string>
+    <string name="panel_version">Versión %1$s, armada el %2$s</string>
+    <string name="panel_aislada">Esta copia vive sola en tu celular. No tiene permiso de internet: no puede tocar tu partida real, a los jugadores ni el servidor. Por eso la Plaza, los clubes, el chat y el Centro de mando salen sin conexión.</string>
+    <string name="panel_portada">Ir a la portada</string>
+    <string name="panel_recargar">Volver a cargar esta página</string>
+    <plurals name="panel_informe">
+        <item quantity="one">Mandar un informe (1 fallo anotado)</item>
+        <item quantity="other">Mandar un informe (%1$d fallos anotados)</item>
+    </plurals>
+    <string name="panel_informe_limpio">Mandar un informe (sin fallos anotados)</string>
+    <string name="panel_de_cero">Empezar de cero</string>
+    <string name="panel_cerrar">Cerrar</string>
+
+    <string name="de_cero_titulo">¿Empezar de cero?</string>
+    <string name="de_cero_texto">Se borran las cuentas y las partidas de esta copia de ensayo. Tu Mitopía real no cambia. La app se cierra: vuelve a abrirla para estrenarla.</string>
+    <string name="de_cero_si">Borrar el ensayo</string>
+    <string name="de_cero_no">Mejor no</string>
+
+    <string name="se_cerro_titulo">La página se cerró sola</string>
+    <string name="se_cerro_fallo">Algo falló mientras estaba abierta. Ya quedó anotado para el informe.</string>
+    <string name="se_cerro_memoria">Tu celular se quedó sin memoria mientras estaba abierta. Ya quedó anotado para el informe.</string>
+    <string name="se_cerro_reabrir">Volver a abrirla</string>
+
+    <string name="informe_enviar">Mandar el informe</string>
+    <string name="compartir_con">Compartir con</string>
+    <string name="carpeta">Mitopía ensayo</string>
+    <string name="guardado_imagen">Imagen guardada en tu galería, en «%1$s»</string>
+    <string name="guardado_archivo">Guardado en Descargas, en «%1$s»</string>
+    <string name="no_se_guardo">No se pudo guardar en este celular</string>
+    <string name="sin_app">Este celular no tiene una app para abrir eso</string>
+</resources>

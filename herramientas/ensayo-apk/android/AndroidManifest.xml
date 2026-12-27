@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mitopía de ensayo. Otro nombre de paquete que la app de los jugadores: se instalan una junto a la otra y cada una guarda lo suyo.
+     No pide android.permission.INTERNET, y es a propósito: sin ese permiso Android no la deja salir a la red, así que
+     no puede tocar el servidor ni las partidas reales aunque una página lo intentara. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.jrov.mitopia.ensayo">
+
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35" />
+
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="false"
+        android:icon="@mipmap/icono"
+        android:label="@string/nombre"
+        android:theme="@style/Ensayo">
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
