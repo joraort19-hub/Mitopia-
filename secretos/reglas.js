@@ -28,14 +28,21 @@ const TIBIO = 24, CALIENTE = 11;             // distancias al secreto, en % del 
 
 const esTabla = (cosa) => Boolean(cosa) && typeof cosa === 'object' && !Array.isArray(cosa);
 
-/** Lo que la partida guarda de los secretos, con todas sus partes (las crea si faltan). */
+/**
+ * Lo que la partida guarda de los secretos, con todas sus partes. Leer no le cambia nada a la partida: la nube compara
+ * lo que hay en `clasico`, y mirar una página en un aparato no debe contar como avance. Lo que cambie se guarda con `apunta`.
+ */
 export function guardadoDe(partida) {
-  const clasico = partida.clasico;
-  if (!esTabla(clasico.secretos)) clasico.secretos = {};
-  const mio = clasico.secretos;
+  const guardado = esTabla(partida.clasico.secretos) ? partida.clasico.secretos : {}, mio = { ...guardado };
   for (const parte of ['hallados', 'vistas', 'pistas', 'tesoros', 'gestos']) if (!esTabla(mio[parte])) mio[parte] = {};
   if (!Array.isArray(mio.pared)) mio.pared = [];
   return mio;
+}
+
+/** Pone en la partida lo que cambió (`mio` salió de `guardadoDe`) y la guarda. */
+export function apunta(portal, mio) {
+  portal.partida().clasico.secretos = mio;
+  portal.guarda();
 }
 
 /** «el Banco» con su preposición: «del Banco»; «la Plaza», «de la Plaza». */
@@ -87,10 +94,10 @@ export function curiosidadesVistas(mio, clave) {
 /**
  * Anota un secreto encontrado y da todo lo que toca, una sola vez: el recuerdo (queda en el álbum), la comida, los
  * Mitopuntos y, si con él se completa la tierra, su tesoro; y si con ella se completan las nueve, el final de todo.
- * Devuelve { nuevo, tierraCompleta, todo, avisos }: los avisos son los de subir de nivel.
+ * `mio` es lo guardado (de `guardadoDe`). Devuelve { nuevo, tierraCompleta, todo, avisos }: los avisos son los de subir de nivel.
  */
-export function hallaElSecreto(portal, clave, historia, lugares) {
-  const mio = guardadoDe(portal.partida()), tierra = lugares[clave].tierra;
+export function hallaElSecreto(portal, mio, clave, historia, lugares) {
+  const { tierra } = lugares[clave];
   if (mio.hallados[clave]) return { nuevo: false, tierraCompleta: false, todo: false, avisos: [] };
   mio.hallados[clave] = portal.hoy();
   delete mio.pistas[clave];
@@ -112,7 +119,7 @@ export function hallaElSecreto(portal, clave, historia, lugares) {
   portal.paga(mitopuntos);
   const avisos = portal.experiencia(experiencia);
   portal.diario(`Encontramos el secreto ${conDe(lugares[clave].enFrase)}.`);
-  portal.guarda();
+  apunta(portal, mio);
   return { nuevo: true, tierraCompleta, todo, avisos };
 }
 

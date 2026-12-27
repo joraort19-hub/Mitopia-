@@ -3,7 +3,7 @@
 // Abre la escena a pantalla completa. En celular se recorre de lado con el dedo; en computadora cabe entera. Junto a
 // ella van la historia del lugar y su acertijo. Tocar el dibujo siempre contesta algo: el secreto, una curiosidad o
 // qué tan cerca se anda. También se puede recorrer con el teclado: flechas para mover la lupa y Entrar para mirar.
-import { PISTAS, PREMIO, anotaLaCuriosidad, avanceDe, conDe, curiosidadesVistas, guardadoDe, hallaElSecreto, queHayEn } from './reglas.js';
+import { PISTAS, PREMIO, anotaLaCuriosidad, apunta, avanceDe, conDe, curiosidadesVistas, guardadoDe, hallaElSecreto, queHayEn } from './reglas.js';
 import { elEscudo, elMedallon, elTesoro, ic, laEscena } from './piezas.js';
 import { EPILOGO, LUGARES, TIERRAS } from './tablas.js';
 
@@ -159,7 +159,7 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
   /** El hallazgo: se guarda primero, luego la escena se acerca al secreto y al final se cuenta. */
   async function halla() {
     ocupado = true;
-    const ganado = hallaElSecreto(portal, clave, historia, LUGARES);
+    const ganado = hallaElSecreto(portal, mio, clave, historia, LUGARES);
     alCambiar();
     contesta('¡Lo encontraste!', 'sc-oro');
     lleva(secreto);
@@ -187,7 +187,7 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
       contesta(curiosidades[hay.cual].texto, 'sc-curiosa');
       if (!((mio.vistas[clave] | 0) & (1 << hay.cual))) {
         anotaLaCuriosidad(mio, clave, hay.cual);
-        portal.guarda();
+        apunta(portal, mio);
         uno('.sc-curiosidades').outerHTML = lasCuriosidades();
       }
       return;
@@ -207,7 +207,7 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
 
   function daUnaPista() {
     mio.pistas[clave] = Math.min(PISTAS, (mio.pistas[clave] | 0) + 1);
-    portal.guarda();
+    apunta(portal, mio);
     hojaPorHallar();
     ensenaLasPistas(true);
     contesta(['Una pista para que sigas buscando.', 'Es por aquí, dentro de la luz.', 'Ahí está. Tócalo.'][mio.pistas[clave] - 1]);

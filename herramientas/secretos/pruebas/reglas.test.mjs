@@ -65,9 +65,10 @@ test('en una pantalla chica un detalle chico se puede tocar con el dedo', () => 
 
 test('encontrar un secreto da el recuerdo, la comida y los Mitopuntos, una sola vez', () => {
   const portal = portalCon({ pistas: { banco: 2 } });
-  const primera = reglas.hallaElSecreto(portal, 'banco', HISTORIAS.banco, LUGARES);
+  const halla = () => reglas.hallaElSecreto(portal, reglas.guardadoDe(portal.partida()), 'banco', HISTORIAS.banco, LUGARES);
+  const primera = halla();
   assert.deepEqual(primera, { nuevo: true, tierraCompleta: false, todo: false, avisos: [] });
-  assert.equal(reglas.hallaElSecreto(portal, 'banco', HISTORIAS.banco, LUGARES).nuevo, false);
+  assert.equal(halla().nuevo, false);
   assert.deepEqual(portal.hecho, { mitopuntos: 1000, experiencia: 2, comidas: ['mango'], diario: ['Encontramos el secreto del Banco.'], guardados: 1 });
   const mio = reglas.guardadoDe(portal.partida());
   assert.deepEqual([mio.hallados, mio.pistas], [{ banco: '2026-12-27' }, {}]);
@@ -76,13 +77,19 @@ test('encontrar un secreto da el recuerdo, la comida y los Mitopuntos, una sola 
 test('el último de una tierra trae su tesoro, y el último de todos, el final', () => {
   const portal = portalCon();
   const claves = Object.keys(LUGARES);
-  const resultados = claves.map((clave) => [clave, reglas.hallaElSecreto(portal, clave, HISTORIAS[clave], LUGARES)]);
+  const resultados = claves.map((clave) => [clave, reglas.hallaElSecreto(portal, reglas.guardadoDe(portal.partida()), clave, HISTORIAS[clave], LUGARES)]);
   assert.equal(resultados.filter(([, ganado]) => ganado.tierraCompleta).length, 9);
   assert.deepEqual(resultados.filter(([, ganado]) => ganado.todo).map(([clave]) => clave), [claves.at(-1)]);
   const mio = reglas.guardadoDe(portal.partida());
   assert.deepEqual(Object.keys(mio.tesoros).sort(), Object.keys(TIERRAS).sort());
   assert.equal(mio.fin, '2026-12-27');
   assert.equal(portal.hecho.mitopuntos, 89 * 1000 + 9 * 5000 + 25000);
+});
+
+test('leer lo guardado no le cambia nada a la partida: mirar no es avance para la nube', () => {
+  const nueva = { clasico: {} };
+  assert.deepEqual(reglas.guardadoDe(nueva).hallados, {});
+  assert.deepEqual(nueva, { clasico: {} });
 });
 
 test('las curiosidades se cuentan una vez cada una', () => {

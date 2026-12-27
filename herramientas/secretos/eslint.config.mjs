@@ -30,7 +30,7 @@ export default [
     files: ['pruebas/*.cjs'],
     languageOptions: {
       ecmaVersion: 'latest', sourceType: 'commonjs',
-      globals: soloLectura(['URL', '__dirname', 'console', 'document', 'getComputedStyle', 'innerHeight', 'innerWidth', 'localStorage', 'module', 'process', 'require', 'window']),
+      globals: soloLectura(['Event', 'URL', '__dirname', 'console', 'document', 'getComputedStyle', 'innerHeight', 'innerWidth', 'localStorage', 'module', 'process', 'require', 'window']),
     },
     rules: REGLAS,
   },

@@ -2,7 +2,7 @@
 //
 // Los tesoros de cada tierra se guardan aquí. Una vez al día, cada uno le hace un bien al Mitpet que vive en el Cuarto.
 // También se eligen los recuerdos que cuelgan en la pared.
-import { BIEN_DEL_TESORO, RECUERDOS_EN_LA_PARED, cuelga, guardadoDe, yaHizoBienHoy } from './reglas.js';
+import { BIEN_DEL_TESORO, RECUERDOS_EN_LA_PARED, apunta, cuelga, guardadoDe, yaHizoBienHoy } from './reglas.js';
 import { elMedallon, elTesoro, ic } from './piezas.js';
 import { LUGARES, TIERRAS } from './tablas.js';
 
@@ -44,7 +44,7 @@ export function pintaLaRepisa(portal) {
     if (yaHizoBienHoy(mio, tierra, portal.hoy())) dice = `${escapa(tesoro.nombre)} ya hizo lo suyo por hoy. Mañana otra vez.`;
     else if (mitpet && portal.hazleBien(tesoro.necesidad, BIEN_DEL_TESORO)) {
       mio.gestos[tierra] = portal.hoy();
-      portal.guarda();
+      apunta(portal, mio);
       dice = `${escapa(tesoro.gesto.replace('{mitpet}', mitpet.name))} <b>+${BIEN_DEL_TESORO} de ${NECESIDAD[tesoro.necesidad]}</b>`;
     }
     pinta();
@@ -53,7 +53,7 @@ export function pintaLaRepisa(portal) {
   function cuelgaElRecuerdo(clave) {
     const paso = cuelga(mio, clave);
     dice = { colgado: 'Quedó colgado en la pared.', descolgado: 'Lo descolgaste.', 'sin-lugar': `En la pared caben ${RECUERDOS_EN_LA_PARED}. Descuelga uno primero.` }[paso];
-    if (paso !== 'sin-lugar') portal.guarda();
+    if (paso !== 'sin-lugar') apunta(portal, mio);
     pinta();
   }
 

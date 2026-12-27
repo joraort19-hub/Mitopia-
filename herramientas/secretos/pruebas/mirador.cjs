@@ -16,6 +16,8 @@ corre('mirador', async (navegador, pantalla) => {
   if (pantalla === 'celular') await botonesAlDedo(pagina, '.sc-invita', 'la invitación');
   await invitacion.scrollIntoViewIfNeeded();
   await captura(pagina, `mirador-1-invitacion-${pantalla}`, { completa: false });
+  await pagina.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  assert.equal(await misSecretos(pagina).then((mio) => Object.keys(mio).length), 0, 'mirar la página no anota nada en la partida');
 
   // Se abre con la leyenda y el acertijo; nada dice todavía dónde está.
   await invitacion.click();
@@ -44,7 +46,7 @@ corre('mirador', async (navegador, pantalla) => {
   await pagina.click('.sc-pide');
   await pagina.waitForSelector('.sc-zona.sc-amplia:not([hidden])');
   await pagina.keyboard.press('Escape');
-  assert.equal(await pagina.locator('.sc-mirador').count(), 0, 'Escape cierra el mirador');
+  await pagina.waitForSelector('.sc-mirador', { state: 'detached' });
   await invitacion.click();
   await pagina.waitForSelector('.sc-zona.sc-amplia:not([hidden])');
   await pagina.click('.sc-pide');
@@ -66,7 +68,7 @@ corre('mirador', async (navegador, pantalla) => {
   assert.equal((await partida(pagina)).coins, despues.coins, 'el mismo secreto no paga dos veces');
   await pagina.click('.sc-cierra');
   assert.match(await invitacion.textContent(), /Encontraste su secreto/);
-  assert.equal(await pagina.evaluate(() => getComputedStyle(document.documentElement).overflowY === 'hidden'), false, 'la página vuelve a rodar');
+  await pagina.waitForFunction(() => !document.querySelector('.sc-mirador') && getComputedStyle(document.documentElement).overflowY !== 'hidden');
 
   // Con el teclado: la lupa va del centro (50, 50) al secreto en pasos de 3 y Entrar lo encuentra.
   await va(pagina, 'biblioteca.html', '.sc-invita');
