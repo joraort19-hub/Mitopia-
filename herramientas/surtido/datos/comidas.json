@@ -1,0 +1,58 @@
+{
+ "_": "Cada comida: [giro, tierra]. Sin tierra («») es de todas: la vende toda tienda que tenga ese giro entre sus «comunes». «no_se_venden» son las que solo se ganan (los pedazos de los platillos gigantes).",
+ "se_venden": {
+  "manzana": ["fresco", ""], "fresa": ["fresco", ""], "tomate": ["fresco", ""], "zanahoria": ["fresco", ""],
+  "maiz": ["fresco", ""], "calabaza": ["fresco", ""], "frijol": ["fresco", ""], "mango": ["fresco", ""],
+  "baya": ["fresco", "isla"], "mielsilvestre": ["fresco", "isla"],
+  "cana": ["fresco", "cempasuchil"], "tejocote": ["fresco", "cempasuchil"],
+  "aceitunasdulces": ["fresco", "heroes"], "castanas": ["fresco", "aurora"], "datilesmiel": ["fresco", "oasis"],
+
+  "panhorno": ["pan", ""], "panferia": ["pan", ""],
+  "panpetalo": ["pan", "isla"], "rosca": ["pan", "aurora"], "bollobruma": ["pan", "draco"],
+  "bollovapor": ["pan", "caldera"], "panvolcan": ["pan", "caldera"],
+  "pan": ["pan", "cempasuchil"], "pandemuerto": ["pan", "cempasuchil"],
+  "panhigo": ["pan", "heroes"], "pandatil": ["pan", "oasis"],
+
+  "galleta": ["galleta", ""], "galletasletras": ["galleta", ""], "galletaluna": ["galleta", "draco"],
+  "galletajengibre": ["galleta", "aurora"], "jengibre": ["galleta", "aurora"],
+  "galletatuerca": ["galleta", "caldera"], "galletabarco": ["galleta", "heroes"],
+
+  "pastel": ["pastel", ""], "tartamoras": ["pastel", "isla"], "tartalavanda": ["pastel", "isla"],
+  "pastelfresa": ["pastel", "dulce"],
+
+  "caramelo": ["dulce", "dulce"], "gomitasbloque": ["dulce", "dulce"], "malvaviscos": ["dulce", "dulce"],
+  "manzanacaramelo": ["dulce", "dulce"], "perlasazucar": ["dulce", "dulce"], "algodon": ["dulce", "dulce"],
+  "dulcecometa": ["dulce", "dulce"],
+  "fantasma_dulce": ["dulce", "cempasuchil"], "calabaza_dulce": ["dulce", "cempasuchil"], "manzana_luna": ["dulce", "cempasuchil"],
+  "colacion": ["dulce", "aurora"], "baston": ["dulce", "aurora"],
+  "geodadulce": ["dulce", "caldera"], "ambrosiauvas": ["dulce", "heroes"],
+
+  "chocolate": ["chocolate", ""], "huevo": ["chocolate", ""],
+  "chocolatecumbre": ["chocolate", "aurora"], "chocohumo": ["chocolate", "caldera"],
+
+  "te": ["te", ""], "tebrumadorada": ["te", "draco"], "tementa": ["te", "oasis"],
+
+  "coco": ["bebida", ""], "jugouva": ["bebida", ""], "coctelselva": ["bebida", ""],
+  "jugo": ["bebida", "isla"], "ponche": ["bebida", "cempasuchil"],
+  "aguacoco": ["bebida", "heroes"], "jugobaobab": ["bebida", "oasis"],
+
+  "heladoarcoiris": ["helado", ""], "heladoastro": ["helado", ""],
+  "paletalago": ["hielo", "aurora"],
+
+  "gelatinalimon": ["gelatina", ""], "gelatinamar": ["gelatina", "coralina"],
+
+  "taco": ["guiso", ""], "hamburguesaveg": ["guiso", ""], "huevodino": ["guiso", ""], "capsulacomida": ["guiso", ""],
+  "ensaladaflotante": ["guiso", ""],
+  "ensalada": ["guiso", "isla"], "fideosneon": ["guiso", "aurora"], "ramen": ["guiso", "aurora"],
+  "elote": ["guiso", "cempasuchil"], "tamal": ["guiso", "cempasuchil"], "empanadamar": ["guiso", "coralina"],
+
+  "sopapantano": ["sopa", ""], "sopacampamento": ["sopa", ""], "sopa": ["sopa", "cempasuchil"],
+
+  "pescado": ["mar", ""], "sushi": ["mar", "coralina"], "algadulce": ["mar", "coralina"], "pescadococo": ["mar", "heroes"],
+
+  "florluna": ["flores", "isla"], "nectarflor": ["flores", "isla"],
+
+  "ambrosia": ["manjar", ""], "nectar": ["manjar", ""]
+ },
+ "no_se_venden": "^pz_"
+}

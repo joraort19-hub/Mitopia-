@@ -17,6 +17,8 @@
   var LUGARES = /*LUGARES*/;    /* { lugar: [página, nombre, descripción de la escena, anfitrión o 0, tamaño de la escena o 0] }
                                    anfitrión = [nombre, especie, frase] */
   var ALIAS = /*ALIAS*/;        /* { página: { valor de «en» que esa página ya usaba: lugar } } */
+  var CON_SU_NOMBRE = /*CON_SU_NOMBRE*/;           /* páginas que comparten varios lugares: el título es el del lugar */
+  var SIN_NOMBRE_PROPIO = /*SIN_NOMBRE_PROPIO*/;   /* de esas, las que no son nada más: la pastilla solo dice la tierra */
   var POSTALES = /*POSTALES*/;  /* lugares sin página propia: su escena sale como postal después de una acción */
 
   /* ---------- constantes ---------- */
@@ -48,12 +50,14 @@
     try { if (sesion) sesion.setItem(MEMORIA, JSON.stringify({ p: pagina, k: pedido })); } catch (e) { /* sin espacio */ }
   }
 
-  if (!fila || fila[0] !== pagina) { olvidaElLugar(); return; }
+  if (!fila) { olvidaElLugar(); return; }
+  /* El lugar abre en otra página (se mudó, o alguien guardó la dirección de antes): se va allá con todo lo que se pidió. */
+  if (fila[0] !== pagina) { olvidaElLugar(); location.replace(fila[0] + location.search + location.hash); return; }
 
   var lugar = { nombre: fila[1], descripcion: fila[2], anfitrion: fila[3] || null, tamano: fila[4] || "" };
   var idDeTierra = clave.split("-")[0];
   var tierra = { id: idDeTierra, nombre: TIERRAS[idDeTierra][0], pagina: TIERRAS[idDeTierra][1], color: TIERRAS[idDeTierra][2] };
-  var estaEnElMapaDelMundo = pagina === "mapa.html";
+  var estaEnElMapaDelMundo = pagina === "mapa.html", tomaElNombre = !!CON_SU_NOMBRE[pagina];
 
   /* ---------- piezas ---------- */
   function crea(etiqueta, clase, texto) {
@@ -166,11 +170,13 @@
       migas.insertBefore(enlace(paso[0], paso[1]), actual);
       migas.insertBefore(crea("i"), actual);
     });
+    if (tomaElNombre) actual.textContent = lugar.nombre;
   }
 
-  /* Título: la flecha vuelve a la tierra y arriba del título va la pastilla «<escudo> Lugar · Tierra». */
+  /* Título: la flecha vuelve a la tierra y arriba del título va la pastilla «<escudo> Lugar · Tierra». Si varios lugares
+     comparten la página, el título es el del lugar y la pastilla dice qué más hay ahí: «Salón de juegos · Tierra». */
   function ponElTitulo(titulo) {
-    var volver = titulo.querySelector("a.volver"), encabezado = titulo.querySelector("h1"), pastilla;
+    var volver = titulo.querySelector("a.volver"), encabezado = titulo.querySelector("h1"), pastilla, enLaPastilla;
     if (volver) {
       volver.setAttribute("href", tierra.pagina);
       volver.setAttribute("data-padre", tierra.pagina);   /* el portal respeta este destino al reescribir la flecha */
@@ -179,7 +185,13 @@
     if (!encabezado) return;
     pastilla = crea("div", "lugar254");
     pastilla.appendChild(escudoDeLaTierra());
-    pastilla.appendChild(documento.createTextNode(lugar.nombre + " · "));
+    enLaPastilla = lugar.nombre;
+    if (tomaElNombre) {
+      enLaPastilla = SIN_NOMBRE_PROPIO[pagina] || encabezado.textContent === lugar.nombre ? "" : encabezado.textContent;
+      encabezado.textContent = lugar.nombre;
+      documento.title = lugar.nombre + " · Mitopía";
+    }
+    if (enLaPastilla) pastilla.appendChild(documento.createTextNode(enLaPastilla + " · "));
     pastilla.appendChild(enlace(tierra.pagina, tierra.nombre));
     encabezado.parentNode.insertBefore(pastilla, encabezado);
   }

@@ -3,6 +3,7 @@
    Va en pref.js porque se decide antes de que la página se pinte. Fuente: herramientas/paquetes/recursos/lugares.pide.js */
 (function () {
   var POSTAL_DE_LA_ACCION = /*POSTALES*/;      /* { página: { acción: lugar } } */
+  var LUGAR_DE_LA_PAGINA = /*LUGAR_DE_LA_PAGINA*/;   /* { página: el lugar donde está siempre, aunque no se pida } */
   var PAGINAS_SIN_LUGARES = ["buscar.html"];   /* ahí «en» es un filtro de la búsqueda */
   var CLAVE_VALIDA = /^[a-z0-9-]{3,48}$/;
   var MEMORIA = "mitopia_lugar";               /* la escribe lugares.js */
@@ -29,6 +30,7 @@
         history.replaceState(null, "", location.pathname + "?" + consulta.toString() + location.hash);
       }
     }
+    if (!lugar && Object.prototype.hasOwnProperty.call(LUGAR_DE_LA_PAGINA, pagina)) lugar = LUGAR_DE_LA_PAGINA[pagina];
     var postales = POSTAL_DE_LA_ACCION[pagina] || {}, accion = consulta.get("accion") || "";
     if (Object.prototype.hasOwnProperty.call(postales, accion)) lugar = postales[accion];
     if (PAGINAS_SIN_LUGARES.indexOf(pagina) < 0 && CLAVE_VALIDA.test(lugar)) {

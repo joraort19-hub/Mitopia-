@@ -44,8 +44,8 @@
   },
   {
    "lugar": "Tiendas del Centro",
-   "tira": [["mercado.html", "Mercado"], ["boutique.html", "Boutique"], ["bazar.html", "Bazar"], ["pinceles.html", "Pinceles"], ["banco.html", "Banco"]],
-   "paginas": ["mercado.html", "mercado-2.html", "mercado-3.html", "boutique.html", "boutique-espalda-1.html", "boutique-espalda-2.html", "boutique-espalda-3.html", "boutique-espalda-4.html", "boutique-mano-1.html", "boutique-mano-2.html", "boutique-varios-1.html", "bazar.html", "pinceles.html", "banco.html", "curiosidades.html"]
+   "tira": [["mercado.html", "Supermercado"], ["boutique.html", "Tienda de Magia"], ["pinceles.html", "Centro de Arte"], ["bazar.html", "Bazar"], ["banco.html", "Banco"]],
+   "paginas": ["mercado.html", "boutique.html", "pinceles.html", "farmacia.html", "bazar.html", "banco.html"]
   },
   {
    "lugar": "Tu tienda",

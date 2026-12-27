@@ -26,10 +26,10 @@ function abreElSitio() {
 const VENTANA = abreElSitio();
 export const TESOROS = VENTANA.MITOPIA_TESOROS, MDAT = VENTANA.MDAT;
 
-/** La base de los tesoros con un portal de mentira: `partida` es lo que el jugador tiene guardado. */
-export function baseCon(partida = {}) {
+/** La base de los tesoros con un portal de mentira: `partida` es lo que el jugador tiene guardado y `delPortal`, lo que cambia de la puerta. */
+export function baseCon(partida = {}, delPortal = {}) {
   const guardada = { owned: [], pets: [], clasico: {}, ...partida };
-  return TESOROS.base({ datos: MDAT, tierras: MDAT.tierras, partida: () => guardada, hoy: () => HOY });
+  return TESOROS.base({ datos: MDAT, tierras: MDAT.tierras, partida: () => guardada, hoy: () => HOY, tiendasDe: () => [], ...delPortal });
 }
 
 /** Un generador de números entre 0 y 1 que siempre da la misma serie. */

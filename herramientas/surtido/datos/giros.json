@@ -1,0 +1,45 @@
+{
+ "_": "Los giros: las clases de producto que una tienda puede vender. «casa» son las tiendas que reciben lo de ese giro cuando en la tierra del producto no hay quien lo venda; «puesto» quiere decir el puesto de artesanías de su tierra. «una» es cómo se dice de un solo producto («Es un helado de Aldea Aurora»).",
+ "comida": {
+  "fresco":    {"nombre": "Frutas, verduras y despensa", "una": "un alimento fresco", "casa": ["mercado"]},
+  "pan":       {"nombre": "Pan", "una": "un pan", "casa": ["pastel"]},
+  "galleta":   {"nombre": "Galletas", "una": "una galleta", "casa": ["pastel"]},
+  "pastel":    {"nombre": "Pasteles y tartas", "una": "un pastel", "casa": ["pastel"]},
+  "dulce":     {"nombre": "Dulces y caramelos", "una": "un dulce", "casa": ["dulce-fabrica-de-caramelos"]},
+  "chocolate": {"nombre": "Chocolates", "una": "un chocolate", "casa": ["cocina"]},
+  "te":        {"nombre": "Tés", "una": "un té", "casa": ["cocina"]},
+  "bebida":    {"nombre": "Jugos y bebidas frías", "una": "una bebida fría", "casa": ["comedor"]},
+  "helado":    {"nombre": "Helados", "una": "un helado", "casa": ["dulce-heladeria-nube"]},
+  "hielo":     {"nombre": "Paletas y raspados", "una": "una paleta o raspado", "casa": ["aurora-raspados-del-polo"]},
+  "gelatina":  {"nombre": "Gelatinas", "una": "una gelatina", "casa": ["dulce-museo-de-gelatina"]},
+  "guiso":     {"nombre": "Platillos", "una": "un platillo", "casa": ["comedor"]},
+  "sopa":      {"nombre": "Sopas", "una": "una sopa", "casa": ["comedor"]},
+  "mar":       {"nombre": "Pescados y mariscos", "una": "un platillo del mar", "casa": ["coralina-fonda-de-las-algas"]},
+  "flores":    {"nombre": "Flores y néctares", "una": "una delicia de flores", "casa": ["jardin"]},
+  "manjar":    {"nombre": "Manjares de leyenda", "una": "un manjar de leyenda", "casa": ["bazar"]}
+ },
+ "accesorio": {
+  "magia":       {"nombre": "Objetos mágicos", "una": "un objeto mágico", "casa": ["boutique"]},
+  "juguetes":    {"nombre": "Juguetes", "una": "un juguete", "casa": ["juegos", "draco-jugueteria-del-dragon"]},
+  "musica":      {"nombre": "Instrumentos", "una": "un instrumento", "casa": ["cempasuchil-mariachi-del-mas-alla"]},
+  "luces":       {"nombre": "Faroles y lámparas", "una": "una luz para el camino", "casa": ["caldera-faroles-de-chispa"]},
+  "armas":       {"nombre": "Escudos y espadas", "una": "una pieza de forja", "casa": ["draco-forja-de-cristales"]},
+  "ropa":        {"nombre": "Capas y abrigos", "una": "una prenda de abrigo", "casa": ["puesto"]},
+  "costura":     {"nombre": "Costura", "una": "una pieza de costura", "casa": ["caldera-sastreria-de-tuercas"]},
+  "jardineria":  {"nombre": "Jardinería", "una": "algo para el jardín", "casa": ["jardin"]},
+  "arte":        {"nombre": "Materiales de arte", "una": "un material de arte", "casa": ["pinceles"]},
+  "botica":      {"nombre": "Botica", "una": "una pieza de botica", "casa": ["farmacia"]},
+  "papeleria":   {"nombre": "Papelería, pergaminos y mapas", "una": "una pieza de papelería", "casa": ["biblioteca"]},
+  "alas":        {"nombre": "Alas", "una": "unas alas", "casa": ["puesto"]},
+  "mochilas":    {"nombre": "Mochilas y bolsas", "una": "una mochila o bolsa", "casa": ["puesto"]},
+  "joyas":       {"nombre": "Joyas", "una": "una joya", "casa": ["puesto"]},
+  "exploracion": {"nombre": "Equipo de explorador", "una": "equipo de explorador", "casa": ["coralina-baul-de-las-mareas"]},
+  "artesania":   {"nombre": "Artesanías", "una": "una artesanía", "casa": ["puesto"]}
+ },
+ "pincel": {
+  "pincel":      {"nombre": "Pinceles", "una": "un pincel", "casa": ["pinceles"]}
+ },
+ "pieza": {
+  "cuarto":      {"nombre": "Piezas para tu cuarto", "una": "una pieza para el cuarto", "casa": ["puesto"]}
+ }
+}

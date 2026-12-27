@@ -80,7 +80,7 @@ def en_linea(texto: str) -> str:
 
 
 def con_las_tiendas(datos: str) -> str:
-    """``MDAT.tiendas``: ``{página: [nombre, retrato de quien atiende]}``."""
+    """``MDAT.tiendas``: ``{página: [nombre, su dibujo en img/, sin extensión]}``."""
     return parches.pon_bloque(datos, 'tiendas', 'MDAT.tiendas=%s;' % parches.json_compacto(dato('tiendas')))
 
 

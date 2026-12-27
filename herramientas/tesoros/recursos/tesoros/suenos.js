@@ -5,7 +5,7 @@
 // tesoro: sigue en tu mochila, y en la maleta de ese Mitpet rinde un nivel más.
 //
 // Con qué sueña depende de quién es: su personalidad le hace preferir dos familias y su tierra favorita pesa más.
-// Casi siempre sueña con piezas que se pueden comprar sin esperar (Boutique y puestos), a veces con una rara y
+// Casi siempre sueña con piezas que se pueden comprar sin esperar (las tiendas de siempre y las de su tierra), a veces con una rara y
 // muy de vez en cuando con una de las grandes.
 //
 // Se guarda en la criatura: `sueno` ({ id, d: día en que empezó, ok: día en que se cumplió }) y `tesoros` ([ids]).
@@ -19,7 +19,7 @@
   const EXPERIENCIA = 3;
   // Qué tan seguido sueña con cada escalón de rareza: [nivel más alto del escalón, cuántas veces de cada 100].
   const ESCALONES = [[3, 70], [6, 25], [11, 5]];
-  const SE_COMPRA = /^(b:|t:|z$)/;   // Boutique, puestos de las tierras y Bazar: lo que se puede salir a buscar
+  const SE_COMPRA = /^(b:|t:|z$)/;   // lo que venden las tiendas del Centro, las de las tierras y Kiko: lo que se puede salir a buscar
   // Las dos familias que más le llaman a cada personalidad.
   const LE_LLAMAN = {
     juguetona: ['juguetes', 'instrumentos'], valiente: ['defensas', 'alas'], timida: ['abrigos', 'luces'],

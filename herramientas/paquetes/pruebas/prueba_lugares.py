@@ -34,5 +34,15 @@ class Anfitrion(unittest.TestCase):
             lugares._anfitrion(SitioSinRetratos(), FICHA)
 
 
+class Descripcion(unittest.TestCase):
+    FICHA = {'desc': 'Interior. Qué se ve: Plaza nevada con una cuerda (el juego dibuja la piñata). | Ambiente: día'}
+
+    def test_dice_lo_que_se_ve_en_la_escena(self):
+        self.assertEqual(lugares._descripcion('Piñata', self.FICHA), 'Piñata: plaza nevada con una cuerda (el juego dibuja la piñata)')
+
+    def test_un_lugar_puede_describirse_sin_las_notas_para_quien_dibuja(self):
+        self.assertEqual(lugares._descripcion('Piñata', self.FICHA, 'Plaza nevada con una cuerda.'), 'Piñata: plaza nevada con una cuerda')
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,5 +1,7 @@
 """Cierre de una versión: lo último que se corre, cuando el sitio ya tiene todo lo demás.
 
+ 0. El revisor de coherencia (herramientas/surtido, paso «revisa»): si algo no tiene dibujo o uso, o está en una tienda
+    que no le corresponde, la versión no se cierra y no se escribe nada.
  1. Noticia de la versión (recursos/noticia.html) en noticias.html y en la portada, que conserva las más nuevas.
  2. portal.js: el pie dice la versión nueva y cambia la clave de los retratos guardados (hay dibujos nuevos
     de accesorios, así que los retratos viejos ya no valen).
@@ -12,10 +14,16 @@ La versión y lo que entra al manifiesto se leen de datos/version.json. Se puede
 """
 import hashlib
 import json
+import os
 import re
+import subprocess
+import sys
 
 from comun import datos, parches
 from comun.sitio import Sitio
+
+# Va en su propio proceso: cada herramienta llama «cambios» y «reglas» a sus carpetas, y aquí ya están las de quien cierra.
+REVISOR = (os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'surtido', 'aplica.py'), 'revisa')
 
 _ARTICULO = re.compile(r'<article class="noticia[^>]*\bid="(n[\d-]+)".*?</article>', re.S)
 # El final del patrón con el que el portal reconoce las versiones anteriores, y la que pone en su lugar:
@@ -30,6 +38,10 @@ _CIFRAS = '0123456789'
 _CLAVE_DE_RETRATOS = re.compile(r'(?<=aa=function\(a,e\)\{var t=a\.needs\|\|\{\};return De\(\[)"a\d{3}"')
 _COPIA_SIN_CONEXION = re.compile(r"CACHE='mitopia-clasica-[0-9a-f]+'")
 _VERSION_EN_EL_LEEME = re.compile(r'\(v\d+\.\d+\)')
+
+
+class NoSePuedeCerrar(Exception):
+    """El revisor de coherencia encontró algo mal en el sitio."""
 
 
 def configura(argumentos) -> None:
@@ -121,14 +133,22 @@ def llena_la_noticia(plantilla: str, version: str, fecha: str, hora: str) -> str
     return plantilla.strip().format(id='n' + version.replace('.', '-'), fecha=fecha, hora=hora)
 
 
+def revisa_la_coherencia(sitio: Sitio, revisor=REVISOR) -> None:
+    """Lanza ``NoSePuedeCerrar``, con todo lo que hay que arreglar, si el revisor encuentra algo."""
+    revision = subprocess.run([sys.executable, '-I', *revisor, '--sitio', sitio.raiz], capture_output=True, text=True, encoding='utf-8')
+    if revision.returncode:
+        raise NoSePuedeCerrar('la versión no se cerró:\n' + revision.stdout + revision.stderr)
+
+
 def cierra(sitio: Sitio, de_la_version: dict, noticia: str, retratos_nuevos: bool) -> str:
-    """Cierra la versión en el sitio y devuelve su huella.
+    """Cierra la versión en el sitio y devuelve su huella. Antes pasa por el revisor de coherencia.
 
     ``de_la_version`` es el contenido de un ``datos/version.json``: «version», «noticias_en_la_portada» y
     «al_manifiesto» (patrones de los archivos nuevos que entran a la copia sin conexión).
     ``retratos_nuevos``: la versión cambia dibujos con los que se arman los retratos de las criaturas, así que
     los retratos que cada navegador tiene guardados dejan de valer.
     """
+    revisa_la_coherencia(sitio)
     version = de_la_version['version']
     en_el_portal = pon_la_version_en_el_portal if retratos_nuevos else pon_la_version_en_el_pie
     sitio.cambia('noticias.html', lambda html: pon_la_noticia(html, noticia))

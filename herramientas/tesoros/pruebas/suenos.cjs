@@ -13,8 +13,8 @@ corre('sueños', async (navegador, pantalla) => {
   let abierta = await abre(navegador, 'criatura.html', pantalla, { modulo: 'suenos', dato: hoy(), prepara: (laPartida, dia) => { laPartida.pets[0].sueno = { id: 'o24_catalejo', d: dia }; } });
   let caja = abierta.pagina.locator('.ts-sueno');
   assert.match(await caja.textContent(), /Anoche soñó con «Catalejo»/);
-  assert.match(await caja.textContent(), /Todavía no lo tienes\. Lo encuentras en el puesto de Aldea Aurora/);
-  assert.equal(await caja.locator('a.btn', { hasText: 'Ir a buscarlo' }).getAttribute('href'), 'puesto.html?t=aurora');
+  assert.match(await caja.textContent(), /Todavía no lo tienes\. Lo encuentras en Baúl de las mareas, en Ciudad Coralina/);
+  assert.equal(await caja.locator('a.btn', { hasText: 'Ir a buscarlo' }).getAttribute('href'), 'curiosidades.html?en=coralina-baul-de-las-mareas');
   await sinDesborde(abierta.pagina, 'la criatura con su sueño');
   await caja.scrollIntoViewIfNeeded();
   await captura(abierta.pagina, `suenos-1-falta-${pantalla}`, { completa: false });

@@ -51,7 +51,7 @@
     { clave: 'defensas', nombre: 'Escudos y armas', una: 'un escudo o un arma', empieza: 'escudo|estandarte|funda|arco|guantelete|espada|daga|hoz de luz|navaja celestial|fragmento' },
     { clave: 'juguetes', nombre: 'Juguetes', una: 'un juguete', empieza: 'peluche|globos|trompo|rehilete|canicas|bal[oó]n|ovillo|bola de nieve|dados|pipa de burbujas|m[aá]scara' },
     { clave: 'abrigos', nombre: 'Abrigos', una: 'un abrigo', empieza: 'capa|bufanda|caparaz[oó]n|concha|botas|sombrero|paraguas|guantes|abanico' },
-    { clave: 'oficios', nombre: 'Herramientas', una: 'una herramienta', empieza: 'regadera|pala|red|ca[nñ]a|mortero|escoba|paleta|bote|tijeras|alfiletero|tintero|libro|varita|poci[oó]n|frasco|elixir|tetera|hoz de hierbas|pluma y sello|martillo|navaja multiusos' },
+    { clave: 'oficios', nombre: 'Herramientas', una: 'una herramienta', empieza: 'regadera|pala|red|ca[nñ]a|mortero|escoba|paleta|bote|tijeras|alfiletero|tintero|libro|varita|poci[oó]n|frasco|elixir|tetera|hoz de hierbas|pluma y sello|sello|martillo|navaja multiusos' },
     { clave: 'joyas', nombre: 'Joyas y amuletos', una: 'una joya', empieza: '' },
   ];
   for (const familia of FAMILIAS) familia.reconoce = familia.empieza ? new RegExp(`^(?:${familia.empieza})(?![a-záéíóúñ])`, 'i') : /^/;
@@ -117,20 +117,13 @@
     return EN_PLURAL.test(nombre) ? 'tus' : 'tu';
   }
 
-  // Dónde se consigue una pieza, según lo que el catálogo dice de su origen.
-  const ORIGENES = [
-    [/^b:(.+)$/, () => 'la Boutique', (pagina) => `boutique-${pagina}.html`],
-    [/^t:(.+)$/, (tierra, tierras) => `el puesto de ${tierras[tierra] || 'su tierra'}`, (tierra) => `puesto.html?t=${tierra}`],
-    [/^z$/, () => 'el Bazar, algunos días', () => 'bazar.html'],
-    [/^g:arbol$/, () => 'el misterio del Gran Árbol', () => 'misterio.html'],
-  ];
-
-  /** Dónde se consigue una pieza: { texto: «la Boutique», enlace: «boutique-mano-1.html» } (sin enlace si es un premio). */
-  function dondeSeConsigueCon(tierras, ficha) {
-    for (const [forma, texto, enlace] of ORIGENES) {
-      const hallado = forma.exec(ficha.fuente);
-      if (hallado) return { texto: texto(hallado[1], tierras), enlace: enlace(hallado[1]) };
-    }
+  /**
+   * Dónde se consigue una pieza: { texto: «Sastrería de Tuercas, en Caldera de Engranes», enlace } (sin enlace si es un
+   * premio). `tiendas` son las que la venden, como las da la puerta del portal.
+   */
+  function dondeSeConsigueCon([tienda], ficha) {
+    if (tienda) return { texto: `${tienda.nombre}, en ${tienda.tierra}${tienda.deVezEnCuando ? ', el día que llegue a su vitrina' : ''}`, enlace: tienda.enlace };
+    if (ficha.fuente === 'g:arbol') return { texto: 'el misterio del Gran Árbol', enlace: 'misterio.html' };
     return { texto: 'los premios de explorar, del adviento y de la rueda', enlace: '' };
   }
 
@@ -296,7 +289,7 @@
       familia: (clave) => POR_CLAVE[clave] || POR_CLAVE.joyas,
       dibujo, ic, su, tu, enFrase, cuantoFalta, fechaLarga, enSerie, ventana, numeroDe,
       tono, rareza,
-      dondeSeConsigue: (ficha) => dondeSeConsigueCon(portal.tierras, ficha),
+      dondeSeConsigue: (ficha) => dondeSeConsigueCon(portal.tiendasDe(ficha.id), ficha),
       pieza, vence, guardado, mias, tengo, quienLaLleva, descansaHasta, ocupada, limpiaDescansos, tesoroDe, hoja, anota,
     };
   };
