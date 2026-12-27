@@ -8,13 +8,14 @@
    de ella y la tarjeta de Don Sabio deja su lugar. Cuándo se cumple cada paso y lo que premia no cambia, así que
    quien iba a medias sigue donde iba.
 3. portal.js: se retira el recorrido de cinco tarjetas de la portada; la historia empieza desde «Hoy en Mitopía».
-4. Hoja de estilo: recursos/mudanza.css. Con la mudanza en pantalla, la criatura que acompaña no abre su globo, que
+4. Hasta qué paso ya se festejó se anota con lo mirado (ver ``cambios/mirado.py``): no cuenta como avance para la nube.
+5. Hoja de estilo: recursos/mudanza.css. Con la mudanza en pantalla, la criatura que acompaña no abre su globo, que
    en el celular tapaba el texto de la guía.
 """
 from comun import parches
 from comun.sitio import Sitio
 
-from cambios import ANCLA_EN_EL_PORTAL, al_cargar, recurso
+from cambios import ANCLA_EN_EL_PORTAL, al_cargar, mirado, recurso
 
 BLOQUE = 'mudanza'
 ARRANQUE = al_cargar('$mudanza().empieza()')
@@ -68,6 +69,7 @@ def cambia_el_portal(portal: str) -> str:
 
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
+    mirado.pon(sitio)
     sitio.cambia('portal.js', cambia_el_portal)
     sitio.cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(hoja, BLOQUE, recurso('mudanza.css')))
     print('mudanza: listo')

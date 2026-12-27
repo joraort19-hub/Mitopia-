@@ -7,7 +7,7 @@ import unittest
 
 from comun import parches
 
-from cambios import ANCLA_EN_EL_PORTAL, al_cargar, cabecera, instante, mudanza, portada, recurso
+from cambios import ANCLA_EN_EL_PORTAL, al_cargar, cabecera, instante, mirado, mudanza, portada, recurso
 
 FINAL_DEL_PORTAL = ANCLA_EN_EL_PORTAL + 'ico:K};'
 
@@ -160,6 +160,28 @@ class Instante(PasoSobreElPortal, unittest.TestCase):
         for fuente in ('instante.portal.js', 'instante.pref.js'):
             self.assertIn('"mitopia_marco"', recurso(fuente))
             self.assertIn('"mitopia_sesion"', recurso(fuente))
+
+
+class LoMirado(PasoSobreElPortal, unittest.TestCase):
+    """Lo que se anota con solo mirar una página: un solo lugar en la partida, y fuera de la huella de la nube."""
+    paso = mirado
+    PORTAL = FINAL_DEL_PORTAL
+    FUNCIONES = ('$loMirado',)
+
+    HUELLA = 'if (c.clasico) { delete c.clasico.visitas; delete c.clasico.visReg; }'
+
+    def test_la_nube_no_lo_cuenta_como_un_cambio_de_la_partida(self):
+        nube = mirado.cambia_la_nube(self.HUELLA)
+        self.assertIn('delete c.clasico.mirado; delete c.clasico.visitas;', nube)
+        self.assertEqual(mirado.cambia_la_nube(nube), nube)
+
+    def test_si_la_huella_de_la_nube_cambio_el_error_lo_dice(self):
+        with self.assertRaisesRegex(parches.ParcheNoAplica, 'huella'):
+            mirado.cambia_la_nube('function huella(S){}')
+
+    def test_la_portada_y_la_mudanza_anotan_ahi_y_en_ningun_otro_lado(self):
+        self.assertIn('$loMirado(c).aventura = A', recurso('portada.portal.js'))
+        self.assertIn('$loMirado(c).festejo = toca.sigue', recurso('mudanza.portal.js'))
 
 
 class LosBloques(unittest.TestCase):

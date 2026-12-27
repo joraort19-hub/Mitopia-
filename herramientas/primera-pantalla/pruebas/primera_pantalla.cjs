@@ -66,9 +66,9 @@ const leeLaPartida = (pagina, que) => pagina.evaluate((cuerpo) => {
 /** La cuenta de prueba como alguien que ya pasó la primera hora: sin recorrido, sin guía y sin cartas pendientes. */
 const DE_VETERANO = 'c.clasico.tour=1;c.clasico.m236=c.clasico.m236||{};c.clasico.m236.guia={ini:1,p:6,fin:1};c.clasico.cartas=c.clasico.cartas||{};';
 
-/** La misma cuenta recién llegada: nada cumplido de la mudanza; `guia` dice en qué paso va. */
+/** La misma cuenta recién llegada: `dato` es su guía (en qué paso de la mudanza va), con lo cumplido ya festejado. */
 const RECIEN_LLEGADA = 'c.level=1;c.xp=0;c.clasico.visitas=2;c.clasico.tour=undefined;c.stats.comidas=0;c.stats.games=0;c.clasico.visTie={};c.clasico.visTieD={};' +
-  'c.clasico.m236=c.clasico.m236||{};c.clasico.m236.ruedasTot=0;c.clasico.m236.misTot=0;c.clasico.m236.rs=99;c.clasico.cuarto={};c.clasico.m236.guia=dato;';
+  'c.clasico.m236=c.clasico.m236||{};c.clasico.m236.ruedasTot=0;c.clasico.m236.misTot=0;c.clasico.m236.rs=99;c.clasico.cuarto={};c.clasico.m236.guia=dato;c.clasico.mirado={festejo:dato.p};';
 
 /** Abre el sitio con la cuenta de prueba y deja la partida como diga `cambio`. */
 async function abreConCuenta(navegador, medidas, cambio, dato = null, opciones = {}) {
@@ -436,7 +436,7 @@ function sinLosTesoros(portal) {
 
 async function revisaLaMudanza(navegador) {
   // paso 2 pendiente: darle de comer
-  const { pagina, errores, cierra } = await abreConCuenta(navegador, CELULAR, RECIEN_LLEGADA, { ini: 1, p: 1, visto: 1 });
+  const { pagina, errores, cierra } = await abreConCuenta(navegador, CELULAR, RECIEN_LLEGADA, { ini: 1, p: 1 });
   await va(pagina, 'mochila.html', { conAvisos: true });
   const escena = await laMudanza(pagina), nombre = await leeLaPartida(pagina, 'return c.pets[c.active|0].name');
   revisa(escena && escena.clase === 'mud-escena' && escena.encabezado === `La mudanza de ${nombre} · paso 2 de 6`, `en el lugar del paso sale la escena de la mudanza: ${JSON.stringify(escena)}`);
@@ -492,7 +492,7 @@ async function revisaLaMudanza(navegador) {
   // expedición; servido sin esa parte, un mueble
   for (const [conTesoros, regalo, destino] of [[true, 'mochila', 'expediciones.html'], [false, 'mueble', 'cuarto.html']]) {
     const alFinal = await abreConCuenta(navegador, CELULAR, RECIEN_LLEGADA + 'c.stats.comidas=1;c.stats.games=1;c.clasico.visTie={isla:1};c.clasico.m236.ruedasTot=1;c.clasico.m236.misTot=1;c.owned=c.owned.filter(function(o){return o!=="e24_hoja_menta"});',
-      { ini: 1, p: 5, visto: 5 }, { retoca: conTesoros ? {} : { 'portal.js': sinLosTesoros } });
+      { ini: 1, p: 5 }, { retoca: conTesoros ? {} : { 'portal.js': sinLosTesoros } });
     const alEmpezar = await laGuia(alFinal.pagina);
     await va(alFinal.pagina, 'misiones.html', { conAvisos: true });
     const final = await laMudanza(alFinal.pagina), alTerminar = await laGuia(alFinal.pagina), como = conTesoros ? 'con los tesoros en el sitio' : 'sin los tesoros';
@@ -532,7 +532,7 @@ async function revisaLaMudanza(navegador) {
   revisa(!(await deVisita.pagina.$('aside.mudanza')), 'de visita no hay mudanza');
   await deVisita.cierra();
 
-  const ancha = await abreConCuenta(navegador, COMPUTADORA, RECIEN_LLEGADA, { ini: 1, p: 1, visto: 1 });
+  const ancha = await abreConCuenta(navegador, COMPUTADORA, RECIEN_LLEGADA, { ini: 1, p: 1 });
   await va(ancha.pagina, 'mochila.html', { conAvisos: true });
   const enAncha = await laMudanza(ancha.pagina);
   revisa(enAncha && enAncha.clase === 'mud-escena' && enAncha.dentro && enAncha.retrato, `en computadora la escena sale igual, dentro de la página: ${JSON.stringify(enAncha)}`);
