@@ -18,6 +18,8 @@ const EXACTOS_PARA_CRECER = 3;
 
 const _punto = new THREE.Vector3();
 
+const cuantosPisos = (n) => (n === 1 ? '1 piso' : n + ' pisos');
+
 export function iniciar(J) {
   const m = J.m, escena = J.escena;
   ambiente(m, { cielo: ['#ff9ad1', '#ffd6ec', '#fff3c4'], niebla: '#ffe0f0', cerca: 20, lejos: 70, luzSuelo: 0xffb6d5, sombraTam: 14 });
@@ -150,7 +152,7 @@ export function iniciar(J) {
       m.camara.position.set(Math.sin(t * 0.25) * 2 + 6, camaraY + 3.5, 9);
       m.camara.lookAt(0, camaraY - 1.5, 0);
       if (m.sol) { m.sol.position.set(6, camaraY + 16, 8); m.sol.target.position.set(0, camaraY - 2, 0); }
-      if (piso !== pisoVisto) { pisoVisto = piso; J.hud.extra('<i>▲</i> ' + piso + ' pisos'); }
+      if (piso !== pisoVisto) { pisoVisto = piso; J.hud.extra('<i>▲</i> ' + cuantosPisos(piso)); }
     },
   };
 }
