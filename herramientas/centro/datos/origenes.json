@@ -1,0 +1,9 @@
+{
+ "juegos": ["juego", "juegos", "aventura", "records"],
+ "ruedas": ["rueda"],
+ "banco": ["banco", "caja-fuerte"],
+ "tiendas": ["mercado", "boutique", "bazar", "pinceles", "curiosidades", "puesto", "tienda", "tienda-almacen", "tienda-caja", "tienda-editar", "tienda-existencias", "tienda-ventas", "tiendas"],
+ "regalos": ["regalo", "adviento", "arbol", "calendario", "ciudad", "cielo", "coleccion", "diarias", "donaciones", "encargos", "expediciones", "fuente", "hallazgos", "isla", "logros", "mirador", "misiones", "misterio", "mundo", "pasaporte", "pastel", "pinata"],
+ "comunidad": ["clubes", "jugadores", "plaza", "torneo", "trueques", "vecinos", "visitas"],
+ "cuarto": ["casa", "cocina", "comedor", "cuarto", "fondos", "jardin", "platillo", "sabores"]
+}

@@ -1,0 +1,43 @@
+/* Las palancas que JROV mueve en el Centro de mando, el premio doble y el libro del día.
+   Las palancas y el doble llegan en MITOPIA_MUNDO (pref.js), que no los cree para siempre: sin noticias del servidor, o si
+   lo guardado no tiene la forma esperada, valen los números de fábrica (los mismos de `mitopia_ajuste` en el servidor). */
+function $palanca(cual){
+  var fabrica=/*PALANCAS*/null[cual],llego=(MITOPIA_MUNDO.lee("palancas")||{})[cual];
+  var sirve=Array.isArray(fabrica)?Array.isArray(llego)&&llego.length===fabrica.length&&llego.every(Number.isFinite):Number.isFinite(llego);
+  return sirve?llego:fabrica;
+}
+/* por cuánto se multiplica hoy un premio en "juegos" o en "ruedas" */
+function $porDoble(donde){var d=MITOPIA_MUNDO.lee("doble");return d&&d[donde]?2:1}
+function $interesDe(boveda){return Math.min($palanca("interes_max"),Math.floor(boveda*$palanca("interes")/100))}
+function $diceElInteres(){return $palanca("interes").toLocaleString("es-MX")+" % diario, hasta "+q($palanca("interes_max"))+" Mitopuntos por día"}
+/* los ocho lugares de la rueda, en Mitopuntos; 0 donde toca comida, pincel o nada */
+function $premiosDeLaRueda(){var p=$palanca("rueda").map(function(mp){return mp*$porDoble("ruedas")});return[p[0],p[1],0,p[2],0,0,p[3],p[4]]}
+function $dichoDeLaRueda(lugar,mp,objeto){
+  var gana="anaste "+q(mp)+" Mitopuntos";
+  return["G"+gana+".","G"+gana+".","Ganaste "+((h.com[objeto]||[objeto])[0])+".","¡G"+gana+"!","La rueda se detuvo en «¡Nada!». Mañana tendrás más suerte.","¡Ganaste el "+((h.pin[objeto]||[objeto])[0])+"!","¡¡G"+gana+"!!","¡¡PREMIO MAYOR!! G"+gana+"."][lugar];
+}
+/* `rebanadas`: qué lugar le toca a cada una de las doce */
+function $rotulosDeLaRueda(rebanadas){
+  var mp=$premiosDeLaRueda().map(q),dice=[mp[0],mp[1],"Comida",mp[3],"¡Nada!","Pincel",mp[6],mp[7]];
+  return{rebanadas:rebanadas.map(function(lugar){return dice[lugar]}),todo:"Rueda de premios: "+[mp[0],mp[1],mp[3]].join(", ")+" y "+mp[6]+" Mitopuntos, algo de comer, un pincel, nada o el premio mayor de "+mp[7]+" Mitopuntos"};
+}
+function $rotulaLaRueda(rueda,rebanadas){
+  var dice=$rotulosDeLaRueda(rebanadas);rueda.setAttribute("aria-label",dice.todo);
+  O(".r22-disco>span>b",rueda).forEach(function(b0,i){b0.textContent=dice.rebanadas[i]});
+}
+/* Libro del día: cuánto ganó y cuánto gastó esta partida, por origen. Sale de comparar lo que tiene ahora (bolsa, bóveda y
+   caja de su tienda) con lo que tenía la última vez que se guardó. Lo que entra a la caja son ventas, pase donde pase.
+   Se queda dentro de la partida una semana; el servidor lo copia al guardarla (`mitopia_anota_libro`). */
+function $origenDe(pagina){var de=/*ORIGENES*/null;return Object.keys(de).filter(function(o){return de[o].indexOf(pagina)>=0})[0]||"otros"}
+function $libro(partida,origen){
+  var tiene=(+partida.coins||0)+(+(partida.banco||{}).boveda||0),caja=+(partida.tienda||{}).caja||0,libro=partida.libro;
+  if(!libro||!libro.dias||!Number.isFinite(libro.tiene)||!Number.isFinite(libro.caja)){partida.libro={tiene:tiene,caja:caja,dias:{}};return}
+  var ventas=Math.max(0,caja-libro.caja),cambio=tiene+caja-libro.tiene-libro.caja-ventas,hoy=D();
+  libro.tiene=tiene;libro.caja=caja;
+  [["tiendas",ventas],[origen,cambio]].forEach(function(x){
+    if(!x[1])return;
+    var dia=libro.dias[hoy]=libro.dias[hoy]||{},renglon=dia[x[0]]=dia[x[0]]||[0,0];
+    renglon[x[1]>0?0:1]+=Math.abs(x[1]);
+  });
+  Object.keys(libro.dias).sort().slice(0,-7).forEach(function(viejo){delete libro.dias[viejo]});
+}

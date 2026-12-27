@@ -440,7 +440,7 @@
           if (x.data.inv && typeof x.data.inv === "object") S.inv = x.data.inv;
           if (x.data.brushes && typeof x.data.brushes === "object") S.brushes = x.data.brushes;
           if (Array.isArray(x.data.owned)) S.owned = x.data.owned;
-          S.last = Date.now(); M().escribe(L.uid, S);
+          M().anota(S, "premios"); S.last = Date.now(); M().escribe(L.uid, S);
           guarda(metaK(), { v: x.data.version, last: S.last, h: huella(S) });
           var u = location.pathname.split("/").pop() || "index.html";
           try { sessionStorage.setItem("mitopia_paso251a", JSON.stringify({ t: Date.now() })); } catch (e) {} location.replace(u + "?aviso=" + encodeURIComponent("¡Recibiste el premio de JROV! Ya está en tu partida."));

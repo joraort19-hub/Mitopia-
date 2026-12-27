@@ -2344,7 +2344,7 @@ p.encuesta-opcion{box-sizing:border-box;cursor:default}
 .encuesta-opcion input{flex:none;width:20px;height:20px;min-height:0;margin:0;accent-color:var(--borde)}
 .encuesta-resultado{display:grid;gap:10px;margin:0 0 10px;padding:0;list-style:none}
 .encuesta-resultado li{display:grid;grid-template-columns:1fr auto;gap:4px 10px}
-.encuesta-resultado i{grid-column:1/-1;height:12px;min-width:3px;border-radius:0 4px 4px 0;background:#257de0}
+.encuesta-resultado i{grid-column:1/-1;height:12px;border-radius:0 4px 4px 0;background:#257de0}
 /* fin heraldo */
 /* moderación */
 .mn-silencio{margin:0 0 8px;padding:10px 14px;border-radius:10px;border:2px solid #2fb344;background:#e9f9ec;color:#1c4a28}
