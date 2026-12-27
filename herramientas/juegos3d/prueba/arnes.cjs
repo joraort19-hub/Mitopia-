@@ -86,6 +86,17 @@ async function apartaLosAvisos(pagina) {
   await pagina.evaluate(() => document.querySelectorAll('.dlg, .avisos236').forEach((aviso) => aviso.remove()));
 }
 
+/**
+ * Espera a que la página termine de arrancar, antes de cambiarle la partida guardada: lo que se descarga después de
+ * pintarla (los usos de los objetos, en tesoros/) también guarda, y pisaría lo que la prueba escribiera antes.
+ */
+const esperaElPortal = (pagina) => pagina.waitForFunction(() => {
+  if (!window.MITOPIA_CLASICA || !window.MITOPIA_CLASICA.lee) return false;
+  const pedidos = [...document.scripts].map((guion) => (/\/tesoros\/(\w+)\.js/.exec(guion.src) || [])[1]).filter(Boolean);
+  const enMarcha = (window.MITOPIA_TESOROS || {}).enMarcha || [];
+  return pedidos.every((modulo) => enMarcha.includes(modulo));
+}, null, { timeout: 15000 });
+
 /** El juego ya se puede jugar (o falló al arrancar). `marco` es la página del juego o el marco donde vive. */
 const esperaElJuego = (marco) => marco.waitForFunction(() => window.__mj && (window.__mj.estado === 'jugando' || window.__mj.error), null, { timeout: 90000 });
 
@@ -241,6 +252,6 @@ const JUEGOS = [
 ];
 
 module.exports = {
-  ORIGEN, SITIO, JUEGOS, SIN_BOT, abreNavegador, abrePagina, abreJuego, esperaElJuego, juegaElBot, cuentaDePrueba, apartaLosAvisos,
+  ORIGEN, SITIO, JUEGOS, SIN_BOT, abreNavegador, abrePagina, abreJuego, esperaElJuego, esperaElPortal, juegaElBot, cuentaDePrueba, apartaLosAvisos,
   ponElOido, escucha, juegaSinDibujar,
 };
