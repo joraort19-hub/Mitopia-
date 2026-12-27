@@ -1,0 +1,32 @@
+{
+  "nota": "El piso que arma cada juego en la Escalada del Gran Árbol: di (la meta, como se le dice al jugador), tipo y cuanto (ver src/reto.js) y segundos (de juego). Un juego que no esté aquí no sale en la Escalada.",
+  "pisos": {
+    "vuelohada": { "di": "Junta 6 Mitopuntos", "tipo": "aciertos", "cuanto": 6, "segundos": 12 },
+    "memoplaza": { "di": "Encuentra las 3 parejas", "tipo": "aciertos", "cuanto": 3, "segundos": 16 },
+    "rebotecoco": { "di": "Que la pelota no toque el pasto", "tipo": "sinChocar", "segundos": 10 },
+    "trineo": { "di": "Baja la colina sin chocar", "tipo": "sinChocar", "segundos": 10 },
+    "patinaje": { "di": "Junta 5 estrellas", "tipo": "aciertos", "cuanto": 5, "segundos": 12 },
+    "juguetes": { "di": "Tumba 5 juguetes", "tipo": "aciertos", "cuanto": 5, "segundos": 12 },
+    "lava": { "di": "Cruza la Caldera sin chocar", "tipo": "sinChocar", "segundos": 10 },
+    "vagoneta": { "di": "Junta 8 cristales", "tipo": "aciertos", "cuanto": 8, "segundos": 12 },
+    "meteoritos": { "di": "Atrapa 5 cristales de fuego", "tipo": "aciertos", "cuanto": 5, "segundos": 12 },
+    "nado": { "di": "Junta 6 perlas", "tipo": "aciertos", "cuanto": 6, "segundos": 12 },
+    "coro": { "di": "Repite la melodía de 4 notas", "tipo": "aciertos", "cuanto": 1, "segundos": 14 },
+    "rebotelago": { "di": "Logra 10 rebotes con tus conchas", "tipo": "pasos", "cuanto": 10, "segundos": 14 },
+    "calaveritas": { "di": "Toca 4 calaveritas seguidas, sin fallar", "tipo": "racha", "cuanto": 4, "segundos": 12 },
+    "fantasmas": { "di": "Alumbra 5 fantasmitas", "tipo": "aciertos", "cuanto": 5, "segundos": 12 },
+    "espiritus": { "di": "Toca 4 espíritus del color de la vela", "tipo": "aciertos", "cuanto": 4, "segundos": 13 },
+    "guardianes": { "di": "Espanta 5 nubecitas", "tipo": "aciertos", "cuanto": 5, "segundos": 12 },
+    "ascenso": { "di": "Sube 12 metros", "tipo": "pasos", "cuanto": 12, "segundos": 14 },
+    "luciernagas": { "di": "Atrapa 5 luciérnagas", "tipo": "aciertos", "cuanto": 5, "segundos": 12 },
+    "petalos": { "di": "Atrapa 5 dulces", "tipo": "aciertos", "cuanto": 5, "segundos": 12 },
+    "ritmo": { "di": "Atina 8 dulces al ritmo", "tipo": "aciertos", "cuanto": 8, "segundos": 12 },
+    "torre": { "di": "Apila 5 gelatinas", "tipo": "pasos", "cuanto": 5, "segundos": 14 },
+    "pelota": { "di": "Mete 3 goles", "tipo": "aciertos", "cuanto": 3, "segundos": 13 },
+    "saltos": { "di": "Salta 3 columnas", "tipo": "pasos", "cuanto": 3, "segundos": 13 },
+    "coco": { "di": "Toca 5 tambores seguidos al compás", "tipo": "racha", "cuanto": 5, "segundos": 12 },
+    "memorama": { "di": "Encuentra las 3 parejas", "tipo": "aciertos", "cuanto": 3, "segundos": 16 },
+    "asteroides": { "di": "Toca 5 estrellas fugaces", "tipo": "aciertos", "cuanto": 5, "segundos": 12 },
+    "dunas": { "di": "Junta 8 Mitopuntos", "tipo": "aciertos", "cuanto": 8, "segundos": 12 }
+  }
+}

@@ -7,7 +7,8 @@ const PRADO = { centro: [0, -0.6, 0], medidas: [30, 0.4, 30], color: '#9ee39b', 
 /** La mesa y un margen a su alrededor: ahí no crece pasto ni caen hojas, para que las cartas se vean limpias. */
 const juntoALaMesa = (x, z) => Math.abs(x) < 4.6 && Math.abs(z) < 5.4;
 export async function iniciar(J) {
-  const esp = [...ESPECIES].sort(() => Math.random() - 0.5).slice(0, 8);
+  // Un nivel de Aventura dice qué criaturas salen; en una partida normal son ocho al azar.
+  const esp = (J.nivel && J.nivel.especies) || [...ESPECIES].sort(() => Math.random() - 0.5).slice(0, 8);
   const texs = await Promise.all(esp.map((s) => texImagen('../img/especies/' + s + '.webp')));
   const caras = texs.map((t) => caraImagen(t && t.image, '#fff6fb', '#ff8fc5'));
   let caen = null; // las hojas que caen a un lado de la mesa

@@ -1,14 +1,34 @@
 // Mitopía · molde de memorama: cartas en 3D que se voltean de dos en dos.
+//
+// Las cartas se reparten al azar, salvo en un nivel de Aventura: ahí `J.nivel.tablero` trae su tamaño y su reparto
+// ({ columnas, filas, camara, reparto }), que es siempre el mismo.
 import { THREE } from '../nucleo.js';
 import { ambiente, malla, toon, texCanvas } from '../kit.js';
 
-const COLUMNAS = 4, FILAS = 4;
+// El tablero breve: 3 parejas para una partida de segundos, con la cámara más cerca (`camara` es fracción de la distancia).
+const TABLERO = { completo: { columnas: 4, filas: 4, camara: 1 }, breve: { columnas: 3, filas: 2, camara: 0.7 } };
 const CARTA = { ancho: 1.5, alto: 1.9, grueso: 0.08, separacion: 0.28 };
-const VISTAZO_INICIAL = 1.4;      // segundos con todas las cartas a la vista al empezar
 const PAUSA_AL_COMPARAR = 0.52;
 const PUNTOS = { pareja: 100, porRacha: 20, porSegundoRestante: 8 };
 
+// Lo que cambia el talento Memoria, por grado: [sin talento, activo, mejorado] (ver talentos.js).
+const VISTAZO_INICIAL = [1.4, 2.4, 3.2];  // segundos con todas las cartas a la vista al empezar
+const PISTAS = [0, 3, 6];                 // veces que la pareja de la carta abierta se delata con un brinco
+const DUDA_ANTES_DE_LA_PISTA = 2.2;       // segundos con una sola carta abierta antes de que llegue la pista
+
 const _punto = new THREE.Vector3();
+
+/**
+ * Las cartas en el orden en que van sobre la mesa, de izquierda a derecha y de arriba abajo.
+ * @param {object[]} parejas una textura por pareja
+ * @param {number[]|undefined} reparto de un nivel: qué pareja va en cada lugar; sin él, se baraja
+ */
+function reparte(parejas, reparto) {
+  if (!reparto) return [...parejas, ...parejas].map((textura) => ({ textura, pareja: parejas.indexOf(textura) })).sort(() => Math.random() - 0.5);
+  const veces = parejas.map((_, pareja) => reparto.filter((otra) => otra === pareja).length);
+  if (reparto.length !== parejas.length * 2 || veces.some((cuantas) => cuantas !== 2)) throw new Error('El reparto del tablero no trae cada pareja dos veces');
+  return reparto.map((pareja) => ({ textura: parejas[pareja], pareja }));
+}
 
 /**
  * La figura de una carta: una caja con tres tramos de dibujo en vez de los seis de `BoxGeometry` (uno por lado).
@@ -75,21 +95,23 @@ export function memoria(J, cfg) {
   const m = J.m, escena = J.escena;
   ambiente(m, cfg.ambiente || {});
   if (cfg.extraEscena) cfg.extraEscena(J);
-  m.camara.position.set(0, 9.5, 5.2);
+  const deNivel = J.nivel && J.nivel.tablero;
+  const { columnas, filas, camara } = deNivel || (J.breve ? TABLERO.breve : TABLERO.completo);
+  m.camara.position.set(0, 9.5 * camara, 5.2 * camara);
   m.camara.lookAt(0, 0, 0.3);
   const pasoX = CARTA.ancho + CARTA.separacion, pasoZ = CARTA.alto + CARTA.separacion;
-  escena.add(malla('caja', toon(cfg.mesa || '#ffe3f1'), [0, -0.25, 0], [COLUMNAS * pasoX + 1.2, 0.4, FILAS * pasoZ + 1.2]));
+  escena.add(malla('caja', toon(cfg.mesa || '#ffe3f1'), [0, -0.25, 0], [columnas * pasoX + 1.2, 0.4, filas * pasoZ + 1.2]));
 
   // Las cartas: cada pareja comparte la textura de su cara; todas comparten figura, canto y dorso.
-  const parejas = cfg.caras.slice(0, (COLUMNAS * FILAS) / 2);
-  const mazo = [...parejas, ...parejas].map((textura) => ({ textura, pareja: parejas.indexOf(textura) })).sort(() => Math.random() - 0.5);
+  const parejas = cfg.caras.slice(0, (columnas * filas) / 2);
+  const mazo = reparte(parejas, deNivel ? deNivel.reparto : undefined);
   const figura = figuraDeCarta();
   const canto = toon('#ffffff'), dorso = new THREE.MeshToonMaterial({ map: texturaDelDorso() });
   const imagenes = parejas.map((textura) => new THREE.MeshToonMaterial({ map: textura }));
   const cartas = mazo.map((naipe, i) => {
     // El dorso es lo que se ve al inicio; la imagen queda boca abajo hasta que la carta se voltea.
     const o = new THREE.Mesh(figura, [canto, dorso, imagenes[naipe.pareja]]);
-    o.position.set((i % COLUMNAS - (COLUMNAS - 1) / 2) * pasoX, 0.05, (Math.floor(i / COLUMNAS) - (FILAS - 1) / 2) * pasoZ);
+    o.position.set((i % columnas - (columnas - 1) / 2) * pasoX, 0.05, (Math.floor(i / columnas) - (filas - 1) / 2) * pasoZ);
     o.receiveShadow = true;
     escena.add(o);
     return { o, pareja: naipe.pareja, abierta: false, hecha: false, giro: 0, meta: 0, salto: 0 };
@@ -97,21 +119,35 @@ export function memoria(J, cfg) {
   const mallas = cartas.map((carta) => carta.o);
 
   let elegidas = [], bloqueado = false, hechas = 0;
+  const memoria = J.talento.de('memoria');
+  let pistas = PISTAS[memoria], dudando = 0;
+
+  /** La pareja de la carta abierta da un brinco, para quien no recuerda dónde estaba. */
+  function daLaPista() {
+    const pareja = cartas.find((carta) => carta !== elegidas[0] && carta.pareja === elegidas[0].pareja);
+    pistas--;
+    pareja.salto = 1;
+    J.son.fx('tic');
+    J.part.emite(_punto.copy(pareja.o.position).setY(0.6), { color: [J.talento.ficha.color, '#ffffff'], n: 8, vel: 2.5, forma: 'estrella' });
+  }
 
   function celebraPareja(a, b) {
     a.hecha = b.hecha = true;
     hechas++;
-    J.acierto();
-    J.sumar(PUNTOS.pareja + J.racha * PUNTOS.porRacha, _punto.copy(a.o.position).add(b.o.position).multiplyScalar(0.5));
+    const completo = hechas === parejas.length;
+    // Los puntos van antes del acierto: si con él se logra la meta de la partida, termina ahí y ya no sumaría.
+    J.sumar(PUNTOS.pareja + (J.racha + 1) * PUNTOS.porRacha, _punto.copy(a.o.position).add(b.o.position).multiplyScalar(0.5));
+    if (completo) J.sumar(Math.max(0, Math.round((J.restante || 0) * PUNTOS.porSegundoRestante))); // premio por rapidez
     J.son.fx('brillo');
     for (const carta of [a, b]) J.part.emite(_punto.copy(carta.o.position).setY(0.6), { color: cfg.chispas || ['#ffd23f', '#ff8fc5', '#ffffff'], n: 16, vel: 4, forma: 'estrella' });
-    if (hechas < parejas.length) return;
-    J.sumar(Math.max(0, Math.round((J.restante || 0) * PUNTOS.porSegundoRestante))); // premio por rapidez
+    J.acierto();
+    if (!completo || !J.jugando) return;
     J.hud.aviso('¡Tablero completo!', 'oro');
     J.luego(0.5, () => J.fin('meta'));
   }
 
   async function voltea(carta) {
+    dudando = 0;
     carta.abierta = true;
     carta.meta = Math.PI;
     carta.salto = 1;
@@ -150,9 +186,13 @@ export function memoria(J, cfg) {
     empieza() { // vistazo inicial: todas boca arriba un momento
       for (const carta of cartas) carta.meta = Math.PI;
       bloqueado = true;
-      J.luego(VISTAZO_INICIAL, () => { for (const carta of cartas) carta.meta = 0; bloqueado = false; });
+      J.luego(VISTAZO_INICIAL[memoria], () => { for (const carta of cartas) carta.meta = 0; bloqueado = false; });
     },
     update(dt, t) {
+      if (pistas > 0 && J.jugando && elegidas.length === 1 && !bloqueado) {
+        dudando += dt;
+        if (dudando > DUDA_ANTES_DE_LA_PISTA) { daLaPista(); dudando = -Infinity; } // una pista por carta abierta
+      }
       for (const carta of cartas) {
         carta.giro += (carta.meta - carta.giro) * Math.min(1, dt * 12);
         carta.salto = Math.max(0, carta.salto - dt * 3);

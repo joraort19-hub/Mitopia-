@@ -12,6 +12,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 @keyframes late{40%{transform:scale(1.18)}}
 #h-tiempo.urge{background:#ffe1e8;color:#d6336c;animation:late .5s infinite}
 #h-vidas i{color:#ff4f7b;letter-spacing:.3vmin}#h-vidas s{color:#d9cfe0;text-decoration:none}
+/* el talento con el que se juega: su icono y su nombre, con el color del talento */
+#h-talento{border-color:var(--talento,#fff);font-size:3.4vmin;padding-left:1vmin}
+#h-talento img{width:4.6vmin;height:4.6vmin;display:block}
+/* la meta de la partida (un piso de la Escalada): la frase y, debajo, la barra de lo que se lleva */
+#h-reto{flex-direction:column;align-items:stretch;gap:.7vmin;border-radius:3vmin;border-color:#ffd23f;padding:.9vmin 2.2vmin 1.1vmin;font-size:3.6vmin}
+#h-reto i{display:block;position:relative;height:1.5vmin;border-radius:99px;background:rgba(74,53,82,.16);overflow:hidden}
+#h-reto i u{position:absolute;top:0;bottom:0;width:1.1vmin;margin-left:-.55vmin;border-radius:99px;background:#7a4fd8;transition:left .2s}
+#h-reto i b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd23f,#ff9f43);transform-origin:left center;transform:scaleX(0);transition:transform .2s}
+.con-reto #h-pts{display:none}
 #h-pant,#h-son,#h-pausa{position:absolute;top:2.2%;pointer-events:auto;width:7.5vmin;height:7.5vmin;border-radius:50%;border:.5vmin solid #fff;background:rgba(255,255,255,.85);font:700 4vmin Fredoka,sans-serif;color:#7a4fd8;cursor:pointer;box-shadow:0 .6vmin 0 rgba(74,53,82,.25)}
 #h-pant{right:2.2%}#h-son{right:11%}#h-pausa{right:19.8%}#h-son.apagado{color:#b9adc4}
 #h-centro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
@@ -53,7 +62,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 #h-portada{position:absolute;left:0;right:0;bottom:7%;padding:0 6%;text-align:center;animation:entra .5s cubic-bezier(.3,1.6,.5,1)}
 #h-portada b{display:block;font-size:9vmin;line-height:1.05;color:#fff;-webkit-text-stroke:1.4vmin #7a4fd8;paint-order:stroke;text-shadow:0 1vmin 0 rgba(74,53,82,.35)}
 #h-portada p{display:inline-block;margin:1.6vmin 0 0;max-width:88%;background:rgba(74,53,82,.72);color:#fff;border-radius:3vmin;padding:1.2vmin 3vmin;font-size:3.4vmin;line-height:1.25}
-#h-portada p:empty{display:none}
+#h-portada p:empty,#h-portada small:empty{display:none}
+#h-portada small{display:block;width:fit-content;max-width:88%;margin:1.2vmin auto 0;background:rgba(255,255,255,.92);color:#4a3552;border-radius:3vmin;padding:.9vmin 2.6vmin;font-size:2.9vmin;font-weight:600;line-height:1.25}
 /* pausa y ajustes */
 #h-menu{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(27,21,48,.55);pointer-events:auto}
 .tarjeta.pausa{min-width:56vmin}
@@ -68,7 +78,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 .foto{display:block;position:relative;margin:1.5vmin auto;width:46vmin;max-width:100%;border:.8vmin solid #fff;border-radius:2.4vmin;overflow:hidden;box-shadow:0 .8vmin 0 rgba(74,53,82,.2);transform:rotate(-2deg)}
 .foto img{display:block;width:100%;max-height:38vmin;object-fit:cover}
 .foto span{position:absolute;right:1vmin;bottom:1vmin;background:rgba(255,255,255,.92);border-radius:99px;padding:.4vmin 1.6vmin;font-size:2.4vmin;font-weight:700;color:#7a4fd8}
-@media (prefers-reduced-motion:reduce){.chip.late,#h-racha[data-nivel="3"],.dado-btn{animation:none}}
+@media (prefers-reduced-motion:reduce){.chip.late,#h-racha[data-nivel="3"],.dado-btn,.tarjeta .estrellas .si{animation:none}}
 /* tablero */
 .panel-t{position:absolute;pointer-events:auto}
 .dado-btn{font:700 5vmin Fredoka,sans-serif;color:#fff;background:linear-gradient(#ffb36b,#ff7a5c);border:.7vmin solid #fff;border-radius:3vmin;padding:1.6vmin 4.5vmin;box-shadow:0 1vmin 0 #c2493a;cursor:pointer;animation:late 1.2s infinite}
@@ -84,3 +94,42 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 .cofre-premios{display:flex;flex-wrap:wrap;gap:1.2vmin;justify-content:center;margin:2vmin auto;max-width:62vmin}
 .cofre-premios span{background:#fff6d6;border:.4vmin solid #ffd23f;border-radius:2vmin;padding:1vmin 1.6vmin;font-weight:700;font-size:3.2vmin;color:#c47a00;transition:transform .15s}
 .cofre-premios span.luz{background:#ffd23f;color:#fff;transform:scale(1.25);box-shadow:0 0 3vmin #ffd23f}
+/* La Escalada del Gran Árbol: la marcha (piso, fallos y puntos) y los letreros entre piso y piso.
+   El telón usa la ilustración del interior del árbol, que ya está en el sitio (img/arbol-dentro.webp). */
+#h-marcha{border-color:#b197fc;gap:1.4vmin}
+#h-marcha i{color:#7a4fd8}
+.esc-fallos,.esc-ficha.fallos{color:#ff5c7a;letter-spacing:.3vmin}
+.esc-fallos s,.esc-ficha.fallos s{text-decoration:none;opacity:.25}
+.esc-telon{position:absolute;inset:0;background:linear-gradient(rgba(42,27,61,.5),rgba(42,27,61,.8)),url(../img/arbol-dentro.webp) center/cover #2a1b3d;transition:opacity .5s}
+.esc-telon.abierto{opacity:0}
+.tarjeta.esc-piso,.tarjeta.esc-mejoras{position:relative}
+.tarjeta small{display:block;font-size:3.4vmin;font-weight:700;color:#ff6fa5;letter-spacing:.3vmin;text-transform:uppercase}
+.tarjeta.esc-piso b{font-size:6vmin}
+.tarjeta .esc-meta{font-size:4.8vmin;font-weight:700;color:#4a3552;line-height:1.2}
+.tarjeta .esc-estado{display:flex;flex-wrap:wrap;justify-content:center;gap:1vmin;margin-bottom:.5vmin}
+.esc-ficha{background:#f3ecff;color:#5a4566;border-radius:99px;padding:.5vmin 2vmin;font-size:3vmin;font-weight:700;white-space:nowrap}
+.esc-ficha.puntos{background:#fff3c4;color:#a86b00}
+.esc-ficha.fallos{background:#ffe9ee}
+.esc-ficha.escudo{background:#d6ecff;color:#1c6fb5}
+.esc-ficha.tiempo{background:#dff7e3;color:#1f8a4c}
+.esc-ficha.doble{background:#ffe3f1;color:#c2307a}
+.esc-resultado{text-align:center;animation:pum .5s ease-out}
+.esc-resultado b{display:block;font-size:11vmin;line-height:1.05;color:#fff;-webkit-text-stroke:1.5vmin #3ecf8e;paint-order:stroke;text-shadow:0 1.2vmin 0 rgba(74,53,82,.35)}
+.esc-resultado.mal b{-webkit-text-stroke-color:#ff5c7a}
+.esc-resultado.escudo b{-webkit-text-stroke-color:#4dabf7}
+.esc-resultado span{display:inline-block;margin-top:1.6vmin;background:rgba(74,53,82,.75);color:#fff;border-radius:3vmin;padding:1vmin 3.4vmin;font-size:4.4vmin;font-weight:700}
+.esc-opciones{display:flex;flex-wrap:wrap;justify-content:center;gap:2vmin;margin:2vmin 0}
+.tarjeta button.esc-opcion{flex:1 1 26vmin;max-width:34vmin;margin:0;padding:2vmin 2.4vmin;border-radius:3.4vmin;font-size:3vmin;font-weight:600;line-height:1.25;color:#4a3552;background:linear-gradient(#fff,#e8f4ff);border:.6vmin solid #4dabf7;box-shadow:0 .8vmin 0 #2f7fc4}
+.tarjeta button.esc-opcion b{font-size:4.4vmin;color:#1c6fb5;text-shadow:none;margin-bottom:.8vmin}
+.tarjeta button.esc-opcion span{display:block}
+.tarjeta button.esc-opcion.tiempo{background:linear-gradient(#fff,#e6f9ea);border-color:#3ecf8e;box-shadow:0 .8vmin 0 #2b9b67}
+.tarjeta button.esc-opcion.tiempo b{color:#1f8a4c}
+.tarjeta button.esc-opcion.doble{background:linear-gradient(#fff,#ffeef6);border-color:#ff6fa5;box-shadow:0 .8vmin 0 #d94d86}
+.tarjeta button.esc-opcion.doble b{color:#c2307a}
+.tarjeta .detalle{font-size:4.6vmin;font-weight:700;color:#7a4fd8}
+.tarjeta .estrellas{margin:.6vmin 0;font-size:9.5vmin;line-height:1;letter-spacing:1.2vmin}
+.tarjeta .estrellas i{font-style:normal;color:#ded6ea}
+.tarjeta .estrellas .si{display:inline-block;color:#ffc21f;text-shadow:0 .4vmin 0 #e08a00;animation:estrella-ganada .5s both}
+.tarjeta .estrellas .si:nth-child(2){animation-delay:.18s}
+.tarjeta .estrellas .si:nth-child(3){animation-delay:.36s}
+@keyframes estrella-ganada{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.25)}100%{transform:scale(1)}}

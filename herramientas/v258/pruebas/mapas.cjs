@@ -55,6 +55,15 @@ function diferencia(pagina, una, otra) {
 /** Deja el mapa a la vista: las fotos y los toques van por coordenadas de la pantalla. */
 const centraElMapa = (pagina) => pagina.evaluate(() => document.querySelector('.mapa').scrollIntoView({ block: 'center' }));
 
+/**
+ * Deja el ratón en ese punto como recién llegado. Tras 2.5 s sin moverse (VAIVEN.espera en mapa-vivo.js) el mapa
+ * vuelve a su vaivén, y una foto lenta puede caer después: antes de cada medida «con el ratón quieto» se renueva.
+ */
+async function posaElRaton(pagina, punto) {
+  await pagina.mouse.move(punto.x + 1, punto.y);
+  await pagina.mouse.move(punto.x, punto.y);
+}
+
 /** El interior del letrero de un edificio, en medidas de la base: lo dice su zona en la página. */
 function letreroDe(pagina, destino) {
   return pagina.evaluate((href) => {
@@ -95,10 +104,12 @@ async function conProfundidad(navegador) {
   const centro = { x: marco.x + marco.width / 2, y: marco.y + marco.height / 2 };
 
   // Con el ratón quieto en el centro: el río corre y el letrero no se mueve.
-  await pagina.mouse.move(centro.x, centro.y);
+  await posaElRaton(pagina, centro);
   await pagina.waitForTimeout(1200);
+  await posaElRaton(pagina, centro);
   const antes = { rio: await foto(pagina, enPantalla(marco, RIO)), letrero: await foto(pagina, enPantalla(marco, letrero)) };
   await pagina.waitForTimeout(500);
+  await posaElRaton(pagina, centro);
   const despues = { rio: await foto(pagina, enPantalla(marco, RIO)), letrero: await foto(pagina, enPantalla(marco, letrero)) };
   const corre = await diferencia(pagina, antes.rio, despues.rio), firme = await diferencia(pagina, antes.letrero, despues.letrero);
   revisa(corre > SE_NOTA, `el río corre (cambió ${corre.toFixed(1)})`);

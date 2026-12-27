@@ -21,6 +21,7 @@ class Falso:
         for k, col, v in a['f']:
             assert re.match(r'^[a-z_]+$', col)
             if k == 'eq': w.append(f'{col} = %s'); args.append(v)
+            elif k == 'neq': w.append(f'{col} <> %s'); args.append(v)
             elif k == 'is': w.append(f'{col} is null')
             elif k == 'ilike': w.append(f'{col} ilike %s'); args.append(v)
             elif k == 'in': w.append(f'{col}::text = any(%s)'); args.append([str(x) for x in (v or [])])

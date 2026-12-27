@@ -6,6 +6,12 @@ import { bajoElMar, cieloBajoElAgua } from '../firmas/coralina.js';
 const _punto = new THREE.Vector3();
 const BURBUJA = { color: '#ffffff', n: 1, vel: 0.6, sube: 1, gravedad: -1.5, vida: 2, tam: 0.14 };
 const CIELO = ['#0a6b9c', '#2fb3d9', '#9ff0ff'];
+// Talento Memoria, por grado: [sin talento, activo, mejorado].
+const CALMA_DE_LA_MELODIA = [1, 1.3, 1.3];  // cuánto más despacio suena la melodía
+const PISTAS = [0, 3, 6];                   // veces que la caracola que sigue brilla si el jugador duda
+const DUDA_ANTES_DE_LA_PISTA = 2.5;         // segundos sin tocar nada en su turno
+const BRILLO_DE_LA_PISTA = 0.55;
+const NOTAS_AL_EMPEZAR_BREVE = 4;            // partida breve: la primera melodía ya viene así de larga
 export const meta = { titulo: 'Coro de caracolas', ayuda: 'Las caracolas cantan una melodía: escucha, mira cuáles brillan y repítela en el mismo orden.', tiempo: 120, vidas: 3, factor: 9, tope: 30000 };
 export function iniciar(J) {
   const m = J.m, e = J.escena;
@@ -33,15 +39,17 @@ export function iniciar(J) {
   for (let i = 0; i < 12; i++) { const c = new THREE.Group(); const col = elige(['#ff7a8a', '#ffb347', '#b197fc', '#ff8fc5', '#4fd1c5']); for (let k = 0; k < 4; k++) { const b = malla('cap', toon(col), [azar(-0.4, 0.4), azar(0.6, 1.4), azar(-0.4, 0.4)], [0.25, azar(1, 2), 0.25]); b.rotation.set(azar(-0.5, 0.5), 0, azar(-0.5, 0.5)); c.add(b); } c.position.set(elige([-1, 1]) * azar(5, 10), 0, azar(-10, 1)); e.add(c); }
   const yo = J.criatura(J.texPet, 1.6); yo.g.position.set(0, 0, 2.6);
   let sec = [], paso = 0, turno = false, ronda = 0;
+  const memoria = J.talento.de('memoria');
+  let pistas = PISTAS[memoria], duda = 0;
   const ilumina = (i, d = 0.35) => { conchas[i].luz = 1; J.son.nota(NOT[i], 0, d, 'sine', 0.16); J.son.nota(NOT[i] * 2, 0, d, 'triangle', 0.04); J.part.emite(_punto.copy(conchas[i].g.position).setY(1.6), { color: [COL[i], '#ffffff'], n: 8, vel: 2.5, sube: 1, forma: 'estrella' }); };
   async function toca() {
     turno = false; J.hud.ayuda('Escucha…'); await J.espera(0.7);
-    for (const i of sec) { if (!J.jugando) return; ilumina(i, 0.4); await J.espera(Math.max(0.26, 0.56 - ronda * 0.018)); }
-    paso = 0; turno = true; J.hud.ayuda('¡Tu turno!');
+    for (const i of sec) { if (!J.jugando) return; ilumina(i, 0.4); await J.espera(Math.max(0.26, 0.56 - ronda * 0.018) * CALMA_DE_LA_MELODIA[memoria]); }
+    paso = 0; turno = true; duda = 0; J.hud.ayuda('¡Tu turno!');
   }
   function nuevaRonda() { ronda++; sec.push(Math.floor(Math.random() * 4)); J.hud.extra('<i>♫</i> Ronda ' + ronda); toca(); }
   async function elige_(i) {
-    if (!turno || !J.jugando) return; ilumina(i);
+    if (!turno || !J.jugando) return; duda = 0; ilumina(i);
     if (i === sec[paso]) { paso++; J.sumar(10); if (paso === sec.length) { turno = false; J.acierto(); J.sumar(25 * ronda, _punto.copy(conchas[i].g.position).setY(2)); J.son.fx('gana'); yo.apretar(1); await J.espera(0.8); nuevaRonda(); } }
     else { turno = false; J.son.fx('mal'); J.golpe(_punto.copy(conchas[i].g.position).setY(1)); if (J.jugando) { J.hud.aviso('Otra vez la misma melodía', 'mal'); await J.espera(0.9); toca(); } }
   }
@@ -52,8 +60,15 @@ export function iniciar(J) {
     if (ev.tipo === 'toque') { const rayo = m.rayo(ev.nx, ev.ny).ray; let mejor = -1, md = 1.4; conchas.forEach((c, i) => { const d = rayo.distanceToPoint(_punto.copy(c.g.position).setY(0.7)); if (d < md) { md = d; mejor = i; } }); if (mejor >= 0) elige_(mejor); }
   });
   return {
-    empieza() { nuevaRonda(); },
+    empieza() {
+      if (J.breve) while (sec.length < NOTAS_AL_EMPEZAR_BREVE - 1) sec.push(Math.floor(Math.random() * 4));
+      nuevaRonda();
+    },
     update(dt, t) {
+      if (pistas > 0 && turno && J.jugando) { // talento Memoria: si duda, la caracola que sigue brilla un poco, sin sonar
+        duda += dt;
+        if (duda > DUDA_ANTES_DE_LA_PISTA) { pistas--; duda = -Infinity; conchas[sec[paso]].luz = BRILLO_DE_LA_PISTA; }
+      }
       for (let i = 0; i < conchas.length; i++) { const c = conchas[i]; c.luz = Math.max(0, c.luz - dt * 3); c.mat.emissiveIntensity = 0.1 + c.luz * 1.8; c.g.scale.setScalar(1 + c.luz * 0.12); c.g.rotation.y = Math.sin(t + i) * 0.1; }
       if (Math.random() < dt * 6) J.part.emite(_punto.set(azar(-6, 6), 0.2, azar(-6, 2)), BURBUJA);
     },

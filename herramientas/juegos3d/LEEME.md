@@ -9,6 +9,16 @@ donde no. Lo que el sitio publica en su carpeta `juegos3d/` sale de aquí, compi
 src/main.js        arranque de la página y ciclo de las partidas (portada viva, jugar, pausa, final, otra vez)
 src/nucleo.js      el motor: escena, luces, las dos cámaras, el bucle y la limpieza entre partidas
 src/partida.js     la partida `J` que recibe cada juego: marcador, racha, vidas y temporizadores con el reloj del juego
+src/talentos.js    talentos de especie: con qué talento entra una criatura a un juego y cuánto cuenta (ver abajo)
+src/reto.js        retos: una meta concreta para una partida de segundos («junta 5 estrellas»); no depende del motor
+src/escalada/      la Escalada del Gran Árbol (ver abajo)
+  reglas.js          puntos, fallos, mejoras y la escalada de cada día; no depende del motor
+  escalada.js        el director: arma cada piso, le pasa el reloj y decide qué sigue
+  letreros.js        el telón entre pisos, el anuncio de la meta, el resultado y las tarjetas de mejora
+src/aventura/      Aventuras por tierra (ver abajo)
+  reglas.js          cuántas estrellas da una partida y si la tabla de una tierra se puede recorrer; no depende del motor
+  nivel.js           un nivel de la tabla, listo para jugarse: su reto, sus segundos y su pista
+  duelo-isla.js      el duelo con el guardián de la Isla: una carrera contra Monedita
 src/kit.js         piezas compartidas: materiales, texturas pintadas, decorados, figuras fundidas
 src/motor/         un módulo por oficio
   lotes.js           todo lo repetido se dibuja junto (InstancedMesh), sin que los juegos cambien su código
@@ -27,9 +37,13 @@ src/motor/         un módulo por oficio
   recursos.js        qué se comparte entre partidas y qué se libera al terminar cada una
 src/firmas/        efectos con firma: un archivo por tierra y dos compartidos, ruido.js y cielo.js (ver abajo)
 src/plantillas/    cinco moldes (corredor, atrapar, blancos, memoria, ritmo) que usan 17 de los juegos
+  recorrido.js       pistas fijas, escritas a mano fila por fila, para el molde corredor; no depende del motor
 src/juegos/        un archivo por juego
 src/tablero/       el Gran Tablero
 src/datos/         anclas.json: cabeza, cuello, pies y ojos de cada especie, para el títere
+                   talentos.json: los 6 talentos, el de cada especie y el que le conviene a cada juego
+                   escalada.json: el piso que arma cada juego en la Escalada (su meta y sus segundos)
+                   aventuras.json: los 10 niveles de cada tierra con Aventura, su guardián y los premios
 datos/anclas.py    vuelve a medir esas anclas sobre las ilustraciones (img/especies)
 teatro/            arma las piezas del teatro de papel de cada juego y las deja en img/teatro/<juego>/
 web/               juego.html y juego.css, las plantillas de la página
@@ -127,6 +141,156 @@ Pendiente de la propuesta original: el contorno de tinta y los reflejos con mapa
 sigue siendo la neutra del motor (`NeutralToneMapping`), que respeta los colores de las ilustraciones; no se le
 agregó una gradación «de cine».
 
+## Talentos de especie
+
+Cada especie tiene uno de seis talentos (Alas, Aletas, Zancada, Fuerza, Suerte, Memoria) y a cada juego le conviene
+uno. El talento cuenta solo cuando los dos coinciden, y crece con el vínculo entre la criatura y su jugador:
+
+| Vínculo | Grado | Qué pasa |
+|---|---|---|
+| nivel 1 | 0, dormido | se juega como siempre |
+| niveles 2 y 3 | 1, activo | el talento hace su efecto |
+| niveles 4 y 5 | 2, mejorado | el efecto crece |
+| nivel 6 | 2, mejorado | además la criatura deja una estela de su color |
+
+Todo el reparto está en `src/datos/talentos.json`, que es la única tabla: la leen los juegos al compilarse y el
+portal por medio de `../v259/aplica.py talentos`. Para cambiar el talento de una especie o de un juego, o los
+textos que explican qué hace, se edita ahí y se vuelven a correr los pasos de la versión.
+
+Cómo lo usa un juego: la partida trae `J.talento` (lo arma `src/talentos.js`). Cada efecto es una tabla con tres
+valores, uno por grado, y el juego pide el que toca:
+
+```js
+const SALTOS_EN_EL_AIRE = [0, 1, 1];                       // sin talento, activo, mejorado
+const saltosEnElAire = SALTOS_EN_EL_AIRE[J.talento.de('alas')];
+```
+
+`J.talento.de('alas')` da el grado si la criatura entró con Alas activo y 0 en cualquier otro caso, así que el
+valor de «sin talento» es siempre el juego de antes. La Fuerza de los juegos con vidas y los segundos extra de
+Memoria viven en `partida.js` (`J.rompe`, la duración), porque valen igual para todos. El marcador muestra el
+talento activo (`hud.talento`) y la portada dice en un renglón lo que hace (`J.talento.loQueHace()`): el texto
+`efecto` del juego y, ya mejorado, `efecto` más `mejora`. Donde la mejora cambia un número del efecto («4 segundos»
+pasa a «7 segundos»), pegar las dos frases se contradice: ese juego trae además `mejorado`, la frase completa.
+
+Quien pide «Entrar sin talento» en el portal juega con el talento dormido (`sinTalento` en el mensaje «jugar»).
+Al terminar, el juego dice en `fin` qué talento contó (`talento`, o `''`): con eso el portal y el servidor guardan
+la marca en su categoría, para que las tablas con talento y sin talento no se mezclen.
+
+Los iconos (`img/talentos/*.svg`) son provisionales, hechos por código; los definitivos los dibuja JROV.
+
+## La Escalada del Gran Árbol
+
+Un modo hecho con los 27 juegos: se sube piso por piso, cada piso es un juego en versión relámpago con una meta,
+cada 3 pisos se elige una mejora y todo corre un poco más rápido, y al tercer fallo termina. Todos reciben la misma
+escalada cada día. Se abre como un juego más (`juego.html?j=escalada`), pero no es un módulo de `src/juegos/`: es un
+director que va montando y desmontando juegos.
+
+**Retos (`src/reto.js`).** Una partida normal se juega por puntos hasta que se acaba el tiempo. Una partida con reto
+termina en cuanto su meta se logra o se vuelve imposible, y no tiene vidas. Hay cinco tipos:
+
+| Tipo | La meta | Cómo se entera |
+|---|---|---|
+| `aciertos` | lograr tantos aciertos | `J.acierto()` |
+| `racha` | tantos aciertos seguidos | `J.acierto()` y `J.fallo()` |
+| `puntos` | sumar tantos puntos | `J.sumar()` |
+| `pasos` | avanzar tanto en lo propio del juego | `J.paso(cuantos)`: cada juego dice qué es un paso (una gelatina apilada, una columna saltada, un metro subido) |
+| `sinChocar` | aguantar hasta el final sin un golpe | `J.golpe()` y el reloj |
+
+Los juegos no saben si hay reto: llaman a lo mismo de siempre y la partida (`partida.js`) lleva la cuenta. `J.paso`
+existe para que la meta cuente exactamente lo que dice su texto; en una partida normal no hace nada. Al terminar,
+el resultado trae `reto: { logrado, sobra }` (los segundos que quedaban).
+
+**Qué pide cada juego (`src/datos/escalada.json`).** Por juego: `di` (la meta, como se le dice al jugador), `tipo`,
+`cuanto` y `segundos`. Un juego que no esté ahí no sale en la Escalada. Para afinar una meta se edita esa tabla y se
+corre `node prueba/escalada.cjs --pisos <juego>`, que la juega con el bot de ese juego y dice cuánto tiempo sobra.
+
+**Versión relámpago.** Una partida de piso llega con `J.breve` en verdadero: el juego entra en acción sin
+calentamiento (los moldes ponen el primer obstáculo o el primer blanco de inmediato y acortan su ronda). El ritmo
+que sube por tramo no lo ve el juego: es `Motor.ritmo`, que multiplica el tiempo de juego en el bucle del motor, con
+el paso acotado como siempre para que nada atraviese nada.
+
+**Reglas (`src/escalada/reglas.js`).** Sin motor, para que las carguen igual el juego y las pruebas de Node: la tabla
+`REGLAS`, las tres `MEJORAS`, `anotaPiso`, `tocaMejora`, `eligeMejora` y `repiteEscalada`, que rehace una escalada a
+partir de su registro. `escaladaDelDia(dia, juegos)` da el juego de cada piso: una baraja que solo depende de la
+fecha de Mitopía (hora del centro de México, la misma con la que el servidor cambia de día), en la que pasan todos
+los juegos antes de que alguno se repita.
+
+**El director (`src/escalada/escalada.js`).** Por cada piso: carga el juego, crea su partida con el reto y los
+segundos que tocan, baja el telón, anuncia la meta, deja jugar, anota el resultado y libera la escena. Sus estados
+(`preparando`, `intro`, `jugando`, `pausa`, `entrepisos`, `mejora`, `fin`) quedan a la vista de las pruebas en
+`__mj.estado`. Se juega siempre sin talento. Al final avisa `fin` al portal con los puntos, los Mitopuntos y
+`escalada: { dia, pisos, registro }`.
+
+**El servidor decide el puntaje.** `registro` trae, por piso, si se logró y cuántos segundos sobraron, y la lista de
+mejoras elegidas. `supabase/v26.0-escalada.sql` repite la escalada con las mismas cuentas de `reglas.js` y guarda
+los puntos que le salen a él. **Si cambia un número en `REGLAS`, cambia también en el SQL**: lo vigila
+`../v260/pruebas/v260_servidor.py`, que compara los dos con escaladas al azar.
+
+Para verla suelta: `juegos3d/juego.html?j=escalada&demo`, y a gusto `rapido` (letreros de un instante),
+`dur=<segundos>` (lo que dura cada piso), `dia=AAAA-MM-DD` u `orden=<juego,juego…>`. Dentro del portal esas opciones
+no se leen: ahí la escalada es siempre la del día.
+
+## Aventuras por tierra
+
+Cada tierra puede tener un camino de 10 niveles: 9 con sus tres juegos (tres de cada uno, alternados) y al final el
+duelo con su guardián. Una partida normal es al azar y sin final; un nivel tiene una pista fija, escrita a mano, y
+una meta («Llega a la meta sin chocar», «Encuentra las 6 parejas»). La primera tierra es la Isla.
+
+**La tabla (`src/datos/aventuras.json`).** Por nivel: `juego`, `titulo`, `di` (la meta, como se le dice al jugador),
+`pide` (estrellas de la tierra que hay que juntar para que se abra), `reto` (uno de los de `src/reto.js`),
+`estrellas` (los puntos que piden la segunda y la tercera), `segundos` si el juego no trae pista con largo propio, y
+`pista`, lo fijo del nivel, que cada juego lee a su manera:
+
+| Juego | Qué lee de `pista` |
+|---|---|
+| los del molde corredor | `recorrido` (ver abajo) y `cuenta`: qué cuenta como paso para la meta, `aro` o `premio` |
+| los del molde memoria | `tablero`: columnas, filas, cámara y `reparto`, la carta de cada casilla; `especies`, las criaturas de las cartas |
+| Pelota de la aldea | `estrellas`: dónde sale cada una, en orden; `segundaPelota`: a qué segundo entra |
+| el duelo | `recorrido` y `rival`: qué tan rápido va el guardián, contra la rapidez de la pista |
+
+Un juego recibe su nivel en `J.nivel` (nulo en una partida normal) y no sabe nada de estrellas ni de tramos.
+
+**Pistas fijas (`src/plantillas/recorrido.js`).** Un recorrido es `{ rapidez, cada, filas }`: metros por segundo,
+metros entre filas y una cadena por fila. Cada carácter es un carril: `.` nada, `1` a `9` el obstáculo de ese número,
+`*` una hilera de premios y `o` un aro. En los juegos que vuelan, una fila son tres grupos, de abajo hacia arriba
+(`'... .o. 2..'`). La pista termina en un arco de meta, una fila después de la última. `mejorCamino` busca el mejor
+recorrido posible sin tocar obstáculos; las pruebas lo usan para exigir que toda pista se pueda pasar y que su meta
+se alcance con margen.
+
+**Estrellas (`src/aventura/reglas.js`).** Lograr la meta da 1 estrella; llegar a los puntos de `estrellas` da la
+segunda y la tercera. `revisaLaTierra` avisa si una tabla no se puede recorrer: un nivel que pide más estrellas de
+las que hay antes, o menos que el anterior. La tarjeta final dice cuántos puntos pide la estrella que sigue.
+
+**Un nivel no se corta al lograr la meta.** En la Escalada un piso termina en cuanto se logra su meta; un nivel de
+Aventura la celebra («¡Meta lograda!») y sigue hasta el final de su pista o de su reloj (`revisaElReto`, en
+`src/partida.js`). Así todos tienen el mismo trecho para juntar puntos y sacar más es siempre jugar mejor. Si se
+cortara, en la pelota juntaría más puntos quien más veces la deja caer, porque tarda más en lograr la meta. Perder
+la meta (chocar en un nivel de «sin chocar», o que el guardián llegue antes) sí termina el nivel ahí mismo.
+
+**Cómo se afinan las estrellas.** Con cuentas, no a ojo: la segunda estrella pide jugar bien y la tercera, casi
+perfecto. En las pistas de carrera, lo más que se puede sacar es el largo de la pista por los puntos de cada metro
+más lo que junta `mejorCamino`; una prueba exige que la tercera estrella no pida más que eso. En el memorama, la
+tercera se gana sin equivocarse y usando hasta medio reloj. En la pelota, la tercera pide no dejarla caer o tocar
+varias estrellas. El jugador automático confirma que cada meta se logra, pero no juega como un niño: la dificultad
+real hay que verla con jugadores.
+
+**El duelo (`src/aventura/duelo-isla.js`).** Tiene mecánica propia y no sale en el Salón de juegos: es una carrera
+contra Monedita por el cielo del Vuelo de hadas. Pasar por un aro da un impulso y chocar frena; el marcador de arriba
+enseña el avance de los dos. El guardián se ve con su retrato, que ya estaba en el sitio.
+
+**Lo que no decide el juego.** El juego dice cuántas estrellas dio la partida y nada más: no sabe cuáles tenía el
+jugador. Guardar las mejores, abrir los niveles y dar los Mitopuntos por cada estrella nueva es del portal
+(`../v261/recursos/aventura.portal.js`), que es quien tiene la partida guardada.
+
+Para ver un nivel suelto: `juegos3d/juego.html?j=<juego>&demo&nivel=<tierra>-<número>`, por ejemplo
+`?j=vuelohada&demo&nivel=isla-1`. Para afinar las estrellas de un nivel se corre
+`node prueba/aventura.cjs isla --niveles <número>`, que lo juega con el bot de su juego e imprime los puntos de
+cada intento.
+
+**Para sumar otra tierra:** sus 10 niveles en `aventuras.json` (las pruebas de `prueba/aventura.test.mjs` revisan la
+tabla entera), un módulo para su duelo en `src/aventura/` dado de alta en `main.js`, y su sendero en
+`../v261/datos/senderos.json` (o en la herramienta de la versión que toque).
+
 ## Compilar
 
 ```
@@ -149,6 +313,11 @@ node prueba/juegos.cjs trineo,coro        # solo algunos
 node prueba/juegos.cjs --webgpu           # lo mismo por WebGPU (sin la opción corren por WebGL2; tarda unos 30 minutos)
 node prueba/tablero.cjs                   # una partida completa del Gran Tablero
 node prueba/mira.cjs trineo --captura /tmp/trineo.png    # abre un juego, guarda una captura e imprime sus medidas
+node prueba/juegos.cjs --talento          # los 27, cada uno con una criatura de su talento y vínculo de nivel 6
+node prueba/escalada.cjs                  # una escalada guiada de 9 pisos: reglas, letreros, mejoras, final y «Jugar otra vez»
+node prueba/escalada.cjs --pisos          # los 27 pisos de verdad: el bot de cada juego intenta su meta (--intentos N)
+node prueba/aventura.cjs isla             # los 10 niveles de una Aventura, cada uno tres veces con el bot de su juego
+npm run prueba                            # talentos, retos, Escalada y Aventuras (reglas, pistas y tablas), sin navegador
 npm run revisa                            # nombres sin definir o sin usar en src/ y prueba/ (unos segundos)
 ```
 
@@ -159,15 +328,22 @@ importación que falta no la marca el compilador, y el juego que la usa no abre.
 presupuesto de llamadas de dibujo, que «Jugar otra vez» arranque sin recargar la página y que la segunda partida
 no deje más geometrías ni texturas en memoria que la primera. Con `--compilado <carpeta>` prueba una compilación
 que todavía no está en el sitio y con `--dur <segundos>` acorta las partidas. Donde tocar al azar no alcanza para
-ganar premio, el juego trae un jugador automático (`J.bot`) que la prueba consulta en cada jugada. La prueba del
+ganar premio, el juego trae un jugador automático (`J.bot`) que la prueba consulta en cada jugada; es el mismo que
+intenta la meta de cada piso en `escalada.cjs --pisos` y la de cada nivel en `aventura.cjs`. Quien lo maneja desde
+las pruebas es `juegaElBot`, de `prueba/arnes.cjs`, que también sirve con el juego dentro del portal. La prueba del
 juego dentro del portal está en `../v257/pruebas/portal.cjs`.
 
 Para abrir un juego suelto, sin portal ni cuenta: `juegos3d/juego.html?j=<juego>&demo`. Otros parámetros:
-`rapido` (sin cuenta atrás), `mudo`, `gl` (fuerza WebGL2), `calidad=alta|media|baja`, `dur=<segundos>`, `esp=<especie>`.
+`rapido` (sin cuenta atrás), `mudo`, `gl` (fuerza WebGL2), `calidad=alta|media|baja`, `dur=<segundos>`, `esp=<especie>`,
+`vin=<1 a 6>` (nivel de vínculo, para ver el talento), `sintalento` y `nivel=<tierra>-<número>` (un nivel de Aventura).
 
 ## El juego y el portal
 
 El portal abre `juegos3d/juego.html?j=<juego>` dentro de un marco. El juego avisa `listo`; el portal contesta
-`jugar` con la criatura del jugador, su retrato y sus preferencias de sonido (o con `visita: true` y un Mitpet de
-muestra si quien juega no tiene cuenta); al terminar, el juego avisa `fin` con los puntos y los Mitopuntos. El
-portal decide el premio; el servidor cronometra la partida y valida el récord.
+`jugar` con la criatura del jugador, su retrato, su nivel de vínculo (`vinculo`), si pidió entrar sin talento
+(`sinTalento`) y sus preferencias de sonido (o con `visita: true` y un Mitpet de muestra si quien juega no tiene
+cuenta); al terminar, el juego avisa `fin` con los puntos, los Mitopuntos y el talento que contó. El portal decide
+el premio; el servidor cronometra la partida y valida el récord, que guarda en su categoría (con o sin talento).
+La Escalada agrega a `fin` su registro (`escalada`), y el servidor no valida su puntaje: lo calcula.
+Para un nivel de Aventura el portal agrega a `jugar` `aventura: { tierra, nivel }` y el juego contesta en `fin` con
+`aventura: { tierra, nivel, estrellas }` y sin Mitopuntos: los da el portal por cada estrella nueva.

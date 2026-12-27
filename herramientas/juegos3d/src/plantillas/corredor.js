@@ -2,9 +2,13 @@
 //
 // El juego que lo usa pone el paisaje (ambiente, obstáculos, premios, decorado). El molde pone la carrera:
 // carriles, salto, choques, esquives «por poco», sensación de velocidad y dificultad que sube con la distancia.
+//
+// La pista se arma al azar, salvo en un nivel de Aventura: ahí `J.nivel.recorrido` trae una pista fija, escrita a
+// mano, que se recorre a paso constante y termina en un arco de meta (ver recorrido.js).
 import { THREE } from '../nucleo.js';
-import { ambiente, suelo, ficha, azar, elige, suaviza, texPatron } from '../kit.js';
+import { ambiente, suelo, ficha, azar, elige, malla, suaviza, texPatron, toon } from '../kit.js';
 import { retira } from '../motor/recursos.js';
+import { DISTANCIA_A_LA_PRIMERA_FILA, leeRecorrido } from './recorrido.js';
 
 const CARRILES = [-2.4, 0, 2.4];
 const ALTURAS = [0, 1.7, 3.4];     // filas de quien vuela o nada
@@ -17,6 +21,7 @@ const REPITE_EL_SUELO = 20;        // veces que cabe su textura a lo largo y a l
 const DECORADO_CADA = 5;           // unidades de avance entre dos piezas de decorado
 const RAPIDEZ = { inicial: 12, maxima: 26, aumento: 0.22, dePaseo: 4 }; // unidades por segundo
 const FILAS_CADA = { alInicio: 14, minimo: 8 };
+const RELAMPAGO = { primeraFila: -30, obstaculos: 0.75 }; // partida breve: la pista ya viene poblada desde ahí y casi cada fila estorba
 const GRAVEDAD = 26;
 const IMPULSO_DE_SALTO = 9.5;
 const ANCHO_DE_CHOQUE = 1.05;      // distancia lateral a la que algo toca al jugador
@@ -25,7 +30,17 @@ const VENTANA_DE_ESQUIVE = 0.4;    // segundos: una maniobra hecha así de tarde
 const PUNTOS = { porUnidad: 0.5, premio: 10, aro: 30, porPoco: 15 };
 const PREMIOS_EN_FILA = 4;
 const SEPARACION_DE_PREMIOS = 2.2;
+const ALTURA_DE_UN_PREMIO = 0.8;   // sobre el suelo, para quien corre
+const ARCO_DE_META = { poste: 4.3, alto: 6.4, grosor: 0.32, colores: ['#ff6fa5', '#ffffff'] };
 const NUNCA = 99;                  // segundos «desde hace mucho»
+const VISTA_DEL_BOT = 16;          // unidades hacia adelante que mira el bot de las pruebas
+
+// Lo que cambia cada talento, por grado: [sin talento, activo, mejorado] (ver talentos.js).
+const SALTOS_EN_EL_AIRE = [0, 1, 1];           // alas, corriendo: doble salto
+const GRAVEDAD_AL_PLANEAR = [1, 1, 0.55];      // alas, corriendo: fracción de la gravedad al caer
+const AGILIDAD = { deLado: [14, 22, 28], deAltura: [10, 16, 20], bonoDeAro: [0, 0, 15] }; // alas al volar, aletas al nadar
+const ARRANQUE_VELOZ = [0, 4, 7];              // zancada: segundos de carrera imparable al empezar
+const CHISPA_DE_ARRANQUE = { color: ['#ff9f43', '#ffffff'], n: 1, vel: 1.2, gravedad: 0, vida: 0.5, tam: 0.22, forma: 'estrella' };
 
 const _punto = new THREE.Vector3();
 
@@ -40,7 +55,9 @@ const _punto = new THREE.Vector3();
  *   premio(J), animaPremio(o, t, dt) (por omisión gira), aro(J), ptsPremio, colorBrillo
  *   decorar(J, lado), decorY, decoradoOrientado: true si las piezas ya vienen giradas · extraEscena(J)
  *   borde: { crear(J, lado), cada, x }: piezas a la orilla de la pista (faroles, postes), una cada tantas unidades
- *   update(J, dt, t, { x, y, vel }): efectos propios del juego en cada cuadro
+ *   update(J, dt, t, { x, y, vel, distancia }): efectos propios del juego en cada cuadro
+ *   carrera: para una pista fija en la que la rapidez cambia y llegar no es ganar (un duelo de Aventura):
+ *     { factor(): por cuánto se multiplica la rapidez, alChocar(), alRecoger(tipo), alLlegar() }
  */
 export function corredor(J, cfg) {
   const m = J.m, escena = J.escena;
@@ -71,10 +88,22 @@ export function corredor(J, cfg) {
   if (montura) yo.g.add(montura);
   let carril = 1, fila = enElAire ? 1 : 0;
   let x = 0, altura = enElAire ? ALTURAS[1] : 0, velY = 0;
-  let rapidez = RAPIDEZ.inicial, distancia = 0, faltaParaFila = 10, faltaParaDecorado = 0;
+  // Con pista fija la rapidez es la del recorrido, de principio a fin; al azar, sube con la distancia.
+  const recorrido = J.nivel && J.nivel.recorrido
+    ? leeRecorrido(J.nivel.recorrido, { alturas: enElAire ? ALTURAS.length : 1, obstaculos: cfg.obstaculos.length })
+    : null;
+  const carrera = cfg.carrera || null;
+  let filasPuestas = 0, metaPuesta = false;   // lo que ya nació del recorrido
+  let rapidez = recorrido ? recorrido.rapidez : RAPIDEZ.inicial, distancia = 0, faltaParaFila = 10, faltaParaDecorado = 0;
+
+  // Talentos: alas para quien corre (doble salto y planeo) o vuela (agilidad), aletas para quien nada, zancada al arrancar.
+  const talento = J.talento;
+  const alas = enElAire ? 0 : talento.de('alas');
+  const agilidad = talento.de(cfg.modo === 'volar' ? 'alas' : cfg.modo === 'nadar' ? 'aletas' : null);
+  let saltosEnElAire = 0, arranque = 0; // `arranque`: segundos que le quedan a la carrera imparable
   /** Última maniobra de cada tipo: de dónde salió y hace cuánto, para reconocer un esquive de último momento. */
   const maniobra = { carrilAnterior: 1, desdeCarril: NUNCA, filaAnterior: fila, desdeFila: NUNCA, desdeSalto: NUNCA };
-  const estado = { x: 0, y: 0, vel: 0 }; // lo que recibe cfg.update; se reutiliza
+  const estado = { x: 0, y: 0, vel: 0, distancia: 0 }; // lo que recibe cfg.update; se reutiliza
 
   function cambiaDeCarril(paso) {
     const destino = Math.max(0, Math.min(2, carril + paso));
@@ -94,7 +123,11 @@ export function corredor(J, cfg) {
   }
   function sube() {
     if (enElAire) { cambiaDeFila(1); return; }
-    if (altura > 0.001) return;
+    if (altura > 0.001) {
+      if (saltosEnElAire >= SALTOS_EN_EL_AIRE[alas]) return;
+      saltosEnElAire++;
+      J.part.emite(_punto.set(x, altura + 0.4, 0), { color: [talento.ficha.color, '#ffffff'], n: 10, vel: 3, forma: 'estrella' });
+    }
     velY = IMPULSO_DE_SALTO;
     maniobra.desdeSalto = 0;
     J.son.fx('salto');
@@ -123,19 +156,22 @@ export function corredor(J, cfg) {
   J.luego(6.5, () => J.hud.ayuda(''));
 
   // ---------------------------------------------------------------- obstáculos, premios y decorado
-  const objetos = []; // { o, carril, fila, tipo: 'obstaculo' | 'premio' | 'aro', def, vivo, cruzo }
+  const objetos = []; // { o, carril, fila, tipo: 'obstaculo' | 'premio' | 'aro' | 'meta', def, vivo, cruzo }
   const decorado = [];
 
+  let zDeLaFila = Z_DE_ENTRADA; // dónde nace la fila que se está armando
+
   function coloca(o, enCarril, enFila, tipo, def = null, atras = 0) {
-    o.position.set(CARRILES[enCarril], enElAire ? ALTURAS[enFila] : o.position.y, Z_DE_ENTRADA - atras);
+    o.position.set(CARRILES[enCarril], enElAire ? ALTURAS[enFila] : o.position.y, zDeLaFila - atras);
     escena.add(o);
     objetos.push({ o, carril: enCarril, fila: enFila, tipo, def, vivo: true, cruzo: false });
   }
 
-  /** Una fila nueva: hasta dos obstáculos y, en un carril libre, un aro o una hilera de premios. */
-  function nuevaFila() {
+  /** Una fila nueva en `z`: hasta dos obstáculos y, en un carril libre, un aro o una hilera de premios. */
+  function nuevaFila(z = Z_DE_ENTRADA) {
+    zDeLaFila = z;
     const libres = [0, 1, 2];
-    const probabilidad = Math.min(0.75, 0.35 + distancia / 1500);
+    const probabilidad = J.breve ? RELAMPAGO.obstaculos : Math.min(0.75, 0.35 + distancia / 1500);
     const cuantos = Math.random() < probabilidad ? (Math.random() < 0.35 ? 2 : 1) : 0;
     for (let i = 0; i < cuantos; i++) {
       const enCarril = libres.splice(Math.floor(Math.random() * libres.length), 1)[0];
@@ -145,11 +181,57 @@ export function corredor(J, cfg) {
     if (!libres.length) return;
     const enCarril = elige(libres), enFila = enElAire ? Math.floor(Math.random() * 3) : 0;
     if (cfg.aro && Math.random() < 0.3) { coloca(cfg.aro(J), enCarril, enFila, 'aro'); return; }
+    ponPremios(enCarril, enFila, () => ALTURA_DE_UN_PREMIO + (Math.random() < 0.2 ? 1.6 : 0)); // algunos piden salto
+  }
+
+  /** Una hilera de premios, uno detrás de otro. `alturaEnElSuelo()` dice a qué altura va cada uno si se corre. */
+  function ponPremios(enCarril, enFila, alturaEnElSuelo = () => ALTURA_DE_UN_PREMIO) {
     for (let k = 0; k < PREMIOS_EN_FILA; k++) {
       const premio = cfg.premio ? cfg.premio(J) : ficha(0.38);
-      if (!enElAire) premio.position.y = 0.8 + (Math.random() < 0.2 ? 1.6 : 0); // algunos piden salto
+      if (!enElAire) premio.position.y = alturaEnElSuelo();
       coloca(premio, enCarril, enFila, 'premio', null, k * SEPARACION_DE_PREMIOS);
     }
+  }
+
+  /** Una fila de la pista fija, en `z`: lo que diga el recorrido, sin azar. */
+  function filaDelRecorrido(cosas, z) {
+    zDeLaFila = z;
+    for (const cosa of cosas) {
+      if (cosa.tipo === 'premio') ponPremios(cosa.carril, cosa.altura);
+      else if (cosa.tipo === 'aro') coloca(cfg.aro(J), cosa.carril, cosa.altura, 'aro');
+      else coloca(cfg.obstaculos[cosa.numero].crear(J), cosa.carril, cosa.altura, 'obstaculo', cfg.obstaculos[cosa.numero]);
+    }
+  }
+
+  /** El arco que cierra la pista fija: dos postes y un travesaño a rayas, por encima de quien vuela. */
+  function arcoDeMeta() {
+    const arco = new THREE.Group(), [color, claro] = ARCO_DE_META.colores;
+    for (const lado of [-1, 1]) arco.add(malla('cil', toon(color), [lado * ARCO_DE_META.poste, ARCO_DE_META.alto / 2, 0], [ARCO_DE_META.grosor, ARCO_DE_META.alto, ARCO_DE_META.grosor]));
+    const tramos = 8, ancho = (ARCO_DE_META.poste * 2) / tramos;
+    for (let i = 0; i < tramos; i++) {
+      arco.add(malla('caja', toon(i % 2 ? claro : color), [-ARCO_DE_META.poste + ancho * (i + 0.5), ARCO_DE_META.alto, 0], [ancho, 0.7, ARCO_DE_META.grosor]));
+    }
+    return arco;
+  }
+
+  /** Hace nacer lo que sigue de la pista fija: cada fila, y al final la meta, cuando le toca pasar por la entrada. */
+  function sigueElRecorrido() {
+    const zDe = (numero) => distancia - (DISTANCIA_A_LA_PRIMERA_FILA + numero * recorrido.cada);
+    for (; filasPuestas < recorrido.filas.length && zDe(filasPuestas) >= Z_DE_ENTRADA; filasPuestas++) {
+      filaDelRecorrido(recorrido.filas[filasPuestas], zDe(filasPuestas));
+    }
+    if (metaPuesta || filasPuestas < recorrido.filas.length || zDe(filasPuestas) < Z_DE_ENTRADA) return;
+    metaPuesta = true;
+    const arco = arcoDeMeta();
+    arco.position.set(0, pisoY, zDe(filasPuestas));
+    escena.add(arco);
+    objetos.push({ o: arco, carril: 1, fila: 0, tipo: 'meta', def: null, vivo: true, cruzo: false });
+  }
+
+  /** Quien juega cruzó el arco: la pista se acabó. En un duelo, quien manda la carrera decide qué significa. */
+  function llega() {
+    if (carrera) carrera.alLlegar();
+    J.fin('meta');
   }
 
   function decora(z = Z_DEL_DECORADO + azar(-4, 4)) {
@@ -209,20 +291,42 @@ export function corredor(J, cfg) {
   function recoge(objeto) {
     const o = objeto.o;
     objeto.vivo = false;
+    if (carrera) carrera.alRecoger(objeto.tipo);
+    // Un nivel dice si su meta cuenta aros o premios.
+    const daElPaso = () => { if (recorrido && J.nivel.cuenta === objeto.tipo) J.paso(); };
     J.acierto();
     if (objeto.tipo === 'aro') {
-      J.sumar(PUNTOS.aro, o.position);
+      J.sumar(PUNTOS.aro + AGILIDAD.bonoDeAro[agilidad], o.position);
       J.son.fx('brillo');
       J.part.emite(o.position, { color: ['#ff6fa5', '#b197fc', '#ffffff'], n: 24, vel: 5, forma: 'estrella' });
+      daElPaso();
       return;
     }
     J.sumar(cfg.ptsPremio || PUNTOS.premio);
     J.son.fx('punto');
     J.part.emite(o.position, { color: cfg.colorBrillo || ['#ffd23f', '#fff6bf'], n: 8, vel: 3, forma: 'estrella' });
     o.visible = false;
+    daElPaso();
   }
 
   const animaPremio = cfg.animaPremio || ((o, t, dt) => { o.rotation.y += dt * 4; });
+
+  // Para las pruebas: quitarse de lo que estorba y, si el camino está libre, ir por el premio más cercano.
+  J.bot = () => {
+    const cerca = objetos.filter((objeto) => objeto.vivo && objeto.o.position.z > -VISTA_DEL_BOT && objeto.o.position.z < 1);
+    const estorba = (enCarril) => cerca.some((objeto) => objeto.tipo === 'obstaculo' && objeto.carril === enCarril && (!enElAire || objeto.fila === fila));
+    const toque = (nx, ny) => ({ x: ((nx + 1) / 2) * m.ancho, y: ((1 - ny) / 2) * m.alto });
+    const haciaElCarril = (destino) => toque(destino < carril ? -0.8 : 0.8, 0);
+    if (estorba(carril)) {
+      const libre = [carril - 1, carril + 1].find((vecino) => vecino >= 0 && vecino <= 2 && !estorba(vecino));
+      return libre == null ? null : haciaElCarril(libre);
+    }
+    let premio = null;
+    for (const objeto of cerca) if (objeto.tipo !== 'obstaculo' && (!premio || objeto.o.position.z > premio.o.position.z)) premio = objeto;
+    if (!premio) return null;
+    if (premio.carril !== carril) return estorba(carril + Math.sign(premio.carril - carril)) ? null : haciaElCarril(premio.carril);
+    return enElAire && premio.fila !== fila ? toque(0, premio.fila > fila ? 0.5 : -0.5) : null;
+  };
 
   function mueveObjetos(avance, dt, t) {
     for (let i = objetos.length - 1; i >= 0; i--) {
@@ -230,9 +334,13 @@ export function corredor(J, cfg) {
       o.position.z += avance;
       if (objeto.tipo === 'premio') animaPremio(o, t, dt);
       else if (objeto.tipo === 'aro') o.rotation.z += dt;
-      else if (objeto.def.anima) objeto.def.anima(o, t, dt);
+      else if (objeto.tipo === 'obstaculo' && objeto.def.anima) objeto.def.anima(o, t, dt);
       if (o.position.z > Z_DE_SALIDA) { retira(o); objetos.splice(i, 1); continue; }
       if (!objeto.vivo || !J.jugando) continue;
+      if (objeto.tipo === 'meta') {
+        if (o.position.z > 0) { objeto.vivo = false; llega(); }
+        continue;
+      }
 
       const esObstaculo = objeto.tipo === 'obstaculo';
       if (esObstaculo && !objeto.cruzo && o.position.z > 0) {
@@ -242,18 +350,40 @@ export function corredor(J, cfg) {
       const largo = esObstaculo ? (objeto.def.largo || LARGO_DE_CHOQUE) : LARGO_DE_CHOQUE;
       const loToca = Math.abs(o.position.z) < largo && Math.abs(o.position.x - x) < ANCHO_DE_CHOQUE && coincideEnAltura(objeto);
       if (!loToca) continue;
-      if (!esObstaculo) recoge(objeto);
-      else if (J.golpe(_punto.set(o.position.x, altura + 0.8, o.position.z))) { objeto.vivo = false; o.visible = false; }
+      if (!esObstaculo) { recoge(objeto); continue; }
+      // Un choque: en pleno arranque veloz o con el talento Fuerza, el que sale volando es el obstáculo.
+      const choque = _punto.set(o.position.x, altura + 0.8, o.position.z);
+      if (arranque > 0) J.part.emite(choque, { color: ['#ff9f43', '#ffffff'], n: 14, vel: 6, forma: 'estrella' });
+      else if (!J.rompe(choque) && !J.golpe(choque)) continue;
+      else if (carrera) carrera.alChocar();
+      objeto.vivo = false;
+      o.visible = false;
     }
   }
 
   return {
+    empieza() {
+      arranque = ARRANQUE_VELOZ[talento.de('zancada')];
+      if (arranque > 0) J.hud.aviso('¡Arranque veloz!', 'oro');
+      if (recorrido) { sigueElRecorrido(); return; }
+      if (!J.breve) return;
+      // Sin tramo de calentamiento: lo primero llega a los dos segundos y no a los ocho.
+      let z = RELAMPAGO.primeraFila;
+      for (; z > Z_DE_ENTRADA; z -= FILAS_CADA.alInicio) nuevaFila(z);
+      faltaParaFila = Z_DE_ENTRADA - z; // la que sigue nace cuando le toca pasar por la entrada
+    },
     update(dt, t) {
-      const avanza = J.jugando ? rapidez : (J.terminado ? 0 : RAPIDEZ.dePaseo);
+      const enArranque = J.jugando && arranque > 0;
+      const rapidezDeAhora = enArranque ? RAPIDEZ.maxima : rapidez * (carrera ? carrera.factor() : 1);
+      const avanza = J.jugando ? rapidezDeAhora : (J.terminado ? 0 : RAPIDEZ.dePaseo);
       const avance = avanza * dt;
-      const empuje = J.jugando ? (rapidez - RAPIDEZ.inicial) / (RAPIDEZ.maxima - RAPIDEZ.inicial) : 0; // 0 a 1
+      const empuje = J.jugando ? Math.max(0, Math.min(1, (rapidezDeAhora - RAPIDEZ.inicial) / (RAPIDEZ.maxima - RAPIDEZ.inicial))) : 0;
+      if (enArranque) {
+        arranque -= dt;
+        if (Math.random() < dt * 30) J.part.emite(_punto.set(x + azar(-0.4, 0.4), altura + 0.3, 0.6), CHISPA_DE_ARRANQUE);
+      }
       if (J.jugando) {
-        rapidez = Math.min(RAPIDEZ.maxima, rapidez + RAPIDEZ.aumento * dt);
+        if (!recorrido) rapidez = Math.min(RAPIDEZ.maxima, rapidez + RAPIDEZ.aumento * dt);
         distancia += avance;
         J.sumar(avance * PUNTOS.porUnidad);
         maniobra.desdeCarril += dt;
@@ -264,12 +394,12 @@ export function corredor(J, cfg) {
       texPista.offset.y = (texPista.offset.y + avance / 5) % 1;
 
       // Jugador
-      x = suaviza(x, CARRILES[carril], 14, dt);
-      if (enElAire) altura = suaviza(altura, ALTURAS[fila], 10, dt);
+      x = suaviza(x, CARRILES[carril], AGILIDAD.deLado[agilidad], dt);
+      if (enElAire) altura = suaviza(altura, ALTURAS[fila], AGILIDAD.deAltura[agilidad], dt);
       else {
-        velY -= GRAVEDAD * dt;
+        velY -= GRAVEDAD * (velY < 0 ? GRAVEDAD_AL_PLANEAR[alas] : 1) * dt;
         altura = Math.max(0, altura + velY * dt);
-        if (altura === 0) velY = 0;
+        if (altura === 0) { velY = 0; saltosEnElAire = 0; }
       }
       const ladeo = (CARRILES[carril] - x) * 0.12;
       yo.g.position.set(x, 0, 0);
@@ -285,7 +415,8 @@ export function corredor(J, cfg) {
       if (m.sol) { m.sol.position.set(x + 8, 18, 10); m.sol.target.position.set(x, 0, -6); }
 
       // Lo que viene
-      if (J.jugando) {
+      if (J.jugando && recorrido) sigueElRecorrido();
+      else if (J.jugando) {
         faltaParaFila -= avance;
         if (faltaParaFila <= 0) { nuevaFila(); faltaParaFila = Math.max(FILAS_CADA.minimo, FILAS_CADA.alInicio - distancia / 300); }
       }
@@ -303,7 +434,7 @@ export function corredor(J, cfg) {
       mueveObjetos(avance, dt, t);
 
       if (cfg.update) {
-        estado.x = x; estado.y = altura; estado.vel = avanza;
+        estado.x = x; estado.y = altura; estado.vel = avanza; estado.distancia = distancia;
         cfg.update(J, dt, t, estado);
       }
     },

@@ -5,13 +5,16 @@ export const espera = (ms) => new Promise((resuelve) => setTimeout(resuelve, ms)
 
 const ESQUELETO = `
 <div class="hud-sup">
+  <div class="chip" id="h-marcha" hidden></div>
+  <div class="chip" id="h-reto" hidden><span></span><i><b></b><u hidden></u></i></div>
   <div class="chip" id="h-pts"><i>★</i><b>0</b></div>
   <div class="chip racha" id="h-racha" hidden><i>✦</i><b></b></div>
   <div class="chip" id="h-extra" hidden></div>
   <div class="chip" id="h-tiempo" hidden><i>⏱</i><b>0</b></div>
   <div class="chip" id="h-vidas" hidden></div>
+  <div class="chip" id="h-talento" hidden></div>
 </div>
-<div id="h-portada" hidden><b></b><p></p></div>
+<div id="h-portada" hidden><b></b><p></p><small></small></div>
 <div id="h-centro"></div>
 <div id="h-aviso"></div>
 <div id="h-ayuda"></div>
@@ -21,6 +24,13 @@ const ESQUELETO = `
 <div id="h-menu" hidden></div>`;
 
 const numero = (n) => Math.floor(n).toLocaleString('es-MX');
+const ESTRELLAS_DE_UN_NIVEL = 3;
+
+/** El renglón de estrellas de un nivel de Aventura: las ganadas, encendidas. */
+function estrellasGanadas(ganadas) {
+  const estrellas = Array.from({ length: ESTRELLAS_DE_UN_NIVEL }, (_, i) => '<i' + (i < ganadas ? ' class="si"' : '') + '>★</i>').join('');
+  return '<p class="estrellas" role="img" aria-label="' + ganadas + ' de ' + ESTRELLAS_DE_UN_NIVEL + ' estrellas">' + estrellas + '</p>';
+}
 const siNo = (valor) => (valor ? 'Sí' : 'No');
 
 export class Hud {
@@ -82,6 +92,57 @@ export class Hud {
     chip.innerHTML = html || '';
   }
 
+  /** El talento con el que se juega esta partida. `ficha`: { nombre, color, icono }; sin ella, el chip se quita. */
+  talento(ficha) {
+    const chip = this.$('#h-talento');
+    chip.hidden = !ficha;
+    chip.textContent = '';
+    if (!ficha) return;
+    const icono = document.createElement('img'), nombre = document.createElement('b');
+    icono.src = '../' + ficha.icono;   // la página del juego vive en juegos3d/ y los iconos en img/ del sitio
+    icono.alt = '';
+    nombre.textContent = ficha.nombre;
+    chip.style.setProperty('--talento', ficha.color);
+    chip.append(icono, nombre);
+  }
+
+  /**
+   * La meta de la partida (reto.js): la frase y una barra con lo que se lleva. Sin texto, se quita.
+   * Con meta a la vista, el marcador de puntos del juego se guarda: lo que cuenta es la barra. `conPuntos` lo deja
+   * (un nivel de Aventura: la meta da la primera estrella y los puntos, las otras dos).
+   */
+  reto(texto, { conPuntos = false } = {}) {
+    const chip = this.$('#h-reto');
+    chip.hidden = !texto;
+    this.raiz.classList.toggle('con-reto', !!texto && !conPuntos);
+    this.rivalEnElReto(null);
+    chip.querySelector('span').textContent = texto || '';
+    this._avanceVisto = null;
+    this.avanceDelReto(0);
+  }
+
+  /** Lo que se lleva de algo más largo que una partida (la Escalada: piso, fallos y puntos). Sin nada, se quita. */
+  marcha(html) {
+    const chip = this.$('#h-marcha');
+    chip.hidden = !html;
+    chip.innerHTML = html || '';
+  }
+
+  /** Llena la barra de la meta: `fraccion` va de 0 a 1. */
+  avanceDelReto(fraccion) {
+    const centesimas = Math.round(100 * Math.max(0, Math.min(1, fraccion)));
+    if (centesimas === this._avanceVisto) return;
+    this._avanceVisto = centesimas;
+    this.$('#h-reto b').style.transform = 'scaleX(' + centesimas / 100 + ')';
+  }
+
+  /** Una marca sobre la barra de la meta: por dónde va el rival de un duelo, de 0 a 1. Con null, se quita. */
+  rivalEnElReto(fraccion) {
+    const marca = this.$('#h-reto u');
+    marca.hidden = fraccion == null;
+    if (fraccion != null) marca.style.left = Math.round(1000 * Math.max(0, Math.min(1, fraccion))) / 10 + '%';
+  }
+
   // ------------------------------------------------------------ avisos
 
   ayuda(texto) {
@@ -116,13 +177,17 @@ export class Hud {
 
   // ------------------------------------------------------------ portada, cuenta, pausa y final
 
-  /** Portada viva: el título va abajo, sobre el escenario en movimiento, sin taparlo. */
-  portada(titulo, ayuda) {
+  /**
+   * Portada viva: el título va abajo, sobre el escenario en movimiento, sin taparlo.
+   * `nota` es un renglón aparte, debajo de la ayuda: lo que hace el talento de la criatura en este juego.
+   */
+  portada(titulo, ayuda, nota) {
     const caja = this.$('#h-portada');
     caja.hidden = !titulo;
     this.raiz.classList.toggle('en-portada', !!titulo);   // mientras se ve, la pista de cómo jugar espera su turno
     caja.querySelector('b').textContent = titulo || '';
     caja.querySelector('p').textContent = ayuda || '';
+    caja.querySelector('small').textContent = nota || '';
   }
 
   /** Cuenta «3, 2, 1, ¡Ya!». `sigue()` deja de ser cierto si la partida se canceló a media cuenta. */
@@ -185,11 +250,14 @@ export class Hud {
   }
 
   /**
-   * Tarjeta final. `datos`: { titulo, puntos (o null), mitopuntos, hasta (bool), nota, foto (URL o null) }.
+   * Tarjeta final. `datos`: { titulo, detalle (un renglón bajo el título), estrellas (de 0 a 3, en un nivel de
+   * Aventura), puntos (o null), mitopuntos, hasta (bool), nota, foto (URL o null) }.
    * @param {() => void} alRepetir «Jugar otra vez»
    */
   tarjetaFinal(datos, alRepetir) {
     const partes = ['<div class="tarjeta fin"><b>' + datos.titulo + '</b>'];
+    if (datos.detalle) partes.push('<p class="detalle">' + datos.detalle + '</p>');
+    if (datos.estrellas != null) partes.push(estrellasGanadas(datos.estrellas));
     if (datos.foto) partes.push('<a class="foto" download="mitopia-foto.jpg" href="' + datos.foto + '" title="Guardar la foto"><img alt="Foto de tu partida" src="' + datos.foto + '"><span>Guardar foto</span></a>');
     if (datos.puntos != null) partes.push('<p class="pts">' + numero(datos.puntos) + ' puntos</p>');
     if (datos.mitopuntos > 0) partes.push('<p class="mp"><span class="moneda"></span> ' + (datos.hasta ? 'hasta ' : '') + numero(datos.mitopuntos) + ' Mitopuntos</p>');
@@ -207,6 +275,9 @@ export class Hud {
     this.vidas(null);
     this.racha(0);
     this.extra('');
+    this.talento(null);
+    this.marcha('');
+    this.reto('');
     this.ayuda('');
     this.centro('');
     this.portada('');

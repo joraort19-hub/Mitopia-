@@ -11,6 +11,9 @@ const CARGA_POR_SEGUNDO = 0.75;
 const ALTURA_DE_PIE = 0.2;
 const RADIO_DEL_CENTRO = 0.28;    // caer así de cerca del centro da puntos dobles
 const PUNTOS = { columna: 20, centro: 40, estrella: 25 };
+const MARGEN_DE_LA_ORILLA = 0.15; // cuánto más allá del radio de la columna todavía se cae en ella
+// Talento Alas, por grado: [sin talento, activo, mejorado]: distancia extra desde la que planea hasta la columna.
+const ALCANCE_DEL_PLANEO = [0, 0.5, 0.9];
 const CIELO = ['#4f9dff', '#d6ecff', '#fff7e0'];
 const COLORES_DE_COLUMNA = ['#ffd23f', '#ff8fc5', '#8fd3ff', '#b197fc'];
 const ESTILO_DE_BARRA = 'position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:40%;height:3.4vmin;border-radius:99px;background:rgba(255,255,255,.85);border:.5vmin solid #fff;overflow:hidden;box-shadow:0 .6vmin 0 rgba(74,53,82,.25)';
@@ -73,6 +76,7 @@ export function iniciar(J) {
     yo.apretar(1);
     const alCentro = Math.abs(columna.x - x) < RADIO_DEL_CENTRO;
     J.sumar(alCentro ? PUNTOS.centro : PUNTOS.columna, _punto.set(x, 1.6, 0));
+    J.paso();
     J.son.fx(alCentro ? 'brillo' : 'punto');
     if (alCentro) { J.acierto(); J.hud.aviso('¡Al centro!', 'oro'); } else J.fallo();
     J.part.emite(_punto.set(x, 0.3, 0), { color: alCentro ? ['#ffd23f', '#ffffff'] : ['#ffffff'], n: alCentro ? 18 : 8, vel: 3, forma: 'estrella' });
@@ -96,9 +100,16 @@ export function iniciar(J) {
       x = desde + (hasta - desde) * k;
       y = ALTURA_DE_PIE + Math.sin(k * Math.PI) * (1.2 + distancia * 0.35);
     });
-    const destino = columnas.find((columna) => columna !== columnas[actual] && Math.abs(columna.x - hasta) < columna.radio + 0.15);
+    const alAlcance = (margen) => columnas.find((columna) => columna !== columnas[actual] && Math.abs(columna.x - hasta) < columna.radio + margen);
+    const destino = alAlcance(MARGEN_DE_LA_ORILLA);
+    const planeando = destino ? null : alAlcance(MARGEN_DE_LA_ORILLA + ALCANCE_DEL_PLANEO[J.talento.de('alas')]);
     if (destino) aterrizaEn(destino);
-    else {
+    else if (planeando) { // talento Alas: no llegó (o se pasó) por poco, y planea hasta la orilla de la columna
+      const orilla = planeando.x + Math.sign(hasta - planeando.x) * (planeando.radio - 0.1);
+      J.hud.aviso('¡Planeo!', 'oro');
+      await J.anima(0.3, (k) => { x = hasta + (orilla - hasta) * k; y = ALTURA_DE_PIE + (1 - k) * 0.5; });
+      aterrizaEn(planeando);
+    } else {
       await J.anima(0.5, (k) => { y = ALTURA_DE_PIE - k * 6; }); // cae y vuelve a la columna de la que saltó
       J.golpe(_punto.set(x, 0, 0));
       x = columnas[actual].x;

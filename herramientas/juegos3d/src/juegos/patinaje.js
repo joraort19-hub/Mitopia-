@@ -10,6 +10,10 @@ const RAYA_DE_PATIN = { separacion: 0.24, ancho: 0.07, color: '#ffffff', fuerza:
 /** Nevada ligera sobre la laguna y el bosque que la rodea. */
 const NEVADA_LIGERA = { copos: 22, viento: -0.8, caida: -2.2, ancho: 14, alturas: [5, 11], fondo: [-12, 8] };
 const HIELO_RASPADO = { color: '#ffffff', n: 1, vel: 0.5, gravedad: 0, vida: 0.6, tam: 0.25, normal: true, brillo: 1 };
+// Cómo se desliza la criatura. Con el talento Aletas controla mejor: los valores van por grado, [sin talento, activo, mejorado].
+const EMPUJE = [14, 19, 23];          // aceleración hacia donde se le pide ir
+const DESLIZ = [0.55, 0.4, 0.3];      // fracción de la velocidad que conserva cada segundo: menos es más agarre
+const RAPIDEZ_MAXIMA = [8, 8, 9.5];
 export const meta = { titulo: 'Patinaje en la laguna', ayuda: 'Patina sobre la laguna congelada: junta las estrellas y no caigas en las grietas del hielo.', tiempo: 60, vidas: 3, factor: 12, tope: 30000, musica: [[0, 4, 7, 11, 12, 11, 7, 4], 392, 104] };
 export function iniciar(J) {
   const m = J.m, e = J.escena, R = 8.5;
@@ -23,6 +27,7 @@ export function iniciar(J) {
   const yo = J.criatura(J.texPet, 1.5);
   const pos = new THREE.Vector2(0, 0), vel = new THREE.Vector2();
   const estrellas = [], grietas = [];
+  const aletas = J.talento.de('aletas');
   let prox = 0, gProx = 4, t0 = 0;
   const ponEstrella = () => { const s = estrellaGema(elige(['#ffd23f', '#ff8fc5', '#8fd3ff']), 0.45); const a = azar(0, 6.28), r = azar(0, R - 1); s.position.set(Math.cos(a) * r, 0.7, Math.sin(a) * r); e.add(s); estrellas.push(s); };
   const ponGrieta = () => { const g = new THREE.Group(); const c = malla('cil', toon('#2f6f9f'), [0, 0.03, 0], [1, 0.02, 1], false); g.add(c); for (let i = 0; i < 6; i++) { const l = malla('caja', toon('#ffffff'), [0, 0.04, 0], [0.06, 0.02, azar(0.8, 1.6)], false); l.rotation.y = i; g.add(l); } let a, r, ok = false, k = 0; while (!ok && k++ < 20) { a = azar(0, 6.28); r = azar(1.5, R - 1.2); ok = Math.hypot(Math.cos(a) * r - pos.x, Math.sin(a) * r - pos.y) > 3; } g.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); g.scale.setScalar(0.01); e.add(g); grietas.push({ g, t: 0, vida: azar(7, 11) }); };
@@ -38,7 +43,7 @@ export function iniciar(J) {
         const k = J.ent.k; if (k.izq) acc.x -= 1; if (k.der) acc.x += 1; if (k.arriba) acc.y -= 1; if (k.abajo) acc.y += 1;
         if (J.ent.puntero.abajo) { if (m.rayo(J.ent.puntero.nx, J.ent.puntero.ny).ray.intersectPlane(plano, tmp)) { acc.set(tmp.x - pos.x, tmp.z - pos.y); if (acc.length() > 1) acc.normalize(); } }
       }
-      vel.addScaledVector(acc, 14 * dt); vel.multiplyScalar(Math.pow(0.55, dt)); if (vel.length() > 8) vel.setLength(8);
+      vel.addScaledVector(acc, EMPUJE[aletas] * dt); vel.multiplyScalar(Math.pow(DESLIZ[aletas], dt)); if (vel.length() > RAPIDEZ_MAXIMA[aletas]) vel.setLength(RAPIDEZ_MAXIMA[aletas]);
       pos.addScaledVector(vel, dt);
       if (pos.length() > R) { pos.setLength(R); const n = _borde.copy(pos).normalize(); vel.sub(n.multiplyScalar(2 * vel.dot(n))).multiplyScalar(0.6); J.son.fx('tic'); }
       raya.pisa(pos.x, pos.y); nieva(dt);

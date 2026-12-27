@@ -3,30 +3,61 @@
 // Una partida nace al empezar a jugar y muere al terminar o al reiniciar. Todo lo que el juego deja pendiente
 // (temporizadores, esperas) vive aquí y corre con el reloj del juego, así que se detiene en pausa y desaparece
 // con la partida: «Otra vez» puede arrancar una nueva sin recargar la página.
+//
+// Una partida puede traer un reto (ver reto.js): una meta que, al lograrse o perderse, la termina antes de tiempo.
+// En un nivel de Aventura solo la termina perderla: lograda la meta, se sigue jugando por puntos hasta el final.
+// Con reto no hay vidas: la partida se gana o se pierde por su meta, y un golpe solo cuesta lo que la meta diga.
 import { THREE } from './nucleo.js';
 import { Criatura } from './kit.js';
 import { CAPAS_MAXIMAS } from './motor/sonido.js';
+import { creaReto } from './reto.js';
+import { creaTalento } from './talentos.js';
 
 const INVENCIBLE_TRAS_GOLPE = 1.2;  // segundos sin recibir otro golpe
 const ACIERTOS_POR_NIVEL_DE_RACHA = 5;
 const TOPE_DE_PREMIO = 30000;
 
-const _puntoDeGolpe = new THREE.Vector3();
+// Talentos que valen igual en cualquier juego al que le convengan. Los valores van por grado: [sin talento, activo, mejorado].
+const SEGUNDOS_DE_MEMORIA = [0, 6, 10];         // tiempo extra en los juegos con reloj
+const GOLPES_QUE_PARA_LA_FUERZA = [0, 1, 2];    // en los juegos con vidas, los primeros golpes los recibe el obstáculo
+const ESTELA_CADA = 0.2;                        // segundos entre dos chispas de la estela (vínculo nivel 6)
+
+const _puntoDeGolpe = new THREE.Vector3(), _puntoDeEstela = new THREE.Vector3();
+
+/** Mitopuntos que valen esos puntos en un juego: su factor, redondeado a 50 y con su tope. */
+export function premioPorPuntos(puntos, meta) {
+  return Math.min(meta.tope ?? TOPE_DE_PREMIO, Math.round((puntos * (meta.factor ?? 10)) / 50) * 50);
+}
 
 /**
  * @param {object} c contexto: { id, motor, datos, modulo, texPet, duracion (segundos o null), alTerminar(resultado) }
+ *   y, para una partida con meta: reto ({ tipo, cuanto }, ver reto.js), breve (true si dura pocos segundos) y
+ *   nivel (lo propio de un nivel de Aventura: su pista fija y lo que cada juego necesite; ver datos/aventuras.json)
+ *   `alTerminar` recibe { motivo, puntos, mitopuntos, extra } y, si había reto, reto: { logrado, sobra (segundos) }
  */
 export function creaPartida(c) {
   const m = c.motor, meta = c.modulo.meta || {};
   const pendientes = [];   // temporizadores: { falta, hacer }
   const animaciones = [];  // movimientos en curso: { transcurrido, dura, paso, alTerminar }
+  const talento = creaTalento({
+    juego: c.id, especie: (c.datos.pet || {}).species, vinculo: c.datos.vinculo, sinTalento: c.datos.sinTalento === true,
+  });
+  const chispaDeEstela = talento.brilla ? { color: [talento.ficha.color, '#ffffff'], n: 1, vel: 0.7, gravedad: -0.6, vida: 0.7, tam: 0.16, forma: 'estrella' } : null;
+  const duracion = c.duracion ?? meta.tiempo ?? null;
+  const reto = c.reto ? creaReto(c.reto) : null;
+  let golpesQueParaLaFuerza = GOLPES_QUE_PARA_LA_FUERZA[talento.de('fuerza')], faltaParaEstela = 0;
+  let metaCelebrada = false;   // en un nivel de Aventura, la meta ya se logró y se sigue jugando por puntos
 
   const J = {
     id: c.id, m, son: m.son, hud: m.hud, ent: m.ent, escena: m.escena, camara: m.camara, cine: m.cine, part: m.particulas,
     datos: c.datos, meta, THREE, texPet: c.texPet,
+    talento,            // con qué talento entra la criatura y cuánto cuenta en este juego (ver talentos.js)
+    reto,               // la meta de esta partida, o null: una partida normal se juega por puntos (ver reto.js)
+    breve: c.breve === true, // dura pocos segundos (un piso de la Escalada): el juego entra en acción sin calentamiento
+    nivel: c.nivel ?? null,  // la pista fija de un nivel de Aventura, o null: una partida normal arma la suya al azar
     puntos: 0,
-    vidas: meta.vidas ?? null,
-    restante: c.duracion ?? meta.tiempo ?? null,
+    vidas: reto ? null : meta.vidas ?? null,
+    restante: duracion == null ? null : duracion + SEGUNDOS_DE_MEMORIA[talento.de('memoria')],
     jugando: false,
     terminado: false,
     viva: true,
@@ -52,6 +83,17 @@ export function creaPartida(c) {
         const p = m.aPantalla(pos);
         m.hud.flotaEn((n > 0 ? '+' : '') + n, p.x, p.y, n < 0 ? 'mal' : '');
       }
+      if (reto) { reto.alSumar(J.puntos); revisaElReto(); }
+    },
+
+    /**
+     * Un paso más en lo propio del juego: una gelatina apilada, una columna saltada, un metro subido (o una fracción).
+     * Solo le importa a un reto de pasos (ver reto.js); en una partida normal no hace nada.
+     */
+    paso(cuantos = 1) {
+      if (!J.jugando || !reto) return;
+      reto.alDarPasos(cuantos);
+      revisaElReto();
     },
 
     /** Un acierto más en la racha: enciende el medidor y suma capas a la música. */
@@ -62,6 +104,7 @@ export function creaPartida(c) {
       if (nivel > m.son.capas) m.son.fx('racha');
       m.son.capas = nivel;
       m.hud.racha(J.racha, nivel);
+      if (reto) { reto.alAcertar(); revisaElReto(); }
     },
 
     /** Se rompe la racha. */
@@ -69,11 +112,32 @@ export function creaPartida(c) {
       J.racha = 0;
       m.son.capas = 0;
       m.hud.racha(0);
+      if (reto) { reto.alFallar(); revisaElReto(); }
+    },
+
+    /**
+     * Talento Fuerza: el golpe lo recibe el obstáculo. Devuelve si lo paró; cada partida para uno o dos.
+     * `golpe` ya lo intenta en los juegos con vidas; un juego lo llama aparte cuando además quiere quitar el obstáculo.
+     */
+    rompe(pos) {
+      if (!J.jugando || J.invencible > 0 || golpesQueParaLaFuerza <= 0) return false;
+      golpesQueParaLaFuerza--;
+      J.invencible = INVENCIBLE_TRAS_GOLPE;
+      m.son.fx('golpe');
+      m.cine.impacto(0.4);
+      m.hud.aviso('¡Fuerza!', 'oro');
+      if (J.protagonista) J.protagonista.apretar(1);
+      if (pos) {
+        m.particulas.emite(pos, { color: [talento.ficha.color, '#ffffff'], n: 22, vel: 6, forma: 'estrella' });
+        m.particulas.anillo(_puntoDeGolpe.copy(pos), talento.ficha.color, 2.6);
+      }
+      return true;
     },
 
     /** Golpe al jugador. Devuelve si contó (tras un golpe hay un instante de invencibilidad). */
     golpe(pos) {
       if (!J.jugando || J.invencible > 0) return false;
+      if (J.vidas != null && J.rompe(pos)) return false;
       J.invencible = INVENCIBLE_TRAS_GOLPE;
       J.fallo();
       m.son.fx('golpe');
@@ -88,6 +152,7 @@ export function creaPartida(c) {
         m.hud.vidas(J.vidas, meta.vidas);
         if (J.vidas <= 0) J.fin();
       }
+      if (reto) { reto.alChocar(); revisaElReto(); }
       return true;
     },
 
@@ -97,10 +162,13 @@ export function creaPartida(c) {
       J.terminado = true;
       J.jugando = false;
       const puntos = Math.floor(J.puntos);
-      const mitopuntos = c.modulo.premio
-        ? c.modulo.premio(puntos, J)
-        : Math.min(meta.tope ?? TOPE_DE_PREMIO, Math.round((puntos * (meta.factor ?? 10)) / 50) * 50);
-      c.alTerminar({ motivo, puntos, mitopuntos, extra: J.extraFin || {} });
+      const mitopuntos = c.modulo.premio ? c.modulo.premio(puntos, J) : premioPorPuntos(puntos, meta);
+      const resultado = { motivo, puntos, mitopuntos, extra: J.extraFin || {} };
+      if (reto) {
+        reto.alAcabar(motivo);
+        resultado.reto = { logrado: reto.logrado, sobra: Math.max(0, J.restante ?? 0) };
+      }
+      c.alTerminar(resultado);
     },
 
     /** Hace algo dentro de `segundos` de juego. Si la partida termina antes, no se hace. */
@@ -126,9 +194,20 @@ export function creaPartida(c) {
     /** Lo llama el bucle en cada cuadro, antes de la lógica del juego. */
     avanza(dt) {
       if (J.invencible > 0) J.invencible -= dt;
+      if (chispaDeEstela && J.jugando && J.protagonista) {
+        faltaParaEstela -= dt;
+        if (faltaParaEstela <= 0) {
+          faltaParaEstela = ESTELA_CADA;
+          const estrella = J.protagonista;
+          _puntoDeEstela.copy(estrella.g.position);
+          _puntoDeEstela.y += estrella.alturaY + estrella.alto * 0.5;
+          m.particulas.emite(_puntoDeEstela, chispaDeEstela);
+        }
+      }
       if (J.jugando && J.restante != null) {
         J.restante -= dt;
         m.hud.tiempo(J.restante);
+        if (reto && reto.tipo === 'sinChocar') m.hud.avanceDelReto(1 - J.restante / duracion);   // aguantar: la barra es el reloj
         if (J.restante <= 0) J.fin('tiempo');
       }
       for (let i = pendientes.length - 1; i >= 0; i--) {
@@ -158,5 +237,22 @@ export function creaPartida(c) {
       animaciones.length = 0;
     },
   };
+
+  /**
+   * Pinta lo que se lleva del reto. Perderlo termina la partida ahí mismo, y lograrlo también, salvo en un nivel
+   * de Aventura: ahí la meta se celebra y se sigue jugando hasta el final de la pista o del reloj, porque las
+   * estrellas que faltan se ganan por puntos y todos deben tener el mismo trecho para juntarlos.
+   */
+  function revisaElReto() {
+    if (!J.jugando) return;
+    if (reto.tipo !== 'sinChocar') m.hud.avanceDelReto(reto.avance);
+    if (reto.perdido) { J.fin(); return; }
+    if (!reto.logrado) return;
+    if (!J.nivel) { J.fin('meta'); return; }
+    if (metaCelebrada) return;
+    metaCelebrada = true;
+    m.son.fx('racha');
+    m.hud.aviso('¡Meta lograda!', 'oro');
+  }
   return J;
 }

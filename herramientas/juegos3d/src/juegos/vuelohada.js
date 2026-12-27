@@ -13,9 +13,10 @@ function flor() { const g = new THREE.Group(); g.add(malla('cil', toon('#5cc98a'
 const _estela = new THREE.Vector3();
 const POLVO_DE_HADA = { color: ['#ff8fc5', '#ffd23f', '#b197fc'], n: 1, vel: 1.5, dir: new THREE.Vector3(0, 0, 1), gravedad: 0.5, vida: 0.7, tam: 0.22, forma: 'estrella' };
 const ANCHO_DEL_PASO = 4; // a los lados del centro: ahí no crece pasto, para que se vea lo que viene
-export function iniciar(J) {
+/** El paisaje del vuelo, como lo pide el molde de carrera. Lo comparte el duelo con el guardián de la Isla. */
+export function paisaje(J) {
   const pasto = pradera(J, { libre: (x) => Math.abs(x) < ANCHO_DEL_PASO }), caen = hojasQueCaen(J, { z: [-30, 0], x: [-16, 14] });
-  return corredor(J, {
+  return {
     modo: 'volar', pistaVisible: false,
     ambiente: { cielo: ['#7ec8ff', '#ffd6ec', '#fff6d6'], niebla: '#ffe6f2', cerca: 25, lejos: 110 },
     suelo: '#9ee39b', motas: ['#7fd17f', '#ff8fc5', '#ffffff', '#ffd23f'],
@@ -27,5 +28,8 @@ export function iniciar(J) {
       caen(dt);
       if (J.jugando && Math.random() < dt * 25) J.part.emite(_estela.set(s.x, s.y + 0.7, 0.3), POLVO_DE_HADA);
     },
-  });
+  };
+}
+export function iniciar(J) {
+  return corredor(J, paisaje(J));
 }

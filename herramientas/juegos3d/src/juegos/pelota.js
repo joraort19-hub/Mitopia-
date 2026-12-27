@@ -16,6 +16,8 @@ const DURACION_DEL_TIRO = 0.62;  // segundos de vuelo del balón
 const ALCANCE_DEL_PORTERO = 1.05;          // metros a cada lado
 const ALTURA_QUE_ALCANZA_EL_PORTERO = 2.3;  // un tiro más alto que esto se le escapa
 const PUNTOS = { gol: 30, porMetroDeEsquina: 6, aro: 50 };
+// Talento Fuerza, por grado: [sin talento, activo, mejorado]: el tiro vuela en menos tiempo y el portero alcanza menos.
+const TIRO_POTENTE = { duracion: [1, 0.8, 0.68], alcanceDelPortero: [1, 0.8, 0.62] };
 const GEOMETRIA_DE_ARO = comparte(new THREE.TorusGeometry(0.45, 0.07, 8, 28));
 
 const _direccion = new THREE.Vector3();
@@ -79,6 +81,9 @@ export async function iniciar(J) {
   ponAro();
 
   let tirando = false, porteroX = 0, porteroMeta = 0, goles = 0;
+  const fuerza = J.talento.de('fuerza');
+  const duracionDelTiro = DURACION_DEL_TIRO * TIRO_POTENTE.duracion[fuerza];
+  const alcanceDelPortero = ALCANCE_DEL_PORTERO * TIRO_POTENTE.alcanceDelPortero[fuerza];
   const planoDeGol = new THREE.Plane(new THREE.Vector3(0, 0, 1), -fondo);
   const destino = new THREE.Vector3();
 
@@ -116,14 +121,14 @@ export async function iniciar(J) {
     const error = azar(-1.4, 1.4) * (1 - Math.min(0.6, goles * 0.04));
     porteroMeta = limita(destino.x + error, -ancho / 2 + 0.6, ancho / 2 - 0.6);
     const curva = azar(-0.8, 0.8);
-    await J.anima(DURACION_DEL_TIRO, (k) => {
+    await J.anima(duracionDelTiro, (k) => {
       const arco = Math.sin(k * Math.PI);
       balon.position.set(saque.x + (destino.x - saque.x) * k + arco * curva, saque.y + (destino.y - saque.y) * k + arco * 0.8, saque.z + (destino.z - saque.z) * k);
       balon.rotation.x = -k * 14;
     });
 
     const dentro = Math.abs(destino.x) < ancho / 2 - 0.15 && destino.y < alto - 0.1;
-    const atajada = Math.abs(porteroX - destino.x) < ALCANCE_DEL_PORTERO && destino.y < ALTURA_QUE_ALCANZA_EL_PORTERO;
+    const atajada = Math.abs(porteroX - destino.x) < alcanceDelPortero && destino.y < ALTURA_QUE_ALCANZA_EL_PORTERO;
     if (dentro && !atajada) celebraGol();
     else {
       J.fallo();

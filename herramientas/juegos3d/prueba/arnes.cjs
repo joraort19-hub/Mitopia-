@@ -89,6 +89,51 @@ async function abreJuego(navegador, { juego, parametros = 'demo&rapido&mudo&gl',
   return abierta;
 }
 
+// ------------------------------------------------------------ el jugador automático
+
+/** Lo que contesta `PREGUNTA_AL_BOT` cuando el juego no trae jugador automático. */
+const SIN_BOT = 'sin bot';
+
+/**
+ * Corre dentro de la página del juego: lo que su bot (`J.bot`) propone hacer ahora, con los lugares del mundo ya
+ * pasados a puntos de la pantalla. Da null si no hay partida o no hay nada que hacer, y `SIN_BOT` si no hay bot.
+ */
+const PREGUNTA_AL_BOT = () => {
+  const J = window.__mj && window.__mj.J;
+  if (!J || !J.jugando) return null;
+  if (!J.bot) return 'sin bot';
+  const jugada = J.bot();
+  if (!jugada) return null;
+  if (jugada.p) { const enPantalla = J.m.aPantalla(jugada.p); return { x: enPantalla.x, y: enPantalla.y, manten: !!jugada.manten }; }
+  return jugada;
+};
+
+/** El rectángulo que ocupa el juego en la página: toda ella, o su marco cuando el juego va dentro del portal. */
+async function lugarDelJuego(pagina, marco) {
+  if (marco !== pagina) return (await marco.frameElement()).boundingBox();
+  const { width, height } = pagina.viewportSize();
+  return { x: 0, y: 0, width, height };
+}
+
+/**
+ * Le pregunta al bot del juego qué hacer y lo hace con el ratón o el teclado, como lo haría una persona.
+ * @param {import('playwright').Page} pagina la página, que es quien tiene el ratón y el teclado
+ * @param {import('playwright').Page | import('playwright').Frame} marco donde corre el juego: la misma página o,
+ *   dentro del portal, su marco
+ * @returns {Promise<object | string | null>} la jugada que se hizo, null si no había, o `SIN_BOT`
+ */
+async function juegaElBot(pagina, marco = pagina) {
+  const jugada = await marco.evaluate(PREGUNTA_AL_BOT);
+  if (!jugada || jugada === SIN_BOT) return jugada;
+  if (jugada.k) { await pagina.keyboard.press('Space'); return jugada; }
+  if (jugada.sube) { await pagina.mouse.up(); return jugada; }
+  const lugar = await lugarDelJuego(pagina, marco);
+  const x = lugar.x + (jugada.x != null ? jugada.x : lugar.width / 2), y = lugar.y + (jugada.y != null ? jugada.y : lugar.height / 2);
+  if (jugada.manten || jugada.baja) { await pagina.mouse.move(x, y); await pagina.mouse.down(); }
+  else await pagina.mouse.click(x, y);
+  return jugada;
+}
+
 /** Los 27 juegos, tal como los conoce el motor. El Gran Tablero se prueba aparte (tablero.cjs). */
 const JUEGOS = [
   'vuelohada', 'memoplaza', 'rebotecoco', 'trineo', 'patinaje', 'juguetes', 'lava', 'vagoneta', 'meteoritos', 'nado', 'coro', 'rebotelago',
@@ -96,4 +141,4 @@ const JUEGOS = [
   'memorama', 'asteroides', 'dunas',
 ];
 
-module.exports = { ORIGEN, SITIO, JUEGOS, abreNavegador, abrePagina, abreJuego, esperaElJuego, cuentaDePrueba, apartaLosAvisos };
+module.exports = { ORIGEN, SITIO, JUEGOS, SIN_BOT, abreNavegador, abrePagina, abreJuego, esperaElJuego, juegaElBot, cuentaDePrueba, apartaLosAvisos };

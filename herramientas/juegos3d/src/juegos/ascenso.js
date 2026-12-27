@@ -11,6 +11,12 @@ const GRAVEDAD = 22;
 const IMPULSO = 12.2;              // rebote en cada plataforma
 const COLOR_DE_PLATAFORMA = { fija: '#ff8fc5', mueve: '#7ee08a', rompe: '#ffb347' };
 const PUNTOS = { porMetro: 6, estrella: 25 };
+const ALCANCE_DEL_DEDO = ANCHO * 1.2; // hasta dónde lleva a la criatura un dedo puesto en la orilla de la pantalla
+// Talento Alas, por grado: [sin talento, activo, mejorado].
+const GRAVEDAD_AL_PLANEAR = [1, 0.8, 0.7];  // fracción de la gravedad mientras cae
+const ALETEOS_DE_RESCATE = [0, 0, 1];       // veces que un aleteo lo salva de caer al vacío
+const IMPULSO_DEL_ALETEO = 17;
+const HOLGURA_DEL_BOT = 0.3;       // metros que el bot de las pruebas se guarda al calcular hasta dónde sube
 
 const _punto = new THREE.Vector3();
 const CIELO = ['#3a2d6b', '#9a7bd0', '#ffd6ec'];
@@ -48,8 +54,33 @@ export function iniciar(J) {
   for (let y = 2.2; y < 20; y += azar(1.6, 2.3)) ponPlataforma(y);
 
   let x = 0, y = 0.3, velY = 0, meta = 0, siguienteY = 20, camaraY = 3, cima = 0, metrosVistos = -1;
-  J.ent.on((evento) => { if (evento.tipo === 'toque' && J.jugando) meta = evento.nx * ANCHO * 1.2; });
+  const alas = J.talento.de('alas');
+  let aleteos = ALETEOS_DE_RESCATE[alas];
+
+  /** Talento Alas: en vez de caer al vacío, un aleteo lo devuelve hacia arriba. Devuelve si lo salvó. */
+  function aletea() {
+    if (aleteos <= 0) return false;
+    aleteos--;
+    velY = IMPULSO_DEL_ALETEO;
+    J.son.fx('salto');
+    J.hud.aviso('¡Aleteo!', 'oro');
+    J.part.emite(_punto.set(x, y + 0.5, 0), { color: [J.talento.ficha.color, '#ffffff'], n: 18, vel: 4, forma: 'estrella' });
+    return true;
+  }
+  J.ent.on((evento) => { if (evento.tipo === 'toque' && J.jugando) meta = evento.nx * ALCANCE_DEL_DEDO; });
   J.ayuda('Mueve a tu criatura a los lados con el dedo o las flechas');
+
+  // Para las pruebas: poner el dedo sobre la plataforma más alta que todavía alcanza a pisar.
+  J.bot = () => {
+    const alcanza = y + (velY > 0 ? (velY * velY) / (2 * GRAVEDAD) : 0) - HOLGURA_DEL_BOT;
+    let destino = null;
+    for (const plataforma of plataformas) {
+      const altura = plataforma.p.position.y;
+      if (plataforma.rota || altura > alcanza) continue;
+      if (!destino || altura > destino.p.position.y) destino = plataforma;
+    }
+    return destino && { x: ((destino.p.position.x / ALCANCE_DEL_DEDO + 1) / 2) * m.ancho, y: m.alto / 2, manten: true };
+  };
 
   /** Si al caer cruzó una plataforma, rebota en ella. */
   function rebotaSiPisa(yAntes) {
@@ -90,17 +121,17 @@ export function iniciar(J) {
       const teclas = J.ent.k;
       if (teclas.izq) meta -= 12 * dt;
       if (teclas.der) meta += 12 * dt;
-      if (J.ent.puntero.abajo) meta = J.ent.puntero.nx * ANCHO * 1.2;
+      if (J.ent.puntero.abajo) meta = J.ent.puntero.nx * ALCANCE_DEL_DEDO;
       meta = limita(meta, -ANCHO - 0.5, ANCHO + 0.5);
       const xAntes = x;
       x = suaviza(x, meta, 10, dt);
 
       if (J.jugando) {
-        velY -= GRAVEDAD * dt;
+        velY -= GRAVEDAD * (velY < 0 ? GRAVEDAD_AL_PLANEAR[alas] : 1) * dt;
         const yAntes = y;
         y += velY * dt;
         if (velY < 0) rebotaSiPisa(yAntes);
-        if (y > cima) { J.sumar((y - cima) * PUNTOS.porMetro); cima = y; }
+        if (y > cima) { J.sumar((y - cima) * PUNTOS.porMetro); J.paso(y - cima); cima = y; }   // un paso es un metro
       }
       for (const plataforma of plataformas) {
         if (plataforma.tipo === 'mueve') plataforma.p.position.x = limita(plataforma.x0 + Math.sin(t * 1.4 + plataforma.fase) * 2, -ANCHO, ANCHO);
@@ -121,7 +152,7 @@ export function iniciar(J) {
       }
 
       camaraY = Math.max(camaraY, y + 1.5);
-      if (J.jugando && y < camaraY - 9) { // cayó al vacío
+      if (J.jugando && y < camaraY - 9 && !aletea()) { // cayó al vacío
         J.golpe(_punto.set(x, y + 1, 0));
         if (J.jugando) reaparece();
       }
