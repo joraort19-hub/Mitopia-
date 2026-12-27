@@ -110,12 +110,17 @@ async function dosPartidas(navegador, compilado) {
   return { bien: !fallas.length, partidas: [resumen(primera), resumen(segunda)], fallas };
 }
 
-/** Dónde quedan el botón del dado y la tira de jugadores, y si algo tapa el botón. */
+/** Dónde quedan el botón del dado y la tira de jugadores, y si algo tapa el botón. El botón late: se mide en lo más grande. */
 const EL_DADO = () => {
   const caja = (elemento) => { const { left, top, right, bottom } = elemento.getBoundingClientRect(); return { left, top, right, bottom }; };
   const boton = document.querySelector('.tab-dado'), tira = document.querySelector('.tab-quien');
+  const [latido] = boton.getAnimations(), { duration: dura } = latido.effect.getTiming();
+  const enLoMasGrande = latido.effect.getKeyframes().find((cuadro) => cuadro.computedOffset > 0 && cuadro.computedOffset < 1).computedOffset;
+  latido.pause();
+  latido.currentTime = dura * enLoMasGrande;
   const dado = caja(boton), fichas = caja(tira);
   const encima = document.elementFromPoint((dado.left + dado.right) / 2, (dado.top + dado.bottom) / 2);
+  latido.play();
   return {
     dado, fichas, alcanzable: encima === boton,
     cabe: [dado, fichas].every((lugar) => lugar.left >= 0 && lugar.top >= 0 && lugar.right <= window.innerWidth && lugar.bottom <= window.innerHeight),
