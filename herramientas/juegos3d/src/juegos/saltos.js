@@ -1,4 +1,6 @@
 // Ciudad de los Héroes · Saltos de héroe
+//
+// Dónde va cada columna lo decide `J.sorteo`; un nivel de Aventura puede ajustar las reglas de `COLUMNAS`.
 import { ambiente, suelo, malla, toon, brillante, nube, estrellaGema, azar, elige } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { retira } from '../motor/recursos.js';
@@ -12,6 +14,8 @@ const CARGA_POR_SEGUNDO = 0.75;
 const ALTURA_DE_PIE = 0.2;
 const RADIO_DEL_CENTRO = 0.28;    // caer así de cerca del centro da puntos dobles
 const PUNTOS = { columna: 20, centro: 40, estrella: 25 };
+// Las columnas: de qué radio, a qué distancia una de otra (crece un poco con cada salto) y qué parte trae estrella.
+const COLUMNAS = { radio: [0.75, 1.15], distancia: [2.4, 4.4], estrellas: 0.35 };
 const MARGEN_DE_LA_ORILLA = 0.15; // cuánto más allá del radio de la columna todavía se cae en ella
 // Talento Alas, por grado: [sin talento, activo, mejorado]: distancia extra desde la que planea hasta la columna.
 const ALCANCE_DEL_PLANEO = [0, 0.5, 0.9];
@@ -32,9 +36,10 @@ export function iniciar(J) {
     escena.add(n);
   }
 
+  const { sorteo } = J, reglas = J.ajusta(COLUMNAS);
   const columnas = []; // { g, radio, x, estrella }
   function ponColumna(x) {
-    const radio = azar(0.75, 1.15);
+    const radio = sorteo.azar(...reglas.radio);
     const g = new THREE.Group();
     g.add(
       malla('cil', toon('#f2ead8'), [0, -3, 0], [radio, 6, radio]),
@@ -44,7 +49,7 @@ export function iniciar(J) {
     g.position.set(x, 0, 0);
     escena.add(g);
     const columna = { g, radio, x, estrella: null };
-    if (Math.random() < 0.35) {
+    if (sorteo.probable(reglas.estrellas)) {
       columna.estrella = estrellaGema('#ffd23f', 0.3);
       columna.estrella.position.set(x, 1.1, 0);
       escena.add(columna.estrella);
@@ -53,7 +58,7 @@ export function iniciar(J) {
   }
   ponColumna(0);
   let ultimaX = 0;
-  for (let i = 0; i < 4; i++) { ultimaX += azar(2.6, 4.2); ponColumna(ultimaX); }
+  for (let i = 0; i < 4; i++) { ultimaX += sorteo.azar(...reglas.distancia); ponColumna(ultimaX); }
 
   const yo = J.criatura(J.texPet, 1.4);
   yo.mirarCamara = false;
@@ -87,7 +92,7 @@ export function iniciar(J) {
       J.sumar(PUNTOS.estrella);
       J.son.fx('brillo');
     }
-    ultimaX += azar(2.4, 4.4) + Math.min(1.2, actual * 0.05); // cada vez un poco más lejos
+    ultimaX += sorteo.azar(...reglas.distancia) + Math.min(1.2, actual * 0.05); // cada vez un poco más lejos
     ponColumna(ultimaX);
   }
 

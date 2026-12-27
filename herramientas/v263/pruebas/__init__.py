@@ -1,15 +1,11 @@
 """Pruebas de la v26.3.
 
-  prueba_*.py           de unidad: el paso `paisaje` sobre un portal de muestra, la noticia y la versión
-  *.test.mjs            con Node: qué tema y cuántas capas le tocan a cada página ($paisajeDe)
-  paisaje.cjs           de navegador: el botón, la preferencia y lo que suena en un mapa, un lugar y un juego
+  prueba_version.py     de unidad: la noticia y la versión
 
-La música misma (los temas, la partitura y el reproductor) se prueba en herramientas/paisaje-sonoro.
+El paso `paisaje` (la música en el portal) y sus pruebas se mudaron a herramientas/v265 y herramientas/paisaje-sonoro.
 
 Correr (desde herramientas/v263):
   python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"
-  node --test pruebas/*.test.mjs
-  NODE_PATH=/opt/node-tools/node_modules node pruebas/paisaje.cjs
 """
 import os
 import sys

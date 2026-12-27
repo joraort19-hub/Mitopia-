@@ -17,22 +17,24 @@ const PALMERAS = { tamanos: [1.2, 1.8], copa: '#3fae7a', tronco: '#a8703a' };
 const ARENA = { centro: [0, -0.6, 0], medidas: [30, 0.4, 30] };
 const OJO_DE_AGUA = { centro: [0, -0.45, -9], medidas: [5, 0.2, 2.5] };
 /** La regla propia del oasis: el viento. Cada tanto sopla y dos cartas boca abajo cambian de lugar, a la vista de todos. */
-const VIENTO = { primero: 7, cada: 9, arena: { color: ['#f3cf86', '#ffffff'], n: 14, vel: 3, sube: 1.5, vida: 0.7, tam: 0.28 } };
+const VIENTO = { primero: 7, cada: 9 };       // segundos; un nivel de Aventura puede ajustarlos
+const ARENA_AL_VIENTO = { color: ['#f3cf86', '#ffffff'], n: 14, vel: 3, sube: 1.5, vida: 0.7, tam: 0.28 };
 
 /** El viento de la partida: `sopla(dt, mesa)` en cada cuadro. Con una carta abierta espera a que se pueda. */
 function viento(J) {
-  let falta = VIENTO.primero;
+  const plazos = J.ajusta(VIENTO);
+  let falta = plazos.primero;
   return (dt, mesa) => {
     if (!J.jugando) return;
     falta -= dt;
     if (falta > 0) return;
     const lugares = mesa.intercambia();
     if (!lugares) return;
-    falta = VIENTO.cada;
+    falta = plazos.cada;
     J.son.ruido(0.5, 0.08, 1400);
     J.hud.aviso('¡Sopla el viento!');
     J.anotaRegla('viento');
-    for (const lugar of lugares) J.part.emite(lugar, VIENTO.arena);
+    for (const lugar of lugares) J.part.emite(lugar, ARENA_AL_VIENTO);
   };
 }
 

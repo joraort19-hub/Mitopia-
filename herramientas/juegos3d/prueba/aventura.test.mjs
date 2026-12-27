@@ -12,11 +12,27 @@ const AVENTURAS = JSON.parse(readFileSync(new URL('../src/datos/aventuras.json',
 const SITIO = new URL('../../../', import.meta.url);
 const TIERRAS = Object.entries(AVENTURAS.tierras);
 
-// Lo que cada juego de carrera admite en su pista: alturas (3 si se vuela) y cuántos obstáculos declara.
-const PISTAS_DE_CARRERA = { vuelohada: { alturas: 3, obstaculos: 2 }, dueloisla: { alturas: 3, obstaculos: 2 } };
+// Lo que cada juego de carrera admite en su pista: alturas (3 si se vuela o se nada), cuántos obstáculos declara y cuál
+// de ellos se atraviesa (contado desde 0). Un duelo corre en la pista del juego de su tierra.
+const EN_EL_AIRE = { alturas: 3, obstaculos: 2 }, TRINEO = { alturas: 1, obstaculos: 4 }, VAGONETA = { alturas: 1, obstaculos: 3 };
+const DUNAS = { alturas: 1, obstaculos: 4, seAtraviesa: 3 };
+const PISTAS_DE_CARRERA = {
+  vuelohada: EN_EL_AIRE, nado: EN_EL_AIRE, trineo: TRINEO, vagoneta: VAGONETA, dunas: DUNAS, lava: { alturas: 1, obstaculos: 3 },
+  dueloisla: EN_EL_AIRE, duelocoralina: EN_EL_AIRE, dueloaurora: TRINEO, duelocaldera: VAGONETA, duelooasis: DUNAS,
+};
+/** Las filas de una pista como las ve quien la corre: lo que se atraviesa no estorba. */
+const filasDe = (recorrido, pista) => leeRecorrido(recorrido, pista).filas
+  .map((fila) => fila.map((cosa) => (cosa.tipo === 'obstaculo' && cosa.numero === pista.seAtraviesa ? { ...cosa, tipo: 'atravesado' } : cosa)));
 const PREMIOS_POR_HILERA = 4;                 // corredor.js: PREMIOS_EN_FILA
+const CRISTALES_POR_VAPOR = 12;               // lava.js: VAPOR.pide
+// De qué cosa de la pista sale cada paso que un nivel puede contar, y cuántos da esa cosa.
+const PASOS_QUE_DA = {
+  premio: ['premio', PREMIOS_POR_HILERA], aro: ['aro', 1], rampa: ['especial', 1], iman: ['especial', 1], espejismo: ['atravesado', 1],
+  vapor: ['premio', PREMIOS_POR_HILERA / CRISTALES_POR_VAPOR],
+};
 const PUNTOS_DE_CARRERA = { porUnidad: 0.5, premio: 10, aro: 30 };   // corredor.js: PUNTOS
 const SEGUNDOS_MINIMOS_ENTRE_FILAS = 0.8;     // menos que eso no da tiempo de leer la fila que viene
+const DIBUJOS_PARA_LAS_CARTAS = 8;            // memorama.js: D
 const CANCHA_DE_LA_PELOTA = { x: 6.5, y: [3.5, 7] };
 const NIVEL = { pide: 0, estrellas: [200, 300] };
 const PIDEN = [0, 0, 0, 4, 4, 4, 10, 10, 10, 18];
@@ -56,13 +72,14 @@ test('una tabla que no se puede jugar de principio a fin avisa', () => {
 test('una fila se lee de izquierda a derecha, y por el aire de abajo hacia arriba', () => {
   assert.deepEqual(leeFila('1.*', 1), [{ carril: 0, altura: 0, tipo: 'obstaculo', numero: 0 }, { carril: 2, altura: 0, tipo: 'premio' }]);
   assert.deepEqual(leeFila('... .o. 2..', 3), [{ carril: 1, altura: 1, tipo: 'aro' }, { carril: 0, altura: 2, tipo: 'obstaculo', numero: 1 }]);
+  assert.deepEqual(leeFila('.x.', 1), [{ carril: 1, altura: 0, tipo: 'especial' }]);
   assert.deepEqual(leeFila('...', 1), []);
 });
 
 test('una fila mal escrita avisa en vez de armar una pista rara', () => {
   assert.throws(() => leeFila('.. ', 1), /mal escrita/);
   assert.throws(() => leeFila('...', 3), /mal escrita/);
-  assert.throws(() => leeFila('.x.', 1), /desconocida/);
+  assert.throws(() => leeFila('.y.', 1), /desconocida/);
   assert.throws(() => leeRecorrido({ rapidez: 12, cada: 12, filas: ['3..'] }, { alturas: 1, obstaculos: 2 }), /obstáculo número 3/);
   assert.throws(() => leeRecorrido({ rapidez: 0, cada: 12, filas: ['...'] }, { alturas: 1, obstaculos: 1 }), /mayores que cero/);
   assert.throws(() => leeRecorrido({ rapidez: 12, cada: 12, filas: [] }, { alturas: 1, obstaculos: 1 }), /no trae filas/);
@@ -131,12 +148,12 @@ test('las pistas de carrera se pueden pasar sin chocar y su meta se alcanza con 
       if (!recorrido) return;
       const donde = id + ' ' + (i + 1), pista = PISTAS_DE_CARRERA[nivel.juego];
       assert.ok(pista, donde + ': falta decir en la prueba qué admite la pista de ' + nivel.juego);
-      const leido = leeRecorrido(recorrido, pista);
+      const filas = filasDe(recorrido, pista);
       assert.ok(recorrido.cada / recorrido.rapidez >= SEGUNDOS_MINIMOS_ENTRE_FILAS, donde + ': las filas vienen demasiado seguidas');
-      assert.notEqual(mejorCamino(leido.filas, pista.alturas, () => 0), null, donde + ': no hay camino sin chocar');
+      assert.notEqual(mejorCamino(filas, pista.alturas, () => 0), null, donde + ': no hay camino sin chocar');
       if (nivel.reto.tipo !== 'pasos' || !nivel.pista.cuenta) return;
-      const porCosa = nivel.pista.cuenta === 'premio' ? PREMIOS_POR_HILERA : 1;
-      const alcanzable = mejorCamino(leido.filas, pista.alturas, (cosa) => (cosa.tipo === nivel.pista.cuenta ? porCosa : 0));
+      const [tipo, porCosa] = PASOS_QUE_DA[nivel.pista.cuenta];
+      const alcanzable = mejorCamino(filas, pista.alturas, (cosa) => (cosa.tipo === tipo ? porCosa : 0));
       assert.ok(alcanzable >= nivel.reto.cuanto * 1.25, donde + ': pide ' + nivel.reto.cuanto + ' y lo más que se junta es ' + alcanzable);
     });
   }
@@ -148,8 +165,8 @@ test('la tercera estrella de una pista de carrera se gana con lo que hay en la p
     tierra.niveles.forEach((nivel, i) => {
       const recorrido = nivel.pista.recorrido;
       if (!recorrido || nivel.pista.rival) return;   // en un duelo, además, cuenta la ventaja sobre el rival
-      const pista = PISTAS_DE_CARRERA[nivel.juego], leido = leeRecorrido(recorrido, pista);
-      const loMas = largoDelRecorrido(recorrido) * PUNTOS_DE_CARRERA.porUnidad + mejorCamino(leido.filas, pista.alturas, vale);
+      const pista = PISTAS_DE_CARRERA[nivel.juego];
+      const loMas = largoDelRecorrido(recorrido) * PUNTOS_DE_CARRERA.porUnidad + mejorCamino(filasDe(recorrido, pista), pista.alturas, vale);
       assert.ok(nivel.estrellas[1] <= loMas, id + ' ' + (i + 1) + ': la tercera estrella pide ' + nivel.estrellas[1] + ' y lo más que se saca es ' + loMas);
     });
   }
@@ -164,9 +181,11 @@ test('los tableros de memorama traen cada pareja dos veces y criaturas que exist
       assert.equal(tablero.reparto.length, parejas * 2, donde);
       for (let pareja = 0; pareja < parejas; pareja++) assert.equal(tablero.reparto.filter((otra) => otra === pareja).length, 2, donde + ': pareja ' + pareja);
       assert.equal(nivel.reto.cuanto, parejas, donde + ': la meta son todas las parejas del tablero');
-      assert.equal(nivel.pista.especies.length, parejas, donde);
-      assert.equal(new Set(nivel.pista.especies).size, parejas, donde + ': una criatura por pareja');
-      for (const especie of nivel.pista.especies) assert.ok(existsSync(new URL('img/especies/' + especie + '.webp', SITIO)), donde + ': ' + especie);
+      const { especies } = nivel.pista;   // sin ellas, las cartas llevan los dibujos del propio juego
+      if (especies) {
+        assert.equal(new Set(especies).size, parejas, donde + ': una criatura por pareja');
+        for (const especie of especies) assert.ok(existsSync(new URL('img/especies/' + especie + '.webp', SITIO)), donde + ': ' + especie);
+      } else assert.ok(parejas <= DIBUJOS_PARA_LAS_CARTAS, donde + ': hay dibujos para todas las parejas');
       // Dos cartas iguales nunca quedan pegadas una junto a la otra: se encontrarían sin memoria.
       tablero.reparto.forEach((pareja, lugar) => {
         if ((lugar + 1) % tablero.columnas) assert.notEqual(tablero.reparto[lugar + 1], pareja, donde + ': parejas pegadas en ' + lugar);

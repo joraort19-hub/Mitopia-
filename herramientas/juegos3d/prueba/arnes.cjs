@@ -30,8 +30,15 @@ function cuentaDePrueba() {
   return estado;
 }
 
-/** Contesta cada petición con el archivo del sitio; `compilado` reemplaza la carpeta juegos3d/ (para probar sin publicar). */
-function sirve(compilado) {
+// Lo dice el navegador cuando se deja una página a media transición (`@view-transition` es solo CSS: el sitio no lo puede
+// atajar, ni a quien juega le pasa nada).
+const DEL_NAVEGADOR = /^AbortError: Transition was skipped/;
+
+/**
+ * Contesta cada petición con el archivo del sitio; `compilado` reemplaza la carpeta juegos3d/ (para probar sin publicar)
+ * y `retoca` cambia el texto de un archivo antes de servirlo.
+ */
+function sirve(compilado, retoca) {
   return (ruta) => {
     const relativa = decodeURIComponent(ruta.request().url().split('?')[0].slice(ORIGEN.length + 1));
     const enCompilado = compilado && relativa.startsWith('juegos3d/');
@@ -39,7 +46,8 @@ function sirve(compilado) {
     if (!archivo.startsWith(enCompilado ? compilado : SITIO) || !fs.existsSync(archivo) || !fs.statSync(archivo).isFile()) {
       return ruta.fulfill({ status: 404, body: '' });
     }
-    return ruta.fulfill({ status: 200, body: fs.readFileSync(archivo), headers: { 'content-type': TIPOS[path.extname(archivo)] || 'application/octet-stream' } });
+    const cuerpo = retoca[relativa] ? retoca[relativa](fs.readFileSync(archivo, 'utf8')) : fs.readFileSync(archivo);
+    return ruta.fulfill({ status: 200, body: cuerpo, headers: { 'content-type': TIPOS[path.extname(archivo)] || 'application/octet-stream' } });
   };
 }
 
@@ -50,16 +58,16 @@ function sirve(compilado) {
  * @param {object} opciones compilado (carpeta que reemplaza a juegos3d/), ancho, alto, celular (pantalla táctil),
  *   estado (lo guardado en el navegador, por ejemplo `cuentaDePrueba()`), densidad (pixeles por punto: 2 para
  *   capturas que verá una persona), antes (función, o lista de funciones, que corre en cada página antes que el
- *   código del sitio)
+ *   código del sitio), retoca ({ archivo: (texto) => texto }: lo que se cambia de un archivo del sitio al servirlo)
  * @returns {Promise<{pagina, errores: string[], cierra: () => Promise<void>}>}
  */
-async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto = 600, celular = false, estado = undefined, densidad = 1, antes = null } = {}) {
+async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto = 600, celular = false, estado = undefined, densidad = 1, antes = null, retoca = {} } = {}) {
   const contexto = await navegador.newContext({
     viewport: { width: ancho, height: alto }, deviceScaleFactor: densidad, hasTouch: celular, isMobile: celular,
     storageState: estado, serviceWorkers: 'block',
   });
   await contexto.route(esDeAfuera, (peticion) => peticion.abort());
-  await contexto.route(ORIGEN + '/**', sirve(compilado && path.resolve(compilado)));
+  await contexto.route(ORIGEN + '/**', sirve(compilado && path.resolve(compilado), retoca));
   for (const guion of [].concat(antes || [])) await contexto.addInitScript(guion);
   const pagina = await contexto.newPage();
   const errores = [];
@@ -67,7 +75,7 @@ async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto
     const origen = mensaje.location().url;      // de una petición que no salió a la red no hay nada que anotar
     if (mensaje.type() === 'error' && !(origen && esDeAfuera(new URL(origen)))) errores.push(mensaje.text().slice(0, 300));
   });
-  pagina.on('pageerror', (error) => errores.push('ERROR DE PÁGINA ' + String(error).slice(0, 400)));
+  pagina.on('pageerror', (error) => { if (!DEL_NAVEGADOR.test(String(error))) errores.push('ERROR DE PÁGINA ' + String(error).slice(0, 400)); });
   await pagina.goto(`${ORIGEN}/${ruta}`);
   return { pagina, errores, cierra: () => contexto.close() };
 }
@@ -172,6 +180,59 @@ async function juegaElBot(pagina, marco = pagina) {
   return jugada;
 }
 
+/**
+ * Corre dentro de la página: juega la partida en curso hasta que termina, cuadro por cuadro y sin dibujar, así que un
+ * nivel de un minuto toma un par de segundos. El motor, el juego y la entrada son los de siempre: solo se cambian el
+ * reloj (lo adelanta esta función) y el dibujo (no se hace). Se queda así: la página ya no sirve para capturas.
+ */
+const JUEGA_SIN_DIBUJAR = async ({ reaccion, limite }) => {
+  const mj = window.__mj, motor = mj.J.m, lienzo = motor.canvas, PASO = 1000 / 60;
+  if (!window.__reloj) {
+    let ahora = performance.now();
+    motor.render.setAnimationLoop(null);
+    motor.render.render = () => {};
+    performance.now = () => ahora;
+    const { port1, port2 } = new MessageChannel();
+    window.__reloj = {
+      /** Un cuadro más; al volver ya se cumplieron las promesas que el juego tenía a medias. */
+      cuadro: () => new Promise((resuelve) => { ahora += PASO; motor._cuadro(); port1.onmessage = resuelve; port2.postMessage(0); }),
+    };
+  }
+  let abajo = false;
+  const apunta = (tipo, x, y) => {
+    const caja = lienzo.getBoundingClientRect();
+    lienzo.dispatchEvent(new PointerEvent(tipo, { pointerId: 1, clientX: caja.left + x, clientY: caja.top + y, bubbles: true }));
+  };
+  const teclea = (tipo) => dispatchEvent(new KeyboardEvent(tipo, { code: 'Space' }));
+  const hace = (jugada) => {
+    if (jugada.k) { teclea('keydown'); teclea('keyup'); return; }
+    if (jugada.sube) { apunta('pointerup', 0, 0); abajo = false; return; }
+    const lugar = jugada.p ? motor.aPantalla(jugada.p) : jugada, x = lugar.x ?? motor.ancho / 2, y = lugar.y ?? motor.alto / 2;
+    if (jugada.manten || jugada.baja) { apunta(abajo ? 'pointermove' : 'pointerdown', x, y); abajo = true; return; }
+    apunta('pointerdown', x, y);
+    apunta('pointerup', x, y);
+  };
+  let falta = 0;
+  for (let cuadros = limite * 60; cuadros > 0 && !mj.fin && !mj.error && !mj.errorJs; cuadros--) {
+    falta -= PASO / 1000;
+    if (falta <= 0 && mj.J.jugando) { const jugada = mj.J.bot && mj.J.bot(); if (jugada) { hace(jugada); falta = reaccion; } }
+    await window.__reloj.cuadro();
+  }
+  if (abajo) apunta('pointerup', 0, 0);
+  const cierre = { fin: mj.fin, error: mj.error || mj.errorJs || (mj.fin ? null : 'el juego no terminó a tiempo'), reglas: { ...mj.J.reglas } };
+  while (mj.fin && !document.querySelector('#otra')) { await window.__reloj.cuadro(); await new Promise((resuelve) => setTimeout(resuelve, 5)); }
+  return cierre;
+};
+
+/**
+ * Juega sin dibujar la partida que está en curso y espera su tarjeta final. Sirve para medir muchas partidas seguidas;
+ * lo que se ve y las llamadas de dibujo se prueban dibujando (ver `juegaElBot`).
+ * @param {object} opciones reaccion: segundos de juego entre una jugada del bot y la siguiente (una persona anda por
+ *   0.3; con 0.06 casi no falla) · limite: segundos de juego antes de darla por atorada
+ * @returns {Promise<{fin: object|null, error: string|null, reglas: object}>}
+ */
+const juegaSinDibujar = (pagina, { reaccion = 0.3, limite = 150 } = {}) => pagina.evaluate(JUEGA_SIN_DIBUJAR, { reaccion, limite });
+
 /** Los 27 juegos, tal como los conoce el motor. El Gran Tablero se prueba aparte (tablero.cjs). */
 const JUEGOS = [
   'vuelohada', 'memoplaza', 'rebotecoco', 'trineo', 'patinaje', 'juguetes', 'lava', 'vagoneta', 'meteoritos', 'nado', 'coro', 'rebotelago',
@@ -181,5 +242,5 @@ const JUEGOS = [
 
 module.exports = {
   ORIGEN, SITIO, JUEGOS, SIN_BOT, abreNavegador, abrePagina, abreJuego, esperaElJuego, juegaElBot, cuentaDePrueba, apartaLosAvisos,
-  ponElOido, escucha,
+  ponElOido, escucha, juegaSinDibujar,
 };

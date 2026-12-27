@@ -7,7 +7,7 @@ export const meta = { titulo: 'Vagoneta de engranes', ayuda: 'Viaja en vagoneta 
 function valla() { const g = new THREE.Group(); const m = toon('#c9a227'); g.add(malla('caja', toon('#ff6b6b'), [0, 0.55, 0], [1.6, 0.25, 0.15])); g.add(malla('caja', m, [-0.7, 0.35, 0], [0.12, 0.7, 0.12])); g.add(malla('caja', m, [0.7, 0.35, 0], [0.12, 0.7, 0.12])); return g; }
 function carro() { const g = new THREE.Group(); g.add(malla('caja', toon('#7a5c4a'), [0, 0.8, 0], [1.6, 1.1, 1.6])); g.add(malla('caja', toon('#c9a227'), [0, 1.38, 0], [1.7, 0.1, 1.7])); for (const x of [-0.6, 0.6]) for (const z of [-0.6, 0.6]) { const r = malla('cil', toon('#3a3a44'), [x, 0.25, z], [0.25, 0.1, 0.25]); r.rotation.z = Math.PI / 2; g.add(r); } return g; }
 /** La vagoneta del jugador: caja de madera con aro dorado y cuatro ruedas. */
-function vagoneta() {
+export function vagoneta() {
   const g = new THREE.Group();
   g.add(malla('caja', toon('#8a5f45'), [0, 0.42, 0.1], [1.15, 0.55, 1.5]));
   g.add(malla('caja', toon('#c9a227'), [0, 0.72, 0.1], [1.25, 0.09, 1.6]));
@@ -50,12 +50,13 @@ function imanPuesto(J) {
 }
 
 function texRiel() { return texCanvas(256, 256, (g) => { g.fillStyle = '#5a4545'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#8a5f45'; for (let y = 0; y < 256; y += 32) g.fillRect(0, y, 256, 14); g.fillStyle = '#c9c9d6'; for (const x of [20, 70, 106, 150, 186, 236]) g.fillRect(x - 4, 0, 8, 256); }); }
-export function iniciar(J) {
+/** La mina, como la pide el molde de carrera. La comparte el duelo con el guardián de la Caldera de Engranes. */
+export function paisaje(J) {
   const tr = texRiel(); tr.wrapS = tr.wrapT = THREE.RepeatWrapping;
   const campo = campoDeLava({ corteza: '#3b2f3f', abierta: 0.02 }), suelta = brasas(J, { porSegundo: 6 });
   aireCaliente(J);
   const llevaElIman = imanPuesto(J);
-  return corredor(J, {
+  return {
     trote: false, montura: vagoneta,
     ambiente: { cielo: ['#1c1530', '#4b3266', '#8a5a7a'], niebla: '#3b2b4a', cerca: 15, lejos: 80, luzCielo: 0xffe0b0, luzSuelo: 0x403050, hemi: 1.2, sol: 0xffc890, solFuerza: 1.8 },
     materialDelSuelo: () => campo.material, texPista: tr,
@@ -75,5 +76,7 @@ export function iniciar(J) {
       },
     },
     update: (J, dt, t, s) => { campo.avanza(s.vel * dt); suelta(dt); llevaElIman(s, t); },
-  });
+  };
 }
+
+export const iniciar = (J) => corredor(J, paisaje(J));

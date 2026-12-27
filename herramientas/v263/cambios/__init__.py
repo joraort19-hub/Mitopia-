@@ -3,7 +3,8 @@ import os
 
 from comun.version import CarpetaDeVersion
 
-_V263 = CarpetaDeVersion(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CARPETA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))    # herramientas/v263
+_V263 = CarpetaDeVersion(CARPETA)
 
 recurso = _V263.recurso      # texto de recursos/<nombre>
 dato = _V263.dato            # contenido de datos/<nombre>.json

@@ -10,20 +10,21 @@
 //   1 a 9    el obstáculo con ese número, en el orden en que el juego los declara
 //   *        una hilera de premios
 //   o        un aro
+//   x        la pieza especial del juego (una rampa, un imán)
 //
 // Este archivo no depende del motor: lo cargan igual el molde y las pruebas de Node.
 
 export const CARRILES = 3;
 export const DISTANCIA_A_LA_PRIMERA_FILA = 30;   // unidades: al empezar hay un respiro antes de lo primero
 const ALTURAS_POSIBLES = [1, 3];           // en el suelo o por el aire
-const NADA = '.', PREMIOS = '*', ARO = 'o';
+const NADA = '.', PREMIOS = '*', ARO = 'o', ESPECIAL = 'x';
 const PASOS_ENTRE_FILAS = 1;               // carriles (y alturas) que da tiempo de cambiar entre una fila y la siguiente
 
 /**
  * Lo que hay en una fila.
  * @param {string} texto la fila, como se escribe arriba
  * @param {number} alturas 1 en el suelo, 3 por el aire
- * @returns {{carril: number, altura: number, tipo: 'obstaculo'|'premio'|'aro', numero?: number}[]}
+ * @returns {{carril: number, altura: number, tipo: 'obstaculo'|'premio'|'aro'|'especial', numero?: number}[]}
  *   `numero`: cuál obstáculo, desde 0
  */
 export function leeFila(texto, alturas) {
@@ -37,6 +38,7 @@ export function leeFila(texto, alturas) {
       if (casilla === NADA) return;
       if (casilla === PREMIOS) cosas.push({ carril, altura, tipo: 'premio' });
       else if (casilla === ARO) cosas.push({ carril, altura, tipo: 'aro' });
+      else if (casilla === ESPECIAL) cosas.push({ carril, altura, tipo: 'especial' });
       else if (casilla >= '1' && casilla <= '9') cosas.push({ carril, altura, tipo: 'obstaculo', numero: +casilla - 1 });
       else throw new Error('Casilla desconocida «' + casilla + '» en la fila «' + texto + '»');
     });

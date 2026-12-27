@@ -10,7 +10,10 @@ const DEL_NAVEGADOR = [
 ];
 // Las pruebas corren en Node y mandan funciones a la página: por eso también nombran `document`, `window` y, para
 // medir lo que suena, las piezas del audio del navegador.
-const DE_LAS_PRUEBAS = ['AnalyserNode', 'AudioDestinationNode', 'AudioNode', 'Node', 'URL', '__dirname', 'console', 'document', 'getComputedStyle', 'process', 'requestAnimationFrame', 'window'];
+const DE_LAS_PRUEBAS = [
+  'AnalyserNode', 'AudioDestinationNode', 'AudioNode', 'KeyboardEvent', 'MessageChannel', 'Node', 'PointerEvent', 'URL', '__dirname', 'console', 'dispatchEvent',
+  'document', 'getComputedStyle', 'performance', 'process', 'requestAnimationFrame', 'setTimeout', 'window',
+];
 
 const soloLectura = (nombres) => Object.fromEntries(nombres.map((nombre) => [nombre, 'readonly']));
 

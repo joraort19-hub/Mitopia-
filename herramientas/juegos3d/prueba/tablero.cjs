@@ -3,7 +3,8 @@
 //     sus cinco premios, las cuentas cuadren y ningún cuadro pase del presupuesto de llamadas de dibujo;
 //   · «Jugar otra vez» juegue otra partida completa sin recargar la página ni dejar memoria de la anterior;
 //   · sobre la tarjeta final no quede nada del tablero;
-//   · la pausa detenga la partida a medio camino de una ficha y «Continuar» la siga donde iba;
+//   · la pausa detenga la partida a medio camino de una ficha, su menú quede encima de la tarjeta de una casilla y
+//     «Continuar» siga la partida donde iba;
 //   · en una computadora y en un celular de pie, el botón del dado se vea entero, no tape la tira de jugadores y
 //     tire el dado al tocarlo.
 //
@@ -110,17 +111,33 @@ async function dosPartidas(navegador, compilado) {
   return { bien: !fallas.length, partidas: [resumen(primera), resumen(segunda)], fallas };
 }
 
-/** Dónde quedan el botón del dado y la tira de jugadores, y si algo tapa el botón. */
+/** Dónde quedan el botón del dado y la tira de jugadores, y si algo tapa el botón. El botón late: se mide en lo más grande. */
 const EL_DADO = () => {
   const caja = (elemento) => { const { left, top, right, bottom } = elemento.getBoundingClientRect(); return { left, top, right, bottom }; };
   const boton = document.querySelector('.tab-dado'), tira = document.querySelector('.tab-quien');
+  const [latido] = boton.getAnimations(), { duration: dura } = latido.effect.getTiming();
+  const enLoMasGrande = latido.effect.getKeyframes().find((cuadro) => cuadro.computedOffset > 0 && cuadro.computedOffset < 1).computedOffset;
+  latido.pause();
+  latido.currentTime = dura * enLoMasGrande;
   const dado = caja(boton), fichas = caja(tira);
   const encima = document.elementFromPoint((dado.left + dado.right) / 2, (dado.top + dado.bottom) / 2);
+  latido.play();
   return {
     dado, fichas, alcanzable: encima === boton,
     cabe: [dado, fichas].every((lugar) => lugar.left >= 0 && lugar.top >= 0 && lugar.right <= window.innerWidth && lugar.bottom <= window.innerHeight),
     seEnciman: dado.left < fichas.right && fichas.left < dado.right && dado.top < fichas.bottom && fichas.top < dado.bottom,
   };
+};
+
+/** En pausa, con la tarjeta de una casilla abierta (puesta como las pone interfaz.js), ¿se puede tocar «Continuar»? */
+const SE_PUEDE_CONTINUAR = () => {
+  const tarjeta = document.createElement('div'), boton = document.querySelector('#h-menu [data-accion=continuar]');
+  tarjeta.className = 'evento breve';
+  tarjeta.innerHTML = '<div class="tarjeta"><span class="ico">🎁</span><b>¡Tarjeta de prueba!</b><p>Tapa el centro de la pantalla.</p></div>';
+  document.querySelector('#hud').appendChild(tarjeta);
+  const { left, top, width, height } = boton.getBoundingClientRect(), encima = document.elementFromPoint(left + width / 2, top + height / 2);
+  tarjeta.remove();
+  return encima === boton;
 };
 
 /** Tira el dado con el botón, a la velocidad de verdad, y pone pausa a medio camino de la ficha. */
@@ -130,6 +147,14 @@ async function elDadoYLaPausa(navegador, compilado, { nombre, ancho, alto, celul
   const seMueve = async (desde, ms) => pagina.waitForFunction(
     ([x, y, z, tolerancia]) => { const p = window.__mj.J.protagonista.g.position; return Math.hypot(p.x - x, p.y - y, p.z - z) > tolerancia; },
     [...desde, SE_MOVIO], { timeout: ms },
+  );
+  // La pausa pudo caer cuando la ficha ya había llegado a su casilla: entonces lo que sigue es el turno de alguien más.
+  const sigueLaPartida = async ({ ficha, turno, turnos }) => pagina.waitForFunction(
+    ([x, y, z, tolerancia, turno, turnos]) => {
+      const p = window.__mj.J.protagonista.g.position;
+      return Math.hypot(p.x - x, p.y - y, p.z - z) > tolerancia || window.__mj.turnos !== turnos || document.querySelector('.tab-turno').textContent !== turno;
+    },
+    [...ficha, SE_MOVIO, turno, turnos], { timeout: ESPERA_DE_UN_PASO },
   );
   try {
     await pagina.waitForSelector('.tab-dado:not([hidden])', { timeout: ESPERA_DE_UN_PASO });
@@ -152,8 +177,9 @@ async function elDadoYLaPausa(navegador, compilado, { nombre, ancho, alto, celul
     if (distancia(alPausar.ficha, enPausa.ficha) > SE_MOVIO) fallas.push('la ficha siguió caminando en pausa');
     if (enPausa.turno !== alPausar.turno || enPausa.turnos !== alPausar.turnos) fallas.push('los turnos siguieron en pausa');
 
+    if (!(await pagina.evaluate(SE_PUEDE_CONTINUAR))) fallas.push('la tarjeta de una casilla tapa el menú de pausa');
     await pagina.click('#h-menu [data-accion=continuar]');
-    await seMueve(enPausa.ficha, ESPERA_DE_UN_PASO).catch(() => fallas.push('al continuar, la ficha no siguió su camino'));
+    await sigueLaPartida(enPausa).catch(() => fallas.push('al continuar, la partida no siguió'));
     const alFinal = await pagina.evaluate(COMO_VA);
     if (alFinal.error) fallas.push('el juego falló: ' + alFinal.error);
   } catch (error) {

@@ -56,10 +56,11 @@ function espejismos() {
     },
   };
 }
-export function iniciar(J) {
+/** Las dunas, como las pide el molde de carrera. Las comparte el duelo con el guardián del Oasis Espejismo. */
+export function paisaje(J) {
   const arena = arenaConViento(), sopla = polvoAlViento(J);
   espejismo(J, HORIZONTE);
-  return corredor(J, {
+  return {
     ambiente: { cielo: ['#57b8ff', '#ffe3b0', '#ffd08a'], niebla: '#ffe1b3', cerca: 22, lejos: 100, luzSuelo: 0xe0a060, sol: 0xfff0c0, solFuerza: 2.6 },
     materialDelSuelo: () => arena.material, pista: '#f7dca0', pistaMotas: ['#eac27a'],
     obstaculos: [ { crear: cactus, alto: 1.0 }, { crear: vasija, alto: 0.9 }, { crear: columna, salta: false }, espejismos() ],
@@ -70,5 +71,7 @@ export function iniciar(J) {
       sopla(dt);
       if (J.jugando && s.y === 0 && Math.random() < dt * 20) J.part.emite(_polvo.set(s.x, 0.1, 0.3), POLVO_DE_ARENA);
     },
-  });
+  };
 }
+
+export const iniciar = (J) => corredor(J, paisaje(J));

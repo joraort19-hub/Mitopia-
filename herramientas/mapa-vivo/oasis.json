@@ -1,0 +1,79 @@
+{
+  "mapa": "oasis",
+  "pagina": "ciudad-oasis.html",
+  "ilustracion": "img/ciudad-oasis-2x.webp",
+  "base": [960, 640],
+  "cielo": 0,
+  "relieve": {
+    "tamano": [240, 160],
+    "horizonte": [[0, 0], [960, 0]],
+    "colinas": [[0, 0], [960, 0]],
+    "cielo": 0.2,
+    "colina": 0.2,
+    "suelo": { "lejos": 0.2, "cerca": 0.82 },
+    "lejanos": [
+      { "poligono": [[0, 0], [210, 0], [250, 40], [240, 65], [160, 80], [130, 130], [0, 130]], "profundidad": 0.34 },
+      { "poligono": [[640, 40], [700, 0], [960, 0], [960, 105], [800, 75], [660, 70]], "profundidad": 0.16 }
+    ],
+    "primer_plano": [
+      {
+        "poligono": [[172, 640], [225, 595], [262, 575], [330, 562], [392, 585], [412, 610], [450, 640]],
+        "profundidad": 0.95
+      },
+      { "caja": [0, 570, 64, 640], "profundidad": 0.95 },
+      { "caja": [912, 562, 960, 640], "profundidad": 0.95 },
+      { "caja": [425, 565, 490, 632], "profundidad": 0.9 }
+    ],
+    "acostados": ["fuente.html?en=oasis-manantial-espejismo", "juegos.html?en=oasis-puente-de-las-palmeras"]
+  },
+  "zonas": { "tamano": [480, 320] },
+  "agua": {
+    "color": { "tono": [150, 205], "saturacion": 0.22, "brillo": 0.4 },
+    "rios": [
+      {
+        "ancho": 70,
+        "cauce": [
+          [240, 0], [258, 18], [320, 30], [390, 40], [412, 58], [400, 82], [355, 102], [340, 150], [400, 168],
+          [470, 188], [550, 202], [572, 224], [540, 244], [450, 258], [370, 275], [345, 298], [390, 326], [470, 345],
+          [540, 350], [620, 366], [720, 390], [820, 405], [870, 425], [890, 452], [930, 470], [960, 482]
+        ]
+      }
+    ],
+    "estanques": [{"elipse": [779, 164, 17, 16]}]
+  },
+  "mecida": [
+    { "caja": [280, 48, 300, 66] },
+    { "caja": [268, 84, 282, 98] },
+    { "caja": [576, 246, 590, 256] },
+    { "elipse": [369, 92, 14, 12], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [432, 140, 12, 9], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [598, 204, 16, 13], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [545, 250, 17, 14], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [718, 245, 17, 14], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [682, 98, 22, 20], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [650, 118, 20, 14], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [790, 66, 18, 14], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [867, 94, 16, 14], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [909, 100, 22, 18], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [918, 134, 16, 14], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [198, 394, 22, 18], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [215, 414, 16, 14], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [665, 368, 26, 20], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [685, 390, 18, 16], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [805, 422, 22, 18], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [695, 448, 26, 20], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [663, 474, 20, 18], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [887, 446, 18, 16], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [931, 452, 26, 20], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [935, 492, 20, 18], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [585, 505, 20, 16], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [24, 588, 30, 20], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [445, 590, 18, 16], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [470, 578, 18, 14], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [937, 582, 30, 22], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [915, 364, 20, 16], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [945, 378, 18, 16], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [632, 240, 14, 12], "color": { "tono": [60, 170], "saturacion": 0.18 } }
+  ],
+  "flota": []
+}

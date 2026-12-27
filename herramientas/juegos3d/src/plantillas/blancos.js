@@ -1,4 +1,7 @@
 // Mitopía · molde de blancos: cosas que aparecen un momento y hay que tocar (pegarles, alumbrarlas o atraparlas).
+//
+// Qué sale y dónde lo decide `J.sorteo`: en un nivel de Aventura es siempre lo mismo. Un nivel puede ajustar `sep`,
+// `vida`, `trasMudarse`, `probMalo` y `multiples` (ver `blancos`).
 import { THREE } from '../nucleo.js';
 import { ambiente, suelo, elige } from '../kit.js';
 import { retira } from '../motor/recursos.js';
@@ -6,9 +9,11 @@ import { retira } from '../motor/recursos.js';
 const PROBABILIDAD_DE_ESPECIAL = 0.08;
 const CADA = { alInicio: 1.0, minimo: 0.35 };  // segundos entre un blanco y el siguiente
 const TIEMPO_DE_SALIDA = 0.17;                 // lo que tarda en esconderse al acabarse su vida
+const VIDA = 1.6;                              // segundos que se queda a la vista un blanco
+const PROBABILIDAD_DE_MALO = 0.2;
 const PUNTOS_BASE = 10;
 const BONO_MAXIMO_DE_RACHA = 15;
-const VIDA_TRAS_MUDARSE = 0.75;                // un blanco que se muda de lugar se queda menos tiempo que la primera vez
+const VIDA_TRAS_MUDARSE = 0.75;                // un blanco que se muda se queda esa parte de lo que duró la primera vez
 
 // Lo que cambia cada talento, por grado: [sin talento, activo, mejorado] (ver talentos.js).
 const TOLERANCIA_CON_SUERTE = [1, 1.35, 1.6];  // suerte: el toque vale aunque caiga más lejos del blanco
@@ -29,12 +34,12 @@ const _centro = new THREE.Vector3();
  *   ambiente, colorSuelo, materialDelSuelo (uno propio: un suelo con firma), camara [x, y, z], mira [x, y, z], extraEscena(J): el lugar
  *   mascotaEn [nx, ny]: en qué lugar de la pantalla se para la mascota, de −1 a 1 (por omisión, abajo a la izquierda).
  *     Se dice por lo que se ve y no por coordenadas del mundo para que siempre quede entera dentro de cuadro
- *   lugares: lista de [x, y, z] (uno por blanco a la vez) o función que devuelve una posición al azar. De las
+ *   lugares: lista de [x, y, z] (uno por blanco a la vez) o función que saca una posición de `J.sorteo`. De las
  *     posiciones al azar solo se usan las que dejan al blanco a la vista: uno fuera de la pantalla no se puede tocar
  *   vuelo [x, y]: cuánto se aleja de su lugar un blanco que se mueve, para que tampoco se salga al moverse
  *   buenos, malos: [{ crear(J), anima(blanco, dt, t, asomo), datos(J), alturaClic, pts, color, alTocar(J, blanco) }]
  *   especial: uno de premio mayor · probMalo · vida (segundos a la vista) · sep (segundos entre blancos)
- *   multiples: a veces salen dos juntos · tolerancia: qué tan cerca hay que tocar · sonido, forma: del acierto
+ *   multiples: true si a veces salen dos juntos · tolerancia: qué tan cerca hay que tocar · sonido, forma: del acierto
  *   update(J, dt, t, mesa)
  *
  * Para la regla propia de cada juego:
@@ -44,7 +49,9 @@ const _centro = new THREE.Vector3();
  *   seMuda(J, blanco): a un blanco se le acabó el tiempo sin que lo tocaran y hay un lugar libre: ¿brinca ahí en
  *     vez de esconderse? Si devuelve true, brinca. Cada blanco se muda una sola vez
  *   bot(): a dónde tocaría el jugador automático de las pruebas por la regla propia, o nada
- * `mesa` es lo que el juego puede usar del molde: { vivos, acierta(blanco), blancoBajo(rayo) }.
+ *   leConviene(J, blanco): ¿el jugador automático ya debe tocar ese blanco? Por omisión, sí
+ * `mesa` es lo que el juego puede usar del molde: { vivos, acierta(blanco), blancoBajo(rayo), seLoLlevan(blanco) }.
+ *   `seLoLlevan`: el blanco se va sin que cuente para quien juega (lo atrapó el rival de un duelo)
  *
  * Cada blanco es { o, def, malo, lugar, base, edad, vida, tocado, desdeTocado, seMudo, valePor, ...datos }.
  */
@@ -58,12 +65,16 @@ export function blancos(J, cfg) {
   const yo = J.criatura(J.texPet, 1.6);
   m.sueloEn(...(cfg.mascotaEn || MASCOTA_ABAJO_A_LA_IZQUIERDA), yo.g.position);
 
+  const { sorteo } = J;
+  const { sep, vida, trasMudarse, probMalo, multiples } = J.ajusta({
+    sep: cfg.sep ?? CADA.alInicio, vida: cfg.vida ?? VIDA, trasMudarse: VIDA_TRAS_MUDARSE, probMalo: cfg.probMalo ?? PROBABILIDAD_DE_MALO, multiples: cfg.multiples === true,
+  });
   const vivos = [];
   let faltaParaNacer = 0.8, jugado = 0;
   const alturaDeToque = (blanco) => blanco.def.alturaClic ?? 0.5;
   const tolerancia = (cfg.tolerancia ?? 0.9) * J.talento.segun('suerte', TOLERANCIA_CON_SUERTE);
   const alcanceDeLaFuerza = J.talento.segun('fuerza', ALCANCE_DE_LA_FUERZA);
-  const vidaALaVista = (cfg.vida ?? 1.6) * J.talento.segun('memoria', VIDA_CON_MEMORIA);
+  const vidaALaVista = vida * J.talento.segun('memoria', VIDA_CON_MEMORIA);
 
   /** ¿Un blanco nacido ahí se ve siempre en la pantalla de diseño, con todo y lo que se aleja al moverse? */
   function quedaALaVista(lugar) {
@@ -84,22 +95,24 @@ export function blancos(J, cfg) {
     return null;
   }
 
-  function lugarLibre() {
+  /** Un lugar para un blanco: de una lista, uno donde no haya nada, escogido con `escoge`. Si no hay, null. */
+  function lugarLibre(escoge) {
     if (typeof cfg.lugares === 'function') return lugarAlAzar();
     const libres = cfg.lugares.filter((lugar) => !vivos.some((blanco) => blanco.lugar === lugar));
-    return libres.length ? elige(libres) : null;
+    return libres.length ? escoge(libres) : null;
   }
 
   function nace() {
-    const lugar = lugarLibre();
+    const lugar = lugarLibre(sorteo.elige);
+    // Se sortea siempre lo mismo, haya lugar o no: así la serie de un nivel no depende de cómo va quien juega.
+    const malo = sorteo.probable(cfg.malos ? probMalo : 0), deEspecial = sorteo.probable(cfg.especial ? PROBABILIDAD_DE_ESPECIAL : 0);
+    const def = sorteo.elige(malo ? cfg.malos : deEspecial ? [cfg.especial] : cfg.buenos);
     if (!lugar) return;
-    const malo = !!cfg.malos && Math.random() < (cfg.probMalo ?? 0.2);
-    const def = malo ? elige(cfg.malos) : (cfg.especial && Math.random() < PROBABILIDAD_DE_ESPECIAL ? cfg.especial : elige(cfg.buenos));
     const o = def.crear(J);
     o.position.set(...lugar);
     escena.add(o);
-    const vida = vidaALaVista * Math.max(0.55, 1 - jugado / 120); // cada vez se esconden más pronto
-    vivos.push({ o, def, malo, lugar, base: new THREE.Vector3(...lugar), edad: 0, vida, tocado: false, desdeTocado: 0, ...(def.datos ? def.datos(J) : {}) });
+    const seQueda = vidaALaVista * Math.max(0.55, 1 - jugado / 120); // cada vez se esconden más pronto
+    vivos.push({ o, def, malo, lugar, base: new THREE.Vector3(...lugar), edad: 0, vida: seQueda, tocado: false, desdeTocado: 0, ...(def.datos ? def.datos(J) : {}) });
   }
 
   /** El blanco vivo más cercano al rayo del toque, si alguno queda dentro de la tolerancia. */
@@ -156,18 +169,18 @@ export function blancos(J, cfg) {
   /** Un blanco al que se le acabó el tiempo brinca a otro lugar, si el juego lo pide y hay dónde. */
   function seMudo(blanco) {
     if (blanco.seMudo || !cfg.seMuda) return false;
-    const lugar = lugarLibre();
+    const lugar = lugarLibre(elige);      // fuera del sorteo: quién se muda depende de a quién no se alcanzó
     if (!lugar || !cfg.seMuda(J, blanco)) return false;
     blanco.seMudo = true;
     blanco.lugar = lugar;
     blanco.base.set(...lugar);
     blanco.o.position.copy(blanco.base);
     blanco.edad = 0;
-    blanco.vida *= VIDA_TRAS_MUDARSE;
+    blanco.vida *= trasMudarse;
     return true;
   }
 
-  const mesa = { vivos, acierta, blancoBajo };
+  const mesa = { vivos, acierta, blancoBajo, seLoLlevan(blanco) { blanco.tocado = true; } };
   J.ent.on((evento) => {
     if (evento.tipo !== 'toque' || !J.jugando) return;
     if (cfg.alTocar && cfg.alTocar(J, evento, mesa) === true) return;
@@ -176,7 +189,7 @@ export function blancos(J, cfg) {
   J.bot = () => {
     const propio = cfg.bot && cfg.bot();
     if (propio) return propio;
-    const blanco = vivos.find((v) => !v.tocado && !v.malo && v.edad > 0.12 && v.edad < v.vida);
+    const blanco = vivos.find((v) => !v.tocado && !v.malo && v.edad > 0.12 && v.edad < v.vida && (!cfg.leConviene || cfg.leConviene(J, v)));
     return blanco && { p: blanco.o.position.clone().setY(blanco.o.position.y + alturaDeToque(blanco)) };
   };
 
@@ -187,8 +200,8 @@ export function blancos(J, cfg) {
         faltaParaNacer -= dt;
         if (faltaParaNacer <= 0) {
           nace();
-          if (cfg.multiples && jugado > 15 && Math.random() < 0.3) nace();
-          faltaParaNacer = Math.max(CADA.minimo, (cfg.sep ?? CADA.alInicio) - jugado / 70);
+          if (multiples && jugado > 15 && sorteo.probable(0.3)) nace();
+          faltaParaNacer = Math.max(CADA.minimo, sep - jugado / 70);
         }
       }
       for (let i = vivos.length - 1; i >= 0; i--) {

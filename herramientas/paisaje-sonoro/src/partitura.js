@@ -16,8 +16,8 @@ export const COMPASES = 8;
 export const CAPA = Object.freeze({ base: 0, melodia: 1, ritmo: 2, adorno: 3 });
 /** Cuántos adornos puede sumar un juego encima de las tres capas. */
 export const ADORNOS = 3;
-/** Qué tan adentro estás: se oye toda capa menor que este número. */
-export const PROFUNDIDAD = Object.freeze({ mapa: 1, lugar: 2, juego: 3 });
+/** Qué tan adentro estás: se oye toda capa menor que este número. Un disco se oye completo, con todos sus adornos. */
+export const PROFUNDIDAD = Object.freeze({ mapa: 1, lugar: 2, juego: 3, disco: 3 + ADORNOS });
 
 /** Cada voz es una suma de parciales: su onda, por cuánto multiplica la nota, su fuerza y cuánto dura de la nota. */
 export const VOCES = Object.freeze({

@@ -15,7 +15,7 @@ const juegosDe = (carpeta) => readdirSync(new URL(carpeta, import.meta.url)).fil
   .map((archivo) => [archivo.replace(/\.js$/, ''), lee(carpeta + archivo)]).filter(([, fuente]) => fuente.includes('export const meta'));
 
 /** Los juegos donde la música es el juego mismo: sus tambores y sus notas no comparten compás con un tema de fondo. */
-const SIN_TEMA = ['coco', 'coro', 'ritmo'];
+const SIN_TEMA = ['coco', 'coro', 'ritmo', 'duelo-dulce', 'duelo-heroes'];
 const JUEGOS = juegosDe('../src/juegos/');
 const UN_INSTANTE = 1830000000123;      // un momento cualquiera del reloj del mundo, en milisegundos
 

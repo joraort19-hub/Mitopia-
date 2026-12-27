@@ -23,7 +23,7 @@ export default [
   },
   {
     files: ['pruebas/**/*.mjs'],
-    languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: soloLectura(['console', 'process']) },
+    languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: soloLectura(['URL', 'console', 'process']) },
     rules: REGLAS,
   },
 ];

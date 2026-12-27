@@ -72,7 +72,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 #h-portada p:empty,#h-portada small:empty{display:none}
 #h-portada small{display:block;width:fit-content;max-width:88%;margin:1.2vmin auto 0;background:rgba(255,255,255,.92);color:#4a3552;border-radius:3vmin;padding:.9vmin 2.6vmin;font-size:2.9vmin;font-weight:600;line-height:1.25}
 /* pausa y ajustes */
-#h-menu{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(27,21,48,.55);pointer-events:auto}
+/* La pausa va encima de todo, también de lo que cada juego agrega después al marcador (tarjetas, ruleta, botones). */
+#h-menu{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;background:rgba(27,21,48,.55);pointer-events:auto}
 .tarjeta.pausa{min-width:56vmin}
 .tarjeta.pausa button{display:block;width:100%;margin-top:1.6vmin}
 .tarjeta button.secundario{background:linear-gradient(#c9b6ff,#9a7bf0);box-shadow:0 .8vmin 0 #6a4fc0}
@@ -97,7 +98,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 .tab-ficha img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
 .tab-ficha b{position:absolute;right:-1.6vmin;bottom:-1.2vmin;min-width:4.2vmin;padding:0 .8vmin;border-radius:99px;background:#fff;border:.4vmin solid var(--color);font-size:2.5vmin;line-height:3.2vmin;text-align:center}
 .tab-ficha.activa{transform:scale(1.2);box-shadow:0 0 0 .6vmin #ffd23f,0 .9vmin 0 rgba(74,53,82,.25)}
-.tab-dado{grid-column:2;pointer-events:auto;font:700 5vmin Fredoka,sans-serif;color:#fff;background:linear-gradient(#ffb36b,#ff7a5c);border:.7vmin solid #fff;border-radius:3vmin;padding:1.6vmin 4.5vmin;box-shadow:0 1vmin 0 #c2493a;cursor:pointer;animation:late 1.2s infinite}
+.tab-dado{grid-column:2;pointer-events:auto;font:700 5vmin Fredoka,sans-serif;color:#fff;background:linear-gradient(#ffb36b,#ff7a5c);border:.7vmin solid #fff;border-radius:3vmin;padding:1.6vmin 4.5vmin;box-shadow:0 1vmin 0 #c2493a;cursor:pointer;animation:tab-dado-late 1.2s infinite}
+/* Late poquito: es ancho, y con el latido de todos (`late`) se montaba en la tira de jugadores. */
+@keyframes tab-dado-late{40%{transform:scale(1.05)}}
 .tab-dado:focus-visible{outline:.6vmin solid #7a4fd8;outline-offset:.4vmin}
 .tab-moneda{width:3.6vmin;height:3.6vmin}
 /* En una pantalla de pie no caben lado a lado: el botón va arriba y los jugadores, centrados, debajo. */

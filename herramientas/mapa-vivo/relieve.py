@@ -21,7 +21,8 @@ def profundidad(receta: dict, de_pie: list[list[float]], letreros: list[list[flo
                 base: tuple[int, int]) -> np.ndarray:
     """La profundidad de cada pixel, de 0 (cielo) a 1 (primer plano).
 
-    ``receta``: horizonte y colinas (líneas quebradas), cielo, colina, suelo {lejos, cerca} y primer_plano.
+    ``receta``: horizonte y colinas (líneas quebradas), cielo, colina, suelo {lejos, cerca}, y planos sueltos con su
+    profundidad: ``lejanos`` (detrás de lo que está de pie: el mar, un acantilado) y ``primer_plano`` (delante de todo).
     ``de_pie``: cajas de lo que está parado en el suelo (edificios, árboles): cada una toma, entera, la profundidad
     del suelo que pisa, como un recorte de cartón.
     ``letreros``: cajas de los letreros pintados en la ilustración: cada uno queda en un solo plano (el promedio de
@@ -36,12 +37,14 @@ def profundidad(receta: dict, de_pie: list[list[float]], letreros: list[list[flo
         return lejos + (cerca - lejos) * np.clip((y - colinas) / (base[1] - colinas), 0, 1)
 
     fondo = np.where(ys < horizonte, receta['cielo'], np.where(ys < colinas, receta['colina'], del_suelo(ys)))
+    for plano in receta.get('lejanos', []):
+        fondo = np.where(figuras.en_la_figura(xs, ys, plano), plano['profundidad'], fondo)
     for caja in de_pie:
         # Solo lo que queda del horizonte para abajo: lo que asoma al cielo no es un edificio.
         parado = figuras.en_caja(xs, ys, caja) & (ys >= horizonte)
         fondo = np.where(parado, np.maximum(fondo, del_suelo(caja[3])), fondo)
-    for adelante in receta.get('primer_plano', []):
-        fondo = np.where(figuras.en_caja(xs, ys, adelante['caja']), adelante['profundidad'], fondo)
+    for plano in receta.get('primer_plano', []):
+        fondo = np.where(figuras.en_la_figura(xs, ys, plano), plano['profundidad'], fondo)
     fondo = figuras.suaviza(fondo, SUAVIZADO * tamano[0])
     for x0, y0, x1, y1 in letreros:
         margen = MARGEN_DEL_LETRERO

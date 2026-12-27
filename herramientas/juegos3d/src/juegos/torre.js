@@ -10,6 +10,10 @@ const COLORES = ['#ff6fa5', '#ffd23f', '#7ee08a', '#4dabf7', '#b197fc', '#ff9f1c
 const ALTO_DE_GELATINA = 0.55;
 const LADO_INICIAL = 2.6;
 const ALTURA_DEL_PLATO = 0.3;
+// Lo aprisa que va y viene la primera gelatina (unidades por segundo) y cuánto más aprisa la de cada piso. Un nivel de
+// Aventura puede ajustarlo.
+const VAIVEN = { rapidez: 2.6, porPiso: 0.12 };
+const RAPIDEZ_MAXIMA = 6;
 const RECORRIDO = 4.5;            // qué tan lejos del centro va y viene la gelatina antes de soltarla
 // Soltarla así de centrada cuenta como «¡Exacto!». Con el talento Suerte la gelatina se acomoda sola desde más
 // lejos: los valores van por grado, [sin talento, activo, mejorado].
@@ -48,9 +52,10 @@ export function iniciar(J) {
   }
   const alturaDelPiso = (piso) => ALTURA_DEL_PLATO + ALTO_DE_GELATINA / 2 + piso * ALTO_DE_GELATINA;
 
+  const vaiven = J.ajusta(VAIVEN);
   const pila = [], cayendo = []; // cayendo: { caja, velocidad, giro }
   let ancho = LADO_INICIAL, fondo = LADO_INICIAL, centroX = 0, centroZ = 0;
-  let actual = null, eje = 'x', sentido = 1, rapidez = 2.6, piso = 0, exactosSeguidos = 0, pisoVisto = -1;
+  let actual = null, eje = 'x', sentido = 1, rapidez = vaiven.rapidez, piso = 0, exactosSeguidos = 0, pisoVisto = -1;
 
   const base = creaGelatina(ancho, fondo, COLORES[0]);
   base.caja.position.set(0, alturaDelPiso(0), 0);
@@ -62,7 +67,7 @@ export function iniciar(J) {
     actual = creaGelatina(ancho, fondo, COLORES[piso % COLORES.length]);
     actual.caja.position.set(eje === 'x' ? -RECORRIDO : centroX, alturaDelPiso(piso), eje === 'z' ? -RECORRIDO : centroZ);
     sentido = 1;
-    rapidez = Math.min(6, 2.6 + piso * 0.12);
+    rapidez = Math.min(RAPIDEZ_MAXIMA, vaiven.rapidez + piso * vaiven.porPiso);
   }
 
   function dejaCaer(gelatina, empujeX, empujeZ) {
@@ -125,7 +130,8 @@ export function iniciar(J) {
   J.bot = () => {
     if (!actual) return null;
     const desfase = eje === 'x' ? actual.caja.position.x - centroX : actual.caja.position.z - centroZ;
-    return Math.abs(desfase) < 0.3 ? { k: 'accion' } : null;
+    const faltaParaElCentro = -desfase * sentido;                  // si todavía viene hacia el centro, la espera
+    return Math.abs(desfase) < 0.3 && faltaParaElCentro < MARGEN_EXACTO[0] / 2 ? { k: 'accion' } : null;
   };
   J.ent.on((evento) => { if (evento.tipo === 'toque' || (evento.tipo === 'tecla' && (evento.k === 'accion' || evento.k === 'abajo'))) suelta(); });
   J.ayuda('Toca para soltar la gelatina encima de la torre');

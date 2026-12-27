@@ -122,8 +122,6 @@ CAMBIOS_A_MANO = (
      '"isla.html":"Isla"', '"isla.html":"Centro de Mitopía"', 1),
     ('portal.js', 'el saludo de la tarde',
      '¿Damos una vuelta por la isla?', '¿Damos una vuelta por el Centro de Mitopía?', 1),
-    ('portal.js', 'la casilla de Ajustes',
-     'Sonido ambiente en la isla y en las tierras', 'Sonido ambiente en el Centro de Mitopía y en las tierras', 1),
     ('portal.js', 'la ventana de las tiendas',
      'aria-label="Ventana hacia la isla"', 'aria-label="Ventana hacia el Centro de Mitopía"', 1),
     ('portal.js', 'el botón del mirador',

@@ -15,13 +15,13 @@ const FLANES = [[-11, -14, 3.6, '#ff8fc5'], [11.5, -20, 4.2, '#b197fc'], [-13, -
 const BRINCO = { desde: 8, deCada: 0.28, empieza: 1.5, termina: 0.9, alto: 1.3, bono: 10 };
 
 /** Marca los dulces que brincan: solo los que bajan solos en su tiempo, para que no se encimen con otro. */
-function eligeSaltarines(notas) {
+function eligeSaltarines(notas, sorteo) {
   const porTiempo = new Map();
   for (const nota of notas) porTiempo.set(nota.momento, (porTiempo.get(nota.momento) || 0) + 1);
   for (const nota of notas) {
-    if (nota.momento < BRINCO.desde || porTiempo.get(nota.momento) > 1 || Math.random() > BRINCO.deCada) continue;
+    if (nota.momento < BRINCO.desde || porTiempo.get(nota.momento) > 1 || !sorteo.probable(BRINCO.deCada)) continue;
     const vecinos = [nota.carril - 1, nota.carril + 1].filter((carril) => carril >= 0 && carril <= 3);
-    nota.vieneDe = elige(vecinos);
+    nota.vieneDe = sorteo.elige(vecinos);
   }
 }
 
@@ -33,10 +33,11 @@ function brinca(nota, falta, carriles) {
   nota.o.position.y += Math.sin(avance * Math.PI) * BRINCO.alto;
 }
 
-export function iniciar(J) {
+/** La canción y su lugar, como los pide el molde de ritmo. Los comparte el duelo con el guardián de Villa Dulce. */
+export function escenario(J) {
   const tarro = gelatinas();
-  return ritmo(J, {
-    preparaCancion: eligeSaltarines, mueveNota: brinca,
+  return {
+    preparaCancion: (notas) => eligeSaltarines(notas, J.sorteo), mueveNota: brinca,
     alAcertar: (_, nota) => { if (nota.vieneDe != null) { J.sumar(BRINCO.bono); J.anotaRegla('saltarin'); } },
     bpm: 116, vel: 9, notas: [523, 659, 784, 988], pista: '#fff0f7', crearNota: dulce,
     ambiente: { cielo: ['#ff9ad1', '#ffd6ec', '#fff3c4'], niebla: '#ffe0f0', cerca: 18, lejos: 70, luzSuelo: 0xffb6d5 },
@@ -44,5 +45,7 @@ export function iniciar(J) {
     extraEscena: (J) => {
       for (const [x, z, radio, tinte] of FLANES) J.escena.add(malla('esfera', tarro.de(tinte), [x, 0, z], [radio, radio * 0.85, radio], false));
       for (let i = 0; i < 14; i++) { const a = elige([() => arbol('dulce', caramelo(elige(['#ff6fa5', '#7ee08a', '#ffd23f', '#b197fc'])), '#fff', azar(1, 1.8)), () => hongo(elige(['#ff6fa5', '#ffb347', '#b197fc']), azar(1, 2))])(); a.position.set(elige([-1, 1]) * azar(5, 12), 0, azar(-35, 2)); J.escena.add(a); } const s = malla('caja', sueloDeAzucar('#ffd6ec'), [0, -0.3, -15], [60, 0.4, 70], false); J.escena.add(s); for (let i = 0; i < 6; i++) { const n = nube(azar(2, 3), '#fff0f7'); n.position.set(azar(-30, 30), azar(10, 18), azar(-60, -30)); J.escena.add(n); } },
-  });
+  };
 }
+
+export const iniciar = (J) => ritmo(J, escenario(J));

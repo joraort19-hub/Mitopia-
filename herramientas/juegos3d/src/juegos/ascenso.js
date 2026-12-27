@@ -1,4 +1,6 @@
 // Isla Draco · Torre del castillo
+//
+// Cómo está armada la torre lo decide `J.sorteo`; un nivel de Aventura puede ajustar las reglas de `ESCALONES`.
 import { ambiente, malla, toon, brillante, nube, estrellaGema, azar, elige, limita, suaviza } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { retira } from '../motor/recursos.js';
@@ -16,6 +18,10 @@ const TORRE = { radio: 3.4, alto: 120, fondo: -3.2 };
 // Metros arriba o abajo de la cámara que ninguna pantalla alcanza a ver (un celular de pie ve hasta 19): ahí nacen
 // y se retiran las plataformas, para que nadie las vea aparecer ni desaparecer.
 const FUERA_DE_VISTA = 22;
+// La torre: metros entre una plataforma y la siguiente (más hasta 0.8 de más, y crece con la altura), qué parte de las
+// plataformas trae estrella, y qué parte se mueve o se rompe pasada la altura de cada una.
+const ESCALONES = { paso: 1.7, estrellas: 0.25, mueven: 0.18, rompen: 0.12 };
+const ALTURA_DE = { mueve: 15, rompe: 25 };
 const ALCANCE_DEL_DEDO = ANCHO * 1.2; // hasta dónde lleva a la criatura un dedo puesto en la orilla de la pantalla
 // Talento Alas, por grado: [sin talento, activo, mejorado].
 const GRAVEDAD_AL_PLANEAR = [1, 0.8, 0.7];  // fracción de la gravedad mientras cae
@@ -26,11 +32,16 @@ const HOLGURA_DEL_BOT = 0.3;       // metros que el bot de las pruebas se guarda
 const _punto = new THREE.Vector3();
 const CIELO = ['#3a2d6b', '#9a7bd0', '#ffd6ec'];
 
-export function iniciar(J) {
+/**
+ * La torre y quien la sube. La comparte el duelo con el guardián de Isla Draco.
+ * @param {object} cfg alAvanzar({ dt, t, cima, alturaDeLaVista }): en cada cuadro, con los metros subidos y la altura que
+ *   se ve al centro de la pantalla. Quien lo trae pone su propio letrero en el marcador
+ */
+export function torre(J, { alAvanzar = null } = {}) {
   const m = J.m, escena = J.escena;
   ambiente(m, { cielo: CIELO, cieloVivo: cieloDeDraco(CIELO, { desde: 0.52 }), niebla: '#b8a0e0', cerca: 18, lejos: 60, sombras: false });
-  const torre = malla('cil', toon('#a8a0c0'), [0, 0, TORRE.fondo], [TORRE.radio, TORRE.alto, TORRE.radio], false);
-  escena.add(torre);
+  const muro = malla('cil', toon('#a8a0c0'), [0, 0, TORRE.fondo], [TORRE.radio, TORRE.alto, TORRE.radio], false);
+  escena.add(muro);
   for (let i = 0; i < 40; i++) escena.add(malla('caja', brillante('#ffd08a', 1.4), [azar(-2.5, 2.5), i * 3 + 2, -0.2], [0.4, 0.7, 0.05], false)); // ventanas
   for (let i = 0; i < 14; i++) {
     const n = nube(azar(1.4, 2.4));
@@ -44,12 +55,13 @@ export function iniciar(J) {
 
   const plataformas = []; // { p, tipo, x0, fase, rota }
   const estrellas = [];
-  function ponPlataforma(y, x = azar(-ANCHO, ANCHO)) {
-    const tipo = y > 15 && Math.random() < 0.18 ? 'mueve' : (y > 25 && Math.random() < 0.12 ? 'rompe' : 'fija');
+  const { sorteo } = J, reglas = J.ajusta(ESCALONES);
+  function ponPlataforma(y, x = sorteo.azar(-ANCHO, ANCHO)) {
+    const tipo = y > ALTURA_DE.mueve && sorteo.probable(reglas.mueven) ? 'mueve' : (y > ALTURA_DE.rompe && sorteo.probable(reglas.rompen) ? 'rompe' : 'fija');
     const p = malla('cil', toon(COLOR_DE_PLATAFORMA[tipo]), [x, y, 0], [1.1, 0.25, 0.8]);
     escena.add(p);
-    plataformas.push({ p, tipo, x0: x, fase: azar(0, 6), rota: false });
-    if (Math.random() < 0.25) {
+    plataformas.push({ p, tipo, x0: x, fase: sorteo.azar(0, 6), rota: false });
+    if (sorteo.probable(reglas.estrellas)) {
       const estrella = estrellaGema('#ffd23f', 0.32);
       estrella.position.set(x, y + 1.0, 0);
       escena.add(estrella);
@@ -57,7 +69,7 @@ export function iniciar(J) {
     }
   }
   ponPlataforma(0, 0);
-  for (let y = 2.2; y < 20; y += azar(1.6, 2.3)) ponPlataforma(y);
+  for (let y = 2.2; y < 20; y += reglas.paso + sorteo.azar(-0.1, 0.6)) ponPlataforma(y);
 
   let x = 0, y = 0.3, velY = 0, meta = 0, siguienteY = 20, camaraY = 3, cima = 0, metrosVistos = -1;
   const alas = J.talento.de('alas');
@@ -142,7 +154,7 @@ export function iniciar(J) {
       for (const plataforma of plataformas) {
         if (plataforma.tipo === 'mueve') plataforma.p.position.x = limita(plataforma.x0 + Math.sin(t * 1.4 + plataforma.fase) * 2, -ANCHO, ANCHO);
       }
-      while (siguienteY < camaraY + FUERA_DE_VISTA) { ponPlataforma(siguienteY); siguienteY += azar(1.7, 2.5) + Math.min(0.9, siguienteY / 120); }
+      while (siguienteY < camaraY + FUERA_DE_VISTA) { ponPlataforma(siguienteY); siguienteY += reglas.paso + sorteo.azar(0, 0.8) + Math.min(0.9, siguienteY / 120); }
 
       _punto.set(x, y + 0.6, 0);
       for (let i = estrellas.length - 1; i >= 0; i--) {
@@ -171,10 +183,13 @@ export function iniciar(J) {
       m.camara.position.set(0, camaraY + 1, 11);
       m.camara.lookAt(0, camaraY, 0);
       if (m.domo) m.domo.position.y = camaraY;
-      torre.position.y = camaraY;
+      muro.position.y = camaraY;
       if (m.sol) { m.sol.position.set(8, camaraY + 18, 10); m.sol.target.position.set(0, camaraY, 0); }
+      if (alAvanzar) { alAvanzar({ dt, t, cima, alturaDeLaVista: camaraY }); return; }
       const metros = Math.floor(cima);
       if (metros !== metrosVistos) { metrosVistos = metros; J.hud.extra('<i>▲</i> ' + metros + ' m'); }
     },
   };
 }
+
+export const iniciar = (J) => torre(J);

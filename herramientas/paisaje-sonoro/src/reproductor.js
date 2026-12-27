@@ -4,7 +4,7 @@
 // abrir otra, el tema entra en la corchea que toca y no desde el principio. El reproductor repasa la agenda varias
 // veces por segundo y deja programado, en el reloj del audio, lo que suena en el siguiente tercio de segundo.
 
-import { ruidoDe, suenaNota, suenaRuido } from './bocina.js';
+import { desvanece, ruidoDe, suenaNota, suenaRuido } from './bocina.js';
 import { corcheasHasta } from './partitura.js';
 
 const ADELANTO = 0.35;       // segundos de música que quedan programados por delante
@@ -37,7 +37,7 @@ export class Reproductor {
     }
     this.profundidad = profundidad;
     if (this.sonando) return;
-    this.sube(VOLUMEN, ENTRADA);
+    desvanece(this.contexto, this.salida.gain, VOLUMEN, ENTRADA);
     this.repaso = setInterval(() => this.agenda(), REPASO);
     this.agenda();
   }
@@ -47,14 +47,7 @@ export class Reproductor {
     if (!this.sonando) return;
     clearInterval(this.repaso);
     this.repaso = 0;
-    this.sube(0, SALIDA);
-  }
-
-  sube(volumen, segundos) {
-    const ahora = this.contexto.currentTime, ganancia = this.salida.gain;
-    ganancia.cancelScheduledValues(ahora);
-    ganancia.setValueAtTime(ganancia.value, ahora);
-    ganancia.linearRampToValueAtTime(volumen, ahora + segundos);
+    desvanece(this.contexto, this.salida.gain, 0, SALIDA);
   }
 
   /** Programa las corcheas que caen en el siguiente tramo. Las que ya pasaron (la página estuvo dormida) se saltan. */

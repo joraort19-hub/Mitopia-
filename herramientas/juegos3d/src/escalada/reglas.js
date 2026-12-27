@@ -7,6 +7,8 @@
 // El servidor repite estas mismas cuentas para validar el puntaje (supabase/v26.0-escalada.sql): si aquí cambia un
 // número, allá también. Este archivo no depende del motor: lo cargan igual el juego y las pruebas de Node.
 
+import { azarCon, semillaDe } from '../sorteo.js';
+
 export const REGLAS = {
   fallosParaTerminar: 3,
   pisosPorTramo: 3,          // cada tantos pisos se elige una mejora y sube el ritmo
@@ -127,24 +129,6 @@ export function diaDeMitopia(momento = new Date()) {
   const partes = new Intl.DateTimeFormat('en-US', { timeZone: ZONA_DE_MITOPIA, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(momento);
   const parte = (tipo) => partes.find((p) => p.type === tipo).value;
   return parte('year') + '-' + parte('month') + '-' + parte('day');
-}
-
-/** Número entero a partir de un texto (FNV-1a de 32 bits): la semilla de un día. */
-function semillaDe(texto) {
-  let semilla = 0x811c9dc5;
-  for (let i = 0; i < texto.length; i++) semilla = Math.imul(semilla ^ texto.charCodeAt(i), 0x01000193);
-  return semilla >>> 0;
-}
-
-/** Generador de números al azar repetible (mulberry32): con la misma semilla da siempre la misma serie. */
-function azarCon(semilla) {
-  let estado = semilla;
-  return () => {
-    estado = (estado + 0x6d2b79f5) | 0;
-    let t = Math.imul(estado ^ (estado >>> 15), 1 | estado);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 /** Los juegos en un orden al azar que solo depende de la semilla. */

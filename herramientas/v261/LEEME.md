@@ -17,19 +17,19 @@ la meta da 1 estrella; con más puntos se ganan la segunda y la tercera. Las est
 | 10 | 18 estrellas | el duelo con Monedita: una carrera por el aire |
 
 Los niveles, sus pistas y sus metas están en `../juegos3d/src/datos/aventuras.json`, y cómo los juega el motor, en el
-LEEME de `../juegos3d`, sección «Aventuras por tierra». Esta carpeta es la herramienta que lleva la versión al
-sitio: como el sitio no tiene una fuente ordenada, cada cambio es un paso exacto y repetible.
+LEEME de `../juegos3d`, sección «Aventuras por tierra». Esta carpeta es la herramienta que llevó la versión al sitio.
+
+**El paso `aventura` se mudó a `../v266`**, con sus recursos, sus senderos y sus pruebas: la v26.6 llevó la Aventura a las
+nueve tierras. Aquí quedan los pasos que no dependen de eso, y por qué se decidió cada cosa.
 
 ## Cómo está ordenado
 
 ```
 aplica.py         único punto de entrada: python3 -I aplica.py <paso> [--sitio <raíz>] [opciones]
 cambios/          un módulo por paso; cada uno explica arriba qué cambia
-recursos/         pagina.html (la página de una Aventura, con huecos), entrada.html y salon.html (sus entradas),
-                  aventura.portal.js y aventura.css (lo que entra al portal) y la noticia
-datos/            senderos.json: dónde va cada parada sobre el mapa de su tierra y de qué página sale el marco;
-                  version.json: la versión que se cierra y lo que entra a la copia sin conexión
-pruebas/          de unidad y en navegador (ver abajo)
+recursos/         la noticia
+datos/            version.json: la versión que se cierra y lo que entra a la copia sin conexión
+pruebas/          de unidad: la noticia y la versión
 ```
 
 `comun/` (cambios sobre texto, el sitio como carpeta, la carpeta de una versión), `pasos/cierre.py`,
@@ -40,12 +40,10 @@ pruebas/          de unidad y en navegador (ver abajo)
 
 ```
 python3 -I aplica.py juegos      # compila ../juegos3d y reemplaza juegos3d/ del sitio (antes: npm install ahí)
-python3 -I aplica.py aventura    # la página de cada Aventura, sus entradas, $aventura en portal.js y la hoja de estilo
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
 
-Correr un paso dos veces deja lo mismo que correrlo una. El paso `aventura` va después de los de la v26.0, porque se
-engancha en lo que ellos dejaron. **El servidor no cambia en esta versión.**
+Correr un paso dos veces deja lo mismo que correrlo una. **El servidor no cambia en esta versión.**
 
 ## Qué cambió y por qué
 
@@ -67,7 +65,7 @@ Quién decide qué, para que ninguna regla esté escrita dos veces:
 - **La tabla de niveles** dice cuántas estrellas pide cada nivel para abrirse y cuánto vale cada premio.
 - **El paso `aventura`** copia de esa tabla a la página lo que el portal necesita: cada parada del sendero lleva
   escrito su juego, su meta y lo que pide; el recuadro lleva los premios.
-- **El portal** (`recursos/aventura.portal.js`) guarda las mejores estrellas, abre los niveles y paga. Antes de
+- **El portal** (`../v266/recursos/aventura.portal.js`) guarda las mejores estrellas, abre los niveles y paga. Antes de
   anotar una partida vuelve a leer la partida guardada, así una estrella ganada en otra pestaña no se paga dos veces.
 
 Decisiones que conviene conocer:
@@ -88,48 +86,19 @@ Decisiones que conviene conocer:
 - **El sendero va en su propia página** y no encima del mapa del Centro de Mitopía, que tiene sus edificios para tocar y su
   movimiento. El mapa de la Aventura es la misma ilustración, un poco apagada para que el camino se lea.
 - **Con una estrella por nivel no se llega al duelo:** hay que volver por más. Con dos por nivel se llega sin
-  repetir. Lo vigila `pruebas/aventura_portal.test.mjs`.
+  repetir. Lo vigila `../v266/pruebas/aventura_portal.test.mjs`.
 - **Las estrellas no van al servidor:** viajan con la partida guardada, como los récords de este dispositivo.
-
-## Para sumar otra tierra
-
-1. Sus 10 niveles y su duelo, en `../juegos3d` (ver su LEEME).
-2. Su sendero en `datos/senderos.json`: la página, el molde (una página de juego de esa tierra), su mapa y el
-   centro de cada parada. `pruebas/prueba_aventura.py` avisa si dos paradas quedan encimadas o fuera del mapa.
-3. Agregar su página a `al_manifiesto` en `datos/version.json` de la versión que la estrene, y a
-   `pruebas/aventura.cjs`.
-
-El paso recorre todas las tierras de la tabla: no hay que tocar su código.
 
 ## Pruebas
 
 ```
-python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"     # de unidad (desde esta carpeta)
-node --test pruebas/*.test.mjs                                     # las reglas de lo que guarda el portal
-node pruebas/aventura.cjs                                          # la página de visita, con cuenta y en celular, en Chromium
-npm run prueba                (en ../juegos3d)                     # reglas, pistas y tabla de niveles
-node ../juegos3d/prueba/aventura.cjs isla                          # los 10 niveles, jugados por el bot de cada juego
+python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"     # la noticia y la versión (desde esta carpeta)
 ```
 
-Las de navegador necesitan Playwright (`NODE_PATH`) y se corren de una en una.
+La página, el sendero y lo que guarda el portal se prueban en `../v266`; los niveles, en `../juegos3d`.
 
 ## Lo que no entró
 
-- **Las otras 8 tierras.** La propuesta decía que se podía estrenar tierra por tierra; esta versión trae el Centro de Mitopía.
-  Todo lo demás (el paso, la página, el módulo del portal y las pruebas) ya recorre las tierras que haya en la tabla.
-- **Guardianes ilustrados.** Monedita sale con el retrato que ya estaba en el sitio. Si JROV quiere un dibujo propio
-  para cada guardián, se le pide con una ficha, como el resto del arte.
 - **Estrellas en el servidor.** Viajan con la partida guardada. No hay tabla de quién lleva más ni se comparan entre
   jugadores.
 - **Un sendero con profundidad.** El mapa de la Aventura es la ilustración quieta, no el mapa vivo de `isla.html`.
-
-## Lo que no se pudo verificar
-
-- **La dificultad con niños.** Los puntos de cada estrella salen de cuentas y los confirma un jugador automático,
-  que no juega como una persona. Hay que ver jugar a alguien y, si hace falta, mover `estrellas` en la tabla.
-- **El ritmo en celulares reales.** En la nube los juegos se dibujan por software.
-
-## Lo que sigue
-
-- La Aventura de la siguiente tierra (ver «Para sumar otra tierra»).
-- Si a JROV le gusta el duelo, una ficha para dibujar a los guardianes.

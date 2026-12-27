@@ -1,0 +1,57 @@
+{
+  "mapa": "aurora",
+  "pagina": "ciudad-aurora.html",
+  "ilustracion": "img/ciudad-aurora-2x.webp",
+  "base": [960, 640],
+  "cielo": 0.12,
+  "relieve": {
+    "tamano": [240, 160],
+    "horizonte": [
+      [0, 78], [40, 62], [80, 72], [130, 46], [165, 38], [200, 60], [250, 96], [300, 98], [400, 92], [500, 104],
+      [560, 84], [640, 48], [685, 84], [722, 58], [755, 10], [790, 0], [960, 0]
+    ],
+    "colinas": [
+      [0, 165], [160, 165], [250, 150], [300, 140], [420, 130], [560, 150], [640, 162], [760, 215], [960, 215]
+    ],
+    "cielo": 0.0,
+    "colina": 0.24,
+    "suelo": { "lejos": 0.42, "cerca": 0.8 },
+    "primer_plano": [
+      { "caja": [0, 500, 46, 640], "profundidad": 0.95 },
+      { "caja": [0, 600, 130, 640], "profundidad": 0.95 },
+      { "caja": [300, 520, 425, 640], "profundidad": 0.84 },
+      { "caja": [440, 535, 520, 640], "profundidad": 0.88 },
+      { "caja": [500, 590, 640, 640], "profundidad": 0.9 }
+    ],
+    "acostados": [
+      "juego-patinaje.html",
+      "juego-juguetes.html",
+      "juego-trineo.html",
+      "juegos.html?en=aurora-grutas-de-hielo"
+    ]
+  },
+  "zonas": { "tamano": [480, 320] },
+  "agua": {
+    "color": { "tono": [170, 215], "saturacion": 0.2, "brillo": 0.5 },
+    "estanques": [{"elipse": [68, 346, 58, 26]}]
+  },
+  "mecida": [
+    { "caja": [442, 212, 470, 240] },
+    { "caja": [530, 206, 568, 240] },
+    { "caja": [207, 48, 228, 80] },
+    { "elipse": [248, 104, 14, 18] },
+    { "elipse": [410, 82, 26, 30], "color": { "tono": [70, 170], "saturacion": 0.2 } },
+    { "elipse": [412, 335, 26, 52], "color": { "tono": [70, 170], "saturacion": 0.2 } },
+    { "elipse": [212, 372, 28, 50], "color": { "tono": [70, 170], "saturacion": 0.2 } },
+    { "elipse": [590, 430, 20, 34], "color": { "tono": [70, 170], "saturacion": 0.2 } },
+    { "elipse": [484, 575, 30, 44], "color": { "tono": [70, 170], "saturacion": 0.2 } },
+    { "elipse": [722, 450, 18, 34], "color": { "tono": [70, 170], "saturacion": 0.2 } },
+    { "elipse": [942, 420, 20, 50], "color": { "tono": [70, 170], "saturacion": 0.2 } },
+    { "elipse": [752, 240, 22, 34], "color": { "tono": [70, 170], "saturacion": 0.2 } },
+    { "elipse": [862, 325, 18, 34], "color": { "tono": [70, 170], "saturacion": 0.2 } },
+    { "elipse": [536, 404, 14, 18] },
+    { "elipse": [806, 262, 14, 24] },
+    { "elipse": [615, 280, 24, 34], "color": { "tono": [70, 170], "saturacion": 0.2 } }
+  ],
+  "flota": [{"caja": [120, 0, 722, 84], "color": {"tono": [80, 212], "saturacion": 0.12}}]
+}

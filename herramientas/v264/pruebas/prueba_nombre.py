@@ -20,7 +20,7 @@ SITIO = Sitio(os.path.dirname(_HERRAMIENTAS))
 FUENTES_VIVAS = (
     'juegos3d/src/**/*.js', 'juegos3d/src/**/*.json', 'juegos3d/web/*', 'juegos3d/portal/*.py',
     'paisaje-sonoro/src/*.js', 'paquetes/datos/tierras.json', 'paquetes/recursos/lugares.*',
-    'v261/datos/*.json', 'v26[0-3]/recursos/*',
+    'v266/datos/*.json', 'v26[0-6]/recursos/*',
 )
 HUELLA_DE_MUESTRA = 'abc123'
 

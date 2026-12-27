@@ -1,10 +1,13 @@
-// Mitopía · paisaje sonoro: graba un tema a un archivo de sonido, para oírlo sin abrir el sitio (lo usa muestra.cjs).
+// Mitopía · paisaje sonoro: graba un tema o un ambiente a un archivo, para oírlo sin abrir el sitio (lo usa muestra.cjs).
 //
-// Toca la misma partitura con las mismas bocinas que el portal y los juegos, pero sobre un contexto de audio que
-// no suena: graba. La grabación se sube de volumen para oírla sola; en el sitio el tema va más bajito, de fondo.
+// Toca lo mismo con las mismas bocinas que el portal y los juegos, pero sobre un contexto de audio que no suena:
+// graba. La grabación se sube de volumen para oírla sola; en el sitio va más bajito, de fondo.
 
+import { Ambientador } from './ambientador.js';
+import { AMBIENTES, ambienteDe } from './ambientes.js';
 import { ruidoDe, suenaNota, suenaRuido } from './bocina.js';
-import { partituraDe } from './partitura.js';
+import { frecuenciaDe, partituraDe } from './partitura.js';
+import { TEMAS } from './temas.js';
 
 const MUESTRAS_POR_SEGUNDO = 44100;
 const VOLUMEN = 0.5;             // el del reproductor del portal
@@ -12,10 +15,12 @@ const COLA = 2;                  // segundos para que se apague la última nota
 const PICO_AL_GRABAR = 0.85;     // a cuánto se sube la nota más fuerte (1 es el tope del archivo)
 const PAQUETE = 0x8000;          // bytes que se pasan a texto de una vez
 
+const contextoQueGraba = (segundos) => new OfflineAudioContext(1, Math.ceil(segundos * MUESTRAS_POR_SEGUNDO), MUESTRAS_POR_SEGUNDO);
+
 /** Graba los tramos uno tras otro: cada tramo es { compases, profundidad } y empieza al inicio del tema. */
-async function graba(tierra, tramos) {
+async function grabaTema(tierra, tramos) {
   const escrita = partituraDe(tierra), corcheas = tramos.reduce((suma, tramo) => suma + tramo.compases * escrita.porCompas, 0);
-  const contexto = new OfflineAudioContext(1, Math.ceil((corcheas * escrita.paso + COLA) * MUESTRAS_POR_SEGUNDO), MUESTRAS_POR_SEGUNDO);
+  const contexto = contextoQueGraba(corcheas * escrita.paso + COLA);
   const salida = contexto.createGain(), ruidos = new Map();
   salida.gain.value = VOLUMEN;
   salida.connect(contexto.destination);
@@ -31,6 +36,16 @@ async function graba(tierra, tramos) {
     }
   }
   return (await contexto.startRendering()).getChannelData(0);
+}
+
+/** Graba un ambiente tantos segundos, como suena en un 'mapa' o en un 'lugar' de esa tierra. */
+async function grabaAmbiente(cual, tierra, sitio, segundos) {
+  const contexto = contextoQueGraba(segundos), ambientador = new Ambientador(contexto);
+  ambientador.suena(ambienteDe(cual, tierra, sitio), (grado, octava) => frecuenciaDe(TEMAS[tierra], grado, octava));
+  ambientador.programa(segundos);
+  const onda = (await contexto.startRendering()).getChannelData(0);
+  ambientador.calla();
+  return onda;
 }
 
 /** La onda como archivo WAV de 16 bits y un canal. */
@@ -53,10 +68,29 @@ function enBase64(bytes) {
   return window.btoa(texto);
 }
 
-/** Lo que llama muestra.cjs: devuelve el WAV en base64, cuánto dura y el pico que tenía antes de subirle. */
-window.grabaTema = async (tierra, tramos) => {
-  const onda = await graba(tierra, tramos);
-  let pico = 0;
-  for (const valor of onda) pico = Math.max(pico, Math.abs(valor));
-  return { wav: enBase64(comoWav(onda, pico)), segundos: onda.length / MUESTRAS_POR_SEGUNDO, pico };
-};
+/**
+ * Qué tan fuerte lo oye una persona, en decibeles. Un oído alcanza menos los graves: antes de medir se le bajan a la
+ * onda con los cuatro filtros de la curva A (la de los medidores de ruido), que aquí basta para comparar unos con otros.
+ */
+function seOye(onda) {
+  const GRAVES = [20.6, 20.6, 107.7, 737.9], AJUSTE = 1.26;
+  let filtrada = onda;
+  for (const corte of GRAVES) {
+    const deja = 1 / (1 + 2 * Math.PI * corte / MUESTRAS_POR_SEGUNDO), sale = new Float32Array(onda.length);
+    for (let i = 1; i < onda.length; i++) sale[i] = deja * (sale[i - 1] + filtrada[i] - filtrada[i - 1]);
+    filtrada = sale;
+  }
+  const energia = filtrada.reduce((suma, valor) => suma + valor * valor, 0);
+  return 20 * Math.log10(AJUSTE * Math.sqrt(energia / onda.length));
+}
+
+/** Lo que recibe muestra.cjs: el WAV en base64, cuánto dura y, como sale en el sitio, su pico y qué tan fuerte se oye. */
+function entrega(onda) {
+  const pico = onda.reduce((mayor, valor) => Math.max(mayor, Math.abs(valor)), 0);
+  return { wav: enBase64(comoWav(onda, pico)), segundos: onda.length / MUESTRAS_POR_SEGUNDO, pico, seOye: seOye(onda) };
+}
+
+window.TIERRAS = Object.keys(TEMAS);
+window.AMBIENTES = Object.keys(AMBIENTES);
+window.grabaTema = async (...que) => entrega(await grabaTema(...que));
+window.grabaAmbiente = async (...que) => entrega(await grabaAmbiente(...que));
