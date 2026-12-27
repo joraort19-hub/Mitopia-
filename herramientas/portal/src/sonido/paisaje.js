@@ -11,9 +11,7 @@
    página (o en Ajustes) y con ese mismo botón se callan.
 
    Cómo suenan vive en paisaje-sonoro.js (fuente: herramientas/paisaje-sonoro/src), que solo se pide si algo está
-   encendido. Aquí va lo que decide el portal: qué le toca a cada página, las preferencias y los botones.
-
-   Solo eso: lo demás del portal vive dentro de otros bloques y desde aquí no se alcanza (lo vigila pruebas/portal.test.mjs). */
+   encendido. Aquí va lo que decide el portal: qué le toca a cada página, las preferencias y los botones. */
 import { preferencias } from '../cuenta/preferencias.js';
 import { almacen } from '../nucleo/almacen.js';
 import { busca } from '../nucleo/dom.js';

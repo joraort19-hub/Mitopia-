@@ -51,7 +51,7 @@ function llaveDelReloj() {
   return `mitopia_reloj:${cuentaId}`;
 }
 
-function relojDeHoy() {
+export function relojDeHoy() {
   let datos;
   try {
     datos = JSON.parse(localStorage.getItem(llaveDelReloj()));

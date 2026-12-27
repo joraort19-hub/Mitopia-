@@ -5,7 +5,7 @@ import { busca, escapa, signo, todos } from './dom.js';
 import { intenta } from './intenta.js';
 import { azarDe, miles } from './numeros.js';
 import { cuerpo, DATOS, nombreDeRango, QUIETO, sinMovimiento } from './pagina.js';
-import { CON_DIBUJO_PROPIO } from '../paginas/cuarto.js';
+import CON_DIBUJO_PROPIO from '../datos/dibujo-propio.json' with { type: 'json' };
 import { icono, nivelPorNombre, pedazoDe, RAREZAS } from '../partida/objetos.js';
 import { sonido } from '../sonido/efectos.js';
 

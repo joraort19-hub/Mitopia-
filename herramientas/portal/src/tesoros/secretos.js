@@ -12,52 +12,15 @@ import { DATOS, PAGINA } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { da, icono } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
-
-/* Los edificios del Centro que tienen ilustración, por su tipo de página. Los demás lugares llegan con «?en=…». */
-const SECRETOS_EDIFICIOS = {
-  banco: 1,
-  donaciones: 1,
-  pinceles: 1,
-  bazar: 1,
-  cocina: 1,
-  noticias: 1,
-  comedor: 1,
-  jugadores: 1,
-  farmacia: 1,
-  jardin: 1,
-  criaturas: 1,
-  juegos: 1,
-  biblioteca: 1,
-  boutique: 1,
-  adoptar: 1,
-  pastel: 1,
-  fuente: 1,
-  plaza: 1,
-  tiendas: 1,
-  mercado: 1,
-};
-
-/* El título que se gana al completar la historia de cada tierra, y el de las nueve (clave «fin»). */
-const SECRETOS_TITULOS = {
-  isla: 'Alma de los Primeros Días',
-  aurora: 'Amistad de la Aurora',
-  caldera: 'Décima Pieza de la Gran Máquina',
-  cempasuchil: 'Manos de Cempasúchil',
-  coralina: 'Familia de la Abuela',
-  draco: 'Confianza de Brasita',
-  dulce: 'Ingrediente Secreto de Villa Dulce',
-  heroes: 'Cualquiera lo Habría Hecho',
-  oasis: 'Vecindad del Espejismo',
-  fin: 'Cronista de Mitopía',
-};
+import DE_LOS_SECRETOS from '../tablas/secretos.js';
 
 /* Los títulos que ya ganó el jugador (los suma la lista de títulos de Mundo vivo). */
 export function titulosDeSecretos() {
   const mio = partida && partida.clasico && partida.clasico.secretos;
   const ganados = [];
   if (!mio) return ganados;
-  for (const tierra in SECRETOS_TITULOS) {
-    if (tierra === 'fin' ? mio.fin : (mio.tesoros || {})[tierra]) ganados.push(SECRETOS_TITULOS[tierra]);
+  for (const tierra in DE_LOS_SECRETOS.titulos) {
+    if (tierra === 'fin' ? mio.fin : (mio.tesoros || {})[tierra]) ganados.push(DE_LOS_SECRETOS.titulos[tierra]);
   }
   return ganados;
 }
@@ -74,7 +37,9 @@ export function secretos() {
 
   /* El lugar que se está viendo, si tiene historia: el que vistió lugares.js o el edificio de esta página. */
   function lugar() {
-    return document.documentElement.getAttribute('data-lugar') || (SECRETOS_EDIFICIOS[PAGINA] ? PAGINA : '');
+    return (
+      document.documentElement.getAttribute('data-lugar') || (DE_LOS_SECRETOS.edificios.includes(PAGINA) ? PAGINA : '')
+    );
   }
 
   /* La hoja de estilos se pide antes de pintar nada, para que nada se vea sin vestir. */

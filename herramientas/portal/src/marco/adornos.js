@@ -224,7 +224,7 @@ export function dibujaLaGuia() {
       if (!busca('.mo', elemento)) {
         elemento.insertAdjacentHTML(
           'afterbegin',
-          `<span class="vin">${mascotaDePapel(['nebulo', 'pelusi', 'brotin', 'chispita', 'pelusa', 'pip'][indice % 6], indice % 5, 64)}<span class="paso-n">${indice + 1}</span></span>`,
+          `<span class="vin">${mascotaDePapel(['nebulo', 'pelusi', 'rulito', 'chispita', 'pompon', 'pip'][indice % 6], indice % 5, 64)}<span class="paso-n">${indice + 1}</span></span>`,
         );
       }
     });

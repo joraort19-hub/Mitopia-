@@ -89,7 +89,7 @@ export function pintaVisitas() {
         : '<p><a href="entrar.html">Entra</a> para firmar el libro.</p>') +
       (visitas.length
         ? `<div class="libro-abierto" id="libro">${visitas.map(visita => `<article>${campo(visita.a)} <b>${escapa(visita.n)}</b> escribió:<br>${escapa(visita.x)}<br><small>${MITOPIA_VOZ.diaYHora(visita.t)}</small>${soyAdmin ? ` <a class="btn chico gris" href="visitas.html?accion=adm_borra_visita&t=${visita.t}">Borrar</a>` : ''}</article>`).join('')}</div>`
-        : vacio('brotin', 2, 'Las páginas están en blanco. ¡Sé la primera persona en firmar!'));
+        : vacio('rulito', 2, 'Las páginas están en blanco. ¡Sé la primera persona en firmar!'));
   }
 }
 

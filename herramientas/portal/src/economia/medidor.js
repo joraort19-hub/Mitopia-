@@ -18,13 +18,7 @@ import { busca, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { partida } from '../partida/partida.js';
-
-/* Las reglas del medidor, como están en herramientas/v268/datos/medidor.json. */
-const REGLAS_DEL_MEDIDOR = {
-  tope: 150000,
-  experienciaPorPartida: 6,
-  partidasConExperiencia: 30,
-};
+import REGLAS_DEL_MEDIDOR from '../../../v268/datos/medidor.json' with { type: 'json' };
 
 /* El tope del día: los Mitopuntos que los juegos pagan en un día. Es el único lugar que lo dice: el cobro, la tira y
    los textos lo piden aquí cada vez que hace falta. Es el de las reglas, salvo que JROV haya movido la palanca del

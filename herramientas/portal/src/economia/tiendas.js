@@ -9,6 +9,7 @@ import { consulta, DATOS, PAGINA, QUIETO } from '../nucleo/pagina.js';
 import { claveDelDia, claveDeTurno, enHorasYMinutos, faltaParaElTurno } from '../nucleo/tiempo.js';
 import { comidaAlAzar, da, guardaEnLaMochila, icono, regalaObjetoDeColeccion } from '../partida/objetos.js';
 import { llaveDePartida, partida } from '../partida/partida.js';
+import { nombreDelDiseno } from './disenos-de-tienda.js';
 import { compraEnTienda, piezasEnVenta, surtido } from './surtido.js';
 
 export function compra(datos) {
@@ -80,7 +81,7 @@ export function pintaTiendas() {
               for (const clave in uno[2].stock) {
                 cuenta += uno[2].stock[clave].n;
               }
-              return `<tr><td><a href="tienda.html?u=${encodeURIComponent(uno[0])}">${escapa(uno[2].nombre)}</a></td><td>${escapa(uno[1])}${uno[0] === cuentaId ? ' <span class="etiq">tú</span>' : ''}</td><td>${escapa((DATOS.temas[`d-${uno[2].diseno}`] || {}).n || 'Clásica')}</td><td class="n">${cuenta}</td></tr>`;
+              return `<tr><td><a href="tienda.html?u=${encodeURIComponent(uno[0])}">${escapa(uno[2].nombre)}</a></td><td>${escapa(uno[1])}${uno[0] === cuentaId ? ' <span class="etiq">tú</span>' : ''}</td><td>${escapa(nombreDelDiseno(uno[2].diseno))}</td><td class="n">${cuenta}</td></tr>`;
             })
             .join('')}</table>`
         : '<p>Nadie ha abierto una tienda todavía.</p>'

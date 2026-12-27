@@ -7,12 +7,11 @@ import { avisaJunto } from '../nucleo/avisos.js';
 import { busca, caja, escapa, signo } from '../nucleo/dom.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
-import { revisaLasReliquias } from './reliquias.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
-import CON_DIBUJO_PROPIO from '../datos/dibujo-propio.json' with { type: 'json' };
+import { revisaLasReliquias } from './reliquias.js';
 import MUEBLES from '../datos/muebles.json' with { type: 'json' };
 import RESPLANDORES from '../datos/resplandores.json' with { type: 'json' };
-import RAREZA_DE_MUEBLE from '../datos/rareza-de-muebles.json' with { type: 'json' };
+import LUGARES_DEL_CUARTO from '../datos/lugares-del-cuarto.json' with { type: 'json' };
 
 const MUEBLES_SENCILLOS = [
   ['cama', 'Camita', 12000],
@@ -26,25 +25,7 @@ const MUEBLES_SENCILLOS = [
 ];
 const MUEBLE_POR_ID = Object.fromEntries(MUEBLES.map(mueble => [mueble[0], mueble]));
 
-/* ---------- Cuarto ---------- */
-/* lugares: [izq %, abajo %, alto %, tipo, capa]; techo cuelga desde arriba */
-const LUGARES_DEL_CUARTO = [
-  [19, 0, 30, 'techo', 3],
-  [50, 0, 22, 'techo', 3],
-  [81, 0, 30, 'techo', 3],
-  [40.5, 56, 15, 'repisa', 3],
-  [50, 56, 15, 'repisa', 3],
-  [59.5, 56, 15, 'repisa', 3],
-  [9, 31, 38, 'piso', 2],
-  [25, 31, 38, 'piso', 2],
-  [75, 31, 38, 'piso', 2],
-  [91, 31, 38, 'piso', 2],
-  [10, 2, 44, 'piso', 6],
-  [28, 2, 44, 'piso', 6],
-  [72, 2, 44, 'piso', 6],
-  [90, 2, 44, 'piso', 6],
-  [50, 4, 0, 'tapete', 1],
-];
+/* En lugares-del-cuarto.json, cada lugar es [izquierda %, abajo %, alto %, qué va ahí, capa]; lo del techo cuelga desde arriba. */
 
 export function miCuarto() {
   const avance = partida.clasico;
@@ -264,5 +245,3 @@ export function revisaElCuarto() {
   revisaLasReliquias();
   retiraLosSencillos();
 }
-
-export { CON_DIBUJO_PROPIO, MUEBLES, RESPLANDORES, RAREZA_DE_MUEBLE };

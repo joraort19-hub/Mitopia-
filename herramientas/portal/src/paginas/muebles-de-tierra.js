@@ -4,7 +4,10 @@ import { surtido } from '../economia/surtido.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { TIERRAS } from '../nucleo/pagina.js';
-import { miCuarto, MUEBLES, RAREZA_DE_MUEBLE, RESPLANDORES } from './cuarto.js';
+import { miCuarto } from './cuarto.js';
+import MUEBLES from '../datos/muebles.json' with { type: 'json' };
+import RAREZA_DE_MUEBLE from '../datos/rareza-de-muebles.json' with { type: 'json' };
+import RESPLANDORES from '../datos/resplandores.json' with { type: 'json' };
 import { partida } from '../partida/partida.js';
 
 function nombreDeLaTierra(tierra) {

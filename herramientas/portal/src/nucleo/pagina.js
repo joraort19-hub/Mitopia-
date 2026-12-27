@@ -33,32 +33,6 @@ export function dibujoDeTierra(tierra) {
   }
 }
 
-export const dibujoDelTema = (function () {
-  const datos = {
-    clasica: ['Clásica Mitopía', 'img/isla-480.webp'],
-    marea: ['Ciudad Coralina', 'img/ciudad-coralina-480.webp'],
-    corsaria: ['Valle de la Sopa', 'img/aldeas/sopa-480.webp'],
-    sombras: ['Colina del Omurice', 'img/aldeas/omelette-480.webp'],
-    peluche: ['Villa Dulce', 'img/ciudad-dulce-480.webp'],
-    faroles: ['Pueblo Cempasúchil', 'img/ciudad-cempasuchil-480.webp'],
-    sierpe: ['Aldea Aurora', 'img/ciudad-aurora-480.webp'],
-    embrujado: ['Isla Draco', 'img/ciudad-draco-480.webp'],
-    hadas: ['Reino de Gelatina', 'img/aldeas/gelatina-480.webp'],
-    ciudadela: ['Caldera de Engranes', 'img/ciudad-caldera-480.webp'],
-    escudos: ['Ciudad de los Héroes', 'img/ciudad-heroes-480.webp'],
-    desierto: ['Oasis Espejismo', 'img/ciudad-oasis-480.webp'],
-    nevada: ['Villa del Pan', 'img/aldeas/pan-480.webp'],
-  };
-  for (const dato in datos) {
-    if (DATOS.temas && DATOS.temas[`d-${dato}`]) {
-      DATOS.temas[`d-${dato}`].n = datos[dato][0];
-    }
-  }
-  return function (clave) {
-    return (datos[clave] || datos.clasica)[1];
-  };
-})();
-
 export function cuantasTierras(visitas) {
   return Object.keys(TIERRAS).filter(clave => visitas && visitas[clave]).length;
 }

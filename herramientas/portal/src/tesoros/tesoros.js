@@ -20,6 +20,7 @@ import { claveDelDia } from '../nucleo/tiempo.js';
 import { ventana } from '../nucleo/ventanas.js';
 import { da, icono, quita, valorDe } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
+import CON_HUELLA from '../tablas/archivos-con-huella.js';
 
 /* Lo que el portal espera antes de mostrar la página (junto con las letras y el catálogo): que los módulos de los
    tesoros que cambian su acomodo ya la hayan pintado. Así la maleta, el sueño, las cápsulas o el aviso de un rincón
@@ -144,7 +145,6 @@ function tesorosCobraDelDia(juego, premio) {
 export function tesoros() {
   const CARPETA = 'tesoros/';
   const HOJA = `${CARPETA}tesoros.css`;
-  const CATALOGO = 'datos-obj.b6dae286.js'; // el paso «modulos» escribe aquí el nombre que tiene en el sitio
   /* Los módulos de cada página (base.js va siempre). Las que no están aquí solo piden algo si una pieza despierta
      en ese lugar o si toca contar el sueño de hoy. */
   const DE_LA_PAGINA = {
@@ -201,7 +201,7 @@ export function tesoros() {
     });
   }
   function pideCatalogo() {
-    return DATOS.acc && Object.keys(DATOS.acc).length ? Promise.resolve() : pideGuion(CATALOGO);
+    return DATOS.acc && Object.keys(DATOS.acc).length ? Promise.resolve() : pideGuion(CON_HUELLA.catalogo);
   }
 
   /* Pone al día los Mitopuntos y el nivel que se ven arriba. El portal vuelve a pintar su cabecera desde cero y

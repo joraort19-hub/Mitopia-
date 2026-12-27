@@ -58,6 +58,7 @@ import { pintaMisterio } from './mundo/misterio.js';
 import { ponLaMarcaDelTesoro } from './mundo/tesoro-enterrado.js';
 import { ponElSecretoDelDia } from './mundo/tierras.js';
 import { pintaElMundoVivo, pintaMundo } from './mundo/vivo.js';
+import { respondeALosGestos } from './marco/gestos.js';
 import {
   abreLaVentanaDeLaTienda,
   ambientaLaPagina,
@@ -69,7 +70,6 @@ import {
   ponMascotaYEstante,
   ponMotivosYComida,
   ponTablasYRotulos,
-  respondeALosGestos,
 } from './nucleo/pasos.js';
 import { pintaAlbum } from './paginas/album.js';
 import { pintaBiblioteca } from './paginas/biblioteca.js';

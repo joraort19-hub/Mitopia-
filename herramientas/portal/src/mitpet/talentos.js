@@ -5,10 +5,9 @@
    criatura que acompaña), en la ficha de la criatura y en los récords, que se guardan aparte con y sin talento.
    Lo que el talento hace dentro del juego está en herramientas/juegos3d (src/talentos.js).
 
-   La tabla (talentos, especies y juegos) es herramientas/juegos3d/src/datos/talentos.json: la pone aquí el paso
-   «talentos» de herramientas/v259, para que el portal y los juegos lean lo mismo. Ese paso también deja en las
-   páginas lo que es igual para todos (el recuadro «Talento que conviene» de cada juego y las etiquetas del Salón
-   y del Refugio); las etiquetas de aquí se escriben igual que las suyas (ver `etiqueta` en cambios/talentos.py). */
+   La tabla sale de la de los juegos (tablas/talentos.js), para que el portal y los juegos lean lo mismo. Lo que es igual
+   para todos ya va escrito en las páginas (el recuadro «Talento que conviene» de cada juego y las etiquetas del Salón y
+   del Refugio): las etiquetas de aquí se escriben igual que esas. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { imagenDe } from './retrato.js';
 import { nivelDelVinculo } from './vinculo.js';
@@ -16,175 +15,9 @@ import { busca, escapa, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { consulta, DATOS } from '../nucleo/pagina.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
+import TABLA from '../tablas/talentos.js';
 
 export function talentos() {
-  const TABLA = {
-    niveles: {
-      activa: 2,
-      mejora: 4,
-      brilla: 6,
-    },
-    talentos: {
-      alas: {
-        nombre: 'Alas',
-        lema: 'Planea y da doble salto',
-        color: '#4dabf7',
-        icono: 'img/talentos/alas.svg',
-      },
-      aletas: {
-        nombre: 'Aletas',
-        lema: 'Nada más rápido y aguanta las corrientes',
-        color: '#22c1b0',
-        icono: 'img/talentos/aletas.svg',
-      },
-      zancada: {
-        nombre: 'Zancada',
-        lema: 'Arranca veloz',
-        color: '#ff9f43',
-        icono: 'img/talentos/zancada.svg',
-      },
-      fuerza: {
-        nombre: 'Fuerza',
-        lema: 'Rompe un obstáculo por partida',
-        color: '#ff6b6b',
-        icono: 'img/talentos/fuerza.svg',
-      },
-      suerte: {
-        nombre: 'Suerte',
-        lema: 'Atrae lo que brilla cerca',
-        color: '#f5b700',
-        icono: 'img/talentos/suerte.svg',
-      },
-      memoria: {
-        nombre: 'Memoria',
-        lema: 'Segundos extra y una pista',
-        color: '#9775fa',
-        icono: 'img/talentos/memoria.svg',
-      },
-    },
-    especies: {
-      aeris: 'alas',
-      celeste: 'alas',
-      flamas: 'alas',
-      pip: 'alas',
-      plumas: 'alas',
-      siseo: 'alas',
-      zumbis: 'alas',
-      burbu: 'aletas',
-      croac: 'aletas',
-      keta: 'aletas',
-      nebulo: 'aletas',
-      nutro: 'aletas',
-      pipin: 'aletas',
-      aullo: 'zancada',
-      brinco: 'zancada',
-      chispita: 'zancada',
-      pelusa: 'zancada',
-      zarpon: 'zancada',
-      zig: 'zancada',
-      gordis: 'fuerza',
-      jabato: 'fuerza',
-      krok: 'fuerza',
-      pintas: 'fuerza',
-      rino: 'fuerza',
-      ruge: 'fuerza',
-      brotin: 'suerte',
-      kipo: 'suerte',
-      peco: 'suerte',
-      pelusi: 'suerte',
-      pompon: 'suerte',
-      rulito: 'suerte',
-      draco: 'memoria',
-      ignis: 'memoria',
-      mono: 'memoria',
-      ruko: 'memoria',
-      trompo: 'memoria',
-      zen: 'memoria',
-    },
-    juegos: {
-      trineo: {
-        talento: 'alas',
-      },
-      vuelohada: {
-        talento: 'alas',
-      },
-      ascenso: {
-        talento: 'alas',
-      },
-      saltos: {
-        talento: 'alas',
-      },
-      nado: {
-        talento: 'aletas',
-      },
-      rebotelago: {
-        talento: 'aletas',
-      },
-      patinaje: {
-        talento: 'aletas',
-      },
-      lava: {
-        talento: 'zancada',
-      },
-      dunas: {
-        talento: 'zancada',
-      },
-      meteoritos: {
-        talento: 'zancada',
-      },
-      rebotecoco: {
-        talento: 'zancada',
-      },
-      vagoneta: {
-        talento: 'fuerza',
-      },
-      guardianes: {
-        talento: 'fuerza',
-      },
-      pelota: {
-        talento: 'fuerza',
-      },
-      juguetes: {
-        talento: 'fuerza',
-      },
-      fantasmas: {
-        talento: 'fuerza',
-      },
-      petalos: {
-        talento: 'suerte',
-      },
-      luciernagas: {
-        talento: 'suerte',
-      },
-      asteroides: {
-        talento: 'suerte',
-      },
-      torre: {
-        talento: 'suerte',
-      },
-      ritmo: {
-        talento: 'suerte',
-      },
-      memoplaza: {
-        talento: 'memoria',
-      },
-      memorama: {
-        talento: 'memoria',
-      },
-      coro: {
-        talento: 'memoria',
-      },
-      espiritus: {
-        talento: 'memoria',
-      },
-      calaveritas: {
-        talento: 'memoria',
-      },
-      coco: {
-        talento: 'memoria',
-      },
-    },
-  };
   const NIVELES = TABLA.niveles;
   const GRADO = {
     dormido: 0,

@@ -103,7 +103,7 @@ export const LOGROS = [
   [
     'generoso',
     'Corazón generoso (donar)',
-    'pelusa',
+    'zumbis',
     function (partida) {
       return (partida.clasico.donados | 0) >= 1;
     },
@@ -119,7 +119,7 @@ export const LOGROS = [
   [
     'gloton',
     'Buen apetito (50 comidas)',
-    'rino',
+    'gordis',
     function (partida) {
       return (partida.stats.comidas | 0) >= 50;
     },
@@ -143,7 +143,7 @@ export const LOGROS = [
   [
     'fan',
     'Fan de El Heraldo (3 me gusta)',
-    'brotin',
+    'rulito',
     function (partida) {
       return Object.keys(partida.clasico.megusta).length >= 3;
     },
@@ -220,7 +220,7 @@ export const LOGROS = [
   [
     'alma',
     'Alma gemela (vínculo máximo)',
-    'pelusa',
+    'nutro',
     function (partida) {
       return partida.pets.some(mitpet => (mitpet.vin | 0) >= 1000);
     },

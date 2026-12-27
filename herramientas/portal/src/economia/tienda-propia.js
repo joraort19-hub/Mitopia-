@@ -8,7 +8,14 @@ import { almacen } from '../nucleo/almacen.js';
 import { avisoDeLaPagina } from '../nucleo/avisos.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { acota, miles, unoDe } from '../nucleo/numeros.js';
-import { consulta, cuerpo, DATOS, dibujoDelTema, nombresDeTierras } from '../nucleo/pagina.js';
+import { consulta, cuerpo, DATOS, nombresDeTierras } from '../nucleo/pagina.js';
+import {
+  dibujoDelDiseno,
+  disenoVigente,
+  existeElDiseno,
+  nombreDelDiseno,
+  todosLosDisenos,
+} from './disenos-de-tienda.js';
 import { escribePartidaAjena, leePartidaDe } from '../partida/almacen.js';
 import { da, icono, iconoDe, nombreDe, queEs, quita, tiene, todoLoQueTiene, valorDe } from '../partida/objetos.js';
 import { llaveDePartida, partida, partidaNueva, ponAlDia } from '../partida/partida.js';
@@ -80,8 +87,7 @@ export function guardaLaTienda(datos) {
   tienda.lista = String(datos.get('lista') || '')
     .trim()
     .slice(0, 200);
-  const diseno = datos.get('diseno');
-  tienda.diseno = DATOS.temas[`d-${diseno}`] ? diseno : 'clasica';
+  tienda.diseno = disenoVigente(datos.get('diseno'));
   const tendero = +datos.get('tendero');
   tienda.tendero = partida.pets[tendero] ? tendero : 0;
   partida.tienda = tienda;
@@ -297,7 +303,7 @@ export function pintaTienda() {
       tiendaDyn.innerHTML = dueno === cuentaId ? sinTienda() : '<p class="centro">Esa tienda no existe.</p>';
       return;
     }
-    const diseno = temaDeTienda(tienda.diseno || 'clasica');
+    const diseno = visteLaTienda(tienda.diseno || 'clasica');
     const mitpet = suPartida.pets[tienda.tendero] || suPartida.pets[0];
     const titulo = busca('.titulo-pag h1');
     if (titulo) {
@@ -346,12 +352,12 @@ export function pintaTiendaEditar() {
   const tiendaEditarDyn = busca('#tienda-editar-dyn');
   if (tiendaEditarDyn) {
     const tienda = partida.tienda || {};
-    const diseno = tienda.diseno || 'clasica';
-    const texto = Object.keys(DATOS.temas)
-      .map(clave => {
-        const parte = clave.slice(2);
-        const tema = DATOS.temas[clave];
-        return `<label class="tarjeta" style="cursor:pointer"><div class="marco-obj" style="width:100%;height:auto;aspect-ratio:16/9"><img src="${dibujoDelTema(parte)}" alt="" loading="lazy" style="width:100%;height:100%;max-width:100%;max-height:none;object-fit:cover"></div><input type="radio" name="diseno" value="${parte}"${parte === diseno ? ' checked' : ''}> <b>${escapa(tema.n)}</b><small>${tema.cr
+    const elegido = disenoVigente(tienda.diseno);
+    const texto = todosLosDisenos()
+      .map(diseno => {
+        return `<label class="tarjeta" style="cursor:pointer"><div class="marco-obj" style="width:100%;height:auto;aspect-ratio:16/9"><img src="${dibujoDelDiseno(diseno)}" alt="" loading="lazy" style="width:100%;height:100%;max-width:100%;max-height:none;object-fit:cover"></div><input type="radio" name="diseno" value="${diseno}"${diseno === elegido ? ' checked' : ''}> <b>${escapa(nombreDelDiseno(diseno))}</b><small>${DATOS.temas[
+          `d-${diseno}`
+        ].cr
           .slice(0, 3)
           .map(cada => `<img src="img/especies/${cada}.svg" width="28" height="28" alt="">`)
           .join('')}</small></label>`;
@@ -475,23 +481,22 @@ export function ponVistaPrevia() {
   });
 }
 
-function temaDeTienda(diseno) {
-  const prev = consulta.get('prev');
-  if (prev && DATOS.temas[`d-${prev}`]) {
-    diseno = prev;
+/* Viste la página con el diseño de la tienda, o con el que se está probando («?prev=…»). Devuelve sus colores y sus Mitpets. */
+function visteLaTienda(guardado) {
+  const probado = consulta.get('prev');
+  const enPrueba = existeElDiseno(probado);
+  const diseno = disenoVigente(enPrueba ? probado : guardado);
+  const tema = DATOS.temas[`d-${diseno}`];
+  cuerpo.className = `${cuerpo.className.replace(/tema-(?!emb-)\S+/, `tema-d-${diseno}`).replace(/dis-\S+/, '')} dis-${diseno}`;
+  const hoja = document.getElementById('css-tema');
+  if (hoja) {
+    hoja.href = (DATOS.arch && DATOS.arch[`t-d-${diseno}.css`]) || `t-d-${diseno}.css`;
   }
-  const tema = DATOS.temas[`d-${diseno}`] || DATOS.temas['d-clasica'];
-  const texto = `d-${DATOS.temas[`d-${diseno}`] ? diseno : 'clasica'}`;
-  cuerpo.className = `${cuerpo.className.replace(/tema-(?!emb-)\S+/, `tema-${texto}`).replace(/dis-\S+/, '')} dis-${diseno}`;
-  const elemento = document.getElementById('css-tema');
-  if (elemento) {
-    elemento.href = (DATOS.arch && DATOS.arch[`t-${texto}.css`]) || `t-${texto}.css`;
-  }
-  todos('.estandarte .cr').forEach(elemento => {
-    elemento.hidden = !tema.b;
+  todos('.estandarte .cr').forEach(mitpet => {
+    mitpet.hidden = !tema.b;
   });
-  if (prev) {
-    avisoDeLaPagina(`Vista previa del diseño «${tema.n}». Todavía no está guardado.`);
+  if (enPrueba) {
+    avisoDeLaPagina(`Vista previa del diseño «${nombreDelDiseno(diseno)}». Todavía no está guardado.`);
   }
   return tema;
 }

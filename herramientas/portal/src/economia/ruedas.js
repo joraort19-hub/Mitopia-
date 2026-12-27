@@ -1,7 +1,7 @@
 /* Las ruedas de la suerte: qué premia cada una, cuántas vueltas quedan hoy y cómo se pinta su página. */
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
-import { DE_FABRICA, palanca, porDoble } from './libro.js';
+import { palanca, porDoble } from './libro.js';
 import { laRueda, ponLaRueda } from './rueda-que-gira.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { miles, unoDe } from '../nucleo/numeros.js';
@@ -9,6 +9,7 @@ import { consulta, DATOS, PAGINA } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { da } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
+import DE_FABRICA from '../../../centro/datos/palancas.json' with { type: 'json' };
 
 export const VUELTAS_AL_DIA = 3;
 
@@ -234,7 +235,7 @@ const NOMBRES_DE_RUEDAS = {
   aurora: 'Rueda del Carrito',
 };
 
-function premiosDe(clave) {
+export function premiosDe(clave) {
   return premiosDeLaRueda.map((premio, indice) => [premio[0], PESOS_DE_LAS_RUEDAS[clave][indice]]);
 }
 

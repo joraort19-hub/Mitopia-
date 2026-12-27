@@ -54,10 +54,10 @@ export const VIAJEROS = [
   ['zumbis', 'Zumbis', 'la jardinera viajera', 'Planto flores por donde paso. Esta vez te traje algo rico.'],
   ['mono', 'Mono', 'el inventor de caminos', '¡Mi máquina de regalos funcionó! Bueno… casi siempre funciona.'],
   ['ruko', 'Ruko', 'el músico de los caminos', 'Toco una canción distinta en cada tierra. Esta es la de aquí.'],
-  ['brotin', 'Brotín', 'el cuentacuentos', '¿Sabías que el Gran Árbol guarda una promesa? Don Sabio sabe más.'],
+  ['rulito', 'Rulito', 'el cuentacuentos', '¿Sabías que el Gran Árbol guarda una promesa? Don Sabio sabe más.'],
 ];
 
-function viajerosDeHoy() {
+export function viajerosDeHoy() {
   const hoy = claveDelDia();
   const lug = clavesDeTierras().concat('central');
   const parte = VIAJEROS.slice();

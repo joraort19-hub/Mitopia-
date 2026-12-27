@@ -3,7 +3,7 @@
      npm run arma      escribe portal.js en la raíz del sitio
      npm run coincide  no escribe nada: falla si portal.js no es lo que sale de src/ (lo usan el cierre y las pruebas) */
 import { readFile, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 
 const ENTRADA = fileURLToPath(new URL('./src/principal.js', import.meta.url));
@@ -20,6 +20,18 @@ const lasDescargasSonDelSitio = {
   },
 };
 
+/* Los módulos de src/tablas/ sacan de los datos de otras herramientas solo lo que el portal necesita. Se calculan aquí y al
+   portal llega el resultado, no los datos enteros. */
+const lasTablasLleganHechas = {
+  name: 'tablas-hechas',
+  setup(armado) {
+    armado.onLoad({ filter: /[\\/]src[\\/]tablas[\\/][^\\/]+\.js$/ }, async ({ path }) => ({
+      contents: JSON.stringify((await import(pathToFileURL(path))).default),
+      loader: 'json',
+    }));
+  },
+};
+
 export async function arma() {
   const { outputFiles } = await build({
     entryPoints: [ENTRADA],
@@ -30,7 +42,7 @@ export async function arma() {
     charset: 'utf8',
     legalComments: 'none',
     banner: { js: AVISO },
-    plugins: [lasDescargasSonDelSitio],
+    plugins: [lasDescargasSonDelSitio, lasTablasLleganHechas],
     write: false,
   });
   return outputFiles[0].text;

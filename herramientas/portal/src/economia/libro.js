@@ -8,6 +8,8 @@ import { miles } from '../nucleo/numeros.js';
 import { PAGINA } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { partida } from '../partida/partida.js';
+import ORIGENES from '../../../centro/datos/origenes.json' with { type: 'json' };
+import DE_FABRICA from '../../../centro/datos/palancas.json' with { type: 'json' };
 
 export function anotaEnElLibro(tipo, monto) {
   const libro = partida.banco.libro;
@@ -22,12 +24,6 @@ export function anotaEnElLibro(tipo, monto) {
     libro.length = 80;
   }
 }
-
-export const DE_FABRICA = {
-  interes: 1,
-  interes_max: 50000,
-  rueda: [5000, 10000, 25000, 50000, 100000],
-};
 
 export function palanca(cual, fabrica) {
   const llego = (MITOPIA_MUNDO.lee('palancas') || {})[cual];
@@ -84,57 +80,7 @@ export function atiendeAlMundo() {
    caja de su tienda) con lo que tenía la última vez que se guardó. Lo que entra a la caja son ventas, pase donde pase.
    Se queda dentro de la partida una semana; el servidor lo copia al guardarla (`mitopia_anota_libro`). */
 export function origenDe(pagina) {
-  const de = {
-    juegos: ['juego', 'juegos', 'aventura', 'duelo', 'records'],
-    ruedas: ['rueda'],
-    banco: ['banco', 'caja-fuerte'],
-    tiendas: [
-      'mercado',
-      'pastel',
-      'boutique',
-      'bazar',
-      'pinceles',
-      'farmacia',
-      'curiosidades',
-      'puesto',
-      'tienda',
-      'tienda-almacen',
-      'tienda-caja',
-      'tienda-editar',
-      'tienda-existencias',
-      'tienda-ventas',
-      'tiendas',
-    ],
-    regalos: [
-      'regalo',
-      'adviento',
-      'arbol',
-      'botellas',
-      'calendario',
-      'ciudad',
-      'cielo',
-      'coleccion',
-      'diarias',
-      'donaciones',
-      'encargos',
-      'expediciones',
-      'fuente',
-      'hallazgos',
-      'isla',
-      'logros',
-      'mirador',
-      'misiones',
-      'misterio',
-      'mundo',
-      'pasaporte',
-      'pinata',
-      'resonancias',
-      'tesoros',
-    ],
-    comunidad: ['clubes', 'jugadores', 'plaza', 'torneo', 'trueques', 'vecinos', 'visitas'],
-    cuarto: ['casa', 'cocina', 'comedor', 'cuarto', 'fondos', 'jardin', 'platillo', 'sabores'],
-  };
-  return Object.keys(de).filter(clave => de[clave].indexOf(pagina) >= 0)[0] || 'otros';
+  return Object.keys(ORIGENES).find(origen => ORIGENES[origen].includes(pagina)) || 'otros';
 }
 
 export function libro(partida, origen) {
