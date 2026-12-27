@@ -1,7 +1,7 @@
 # Avisos que no se enciman y errores con salida (v27.4)
 
 Dos de las veinte mejoras «para hacer a Mitopía más profesional» que JROV aprobó el 27 de diciembre de 2026. Van **encima
-de la v27.3** (los secretos de los interiores), que a su vez va encima de la v27.1 (el Centro de mando).
+de la v27.3** (los secretos de los interiores) montada sobre la v27.2 (qué vende cada tienda y la Biblia).
 
 | Mejora | Qué cambia | Paso |
 |---|---|---|
@@ -32,10 +32,13 @@ python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versi�
 Correr un paso dos veces deja lo mismo que correrlo una. Si un paso no encuentra en el sitio el texto que esperaba,
 falla diciendo cuál (`ParcheNoAplica`) en vez de adivinar.
 
-**Para montarla encima de otra versión** (la v27.2 de las tiendas, la v27.5 de los textos legales): fundir su rama,
-quedarse con *sus* archivos del sitio donde choquen y volver a correr los tres pasos. Se probó así sobre la v27.1, la
-v27.3 y la v27.5. Los juegos no pasan por aquí: si choca `juegos3d/`, se vuelve a compilar con
-`python3 herramientas/juegos3d/build.py`.
+**Para montarla encima de otra versión** (la v27.5 de los textos legales): fundir su rama, quedarse con *sus* archivos del
+sitio donde choquen y volver a correr los tres pasos. Así se montó sobre la v27.1, la v27.2, la v27.3 y la v27.5. Los
+juegos no pasan por aquí: si choca `juegos3d/`, se vuelve a compilar con `python3 herramientas/juegos3d/build.py`.
+
+**Si lo que llega es una versión de más abajo** (tiendas, secretos), van en este orden: la lista de `surtido/LEEME.md`
+sin su cierre, los pasos `dibujos`, `modulos` y `paginas` de `secretos`, y al final los tres de aquí. Correr esa misma
+lista sobre el sitio ya terminado no cambia nada.
 
 ## Lo que pueden usar las demás versiones
 
@@ -66,6 +69,8 @@ v27.3 y la v27.5. Los juegos no pasan por aquí: si choca `juegos3d/`, se vuelve
 - **Un juego** se abre con `$marcoDelJuego.abre(lugar, dirección, título, otraVez)`: pone la espera, vigila que el juego
   arranque y, si no, lo explica. `ensena(ventana)` lo descubre antes, cuando el juego avisa que está listo.
 - **Una página que no terminó de dibujarse** llama a `$laPaginaFallo(error)`.
+- **Un guion que solo usa una página** (`biblia.js`) no pide nada especial: si no llega y su hueco `…-dyn` quedó vacío, ahí
+  sale la tarjeta.
 
 ## Decisiones que conviene conocer
 
@@ -101,7 +106,8 @@ v27.3 y la v27.5. Los juegos no pasan por aquí: si choca `juegos3d/`, se vuelve
 
 Volver a correr un paso viejo no debe deshacer esto, así que sus fuentes ya conocen lo nuevo: `centro` (moderacion,
 reglamento, conteos), `secretos` (arranque, pagina), `primera-pantalla` (cabecera, instante, mudanza), `tesoros` (maleta,
-resonancias), `v256` (celular), `v260` (escalada), `v266` (aventura) y `v268` (medidor). En `juegos3d/src/main.js` el juego
+resonancias, arranque, pagina), `paisaje-sonoro` (paisaje), `surtido` (reparto, paginas), `v256` (celular), `v260` (escalada),
+`v266` (aventura) y `v268` (medidor). En `juegos3d/src/main.js` el juego
 avisa a la página cuando no pudo arrancar. `prueba/arnes.cjs` acepta `prepara` (cortar la red antes de abrir) y `hasta`.
 
 Las pruebas de esas versiones que miraban lo retirado (el Mitpet que camina, las tarjetas `.nube-aviso`) miran ahora el
@@ -113,7 +119,7 @@ rincón. `lee_avisos(pagina)`, en `coherencia/prueba.py`, cierra las ventanas y 
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"      los pasos: idempotentes, sin restos de lo viejo
 node --test pruebas/*.test.mjs                                    cada error, en palabras; cómo se juntan los premios
 node pruebas/premios.cjs                                          lo que no se leyó sale en la página siguiente
-node pruebas/fallas.cjs [--parte 1/3] [--solo …] [--capturas …]   48 fallas provocadas, en laptop y en celular
+node pruebas/fallas.cjs [--parte 1/3] [--solo …] [--capturas …]   52 fallas provocadas, en laptop y en celular
 node pruebas/cuarenta.cjs [--solo …] [--capturas …] [--informe …]  las 40 revisiones que pidió JROV
 ```
 

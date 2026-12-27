@@ -14,9 +14,10 @@ from cambios import recurso
 BLOQUE = 'conteos'
 EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
     ('una página que truena al mostrarse queda anotada',
-     'try{v()}catch(m){console.error(m),se("Esta página tuvo un problema al mostrarse. Recárgala.",!0)}',
-     'try{v()}catch(m){$laPaginaFallo(m)}'),
+     'try{v()}catch(m){console.error(m),se("Esta página tuvo un problema',
+     'try{v()}catch(m){console.error(m),window.MITOPIA_AL_ABRIR&&MITOPIA_AL_ABRIR.fallas.push({error:m}),se("Esta página tuvo un problema'),
 )
+YA_LA_ANOTA_OTRO = 'try{v()}catch(m){$laPaginaFallo(m)}'      # la v27.4 (herramientas/avisos-y-errores)
 ABRE_LA_PRIVACIDAD = '<div class="caja" id=privacidad>'
 CIERRA_LA_PRIVACIDAD = '</p></div></div>'
 
@@ -25,10 +26,14 @@ def configura(argumentos) -> None:
     """Este paso no tiene opciones propias."""
 
 
+def anota_lo_que_truena(portal: str) -> str:
+    return portal if YA_LA_ANOTA_OTRO in portal else parches.aplica_cambios(portal, EN_EL_PORTAL)
+
+
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
     sitio.escribe('conteos.js', recurso('conteos.js'))
     sitio.cambia('pref.js', lambda texto: parches.pon_bloque(texto, BLOQUE, recurso('conteos.pref.js')))
-    sitio.cambia('portal.js', lambda texto: parches.aplica_cambios(texto, EN_EL_PORTAL))
+    sitio.cambia('portal.js', anota_lo_que_truena)
     sitio.cambia('acerca.html', lambda pagina: parches.sustituye_entre(pagina, ABRE_LA_PRIVACIDAD, CIERRA_LA_PRIVACIDAD, recurso('privacidad.html').strip()))
     print('conteos: qué se usa, dónde se quedan y qué falla, sin saber de quién')
