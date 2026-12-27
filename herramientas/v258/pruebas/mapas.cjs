@@ -1,5 +1,5 @@
 // Prueba de punta a punta de los mapas con profundidad (v25.8), con el sitio tal como se publica:
-//   · el mapa de la Isla enciende su lienzo justo encima de la ilustración, sin estorbar los toques;
+//   · el mapa del Centro de Mitopía enciende su lienzo justo encima de la ilustración, sin estorbar los toques;
 //   · con el ratón quieto, el río corre y un letrero no se mueve; al mover el ratón, el cielo se desplaza;
 //   · con «Acercar», el lienzo crece con la ilustración y la sigue cubriendo;
 //   · tocar un edificio sigue llevando a su página;
@@ -199,6 +199,6 @@ async function quedaLaImagen(navegador, caso, prepara) {
   } finally {
     await navegador.close();
   }
-  console.log(fallas.length ? 'MAL\n · ' + fallas.join('\n · ') : 'OK: el mapa de la Isla con profundidad, al cambiar de tamaño y cuando debe quedar la imagen');
+  console.log(fallas.length ? 'MAL\n · ' + fallas.join('\n · ') : 'OK: el mapa del Centro de Mitopía con profundidad, al cambiar de tamaño y cuando debe quedar la imagen');
   process.exit(fallas.length ? 1 : 0);
 })();

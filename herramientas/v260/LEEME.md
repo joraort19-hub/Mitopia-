@@ -115,5 +115,5 @@ que usan base de datos necesitan psycopg2 y un Postgres local; cómo levantarlo 
 
 ## Lo que sigue
 
-Aventuras por tierra (empezando por la Isla), mecánicas propias para los juegos que hoy comparten molde, paisaje
+Aventuras por tierra (empezando por el Centro de Mitopía), mecánicas propias para los juegos que hoy comparten molde, paisaje
 sonoro por código y poner al día el Gran Tablero.

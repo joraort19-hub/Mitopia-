@@ -1,7 +1,7 @@
 """Pruebas de la v25.8.
 
   prueba_*.py     de unidad: cómo se marca la página de un mapa, sin el sitio ni un navegador
-  mapas.cjs       el sitio ya cambiado, en Chromium: el mapa de la Isla con profundidad, de punta a punta
+  mapas.cjs       el sitio ya cambiado, en Chromium: el mapa del Centro de Mitopía con profundidad, de punta a punta
 
 Los juegos se prueban en herramientas/juegos3d/prueba (juegos.cjs y tablero.cjs); la herramienta que arma el relieve
 y las zonas de los mapas, en herramientas/mapa-vivo/pruebas.

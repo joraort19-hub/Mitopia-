@@ -1,4 +1,4 @@
-// Prueba de punta a punta de la Aventura de la Isla (v26.1), con el sitio tal como se publica (portal + juego en su marco):
+// Prueba de punta a punta de la Aventura del Centro de Mitopía (v26.1), con el sitio tal como se publica (portal + juego en su marco):
 //   · de visita: la página se abre sin cuenta, el sendero muestra qué está abierto, se juega un nivel con un Mitpet
 //     de muestra, las estrellas se ven en el sendero y no se guarda nada;
 //   · con cuenta: las estrellas se guardan con la partida, cada estrella nueva paga sus Mitopuntos una sola vez,

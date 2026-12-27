@@ -103,7 +103,7 @@
     return imagen;
   }
 
-  /* ---------- postal: el Río y la Orilla de la Isla son un toque en el mapa; su escena sale con lo que encontraste ---------- */
+  /* ---------- postal: el Río y la Orilla del Centro de Mitopía son un toque en el mapa; su escena sale con lo que encontraste ---------- */
   function abreLaPostal() {
     var aviso = documento.getElementById("aviso"), consulta = new URLSearchParams(location.search);
     var hayAvisoQueMostrar = aviso && !aviso.hidden && consulta.has("aviso") && aviso.textContent;
@@ -204,7 +204,7 @@
     if (lugar.anfitrion) figura.parentNode.insertBefore(tiraDelAnfitrion(), figura.nextSibling);
   }
 
-  /* La escena (y el tendero) de la Isla que traía la página queda oculta por la hoja de estilo: aquí se evita descargarla. */
+  /* La escena (y el tendero) del Centro de Mitopía que traía la página queda oculta por la hoja de estilo: aquí se evita descargarla. */
   function noDescargues(contenido) {
     var ocultas = ".escena22:not(.lug254) picture" + (tierra.id === "isla" ? "" : ", .interior.tendero picture");
     [].forEach.call(contenido.querySelectorAll(ocultas), function (marco) {

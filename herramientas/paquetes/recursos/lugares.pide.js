@@ -1,5 +1,5 @@
 /* Lugares de cada tierra: «?en=<lugar>» viste la página con la escena de ese lugar (lugares.js). Una acción o un
-   formulario que vuelve a la misma página te deja en el mismo lugar; pescar o buscar conchas en la Isla trae su postal.
+   formulario que vuelve a la misma página te deja en el mismo lugar; pescar o buscar conchas en el Centro de Mitopía trae su postal.
    Va en pref.js porque se decide antes de que la página se pinte. Fuente: herramientas/paquetes/recursos/lugares.pide.js */
 (function () {
   var POSTAL_DE_LA_ACCION = /*POSTALES*/;      /* { página: { acción: lugar } } */

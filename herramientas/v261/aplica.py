@@ -1,4 +1,4 @@
-"""Aventuras por tierra: la Isla (v26.1): aplica al sitio los cambios de esta versión. Un paso por tema; ver LEEME.md.
+"""Aventuras por tierra: el Centro de Mitopía (v26.1): aplica al sitio los cambios de esta versión. Un paso por tema; ver LEEME.md.
 
 Uso:  python3 aplica.py <paso> [--sitio <raíz del sitio>] [opciones del paso]
       python3 aplica.py --help          lista los pasos
@@ -18,7 +18,7 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 # En el orden en que se corren.
 PASOS = {
     'juegos': 'compila los juegos 3D, que ya traen los niveles de Aventura, y reemplaza juegos3d/',
-    'aventura': 'la página de la Aventura de la Isla con su sendero, el botón en el mapa y el módulo que guarda las estrellas',
+    'aventura': 'la página de la Aventura del Centro de Mitopía con su sendero, el botón en el mapa y el módulo que guarda las estrellas',
     'cierre': 'noticia, versión y manifiesto sin conexión',
 }
 

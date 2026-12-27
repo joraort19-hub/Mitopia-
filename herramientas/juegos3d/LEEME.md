@@ -18,7 +18,7 @@ src/escalada/      la Escalada del Gran Árbol (ver abajo)
 src/aventura/      Aventuras por tierra (ver abajo)
   reglas.js          cuántas estrellas da una partida y si la tabla de una tierra se puede recorrer; no depende del motor
   nivel.js           un nivel de la tabla, listo para jugarse: su reto, sus segundos y su pista
-  duelo-isla.js      el duelo con el guardián de la Isla: una carrera contra Monedita
+  duelo-isla.js      el duelo con el guardián del Centro de Mitopía: una carrera contra Monedita
 src/kit.js         piezas compartidas: materiales, texturas pintadas, decorados, figuras fundidas
 src/motor/         un módulo por oficio
   lotes.js           todo lo repetido se dibuja junto (InstancedMesh), sin que los juegos cambien su código
@@ -40,7 +40,12 @@ src/firmas/        efectos con firma: un archivo por tierra y dos compartidos, r
 src/plantillas/    cinco moldes (corredor, atrapar, blancos, memoria, ritmo) que usan 17 de los juegos; cada juego les suma su regla propia
   recorrido.js       pistas fijas, escritas a mano fila por fila, para el molde corredor; no depende del motor
 src/juegos/        un archivo por juego
-src/tablero/       el Gran Tablero
+src/tablero/       el Gran Tablero (ver abajo)
+  reglas.js          el dado, lo que se gana y se pierde, la ruleta y el cofre; no depende del motor
+  trazado.js         las 60 casillas, su tierra y los atajos; no depende del motor
+  piezas.js          el tablero, los puentes, el dado, el cofre y los pedestales
+  interfaz.js        lo que va sobre el juego: quién va, el botón del dado, las tarjetas, la ruleta y el cofre
+  tablero.js         la partida: turnos, movimientos, cámara y final
 src/datos/         anclas.json: cabeza, cuello, pies y ojos de cada especie, para el títere
                    talentos.json: los 6 talentos, el de cada especie y el que le conviene a cada juego
                    escalada.json: el piso que arma cada juego en la Escalada (su meta y sus segundos)
@@ -82,9 +87,6 @@ portal/            guiones antiguos que generaron las páginas juego-*.html (ya 
   no estén marcados con `comparte`. Para quitar algo a media partida: `retira(objeto)`.
 - **Presupuesto:** un cuadro no pasa de 100 llamadas de dibujo, con sombras y resplandor. La prueba lo vigila.
 
-El Gran Tablero es, por ahora, la excepción: conserva sus propios temporizadores, vuelve a cargar la página al
-repetir y hace unas 145 llamadas de dibujo. Le toca ponerse al día cuando se trabaje en él.
-
 ## Teatro de papel
 
 Un juego con teatro de papel arma su escenario con ilustraciones en vez de figuras 3D: cada pieza es una imagen
@@ -124,7 +126,7 @@ WebGL2. Viven en `src/firmas/`, un archivo por tierra, y un juego los pide con u
 | `oasis.js` | Oasis Espejismo | `arenaConViento`, `aguaDelOasis`, `espejismo`, `polvoAlViento` |
 | `cempasuchil.js` | Pueblo Cempasúchil | `espectral` (espíritus con borde luminoso), `tapeteDePetalos`, `petalosAlViento` |
 | `draco.js` | Isla Draco | `cieloDeDraco`, `brumaEncantada` |
-| `granarbol.js` | Isla del Gran Árbol | `pradera` (pasto que se mece), `follaje` (copas que se ladean), `hojasQueCaen` |
+| `granarbol.js` | Centro de Mitopía | `pradera` (pasto que se mece), `follaje` (copas que se ladean), `hojasQueCaen` |
 | `dulce.js` | Villa Dulce | `gelatinas` (se bambolean juntas), `caramelo`, `sueloDeAzucar` |
 | `heroes.js` | Ciudad de los Héroes | `cieloDeHeroes` (sol de rayos que giran), `banderines` |
 | `cielo.js` | las tierras de noche | `cieloEstrellado`: estrellas que titilan, bruma de color y estrellas fugaces |
@@ -249,7 +251,7 @@ no se leen: ahí la escalada es siempre la del día.
 
 Cada tierra puede tener un camino de 10 niveles: 9 con sus tres juegos (tres de cada uno, alternados) y al final el
 duelo con su guardián. Una partida normal es al azar y sin final; un nivel tiene una pista fija, escrita a mano, y
-una meta («Llega a la meta sin chocar», «Encuentra las 6 parejas»). La primera tierra es la Isla.
+una meta («Llega a la meta sin chocar», «Encuentra las 6 parejas»). La primera tierra es el Centro de Mitopía.
 
 **La tabla (`src/datos/aventuras.json`).** Por nivel: `juego`, `titulo`, `di` (la meta, como se le dice al jugador),
 `pide` (estrellas de la tierra que hay que juntar para que se abra), `reto` (uno de los de `src/reto.js`),
@@ -305,6 +307,27 @@ cada intento.
 **Para sumar otra tierra:** sus 10 niveles en `aventuras.json` (las pruebas de `prueba/aventura.test.mjs` revisan la
 tabla entera), un módulo para su duelo en `src/aventura/` dado de alta en `main.js`, y su sendero en
 `../v261/datos/senderos.json` (o en la herramienta de la versión que toque).
+
+## El Gran Tablero
+
+Cuatro jugadores (el Mitpet de quien juega y tres rivales) recorren 60 casillas por las nueve tierras; el primero
+que llega abre el Cofre del Gran Árbol. Es el juego 28: no lleva reloj, puntos ni talento, y pide cuenta.
+
+- **El premio lo decide el portal, no el juego.** Al llegar a la meta, el juego le manda
+  `{ tipo: 'premioTablero', lugar }` y el portal contesta `{ tipo: 'premioTablero', premio, hoy, fuente }`. Los
+  mensajes solo salen y entran por el mismo origen; si el portal no contesta en 8 segundos, el cofre lo dice y no
+  da premio. En `fin` va `tablero: { premio, bolsa, lugar, objetos, comidas, fuente }`.
+- **Corre con el reloj de la partida**, como los demás: tiene pausa y «Jugar otra vez» no recarga la página.
+- **Cada jugador tiene un color** (`COLOR_DE_JUGADOR`), el mismo en su pedestal y en el aro de su retrato en la
+  tira de abajo: con él se sabe quién es quién aunque dos criaturas se parezcan.
+- **La cámara sigue a quien tira** y mira un poco adelante, porque las tarjetas salen en la parte de arriba. De
+  pie tiene su propio encuadre (`CAMARA.dePie`): el del marco 4:3 dejaría el tablero muy chico.
+- **Lo que manda es la casilla.** Lo que pasa en cada una está en la tabla `AL_CAER` de `tablero.js`; cuánto se gana
+  o se pierde, en `reglas.js`; dónde está cada una y a dónde lleva, en `trazado.js`.
+
+Para probarlo suelto: `?j=tablero&demo` y, además, `auto` (el dado se tira solo), `rapido` (animaciones cortas) y
+`casilla=<0 a 58>` (empieza en esa casilla: sirve para ver el final sin jugar toda la partida). Dentro del portal
+`casilla` no cuenta.
 
 ## La regla propia de cada juego de molde
 
@@ -428,7 +451,7 @@ Necesitan Playwright para Node (`NODE_PATH` apuntando a donde esté instalado). 
 node prueba/juegos.cjs                    # los 27 juegos, dos partidas seguidas cada uno (unos 20 minutos)
 node prueba/juegos.cjs trineo,coro        # solo algunos
 node prueba/juegos.cjs --webgpu           # lo mismo por WebGPU (sin la opción corren por WebGL2; tarda unos 30 minutos)
-node prueba/tablero.cjs                   # una partida completa del Gran Tablero
+node prueba/tablero.cjs                   # el Gran Tablero: el dado y la pausa en dos pantallas, y dos partidas seguidas
 node prueba/mira.cjs trineo --captura /tmp/trineo.png    # abre un juego, guarda una captura e imprime sus medidas
 node prueba/juegos.cjs --talento          # los 27, cada uno con una criatura de su talento y vínculo de nivel 6
 node prueba/escalada.cjs                  # una escalada guiada de 9 pisos: reglas, letreros, mejoras, final y «Jugar otra vez»

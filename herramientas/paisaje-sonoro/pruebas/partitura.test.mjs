@@ -114,7 +114,7 @@ test('la melodía se lee ficha por ficha: notas, octavas, notas largas y silenci
 test('un tema mal escrito no se toca: el error dice cuál y en qué compás', () => {
   const con = (cambios) => () => partitura({ ...TEMAS.isla, ...cambios });
   const compases = (primero) => [primero, ...TEMAS.isla.melodia.slice(1)];
-  assert.throws(con({ melodia: compases('1 2 3') }), /Isla del Gran Árbol», compás 1: trae 3 fichas y su compás pide 8/);
+  assert.throws(con({ melodia: compases('1 2 3') }), /Centro de Mitopía», compás 1: trae 3 fichas y su compás pide 8/);
   assert.throws(con({ melodia: compases('1 2 3 9 1 2 3 4') }), /compás 1: no entiendo la ficha «9»/);
   assert.throws(con({ melodia: compases('. - 3 4 1 2 3 4') }), /compás 1: un «-» necesita una nota que alargar/);
   assert.throws(con({ modo: 'raro' }), /no conozco el modo «raro»/);

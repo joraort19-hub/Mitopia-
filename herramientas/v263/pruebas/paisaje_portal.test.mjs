@@ -53,7 +53,7 @@ test('una página sin tierra sigue con la última tierra por la que pasaste, con
   assert.deepEqual(de('buscar', { lugar: 'todo', recordada: 'oasis' }), { tierra: 'oasis', sitio: 'lugar' }, '«?en=» también lo usa el buscador');
 });
 
-test('sin tierra recordada (o con una que no existe) suena la Isla, que es la casa', () => {
+test('sin tierra recordada (o con una que no existe) suena el Centro de Mitopía, que es la casa', () => {
   assert.deepEqual(de('portada'), { tierra: 'isla', sitio: 'lugar' });
   assert.deepEqual(de('banco', { recordada: 'atlantida' }), { tierra: 'isla', sitio: 'lugar' });
 });

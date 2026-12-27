@@ -17,7 +17,7 @@ export const TIERRAS = Object.freeze([
   { id: 'caldera', nombre: 'Caldera de Engranes' },
   { id: 'cempasuchil', nombre: 'Pueblo Cempasúchil' },
   { id: 'dulce', nombre: 'Villa Dulce' },
-  { id: 'isla', nombre: 'Isla del Gran Árbol' },
+  { id: 'isla', nombre: 'Centro de Mitopía' },
 ]);
 
 /** Cada tipo de casilla: el color y el símbolo de su ficha flotante y cómo se llama en la ruleta. */

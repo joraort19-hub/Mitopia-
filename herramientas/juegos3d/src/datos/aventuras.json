@@ -3,7 +3,7 @@
   "premios": { "porEstrella": 1000, "porGuardian": 10000 },
   "tierras": {
     "isla": {
-      "titulo": "Aventura de la Isla del Gran Árbol",
+      "titulo": "Aventura del Centro de Mitopía",
       "guardian": { "nombre": "Monedita", "retrato": "img/tenderos22/arbol-retrato.webp" },
       "niveles": [
         {

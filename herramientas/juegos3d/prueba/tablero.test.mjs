@@ -76,7 +76,7 @@ test('el trazado tiene 60 casillas, de la salida a la meta, cada una en su tierr
   assert.equal(casillas.filter((casilla) => casilla.tipo === 'inicio' || casilla.tipo === 'meta').length, 2);
 });
 
-test('el tablero recorre las nueve tierras en orden y termina en la Isla del Gran Árbol', () => {
+test('el tablero recorre las nueve tierras en orden y termina en el Centro de Mitopía', () => {
   const { casillas, meta } = creaTrazado();
   const recorrido = casillas.map((casilla) => casilla.tierra).filter((tierra, i, lista) => tierra !== lista[i - 1]);
   assert.equal(recorrido.length, TIERRAS.length);

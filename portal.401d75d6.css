@@ -2235,3 +2235,11 @@ html.noche .musica263.on{background:#1f4a33;border-color:#2fae5f;color:#dff7e6}
 /* La portada no tiene migas: ahí el botón va en su propio renglón, a la derecha. */
 .fila-musica263{display:flex;justify-content:flex-end;margin:0 0 8px}
 /* fin paisaje263 */
+/* titulo264 */
+/* v26.4: el nombre nuevo de la tierra del centro alargó los títulos. Cuando el título de una página o el renglón
+   que lleva debajo no caben en un renglón, se parten en dos parejos en vez de dejar una palabra sola
+   («Aventura del / Centro de Mitopía»). Fuente: herramientas/v264/recursos/titulo.css */
+.titulo-pag h1,.titulo-pag p{text-wrap:balance}
+/* Lo que va .junto no se parte: el renglón de abajo se corta entre una frase y la otra, nunca a media frase. */
+.titulo-pag .junto{white-space:nowrap}
+/* fin titulo264 */

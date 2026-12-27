@@ -1,4 +1,4 @@
-// Isla del Gran Árbol · Pelota de la aldea
+// Centro de Mitopía · Pelota de la aldea
 import { ambiente, suelo, malla, toon, arbol, hongo, nube, estrellaGema, azar, elige, limita, suaviza } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { retira } from '../motor/recursos.js';

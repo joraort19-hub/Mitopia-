@@ -1,4 +1,4 @@
-// Isla del Gran Árbol · Vuelo de hadas
+// Centro de Mitopía · Vuelo de hadas
 import { corredor } from '../plantillas/corredor.js';
 import { arbol, hongo, nube, malla, toon, brillante, azar, elige } from '../kit.js';
 import { THREE } from '../nucleo.js';
@@ -13,7 +13,7 @@ function flor() { const g = new THREE.Group(); g.add(malla('cil', toon('#5cc98a'
 const _estela = new THREE.Vector3();
 const POLVO_DE_HADA = { color: ['#ff8fc5', '#ffd23f', '#b197fc'], n: 1, vel: 1.5, dir: new THREE.Vector3(0, 0, 1), gravedad: 0.5, vida: 0.7, tam: 0.22, forma: 'estrella' };
 const ANCHO_DEL_PASO = 4; // a los lados del centro: ahí no crece pasto, para que se vea lo que viene
-/** El paisaje del vuelo, como lo pide el molde de carrera. Lo comparte el duelo con el guardián de la Isla. */
+/** El paisaje del vuelo, como lo pide el molde de carrera. Lo comparte el duelo con el guardián del Centro de Mitopía. */
 export function paisaje(J) {
   const pasto = pradera(J, { libre: (x) => Math.abs(x) < ANCHO_DEL_PASO }), caen = hojasQueCaen(J, { z: [-30, 0], x: [-16, 14] });
   return {
