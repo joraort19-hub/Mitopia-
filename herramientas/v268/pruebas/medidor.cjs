@@ -150,7 +150,7 @@ async function elSalon(navegador, pantalla, nombre) {
   const { pagina } = salon;
   revisaLaTira(await leeLaTira(pagina), 0, `Salón (${nombre})`);
   const subtitulo = await texto(pagina, '.titulo-pag h1 + p');
-  revisa(subtitulo === '27 juegos en 3D y el Gran Tablero · todos llenan tu medidor de hoy', `Salón (${nombre}): el subtítulo cuenta la regla nueva («${subtitulo}»)`);
+  revisa(subtitulo === '27 juegos en 3D que llenan tu medidor de hoy · y el Gran Tablero, con su Cofre aparte', `Salón (${nombre}): el subtítulo cuenta la regla nueva («${subtitulo}»)`);
   const rotulos = await pagina.$$eval('.premio-juego', (todos) => todos.map((rotulo) => rotulo.textContent));
   revisa(rotulos.length === 27 && rotulos.every((rotulo) => rotulo === ''), `Salón (${nombre}): sin partidas hoy, ninguna tarjeta dice que pagó`);
   const ordenada = await pagina.evaluate(() => {

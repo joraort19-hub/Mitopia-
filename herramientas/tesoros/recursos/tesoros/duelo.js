@@ -249,6 +249,8 @@
     const escapa = portal.escapa, tierras = portal.tierras;
     const enCelular = window.matchMedia('(max-width:700px)');
     let mesa = null;               // el duelo en curso: { rival, liga, duelo, fase, elegida, suLugar, fallo, final, recien }
+    /** En la mesa, la criatura que te acompaña no pasea por la pantalla (como en los demás juegos): taparía tu mano. */
+    const enLaMesa = (si) => document.body.classList.toggle('ts-en-la-mesa', si);
 
     // --- lo guardado
 
@@ -326,6 +328,7 @@
     }
 
     function pintaSala() {
+      enLaMesa(false);
       const elMarcador = marcador(), cartas = misCartas();
       const ligas = LIGAS.map((liga, lugar) => {
         const seAbre = abierta(liga), mazo = miMazo(liga);
@@ -447,6 +450,7 @@
     }
 
     function pintaMesa() {
+      enLaMesa(true);
       const { rival, duelo, fase, fallo, final } = mesa;
       const entra = mesa.recien ? 'ts-entra' : '';
       mesa.recien = false;
@@ -556,6 +560,8 @@
         mesa.elegida = +boton.dataset.lugar;
         pintaMesa();
         zona.querySelector('.ts-juega').focus({ preventScroll: true });
+        // En celular «Jugar esta carta» queda bajo la barra de abajo: la página se acerca lo justo para verlo.
+        zona.querySelector('.ts-detalle').scrollIntoView({ block: 'nearest' });
       } else if (boton.matches('.ts-juega') && mesa && mesa.elegida >= 0) juegaLaRonda();
       else if (boton.matches('.ts-sigue') && mesa) sigue();
       else if (boton.matches('.ts-sale')) {

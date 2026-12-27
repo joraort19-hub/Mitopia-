@@ -447,17 +447,19 @@ function elMedidor() {
   return fuente.replace(HUECO_DE_LAS_REGLAS, JSON.stringify(REGLAS_DEL_MEDIDOR));
 }
 
-/** El bloque, armado como dentro de portal.js, con lo que ahí toma del portal. `c` es la partida; `doble`, por cuánto se multiplica hoy un premio. */
-function portalCon(c, doble = 1) {
-  const deFabrica = (cual, fabrica) => fabrica;
+const sinUso = () => null;
+
+/**
+ * El bloque, armado como dentro de portal.js, con lo que ahí toma del portal. `c` es la partida; `cuenta`, `pagina`,
+ * `ventana` y `documento` son los de la página donde corre; `doble`, por cuánto se multiplica hoy un premio.
+ */
+function portalCon(c, { cuenta = 'cuenta', pagina = 'inicio', ventana = {}, documento = { readyState: 'loading', addEventListener: sinUso }, doble = 1 } = {}) {
   const fuente = `${elMedidor()}\n${readFileSync(new URL('arranque.portal.js', RECURSOS), 'utf8')}`;
   const precio = (clave) => Math.max(1000, (MDAT.acc[clave.slice(4)] || [0, 0, 0])[2]);
-  const leeLaPartida = () => 'leída';
-  const cuerpo = `${fuente}\nreturn { valor: (clave) => ft(clave), lee: () => kt(), historia: $tesorosHistoria, ejemplares: $tesorosEjemplares, alVolver: $tesorosAlVolver, cobraDelDia: $tesorosCobraDelDia };`;
-  const sinUso = () => null;
-  const documento = { readyState: 'loading', addEventListener: sinUso };
+  const leeLaPartida = () => 'leída', deFabrica = (cual, fabrica) => fabrica;
+  const cuerpo = `${fuente}\nreturn { valor: (clave) => ft(clave), lee: () => kt(), historia: $tesorosHistoria, ejemplares: $tesorosEjemplares, alVolver: $tesorosAlVolver, cobraDelDia: $tesorosCobraDelDia, yaPintaron: $tesorosYaPintaron };`;
   return new Function('c', 'ft', 'kt', 'window', 'z', 'x', 'h', '$tt', '_', 'A', 'R', 'p', 'O', 'b', 'q', 'D', 'X', 'K', 'ne', 'ke', 'xe', 'qe', 'se', 'Te', 'fe', 'W', 'je', 'fa', 'Le', 'S', 'M', '$palanca', '$porDoble', cuerpo)(
-    c, precio, leeLaPartida, {}, documento, 'cuenta', MDAT, MDAT.tierras, 'inicio', '', new URLSearchParams(), sinUso, sinUso, String, String, () => HOY, azarFijo, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, {}, {}, deFabrica, () => doble);
+    c, precio, leeLaPartida, ventana, documento, cuenta, MDAT, MDAT.tierras, pagina, '', new URLSearchParams(), sinUso, sinUso, String, String, () => HOY, azarFijo, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, {}, {}, deFabrica, () => doble);
 }
 
 const partidaCon = (tesoros, mas = {}) => ({ owned: ['mago'], pets: [], cajaFuerte: {}, tienda: { stock: {} }, clasico: { tesoros }, ...mas });
@@ -527,7 +529,7 @@ test('un premio de todos los días entra al medidor del día: paga lo que quepa 
 test('en un día de premio doble paga el doble, y al medidor le cabe el doble', () => {
   const partida = partidaCon({}, { coins: 0 });
   partida.clasico.medidor = { d: HOY, n: TOPE, p: 0, j: { lava: TOPE } };
-  assert.equal(portalCon(partida, 2).cobraDelDia('duelo-de-tesoros', 500), 1000);
+  assert.equal(portalCon(partida, { doble: 2 }).cobraDelDia('duelo-de-tesoros', 500), 1000);
   assert.equal(partida.coins, 1000);
 });
 
@@ -537,4 +539,58 @@ test('el medidor de ayer no cuenta hoy', () => {
   assert.equal(portalCon(partida).cobraDelDia('duelo-de-tesoros', 1500), 1500);
   igual(partida.clasico.medidor, { d: HOY, n: 1500, p: 0, j: { 'duelo-de-tesoros': 1500 } });
   assert.equal(partida.coins, 1500);
+});
+
+// ------------------------------------------------------------ el bloque del portal: cuándo se muestra la página
+
+/**
+ * Un documento que apunta lo que el bloque le pide (guiones y hoja) y se lo entrega, o no, un instante después.
+ * `termina()` hace lo que el navegador al acabar de leer la página.
+ */
+function documentoDeMentira({ llegan = true } = {}) {
+  const escuchas = [], pedidos = [];
+  const entrega = (nodo) => (llegan || !nodo.src ? nodo.onload() : nodo.onerror());
+  return {
+    readyState: 'loading',
+    pedidos,
+    addEventListener: (_evento, escucha) => { escuchas.push(escucha); },
+    createElement: () => ({}),
+    documentElement: { getAttribute: sinUso },
+    head: { appendChild(nodo) { pedidos.push(nodo.src || nodo.href); queueMicrotask(() => entrega(nodo)); } },
+    termina() { escuchas.forEach((escucha) => escucha()); },
+  };
+}
+
+/** El bloque en una página, con una partida que no tiene avisos pendientes: solo pide lo de esa página. */
+function arranca(pagina, { cuenta = 'cuenta', llegan = true } = {}) {
+  const pintados = [];
+  const ventana = { MITOPIA_TESOROS: { base: () => ({}), suenos: () => { pintados.push('suenos'); } } };
+  const documento = documentoDeMentira({ llegan });
+  const portal = portalCon(partidaCon({ cuenta: 1 }), { cuenta, pagina, ventana, documento });
+  documento.termina();
+  return { yaPintaron: portal.yaPintaron, pedidos: documento.pedidos, pintados };
+}
+
+test('la página se muestra cuando los tesoros de esa página ya pintaron lo suyo', async () => {
+  const { yaPintaron, pedidos, pintados } = arranca('criatura');
+  igual(pintados, [], 'los módulos llegan después, no en el mismo instante');
+  await yaPintaron;
+  igual(pintados, ['suenos']);
+  assert.ok(pedidos.some((pedido) => pedido.endsWith('suenos.js')) && pedidos.some((pedido) => pedido.endsWith('base.js')), pedidos.join(' '));
+});
+
+test('la página no se queda esperando: se muestra aunque un módulo no llegue, sin cuenta o sin nada que pedir', async (t) => {
+  const quejas = t.mock.method(console, 'error', sinUso);
+  const sinLlegar = arranca('criatura', { llegan: false });
+  await sinLlegar.yaPintaron;
+  igual(sinLlegar.pintados, []);
+  assert.equal(quejas.mock.callCount(), 1, 'el tropiezo queda apuntado en la consola');
+
+  const deVisita = arranca('criatura', { cuenta: null });
+  await deVisita.yaPintaron;
+  igual(deVisita.pedidos, [], 'de visita no se pide nada');
+
+  const sinTesoros = arranca('inicio');
+  await sinTesoros.yaPintaron;
+  igual(sinTesoros.pedidos, []);
 });

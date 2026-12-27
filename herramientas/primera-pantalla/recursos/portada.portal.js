@@ -175,10 +175,6 @@ function $hoyEnMitopia() {
     return nombres;
   }
 
-  function recuerdos() {
-    return c.clasico.hoy = c.clasico.hoy || {};
-  }
-
   /* Lo que la portada sabe de tu partida (ver $hoyTarjetas). */
   function leeLaPartida(ahora) {
     var expediciones = window.MITOPIA_V237 && window.MITOPIA_V237.m() || {}, misiones = [];
@@ -193,7 +189,7 @@ function $hoyEnMitopia() {
       diarias: Math.max(0, xt() - misiones.filter(function (una) { return !una.hecha; }).length),
       fiestas: qa().map(function (fiesta) { return fiesta[1]; }),
       aventuras: c.clasico.aventuras || {},
-      ultimaAventura: recuerdos().aventura || "",
+      ultimaAventura: $loMirado(c).aventura || "",
       tierras: tierras(),
       companera: Y() ? Y().name : ""
     };
@@ -253,8 +249,8 @@ function $hoyEnMitopia() {
 
   /* En la página de una Aventura se anota cuál fue, para que la portada sepa dónde te quedaste. */
   function recuerdaLaAventura() {
-    if (_ !== "aventura" || !A || recuerdos().aventura === A) return;
-    recuerdos().aventura = A;
+    if (_ !== "aventura" || !A || $loMirado(c).aventura === A) return;
+    $loMirado(c).aventura = A;
     Le();
   }
 

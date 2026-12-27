@@ -249,7 +249,7 @@
   function huella(S) {
     if (!S) return "";
     var c = JSON.parse(JSON.stringify(S)); delete c.last; delete c.firma; delete c._f; delete c.libro;
-    if (c.clasico) { delete c.clasico.visitas; delete c.clasico.visReg; delete c.clasico.visRegD; delete c.clasico.visRegF; }
+    if (c.clasico) { delete c.clasico.mirado; delete c.clasico.visitas; delete c.clasico.visReg; delete c.clasico.visRegD; delete c.clasico.visRegF; }
     (c.pets || []).forEach(function (p) { if (p) delete p.needs; });
     var t = canon(c), h1 = 2166136261, h2 = 5381;
     for (var i = 0; i < t.length; i++) { var k = t.charCodeAt(i); h1 = Math.imul(h1 ^ k, 16777619); h2 = Math.imul(h2, 33) ^ k; }

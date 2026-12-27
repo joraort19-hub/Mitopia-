@@ -269,21 +269,22 @@ test('la mudanza tiene seis pasos, cada uno con su lugar, su botón y lo que el 
 
 test('en el lugar del paso toca la escena; en otra página, la tira; y en entrar, mando o un juego, nada', () => {
   const { $mudanzaQueToca } = montaLaMudanza();
-  const guia = { ini: 1, p: 1, visto: 1 };
-  assert.deepEqual($mudanzaQueToca(guia, 'mochila'), { que: 'paso', paso: 1, enSuLugar: true });
-  assert.deepEqual($mudanzaQueToca(guia, 'criatura'), { que: 'paso', paso: 1, enSuLugar: false });
-  for (const pagina of ['entrar', 'mando', 'juego']) assert.equal($mudanzaQueToca(guia, pagina), null);
+  const guia = { ini: 1, p: 1 }, FESTEJADOS = 1;
+  assert.deepEqual($mudanzaQueToca(guia, 'mochila', FESTEJADOS), { que: 'paso', paso: 1, enSuLugar: true });
+  assert.deepEqual($mudanzaQueToca(guia, 'criatura', FESTEJADOS), { que: 'paso', paso: 1, enSuLugar: false });
+  for (const pagina of ['entrar', 'mando', 'juego']) assert.equal($mudanzaQueToca(guia, pagina, FESTEJADOS), null);
 });
 
 test('un paso recién cumplido se festeja una vez y dice cuál sigue', () => {
   const { $mudanzaQueToca } = montaLaMudanza();
-  assert.deepEqual($mudanzaQueToca({ ini: 1, p: 2, visto: 1 }, 'mochila'), { que: 'festejo', paso: 1, sigue: 2 });
-  assert.equal($mudanzaQueToca({ ini: 1, p: 2, visto: 2 }, 'mochila').que, 'paso');
+  assert.deepEqual($mudanzaQueToca({ ini: 1, p: 2 }, 'mochila', 1), { que: 'festejo', paso: 1, sigue: 2 });
+  assert.equal($mudanzaQueToca({ ini: 1, p: 2 }, 'mochila', 2).que, 'paso');
+  assert.equal($mudanzaQueToca({ ini: 1, p: 1 }, 'mochila', undefined).que, 'festejo', 'sin nada festejado, el primer paso cumplido se festeja');
 });
 
 test('guardada para después, de veterano o sin guía no sale nada', () => {
   const { $mudanzaQueToca } = montaLaMudanza();
-  assert.equal($mudanzaQueToca({ ini: 1, p: 1, visto: 1, oculta: 1 }, 'mochila'), null);
+  assert.equal($mudanzaQueToca({ ini: 1, p: 1, oculta: 1 }, 'mochila', 1), null);
   assert.equal($mudanzaQueToca({ ini: 1, p: 6, fin: 1, vet: 1 }, 'mochila'), null);
   assert.equal($mudanzaQueToca(undefined, 'mochila'), null);
 });

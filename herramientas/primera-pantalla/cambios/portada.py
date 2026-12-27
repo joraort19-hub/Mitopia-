@@ -6,7 +6,8 @@ espera y dónde te quedaste. El Heraldo queda un escalón abajo.
 1. index.html: el hueco ``<section id="hoy" hidden>`` arriba de «Tu Heraldo de hoy», y debajo el de los destacados
    que se eligen desde el Centro de mando (``#destacados-hoy``; lo llena otro módulo, aquí solo se le da lugar y estilo).
 2. portal.js: los bloques ``$hoyEnMitopia`` (recursos/portada.portal.js) y ``$avisosDeHoy`` (recursos/avisos.portal.js),
-   y las misiones del día a la mano de la portada (``MITOPIA_V236.misiones``).
+   y las misiones del día a la mano de la portada (``MITOPIA_V236.misiones``). La última Aventura abierta se anota
+   con lo mirado (ver ``cambios/mirado.py``): no cuenta como avance para la nube.
 3. Hoja de estilo: recursos/portada.css.
 4. sw.js: el bloque que revisa lo pendiente y avisa (recursos/avisos.sw.js). Solo actúa si la persona encendió los
    avisos, y solo existe en la app instalada en Android (ver LEEME.md).
@@ -14,7 +15,7 @@ espera y dónde te quedaste. El Heraldo queda un escalón abajo.
 from comun import parches
 from comun.sitio import Sitio
 
-from cambios import ANCLA_EN_EL_PORTAL, al_cargar, recurso
+from cambios import ANCLA_EN_EL_PORTAL, al_cargar, mirado, recurso
 
 BLOQUE = 'portada'
 BLOQUE_DE_AVISOS = 'avisos-de-hoy'
@@ -62,6 +63,7 @@ def cambia_el_portal(portal: str) -> str:
 
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
+    mirado.pon(sitio)
     sitio.cambia(PORTADA, pon_el_hueco)
     sitio.cambia('portal.js', cambia_el_portal)
     sitio.cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(hoja, BLOQUE, recurso('portada.css')))

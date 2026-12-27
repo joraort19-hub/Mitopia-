@@ -13,6 +13,13 @@
    portal. Los módulos de la carpeta tesoros/ se cuelgan de este mismo nombre cuando se descargan. */
 window.MITOPIA_TESOROS = window.MITOPIA_TESOROS || {};
 
+/* Lo que el portal espera antes de mostrar la página (junto con las letras y el catálogo): que los módulos de los
+   tesoros que cambian su acomodo ya la hayan pintado. Así la maleta, el sueño, las cápsulas o el aviso de un rincón
+   no empujan lo que ya se estaba viendo. Se cumple siempre, también si un módulo no llega, y el portal tiene su
+   propio límite de espera. */
+var $tesorosAvisaQueYaPintaron;
+var $tesorosYaPintaron = new Promise(function (avisa) { $tesorosAvisaQueYaPintaron = avisa; });
+
 /* Por ciento que vale de más una pieza añejada en una cápsula del tiempo, según los días que pasó enterrada. */
 var $TESOROS_ANEJO = { 30: 10, 90: 25, 365: 100 };
 /* Los grados de una pieza con bitácora: [puntos de historia que pide, por ciento que vale de más, cómo se le dice]. */
@@ -144,6 +151,18 @@ function $tesoros() {
     return h.acc && Object.keys(h.acc).length ? Promise.resolve() : pideGuion(CATALOGO);
   }
 
+  /* Pone al día los Mitopuntos y el nivel que se ven arriba. El portal vuelve a pintar su cabecera desde cero y
+     cuenta con que la página se recargue: aquí se le devuelven el retrato, el reloj que ya andaba y el título del
+     jugador, y se corrige la barra de hasta arriba, que el portal pinta una sola vez. */
+  function ponLaCabecera() {
+    var cabecera = p("#jugador"), titulo = p(".titulo-j", cabecera), barra = p('.enlaces a[href="banco.html"] b');
+    var seQuedan = [".avatar", "#reloj"].map(function (cual) { return [cual, p(cual, cabecera)]; });
+    qe();
+    seQuedan.forEach(function (par) { p(par[0], cabecera).replaceWith(par[1]); });
+    if (titulo) p(".quien small", cabecera).prepend(titulo, " · ");
+    if (barra) barra.textContent = q(c.coins) + " MP";
+  }
+
   /* La puerta: lo único del portal que ven los módulos de tesoros/. */
   function puerta() {
     return {
@@ -156,9 +175,9 @@ function $tesoros() {
       /* El índice de la criatura que se está viendo (la de «?i=…» o la activa). */
       criaturaVista: xe,
       /* Suma (o resta) Mitopuntos y pone al día la cabecera. */
-      paga: function (mitopuntos) { c.coins = Math.max(0, c.coins + mitopuntos); qe(); },
+      paga: function (mitopuntos) { c.coins = Math.max(0, c.coins + mitopuntos); ponLaCabecera(); },
       /* Paga un premio de todos los días por el medidor de los juegos: devuelve lo que cupo. */
-      cobraDelDia: function (juego, premio) { var pagado = $tesorosCobraDelDia(juego, premio); qe(); return pagado; },
+      cobraDelDia: function (juego, premio) { var pagado = $tesorosCobraDelDia(juego, premio); ponLaCabecera(); return pagado; },
       /* Empieza una partida de un juego de los tesoros: se suma, sin decir de quién, a «Qué se usa de verdad». */
       empieza: function (juego) { if (window.MITOPIA_CONTEOS) window.MITOPIA_CONTEOS.cuenta("juego:" + juego); },
       avisa: se, dialogo: Te,
@@ -166,7 +185,7 @@ function $tesoros() {
         window.MITOPIA_V236.avisa(icono, titulo, texto, premio || "");
         window.MITOPIA_V236.muestra();
       },
-      experiencia: function (puntos) { var avisos = []; fe(puntos, avisos); return avisos; },
+      experiencia: function (puntos) { var avisos = []; fe(puntos, avisos); ponLaCabecera(); return avisos; },
       diario: W,
       valor: function (id) { return ft("acc:" + id); },
       historia: $tesorosHistoria,
@@ -182,8 +201,8 @@ function $tesoros() {
       },
       /* Las filas de cada viaje: { paseo: [nombre, milisegundos, [MP mínimos, MP máximos], …], … }. */
       duraciones: function () { return window.MITOPIA_V237.duraciones; },
-      /* Vuelve a pintar lo que el portal pinta en esta página. */
-      pinta: function () { M[_] && M[_](); },
+      /* Vuelve a pintar lo que el portal pinta en esta página, con sus retratos. */
+      pinta: function () { M[_] && M[_](); ke(); },
       nube: function () { return window.MitopiaNube || null; },
       pideModulos: pideModulos
     };
@@ -221,16 +240,22 @@ function $tesoros() {
   }
 
   return {
+    /* Pide lo de esta página. Devuelve una promesa que se cumple cuando todo lo pedido ya pintó (o no llegó). */
     empieza: function () {
-      if (!x || !c) return;
-      quePide().forEach(function (modulos) {
-        pideModulos(modulos).catch(function (error) { console.error(error); });
-      });
+      var grupos = x && c ? quePide() : [];
+      return Promise.all(grupos.map(function (modulos) {
+        return pideModulos(modulos).catch(function (error) { console.error(error); });
+      }));
     }
   };
 }
 
-/* Empieza cuando el portal ya pintó la página. */
+/* Empieza cuando el portal ya pintó lo suyo, y le avisa cuando los tesoros terminaron para que muestre la página. */
 (function (empieza) { z.readyState === "loading" ? z.addEventListener("DOMContentLoaded", empieza) : empieza(); })(function () {
-  try { $tesoros().empieza(); } catch (error) { console.error(error); }
+  try {
+    $tesoros().empieza().then($tesorosAvisaQueYaPintaron);
+  } catch (error) {
+    console.error(error);
+    $tesorosAvisaQueYaPintaron();
+  }
 });
