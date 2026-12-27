@@ -38,8 +38,12 @@ El nombre, el lema y los letreros de las dos tiendas viven en las tablas de otra
 (cd secretos && python3 -I aplica.py modulos && python3 -I aplica.py paginas)
 (cd avisos-y-errores && python3 -I aplica.py avisos && python3 -I aplica.py errores)
 (cd pieles && python3 -I aplica.py temas)
+(cd confianza && python3 -I aplica.py paginas)
 (cd pastel-gigante && python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM)
 ```
+
+`confianza` va por la clave de la copia del catálogo (`"ver"` en `datos.*.js`): la 27.8 la sube y los pasos de versiones
+anteriores agregan la suya detrás; la 27.5 es la más alta de ellas, y con ella la clave ya no se mueve.
 
 De `centro` solo va `economia`: `conteos` devuelve el texto de `acerca.html` a como estaba antes de la v27.5. Correr todo
 dos veces deja lo mismo que correrlo una. **Para montarlo sobre otra versión**: fundir su rama, quedarse con *sus*
