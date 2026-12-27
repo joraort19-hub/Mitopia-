@@ -81,6 +81,7 @@
   function marca(n, k) { var b = botones[n] && botones[n].querySelector(".mn-cuenta"); if (!b) return; b.hidden = !k; b.textContent = k > 99 ? "99+" : String(k); }
   var inicial = (location.hash || "").slice(1); if (!paneles[inicial]) inicial = sessionStorage.getItem("mitopia_mando_pest") || "resumen"; if (!paneles[inicial]) inicial = "resumen";
   abre(inicial === "local" ? "local" : inicial, false);
+  addEventListener("hashchange", function () { var cual = location.hash.slice(1); if (paneles[cual]) { cargado[cual] = 0; abre(cual, true); } });
 
   /* ---------- Resumen ---------- */
   function cargaResumen() {

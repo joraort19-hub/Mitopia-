@@ -1,5 +1,5 @@
 -- ============================================================
---  Mitopía v26.8 · Moderación que responde y silencio general
+--  Mitopía v27.1 · Moderación que responde y silencio general
 --  (mejora 30, aprobada por JROV el 27 de diciembre de 2026)
 --
 --  1) Cada reporte recibe una respuesta. Quien reportó la ve en el Reglamento, y la respuesta sobrevive aunque la

@@ -1,5 +1,5 @@
 -- ============================================================
---  Mitopía v26.9 · El Centro de mando gobierna el mundo
+--  Mitopía v27.1 · El Centro de mando gobierna el mundo
 --  (opciones 14 a 27 del Centro de mando, aprobadas por JROV el 27 de diciembre de 2026)
 --
 --   1) Ajustes: lo que se cambia desde el Centro sin publicar una versión (palancas de la economía, medidas de las

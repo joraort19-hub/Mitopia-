@@ -2422,6 +2422,7 @@ html.noche .mn-tiempos li{background:#2a2450;color:#efeaff}
 .mn-quienes>li{display:flex;gap:10px;align-items:flex-start}.mn-quienes>li>div{flex:1;min-width:0}
 .mn-quienes ul{margin:4px 0;padding-left:18px}.mn-quienes ul li{padding:1px 0;border:0}.mn-quienes ul small{display:inline}
 .mn-quienes b+.mn-espera{margin-left:8px}
+.mn-aparatos li{display:flex;align-items:center;justify-content:space-between;gap:10px}.mn-aparatos small{display:block}
 .mn-medidas{margin-top:10px}.mn-medidas summary{cursor:pointer;font-weight:700;padding:8px 0}
 .mn-medida{margin:0;padding:10px 12px;border:2px solid color-mix(in srgb,var(--borde) 35%,transparent);border-radius:12px;line-height:2.6}.mn-medida legend{font-weight:700;line-height:1.2}
 .mn-medida input{width:130px}.mn-medida small{display:block;line-height:1.4}

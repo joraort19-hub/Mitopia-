@@ -24,6 +24,7 @@ PASOS = {
     'heraldo': 'las noticias que JROV escribe, la encuesta y el buzón',
     'conteos': 'los conteos anónimos y los errores de las páginas',
     'mando': 'el Centro de mando: cola de reportes, silencio, alertas, partidas congeladas y las pestañas nuevas',
+    'celular': 'los avisos en el celular de JROV: resumen de cada mañana y reporte grave',
     'cierre': 'noticia, versión y manifiesto sin conexión',
 }
 

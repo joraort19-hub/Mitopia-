@@ -1,4 +1,5 @@
-/* Centro de mando · pestaña «Salud»: el semáforo del sitio, el embudo de quienes llegan y qué se usa de verdad.
+/* Centro de mando · pestaña «Salud»: el semáforo del sitio, los avisos al celular (mando-celular.js), el embudo de
+   quienes llegan y qué se usa de verdad.
    Los conteos son anónimos (conteos.js): suman visitas por día, sin saber de quién. mando-nube.js le da sus piezas en `u`
    (ver mando-mundo.js). Fuente: herramientas/centro/recursos/mando-salud.js */
 (function () {
@@ -7,7 +8,7 @@
 
   function carga(u, panel) {
     panel.innerHTML = "";
-    [semaforo, embudo, uso].forEach(function (seccion) { panel.appendChild(seccion(u)); });
+    [semaforo, window.MITOPIA_EN_TU_CELULAR, embudo, uso].forEach(function (seccion) { panel.appendChild(seccion(u)); });
   }
   function selector(u, opciones, puesto, alCambiar) {
     return u.h("select", { "aria-label": "De cuándo", onchange: function () { alCambiar(+this.value); } }, opciones.map(function (x) { return u.h("option", { value: x[0], text: x[1], selected: x[0] === puesto }); }));

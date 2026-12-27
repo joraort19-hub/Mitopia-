@@ -40,7 +40,7 @@ def _psql(base: str, *argumentos: str, estricto: bool = True) -> None:
 
 
 def _version(reglas: pathlib.Path) -> tuple[int, ...]:
-    return tuple(int(numero) for numero in re.findall(r'\d+', reglas.name)[:2])
+    return tuple(int(numero) for numero in re.findall(r'\d+', reglas.name)[:3])
 
 
 def base_nueva(antes_de: str | None = None) -> None:

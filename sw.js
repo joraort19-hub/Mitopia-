@@ -19,3 +19,14 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL
  if(r.mode==='navigate'){const limpia=r.url.split('?')[0].split('#')[0];e.respondWith(caches.open(CACHE).then(c=>c.match(limpia)).then(x=>x||caches.match(limpia)).then(x=>{const red=fetch(limpia,{cache:'no-cache'}).then(y=>{if(y&&y.ok&&y.type==='basic'){const z=y.clone();caches.open(CACHE).then(c=>c.put(limpia,z))}return y}).catch(()=>null);
    if(x){e.waitUntil(red);return x}return red.then(y=>y||caches.match('sin-conexion.html')).then(y=>y||caches.match('404.html')).then(y=>y||caches.match('index.html'))}));return}
  e.respondWith(caches.match(r,{ignoreSearch:true}).then(x=>x||fetch(r).then(y=>{if(y.ok){const z=y.clone();caches.open(CACHE).then(c=>c.put(r,z))}return y})))});
+/* avisos del Centro de mando */
+/* Los avisos del Centro de mando que JROV recibe en su celular (opción 29). Llegan cifrados desde la función «avisa-celular» y solo a los
+   dispositivos que él activó. Todos llevan una etiqueta «mando-…»: así conviven con los avisos de otras partes de Mitopía. */
+const DEL_MANDO=/^mando-/;
+self.addEventListener('push',e=>{let a=null;try{a=e.data.json().notification}catch(x){return}
+ if(a&&DEL_MANDO.test(a.tag))e.waitUntil(self.registration.showNotification(a.title,{body:a.body,lang:a.lang,tag:a.tag,renotify:true,icon:'icon-192.png',data:{abre:a.navigate}}))});
+self.addEventListener('notificationclick',e=>{const n=e.notification;if(!DEL_MANDO.test(n.tag))return;n.close();
+ const abre=new URL(n.data.abre);if(abre.origin!==location.origin)return;
+ e.waitUntil(self.clients.matchAll({type:'window'}).then(ventanas=>{const centro=ventanas.find(v=>new URL(v.url).pathname===abre.pathname);
+  return centro?centro.navigate(abre.href).then(v=>(v||centro).focus()):self.clients.openWindow(abre.href)}))});
+/* fin avisos del Centro de mando */
