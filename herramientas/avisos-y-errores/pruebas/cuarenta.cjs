@@ -218,7 +218,7 @@ async function revisa(navegador, revision, numero, capturas) {
   try {
     await E.esperaLaPagina(pagina);
     const llego = new URL(pagina.url()).pathname.slice(1);
-    if (llego !== revision.ruta) males.push(`la revisión era de ${revision.ruta} y la página mandó a ${llego}`);
+    if (llego !== revision.ruta.split('?')[0]) males.push(`la revisión era de ${revision.ruta} y la página mandó a ${llego}`);
     await revision.hace(pagina, mira);
   } catch (error) {
     males.push(`no se pudo terminar: ${String(error.message || error).split('\n')[0]}`);
