@@ -2,7 +2,7 @@
 import { THREE, espera as esperaReal } from '../nucleo.js';
 import { ambiente, malla, toon, brillante, texCanvas, texImagen, Criatura, ESPECIES, NOMBRES, arbol, roca, cristal, nube, hongo, linterna, ficha, azar, elige, suaviza, etiqueta } from '../kit.js';
 
-export const meta = { titulo: 'El Gran Tablero de Mitopía', ayuda: '', sinIntro: true, premioFijo: true, sinPuntos: true, notaFin: 'El premio del cofre se entrega una vez al día.' };
+export const meta = { titulo: 'El Gran Tablero de Mitopía', ayuda: '', sinIntro: true, sinPausa: true, recargaAlRepetir: true, premioFijo: true, sinPuntos: true, notaFin: 'El premio del cofre se entrega una vez al día.' };
 // Premio que se muestra al final: cofre + bolsa (0 si hoy ya se cobró)
 export const premio = (pts, J) => { const t = J.extraFin && J.extraFin.tablero; return t ? t.premio + t.bolsa : 0; };
 
@@ -218,7 +218,7 @@ export async function iniciar(J) {
     const r = i === 0 ? 1.05 : i === META ? 1.6 : ilus ? 0.7 : 0.82;
     if (!ilus) { g.add(malla('cil', toon(tipo === 'normal' ? '#fffaf2' : col), [0, 0.3, 0], [r, 0.22, r])); g.add(malla('cil', toon(ti[3]), [0, 0.2, 0], [r + 0.12, 0.16, r + 0.12])); }
     if (tipo !== 'normal' && i !== META && i !== 0) { const t = iconos[tipo] || (iconos[tipo] = texIcono(tipo)); const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); s.scale.setScalar(ilus ? 0.75 : 0.85); s.position.y = 0.95; s.userData.flota = Math.random() * 6; g.add(s); g.userData.ico = s; }
-    const brillo = malla('cil', brillante('#fff3b0', 1.6), [0, 0.44, 0], [r * 1.1, 0.02, r * 1.1], false); brillo.material.transparent = true; brillo.material.opacity = 0; g.add(brillo); g.userData.brillo = brillo;
+    const brillo = malla('cil', brillante('#fff3b0', 1.6, { unico: true }), [0, 0.44, 0], [r * 1.1, 0.02, r * 1.1], false); brillo.material.transparent = true; brillo.material.opacity = 0; g.add(brillo); g.userData.brillo = brillo;
     e.add(g); return { g, tipo, i };
   });
   if (!ilus) for (let i = 0; i < META; i++) { const a = P[i], b = P[i + 1]; for (let k = 1; k < 3; k++) { const q = a.clone().lerp(b, k / 3); e.add(malla('cil', toon('#f2e3c6'), [q.x, 0.22, q.z], [0.16, 0.08, 0.16], false)); } }
@@ -296,7 +296,7 @@ export async function iniciar(J) {
   const tarjeta = (html, ms = 1700) => new Promise((res) => { const d = document.createElement('div'); d.className = 'evento'; d.innerHTML = '<div class="tarjeta">' + html + '</div>'; hud.appendChild(d); let ok = false; const cierra = () => { if (ok) return; ok = true; d.remove(); res(); }; setTimeout(cierra, ms * V); d.onclick = cierra; });
   const esperarBoton = () => new Promise((res) => {
     boton.hidden = false;
-    const go = () => { boton.hidden = true; boton.onclick = null; J.ent._cb = J.ent._cb.filter((f) => f !== tecla); res(); };
+    const go = () => { boton.hidden = true; boton.onclick = null; J.ent.off(tecla); res(); };
     const tecla = (ev) => { if (ev.tipo === 'tecla' && ev.k === 'accion') go(); };
     boton.onclick = go; J.ent.on(tecla);
     if (qs.has('auto')) setTimeout(go, 300 * V);

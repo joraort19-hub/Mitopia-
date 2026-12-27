@@ -1,9 +1,173 @@
-# Juegos 3D de Mitopía (v22.2)
+# Juegos 3D de Mitopía
 
-Fuente de los 27 juegos y del Gran Tablero (three.js, WebGPU con respaldo WebGL2).
+Fuente de los 27 juegos del Salón y del Gran Tablero: three.js (`three/webgpu`), con WebGPU donde lo hay y WebGL2
+donde no. Lo que el sitio publica en su carpeta `juegos3d/` sale de aquí, compilado con esbuild.
 
-- `src/`: motor (`nucleo.js`, `kit.js`, `main.js`), un archivo por juego en `src/juegos/` y el tablero en `src/tablero/tablero.js` (coordenadas de la ilustración de JROV en `ANILLO_JROV` / `CENTRO_JROV`).
-- `npm install` y luego `python3 build.py`: compila con esbuild y reemplaza la carpeta `juegos3d/` del sitio (ajusta la ruta `W` dentro de `build.py`).
-- `portal/`: scripts que generan las páginas `juego-*.html`, `juegos.html` y el enlace con `portal.js` (trabajan sobre copias en `bak/`).
-- `prueba/`: `juegos.py` (todos los juegos con toques al azar), `bot.py` (los juega bien), `tablero.py` (partidas completas del tablero), `portal.py` (punta a punta con cuenta), `previas.py` (rehace `img/juegos/*.webp`).
-- Al terminar: agregar archivos nuevos al `MAN` de `sw.js` y correr `herramientas/build.py`.
+## Cómo está ordenado
+
+```
+src/main.js        arranque de la página y ciclo de las partidas (portada viva, jugar, pausa, final, otra vez)
+src/nucleo.js      el motor: escena, luces, las dos cámaras, el bucle y la limpieza entre partidas
+src/partida.js     la partida `J` que recibe cada juego: marcador, racha, vidas y temporizadores con el reloj del juego
+src/kit.js         piezas compartidas: materiales, texturas pintadas, decorados, figuras fundidas
+src/motor/         un módulo por oficio
+  lotes.js           todo lo repetido se dibuja junto (InstancedMesh), sin que los juegos cambien su código
+  particulas.js      chispas y confeti calculados en la tarjeta gráfica
+  rendimiento.js     niveles de calidad y nitidez que se ajusta sola para sostener el ritmo
+  render.js          cielo, sombras y resplandor
+  cine.js            la cámara que se dibuja: velocidad, sacudidas, cámara lenta, acercamientos y el encuadre final
+  titere.js          el Mitpet con vida: su ilustración sobre una malla flexible, con parpadeo
+  teatro.js          teatro de papel: escenarios hechos con recortes de ilustración (ver abajo)
+  sombras.js         la mancha suave que hace de sombra de contacto bajo el Mitpet y los recortes
+  hud.js             marcador, portada, menú de pausa y tarjeta final
+  foto.js            la foto del final de la partida
+  sonido.js          efectos y música por código
+  entrada.js         teclado, ratón y toque en un solo idioma
+  ajustes.js         preferencias que se guardan en el aparato (calidad, ahorro de batería, vibración)
+  recursos.js        qué se comparte entre partidas y qué se libera al terminar cada una
+src/firmas/        efectos con firma: un archivo por tierra y dos compartidos, ruido.js y cielo.js (ver abajo)
+src/plantillas/    cinco moldes (corredor, atrapar, blancos, memoria, ritmo) que usan 17 de los juegos
+src/juegos/        un archivo por juego
+src/tablero/       el Gran Tablero
+src/datos/         anclas.json: cabeza, cuello, pies y ojos de cada especie, para el títere
+datos/anclas.py    vuelve a medir esas anclas sobre las ilustraciones (img/especies)
+teatro/            arma las piezas del teatro de papel de cada juego y las deja en img/teatro/<juego>/
+web/               juego.html y juego.css, las plantillas de la página
+prueba/            pruebas con Chromium (ver abajo)
+eslint.config.mjs  qué revisa `npm run revisa` en el código
+portal/            guiones antiguos que generaron las páginas juego-*.html (ya no se corren)
+```
+
+## Reglas del motor
+
+- **Dos cámaras.** El juego mueve `m.camara` como si fuera un trípode; `Cine` la sigue con `m.vista`, que es la
+  que se dibuja, y le suma sacudidas, acercamientos y el encuadre del final. Para proyectar a pantalla o lanzar un
+  rayo se usan `m.aPantalla(punto)` y `m.rayo(nx, ny)`.
+- **Lo repetido va por lote.** Una malla hecha con `malla()` que use una figura de `G` y un material guardado
+  (`toon`, `brillante`) se dibuja junto con sus iguales en una sola llamada. Un material que se anima se pide con
+  `unico: true`; si el objeto tiene muchas piezas, se funden con `fundidas()`.
+- **El reloj es de la partida.** Nada de `setTimeout` ni `requestAnimationFrame` en un juego: `J.luego`, `J.espera`
+  y `J.anima` corren con el reloj del juego, se detienen en pausa y mueren con la partida.
+- **Nada nuevo en cada cuadro.** Los vectores de trabajo se declaran una vez, fuera de `update`.
+- **Lo que una partida crea, se libera.** Al terminar, `liberaEscena` libera geometrías, materiales y texturas que
+  no estén marcados con `comparte`. Para quitar algo a media partida: `retira(objeto)`.
+- **Presupuesto:** un cuadro no pasa de 100 llamadas de dibujo, con sombras y resplandor. La prueba lo vigila.
+
+El Gran Tablero es, por ahora, la excepción: conserva sus propios temporizadores, vuelve a cargar la página al
+repetir y hace unas 145 llamadas de dibujo. Le toca ponerse al día cuando se trabaje en él.
+
+## Teatro de papel
+
+Un juego con teatro de papel arma su escenario con ilustraciones en vez de figuras 3D: cada pieza es una imagen
+con transparencia parada en el mundo como un recorte de cartón, con orilla de papel y sombra de contacto. El
+primero es Trineo veloz (`src/juegos/trineo.js`).
+
+- **En el juego:** `const teatro = await abreTeatro('trineo', PIEZAS, luz)` carga las piezas (viven toda la
+  sesión). `teatro.recorte(nombre, alto)` da un recorte parado en el suelo; `teatro.telon(nombre, {...})`, una tira
+  curva de fondo que repite su imagen en espejo; `teatro.mosaico(nombre)`, una textura para el suelo;
+  `teatro.halo(...)` y `teatro.luzEnElSuelo(...)`, la luz de un premio o un farol. Todas las copias de una pieza se
+  dibujan en una sola llamada.
+- **Las piezas** viven en el sitio, en `img/teatro/<juego>/<pieza>.webp`, y las arma `teatro/arma.py` a partir de
+  la receta `teatro/<juego>.json`:
+
+  ```
+  python3 -I teatro/arma.py trineo        # vuelve a armar las piezas de Trineo veloz
+  ```
+
+  Una pieza sale de un dibujo ya recortado de JROV (`"archivo"`), de un trozo de una ilustración suya que ya está en
+  el sitio (`"de"` + `"caja"`, provisional; necesita `pip install opencv-python-headless`) o de una figura sencilla
+  hecha por código (`"dibujo"`, provisional). Las provisionales llevan en la receta de dónde salieron.
+- **Cuando llega el dibujo de una pieza:** se guarda el PNG en el repositorio, en la receta se cambia el origen de
+  la pieza por `"archivo": "<ruta>"` y se quita `"provisional"`, y se corre `arma.py`. El código del juego no cambia:
+  solo conoce el nombre de la pieza. Después toca cerrar la versión, porque la copia sin conexión lista cada pieza.
+- **Pruebas de la herramienta** (desde `teatro/`): `python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"`.
+
+## Efectos con firma
+
+Cada tierra tiene un efecto que la distingue, escrito una sola vez con nodos (TSL), que sirven igual en WebGPU y en
+WebGL2. Viven en `src/firmas/`, un archivo por tierra, y un juego los pide con una o dos líneas.
+
+| Archivo | Tierra | Qué da |
+|---|---|---|
+| `aurora.js` | Aldea Aurora | `cieloConAuroraViva`, `nevada`, `nieveQueBrilla`, `hieloPulido`, `huella` (los surcos del trineo y la raya de los patines) |
+| `coralina.js` | Ciudad Coralina | `bajoElMar` (fondo con luz que baila, rayos de sol y corriente), `cieloBajoElAgua`, `laguna` |
+| `caldera.js` | Caldera de Engranes | `campoDeLava`, `lavaDeCharco`, `laderaConLava`, `aireCaliente`, `brasas` |
+| `oasis.js` | Oasis Espejismo | `arenaConViento`, `aguaDelOasis`, `espejismo`, `polvoAlViento` |
+| `cempasuchil.js` | Pueblo Cempasúchil | `espectral` (espíritus con borde luminoso), `tapeteDePetalos`, `petalosAlViento` |
+| `draco.js` | Isla Draco | `cieloDeDraco`, `brumaEncantada` |
+| `granarbol.js` | Isla del Gran Árbol | `pradera` (pasto que se mece), `follaje` (copas que se ladean), `hojasQueCaen` |
+| `dulce.js` | Villa Dulce | `gelatinas` (se bambolean juntas), `caramelo`, `sueloDeAzucar` |
+| `heroes.js` | Ciudad de los Héroes | `cieloDeHeroes` (sol de rayos que giran), `banderines` |
+| `cielo.js` | las tierras de noche | `cieloEstrellado`: estrellas que titilan, bruma de color y estrellas fugaces |
+| `ruido.js` | todas | la textura de ruido compartida (`ruido`, `hilos`) y los `destellos` |
+
+Cómo se enchufan:
+
+- **Un cielo:** `ambiente(m, { cielo: CIELO, cieloVivo: cieloEstrellado(CIELO) })`. El efecto se calcula en la bóveda
+  de siempre: no agrega figuras.
+- **Un suelo:** `suelo(m, color, { material })` o, en los moldes, la opción `materialDelSuelo`. Los suelos que corren
+  bajo el jugador devuelven `{ material, avanza }` y el juego llama `avanza(velocidad * dt)` en cada cuadro.
+- **Algo que flota o cae** (brasas, pétalos, hojas, nieve, polvo): la función devuelve otra que se llama en cada
+  cuadro con `dt`. Usa las partículas del motor, así que no agrega llamadas de dibujo.
+- **La imagen que tiembla** (aire caliente, corriente del mar, espejismo): `J.m.ponDeformacion(deforma)` tuerce la
+  imagen final. Viaja en el pase del resplandor: en la calidad más baja no se ve y el juego sigue igual. Se quita
+  sola al terminar la partida.
+- **Los moldes** aceptan un `update(J, dt, t)` propio para avanzar estos efectos.
+
+Reglas de la casa:
+
+- Las medidas de cada efecto (colores, tamaños, ritmos) van en una constante con nombre al inicio de su archivo.
+- El ruido sale de una textura pequeña que se pinta una vez (`ruido.js`), no de cuentas largas en el sombreador:
+  cuesta menos en un celular.
+- Un material que varios objetos comparten se guarda con `comparte` y así sigue entrando a los lotes; uno que
+  cambia por objeto (un espíritu que se desvanece) es propio y se libera con la partida.
+- Un efecto nuevo se prueba en las dos vías: `node prueba/juegos.cjs <juego>` y otra vez con `--webgpu`.
+
+Pendiente de la propuesta original: el contorno de tinta y los reflejos con mapa de entorno. La curva de color
+sigue siendo la neutra del motor (`NeutralToneMapping`), que respeta los colores de las ilustraciones; no se le
+agregó una gradación «de cine».
+
+## Compilar
+
+```
+npm install               # una vez
+python3 build.py          # compila y reemplaza juegos3d/ del sitio
+python3 build.py --a /tmp/juegos   # compila a otra carpeta, para probar sin tocar el sitio
+```
+
+Los archivos compilados llevan en el nombre la huella de su contenido, así que después hay que poner al día la
+copia sin conexión (`sw.js`): lo hace el cierre de la versión (por ejemplo `../v257/aplica.py cierre`).
+
+## Probar
+
+Las pruebas sirven el sitio desde el disco y corren el 3D por software, así que pasan igual sin tarjeta gráfica.
+Necesitan Playwright para Node (`NODE_PATH` apuntando a donde esté instalado). Se corren de una en una.
+
+```
+node prueba/juegos.cjs                    # los 27 juegos, dos partidas seguidas cada uno (unos 20 minutos)
+node prueba/juegos.cjs trineo,coro        # solo algunos
+node prueba/juegos.cjs --webgpu           # lo mismo por WebGPU (sin la opción corren por WebGL2; tarda unos 30 minutos)
+node prueba/tablero.cjs                   # una partida completa del Gran Tablero
+node prueba/mira.cjs trineo --captura /tmp/trineo.png    # abre un juego, guarda una captura e imprime sus medidas
+npm run revisa                            # nombres sin definir o sin usar en src/ y prueba/ (unos segundos)
+```
+
+`npm run revisa` (ESLint, con las reglas de `eslint.config.mjs`) se corre antes de compilar una versión: una
+importación que falta no la marca el compilador, y el juego que la usa no abre.
+
+`juegos.cjs` revisa en cada juego que no haya errores, que la partida dé premio, que ningún cuadro pase del
+presupuesto de llamadas de dibujo, que «Jugar otra vez» arranque sin recargar la página y que la segunda partida
+no deje más geometrías ni texturas en memoria que la primera. Con `--compilado <carpeta>` prueba una compilación
+que todavía no está en el sitio y con `--dur <segundos>` acorta las partidas. Donde tocar al azar no alcanza para
+ganar premio, el juego trae un jugador automático (`J.bot`) que la prueba consulta en cada jugada. La prueba del
+juego dentro del portal está en `../v257/pruebas/portal.cjs`.
+
+Para abrir un juego suelto, sin portal ni cuenta: `juegos3d/juego.html?j=<juego>&demo`. Otros parámetros:
+`rapido` (sin cuenta atrás), `mudo`, `gl` (fuerza WebGL2), `calidad=alta|media|baja`, `dur=<segundos>`, `esp=<especie>`.
+
+## El juego y el portal
+
+El portal abre `juegos3d/juego.html?j=<juego>` dentro de un marco. El juego avisa `listo`; el portal contesta
+`jugar` con la criatura del jugador, su retrato y sus preferencias de sonido (o con `visita: true` y un Mitpet de
+muestra si quien juega no tiene cuenta); al terminar, el juego avisa `fin` con los puntos y los Mitopuntos. El
+portal decide el premio; el servidor cronometra la partida y valida el récord.

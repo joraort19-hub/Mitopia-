@@ -1,14 +1,24 @@
 // Isla del Gran Árbol · Memorama de la plaza (con las criaturas de Mitopía)
 import { memoria, caraImagen } from '../plantillas/memoria.js';
-import { ESPECIES, nube, arbol, azar, elige, texImagen } from '../kit.js';
+import { ESPECIES, nube, arbol, azar, elige, malla, texImagen, toon } from '../kit.js';
+import { follaje, hojasQueCaen, pradera } from '../firmas/granarbol.js';
 export const meta = { titulo: 'Memorama de la plaza', ayuda: 'Encuentra las parejas de criaturas de Mitopía. ¡Mientras más rápido, más puntos!', tiempo: 75, factor: 9, tope: 30000, musica: [[0, 4, 7, 4, 5, 9, 7, 2], 330, 100] };
+const PRADO = { centro: [0, -0.6, 0], medidas: [30, 0.4, 30], color: '#9ee39b', suelo: -0.4 };
+/** La mesa y un margen a su alrededor: ahí no crece pasto ni caen hojas, para que las cartas se vean limpias. */
+const juntoALaMesa = (x, z) => Math.abs(x) < 4.6 && Math.abs(z) < 5.4;
 export async function iniciar(J) {
   const esp = [...ESPECIES].sort(() => Math.random() - 0.5).slice(0, 8);
   const texs = await Promise.all(esp.map((s) => texImagen('../img/especies/' + s + '.webp')));
   const caras = texs.map((t) => caraImagen(t && t.image, '#fff6fb', '#ff8fc5'));
+  let caen = null; // las hojas que caen a un lado de la mesa
   return memoria(J, {
     caras, mesa: '#ffe3f1',
+    update: (J, dt) => caen(dt),
     ambiente: { cielo: ['#7ec8ff', '#ffe0f0', '#fff6d6'], niebla: '#ffeef6', cerca: 18, lejos: 60 },
-    extraEscena: (J) => { for (let i = 0; i < 6; i++) { const n = nube(azar(1.5, 2.5)); n.position.set(azar(-20, 20), azar(-3, -1), azar(-25, -12)); J.escena.add(n); } for (let i = 0; i < 8; i++) { const a = arbol('bola', elige(['#5cc98a', '#ff8fc5', '#7fd17f']), '#8a5a3c', azar(1, 1.6)); a.position.set(elige([-1, 1]) * azar(5.5, 9), -0.4, azar(-6, 6)); J.escena.add(a); } },
+    extraEscena: (J) => {
+      J.escena.add(malla('cil', toon(PRADO.color), PRADO.centro, PRADO.medidas, false));
+      pradera(J, { matas: 3000, x: [-14, 14], z: [-12, 8], libre: juntoALaMesa, suelo: PRADO.suelo });
+      caen = hojasQueCaen(J, { porSegundo: 3, x: [-13, -6], z: [-6, 4], altura: [3, 6] });
+      for (let i = 0; i < 6; i++) { const n = nube(azar(1.5, 2.5)); n.position.set(azar(-20, 20), azar(-3, -1), azar(-25, -12)); J.escena.add(n); } for (let i = 0; i < 8; i++) { const a = arbol('bola', follaje(elige(['#5cc98a', '#ff8fc5', '#7fd17f'])), '#8a5a3c', azar(1, 1.6)); a.position.set(elige([-1, 1]) * azar(5.5, 9), -0.4, azar(-6, 6)); J.escena.add(a); } },
   });
 }

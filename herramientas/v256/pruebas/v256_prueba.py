@@ -12,6 +12,9 @@
 
 La partida en la nube se revisa aparte (v256_nube.py), porque necesita la base de pruebas.
 
+Sigue sirviendo en versiones posteriores: lo que cambia con cada versión (su número, la noticia que va primero en
+la portada) se comprueba como «al menos lo de v25.6».
+
 Uso:  python3 v256_prueba.py [--sitio <raíz del sitio>] [--solo menus,mochila]
       CHROME=<ejecutable> si Chrome no está en /usr/bin/google-chrome
 """
@@ -103,13 +106,14 @@ def revisa_los_archivos() -> None:
     revisa('cierre: el manifiesto sin conexión está al día', not viejos, viejos[:6])
     huella = hashlib.sha256(parches.json_compacto(manifiesto).encode()).hexdigest()[:10]
     version = json.loads(lee('version.json'))
-    revisa('cierre: versión %s y huella iguales en sw.js y version.json' % VERSION,
-           version == {'version': VERSION, 'huella': huella} and "CACHE='mitopia-clasica-%s'" % huella in trabajador, version)
+    revisa('cierre: versión %s o posterior y huella iguales en sw.js y version.json' % VERSION,
+           float(version['version']) >= float(VERSION) and version['huella'] == huella
+           and "CACHE='mitopia-clasica-%s'" % huella in trabajador, version)
     noticia = 'id="n%s"' % VERSION.replace('.', '-')
     portada = lee('index.html')
-    revisa('cierre: la noticia está en noticias y en la portada, que conserva 3',
-           noticia in lee('noticias.html') and noticia in portada and len(re.findall(r'<article class="noticia', portada)) == 3)
-    revisa('cierre: el pie dice la versión', '"v%s"' % VERSION in lee('portal.js'))
+    revisa('cierre: la noticia sigue en noticias y la portada conserva las 3 más nuevas',
+           noticia in lee('noticias.html') and len(re.findall(r'<article class="noticia', portada)) == 3)
+    revisa('cierre: el pie dice la versión publicada', '"v%s"' % version['version'] in lee('portal.js'))
 
 
 # ---------------------------------------------------------------- menús desplegables
