@@ -58,6 +58,16 @@ portal/            guiones antiguos que generaron las páginas juego-*.html (ya 
 - **Dos cámaras.** El juego mueve `m.camara` como si fuera un trípode; `Cine` la sigue con `m.vista`, que es la
   que se dibuja, y le suma sacudidas, acercamientos y el encuadre del final. Para proyectar a pantalla o lanzar un
   rayo se usan `m.aPantalla(punto)` y `m.rayo(nx, ny)`.
+- **Se compone por lo que se ve.** Lo que debe quedar en un lugar de la pantalla se pone con
+  `m.sueloEn(nx, ny, destino)`: el punto del suelo que se ve ahí, con `nx` y `ny` de −1 a 1 sobre la pantalla
+  de diseño (4:3). Así se para la mascota en los moldes (`mascotaEn: [nx, ny]`) y así espera el balón. La
+  pregunta contraria, «¿dónde de la pantalla se ve este punto?», es `m.enDiseno(punto, destino)`. Con
+  coordenadas del mundo puestas a ojo, la mascota acababa cortada en cuanto cambiaba la cámara o la pantalla.
+- **Lo que se toca, nace a la vista.** En el molde de blancos, un lugar al azar (`lugares` como función) solo
+  se usa si el blanco se ve en la pantalla de diseño; si el blanco se mueve, el juego dice cuánto se aleja de
+  su lugar (`vuelo: [x, y]`) y también eso cuenta.
+- **La mascota mira a la pantalla.** El títere gira sobre su eje para dar la cara a la cámara y, cuando la
+  cámara lo mira desde arriba (Calaveritas), se inclina hacia ella: de pie y de canto se vería aplastado.
 - **Lo repetido va por lote.** Una malla hecha con `malla()` que use una figura de `G` y un material guardado
   (`toon`, `brillante`) se dibuja junto con sus iguales en una sola llamada. Un material que se anima se pide con
   `unico: true`; si el objeto tiene muchas piezas, se funden con `fundidas()`.
@@ -365,10 +375,17 @@ del aparato, y en un celular de pie lo de los lados se quedaba fuera. `motor/pan
 
 - **El botón de pantalla completa acuesta el celular** cuando el navegador lo permite. Donde no (una computadora, un
   iPad) el juego entra a pantalla completa como siempre.
-- **La cámara abre su campo de visión** en pantallas más angostas que 4:3, lo justo para mostrar el mismo ancho, con
-  tope de 100 grados. El juego no se entera: sigue moviendo su trípode y `Cine` aplica la apertura a la vista.
+- **La cámara abre su campo de visión** en pantallas más angostas que 4:3, lo justo para mostrar el mismo ancho:
+  lo que se podía tocar en 4:3 se puede tocar en cualquier celular de pie. El juego no se entera: sigue moviendo
+  su trípode y `Cine` aplica la apertura a la vista.
+
+De pie se ve más cielo y más suelo que en 4:3. Un telón pintado no alcanza a cubrirlo, así que el del cielo se
+desvanece arriba y deja ver la bóveda, que lleva ahí su mismo color (`cieloConAuroraViva`, en `firmas/aurora.js`).
+El letrero de ayuda de abajo dobla a dos renglones en vez de salirse.
 
 Un juego nuevo se compone para 4:3 y se mira también de pie (`node prueba/mira.cjs <juego> --ancho 390 --alto 844`).
+`node prueba/encuadre.cjs` lo vigila en los 27: abre cada uno en 4:3 y en un celular de pie y falla si la
+mascota no se ve entera o si el jugador automático quiere tocar algo que quedó fuera de la pantalla.
 
 ## Compilar
 
@@ -397,6 +414,7 @@ node prueba/escalada.cjs                  # una escalada guiada de 9 pisos: regl
 node prueba/escalada.cjs --pisos          # los 27 pisos de verdad: el bot de cada juego intenta su meta (--intentos N)
 node prueba/aventura.cjs isla             # los 10 niveles de una Aventura, cada uno tres veces con el bot de su juego
 node prueba/reglas.cjs                    # los 17 juegos de molde, hasta ver actuar la regla propia de cada uno
+node prueba/encuadre.cjs                  # los 27 en 4:3 y en celular de pie: mascota entera y nada jugable fuera de cuadro
 npm run prueba                            # talentos, retos, Escalada, Aventuras, música y pantalla, sin navegador
 npm run revisa                            # nombres sin definir o sin usar en src/ y prueba/ (unos segundos)
 ```
