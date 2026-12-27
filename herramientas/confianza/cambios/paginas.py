@@ -42,9 +42,9 @@ PAGINAS = (
     Pagina('privacidad.html', 'Aviso de privacidad', 'Qué guarda Mitopía, para qué, quién lo ve y cómo se borra',
            'aviso de privacidad datos personales servidor arco borrar cuenta', 'reglamento.html'),
     Pagina('terminos.html', 'Términos de uso', 'El trato entre tú y Mitopía, en palabras claras',
-           'terminos y condiciones de uso edad permiso licencia dibujos derechos', 'privacidad.html'),
+           'terminos de uso y condiciones edad permiso licencia dibujos derechos', 'privacidad.html'),
     Pagina('familias.html', 'Mitopía para familias', 'Lo que mamás, papás y quienes cuidan quieren saber antes de decir que sí',
-           'para familias mamas papas padres madres tutores seguridad edad anuncios cuidado', 'terminos.html'),
+           'mitopia para familias mamas papas padres madres tutores seguridad edad anuncios cuidado', 'terminos.html'),
 )
 
 EN_EL_PORTAL: tuple[parches.Cambio, ...] = (

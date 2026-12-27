@@ -1,6 +1,7 @@
 """Lo que dejan los pasos, sobre una copia del sitio."""
 import argparse
 import re
+import unicodedata
 import unittest
 
 from comun import catalogo, parches
@@ -13,6 +14,10 @@ from cambios.paginas import PAGINAS
 from pruebas.copia_del_sitio import RAIZ_DEL_SITIO, ConLosPasos
 
 LAS_NUEVAS = [pagina.archivo for pagina in PAGINAS] + [heraldo.NOVEDADES]
+
+
+def sin_acentos(texto: str) -> str:
+    return ''.join(letra for letra in unicodedata.normalize('NFD', texto.lower()) if not unicodedata.combining(letra))
 
 
 class LosPasos(ConLosPasos):
@@ -55,7 +60,9 @@ class LosPasos(ConLosPasos):
         busca = catalogo.lee(self.sitio.lee(self.sitio.unico('catalogo.*.js')))
         mapa = self.sitio.lee(mapa_del_sitio.PAGINA)
         for archivo in LAS_NUEVAS:
-            self.assertIn(archivo, [pagina[0] for pagina in busca['pags']])
+            numero, titulo = next((numero, pagina[1]) for numero, pagina in enumerate(busca['pags']) if pagina[0] == archivo)
+            palabras = next(palabras for de_la_pagina, palabras in busca['idx']['pag'] if de_la_pagina == numero)
+            self.assertTrue(palabras.startswith(sin_acentos(titulo)), 'el buscador espera primero el título: ' + palabras)
             self.assertEqual(mapa.count('<li><a href="%s">' % archivo), 1, archivo)
 
     def test_ninguna_pagina_sigue_diciendo_que_todo_vive_en_el_dispositivo(self):
