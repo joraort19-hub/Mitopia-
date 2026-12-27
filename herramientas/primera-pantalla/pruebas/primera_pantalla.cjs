@@ -12,7 +12,7 @@
 //   NODE_PATH=<donde esté playwright> node pruebas/primera_pantalla.cjs [--solo <mejora>] [carpeta para las capturas]
 const fs = require('fs');
 const path = require('path');
-const { ORIGEN, abreNavegador, abrePagina, cuentaDePrueba, apartaLosAvisos } = require('../../juegos3d/prueba/arnes.cjs');
+const { ORIGEN, abreNavegador, abrePagina, soloGuardaLaPrueba, cuentaDePrueba, apartaLosAvisos } = require('../../juegos3d/prueba/arnes.cjs');
 
 const CELULAR = { ancho: 390, alto: 780, celular: true };
 const ANGOSTO = { ancho: 360, alto: 640, celular: true };
@@ -46,7 +46,14 @@ async function va(pagina, ruta, { conAvisos = false } = {}) {
   await pagina.goto(new URL(ruta, ORIGEN + '/').href);
   await pagina.waitForFunction(() => !document.documentElement.classList.contains('cargando245'), null, { timeout: 15000 });
   if (!conAvisos) await apartaLosAvisos(pagina);
+  await despideAlVendedor(pagina);
 }
+
+/** El vendedor ambulante llega a ciertas horas y empuja lo que sigue: se despide con su «×», de un golpe porque puede irse solo. */
+const despideAlVendedor = (pagina) => pagina.evaluate(() => {
+  const cerrar = document.querySelector('#ambulante > button');
+  if (cerrar) cerrar.click();
+});
 
 /** Cambia la partida guardada: `cambio` es el cuerpo de una función que recibe la partida `c` (y `dato`). */
 function cambiaLaPartida(pagina, cambio, dato = null) {
@@ -66,14 +73,14 @@ const leeLaPartida = (pagina, que) => pagina.evaluate((cuerpo) => {
 /** La cuenta de prueba como alguien que ya pasó la primera hora: sin recorrido, sin guía y sin cartas pendientes. */
 const DE_VETERANO = 'c.clasico.tour=1;c.clasico.m236=c.clasico.m236||{};c.clasico.m236.guia={ini:1,p:6,fin:1};c.clasico.cartas=c.clasico.cartas||{};';
 
-/** La misma cuenta recién llegada: nada cumplido de la mudanza; `guia` dice en qué paso va. */
+/** La misma cuenta recién llegada: `dato` es su guía (en qué paso de la mudanza va), con lo cumplido ya festejado. */
 const RECIEN_LLEGADA = 'c.level=1;c.xp=0;c.clasico.visitas=2;c.clasico.tour=undefined;c.stats.comidas=0;c.stats.games=0;c.clasico.visTie={};c.clasico.visTieD={};' +
-  'c.clasico.m236=c.clasico.m236||{};c.clasico.m236.ruedasTot=0;c.clasico.m236.misTot=0;c.clasico.m236.rs=99;c.clasico.cuarto={};c.clasico.m236.guia=dato;';
+  'c.clasico.m236=c.clasico.m236||{};c.clasico.m236.ruedasTot=0;c.clasico.m236.misTot=0;c.clasico.m236.rs=99;c.clasico.cuarto={};c.clasico.m236.guia=dato;c.clasico.mirado={festejo:dato.p};';
 
 /** Abre el sitio con la cuenta de prueba y deja la partida como diga `cambio`. */
 async function abreConCuenta(navegador, medidas, cambio, dato = null, opciones = {}) {
   const abierta = await abrePagina(navegador, 'ayuda.html', { ...medidas, estado: cuentaDePrueba(), ...opciones });
-  await abierta.pagina.waitForFunction(() => window.MITOPIA_CLASICA && window.MITOPIA_CLASICA.lee, null, { timeout: 15000 });
+  await soloGuardaLaPrueba(abierta.pagina);
   await cambiaLaPartida(abierta.pagina, cambio, dato);
   return abierta;
 }
@@ -104,6 +111,16 @@ const laBarra = (pagina) => pagina.evaluate(() => {
 
 const laTira = (pagina) => pagina.evaluate(() => [...document.querySelectorAll('.ir-a a')].filter((enlace) => enlace.getClientRects().length).map((enlace) => enlace.textContent.trim()));
 
+/** Los enlaces y botones de la primera pantalla que no se pueden tocar porque el estandarte les queda encima. */
+const loQueTapaElEstandarte = (pagina) => pagina.evaluate(() => {
+  const estandarte = document.querySelector('.estandarte');
+  return [...document.querySelectorAll('a,button')].filter((uno) => {
+    if (estandarte.contains(uno) || !uno.getClientRects().length) return false;
+    const caja = uno.getBoundingClientRect(), encima = document.elementFromPoint(caja.left + caja.width / 2, caja.top + caja.height / 2);
+    return !!encima && estandarte.contains(encima);
+  }).map((uno) => uno.textContent.trim().slice(0, 40));
+});
+
 // ------------------------------------------------------------ 1. cabecera que se recoge
 
 async function revisaLaCabecera(navegador) {
@@ -118,6 +135,7 @@ async function revisaLaCabecera(navegador) {
   revisa(barra && iguales(barra.encendidas, ['Criatura']), `en el perfil queda encendida «Criatura»: ${JSON.stringify(barra && barra.encendidas)}`);
   revisa(barra && barra.pegadaAbajo && barra.chica >= DEDO, `la barra va pegada abajo y el dedo alcanza cada pestaña: ${JSON.stringify(barra)}`);
   revisa(await sinDesbordar(pagina), 'el perfil no se desborda a lo ancho');
+  revisa(iguales(await loQueTapaElEstandarte(pagina), []), `el estandarte no tapa nada de lo que sigue: ${JSON.stringify(await loQueTapaElEstandarte(pagina))}`);
   await captura(pagina, 'cabecera-perfil');
 
   await va(pagina, 'isla.html');
@@ -156,6 +174,15 @@ async function revisaLaCabecera(navegador) {
   revisa(seccion.abiertas.length === 1 && seccion.abiertas[0] === hoja.secciones[4], `las secciones se abren de una en una: ${JSON.stringify(seccion.abiertas)}`);
   revisa(seccion.enlaces >= 4 && seccion.chico >= DEDO - 4, `y la abierta muestra sus enlaces al alcance del dedo: ${JSON.stringify(seccion)}`);
   await captura(pagina, 'cabecera-menu');
+  await pagina.tap('#menu-total details:nth-of-type(1) > summary');        // la más larga, y arriba de la que sigue
+  await pagina.tap('#menu-total details:nth-of-type(5) > summary');
+  const trasPlegarLaDeArriba = await pagina.evaluate(async () => {
+    await new Promise((dibujado) => requestAnimationFrame(() => requestAnimationFrame(dibujado)));
+    const deLaHoja = (cual) => document.querySelector('#menu-total ' + cual).getBoundingClientRect();
+    return { nombre: Math.round(deLaHoja('details[open] > summary').top), cabecera: Math.round(deLaHoja('.menu-cab').bottom), barra: Math.round(document.querySelector('#abajo').getBoundingClientRect().top) };
+  });
+  revisa(trasPlegarLaDeArriba.nombre >= trasPlegarLaDeArriba.cabecera && trasPlegarLaDeArriba.nombre < trasPlegarLaDeArriba.barra,
+    `al abrir una sección se pliega la de arriba y su nombre sigue a la vista: ${JSON.stringify(trasPlegarLaDeArriba)}`);
   await pagina.keyboard.press('Escape');
   const cerrada = await pagina.evaluate(() => ({ hoja: !!document.querySelector('#menu-total'), fondo: document.documentElement.classList.contains('menu-completo'), foco: document.activeElement && document.activeElement.id, avisa: document.querySelector('#abre-menu').getAttribute('aria-expanded') }));
   revisa(iguales(cerrada, { hoja: false, fondo: false, foco: 'abre-menu', avisa: 'false' }), `Escape la cierra y devuelve el foco al botón: ${JSON.stringify(cerrada)}`);
@@ -181,6 +208,11 @@ async function revisaLaCabecera(navegador) {
   const cuentaDeVisita = await deVisita.pagina.evaluate(() => [...document.querySelectorAll('#menu-total .menu-cuenta a')].map((boton) => boton.textContent.trim()));
   revisa(iguales(cuentaDeVisita, ['Entrar', 'Crear cuenta']), `de visita el menú ofrece entrar o crear la cuenta: ${JSON.stringify(cuentaDeVisita)}`);
   await captura(deVisita.pagina, 'cabecera-visita-menu');
+  for (const ruta of ['mapa.html', 'ayuda.html', 'juegos.html']) {
+    await va(deVisita.pagina, ruta);
+    const tapados = await loQueTapaElEstandarte(deVisita.pagina);
+    revisa(tapados.length === 0, `de visita, en ${ruta} el estandarte no tapa las migas ni los botones de sonido: ${JSON.stringify(tapados)}`);
+  }
   await va(deVisita.pagina, 'entrar.html');
   revisa((await laBarra(deVisita.pagina)) === null, 'al entrar o crear la cuenta no hay barra: taparía el formulario');
   revisa(deVisita.errores.length === 0, 'cabecera de visita sin errores: ' + deVisita.errores.join(' | '));
@@ -436,7 +468,7 @@ function sinLosTesoros(portal) {
 
 async function revisaLaMudanza(navegador) {
   // paso 2 pendiente: darle de comer
-  const { pagina, errores, cierra } = await abreConCuenta(navegador, CELULAR, RECIEN_LLEGADA, { ini: 1, p: 1, visto: 1 });
+  const { pagina, errores, cierra } = await abreConCuenta(navegador, CELULAR, RECIEN_LLEGADA, { ini: 1, p: 1 });
   await va(pagina, 'mochila.html', { conAvisos: true });
   const escena = await laMudanza(pagina), nombre = await leeLaPartida(pagina, 'return c.pets[c.active|0].name');
   revisa(escena && escena.clase === 'mud-escena' && escena.encabezado === `La mudanza de ${nombre} · paso 2 de 6`, `en el lugar del paso sale la escena de la mudanza: ${JSON.stringify(escena)}`);
@@ -488,11 +520,27 @@ async function revisaLaMudanza(navegador) {
   revisa(errores.length === 0, 'mudanza sin errores: ' + errores.join(' | '));
   await cierra();
 
+  // un botón que recarga la página cuando la tarjeta de arriba cambia de alto (del festejo a la tira): sigue en su lugar
+  const conNoticias = await abreConCuenta(navegador, CELULAR, RECIEN_LLEGADA + 'c.stats.comidas=1;c.clasico.mirado={festejo:1};', { ini: 1, p: 2 });
+  await va(conNoticias.pagina, 'noticias.html');
+  const meGusta = conNoticias.pagina.locator('.meg[data-post]').nth(1), arribaDe = async () => Math.round((await meGusta.boundingBox()).y);
+  revisa((await laMudanza(conNoticias.pagina)).clase === 'mud-escena mud-festejo', 'en el Heraldo el Mitpet festeja el paso recién cumplido');
+  await meGusta.evaluate((boton) => boton.scrollIntoView({ block: 'center' }));
+  const antesDelToque = [await arribaDe(), await meGusta.innerText()];
+  await Promise.all([conNoticias.pagina.waitForNavigation({ waitUntil: 'load' }), meGusta.tap()]);
+  await conNoticias.pagina.waitForFunction(() => !document.documentElement.classList.contains('cargando245'));
+  await conNoticias.pagina.waitForTimeout(400);
+  const despuesDelToque = [await arribaDe(), await meGusta.innerText()];
+  revisa((await laMudanza(conNoticias.pagina)).clase === 'mud-tira' && antesDelToque[1] !== despuesDelToque[1], `al dar «me gusta» el festejo ya es una tira y la cuenta cambió: ${JSON.stringify([antesDelToque, despuesDelToque])}`);
+  revisa(Math.abs(despuesDelToque[0] - antesDelToque[0]) <= 8, `y el botón que tocaste sigue donde estaba: de ${antesDelToque[0]} a ${despuesDelToque[0]}`);
+  revisa(conNoticias.errores.length === 0, 'mudanza en el Heraldo sin errores: ' + conNoticias.errores.join(' | '));
+  await conNoticias.cierra();
+
   // el final: con el sitio como está (los accesorios ya tienen uso) el regalo es una mochila para la maleta de
   // expedición; servido sin esa parte, un mueble
   for (const [conTesoros, regalo, destino] of [[true, 'mochila', 'expediciones.html'], [false, 'mueble', 'cuarto.html']]) {
     const alFinal = await abreConCuenta(navegador, CELULAR, RECIEN_LLEGADA + 'c.stats.comidas=1;c.stats.games=1;c.clasico.visTie={isla:1};c.clasico.m236.ruedasTot=1;c.clasico.m236.misTot=1;c.owned=c.owned.filter(function(o){return o!=="e24_hoja_menta"});',
-      { ini: 1, p: 5, visto: 5 }, { retoca: conTesoros ? {} : { 'portal.js': sinLosTesoros } });
+      { ini: 1, p: 5 }, { retoca: conTesoros ? {} : { 'portal.js': sinLosTesoros } });
     const alEmpezar = await laGuia(alFinal.pagina);
     await va(alFinal.pagina, 'misiones.html', { conAvisos: true });
     const final = await laMudanza(alFinal.pagina), alTerminar = await laGuia(alFinal.pagina), como = conTesoros ? 'con los tesoros en el sitio' : 'sin los tesoros';
@@ -532,7 +580,7 @@ async function revisaLaMudanza(navegador) {
   revisa(!(await deVisita.pagina.$('aside.mudanza')), 'de visita no hay mudanza');
   await deVisita.cierra();
 
-  const ancha = await abreConCuenta(navegador, COMPUTADORA, RECIEN_LLEGADA, { ini: 1, p: 1, visto: 1 });
+  const ancha = await abreConCuenta(navegador, COMPUTADORA, RECIEN_LLEGADA, { ini: 1, p: 1 });
   await va(ancha.pagina, 'mochila.html', { conAvisos: true });
   const enAncha = await laMudanza(ancha.pagina);
   revisa(enAncha && enAncha.clase === 'mud-escena' && enAncha.dentro && enAncha.retrato, `en computadora la escena sale igual, dentro de la página: ${JSON.stringify(enAncha)}`);
@@ -569,6 +617,24 @@ function anotaComoLlega() {
 const marcoGuardado = (pagina) => pagina.waitForFunction(() => {
   try { const marco = JSON.parse(sessionStorage.getItem('mitopia_marco') || 'null'); return !!marco && !!marco.partes['#jugador'] && Object.keys(marco.retratos || {}).length > 0; } catch (error) { return false; }
 }, null, { timeout: 15000 }).then(() => true, () => false);
+
+/** Lo que cae, sube o cruza el mapa (copos, burbujas, nubes) avanza sin cambiar de `top`, `bottom` ni `left`: así el
+    navegador no vuelve a acomodar la página en cada cuadro. Devuelve lo que no avanza y lo que sí la acomoda. */
+const revisaLoQueFlota = (pagina) => pagina.evaluate(async () => {
+  const deLaDecoracion = [...document.querySelectorAll('.vida238 :is(.p238,.nube238)')];
+  const toma = () => deLaDecoracion.map((pieza) => {
+    const estilo = getComputedStyle(pieza), caja = pieza.getBoundingClientRect();
+    return { puesto: [estilo.top, estilo.bottom, estilo.left].join(' '), x: caja.x, y: caja.y };
+  });
+  const antes = toma();
+  await new Promise((listo) => setTimeout(listo, 400));
+  const despues = toma();
+  return {
+    piezas: deLaDecoracion.length,
+    quietas: antes.filter((pieza, i) => pieza.x === despues[i].x && pieza.y === despues[i].y).length,
+    acomodan: deLaDecoracion.filter((pieza, i) => antes[i].puesto !== despues[i].puesto).map((pieza) => pieza.className),
+  };
+});
 
 async function revisaElInstante(navegador) {
   const retoca = {};
@@ -633,6 +699,22 @@ async function revisaElInstante(navegador) {
   await va(pagina, 'criatura.html');
   const enLaBarra = await pagina.evaluate(() => document.querySelector('#jugador').textContent.replace(/[^\d]/g, ' '));
   revisa(enLaBarra.replace(/ /g, '').includes(String(monedas)), `la barra del jugador muestra los Mitopuntos de ahora (${monedas}), no los guardados: ${JSON.stringify(enLaBarra.trim().slice(0, 80))}`);
+
+  // guardar las preferencias pasa por una página que sale sin leer la partida: va sin marco, que la necesita
+  await va(pagina, 'ajustes.html');
+  await marcoGuardado(pagina);
+  const guardarPreferencias = pagina.locator('form:has([name="accion"][value="pref"]) button[type=submit], form:has([name="accion"][value="pref"]) button:not([type])').first();
+  await Promise.all([pagina.waitForURL(/aviso=Preferencias/), guardarPreferencias.click()]);
+  await pagina.waitForFunction(() => !document.documentElement.classList.contains('cargando245'));
+  revisa(errores.length === 0, 'guardar las preferencias no deja errores: ' + errores.join(' | '));
+  errores.length = 0;
+
+  // la nieve, las burbujas y las nubes de los mapas, que ahora salen en la primera pantalla
+  for (const ruta of ['ciudad-aurora.html', 'ciudad-coralina.html']) {
+    await va(pagina, ruta);
+    const flota = await revisaLoQueFlota(pagina);
+    revisa(flota.piezas > 0 && flota.quietas === 0 && flota.acomodan.length === 0, `en ${ruta} la decoración se mueve sin volver a acomodar la página: ${JSON.stringify(flota)}`);
+  }
 
   // sin el portal, lo único que puede poner el marco es el arranque: así se ve que es él quien lo adelanta
   revisa(await marcoGuardado(pagina), 'el marco se vuelve a guardar en cada página');

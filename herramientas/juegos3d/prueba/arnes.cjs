@@ -86,6 +86,22 @@ async function apartaLosAvisos(pagina) {
   await pagina.evaluate(() => document.querySelectorAll('.dlg, .avisos236').forEach((aviso) => aviso.remove()));
 }
 
+/**
+ * Deja la página de paso para que solo la prueba cambie la partida guardada: el portal la guarda varias veces al
+ * arrancar (y los usos de los objetos, al descargarse) y pisaría lo que la prueba escriba con MITOPIA_CLASICA.
+ */
+async function soloGuardaLaPrueba(pagina) {
+  await pagina.waitForFunction(() => window.MITOPIA_CLASICA && window.MITOPIA_CLASICA.escribe, null, { timeout: 15000 });
+  await pagina.evaluate(() => {
+    const deSiempre = Storage.prototype.setItem, nada = () => {}, escribe = window.MITOPIA_CLASICA.escribe;
+    Storage.prototype.setItem = nada;
+    window.MITOPIA_CLASICA.escribe = (...partida) => {
+      Storage.prototype.setItem = deSiempre;
+      try { return escribe(...partida); } finally { Storage.prototype.setItem = nada; }
+    };
+  });
+}
+
 /** El juego ya se puede jugar (o falló al arrancar). `marco` es la página del juego o el marco donde vive. */
 const esperaElJuego = (marco) => marco.waitForFunction(() => window.__mj && (window.__mj.estado === 'jugando' || window.__mj.error), null, { timeout: 90000 });
 
@@ -241,6 +257,6 @@ const JUEGOS = [
 ];
 
 module.exports = {
-  ORIGEN, SITIO, JUEGOS, SIN_BOT, abreNavegador, abrePagina, abreJuego, esperaElJuego, juegaElBot, cuentaDePrueba, apartaLosAvisos,
+  ORIGEN, SITIO, JUEGOS, SIN_BOT, abreNavegador, abrePagina, abreJuego, esperaElJuego, soloGuardaLaPrueba, juegaElBot, cuentaDePrueba, apartaLosAvisos,
   ponElOido, escucha, juegaSinDibujar,
 };

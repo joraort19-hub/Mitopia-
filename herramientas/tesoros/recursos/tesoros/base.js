@@ -280,11 +280,15 @@
       if (tipo === 'sueno') laHoja.s = 1;
     }
 
+    const tono = (nivel) => TONOS[nivel] || 0;
+    /** La etiqueta de rareza de una pieza, con el color que le da el portal. */
+    const rareza = (ficha) => `<span class="rz rz${tono(ficha.nivel)} ts-rareza">${portal.escapa(ficha.rareza)}</span>`;
+
     return {
       RAREZAS, RUEDA, FAMILIAS, SUCESOS, RENGLONES, DIA, HORA, MINUTO,
       familia: (clave) => POR_CLAVE[clave] || POR_CLAVE.joyas,
       dibujo, ic, su, tu, enFrase, cuantoFalta, fechaLarga, enSerie, ventana, numeroDe,
-      tono: (nivel) => TONOS[nivel] || 0,
+      tono, rareza,
       dondeSeConsigue: (ficha) => dondeSeConsigueCon(portal.tiendasDe(ficha.id), ficha),
       pieza, vence, guardado, mias, tengo, quienLaLleva, descansaHasta, ocupada, limpiaDescansos, tesoroDe, hoja, anota,
     };

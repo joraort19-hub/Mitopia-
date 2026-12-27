@@ -55,6 +55,8 @@ corre('maleta', async (navegador, pantalla) => {
   assert.ok(viaje.mp >= 4000 * 1.3 - 1, 'la mochila sube los Mitopuntos 30 %');
   assert.equal(alSalir.clasico.tesoros.descanso.hada, viaje.fin + 24 * 3600e3, 'cada pieza descansa un día después de volver');
   assert.match(await pagina.locator('#aviso').textContent(), /salió de aventura a Aldea Aurora con alas de hada, mochila cohete de escarcha y brújula dorada/);
+  await pagina.waitForFunction(() => [...document.querySelectorAll('.exp237 img[data-criatura]')].every((retrato) => retrato.dataset.listo2), null, { timeout: 5000 })
+    .catch(() => assert.fail('al salir de viaje, las tarjetas se quedaron sin el retrato de las criaturas'));
   await captura(pagina, `maleta-4-de-viaje-${pantalla}`);
 
   // Otra criatura no puede llevarse lo que ya va de viaje.

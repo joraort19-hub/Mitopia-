@@ -7,7 +7,7 @@ import unittest
 
 from comun import parches
 
-from cambios import ANCLA_EN_EL_PORTAL, al_cargar, cabecera, instante, mudanza, portada, recurso
+from cambios import ANCLA_EN_EL_PORTAL, al_cargar, cabecera, instante, mirado, mudanza, portada, recurso
 
 FINAL_DEL_PORTAL = ANCLA_EN_EL_PORTAL + 'ico:K};'
 
@@ -136,15 +136,20 @@ class Mudanza(PasoSobreElPortal, unittest.TestCase):
 
 class Instante(PasoSobreElPortal, unittest.TestCase):
     paso = instante
-    PORTAL = lo_de_antes(instante.CAMBIOS_EN_EL_PORTAL) + 'O(".pags a")[0];}' + FINAL_DEL_PORTAL
-    FUNCIONES = ('$marcoClave', '$marcoFirma', '$marcoFijo', '$paginaPorPreparar', '$enlaceQueLleva', '$paginasAlInstante')
+    PORTAL = lo_de_antes(instante.CAMBIOS_EN_EL_PORTAL) + FINAL_DEL_PORTAL
+    FUNCIONES = ('$marcoClave', '$marcoFirma', '$marcoFijo', '$paginaPorPreparar', '$enlaceQueLleva', '$mismoSalvoLaCuenta', '$paginasAlInstante')
 
     def test_queda_un_solo_preparador_de_paginas(self):
         """Quien ya pedía la página al pasar por su enlace usa el preparador nuevo: cada página se pide una vez."""
         portal = instante.cambia_el_portal(self.PORTAL)
-        self.assertIn('function yr(){var e=$alInstante.prepara;var n=O(".pags a")', portal)
+        self.assertIn('function yr(){var e=$alInstante.prepara;var n=', portal)
         self.assertNotIn('rel="prefetch"', portal)
         self.assertEqual(recurso('instante.portal.js').count('$paginasAlInstante()'), 2)      # donde se define y donde se crea la única
+
+    def test_al_volver_de_una_accion_el_boton_se_reconoce_aunque_cambie_su_cuenta(self):
+        """Primero por su texto exacto; si no aparece, el que está en su lugar, si solo cambió de cifras."""
+        portal = instante.cambia_el_portal(self.PORTAL)
+        self.assertLess(portal.index('firma246(e)===v.f'), portal.index('e=e||enSuLugar;if(e&&$mismoSalvoLaCuenta(v.f||"",firma246(e))'))
 
     def test_si_el_portal_ya_no_adelanta_como_antes_el_error_dice_cual(self):
         with self.assertRaisesRegex(parches.ParcheNoAplica, 'quien adelantaba la página siguiente'):
@@ -160,6 +165,28 @@ class Instante(PasoSobreElPortal, unittest.TestCase):
         for fuente in ('instante.portal.js', 'instante.pref.js'):
             self.assertIn('"mitopia_marco"', recurso(fuente))
             self.assertIn('"mitopia_sesion"', recurso(fuente))
+
+
+class LoMirado(PasoSobreElPortal, unittest.TestCase):
+    """Lo que se anota con solo mirar una página: un solo lugar en la partida, y fuera de la huella de la nube."""
+    paso = mirado
+    PORTAL = FINAL_DEL_PORTAL
+    FUNCIONES = ('$loMirado',)
+
+    HUELLA = 'if (c.clasico) { delete c.clasico.visitas; delete c.clasico.visReg; }'
+
+    def test_la_nube_no_lo_cuenta_como_un_cambio_de_la_partida(self):
+        nube = mirado.cambia_la_nube(self.HUELLA)
+        self.assertIn('delete c.clasico.mirado; delete c.clasico.visitas;', nube)
+        self.assertEqual(mirado.cambia_la_nube(nube), nube)
+
+    def test_si_la_huella_de_la_nube_cambio_el_error_lo_dice(self):
+        with self.assertRaisesRegex(parches.ParcheNoAplica, 'huella'):
+            mirado.cambia_la_nube('function huella(S){}')
+
+    def test_la_portada_y_la_mudanza_anotan_ahi_y_en_ningun_otro_lado(self):
+        self.assertIn('$loMirado(c).aventura = A', recurso('portada.portal.js'))
+        self.assertIn('$loMirado(c).festejo = toca.sigue', recurso('mudanza.portal.js'))
 
 
 class LosBloques(unittest.TestCase):

@@ -2349,7 +2349,8 @@ html.quieto .con-disco .disco-nota:nth-last-of-type(1){opacity:1}
  .menu-cuenta .btn{flex:1 1 40%;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
  .menu-seccion{margin:8px 12px 0;border:2px solid var(--borde2);border-radius:14px;background:#fff;overflow:hidden}
  html.noche .menu-seccion{background:#26224a;border-color:#4a4580}
- .menu-seccion>summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;font:700 1.05rem var(--red);color:var(--titulo);cursor:pointer;list-style:none}
+ /* el margen es lo que tapan la cabecera de la hoja y la barra de abajo, para que el nombre quede siempre a la vista */
+ .menu-seccion>summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;font:700 1.05rem var(--red);color:var(--titulo);cursor:pointer;list-style:none;scroll-margin:72px 0 80px}
  .menu-seccion>summary::-webkit-details-marker{display:none}
  .menu-seccion>summary:after{content:"";margin-left:auto;width:9px;height:9px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .15s}
  .menu-seccion[open]>summary{background:var(--tinte2)}
@@ -2599,7 +2600,28 @@ html:has(.dlg,.piel-modal,.mn-modal,.mpv245,.bloq245,.descanso239,#arranque) #ab
 .btn.yendo{transform:translateY(3px);box-shadow:inset 0 2px 4px #0004;filter:brightness(.95)}
 .quieto .btn.yendo{transform:none}
 .hoy-tarjeta.yendo,.mas-lugares a.yendo{filter:brightness(.94)}
+/* La nieve, las burbujas y las nubes de los mapas (v23.8) avanzaban cambiando `top`, `bottom` y `left`, y el navegador
+   volvía a acomodar la página en cada cuadro. Ahora que el mapa sale en la primera pantalla del celular, hacen el
+   mismo recorrido con `transform`: de -6 % a 106 % del alto (112cqh) y de -30 % a 110 % del ancho (140cqw) del mapa.
+   Un navegador que no conozca esas medidas se queda con la animación de antes. */
+@supports (width:1cqw){
+ .vida238{container-type:size}
+ @keyframes n238{to{translate:140cqw}}
+ @keyframes c238{0%{transform:translate(0,0) rotate(0) scale(var(--e,1))}100%{transform:translate(var(--x,0),calc(112% + 112cqh)) rotate(300deg) scale(var(--e,1))}}
+ @keyframes s238{0%{transform:translate(0,0) scale(var(--e,1));opacity:0}15%{opacity:.95}100%{transform:translate(var(--x,0),-112cqh) scale(var(--e,1));opacity:0}}
+}
 /* fin instante */
+/* menus anchos */
+/* Los menús «Juegos» y «Tiendas» están a la mitad del listón y sus paneles son anchos: pegados a su botón se salían de
+   la pantalla en tabletas y ventanas medianas, y la página entera se ensanchaba. Se abren al centro del listón y, si no
+   caben, se angostan. Los 4 px son el relleno del listón: sin ellos el ratón perdería el menú al bajar al panel.
+   Fuente: herramientas/centro/recursos/menus.portal.css */
+@media (min-width:821px){
+ .tira>div:is(:nth-child(5),:nth-child(6)){position:static}
+ .tira>div:is(:nth-child(5),:nth-child(6))>.mega{top:calc(100% - 4px);left:0;right:0;width:max-content;max-width:100%;margin:auto;box-sizing:border-box}
+ .tira>div:is(:nth-child(5),:nth-child(6))>.mega a{white-space:normal}
+}
+/* fin menus anchos */
 /* mundo */
 /* el premio doble, en el cuadro de avisos */
 #aviso-general .aviso-doble{display:block}

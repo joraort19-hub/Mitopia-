@@ -269,21 +269,22 @@ test('la mudanza tiene seis pasos, cada uno con su lugar, su botón y lo que el 
 
 test('en el lugar del paso toca la escena; en otra página, la tira; y en entrar, mando o un juego, nada', () => {
   const { $mudanzaQueToca } = montaLaMudanza();
-  const guia = { ini: 1, p: 1, visto: 1 };
-  assert.deepEqual($mudanzaQueToca(guia, 'mochila'), { que: 'paso', paso: 1, enSuLugar: true });
-  assert.deepEqual($mudanzaQueToca(guia, 'criatura'), { que: 'paso', paso: 1, enSuLugar: false });
-  for (const pagina of ['entrar', 'mando', 'juego']) assert.equal($mudanzaQueToca(guia, pagina), null);
+  const guia = { ini: 1, p: 1 }, FESTEJADOS = 1;
+  assert.deepEqual($mudanzaQueToca(guia, 'mochila', FESTEJADOS), { que: 'paso', paso: 1, enSuLugar: true });
+  assert.deepEqual($mudanzaQueToca(guia, 'criatura', FESTEJADOS), { que: 'paso', paso: 1, enSuLugar: false });
+  for (const pagina of ['entrar', 'mando', 'juego']) assert.equal($mudanzaQueToca(guia, pagina, FESTEJADOS), null);
 });
 
 test('un paso recién cumplido se festeja una vez y dice cuál sigue', () => {
   const { $mudanzaQueToca } = montaLaMudanza();
-  assert.deepEqual($mudanzaQueToca({ ini: 1, p: 2, visto: 1 }, 'mochila'), { que: 'festejo', paso: 1, sigue: 2 });
-  assert.equal($mudanzaQueToca({ ini: 1, p: 2, visto: 2 }, 'mochila').que, 'paso');
+  assert.deepEqual($mudanzaQueToca({ ini: 1, p: 2 }, 'mochila', 1), { que: 'festejo', paso: 1, sigue: 2 });
+  assert.equal($mudanzaQueToca({ ini: 1, p: 2 }, 'mochila', 2).que, 'paso');
+  assert.equal($mudanzaQueToca({ ini: 1, p: 1 }, 'mochila', undefined).que, 'festejo', 'sin nada festejado, el primer paso cumplido se festeja');
 });
 
 test('guardada para después, de veterano o sin guía no sale nada', () => {
   const { $mudanzaQueToca } = montaLaMudanza();
-  assert.equal($mudanzaQueToca({ ini: 1, p: 1, visto: 1, oculta: 1 }, 'mochila'), null);
+  assert.equal($mudanzaQueToca({ ini: 1, p: 1, oculta: 1 }, 'mochila', 1), null);
   assert.equal($mudanzaQueToca({ ini: 1, p: 6, fin: 1, vet: 1 }, 'mochila'), null);
   assert.equal($mudanzaQueToca(undefined, 'mochila'), null);
 });
@@ -334,7 +335,7 @@ test('la tarjetita de premio de un paso dice cuál fue y va primero', () => {
 
 // ------------------------------------------------------------ páginas que abren al instante
 
-const instante = monta('instante.portal.js', ['$paginaPorPreparar', '$enlaceQueLleva', '$marcoClave', '$marcoFirma']);
+const instante = monta('instante.portal.js', ['$paginaPorPreparar', '$enlaceQueLleva', '$marcoClave', '$marcoFirma', '$mismoSalvoLaCuenta']);
 const AQUI = 'https://mitopia.test/criatura.html?i=0';
 const enlace = (href, extra = {}) => ({ target: '', hasAttribute: (atributo) => atributo in extra, getAttribute: () => href, ...extra });
 
@@ -369,4 +370,12 @@ test('la firma de una criatura no cambia con sus necesidades, pero sí con lo qu
 test('la clave de un retrato distingue de quién es, su gesto y su tamaño', () => {
   assert.equal(instante.$marcoClave('activa', undefined, '46'), 'activa||46');
   assert.notEqual(instante.$marcoClave('activa', 'love', '46'), instante.$marcoClave('activa', undefined, '46'));
+});
+
+test('al volver de una acción, el botón que tocaste se reconoce aunque su cuenta haya cambiado', () => {
+  assert.equal(instante.$mismoSalvoLaCuenta('4', '5'), true);
+  assert.equal(instante.$mismoSalvoLaCuenta('Votar (1,204)', 'Votar (1,205)'), true);
+  assert.equal(instante.$mismoSalvoLaCuenta('Comprar', 'Comprar'), true);
+  assert.equal(instante.$mismoSalvoLaCuenta('Colgar', 'Quitar'), false);
+  assert.equal(instante.$mismoSalvoLaCuenta('', '7'), false);
 });

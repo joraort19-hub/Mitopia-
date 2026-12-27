@@ -25,6 +25,17 @@ class LosPasos(ConLosPasos):
                     distintos.append(nombre)
         self.assertEqual(distintos, [], 'alguien cambió un archivo a mano, o falta correr un paso')
 
+    def test_ningun_paso_se_lleva_un_bloque_de_otra_version(self):
+        """Dos bloques con el mismo nombre en un archivo son uno solo: el segundo borraría al primero sin avisar."""
+        ajenos = {self.sitio.unico('portal.*.css'): ('v256/recursos/menus.css', 'primera-pantalla/recursos/cabecera.css'),
+                  'pieles.css': ('primera-pantalla/recursos/cabecera.pieles.css',),
+                  'portal.js': ('v256/recursos/menus.portal.js', 'primera-pantalla/recursos/cabecera.portal.js')}
+        for nombre, recursos in ajenos.items():
+            texto = self.sitio.lee(nombre)
+            for recurso in recursos:
+                with self.subTest(recurso), open(os.path.join(RAIZ_DEL_SITIO, 'herramientas', recurso), encoding='utf8') as fuente:
+                    self.assertIn(fuente.read().strip('\n'), texto)
+
     def test_todo_el_javascript_que_queda_se_puede_leer(self):
         for nombre in ('portal.js', 'pref.js', 'en-linea.js', 'mando-nube.js', 'plaza.js', 'jugadores.js', 'sw.js', *NUEVOS):
             with self.subTest(nombre):

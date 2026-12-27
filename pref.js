@@ -62,6 +62,7 @@
   var PUESTA = "data-marco-puesto";           /* la parte ya está puesta: no se esconde mientras la página carga */
   var BARRA = "abajo";                        /* la barra de abajo no viene en la página: aquí se adelanta */
   var ADELANTADA = "data-adelantada";         /* así sabe el portal que la barra la puso este archivo */
+  var DE_PASO = /[?&]accion=pref(&|$)/;       /* al guardar las preferencias: sale enseguida, sin leer la partida */
 
   function lee() {
     try {
@@ -73,7 +74,7 @@
   }
 
   var marco = lee();
-  if (!marco) return;
+  if (!marco || DE_PASO.test(location.search)) return;
   var faltan = Object.keys(marco.partes), faltaLaBarra = !!marco.barra;
 
   /* La barra de abajo, con encendida la pestaña de esta página. No va en las páginas que el portal le dijo. */

@@ -144,7 +144,6 @@
 
     const nombreCorto = (nombre) => String(nombre || '').slice(0, NOMBRE_A_LO_MAS);
     const laPieza = (id) => { const ficha = base.pieza(id); return ficha ? base.enFrase(ficha.nombre) : 'un objeto'; };
-    const rareza = (ficha) => `<span class="rz rz${base.tono(ficha.nivel)}">${escapa(ficha.rareza)}</span>`;
 
     function apunta(tipo, id, quien = '') {
       const diario = mar().diario;
@@ -313,7 +312,7 @@
         `<li><label class="ts-nota-botella"><input type="radio" name="ts-nota" value="${cual}"${cual ? '' : ' checked'}><span>${nota ? `«${escapa(nota)}»` : 'Sin nota'}</span></label></li>`).join('');
       const conHistoria = ficha.conHistoria ? ' Como es legendaria, se lleva su bitácora: quien la pesque sabrá lo que ha vivido.' : '';
       const marco = base.ventana(`Lanzar ${escapa(ficha.nombre)}`,
-        `<div class="ts-capsula-pieza">${portal.icono(ficha.id, 72)}<p><b>${escapa(ficha.nombre)}</b><br><small>${rareza(ficha)} · vale ${numero(portal.valor(ficha.id))} MP</small></p></div>` +
+        `<div class="ts-capsula-pieza">${portal.icono(ficha.id, 72)}<p><b>${escapa(ficha.nombre)}</b><br><small>${base.rareza(ficha)} · vale ${numero(portal.valor(ficha.id))} MP</small></p></div>` +
         `<p class="ts-nota">Sale de tu mochila y ya no vuelve: le va a llegar a alguien más.${conHistoria} ¿Qué nota lleva?</p>` +
         `<ul class="ts-notas">${notas}</ul><div class="ts-pie"><button type="button" class="gris ts-cierra">Mejor no</button><button type="button" class="verde-b ts-al-mar">Lanzar al mar</button></div>`, 'ts-ventana-capsula');
       marco.addEventListener('click', (toque) => {

@@ -26,10 +26,10 @@ En computadora (más de 820 px de ancho) el listón de menús sigue arriba y no 
 
 ```
 aplica.py      único punto de entrada: python3 -I aplica.py <paso> [--sitio <raíz>] [opciones]
-cambios/       un módulo por paso; cada uno explica arriba qué cambia y por qué
+cambios/       un módulo por paso, y mirado.py, que usan dos de ellos; cada uno explica arriba qué cambia y por qué
 recursos/      el código legible de cada bloque: <paso>.portal.js, <paso>.css, instante.pref.js, avisos.sw.js, noticia.html
 datos/         tiras.json: la tira corta de cada lugar; version.json: la versión que se cierra
-pruebas/       de unidad (Python y Node) y de navegador
+pruebas/       de unidad (Python y Node), de navegador y de la nube
 ```
 
 Usa lo compartido de `herramientas/paquetes`: `comun/parches.py`, `comun/sitio.py` y `pasos/cierre.py`.
@@ -49,8 +49,8 @@ Correr un paso dos veces deja lo mismo que correrlo una. Si un paso no encuentra
 falla diciendo cuál (`ParcheNoAplica`) en vez de adivinar.
 
 Los bloques de código van en portal.js antes de `window.MITOPIA_CLASICA={retrato:be,`, entre marcas
-`/* nombre */ … /* fin nombre */`: `cabecera`, `portada`, `mudanza`, `instante`. En pref.js va el bloque `instante`
-y en sw.js el bloque `avisos-de-hoy`.
+`/* nombre */ … /* fin nombre */`: `cabecera`, `lo-mirado`, `portada`, `mudanza`, `instante`. En pref.js va el bloque
+`instante` y en sw.js el bloque `avisos-de-hoy`.
 
 ## Decisiones que conviene conocer
 
@@ -60,8 +60,11 @@ y en sw.js el bloque `avisos-de-hoy`.
 - No hay barra en una página de juego (el juego ocupa la pantalla) ni al entrar o crear la cuenta (taparía el
   formulario al abrirse el teclado). Lo dice `$barraDeAbajoNoVa()`, y lo respeta también el arranque de pref.js.
 - El menú completo copia sus enlaces del listón (`marco.*.js`), que sigue siendo la única lista de páginas: lo que
-  se sume al listón aparece solo en la hoja. Las secciones se abren de una en una.
+  se sume al listón aparece solo en la hoja. Las secciones se abren de una en una, y el nombre de la que abres queda
+  siempre a la vista aunque se pliegue otra más arriba.
 - La portada conserva su estandarte grande.
+- El enlace del estandarte lleva dentro el dibujo del logo, que en los temas pintados no se ve y mide más que la franja.
+  Va recortado (`overflow:hidden`) para que no tape las migas, los botones de sonido ni la «×» del vendedor ambulante.
 
 **Moverse (2)**
 - `datos/tiras.json` tiene diez grupos de páginas. Cada grupo comparte hasta cinco destinos; la página donde estás,
@@ -111,24 +114,43 @@ y en sw.js el bloque `avisos-de-hoy`.
   que nunca queda un dato viejo. El marco de una cuenta no se le pone a otra.
 - La página de la que vienes se queda a la vista hasta que la nueva está dibujada: la transición entre páginas
   (`@view-transition`) se detiene mientras `html.cargando245` sigue puesto.
+- Al volver de una acción que recarga la página, el botón que tocaste sigue donde estaba aunque su cuenta haya
+  cambiado («me gusta»: de 4 a 5) y la tarjeta de la mudanza se haya plegado arriba (`$mismoSalvoLaCuenta`).
+- La nieve, las burbujas y las nubes de los mapas hacen el mismo recorrido con `transform`, sin que el navegador
+  vuelva a acomodar la página en cada cuadro: ahora el mapa sale en la primera pantalla del celular.
+
+**Mirar no cuenta como jugar (3 y 4)**
+- La portada anota la última Aventura que abriste y la mudanza hasta qué paso ya se festejó, con solo abrir una
+  página. Eso va en `clasico.mirado` (`$loMirado(partida)`) y `huella()` de en-linea.js lo deja fuera. Si contara
+  como avance, mirar páginas en un aparato subiría la partida y le ganaría a lo que se jugó en otro y todavía no
+  subía. **Lo que se anote con solo mirar una página va ahí**; viaja con la siguiente subida de verdad.
 
 ## Lo que se tocó de otras versiones
 
-- `paquetes123/v254_prueba.py`, `v256/pruebas/v256_prueba.py` y las demás pruebas que miraban el menú de antes: ver
-  la lista en el mensaje del commit.
+- Pruebas que miraban lo que esta versión cambió: `mejoras/v236_prueba.py` (Don Sabio es ahora la mudanza),
+  `paquetes123/v254_prueba.py` (a un lugar de Villa Dulce se entra por el letrero del mapa) y
+  `v256/pruebas/v256_prueba.py` (los menús con el dedo se revisan en tableta y hay un tema nuevo, `hoja`, para la hoja
+  «Menú» del celular).
+- Pruebas que ya venían atrasadas: `ruedas-regalo-cofre/tierras_prueba.py` y `mejoras/v240_prueba.py` (Centro de
+  Mitopía, v26.4), `mejoras/v238_prueba.py` (el botón «≈ Ambiente» va en las migas desde la v26.5),
+  `mejoras/v237_prueba.py` (fallaba a las horas en que la comida favorita está agotada) y `mejoras/v251_prueba.py`
+  (reconoce las dos formas en que los juegos revisan quién les habla).
 - `yr()` del portal (v20) ya no pide páginas: usa `$alInstante.prepara`.
 - `tarjetaSabio()` e `Ir()` del portal (v23.6) quedan vacías.
 
 ## Pruebas
 
 ```
-python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"      # 58, de unidad (desde esta carpeta)
-node --test pruebas/*.test.mjs                                      # 38, lo que cada bloque del portal y el trabajador deciden
+python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"      # 65, de unidad (desde esta carpeta)
+node --test pruebas/*.test.mjs                                      # 39, lo que cada bloque del portal y el trabajador deciden
 NODE_PATH=<donde esté playwright> node pruebas/primera_pantalla.cjs [--solo <mejora>] [carpeta de capturas]
+python3 pruebas/nube_al_mirar.py                                    # 10, pide el Postgres local (ver v256/LEEME.md)
 ```
 
 La de navegador abre el sitio en celular (390 y 360 px) y en computadora, con cuenta, de visita, con cuenta recién
-llegada y sin Mitpet. Tarda unos cinco minutos. Para los avisos simula un aparato que sí puede darlos.
+llegada y sin Mitpet. Tarda unos cinco minutos; con `--solo` se pueden correr las cinco mejoras a la vez. El vendedor
+ambulante llega por ratos de diez minutos: la prueba lo despide para medir siempre la misma página. Para los avisos
+simula un aparato que sí puede darlos.
 
 ## Lo que no se pudo comprobar desde la nube
 
