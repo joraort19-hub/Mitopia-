@@ -2,7 +2,7 @@
 # compra y Cuarto con capa de efecto, Boutique depurada, sin imágenes rotas.
 import asyncio,sys,json,re
 sys.path.insert(0,'/root/w/volver')
-from prueba import ctx_,O
+from prueba import ctx_,O,lee_avisos
 from playwright.async_api import async_playwright
 ok=[];mal=[]
 def chk(n,c,info=''):
@@ -32,7 +32,7 @@ async def main():
     chk('se devolvió lo que costaron los accesorios + curiosidades',st['mp']-m0>=esper and st['mp']-m0<=esper+40000,(st['mp']-m0,esper))
     chk('Curiosidades: quedan recuerdos y cofres (arte de JROV); llaves fuera',st['cosas']=={'rec-isla':1,'cof-bosque':1} and st['fr']==0,st)
     chk('Tilo pasa a Nébulo',st['sp']=='nebulo' and st['antes']=='tilo',st)
-    avs=await ev('[...document.querySelectorAll(".avisos236,.aviso236,[class*=avisos]")].map(e=>e.innerText).join(" | ")')
+    avs=await lee_avisos(pg)
     chk('avisos de retiro y de especie',('Accesorios con arte nuevo' in avs) and ('nueva especie' in avs) and ('Curiosidades' in avs),avs[:400])
     await ir('mochila.html',1200);m1=await ev('MITOPIA_V236.mp()');chk('el reembolso no se repite',m1==st['mp'],(m1,st['mp']))
     # 2) puestos con piezas de autor

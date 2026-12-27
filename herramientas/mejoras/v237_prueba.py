@@ -1,7 +1,7 @@
 # Prueba de v23.7: secretos de los mapas, expediciones, vínculo y gustos, cartas, encargos en cadena
 import asyncio,sys,json
 sys.path.insert(0,'/root/w/volver')
-from prueba import ctx_,O
+from prueba import ctx_,O,lee_avisos
 from playwright.async_api import async_playwright
 ok=[];mal=[]
 def chk(n,c,info=''):
@@ -61,7 +61,7 @@ async def main():
     await fija('MITOPIA_V237.pets()[0].vin=28')
     await ir('criatura.html?accion=cuidar&tipo=acariciar&i=0',1200)
     p0=(await P())[0];chk('cuidar sube a «Conocidos»',p0.get('vinN')==1,p0.get('vin'))
-    a=await txt('.avisos236');chk('aviso de vínculo','Conocidos' in a,a)
+    a=await lee_avisos(pg);chk('aviso de vínculo','Conocidos' in a,a)
     # expediciones
     await ir('expediciones.html');chk('expediciones: formulario',await pg.evaluate('!!document.querySelector(".exp-form")'))
     await pg.screenshot(path='/tmp/v237-expediciones.png',full_page=True)
@@ -73,7 +73,7 @@ async def main():
     await ir('expediciones.html?accion=expedicion&i=0&tierra=oasis&dur=paseo');a=await av();chk('no sale dos veces','ya está de expedición' in a,a)
     c0=await pg.evaluate('MITOPIA_V236.mp()')
     await fija('MITOPIA_V237.pets()[0].exp.fin=Date.now()-1000')
-    await ir('expediciones.html',1200);a=await txt('.avisos236')
+    await ir('expediciones.html',1200);a=await lee_avisos(pg)
     chk('vuelve sola y avisa','volvió de Aldea Aurora' in a,a)
     m=await M();chk('diario de viajes',len(m['hist'])==1 and m['expTot']==1,m['hist'])
     chk('trae Mitopuntos',await pg.evaluate('MITOPIA_V236.mp()')-c0>=1500)

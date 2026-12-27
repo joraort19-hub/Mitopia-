@@ -39,6 +39,7 @@ function $rincon() {
   var ALTO_MAXIMO = .55;                      /* parte de la pantalla que puede ocupar la lista */
   var LATIDO = 250, SALIDA = 260;             /* milisegundos */
   var DURA_EL_GLOBO = 6500;
+  var SE_LEYO = 2000;                         /* con este tiempo a la vista, un aviso ya se leyó */
   var SE_VA = "se-va";
   /* Lo que hay en la base y la marca que lleva la base cuando esa pieza no tiene lugar. La marca no va en la pieza
      porque en-linea.js vuelve a dibujar la suya a cada rato. */
@@ -132,16 +133,19 @@ function $rincon() {
   }
 
   /* Muestra un aviso. `elemento` es su tarjeta, ya armada. Opciones:
-       dura    milisegundos a la vista; sin él se queda hasta que alguien lo quite
-       urge    es la respuesta a lo que acabas de tocar: sale ya, sin hacer fila
-       alIrse  función que se llama cuando el aviso ya no está */
+       dura      milisegundos a la vista; sin él se queda hasta que alguien lo quite
+       urge      es la respuesta a lo que acabas de tocar: sale ya, sin hacer fila
+       alLeerse  función que se llama una vez, cuando ya dio tiempo de leerlo o alguien lo cerró
+       alIrse    función que se llama cuando el aviso ya no está */
   function mensaje(elemento, opciones) {
     var pedido = opciones || {};
     var uno = busca(aLaVista, elemento) || busca(enFila, elemento);
     var esNuevo = !uno;
     uno = uno || { elemento: elemento };
     uno.falta = pedido.dura || Infinity;
+    uno.visto = 0;
     uno.urge = !!pedido.urge;
+    uno.alLeerse = pedido.alLeerse;
     uno.alIrse = pedido.alIrse;
     callaElGlobo();
     laLista();
@@ -157,10 +161,17 @@ function $rincon() {
     late();
   }
 
+  function yaSeLeyo(uno) {
+    var avisa = uno.alLeerse;
+    uno.alLeerse = null;
+    if (avisa) avisa();
+  }
+
   function quita(elemento) {
     var enEspera = busca(enFila, elemento), uno = busca(aLaVista, elemento);
     if (enEspera) enFila.splice(enFila.indexOf(enEspera), 1);
     if (!uno || elemento.classList.contains(SE_VA)) return;
+    yaSeLeyo(uno);
     elemento.classList.add(SE_VA);
     uno.salida = setTimeout(function () {
       aLaVista = aLaVista.filter(function (otro) { return otro !== uno; });
@@ -192,6 +203,10 @@ function $rincon() {
       return;
     }
     atiende();
+    aLaVista.forEach(function (uno) {
+      uno.visto += LATIDO;
+      if (uno.visto >= SE_LEYO) yaSeLeyo(uno);
+    });
     if (!aLaVista.length || seLee()) return;
     aLaVista.forEach(function (uno) {
       uno.falta -= LATIDO;
@@ -328,31 +343,81 @@ function $rincon() {
   return ($rincon.unico = { mensaje: mensaje, quita: quita, dice: dice, base: laBase, cuandoSeDesocupe: cuandoSeDesocupe });
 }
 
-/* Las tarjetitas de premio. Si son muchas, salen las primeras y una más que lleva a los logros: no llenan la pantalla. */
-function $premios(lista) {
-  var CUANTAS = matchMedia("(max-width:820px)").matches ? 1 : 2;
-  var DURACION = 7000, UNA_TRAS_OTRA = 600;
-  var sobran = lista.length > CUANTAS + 1 ? lista.length - CUANTAS : 0;
+/* Los premios y las noticias de tu partida que todavía no has leído. Pasan de una página a otra: si te vas antes de que
+   salgan (había una carta abierta, o tocaste otro enlace), salen en la siguiente. */
+function $porLeer() {
+  if ($porLeer.unico) return $porLeer.unico;
+  var LLAVE = "mitopia_por_leer";
+  var lista = [];
 
-  function muestra(tarjeta, turno) {
-    $rincon().mensaje(tarjeta, { dura: DURACION + turno * UNA_TRAS_OTRA });
+  function guarda() {
+    try {
+      if (lista.length) sessionStorage.setItem(LLAVE, JSON.stringify({ de: x, lista: lista }));
+      else sessionStorage.removeItem(LLAVE);
+    } catch (error) { /* sin memoria de la visita: cada aviso sale solo en su página */ }
   }
 
-  (sobran ? lista.slice(0, CUANTAS) : lista).forEach(function (premio, turno) {
+  function deLaPaginaAnterior() {
+    try {
+      var guardado = JSON.parse(sessionStorage.getItem(LLAVE));
+      return guardado && guardado.de === x ? guardado.lista : [];
+    } catch (error) { return []; }
+  }
+
+  return ($porLeer.unico = {
+    /* Suma los nuevos y devuelve lo que hay que enseñar: la primera vez en cada página, también lo que quedó pendiente. */
+    suma: function (nuevos) {
+      var pendientes = $porLeer.retomado ? [] : deLaPaginaAnterior();
+      $porLeer.retomado = true;
+      var porEnsenar = pendientes.concat(nuevos);
+      lista = lista.concat(porEnsenar);
+      if (porEnsenar.length) guarda();
+      return porEnsenar;
+    },
+    leidos: function (vistos) {
+      lista = lista.filter(function (uno) { return vistos.indexOf(uno) < 0; });
+      guarda();
+    }
+  });
+}
+
+/* Cómo se reparten en tarjetas. Lo que solo se dice una vez (`sola`: un encargo terminado, una especie nueva) sale
+   siempre completo; los premios del día, que después se ven en los logros, salen los primeros y el resto en un renglón. */
+function $repartePremios(lista, cuantas) {
+  var solas = lista.filter(function (uno) { return uno.sola; });
+  var premios = lista.filter(function (uno) { return !uno.sola; });
+  var caben = premios.length > cuantas + 1 ? cuantas : premios.length;
+  return { completas: solas.concat(premios.slice(0, caben)), juntas: premios.slice(caben) };
+}
+
+/* Las tarjetitas de premio. */
+function $premios(nuevos) {
+  var EN_EL_CELULAR = 1, EN_COMPUTADORA = 2, UNA_TRAS_OTRA = 600;
+  var reparto = $repartePremios($porLeer().suma(nuevos), matchMedia("(max-width:820px)").matches ? EN_EL_CELULAR : EN_COMPUTADORA);
+
+  function muestra(tarjeta, turno, cuales) {
+    $rincon().mensaje(tarjeta, {
+      dura: $tiempoDeLectura(tarjeta.textContent) + turno * UNA_TRAS_OTRA,
+      alLeerse: function () { $porLeer().leidos(cuales); }
+    });
+  }
+
+  reparto.completas.forEach(function (premio, turno) {
     var tarjeta = z.createElement("div");
     tarjeta.className = "ra-tarjeta aviso236";
     tarjeta.setAttribute("role", "status");
     tarjeta.innerHTML = '<span class="a236-ic">' + premio.ic + "</span><b>" + b(premio.t) + "</b><small>" + b(premio.x) +
       (premio.r ? ' <span class="a236-r">' + b(premio.r) + "</span>" : "") + '</small><button type="button" class="ra-cierra" aria-label="Cerrar">×</button>';
     p(".ra-cierra", tarjeta).addEventListener("click", function () { $rincon().quita(tarjeta); });
-    muestra(tarjeta, turno);
+    muestra(tarjeta, turno, [premio]);
   });
-  if (!sobran) return;
+  if (!reparto.juntas.length) return;
   var mas = z.createElement("a");
   mas.className = "ra-tarjeta aviso236 mas";
   mas.href = "logros.html";
-  mas.textContent = "Y " + sobran + " premios más · ver mis logros";
-  muestra(mas, CUANTAS);
+  mas.textContent = "Y " + reparto.juntas.length + " premios más · ver mis logros";
+  mas.addEventListener("click", function () { $porLeer().leidos(reparto.juntas); });
+  muestra(mas, reparto.completas.length, reparto.juntas);
 }
 
 /* El aviso de lo que acabas de hacer (#aviso). Si llegas a la página con él, está arriba, en su lugar. Si llega con la

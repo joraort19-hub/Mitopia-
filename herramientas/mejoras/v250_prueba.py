@@ -1,6 +1,8 @@
 # Prueba de v25.0: Boti, Ardita, Melenas, Pogu, Velo y Zafir retiradas por completo; sus criaturas cambian de especie con aviso
 import asyncio,sys,json,re,glob,pathlib,importlib.util
 sp=importlib.util.spec_from_file_location('sitio','/root/w/tools/site.py');S=importlib.util.module_from_spec(sp);sp.loader.exec_module(S)
+sys.path.insert(0,'/root/w/volver')
+from prueba import lee_avisos
 from playwright.async_api import async_playwright
 R=pathlib.Path('/root/w/web/mitopia-web')
 FUERA={'boti':'nebulo','ardita':'kipo','melenas':'chispita','pogu':'pompon','velo':'aullo','zafir':'zarpon'}
@@ -64,10 +66,10 @@ async def portal(p):
     st=await pg.evaluate('window.MITOPIA_V244.estado().pets.map(function(p){return [p.name,p.species,p.antes||"",p.paint||""]})')
     esperado=[['Anillos','nebulo','boti'],['Bellota','kipo','ardita'],['Canela','chispita','melenas'],['Rojito','pompon','pogu'],['Rayo','aullo','velo'],['Azulin','zarpon','zafir'],['Tilín','nebulo','tilo']]
     chk('%d: las criaturas pasan a su especie parecida y conservan nombre y pincel'%w,[x[:3] for x in st]==esperado and st[0][3]=='abuelito' and st[5][3]=='sigilo',st)
-    av=await pg.evaluate('[...document.querySelectorAll(".aviso236")].map(function(e){return e.innerText}).join(" | ")')
+    av=await lee_avisos(pg)
     mia=[x for x in av.split(' | ') if 'Tu Mitpet tiene nueva especie' in x]
     chk('%d: se avisa una vez, con nombre y especie nueva'%w,len(mia)==1 and 'Anillos ahora es Nebulo' in mia[0] and 'Azulin ahora es Zarpón' in mia[0] and 'Rayo ahora es Aullo' in mia[0] and 'Tilín' not in mia[0],av[-400:])
-    await ir('criaturas.html',False,2600); av=await pg.evaluate('[...document.querySelectorAll(".aviso236")].map(function(e){return e.innerText}).join(" | ")')
+    await ir('criaturas.html',False,2600); av=await lee_avisos(pg)
     chk('%d: al volver a entrar ya no se repite el aviso'%w,'nueva especie' not in av,av[-300:])
     r=await pg.evaluate('({n:document.querySelectorAll("#contenido img").length,rotas:[...document.images].filter(function(i){return i.complete&&!i.naturalWidth}).map(function(i){return i.src.slice(-50)})})')
     chk('%d: Mis criaturas dibuja a las 7 sin imágenes rotas'%w,r['n']>=7 and not r['rotas'],r)

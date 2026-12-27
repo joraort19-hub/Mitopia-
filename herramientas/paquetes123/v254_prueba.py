@@ -108,7 +108,7 @@ async def main():
             await pg.goto(O + '/isla.html?accion=' + a); await pg.wait_for_timeout(1300)
             d = await pg.evaluate('(()=>{var g=document.querySelector("dialog.postal254"),i=g&&g.querySelector("img"),av=document.getElementById("aviso");return{ab:!!g&&g.open,t:g?g.innerText:"",img:!!i&&i.naturalWidth>0,av:av?av.innerText:"",vis:av?getComputedStyle(av).display:""}})()')
             chk('postal de «%s»: abre con su ilustración y el mismo mensaje del aviso' % a, d['ab'] and d['img'] and len(d['av']) > 10 and d['av'].strip() in d['t'] and d['vis'] == 'none', d)
-            await pg.click('dialog.postal254 button'); await pg.wait_for_timeout(300); chk('postal de «%s»: se cierra' % a, not await pg.evaluate('!!document.querySelector("dialog.postal254[open]")'))
+            await pg.locator('dialog.postal254 button').last.click(); await pg.wait_for_timeout(300); chk('postal de «%s»: se cierra' % a, not await pg.evaluate('!!document.querySelector("dialog.postal254[open]")'))
         # --- motor: atuendos y pintadas
         await pg.goto(O + '/404.html')
         J = [('col-' + s + '-' + i, pet(s, {"cuello": i})) for s in ('pelusi', 'aeris', 'mono', 'burbu') for i in COLG] + [('bot-' + i, pet('pelusi', {"pies": i})) for i in BOTAS]

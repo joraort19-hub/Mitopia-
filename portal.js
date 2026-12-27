@@ -65,7 +65,7 @@ function nuevasMisiones(m){
   m.mis={d:D(),b:base(),l:l,cofre:0,com:ye(r)}
 }
 function textoMision(o,n){return o[1].replace("{n}",n)}
-function avisa(ic,t,tx,r,pri){AV[pri?"unshift":"push"]({ic:ic,t:t,x:tx,r:r||""})}
+function avisa(ic,t,tx,r,pri,sola){AV[pri?"unshift":"push"]({ic:ic,t:t,x:tx,r:r||"",sola:sola})}
 function icoN(n,cls){return'<i class="ic ic-'+n+(cls?" "+cls:"")+'" aria-hidden="true"></i>'}
 /* Sellos de visita: cada día que entras suma, y nunca se pierden. */
 var VS=[[1,2e3],[3,5e3],[7,15e3],[14,25e3],[21,3e4],[30,5e4],[45,6e4],[60,8e4],[90,1e5],[100,15e4],[150,15e4],[200,2e5],[300,25e4],[365,365e3]];
@@ -119,7 +119,7 @@ function revisa(){
 
 /* Tarjetitas de premio, abajo a la derecha (o abajo en el celular). No bloquean nada. */
 function muestraAvisos(){
-  if(AV.length)$premios(AV.splice(0));
+  $premios(AV.splice(0));
 }
 
 /* Tarjeta de Don Sabio arriba de la página mientras dura la primera hora */
@@ -176,7 +176,7 @@ Ea.push(["fiel30","Corazón fiel (30 días en Mitopía)","celeste",function(a){r
 var md0=M.diarias;M.diarias=function(){md0();try{var t=p("#diarias-dyn table tr");if(x&&c&&t){var m=m236(),hh=m.mis.l.filter(function(l){return l[3]}).length,ok=hh>=m.mis.l.length;t.insertAdjacentHTML("afterend",'<tr class="fila236"><td class="c">'+icoN("estrella")+'</td><td><a href="misiones.html">Misiones del día</a><br><small class="nota">'+hh+" de "+m.mis.l.length+" cumplidas"+(m.mis.cofre?" · cofre abierto":" · cumple las 3 y abre el cofre")+'</small></td><td class="c">'+(ok?'<span class="etiq">✔ Hecho</span>':'<span class="etiq rosa">Pendiente</span>')+"</td></tr>")}}catch(e){console.error(e)}};
 var mc0=M.cocina;M.cocina=function(){mc0();try{var pa=R.get("pa"),pb=R.get("pb"),f=p("#cocina-dyn form.fogon");if(f&&pa&&pb){var s1=p("select[name=a]",f),s2=p("select[name=b]",f);s1&&p('option[value="'+pa.replace(/[^\w-]/g,"")+'"]',s1)&&(s1.value=pa);s2&&p('option[value="'+pb.replace(/[^\w-]/g,"")+'"]',s2)&&(s2.value=pb)}var cj=p("#cocina-dyn");cj&&x&&cj.insertAdjacentHTML("beforeend",'<p class="centro"><a class="btn" href="sabores.html">'+icoN("libro")+" Libro de sabores y pista del día</a></p>")}catch(e){console.error(e)}};
 var ee0=ee;ee=function(){ee0();try{if(x&&c){tarjetaSabio();muestraAvisos()}}catch(e){console.error(e)}};
-window.MITOPIA_V236={m:function(){return c&&c.clasico&&c.clasico.m236},guarda:function(){return Le()},mp:function(){return c?c.coins:0},avisa:avisa,muestra:function(){muestraAvisos()},misiones:function(){var m=m236(),mi=m.mis;return mi.l.map(function(l){var o=poolDe(l[0]);return o?{texto:textoMision(o,l[1]),icono:o[2],pagina:o[3],va:l[3]?l[1]:Math.max(0,Math.min(l[1],o[5](mi.b,m))),meta:l[1],premio:l[2],hecha:!!l[3]}:null}).filter(Boolean)}};
+window.MITOPIA_V236={m:function(){return c&&c.clasico&&c.clasico.m236},guarda:function(){return Le()},mp:function(){return c?c.coins:0},avisa:function(ic,t,tx,r,pri){avisa(ic,t,tx,r,pri,1)},muestra:function(){muestraAvisos()},misiones:function(){var m=m236(),mi=m.mis;return mi.l.map(function(l){var o=poolDe(l[0]);return o?{texto:textoMision(o,l[1]),icono:o[2],pagina:o[3],va:l[3]?l[1]:Math.max(0,Math.min(l[1],o[5](mi.b,m))),meta:l[1],premio:l[2],hecha:!!l[3]}:null}).filter(Boolean)}};
 })();
 
 /* v23.7 · Tu criatura: expediciones, encargos en cadena de los tenderos, personalidad y vínculo,
@@ -4450,6 +4450,7 @@ function $rincon() {
   var ALTO_MAXIMO = .55;                      /* parte de la pantalla que puede ocupar la lista */
   var LATIDO = 250, SALIDA = 260;             /* milisegundos */
   var DURA_EL_GLOBO = 6500;
+  var SE_LEYO = 2000;                         /* con este tiempo a la vista, un aviso ya se leyó */
   var SE_VA = "se-va";
   /* Lo que hay en la base y la marca que lleva la base cuando esa pieza no tiene lugar. La marca no va en la pieza
      porque en-linea.js vuelve a dibujar la suya a cada rato. */
@@ -4543,16 +4544,19 @@ function $rincon() {
   }
 
   /* Muestra un aviso. `elemento` es su tarjeta, ya armada. Opciones:
-       dura    milisegundos a la vista; sin él se queda hasta que alguien lo quite
-       urge    es la respuesta a lo que acabas de tocar: sale ya, sin hacer fila
-       alIrse  función que se llama cuando el aviso ya no está */
+       dura      milisegundos a la vista; sin él se queda hasta que alguien lo quite
+       urge      es la respuesta a lo que acabas de tocar: sale ya, sin hacer fila
+       alLeerse  función que se llama una vez, cuando ya dio tiempo de leerlo o alguien lo cerró
+       alIrse    función que se llama cuando el aviso ya no está */
   function mensaje(elemento, opciones) {
     var pedido = opciones || {};
     var uno = busca(aLaVista, elemento) || busca(enFila, elemento);
     var esNuevo = !uno;
     uno = uno || { elemento: elemento };
     uno.falta = pedido.dura || Infinity;
+    uno.visto = 0;
     uno.urge = !!pedido.urge;
+    uno.alLeerse = pedido.alLeerse;
     uno.alIrse = pedido.alIrse;
     callaElGlobo();
     laLista();
@@ -4568,10 +4572,17 @@ function $rincon() {
     late();
   }
 
+  function yaSeLeyo(uno) {
+    var avisa = uno.alLeerse;
+    uno.alLeerse = null;
+    if (avisa) avisa();
+  }
+
   function quita(elemento) {
     var enEspera = busca(enFila, elemento), uno = busca(aLaVista, elemento);
     if (enEspera) enFila.splice(enFila.indexOf(enEspera), 1);
     if (!uno || elemento.classList.contains(SE_VA)) return;
+    yaSeLeyo(uno);
     elemento.classList.add(SE_VA);
     uno.salida = setTimeout(function () {
       aLaVista = aLaVista.filter(function (otro) { return otro !== uno; });
@@ -4603,6 +4614,10 @@ function $rincon() {
       return;
     }
     atiende();
+    aLaVista.forEach(function (uno) {
+      uno.visto += LATIDO;
+      if (uno.visto >= SE_LEYO) yaSeLeyo(uno);
+    });
     if (!aLaVista.length || seLee()) return;
     aLaVista.forEach(function (uno) {
       uno.falta -= LATIDO;
@@ -4739,31 +4754,81 @@ function $rincon() {
   return ($rincon.unico = { mensaje: mensaje, quita: quita, dice: dice, base: laBase, cuandoSeDesocupe: cuandoSeDesocupe });
 }
 
-/* Las tarjetitas de premio. Si son muchas, salen las primeras y una más que lleva a los logros: no llenan la pantalla. */
-function $premios(lista) {
-  var CUANTAS = matchMedia("(max-width:820px)").matches ? 1 : 2;
-  var DURACION = 7000, UNA_TRAS_OTRA = 600;
-  var sobran = lista.length > CUANTAS + 1 ? lista.length - CUANTAS : 0;
+/* Los premios y las noticias de tu partida que todavía no has leído. Pasan de una página a otra: si te vas antes de que
+   salgan (había una carta abierta, o tocaste otro enlace), salen en la siguiente. */
+function $porLeer() {
+  if ($porLeer.unico) return $porLeer.unico;
+  var LLAVE = "mitopia_por_leer";
+  var lista = [];
 
-  function muestra(tarjeta, turno) {
-    $rincon().mensaje(tarjeta, { dura: DURACION + turno * UNA_TRAS_OTRA });
+  function guarda() {
+    try {
+      if (lista.length) sessionStorage.setItem(LLAVE, JSON.stringify({ de: x, lista: lista }));
+      else sessionStorage.removeItem(LLAVE);
+    } catch (error) { /* sin memoria de la visita: cada aviso sale solo en su página */ }
   }
 
-  (sobran ? lista.slice(0, CUANTAS) : lista).forEach(function (premio, turno) {
+  function deLaPaginaAnterior() {
+    try {
+      var guardado = JSON.parse(sessionStorage.getItem(LLAVE));
+      return guardado && guardado.de === x ? guardado.lista : [];
+    } catch (error) { return []; }
+  }
+
+  return ($porLeer.unico = {
+    /* Suma los nuevos y devuelve lo que hay que enseñar: la primera vez en cada página, también lo que quedó pendiente. */
+    suma: function (nuevos) {
+      var pendientes = $porLeer.retomado ? [] : deLaPaginaAnterior();
+      $porLeer.retomado = true;
+      var porEnsenar = pendientes.concat(nuevos);
+      lista = lista.concat(porEnsenar);
+      if (porEnsenar.length) guarda();
+      return porEnsenar;
+    },
+    leidos: function (vistos) {
+      lista = lista.filter(function (uno) { return vistos.indexOf(uno) < 0; });
+      guarda();
+    }
+  });
+}
+
+/* Cómo se reparten en tarjetas. Lo que solo se dice una vez (`sola`: un encargo terminado, una especie nueva) sale
+   siempre completo; los premios del día, que después se ven en los logros, salen los primeros y el resto en un renglón. */
+function $repartePremios(lista, cuantas) {
+  var solas = lista.filter(function (uno) { return uno.sola; });
+  var premios = lista.filter(function (uno) { return !uno.sola; });
+  var caben = premios.length > cuantas + 1 ? cuantas : premios.length;
+  return { completas: solas.concat(premios.slice(0, caben)), juntas: premios.slice(caben) };
+}
+
+/* Las tarjetitas de premio. */
+function $premios(nuevos) {
+  var EN_EL_CELULAR = 1, EN_COMPUTADORA = 2, UNA_TRAS_OTRA = 600;
+  var reparto = $repartePremios($porLeer().suma(nuevos), matchMedia("(max-width:820px)").matches ? EN_EL_CELULAR : EN_COMPUTADORA);
+
+  function muestra(tarjeta, turno, cuales) {
+    $rincon().mensaje(tarjeta, {
+      dura: $tiempoDeLectura(tarjeta.textContent) + turno * UNA_TRAS_OTRA,
+      alLeerse: function () { $porLeer().leidos(cuales); }
+    });
+  }
+
+  reparto.completas.forEach(function (premio, turno) {
     var tarjeta = z.createElement("div");
     tarjeta.className = "ra-tarjeta aviso236";
     tarjeta.setAttribute("role", "status");
     tarjeta.innerHTML = '<span class="a236-ic">' + premio.ic + "</span><b>" + b(premio.t) + "</b><small>" + b(premio.x) +
       (premio.r ? ' <span class="a236-r">' + b(premio.r) + "</span>" : "") + '</small><button type="button" class="ra-cierra" aria-label="Cerrar">×</button>';
     p(".ra-cierra", tarjeta).addEventListener("click", function () { $rincon().quita(tarjeta); });
-    muestra(tarjeta, turno);
+    muestra(tarjeta, turno, [premio]);
   });
-  if (!sobran) return;
+  if (!reparto.juntas.length) return;
   var mas = z.createElement("a");
   mas.className = "ra-tarjeta aviso236 mas";
   mas.href = "logros.html";
-  mas.textContent = "Y " + sobran + " premios más · ver mis logros";
-  muestra(mas, CUANTAS);
+  mas.textContent = "Y " + reparto.juntas.length + " premios más · ver mis logros";
+  mas.addEventListener("click", function () { $porLeer().leidos(reparto.juntas); });
+  muestra(mas, reparto.completas.length, reparto.juntas);
 }
 
 /* El aviso de lo que acabas de hacer (#aviso). Si llegas a la página con él, está arriba, en su lugar. Si llega con la

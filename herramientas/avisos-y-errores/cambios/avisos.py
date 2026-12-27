@@ -22,6 +22,11 @@ CAMBIOS_EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
      'a.addEventListener("controllerchange",function(){p("#nueva-version")||(U.insertAdjacentHTML("beforeend",\'<div id="nueva-version" role="status">Hay una versión nueva de Mitopía. '
      '<button type="button" class="chico verde-b">Actualizar</button></div>\'),p("#nueva-version button").addEventListener("click",function(){location.reload()}))})',
      'a.addEventListener("controllerchange",$versionNueva)'),
+    ('un aviso que pone otra parte del portal se dice una sola vez: sale siempre en su propia tarjeta',
+     'function avisa(ic,t,tx,r,pri){AV[pri?"unshift":"push"]({ic:ic,t:t,x:tx,r:r||""})}',
+     'function avisa(ic,t,tx,r,pri,sola){AV[pri?"unshift":"push"]({ic:ic,t:t,x:tx,r:r||"",sola:sola})}'),
+    ('y así lo pide quien avisa desde fuera',
+     'mp:function(){return c?c.coins:0},avisa:avisa,muestra:', 'mp:function(){return c?c.coins:0},avisa:function(ic,t,tx,r,pri){avisa(ic,t,tx,r,pri,1)},muestra:'),
     ('Escape cierra solo la ventana de encima',
      's.key==="Escape"&&r()', 's.key==="Escape"&&!e.matches(":has(~.dlg)")&&r()'),
     ('al guardar una preferencia la partida ya está leída (la página de paso daba dos errores en la consola)',
@@ -165,7 +170,7 @@ def revisa_que_no_queden(hoja: str) -> str:
 def cambia_el_portal(portal: str) -> str:
     portal = parches.pon_bloque_antes(portal, ANCLA_EN_EL_PORTAL, BLOQUE, recurso('avisos.portal.js'))
     portal = parches.sustituye_entre(portal, 'function muestraAvisos(){', '/* Tarjeta de Don Sabio',
-                                     '\n  if(AV.length)$premios(AV.splice(0));\n}\n\n')
+                                     '\n  $premios(AV.splice(0));\n}\n\n')
     portal = parches.sustituye_entre(portal, 'function Mr(){', '(function(){var a=M.region;', '$companera()}')
     portal = parches.quita_entre(portal, *AVISO_QUE_FLOTABA)
     if EMPIEZA_EL_AVISO + ANTES_DE_ACERCAR not in portal:

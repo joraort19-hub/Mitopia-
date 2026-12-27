@@ -13,6 +13,11 @@ def estado(mod=False):
     return d
 async def ctx_(b,mod=False,w=1280,h=800,**k):
     c=await b.new_context(viewport={'width':w,'height':h},service_workers='block',storage_state=estado(mod),**k);await c.route(O+'/**',m.serve);return c
+async def lee_avisos(pg):
+    """Lo que hay por leer en el rincón de avisos (v27.4), ya leído al volver. Con una ventana abierta los avisos esperan,
+    así que primero se cierran las ventanas; y lo que no se alcanza a leer sale otra vez en la página siguiente."""
+    await pg.evaluate('document.querySelectorAll(".dlg").forEach(ventana=>ventana.remove())');await pg.wait_for_timeout(2800)
+    return ' | '.join(await pg.locator('#rincon-avisos .aviso236').all_inner_texts())
 F=[]
 def ok(c,msg):
     print(('OK  ' if c else 'MAL ')+msg); c or F.append(msg)
