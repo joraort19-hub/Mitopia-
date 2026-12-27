@@ -54,8 +54,8 @@ CAMBIOS_EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
      '"Hiciste "+q(g)+" puntos. Esta vez no hubo premio, pero tus partidas con premio de hoy siguen completas."),L&&g>0&&',
      'L&&(j[e]={p:g,t:Date.now()}),t.cobra(e,g,m,y),L&&g>0&&'),
     ('al terminar: el juego recibe lo que le queda al medidor',
-     'Le(),se(y.join(" ")),r(),qe(),Wa(),ke()}}}),s.style.visibility="hidden"',
-     'Le(),se(y.join(" ")),r(),t.avisa(s.contentWindow),qe(),Wa(),ke()}}}),s.style.visibility="hidden"'),
+     'Le(),se(y.join(" ")),r(),qe(),Wa(),ke()}}}',
+     'Le(),se(y.join(" ")),r(),t.avisa(s.contentWindow),qe(),Wa(),ke()}}}'),
     ('Salón de juegos: el medidor y lo que cada juego pagó hoy',
      '$talentos().salon();var a=c?c.clasico.premios[D()]||{}:{};O(".premio-juego").forEach(function(e){var t=a[e.dataset.j]|0;'
      'e.textContent=x?t>=3?"✔ premios de hoy":3-t+" premios hoy":""})},',

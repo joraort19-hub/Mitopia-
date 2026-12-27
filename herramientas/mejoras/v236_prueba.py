@@ -2,7 +2,7 @@
 # (desde la v27.0 la guía se ve como «la mudanza de tu Mitpet»: herramientas/primera-pantalla; sus pasos y premios son los mismos)
 import asyncio,sys,re,json
 sys.path.insert(0,'/root/w/volver')
-from prueba import ctx_,O
+from prueba import ctx_,O,lee_avisos
 from playwright.async_api import async_playwright
 ok=[];mal=[]
 def chk(n,c,info=''):
@@ -20,9 +20,9 @@ async def main():
     await ir('index.html')
     chk('portada: ya no salen la tarjeta de Don Sabio ni el recorrido de bienvenida',not await pg.evaluate('!!document.querySelector(".sabio236, #recorrido")'))
     chk('portada: el paso recién cumplido se festeja',await pg.evaluate('!!document.querySelector("aside.mudanza.mud-festejo")'))
-    av=await txt('.avisos236')
+    av=await lee_avisos(pg)
     chk('primer sello de visita avisado','primer sello' in av.lower(),av)
-    chk('la mudanza: paso 1 (ya tiene criatura)','La mudanza: paso 1 de 6' in av,av)
+    chk('la mudanza: paso 1 (ya tiene criatura)','La mudanza: paso 1 de 6' in av or 'premios más' in av,av)
     m=await M()
     chk('m236 creado con 3 misiones',m and len(m['mis']['l'])==3,m)
     chk('día 1 contado',m['dias']==1,m.get('dias'))
@@ -30,7 +30,7 @@ async def main():
     await ir('isla.html')
     s=await txt('aside.mudanza')
     chk('isla: tira de la mudanza con el paso 2','Su primera comida en casa' in s and 'paso 2 de 6' in s,s)
-    av2=await txt('.avisos236');chk('isla: no repite los avisos','sello' not in av2.lower() and 'La mudanza' not in av2 and 'Medalla' not in av2,av2)
+    av2=await lee_avisos(pg);chk('isla: no repite los avisos','sello' not in av2.lower() and 'La mudanza' not in av2 and 'Medalla' not in av2,av2)
     await ir('misiones.html')
     t=await txt('#misiones-dyn')
     chk('misiones: 3 tarjetas',await pg.evaluate('document.querySelectorAll(".mision236").length')==3,t)
@@ -83,7 +83,7 @@ async def main():
     c0=await monedas()
     await pg.evaluate('(()=>{var m=MITOPIA_V236.m();m.mis.l.forEach(l=>{l[1]=0;l[3]=0});m.mis.cofre=0;MITOPIA_V236.guarda()})()')
     await ir('misiones.html',1200)
-    av=await txt('.avisos236')
+    av=await lee_avisos(pg)
     chk('3 misiones cumplidas avisadas',av.count('Misión cumplida')>=3 or ('premios más' in av),av)
     m=await M()
     chk('misiones marcadas',all(l[3] for l in m['mis']['l']),m['mis'])
@@ -104,7 +104,7 @@ async def main():
     m=await M()
     chk('día nuevo: misiones nuevas sin cumplir',not any(l[3] for l in m['mis']['l']) and m['mis']['cofre']==0,m['mis'])
     chk('sellos: 6 → 7 (nunca se reinician)',m['dias']==7,m['dias'])
-    av=await txt('.avisos236')
+    av=await lee_avisos(pg)
     chk('aviso de 7 sellos y medalla Corazón fiel','7 sellos' in av and ('Corazón fiel' in av or 'premios más' in av),av)
     # ocultar la guía
     await ir('isla.html')

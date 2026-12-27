@@ -37,7 +37,7 @@ var $AMBIENTE_DE_LA_PAGINA = {
   monedas: "banco caja-fuerte",
   costura: "boutique",
   pintura: "colorear pinceles",
-  biblioteca: "biblioteca curiosidades jugadores noticias",
+  biblioteca: "biblioteca farmacia jugadores noticias",
   museo: "album especies galeria records",
   estrellas: "cielo",
   feria: "juegos pinata rueda",
@@ -50,15 +50,17 @@ var $AMBIENTE_DE_LA_PAGINA = {
 var $AMBIENTE_DEL_LUGAR = {
   agua: "isla-orilla-del-rio isla-rio oasis-puente-de-las-palmeras",
   cocina: "caldera-fonda-del-fogon cempasuchil-botica-de-pociones",
+  costura: "aurora-ropa-de-invierno caldera-sastreria-de-tuercas",
   cueva: "aurora-grutas-de-hielo caldera-grutas-de-cuarzo",
   cumbre: "draco-puerto-de-dirigibles isla-globo",
   forja: "caldera-taller-del-hojalatero draco-forja-de-cristales",
   maquinas: "caldera-casa-del-consejo caldera-estacion-de-vapor dulce-fabrica-de-caramelos",
   mar: "heroes-faro-del-puerto heroes-puerto-viejo",
   ofrenda: "cempasuchil-panteon-de-las-ofrendas",
+  pintura: "coralina-taller-submarino",
   plaza: "cempasuchil-mariachi-del-mas-alla",
-  submarino: "coralina-casitas-de-concha",
-  taller: "aurora-taller-de-juguetes aurora-taller-de-regalos"
+  submarino: "coralina-baul-de-las-mareas coralina-casitas-de-concha",
+  taller: "aurora-taller-de-juguetes aurora-taller-de-regalos caldera-faroles-de-chispa"
 };
 
 /* Qué suena en una página, sin página: se prueba suelto.
@@ -195,7 +197,7 @@ function $paisaje() {
     /* Al cargar una página, ya pintada por el portal (lo llama el arranque que pone la herramienta). */
     empieza: function () {
       if (p(".sonidos") || !(window.AudioContext || window.webkitAudioContext)) return;
-      que = $paisajeDe(_, A, delMapa(), R.get("en"), conTema(), recordada());
+      que = $paisajeDe(_, A, delMapa(), z.documentElement.getAttribute("data-lugar") || R.get("en"), conTema(), recordada());
       if (!que) return;
       recuerda(que.tierra);
       ponLosBotones();

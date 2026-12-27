@@ -47,6 +47,7 @@ test('las once familias tienen piezas, y «Joyas y amuletos» no se queda con la
   assert.equal(pieza('o24_brujula_dorada').familia, 'guias');
   assert.equal(pieza('hada').familia, 'alas');
   assert.equal(pieza('mago').familia, 'abrigos');
+  assert.equal(pieza('o24_sello_de_cera').familia, 'oficios');
 });
 
 test('solo las piezas legendarias (los tres niveles más altos) llevan bitácora', () => {
@@ -183,6 +184,18 @@ test('los sueños: uno nuevo cuando no hay, cuando pasaron sus noches o cuando s
   assert.equal(tocaOtro({ id: 'x', d: '2026-12-26', ok: '2026-12-26' }, HOY, existe), true);
 });
 
+// ------------------------------------------------------------ dónde se consigue una pieza
+
+test('dónde se consigue una pieza: la tienda que la vende hoy, no la fuente del catálogo', () => {
+  const sastreria = { nombre: 'Sastrería de Tuercas', tierra: 'Caldera de Engranes', enlace: 'puesto.html?en=caldera-sastreria-de-tuercas', deVezEnCuando: false };
+  const kiko = { nombre: 'Bazar', tierra: 'Centro de Mitopía', enlace: 'bazar.html', deVezEnCuando: true };
+  const donde = (fuente, ...tiendas) => baseCon({}, { tiendasDe: (id) => (id === 'capa' ? tiendas : []) }).dondeSeConsigue({ id: 'capa', fuente });
+  igual(donde('b:espalda-1', sastreria), { texto: 'Sastrería de Tuercas, en Caldera de Engranes', enlace: sastreria.enlace });
+  igual(donde('z', kiko), { texto: 'Bazar, en Centro de Mitopía, el día que llegue a su vitrina', enlace: 'bazar.html' });
+  igual(donde('g:arbol'), { texto: 'el misterio del Gran Árbol', enlace: 'misterio.html' });
+  assert.equal(donde('g:rueda').enlace, '', 'un premio no tiene tienda a dónde ir');
+});
+
 // ------------------------------------------------------------ los rincones
 
 const ECOS = TESOROS.ecos();
@@ -202,6 +215,11 @@ test('los rincones: cada lugar es una página del sitio y cada pieza despierta e
     const historia = RINCONES.historiaDe(ficha, BASE.tu, BASE.enFrase);
     assert.ok(historia.length > 30 && !/\{|undefined/.test(historia), `${ficha.id}: ${historia}`);
   }
+});
+
+test('los rincones: los que son tiendas abren la página de esa tienda', () => {
+  const tiendas = MDAT.surtido.tiendas;
+  for (const [clave, [pagina]] of Object.entries(ECOS.LUGARES)) if (tiendas[clave]) assert.equal(`${pagina}.html`, tiendas[clave].pagina, clave);
 });
 
 test('los rincones: las piezas con historia propia existen y su lugar también', () => {
@@ -462,13 +480,13 @@ const sinUso = () => null;
  * El bloque, armado como dentro de portal.js, con lo que ahí toma del portal. `c` es la partida; `cuenta`, `pagina`,
  * `ventana` y `documento` son los de la página donde corre; `doble`, por cuánto se multiplica hoy un premio.
  */
-function portalCon(c, { cuenta = 'cuenta', pagina = 'inicio', ventana = {}, documento = { readyState: 'loading', addEventListener: sinUso }, doble = 1 } = {}) {
+function portalCon(c, { cuenta = 'cuenta', pagina = 'inicio', ventana = {}, documento = { readyState: 'loading', addEventListener: sinUso }, doble = 1, pintores = {}, laPaginaFallo = sinUso } = {}) {
   const fuente = `${elMedidor()}\n${readFileSync(new URL('arranque.portal.js', RECURSOS), 'utf8')}`;
   const precio = (clave) => Math.max(1000, (MDAT.acc[clave.slice(4)] || [0, 0, 0])[2]);
   const leeLaPartida = () => 'leída', deFabrica = (cual, fabrica) => fabrica;
   const cuerpo = `${fuente}\nreturn { valor: (clave) => ft(clave), lee: () => kt(), historia: $tesorosHistoria, ejemplares: $tesorosEjemplares, alVolver: $tesorosAlVolver, cobraDelDia: $tesorosCobraDelDia, yaPintaron: $tesorosYaPintaron };`;
-  return new Function('c', 'ft', 'kt', 'window', 'z', 'x', 'h', '$tt', '_', 'A', 'R', 'p', 'O', 'b', 'q', 'D', 'X', 'K', 'ne', 'ke', 'xe', 'qe', 'se', 'Te', 'fe', 'W', 'je', 'fa', 'Le', 'S', 'M', '$palanca', '$porDoble', cuerpo)(
-    c, precio, leeLaPartida, ventana, documento, cuenta, MDAT, MDAT.tierras, pagina, '', new URLSearchParams(), sinUso, sinUso, String, String, () => HOY, azarFijo, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, {}, {}, deFabrica, () => doble);
+  return new Function('c', 'ft', 'kt', 'window', 'z', 'x', 'h', '$tt', '_', 'A', 'R', 'p', 'O', 'b', 'q', 'D', 'X', 'K', 'ne', 'ke', 'xe', 'qe', 'se', 'Te', 'fe', 'W', 'je', 'fa', 'Le', 'S', 'M', '$palanca', '$porDoble', '$laPaginaFallo', cuerpo)(
+    c, precio, leeLaPartida, ventana, documento, cuenta, MDAT, MDAT.tierras, pagina, '', new URLSearchParams(), sinUso, sinUso, String, String, () => HOY, azarFijo, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, sinUso, {}, pintores, deFabrica, () => doble, laPaginaFallo);
 }
 
 const partidaCon = (tesoros, mas = {}) => ({ owned: ['mago'], pets: [], cajaFuerte: {}, tienda: { stock: {} }, clasico: { tesoros }, ...mas });
@@ -571,13 +589,13 @@ function documentoDeMentira({ llegan = true } = {}) {
 }
 
 /** El bloque en una página, con una partida que no tiene avisos pendientes: solo pide lo de esa página. */
-function arranca(pagina, { cuenta = 'cuenta', llegan = true } = {}) {
-  const pintados = [];
+function arranca(pagina, { cuenta = 'cuenta', llegan = true, pintores = { criatura: sinUso } } = {}) {
+  const pintados = [], fallas = [];
   const ventana = { MITOPIA_TESOROS: { base: () => ({}), suenos: () => { pintados.push('suenos'); } } };
   const documento = documentoDeMentira({ llegan });
-  const portal = portalCon(partidaCon({ cuenta: 1 }), { cuenta, pagina, ventana, documento });
+  const portal = portalCon(partidaCon({ cuenta: 1 }), { cuenta, pagina, ventana, documento, pintores, laPaginaFallo: (error) => fallas.push(error) });
   documento.termina();
-  return { yaPintaron: portal.yaPintaron, pedidos: documento.pedidos, pintados };
+  return { yaPintaron: portal.yaPintaron, pedidos: documento.pedidos, pintados, fallas };
 }
 
 test('la página se muestra cuando los tesoros de esa página ya pintaron lo suyo', async () => {
@@ -594,6 +612,11 @@ test('la página no se queda esperando: se muestra aunque un módulo no llegue, 
   await sinLlegar.yaPintaron;
   igual(sinLlegar.pintados, []);
   assert.equal(quejas.mock.callCount(), 1, 'el tropiezo queda apuntado en la consola');
+  igual(sinLlegar.fallas, [], 'lo demás de la página sí está: no se da por perdida');
+
+  const enteraDeTesoros = arranca('duelo', { llegan: false });
+  await enteraDeTesoros.yaPintaron;
+  assert.equal(enteraDeTesoros.fallas.length, 1, 'si la página entera es de ellos, se explica');
 
   const deVisita = arranca('criatura', { cuenta: null });
   await deVisita.yaPintaron;

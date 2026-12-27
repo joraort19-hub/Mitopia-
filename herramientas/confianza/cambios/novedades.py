@@ -11,9 +11,9 @@ Qué deja este paso en el sitio:
 """
 from comun import catalogo, parches
 from comun.sitio import Sitio
-from pasos import heraldo
+from pasos import heraldo, mapa_del_sitio
 
-from cambios import dato, mapa_del_sitio, recurso
+from cambios import dato, recurso
 
 HOJA, GUION = 'heraldo.css', 'heraldo-archivo.js'
 TITULO = 'Qué hay de nuevo'

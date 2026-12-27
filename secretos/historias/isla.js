@@ -303,7 +303,7 @@ export default {
    }
   ]
  },
- "curiosidades": {
+ "farmacia": {
   "lugar": "la Farmacia",
   "escena": "farmacia",
   "leyenda": "El Dr. Herbita pesa todo en su balanza de latón: hierbas, gotas y hasta suspiros. La heredó de su maestra, y la balanza tiene una manía: nunca queda pareja, aunque los dos platillos estén vacíos.",

@@ -71,7 +71,7 @@ async def portal(p):
       await pg.goto(S.ORI+'/'+u,wait_until='load'); await pg.wait_for_timeout(2200); await pg.evaluate('document.querySelectorAll(".dlg,.avisos236").forEach(function(e){e.remove()})')
     await ir('index.html'); v=await pg.evaluate('document.body.innerText.match(/v2\\d\\.\\d/g)')
     chk('%d: el pie dice v24.9 o posterior'%w,bool(v) and any(float(x[1:])>=24.9 for x in v),v)
-    await ir('noticias.html'); chk('%d: noticia de v24.9'%w,await pg.evaluate('!!document.getElementById("n24-9")'))
+    await ir('heraldo-2026-12.html'); chk('%d: noticia de v24.9'%w,await pg.evaluate('!!document.getElementById("n24-9")'))
     chk('%d: sin errores de JavaScript'%w,not err,err[:3])
     await ctx.close()
   await b.close()

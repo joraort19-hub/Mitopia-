@@ -35,8 +35,18 @@ class ClaveDeLaCopia(unittest.TestCase):
         datos = 'window.MDAT={"ver":"27.1"};'
         nueva = catalogo.con_la_clave_de_la_copia(datos, '27.2')
         self.assertEqual(nueva, 'window.MDAT={"ver":"27.2"};')
-        self.assertEqual(catalogo.con_la_clave_de_la_copia(nueva, '27.1'), nueva)
+        self.assertEqual(catalogo.con_la_clave_de_la_copia(nueva, '27.2'), nueva)
         self.assertIn('"28.0"', catalogo.con_la_clave_de_la_copia(nueva, '28.0'))
+
+    def test_una_version_montada_sobre_otra_mas_alta_tambien_cambia_la_clave(self):
+        publicado = 'window.MDAT={"ver":"27.5"};'
+        montada = catalogo.con_la_clave_de_la_copia(publicado, '27.2')
+        self.assertEqual(montada, 'window.MDAT={"ver":"27.5.27.2"};')
+        self.assertEqual(catalogo.con_la_clave_de_la_copia(montada, '27.2'), montada)
+        self.assertEqual(catalogo.con_la_clave_de_la_copia(montada, '27.1'), montada, 'repetir un paso más viejo no la mueve')
+        self.assertEqual(catalogo.con_la_clave_de_la_copia(montada, '27.5'), montada)
+        self.assertIn('"27.5.27.4"', catalogo.con_la_clave_de_la_copia(montada, '27.4'))
+        self.assertIn('"27.10"', catalogo.con_la_clave_de_la_copia(montada, '27.10'))
 
 
 if __name__ == '__main__':

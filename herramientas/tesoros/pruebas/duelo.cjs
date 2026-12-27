@@ -135,12 +135,13 @@ corre('duelo', async (navegador, pantalla) => {
 
   // Un duelo completo.
   const antes = await partida(pagina);
-  const companera = pagina.locator('#comp');
+  // Desde la v27.4, en el celular va en la barra de abajo, en su pestaña; en computadora, en el rincón.
+  const companera = pagina.locator(pantalla === 'celular' ? '#abajo .ab-cara' : '#comp');
   assert.ok(await companera.isVisible(), 'en la sala, tu criatura te acompaña como en el resto del sitio');
   await zona.locator('.ts-reta[data-rival="floristeria"]').click();
   await pagina.waitForSelector('.ts-mesa[data-fase="elige"]');
   assert.equal(await zona.locator('.ts-mano .ts-naipe').count(), 3);
-  assert.ok(await companera.isHidden(), 'en la mesa no pasea tu criatura: taparía las cartas de tu mano');
+  assert.ok(await pagina.locator('#comp').isHidden(), 'en la mesa no pasea tu criatura: taparía las cartas de tu mano');
   await sinDesborde(pagina, 'la mesa');
   if (pantalla === 'celular') await botonesAlDedo(pagina, '#duelo-dyn button', 'la mesa');
   // El toque va directo a la carta, sin que la prueba acomode la página: lo que se ve después lo decide el sitio.
@@ -171,7 +172,7 @@ corre('duelo', async (navegador, pantalla) => {
   await pagina.waitForSelector('.ts-mesa[data-fase="elige"]');
   await zona.locator('.ts-sale').click();
   assert.equal(await zona.locator('.ts-liga').count(), 3, 'dejar el duelo regresa a la sala');
-  assert.ok(await companera.isVisible(), 'de vuelta en la sala, tu criatura regresa');
+  await companera.waitFor({ state: 'visible', timeout: 5000 });      // de vuelta en la sala, tu criatura regresa (cuando la página se aquieta)
   assert.equal((await partida(pagina)).clasico.tesoros.duelo.jugados, 1, 'un duelo que se deja no cuenta');
   await cierra();
 

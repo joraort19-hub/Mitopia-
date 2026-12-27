@@ -16,12 +16,6 @@
  .jugador.visita .quien{display:none}
  .jugador.visita .esp{display:block}
 
- /* La criatura que acompaña se queda en la esquina de abajo a la derecha en vez de cruzar la pantalla. */
- #comp,#comp.asoma,#comp.duerme,#comp.fija{left:auto;right:6px;width:48px}
- #comp img{width:48px;height:48px}
- #comp.anda,#comp.anda img,#comp.anda .glo{animation:none}
- #comp .glo{left:auto;right:0;bottom:54px;max-width:min(200px,62vw)}
- #comp .glo:after{left:auto;right:16px}
 
  /* «Ir a»: un solo renglón que se desliza de lado, en vez de varias filas que empujan la página hacia abajo. */
  .ir-a{flex-wrap:nowrap;justify-content:flex-start;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px 28px 6px 10px;

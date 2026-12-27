@@ -3,7 +3,7 @@ import re
 import unittest
 
 import cambios
-from cambios import mapa_del_sitio, responsable
+from cambios import responsable
 from cambios.paginas import PAGINAS
 
 COMPLETO = {'nombre': 'Persona de Prueba', 'correo': 'contacto@ejemplo.invalid', 'domicilio': 'Calle <Uno> 1'}
@@ -57,15 +57,6 @@ class LosTextos(unittest.TestCase):
         from cambios.cuenta import EN_ENTRAR
         for archivo in ('terminos.html', 'privacidad.html'):
             self.assertIn('href="%s"' % archivo, EN_ENTRAR[0][2])
-
-
-class ElMapaDelSitio(unittest.TestCase):
-    MAPA = 'Todas las páginas de Mitopía (10). <li><a href="reglamento.html">Reglamento</a></li>'
-
-    def test_suma_un_renglon_una_sola_vez(self):
-        una = mapa_del_sitio.con_pagina(self.MAPA, 'privacidad.html', 'Aviso', 'reglamento.html')
-        self.assertIn('</li><li><a href="privacidad.html">Aviso</a></li>', una)
-        self.assertEqual(mapa_del_sitio.con_pagina(una, 'privacidad.html', 'Aviso', 'reglamento.html'), una)
 
 
 if __name__ == '__main__':

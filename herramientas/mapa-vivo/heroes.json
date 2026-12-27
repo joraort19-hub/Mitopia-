@@ -24,7 +24,7 @@
       { "caja": [95, 535, 132, 640], "profundidad": 0.93 },
       { "poligono": [[890, 540], [930, 525], [960, 530], [960, 640], [900, 640]], "profundidad": 0.92 }
     ],
-    "acostados": ["juego-coco.html", "mercado.html?en=heroes-puerto-viejo"]
+    "acostados": ["juego-coco.html", "puesto.html?en=heroes-puerto-viejo"]
   },
   "zonas": { "tamano": [480, 320] },
   "agua": {

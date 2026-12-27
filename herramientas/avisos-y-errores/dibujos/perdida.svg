@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+  <!-- Esta página se perdió: Nebulo busca en un mapa que se acaba antes de llegar.
+       El Mitpet es el dibujo de JROV tal cual (img/especies); aquí solo se le pone al lado lo que explica qué pasa. -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="papel" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#f3d9a4"/></linearGradient>
+    <linearGradient id="alto" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff9dbf"/><stop offset="1" stop-color="#f0588d"/></linearGradient>
+  </defs>
+  <ellipse cx="244" cy="330" rx="208" ry="20" fill="#e6e2f7"/>
+  <image href="../../../img/especies/nebulo.webp" x="18" y="62" width="292" height="273"/>
+  <!-- mapa -->
+  <g transform="rotate(7 372 240)">
+    <path d="M296 176l50-18 52 18 50-18v136l-50 18-52-18-50 18z" fill="url(#papel)" stroke="#5b3417" stroke-width="5"/>
+    <path d="M346 158v136M398 176v136" fill="none" stroke="#5b3417" stroke-width="3" opacity=".35"/>
+    <path d="M308 282c10-14 22-16 36-10M412 200c10-4 18-4 26-2" fill="none" stroke="#7cc98a" stroke-width="9" opacity=".75"/>
+    <path d="M314 252c16-26 34-26 46-12s28 10 36-14" fill="none" stroke="#c8553d" stroke-width="6" stroke-dasharray="4 13"/>
+  </g>
+  <!-- ¿dónde está? -->
+  <g transform="translate(396 60)">
+    <path d="M0 112C-14 88-42 68-42 38a42 42 0 0 1 84 0c0 30-28 50-42 74z" fill="url(#alto)" stroke="#7a1f45" stroke-width="5"/>
+    <circle cx="0" cy="38" r="27" fill="#fff8ea"/>
+    <path d="M-10 31c0-14 20-14 20-1 0 9-10 9-10 19" fill="none" stroke="#7a1f45" stroke-width="6.5"/>
+    <circle cx="0" cy="58" r="4" fill="#7a1f45"/>
+  </g>
+  </g>
+</svg>

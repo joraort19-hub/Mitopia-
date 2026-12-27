@@ -2,7 +2,7 @@
 # compra y Cuarto con capa de efecto, Boutique depurada, sin imágenes rotas.
 import asyncio,sys,json,re
 sys.path.insert(0,'/root/w/volver')
-from prueba import ctx_,O
+from prueba import ctx_,O,lee_avisos
 from playwright.async_api import async_playwright
 ok=[];mal=[]
 def chk(n,c,info=''):
@@ -32,16 +32,17 @@ async def main():
     chk('se devolvió lo que costaron los accesorios + curiosidades',st['mp']-m0>=esper and st['mp']-m0<=esper+40000,(st['mp']-m0,esper))
     chk('Curiosidades: quedan recuerdos y cofres (arte de JROV); llaves fuera',st['cosas']=={'rec-isla':1,'cof-bosque':1} and st['fr']==0,st)
     chk('Tilo pasa a Nébulo',st['sp']=='nebulo' and st['antes']=='tilo',st)
-    avs=await ev('[...document.querySelectorAll(".avisos236,.aviso236,[class*=avisos]")].map(e=>e.innerText).join(" | ")')
+    avs=await lee_avisos(pg)
     chk('avisos de retiro y de especie',('Accesorios con arte nuevo' in avs) and ('nueva especie' in avs) and ('Curiosidades' in avs),avs[:400])
     await ir('mochila.html',1200);m1=await ev('MITOPIA_V236.mp()');chk('el reembolso no se repite',m1==st['mp'],(m1,st['mp']))
     # 2) puestos con piezas de autor
     await fija('c.coins=2e6')
     await ir('puesto.html?t=isla',1800);nacc=await ev('Object.keys(MDAT.acc||{}).length');chk('481 accesorios en el catálogo',nacc==481,nacc)
-    for t,n in [('aurora',22),('isla',22),('heroes',11),('caldera',10),('dulce',11)]:   # v24.6: 70 piezas más
+    for t in ['aurora','isla','heroes','caldera','dulce']:   # v27.2: cada pieza se vende en la tienda de su familia; el puesto enseña las suyas
       await ir('puesto.html?t='+t,1500)
-      k=await ev('document.querySelectorAll(".pz244caja .pz244").length')
-      chk('puesto %s: %d piezas de autor'%(t,n),k==n,k)
+      k=await ev('[...document.querySelectorAll("#surtido-dyn .pz244 a.verde-b")].map(a=>a.getAttribute("href").split("id=")[1]).sort()')
+      n=await ev('MITOPIA_SURTIDO.reglas.hoy(MITOPIA_SURTIDO.reglas.puestoDe("%s")).giros.filter(g=>g.tipo==="pz").flatMap(g=>g.ids).sort()'%t)
+      chk('puesto %s: sus %d piezas de autor'%(t,len(n)),k==n and len(n)>0,(k,n))
     await ir('puesto.html?t=aurora',1500);await limpia()
     fx=await ev('document.querySelectorAll(".pz244 img.fx244").length');chk('cada pieza trae su capa de efecto',fx==22,fx)
     anim=await ev('getComputedStyle(document.querySelector(".pz244 img.fx244")).animationName');chk('el efecto respira (animación)',anim=='brillo244',anim)
@@ -56,8 +57,7 @@ async def main():
     await pg.screenshot(path='/tmp/v244/cuarto.png',full_page=True)
     await ir('cuarto.html?accion=mueble&id='+pid,1200);a=await ev('(document.querySelector("#aviso")||{}).textContent||""');chk('no se compra dos veces','Ya tienes' in a,a)
     # 3) Boutique, adoptar, especies, curiosidades
-    await ir('boutique.html',1200);chk('Boutique: índice con arte de JROV',await ev('/accesorios con arte de JROV/.test(document.body.innerText)'))
-    await ir('boutique-varios-1.html',1500);chk('Boutique «cabeza, cara, cuello y pies» con tarjetas',await ev('document.querySelectorAll(".tarjeta").length')>=5)
+    await ir('boutique-varios-1.html',1500);chk('la dirección de la Boutique de antes abre la Tienda de Magia, con tarjetas',await ev('/boutique[.]html$/.test(location.pathname)&&document.querySelectorAll("#surtido-dyn .tarjeta").length>=5'))
     await ir('adoptar.html',1200);chk('Refugio sin Aria, Lanitas ni Tilo',await ev('!document.querySelector("[data-esp=aria],[data-esp=lanitas],[data-esp=tilo]")'))
     await ir('especies.html',1200);chk('Especies: 37',await ev('document.querySelectorAll(".mitpets245 a.mp245").length===37&&!document.getElementById("tilo")&&!document.querySelector("#tilo,[data-id=tilo],a[href$=\'#tilo\']")'))
     await ir('curiosidades.html',1500);chk('Curiosidades: sin juguetes ni libros',await ev('!/juguetes, libros/.test(document.body.innerText)'))
@@ -65,7 +65,7 @@ async def main():
     await fija('c.clasico.cosas["cof-nieve"]=1;c.clasico.visTie=c.clasico.visTie||{};c.clasico.visTie.aurora=1')
     await ir('curiosidades.html?ver=cof&accion=cosa_usa&k=cof-nieve',1500);a=await ev('(document.querySelector("#aviso")||{}).textContent||""');chk('el cofre de Aurora abre sin llave (Aurora visitada)','se abrió' in a,a)
     await ir('index.html',1300);chk('pie con v24.4 o posterior',await ev('/v2(4\\.[4-9]|[5-9]\\.\\d)/.test(document.body.innerText)'))
-    await ir('noticias.html',1300);chk('noticia v24.4 en Noticias (la portada guarda solo las más nuevas)',await ev('!!document.getElementById("n24-4")'))
+    await ir('heraldo-2026-12.html',1300);chk('noticia v24.4 en Noticias (la portada guarda solo las más nuevas)',await ev('!!document.getElementById("n24-4")'))
     chk('sin insignias pixeladas en el pie',await ev('!document.querySelector(".botones88")'))
     rot=[u for u in rotas if 'mitopia.test' in u]
     chk('sin imágenes ni archivos rotos',not rot,rot[:8])

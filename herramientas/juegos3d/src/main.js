@@ -114,7 +114,12 @@ function opcionesDeDemostracion() {
   };
 }
 
+/**
+ * El juego no puede seguir. Dentro del portal lo explica el portal, con «Reintentar» y «Volver al mapa» (ver
+ * herramientas/avisos-y-errores); suelto, esta tarjeta.
+ */
 function falla(texto) {
+  avisaAlPortal({ tipo: 'falla', texto });
   const caja = document.getElementById('cargando');
   caja.hidden = false;
   caja.innerHTML = '<div class="tarjeta"><b>¡Ups!</b><p></p><button>Intentar otra vez</button></div>';
@@ -288,7 +293,6 @@ async function arranca() {
   try { await motor.init(); } catch (error) {
     console.error(error);
     falla('Tu navegador no pudo encender los gráficos 3D. Prueba con Chrome, Edge, Safari o Firefox actualizados.');
-    avisaAlPortal({ tipo: 'sin3d' });
     return;
   }
   publico.backend = motor.backend;
@@ -321,4 +325,4 @@ async function arranca() {
 }
 
 addEventListener('error', (evento) => { publico.errorJs = String(evento.message); });
-arranca();
+arranca().catch((error) => { console.error(error); falla('El juego no terminó de cargar. Vuelve a intentarlo.'); });

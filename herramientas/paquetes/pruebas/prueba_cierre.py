@@ -1,7 +1,9 @@
 import re
+import tempfile
 import unittest
 
 from comun import parches
+from comun.sitio import Sitio
 from pasos import cierre
 
 
@@ -39,12 +41,16 @@ class Version(unittest.TestCase):
     PORTAL = (r'function aa(a,e){return De(["a191",a.species])}x.replace(/v2(?:4\.[0-9]|5\.[0123])/,"v25.4");'
               r'aa=function(a,e){var t=a.needs||{};return De(["a254",a.species,a.c1])}')
 
+    @staticmethod
+    def con_version_y_retratos(portal: str, version: str) -> str:
+        return cierre.pon_la_clave_de_los_retratos(cierre.pon_la_version_en_el_pie(portal, version), version)
+
     def test_el_pie_y_la_clave_de_retratos_pasan_a_la_version_nueva(self):
-        portal = cierre.pon_la_version_en_el_portal(self.PORTAL, '25.5')
+        portal = self.con_version_y_retratos(self.PORTAL, '25.5')
         self.assertIn(r'5\.[01234])/,"v25.5")', portal)
         self.assertIn('return De(["a255",a.species,a.c1])', portal)
         self.assertIn('return De(["a191",a.species])', portal)          # la función antigua no se toca
-        self.assertEqual(cierre.pon_la_version_en_el_portal(portal, '25.5'), portal)
+        self.assertEqual(self.con_version_y_retratos(portal, '25.5'), portal)
 
     def test_una_version_sin_dibujos_nuevos_cambia_el_pie_y_conserva_los_retratos_guardados(self):
         portal = cierre.pon_la_version_en_el_pie(self.PORTAL, '25.5')
@@ -79,11 +85,55 @@ class Version(unittest.TestCase):
     def test_una_version_que_el_pie_no_reconoce_es_un_error(self):
         for fuera_del_pie in ('24.9', '25.0', '30.0', '26.10'):
             with self.assertRaises(ValueError, msg=fuera_del_pie):
-                cierre.pon_la_version_en_el_portal(self.PORTAL, fuera_del_pie)
+                cierre.pon_la_version_en_el_pie(self.PORTAL, fuera_del_pie)
 
     def test_falla_si_el_portal_no_trae_el_pie(self):
         with self.assertRaises(parches.ParcheNoAplica):
-            cierre.pon_la_version_en_el_portal('nada', '25.5')
+            cierre.pon_la_version_en_el_pie('nada', '25.5')
+
+
+class LaMasAlta(unittest.TestCase):
+    """El número que ve la gente nunca baja, aunque una versión se publique después de otra mayor."""
+
+    def dice(self, ya_dice: str | None, se_cierra: str) -> str:
+        with tempfile.TemporaryDirectory() as carpeta:
+            sitio = Sitio(carpeta)
+            if ya_dice:
+                sitio.escribe('version.json', '{"version": "%s", "huella": "x"}' % ya_dice)
+            return cierre.la_mas_alta(sitio, se_cierra)
+
+    def test_sube_si_la_que_se_cierra_es_mayor_y_se_queda_si_es_menor(self):
+        self.assertEqual(self.dice('27.3', '27.5'), '27.5')
+        self.assertEqual(self.dice('27.5', '27.4'), '27.5')
+        self.assertEqual(self.dice('27.9', '28.0'), '28.0')
+
+    def test_un_sitio_sin_version_dice_la_que_se_cierra(self):
+        self.assertEqual(self.dice(None, '27.4'), '27.4')
+
+
+class ElRevisorDeCoherencia(unittest.TestCase):
+    """Ninguna versión se cierra si el revisor (herramientas/surtido, paso «revisa») encuentra algo mal."""
+
+    def setUp(self):
+        carpeta = tempfile.TemporaryDirectory()
+        self.addCleanup(carpeta.cleanup)
+        self.sitio = Sitio(carpeta.name)
+        self.sitio.escribe('noticias.html', PAGINA)
+
+    def test_con_una_falla_no_se_cierra_ni_se_escribe_nada(self):
+        with self.assertRaises(cierre.NoSePuedeCerrar):                       # un sitio sin tiendas ni catálogo no puede pasar
+            cierre.cierra(self.sitio, {'version': '27.2', 'noticias_en_la_portada': 3, 'al_manifiesto': []}, noticia('n27-2'), retratos_nuevos=False)
+        self.assertEqual(self.sitio.lee('noticias.html'), PAGINA)
+
+    def test_lo_que_encuentra_se_lee_en_el_error(self):
+        revisor = self.sitio.ruta('revisor.py')
+        self.sitio.escribe('revisor.py', 'print("✗ dibujo · Farol: no tiene dibujo")\nraise SystemExit("1 falla")')
+        with self.assertRaisesRegex(cierre.NoSePuedeCerrar, '(?s)Farol: no tiene dibujo.*1 falla'):
+            cierre.revisa_la_coherencia(self.sitio, [revisor])
+
+    def test_si_todo_esta_en_su_lugar_sigue(self):
+        self.sitio.escribe('revisor.py', '')
+        cierre.revisa_la_coherencia(self.sitio, [self.sitio.ruta('revisor.py')])
 
 
 if __name__ == '__main__':

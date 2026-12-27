@@ -1,0 +1,7 @@
+/* Lo del mundo en línea que sale en el rincón de avisos (portal.*.css, bloque «avisos»): la pastilla de conexión, a la
+   izquierda de tu Mitpet; su lista, encima de los dos, y la respuesta a un reporte, que es una tarjeta más.
+   Fuente: herramientas/avisos-y-errores/recursos/avisos.en-linea.css */
+.nube-aviso{display:contents;font:600 .85rem var(--sans,system-ui)}
+.nube-pildora{grid-column:1;grid-row:2;font:600 .85rem var(--sans,system-ui)}
+.nube-panel{grid-column:1/-1;grid-row:1;justify-self:end;box-sizing:border-box;width:min(320px,calc(100vw - 28px));font:600 .85rem var(--sans,system-ui)}
+.nube-respuesta{display:flex;gap:12px;padding:12px 14px;background:var(--tarjeta,#fff);color:var(--texto,#333)}

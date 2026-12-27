@@ -24,10 +24,10 @@ const MAPAS = {
   caldera: { vivo: [700, 470, 742, 520], lejos: [430, 40, 478, 90], edificio: 'comedor.html?en=caldera-cafe-de-lava' },
   cempasuchil: { vivo: [420, 130, 540, 210], lejos: [560, 24, 618, 82], edificio: 'pan.html?en=cempasuchil-panaderia-calabaza' },
   coralina: { vivo: [500, 440, 560, 560], lejos: [490, 60, 560, 106], edificio: 'sopa.html?en=coralina-fonda-de-las-algas' },
-  draco: { vivo: [452, 330, 486, 396], lejos: [220, 50, 345, 172], edificio: 'bazar.html?en=draco-forja-de-cristales' },
+  draco: { vivo: [452, 330, 486, 396], lejos: [220, 50, 345, 172], edificio: 'puesto.html?en=draco-forja-de-cristales' },
   dulce: { vivo: [400, 440, 470, 500], lejos: [555, 24, 680, 70], edificio: 'gelatina.html?en=dulce-museo-de-gelatina' },
   heroes: { vivo: [185, 155, 240, 195], lejos: [250, 24, 300, 90], edificio: 'biblioteca.html?en=heroes-templo-de-las-musas' },
-  oasis: { vivo: [860, 430, 940, 490], lejos: [150, 20, 246, 90], edificio: 'bazar.html?en=oasis-bazar-del-oasis' },
+  oasis: { vivo: [860, 430, 940, 490], lejos: [150, 20, 246, 90], edificio: 'puesto.html?en=oasis-bazar-del-oasis' },
 };
 const CENTRO = [240, 180, 720, 540];               // un trozo grande de la isla: ahí un pixel de desplazamiento casi no pesa
 const ACERCAR = '#isla-zoom';                      // el botón que agranda el mapa dentro de su cuadro

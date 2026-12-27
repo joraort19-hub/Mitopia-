@@ -18,7 +18,8 @@ def estatico():
     pags=sorted(R.glob('*.html')); malas=[]
     for p in pags:
         s=p.read_text(encoding='utf8'); m=re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)">',s); c=m.group(1) if m else ''
-        if not ("connect-src 'self' https://*.supabase.co wss://*.supabase.co" in c and "form-action 'self'" in c and "script-src 'self'" in c and "object-src 'none'" in c and "base-uri 'none'" in c
+        conexiones="connect-src 'self' https://*.supabase.co wss://*.supabase.co" in c or 'connect-src' not in c and "default-src 'self';" in c   # las páginas mudadas no hablan con la nube
+        if not (conexiones and "form-action 'self'" in c and "script-src 'self'" in c and "object-src 'none'" in c and "base-uri 'none'" in c
                 and 'https: ' not in c and "'unsafe-eval'" not in c and "script-src 'self' 'unsafe-inline'" not in c and '<meta name="referrer" content="same-origin">' in s
                 and s.index('Content-Security-Policy')<s.index('<script')):
             malas.append(p.name)
@@ -51,7 +52,8 @@ def estatico():
     for p in R.rglob('*'):
         if p.is_file() and p.suffix in ('.js','.html','.json','.css','.txt','.md') and p.stat().st_size<4e6:
             t=p.read_text(encoding='utf8',errors='ignore')
-            if re.search(r'service_role|sb_secret_[A-Za-z0-9]|eyJhbGciOi[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY',t) and 'nunca pegues' not in t.lower(): sec.append(str(p.relative_to(R)))
+            codigo=re.sub(r'/\*.*?\*/','',t,flags=re.S)      # un comentario puede explicar que esa llave no se usa
+            if 'service_role' in codigo and 'nunca pegues' not in t.lower() or re.search(r'sb_secret_[A-Za-z0-9]|eyJhbGciOi[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY',t) and 'nunca pegues' not in t.lower(): sec.append(str(p.relative_to(R)))
     chk('el sitio no trae llaves secretas ni contraseñas',not sec,sec[:5])
 
 async def puerta(b):
@@ -88,7 +90,7 @@ async def puerta(b):
     await ir('banco.html?accion=retirar&n=10'); a7=await pg.evaluate(LEE); chk('un pase viejo (2 minutos) ya no vale',a7==a6,(a6,a7))
     await pg.evaluate('sessionStorage.setItem("mitopia_paso251",JSON.stringify({p:"/banco.html",a:"depositar",t:Date.now()}))')
     await ir('banco.html?accion=retirar&n=10'); a8=await pg.evaluate(LEE); chk('un pase de otra acción no vale',a8==a6,(a6,a8))
-    await ir('noticias.html'); n0=await pg.evaluate('+document.querySelector(\'.meg[data-post="n25-1"] span\').textContent'); await pg.click('.meg[data-post="n25-1"]'); await pg.wait_for_timeout(1800)
+    await ir('heraldo-2026-12.html#n25-1'); n0=await pg.evaluate('+document.querySelector(\'.meg[data-post="n25-1"] span\').textContent'); await pg.click('.meg[data-post="n25-1"]'); await pg.wait_for_timeout(1800)
     n1=await pg.evaluate('+document.querySelector(\'.meg[data-post="n25-1"] span\').textContent'); chk('«me gusta» de una noticia sigue funcionando',n1==n0+1,(n0,n1))
     chk('sin errores de JavaScript ni bloqueos de la política de contenido',not err and not csp,(err[:3],csp[:3]))
     await ctx.close()
@@ -108,6 +110,7 @@ async def puerta(b):
     pend=json.loads(alm.get('s:mitopia_nube_pend') or '{}'); esp=hashlib.sha256('mitopia-nube|luna|Secreta-123'.encode()).hexdigest()
     chk('al entrar, lo que espera a la nube es la contraseña ya derivada (igual que la de siempre)',pend.get('d')==esp and pend.get('n')=='Luna' and 'c' not in pend,pend)
     chk('la contraseña escrita no queda en ningún almacén del navegador','Secreta-123' not in json.dumps(alm),[k for k,v in alm.items() if 'Secreta-123' in v])
+    await pg.wait_for_timeout(800)      # que termine de contestar la entrada anterior
     await pg.fill('#form-entrar [name=nick]','Ñandú Élfico'); await pg.fill('#form-entrar [name=clave]','ñ¿Clave 🎀 larga?')
     await pg.evaluate('localStorage.setItem("mitopia_cuentas",JSON.stringify({Lx2:{uid:"Lx2",nick:"Ñandú Élfico",salt:"s",hash:"00",creado:1}}))')
     p2=json.loads(await pg.evaluate('(function(){document.getElementById("form-entrar").requestSubmit();return sessionStorage.getItem("mitopia_nube_pend")})()') or '{}')
@@ -150,7 +153,7 @@ async def sigue(b):
         chk('%d: el Gran Tablero 3D arranca dentro del portal'%w,bool(j) and j['c']!='',j)
         await pg.goto(S.ORI+'/index.html',wait_until='load'); await pg.wait_for_timeout(1500)
         v=await pg.evaluate('document.body.innerText.match(/v2\\d\\.\\d/g)'); chk('%d: el pie dice v25.1 o posterior'%w,bool(v) and any(x>='v25.1' for x in v),v)
-        chk('%d: la noticia de seguridad sigue en Noticias (desde v25.4 la portada ya solo guarda las 3 más nuevas)'%w,'id="n25-1"' in (R/'noticias.html').read_text(encoding='utf8'))
+        chk('%d: la noticia de seguridad sigue en Noticias (desde v25.4 la portada ya solo guarda las 3 más nuevas)'%w,'id="n25-1"' in (R/'heraldo-2026-12.html').read_text(encoding='utf8'))
         await pg.goto(S.ORI+'/mando.html',wait_until='load'); await pg.wait_for_timeout(1200); chk('%d: el Centro de mando sigue cerrado para quien no es JROV'%w,'mando.html' not in pg.url,pg.url)
         chk('%d: sin errores de JavaScript ni bloqueos de la política de contenido'%w,not err and not csp,(err[:3],csp[:3]))
         await ctx.close()

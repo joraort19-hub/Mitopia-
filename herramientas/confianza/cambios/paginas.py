@@ -16,9 +16,9 @@ from typing import NamedTuple
 
 from comun import catalogo, parches
 from comun.sitio import Sitio
-from pasos import paginas
+from pasos import mapa_del_sitio, paginas
 
-from cambios import dato, mapa_del_sitio, recurso
+from cambios import dato, recurso
 from cambios.responsable import con_sus_datos
 
 MOLDE = 'acerca.html'

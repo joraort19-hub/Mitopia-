@@ -1,5 +1,7 @@
 """Cierre de una versión: lo último que se corre, cuando el sitio ya tiene todo lo demás.
 
+ 0. El revisor de coherencia (herramientas/surtido, paso «revisa»): si algo no tiene dibujo o uso, o está en una tienda
+    que no le corresponde, la versión no se cierra y no se escribe nada.
  1. Noticia de la versión (recursos/noticia.html) en noticias.html y en la portada, que conserva las más nuevas. Desde la
     v27.5, además, El Heraldo queda ordenado (pasos/heraldo.py): la noticia entra a la página de su mes y a novedades.html.
  2. portal.js: el pie dice la versión nueva y cambia la clave de los retratos guardados (hay dibujos nuevos
@@ -7,17 +9,24 @@
  3. sw.js: huella de cada archivo del manifiesto sin conexión, los archivos nuevos que entran a él
     (datos/version.json) y nombre nuevo de la copia; version.json y LEEME.txt.
 
-La versión y lo que entra al manifiesto se leen de datos/version.json. Se puede correr varias veces.
+La versión y lo que entra al manifiesto se leen de datos/version.json. Se puede correr varias veces. Si una versión se cierra
+después de otra mayor (la 27.4 sobre la 27.5), entra su noticia y el sitio sigue diciendo la mayor.
 
 ``cierra`` hace esos pasos con los datos que le den: la usa también el cierre de otras versiones (herramientas/v256).
 """
 import hashlib
 import json
+import os
 import re
+import subprocess
+import sys
 
 from comun import datos, parches
 from comun.sitio import Sitio
 from pasos import heraldo
+
+# Va en su propio proceso: cada herramienta llama «cambios» y «reglas» a sus carpetas, y aquí ya están las de quien cierra.
+REVISOR = (os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'surtido', 'aplica.py'), 'revisa')
 
 _ARTICULO = re.compile(r'<article class="noticia[^>]*\bid="(n[\d-]+)".*?</article>', re.S)
 # El final del patrón con el que el portal reconoce las versiones anteriores, y la que pone en su lugar:
@@ -32,6 +41,10 @@ _CIFRAS = '0123456789'
 _CLAVE_DE_RETRATOS = re.compile(r'(?<=aa=function\(a,e\)\{var t=a\.needs\|\|\{\};return De\(\[)"a\d{3}"')
 _COPIA_SIN_CONEXION = re.compile(r"CACHE='mitopia-clasica-[0-9a-f]+'")
 _VERSION_EN_EL_LEEME = re.compile(r'\(v\d+\.\d+\)')
+
+
+class NoSePuedeCerrar(Exception):
+    """El revisor de coherencia encontró algo mal en el sitio."""
 
 
 def configura(argumentos) -> None:
@@ -86,11 +99,6 @@ def pon_la_clave_de_los_retratos(portal: str, version: str) -> str:
     return _uno(_CLAVE_DE_RETRATOS, '"a%s"' % version.replace('.', ''), portal, 'clave de los retratos')
 
 
-def pon_la_version_en_el_portal(portal: str, version: str) -> str:
-    """La versión en el pie y en la clave de los retratos: el cierre de una versión que trae dibujos nuevos."""
-    return pon_la_clave_de_los_retratos(pon_la_version_en_el_pie(portal, version), version)
-
-
 def pon_el_manifiesto(sitio: Sitio, entran: list[str]) -> str:
     """Pone al día sw.js y devuelve la huella de la versión (cambia si cambia cualquier archivo del manifiesto)."""
     huella = ''
@@ -123,26 +131,41 @@ def llena_la_noticia(plantilla: str, version: str, fecha: str, hora: str) -> str
     return plantilla.strip().format(id='n' + version.replace('.', '-'), fecha=fecha, hora=hora)
 
 
+def revisa_la_coherencia(sitio: Sitio, revisor=REVISOR) -> None:
+    """Lanza ``NoSePuedeCerrar``, con todo lo que hay que arreglar, si el revisor encuentra algo."""
+    revision = subprocess.run([sys.executable, '-I', *revisor, '--sitio', sitio.raiz], capture_output=True, text=True, encoding='utf-8')
+    if revision.returncode:
+        raise NoSePuedeCerrar('la versión no se cerró:\n' + revision.stdout + revision.stderr)
+
+
+def la_mas_alta(sitio: Sitio, version: str) -> str:
+    """La versión que dice el sitio al cerrar ``version``: si ya tenía una mayor, se queda esa y el número nunca baja."""
+    ya_dice = json.loads(sitio.lee('version.json'))['version'] if sitio.existe('version.json') else version
+    return max(version, ya_dice, key=lambda una: tuple(map(int, una.split('.'))))
+
+
 def cierra(sitio: Sitio, de_la_version: dict, noticia: str, retratos_nuevos: bool) -> str:
-    """Cierra la versión en el sitio y devuelve su huella.
+    """Cierra la versión en el sitio y devuelve su huella. Antes pasa por el revisor de coherencia.
 
     ``de_la_version`` es el contenido de un ``datos/version.json``: «version», «noticias_en_la_portada» y
     «al_manifiesto» (patrones de los archivos nuevos que entran a la copia sin conexión).
     ``retratos_nuevos``: la versión cambia dibujos con los que se arman los retratos de las criaturas, así que
     los retratos que cada navegador tiene guardados dejan de valer.
     """
-    version = de_la_version['version']
-    en_el_portal = pon_la_version_en_el_portal if retratos_nuevos else pon_la_version_en_el_pie
+    revisa_la_coherencia(sitio)
+    del_sitio = la_mas_alta(sitio, de_la_version['version'])
     sitio.cambia('noticias.html', lambda html: pon_la_noticia(html, noticia))
     sitio.cambia('index.html', lambda html: pon_la_noticia(html, noticia, de_la_version['noticias_en_la_portada']))
     al_manifiesto = list(de_la_version['al_manifiesto'])
     if sitio.existe(heraldo.NOVEDADES):
         heraldo.al_dia(sitio)
         al_manifiesto += heraldo.AL_MANIFIESTO
-    sitio.cambia('portal.js', lambda portal: en_el_portal(portal, version))
-    sitio.cambia('LEEME.txt', lambda leeme: _VERSION_EN_EL_LEEME.sub('(v%s)' % version, leeme, count=1))
+    sitio.cambia('portal.js', lambda portal: pon_la_version_en_el_pie(portal, del_sitio))
+    if retratos_nuevos:
+        sitio.cambia('portal.js', lambda portal: pon_la_clave_de_los_retratos(portal, de_la_version['version']))
+    sitio.cambia('LEEME.txt', lambda leeme: _VERSION_EN_EL_LEEME.sub('(v%s)' % del_sitio, leeme, count=1))
     huella = pon_el_manifiesto(sitio, al_manifiesto)
-    sitio.escribe('version.json', json.dumps({'version': version, 'huella': huella}))
+    sitio.escribe('version.json', json.dumps({'version': del_sitio, 'huella': huella}))
     return huella
 
 

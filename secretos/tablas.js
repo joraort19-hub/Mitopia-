@@ -198,11 +198,11 @@ export const LUGARES = {
   "enFrase": "el Correo",
   "pagina": "jugadores.html"
  },
- "curiosidades": {
+ "farmacia": {
   "tierra": "isla",
   "nombre": "Farmacia",
   "enFrase": "la Farmacia",
-  "pagina": "curiosidades.html"
+  "pagina": "farmacia.html"
  },
  "jardin": {
   "tierra": "isla",
@@ -358,7 +358,7 @@ export const LUGARES = {
   "tierra": "aurora",
   "nombre": "Nevería Copo Dulce",
   "enFrase": "la Nevería Copo Dulce",
-  "pagina": "mercado-2.html?en=aurora-neveria-copo-dulce"
+  "pagina": "puesto.html?en=aurora-neveria-copo-dulce"
  },
  "aurora-pinata-del-dia": {
   "tierra": "aurora",
@@ -370,13 +370,13 @@ export const LUGARES = {
   "tierra": "aurora",
   "nombre": "Raspados del Polo",
   "enFrase": "los Raspados del Polo",
-  "pagina": "mercado-3.html?en=aurora-raspados-del-polo"
+  "pagina": "puesto.html?en=aurora-raspados-del-polo"
  },
  "aurora-ropa-de-invierno": {
   "tierra": "aurora",
   "nombre": "Tienda de Ropa de invierno",
   "enFrase": "la tienda de Ropa de invierno",
-  "pagina": "boutique.html?en=aurora-ropa-de-invierno"
+  "pagina": "puesto.html?en=aurora-ropa-de-invierno"
  },
  "aurora-taller-de-juguetes": {
   "tierra": "aurora",
@@ -412,13 +412,13 @@ export const LUGARES = {
   "tierra": "caldera",
   "nombre": "Faroles de Chispa",
   "enFrase": "los Faroles de Chispa",
-  "pagina": "curiosidades.html?en=caldera-faroles-de-chispa"
+  "pagina": "puesto.html?en=caldera-faroles-de-chispa"
  },
  "caldera-fonda-del-fogon": {
   "tierra": "caldera",
   "nombre": "Fonda del Fogón",
   "enFrase": "la Fonda del Fogón",
-  "pagina": "mercado.html?en=caldera-fonda-del-fogon"
+  "pagina": "puesto.html?en=caldera-fonda-del-fogon"
  },
  "caldera-grutas-de-cuarzo": {
   "tierra": "caldera",
@@ -436,19 +436,19 @@ export const LUGARES = {
   "tierra": "caldera",
   "nombre": "Sastrería de Tuercas",
   "enFrase": "la Sastrería de Tuercas",
-  "pagina": "boutique.html?en=caldera-sastreria-de-tuercas"
+  "pagina": "puesto.html?en=caldera-sastreria-de-tuercas"
  },
  "caldera-taller-del-hojalatero": {
   "tierra": "caldera",
   "nombre": "Taller del Hojalatero",
   "enFrase": "el Taller del Hojalatero",
-  "pagina": "bazar.html?en=caldera-taller-del-hojalatero"
+  "pagina": "puesto.html?en=caldera-taller-del-hojalatero"
  },
  "cempasuchil-botica-de-pociones": {
   "tierra": "cempasuchil",
   "nombre": "Botica de pociones",
   "enFrase": "la Botica de pociones",
-  "pagina": "curiosidades.html?en=cempasuchil-botica-de-pociones"
+  "pagina": "puesto.html?en=cempasuchil-botica-de-pociones"
  },
  "cempasuchil-casa-chueca": {
   "tierra": "cempasuchil",
@@ -460,7 +460,7 @@ export const LUGARES = {
   "tierra": "cempasuchil",
   "nombre": "Dulcería Calaverita",
   "enFrase": "la Dulcería Calaverita",
-  "pagina": "mercado-2.html?en=cempasuchil-dulceria-calaverita"
+  "pagina": "puesto.html?en=cempasuchil-dulceria-calaverita"
  },
  "cempasuchil-mariachi-del-mas-alla": {
   "tierra": "cempasuchil",
@@ -490,7 +490,7 @@ export const LUGARES = {
   "tierra": "cempasuchil",
   "nombre": "Tianguis de la Ofrenda",
   "enFrase": "el Tianguis de la Ofrenda",
-  "pagina": "mercado.html?en=cempasuchil-tianguis-de-la-ofrenda"
+  "pagina": "puesto.html?en=cempasuchil-tianguis-de-la-ofrenda"
  },
  "coralina-acuario-de-perlas": {
   "tierra": "coralina",
@@ -538,7 +538,7 @@ export const LUGARES = {
   "tierra": "coralina",
   "nombre": "Taller submarino",
   "enFrase": "el Taller submarino",
-  "pagina": "pinceles.html?en=coralina-taller-submarino"
+  "pagina": "puesto.html?en=coralina-taller-submarino"
  },
  "draco-barrio-de-las-gargolas": {
   "tierra": "draco",
@@ -568,7 +568,7 @@ export const LUGARES = {
   "tierra": "draco",
   "nombre": "Forja de cristales",
   "enFrase": "la Forja de cristales",
-  "pagina": "bazar.html?en=draco-forja-de-cristales"
+  "pagina": "puesto.html?en=draco-forja-de-cristales"
  },
  "draco-puerto-de-dirigibles": {
   "tierra": "draco",
@@ -652,7 +652,7 @@ export const LUGARES = {
   "tierra": "heroes",
   "nombre": "Puerto Viejo",
   "enFrase": "el Puerto Viejo",
-  "pagina": "mercado.html?en=heroes-puerto-viejo"
+  "pagina": "puesto.html?en=heroes-puerto-viejo"
  },
  "heroes-templo-de-las-musas": {
   "tierra": "heroes",
@@ -664,7 +664,7 @@ export const LUGARES = {
   "tierra": "oasis",
   "nombre": "Bazar del Oasis",
   "enFrase": "el Bazar del Oasis",
-  "pagina": "bazar.html?en=oasis-bazar-del-oasis"
+  "pagina": "puesto.html?en=oasis-bazar-del-oasis"
  },
  "oasis-caravana-errante": {
   "tierra": "oasis",

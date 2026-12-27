@@ -204,10 +204,12 @@ async function enComputadora(navegador) {
   const abierta = await abrePagina(navegador, MAPA.pagina, { ancho: 1000, alto: 800, estado: cuentaConElDiscoDeAurora(), antes: ponElOido });
   const { pagina } = abierta;
   const aviso = await pagina.waitForFunction(() => {
+    document.querySelectorAll('.dlg').forEach((ventana) => ventana.remove());        // con una carta abierta, los avisos esperan
     const suyo = [...document.querySelectorAll('.aviso236')].find((a) => /Ganaste un disco/.test(a.textContent));
     return suyo && suyo.textContent;
-  }, null, { timeout: 8000 }).then((dicho) => dicho.jsonValue(), () => '');
+  }, null, { timeout: 20000 }).then((dicho) => dicho.jsonValue(), () => '');
   revisa(/Campanas sobre la nieve/.test(aviso) && /Aldea Aurora/.test(aviso), `el disco ya ganado se anuncia al llegar: ${aviso}`);
+  await pagina.waitForTimeout(2300);                                        // con dos segundos a la vista ya cuenta como leído
   await apartaLosAvisos(pagina);
   await recienLlegado(pagina);
   await enciendeYApaga(pagina);

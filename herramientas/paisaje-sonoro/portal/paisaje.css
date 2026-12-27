@@ -48,7 +48,6 @@ button .disco-estado{font-weight:700}
 .gira .disco-vinilo{right:-34px;animation:disco-gira 3.6s linear infinite}
 .disco.falta .disco-tapa{background:none;box-shadow:0 0 0 2px var(--disco) inset;opacity:.55}
 .disco.falta .escudo{filter:grayscale(1);opacity:.6}
-.a236-ic .disco-vinilo{width:40px;height:40px}
 @keyframes disco-gira{to{transform:rotate(1turn)}}
 /* Mientras suena un disco, del cuarto salen notas. */
 .disco-nota{display:none}

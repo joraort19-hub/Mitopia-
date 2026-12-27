@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+  <!-- Algo se atoró: a Rulito se le trabaron dos engranes con una hoja.
+       El Mitpet es el dibujo de JROV tal cual (img/especies); aquí solo se le pone al lado lo que explica qué pasa. -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="oro" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd968"/><stop offset="1" stop-color="#f0a63a"/></linearGradient>
+    <linearGradient id="lila" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9b8ff"/><stop offset="1" stop-color="#9c84ea"/></linearGradient>
+    <linearGradient id="hoja" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#9be07a"/><stop offset="1" stop-color="#4fb35a"/></linearGradient>
+  </defs>
+  <ellipse cx="248" cy="330" rx="206" ry="20" fill="#e6e2f7"/>
+  <!-- el blanco de los ojos es transparente en su dibujo: detrás va blanco para que también se vea bien de noche -->
+  <g fill="#fffdf8"><ellipse cx="185" cy="147" rx="15" ry="13"/><ellipse cx="238" cy="142" rx="11" ry="13"/></g>
+  <image href="../../../img/especies/rulito.webp" x="48" y="40" width="236" height="295"/>
+  <!-- engranes -->
+  <g stroke="#5b3417" stroke-width="5">
+    <path d="M450.0 167.6L460.9 170.7L458.7 181.4L447.5 180.0L441.5 189.0L447.0 198.9L437.9 204.9L430.9 195.9L420.4 198.0L417.3 208.9L406.6 206.7L408.0 195.5L399.0 189.5L389.1 195.0L383.1 185.9L392.1 178.9L390.0 168.4L379.1 165.3L381.3 154.6L392.5 156.0L398.5 147.0L393.0 137.1L402.1 131.1L409.1 140.1L419.6 138.0L422.7 127.1L433.4 129.3L432.0 140.5L441.0 146.5L450.9 141.0L456.9 150.1L447.9 157.1Z" fill="url(#lila)"/><circle cx="420" cy="168" r="11" fill="#fff8ea"/>
+    <path d="M421.9 246.6L437.0 250.1L435.2 265.4L419.6 265.2L412.4 279.4L421.7 291.8L410.5 302.4L398.7 292.3L384.0 298.5L383.2 314.0L367.8 314.9L365.3 299.6L350.0 294.9L339.4 306.2L327.1 297.0L335.0 283.7L326.3 270.3L310.9 272.2L307.4 257.2L322.0 252.0L324.0 236.2L310.9 227.7L317.9 214.0L332.4 219.4L344.1 208.5L339.6 193.7L353.7 187.6L361.3 201.2L377.3 200.3L383.4 186.0L398.1 190.5L395.2 205.7L408.0 215.3L421.8 208.3L430.3 221.2L418.3 231.0Z" fill="url(#oro)"/><circle cx="372" cy="250" r="19" fill="#fff8ea"/>
+  </g>
+  <path d="M337 226a42 42 0 0 1 20-16" fill="none" stroke="#fff" stroke-width="5" opacity=".75"/>
+  <!-- la hoja que los traba -->
+  <g transform="rotate(-24 404 206)" stroke="#5b3417" stroke-width="4.5">
+    <path d="M368 206c12-24 48-30 74-8-22 26-58 28-74 8z" fill="url(#hoja)"/>
+    <path d="M358 212c18-8 44-12 68-12" fill="none"/>
+  </g>
+  <!-- chispas -->
+  <g stroke="#ff7fab" stroke-width="6" fill="none"><path d="M350 146l-13-18M374 134l-2-22M332 170l-20-8"/></g>
+  </g>
+</svg>

@@ -80,7 +80,7 @@ function $menuCompleto(tira, boton, hayCuenta) {
     nueva.setAttribute("aria-label", "Menú de Mitopía");
     nueva.innerHTML = '<div class="menu-cab"><h2>Menú</h2><button type="button" class="chico gris" id="cierra-menu">Cerrar</button></div>' +
       '<form class="menu-busca" action="buscar.html" method="get" role="search"><input type="search" name="q" placeholder="Buscar en Mitopía…" aria-label="Buscar en Mitopía"><button class="azul" aria-label="Buscar">' + N("lupa") + "</button></form>" +
-      '<p class="menu-cuenta">' + cuenta() + "</p>" + secciones();
+      '<p class="menu-cuenta">' + cuenta() + "</p>" + $conexionEnElMenu() + secciones();
     U.appendChild(nueva);
     raiz.classList.add(ABIERTO);
     boton.setAttribute("aria-expanded", "true");
@@ -135,7 +135,7 @@ function $barraDeAbajo() {
   barra.innerHTML = $pestanasDeAbajo(hayCuenta).map(function (pestana) {
     var esMenu = pestana.va === "#menu";
     return '<a href="' + pestana.va + '"' + (esMenu ? ' id="abre-menu" role="button"' : ' data-paginas="' + pestana.paginas.join(" ") + '"') + ">" +
-      N(pestana.icono, "g") + "<span>" + pestana.nombre + "</span></a>";
+      (pestana.va === "criatura.html" ? $caraEnLaBarra(N(pestana.icono, "g")) : N(pestana.icono, "g")) + "<span>" + pestana.nombre + "</span></a>";
   }).join("");
   U.appendChild(barra);
 

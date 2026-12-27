@@ -7,7 +7,7 @@
 
    Usa del portal: c, x, h, $tt, _, A, R, z, p, O, b, q, D, X, K, ne, ke, xe, qe, se, Te, fe, W, ft, je, fa, kt, Le, S, M,
    lo que publican MITOPIA_V236 (tarjetas de aviso) y MITOPIA_V237 (vínculo y gustos), y el medidor del día de los
-   juegos ($medidorCuentas y $topeDelDia, de la v26.8). */
+   juegos ($medidorCuentas y $topeDelDia, de la v26.8) y las tiendas ($surtido, de la v27.2). */
 
 /* La señal de que este sitio ya da uso a los objetos de colección: existe en todas las páginas desde que corre el
    portal. Los módulos de la carpeta tesoros/ se cuelgan de este mismo nombre cuando se descargan. */
@@ -171,6 +171,13 @@ function $tesoros() {
       guarda: function () { return Le(); },
       hoy: D, azar: X, escapa: b, numero: q, uno: p, todos: O,
       icono: function (id, lado) { return K("acc", id, lado); },
+      /* Las tiendas que venden una pieza. Las legendarias no están siempre: llegan de una en una a la vitrina. */
+      tiendasDe: function (id) {
+        return $surtido.reglas.donde("acc", id).map(function (clave) {
+          var tienda = $surtido.reglas.tienda(clave);
+          return { nombre: tienda.nombre, tierra: $surtido.nombreDeTierra(tienda.tierra), enlace: $surtido.reglas.direccion(clave), deVezEnCuando: $surtido.reglas.venta("acc", id) === "leyenda" };
+        });
+      },
       retrato: ne, pintaRetratos: ke,
       /* El índice de la criatura que se está viendo (la de «?i=…» o la activa). */
       criaturaVista: xe,
@@ -244,7 +251,9 @@ function $tesoros() {
     empieza: function () {
       var grupos = x && c ? quePide() : [];
       return Promise.all(grupos.map(function (modulos) {
-        return pideModulos(modulos).catch(function (error) { console.error(error); });
+        return pideModulos(modulos).catch(function (error) {
+          if (modulos === DE_LA_PAGINA[_] && !M[_]) $laPaginaFallo(error); else console.error(error);
+        });
       }));
     }
   };

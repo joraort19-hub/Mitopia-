@@ -441,7 +441,7 @@ const laMudanza = async (pagina) => {
 const LEE_LA_MUDANZA = () => {
   const tarjeta = document.querySelector('aside.mudanza');
   if (!tarjeta) return null;
-  const retrato = tarjeta.querySelector('.mud-mitpet img[data-criatura]'), globo = document.querySelector('#comp .glo'), caja = tarjeta.getBoundingClientRect();
+  const retrato = tarjeta.querySelector('.mud-mitpet img[data-criatura]'), globo = document.querySelector('#rincon-avisos .ra-globo'), caja = tarjeta.getBoundingClientRect();
   return {
     clase: tarjeta.className.replace('mudanza ', ''),
     encabezado: tarjeta.querySelector('.mud-cab').textContent,
@@ -511,6 +511,7 @@ async function revisaLaMudanza(navegador) {
   revisa(festejo && festejo.clase === 'mud-escena mud-festejo' && /paso 2 de 6 cumplido$/.test(festejo.encabezado) && festejo.hechos === 2, `al cumplir el paso, el Mitpet lo festeja: ${JSON.stringify(festejo)}`);
   revisa(festejo && iguales(festejo.botones.map((boton) => boton[0]), ['mapa.html']), `y dice a dónde sigue: ${JSON.stringify(festejo && festejo.botones)}`);
   revisa(despues.guia.p === 2 && despues.monedas - antes.monedas === PREMIO_DE_UN_PASO, `el paso da sus ${PREMIO_DE_UN_PASO} Mitopuntos de siempre: de ${antes.monedas} a ${despues.monedas}, paso ${despues.guia.p}`);
+  await pagina.waitForSelector('.aviso236:has-text("La mudanza: paso 2 de 6")', { timeout: 20000 }).catch(() => { /* lo dice la revisión que sigue */ });
   const tarjetita = await pagina.evaluate(() => { const aviso = document.querySelector('.avisos236'); return aviso ? aviso.textContent : ''; });
   revisa(/La mudanza: paso 2 de 6/.test(tarjetita), `la tarjetita de premio habla de la mudanza: ${JSON.stringify(tarjetita.slice(0, 160))}`);
   await captura(pagina, 'mudanza-festejo');

@@ -58,7 +58,7 @@ CELULAR_CHICO = (360, 640)
 PAGINAS_CON_CRIATURAS = ('criatura.html', 'criaturas.html', 'cuarto.html', 'jardin.html', 'foto.html', 'index.html')
 PUESTO_ANTES = ({'cabeza': 'mago', 'cuello': 'o24_bufanda_de_nube_con_arcoiris'}, {'cabeza': 'flores'})
 PIEZAS = ['mago', 'flores', 'o24_corona_real', 'o24_peineta_floral']
-SASTRERIA = 'boutique.html?en=caldera-sastreria-de-tuercas'
+SASTRERIA = 'puesto.html?en=caldera-sastreria-de-tuercas'
 BUSQUEDAS = ('vestidor', 'boutique', 'corona', 'isla')
 
 SITIO = V256.parents[1]
@@ -102,7 +102,7 @@ def revisa_los_archivos() -> None:
     revisa('archivos: en el buscador, cada texto de búsqueda apunta a su página', not corridas, corridas[:4])
     clave = re.search(r'"ver":"([\d.]+)"', lee(next(SITIO.glob('datos.[0-9a-f]*.js')).name)).group(1)
     revisa('archivos: el catálogo se guarda en el navegador con la clave de la versión %s o una posterior' % VERSION,
-           float(clave) >= float(VERSION), clave)
+           [int(parte) for parte in clave.split('.')] >= [int(parte) for parte in VERSION.split('.')], clave)
 
     trabajador = lee('sw.js')
     manifiesto = parches.lee_tabla(trabajador, 'const MAN=')
@@ -520,7 +520,7 @@ RETRATOS_IGUALES = '''async puesto => { const criatura = { name: 'Prueba', speci
 RECUADRO_DE_ACCESORIOS = '''() => { const recuadro = [...document.querySelectorAll('main .caja')].find(caja => /^Accesorios/.test((caja.querySelector('h2') || {}).textContent || ''));
   return recuadro ? { titulo: recuadro.querySelector('h2').textContent, piezas: recuadro.querySelectorAll('.tarjeta').length, enlazadas: recuadro.querySelectorAll('a.tarjeta').length,
                       nota: (recuadro.querySelector('.nota') || {}).textContent || '' } : null; }'''
-ENCARGO_DE_PELUSI = '''() => { const texto = document.querySelector('main').innerText, desde = texto.indexOf('Pelusi · Boutique de Pelusi');
+ENCARGO_DE_PELUSI = '''() => { const texto = document.querySelector('main').innerText, desde = texto.indexOf('Pelusi · Tienda de Magia de Pelusi');
   return desde < 0 ? '' : texto.slice(desde, texto.indexOf('premio final', desde)); }'''
 VENTANA = "() => { const ventana = document.querySelector('.dlg'); return ventana ? { texto: ventana.innerText, enlaces: [...ventana.querySelectorAll('a[href]')].map(enlace => enlace.getAttribute('href')) } : null; }"
 
@@ -563,7 +563,7 @@ async def revisa_los_atuendos(taller: Chrome, ancho: int) -> None:
     await aparato.abre('encargos.html', 1500)
     encargo = await pagina.evaluate(ENCARGO_DE_PELUSI)
     revisa('atuendos%s: el encargo de Pelusi pide reunir piezas (ya no vestir) y avanza con las que se tienen' % en,
-           'El escaparate de la Boutique' in encargo and 'Reúne 3 accesorios en tu colección' in encargo
+           'El escaparate de Pelusi' in encargo and 'Reúne 3 accesorios en tu colección' in encargo
            and 'Paso 1 de 4' not in encargo and not re.search(r'vist|ponle|póngale', encargo, re.I), encargo)
 
     await aparato.abre('boutique-varios-1.html', 1800)
@@ -579,7 +579,7 @@ async def revisa_los_atuendos(taller: Chrome, ancho: int) -> None:
     letreros = await pagina.evaluate('''() => [...document.querySelectorAll('a[href*="sastreria"], area[href*="sastreria"]')].map(letrero => letrero.getAttribute('href'))''')
     await aparato.abre(SASTRERIA, 1500)
     lugar = await pagina.evaluate("() => ({ lugar: document.documentElement.dataset.lugar || '', recibe: (document.querySelector('.anf254') || {}).innerText || '' })")
-    revisa('atuendos%s: la Sastrería de Tuercas, que abría el Vestidor, abre la Boutique con su anfitrión' % en,
+    revisa('atuendos%s: la Sastrería de Tuercas, que abría el Vestidor, abre su propia tienda con su anfitrión' % en,
            letreros and set(letreros) == {SASTRERIA} and lugar['lugar'] == 'caldera-sastreria-de-tuercas' and 'te recibe' in lugar['recibe'], (letreros, lugar))
     revisa('atuendos%s: sin errores de JavaScript ni archivos que falten' % en,
            not aparato.errores and not aparato.faltan, (aparato.errores[:3], aparato.faltan[:3]))

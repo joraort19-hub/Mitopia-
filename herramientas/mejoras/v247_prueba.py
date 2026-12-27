@@ -31,8 +31,8 @@ async def main():
       y=await ev('(()=>{var b=[...document.querySelectorAll("button")].find(x=>/Guardar foto/.test(x.innerText));b.scrollIntoView({block:"center"});return [Math.round(scrollY),Math.round(b.getBoundingClientRect().top)]})()')
       await pg.wait_for_timeout(300);y=await ev('(()=>{var b=[...document.querySelectorAll("button")].find(x=>/Guardar foto/.test(x.innerText));return [Math.round(scrollY),Math.round(b.getBoundingClientRect().top)]})()')
       await ev('[...document.querySelectorAll("button")].find(x=>/Guardar foto/.test(x.innerText)).click()');await pg.wait_for_timeout(700)
-      r=await ev('(()=>{var a=document.getElementById("aviso"),b=[...document.querySelectorAll("button")].find(x=>/Guardar foto/.test(x.innerText)),q=a.getBoundingClientRect();return {pos:getComputedStyle(a).position,vis:!a.hidden&&q.top>=0&&q.bottom<=innerHeight,y:Math.round(scrollY),t:Math.round(b.getBoundingClientRect().top)}})()')
-      chk('%d: «Foto guardada» flota a la vista y nada se mueve'%w,r['pos']=='fixed' and r['vis'] and r['y']==y[0] and abs(r['t']-y[1])<=2,(y,r))
+      r=await ev('(()=>{var a=document.getElementById("aviso"),b=[...document.querySelectorAll("button")].find(x=>/Guardar foto/.test(x.innerText)),q=a.getBoundingClientRect();return {rincon:!!a.closest("#rincon-avisos"),vis:!a.hidden&&q.top>=0&&q.bottom<=innerHeight,y:Math.round(scrollY),t:Math.round(b.getBoundingClientRect().top)}})()')
+      chk('%d: «Foto guardada» flota a la vista y nada se mueve'%w,r['rincon'] and r['vis'] and r['y']==y[0] and abs(r['t']-y[1])<=2,(y,r))
       await pg.wait_for_timeout(7200);chk('%d: el aviso se va solo'%w,await ev('document.getElementById("aviso").hidden'))
       # acción que vuelve a la misma página: te deja donde estabas
       await ev('(()=>{var c=MITOPIA_V244.estado();c.inv.manzana=(c.inv.manzana|0)+4;MITOPIA_V236.guarda()})()')

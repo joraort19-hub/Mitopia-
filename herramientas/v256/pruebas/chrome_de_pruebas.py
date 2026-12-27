@@ -14,7 +14,9 @@ ALTO_DE_CELULAR, ALTO_DE_COMPUTADORA = 780, 850
 ANCHO_CON_RATON = 1000                                                # de aquí hacia arriba, computadora
 
 # Lo que tapa la página al llegar (cartas de bienvenida, tarjetitas de premio): se aparta para tocar lo de abajo.
-APARTA_LOS_AVISOS = 'document.querySelectorAll(".dlg, .avisos236").forEach(aviso => aviso.remove())'
+# El rincón de avisos (v27.4) se esconde entero: si solo se vaciara, sacaría los que están en la fila.
+APARTA_LOS_AVISOS = '''() => { document.querySelectorAll('.dlg').forEach(ventana => ventana.remove());
+  const rincon = document.querySelector('#rincon-avisos'); if (rincon) rincon.style.display = 'none'; }'''
 # Mientras una página se funde en la siguiente (`@view-transition`), el navegador no le pasa los toques a ninguna de las dos.
 YA_SE_FUNDIO = "() => !document.getAnimations().some(({ effect }) => (effect.pseudoElement || '').startsWith('::view-transition'))"
 # La hora del día que ve la página, fija, para probar el día y la noche sin esperar a que anochezca.

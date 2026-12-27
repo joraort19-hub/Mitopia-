@@ -23,7 +23,7 @@ async def el_reglamento_sin_cuenta(e: Escenario) -> None:
     await visita.abre('reglamento.html', 2500)
     revisa('sin cuenta se puede leer el Reglamento', visita.pagina.url.endswith('/reglamento.html'), visita.pagina.url)
     revisa('son diez reglas', await visita.pagina.locator('.regl-tronco li').count() == 10)
-    revisa('«Tus reportes» explica qué saldrá ahí', 'Conectar mi cuenta' in await visita.ve('#tus-reportes-dyn'), await visita.ve('#tus-reportes-dyn'))
+    revisa('«Tus reportes» explica qué saldrá ahí', await dice(visita, '#tus-reportes-dyn', 'la respuesta de cada reporte', 'Entrar o crear cuenta'), await visita.ve('#tus-reportes-dyn'))
     sobra = await visita.pagina.evaluate(SOBRA_A_LO_ANCHO)
     revisa('en el celular nada se sale de la pantalla', sobra <= 0, sobra)
     await visita.abre('buscar.html?q=reportar', 2500)
@@ -92,6 +92,7 @@ async def jrov_contesta(e: Escenario, jrov: Dispositivo) -> None:
 async def luna_lee_la_respuesta(e: Escenario, luna: Dispositivo) -> None:
     pagina = luna.pagina
     await e.abre(luna, 'mapa.html')
+    await pagina.wait_for_selector('.nube-respuesta', timeout=30_000)      # hace fila detrás de los premios del día
     tarjeta = await luna.ve('.nube-respuesta')
     revisa('la respuesta le llega en la página donde está', 'Contestamos tu reporte sobre Sol' in tarjeta and 'tomamos medidas' in tarjeta, tarjeta)
     await captura(luna, '04-respuesta-pc', entera=False)

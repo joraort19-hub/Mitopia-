@@ -2,7 +2,7 @@
 # Gran Colección y estatua, títulos, Mundo vivo, portada, instalar con QR, clubes sin conexión.
 import asyncio,sys,json,re
 sys.path.insert(0,'/root/w/volver')
-from prueba import ctx_,O
+from prueba import ctx_,O,lee_avisos
 from playwright.async_api import async_playwright
 ok=[];mal=[]
 def chk(n,c,info=''):
@@ -112,7 +112,7 @@ async def main():
     await p2.goto(O+'/ciudad-caldera.html');await p2.wait_for_timeout(1500)
     m=await p2.evaluate('MITOPIA_V240.m()')
     chk('hora dorada: propina y fama doble',m['propD'].get('caldera') and (m['fama'].get('caldera')|0)==20,(hd,m['fama'],m['propD']))
-    chk('hora dorada: aviso','Hora dorada' in await p2.evaluate('[...document.querySelectorAll(".avisos236")].map(e=>e.innerText).join(" ")'))
+    chk('hora dorada: aviso','Hora dorada' in await lee_avisos(p2))
     # 11) noche de Gemínidas (14 de diciembre, 10 de la noche)
     c3,p3=await nueva(reloj(2026,12,14,22))
     await p3.goto(O+'/mapa.html');await p3.wait_for_timeout(1200)

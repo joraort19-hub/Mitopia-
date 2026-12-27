@@ -17,10 +17,15 @@ const conComas = (numero) => Number(numero).toLocaleString('en-US');
 /**
  * El módulo, armado como dentro de portal.js: recibe lo que ahí toma del portal (p, b, q, x) y `window`.
  * `nube` hace de MITOPIA_NUBE245: { conexion (o null si no hay), tablas: lo que contesta el servidor cada vez }.
+ * MITOPIA_ESTADO (v27.4) es quien dibuja la tarjeta de «algo falló»: aquí solo escribe su texto y guarda cómo reintentar.
  */
 function monta({ hayCuenta = true, conexion = { n: { on() {} } }, tablas = [] } = {}) {
-  const caja = { innerHTML: '<p>de fábrica</p>' };
+  const caja = {
+    innerHTML: '<p>de fábrica</p>',
+    insertAdjacentHTML(donde, html) { this.innerHTML = html + this.innerHTML; },
+  };
   const pedidas = [];
+  const reintenta = [];
   const ventana = {
     MITOPIA_NUBE245: {
       nube: async () => conexion,
@@ -32,10 +37,15 @@ function monta({ hayCuenta = true, conexion = { n: { on() {} } }, tablas = [] } 
       },
     },
   };
+  const tarjeta = (enCaja, opciones) => {
+    enCaja.innerHTML = opciones.titulo + '. ' + opciones.texto;
+    reintenta.push(opciones.alReintentar);
+  };
+  const estado = { sinMundo: tarjeta, fallo: (enCaja, error, opciones) => tarjeta(enCaja, opciones) };
   const busca = (selector) => (selector === '#escalada-dyn' ? caja : null);
-  const modulo = new Function('p', 'b', 'q', 'x', 'window', recurso('escalada.portal.js') + '\nreturn { $escalada, $juegosDelSalonCon };')(
-    busca, escapa, conComas, hayCuenta ? 'cuenta-1' : '', ventana);
-  return { ...modulo, caja, pedidas };
+  const modulo = new Function('p', 'b', 'q', 'x', 'window', 'MITOPIA_ESTADO', recurso('escalada.portal.js') + '\nreturn { $escalada, $juegosDelSalonCon };')(
+    busca, escapa, conComas, hayCuenta ? 'cuenta-1' : '', ventana, estado);
+  return { ...modulo, caja, pedidas, reintenta };
 }
 
 /** Deja correr las promesas pendientes (la conexión, la tabla). */
@@ -106,16 +116,22 @@ test('quien no ha subido hoy lo sabe, y una tabla vacía invita a estrenarla', a
   assert.doesNotMatch(vacia.caja.innerHTML, /<table/);
 });
 
-test('sin conexión con el Mundo en línea lo dice, sin tabla', async () => {
+test('sin conexión con el Mundo en línea lo dice, sin tabla, y ofrece reintentar', async () => {
   const sinNube = monta({ conexion: null });
   sinNube.$escalada().pagina('escalada');
   await unMomento();
-  assert.match(sinNube.caja.innerHTML, /No se pudo traer la tabla de hoy/);
+  assert.match(sinNube.caja.innerHTML, /No llegó la tabla de hoy/);
 
-  const servidorCaido = monta({ tablas: [] });
+  const respuestas = [];
+  const servidorCaido = monta({ tablas: respuestas });
   servidorCaido.$escalada().pagina('escalada');
   await unMomento();
-  assert.match(servidorCaido.caja.innerHTML, /No se pudo traer la tabla de hoy/);
+  assert.match(servidorCaido.caja.innerHTML, /No llegó la tabla de hoy/);
+
+  respuestas.push(TABLA);
+  servidorCaido.reintenta[0]();
+  await unMomento();
+  assert.match(servidorCaido.caja.innerHTML, /3 jugadores han subido/);
 });
 
 test('cada escalada que el servidor anota vuelve a pintar la tabla; si no la valida, lo avisa', async () => {

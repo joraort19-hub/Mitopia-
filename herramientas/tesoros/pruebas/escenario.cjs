@@ -1,7 +1,7 @@
 // Lo que comparten las pruebas de navegador de los tesoros: la cuenta de prueba con una colección de objetos, cómo
 // cambiar su partida antes de abrir una página y cómo revisar que una página quedó bien puesta.
 //
-// Las pruebas se corren una por una:  node herramientas/tesoros/pruebas/<prueba>.cjs [--capturas <carpeta>]
+// Las pruebas se corren una por una:  node herramientas/tesoros/pruebas/<prueba>.cjs [--capturas <carpeta>] [--pantalla computadora|celular]
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -20,7 +20,7 @@ const argumento = (nombre) => {
   const lugar = process.argv.indexOf(nombre);
   return lugar > 0 ? process.argv[lugar + 1] : '';
 };
-const CAPTURAS = argumento('--capturas');
+const CAPTURAS = argumento('--capturas'), SOLO = argumento('--pantalla');
 
 /** Cambia la partida guardada de la cuenta de prueba: `cambia(partida, dato)` corre en el navegador. */
 function cambiaLaPartida(pagina, cambia, dato) {
@@ -148,7 +148,7 @@ async function botonesAlDedo(pagina, selector, donde) {
 async function corre(nombre, prueba) {
   const navegador = await abreNavegador();
   let fallas = 0;
-  for (const pantalla of Object.keys(PANTALLAS)) {
+  for (const pantalla of Object.keys(PANTALLAS).filter((una) => !SOLO || una === SOLO)) {
     try {
       const errores = await prueba(navegador, pantalla);
       assert.deepEqual(errores, [], `${pantalla}: la página dejó errores en la consola`);

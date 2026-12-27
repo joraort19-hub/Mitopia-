@@ -44,7 +44,7 @@
     var datos = window.MDAT || DATOS, x, t;
     if (que === "juego") { x = (datos.juegos || {})[cual.id]; t = x && ["juego-" + cual.id, "juegos/" + cual.id, x[0], "Juego en 3D"]; }
     if (que === "tierra") { x = (datos.tierras || {})[cual.id]; t = x && (cual.id === "isla" ? ["isla", "isla-480", x, "Una tierra por visitar"] : ["ciudad-" + cual.id, "ciudad-" + cual.id + "-480", x, "Una tierra por visitar"]); }
-    if (que === "tienda") { x = (datos.tiendas || {})[cual.id]; t = x && [cual.id, "tenderos22/" + x[1] + "-retrato", x[0], "Una tienda por visitar"]; }
+    if (que === "tienda") { x = (datos.tiendas || {})[cual.id]; t = x && [cual.id, x[1], x[0], "Una tienda por visitar"]; }
     if (!t) return null;
     var enlace = crea("a", "hoy-tarjeta"), dibujo = crea("img"), letras = crea("span");
     enlace.href = t[0] + ".html";

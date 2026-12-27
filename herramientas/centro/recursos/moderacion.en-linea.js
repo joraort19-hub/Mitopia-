@@ -19,7 +19,7 @@
     p.then(function (nuevas) { if (nuevas.length) muestraLaRespuesta(nuevas); }).catch(function () {});
   }
   function muestraLaRespuesta(nuevas) {
-    var r = nuevas[0], otras = nuevas.length - 1, c = el("aside", "nube-respuesta"); c.setAttribute("role", "status");
+    var r = nuevas[0], otras = nuevas.length - 1, c = el("aside", "nube-respuesta ra-tarjeta"); c.setAttribute("role", "status");
     var cara = el("img"); cara.src = "img/tenderos22/centro-retrato.webp"; cara.alt = ""; cara.width = cara.height = 56; c.appendChild(cara);
     var d = el("div"); c.appendChild(d);
     d.appendChild(el("b", null, "Contestamos tu reporte" + (r.sobre ? " sobre " + texto(r.sobre, 20) : "")));
@@ -27,6 +27,6 @@
     if (otras) d.appendChild(el("p", null, "Y hay " + otras + (otras === 1 ? " respuesta más." : " respuestas más.")));
     var botones = el("p", "nube-respuesta-botones"), ya = el("button", "btn chico verde-b", "Entendido"), ver = el("a", null, "Ver mis reportes");
     ya.type = "button"; ver.href = "reglamento.html#tus-reportes"; botones.appendChild(ya); botones.appendChild(ver); d.appendChild(botones);
-    ya.addEventListener("click", function () { leiMisRespuestas(); c.remove(); });
-    document.body.appendChild(c);
+    ya.addEventListener("click", function () { leiMisRespuestas(); window.MITOPIA_AVISOS.quita(c); });
+    window.MITOPIA_AVISOS.mensaje(c);
   }

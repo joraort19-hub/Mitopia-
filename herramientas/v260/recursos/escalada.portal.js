@@ -16,7 +16,7 @@ function $escalada() {
 
   var CARGANDO = '<p class="centro mini">Cargando la tabla de hoy…</p>';
   var PIDE_CUENTA = '<p class="nota">Con tu cuenta, tu mejor escalada del día entra a esta tabla y compites con todos.</p>';
-  var SIN_CONEXION = '<p class="nota">No se pudo traer la tabla de hoy. Revisa tu conexión con el Mundo en línea; puedes subir igual, pero esa escalada no entrará a la tabla.</p>';
+  var SIN_LA_TABLA = { titulo: "No llegó la tabla de hoy", texto: "Puedes subir igual, pero sin conexión esa escalada no entrará a la tabla.", chica: true };
   var NO_ENTRO = '<p class="aviso mal">El servidor no pudo validar tu última escalada, así que no entró a la tabla.</p>';
 
   /* «2026-12-26» → «26 de diciembre». */
@@ -49,8 +49,9 @@ function $escalada() {
   function trae(caja, conexion, antes) {
     return window.MITOPIA_NUBE245.rpc(conexion, "escalada_tabla", {}).then(function (datos) {
       caja.innerHTML = antes + tablaDelDia(datos);
-    }, function () {
-      caja.innerHTML = antes + SIN_CONEXION;
+    }, function (error) {
+      MITOPIA_ESTADO.fallo(caja, error, Object.assign({ alReintentar: function () { trae(caja, conexion, antes); } }, SIN_LA_TABLA));
+      caja.insertAdjacentHTML("afterbegin", antes);
     });
   }
 
@@ -62,7 +63,7 @@ function $escalada() {
       if (!x) { caja.innerHTML = PIDE_CUENTA; return; }
       caja.innerHTML = CARGANDO;
       window.MITOPIA_NUBE245.nube().then(function (conexion) {
-        if (!conexion) { caja.innerHTML = SIN_CONEXION; return; }
+        if (!conexion) { MITOPIA_ESTADO.sinMundo(caja, Object.assign({ alReintentar: function () { $escalada().pagina(juego); } }, SIN_LA_TABLA)); return; }
         trae(caja, conexion, "");
         conexion.n.on("record", function (anotada) { trae(caja, conexion, anotada && anotada.ok ? "" : NO_ENTRO); });
       });

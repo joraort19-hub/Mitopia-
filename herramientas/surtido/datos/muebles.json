@@ -1,0 +1,17 @@
+{
+ "_": "Las piezas del cuarto se venden en la tienda de su familia; si su familia no tiene, en el puesto de su tierra. «piezas» manda sobre la familia y dice por qué: la Biblia de Mitopía lo cuenta.",
+ "familias": {
+  "Jardín, huerto y terraza": "jardin",
+  "Mueblería": "cuarto",
+  "Casa de autor": "cuarto",
+  "Autómatas y juguetes de colección": "cuarto",
+  "Alta cocina de colección": "cuarto",
+  "Instrumentos que suenan": "cuarto"
+ },
+ "piezas": {
+  "n246_carta_grulla_de_san_valentin": ["biblioteca", "Es una carta de papel doblado, y el papel se compra en la Librería."],
+  "n246_carroza_de_petalos_de_primaver": ["jardin", "Está hecha de pétalos, y las flores se compran en la Floristería."],
+  "n246_pastel_del_aniversario_de_mito": ["dulce-villa-dulce", "Es un pastel de Villa Dulce, y en esa tienda se hornean los de su tierra."],
+  "n246_caldero_de_calabaza_burbujeant": ["cempasuchil-botica-de-pociones", "Es un caldero, y las pociones se preparan en la Botica."]
+ }
+}
