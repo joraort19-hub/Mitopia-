@@ -1,4 +1,4 @@
-"""Geometría sobre una rejilla de pixeles: líneas quebradas, cajas, elipses y cauces.
+"""Geometría sobre una rejilla de pixeles: líneas quebradas, cajas, elipses, polígonos y cauces.
 
 Las recetas hablan en las medidas de la ilustración base (las mismas de los ``<area>`` de la página); aquí se
 contesta, para cada pixel de una imagen de cualquier tamaño, qué le toca de cada figura.
@@ -31,6 +31,26 @@ def en_caja(xs: np.ndarray, ys: np.ndarray, caja: list[float]) -> np.ndarray:
 def en_elipse(xs: np.ndarray, ys: np.ndarray, elipse: list[float]) -> np.ndarray:
     centro_x, centro_y, radio_x, radio_y = elipse
     return ((xs - centro_x) / radio_x) ** 2 + ((ys - centro_y) / radio_y) ** 2 <= 1
+
+
+def en_poligono(xs: np.ndarray, ys: np.ndarray, esquinas: list[list[float]]) -> np.ndarray:
+    """Dentro del polígono cerrado que forman esas esquinas: el rayo hacia la derecha cruza sus lados un número impar de veces."""
+    dentro = np.zeros(xs.shape, dtype=bool)
+    for (ax, ay), (bx, by) in zip(esquinas, esquinas[1:] + esquinas[:1]):
+        if ay == by:
+            continue
+        cruza_la_altura = (ys >= min(ay, by)) & (ys < max(ay, by))
+        dentro ^= cruza_la_altura & (xs < ax + (ys - ay) * (bx - ax) / (by - ay))
+    return dentro
+
+
+FORMAS = {'caja': en_caja, 'elipse': en_elipse, 'poligono': en_poligono}
+
+
+def en_la_figura(xs: np.ndarray, ys: np.ndarray, figura: dict) -> np.ndarray:
+    """Dentro de una figura de la receta: la que diga (``caja``, ``elipse`` o ``poligono``)."""
+    forma = next(nombre for nombre in FORMAS if nombre in figura)
+    return FORMAS[forma](xs, ys, figura[forma])
 
 
 def junto_al_cauce(xs: np.ndarray, ys: np.ndarray, cauce: list[list[float]]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -66,3 +86,16 @@ def tono_saturacion_brillo(ilustracion: Image.Image) -> tuple[np.ndarray, np.nda
     """El color de cada pixel como tono (grados, 0 a 360), saturación y brillo (0 a 1)."""
     tsb = np.asarray(ilustracion.convert('RGB').convert('HSV'), dtype=float)
     return tsb[..., 0] * 360 / 255, tsb[..., 1] / 255, tsb[..., 2] / 255
+
+
+def del_color(ilustracion: Image.Image, color: dict | None) -> np.ndarray:
+    """Qué pixeles tienen el color pedido: {tono: [de, a] en grados, saturacion y brillo mínimos}.
+
+    Un tono que empieza después de donde termina da la vuelta por el rojo: [330, 20] son los rosas y los rojos.
+    """
+    if not color:
+        return np.ones((ilustracion.height, ilustracion.width), dtype=bool)
+    tono, saturacion, brillo = tono_saturacion_brillo(ilustracion)
+    desde, hasta = color['tono']
+    del_tono = (tono >= desde) & (tono <= hasta) if desde <= hasta else (tono >= desde) | (tono <= hasta)
+    return del_tono & (saturacion >= color.get('saturacion', 0)) & (brillo >= color.get('brillo', 0))

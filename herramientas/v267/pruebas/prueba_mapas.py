@@ -1,9 +1,12 @@
+"""La marca que lleva la página de cada mapa, y que las recetas hablen de su página de verdad."""
+import os
 import unittest
 
 from comun import parches
 
 from cambios import mapas
 
+SITIO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 CAJA = '<div class="mapa isla-m">'
 # Lo que la página del mapa trae en los dos lugares que toca el paso, con lo justo alrededor.
 PAGINA = '<main>' + CAJA + '<div class="lienzo"><img usemap="#m-isla"></div></div></main><script src="portal.js"></script>'
@@ -32,6 +35,14 @@ class MapasConProfundidad(unittest.TestCase):
             self.assertEqual(receta['mapa'], mapa)
             self.assertTrue(receta['pagina'].endswith('.html'))
             self.assertTrue(0 <= receta['cielo'] < 1)
+
+    def test_lo_que_una_receta_da_por_acostado_es_una_zona_de_su_pagina(self):
+        for mapa in mapas.MAPAS:
+            receta = mapas.lee_la_receta(mapa)
+            with open(os.path.join(SITIO, receta['pagina']), encoding='utf-8') as archivo:
+                pagina = archivo.read()
+            for destino in receta['relieve']['acostados']:
+                self.assertIn('href="%s"' % destino, pagina, mapa)
 
 
 if __name__ == '__main__':

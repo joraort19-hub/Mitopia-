@@ -2,16 +2,18 @@
 
 Uso:  python3 -I arma.py <mapa> [--sitio <raíz del sitio>]      (por ejemplo: python3 -I arma.py isla)
 
-La receta de cada mapa es ``<mapa>.json``, con las medidas de la ilustración base (las de los ``<area>``):
+La receta de cada mapa es ``<mapa>.json``, con las medidas de la ilustración base (las de los ``<area>``). Una
+figura es {caja: [x0, y0, x1, y1]}, {elipse: [centro x, centro y, radio x, radio y]} o {poligono: [[x, y], ...]}:
   pagina, ilustracion, base [ancho, alto]   la página del mapa, su ilustración más grande y las medidas base
   cielo      fracción del alto del mapa que es cielo: por ahí pasan los pájaros (0 si el mapa no tiene cielo)
   relieve    horizonte y colinas (líneas quebradas de lado a lado), cielo, colina, suelo {lejos, cerca},
-             primer_plano [{caja, profundidad}], acostados (destinos de zonas que no están de pie: plazas, agua)
-             y tamano [ancho, alto] de la imagen que sale
-  agua       color {tono [de, a], saturacion, brillo}, rios [{cauce, ancho}] trazados río abajo y
-             estanques [{caja | elipse}]
-  mecida     [{caja | elipse, fuerza, color}]: copas y banderas que mueve el viento
-  flota      [{caja | elipse, fuerza}]: globos que suben y bajan
+             planos sueltos: lejanos [{figura, profundidad}], detrás de los edificios, y primer_plano, delante de
+             todo; acostados (destinos de zonas que no están de pie: plazas, agua) y tamano [ancho, alto] de la
+             imagen que sale
+  agua       color {tono [de, a], saturacion, brillo}, rios [{cauce, ancho}] trazados río abajo y estanques
+             [{figura}]; un río o un estanque puede traer su propio color (la lava, un río de jarabe)
+  mecida     [{figura, fuerza, color}]: copas, banderas, algas y faroles colgados
+  flota      [{figura, fuerza, color}]: lo que sube y baja en el aire o en el agua: globos, barcos, peces
   zonas      tamano [ancho, alto] de la imagen de zonas
 
 Deja ``img/vivo/<mapa>-relieve.webp`` e ``img/vivo/<mapa>-zonas.webp``, sin pérdida: son datos, no dibujos.
@@ -56,7 +58,7 @@ def arma_receta(receta: dict, sitio: pathlib.Path) -> list[str]:
     corre_x, corre_y = relieve.corriente(receta.get('agua', {}).get('rios', []), tamano, base)
     imagenes = {
         'relieve': relieve.imagen(fondo, corre_x, corre_y),
-        'zonas': zonas.imagen(ilustracion.resize(tuple(receta['zonas']['tamano']), Image.LANCZOS), receta, base),
+        'zonas': zonas.imagen(ilustracion.resize(tuple(receta['zonas']['tamano']), Image.LANCZOS), receta, base, letreros),
     }
     hechas = []
     for nombre, imagen in imagenes.items():

@@ -1,9 +1,11 @@
-"""Mapas con profundidad: el mapa del Centro de Mitopía se dibuja como un diorama vivo.
+"""Mapas con profundidad: el mapa del mundo y el de cada tierra se dibujan como un diorama vivo.
 
 Qué cambia: la ilustración del mapa se dibuja con el motor gráfico (WebGL2) encima de la imagen de siempre. Los
-planos (cielo, colinas, suelo, edificios) se desplazan apenas al mover el ratón o inclinar el celular, el río
-corre, las fuentes tiemblan, la copa del Gran Árbol y las banderas se mecen, los globos suben y bajan y pasan
-pájaros. En un aparato modesto, sin WebGL2 o con «menos movimiento», queda la imagen de siempre.
+planos (cielo, colinas, suelo, edificios) se desplazan apenas al mover el ratón o inclinar el celular, los ríos
+corren, el mar y las fuentes tiemblan, las copas, las banderas y los faroles se mecen, y los globos, los barcos y los
+peces suben y bajan. En un aparato modesto, sin WebGL2 o con «menos movimiento», queda la imagen de siempre.
+
+El primero fue el del Centro de Mitopía (v25.8); los demás entran en la v26.7, y con ellos este paso.
 
 Qué hace este paso, para cada mapa de ``MAPAS``:
  1. Arma su relieve y sus zonas (``herramientas/mapa-vivo/arma.py``) y los deja en ``img/vivo/``.
@@ -34,6 +36,9 @@ PIDE_EL_GUION = ('pide el guion de los mapas con profundidad',
 # mapa → la etiqueta que abre la caja de su mapa, tal como está en su página.
 MAPAS = {
     'isla': '<div class="mapa isla-m">',
+    'mundo': '<div class="mapa mundo-central">',
+    **{tierra: '<div class="mapa ciudad-m">' for tierra in (
+        'aurora', 'caldera', 'cempasuchil', 'coralina', 'draco', 'dulce', 'heroes', 'oasis')},
 }
 
 

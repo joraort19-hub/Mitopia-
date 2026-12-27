@@ -19,7 +19,7 @@ aplica.py         único punto de entrada: python3 -I aplica.py <paso> [--sitio 
 cambios/          un módulo por paso; cada uno explica arriba qué cambia
 recursos/         la noticia de la portada
 datos/            la versión que se cierra y lo que entra a la copia sin conexión
-pruebas/          prueba_*.py (de unidad) y mapas.cjs (el mapa del Centro de Mitopía en Chromium)
+pruebas/          prueba_version.py (de unidad): la noticia y la versión
 ```
 
 `comun/` (cambios sobre texto, el sitio como carpeta, la carpeta de una versión), `pasos/cierre.py` y
@@ -30,9 +30,10 @@ pasó a `pasos/juegos3d.py` para que las dos versiones usen el mismo.
 
 ```
 python3 -I aplica.py juegos      # compila ../juegos3d y reemplaza juegos3d/ del sitio (antes: npm install ahí)
-python3 -I aplica.py mapas       # relieve y zonas del Centro de Mitopía, mapa-vivo.js y la marca en isla.html
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
+
+El paso `mapas`, que marcaba el mapa del Centro de Mitopía, se mudó a `../v267/` cuando llegaron los demás mapas.
 
 Correr un paso dos veces deja lo mismo que correrlo una. Las piezas del teatro de papel (`img/teatro/trineo/`) no
 las arma esta herramienta sino `../juegos3d/teatro/arma.py trineo`; el cierre solo las suma a la copia sin conexión.
@@ -60,7 +61,7 @@ Decisiones que conviene conocer:
 
 ```
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"     # de unidad (desde esta carpeta)
-node pruebas/mapas.cjs                                             # el mapa del Centro de Mitopía en Chromium
+node ../v267/pruebas/mapas.cjs isla                                # el mapa del Centro de Mitopía en Chromium
 node ../juegos3d/prueba/juegos.cjs                                 # los 27 juegos, dos partidas cada uno
 node ../juegos3d/prueba/tablero.cjs                                # una partida completa del Gran Tablero
 node ../v257/pruebas/portal.cjs                                    # el sitio de visita y con cuenta
@@ -74,7 +75,7 @@ navegador necesitan Playwright para Node (`NODE_PATH` apuntando a donde esté in
 - **De los efectos con firma:** el contorno de tinta y los reflejos con mapa de entorno, que la propuesta pedía
   para todos los juegos. La curva de color sigue siendo la neutra del motor, que respeta los colores de las
   ilustraciones; no se le agregó una gradación «de cine».
-- **De los mapas con profundidad:** los otros 9 mapas y los interiores. En iPhone, inclinar el celular no mueve el
+- **De los mapas con profundidad:** los interiores (los otros 9 mapas llegaron en la v26.7). En iPhone, inclinar el celular no mueve el
   mapa (Safari pide un permiso que no se solicita); queda el vaivén lento.
 - **Del teatro de papel:** las demás tierras, que esperan a que JROV vea la muestra.
 - **Sin medir:** el ritmo en celulares reales. En la nube el navegador dibuja por software.

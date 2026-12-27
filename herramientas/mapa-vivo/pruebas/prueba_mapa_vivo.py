@@ -4,6 +4,7 @@ Desde herramientas/mapa-vivo:  python3 -m unittest discover -s pruebas -t . -p "
 """
 from __future__ import annotations
 
+import json
 import pathlib
 import sys
 import tempfile
@@ -74,6 +75,18 @@ class Figuras(unittest.TestCase):
         self.assertAlmostEqual(corre_y[0, 0], -1)
 
 
+    def test_dentro_de_un_poligono_aunque_no_sea_recto(self):
+        ele = {'poligono': [[0, 0], [40, 0], [40, 20], [20, 20], [20, 60], [0, 60]]}
+        xs, ys = np.array([10.0, 30.0, 30.0]), np.array([50.0, 10.0, 50.0])
+        self.assertEqual(figuras.en_la_figura(xs, ys, ele).tolist(), [True, True, False])
+
+    def test_un_tono_que_da_la_vuelta_reconoce_los_rojos_y_los_rosas(self):
+        colores = Image.new('RGB', (3, 1))
+        for x, color in enumerate([(230, 60, 120), (230, 70, 40), AGUA]):
+            colores.putpixel((x, 0), color)
+        self.assertEqual(figuras.del_color(colores, {'tono': [320, 30]})[0].tolist(), [True, True, False])
+
+
 class Pagina(unittest.TestCase):
     def test_lee_las_zonas_rectangulares_con_su_destino(self):
         leidas = pagina.zonas_de_la_pagina(PAGINA)
@@ -110,6 +123,12 @@ class Relieve(unittest.TestCase):
     def test_el_primer_plano_queda_delante_de_todo(self):
         self.assertGreater(self.fondo[76, 8], 0.9)
 
+    def test_un_plano_lejano_queda_detras_de_lo_que_esta_de_pie(self):
+        receta = {**RECETA['relieve'], 'lejanos': [{'caja': [40, 20, 100, 80], 'profundidad': 0.1}]}
+        fondo = relieve.profundidad(receta, [[70, 30, 90, 60]], [], (100, 80), BASE)
+        self.assertAlmostEqual(fondo[50, 50], 0.1, delta=0.02)
+        self.assertGreater(fondo[50, 80], 0.6)
+
     def test_la_corriente_sigue_al_cauce_y_fuera_del_rio_no_hay(self):
         corre_x, corre_y = relieve.corriente(RECETA['agua']['rios'], (100, 80), BASE)
         self.assertAlmostEqual(corre_y[40, 50], 1, delta=0.02)
@@ -129,6 +148,16 @@ class Zonas(unittest.TestCase):
         self.assertGreater(self.imagen.getpixel((50, 40))[0], 240)   # el río
         self.assertLess(self.imagen.getpixel((37, 40))[0], 20)       # pasto dentro del ancho del cauce
         self.assertLess(self.imagen.getpixel((10, 40))[0], 5)        # lejos del río
+
+    def test_un_rio_puede_traer_su_propio_color(self):
+        de_pasto = {**RECETA, 'agua': {**RECETA['agua'], 'rios': [
+            {'cauce': [[20, 0], [20, 80]], 'ancho': 20, 'color': {'tono': [60, 160], 'saturacion': 0.2}}]}}
+        self.assertGreater(zonas.imagen(ilustracion_de_prueba(), de_pasto, BASE).getpixel((20, 40))[0], 240)
+
+    def test_un_letrero_encima_de_una_zona_se_queda_quieto(self):
+        con_letrero = zonas.imagen(ilustracion_de_prueba(), RECETA, BASE, [[45, 30, 55, 50]])
+        self.assertEqual(con_letrero.getpixel((50, 40)), (0, 0, 0))
+        self.assertGreater(con_letrero.getpixel((50, 10))[0], 240)
 
     def test_la_mecida_lleva_la_fuerza_de_su_figura(self):
         self.assertAlmostEqual(self.imagen.getpixel((20, 40))[1], 128, delta=3)
@@ -153,18 +182,22 @@ class Arma(unittest.TestCase):
                 self.assertEqual(movil.size, (100, 80))
                 self.assertGreater(movil.convert('RGB').getpixel((50, 40))[0], 240)
 
-    def test_la_receta_de_la_isla_se_arma_con_el_sitio_de_verdad(self):
-        with tempfile.TemporaryDirectory() as carpeta:
-            copia = pathlib.Path(carpeta)
-            (copia / 'img').mkdir()
-            for archivo in ('isla.html', 'img/isla-2x.webp'):
-                (copia / archivo).write_bytes((arma.SITIO / archivo).read_bytes())
-            hechas = arma.arma('isla', copia)
-            self.assertEqual(len(hechas), 2)
-            with Image.open(copia / 'img/vivo/isla-zonas.webp') as movil:
-                agua = np.asarray(movil.convert('RGB'))[..., 0]
-            self.assertGreater((agua > 128).mean(), 0.02)   # el río y los estanques existen...
-            self.assertLess((agua > 128).mean(), 0.12)      # ...y no se comen el mapa
+    def test_cada_receta_se_arma_con_el_sitio_de_verdad_y_lo_que_se_mueve_no_se_come_el_mapa(self):
+        for ruta in sorted(pathlib.Path(arma.AQUI).glob('*.json')):
+            receta = json.loads(ruta.read_text(encoding='utf-8'))
+            with self.subTest(mapa=receta['mapa']), tempfile.TemporaryDirectory() as carpeta:
+                self.assertEqual(ruta.stem, receta['mapa'])
+                copia = pathlib.Path(carpeta)
+                (copia / 'img').mkdir()
+                for archivo in (receta['pagina'], receta['ilustracion']):
+                    (copia / archivo).write_bytes((arma.SITIO / archivo).read_bytes())
+                self.assertEqual(len(arma.arma_receta(receta, copia)), 2)
+                with Image.open(copia / f"img/vivo/{receta['mapa']}-zonas.webp") as movil:
+                    canales = np.asarray(movil.convert('RGB')) > 128
+                agua, mecida, flota = canales.reshape(-1, 3).mean(axis=0)
+                self.assertGreater(agua + mecida + flota, 0.02)
+                self.assertEqual(agua > 0, 'agua' in receta)   # el agua se reconoció por su color
+                self.assertLess(max(agua, mecida, flota), 0.2)
 
 
 if __name__ == '__main__':

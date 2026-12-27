@@ -5,13 +5,13 @@ nuevo: todo sale de la ilustración que ya está en el sitio.
 
 - **Profundidad:** el cielo, las colinas, el suelo y lo que está de pie se desplazan apenas, cada plano a su paso,
   al mover el ratón o inclinar el celular. Si nadie lo mueve, el mapa tiene un vaivén lento.
-- **Zonas vivas:** el agua corre por su cauce, las copas y las banderas se mecen, los globos suben y bajan y pasan
-  pájaros por el cielo.
+- **Zonas vivas:** el agua corre por su cauce (o la lava, o el jarabe), el mar tiembla, las copas, las banderas, las
+  algas y los faroles se mecen, los globos, los barcos y los peces suben y bajan, y pasan pájaros por el cielo.
 - **Lo que no cambia:** la imagen de siempre se queda en su sitio, debajo. Sigue recibiendo los toques (sus
   `<area>`), es lo que lee un lector de pantalla y es lo que se ve si el lienzo no llega a encenderse. El
   acercamiento al tocar un edificio es el que ya tenía el portal (`zoom238`); el lienzo lo acompaña.
 
-Hoy lo tiene un mapa: el Centro de Mitopía.
+Lo tienen los diez mapas: el del mundo (`mundo`), el del Centro de Mitopía (`isla`) y los de las otras ocho tierras.
 
 ## Cómo está ordenado
 
@@ -22,7 +22,7 @@ arma.py           de la receta y la ilustración saca las dos imágenes de datos
 relieve.py        qué tan cerca está cada punto (0 lejos, 1 cerca) y hacia dónde corre el agua
 zonas.py          dónde hay agua, dónde algo se mece y dónde algo flota
 pagina.py         lee de la página del mapa sus zonas tocables y sus letreros
-figuras.py        geometría sobre rejillas: líneas, cajas, elipses, cauces, color
+figuras.py        geometría sobre rejillas: líneas, cajas, elipses, polígonos, cauces, color
 pruebas/          de unidad, sin sitio ni navegador
 ```
 
@@ -36,12 +36,13 @@ Las dos imágenes de datos quedan en `img/vivo/`, sin pérdida y pequeñas (unos
 ## De dónde sale la profundidad
 
 1. **El fondo** viene de la receta: una línea de horizonte, una de colinas y el suelo, que va de «lejos» en el
-   horizonte a «cerca» en el borde de abajo.
+   horizonte a «cerca» en el borde de abajo. Lo que no cabe en esas líneas (el mar, un acantilado, las nubes debajo
+   de una isla que flota) va como plano suelto: `lejanos` detrás de los edificios, `primer_plano` delante de todo.
 2. **Lo que está de pie** viene de la página: cada `<area>` del mapa es un edificio, y todo su rectángulo toma la
    profundidad del suelo donde pisa. Así se mueve de una pieza, como un recorte parado. La receta dice cuáles
    zonas están acostadas (plazas, fuentes, playas) y no se levantan.
 3. **Los letreros** están horneados en la ilustración; su caja también viene de la página (`data-etq`). Cada uno
-   queda en un solo plano para que el texto nunca se incline ni se estire.
+   queda en un solo plano para que el texto nunca se incline ni se estire, y ninguna zona viva pasa por encima.
 
 El desplazamiento gira alrededor del suelo a media altura, que es donde están las puertas: lo que el portal pone
 encima del mapa (habitantes, humo, el Mitpet que camina) no se despega de su edificio más de un par de pixeles.
@@ -52,9 +53,12 @@ encima del mapa (habitantes, humo, el Mitpet que camina) no se despega de su edi
    El cauce de un río se traza río abajo, punto por punto; el agua se reconoce por su color dentro de ese corredor
    y de los estanques, así que los puentes y las orillas quedan fuera solos.
 2. Armarlo y mirarlo: `python3 -I arma.py <mapa>` deja las dos imágenes en `img/vivo/`.
-3. Agregarlo a `MAPAS` en el paso `mapas` de la versión que lo publique (`../v258/cambios/mapas.py`), que marca su
-   página con `data-vivo` y pide `mapa-vivo.js`.
-4. Agregar su caso a la prueba de navegador de esa versión.
+3. Agregarlo a `MAPAS` en el paso `mapas` (`../v267/cambios/mapas.py`), que marca su página con `data-vivo` y pide
+   `mapa-vivo.js`.
+4. Agregar su caso a la prueba de navegador (`../v267/pruebas/mapas.cjs`).
+
+Lo que toca la orilla de abajo se queda en `cerca` o apenas más adelante: junto al borde el desplazamiento se apaga,
+y un farol que llega hasta ahí con mucha profundidad se dobla al inclinar el mapa.
 
 Un mapa sin cielo lleva `"cielo": 0` y no tiene pájaros. Un interior no necesita río ni horizonte: basta el suelo
 y lo que esté de pie.
@@ -76,17 +80,18 @@ y lo que esté de pie.
 ## Pruebas
 
 ```
-python3 -W error -m unittest discover -s pruebas -t . -p "prueba_*.py"   # 17 de unidad (desde esta carpeta)
-node ../v258/pruebas/mapas.cjs                                          # el mapa del Centro de Mitopía en Chromium
+python3 -W error -m unittest discover -s pruebas -t . -p "prueba_*.py"   # de unidad (desde esta carpeta)
+node ../v267/pruebas/mapas.cjs [mapa…]                                  # los mapas en Chromium
 ```
 
-La de navegador comprueba que el lienzo queda justo encima de la imagen y no estorba los toques, que el río se
-mueve con el ratón quieto, que un letrero no se mueve, que un globo se desplaza al mover el ratón, que tocar el
-Banco entra al Banco y que con «menos movimiento» queda la imagen.
+La de navegador comprueba, en cada mapa, que el lienzo queda justo encima de la imagen y no estorba los toques, que
+lo vivo se mueve con el ratón quieto y un letrero no, que lo lejano se desplaza al mover el ratón y que tocar un
+edificio entra a su página; en el del Centro de Mitopía, además, el acercamiento y que con «menos movimiento» queda
+la imagen.
 
 ## Lo que falta
 
-- Los otros 9 mapas y los interiores: cada uno pide su receta.
+- Los interiores: cada uno pide su receta.
 - En iPhone, inclinar el celular no mueve el mapa: Safari pide un permiso con un toque y no se pide; ahí queda el
   vaivén lento.
 - El ritmo en celulares reales no está medido: en la nube el navegador dibuja por software.

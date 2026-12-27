@@ -30,8 +30,15 @@ function cuentaDePrueba() {
   return estado;
 }
 
-/** Contesta cada petición con el archivo del sitio; `compilado` reemplaza la carpeta juegos3d/ (para probar sin publicar). */
-function sirve(compilado) {
+// Lo dice el navegador cuando se deja una página a media transición (`@view-transition` es solo CSS: el sitio no lo puede
+// atajar, ni a quien juega le pasa nada).
+const DEL_NAVEGADOR = /^AbortError: Transition was skipped/;
+
+/**
+ * Contesta cada petición con el archivo del sitio; `compilado` reemplaza la carpeta juegos3d/ (para probar sin publicar)
+ * y `retoca` cambia el texto de un archivo antes de servirlo.
+ */
+function sirve(compilado, retoca) {
   return (ruta) => {
     const relativa = decodeURIComponent(ruta.request().url().split('?')[0].slice(ORIGEN.length + 1));
     const enCompilado = compilado && relativa.startsWith('juegos3d/');
@@ -39,7 +46,8 @@ function sirve(compilado) {
     if (!archivo.startsWith(enCompilado ? compilado : SITIO) || !fs.existsSync(archivo) || !fs.statSync(archivo).isFile()) {
       return ruta.fulfill({ status: 404, body: '' });
     }
-    return ruta.fulfill({ status: 200, body: fs.readFileSync(archivo), headers: { 'content-type': TIPOS[path.extname(archivo)] || 'application/octet-stream' } });
+    const cuerpo = retoca[relativa] ? retoca[relativa](fs.readFileSync(archivo, 'utf8')) : fs.readFileSync(archivo);
+    return ruta.fulfill({ status: 200, body: cuerpo, headers: { 'content-type': TIPOS[path.extname(archivo)] || 'application/octet-stream' } });
   };
 }
 
@@ -50,16 +58,16 @@ function sirve(compilado) {
  * @param {object} opciones compilado (carpeta que reemplaza a juegos3d/), ancho, alto, celular (pantalla táctil),
  *   estado (lo guardado en el navegador, por ejemplo `cuentaDePrueba()`), densidad (pixeles por punto: 2 para
  *   capturas que verá una persona), antes (función, o lista de funciones, que corre en cada página antes que el
- *   código del sitio)
+ *   código del sitio), retoca ({ archivo: (texto) => texto }: lo que se cambia de un archivo del sitio al servirlo)
  * @returns {Promise<{pagina, errores: string[], cierra: () => Promise<void>}>}
  */
-async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto = 600, celular = false, estado = undefined, densidad = 1, antes = null } = {}) {
+async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto = 600, celular = false, estado = undefined, densidad = 1, antes = null, retoca = {} } = {}) {
   const contexto = await navegador.newContext({
     viewport: { width: ancho, height: alto }, deviceScaleFactor: densidad, hasTouch: celular, isMobile: celular,
     storageState: estado, serviceWorkers: 'block',
   });
   await contexto.route(esDeAfuera, (peticion) => peticion.abort());
-  await contexto.route(ORIGEN + '/**', sirve(compilado && path.resolve(compilado)));
+  await contexto.route(ORIGEN + '/**', sirve(compilado && path.resolve(compilado), retoca));
   for (const guion of [].concat(antes || [])) await contexto.addInitScript(guion);
   const pagina = await contexto.newPage();
   const errores = [];
@@ -67,7 +75,7 @@ async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto
     const origen = mensaje.location().url;      // de una petición que no salió a la red no hay nada que anotar
     if (mensaje.type() === 'error' && !(origen && esDeAfuera(new URL(origen)))) errores.push(mensaje.text().slice(0, 300));
   });
-  pagina.on('pageerror', (error) => errores.push('ERROR DE PÁGINA ' + String(error).slice(0, 400)));
+  pagina.on('pageerror', (error) => { if (!DEL_NAVEGADOR.test(String(error))) errores.push('ERROR DE PÁGINA ' + String(error).slice(0, 400)); });
   await pagina.goto(`${ORIGEN}/${ruta}`);
   return { pagina, errores, cierra: () => contexto.close() };
 }

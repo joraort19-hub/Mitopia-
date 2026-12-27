@@ -18,7 +18,6 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 # En el orden en que se corren.
 PASOS = {
     'juegos': 'compila los juegos 3D con el teatro de papel y los efectos con firma, y reemplaza juegos3d/',
-    'mapas': 'el mapa del Centro de Mitopía se dibuja con profundidad y zonas vivas',
     'cierre': 'noticia, versión y manifiesto sin conexión',
 }
 
