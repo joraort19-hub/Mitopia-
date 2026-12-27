@@ -11,7 +11,7 @@ Dos pedidos de JROV en una versión.
 
 Para el jugador, el Gran Tablero ahora:
 
-- tiene fichas más grandes, cada una sobre un pedestal del color de su jugador;
+- tiene fichas más grandes, cada una sobre un pedestal del color de su jugador, y ninguna tapa a otra en una casilla;
 - tiene una cámara que sigue de cerca a quien tira, y otra para el celular de pie;
 - pone las tarjetas arriba, sin tapar la ficha, y se cierran al tocarlas;
 - tiene pausa y «Jugar otra vez» sin volver a cargar la página;

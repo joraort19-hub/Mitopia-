@@ -320,6 +320,8 @@ que llega abre el Cofre del Gran Árbol. Es el juego 28: no lleva reloj, puntos 
 - **Corre con el reloj de la partida**, como los demás: tiene pausa y «Jugar otra vez» no recarga la página.
 - **Cada jugador tiene un color** (`COLOR_DE_JUGADOR`), el mismo en su pedestal y en el aro de su retrato en la
   tira de abajo: con él se sabe quién es quién aunque dos criaturas se parezcan.
+- **Nadie tapa a nadie.** Quienes comparten casilla (los cuatro, en la salida) se paran como en una foto de grupo, con el
+  jugador al frente (`EN_GRUPO`, en `trazado.js`).
 - **La cámara sigue a quien tira** y mira un poco adelante, porque las tarjetas salen en la parte de arriba. De
   pie tiene su propio encuadre (`CAMARA.dePie`): el del marco 4:3 dejaría el tablero muy chico.
 - **Lo que manda es la casilla.** Lo que pasa en cada una está en la tabla `AL_CAER` de `tablero.js`; cuánto se gana

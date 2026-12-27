@@ -5,7 +5,7 @@ import {
   BOLSA_MAXIMA, CARAS_DEL_DADO, PESOS_DEL_COFRE, PREMIOS_DEL_COFRE, RAREZAS,
   conBolsa, pasosDeAvance, pasosDeRetroceso, premioDelCofre, rarezaDeUnObjeto, sortea, tiraElDado, tiraElDuelo,
 } from '../src/tablero/reglas.js';
-import { TIERRAS, TIPOS_DE_CASILLA, creaTrazado } from '../src/tablero/trazado.js';
+import { EN_GRUPO, TIERRAS, TIPOS_DE_CASILLA, creaTrazado } from '../src/tablero/trazado.js';
 
 /** Un azar que va dando, en orden, los números que se le pasan (y repite el último). */
 const azarFijo = (...numeros) => { let i = 0; return () => numeros[Math.min(i++, numeros.length - 1)]; };
@@ -112,4 +112,15 @@ test('nadie retrocede antes de la salida ni llega a la meta por una casilla de a
 test('el arcoíris une dos casillas vecinas del camino', () => {
   const { arcoiris } = creaTrazado();
   assert.equal(arcoiris[1] - arcoiris[0], 1);
+});
+
+test('quienes comparten casilla no se tapan: nadie queda detrás de nadie y el jugador sale al frente', () => {
+  const SE_ASOMA = 0.9;      // a lo ancho; con menos, el de atrás queda escondido
+  for (const [cuantos, sitios] of Object.entries(EN_GRUPO)) {
+    assert.equal(sitios.length, Number(cuantos));
+    assert.ok(sitios.every(([, z]) => z <= sitios[0][1]), `el primero de ${cuantos} va al frente`);
+    for (const [i, [x]] of sitios.entries()) {
+      for (const [otraX] of sitios.slice(i + 1)) assert.ok(Math.abs(x - otraX) >= SE_ASOMA, `dos de ${cuantos} quedan uno detrás del otro`);
+    }
+  }
 });

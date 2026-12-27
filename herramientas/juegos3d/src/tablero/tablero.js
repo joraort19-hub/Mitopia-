@@ -18,7 +18,7 @@ import {
   DUELO, GANANCIAS, OPCIONES_DE_LA_RULETA, PERDIDAS, PREMIOS_DEL_COFRE, TIROS_POR_TURNO,
   conBolsa, eligeDe, pasosDeAvance, pasosDeRetroceso, premioDelCofre, rarezaDeUnObjeto, tiraElDado, tiraElDuelo,
 } from './reglas.js';
-import { creaTrazado } from './trazado.js';
+import { EN_GRUPO, creaTrazado } from './trazado.js';
 
 export const meta = {
   titulo: 'El Gran Tablero de Mitopía', ayuda: '', musica: 'central', sinIntro: true, premioFijo: true, sinPuntos: true,
@@ -58,7 +58,6 @@ const DESDE_EL_SOL = new THREE.Vector3(14, 30, 18);
 const JUGADORES = 4;
 const COLOR_DE_JUGADOR = ['#ff6fa5', '#4dabf7', '#3ecf8e', '#ffa94d'];
 const ALTO_DE_CRIATURA = 1.9;
-const RADIO_DEL_CORRO = 0.8;       // cuando varios comparten casilla, se acomodan en rueda
 const JUNTO_AL_COFRE = [[-2, 0.5], [2, 0.5], [-3.1, 1.4], [3.1, 1.4]];   // en la meta: a los lados del cofre, por orden de llegada
 const SE_ACOMODA = 10;             // qué tan pronto se desliza una ficha a su sitio
 const SOBRE_LA_CABEZA = 1.8;       // altura a la que sale el confeti de una casilla
@@ -176,24 +175,19 @@ export async function iniciar(J) {
 
   /**
    * Decide el sitio de cada quien en su casilla y esconde la ficha flotante de las casillas ocupadas. Quienes
-   * comparten casilla se acomodan en rueda; en la meta, a los lados del cofre y por orden de llegada. Cada ficha
+   * comparten casilla se acomodan en grupo; en la meta, a los lados del cofre y por orden de llegada. Cada ficha
    * se desliza sola hasta su sitio (ver `update`).
    */
   function acomoda() {
     const yaLlegaron = jugadores.filter((jugador) => jugador.lugar).length;
     for (const jugador of jugadores) {
       const sitio = jugador.sitio.copy(lugares[jugador.casilla]);
-      if (jugador.casilla === META && cofre) {
-        const [x, z] = JUNTO_AL_COFRE[jugador.lugar ? jugador.lugar - 1 : yaLlegaron];
-        sitio.x += x;
-        sitio.z += z;
-        continue;
-      }
       const juntos = jugadores.filter((otro) => otro.casilla === jugador.casilla);
-      if (juntos.length === 1) continue;
-      const angulo = (juntos.indexOf(jugador) / juntos.length) * VUELTA;
-      sitio.x += Math.cos(angulo) * RADIO_DEL_CORRO;
-      sitio.z += Math.sin(angulo) * RADIO_DEL_CORRO;
+      const [x, z] = jugador.casilla === META && cofre
+        ? JUNTO_AL_COFRE[jugador.lugar ? jugador.lugar - 1 : yaLlegaron]
+        : EN_GRUPO[juntos.length][juntos.indexOf(jugador)];
+      sitio.x += x;
+      sitio.z += z;
     }
     fichas.forEach((fichaFlotante, i) => { if (fichaFlotante) fichaFlotante.visible = !jugadores.some((jugador) => jugador.casilla === i); });
   }

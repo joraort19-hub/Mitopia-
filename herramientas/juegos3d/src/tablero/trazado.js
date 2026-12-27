@@ -89,6 +89,18 @@ function tipoDeSalto(desde) {
 }
 
 /**
+ * Dónde se para cada quien cuando varios comparten casilla, según cuántos son: [x, z] desde el centro de la casilla, en
+ * unidades del juego (una criatura mide 1.9 de alto). Posan como en una foto de grupo, unos al frente y los demás
+ * atrás, en los huecos: así nadie tapa a nadie. El primero de la lista, que es el jugador, siempre sale al frente.
+ */
+export const EN_GRUPO = Object.freeze({
+  1: [[0, 0]],
+  2: [[-0.8, 0], [0.8, 0]],
+  3: [[0, 0.7], [-1.15, -0.4], [1.15, -0.4]],
+  4: [[-0.75, 0.7], [0.75, 0.7], [-1.75, -0.45], [1.75, -0.45]],
+});
+
+/**
  * El tablero listo para jugarse.
  * @returns {{ casillas: { x: number, z: number, tipo: string, tierra: { id: string, nombre: string } }[],
  *   meta: number, saltos: object, arcoiris: number[] }} `x` y `z` van de −0.5 a 0.5 sobre el lado del tablero
