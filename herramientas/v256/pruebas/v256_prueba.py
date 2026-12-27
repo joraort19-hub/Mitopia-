@@ -7,7 +7,8 @@
   hoja       los mismos ocho menús en el celular: las secciones de la hoja «Menú» de la barra de abajo (v27.0)
   mochila    Tu comida, Tu mochila, Pinceles mágicos y Accesorios, de arriba a abajo
   lugares    mapas y lugares se ven igual a las 10 de la noche que a mediodía, y sin clima
-  celular    todas las páginas a 360 y 390 px: sin desbordar, sin errores y sin enlaces rotos; las ventanas caben
+  celular    todas las páginas a 360 y 390 px: sin desbordar, sin errores y sin enlaces rotos; las ventanas caben;
+             en una tableta, tampoco se desborda ninguna
   atuendos   ninguna criatura se dibuja con algo puesto; las piezas siguen en la mochila, para comerciar
   buscador   los resultados llevan a páginas que existen
 
@@ -425,10 +426,10 @@ def _enlaces_rotos(enlaces: list[str]) -> list[str]:
     return [enlace for enlace in propios if not existe(enlace)]
 
 
-async def revisa_todas_las_paginas(taller: Chrome, ancho: int) -> None:
-    aparato, en = await taller.aparato(ancho), ' a %d px' % ancho
-    paginas = sorted(pagina.name for pagina in SITIO.glob('*.html') if pagina.name not in PAGINAS_SIN_JUGADOR)
-    pendientes, medidas = list(paginas), {}
+async def mide_las_paginas(aparato: chrome.Aparato) -> dict[str, dict]:
+    """Lo que mide MIDE_LA_PAGINA en cada página del sitio, de cuatro en cuatro."""
+    pendientes = sorted(pagina.name for pagina in SITIO.glob('*.html') if pagina.name not in PAGINAS_SIN_JUGADOR)
+    medidas = {}
 
     async def mide_las_que_queden() -> None:
         hoja = await aparato.contexto.new_page()
@@ -442,10 +443,26 @@ async def revisa_todas_las_paginas(taller: Chrome, ancho: int) -> None:
         await hoja.close()
 
     await asyncio.gather(*[mide_las_que_queden() for _ in range(4)])
+    return medidas
+
+
+def revisa_que_quepan(en: str, medidas: dict[str, dict]) -> None:
     desbordan = {pagina: (medida['desborde'], medida['fuera']) for pagina, medida in medidas.items() if medida['desborde'] > 1 or medida['fuera']}
+    revisa('celular%s: las %d páginas caben a lo ancho, sin nada que se salga' % (en, len(medidas)), not desbordan, list(desbordan.items())[:4])
+
+
+async def revisa_las_tabletas(taller: Chrome) -> None:
+    aparato = await taller.aparato(TABLETAS[0])
+    revisa_que_quepan(' en tableta', await mide_las_paginas(aparato))
+    await aparato.cierra()
+
+
+async def revisa_todas_las_paginas(taller: Chrome, ancho: int) -> None:
+    aparato, en = await taller.aparato(ancho), ' a %d px' % ancho
+    medidas = await mide_las_paginas(aparato)
+    revisa_que_quepan(en, medidas)
     rotas = {pagina: medida['rotas'] for pagina, medida in medidas.items() if medida['rotas']}
     sin_destino = {pagina: _enlaces_rotos(medida['enlaces']) for pagina, medida in medidas.items() if _enlaces_rotos(medida['enlaces'])}
-    revisa('celular%s: las %d páginas caben a lo ancho, sin nada que se salga' % (en, len(paginas)), not desbordan, list(desbordan.items())[:4])
     revisa('celular%s: sin imágenes rotas' % en, not rotas, list(rotas.items())[:4])
     revisa('celular%s: todos los enlaces llevan a páginas que existen' % en, not sin_destino, list(sin_destino.items())[:4])
     revisa('celular%s: sin errores de JavaScript ni archivos que falten' % en,
@@ -615,6 +632,7 @@ async def lugares(taller: Chrome) -> None:
 async def celular(taller: Chrome) -> None:
     for ancho in CELULARES:
         await revisa_todas_las_paginas(taller, ancho)
+    await revisa_las_tabletas(taller)
     await revisa_las_ventanas(taller)
 
 
