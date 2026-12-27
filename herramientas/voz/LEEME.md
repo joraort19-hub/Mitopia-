@@ -16,7 +16,7 @@ estilo para que todo el sitio hable igual, y P8, la revisión de todas las pági
 ```
 python3 aplica.py fechas     # «27 de diciembre, 7:12 a. m.» en todas las páginas
 python3 aplica.py lugares    # «del Centro de Mitopía», «en la Caldera de Engranes»
-python3 aplica.py fallas     # la carita de «regular», el adviento, las cuentas y las rarezas que no coincidían
+python3 aplica.py fallas     # el adviento, las cuentas y las rarezas que no coincidían
 python3 aplica.py letrero    # los fondos de página dicen «Centro de Mitopía»
 python3 aplica.py sitio      # el Mapa del sitio por temas y el menú con los nombres de hoy
 python3 aplica.py estilo     # «Cómo habla Mitopía» en la Guía de estilo
@@ -26,7 +26,7 @@ python3 aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión 
 ```
 
 Correr un paso dos veces deja lo mismo que correrlo una. Cada archivo de `cambios/` dice arriba qué deja en el sitio.
-`GUIA.md`, `README.md` y `LEEME.txt` se escribieron a mano. Los dibujos de `recursos/dibujos/` los hace `dibujos.py`.
+`GUIA.md`, `README.md` y `LEEME.txt` se escribieron a mano. La baldosa de `recursos/dibujos/` la hace `dibujos.py`.
 
 ## Quien escriba un texto nuevo
 
@@ -61,9 +61,8 @@ Los textos de los juegos en 3D están en `../juegos3d/src`: después de cambiarl
   temas de `../paquetes/datos/mapa-del-sitio.json`. Una página nueva sin tema detiene el cierre y dice cuál es.
 - **Las noticias de antes de la 24.5 no se tocaron:** cuentan lo que pasó, con los nombres de entonces (`noticias_desde`).
 - **Nada cambió en la base de datos.** Los títulos guardados con el nombre de antes se corrigen al mostrarse.
-- **La carita de «regular» es provisional:** se armó con las dos de JROV, la feliz y la triste. Si dibuja la suya, se guarda con el
-  mismo nombre, `recursos/dibujos/regular.webp`, y se corre `fallas`. Igual con `baldosa-fiestas.webp`, que es un recorte de
-  su mapa de Pueblo Cempasúchil.
+- **`baldosa-fiestas.webp` es un recorte** del mapa de Pueblo Cempasúchil, de JROV. Si dibuja una baldosa para el Calendario de
+  Mitopía, se guarda en `recursos/dibujos/` con el mismo nombre y se corre `fallas`.
 - **`letrero` solo repinta los fondos que conoce** (su huella está en `datos/fondos.json`). Si JROV manda otros, no los toca.
 
 ## Cómo se prueba
@@ -71,5 +70,5 @@ Los textos de los juegos en 3D están en `../juegos3d/src`: después de cambiarl
 ```
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"     # la tabla, el revisor, los lugares y los pasos
 node --test pruebas/voz.test.mjs                                  # MITOPIA_VOZ
-NODE_PATH=/opt/node-tools/node_modules node pruebas/paginas.cjs   # en el navegador, computadora y celular
+CHROME=… NODE_PATH=… python3 pruebas/voz_navegador.py   # en el navegador: lee las páginas ya dibujadas y mira lo que cambió
 ```

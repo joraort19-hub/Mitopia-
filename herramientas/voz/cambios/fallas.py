@@ -1,14 +1,12 @@
 """Las fallas que salieron al leer todas las páginas.
 
- 1. La carita de «regular»: una necesidad entre 30 y 59 enseñaba un calcetín navideño, porque el icono «media» es el de JROV.
-    Ahora hay una carita intermedia (``recursos/dibujos/regular.webp``, la hace ``dibujos.py``).
- 2. La portada anunciaba el Calendario de adviento «hasta el 24 dic» también después: el resto del año su lugar es del
+ 1. La portada anunciaba el Calendario de adviento «hasta el 24 dic» también después: el resto del año su lugar es del
     Calendario de Mitopía. pref.js dice si es temporada antes de que la página se dibuje, así que nada cambia a la vista.
- 3. La Enciclopedia decía 43 Mitpets y son 37: la cuenta y los filtros salen ahora de las fichas que hay.
- 4. La portada se llamaba «Mitopía · Mitopía» en la pestaña, y el saludo de una tienda nueva suponía que llega una mujer.
- 5. Una misma rareza tenía dos nombres y dos colores: al comprar un objeto Súper raro la tarjeta decía «Muy raro», y lo Muy raro
+ 2. La Enciclopedia decía 43 Mitpets y son 37: la cuenta y los filtros salen ahora de las fichas que hay.
+ 3. La portada se llamaba «Mitopía · Mitopía» en la pestaña, y el saludo de una tienda nueva suponía que llega una mujer.
+ 4. Una misma rareza tenía dos nombres y dos colores: al comprar un objeto Súper raro la tarjeta decía «Muy raro», y lo Muy raro
     salía con el color de lo Raro. Cada objeto dice ahora la suya. («Común», que en los objetos es «Normal», va en la tabla.)
- 6. En la raíz del sitio sobraba un paquete de Python (``qrcode-….whl``) que se publicaba con las páginas.
+ 5. En la raíz del sitio sobraba un paquete de Python (``qrcode-….whl``) que se publicaba con las páginas.
 """
 import os
 import re
@@ -20,11 +18,10 @@ from comun.sitio import Sitio
 
 from cambios import CARPETA, recurso
 
-DIBUJOS = {'regular.webp': 'img/ic', 'baldosa-fiestas.webp': 'img/web'}
+BALDOSA, CARPETA_DE_LA_BALDOSA = 'baldosa-fiestas.webp', 'img/web'          # la hace dibujos.py
 SOBRA = 'qrcode-*.whl'
 
 EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
-    ('la carita entre feliz y triste', 'N(n>=60?"feliz":n>=30?"media":"triste")', 'N(n>=60?"feliz":n>=30?"regular":"triste")'),
     ('el saludo de una tienda nueva', 'b(e.saludo||"¡Bienvenida a mi tienda! Pásale a ver.")', 'b(e.saludo||"¡Hola! Qué gusto verte en mi tienda. Pásale a ver.")'),
     ('el color de lo Muy raro', '/Súper|Mega|Ultra|Mágico/.test(a)?3:/Raro|Muy raro/.test(a)?2:', '/Muy raro|Súper|Mega|Ultra|Mágico/.test(a)?3:/Raro/.test(a)?2:'),
     ('el nombre de la rareza llega a la tarjeta', 'function brilla(n){', 'function brilla(n,nombre){'),
@@ -63,8 +60,7 @@ def configura(argumentos) -> None:
 
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
-    for dibujo, carpeta in DIBUJOS.items():
-        shutil.copyfile(os.path.join(CARPETA, 'recursos', 'dibujos', dibujo), os.path.join(sitio.carpeta(carpeta), dibujo))
+    shutil.copyfile(os.path.join(CARPETA, 'recursos', 'dibujos', BALDOSA), os.path.join(sitio.carpeta(CARPETA_DE_LA_BALDOSA), BALDOSA))
     sitio.cambia('portal.js', lambda portal: parches.aplica_cambios(portal, EN_EL_PORTAL))
     sitio.cambia('index.html', lambda portada: parches.aplica_cambios(portada, EN_LA_PORTADA))
     sitio.cambia('especies.html', con_la_cuenta_de_fichas)
@@ -72,4 +68,4 @@ def ejecuta(opciones) -> None:
     sitio.cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(hoja, 'una sola voz', recurso('voz.portal.css')))
     for archivo in sitio.archivos(SOBRA):
         os.remove(sitio.ruta(archivo))
-    print('fallas: la carita, el adviento, la Enciclopedia, el nombre de la portada, las rarezas y lo que sobraba')
+    print('fallas: el adviento, la Enciclopedia, el nombre de la portada, las rarezas y lo que sobraba')

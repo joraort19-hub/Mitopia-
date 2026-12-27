@@ -19,7 +19,7 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 PASOS = {
     'fechas': 'fechas y horas dichas igual en todas las páginas («27 de diciembre, 7:12 a. m.»)',
     'lugares': 'los nombres de las tierras con su artículo en las frases que se arman solas',
-    'fallas': 'la carita que salía como calcetín, el anuncio del adviento que no se quitaba y lo que sobraba en la raíz',
+    'fallas': 'el anuncio del adviento que no se quitaba, las cuentas y rarezas que no coincidían y lo que sobraba en la raíz',
     'letrero': 'los fondos de página con el letrero «Centro de Mitopía»',
     'sitio': 'el Mapa del sitio y el menú, con los nombres de verdad y sin páginas de menos',
     'estilo': '«Cómo habla Mitopía» en la página Guía de estilo',

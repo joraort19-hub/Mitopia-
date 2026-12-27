@@ -13,7 +13,7 @@ import cambios
 
 RAIZ_DEL_SITIO = os.path.dirname(os.path.dirname(cambios.CARPETA))
 LO_QUE_TOCAN = ('*.html', '*.js', '*.css', 'LEEME.txt', 'version.json', 'tesoros/*.js', 'secretos/*.js', 'secretos/historias/*.js',
-                'img/fondo/central-*', 'img/ic/regular.webp', 'img/web/baldosa-fiestas.webp', 'fuentes/fredoka-600.woff2')
+                'img/fondo/central-*', 'img/web/baldosa-fiestas.webp', 'fuentes/fredoka-600.woff2')
 EN_SU_ORDEN = ('fechas', 'lugares', 'fallas', 'letrero', 'sitio', 'estilo', 'textos')
 
 

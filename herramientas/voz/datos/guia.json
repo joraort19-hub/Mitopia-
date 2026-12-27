@@ -18,8 +18,8 @@
  },
  {
   "regla": "«Mitpet» es masculino",
-  "patron": "\\b(?:[Ll]as?|[Uu]nas?|[Tt]odas|[Ee]sas?|[Ee]stas?|[Nn]uestras?|[Oo]tras?|[Mm]uchas) Mitpets?\\b",
-  "en_vez": "el Mitpet, un Mitpet, los Mitpets",
+  "patron": "\\b(?:[Ll]as?|[Uu]nas?|[Tt]odas|[Ee]sas?|[Ee]stas?|[Nn]uestras?|[Oo]tras?|[Mm]uchas) Mitpets?\\b|\\b(?:es|está|anda|quedó) (?:muy |más )?(?:adulta|cansada|contenta|despeinada|sucia)\\b",
+  "en_vez": "el Mitpet, un Mitpet, los Mitpets; con el nombre de uno, algo que sirva para cualquiera: «tiene sueño», «es mayor»",
   "noticias_desde": "24.5"
  },
  {
