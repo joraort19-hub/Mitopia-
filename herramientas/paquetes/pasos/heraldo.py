@@ -38,10 +38,10 @@ _NOTICIA = re.compile(
     r'</time> a las (?P<hora>[\d:]+) HM</small></div><button class="meg".*?</button></div>'
     r'<div class="noticia-cuerpo">(?P<cuerpo>.*?)</div></article>', re.S)
 _ARCHIVADA = re.compile(
-    r'<article class="nota (?P<tema>[\w-]+)" id="(?P<id>n\d+-\d+)"><details><summary>(?P<cara>.*?)'
+    r'<article class="archivada (?P<tema>[\w-]+)" id="(?P<id>n\d+-\d+)"><details><summary>(?P<cara>.*?)'
     r'<h3>(?P<titulo>.*?)</h3><small><b>(?P<firma>.*?)</b> · <time datetime="(?P<fecha>[\d-]+)T(?P<hora>[\d:]+)">[^<]*</time>'
-    r'</small></summary><div class="nota-cuerpo">(?P<cuerpo>.*?)<p class="nota-gusta"><button class="meg".*?</article>', re.S)
-_UN_ARTICULO = re.compile(r'<article class="(?:noticia|nota) .*?</article>\n?', re.S)
+    r'</small></summary><div class="archivada-cuerpo">(?P<cuerpo>.*?)<p class="archivada-gusta"><button class="meg".*?</article>', re.S)
+_UN_ARTICULO = re.compile(r'<article class="(?:noticia|archivada) .*?</article>\n?', re.S)
 _ENTRADA = re.compile(r'<div class="verde">(.*?)</div>|<p>(.*?)</p>', re.S)
 _SALUDO = re.compile(r'^¡Novedad!\s*')
 _ETIQUETA = re.compile(r'<[^>]+>')
@@ -134,9 +134,9 @@ def todas(sitio: Sitio) -> list[Noticia]:
 
 # ---------- la página de un mes ----------
 def _archivada(noticia: Noticia) -> str:
-    return ('<article class="nota %(tema)s" id="%(id)s"><details><summary>%(cara)s<h3>%(titulo)s</h3><small><b>%(firma)s</b> · '
-            '<time datetime="%(fecha)sT%(hora)s">%(hora)s</time></small></summary><div class="nota-cuerpo">%(cuerpo)s'
-            '<p class="nota-gusta"><button class="meg" data-post="%(id)s" aria-label="Me gusta"><i class="ic ic-corazon" '
+    return ('<article class="archivada %(tema)s" id="%(id)s"><details><summary>%(cara)s<h3>%(titulo)s</h3><small><b>%(firma)s</b> · '
+            '<time datetime="%(fecha)sT%(hora)s">%(hora)s</time></small></summary><div class="archivada-cuerpo">%(cuerpo)s'
+            '<p class="archivada-gusta"><button class="meg" data-post="%(id)s" aria-label="Me gusta"><i class="ic ic-corazon" '
             'aria-hidden="true"></i><span>0</span></button></p></div></details></article>' % noticia._asdict())
 
 

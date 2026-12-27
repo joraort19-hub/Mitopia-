@@ -9,6 +9,10 @@ import cambios
 from pruebas.copia_del_sitio import RAIZ_DEL_SITIO, ConLosPasos
 
 NUEVOS = ('mundo.js', 'heraldo.js', 'conteos.js', 'reglamento.js', 'mando-mundo.js', 'mando-heraldo.js', 'mando-economia.js', 'mando-salud.js', 'mando-celular.js')
+# Lo que otra versión volvió a escribir después: la 27.5 (herramientas/confianza) cambió los textos de estas páginas.
+REESCRITOS_DESPUES = {'acerca.html', 'ayuda.html', 'noticias.html', 'sitio.html'}
+# Dependen de la versión que se cierre: el buscador (sus páginas) y la clave con la que cada navegador lo guarda.
+DE_CADA_VERSION = ('catalogo.', 'datos.')
 
 
 class LosPasos(ConLosPasos):
@@ -20,6 +24,8 @@ class LosPasos(ConLosPasos):
     def test_el_sitio_ya_los_tiene_puestos(self):
         distintos = []
         for nombre, texto in self.archivos().items():
+            if nombre in REESCRITOS_DESPUES or nombre.startswith(DE_CADA_VERSION):
+                continue
             with open(os.path.join(RAIZ_DEL_SITIO, nombre), encoding='utf8') as publicado:
                 if publicado.read() != texto:
                     distintos.append(nombre)

@@ -30,8 +30,8 @@ EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
     ('la cuenta nueva recuerda qué textos aceptó', 'hash:Yt(d,s,l),creado:Date.now()}', 'hash:Yt(d,s,l),creado:Date.now(),terminos:$TEXTOS}'),
 )
 EN_EN_LINEA: tuple[parches.Cambio, ...] = (
-    ('«borrar cuenta» se puede pedir desde fuera', 'misReportes: misReportes, leiMisRespuestas: leiMisRespuestas,',
-     'misReportes: misReportes, leiMisRespuestas: leiMisRespuestas, borraLaCuenta: borraLaCuenta,'),
+    ('«borrar cuenta» se puede pedir desde fuera', '    misReportes: misReportes,',
+     '    borraLaCuenta: borraLaCuenta,\n    misReportes: misReportes,'),
     ('quien abre una cuenta que ya se borró desde otro dispositivo',
      '? "Ese nombre ya lo usa otra persona en el mundo en línea." : texto(',
      '? "Ese nombre ya lo usa otra persona en el mundo en línea." : /foreign key/i.test(e && e.message || "") ? "Esta cuenta se '

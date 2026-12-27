@@ -3,9 +3,19 @@
  "maximo_de_destinos": 5,
  "grupos": [
   {
+   "lugar": "La página de Ayuda",
+   "tira": [["ayuda.html", "Ayuda"], ["guia.html", "Primeros pasos"], ["sitio.html", "Mapa del sitio"], ["ajustes.html", "Ajustes"], ["familias.html", "Para familias"]],
+   "paginas": ["ayuda.html"]
+  },
+  {
+   "lugar": "El Heraldo",
+   "tira": [["noticias.html", "El Heraldo"], ["novedades.html", "Qué hay de nuevo"], ["jugadores.html", "Mundo en línea"], ["plaza.html", "Plaza en vivo"], ["records.html", "Salón de la fama"]],
+   "paginas": ["noticias.html"]
+  },
+  {
    "lugar": "Ayuda",
    "tira": [["ayuda.html", "Ayuda"], ["guia.html", "Primeros pasos"], ["sitio.html", "Mapa del sitio"], ["buscar.html", "Base de datos"], ["ajustes.html", "Ajustes"]],
-   "paginas": ["ayuda.html", "guia.html", "sitio.html", "buscar.html", "acerca.html", "estilo.html", "reabastecimiento.html", "calculadora.html"]
+   "paginas": ["guia.html", "sitio.html", "buscar.html", "acerca.html", "estilo.html", "reabastecimiento.html", "calculadora.html"]
   },
   {
    "lugar": "Ajustes",
@@ -40,7 +50,7 @@
   {
    "lugar": "Comunidad",
    "tira": [["noticias.html", "El Heraldo"], ["jugadores.html", "Mundo en línea"], ["plaza.html", "Plaza en vivo"], ["vecinos.html", "Vecinos"], ["records.html", "Salón de la fama"]],
-   "paginas": ["noticias.html", "jugadores.html", "plaza.html", "vecinos.html", "visitas.html", "casa.html", "avatares.html"]
+   "paginas": ["jugadores.html", "plaza.html", "vecinos.html", "visitas.html", "casa.html", "avatares.html"]
   },
   {
    "lugar": "Tiendas del Centro",

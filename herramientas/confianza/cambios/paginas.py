@@ -55,8 +55,8 @@ EN_EL_MARCO: tuple[parches.Cambio, ...] = (
      r'<i class=\"ic ic-arbol\" aria-hidden=\"true\"></i>Reglamento</a>'
      r'<a href=\"familias.html\"><i class=\"ic ic-casa\" aria-hidden=\"true\"></i>Para familias</a></section>'),
     ('los enlaces del pie', r'<a href=\"acerca.html#privacidad\">Privacidad</a><br><a href=\"reglamento.html\">Reglamento</a><br>',
-     r'<a href=\"privacidad.html\">Privacidad</a><br><a href=\"terminos.html\">Términos de uso</a><br>'
-     r'<a href=\"reglamento.html\">Reglamento</a><br><a href=\"familias.html\">Para familias</a><br>'),
+     r'<a href=\"privacidad.html\">Privacidad</a><br><a href=\"reglamento.html\">Reglamento</a><br>'
+     r'<a href=\"terminos.html\">Términos de uso</a><br><a href=\"familias.html\">Para familias</a><br>'),
     ('el renglón de derechos del pie',
      'Todas las criaturas, tierras, personajes y objetos son originales. Tus cuentas y partidas se guardan solo en este '
      'dispositivo: sin anuncios ni rastreo.',
@@ -74,7 +74,8 @@ EN_LAS_PAGINAS: dict[str, tuple[parches.Cambio, ...]] = {
          'al final de la página, con tu nombre de jugador y tu contraseña. Se borra en ese momento y no se puede deshacer. Qué '
          'guardamos y qué se borra está en el <a href="privacidad.html">Aviso de privacidad</a>.</p></div></div>'
          '<div class="caja"><h2>Olvidé mi contraseña</h2>'),
-        ('«Ir a» lleva a la página para familias', '<a href="ajustes.html">Ajustes</a></nav>',
+        ('«Ir a» lleva a la página para familias, en lugar de al buscador, que ya está arriba',
+         '<a href="buscar.html">Base de datos</a><a href="ajustes.html">Ajustes</a></nav>',
          '<a href="ajustes.html">Ajustes</a><a href="familias.html">Para familias</a></nav>'),
     ),
     'familia.html': (

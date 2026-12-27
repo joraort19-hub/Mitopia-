@@ -22,6 +22,9 @@ PALABRAS = 'que hay de nuevo novedades versiones historia cambios archivo'
 _HOJA_DEL_PORTAL = '<link rel="stylesheet" href="pieles.css">'
 _GUION_DEL_PORTAL = '<script src="portal.js"></script>\n'
 _ABRE_EL_ARCHIVO, _CIERRA_EL_ARCHIVO = '<div class="caja"><h2>Archivo de versiones</h2>', '</details></div></div>'
+# La tira «Ir a» tiene cinco lugares (herramientas/primera-pantalla/datos/tiras.json): entran las novedades y salen los Vecinos.
+_TIRA = ('<a href="noticias.html" aria-current="page">El Heraldo</a>%s<a href="jugadores.html">Mundo en línea</a>'
+         '<a href="plaza.html">Plaza en vivo</a>')
 
 EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
     ('páginas que se ven sin cuenta', 'especies:1,noticias:1,', 'especies:1,noticias:1,heraldo:1,novedades:1,'),
@@ -35,8 +38,7 @@ EN_EL_MARCO: tuple[parches.Cambio, ...] = (
 EN_LAS_NOTICIAS: tuple[parches.Cambio, ...] = (
     ('la hoja de estilo', _HOJA_DEL_PORTAL, _HOJA_DEL_PORTAL + '<link rel="stylesheet" href="%s">' % HOJA),
     ('el guion del archivo', _GUION_DEL_PORTAL, _GUION_DEL_PORTAL + '<script src="%s"></script>\n' % GUION),
-    ('«Ir a» lleva a las novedades', '<a href="noticias.html" aria-current="page">El Heraldo</a>',
-     '<a href="noticias.html" aria-current="page">El Heraldo</a><a href="novedades.html">Qué hay de nuevo</a>'),
+    ('«Ir a» lleva a las novedades', _TIRA % '' + '<a href="vecinos.html">Vecinos</a>', _TIRA % '<a href="novedades.html">Qué hay de nuevo</a>'),
 )
 EN_LA_PORTADA: tuple[parches.Cambio, ...] = (
     ('a dónde ir por lo anterior', '¿Buscas noticias anteriores? Visita el <a href="noticias.html">archivo de El Heraldo</a>.',

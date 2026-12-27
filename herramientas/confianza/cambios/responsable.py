@@ -9,6 +9,7 @@ import html
 
 from cambios import dato
 
+FALTA = '[falta: '                            # así empieza un hueco que sigue vacío
 OBLIGATORIOS = ('nombre', 'correo')          # el domicilio lo pide la ley, pero publicarlo lo decide JROV
 _MESES = ('enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre',
           'noviembre', 'diciembre')
@@ -30,7 +31,7 @@ def con_sus_datos(texto: str, responsable: dict | None = None, vigentes_desde: s
     responsable = responsable or dato('responsable')
     vigentes_desde = vigentes_desde or dato('textos')['vigentes_desde']
     faltan = lo_que_falta(responsable)
-    huecos = {campo: '[falta: %s]' % campo if campo in faltan else html.escape(responsable[campo].strip())
+    huecos = {campo: FALTA + campo + ']' if campo in faltan else html.escape(responsable[campo].strip())
               for campo in OBLIGATORIOS}
     domicilio = html.escape(responsable['domicilio'].strip())
     huecos['domicilio'] = ', con domicilio en %s' % domicilio if domicilio else ''
