@@ -6,7 +6,8 @@
  3. La portada se llamaba «Mitopía · Mitopía» en la pestaña, y el saludo de una tienda nueva suponía que llega una mujer.
  4. Una misma rareza tenía dos nombres y dos colores: al comprar un objeto Súper raro la tarjeta decía «Muy raro», y lo Muy raro
     salía con el color de lo Raro. Cada objeto dice ahora la suya. («Común», que en los objetos es «Normal», va en la tabla.)
- 5. En la raíz del sitio sobraba un paquete de Python (``qrcode-….whl``) que se publicaba con las páginas.
+ 5. Los títulos del Libro de hallazgos eran azul sobre azul (``voz.portal.css``).
+ 6. En la raíz del sitio sobraba un paquete de Python (``qrcode-….whl``) que se publicaba con las páginas.
 """
 import os
 import re

@@ -1,7 +1,7 @@
 """Una sola voz, en el navegador: lo que el código arma mientras se juega también sigue la guía, y lo que se arregló se ve bien.
 
   lectura   abre todas las páginas, de visita y con cuenta, y pasa por el revisor lo que quedó escrito en ellas
-  cosas     el anuncio del adviento, las rarezas, la Guía de estilo y el Mapa del sitio
+  cosas     el anuncio del adviento, las rarezas, la Guía de estilo, el Mapa del sitio y el Libro de hallazgos
 
 Uso:  python3 voz_navegador.py [--sitio <raíz>] [--capturas <carpeta>] [--solo lectura|cosas]
       CHROME=<ejecutable> si Chrome no está en /usr/bin/google-chrome. Necesita ``pip install playwright``.
@@ -125,6 +125,11 @@ async def cosas(lanzado: Chrome, sitio: Sitio, capturas: pathlib.Path | None) ->
         revisa(en + 'el Mapa del sitio trae todos sus temas', set(esperados) <= set(temas), sorted(set(esperados) - set(temas)))
         await _cabe(aparato, 'el Mapa del sitio')
         await _captura(aparato, capturas, 'mapa-del-sitio')
+
+        await aparato.abre('hallazgos.html')
+        titulos = await aparato.pagina.locator('.hz237 h2').evaluate_all('titulos => titulos.map(uno => [uno, uno.querySelector("a")].map(parte => getComputedStyle(parte).color))')
+        revisa(en + 'los títulos del Libro de hallazgos se leen como los demás', titulos and all(franja == enlace for franja, enlace in titulos), titulos[:1])
+        await _captura(aparato, capturas, 'hallazgos')
 
         await aparato.abre('mochila.html')
         de_cada_una = await aparato.pagina.evaluate('''() => Object.fromEntries(Object.entries(MDAT.acc).map(([id, pieza]) => [pieza[3], id]))''')
