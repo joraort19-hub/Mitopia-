@@ -502,7 +502,7 @@
     function portada() {
       const pedido = (portal.consulta.get('q') || '').slice(0, LETRAS);
       hueco.innerHTML = `<form class="bib-busca" role="search" action="${TODA}"><label for="bib-q">¿Qué quieres saber?</label><div>
-        <input type="search" id="bib-q" name="q" maxlength="${LETRAS}" autocomplete="off" placeholder="Farol, chocolate, Forja…" value="${escapa(pedido)}">
+        <input type="search" id="bib-q" name="q" maxlength="${LETRAS}" autocomplete="off" placeholder="Farol, chocolate…" value="${escapa(pedido)}">
         <button type="submit" class="azul">${ic('lupa')} Buscar</button></div></form>
         <div id="bib-hallados" aria-live="polite"></div><div class="bib-lugares" id="bib-capitulos">${capitulos()}</div>`;
       const cuadro = portal.uno('#bib-q');

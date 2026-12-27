@@ -16,6 +16,7 @@ const PREMIOS = AVENTURAS.premios;
 // Lo que el portal le pasa al juego (?j3d=…): sin cuenta atrás, sin sonido y por WebGL2.
 const AL_JUEGO = `?j3d=${encodeURIComponent('rapido&mudo&gl')}`;
 const ESPERA_DEL_FIN = 300000;
+const ESPERA_DE_LA_ENTRADA = 5000;
 const INTENTOS = 3;               // el bot casi siempre logra el nivel 1 a la primera; se le dan tres
 const ESTRELLAS_POR_NIVEL = 3;    // las que da un nivel (src/aventura/reglas.js del motor)
 const VECES_QUE_GUARDA = 3;       // intentos de dejar guardadas las estrellas de una tierra
@@ -266,7 +267,10 @@ async function llevaASuDuelo(navegador, aventura) {
   for (const desde of ['juegos.html', aventura.enElMapa]) {
     await pagina.goto(`${ORIGEN}/${desde}`);
     await apartaLosAvisos(pagina);
-    revisa(await pagina.locator(`:is(#aventuras, .av-entrada) a[href="${aventura.pagina}"]`).isVisible(), `${desde} lleva a la Aventura`);
+    // la página se muestra entera cuando los tesoros ya pintaron, un momento después de cargar
+    const entrada = pagina.locator(`:is(#aventuras, .av-entrada) a[href="${aventura.pagina}"]`);
+    const aLaVista = await entrada.waitFor({ state: 'visible', timeout: ESPERA_DE_LA_ENTRADA }).then(() => true, () => false);
+    revisa(aLaVista, `${desde} lleva a la Aventura`);
   }
   revisa(abierta.errores.length === 0, 'sin errores: ' + abierta.errores.join(' | '));
   await abierta.cierra();

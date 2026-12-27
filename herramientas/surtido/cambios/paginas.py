@@ -20,6 +20,7 @@ import re
 
 from comun import catalogo, parches
 from comun.sitio import Sitio
+from comun.texto import sin_acentos
 from pasos import paginas
 
 from cambios import dato, recurso, reparto_de_hoy
@@ -177,8 +178,9 @@ def con_menu(marco: str) -> str:
 
 
 def con_buscador(guion: str, nombres: dict, mudadas: dict) -> str:
-    for archivo, (titulo, palabras) in nombres.items():
-        guion = catalogo.con_pagina(guion, archivo, titulo, palabras)
+    """``nombres``: ``{página: [título, otras palabras con las que alguien la buscaría]}``."""
+    for archivo, (titulo, otras) in nombres.items():
+        guion = catalogo.con_pagina(guion, archivo, titulo, sin_acentos('%s %s' % (titulo, otras)))
     for archivo in mudadas:
         guion = catalogo.sin_pagina(guion, archivo)
     return guion
