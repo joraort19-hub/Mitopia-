@@ -73,7 +73,9 @@ async function conCuenta(navegador) {
   const premio = await marco.evaluate(() => window.__mj.fin.mitopuntos);
   await pagina.waitForFunction(() => /ganaste/.test(document.querySelector('#aviso').textContent), null, { timeout: 10000 });
   revisa(premio > 0 && (await mitopuntos()) === antes + premio, `la partida paga sus ${premio} Mitopuntos`);
-  revisa(/Te quedan 2 partidas con premio/.test(await texto(pagina, '#premios-hoy')), 'cuenta como una de las tres partidas con premio');
+  const tope = Number(await pagina.getAttribute('#medidor-dia .md-barra', 'aria-valuemax'));
+  const quedan = (tope - premio).toLocaleString('es-MX');
+  revisa((await texto(pagina, '#premios-hoy')).includes(`Te quedan ${quedan} Mitopuntos en tu medidor de hoy`), 'el premio entra al medidor del día');
 
   await marco.evaluate(() => { window.__sinRecargar = true; });
   await marco.click('#otra');

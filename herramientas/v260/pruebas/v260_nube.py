@@ -60,6 +60,11 @@ def con_comas(numero: int) -> str:
     return '{:,}'.format(numero)
 
 
+async def tope_del_medidor(dispositivo: Dispositivo) -> int:
+    """Los Mitopuntos que los juegos pagan al día, como los pinta el portal en la tira del medidor (v26.8)."""
+    return int(await dispositivo.pagina.get_attribute('#medidor-dia .md-barra', 'aria-valuemax'))
+
+
 async def abre_el_juego(aparato: Dispositivo):
     """Abre la página de la Escalada, pulsa «Jugar» y devuelve el marco del juego."""
     pagina = aparato.pagina
@@ -120,7 +125,9 @@ async def main() -> None:
         marco = await abre_el_juego(compu)
         vacia = await compu.ve('#escalada-dyn')
         revisa('antes de que nadie suba, la tabla del día sale vacía y lo dice', 'Nadie ha subido hoy' in vacia, vacia)
-        revisa('la página avisa de las 3 partidas con premio', 'Te quedan 3 partidas' in await compu.ve('#premios-hoy'), await compu.ve('#premios-hoy'))
+        tope = await tope_del_medidor(compu)
+        revisa('la página muestra el medidor del día, sin estrenar', await compu.ve('#medidor-dia .md-cuenta') == '0 de %s MP' % con_comas(tope),
+               await compu.ve('#medidor-dia .md-cuenta'))
 
         # Primera escalada de Luna: dos pisos logrados y tres fallos.
         primera = await sube(nube, marco, logrados=2)
@@ -134,7 +141,8 @@ async def main() -> None:
                '1 jugador ha subido' in tabla and 'Luna' in tabla and con_comas(primera['puntos']) in tabla, tabla)
         revisa('la fila de Luna va marcada como suya', await compu.pagina.locator('#escalada-dyn tr.yo').count() == 1)
         revisa('«Tu récord» muestra los puntos de la escalada', con_comas(primera['puntos']) in await compu.ve('#record'), await compu.ve('#record'))
-        revisa('la escalada gasta una partida con premio', 'Te quedan 2 partidas' in await compu.ve('#premios-hoy'), await compu.ve('#premios-hoy'))
+        quedan = 'Te quedan %s Mitopuntos en tu medidor de hoy' % con_comas(tope - primera['mitopuntos'])
+        revisa('lo que pagó la escalada entra al medidor del día', quedan in await compu.ve('#premios-hoy'), await compu.ve('#premios-hoy'))
         partida = await compu.partida()
         revisa('y el premio llega en Mitopuntos', partida['monedas'] >= primera['mitopuntos'] > 0, (partida, primera))
 

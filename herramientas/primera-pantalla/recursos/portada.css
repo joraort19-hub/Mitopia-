@@ -1,0 +1,77 @@
+/* Portada «Hoy en Mitopía»: tu Mitpet en grande y tres tarjetas para hoy. Las mismas tarjetas sirven para los
+   destacados que se eligen desde el Centro de mando (#destacados-hoy).
+   Fuente: herramientas/primera-pantalla/recursos/portada.css */
+.hoy{position:relative;margin:0 0 16px;padding:14px;border:3px solid var(--borde);border-radius:20px;color:#2b2340;
+ background:radial-gradient(120% 90% at 0 0,#fff 0,#fff0 60%),linear-gradient(160deg,var(--tinte1),var(--tinte2));box-shadow:var(--sombra)}
+.hoy[hidden],.hoy-tarjetas[hidden]{display:none}
+
+/* La escena: el Mitpet a la izquierda, sobre su sombra, y lo que dice a la derecha. */
+.hoy-escena{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}
+.hoy-mitpet{position:relative;display:block;width:176px;height:176px;border-radius:50%;background:radial-gradient(circle at 50% 46%,#fff 0 44%,#fff0 70%)}
+.hoy-mitpet:after{content:"";position:absolute;left:18%;right:18%;bottom:5%;height:9%;border-radius:50%;background:#3b241633;filter:blur(3px)}
+.hoy-mitpet img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;transform-origin:50% 90%}
+html:not(.quieto) .hoy-mitpet img{animation:hoy-respira 3.6s ease-in-out infinite}
+.hoy-mitpet.de-viaje img{opacity:.45;filter:grayscale(.4);animation:none}
+@keyframes hoy-respira{50%{transform:scale(1.03,.975)}}
+/* Cuenta nueva: en lugar del retrato, el huevo de donde saldrá tu Mitpet. */
+.hoy-mitpet.sin-mitpet:before{content:"";position:absolute;z-index:1;left:27%;right:27%;top:16%;bottom:12%;border:3px solid #3b2416;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+ background:radial-gradient(circle at 34% 30%,#fff 0 9%,#fff0 10%),radial-gradient(circle at 66% 58%,var(--acento) 0 11%,#fff0 12%),radial-gradient(circle at 30% 68%,var(--borde2) 0 8%,#fff0 9%),linear-gradient(#fff8e4,#ffe2b8)}
+/* El encabezado: «Hoy en Mitopía», la fecha y, si hay, la fiesta del día como pastilla; a la derecha, la música. */
+.hoy-cab{display:flex;align-items:center;gap:8px;min-height:30px;margin:0 0 6px}
+.hoy-cab .sonidos{flex:none;margin:0 0 0 auto}
+.hoy-rotulo{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:0;font:600 .78rem/1.4 var(--sans);color:color-mix(in srgb,var(--borde) 78%,#000)}
+.hoy-rotulo b{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+/* La fiesta de hoy: una pastilla con sus propios colores, para que se lea igual en cualquier tema y de noche. */
+#hoy .hoy-rotulo a{padding:0 8px;border-radius:999px;background:#ffd3e6;color:#7a1746;font-weight:700;text-decoration:none}
+.hoy-dice h2{margin:0 0 4px;font:700 1.5rem/1.12 var(--red);color:var(--titulo);text-wrap:balance}
+.hoy-dice p{margin:0 0 10px;font-size:.92rem;line-height:1.35}
+
+/* Las tarjetas: icono, rótulo, título y un renglón de detalle. */
+.hoy-tarjetas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hoy .hoy-tarjetas{margin-top:14px}
+#destacados-hoy{margin:0 0 16px}
+.hoy-tarjetas>h2{grid-column:1/-1;margin:0;font:700 1.05rem var(--red);color:var(--titulo)}
+.hoy-tarjeta{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:10px;min-height:68px;padding:8px 10px;border:2px solid var(--borde2);border-left-width:6px;border-radius:14px;
+ background:#fff;color:#2b2340;text-decoration:none;box-shadow:0 3px 0 var(--borde2);transition:transform .12s,box-shadow .12s}
+.hoy-tarjeta:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--borde2)}
+.hoy-tarjeta:active{transform:translateY(2px);box-shadow:0 1px 0 var(--borde2)}
+.hoy-tarjeta[data-que=volvio]{border-left-color:#2fae5f}
+.hoy-tarjeta[data-que=espera]{border-left-color:#e1a100}
+.hoy-tarjeta[data-que=sigue]{border-left-color:#8a5cd6}
+.hoy-tarjeta>.ic,.hoy-tarjeta>img{width:40px;height:40px}
+.hoy-tarjeta>img{border-radius:10px;object-fit:cover}
+.hoy-tarjeta em{display:block;font:700 .66rem/1.3 var(--sans);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--borde) 78%,#000)}
+.hoy-tarjeta b{display:block;font:700 .98rem/1.2 var(--red)}
+.hoy-tarjeta small{display:block;margin-top:2px;font-size:.8rem;line-height:1.3;opacity:.88}
+html.quieto .hoy-tarjeta{transition:none}
+
+html.noche .hoy{background:linear-gradient(160deg,#2c2850,#231f42);color:#efeaff}
+html.noche .hoy-mitpet{background:radial-gradient(circle at 50% 46%,#4a4580 0 44%,#4a458000 70%)}
+html.noche .hoy-rotulo,html.noche .hoy-tarjeta em{color:#cfc6e8}
+html.noche #hoy .hoy-rotulo a{background:#6b2a52;color:#ffe3ef}
+
+/* Con «Hoy en Mitopía» a la vista, la criatura que acompaña no sale en la portada: ya está ahí, en grande. */
+body[data-pagina=portada]:has(.hoy:not([hidden])) #comp{display:none}
+html.noche .hoy-tarjeta{background:#2c2850;color:#efeaff;border-color:#4a4580;box-shadow:0 3px 0 #1c1a38}
+
+@media (max-width:820px){
+ .hoy{padding:12px;margin-bottom:12px}
+ .hoy-escena{gap:10px}
+ .hoy-mitpet{width:128px;height:128px}
+ .hoy-dice h2{font-size:1.25rem}
+ .hoy-dice p{margin-bottom:8px;font-size:.88rem}
+ /* En el celular las tarjetas van una bajo la otra, con la flecha que invita a tocarlas. */
+ .hoy-tarjetas{grid-template-columns:minmax(0,1fr);gap:8px}
+ .hoy .hoy-tarjetas{margin-top:10px}
+ .hoy-tarjeta{grid-template-columns:40px minmax(0,1fr) 10px;min-height:62px}
+ .hoy-tarjeta:after{content:"";width:8px;height:8px;border:solid var(--borde);border-width:3px 3px 0 0;border-radius:2px;transform:rotate(45deg)}
+}
+@media (max-width:359px){
+ .hoy-mitpet{width:104px;height:104px}
+}
+
+/* La invitación a encender los avisos de la app instalada (solo sale ahí) y su recuadro en Ajustes. */
+.hoy-avisos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0;padding:8px 12px;border-radius:12px;background:#fff9;font-size:.86rem;line-height:1.35}
+.hoy-avisos span{flex:1 1 12rem}
+html.noche .hoy-avisos{background:#0003}
+#avisos-de-hoy{margin-top:16px;scroll-margin-top:72px}

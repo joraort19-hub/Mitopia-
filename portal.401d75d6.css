@@ -520,11 +520,6 @@ html.noche .migas a,html.noche .migas span{background:#2c2850;border-color:#4a45
  #comp{bottom:68px}
  #menu-total{display:block;position:fixed;inset:0;z-index:90;overflow:auto;background:#fffaf0;padding:16px 16px 96px}
  html.noche #menu-total{background:#1c1a38;color:#e6e0ff}
- #menu-total h3{font:700 1.15rem var(--red);margin:16px 0 4px;color:var(--titulo)}
- #menu-total h4{font:700 .95rem var(--red);margin:12px 0 4px}
- #menu-total section a{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:46%;padding:4px 8px;font:600 .95rem var(--red);color:inherit;text-decoration:none}
- #menu-total section a .ic{width:24px;height:24px}
- #cierra-menu{position:sticky;top:0;float:right;z-index:1}
  /* 51 · barra del jugador con lo esencial */
  .jugador{padding:8px 12px;gap:8px}.jugador .btn.gris{display:none}
  /* 79 · tablas que se vuelven fichas */
@@ -2304,3 +2299,430 @@ button .disco-estado{font-weight:700}
 html.quieto .con-disco .disco-nota:nth-last-of-type(1){opacity:1}
 @media (prefers-reduced-motion:reduce){.gira .disco-vinilo,.con-disco .disco-nota{animation:none}.con-disco .disco-nota:nth-last-of-type(1){opacity:1}}
 /* fin paisaje */
+/* medidor268 */
+/* El medidor del día de los Mitopuntos (v26.8). Fuente: herramientas/v268/recursos/medidor.css */
+
+/* La tira: título, barra y cuenta en un renglón; debajo, lo que sigue. La página la trae escondida y el portal la
+   llena antes de mostrarla. Los colores salen de los del tema, así que de noche se ve bien sin reglas aparte. */
+.medidor-dia{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 12px;margin:0 0 14px;padding:8px 14px;
+  background:var(--tarjeta,#fbf3e3);color:var(--texto,#2b2b2b);border:2px solid var(--borde2,#b9a6ff);border-radius:12px}
+.medidor-dia[hidden]{display:none}
+.applet+.medidor-dia{margin-top:12px}
+.md-titulo{display:flex;align-items:center;gap:6px;font:600 .95rem var(--red)}
+.md-barra{height:16px;border-radius:8px;overflow:hidden;background:color-mix(in srgb,currentColor 14%,#0000);box-shadow:inset 0 1px 2px #0003}
+.md-barra i{display:block;height:100%;border-radius:8px;background:linear-gradient(#ffe27a,#f6b81c 55%,#e09a00);transition:width .6s ease-out}
+.medidor-dia.lleno .md-barra i{background:linear-gradient(#a5e89f,#3fb34f 55%,#2c8f3b)}
+.md-cuenta{font:600 .9rem var(--red);white-space:nowrap}
+.md-nota{grid-column:1/-1;font-size:.78rem;opacity:.85}
+@media (max-width:560px){
+  .medidor-dia{grid-template-columns:1fr auto;padding:8px 12px}
+  .md-barra{grid-column:1/-1;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){.md-barra i{transition:none}}
+/* fin medidor268 */
+/* cabecera */
+/* Cabecera que se recoge: en el celular los ocho menús y el buscador viven en el botón «Menú» de la barra de abajo,
+   para que lo primero que se vea sea la página y no su cabecera. El estandarte delgado va con los temas (pieles.css).
+   Fuente: herramientas/primera-pantalla/recursos/cabecera.css */
+@media (max-width:820px){
+ /* El listón de menús sigue en la página, sin dibujarse: de ahí toma sus secciones el menú completo. */
+ .tira{display:none}
+
+ /* Barra de abajo: la pestaña de donde estás queda encendida. */
+ #abajo a{position:relative;border-radius:12px 12px 0 0}
+ #abajo a[aria-current=page],#abajo a[aria-expanded=true]{color:var(--borde)}
+ #abajo a[aria-current=page]:before,#abajo a[aria-expanded=true]:before{content:"";position:absolute;top:-4px;left:22%;right:22%;height:4px;border-radius:0 0 4px 4px;background:var(--acento)}
+ html.noche #abajo a[aria-current=page],html.noche #abajo a[aria-expanded=true]{color:#fff}
+
+ /* El menú completo: una hoja que sube sobre la página, con el buscador, tu cuenta y las ocho secciones plegadas. */
+ html.menu-completo{overflow:hidden}
+ html.menu-completo #abajo{z-index:91}       /* la barra queda sobre la hoja: «Menú» sigue a la mano para cerrarla */
+ #menu-total{padding:0 0 calc(76px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+ .menu-cab{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 12px;background:inherit;border-bottom:3px solid var(--borde)}
+ .menu-cab h2{flex:1;margin:0;font:700 1.25rem var(--red);color:var(--titulo)}
+ html.noche .menu-cab h2{color:#fff}
+ .menu-cab button{min-width:44px;min-height:44px}
+ .menu-busca{display:flex;gap:8px;margin:12px 12px 0}
+ .menu-busca input{flex:1;min-width:0;min-height:44px}
+ .menu-busca button{min-width:48px;min-height:44px;display:grid;place-items:center}
+ .menu-cuenta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 12px 4px}
+ .menu-cuenta .btn{flex:1 1 40%;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+ .menu-seccion{margin:8px 12px 0;border:2px solid var(--borde2);border-radius:14px;background:#fff;overflow:hidden}
+ html.noche .menu-seccion{background:#26224a;border-color:#4a4580}
+ /* el margen es lo que tapan la cabecera de la hoja y la barra de abajo, para que el nombre quede siempre a la vista */
+ .menu-seccion>summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;font:700 1.05rem var(--red);color:var(--titulo);cursor:pointer;list-style:none;scroll-margin:72px 0 80px}
+ .menu-seccion>summary::-webkit-details-marker{display:none}
+ .menu-seccion>summary:after{content:"";margin-left:auto;width:9px;height:9px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .15s}
+ .menu-seccion[open]>summary{background:var(--tinte2)}
+ .menu-seccion[open]>summary:after{transform:rotate(-135deg)}
+ html.noche .menu-seccion>summary{color:#fff}
+ html.noche .menu-seccion[open]>summary{background:#33306a}
+ .menu-seccion>summary .ic{width:26px;height:26px;flex:none}
+ .menu-seccion .panel{padding:2px 10px 10px}
+ .menu-seccion .panel section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+ .menu-seccion .panel h4{grid-column:1/-1;display:flex;align-items:center;gap:6px;margin:10px 0 2px;font:700 .82rem var(--red);text-transform:uppercase;letter-spacing:.04em;opacity:.75}
+ .menu-seccion .panel h4 .ic{width:18px;height:18px}
+ #menu-total .menu-seccion .panel a{display:grid;grid-template-columns:22px minmax(0,1fr);align-content:center;align-items:center;gap:2px 8px;min-width:0;min-height:44px;padding:4px 6px;font:600 .92rem var(--red);color:inherit;text-decoration:none;border-radius:8px}
+ #menu-total .menu-seccion .panel a:active{background:var(--tinte1)}
+ #menu-total .menu-seccion .panel a .ic{width:22px;height:22px}
+ .menu-seccion .panel a .etiq{grid-column:2;justify-self:start}
+
+ /* Con el menú abierto la única pestaña encendida es «Menú». */
+ html.menu-completo #abajo a[aria-current=page]:not([aria-expanded=true]){color:inherit}
+ html.menu-completo #abajo a[aria-current=page]:not([aria-expanded=true]):before{content:none}
+
+ /* El vendedor ambulante llega arriba de todo: en el celular ocupa la mitad de alto, con «Comprar» en el renglón
+    del reloj, para no empujar la página fuera de la primera pantalla. */
+ #ambulante{align-items:flex-start;gap:8px;margin-bottom:10px;padding:6px 34px 6px 10px}
+ #ambulante>:is(img,i,span):first-of-type{flex:none;width:40px;height:40px}
+ #ambulante p{font-size:.84rem;line-height:1.35}
+ #ambulante p small{display:block;line-height:36px}
+ #ambulante>a.btn{position:absolute;right:8px;bottom:6px}
+}
+/* Quien prefiere menos movimiento no ve girar la flecha de cada sección. */
+.quieto .menu-seccion>summary:after{transition:none}
+/* fin cabecera */
+/* moverse */
+/* Un solo sistema para moverse: la tira «Ir a» corta de cada lugar, los accesos de cada tierra y sus lugares en
+   el Mapa del sitio. Fuente: herramientas/primera-pantalla/recursos/moverse.css */
+
+/* La Aventura y el puesto de una tierra van en su tira solo en el celular: en pantallas anchas siguen siendo los
+   botones grandes de arriba del mapa. */
+.ir-a a.cel{display:none}
+
+/* Bajo cada mapa, el enlace a la lista de sus lugares. */
+.mas-lugares{margin:8px 0 14px;text-align:center;font-size:.82rem}
+
+/* Mapa del sitio: una caja por tierra con los letreros de su mapa. */
+.lugares-de{scroll-margin-top:72px}
+.lugares-de ul{columns:15rem;column-gap:24px;margin:0;padding:0 0 0 1.2em}
+.lugares-de li{break-inside:avoid;margin:0 0 6px}
+.lugares-de li small{display:block;color:#5d5d5d;font-size:.78rem}
+html.noche .lugares-de li small{color:inherit;opacity:.8}
+.lugares-de:target{outline:3px solid var(--acento);outline-offset:3px}
+
+@media (max-width:820px){
+ /* Migas: un solo renglón con el lugar de donde vienes y la página donde estás. Lo que queda más atrás («Inicio»,
+    el mapa del mundo) ya está en la barra de abajo. Un nombre largo se corta con puntos en vez de partir el renglón. */
+ .migas{flex-wrap:nowrap}
+ .migas>a,.migas>span{display:block;flex:0 1 auto;min-width:0;min-height:0;line-height:24px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .migas>i{flex:none}
+ .migas>a:not(:last-of-type),.migas>a:not(:last-of-type)+i{display:none}
+
+ /* Los botones de sonido caben junto a las migas: en el celular son su signo, sin el texto. Apagado, el signo
+    va cruzado con una raya roja. El nombre completo sigue en el botón para los lectores de pantalla. */
+ .sonidos{flex:none;flex-wrap:nowrap}
+ .sonidos button{display:grid;place-items:center;width:38px;min-height:30px;padding:0;font-size:0}
+ .sonidos button::before{content:"≈";font:700 1.2rem/1 var(--red)}
+ .sonidos button:last-child::before{content:"♪"}
+ .sonidos button:not(.on){background-image:linear-gradient(to top right,#0000 calc(50% - 1px),#b4321f calc(50% - 1px) calc(50% + 1px),#0000 calc(50% + 1px));
+  background-size:22px 22px;background-position:center;background-repeat:no-repeat}
+ html.noche .sonidos button:not(.on){background-image:linear-gradient(to top right,#0000 calc(50% - 1px),#ff9a8a calc(50% - 1px) calc(50% + 1px),#0000 calc(50% + 1px))}
+ .sonidos button:not(.on)::before{opacity:.6}
+
+ /* Título y tira más juntos, para que el contenido suba. La tira ya es corta: no hace falta su rótulo. */
+ .titulo-pag{margin:2px 0 8px}
+ .ir-a{margin-bottom:10px}
+ .ir-a>span{display:none}
+
+ /* Mapas de las tierras: la Aventura y el puesto son los dos primeros destinos de la tira. */
+ .av-entrada,.puesto243{display:none}
+ .ir-a a.cel{display:inline-flex;background:#1f7a3d;border-color:#14532a;color:#fff}
+ html.noche .ir-a a.cel{color:#fff}
+ html.dalton .ir-a a.cel{background:#1c5fb8;border-color:#0b3d91}
+
+ /* Mapa del sitio: sus listas largas van a dos columnas (en la página vienen a tres). */
+ body[data-pagina=sitio] .caja ul{columns:2!important;column-gap:16px}
+ body[data-pagina=sitio] .lugares-de ul{columns:1!important}
+}
+/* fin moverse */
+/* portada */
+/* Portada «Hoy en Mitopía»: tu Mitpet en grande y tres tarjetas para hoy. Las mismas tarjetas sirven para los
+   destacados que se eligen desde el Centro de mando (#destacados-hoy).
+   Fuente: herramientas/primera-pantalla/recursos/portada.css */
+.hoy{position:relative;margin:0 0 16px;padding:14px;border:3px solid var(--borde);border-radius:20px;color:#2b2340;
+ background:radial-gradient(120% 90% at 0 0,#fff 0,#fff0 60%),linear-gradient(160deg,var(--tinte1),var(--tinte2));box-shadow:var(--sombra)}
+.hoy[hidden],.hoy-tarjetas[hidden]{display:none}
+
+/* La escena: el Mitpet a la izquierda, sobre su sombra, y lo que dice a la derecha. */
+.hoy-escena{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}
+.hoy-mitpet{position:relative;display:block;width:176px;height:176px;border-radius:50%;background:radial-gradient(circle at 50% 46%,#fff 0 44%,#fff0 70%)}
+.hoy-mitpet:after{content:"";position:absolute;left:18%;right:18%;bottom:5%;height:9%;border-radius:50%;background:#3b241633;filter:blur(3px)}
+.hoy-mitpet img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;transform-origin:50% 90%}
+html:not(.quieto) .hoy-mitpet img{animation:hoy-respira 3.6s ease-in-out infinite}
+.hoy-mitpet.de-viaje img{opacity:.45;filter:grayscale(.4);animation:none}
+@keyframes hoy-respira{50%{transform:scale(1.03,.975)}}
+/* Cuenta nueva: en lugar del retrato, el huevo de donde saldrá tu Mitpet. */
+.hoy-mitpet.sin-mitpet:before{content:"";position:absolute;z-index:1;left:27%;right:27%;top:16%;bottom:12%;border:3px solid #3b2416;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+ background:radial-gradient(circle at 34% 30%,#fff 0 9%,#fff0 10%),radial-gradient(circle at 66% 58%,var(--acento) 0 11%,#fff0 12%),radial-gradient(circle at 30% 68%,var(--borde2) 0 8%,#fff0 9%),linear-gradient(#fff8e4,#ffe2b8)}
+/* El encabezado: «Hoy en Mitopía», la fecha y, si hay, la fiesta del día como pastilla; a la derecha, la música. */
+.hoy-cab{display:flex;align-items:center;gap:8px;min-height:30px;margin:0 0 6px}
+.hoy-cab .sonidos{flex:none;margin:0 0 0 auto}
+.hoy-rotulo{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:0;font:600 .78rem/1.4 var(--sans);color:color-mix(in srgb,var(--borde) 78%,#000)}
+.hoy-rotulo b{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+/* La fiesta de hoy: una pastilla con sus propios colores, para que se lea igual en cualquier tema y de noche. */
+#hoy .hoy-rotulo a{padding:0 8px;border-radius:999px;background:#ffd3e6;color:#7a1746;font-weight:700;text-decoration:none}
+.hoy-dice h2{margin:0 0 4px;font:700 1.5rem/1.12 var(--red);color:var(--titulo);text-wrap:balance}
+.hoy-dice p{margin:0 0 10px;font-size:.92rem;line-height:1.35}
+
+/* Las tarjetas: icono, rótulo, título y un renglón de detalle. */
+.hoy-tarjetas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hoy .hoy-tarjetas{margin-top:14px}
+#destacados-hoy{margin:0 0 16px}
+.hoy-tarjetas>h2{grid-column:1/-1;margin:0;font:700 1.05rem var(--red);color:var(--titulo)}
+.hoy-tarjeta{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:10px;min-height:68px;padding:8px 10px;border:2px solid var(--borde2);border-left-width:6px;border-radius:14px;
+ background:#fff;color:#2b2340;text-decoration:none;box-shadow:0 3px 0 var(--borde2);transition:transform .12s,box-shadow .12s}
+.hoy-tarjeta:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--borde2)}
+.hoy-tarjeta:active{transform:translateY(2px);box-shadow:0 1px 0 var(--borde2)}
+.hoy-tarjeta[data-que=volvio]{border-left-color:#2fae5f}
+.hoy-tarjeta[data-que=espera]{border-left-color:#e1a100}
+.hoy-tarjeta[data-que=sigue]{border-left-color:#8a5cd6}
+.hoy-tarjeta>.ic,.hoy-tarjeta>img{width:40px;height:40px}
+.hoy-tarjeta>img{border-radius:10px;object-fit:cover}
+.hoy-tarjeta em{display:block;font:700 .66rem/1.3 var(--sans);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--borde) 78%,#000)}
+.hoy-tarjeta b{display:block;font:700 .98rem/1.2 var(--red)}
+.hoy-tarjeta small{display:block;margin-top:2px;font-size:.8rem;line-height:1.3;opacity:.88}
+html.quieto .hoy-tarjeta{transition:none}
+
+html.noche .hoy{background:linear-gradient(160deg,#2c2850,#231f42);color:#efeaff}
+html.noche .hoy-mitpet{background:radial-gradient(circle at 50% 46%,#4a4580 0 44%,#4a458000 70%)}
+html.noche .hoy-rotulo,html.noche .hoy-tarjeta em{color:#cfc6e8}
+html.noche #hoy .hoy-rotulo a{background:#6b2a52;color:#ffe3ef}
+
+/* Con «Hoy en Mitopía» a la vista, la criatura que acompaña no sale en la portada: ya está ahí, en grande. */
+body[data-pagina=portada]:has(.hoy:not([hidden])) #comp{display:none}
+html.noche .hoy-tarjeta{background:#2c2850;color:#efeaff;border-color:#4a4580;box-shadow:0 3px 0 #1c1a38}
+
+@media (max-width:820px){
+ .hoy{padding:12px;margin-bottom:12px}
+ .hoy-escena{gap:10px}
+ .hoy-mitpet{width:128px;height:128px}
+ .hoy-dice h2{font-size:1.25rem}
+ .hoy-dice p{margin-bottom:8px;font-size:.88rem}
+ /* En el celular las tarjetas van una bajo la otra, con la flecha que invita a tocarlas. */
+ .hoy-tarjetas{grid-template-columns:minmax(0,1fr);gap:8px}
+ .hoy .hoy-tarjetas{margin-top:10px}
+ .hoy-tarjeta{grid-template-columns:40px minmax(0,1fr) 10px;min-height:62px}
+ .hoy-tarjeta:after{content:"";width:8px;height:8px;border:solid var(--borde);border-width:3px 3px 0 0;border-radius:2px;transform:rotate(45deg)}
+}
+@media (max-width:359px){
+ .hoy-mitpet{width:104px;height:104px}
+}
+
+/* La invitación a encender los avisos de la app instalada (solo sale ahí) y su recuadro en Ajustes. */
+.hoy-avisos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0;padding:8px 12px;border-radius:12px;background:#fff9;font-size:.86rem;line-height:1.35}
+.hoy-avisos span{flex:1 1 12rem}
+html.noche .hoy-avisos{background:#0003}
+#avisos-de-hoy{margin-top:16px;scroll-margin-top:72px}
+/* fin portada */
+/* mudanza */
+/* La mudanza de tu Mitpet (la primera hora como historia): la escena en el lugar de cada paso, la tira de un
+   renglón en las demás páginas, el festejo y el final. Fuente: herramientas/primera-pantalla/recursos/mudanza.css */
+.mudanza{position:relative;display:flex;align-items:center;gap:12px;margin:8px 0 14px;padding:10px 40px 10px 12px;border:3px solid var(--borde);border-radius:18px;
+ background:linear-gradient(135deg,#fff8e4,#fdeef6);color:#2b2340;box-shadow:var(--sombra)}
+.mudanza>div{flex:1;min-width:0}
+.mud-mitpet{position:relative;flex:none;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 50% 46%,#fff 0 46%,#fff0 72%)}
+.mud-mitpet img{display:block;width:100%;height:100%;object-fit:contain;transform-origin:50% 90%}
+/* Antes de adoptar: el huevo de donde saldrá tu Mitpet (el mismo de la portada). */
+.mud-mitpet.sin-mitpet:before{content:"";position:absolute;left:27%;right:27%;top:16%;bottom:12%;border:3px solid #3b2416;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+ background:radial-gradient(circle at 34% 30%,#fff 0 9%,#fff0 10%),radial-gradient(circle at 66% 58%,var(--acento) 0 11%,#fff0 12%),radial-gradient(circle at 30% 68%,var(--borde2) 0 8%,#fff0 9%),linear-gradient(#fff8e4,#ffe2b8)}
+.mud-cab{margin:0;font:600 .76rem/1.4 var(--sans);color:color-mix(in srgb,var(--borde) 78%,#000)}
+.mudanza h3{margin:2px 0 4px;font:700 1.12rem/1.2 var(--red);color:var(--titulo);text-wrap:balance}
+.mudanza p{margin:4px 0;font-size:.9rem;line-height:1.35}
+.mudanza p.mud-cab{margin:0}
+/* Lo que dice el Mitpet va en su globo, con el pico hacia su retrato. */
+p.mud-dice,h3.mud-dice{position:relative;display:inline-block;margin:4px 0;padding:6px 12px;border:2px solid var(--borde2);border-radius:14px;background:#fff;color:#2b2340;font:600 .95rem/1.3 var(--red)}
+.mud-dice:before{content:"";position:absolute;left:-8px;top:12px;width:12px;height:12px;border:solid var(--borde2);border-width:0 0 2px 2px;background:#fff;transform:rotate(45deg)}
+.mud-pasos{display:flex;gap:6px;margin-top:8px}
+.mud-pasos i{width:22px;height:8px;border-radius:4px;background:#ddd5ea}
+.mud-pasos i.hecho{background:#3cc46b}
+.mud-pasos i.aqui{background:var(--acento)}
+.mud-guarda{position:absolute;top:6px;right:6px;min-width:28px;min-height:28px;padding:0;border-radius:50%;font-size:1.05rem;line-height:1;background:#fff;color:#4a3a2a;border:2px solid #cdbd9c;box-shadow:none}
+
+/* La tira: un renglón con el paso y el botón que lleva a su lugar. */
+.mud-tira{gap:10px;padding-top:6px;padding-bottom:6px}
+.mud-tira .mud-mitpet{width:44px;height:44px}
+.mud-tira h3{margin:0;font-size:.98rem}
+.mud-tira .btn{flex:none}
+.mud-tira .mud-guarda{top:50%;margin-top:-14px}
+
+/* El festejo: el Mitpet brinca dos veces. */
+html:not(.quieto) .mud-festejo .mud-mitpet img,html:not(.quieto) .mud-final .mud-mitpet img{animation:mud-brinca .7s cubic-bezier(.3,1.5,.5,1) 2}
+@keyframes mud-brinca{40%{transform:translateY(-12px) scale(1.04,.97)}}
+.mud-festejo,.mud-final{padding-right:12px;background:linear-gradient(135deg,#fff8e4,#e9fbe9)}
+
+/* Con la mudanza en pantalla, la criatura que acompaña no abre su globo (antes tapaba el texto de la guía). */
+body.con-mudanza #comp .glo{display:none}
+
+/* En «Hoy en Mitopía», la tarjeta de la mudanza lleva su color. */
+.hoy-tarjeta.de-mudanza{border-left-color:var(--acento)}
+
+html.noche .mudanza,html.noche .mud-festejo,html.noche .mud-final{background:#2a2540;color:#f1ecff}
+html.noche .mud-cab{color:#cfc6e8}
+html.noche .mud-mitpet{background:radial-gradient(circle at 50% 46%,#4a4580 0 46%,#4a458000 72%)}
+
+@media (max-width:820px){
+ .mudanza{align-items:flex-start;gap:10px;margin:4px 0 10px;padding:8px 36px 8px 10px}
+ .mud-mitpet{width:72px;height:72px}
+ .mudanza h3{font-size:1.02rem}
+ .mudanza p{font-size:.86rem}
+ /* La tira cabe en un renglón: el botón es una flecha (su texto sigue ahí para los lectores de pantalla). */
+ .mud-tira{align-items:center;padding:6px 42px 6px 10px}
+ .mud-tira .mud-cab,.mud-tira h3{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .mud-tira .mud-cab span{display:none}
+ .mud-tira h3{font-size:.98rem}
+ .mud-festejo,.mud-final{padding-right:10px}
+ .mud-tira .btn{display:grid;place-items:center;width:40px;min-height:40px;padding:0;border-radius:50%;font-size:0}
+ .mud-tira .btn:before{content:"";width:9px;height:9px;margin-left:-3px;border:solid #fff;border-width:3px 3px 0 0;border-radius:2px;transform:rotate(45deg)}
+}
+/* fin mudanza */
+/* instante */
+/* Páginas que abren al instante (mejora 5). Fuente: herramientas/primera-pantalla/recursos/instante.css */
+/* Las partes del marco que pref.js puso con lo de la página anterior no se esconden mientras la página carga. */
+html.cargando245 :is(.barra-piel,#tira,#jugador,#lateral)[data-marco-puesto]{visibility:visible}
+/* El buscador espera escondido a que el portal lo pase del estandarte a la barra de la cuenta: antes se asomaba un
+   instante sobre el estandarte. En el tema clásico vive en el estandarte y no se esconde. */
+html.cargando245:not([data-piel=clasico]) .estandarte>.busca{visibility:hidden}
+/* Entre una página y otra, la anterior se queda a la vista hasta que la nueva está dibujada, y entonces una se
+   funde en la otra; antes la hoja se veía en blanco mientras el portal dibujaba. La transición entera espera en
+   pausa lo que dura «cargando245» (pref.js lo quita a los 3.2 s pase lo que pase) y corre al quitarse. */
+html.cargando245::view-transition-group(*),html.cargando245::view-transition-old(*),html.cargando245::view-transition-new(*){animation-play-state:paused}
+/* El estandarte, la barra del jugador y la de abajo pasan de una página a la otra por su cuenta: quietos si no
+   cambian de sitio, deslizándose si cambian. Con algo que cubre la pantalla (el menú completo, un diálogo, el
+   selector de temas, un aviso a pantalla completa) viajan con la página, para no pintarse encima de eso. */
+.estandarte{view-transition-name:estandarte}
+#jugador{view-transition-name:jugador}
+#abajo{view-transition-name:barra-de-abajo}
+html:has(#menu-total,.dlg,.piel-modal,.mn-modal,.mpv245,.bloq245,.descanso239,#arranque) :is(.estandarte,#jugador){view-transition-name:none}
+html:has(.dlg,.piel-modal,.mn-modal,.mpv245,.bloq245,.descanso239,#arranque) #abajo{view-transition-name:none}
+/* El enlace que tocaste queda hundido mientras llega su página (la anterior sigue a la vista hasta entonces). */
+.ir-a a.yendo,html.noche .ir-a a.yendo{background:#5b3d00;border-color:#3d2800;color:#fff}
+.btn.yendo{transform:translateY(3px);box-shadow:inset 0 2px 4px #0004;filter:brightness(.95)}
+.quieto .btn.yendo{transform:none}
+.hoy-tarjeta.yendo,.mas-lugares a.yendo{filter:brightness(.94)}
+/* La nieve, las burbujas y las nubes de los mapas (v23.8) avanzaban cambiando `top`, `bottom` y `left`, y el navegador
+   volvía a acomodar la página en cada cuadro. Ahora que el mapa sale en la primera pantalla del celular, hacen el
+   mismo recorrido con `transform`: de -6 % a 106 % del alto (112cqh) y de -30 % a 110 % del ancho (140cqw) del mapa.
+   Un navegador que no conozca esas medidas se queda con la animación de antes. */
+@supports (width:1cqw){
+ .vida238{container-type:size}
+ @keyframes n238{to{translate:140cqw}}
+ @keyframes c238{0%{transform:translate(0,0) rotate(0) scale(var(--e,1))}100%{transform:translate(var(--x,0),calc(112% + 112cqh)) rotate(300deg) scale(var(--e,1))}}
+ @keyframes s238{0%{transform:translate(0,0) scale(var(--e,1));opacity:0}15%{opacity:.95}100%{transform:translate(var(--x,0),-112cqh) scale(var(--e,1));opacity:0}}
+}
+/* fin instante */
+/* menus anchos */
+/* Los menús «Juegos» y «Tiendas» están a la mitad del listón y sus paneles son anchos: pegados a su botón se salían de
+   la pantalla en tabletas y ventanas medianas, y la página entera se ensanchaba. Se abren al centro del listón y, si no
+   caben, se angostan. Los 4 px son el relleno del listón: sin ellos el ratón perdería el menú al bajar al panel.
+   Fuente: herramientas/centro/recursos/menus.portal.css */
+@media (min-width:821px){
+ .tira>div:is(:nth-child(5),:nth-child(6)){position:static}
+ .tira>div:is(:nth-child(5),:nth-child(6))>.mega{top:calc(100% - 4px);left:0;right:0;width:max-content;max-width:100%;margin:auto;box-sizing:border-box}
+ .tira>div:is(:nth-child(5),:nth-child(6))>.mega a{white-space:normal}
+}
+/* fin menus anchos */
+/* mundo */
+/* el premio doble, en el cuadro de avisos */
+#aviso-general .aviso-doble{display:block}
+/* los juegos cerrados, en el Salón */
+.cerrada-hoy .marco-obj{position:relative}
+.cerrada-hoy .marco-obj img{filter:grayscale(.85);opacity:.6}
+.cerrado-hoy{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);padding:3px 12px;border-radius:999px;background:#2b2140;color:#fff;font-size:.8rem;font-weight:700;white-space:nowrap}
+/* mantenimiento: tapa la página a todos menos a la administración */
+html.en-mantenimiento{overflow:hidden}
+.manta-mundo{position:fixed;inset:0;z-index:99998;display:grid;place-items:center;overflow:auto;padding:24px 16px;background:linear-gradient(#2b2140b3,#2b2140e6),url(img/isla-n.webp) center/cover #2b2140}
+.manta-tarjeta{box-sizing:border-box;width:min(440px,100%);padding:28px 24px 20px;border:4px solid #6b4fd8;border-radius:24px;background:#fff;color:#2b2140;text-align:center;box-shadow:0 0 0 4px #b9a6ff,0 18px 50px #0007}
+.manta-tarjeta img{display:block;width:120px;height:120px;margin:0 auto 12px;border:4px solid #b9a6ff;border-radius:50%;background:#fff3d6;object-fit:cover}
+.manta-tarjeta h1{margin:0 0 8px;color:#4a2fa8;font-size:1.6rem;line-height:1.2}.manta-tarjeta h1:focus-visible{outline:0}
+.manta-tarjeta p{margin:0 0 8px;line-height:1.5}
+.manta-hora{font-weight:700}.manta-hora:empty{display:none}
+.manta-nota{color:#5b5276;font-size:.92rem}
+.manta-puerta{display:inline-block;margin-top:6px;padding:12px;color:#6d6488;font-size:.8rem;font-weight:400}
+html.noche .manta-tarjeta{background:#231f44;color:#efeaff}
+html.noche .manta-tarjeta h1{color:#cfc2ff}
+html.noche .manta-nota,html.noche .manta-puerta{color:#b9b0d8}
+/* los destacados de la portada: sus tarjetas son las de «Hoy en Mitopía» (herramientas/primera-pantalla) */
+#destacados-hoy{margin:16px 0}
+/* fin mundo */
+/* heraldo */
+/* la encuesta y el buzón, en El Heraldo */
+#heraldo-participa:not(:has(>:nth-child(2))){grid-template-columns:1fr}
+.encuesta-pregunta{margin:0 0 10px;font-weight:700;font-size:1.1rem}
+#heraldo-participa fieldset{margin:0 0 10px;padding:0;border:0}
+.encuesta-opcion{display:flex;gap:10px;align-items:center;min-height:44px;margin:0 0 8px;padding:6px 14px;border:2px solid color-mix(in srgb,var(--borde) 40%,transparent);border-radius:12px;cursor:pointer}
+p.encuesta-opcion{box-sizing:border-box;cursor:default}
+.encuesta-opcion:has(input:checked){border-color:var(--borde);background:color-mix(in srgb,var(--borde) 12%,transparent)}
+.encuesta-opcion input{flex:none;width:20px;height:20px;min-height:0;margin:0;accent-color:var(--borde)}
+.encuesta-resultado{display:grid;gap:10px;margin:0 0 10px;padding:0;list-style:none}
+.encuesta-resultado li{display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+.encuesta-resultado i{grid-column:1/-1;height:12px;border-radius:0 4px 4px 0;background:#257de0}
+/* fin heraldo */
+/* moderación */
+.mn-silencio{margin:0 0 8px;padding:10px 14px;border-radius:10px;border:2px solid #2fb344;background:#e9f9ec;color:#1c4a28}
+.mn-silencio.si{border-color:#e8590c;background:#ffe8d6;color:#5c2400}
+.mn-tiempos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;padding:0;list-style:none}
+.mn-tiempos li{padding:6px 12px;border:2px solid color-mix(in srgb,var(--borde) 40%,#fff);border-radius:20px;background:#fff;color:#2b2140;font-size:.9rem}
+.mn-cola li{padding:12px 0}.mn-cola li.contestado{opacity:.75}
+.mn-cola .mn-msg{margin:4px 0;max-width:70ch}
+.mn-cola .btn{min-height:40px}
+.mn-espera{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:999px;background:#e7e3f5;color:#2b2140;font-size:.8rem;font-weight:700}
+.mn-espera.ambar{background:#ffe08a;color:#523a00}.mn-espera.roja{background:#c92a2a;color:#fff}.mn-espera.si{background:#c9f0d3;color:#14532a}
+.mn-respuestas{display:grid;gap:8px}
+.mn-respuestas label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid color-mix(in srgb,var(--borde) 40%,#fff);border-radius:12px;cursor:pointer;line-height:1.4}
+.mn-respuestas label:has(input:checked){border-color:var(--borde);background:color-mix(in srgb,var(--borde) 12%,transparent)}
+.mn-respuestas input{flex:none;width:18px;height:18px;min-height:0;margin:2px 0 0;accent-color:var(--borde)}
+.mn-respuestas b{display:block}
+html.noche .mn-silencio{background:#1f3a2a;color:#c9f5d3}html.noche .mn-silencio.si{background:#4a2512;color:#ffe0c7}
+html.noche .mn-tiempos li{background:#2a2450;color:#efeaff}
+/* fin moderación */
+/* centro */
+/* piezas de las pestañas nuevas del Centro de mando */
+/* el botón naranja (lo que hay que pensar dos veces) se lee igual de día y de noche: su color va en la imagen de fondo, como en los demás */
+html body .btn.naranja{background:linear-gradient(#ffa94d,#e8590c);border-color:#a13d05;color:#fff;text-shadow:var(--contorno)}
+.mn-panel h3{margin:14px 0 6px}.mn-panel h4{margin:12px 0 4px}
+.mn-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 14px;align-items:start}
+.mn-campos.chicos{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.mn-campos label,.mn-form>label,.mn-evento .mn-form label{display:grid;gap:4px}
+.mn-campos input,.mn-campos select,.mn-form>label input,.mn-evento select,.mn-evento textarea{width:100%;box-sizing:border-box}
+.mn-campos small,.mn-medida small,.mn-encuesta small{color:#5d5275;font-weight:400}
+.mn-periodo{max-width:300px;margin:0 0 10px}
+.mn-panel :is(.mn-form,.mn-filtros) select,html.noche .mn-panel :is(.mn-form,.mn-filtros) select{padding-right:28px;background-image:linear-gradient(45deg,#0000 50%,var(--borde) 50%),linear-gradient(135deg,var(--borde) 50%,#0000 50%);background-position:calc(100% - 14px) 55%,calc(100% - 8px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+.mn-eventos+div{margin-top:12px}
+.mn-evento{margin-top:10px;padding:14px;border:2px dashed color-mix(in srgb,var(--borde) 45%,transparent);border-radius:14px}.mn-evento h3{margin:0}
+.mn-interruptores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:10px}
+.mn-interruptor{display:flex;gap:12px;align-items:flex-start;padding:12px;border:2px solid color-mix(in srgb,var(--borde) 40%,#fff);border-radius:14px;cursor:pointer;line-height:1.35}
+.mn-interruptor b,.mn-interruptor small{display:block}.mn-interruptor small{color:#5d5275}
+.mn-interruptor input{appearance:none;flex:none;position:relative;width:48px;height:28px;min-height:0;margin:0;padding:0;border:0;border-radius:999px;background:#8a8399;cursor:pointer;transition:background .15s}
+.mn-interruptor input[type=checkbox]::after{content:"";position:absolute;border:0;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transform:none;transition:transform .15s}
+.mn-interruptor input:checked{background:#1f8a3b}.mn-interruptor input[type=checkbox]:checked::after{transform:translateX(20px)}
+.mn-interruptor input:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.mn-interruptor:has(input:not(:checked)){border-color:#e8590c}
+.mn-renglones{display:grid;gap:8px;margin:0 0 10px;padding:0;list-style:none}
+.mn-renglones li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;line-height:1.3}
+.mn-renglones b{font-variant-numeric:tabular-nums}
+.mn-renglones i{grid-column:1/-1;width:calc(var(--v)*1%);height:10px;border-radius:0 4px 4px 0;background:var(--mn-serie-1)}.mn-renglones.gasta i{background:var(--mn-serie-2)}
+.mn-panel{--mn-serie-1:#257de0;--mn-serie-2:#f47230}html.noche .mn-panel{--mn-serie-1:#338ced;--mn-serie-2:#e76624}
+.mn-leyenda{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 6px}.mn-leyenda small{margin-left:auto;color:#5d5275}
+.mn-leyenda span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:3px;background:var(--mn-serie-1);vertical-align:-1px}.mn-leyenda .gasta::before{background:var(--mn-serie-2)}
+.mn-pares{display:flex;align-items:flex-end;height:170px;margin-bottom:24px;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.mn-par{flex:1;position:relative;display:flex;gap:2px;justify-content:center;align-items:flex-end;height:100%;outline:0}
+.mn-par i{width:min(38%,12px);height:calc(var(--v)*1%);border-radius:4px 4px 0 0;background:var(--mn-serie-1)}.mn-par i.gasta{background:var(--mn-serie-2)}
+.mn-par small{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);color:#5d5275;font-size:.72rem;white-space:nowrap}
+.mn-par:hover,.mn-par:focus-visible{background:color-mix(in srgb,currentColor 8%,transparent)}
+.mn-par:hover::after,.mn-par:focus-visible::after{content:attr(data-tip);position:absolute;z-index:2;top:0;left:50%;transform:translateX(-50%);width:max-content;max-width:220px;padding:6px 10px;border-radius:8px;background:#2b2140;color:#fff;font-size:.8rem;line-height:1.35}
+.mn-par.izq::after{left:0!important;transform:none!important}.mn-par.der::after{left:auto!important;right:0;transform:none!important}
+.mn-quienes>li{display:flex;gap:10px;align-items:flex-start}.mn-quienes>li>div{flex:1;min-width:0}
+.mn-quienes ul{margin:4px 0;padding-left:18px}.mn-quienes ul li{padding:1px 0;border:0}.mn-quienes ul small{display:inline}
+.mn-quienes b+.mn-espera{margin-left:8px}
+.mn-aparatos li{display:flex;align-items:center;justify-content:space-between;gap:10px}.mn-aparatos small{display:block}
+.mn-medidas{margin-top:10px}.mn-medidas summary{cursor:pointer;font-weight:700;padding:8px 0}
+.mn-medida{margin:0;padding:10px 12px;border:2px solid color-mix(in srgb,var(--borde) 35%,transparent);border-radius:12px;line-height:2.6}.mn-medida legend{font-weight:700;line-height:1.2}
+.mn-medida input{width:130px}.mn-medida small{display:block;line-height:1.4}
+.mn-encuesta{margin-bottom:14px}.mn-encuesta p{margin:0 0 8px}.mn-encuesta small{display:block}
+.mn-tile.mal{border-color:#c92a2a;background:#fff0f0}
+html.noche .mn-tile.mal{background:#43181c}
+html.noche .mn-campos small,html.noche .mn-medida small,html.noche .mn-encuesta small,html.noche .mn-interruptor small,html.noche .mn-leyenda small,html.noche .mn-par small{color:#d9cff2}
+/* Resumen: la salud del sitio, antes que nada */
+.mn-salud-linea{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 12px;font-weight:700}
+/* fin centro */

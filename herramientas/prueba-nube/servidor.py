@@ -1,6 +1,6 @@
 """Backend falso de Supabase para Playwright: Postgres real (mismas reglas) + tiempo real en memoria."""
-import json, uuid, asyncio, re, psycopg2, psycopg2.extras
-DSN = "host=/tmp port=5499 user=postgres dbname=m"
+import os, json, uuid, asyncio, re, psycopg2, psycopg2.extras
+DSN = "host=/tmp port=5499 user=postgres dbname=" + os.environ.get("MITOPIA_BASE", "m")   # cada prueba en su base: así corren varias a la vez
 EMB = {('regalos','perfiles'):'de', ('records','perfiles'):'jugador', ('regalos','perfiles!regalos_de_fkey'):'de', ('muro','perfiles!muro_de_fkey'):'de'}
 class Falso:
     def __init__(s):
@@ -14,7 +14,7 @@ class Falso:
             c.execute(sql, args); rows = c.fetchall() if c.description else []
             s.db.commit(); return rows, None
         except Exception as e:
-            s.db.rollback(); return None, {'message': str(e).split('\n')[0]}
+            s.db.rollback(); return None, {'message': str(e).split('\n')[0], 'code': getattr(e, 'pgcode', None)}
     def q(s, a):
         t, uid = a['t'], a.get('uid'); assert re.match(r'^[a-z]+$', t)
         w, args = [], []
@@ -54,7 +54,9 @@ class Falso:
                 ks = list(b.keys()); vals = [b[k] for k in ks]
                 sql = f"insert into {t}({','.join(ks)}) values ({','.join(['%s']*len(ks))})"
                 if op == 'upsert': sql += f" on conflict ({a['onConflict']}) do update set " + ','.join(f'{k}=excluded.{k}' for k in ks)
-                r, e = s.tx(uid, sql + ' returning *', [psycopg2.extras.Json(v) if isinstance(v,(dict,list)) else v for v in vals])
+                # como Supabase, no lee la fila que escribe (quien reporta no puede leer «reportes»), salvo que alguien la espere en vivo
+                en_vivo = any(f['table'] == t for fs in s.pgsubs.values() for f in fs)
+                r, e = s.tx(uid, sql + (' returning *' if en_vivo else ''), [psycopg2.extras.Json(v) if isinstance(v,(dict,list)) else v for v in vals])
                 if e: return {'data': None, 'error': e}
                 if r: s.notifica(t, json.loads(json.dumps(r[0], default=str)))
             return {'data': None, 'error': None}
@@ -67,10 +69,14 @@ class Falso:
     def rpc(s, a):
         n = a['name']; assert re.match(r'^[a-z_]+$', n)
         ks = [k for k in (a.get('args') or {}) if re.match(r'^p_[a-z_]+$', k)]
-        vals = [psycopg2.extras.Json(a['args'][k]) if isinstance(a['args'][k], (dict, list)) else a['args'][k] for k in ks]
+        json_ = s.recibe_json(n)                                        # una lista va tal cual a un text[] y como JSON a un jsonb
+        vals = [psycopg2.extras.Json(v) if isinstance(v, dict) or isinstance(v, list) and k in json_ else v for k, v in ((k, a['args'][k]) for k in ks)]
         r, e = s.tx(a.get('uid'), f"select public.{n}(" + ','.join(f'{k} := %s' for k in ks) + ") as r", vals)
         if e: return {'data': None, 'error': e}
         return {'data': json.loads(json.dumps(r[0]['r'], default=str)) if r else None, 'error': None}
+    def recibe_json(s, funcion):
+        c = s.db.cursor(); c.execute("select a.nombre from pg_proc p, unnest(p.proargnames, p.proargtypes::oid[]) as a(nombre, tipo) where p.proname = %s and a.tipo in ('jsonb'::regtype, 'json'::regtype)", (funcion,))
+        nombres = {f[0] for f in c.fetchall()}; s.db.commit(); return nombres
     def notifica(s, tabla, row):
         for cid, (page, ch) in list(s.subs.items()):
             for f in s.pgsubs.get(cid, []):

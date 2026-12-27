@@ -46,7 +46,7 @@ def tierras_del_sitio() -> dict[str, str]:
 class ElNombreEnElServidor(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        base_nueva(salvo=(REGLAS_DEL_NOMBRE,))
+        base_nueva(antes_de=REGLAS_DEL_NOMBRE)
         cls.servidor = Servidor()
         leyenda_en_todas = json.dumps({tierra: LEYENDA for tierra in tierras_del_sitio()})
         cls.ana = cls.con_mundo('Ana', 'fama_n', leyenda_en_todas, TITULO_DE_ANTES)

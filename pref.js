@@ -47,3 +47,127 @@
   } catch (e) { /* sin lugares la página funciona como siempre */ }
 })();
 /* fin lugares */
+/* instante */
+/* El marco no parpadea (páginas que abren al instante). Lo que es igual en todas las páginas —la barra de la cuenta,
+   el listón, la barra del jugador con tu Mitpet y tus Mitopuntos, el menú lateral y la barra de abajo— se pone como
+   quedó en la página anterior antes del primer cuadro. En cuanto carga, el portal lo vuelve a dibujar con lo de
+   ahora. Lo guarda el portal al salir de cada página (bloque «instante» de portal.js) en la memoria de la pestaña.
+   Va en pref.js porque tiene que pasar antes de que la página se pinte.
+   Fuente: herramientas/primera-pantalla/recursos/instante.pref.js */
+(function () {
+  var GUARDADO = "mitopia_marco";             /* { de, partes: { selector: html }, barra: { html, noVa } } */
+  var SESION = "mitopia_sesion";              /* de quién es la partida abierta en este aparato */
+  var PUESTA = "data-marco-puesto";           /* la parte ya está puesta: no se esconde mientras la página carga */
+  var BARRA = "abajo";                        /* la barra de abajo no viene en la página: aquí se adelanta */
+  var ADELANTADA = "data-adelantada";         /* así sabe el portal que la barra la puso este archivo */
+  var DE_PASO = /[?&]accion=pref(&|$)/;       /* al guardar las preferencias: sale enseguida, sin leer la partida */
+
+  function lee() {
+    try {
+      var marco = JSON.parse(sessionStorage.getItem(GUARDADO) || "null");
+      return marco && marco.partes && marco.de === (localStorage.getItem(SESION) || "") ? marco : null;
+    } catch (e) {
+      return null;                            /* sin memoria la página carga como siempre */
+    }
+  }
+
+  var marco = lee();
+  if (!marco || DE_PASO.test(location.search)) return;
+  var faltan = Object.keys(marco.partes), faltaLaBarra = !!marco.barra;
+
+  /* La barra de abajo, con encendida la pestaña de esta página. No va en las páginas que el portal le dijo. */
+  function ponLaBarra(cuerpo) {
+    var tipo = cuerpo.getAttribute("data-pagina") || "", noVa = marco.barra.noVa || {};
+    if (tipo === noVa.tipo || (noVa.direccion && location.pathname.indexOf(noVa.direccion) >= 0)) return;
+    var barra = document.createElement("nav");
+    barra.id = BARRA;
+    barra.setAttribute(ADELANTADA, "");
+    barra.innerHTML = marco.barra.html;
+    [].forEach.call(barra.querySelectorAll("a[data-paginas]"), function (pestana) {
+      if (pestana.getAttribute("data-paginas").split(" ").indexOf(tipo) >= 0) pestana.setAttribute("aria-current", "page");
+    });
+    cuerpo.appendChild(barra);
+  }
+
+  /* Pone cada parte en cuanto la página la trae. */
+  function pon() {
+    faltan = faltan.filter(function (selector) {
+      var parte = document.querySelector(selector);
+      if (parte) {
+        parte.innerHTML = marco.partes[selector];
+        parte.setAttribute(PUESTA, "");
+      }
+      return !parte;
+    });
+    if (faltaLaBarra && document.body) {
+      faltaLaBarra = false;
+      ponLaBarra(document.body);
+    }
+    if (!faltan.length && !faltaLaBarra) vigia.disconnect();
+  }
+
+  var vigia = new MutationObserver(pon);
+  vigia.observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () { vigia.disconnect(); });
+})();
+/* fin instante */
+/* mundo */
+/* El mundo de hoy: lo que JROV decide en el Centro de mando y vale para todos (silencio, aviso, tema, mantenimiento,
+   lo que está cerrado, las palancas de la economía, los destacados y los días de premio doble). en-linea.js lo trae del
+   servidor cada minuto y lo deja en este dispositivo; aquí se lee, porque pref.js corre antes que todo lo demás.
+   Si nunca ha llegado o ya es viejo, no hay nada cerrado ni doble y las palancas son las de fábrica (las sabe quien las usa).
+   Fuente: herramientas/centro/recursos/mundo.pref.js */
+(function () {
+  var CLAVE = "mitopia_mundo", MINUTO = 6e4, SE_FIA = 720 * MINUTO, SE_FIA_DEL_MANTENIMIENTO = 60 * MINUTO;
+  var SIN_MANTENIMIENTO = /^(entrar|mando)$/;      /* por aquí entra la administración */
+
+  function nota() {
+    try { var n = JSON.parse(localStorage.getItem(CLAVE)); return n && n.m && typeof n.m === "object" ? n : null; } catch (e) { return null; }
+  }
+  function edad(n) { var ms = n ? Date.now() - n.t : NaN; return ms >= 0 ? ms : Infinity; }
+  /* «hasta» viene con la hora del servidor: cuenta lo que faltaba al llegar menos lo que ha pasado desde entonces, sin
+     fiarse del reloj del dispositivo */
+  function sigue(n, hasta) { return !hasta || Date.parse(hasta) - Date.parse(n.m.hora) > edad(n); }
+  function lee(que, tope) {
+    var n = nota(), x = n && edad(n) < (tope || SE_FIA) ? n.m[que] : null;
+    return x && sigue(n, x.hasta) ? x : null;
+  }
+
+  var MUNDO = window.MITOPIA_MUNDO = {
+    guarda: function (m) { try { localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), m: m })); } catch (e) { /* sin espacio: se vuelve a preguntar */ } },
+    edad: function () { return edad(nota()); },
+    lee: function (que) { return lee(que); },
+    cerrado: function (que) { var a = lee("apagados"); return Array.isArray(a) && a.indexOf(que) >= 0; },
+    /* el mantenimiento que le toca a esta página, o null */
+    mantenimiento: function () {
+      var pagina = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
+      try { if (sessionStorage.getItem("mitopia_adm") || SIN_MANTENIMIENTO.test(pagina)) return null; } catch (e) { return null; }
+      return lee("mantenimiento", SE_FIA_DEL_MANTENIMIENTO);
+    },
+    /* « hasta las 9:00 p. m.», o el día y la hora si no es hoy */
+    hastaCuando: function (f) {
+      if (!f) return "";
+      var d = new Date(f), hora = (d.getHours() % 12 === 1 ? "la " : "las ") + d.toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit" });
+      return d.toDateString() === new Date().toDateString() ? " hasta " + hora : " hasta el " + d.toLocaleDateString("es-MX", { day: "numeric", month: "long" }) + " a " + hora;
+    },
+    /* ¿hay algo para mundo.js? */
+    hayQueVer: function () {
+      var cerrados = lee("apagados"), destacados = lee("destacados");
+      return !!(MUNDO.mantenimiento() || lee("aviso") || lee("doble") || cerrados && cerrados.length || destacados && Object.keys(destacados).length);
+    }
+  };
+  /* si ya se sabe que hay algo que enseñar, se pinta junto con la página: así nada brinca al llegar */
+  if (MUNDO.hayQueVer()) document.write('<script src="mundo.js"><\/script>');
+})();
+/* fin mundo */
+/* conteos */
+/* Lo que conteos.js necesita saber desde antes de que la página cargue: si es la primera vez que este dispositivo abre
+   Mitopía y qué falló mientras tanto. Él llega al final, para no estorbar, aunque el resto de la página se haya roto.
+   Fuente: herramientas/centro/recursos/conteos.pref.js */
+(function () {
+  var A = window.MITOPIA_AL_ABRIR = { fallas: [], estrena: false };
+  try { A.estrena = !Object.keys(localStorage).some(function (k) { return /^mitopia/.test(k); }); } catch (e) { /* sin almacenamiento no se cuenta nada */ }
+  addEventListener("error", function (e) { if (A.fallas.length < 20) A.fallas.push(e); });
+  addEventListener("load", function () { var s = document.createElement("script"); s.src = "conteos.js"; document.head.appendChild(s); });
+})();
+/* fin conteos */

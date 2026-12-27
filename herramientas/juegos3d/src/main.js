@@ -2,10 +2,12 @@
 //
 // La página vive dentro del portal (o suelta, con ?demo). Protocolo con quien la aloja:
 //   juego → «listo»  cada vez que una partida está por empezar (el portal contesta «jugar» la primera vez)
-//   portal → «jugar» con la criatura (`pet`), su retrato (`img`), su nivel de vínculo (`vinculo`, de 1 a 6) y, si
-//            el jugador pidió entrar sin talento, `sinTalento`
+//   portal → «jugar» con la criatura (`pet`), su retrato (`img`), su nivel de vínculo (`vinculo`, de 1 a 6), si
+//            el jugador pidió entrar sin talento (`sinTalento`) y cuánto le queda a su medidor del día
+//            y si hoy el premio es doble (`medidor`: { queda, por }, en Mitopuntos; ver medidor.js)
 //   juego → «fin»    al terminar, con puntos, Mitopuntos y el talento que contó en la partida ('' si ninguno)
 //            La Escalada agrega `escalada`: { dia, pisos, registro }, lo que el servidor repite para validarla.
+//   portal → «medidor» después de cada «fin», con lo que le queda al medidor (`queda`) ya pagada esa partida
 // Un nivel de Aventura: el portal agrega a «jugar» `aventura`: { tierra, nivel } y el juego contesta en «fin» con
 //            `aventura`: { tierra, nivel, estrellas }; los Mitopuntos de un nivel los da el portal, por estrella nueva.
 // Demo: ?j=<juego>&demo y, a gusto, mudo, rapido, esp, vin, sintalento, dur (segundos), nivel (<tierra>-<número>, un
@@ -14,6 +16,7 @@
 import { Motor, espera } from './nucleo.js';
 import { texCriatura } from './kit.js';
 import { tomaFoto } from './motor/foto.js';
+import { creaMedidor } from './medidor.js';
 import { creaPartida } from './partida.js';
 import { nivelDeAventura } from './aventura/nivel.js';
 
@@ -36,7 +39,6 @@ const JUEGOS = {
 
 const DURACION_DE_PORTADA = 3400; // milisegundos que se ve el título sobre el escenario (un toque lo salta)
 const ESPERA_ANTES_DE_LA_FOTO = 1200;
-const NOTA_DE_PREMIO = 'El premio se suma si te quedan partidas con premio hoy.';
 const NOTA_DE_VISITA = 'Juegas de visita. Crea tu cuenta gratis para ganar Mitopuntos y guardar tus récords.';
 const NOTA_DE_NIVEL = 'Cada estrella nueva te da Mitopuntos.';
 const NOTA_DE_NIVEL_DE_VISITA = 'Juegas de visita. Crea tu cuenta gratis para guardar tus estrellas.';
@@ -72,6 +74,15 @@ function esperaJugar() {
       resuelve(datos);
     });
     avisaAlPortal({ tipo: 'listo' });
+  });
+}
+
+/** Después de cada partida el portal dice cuánto le queda al medidor del día: su cuenta es la que vale. */
+function sigueAlPortal(medidor) {
+  if (!enPortal) return;
+  addEventListener('message', (evento) => {
+    const datos = evento.data || {};
+    if (evento.source === window.parent && evento.origin === location.origin && datos.tipo === 'medidor') medidor.ponAlDia(datos);
   });
 }
 
@@ -115,14 +126,16 @@ function falla(texto) {
 /**
  * Lleva las partidas sucesivas de un juego: la primera y cada «Jugar otra vez».
  * Con `nivel` (ver aventura/nivel.js) cada partida es ese nivel de Aventura: pista fija, meta y estrellas.
+ * `medidor` (ver medidor.js) dice cuánto del premio de cada partida admite el medidor del día.
  */
 class Sesion {
-  constructor(motor, modulo, datos, texPet, nivel = null) {
+  constructor(motor, modulo, datos, texPet, medidor, nivel = null) {
     this.m = motor;
     this.modulo = modulo;
     this.meta = modulo.meta || {};
     this.datos = datos;
     this.texPet = texPet;
+    this.medidor = medidor;
     this.nivel = nivel;
     this.J = null;
     this.logica = null;
@@ -256,12 +269,14 @@ class Sesion {
       avisaAlPortal({ tipo: 'fin', juego: id, puntos, mitopuntos: 0, talento, aventura: { tierra: nivel.tierra, nivel: nivel.numero, estrellas } });
       return;
     }
+    // Un premio fijo (el Cofre del Gran Tablero) no pasa por el medidor del día: lo anuncia el propio juego.
+    const premio = meta.premioFijo ? { mitopuntos, hasta: false, nota: meta.notaFin || '' } : this.medidor.anuncia(mitopuntos);
     m.hud.tarjetaFinal({
       titulo: loLogro ? '¡Lo lograste!' : '¡Fin del juego!',
       puntos: meta.sinPuntos ? null : puntos,
-      mitopuntos: deVisita ? 0 : mitopuntos,          // de visita no hay premio que anunciar
-      hasta: !meta.premioFijo,
-      nota: deVisita ? NOTA_DE_VISITA : enPortal ? meta.notaFin || NOTA_DE_PREMIO : '',
+      mitopuntos: deVisita ? 0 : premio.mitopuntos,   // de visita no hay premio que anunciar
+      hasta: premio.hasta,
+      nota: deVisita ? NOTA_DE_VISITA : enPortal ? premio.nota : '',
       foto: this.foto,
     }, () => this.nueva());
     avisaAlPortal({ tipo: 'fin', juego: id, puntos, mitopuntos, talento, ...resultado.extra });
@@ -291,13 +306,15 @@ async function arranca() {
   const pedido = nivelPedido(datos), nivel = pedido ? nivelDeAventura(pedido) : null;
   if (pedido && (!nivel || nivel.juego !== id)) { falla('Ese nivel de Aventura no existe.'); return; }
   const texPet = await texCriatura(datos, datos.pet && datos.pet.species);
+  const medidor = creaMedidor(datos.medidor);
+  sigueAlPortal(medidor);
   // Un juego lleva sus partidas con `Sesion`; uno hecho de otros juegos (la Escalada) trae su propio director.
   const sesion = modulo.dirige
     ? modulo.dirige({
-      motor, datos, texPet, juegos: JUEGOS, publico, enPortal, avisaAlPortal, falla,
+      motor, datos, texPet, medidor, juegos: JUEGOS, publico, enPortal, avisaAlPortal, falla,
       opciones: enPortal ? {} : opcionesDeDemostracion(),
     })
-    : new Sesion(motor, modulo, datos, texPet, nivel);
+    : new Sesion(motor, modulo, datos, texPet, medidor, nivel);
   publico.terminar = () => sesion.J && sesion.J.fin();
   motor.bucle((dt, tiempo) => sesion.cuadro(dt, tiempo));
   await sesion.nueva();

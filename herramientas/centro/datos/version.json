@@ -1,0 +1,5 @@
+{
+ "version": "27.1",
+ "noticias_en_la_portada": 3,
+ "al_manifiesto": ["reglamento.html", "reglamento.css", "reglamento.js", "mundo.js", "heraldo.js", "conteos.js"]
+}

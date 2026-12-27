@@ -32,6 +32,7 @@ const MAPAS = {
 const CENTRO = [240, 180, 720, 540];               // un trozo grande de la isla: ahí un pixel de desplazamiento casi no pesa
 const ACERCAR = '#isla-zoom';                      // el botón que agranda el mapa dentro de su cuadro
 const SE_NOTA = 3;                                 // diferencia media por color (de 0 a 255) que ya es movimiento
+const MOMENTOS = 4;                                // veces que se mira si lo vivo se movió, cada medio segundo
 const QUIETO = 1;                                  // por debajo de esto, la imagen no cambió
 const PARECIDO = 25;                               // por debajo de esto, el lienzo muestra la ilustración (en negro pasaría de 100)
 const LENTO = 'mapa-vivo:lento';                   // lo que mapa-vivo.js anota en sessionStorage cuando el aparato no puede
@@ -139,11 +140,15 @@ async function cobraVida(navegador, mapa) {
   await posaElRaton(pagina, centro);
   await pagina.waitForTimeout(1200);
   await posaElRaton(pagina, centro);
+  // Lo vivo va y viene: se compara con varios momentos, por si en uno de ellos pasa cerca de donde empezó.
   const antes = { vivo: await foto(pagina, enPantalla(marco, vivo)), letrero: await foto(pagina, enPantalla(marco, letrero)) };
-  await pagina.waitForTimeout(500);
-  await posaElRaton(pagina, centro);
-  const despues = { vivo: await foto(pagina, enPantalla(marco, vivo)), letrero: await foto(pagina, enPantalla(marco, letrero)) };
-  const seMueve = await diferencia(pagina, antes.vivo, despues.vivo), firme = await diferencia(pagina, antes.letrero, despues.letrero);
+  let seMueve = 0, firme = 0;
+  for (let vez = 0; vez < MOMENTOS && seMueve <= SE_NOTA; vez++) {
+    await pagina.waitForTimeout(500);
+    await posaElRaton(pagina, centro);
+    seMueve = Math.max(seMueve, await diferencia(pagina, antes.vivo, await foto(pagina, enPantalla(marco, vivo))));
+    firme = Math.max(firme, await diferencia(pagina, antes.letrero, await foto(pagina, enPantalla(marco, letrero))));
+  }
   revisa(seMueve > SE_NOTA, `lo vivo se mueve solo (cambió ${seMueve.toFixed(1)})`);
   revisa(firme < QUIETO, `un letrero no se mueve con el ratón quieto (cambió ${firme.toFixed(1)})`);
 

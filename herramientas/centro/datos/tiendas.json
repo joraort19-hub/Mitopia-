@@ -1,0 +1,8 @@
+{
+ "mercado": ["Supermercado de Nutro", "supermercado"],
+ "boutique": ["Boutique de Pelusi", "magia"],
+ "bazar": ["Bazar de Kiko", "bazar"],
+ "pinceles": ["Pinceles de Pincelito", "arte"],
+ "curiosidades": ["El Baúl de las Curiosidades", "farmacia"],
+ "tiendas": ["Tiendas de jugadores", "subastas"]
+}

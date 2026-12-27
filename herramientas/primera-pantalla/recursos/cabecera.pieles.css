@@ -1,0 +1,27 @@
+/* Cabecera que se recoge, lo que depende de los temas: fuera de la portada el estandarte del celular es la franja
+   delgada que cada tema ya trae para pantallas anchas (--p-ban, de proporción --p-r), así el Mitpet, el mapa o la
+   tienda salen en la primera pantalla. La portada conserva su estandarte grande.
+   Fuente: herramientas/primera-pantalla/recursos/cabecera.pieles.css */
+@media (max-width:820px){
+ /* La barra de arriba (buscador, Mi cuenta, Salir) deja su lugar: todo eso está en «Menú». */
+ .barra-piel{display:none}
+ html[data-piel]:not([data-piel=clasico]) body:not([data-pagina=portada]) .estandarte{margin:6px 8px 0}
+ html[data-piel]:not([data-piel=clasico]) body:not([data-pagina=portada]) .estandarte:before{aspect-ratio:var(--p-r);background-image:var(--p-ban);border-radius:10px}
+ html[data-piel=jengibre] body:not([data-pagina=portada]) .estandarte{margin:0}
+ html[data-piel=jengibre] body:not([data-pagina=portada]) .estandarte:before{border-radius:0}
+ /* Sin listón debajo, todo el estandarte lleva a la portada; su dibujo, que no se ve, no debe salirse y tapar lo que sigue. */
+ html[data-piel]:not([data-piel=clasico]) .estandarte .logo{left:0;right:0;bottom:0;overflow:hidden}
+ html[data-piel]:not([data-piel=clasico]) .estandarte{margin-bottom:0}
+
+ /* Tema clásico: una franja con el nombre de Mitopía, sin criaturas, banderines ni adornos de fiesta, que no caben. */
+ html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte{height:60px;border-radius:0}
+ html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte .cr,
+ html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte .logo small,
+ html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte .banderin,
+ html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte .guirnalda,
+ html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte .fiesta-hoy,
+ html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte .busca,
+ html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte:after{display:none}
+ html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte .logo{top:6px;left:50%;width:132px;transform:translateX(-50%)}
+ html[data-piel=clasico] .estandarte .busca{display:none}
+}

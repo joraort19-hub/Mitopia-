@@ -1,0 +1,11 @@
+/* la encuesta y el buzón, en El Heraldo */
+#heraldo-participa:not(:has(>:nth-child(2))){grid-template-columns:1fr}
+.encuesta-pregunta{margin:0 0 10px;font-weight:700;font-size:1.1rem}
+#heraldo-participa fieldset{margin:0 0 10px;padding:0;border:0}
+.encuesta-opcion{display:flex;gap:10px;align-items:center;min-height:44px;margin:0 0 8px;padding:6px 14px;border:2px solid color-mix(in srgb,var(--borde) 40%,transparent);border-radius:12px;cursor:pointer}
+p.encuesta-opcion{box-sizing:border-box;cursor:default}
+.encuesta-opcion:has(input:checked){border-color:var(--borde);background:color-mix(in srgb,var(--borde) 12%,transparent)}
+.encuesta-opcion input{flex:none;width:20px;height:20px;min-height:0;margin:0;accent-color:var(--borde)}
+.encuesta-resultado{display:grid;gap:10px;margin:0 0 10px;padding:0;list-style:none}
+.encuesta-resultado li{display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+.encuesta-resultado i{grid-column:1/-1;height:12px;border-radius:0 4px 4px 0;background:#257de0}
