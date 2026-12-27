@@ -83,10 +83,20 @@ async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto
   return { pagina, errores, cierra: () => contexto.close() };
 }
 
-/** Con cuenta, al llegar salen cartas y tarjetitas de premio que tapan la página: se apartan para tocar lo de abajo. */
+/**
+ * Con cuenta, al llegar salen cartas y tarjetitas de premio que tapan la página: se apartan para tocar lo de abajo. En el
+ * rincón de avisos (v27.4) las tarjetas hacen fila y esperan a que no haya cartas, así que se quitan hasta que no salga otra.
+ */
 async function apartaLosAvisos(pagina) {
-  await pagina.waitForSelector('.dlg, .avisos236', { timeout: 4000 }).catch(() => { /* hoy no salió ninguno */ });
-  await pagina.evaluate(() => document.querySelectorAll('.dlg, .avisos236').forEach((aviso) => aviso.remove()));
+  const LA_SIGUIENTE = 320, VUELTAS = 8;      // milisegundos que tarda en salir la que sigue
+  const quita = () => pagina.evaluate(() => {
+    const cartas = document.querySelectorAll('.dlg'), tarjetas = document.querySelectorAll('.avisos236 > *');
+    cartas.forEach((carta) => carta.remove());
+    tarjetas.forEach((tarjeta) => window.MITOPIA_AVISOS.quita(tarjeta));
+    return cartas.length + tarjetas.length;
+  });
+  await pagina.waitForSelector('.dlg, .avisos236 > *', { timeout: 4000 }).catch(() => { /* hoy no salió ninguno */ });
+  for (let vuelta = 0; vuelta < VUELTAS && await quita(); vuelta++) await pagina.waitForTimeout(LA_SIGUIENTE);
 }
 
 /**

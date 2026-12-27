@@ -25,7 +25,15 @@
     i0.innerHTML = "<p>Esta copia de Mitopía todavía no está conectada a un servidor, así que cada quien juega en su propio dispositivo.</p><p>Quien administra el sitio puede encenderlo en unos minutos siguiendo la guía <b>SUPABASE.md</b> del repositorio. Mientras tanto puedes probar la <a href=\"plaza.html\">Plaza en vivo</a> entre pestañas.</p>";
     return;
   }
-  var cargando = el("p", "plz-nota", "Conectando con el mundo en línea…"); raiz.appendChild(cargando);
+  var ESTADO = window.MITOPIA_ESTADO;
+  /* Deja pasar lo que contestó el servidor; si contestó una falla, la explica en `lugar` y ahí se queda. */
+  function oFalla(lugar, otraVez) {
+    return function (r) {
+      if (!r.error) return r;
+      ESTADO.fallo(lugar, r.error, { chica: true, alReintentar: otraVez });
+      return new Promise(function () { /* ya no hay nada que pintar */ });
+    };
+  }
 
   function pideClave(msg) {
     raiz.innerHTML = "";
@@ -38,17 +46,18 @@
     f.addEventListener("submit", function (e) { e.preventDefault(); b.disabled = true; b.textContent = "Conectando…"; N.conectar(inp.value).then(function (r) { if (r) location.reload(); else { pideClave(N.estado().detalle || "No se pudo conectar."); } }); });
   }
 
-  N.listo().then(function (r) {
-    var st = N.estado();
-    if (!r) {
-      if (st.estado === "sin-cuenta" || !N.local()) { raiz.innerHTML = ""; caja("Necesitas una cuenta").innerHTML = '<p>Entra o crea tu cuenta para conocer a otros jugadores.</p><p><a class="btn" href="entrar.html?volver=jugadores.html">Entrar o crear cuenta</a></p>'; return; }
-      return pideClave(st.detalle);
-    }
-    raiz.innerHTML = "";
-    var C = r.cliente, YO = r.yo;
-    if (Q.get("j")) return perfil(C, YO, Q.get("j"));
-    portada(C, YO);
-  });
+  function empieza() {
+    ESTADO.pon(raiz, "espera", { texto: "Conectando con el Mundo en línea.", alReintentar: empieza });
+    N.listo().then(function (r) {
+      var st = N.estado();
+      if (!r && st.estado === "falta-clave") return pideClave(st.detalle);
+      if (!r) { ESTADO.sinMundo(raiz, { alReintentar: empieza }); return; }
+      raiz.innerHTML = "";
+      if (Q.get("j")) return perfil(r.cliente, r.yo, Q.get("j"));
+      portada(r.cliente, r.yo);
+    });
+  }
+  empieza();
 
   /* ---------- portada ---------- */
   function portada(C, YO) {
@@ -69,24 +78,25 @@
 
     var bs = caja("Buscar jugador"), f = el("form", "plz-form"), q = el("input"); q.type = "search"; q.placeholder = "Nombre de jugador"; q.setAttribute("aria-label", "Nombre de jugador"); q.maxLength = 20;
     var bb = el("button", "btn", "Buscar"); bb.type = "submit"; f.appendChild(q); f.appendChild(bb); bs.appendChild(f); var rs = el("div", "jug-grid"); bs.appendChild(rs);
-    f.addEventListener("submit", function (e) { e.preventDefault(); var t = N.texto(q.value, 20).replace(/[%_\\,()]/g, ""); if (t.length < 2) return; C.from("perfiles").select("id,nick,nivel,criatura").ilike("nick", "%" + t + "%").limit(24).then(function (r) { rs.innerHTML = ""; (r.data || []).forEach(function (p) { rs.appendChild(tarjeta(p)); }); if (!(r.data || []).length) rs.appendChild(el("p", "plz-nota", "No encontré a nadie con ese nombre.")); }); });
+    f.addEventListener("submit", function (e) { e.preventDefault(); var t = N.texto(q.value, 20).replace(/[%_\\,()]/g, ""); if (t.length < 2) return; C.from("perfiles").select("id,nick,nivel,criatura").ilike("nick", "%" + t + "%").limit(24).then(oFalla(rs, function () { f.requestSubmit(); })).then(function (r) { rs.innerHTML = ""; (r.data || []).forEach(function (p) { rs.appendChild(tarjeta(p)); }); if (!(r.data || []).length) rs.appendChild(el("p", "plz-nota", "No encontré a nadie con ese nombre.")); }); });
 
     var rc = caja("Llegaron hace poco"), rg = el("div", "jug-grid"); rc.appendChild(rg);
-    C.from("perfiles").select("id,nick,nivel,criatura,visto").order("visto", { ascending: false }).limit(24).then(function (r) { (r.data || []).forEach(function (p) { if (p.id !== YO.id) rg.appendChild(tarjeta(p, hace(p.visto))); }); if (!rg.children.length) rg.appendChild(el("p", "plz-nota", "Aún no hay más jugadores registrados.")); });
+    function recientes() { C.from("perfiles").select("id,nick,nivel,criatura,visto").order("visto", { ascending: false }).limit(24).then(oFalla(rg, recientes)).then(function (r) { rg.innerHTML = ""; (r.data || []).forEach(function (p) { if (p.id !== YO.id) rg.appendChild(tarjeta(p, hace(p.visto))); }); if (!rg.children.length) rg.appendChild(el("p", "plz-nota", "Aún no hay más jugadores registrados.")); }); }
+    recientes();
 
     var fm = caja("Salón de la fama mundial"), sel = el("select"), cat = el("select"); sel.setAttribute("aria-label", "Juego"); cat.setAttribute("aria-label", "Tabla");
     [["", "Sin talento"], ["1", "Con talento"]].forEach(function (c) { var o = el("option", null, c[1]); o.value = c[0]; cat.appendChild(o); });
     Object.keys(MD.juegos || {}).forEach(function (j) { var o = el("option", null, nombreJuego(j)); o.value = j; sel.appendChild(o); });
     fm.appendChild(sel); fm.appendChild(cat); var tb = el("ol", "jug-fama"); fm.appendChild(tb);
     fm.appendChild(el("p", "plz-nota", "Cada partida la cronometra el servidor: solo entran los récords que se juegan conectado y que son posibles en el tiempo jugado. Las partidas con talento tienen su propia tabla."));
-    function fama() { C.from("records").select("puntos,fecha,jugador,perfiles(nick,nivel)").eq("juego", sel.value)[cat.value ? "neq" : "eq"]("talento", "").order("puntos", { ascending: false }).limit(10).then(function (r) { tb.innerHTML = ""; (r.data || []).forEach(function (x) { var li = el("li"); var a = el("a", null, (x.perfiles || {}).nick || "Jugador"); a.href = "jugadores.html?j=" + x.jugador; li.appendChild(a); li.appendChild(el("b", null, Number(x.puntos).toLocaleString("es-MX") + " pts")); if (x.jugador === YO.id) li.classList.add("yo"); tb.appendChild(li); }); if (!tb.children.length) tb.appendChild(el("li", "vacio", "Nadie ha marcado récord aquí todavía. ¡Sé la primera persona!")); }); }
+    function fama() { C.from("records").select("puntos,fecha,jugador,perfiles(nick,nivel)").eq("juego", sel.value)[cat.value ? "neq" : "eq"]("talento", "").order("puntos", { ascending: false }).limit(10).then(oFalla(tb, fama)).then(function (r) { tb.innerHTML = ""; (r.data || []).forEach(function (x) { var li = el("li"); var a = el("a", null, (x.perfiles || {}).nick || "Jugador"); a.href = "jugadores.html?j=" + x.jugador; li.appendChild(a); li.appendChild(el("b", null, Number(x.puntos).toLocaleString("es-MX") + " pts")); if (x.jugador === YO.id) li.classList.add("yo"); tb.appendChild(li); }); if (!tb.children.length) tb.appendChild(el("li", "vacio", "Nadie ha marcado récord aquí todavía. ¡Sé la primera persona!")); }); }
     sel.addEventListener("change", fama); cat.addEventListener("change", fama); fama();
     if (location.hash === "#buzon") setTimeout(function () { var b = document.getElementById("buzon"); b && b.scrollIntoView(); }, 300);
   }
 
   /* ---------- buzón ---------- */
   function buzon(C, YO, cont) {
-    C.from("regalos").select("id,objeto,cantidad,nota,creado,de,perfiles!regalos_de_fkey(nick)").eq("para", YO.id).is("reclamado", null).order("creado", { ascending: false }).limit(50).then(function (r) {
+    C.from("regalos").select("id,objeto,cantidad,nota,creado,de,perfiles!regalos_de_fkey(nick)").eq("para", YO.id).is("reclamado", null).order("creado", { ascending: false }).limit(50).then(oFalla(cont, function () { buzon(C, YO, cont); })).then(function (r) {
       var rs = r.data || []; cont.innerHTML = "";
       if (!rs.length) { cont.appendChild(el("p", "plz-nota", "No tienes regalos pendientes. Los regalos que te envíen aparecerán aquí.")); return; }
       var ul = el("ul", "jug-regalos");
@@ -111,7 +121,7 @@
   /* ---------- perfil de otro jugador ---------- */
   function perfil(C, YO, id) {
     if (!/^[0-9a-f-]{36}$/i.test(id)) { raiz.appendChild(el("p", null, "Ese jugador no existe.")); return; }
-    C.from("perfiles").select("id,nick,nivel,criatura,criaturas,lema,visto,creado").eq("id", id).maybeSingle().then(function (r) {
+    C.from("perfiles").select("id,nick,nivel,criatura,criaturas,lema,visto,creado").eq("id", id).maybeSingle().then(oFalla(raiz, empieza)).then(function (r) {
       var p = r.data; if (!p) { caja("No encontré a ese jugador").appendChild(el("p", null, "Puede que haya cerrado su cuenta.")); return; }
       var soy = p.id === YO.id, enl = N.gente()[p.id];
       document.title = p.nick + " · Mitopía";
@@ -143,7 +153,7 @@
     }
     m.appendChild(lista);
     function carga() {
-      C.from("muro").select("id,texto,creado,de,perfiles!muro_de_fkey(nick,criatura)").eq("para", p.id).order("creado", { ascending: false }).limit(40).then(function (r) {
+      C.from("muro").select("id,texto,creado,de,perfiles!muro_de_fkey(nick,criatura)").eq("para", p.id).order("creado", { ascending: false }).limit(40).then(oFalla(lista, carga)).then(function (r) {
         lista.innerHTML = "";
         (r.data || []).forEach(function (x) {
           var li = el("li"), im = el("img"); im.alt = ""; im.width = 40; im.height = 40; N.retrato((x.perfiles || {}).criatura, im); li.appendChild(im);
