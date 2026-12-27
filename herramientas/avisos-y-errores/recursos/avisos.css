@@ -1,6 +1,8 @@
 /* El rincón de avisos: una sola columna para todo lo que flota sobre la página. Como todo vive en la misma columna,
-   nada puede quedar encima de otra cosa. Fuente: herramientas/avisos-y-errores/recursos/avisos.css */
-#rincon-avisos{position:fixed;right:14px;bottom:calc(14px + max(var(--alto-barra,0px),env(safe-area-inset-bottom,0px)));z-index:80;display:flex;flex-direction:column;align-items:flex-end;gap:10px;width:min(400px,calc(100vw - 28px));pointer-events:none}
+   nada puede quedar encima de otra cosa. Mide lo mismo con avisos que sin ellos (de arriba abajo de la pantalla, sin
+   estorbar a lo que se toca), para que al salir uno no se acomode nada.
+   Fuente: herramientas/avisos-y-errores/recursos/avisos.css */
+#rincon-avisos{position:fixed;top:0;right:14px;bottom:calc(14px + max(var(--alto-barra,0px),env(safe-area-inset-bottom,0px)));z-index:80;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;gap:10px;width:min(400px,calc(100vw - 28px));pointer-events:none}
 .ra-lista{display:flex;flex-direction:column;gap:8px;width:100%}
 .ra-lista:empty{display:none}
 

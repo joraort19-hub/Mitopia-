@@ -14,10 +14,17 @@ def estado(mod=False):
 async def ctx_(b,mod=False,w=1280,h=800,**k):
     c=await b.new_context(viewport={'width':w,'height':h},service_workers='block',storage_state=estado(mod),**k);await c.route(O+'/**',m.serve);return c
 async def lee_avisos(pg):
-    """Lo que hay por leer en el rincón de avisos (v27.4), ya leído al volver. Con una ventana abierta los avisos esperan,
-    así que primero se cierran las ventanas; y lo que no se alcanza a leer sale otra vez en la página siguiente."""
-    await pg.evaluate('document.querySelectorAll(".dlg").forEach(ventana=>ventana.remove())');await pg.wait_for_timeout(2800)
-    return ' | '.join(await pg.locator('#rincon-avisos .aviso236').all_inner_texts())
+    """Lo que hay por leer en el rincón de avisos (v27.4), y lo deja leído. Las tarjetas hacen fila y esperan a que no haya
+    ventanas abiertas: se cierran las ventanas y se van leyendo y quitando hasta que no salga otra."""
+    leidos=[]
+    for vuelta in range(12):
+        await pg.wait_for_timeout(400)
+        salen=await pg.evaluate("""()=>{document.querySelectorAll('.dlg').forEach(ventana=>ventana.remove());
+          const tarjetas=[...document.querySelectorAll('.ra-lista > *')],dicen=tarjetas.map(tarjeta=>tarjeta.innerText);
+          tarjetas.forEach(tarjeta=>window.MITOPIA_AVISOS.quita(tarjeta));return dicen}""")
+        leidos+=[texto for texto in salen if texto not in leidos]
+        if vuelta>1 and not salen: break
+    return ' | '.join(leidos)
 F=[]
 def ok(c,msg):
     print(('OK  ' if c else 'MAL ')+msg); c or F.append(msg)
