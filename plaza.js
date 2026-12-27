@@ -143,7 +143,10 @@
   var form = el("form", "plz-form"); form.autocomplete = "off";
   var inp = el("input"); inp.type = "text"; inp.maxLength = MAX_TXT; inp.placeholder = "Escribe algo amable…"; inp.setAttribute("aria-label", "Tu mensaje"); inp.enterKeyHint = "send";
   var btn = el("button", "btn", "Enviar"); btn.type = "submit"; form.appendChild(inp); form.appendChild(btn); cin.appendChild(form);
-  if (enLinea) NUBE.respetaElSilencio(chips, [chips, form], "Por ahora nadie puede escribir, pero sí mandar gestos y jugar.");
+  if (enLinea) {
+    NUBE.respeta("silencio", chips, [chips, form], "Por ahora nadie puede escribir, pero sí mandar gestos y jugar.");
+    NUBE.respeta("plaza", salas, [salas, cuerpo], "Mientras tanto, los juegos y las tierras siguen abiertos.");
+  }
   var cuenta2 = el("p", "plz-nota"); cin.appendChild(cuenta2);
   var reglas = el("details", "caja plz-reglas"); reglas.innerHTML = '<summary>Reglas de la plaza y privacidad</summary><div class="in"><ul><li>Sé amable: aquí conviven personas de todas las edades.</li><li>No compartas tu nombre real, dirección, teléfono, escuela ni contraseñas. Los enlaces, correos y números largos se tapan solos.</li><li>Los mensajes se borran solos a los 10 minutos.</li><li>Cada nombre de la plaza lo confirma el servidor: nadie puede escribir haciéndose pasar por otra persona. Aun así, nadie del equipo de Mitopía te pedirá tu contraseña.</li><li>Si alguien te incomoda, toca su tarjeta y elige <b>Silenciar</b>: dejarás de ver sus mensajes en este dispositivo.</li><li>Para avisar a quien cuida Mitopía, toca su nombre y, al final de su perfil, abre <b>Reportar</b>. Todas las reglas están en el <a href="reglamento.html">Reglamento</a>.</li></ul></div>'; raiz.appendChild(reglas);
 

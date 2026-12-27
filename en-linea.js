@@ -449,93 +449,97 @@
       document.body.appendChild(d); b.focus();
     });
   }
-  /* lo que cualquiera puede preguntar al servidor, aunque no tenga cuenta */
-  function consulta(funcion) {
-    return fetch(URL_ + "/rest/v1/rpc/" + funcion, { method: "POST", headers: { apikey: CFG.clave, "Content-Type": "application/json" }, body: "{}" })
-      .then(function (r) { if (!r.ok) throw new Error(funcion); return r.json(); });
+/* mundo */
+  /* ---------- el mundo de hoy ----------
+     Lo que JROV decide desde el Centro de mando y vale para todos llega con una sola pregunta y queda en el dispositivo
+     (MITOPIA_MUNDO, en pref.js), así que sirve a todas las páginas y pestañas. Se repite cada minuto con la página a la
+     vista. Lo que se ve lo pinta mundo.js, que solo se carga cuando hay algo que enseñar.
+     El que manda es el servidor: los letreros de aquí evitan intentar algo en balde, pero quien lo rechaza es él. */
+  var CADA_MINUTO = 6e4, MUNDO = window.MITOPIA_MUNDO, preguntando = null, detenibles = [];
+  function consulta(funcion, datos) {      /* lo que cualquiera puede preguntar al servidor, aunque no tenga cuenta */
+    return fetch(URL_ + "/rest/v1/rpc/" + funcion, { method: "POST", headers: { apikey: CFG.clave, "Content-Type": "application/json" }, body: JSON.stringify(datos || {}) })
+      .then(function (r) { if (!r.ok) throw new Error(funcion); return r.status === 204 ? null : r.json(); });
   }
-  /* aviso para todo el mundo: cualquiera lo ve, aunque no tenga cuenta */
-  function avisoMundo(fresco) {
-    if (!activo) return Promise.resolve(null);
-    var k = "mitopia_aviso_mundo", c = null; try { c = JSON.parse(sessionStorage.getItem(k)); } catch (e) {}
-    var p = (!fresco && c && Date.now() - c.t < 18e4) ? Promise.resolve(c.a) :
-      consulta("aviso_vigente").catch(function () { return null; })
-        .then(function (a) { try { sessionStorage.setItem(k, JSON.stringify({ t: Date.now(), a: a || null })); } catch (e) {} return a || null; });
-    return p.then(function (a) {
-      var box = document.getElementById("aviso-general");
-      if (box && a && a.texto) {
-        var t = texto(a.texto, 200), ya = box.querySelector(".aviso-mundo");
-        if (!ya) { ya = el("span", "aviso-mundo"); box.insertBefore(ya, box.firstChild); }
-        ya.textContent = (a.tono === "fiesta" ? "🎉 " : a.tono === "alerta" ? "⚠️ " : "📢 ") + t;
-        box.dataset.tono = a.tono || "info"; box.hidden = false;
-      }
-      return a;
-    });
+  function elMundo(fresco) {
+    if (!activo || !MUNDO) return Promise.resolve();
+    if (!fresco && MUNDO.edad() < CADA_MINUTO) { ponElMundo(); return Promise.resolve(); }
+    if (!preguntando) {
+      preguntando = consulta("mundo_vigente").then(MUNDO.guarda).catch(function () { /* sin conexión vale lo último que llegó */ })
+        .then(function () { preguntando = null; ponElMundo(); });
+    }
+    return preguntando;
   }
-
-  /* v23.1 · tema del portal que JROV fija para todos (eventos). Se guarda en localStorage para que pref.js lo aplique antes de pintar */
-  function temaMundo(fresco) {
-    if (!activo) return Promise.resolve(null);
-    var k = "mitopia_tema_global", c = null; try { c = JSON.parse(localStorage.getItem(k)); } catch (e) {}
-    if (!fresco && c && Date.now() - c.t < 18e4) return Promise.resolve(c.g || null);
-    return consulta("tema_vigente").then(function (g) {
-        g = g && typeof g.piel === "string" && /^[a-z]{3,12}$/.test(g.piel) ? { piel: g.piel, modo: g.modo === "omision" ? "omision" : "forzar", hasta: g.hasta || null } : null;
-        var antes = JSON.stringify(c && c.g || null);
-        try { localStorage.setItem(k, JSON.stringify({ t: Date.now(), g: g })); } catch (e) {}
-        if (antes !== JSON.stringify(g) && window.MITOPIA_PIEL && MITOPIA_PIEL.refresca) MITOPIA_PIEL.refresca();
-        return g;
-      }).catch(function () { return c && c.g || null; });
+  function ponElMundo() {
+    ponElTema(); revisaLosLetreros();
+    if (MUNDO.hayQueVer() && !document.querySelector('script[src="mundo.js"]')) {
+      var s = document.createElement("script"); s.src = "mundo.js"; document.head.appendChild(s);
+    }
+    dispatchEvent(new Event("mitopia-mundo"));
+  }
+  /* el tema del portal para todos también se guarda aparte: pref.js lo aplica antes de pintar */
+  function ponElTema() {
+    var g = MUNDO.lee("tema"), antes = lee("mitopia_tema_global");
+    g = g && /^[a-z]{3,12}$/.test(g.piel) ? { piel: g.piel, modo: g.modo === "omision" ? "omision" : "forzar", hasta: g.hasta || null } : null;
+    guarda("mitopia_tema_global", { t: Date.now(), g: g });
+    if (JSON.stringify(antes && antes.g || null) !== JSON.stringify(g) && window.MITOPIA_PIEL && MITOPIA_PIEL.refresca) MITOPIA_PIEL.refresca();
   }
 
-/* moderación */
-  /* ---------- silencio general ----------
-     Lo pone JROV desde el Centro de mando y lo hace valer el servidor: nadie guarda un texto mientras dure. Aquí solo
-     se avisa, para que nadie escriba en balde: cada lugar donde se escribe lleva un letrero con el porqué y el hasta
-     cuándo, y sus controles quedan quietos. Se revisa cada minuto con la página a la vista. */
-  var SILENCIO_K = "mitopia_silencio", CADA_MINUTO = 6e4, dondeSeEscribe = [], relojDelSilencio = null;
-  function silencio(fresco) {
-    if (!activo) return Promise.resolve(null);
-    var c = null; try { c = JSON.parse(sessionStorage.getItem(SILENCIO_K)); } catch (e) {}
-    var p = !fresco && c && Date.now() - c.t < CADA_MINUTO ? Promise.resolve(c.s) :
-      consulta("silencio_vigente").then(function (s) {
-        try { sessionStorage.setItem(SILENCIO_K, JSON.stringify({ t: Date.now(), s: s })); } catch (e) {}
-        return s;
-      }).catch(function () { return c && c.s; });
-    return p.then(function (s) { return s && (!s.hasta || new Date(s.hasta) > Date.now()) ? s : null; });
-  }
-  function hastaCuando(f) {
-    if (!f) return "";
-    var d = new Date(f), hora = (d.getHours() % 12 === 1 ? "la " : "las ") + d.toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit" });
-    return d.toDateString() === new Date().toDateString() ? " hasta " + hora : " hasta el " + d.toLocaleDateString("es-MX", { day: "numeric", month: "long" }) + " a " + hora;
-  }
+  /* ---------- letreros: lo que está en pausa ----------
+     `respeta(que, lugar, controles, mientras)`: mientras `que` esté en pausa, un letrero antes de `lugar` dice por qué y
+     termina con `mientras`, lo que sí se puede hacer; los `controles` se quedan quietos. `que` es "silencio" (nadie
+     escribe), "congelado" (la partida de quien mira está en revisión) o un interruptor del Centro de mando: "plaza",
+     "trueques", "regalos", "registro" o "juego:<id>". A quien administra no lo detiene nada. */
+  var EN_PAUSA = {
+    plaza: "La Plaza está cerrada por ahora.", trueques: "Los trueques están en pausa por ahora.", regalos: "Los regalos están en pausa por ahora.",
+    registro: "Por ahora no se pueden crear cuentas nuevas.", juego: "Este juego está cerrado por ahora.",
+    congelado: "Tu partida está en revisión: puedes seguir jugando, pero por ahora no puedes regalar ni hacer trueques."
+  };
   function conPunto(frase) { return /[.!?…]$/.test(frase) ? frase : frase + "."; }
-  function revisaElSilencio(fresco) {
-    dondeSeEscribe = dondeSeEscribe.filter(function (l) { return l.letrero.isConnected; });
-    if (!dondeSeEscribe.length) return;
-    silencio(fresco).then(function (s) {
-      dondeSeEscribe.forEach(function (l) {
-        l.letrero.hidden = !s; l.letrero.textContent = "";
-        if (s) {
-          l.letrero.appendChild(el("b", null, conPunto("Mitopía está en silencio" + hastaCuando(s.hasta))));
-          l.letrero.appendChild(document.createTextNode((s.motivo ? " Motivo: " + conPunto(texto(s.motivo, 160)) : "") + " " + l.mientras));
-        }
-        l.controles.forEach(function (c) { c.inert = !!s; c.classList.toggle("nube-callado", !!s); });
+  function enRevision() { try { return !!JSON.parse(sessionStorage.getItem("mitopia_bloq245")).d.congelado; } catch (e) { return false; } }   /* lo pregunta portal.js al entrar */
+  /* por qué está en pausa: [la frase, el motivo], o null si no lo está */
+  function porQueEspera(que) {
+    if (que === "congelado") return enRevision() ? [EN_PAUSA.congelado, ""] : null;
+    if (que !== "silencio") return MUNDO.cerrado(que) ? [EN_PAUSA[que.split(":")[0]], ""] : null;
+    var s = MUNDO.lee("silencio");
+    return s && [conPunto("Mitopía está en silencio" + MUNDO.hastaCuando(s.hasta)), s.motivo ? "Motivo: " + conPunto(texto(s.motivo, 160)) : ""];
+  }
+  function revisaLosLetreros() {
+    detenibles = detenibles.filter(function (d) { return d.letrero.isConnected; });
+    detenibles.forEach(function (d) {
+      var causa = porQueEspera(d.que);
+      d.espera = !!causa; d.letrero.hidden = !causa; d.letrero.textContent = "";
+      if (!causa) return;
+      d.letrero.appendChild(el("b", null, causa[0]));
+      d.letrero.appendChild(document.createTextNode([" ", causa[1], d.mientras].join(" ").replace(/\s+/g, " ")));
+    });
+    detenibles.forEach(function (d) {
+      d.controles.forEach(function (c) {
+        var quieto = detenibles.some(function (otro) { return otro.espera && otro.controles.indexOf(c) >= 0; });
+        c.inert = quieto; c.classList.toggle("nube-callado", quieto);
       });
     });
   }
-  /* `controles` se quedan quietos mientras dure el silencio; el letrero va antes de `lugar` y termina con `mientras`,
-     lo que sí se puede hacer. A quien administra no lo calla. */
-  function respetaElSilencio(lugar, controles, mientras) {
-    var L = local(); if (!activo || L && L.uid === "admin-jrov") return;
+  function respeta(que, lugar, controles, mientras) {
+    var L = local(); if (!activo || !MUNDO || L && L.uid === "admin-jrov") return;
     var letrero = el("p", "nube-silencio"); letrero.setAttribute("role", "status"); letrero.hidden = true;
     lugar.parentNode.insertBefore(letrero, lugar);
-    dondeSeEscribe.push({ letrero: letrero, controles: controles, mientras: mientras });
-    revisaElSilencio(false);
-    if (relojDelSilencio) return;
-    relojDelSilencio = setInterval(function () { if (!document.hidden) revisaElSilencio(true); }, CADA_MINUTO);
-    document.addEventListener("visibilitychange", function () { if (!document.hidden) revisaElSilencio(false); });
+    detenibles.push({ que: que, letrero: letrero, controles: controles, mientras: mientras, espera: false });
+    revisaLosLetreros();
   }
-
+  /* los lugares del portal que se pueden cerrar y no tienen guion propio */
+  function respetaLosDelPortal() {
+    var crear = document.getElementById("form-crear"), jugar = document.getElementById("jugar"), cual = document.body.dataset;
+    if (crear) respeta("registro", crear, [crear], "Si ya tienes una, entra con ella; los juegos también se pueden probar de visita.");
+    if (jugar && cual.pagina === "juego") respeta("juego:" + cual.id, jugar.closest(".applet"), [jugar], "Hay muchos más en el Salón de juegos.");
+  }
+  function sigueAlMundo() {
+    elMundo(false);
+    setInterval(function () { if (!document.hidden) elMundo(false); }, CADA_MINUTO);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) elMundo(false); });
+    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", respetaLosDelPortal) : respetaLosDelPortal();
+  }
+/* fin mundo */
+/* moderación */
   /* ---------- la respuesta a quien reporta ----------
      Cuando la administración contesta un reporte, una tarjeta lo dice en la página donde esté quien avisó. La lista
      completa está en el Reglamento. Se pregunta cada 5 minutos como mucho, no en cada página. */
@@ -615,8 +619,8 @@
     yo: function () { return yo; }, cliente: function () { return cliente; }, gente: function () { return gente; },
     on: function (ev, f) { (oyentes[ev] = oyentes[ev] || []).push(f); },
     conectar: function (clave) { var L = local(); if (!L) return Promise.resolve(null); esperando = biblioteca().then(function () { crea(L.uid === "admin-jrov"); return conectarCon(L, clave); }); return esperando; },
-    entrarAdmin: entrarAdmin, revisaPremios: function () { if (cliente && yo) revisaPremios(); }, aviso: avisoMundo, tema: temaMundo,
-    silencio: silencio, respetaElSilencio: respetaElSilencio, misReportes: misReportes, leiMisRespuestas: leiMisRespuestas,
+    entrarAdmin: entrarAdmin, revisaPremios: function () { if (cliente && yo) revisaPremios(); }, mundo: elMundo, consulta: consulta, respeta: respeta,
+    misReportes: misReportes, leiMisRespuestas: leiMisRespuestas,
     salir: function () { return cliente ? cliente.auth.signOut({ scope: "local" }) : Promise.resolve(); },
     revisaRegalos: function () { if (cliente && yo) revisaRegalos(); },
     sincronizaAhora: function () { var L = local(); return L && yo ? sincroniza(L) : Promise.resolve(false); },
@@ -635,6 +639,6 @@
     var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "en-linea.css"; document.head.appendChild(css);
     document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", inicia) : setTimeout(inicia, 0);
     setTimeout(privacidad, 50); setTimeout(privacidad, 1500);
-    setTimeout(function () { avisoMundo(false); temaMundo(false); }, 30);
+    setTimeout(sigueAlMundo, 30);
   }
 })();

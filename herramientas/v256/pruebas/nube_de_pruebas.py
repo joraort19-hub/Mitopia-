@@ -30,7 +30,7 @@ sitio.ROOT, sitio.ORI = HERRAMIENTAS.parent, ORIGEN
 supabase_falso = _modulo('supabase_falso', PRUEBA_NUBE / 'servidor.py')
 BIBLIOTECA_FALSA = (PRUEBA_NUBE / 'sb-falso.js').read_bytes()
 REGLAS_SQL = HERRAMIENTAS.parent / 'supabase'
-BASE_DE_PRUEBAS = re.search(r'dbname=(\w+)', supabase_falso.DSN).group(1)
+BASE_DE_PRUEBAS = re.search(r"dbname=(\w+)", supabase_falso.DSN).group(1)          # la elige MITOPIA_BASE; sin ella, «m»
 
 
 def _psql(base: str, *argumentos: str, estricto: bool = True) -> None:

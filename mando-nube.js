@@ -38,6 +38,8 @@
       return r.data;
     });
   }
+  /* después de cambiar algo que vale para todos: esta página lo pregunta ya, las demás en menos de un minuto */
+  function avisaAlMundo() { cargado.resumen = 0; if (window.MitopiaNube && MitopiaNube.mundo) MitopiaNube.mundo(true); }
   function cargando(el) { el.innerHTML = ""; el.appendChild(h("p", { class: "mn-cargando", text: "Cargando…" })); }
   function fallo(el, e) { el.innerHTML = ""; el.appendChild(h("p", { class: "mn-error", text: "No se pudo cargar: " + (e && e.message || e) })); }
   function caja(titulo, extra) { var cuerpo = h("div", { class: "in" }); var c = h("div", { class: "caja" + (extra ? " " + extra : "") }, [h("h2", { text: titulo }), cuerpo]); c.cuerpo = cuerpo; return c; }
@@ -52,6 +54,8 @@
   var local = h("section", { class: "mn-panel", id: "pm-local", role: "tabpanel", "aria-labelledby": "pt-local", hidden: true });
   while (raiz.firstChild) local.appendChild(raiz.firstChild);
   var PEST = [["resumen", "🌍", "Resumen"], ["jugadores", "👥", "Jugadores"], ["moderacion", "🛡️", "Moderación"], ["avisos", "📣", "Avisos y premios"], ["local", "📱", "Este dispositivo"]];
+  var APARTE = window.MITOPIA_PANELES || [];
+  APARTE.forEach(function (p) { PEST.splice(-1, 0, [p.id, p.icono, p.titulo]); });
   var paneles = {}, botones = {};
   var barra = h("div", { class: "mn-estado" }, [h("span", { class: "mn-punto medio", "aria-hidden": "true" }), h("span", { class: "mn-estado-t", text: "Verificando tu sesión con el servidor…" }),
     h("a", { class: "btn chico gris", href: "ajustes.html?accion=salir", text: "Salir" })]);
@@ -229,6 +233,7 @@
       /* (v23.9) PIN familiar olvidado */
       var bf = h("button", { class: "btn chico gris", type: "button", text: "Quitar la cuenta familiar (PIN olvidado)" }); bf.addEventListener("click", function () { if (confirm("¿Quitar la cuenta familiar de " + pf.nick + "? Solo hazlo si un adulto de su casa lo pidió.")) rpc("adm_familiar_quitar", { p_id: id }).then(function (x) { aviso(x.habia ? "Se quitó la cuenta familiar." : "Esa cuenta no tenía cuenta familiar."); }).catch(function (e) { aviso(e.message, true); }); }); c2.cuerpo.appendChild(h("p", {}, [bf]));
       dos.appendChild(c2); ficha.appendChild(dos);
+      if (cache.yo !== id) ficha.appendChild(revisionDePartida({ id: id, nick: pf.nick }));
       var tres = h("div", { class: "dos" });
       tres.appendChild(lista3("Récords", d.records, function (r) { return [nombreJuego(r.juego) + (r.talento ? " (con talento)" : ""), num(r.puntos) + " pts", cuando(r.fecha)]; }));
       tres.appendChild(lista3("Regalos recientes", d.regalos, function (g) { return [(g.de || "?") + " → " + (g.para || "?"), g.cantidad + " × " + nombreObj("com", g.objeto), cuando(g.creado)]; }));
@@ -258,33 +263,20 @@
   function premioTxt(p) { var a = []; if (p.mitopuntos) a.push(num(p.mitopuntos) + " MP"); if (p.objeto) a.push(p.cantidad + " × " + nombreObj(p.tipo, p.objeto)); return a.join(" + ") + (p.nota ? " · «" + p.nota + "»" : ""); }
 
   /* formulario de premio (para un jugador o para todos) */
-  var listas = 0;
   function formPremio(arma, nick, todos, listo) {
-    var id = "mn-obj-" + (++listas);
-    var mp = h("input", { type: "number", min: "0", max: "10000000", step: "100", value: "0", "aria-label": "Mitopuntos" });
-    var tipo = h("select", { "aria-label": "Tipo de objeto" }, [h("option", { value: "", text: "Sin objeto" }), h("option", { value: "com", text: "Comida" }), h("option", { value: "pin", text: "Pincel" }), h("option", { value: "acc", text: "Accesorio" })]);
-    var dl = h("datalist", { id: id }), obj = h("input", { type: "text", list: id, placeholder: "Escribe para buscar el objeto", "aria-label": "Objeto", disabled: true });
-    var cant = h("input", { type: "number", min: "1", max: "99", value: "1", "aria-label": "Cantidad", disabled: true });
+    var campos = camposDePremio(null, { mitopuntos: 1e7, cantidad: 99 });
     var nota = h("input", { type: "text", maxlength: "120", placeholder: "Mensaje para " + (todos ? "todos" : nick), "aria-label": "Mensaje" });
-    tipo.addEventListener("change", function () {
-      dl.innerHTML = ""; obj.value = ""; obj.disabled = cant.disabled = !tipo.value; if (!tipo.value) return;
-      var src = tipo.value === "acc" ? D.acc || {} : tipo.value === "pin" ? D.pin || {} : D.com || {};
-      Object.keys(src).filter(function (k) { return /^[a-z0-9_-]{1,40}$/.test(k); }).sort(function (a, b) { return String(src[a][0]).localeCompare(String(src[b][0]), "es"); })
-        .forEach(function (k) { dl.appendChild(h("option", { value: src[k][0] + " (" + k + ")" })); });
-      cant.disabled = tipo.value === "acc"; if (tipo.value === "acc") cant.value = "1";
-    });
     var f = h("form", { class: "mn-form mn-premio" }, [h("label", { text: todos ? "Premio para todos los jugadores del Mundo en línea:" : "Mandar un premio (le aparece al entrar):" }),
-      h("div", { class: "mn-premio-campos" }, [h("label", null, ["Mitopuntos", mp]), h("label", null, ["Objeto", tipo]), h("label", { class: "ancho" }, ["¿Cuál?", obj, dl]), h("label", null, ["Cantidad", cant]), h("label", { class: "ancho" }, ["Mensaje", nota])]),
+      h("div", { class: "mn-premio-campos" }, campos.campos.concat([h("label", { class: "ancho" }, ["Mensaje", nota])])),
       h("button", { class: "btn chico verde-b", text: todos ? "Mandar a todos 🎁" : "Mandar premio 🎁" })]);
     f.addEventListener("submit", function (e) {
       e.preventDefault();
-      var m = /\(([a-z0-9_-]{1,40})\)\s*$/.exec(obj.value), args = { p_mitopuntos: Math.max(0, Math.min(1e7, Math.floor(+mp.value || 0))), p_tipo: tipo.value || null, p_objeto: tipo.value && m ? m[1] : null, p_cantidad: tipo.value ? Math.max(1, Math.min(99, +cant.value || 1)) : 0, p_nota: nota.value.trim().slice(0, 120), p_todos: !!todos };
-      if (tipo.value && !m) { aviso("Elige el objeto de la lista.", true); obj.focus(); return; }
-      if (!args.p_mitopuntos && !args.p_objeto) { aviso("Escribe Mitopuntos o elige un objeto.", true); return; }
-      var txt = premioTxt({ mitopuntos: args.p_mitopuntos, objeto: args.p_objeto, tipo: args.p_tipo, cantidad: args.p_cantidad });
+      var premio = campos.lee(); if (!premio) return;
+      var args = { p_mitopuntos: premio.mitopuntos, p_tipo: premio.tipo || null, p_objeto: premio.objeto || null, p_cantidad: premio.cantidad || 0, p_nota: nota.value.trim().slice(0, 120), p_todos: !!todos };
+      var txt = premioTxt(premio);
       if (!confirm("¿Mandar " + txt + (todos ? " a TODOS los jugadores?" : " a " + nick + "?"))) return;
       args = arma(args);
-      rpc("adm_premiar", args).then(function (x) { aviso("Premio enviado" + (todos ? " a " + num(x.enviados) + " jugadores." : ".")); f.reset(); tipo.dispatchEvent(new Event("change")); cargado.resumen = 0; if (listo) listo(); })
+      rpc("adm_premiar", args).then(function (x) { aviso("Premio enviado" + (todos ? " a " + num(x.enviados) + " jugadores." : ".")); f.reset(); campos.limpia(); cargado.resumen = 0; if (listo) listo(); })
         .catch(function (e2) { aviso(e2.message, true); });
     });
     return f;
@@ -302,8 +294,7 @@
       el.appendChild(h("p", { class: "nota", text: "Es el freno de emergencia: mientras dure, nadie escribe en la Plaza, los muros, los clubes ni los lemas, y los regalos y trueques van sin nota. Se puede seguir jugando. Tú sí puedes escribir." }));
     }).catch(function (e) { fallo(el, e); });
     function listo(texto) {
-      aviso(texto); cargado.resumen = 0; silencioGeneral(el);
-      if (window.MitopiaNube && MitopiaNube.silencio) MitopiaNube.silencio(true);
+      aviso(texto); avisaAlMundo(); silencioGeneral(el);
     }
     function quita() { rpc("adm_quitar_silencio").then(function () { listo("Listo: ya todos pueden escribir."); }).catch(function (e) { aviso(e.message, true); }); }
     function pon() {
@@ -366,6 +357,138 @@
       }]]);
   }
 /* fin moderación */
+/* centro */
+  /* ---------- piezas para las pestañas que viven en su propio archivo (mando-mundo.js, mando-heraldo.js…) ---------- */
+  function piezas() {
+    return { h: h, num: num, cuando: cuando, fecha: fecha, aviso: aviso, rpc: rpc, avisaAlMundo: avisaAlMundo, cargando: cargando, fallo: fallo, caja: caja, boton: boton, retrato: retrato,
+      modal: modal, barras: barras, camposDePremio: camposDePremio, premioTxt: premioTxt, verJugador: verJugador, nombreJuego: nombreJuego, temas: TEMAS, nombreTema: nombreTema, datos: D };
+  }
+  /* barras acostadas, una por renglón: [[nombre, cantidad, lo que se lee], …]. La más larga llena el ancho. */
+  function barras(filas) {
+    var mayor = Math.max.apply(null, [1].concat(filas.map(function (f) { return +f[1] || 0; })));
+    return h("ul", { class: "mn-renglones" }, filas.map(function (f) {
+      return h("li", null, [h("span", { text: f[0] }), h("b", { text: f[2] == null ? num(f[1]) : f[2] }), h("i", { style: "--v:" + (+f[1] || 0) / mayor * 100, "aria-hidden": "true" })]);
+    }));
+  }
+  /* lo que lleva un premio: Mitopuntos y, si se quiere, un objeto. `lee()` devuelve los datos, o null si falta algo (y lo dice). */
+  var listasDeObjetos = 0;
+  function camposDePremio(puesto, topes) {
+    puesto = puesto || {}; topes = topes || { mitopuntos: 1e6, cantidad: 20 };
+    var id = "mn-obj-" + (++listasDeObjetos), OBJETOS = { com: D.com || {}, pin: D.pin || {}, acc: D.acc || {} };
+    var mp = h("input", { type: "number", min: "0", max: String(topes.mitopuntos), step: "100", value: String(puesto.mitopuntos || 0), "aria-label": "Mitopuntos" });
+    var tipo = h("select", { "aria-label": "Tipo de objeto" }, [["", "Sin objeto"], ["com", "Comida"], ["pin", "Pincel"], ["acc", "Accesorio"]].map(function (x) { return h("option", { value: x[0], text: x[1], selected: x[0] === (puesto.tipo || "") }); }));
+    var lista = h("datalist", { id: id }), obj = h("input", { type: "text", list: id, placeholder: "Escribe para buscar el objeto", "aria-label": "Objeto" });
+    var cant = h("input", { type: "number", min: "1", max: String(topes.cantidad), value: String(puesto.cantidad || 1), "aria-label": "Cantidad" });
+    function conSuClave(k) { return OBJETOS[tipo.value][k][0] + " (" + k + ")"; }
+    function cambiaDeTipo() {
+      var hay = OBJETOS[tipo.value] || {};
+      lista.innerHTML = ""; obj.value = ""; obj.disabled = !tipo.value; cant.disabled = !tipo.value || tipo.value === "acc"; if (tipo.value === "acc") cant.value = "1";
+      Object.keys(hay).filter(function (k) { return /^[a-z0-9_-]{1,40}$/.test(k); }).sort(function (a, b) { return String(hay[a][0]).localeCompare(String(hay[b][0]), "es"); })
+        .forEach(function (k) { lista.appendChild(h("option", { value: conSuClave(k) })); });
+    }
+    tipo.addEventListener("change", cambiaDeTipo); cambiaDeTipo();
+    if (puesto.objeto && (OBJETOS[puesto.tipo] || {})[puesto.objeto]) obj.value = conSuClave(puesto.objeto);
+    function entre(x, minimo, maximo) { return Math.max(minimo, Math.min(maximo, Math.floor(+x || 0))); }
+    return {
+      campos: [h("label", null, ["Mitopuntos", mp]), h("label", null, ["Objeto", tipo]), h("label", { class: "ancho" }, ["¿Cuál?", obj, lista]), h("label", null, ["Cantidad", cant])],
+      lee: function () {
+        var m = /\(([a-z0-9_-]{1,40})\)\s*$/.exec(obj.value), premio = { mitopuntos: entre(mp.value, 0, topes.mitopuntos) };
+        if (tipo.value && !(m && OBJETOS[tipo.value][m[1]])) { aviso("Elige el objeto de la lista.", true); obj.focus(); return null; }
+        if (tipo.value) { premio.tipo = tipo.value; premio.objeto = m[1]; premio.cantidad = entre(cant.value, 1, topes.cantidad); }
+        if (!premio.mitopuntos && !premio.objeto) { aviso("Escribe Mitopuntos o elige un objeto.", true); return null; }
+        return premio;
+      },
+      limpia: cambiaDeTipo
+    };
+  }
+
+  /* ---------- alertas por jugador, y qué tanto hace falta para que avisen ---------- */
+  function alertas(el) {
+    cargando(el);
+    rpc("adm_alertas_por_jugador", { p_todas: false }).then(function (quienes) {
+      el.innerHTML = "";
+      if (!quienes.length) el.appendChild(h("p", { class: "mn-ok", text: "✓ Nada raro por revisar." }));
+      else el.appendChild(h("ul", { class: "mn-mini mn-quienes" }, quienes.map(unJugador)));
+      el.appendChild(h("p", { class: "nota", text: "Una alerta no castiga a nadie: solo avisa que algo subió más rápido de lo normal. Revisa la ficha del jugador antes de decidir." }));
+      el.appendChild(aTuMedida());
+    }).catch(function (e) { fallo(el, e); });
+    function unJugador(q) {
+      var faltan = q.nuevas - q.recientes.length;
+      return h("li", null, [retrato(q.criatura, 40), h("div", null, [
+        h("b", { text: q.nick }), h("span", { class: "mn-espera", text: q.nuevas + (q.nuevas === 1 ? " alerta" : " alertas") }), q.congelado ? h("span", { class: "mn-espera ambar", text: "❄️ Congelada" }) : null,
+        h("ul", null, q.recientes.map(function (a) { return h("li", null, [detalle(a), h("small", { text: " · " + cuando(a.creado) })]); }).concat(faltan > 0 ? [h("li", { text: "y " + faltan + " más" })] : [])),
+        boton("Ver jugador", "", function () { verJugador(q.jugador); }),
+        boton("Todo en orden", "verde-b", function () { rpc("adm_revisar_alertas_de", { p_jugador: q.jugador }).then(function () { cargado.resumen = 0; aviso("Listo: las alertas de " + q.nick + " quedaron revisadas."); alertas(el); }).catch(function (e) { aviso(e.message, true); }); }),
+        q.congelado ? null : boton("Congelar partida…", "naranja", function () { congela({ id: q.jugador, nick: q.nick }, function () { alertas(el); }); })])]);
+    }
+  }
+  /* cada medida son dos números: lo que se permite de entrada y lo que se suma por cada minuto o segundo jugado */
+  var MEDIDAS = [["Mitopuntos de golpe", "salto_base", "salto_minuto", "por cada minuto jugado"], ["Objetos de golpe", "objetos_base", "objetos_minuto", "por cada minuto jugado"],
+    ["Puntos en un récord", "record_base", "record_segundo", "por cada segundo de partida"]];
+  function aTuMedida() {
+    var dentro = h("div"), d = h("details", { class: "mn-medidas" }, [h("summary", { text: "Cambiar qué me avisa" }), dentro]);
+    d.addEventListener("toggle", function () { if (d.open && !dentro.firstChild) pide(); });
+    function pide() { cargando(dentro); rpc("adm_ajustes").then(function (a) { pinta(a.alertas.valor, a.alertas.fabrica); }).catch(function (e) { fallo(dentro, e); }); }
+    function guarda(valor, dicho) { return rpc("adm_ajustar", { p_clave: "alertas", p_valor: valor }).then(function () { aviso(dicho); pide(); }).catch(function (e) { aviso(e.message, true); }); }
+    function pinta(vale, fabrica) {
+      var campos = {};
+      function campo(clave, etiqueta) { return (campos[clave] = h("input", { type: "number", min: "0", max: "100000000", required: true, value: String(vale[clave]), "aria-label": etiqueta })); }
+      var f = h("form", { class: "mn-form" }, MEDIDAS.map(function (m) {
+        return h("fieldset", { class: "mn-medida" }, [h("legend", { text: m[0] }), "Avísame si pasan de ", campo(m[1], m[0] + ": de entrada"), " más ", campo(m[2], m[0] + ": " + m[3]), " " + m[3] + ".",
+          h("small", { text: "De fábrica: " + num(fabrica[m[1]]) + " más " + num(fabrica[m[2]]) + "." })]);
+      }).concat([h("p", { class: "fila" }, [h("button", { class: "btn chico verde-b", text: "Guardar medidas" }), boton("Volver a las de fábrica", "gris", function () { guarda(null, "Las alertas volvieron a sus medidas de fábrica."); })])]));
+      f.addEventListener("submit", function (e) {
+        e.preventDefault(); var valor = {}; Object.keys(campos).forEach(function (k) { valor[k] = Math.floor(+campos[k].value || 0); });
+        guarda(valor, "Medidas guardadas: valen desde la siguiente partida.");
+      });
+      dentro.innerHTML = ""; dentro.appendChild(f);
+    }
+    return d;
+  }
+
+  /* ---------- congelar una partida y regresarla a una copia (en la ficha del jugador) ---------- */
+  function congela(j, listo) {
+    var mot = h("input", { type: "text", maxlength: "160", placeholder: "Ej.: Ganó 20 millones en un minuto" });
+    modal("Congelar la partida de " + j.nick, [h("p", { text: "Podrá seguir jugando y su partida se guarda, pero no podrá regalar ni hacer trueques, y no saldrá en las tablas. Nada se borra: al descongelarla, todo vuelve." }),
+      h("label", { class: "mn-modal-campo" }, ["Motivo (solo lo ves tú) ", mot])],
+      [["Cancelar", "gris"], ["Congelar", "naranja", function () {
+        rpc("adm_congelar", { p_id: j.id, p_motivo: mot.value.trim() }).then(function () { aviso("La partida de " + j.nick + " quedó congelada."); listo(); }).catch(function (e) { aviso(e.message, true); });
+      }]]);
+  }
+  function revisionDePartida(j) {
+    var c = caja("Revisar su partida"), estado = h("div"), copias = h("div");
+    c.cuerpo.appendChild(estado); c.cuerpo.appendChild(h("h4", { text: "Copias de los últimos días" })); c.cuerpo.appendChild(copias);
+    function pideEstado() {
+      rpc("adm_congelado", { p_id: j.id }).then(function (x) {
+        estado.innerHTML = "";
+        estado.appendChild(x
+          ? h("p", { class: "mn-pausa" }, [h("b", { text: "❄️ Congelada " + cuando(x.desde) }), x.motivo ? " · " + x.motivo : "", " ", boton("Descongelar", "verde-b", function () {
+            rpc("adm_descongelar", { p_id: j.id }).then(function () { aviso("La partida de " + j.nick + " ya no está congelada."); pideEstado(); }).catch(function (e) { aviso(e.message, true); }); })])
+          : h("p", null, ["Puede regalar, hacer trueques y salir en las tablas. ", boton("Congelar partida…", "naranja", function () { congela(j, pideEstado); })]));
+      }).catch(function (e) { fallo(estado, e); });
+    }
+    function pideCopias() {
+      cargando(copias);
+      rpc("adm_copias", { p_jugador: j.id }).then(function (cs) {
+        copias.innerHTML = "";
+        if (!cs.length) { copias.appendChild(h("p", { class: "nota", text: "Todavía no hay copias. Se toma una al día, la primera vez que guarda." })); return; }
+        copias.appendChild(h("ul", { class: "mn-mini" }, cs.map(function (x) {
+          var deCuando = (x.motivo === "diaria" ? "Como estaba el " : "Antes de regresarla el ") + fecha(x.tomada);
+          return h("li", null, [h("b", { text: deCuando }), " · " + num(x.mitopuntos) + " MP · nivel " + (x.nivel || 1) + " · " + x.criaturas + (x.criaturas === 1 ? " criatura" : " criaturas") + " · " + num(x.comida) + " comidas · " + num(x.accesorios) + " accesorios ",
+            boton("Regresar a esta…", "gris", function () { regresa(x, deCuando); })]);
+        })));
+      }).catch(function (e) { fallo(copias, e); });
+    }
+    function regresa(x, deCuando) {
+      modal("Regresar la partida de " + j.nick, [h("p", { text: deCuando + ", con " + num(x.mitopuntos) + " Mitopuntos." }), h("p", { text: "Le llega la próxima vez que se conecte. Lo que tiene ahora queda guardado como otra copia, por si hay que deshacerlo." })],
+        [["Cancelar", "gris"], ["Regresar la partida", "naranja", function () {
+          rpc("adm_restaurar_copia", { p_copia: x.id }).then(function () { aviso("Listo: la partida de " + j.nick + " regresó a esa copia."); pideCopias(); }).catch(function (e) { aviso(e.message, true); });
+        }]]);
+    }
+    pideEstado(); pideCopias();
+    return c;
+  }
+/* fin centro */
   /* ---------- Moderación ---------- */
   function cargaModeracion() {
     var P = paneles.moderacion; P.innerHTML = "";
@@ -373,18 +496,6 @@
     var cC = caja("Chat de los clubes");
     var cS = caja("Silencio general");
     [cS, cR, cA, cC].forEach(function (c) { P.appendChild(c); }); P.appendChild(cM); P.appendChild(cRe);
-    function alertas() {
-      cargando(cA.cuerpo);
-      rpc("adm_alertas", { p_todas: false }).then(function (as) {
-        cA.cuerpo.innerHTML = "";
-        if (!as.length) { cA.cuerpo.appendChild(h("p", { class: "mn-ok", text: "✓ Nada raro por revisar." })); return; }
-        var ul = h("ul", { class: "mn-mini" });
-        as.forEach(function (a) { ul.appendChild(h("li", null, [h("b", { text: (a.nick || "?") + " · " + a.tipo }), " · " + detalle(a), h("small", { text: cuando(a.creado) }), boton("Revisada", "gris", function () { rpc("adm_revisar_alerta", { p_id: a.id }).then(alertas).catch(function (e) { aviso(e.message, true); }); })])); });
-        cA.cuerpo.appendChild(ul);
-        cA.cuerpo.appendChild(boton("Marcar todas como revisadas", "azul", function () { rpc("adm_revisar_alerta", { p_id: null }).then(alertas); }));
-        cA.cuerpo.appendChild(h("p", { class: "nota", text: "Una alerta no castiga a nadie: solo avisa que algo subió más rápido de lo normal. Revisa la ficha del jugador antes de decidir." }));
-      }).catch(function (e) { fallo(cA.cuerpo, e); });
-    }
     function mensajes() {
       cargando(cM.cuerpo);
       rpc("adm_mensajes").then(function (ms) {
@@ -435,7 +546,7 @@
         cRe.cuerpo.appendChild(h("div", { class: "mn-desliza" }, [t]));
       }).catch(function (e) { fallo(cRe.cuerpo, e); });
     }
-    silencioGeneral(cS.cuerpo); reportes(cR.cuerpo); alertas(); chatClubes(); mensajes(); records();
+    silencioGeneral(cS.cuerpo); reportes(cR.cuerpo); alertas(cA.cuerpo); chatClubes(); mensajes(); records();
   }
 
   /* ---------- Avisos y premios ---------- */
@@ -457,7 +568,7 @@
     f.addEventListener("submit", function (e) { e.preventDefault(); if (!tx.value.trim()) { aviso("Escribe el aviso.", true); tx.focus(); return; } publica(tx.value.trim()); });
     function publica(t) {
       rpc("adm_aviso", { p_texto: t, p_tono: (P.querySelector("input[name=mn-tono]:checked") || {}).value || "info", p_horas: +dur.value })
-        .then(function () { aviso(t ? "Aviso publicado para todo el mundo." : "Aviso quitado."); try { sessionStorage.removeItem("mitopia_aviso_mundo"); } catch (e) {} var g = document.getElementById("aviso-general"); if (g) { var m = g.querySelector(".aviso-mundo"); if (m) m.remove(); if (!g.textContent.trim()) g.hidden = true; } if (window.MitopiaNube && MitopiaNube.aviso) MitopiaNube.aviso(true); f.reset(); pinta(); historial(); cargado.resumen = 0; })
+        .then(function () { aviso(t ? "Aviso publicado para todo el mundo." : "Aviso quitado."); avisaAlMundo(); f.reset(); pinta(); historial(); })
         .catch(function (e) { aviso(e.message, true); });
     }
     cA.cuerpo.appendChild(f);
@@ -497,10 +608,8 @@
       if (piel && !elegido) { aviso("Elige un tema.", true); rejilla.querySelector("button").focus(); return; }
       rpc("adm_tema", { p_piel: piel ? elegido : "", p_modo: (el.querySelector("input[name=mn-tema-modo]:checked") || {}).value || "forzar", p_horas: +dur.value })
         .then(function () {
-          aviso(piel ? "Listo: " + nombreTema(elegido) + " ya es el tema de Mitopía. Cada jugador lo ve en menos de 3 minutos." : "Tema quitado: cada quien vuelve a ver el suyo.");
-          try { localStorage.removeItem("mitopia_tema_global"); } catch (e) {}
-          if (window.MitopiaNube && MitopiaNube.tema) MitopiaNube.tema(true); else if (window.MITOPIA_PIEL && MITOPIA_PIEL.refresca) MITOPIA_PIEL.refresca();
-          cargado.resumen = 0; actual();
+          aviso(piel ? "Listo: " + nombreTema(elegido) + " ya es el tema de Mitopía. Cada jugador lo ve en menos de un minuto." : "Tema quitado: cada quien vuelve a ver el suyo.");
+          avisaAlMundo(); actual();
         }).catch(function (e) { aviso(e.message, true); });
     }
     function actual() {
@@ -519,6 +628,7 @@
     actual();
   }
   var CARGA = { resumen: cargaResumen, jugadores: cargaJugadores, moderacion: cargaModeracion, avisos: cargaAvisos };
+  APARTE.forEach(function (p) { CARGA[p.id] = function () { p.carga(piezas(), paneles[p.id]); }; });
 
   /* ---------- arranque: el servidor confirma que esta sesión es de JROV ---------- */
   function sinNube(t) {

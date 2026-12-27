@@ -336,10 +336,10 @@ begin
 exception when datetime_field_overflow or invalid_datetime_format then return;  -- un 30 de febrero no detiene el guardado
 end $$;
 
--- Todo lo que tiene un jugador: lo que trae, la bóveda y la caja fuerte.
+-- Todo lo que tiene un jugador: lo que trae, la bóveda del banco y la caja de su tienda.
 create or replace function public.mitopia_riqueza(d jsonb) returns bigint
 language sql immutable set search_path = public as $$
-  select mitopia_cantidad(d->'coins') + mitopia_cantidad(d->'banco'->'boveda') + mitopia_cantidad(d->'banco'->'caja');
+  select mitopia_cantidad(d->'coins') + mitopia_cantidad(d->'banco'->'boveda') + mitopia_cantidad(d->'tienda'->'caja');
 $$;
 
 create or replace function public.adm_economia(p_dias int default 14) returns json
@@ -529,6 +529,13 @@ begin
   delete from congelados where jugador = p_id;
   return json_build_object('ok', true, 'congelado', false);
 end $$;
+
+-- Lo que cada jugador puede saber de su propia cuenta: si está bloqueada y si su partida está en revisión.
+create or replace function public.mi_bloqueo() returns json
+language sql stable security definer set search_path = public as $$
+  select json_build_object('bloqueado', s.jugador is not null, 'hasta', s.hasta, 'motivo', s.motivo, 'congelado', mitopia_congelado(auth.uid()))
+  from (select 1) uno left join suspensiones s on s.jugador = auth.uid() and s.bloqueo and s.hasta > now();
+$$;
 
 drop policy if exists "records: todos leen" on public.records;
 create policy "records: todos leen" on public.records for select using (jugador = (select auth.uid()) or not public.mitopia_fuera_de_tablas(jugador));
@@ -930,8 +937,7 @@ language sql stable security definer set search_path = public as $$
     'palancas',      mitopia_ajuste('palancas'),
     'destacados',    mitopia_ajuste('destacados'),
     'doble',         (select json_build_object('juegos', bool_or(datos->>'en' in ('juegos', 'ambos')), 'ruedas', bool_or(datos->>'en' in ('ruedas', 'ambos')), 'hasta', max(hasta))
-                      from eventos where tipo = 'doble' and now() >= desde and now() < hasta having count(*) > 0),
-    'congelado',     coalesce(mitopia_congelado(auth.uid()), false));
+                      from eventos where tipo = 'doble' and now() >= desde and now() < hasta having count(*) > 0));
 $$;
 
 -- La ficha de un jugador en el Centro: si está congelado y por qué.
@@ -956,7 +962,7 @@ do $$ declare f text; begin
     'adm_economia(int)', 'adm_alertas_por_jugador(boolean)', 'adm_revisar_alertas_de(uuid)', 'adm_congelar(uuid, text)', 'adm_descongelar(uuid)', 'adm_congelado(uuid)', 'adm_copias(uuid)',
     'adm_restaurar_copia(bigint)', 'adm_heraldo_guardar(text, text, text, text, text, bigint)', 'adm_heraldo_borrar(bigint)', 'adm_encuestas()', 'adm_encuesta_abrir(text, text[])',
     'adm_encuesta_cerrar(bigint)', 'adm_buzon(int)', 'adm_embudo(int)', 'adm_uso(int)', 'adm_salud()', 'mis_premios()', 'iniciar_juego(text)', 'rueda_girar(text)',
-    'guardar_partida(jsonb, jsonb, integer, text)', 'registrar_record(uuid, integer, text)', 'encuesta_votar(bigint, int)', 'buzon_enviar(text, text)', 'estatuas_plaza()'] loop
+    'guardar_partida(jsonb, jsonb, integer, text)', 'registrar_record(uuid, integer, text)', 'encuesta_votar(bigint, int)', 'buzon_enviar(text, text)', 'estatuas_plaza()', 'mi_bloqueo()'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;

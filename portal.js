@@ -635,7 +635,8 @@ M.trueques=function(){var e=p("#trueques-dyn");if(!e)return;e.innerHTML='<p clas
       var ocupa=function(bt,f){bt.disabled=!0;return f().then(function(){M.trueques()},function(er){bt.disabled=!1;se(err(er),!0)})};
       O(".tq-si,.tq-no",e).forEach(function(bt){bt.addEventListener("click",function(){var id=+bt.closest("li").dataset.id,si=bt.classList.contains("tq-si");ocupa(bt,function(){return(si?sube(ctx):Promise.resolve()).then(function(){return rpc(ctx,"trueque_responder",{p_id:id,p_acepta:si})}).then(function(d){if(si){aplica(ctx,d);av("regalo","¡Trueque hecho!","Ya está en tu mochila")}})})})});
       O(".tq-cancela",e).forEach(function(bt){bt.addEventListener("click",function(){var id=+bt.closest("li").dataset.id;ocupa(bt,function(){return sube(ctx).then(function(){return rpc(ctx,"trueque_cancelar",{p_id:id})}).then(function(d){aplica(ctx,d)})})})});
-      var tf=p(".tq-form",e);tf&&ctx.n.respetaElSilencio(p(".tq-nota",tf).closest("p"),[p(".tq-nota",tf).closest("p")],"Los trueques sí se pueden proponer, sin nota.");
+      var tf=p(".tq-form",e),tn=tf&&p(".tq-nota",tf).closest("p");
+      if(tf){ctx.n.respeta("silencio",tn,[tn],"Los trueques sí se pueden proponer, sin nota.");ctx.n.respeta("trueques",tf,[tf],"Los que ya están esperando no se pierden.");ctx.n.respeta("congelado",tf,[tf],"")}
       tf&&tf.addEventListener("submit",function(ev){ev.preventDefault();var da=leeCosas(tf,"tq-da"),pi=leeCosas(tf,"tq-pide"),bt=p("button[type=submit]",tf);
         if(!da.length||!pi.length){se("Elige al menos una cosa que das y una que pides.",!0);return}
         for(var i=0;i<da.length;i++)if((inv[da[i].o]|0)<da[i].n){se("No tienes "+da[i].n+" × "+nomCom(da[i].o)+".",!0);return}
@@ -1146,7 +1147,7 @@ function chat(box,ctx){
   var ultimo=0,vivo=!0,t=null,ids={};
   box.innerHTML='<h3>'+V.ico("nube")+' Chat del club</h3><div class="chat-reglas"><b>Antes de escribir:</b> sé amable. No compartas tu nombre completo, teléfono, dirección, escuela, redes ni contraseñas, y no quedes de verte en persona. Si algo te incomoda, repórtalo y cuéntale a un adulto. <a href="reglamento.html">Leer el Reglamento</a></div><ol class="chat-lista" aria-live="polite" aria-label="Mensajes del club"><li class="chat-vacio">Cargando mensajes…</li></ol><form class="chat-form"><label class="vh" for="chat241-t">Tu mensaje</label><input id="chat241-t" name="t" maxlength="200" autocomplete="off" placeholder="Escribe algo amable…"><span class="chat-cuenta" aria-hidden="true">0/200</span><button class="btn verde-b">Enviar</button></form><p class="chat-msg" role="status"></p>';
   var L=p(".chat-lista",box),F=p(".chat-form",box),I=F.elements.t,cu=p(".chat-cuenta",box),msg=function(s,mal){var o=p(".chat-msg",box);o.textContent=s||"";o.className="chat-msg"+(mal?" mal":"")};
-  NB().respetaElSilencio(F,[F],"Por ahora nadie puede escribir, pero puedes leer y seguir jugando.");
+  NB().respeta("silencio",F,[F],"Por ahora nadie puede escribir, pero puedes leer y seguir jugando.");
   var pinta=function(ms){
     var v=p(".chat-vacio",L);ms.forEach(function(k){if(ids[k.id])return;ids[k.id]=1;ultimo=Math.max(ultimo,k.id);v&&(v.remove(),v=null);
       var li=z.createElement("li");li.className="chat-m"+(k.mio?" mio":"")+(k.oculto?" oculto":"");li.dataset.id=k.id;

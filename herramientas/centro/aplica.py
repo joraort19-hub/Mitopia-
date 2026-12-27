@@ -1,4 +1,4 @@
-"""Moderación que responde (mejora 30): aplica al sitio los cambios de esta versión. Un paso por tema; ver LEEME.md.
+"""Moderación y Centro de mando (mejora 30 y opciones 14 a 27 y 29): aplica al sitio los cambios de esta versión. Un paso por tema; ver LEEME.md.
 
 Uso:  python3 aplica.py <paso> [--sitio <raíz del sitio>] [opciones del paso]
       python3 aplica.py --help          lista los pasos
@@ -18,7 +18,8 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 # En el orden en que se corren.
 PASOS = {
     'reglamento': 'la página del Reglamento, con «Tus reportes», y sus enlaces por todo el mundo',
-    'respuesta': 'la respuesta a quien reporta y el letrero del silencio general, en cada lugar donde se escribe',
+    'mundo': 'lo que JROV decide y vale para todos: avisos, premio doble, destacados, cierres y mantenimiento',
+    'respuesta': 'la respuesta a quien reporta',
     'mando': 'en el Centro de mando: la cola de reportes con sus tiempos y el silencio general',
     'cierre': 'noticia, versión y manifiesto sin conexión',
 }

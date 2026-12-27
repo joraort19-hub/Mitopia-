@@ -1,0 +1,19 @@
+/* el premio doble, en el cuadro de avisos */
+#aviso-general .aviso-doble{display:block}
+/* los juegos cerrados, en el Salón */
+.cerrada-hoy .marco-obj{position:relative}
+.cerrada-hoy .marco-obj img{filter:grayscale(.85);opacity:.6}
+.cerrado-hoy{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);padding:3px 12px;border-radius:999px;background:#2b2140;color:#fff;font-size:.8rem;font-weight:700;white-space:nowrap}
+/* mantenimiento: tapa la página a todos menos a la administración */
+html.en-mantenimiento{overflow:hidden}
+.manta-mundo{position:fixed;inset:0;z-index:99998;display:grid;place-items:center;overflow:auto;padding:24px 16px;background:linear-gradient(#2b2140b3,#2b2140e6),url(img/isla-n.webp) center/cover #2b2140}
+.manta-tarjeta{box-sizing:border-box;width:min(440px,100%);padding:28px 24px 20px;border:4px solid #6b4fd8;border-radius:24px;background:#fff;color:#2b2140;text-align:center;box-shadow:0 0 0 4px #b9a6ff,0 18px 50px #0007}
+.manta-tarjeta img{display:block;width:120px;height:120px;margin:0 auto 12px;border:4px solid #b9a6ff;border-radius:50%;background:#fff3d6;object-fit:cover}
+.manta-tarjeta h1{margin:0 0 8px;color:#4a2fa8;font-size:1.6rem;line-height:1.2;outline:0}
+.manta-tarjeta p{margin:0 0 8px;line-height:1.5}
+.manta-hora{font-weight:700}.manta-hora:empty{display:none}
+.manta-nota{color:#5b5276;font-size:.92rem}
+.manta-puerta{display:inline-block;margin-top:6px;padding:12px;color:#6d6488;font-size:.8rem;font-weight:400}
+html.noche .manta-tarjeta{background:#231f44;color:#efeaff}
+html.noche .manta-tarjeta h1{color:#cfc2ff}
+html.noche .manta-nota,html.noche .manta-puerta{color:#b9b0d8}

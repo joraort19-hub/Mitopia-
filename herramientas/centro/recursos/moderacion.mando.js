@@ -9,8 +9,7 @@
       el.appendChild(h("p", { class: "nota", text: "Es el freno de emergencia: mientras dure, nadie escribe en la Plaza, los muros, los clubes ni los lemas, y los regalos y trueques van sin nota. Se puede seguir jugando. Tú sí puedes escribir." }));
     }).catch(function (e) { fallo(el, e); });
     function listo(texto) {
-      aviso(texto); cargado.resumen = 0; silencioGeneral(el);
-      if (window.MitopiaNube && MitopiaNube.silencio) MitopiaNube.silencio(true);
+      aviso(texto); avisaAlMundo(); silencioGeneral(el);
     }
     function quita() { rpc("adm_quitar_silencio").then(function () { listo("Listo: ya todos pueden escribir."); }).catch(function (e) { aviso(e.message, true); }); }
     function pon() {

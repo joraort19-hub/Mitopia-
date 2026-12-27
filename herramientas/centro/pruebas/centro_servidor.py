@@ -258,7 +258,7 @@ class Economia(ConServidor):
         self.assertEqual({o['origen']: (o['nace'], o['gasta']) for o in economia['origenes']}, {'juegos': (1200, 0), 'tiendas': (0, 200)})
 
     def test_quienes_tienen_mas(self):
-        self.guarda(self.luna, 'Luna', 0, coins=500, banco={'boveda': 4000, 'caja': 1000}, libro=self.libro(juegos=[5500, 0]))
+        self.guarda(self.luna, 'Luna', 0, coins=500, banco={'boveda': 4000}, tienda={'caja': 1000}, libro=self.libro(juegos=[5500, 0]))
         self.guarda(self.sol, 'Sol', 0, coins=900)
         self.guarda(self.jrov, 'Quien cuida', 0, coins=99999999, libro=self.libro(juegos=[99999999, 0]))
         economia = self.manda('adm_economia', 14)
@@ -311,7 +311,8 @@ class Congelar(ConServidor):
         self.no_deja('en pausa', self.responde, self.sol, suyo)
         self.assertTrue(self.guarda(self.luna, 'Luna', self.partida(self.luna)['version'], coins=5, inv={'manzana': 9})['ok'])
         self.assertTrue(self.servidor.juega(self.luna, 'nado', 500)['ok'])
-        self.assertEqual((self.mundo(self.luna)['congelado'], self.mundo(self.sol)['congelado']), (True, False))
+        en_revision = [self.servidor.como(quien, 'select mi_bloqueo()')['congelado'] for quien in (self.luna, self.sol)]
+        self.assertEqual(en_revision, [True, False])
         self.manda('adm_descongelar', self.luna)
         self.assertTrue(self.regala(self.luna, self.sol)['ok'])
 
