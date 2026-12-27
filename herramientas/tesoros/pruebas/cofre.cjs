@@ -35,6 +35,7 @@ corre('tus tesoros', async (navegador, pantalla) => {
   assert.equal(await zona.locator('img').evaluateAll((imagenes) => imagenes.filter((imagen) => imagen.complete && !imagen.naturalWidth).length), 0, 'ninguna imagen rota');
   await sinDesborde(pagina, 'Tus tesoros');
   if (pantalla === 'celular') await botonesAlDedo(pagina, '#tesoros-dyn button', 'Tus tesoros');
+  assert.equal(await pagina.locator('.ts-rareza.rz4').first().evaluate((etiqueta) => getComputedStyle(etiqueta).textShadow), 'none', 'la etiqueta de las legendarias se lee: letra oscura sin contorno oscuro');
   await captura(pagina, `cofre-1-pagina-${pantalla}`);
 
   // El filtro por familia.

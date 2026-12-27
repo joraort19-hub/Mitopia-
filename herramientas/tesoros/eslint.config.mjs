@@ -35,7 +35,7 @@ export default [
     files: ['pruebas/*.cjs'],
     languageOptions: {
       ecmaVersion: 'latest', sourceType: 'commonjs',
-      globals: soloLectura(['MutationObserver', 'Storage', 'URL', '__dirname', 'console', 'document', 'localStorage', 'process', 'require', 'window']),
+      globals: soloLectura(['MutationObserver', 'Storage', 'URL', '__dirname', 'console', 'document', 'getComputedStyle', 'localStorage', 'process', 'require', 'window']),
     },
     rules: REGLAS,
   },
