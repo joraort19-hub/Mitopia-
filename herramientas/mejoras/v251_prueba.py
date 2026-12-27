@@ -18,7 +18,8 @@ def estatico():
     pags=sorted(R.glob('*.html')); malas=[]
     for p in pags:
         s=p.read_text(encoding='utf8'); m=re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)">',s); c=m.group(1) if m else ''
-        if not ("connect-src 'self' https://*.supabase.co wss://*.supabase.co" in c and "form-action 'self'" in c and "script-src 'self'" in c and "object-src 'none'" in c and "base-uri 'none'" in c
+        conexiones="connect-src 'self' https://*.supabase.co wss://*.supabase.co" in c or 'connect-src' not in c and "default-src 'self';" in c   # las páginas mudadas no hablan con la nube
+        if not (conexiones and "form-action 'self'" in c and "script-src 'self'" in c and "object-src 'none'" in c and "base-uri 'none'" in c
                 and 'https: ' not in c and "'unsafe-eval'" not in c and "script-src 'self' 'unsafe-inline'" not in c and '<meta name="referrer" content="same-origin">' in s
                 and s.index('Content-Security-Policy')<s.index('<script')):
             malas.append(p.name)
@@ -51,7 +52,8 @@ def estatico():
     for p in R.rglob('*'):
         if p.is_file() and p.suffix in ('.js','.html','.json','.css','.txt','.md') and p.stat().st_size<4e6:
             t=p.read_text(encoding='utf8',errors='ignore')
-            if re.search(r'service_role|sb_secret_[A-Za-z0-9]|eyJhbGciOi[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY',t) and 'nunca pegues' not in t.lower(): sec.append(str(p.relative_to(R)))
+            codigo=re.sub(r'/\*.*?\*/','',t,flags=re.S)      # un comentario puede explicar que esa llave no se usa
+            if 'service_role' in codigo and 'nunca pegues' not in t.lower() or re.search(r'sb_secret_[A-Za-z0-9]|eyJhbGciOi[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY',t) and 'nunca pegues' not in t.lower(): sec.append(str(p.relative_to(R)))
     chk('el sitio no trae llaves secretas ni contraseñas',not sec,sec[:5])
 
 async def puerta(b):

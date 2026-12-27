@@ -152,7 +152,7 @@ function revisaLaTarjeta(pide) {
   if (/fetch|TypeError|permission|undefined|\[object/i.test(texto)) males.push(`dice cosas de programador: «${texto}»`);
   if (pide.sinDibujo ? dibujo : !dibujo || !dibujo.complete || !dibujo.naturalWidth || !dibujo.alt) males.push(pide.sinDibujo ? 'quedó el hueco del dibujo' : 'no se ve su dibujo');
   tarjeta.scrollIntoView({ block: 'center', behavior: 'instant' });
-  const salidas = [...tarjeta.querySelectorAll('.te-salidas .btn')].filter((boton) => boton.checkVisibility());
+  const salidas = [...tarjeta.querySelectorAll('.te-salidas .btn')].filter((boton) => boton.checkVisibility({ visibilityProperty: true }));
   const nombres = salidas.map((boton) => boton.textContent), espera = pide.estado === 'espera' && !pide.tarda;
   if (espera && nombres.length) males.push('la espera corta ya enseña salidas');
   if (!espera && !pide.chica && !nombres.includes(pide.salida || 'Volver al mapa')) males.push(`no ofrece «${pide.salida || 'Volver al mapa'}» (${nombres.join(', ')})`);

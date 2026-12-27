@@ -4904,6 +4904,7 @@ function $rincon() {
     caja = crea("", U);
     caja.id = ID;
     base = crea("ra-base", caja);
+    apartaLaBarra();                          /* antes del primer aviso, para que no brinque al aparecer */
     vigilaLaPagina();
   }
 
@@ -5150,9 +5151,13 @@ function $rincon() {
     return !!base.querySelector('[aria-expanded="true"]') || !!base.querySelector(":focus-visible");
   }
 
-  function acomoda() {
+  function apartaLaBarra() {
     var barra = z.getElementById("abajo");
     caja.style.setProperty("--alto-barra", (barra ? barra.offsetHeight : 0) + "px");
+  }
+
+  function acomoda() {
+    apartaLaBarra();
     if (z.documentElement.classList.contains("cargando245")) return;
     [CONEXION, MITPET].forEach(function (parte) {
       var pieza = base.querySelector(parte.pieza), zona = pieza && pieza.getBoundingClientRect();

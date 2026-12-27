@@ -59,11 +59,24 @@ def sin_pagina(guion: str, archivo: str) -> str:
     return escribe(catalogo)
 
 
+def _numeros(version: str) -> list[int]:
+    return [int(parte) for parte in version.split('.')]
+
+
 def con_la_clave_de_la_copia(datos_js: str, version: str) -> str:
-    """Deja ``"ver":"<versión>"`` en datos.*.js. Debe haber una sola clave, y nunca baja: repetir el paso de una versión
-    anterior no hace que los navegadores se queden con una copia vieja del catálogo."""
+    """Deja en datos.*.js la clave con la que cada navegador guarda su copia del catálogo, ``"ver":"<versión>"``.
+
+    La clave debe cambiar cada vez que cambia el catálogo, o quien ya usó el buscador se queda con el de antes. Por eso
+    nunca baja: cuando una versión se monta sobre otra de número más alto que ya se publicó, se agrega detrás (la 27.2
+    sobre la 27.5 deja ``27.5.27.2``). Repetir un paso no la mueve.
+    """
     halladas = _CLAVE_DE_LA_COPIA.findall(datos_js)
     if len(halladas) != 1:
         raise parches.ParcheNoAplica('clave de la copia del catálogo: se esperaba 1 y hay %d' % len(halladas))
-    mas_nueva = max(halladas[0], version, key=lambda una: [int(parte) for parte in una.split('.')])
-    return _CLAVE_DE_LA_COPIA.sub('"ver":"%s"' % mas_nueva, datos_js)
+    partes, nueva = _numeros(halladas[0]), _numeros(version)
+    base, encima = partes[:2], partes[2:]
+    if nueva > base:
+        partes = nueva
+    elif nueva < base:
+        partes = base + max(encima, nueva)
+    return _CLAVE_DE_LA_COPIA.sub('"ver":"%s"' % '.'.join(map(str, partes)), datos_js)
