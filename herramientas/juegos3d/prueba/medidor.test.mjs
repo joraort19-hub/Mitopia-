@@ -41,6 +41,26 @@ test('después de cada partida vale la cuenta que manda el portal', () => {
   assert.equal(medidor.anuncia(100).mitopuntos, 0);
 });
 
+test('en un día de premio doble anuncia el doble, sin pasarse de lo que queda', () => {
+  const medidor = creaMedidor({ queda: 50000, por: 2 });
+  assert.deepEqual(medidor.anuncia(12000), { mitopuntos: 24000, hasta: false, nota: '¡Premio doble! Te quedan 26,000 Mitopuntos por ganar hoy.' });
+  assert.equal(medidor.anuncia(0).nota, 'Te quedan 26,000 Mitopuntos por ganar hoy.');
+  assert.deepEqual(medidor.anuncia(20000), { mitopuntos: 26000, hasta: false, nota: '¡Premio doble! ¡Llenaste tu medidor de hoy! Mañana vuelve a empezar.' });
+});
+
+test('el premio doble empieza y termina cuando el portal lo dice', () => {
+  const medidor = creaMedidor({ queda: 100000 });
+  assert.equal(medidor.anuncia(1000).mitopuntos, 1000);
+  medidor.ponAlDia({ tipo: 'medidor', queda: 90000, por: 2 });
+  assert.equal(medidor.anuncia(1000).mitopuntos, 2000);
+  medidor.ponAlDia({ tipo: 'medidor', queda: 88000, por: 1 });
+  assert.equal(medidor.anuncia(1000).mitopuntos, 1000);
+});
+
+test('un multiplicador que no se entiende no multiplica', () => {
+  for (const por of [undefined, null, 0, -2, 7, 'x', NaN]) assert.equal(creaMedidor({ queda: 90000, por }).anuncia(1000).mitopuntos, 1000);
+});
+
 test('si el portal no dice nada del medidor, el premio se anuncia sin prometerlo', () => {
   for (const delPortal of [undefined, null, {}, { queda: 'mucho' }, { queda: NaN }]) {
     const medidor = creaMedidor(delPortal);

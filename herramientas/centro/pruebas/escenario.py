@@ -30,6 +30,12 @@ OLVIDA_LO_PREGUNTADO = '''() => {
     localStorage.removeItem('mitopia_mundo');
     ['mitopia_bloq245', ...Object.keys(sessionStorage).filter(k => k.startsWith('mitopia_respuestas'))].forEach(k => sessionStorage.removeItem(k));
 }'''
+# como si hubiera pasado un minuto desde la última vez que preguntó, sin esperarlo
+PASA_UN_MINUTO = '''() => {
+    const nota = JSON.parse(localStorage.getItem('mitopia_mundo'));
+    nota.t -= 60001; localStorage.setItem('mitopia_mundo', JSON.stringify(nota));
+    document.dispatchEvent(new Event('visibilitychange'));
+}'''
 ESTAN_QUIETOS = 's => { const c = [...document.querySelectorAll(s)]; return c.length > 0 && c.every(x => x.closest("[inert]")); }'
 SOBRA_A_LO_ANCHO = 'document.documentElement.scrollWidth - innerWidth'
 
@@ -50,6 +56,11 @@ async def captura(aparato: Dispositivo, nombre: str, entera: bool = True) -> Non
     if CAPTURAS:
         CAPTURAS.mkdir(exist_ok=True, parents=True)
         await aparato.pagina.screenshot(path=str(CAPTURAS / (nombre + '.png')), full_page=entera)
+
+
+def con_comas(numero: int) -> str:
+    """«80000» → «80,000», como escribe los números el sitio."""
+    return format(numero, ',')
 
 
 def _huella(texto: str) -> str:

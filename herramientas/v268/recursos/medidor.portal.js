@@ -13,17 +13,18 @@
    aquí se paga (herramientas/juegos3d/src/medidor.js).
 
    Del portal usa: p y O (buscan uno o varios elementos), q (número con comas), x (hay cuenta), c (la partida
-   guardada), D (el día de hoy) y fe (experiencia).
+   guardada), D (el día de hoy), fe (experiencia), $palanca (lo que JROV movió en el Centro de mando) y $porDoble (si hoy
+   el premio es doble); estas dos son de herramientas/centro/recursos/economia.portal.js.
    Fuente: herramientas/v268/recursos/medidor.portal.js */
 
 /* Las reglas del medidor, como están en herramientas/v268/datos/medidor.json. */
 var $REGLAS_DEL_MEDIDOR = /*REGLAS_DEL_MEDIDOR*/null;
 
 /* El tope del día: los Mitopuntos que los juegos pagan en un día. Es el único lugar que lo dice: el cobro, la tira y
-   los textos lo piden aquí cada vez que hace falta, así que el tope puede venir de otra parte con solo cambiar esta
-   función. */
+   los textos lo piden aquí cada vez que hace falta. Es el de las reglas, salvo que JROV haya movido la palanca del
+   Centro de mando; en un día de premio doble también se dobla, para que el doble valga aunque se juegue mucho. */
 function $topeDelDia() {
-  return $REGLAS_DEL_MEDIDOR.tope;
+  return $palanca("tope", $REGLAS_DEL_MEDIDOR.tope) * $porDoble("juegos");
 }
 
 /* Las cuentas del medidor, sin página.
@@ -95,7 +96,7 @@ function $medidor() {
     var hiciste = "Hiciste " + q(puntos) + " puntos";
     if (cuenta.yaEstabaLleno) return hiciste + ". Tu medidor de hoy ya está lleno: esta partida cuenta para tu récord, no para tus Mitopuntos.";
     if (!cuenta.pagado) return hiciste + ". Esta vez no hubo premio.";
-    var ganaste = "¡Bien jugado! " + hiciste + " y ganaste " + q(cuenta.pagado) + " Mitopuntos";
+    var ganaste = "¡Bien jugado! " + hiciste + " y ganaste " + q(cuenta.pagado) + " Mitopuntos" + ($porDoble("juegos") > 1 ? " con el premio doble de hoy" : "");
     if (!cuenta.seLleno) return ganaste + ".";
     return ganaste + (cuenta.pagado < cuenta.premio ? ", lo que le faltaba a tu medidor de hoy. ¡Lo llenaste!" : ". ¡Llenaste tu medidor de hoy!");
   }
@@ -122,20 +123,26 @@ function $medidor() {
     tira.hidden = false;
   }
 
+  /* Lo que el juego necesita saber: cuánto queda y por cuánto se multiplica hoy el premio. */
+  function paraElJuego() {
+    return { queda: ahora().queda, por: $porDoble("juegos") };
+  }
+
   return {
     /* Lo que el mensaje «jugar» le dice al juego del medidor. */
     alJugar: function () {
-      return { medidor: { queda: ahora().queda } };
+      return { medidor: paraElJuego() };
     },
 
-    /* Le dice al juego cuánto queda, ya cobrada la partida que acaba de terminar. */
+    /* Se lo vuelve a decir: ya cobrada la partida que acaba de terminar, o cuando JROV mueve algo a media partida. */
     avisa: function (ventana) {
-      ventana.postMessage({ tipo: "medidor", queda: ahora().queda }, location.origin);
+      ventana.postMessage(Object.assign({ tipo: "medidor" }, paraElJuego()), location.origin);
     },
 
-    /* Cobra el premio de una partida: Mitopuntos y experiencia a la partida guardada, y a `avisos` lo que pasó. */
+    /* Cobra el premio de una partida (doble, si hoy toca): Mitopuntos y experiencia a la partida guardada, y a `avisos`
+       lo que pasó. */
     cobra: function (juego, puntos, premio, avisos) {
-      var medidor = ahora(), cuenta = medidor.cuentas.cobra(medidor.hoy, juego, premio);
+      var medidor = ahora(), cuenta = medidor.cuentas.cobra(medidor.hoy, juego, premio * $porDoble("juegos"));
       c.clasico.medidor = cuenta.hoy;
       c.coins += cuenta.pagado;
       avisos.push(loQuePaso(puntos, cuenta));

@@ -137,6 +137,27 @@ test('la tarjeta final del juego anuncia lo que el portal paga, partida tras par
   assert.equal(cuentas.queda(hoy), 0);
 });
 
+test('con el premio doble la tarjeta y el portal también dicen lo mismo', () => {
+  // El portal le da a `cobra` el premio ya doblado; el juego lo dobla por su cuenta con el `por` que le mandan.
+  const enElJuego = creaMedidor({ queda: 100000, por: 2 });
+  let hoy = VACIO;
+  for (const premio of [12400, 0, 30000, 30000]) {
+    const cuenta = cuentas.cobra(hoy, 'trineo', premio * 2);
+    assert.equal(enElJuego.anuncia(premio).mitopuntos, cuenta.pagado);
+    hoy = cuenta.hoy;
+    enElJuego.ponAlDia({ tipo: 'medidor', queda: cuentas.queda(hoy), por: 2 });
+  }
+  assert.equal(cuentas.queda(hoy), 0);
+});
+
+test('$topeDelDia: el de las reglas, el de la palanca de JROV y el doble', () => {
+  const tope = (palanca, por) => new Function('$palanca', '$porDoble', MODULO.replace('/*REGLAS_DEL_MEDIDOR*/null', JSON.stringify(REGLAS)) + '\nreturn $topeDelDia();')(
+    (cual, fabrica) => palanca ?? fabrica, () => por);
+  assert.equal(tope(null, 1), REGLAS.tope);
+  assert.equal(tope(80000, 1), 80000);
+  assert.equal(tope(80000, 2), 160000);
+});
+
 // ------------------------------------------------------------ las reglas de verdad
 
 test('el tope del día es un número redondo de premios y deja cobrar entera la mejor partida', () => {

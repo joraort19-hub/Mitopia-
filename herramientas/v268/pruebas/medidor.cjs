@@ -4,7 +4,8 @@
 //   · una partida paga su premio y lo suma al medidor, y «Jugar otra vez» sigue sumando;
 //   · la partida que ya no cabe entera paga lo que cabe; con el medidor lleno no paga, pero cuenta para el récord;
 //   · la experiencia del día por jugar tiene límite;
-//   · el medidor de ayer no cuenta hoy.
+//   · el medidor de ayer no cuenta hoy;
+//   · con la palanca del tope movida y premio doble (Centro de mando), la tira, la tarjeta final y lo cobrado coinciden.
 //
 //   NODE_PATH=<donde esté playwright> node medidor.cjs
 const { ORIGEN, abreNavegador, abrePagina, esperaElJuego, cuentaDePrueba, apartaLosAvisos } = require('../../juegos3d/prueba/arnes.cjs');
@@ -272,6 +273,28 @@ async function elDiaSiguiente(navegador) {
   await salon.cierra();
 }
 
+async function unDiaDoble(navegador) {
+  // Lo que en-linea.js deja en el dispositivo cuando JROV mueve la palanca y programa un día de premio doble.
+  const PALANCA = 80000, EN_DOS_HORAS = new Date(Date.now() + 72e5).toISOString();
+  const abierta = await abreConCuenta(navegador, 'ayuda.html');
+  const { pagina } = abierta;
+  await pagina.evaluate(([tope, hasta]) => localStorage.setItem('mitopia_mundo', JSON.stringify({ t: Date.now(), m: {
+    hora: new Date().toISOString(), palancas: { tope }, doble: { juegos: true, ruedas: false, hasta } } })), [PALANCA, EN_DOS_HORAS]);
+  await pagina.goto(`${ORIGEN}/${PAGINA_DEL_JUEGO}`);
+  await pagina.waitForFunction(() => !document.documentElement.classList.contains('cargando245'));
+  await apartaLosAvisos(pagina);
+  const antes = await leeLaPartida(pagina), alLlegar = await leeLaTira(pagina);
+  revisa(alLlegar && alLlegar.cuenta === `0 de ${conComas(PALANCA * 2)} MP`, `día doble: el tope es el doble de la palanca (${alLlegar && alLlegar.cuenta})`);
+  const marco = await empiezaAJugar(pagina);
+  const partida = await finDeLaPartida(pagina, marco, antes.partidas), despues = await leeLaPartida(pagina);
+  revisa(partida.premio > 0 && despues.mitopuntos === antes.mitopuntos + partida.premio * 2, `día doble: se cobra el doble de ${partida.premio} (${despues.mitopuntos - antes.mitopuntos})`);
+  revisa(partida.anunciado === `${conComas(partida.premio * 2)} Mitopuntos` && partida.nota.startsWith('¡Premio doble! Te quedan '), `día doble: la tarjeta final anuncia lo mismo («${partida.anunciado}» · «${partida.nota}»)`);
+  revisa(partida.aviso.includes(`ganaste ${conComas(partida.premio * 2)} Mitopuntos con el premio doble de hoy.`), `día doble: el aviso lo dice («${partida.aviso}»)`);
+  if (process.env.CAPTURAS) await pagina.screenshot({ path: `${process.env.CAPTURAS}/juego-dia-doble.png` });
+  revisa(abierta.errores.length === 0, 'día doble sin errores: ' + abierta.errores.join(' | '));
+  await abierta.cierra();
+}
+
 async function dondeNoSale(navegador) {
   for (const ruta of ['juegos.html', `juego-${JUEGO}.html`]) {
     const deVisita = await abrePagina(navegador, ruta);
@@ -295,13 +318,13 @@ async function dondeNoSale(navegador) {
 (async () => {
   const navegador = await abreNavegador();
   try {
-    await elSalon(navegador, {}, 'computadora');
-    await elSalon(navegador, CELULAR, 'celular');
-    await dondeNoSale(navegador);
-    await elDiaSiguiente(navegador);
-    await unaPartidaPaga(navegador, { ancho: 1280, alto: 900 }, 'computadora');
-    await unaPartidaPaga(navegador, CELULAR, 'celular');
-    await elMedidorSeLlena(navegador);
+    // Cada recorrido lleva su propio navegador limpio: van a la vez para que la prueba tarde lo que tarda el más largo.
+    await Promise.all([
+      elSalon(navegador, {}, 'computadora').then(() => elSalon(navegador, CELULAR, 'celular')).then(() => dondeNoSale(navegador)).then(() => elDiaSiguiente(navegador)),
+      unaPartidaPaga(navegador, { ancho: 1280, alto: 900 }, 'computadora'),
+      unaPartidaPaga(navegador, CELULAR, 'celular'),
+      elMedidorSeLlena(navegador).then(() => unDiaDoble(navegador)),
+    ]);
   } catch (error) {
     fallas.push(String(error && error.stack || error).slice(0, 600));
   } finally {

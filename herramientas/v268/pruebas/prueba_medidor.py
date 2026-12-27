@@ -81,10 +81,10 @@ class ElMedidorEnElPortal(unittest.TestCase):
         self.assertNotIn(medidor.HUECO_DE_LAS_REGLAS, self.portal)
 
     def test_el_tope_lo_dice_un_solo_lugar(self):
-        """El cobro, la tira y los textos se lo piden a $topeDelDia: así otro lo puede traer del servidor."""
+        """El cobro, la tira y los textos se lo piden a $topeDelDia, que atiende la palanca del Centro de mando."""
         self.assertEqual(MODULO_DEL_PORTAL.count('$REGLAS_DEL_MEDIDOR.tope'), 1)
         de_la_funcion = MODULO_DEL_PORTAL[MODULO_DEL_PORTAL.index('function $topeDelDia()'):MODULO_DEL_PORTAL.index('function $medidorCuentas(')]
-        self.assertIn('return $REGLAS_DEL_MEDIDOR.tope;', de_la_funcion)
+        self.assertIn('return $palanca("tope", $REGLAS_DEL_MEDIDOR.tope) * $porDoble("juegos");', de_la_funcion)
         self.assertEqual(MODULO_DEL_PORTAL.count('$topeDelDia()'), 2, 'se define una vez y se pide en un solo lugar: al armar las cuentas')
 
     def test_el_premio_de_una_partida_lo_cobra_el_medidor(self):
