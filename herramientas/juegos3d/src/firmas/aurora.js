@@ -8,6 +8,8 @@ import { destellos, ruido } from './ruido.js';
 /** Cuánto se mecen las cortinas de luz (en ancho de imagen) y cuánto sube y baja su brillo. */
 const VAIVEN = 0.007;
 const PULSO = 0.24;
+/** En esta fracción de arriba el telón se desvanece hasta dejar ver la bóveda: así la pintura no acaba en un filo. */
+const SE_DESVANECE_ARRIBA = 0.2;
 
 /** Qué tanto de un color es aurora: luz viva y de color, no el azul apagado de la noche ni el blanco de la luna. */
 function cuantoEsAurora(color) {
@@ -17,7 +19,8 @@ function cuantoEsAurora(color) {
 
 /**
  * Material para el telón del cielo: la ilustración tal cual, con sus cortinas de aurora meciéndose y latiendo.
- * La luna y las estrellas se quedan quietas.
+ * La luna y las estrellas se quedan quietas. Arriba se desvanece: en una pantalla alta se ve más cielo del que hay
+ * pintado, y ahí sigue la bóveda.
  * @param {THREE.Texture} cielo ilustración del cielo con aurora
  * @param {THREE.Color} luz color que baña al escenario (el mismo de las piezas del teatro)
  */
@@ -32,6 +35,9 @@ export function cieloConAuroraViva(cielo, luz) {
   const pulso = sin(donde.x.mul(13).sub(time.mul(0.8))).mul(sin(donde.y.mul(4).add(time.mul(0.35)))).mul(PULSO).add(1);
   const color = mix(quieto.rgb, mecido.rgb.mul(pulso), aurora);
   material.colorNode = vec4(color.mul(vec3(luz.r, luz.g, luz.b)), 1);
+  material.opacityNode = smoothstep(1 - SE_DESVANECE_ARRIBA, 1, donde.y).oneMinus();
+  material.transparent = true;
+  material.depthWrite = false;
   return material;
 }
 

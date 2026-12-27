@@ -13,8 +13,9 @@ const PIEZAS = ['cielo', 'sierra', 'nieve', 'pino-a', 'pino-b', 'farol', 'tronco
 const PINOS = ['pino-a', 'pino-b'];
 /** La noche de la portada: la luz de la luna enfría un poco cada pieza. */
 const LUZ_DE_LUNA = '#e4ecff';
+// La bóveda sigue al telón del cielo donde este se desvanece, así que arriba lleva el azul con que acaba la pintura.
 const NOCHE = {
-  cielo: ['#1f3554', '#33586f', '#8fa9bd'], niebla: '#8fa9bd', cerca: 34, lejos: 112,
+  cielo: ['#1f3554', '#223757', '#8fa9bd'], niebla: '#8fa9bd', cerca: 34, lejos: 112,
   luzCielo: '#e3ebff', luzSuelo: '#a9b8e2', sol: '#eef3ff', solFuerza: 2.1, hemi: 1.75,
 };
 /** Telones: distancia, alto y altura a la que empiezan (bajo el suelo, para que no se les vea la base). */

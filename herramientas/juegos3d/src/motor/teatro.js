@@ -12,6 +12,7 @@ import { texturaDeMancha } from './sombras.js';
 
 const CARPETA = '../img/teatro/';        // desde juegos3d/juego.html
 const CORTE_DE_TRANSPARENCIA = 0.5;      // menos opaco que esto no se dibuja: da el filo de tijera
+const ANTES_QUE_LO_TRANSPARENTE = -1;    // orden de dibujo de un telón que se desvanece: es lo más lejano
 /** El blanco del papel se queda bajo el umbral del resplandor, para que la orilla no se encienda. */
 const BLANCO_DE_PAPEL = 0.93;
 const SOMBRA = { color: '#1d2f5c', fuerza: 0.6, ancho: 1.2, fondo: 0.5, alturaSobreElSuelo: 0.02 };
@@ -183,6 +184,8 @@ class Teatro {
     const liso = () => new THREE.MeshBasicMaterial({ map: textura, color: this.luz, alphaTest: CORTE_DE_TRANSPARENCIA, fog: false });
     const tira = new THREE.Mesh(figuraDeTelon(radio, alto, base, arco * GRADOS, copia), material || liso());
     tira.frustumCulled = false; // rodea a la cámara: siempre hay un trozo a la vista
+    // Un telón con transparencia se dibuja antes que los halos y las chispas: si no, los taparía al pintarse.
+    if (tira.material.transparent) tira.renderOrder = ANTES_QUE_LO_TRANSPARENTE;
     return tira;
   }
 }
