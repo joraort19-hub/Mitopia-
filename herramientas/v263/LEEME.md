@@ -27,16 +27,20 @@ en el LEEME de `../juegos3d`):
 `node ../juegos3d/prueba/encuadre.cjs` vigila todo eso.
 
 La música misma (los temas, cómo se escribe uno y cómo suena cada nota) está en `../paisaje-sonoro`, con su LEEME.
-Esta carpeta es la herramienta que lleva la versión al sitio.
+Esta carpeta es la herramienta que llevó la versión al sitio.
+
+**El paso `paisaje` se mudó a `../v265`.** Ponía en el portal el botón «♪ Música» y lo que decide qué tema le toca a
+cada página. La v26.5 le sumó el ambiente de cada lugar y los discos del Cuarto, y su fuente quedó junto a la música,
+en `../paisaje-sonoro/portal`. Aquí quedan los pasos que no dependen de eso.
 
 ## Cómo está ordenado
 
 ```
 aplica.py         único punto de entrada: python3 -I aplica.py <paso> [--sitio <raíz>] [opciones]
 cambios/          un módulo por paso; cada uno explica arriba qué cambia
-recursos/         paisaje.portal.js (lo que decide el portal), paisaje.css (el botón) y la noticia
+recursos/         la noticia
 datos/            version.json: la versión que se cierra y lo que entra a la copia sin conexión
-pruebas/          de unidad, con Node y de navegador (ver abajo)
+pruebas/          de unidad: la noticia y la versión
 ```
 
 `comun/`, `pasos/cierre.py` y `pasos/juegos3d.py` son los de `../paquetes/`: no se duplican.
@@ -45,7 +49,6 @@ pruebas/          de unidad, con Node y de navegador (ver abajo)
 
 ```
 python3 -I aplica.py juegos      # compila ../juegos3d y reemplaza juegos3d/ del sitio (antes: npm install ahí)
-python3 -I aplica.py paisaje     # paisaje-sonoro.js, el bloque del portal y el botón «♪ Música»
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
 
@@ -54,7 +57,7 @@ Correr un paso dos veces deja lo mismo que correrlo una. **El servidor no cambia
 ## Quién decide qué
 
 - **El portal** decide qué tema le toca a cada página y qué tan adentro está (`$paisajeDe`, en
-  `recursos/paisaje.portal.js`), guarda la preferencia y pone el botón.
+  `../paisaje-sonoro/portal/paisaje.portal.js`), guarda la preferencia y pone el botón.
 - **`paisaje-sonoro.js`** (compilado de `../paisaje-sonoro`) toca. El portal lo pide solo si la música está
   encendida: quien nunca la enciende no lo descarga.
 - **Los juegos** tocan ellos mismos, con la misma partitura, compilada dentro de cada juego.
@@ -70,9 +73,8 @@ Correr un paso dos veces deja lo mismo que correrlo una. **El servidor no cambia
   el del Centro de Mitopía si aún no pasó por ninguna.
 - **En las páginas de juego y de Aventura el portal calla:** ahí el tema lo lleva el juego, para que no suenen dos.
 - **En los juegos la música sigue como estaba:** encendida de inicio, con su botón de sonido y el menú de pausa.
-- **El «Ambiente» de los mapas** (viento, mar, campanas) es otra cosa y no cambia: tiene su propio botón. Tampoco
-  cambia el ambiente de página que ya había (olas en el mapa del mundo, pájaros en el Centro de Mitopía): suena junto con la
-  música, y la prueba de navegador lo apaga para medir solo la música.
+- **El «Ambiente» de los mapas** (viento, mar, campanas) se dejó como estaba, con su propio botón. La v26.5 lo
+  reemplazó por el ambiente de cada lugar.
 - **El bloque del portal solo usa lo que alcanza.** Va al nivel principal de `portal.js`; las tablas de tierras
   del ambiente (`TI`, `tierra()`) viven dentro de otro bloque y desde ahí no existen. Por eso la tierra de la
   página sale de `$ti` y `$tt`. Una prueba con Node revisa que el bloque no use ningún nombre fuera de su alcance.
@@ -80,15 +82,8 @@ Correr un paso dos veces deja lo mismo que correrlo una. **El servidor no cambia
 ## Pruebas
 
 ```
-python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"     # el paso sobre un portal de muestra y el del sitio, la noticia y la versión
-node --test pruebas/*.test.mjs                                      # qué tema le toca a cada página y que el bloque solo use lo que alcanza
-NODE_PATH=/opt/node-tools/node_modules node pruebas/paisaje.cjs     # navegador: el botón, la preferencia y lo que suena en un mapa, un lugar y un juego
+python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"     # la noticia y la versión
 ```
 
-La música se prueba en `../paisaje-sonoro` (`node --test pruebas/*.test.mjs`) y lo que toca a los juegos en
-`../juegos3d` (`npm run prueba`). Para oír los temas sin abrir el sitio: `node muestra.cjs` en `../paisaje-sonoro`.
-
-## Lo que queda fuera
-
-De la propuesta 9 faltan el ambiente propio de cada edificio (el horno de la Panadería, las monedas del Banco) y
-los discos para poner las canciones en el Cuarto.
+La música, lo que decide el portal y lo que sale a las bocinas se prueban en `../paisaje-sonoro`; lo que toca a los
+juegos, en `../juegos3d` (`npm run prueba`).

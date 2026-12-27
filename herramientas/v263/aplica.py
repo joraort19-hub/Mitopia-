@@ -18,7 +18,6 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 # En el orden en que se corren.
 PASOS = {
     'juegos': 'compila los juegos 3D, que ya tocan el tema de su tierra, y reemplaza juegos3d/',
-    'paisaje': 'la música de cada tierra en el portal: paisaje-sonoro.js, el botón «Música» y su preferencia',
     'cierre': 'noticia, versión y manifiesto sin conexión',
 }
 
