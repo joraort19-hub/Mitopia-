@@ -26,12 +26,13 @@ src/motor/         un módulo por oficio
   rendimiento.js     niveles de calidad y nitidez que se ajusta sola para sostener el ritmo
   render.js          cielo, sombras y resplandor
   cine.js            la cámara que se dibuja: velocidad, sacudidas, cámara lenta, acercamientos y el encuadre final
+  pantalla.js        que un juego compuesto para 4:3 se vea entero en pantallas angostas, y la pantalla completa
   titere.js          el Mitpet con vida: su ilustración sobre una malla flexible, con parpadeo
   teatro.js          teatro de papel: escenarios hechos con recortes de ilustración (ver abajo)
   sombras.js         la mancha suave que hace de sombra de contacto bajo el Mitpet y los recortes
   hud.js             marcador, portada, menú de pausa y tarjeta final
   foto.js            la foto del final de la partida
-  sonido.js          efectos y música por código
+  sonido.js          efectos por código y el tema de la tierra (la partitura es la del paisaje sonoro del sitio)
   entrada.js         teclado, ratón y toque en un solo idioma
   ajustes.js         preferencias que se guardan en el aparato (calidad, ahorro de batería, vibración)
   recursos.js        qué se comparte entre partidas y qué se libera al terminar cada una
@@ -339,6 +340,36 @@ toque donde no hay nada (la linterna). Las que dependen del azar tienen dos inte
 sumarlo al molde con su renglón en el comentario de la función; anotar con `J.anotaRegla`, darla de alta en
 `REGLAS` de `prueba/reglas.cjs`, contarla en la ayuda del juego (`meta.ayuda`) y en la tabla de arriba.
 
+## La música de cada tierra
+
+Un juego no trae música propia: toca el tema de su tierra, el mismo que suena en el mapa y en los edificios de esa
+tierra. La partitura y la forma de sonar cada nota viven en `../paisaje-sonoro` (ver su LEEME); `motor/sonido.js`
+las importa, así que un tema se corrige en un solo lugar y suena igual en el portal y en los juegos.
+
+- **Cada juego nombra su tierra** en `meta.musica` (`'isla'`, `'aurora'`…), la misma de la tabla del portal que
+  dice qué juego es de qué tierra. El Gran Tablero toca `'central'`, el tema del mapa del mundo.
+- **Tres juegos no tienen tema** (Coro de sirenas, Ritmo de caramelo y Coco musical): en ellos el sonido es el
+  juego, y un tema encima estorbaría.
+- **Capas.** En el portal el tema crece conforme el jugador se adentra: la base en el mapa y la melodía dentro de
+  un edificio. En un juego suena completo, con su ritmo, y la racha le suma hasta tres adornos (`J.son.capas`).
+- **El reloj.** El tema entra en el paso que marca el reloj del mundo (por eso continúa donde iba en el portal) y
+  de ahí avanza con el tiempo del juego: en pausa calla y en cámara lenta va más despacio.
+
+`prueba/musica.test.mjs` cuida que cada juego nombre un tema que existe, que los tres juegos de una tierra
+compartan el suyo y que el tema calle en pausa y con la música o el sonido apagados.
+
+## Pantallas angostas
+
+Los juegos se compusieron mirando una pantalla 4:3, la del marco del portal. En pantalla completa manda la pantalla
+del aparato, y en un celular de pie lo de los lados se quedaba fuera. `motor/pantalla.js` lo atiende de dos maneras:
+
+- **El botón de pantalla completa acuesta el celular** cuando el navegador lo permite. Donde no (una computadora, un
+  iPad) el juego entra a pantalla completa como siempre.
+- **La cámara abre su campo de visión** en pantallas más angostas que 4:3, lo justo para mostrar el mismo ancho, con
+  tope de 100 grados. El juego no se entera: sigue moviendo su trípode y `Cine` aplica la apertura a la vista.
+
+Un juego nuevo se compone para 4:3 y se mira también de pie (`node prueba/mira.cjs <juego> --ancho 390 --alto 844`).
+
 ## Compilar
 
 ```
@@ -366,7 +397,7 @@ node prueba/escalada.cjs                  # una escalada guiada de 9 pisos: regl
 node prueba/escalada.cjs --pisos          # los 27 pisos de verdad: el bot de cada juego intenta su meta (--intentos N)
 node prueba/aventura.cjs isla             # los 10 niveles de una Aventura, cada uno tres veces con el bot de su juego
 node prueba/reglas.cjs                    # los 17 juegos de molde, hasta ver actuar la regla propia de cada uno
-npm run prueba                            # talentos, retos, Escalada y Aventuras (reglas, pistas y tablas), sin navegador
+npm run prueba                            # talentos, retos, Escalada, Aventuras, música y pantalla, sin navegador
 npm run revisa                            # nombres sin definir o sin usar en src/ y prueba/ (unos segundos)
 ```
 
