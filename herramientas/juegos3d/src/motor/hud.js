@@ -143,9 +143,10 @@ export class Hud {
 
   // ------------------------------------------------------------ avisos
 
+  /** La indicación de cómo jugar, abajo. Sin texto, la quita: lo escrito se queda mientras se desvanece. */
   ayuda(texto) {
     const caja = this.$('#h-ayuda');
-    caja.textContent = texto || '';
+    if (texto) caja.textContent = texto;
     caja.classList.toggle('ver', !!texto);
   }
 

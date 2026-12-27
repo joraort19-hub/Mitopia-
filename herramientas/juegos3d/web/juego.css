@@ -48,7 +48,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 @keyframes sube{from{transform:translate(-50%,0) scale(.6);opacity:0}20%{transform:translate(-50%,-2vmin) scale(1.1);opacity:1}to{transform:translate(-50%,-12vmin) scale(1);opacity:0}}
 /* El aviso del centro ya está centrado por su caja: sube sin correrse a un lado (con «sube» se salía por la izquierda). */
 @keyframes sube-al-centro{from{transform:translateY(0) scale(.6);opacity:0}20%{transform:translateY(-2vmin) scale(1.1);opacity:1}to{transform:translateY(-12vmin) scale(1);opacity:0}}
-#h-ayuda{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);background:rgba(74,53,82,.75);color:#fff;border-radius:99px;padding:1vmin 3vmin;font-size:3.2vmin;opacity:0;transition:opacity .4s;white-space:nowrap}
+/* La indicación de cómo jugar: un renglón centrado; en una pantalla angosta dobla a dos en vez de salirse. */
+#h-ayuda{position:absolute;bottom:3%;left:4%;right:4%;width:fit-content;margin:0 auto;text-align:center;background:rgba(74,53,82,.75);color:#fff;border-radius:4vmin;padding:1vmin 3vmin;font-size:3.2vmin;opacity:0;transition:opacity .4s}
 #h-ayuda.ver{opacity:1}
 .en-portada #h-ayuda.ver{opacity:0}
 #cargando{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#3a2d63,#1b1530);color:#fff;font-size:4vmin}
