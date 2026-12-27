@@ -4,6 +4,7 @@
 export const TIERRAS = {
  "isla": {
   "nombre": "Centro de Mitopía",
+  "enFrase": "el Centro de Mitopía",
   "hilo": "La maga, el encapuchado, el caballerito, el gato naranja y la elfa buscan «el secreto» por todos lados. Siempre pasan junto a él.",
   "final": {
    "titulo": "Lo que todos buscaban",
@@ -19,6 +20,7 @@ export const TIERRAS = {
  },
  "aurora": {
   "nombre": "Aldea Aurora",
+  "enFrase": "Aldea Aurora",
   "hilo": "Un invierno, la aurora se apagó. En cada rincón de la aldea quedó algo de aquella noche larguísima.",
   "final": {
    "titulo": "La noche en que la aurora volvió",
@@ -34,6 +36,7 @@ export const TIERRAS = {
  },
  "caldera": {
   "nombre": "Caldera de Engranes",
+  "enFrase": "la Caldera de Engranes",
   "hilo": "Debajo de las calles trabaja la Gran Máquina. Tiene nueve piezas y nadie sabe para qué sirve.",
   "final": {
    "titulo": "Para qué sirve la Gran Máquina",
@@ -49,6 +52,7 @@ export const TIERRAS = {
  },
  "cempasuchil": {
   "nombre": "Pueblo Cempasúchil",
+  "enFrase": "Pueblo Cempasúchil",
   "hilo": "Cada año llega un Visitante que no recuerda su nombre. El pueblo entero le guarda las pistas.",
   "final": {
    "titulo": "El nombre del Visitante",
@@ -64,6 +68,7 @@ export const TIERRAS = {
  },
  "coralina": {
   "nombre": "Ciudad Coralina",
+  "enFrase": "Ciudad Coralina",
   "hilo": "Todo en la ciudad se mece un poquito. Los vecinos ya saben por qué, y hablan bajito.",
   "final": {
    "titulo": "Buenas noches, Abuela",
@@ -79,6 +84,7 @@ export const TIERRAS = {
  },
  "draco": {
   "nombre": "Isla Draco",
+  "enFrase": "Isla Draco",
   "hilo": "Hay huellas de garritas en la ceniza y una gárgola que respira. Alguien muy grande se está escondiendo.",
   "final": {
    "titulo": "Brasita sin esconderse",
@@ -94,6 +100,7 @@ export const TIERRAS = {
  },
  "dulce": {
   "nombre": "Villa Dulce",
+  "enFrase": "Villa Dulce",
   "hilo": "La Bisabuela Azúcar repartió su mejor receta en ocho papelitos, para que nadie la hiciera a solas.",
   "final": {
    "titulo": "La receta de la Bisabuela Azúcar",
@@ -109,6 +116,7 @@ export const TIERRAS = {
  },
  "heroes": {
   "nombre": "Ciudad de los Héroes",
+  "enFrase": "la Ciudad de los Héroes",
   "hilo": "Todos los héroes tienen estatua, menos quien salvó el puerto la noche de la tormenta. Nadie sabe quién fue.",
   "final": {
    "titulo": "La estatua de Cualquiera",
@@ -124,6 +132,7 @@ export const TIERRAS = {
  },
  "oasis": {
   "nombre": "Oasis Espejismo",
+  "enFrase": "el Oasis Espejismo",
   "hilo": "A lo lejos se ve una ciudad que no está. Cada día se acerca un poquito más.",
   "final": {
    "titulo": "La Ciudad del Espejismo",

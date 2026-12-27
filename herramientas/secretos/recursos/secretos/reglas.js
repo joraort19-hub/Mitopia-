@@ -19,7 +19,7 @@
 export const PREMIO = { lugar: 1000, tierra: 5000, fin: 25000 };      // Mitopuntos, una sola vez cada uno
 export const EXPERIENCIA = { lugar: 2, tierra: 8, fin: 20 };
 export const PISTAS = 3;                     // con palabras, con la zona iluminada y con el lugar exacto
-export const RECUERDOS_EN_LA_PARED = 3;
+export const RECUERDOS_EN_LA_PARED = 4;     // los huecos que dejan libres las lámparas y los muebles
 export const BIEN_DEL_TESORO = 15;           // cuánto le sube al Mitpet su necesidad, una vez al día por tesoro
 
 const ALTO_ENTRE_ANCHO = 9 / 16;             // todas las escenas son apaisadas de 16:9
@@ -50,18 +50,20 @@ export function distancia(uno, otro) {
 
 /**
  * Qué hay donde se tocó. `anchoEnPantalla` es lo que mide la escena en ese momento, para que un detalle chico no
- * exija más puntería en un celular. Si dos zonas se enciman gana la que tenga el toque más cerca de su centro.
+ * exija más puntería en un celular. Si dos zonas se enciman gana la que tenga el toque más cerca de su centro. Cuando
+ * el dibujo repite el detalle del acertijo (dos relojes iguales), `secreto.gemelos` trae los otros y también valen.
  * Devuelve { tipo: 'secreto' }, { tipo: 'curiosidad', cual } o { tipo: 'nada', cerca: 'frio' | 'tibio' | 'caliente' }.
  */
 export function queHayEn(historia, punto, anchoEnPantalla) {
   const minimo = 100 * DEDO / anchoEnPantalla;
-  const zonas = [{ tipo: 'secreto', zona: historia.secreto }, ...historia.curiosidades.map((zona, cual) => ({ tipo: 'curiosidad', cual, zona }))];
+  const { secreto } = historia;
+  const zonas = [...[secreto, ...(secreto.gemelos || [])].map((zona) => ({ tipo: 'secreto', zona })), ...historia.curiosidades.map((zona, cual) => ({ tipo: 'curiosidad', cual, zona }))];
   const tocadas = zonas
     .map(({ zona, ...que }) => ({ que, lejania: distancia(punto, zona) / Math.max(zona.r, minimo) }))
     .filter(({ lejania }) => lejania <= 1)
     .sort((una, otra) => una.lejania - otra.lejania);
   if (tocadas.length) return tocadas[0].que;
-  const lejos = distancia(punto, historia.secreto);
+  const lejos = distancia(punto, secreto);
   return { tipo: 'nada', cerca: lejos <= CALIENTE ? 'caliente' : lejos <= TIBIO ? 'tibio' : 'frio' };
 }
 

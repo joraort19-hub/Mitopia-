@@ -2987,7 +2987,7 @@ function $secretos() {
       hazleBien: function (necesidad, puntos) {
         var criatura = c.pets[xe()];
         if (!criatura || !criatura.needs) return false;
-        criatura.needs[necesidad] = Math.max(0, Math.min(100, (criatura.needs[necesidad] | 0) + puntos));
+        criatura.needs[necesidad] = Math.max(0, Math.min(100, (+criatura.needs[necesidad] || 0) + puntos));
         return true;
       }
     };

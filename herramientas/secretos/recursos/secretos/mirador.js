@@ -35,7 +35,7 @@ function armaElMarco(portal, lugar, historia) {
     '<div class="sc-ventana"><div class="sc-escena" tabindex="0" role="application" ' +
     `aria-label="Ilustración ${portal.escapa(conDe(lugar.enFrase))}. Mueve la lupa con las flechas y presiona Entrar para mirar de cerca.">` +
     `${laEscena(historia.escena, '', MEDIDA_DE_LA_ESCENA)}<i class="sc-sombra" aria-hidden="true"></i><i class="sc-zona" aria-hidden="true" hidden></i><i class="sc-lupa" aria-hidden="true"></i></div></div>` +
-    '<p class="sc-dice" role="status"></p><div class="sc-hoja"></div>';
+    '<p class="sc-dice" role="status"></p><div class="sc-hoja"><div class="sc-texto"></div></div>';
   return marco;
 }
 
@@ -45,7 +45,7 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
   const historia = (await import(`./historias/${lugar.tierra}.js`)).default[clave];
   const mio = guardadoDe(portal.partida()), marco = armaElMarco(portal, lugar, historia);
   const uno = (selector) => marco.querySelector(selector);
-  const ventana = uno('.sc-ventana'), escena = uno('.sc-escena'), dice = uno('.sc-dice'), hoja = uno('.sc-hoja'), zona = uno('.sc-zona'), lupa = uno('.sc-lupa');
+  const ventana = uno('.sc-ventana'), escena = uno('.sc-escena'), dice = uno('.sc-dice'), hoja = uno('.sc-hoja'), texto = uno('.sc-texto'), zona = uno('.sc-zona'), lupa = uno('.sc-lupa');
   const { secreto, curiosidades } = historia, escapa = portal.escapa;
   const mirando = { x: 50, y: 50 };          // donde está la lupa del teclado
   let ocupado = false, turno = 0;
@@ -58,9 +58,9 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
     ventana.scrollTo({ left: punto.x / 100 * escena.offsetWidth - ventana.clientWidth / 2, behavior: suave && !sinAnimaciones() ? 'smooth' : 'auto' });
   }
 
-  function contesta(texto, tono = '') {
+  function contesta(frase, tono = '') {
     dice.className = `sc-dice ${tono}`.trim();
-    dice.textContent = texto;
+    dice.textContent = frase;
   }
 
   /** La onda que queda donde se tocó. */
@@ -96,7 +96,7 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
 
   function hojaPorHallar() {
     const nivel = mio.pistas[clave] | 0;
-    hoja.innerHTML =
+    texto.innerHTML =
       `<p class="sc-leyenda">${escapa(historia.leyenda)}</p>` +
       `<div class="sc-acertijo"><h3>El acertijo</h3><p>${historia.acertijo.map(escapa).join('<br>')}</p></div>` +
       (nivel ? `<p class="sc-pista">${ic('lupa')} ${escapa(historia.pista)}</p>` : '') +
@@ -106,7 +106,8 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
 
   function lineaDeLaTierra() {
     const { hallados, total, completa } = avanceDe(lugar.tierra, LUGARES, mio);
-    return completa ? `Encontraste los ${total} secretos de ${escapa(tierra.nombre)}.` : `Llevas ${hallados} de ${total} secretos de ${escapa(tierra.nombre)}.`;
+    const cuales = `secretos ${escapa(conDe(tierra.enFrase))}`;
+    return completa ? `Encontraste los ${total} ${cuales}.` : `Llevas ${hallados} de ${total} ${cuales}.`;
   }
 
   /** `ganado` trae lo que se acaba de ganar; sin él, es una visita a un secreto ya encontrado. */
@@ -117,7 +118,7 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
       `<li><i class="sc-moneda" aria-hidden="true"></i><span><b>+${portal.numero(PREMIO.lugar)} MP</b>Por tener buen ojo.</span></li></ul>` +
       (ganado.avisos.length ? `<p class="nota">${escapa(ganado.avisos.join(' '))}</p>` : '') : '';
     const elFinal = Boolean(mio.tesoros[lugar.tierra]);
-    hoja.innerHTML =
+    texto.innerHTML =
       `<div class="sc-hallado">${elMedallon(clave, 132, 'sc-grande')}<h3 tabindex="-1">${escapa(secreto.recuerdo)}</h3><p>${escapa(secreto.relato)}</p></div>${regalos}` +
       `<p class="sc-avance">${lineaDeLaTierra()}</p>` +
       `<p class="sc-botones">${elFinal ? '<button type="button" class="sc-final verde-b">Leer el final de la historia</button>' : ''}` +
@@ -129,7 +130,7 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
   /** El final de la historia de la tierra y el tesoro que deja; con las nueve, el botón para el final de todo. */
   function hojaDelFinal() {
     const { final, tesoro, titulo } = tierra;
-    hoja.innerHTML =
+    texto.innerHTML =
       `<div class="sc-hallado">${elTesoro(lugar.tierra, 168)}<h3 tabindex="-1">${escapa(final.titulo)}</h3><p>${escapa(final.relato)}</p></div>` +
       `<ul class="sc-regalos"><li>${elTesoro(lugar.tierra, 44)}<span><b>${escapa(tesoro.nombre)}</b>${escapa(tesoro.descripcion)} Está en la repisa del Cuarto.</span></li>` +
       `<li>${ic('trofeo')}<span><b>Título: ${escapa(titulo)}</b>Póntelo en <a href="mundo.html">Mundo vivo</a>.</span></li>` +
@@ -140,7 +141,7 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
   }
 
   function hojaDelEpilogo() {
-    hoja.innerHTML =
+    texto.innerHTML =
       `<div class="sc-hallado"><div class="sc-nueve">${Object.keys(TIERRAS).map((cual) => elTesoro(cual, 56)).join('')}</div><h3 tabindex="-1">${escapa(EPILOGO.titulo)}</h3><p>${escapa(EPILOGO.relato)}</p></div>` +
       `<ul class="sc-regalos"><li>${ic('trofeo')}<span><b>Título: ${escapa(EPILOGO.tituloDelJugador)}</b>Póntelo en <a href="mundo.html">Mundo vivo</a>.</span></li>` +
       `<li><i class="sc-moneda" aria-hidden="true"></i><span><b>+${portal.numero(PREMIO.fin)} MP</b>De las nueve tierras.</span></li></ul>`;
@@ -172,7 +173,7 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
     uno('.sc-hallado h3').focus({ preventScroll: true });
     if (!sinAnimaciones()) await espera(LO_QUE_TARDA_EL_HALLAZGO);
     escena.classList.remove('sc-se-acerca');
-    contesta(ganado.tierraCompleta ? `¡Era el último! La historia de ${tierra.nombre} ya está completa.` : 'Puedes seguir mirando la ilustración.', ganado.tierraCompleta ? 'sc-oro' : '');
+    contesta(ganado.tierraCompleta ? `¡Era el último! La historia ${conDe(tierra.enFrase)} ya está completa.` : 'Puedes seguir mirando la ilustración.', ganado.tierraCompleta ? 'sc-oro' : '');
     ocupado = false;
   }
 

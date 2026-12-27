@@ -15,6 +15,13 @@ export default {
    "x": 20,
    "y": 32.5,
    "r": 4.5,
+   "gemelos": [
+    {
+     "x": 35.5,
+     "y": 37,
+     "r": 3
+    }
+   ],
    "recuerdo": "El reloj adelantado de Don Oro",
    "relato": "Detrás del péndulo hay una llavecita con un listón: la de la primera alcancía de Mitopía. Don Oro la colgó ahí para acordarse de que el tiempo también se ahorra. El reloj te regala sus cinco minutos de ventaja."
   },

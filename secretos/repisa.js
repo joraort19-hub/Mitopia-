@@ -71,6 +71,8 @@ export function pintaLaRepisa(portal) {
   });
   pinta();
   cuarto.append(pared);
-  zona.append(caja);
+  const mueblesDeHoy = zona.querySelector('.autor243');      // la repisa va antes de lo que se vende
+  if (mueblesDeHoy) mueblesDeHoy.before(caja);
+  else zona.append(caja);
   if (location.hash === '#secretos') caja.scrollIntoView();
 }
