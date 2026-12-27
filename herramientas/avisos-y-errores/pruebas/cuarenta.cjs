@@ -2,7 +2,7 @@
 // noche, de visita o con cuenta, y lo que está pasando). En cada una se mide lo que se ve en cada momento y la página
 // entera al deslizarla (ver `loMalAcomodado` en escenario.cjs), y no puede haber ningún error en la consola.
 //
-//   node cuarenta.cjs [--solo 3,17] [--capturas <carpeta>] [--informe <archivo.md>]
+//   node cuarenta.cjs [--solo 3,17] [--de-noche] [--capturas <carpeta>] [--informe <archivo.md>]
 const fs = require('node:fs');
 const path = require('node:path');
 const { abreNavegador } = require('../../juegos3d/prueba/arnes.cjs');
@@ -195,16 +195,22 @@ const REVISIONES = [
   { que: 'Logros, de noche, letra enorme', ruta: 'logros.html', pantalla: 'celular acostado', preferencias: { noche: 'si', letra: 'enorme' }, hace: recorrido },
 ];
 
+/** De día o de noche según la revisión, no según la hora en que se corre (el sitio se oscurece solo de 8 pm a 6 am). */
+const TODO_DE_NOCHE = process.argv.includes('--de-noche');
+const esDeNoche = (revision) => TODO_DE_NOCHE || !!(revision.preferencias && revision.preferencias.noche);
+
 const deCadaTipo = (revision) => [
   revision.visita ? 'de visita' : 'con cuenta',
   revision.nube ? `en línea, ${revision.nube.gente.length + 1} conectados` : revision.visita ? '' : 'sin conexión',
   revision.preferencias && revision.preferencias.piel ? `tema ${revision.preferencias.piel}` : '',
-  revision.preferencias && revision.preferencias.noche ? 'de noche' : '',
+  esDeNoche(revision) ? 'de noche' : 'de día',
 ].filter(Boolean).join(', ');
 
 async function revisa(navegador, revision, numero, capturas) {
   const males = [], momentos = [];
-  const { pagina, errores, cierra } = await E.abre(navegador, revision.ruta, { ...revision, antes: revision.antes || [] });
+  const { pagina, errores, cierra } = await E.abre(navegador, revision.ruta, {
+    ...revision, preferencias: { ...revision.preferencias, noche: esDeNoche(revision) ? 'si' : 'no' }, antes: revision.antes || [],
+  });
   const mira = async (momento) => {
     momentos.push(momento);
     for (const mal of await E.mide(pagina)) males.push(`${momento}: ${mal}`);
