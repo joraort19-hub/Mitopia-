@@ -132,6 +132,14 @@ CAMBIOS_EN_LA_HOJA: tuple[parches.Cambio, ...] = (
     ('de noche: título de las tarjetas', '.noche .aviso236 b,.noche .sabio236 h3{', '.noche .sabio236 h3{'),
 )
 
+# Lo que salió al mirar las 40 revisiones y no es de los avisos.
+CAMBIOS_EN_LOS_TEMAS: tuple[parches.Cambio, ...] = (
+    ('el botón «Tema» de la columna se lee sobre los paneles oscuros',
+     'html[data-piel=nevada] #lateral .pl-botones,html[data-piel=nochebuena] #lateral .pl-botones{color:#fff}',
+     'html[data-piel=nevada] #lateral .pl-botones,html[data-piel=nochebuena] #lateral .pl-botones,'
+     'html[data-piel=nevada] #lateral .elige-piel,html[data-piel=nochebuena] #lateral .elige-piel{color:#fff}'),
+)
+
 # Lo que no puede quedar en ninguna hoja: si aparece, otra versión cambió una regla que este paso debía retirar.
 YA_NO_EXISTEN = ('#comp.anda', '#comp .glo', '#comp.fija', 'flota245', 'flota247', 'vivo247', '.nube-aviso{position:fixed', '.nube-respuesta{position:fixed')
 
@@ -176,6 +184,11 @@ def cambia_la_hoja(hoja: str) -> str:
     return parches.pon_bloque(revisa_que_no_queden(hoja), BLOQUE, recurso('avisos.css'))
 
 
+def cambia_los_temas(hoja: str) -> str:
+    hoja = retira_reglas(hoja, recurso('reglas-que-salen.pieles.css'))
+    return revisa_que_no_queden(parches.aplica_cambios(hoja, CAMBIOS_EN_LOS_TEMAS))
+
+
 def cambia_la_hoja_en_linea(hoja: str) -> str:
     hoja = retira_reglas(hoja, recurso('reglas-que-salen.en-linea.css'))
     return parches.pon_bloque(revisa_que_no_queden(hoja), BLOQUE, recurso('avisos.en-linea.css'))
@@ -189,6 +202,6 @@ def ejecuta(opciones) -> None:
     sitio.cambia('tesoros/maleta.js', lambda codigo: parches.aplica_cambios(codigo, CAMBIOS_EN_LA_MALETA))
     sitio.cambia('tesoros/resonancias.js', lambda codigo: parches.aplica_cambios(codigo, CAMBIOS_EN_RESONANCIAS))
     sitio.cambia(sitio.unico('portal.*.css'), cambia_la_hoja)
-    sitio.cambia('pieles.css', lambda hoja: revisa_que_no_queden(retira_reglas(hoja, recurso('reglas-que-salen.pieles.css'))))
+    sitio.cambia('pieles.css', cambia_los_temas)
     sitio.cambia('en-linea.css', cambia_la_hoja_en_linea)
     print('avisos: el rincón queda puesto en portal.js, en-linea.js y sus hojas de estilo')

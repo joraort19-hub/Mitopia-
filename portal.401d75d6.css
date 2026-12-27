@@ -2749,6 +2749,7 @@ html.noche .ra-tarjeta.aviso236,html.noche .ra-nota{background:#2a2540;color:#f1
 html.noche .aviso236 small{color:#cfc6e8}
 html.noche .aviso236 b,html.noche .aviso236.mas{color:#ffd9ea}
 html.noche .aviso236 .a236-r{background:#17402a;border-color:#3f8f62;color:#bff3d1}
+html.contraste .aviso236 small{padding-right:28px}      /* con alto contraste la × lleva un aro que baja hasta aquí */
 html.noche .ra-cierra:hover,html.noche .ra-cierra:focus-visible{background:#ffffff26}
 html.noche .menu-conexion{background:#26224a;border-color:#4a4580;color:#fff}
 html.pausa :is(#comp,.ab-cara) img{animation-play-state:paused}
