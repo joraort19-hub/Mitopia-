@@ -78,6 +78,5 @@ def ejecuta(opciones) -> None:
     sitio.cambia(sitio.unico('catalogo.*.js'), lambda guion: catalogo.con_pagina(guion, heraldo.NOVEDADES, TITULO, PALABRAS))
     sitio.cambia(sitio.unico('datos.[0-9a-f]*.js'),
                  lambda datos: catalogo.con_la_clave_de_la_copia(datos, dato('version')['version']))
-    sitio.cambia(mapa_del_sitio.PAGINA, lambda mapa: mapa_del_sitio.con_la_cuenta(
-        mapa_del_sitio.con_pagina(mapa, heraldo.NOVEDADES, TITULO, heraldo.NOTICIAS), sitio))
+    mapa_del_sitio.al_dia(sitio)
     print('novedades: %d noticias en %d meses, y %s' % (cuantas, len(sitio.archivos(heraldo.MESES)), heraldo.NOVEDADES))

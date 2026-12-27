@@ -61,12 +61,12 @@ const DISCOS_POR_TIERRA = [
  */
 const SALTOS = Object.freeze({
   12: {
-    a: 57, texto: 'Cruzas el puente de piedra del desierto hasta la isla del Gran Árbol', soloConSeis: true,
+    a: 57, texto: 'Cruzas el puente de piedra del desierto hasta el Gran Árbol', soloConSeis: true,
     siEstaCerrado: 'El puente de piedra del desierto solo se cruza si llegas con un 6 exacto. Esta vez sigues tu camino hacia Coralina.',
   },
   21: { a: 25, texto: 'Cruzas el puente de cristal de hielo hasta Isla Draco' },
   31: { a: 38, texto: 'Te subes a la vagoneta de engranes' },
-  45: { a: 54, texto: 'Cruzas el puente de caramelo hasta la isla del Gran Árbol' },
+  45: { a: 54, texto: 'Cruzas el puente de caramelo hasta el Gran Árbol' },
   8: { a: 5, texto: 'Te quedas a refrescarte en el oasis' },
   29: { a: 26, texto: 'El dragón estornuda y te sopla hacia atrás' },
 });

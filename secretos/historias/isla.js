@@ -134,7 +134,7 @@ export default {
    "y": 51,
    "r": 4.5,
    "recuerdo": "El farol que nunca se apaga",
-   "relato": "Adentro no hay vela ni aceite: hay una luciérnaga muy vieja y muy orgullosa, que cobra su sueldo en migajas de pan dulce. Te guiña su luz dos veces. En el idioma de las luciérnagas quiere decir «bienvenido»."
+   "relato": "Adentro no hay vela ni aceite: hay una luciérnaga muy vieja y muy orgullosa, que cobra su sueldo en migajas de pan dulce. Te guiña su luz dos veces. En el idioma de las luciérnagas quiere decir «qué gusto verte»."
   },
   "obsequio": {
    "comida": "panferia",
@@ -541,7 +541,7 @@ export default {
    "y": 25,
    "r": 6,
    "recuerdo": "La casita de hongo de Lunares",
-   "relato": "Lunares abre un ojo y te mira largo rato. Dice Celeste que así es como elige: a quien él mira, las criaturas lo quieren más fácil. Luego bosteza y se vuelve a dormir, que por hoy ya trabajó bastante."
+   "relato": "Lunares abre un ojo y te mira largo rato. Dice Celeste que así es como elige: a quien él mira, los Mitpets le toman cariño más fácil. Luego bosteza y se vuelve a dormir, que por hoy ya trabajó bastante."
   },
   "obsequio": {
    "comida": "baya",
@@ -763,7 +763,7 @@ export default {
    "y": 60,
    "r": 4.5,
    "recuerdo": "La casita del vecino que falta",
-   "relato": "Adentro hay un nido tibio y, clavado en la pared, un letrero del tamaño de una uña: «Bienvenido, vecino». Este año la estrenó un gorrión que llegó del sur. Te presta una pluma, de vecino a vecino."
+   "relato": "Adentro hay un nido tibio y, clavado en la pared, un letrero del tamaño de una uña: «Qué bueno que llegaste». Este año la estrenó un gorrión que llegó del sur. Te presta una pluma, de vecino a vecino."
   },
   "obsequio": {
    "comida": "tartamoras",
@@ -911,7 +911,7 @@ export default {
    "y": 86,
    "r": 6,
    "recuerdo": "El polvo de estrellas derramado",
-   "relato": "El polvo se mueve cuando te acercas y, por un momento, forma una figura: es tu criatura. Lucerito abre mucho los ojos: «¡Ya decidió! Esa constelación va a llevar su nombre»."
+   "relato": "El polvo se mueve cuando te acercas y, por un momento, forma una figura: es tu Mitpet. Lucerito abre mucho los ojos: «¡Ya decidió! Esa constelación va a llevar su nombre»."
   },
   "obsequio": {
    "comida": "galleta",

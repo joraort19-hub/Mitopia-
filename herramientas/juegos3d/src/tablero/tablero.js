@@ -39,7 +39,7 @@ const casillaDePrueba = (meta) => (enPortal ? 0 : Math.max(0, Math.min(meta - 1,
 const publico = window.__mj;    // lo que leen las pruebas
 
 const PRESENTACION = '<div class="tarjeta intro"><b>El Gran Tablero</b><p>Recorre las 9 tierras de Mitopía tirando el dado. Cada casilla trae una sorpresa. '
-  + 'Al llegar a la meta, el Cofre del Gran Árbol da de 10,000 a 100,000 Mitopuntos.</p><p class="nota">Juegas contra 3 criaturas. El premio del cofre es uno por día.</p></div>';
+  + 'Al llegar a la meta, el Cofre del Gran Árbol da de 10,000 a 100,000 Mitopuntos.</p><p class="nota">Juegas contra 3 Mitpets. El premio del cofre es uno por día.</p></div>';
 
 /** Cuánto dura cada cosa, en segundos de juego. `mia` es lo que ve el jugador en su turno; `ajena`, en el de un rival. */
 const DURA = {

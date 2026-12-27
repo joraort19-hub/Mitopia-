@@ -21,7 +21,7 @@ function $pestanasDeAbajo(hayCuenta) {
   var menu = { va: "#menu", icono: "engrane", nombre: "Menú", paginas: [] };
   if (hayCuenta) {
     return [inicio,
-      { va: "criatura.html", icono: "huella", nombre: "Criatura", paginas: ["criatura", "criaturas"] },
+      { va: "criatura.html", icono: "huella", nombre: "Mitpet", paginas: ["criatura", "criaturas"] },
       { va: "mochila.html", icono: "mochila", nombre: "Mochila", paginas: ["mochila"] },
       mapa, menu];
   }
@@ -35,7 +35,7 @@ function $pestanasDeAbajo(hayCuenta) {
 function $menuCompleto(tira, boton, hayCuenta) {
   var HOJA = "menu-total";                    /* id de la hoja */
   var ABIERTO = "menu-completo";              /* clase de <html> mientras está abierta: la página de atrás no se desliza */
-  var ICONOS = { "Ayuda": "ayuda", "Eventos": "calendario", "Lugares": "mapa", "Criaturas": "huella", "Juegos": "control",
+  var ICONOS = { "Ayuda": "ayuda", "Eventos": "calendario", "Lugares": "mapa", "Mitpets": "huella", "Juegos": "control",
     "Tiendas": "tienda", "Comunidad": "personas", "Mi cuenta": "engrane" };
   var ICONO_SI_NO_HAY = "estrella";
   var raiz = z.documentElement;

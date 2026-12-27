@@ -318,7 +318,7 @@
       const [, razon] = lugar >= 0 ? base.RUEDA[lugar] : [];
       const vencida = lugar >= 0 ? base.RUEDA[(lugar + 1) % base.RUEDA.length][0] : '';
       return `<b>${escapa(laCarta.nombre)}</b> · fuerza ${laCarta.nivel}${laCarta.tesoro ? ` +${POR_TESORO} por ser tesoro de un Mitpet` : ''}.` +
-        (vencida ? ` Es de ${escapa(tierras[laCarta.tierra])}: suma ${VENTAJA} contra cartas de ${escapa(tierras[vencida])} (${razon}).` : ' No tiene tierra.') +
+        (vencida ? ` Es ${escapa(portal.enFrase('de', laCarta.tierra))}: suma ${VENTAJA} contra cartas ${escapa(portal.enFrase('de', vencida))} (${razon}).` : ' No tiene tierra.') +
         (habilidad ? ` <b>${habilidad.nombre}:</b> ${habilidad.dice}` : ' Es una carta de práctica, sin habilidad.');
     }
 
@@ -368,7 +368,7 @@
       const lugar = base.RUEDA.findIndex(([tierra]) => tierra === rival.tierra);
       const leGana = base.RUEDA[(lugar + base.RUEDA.length - 1) % base.RUEDA.length];
       base.ventana(`El mazo de ${escapa(rival.nombre)}`,
-        `<p class="ts-nota">Casi todas sus cartas son de <b>${escapa(tierras[rival.tierra])}</b>. Les ganan las de <b>${escapa(tierras[leGana[0]])}</b>: ${leGana[1]}.</p>` +
+        `<p class="ts-nota">Casi todas sus cartas son <b>${escapa(portal.enFrase('de', rival.tierra))}</b>. Les ganan las <b>${escapa(portal.enFrase('de', leGana[0]))}</b>: ${leGana[1]}.</p>` +
         `<ul class="ts-abanico">${mazoDelRival(rival).map((laCarta) => `<li>${carta(laCarta)}</li>`).join('')}</ul>`, 'ts-ventana-mazo');
     }
 

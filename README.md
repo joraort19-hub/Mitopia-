@@ -1,10 +1,10 @@
 # Mitopía
 
-Mundo virtual de criaturas míticas kawaii, al estilo de los portales clásicos de mascotas: páginas completas, tiendas con tendera, mapas para tocar y minijuegos. Versión **21.1**.
+Mundo virtual de criaturas míticas kawaii, los Mitpets, al estilo de los portales clásicos de mascotas: páginas completas, tiendas con quien las atiende, mapas para tocar y juegos, varios en 3D. Se juega en https://joraort19-hub.github.io/Mitopia-/.
 
-Es un sitio estático: se publica tal cual en GitHub Pages, sin compilar nada. Sin el mundo en línea, las partidas se guardan en el navegador de cada persona.
+Es un sitio estático: se publica tal cual en GitHub Pages, sin compilar nada. La versión publicada está en `version.json` y al pie de cada página; lo que trajo cada una, en `novedades.html`.
 
-**Mundo en línea:** con una cuenta gratuita de Supabase, los jugadores se ven entre sí en todas las páginas, platican en la Plaza en vivo, se dejan mensajes en sus muros, se mandan regalos y compiten en un Salón de la fama mundial. Además, la partida completa (monedas, mochila, casa y criaturas) se guarda en la nube y sigue a cada jugador a cualquier dispositivo; los regalos, los récords y los nombres de la Plaza los verifica el servidor. Se enciende en unos 10 minutos siguiendo **[SUPABASE.md](SUPABASE.md)**. Sin configurarlo, Mitopía funciona igual que siempre.
+**Mundo en línea:** con una cuenta gratuita de Supabase, quienes juegan se ven entre sí en todas las páginas, platican en la Plaza en vivo, se dejan mensajes en sus muros, se mandan regalos y compiten en un Salón de la fama mundial. Además, la partida completa (Mitopuntos, mochila, casa y Mitpets) se guarda en la nube y sigue a cada quien a cualquier dispositivo; los regalos, los récords y los nombres de la Plaza los verifica el servidor. Se enciende en unos 10 minutos siguiendo **[SUPABASE.md](SUPABASE.md)**. Sin configurarlo, las partidas se guardan solo en el navegador de cada persona.
 
 ## Verlo en tu computadora
 
@@ -23,24 +23,9 @@ python3 -m http.server 8080
 
 El archivo `.nojekyll` le dice a GitHub que publique los archivos tal cual. Todas las rutas son relativas, así que funciona dentro de una subcarpeta.
 
-### Cómo subir los archivos
+### Cómo se cambia
 
-Son unos 1,200 archivos, y la página web de GitHub solo acepta 100 por arrastre. Usa una de estas dos formas:
-
-**GitHub Desktop:** clona tu repositorio, copia dentro todo el contenido de esta carpeta (incluidos `.gitignore` y `.nojekyll`, que son archivos ocultos), escribe un resumen y pulsa *Commit* y luego *Push*.
-
-**Línea de comandos:**
-
-```bash
-git init
-git add .
-git commit -m "Mitopía v21.1"
-git branch -M main
-git remote add origin https://github.com/TU-USUARIO/NOMBRE-DEL-REPO.git
-git push -u origin main
-```
-
-Si el repositorio ya tiene una versión anterior, borra antes los archivos viejos para que no queden restos, y conserva la carpeta `.git`.
+Los cambios van en una rama y entran a `main` con una petición de cambios (*pull request*): lo que está en `main` es lo que se publica. Son miles de archivos y la página web de GitHub solo acepta 100 por arrastre, así que conviene usar Git o GitHub Desktop.
 
 ## Otros alojamientos
 
@@ -51,26 +36,42 @@ Si el repositorio ya tiene una versión anterior, borra antes los archivos viejo
 
 | Ruta | Contenido |
 |---|---|
-| `*.html` | Las 136 páginas del portal |
+| `*.html` | Las páginas del portal. Todas, por temas, en `sitio.html` |
 | `portal.js`, `pref.js`, `marco.*.js`, `datos*.js`, `catalogo.*.js`, `obj-*.js` | Lógica del portal, datos y catálogo de objetos |
+| `secretos/`, `tesoros/` | Las historias y los acertijos de cada interior, y los usos de los objetos |
+| `juegos3d/` | Los juegos en 3D, ya compilados; su código está en `herramientas/juegos3d/` |
 | `*.css` | Estilos del portal y temas de tiendas |
-| `motor/` | Dibujante de criaturas y minijuegos |
-| `img/` | Ilustraciones: el Centro de Mitopía, las ocho ciudades (Aldea Aurora, Caldera de Engranes, Ciudad Coralina, Pueblo Cempasúchil, Oasis Espejismo, Isla Draco, Villa Dulce y Ciudad de los Héroes), criaturas, objetos y fondos |
+| `motor/` | El dibujante de los Mitpets y los juegos en 2D |
+| `img/` | Ilustraciones: el Centro de Mitopía, las otras ocho tierras (Aldea Aurora, Caldera de Engranes, Ciudad Coralina, Pueblo Cempasúchil, Oasis Espejismo, Isla Draco, Villa Dulce y Ciudad de los Héroes), Mitpets, objetos y fondos |
 | `fuentes/` | Licencias de las tipografías (SIL Open Font License) |
 | `sw.js`, `manifest.json`, `version.json` | Modo sin conexión e instalación como app web |
 | `social-config.js` | **Aquí van las dos claves de Supabase** para encender el mundo en línea |
 | `en-linea.js`, `jugadores.*`, `plaza.*` | Mundo en línea, perfiles, muros, regalos, récords mundiales y Plaza en vivo |
 | `lib/` | Cliente oficial de Supabase (supabase-js 2.120.0, licencia MIT) |
-| `supabase/mitopia.sql` | Tablas y reglas de seguridad para pegar en Supabase |
-| `herramientas/` | Guiones de parcheo y de prueba; `herramientas/prueba-nube/` es la prueba de dos jugadores y dos teléfonos contra Postgres con las mismas reglas que Supabase |
+| `supabase/` | Tablas y reglas de seguridad: `mitopia.sql` es la base y los demás, lo que sumó cada versión: se ejecutan en el orden de su número |
+| `herramientas/` | Con lo que se arma y se prueba cada versión (ver «Sobre el código») |
 
 ## Sobre el código
 
-Los archivos son el sitio **ya construido** (minificado). Los nombres con huella, como `portal.ec05d967.css`, están enlazados desde las páginas y desde `sw.js`.
+Los archivos de la raíz son el sitio **ya construido** (buena parte, minificado). Los nombres con huella, como `marco.71c11f13.js`, están enlazados desde las páginas y desde `sw.js`. Por eso casi nada se edita a mano: cada tema tiene su carpeta en `herramientas/`, con el texto y los datos de donde sale.
 
-Si cambias cualquier archivo que aparezca en la lista `MAN` de `sw.js`, hay que actualizar su huella ahí y el nombre de la caché, o los visitantes seguirán viendo la copia guardada. `herramientas/build.py` hace ese paso; sus rutas apuntan al entorno donde se armó la versión y hay que ajustarlas antes de usarlo.
+```
+herramientas/<tema>/
+  LEEME.md        qué hace, en qué orden van sus pasos, decisiones y cómo se prueba
+  aplica.py       corre un paso: python3 aplica.py <paso>; con --help dice cuáles hay
+  cambios/        un módulo por paso; correrlo dos veces deja lo mismo que una
+  recursos/ datos/  lo que se escribe en el sitio
+  pruebas/
+```
 
-Las pruebas de `herramientas/` usan Python 3 con Playwright y Chrome (`pip install playwright pillow brotli`).
+Lo que comparten está en `herramientas/paquetes/` (`comun/` y `pasos/`). Las carpetas `v24…` y anteriores son de versiones pasadas y se conservan como historia.
+
+**El cierre.** El último paso de una versión es siempre `python3 aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM`. Pone la noticia, ordena El Heraldo y el Mapa del sitio, cambia la versión del pie y pone al día la lista `MAN` de `sw.js`, para que nadie siga viendo la copia guardada. Antes corre dos revisores, y si alguno encuentra algo no escribe nada:
+
+- **Coherencia** (`herramientas/surtido`): cada objeto tiene dibujo, uso y la tienda que le corresponde.
+- **Voz** (`herramientas/voz`): los textos siguen la guía de cómo habla Mitopía, [`herramientas/voz/GUIA.md`](herramientas/voz/GUIA.md). Léela antes de escribir algo que se vaya a leer en el sitio.
+
+Las pruebas usan Python 3 (`pip install playwright pillow brotli`), Node y Chrome; las del mundo en línea, además, Postgres. Cada LEEME dice cómo se corren las suyas.
 
 ## App de Android
 
@@ -78,7 +79,7 @@ El APK y el AAB no van en el repositorio (están excluidos en `.gitignore`). Lo 
 
 ## Cuentas y Centro de mando
 
-Cada persona crea su cuenta en su propio navegador; las contraseñas se guardan como huella cifrada. Con el mundo en línea encendido, la partida se guarda también en la nube (la ven su dueño y quien administra) y se comparten el perfil público, los muros, los regalos y los récords (detalle en SUPABASE.md); la contraseña nunca viaja tal cual. El Centro de mando es solo para la cuenta administradora. Más detalles en `LEEME.txt`.
+Cada persona crea su cuenta en su propio navegador; las contraseñas se guardan como huella cifrada. Con el mundo en línea encendido, la partida se guarda también en la nube (la ven quien la juega y quien administra) y se comparten el perfil público, los muros, los regalos y los récords (detalle en SUPABASE.md); la contraseña nunca viaja tal cual. El Centro de mando es solo para la cuenta administradora. Más detalles en `LEEME.txt`.
 
 ## Licencia
 

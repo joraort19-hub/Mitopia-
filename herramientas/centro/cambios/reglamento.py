@@ -17,7 +17,7 @@ import re
 
 from comun import catalogo, parches
 from comun.sitio import Sitio
-from pasos import paginas
+from pasos import mapa_del_sitio, paginas
 
 from cambios import dato, recurso
 
@@ -30,9 +30,6 @@ PALABRAS_DEL_BUSCADOR = 'reglamento de mitopia reglas normas reportar reportes m
 _HOJA_DEL_PORTAL = re.compile(r'<link rel="stylesheet" href="pieles\.css">')
 _GUION_DEL_PORTAL = '<script src="portal.js"></script>\n'
 GUIONES_DE_LA_PAGINA = '<script src="social-config.js"></script>\n<script src="en-linea.js"></script>\n<script src="reglamento.js"></script>\n'
-
-_CUANTAS_PAGINAS = re.compile(r'(Todas las páginas de Mitopía \()(\d+)(\)\.)')
-_EN_LA_LISTA_DEL_SITIO = '<li><a href="reglamento.html">Reglamento de Mitopía</a></li>\n'
 
 EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
     ('páginas que se ven sin cuenta: el Reglamento', 'Ca={portada:1,entrar:1,ayuda:1,', 'Ca={portada:1,entrar:1,ayuda:1,reglamento:1,'),
@@ -91,15 +88,6 @@ def la_pagina(molde: str) -> str:
     return parches.reemplaza(pagina, _GUION_DEL_PORTAL, _GUION_DEL_PORTAL + GUIONES_DE_LA_PAGINA)
 
 
-def en_el_mapa_del_sitio(html: str) -> str:
-    """La página en la lista «Principal» y una más en la cuenta. Si ya estaba, todo queda igual."""
-    if _EN_LA_LISTA_DEL_SITIO in html:
-        return html
-    html = parches.reemplaza(html, '<li><a href="reabastecimiento.html">Guía de reabastecimiento</a></li>',
-                             '<li><a href="reabastecimiento.html">Guía de reabastecimiento</a></li>' + _EN_LA_LISTA_DEL_SITIO)
-    return _CUANTAS_PAGINAS.sub(lambda cuenta: '%s%d%s' % (cuenta.group(1), int(cuenta.group(2)) + 1, cuenta.group(3)), html)
-
-
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
     sitio.escribe(PAGINA, la_pagina(sitio.lee(MOLDE)))
@@ -113,7 +101,7 @@ def ejecuta(opciones) -> None:
     sitio.cambia('plaza.js', lambda texto: parches.aplica_cambios(texto, EN_LA_PLAZA))
     for pagina, cambios in EN_LAS_PAGINAS.items():
         sitio.cambia(pagina, lambda texto, cambios=cambios: parches.aplica_cambios(texto, cambios))
-    sitio.cambia('sitio.html', en_el_mapa_del_sitio)
+    mapa_del_sitio.al_dia(sitio)
     sitio.cambia(sitio.unico('catalogo.*.js'), lambda guion: catalogo.con_pagina(guion, PAGINA, TITULO, PALABRAS_DEL_BUSCADOR))
     version = dato('version')['version']
     sitio.cambia(sitio.unico('datos.[0-9a-f]*.js'), lambda datos: catalogo.con_la_clave_de_la_copia(datos, version))

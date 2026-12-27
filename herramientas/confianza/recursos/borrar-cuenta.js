@@ -17,7 +17,7 @@
     nombre: "El nombre no coincide con el de tu cuenta: «" + cuenta.nick + "». No borramos nada.",
     falta_pin: "Es una cuenta familiar. Pide a la persona adulta que escriba su PIN.",
     pin: "Ese PIN no es. No borramos nada.",
-    servidor: "El servidor no pudo borrar la cuenta. No borramos nada. Inténtalo más tarde o escríbenos: el correo está en el Aviso de privacidad."
+    servidor: "El servidor no pudo borrar la cuenta. No borramos nada y todo sigue como estaba. Inténtalo otra vez más tarde."
   };
 
   function el(etiqueta, clase, texto) {

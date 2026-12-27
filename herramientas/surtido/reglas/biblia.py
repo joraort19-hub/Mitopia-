@@ -6,6 +6,7 @@ lo que vende y qué es y para qué sirve cada lugar de los mapas.
 import html
 import re
 
+from comun.lugares import con_articulo
 from comun.texto import clave as con_guiones
 
 from reglas.reparto import CENTRO, Reparto
@@ -22,7 +23,7 @@ CON_OTRO_QUEHACER = ('mostrador', 'plegado')          # formas de una tienda que
 ESCENA_DE_UN_LUGAR = 'img/interiores/int-%s-640.webp'
 RETRATO_DE_TENDERO, TENDERO_EN_SU_PUERTA, RETRATO_DE_ESPECIE = 'img/tenderos22/%s-retrato.webp', 'img/tenderos22/%s-800.webp', 'img/especies/%s.svg'   # las aldeas gigantes solo tienen el de la puerta
 SE_JUEGA = 'Aquí se juega «%s». Paga Mitopuntos hasta llenar tu medidor del día.'
-UN_PUESTO = 'El puesto de artesanías de %s. Aquí la gente vende lo que hace con sus manos.'
+UN_PUESTO = 'El puesto de artesanías %s. Aquí la gente vende lo que hace con sus manos.'
 
 
 class SinTexto(Exception):
@@ -133,7 +134,7 @@ class Lugares:
     def _sin_letrero(self, clave: str, tienda: dict) -> None:
         """Una tienda sin escena dibujada: su ficha enseña el mapa de su tierra."""
         tierra, pagina = tienda['tierra'], tienda['pagina']
-        que = self.textos['tiendas'].get(clave) or (UN_PUESTO % self.tierras[tierra] if tienda.get('puesto') else '')
+        que = self.textos['tiendas'].get(clave) or (UN_PUESTO % con_articulo('de', self.tierras[tierra]) if tienda.get('puesto') else '')
         if not que:
             self._sin_texto.append(tienda['nombre'])
             return

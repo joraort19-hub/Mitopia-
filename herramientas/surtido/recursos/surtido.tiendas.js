@@ -16,7 +16,7 @@ var $surtido = (function () {
   function nombreDeTierra(id) { var tierra = $tt[id]; return id === "isla" ? "Centro de Mitopía" : Array.isArray(tierra) ? tierra[0] : tierra || id; }
 
   /* «Aldea Aurora», «el Centro de Mitopía»: el nombre de la tierra como va a media frase. */
-  function conArticulo(id) { return (id === "isla" ? "el " : "") + nombreDeTierra(id); }
+  function conArticulo(id) { return MITOPIA_VOZ.lugar("", nombreDeTierra(id)); }
 
   /* «martes, jueves y sábado» */
   function enSerie(palabras) { return palabras.length > 1 ? palabras.slice(0, -1).join(", ") + " y " + palabras[palabras.length - 1] : palabras.join(""); }
@@ -182,7 +182,7 @@ var $surtido = (function () {
     pastilla.href = volver.href = mapa;
     pastilla.textContent = tierra;
     volver.setAttribute("data-padre", mapa);
-    volver.setAttribute("aria-label", "Volver a " + tierra);
+    volver.setAttribute("aria-label", MITOPIA_VOZ.lugar("Volver a", tierra));
     z.title = tienda.nombre + " · Mitopía";
   }
 
@@ -209,7 +209,7 @@ var $surtido = (function () {
     hueco.innerHTML = surtido.cerrado ? cerrada() + vecinas(clave) : FORMAS[tienda.forma](clave, surtido);
   }
 
-  return { reglas: reglas, aqui: aqui, regreso: regreso, enlace: enlace, enlaces: enlaces, ficha: ficha, nombreDeTierra: nombreDeTierra, retratos: retratos, pinta: pinta };
+  return { reglas: reglas, aqui: aqui, regreso: regreso, enlace: enlace, enlaces: enlaces, ficha: ficha, nombreDeTierra: nombreDeTierra, conArticulo: conArticulo, retratos: retratos, pinta: pinta };
 })();
 window.MITOPIA_SURTIDO = $surtido;
 

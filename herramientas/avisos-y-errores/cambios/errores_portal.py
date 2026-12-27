@@ -48,8 +48,8 @@ CAMBIOS_EN_EL_PORTAL: tuple[Cambio, ...] = (
     ('el marco de un juego, en su página',
      'o.addEventListener("click",function(){var i=Y();if(!i){se("Necesitas una criatura para jugar. Adopta una en el Refugio.",!0);return}'
      'a.innerHTML=\'<div class="cargando">Cargando…</div>\';var ' + ABRE_EL_MARCO,
-     'o.addEventListener("click",function abre(){var i=Y();if(!i){se("Necesitas una criatura para jugar. Adopta una en el Refugio.",!0);return}'
-     'var s=$marcoDelJuego.abre(a,Jg(e),"Minijuego",abre),u=performance.now();addEventListener('),
+     'o.addEventListener("click",function abre(){var i=Y();if(!i){se("Necesitas un Mitpet para jugar. Adopta uno en el Refugio.",!0);return}'
+     'var s=$marcoDelJuego.abre(a,Jg(e),"Juego",abre),u=performance.now();addEventListener('),
     ('el juego ya cargó, en su página',
      'if(l.tipo==="listo"){var v=p(".cargando",a);v&&v.remove(),s.style.visibility="visible",s.dataset.carga=',
      'if(l.tipo==="listo"){$marcoDelJuego.ensena(s),s.dataset.carga='),
@@ -64,7 +64,7 @@ CAMBIOS_EN_EL_PORTAL: tuple[Cambio, ...] = (
      '    ventana.setAttribute("allowfullscreen", "");\n'
      '    ventana.style.visibility = "hidden";\n'
      '    marco.appendChild(ventana);\n',
-     '    ventana = $marcoDelJuego.abre(marco, Jg(juego), "Minijuego", function () { abre(marco, juego); });\n'),
+     '    ventana = $marcoDelJuego.abre(marco, Jg(juego), "Juego", function () { abre(marco, juego); });\n'),
     ('el juego ya cargó, de visita',
      '      var cargando = p(".cargando", marco);\n'
      '      if (cargando) cargando.remove();\n'

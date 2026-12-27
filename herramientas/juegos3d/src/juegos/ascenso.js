@@ -86,7 +86,7 @@ export function torre(J, { alAvanzar = null } = {}) {
     return true;
   }
   J.ent.on((evento) => { if (evento.tipo === 'toque' && J.jugando) meta = evento.nx * ALCANCE_DEL_DEDO; });
-  J.ayuda('Mueve a tu criatura a los lados con el dedo o las flechas');
+  J.ayuda('Mueve a tu Mitpet a los lados con el dedo o las flechas');
 
   // Para las pruebas: poner el dedo sobre la plataforma más alta que todavía alcanza a pisar.
   J.bot = () => {

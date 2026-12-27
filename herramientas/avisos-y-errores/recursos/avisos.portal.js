@@ -546,7 +546,7 @@ function $companera() {
   enlace.id = "comp";
   enlace.href = "criatura.html";
   enlace.className = duerme ? "duerme" : "";
-  enlace.setAttribute("aria-label", "Tu criatura " + mitpet.name + " te acompaña. Ir a su página.");
+  enlace.setAttribute("aria-label", "Tu Mitpet " + mitpet.name + " te acompaña. Ir a su página.");
   enlace.innerHTML = $caraDe(mitpet, 64) + "<i></i>";
   $rincon().base().appendChild(enlace);
   if (R.get("dlg") === "ok") enlace.classList.add("brinca");

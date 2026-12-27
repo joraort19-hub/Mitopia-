@@ -12,7 +12,7 @@
     { id: "juegos", n: "Salón de juegos", d: "Récords, trucos y retos" },
     { id: "nuevos", n: "Bienvenida", d: "Dudas de quienes acaban de llegar" }
   ];
-  var FRASES = ["¡Hola a todos!", "¡Qué linda criatura!", "¿Alguien quiere jugar?", "Gracias ♡", "¡Felicidades!", "Ya me voy, ¡hasta luego!"];
+  var FRASES = ["¡Hola a todos!", "¡Qué lindo Mitpet!", "¿Alguien quiere jugar?", "Gracias ♡", "¡Felicidades!", "Ya me voy, ¡hasta luego!"];
   var GESTOS = {
     saludo: ["👋", "Saludar", "saluda a", "Saludaste a", "te saluda"],
     abrazo: ["🤗", "Abrazar", "abraza a", "Abrazaste a", "te abraza"],
@@ -38,7 +38,7 @@
   function nombre(s, n) { return String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f<>&"'`]/g, "").replace(/\s+/g, " ").trim().slice(0, n); }
   function limpiaPet(p) {
     if (!p || typeof p !== "object" || !RE_ID.test(p.species || "")) return null;
-    var o = { species: p.species, name: nombre(p.name, 16) || "Criatura", acc: {}, needs: { h: 80, e: 80, f: 80, l: 80 }, born: 0 };
+    var o = { species: p.species, name: nombre(p.name, 16) || "Mitpet", acc: {}, needs: { h: 80, e: 80, f: 80, l: 80 }, born: 0 };
     ["c1", "c2", "c3", "eye"].forEach(function (k) { if (RE_COL.test(p[k] || "")) o[k] = p[k]; });
     ["pattern", "eyes", "mouth", "persona"].forEach(function (k) { if (RE_ID.test(p[k] || "")) o[k] = p[k]; });
     o.cheeks = !!p.cheeks;
@@ -65,7 +65,7 @@
 
   /* ---------- sin cuenta ---------- */
   if (!cuenta || !miPet) {
-    raiz.innerHTML = '<div class="caja"><h2>La plaza te espera</h2><div class="in plz-vacio"><p>Para entrar a la Plaza en vivo necesitas una cuenta y una criatura que te acompañe.</p><p><a class="btn" href="' + (cuenta ? "adoptar.html" : "entrar.html") + '">' + (cuenta ? "Adoptar una criatura" : "Entrar o crear cuenta") + "</a></p></div></div>";
+    raiz.innerHTML = '<div class="caja"><h2>La plaza te espera</h2><div class="in plz-vacio"><p>Para entrar a la Plaza en vivo necesitas una cuenta y un Mitpet que te acompañe.</p><p><a class="btn" href="' + (cuenta ? "adoptar.html" : "entrar.html") + '">' + (cuenta ? "Adoptar un Mitpet" : "Entrar o crear cuenta") + "</a></p></div></div>";
     return;
   }
   var YO_DATOS = { n: nombre(cuenta.nick, 20) || "Jugador", l: Math.max(1, Math.min(999, +datos.level || 1)), p: limpiaPet(miPet) };
@@ -157,7 +157,7 @@
     var p = el("p", "plz-l " + cls);
     if (quien) { p.appendChild(el("b", null, quien)); p.appendChild(document.createTextNode(" ")); }
     p.appendChild(el("span", null, txt));
-    var h = new Date(); p.appendChild(el("time", null, ("0" + h.getHours()).slice(-2) + ":" + ("0" + h.getMinutes()).slice(-2)));
+    p.appendChild(el("time", null, MITOPIA_VOZ.hora(new Date())));
     log.appendChild(p); while (log.children.length > 120) log.removeChild(log.firstChild);
     if (abajo || cls.indexOf("mio") >= 0) log.scrollTop = log.scrollHeight;
   }

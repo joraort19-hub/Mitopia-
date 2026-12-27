@@ -24,7 +24,7 @@
   "gelatina.html": "Tomas un pedazo al azar de la gelatina gigante, uno al día. Hay seis distintos.",
   "jardin.html": "Siembras una semilla y dos días después cosechas dos comidas. También se entierran las cápsulas del tiempo.",
   "juegos.html": "Eliges entre los 27 juegos del Salón y el Gran Tablero. Pagan Mitopuntos hasta llenar tu medidor del día.",
-  "jugadores.html": "Conoces a los jugadores de toda Mitopía y revisas tu correo y tus regalos.",
+  "jugadores.html": "Conoces a los jugadores de todo Mitopía y revisas tu correo y tus regalos.",
   "mapa.html": "Ves el mapa del mundo y viajas a cualquiera de las nueve tierras.",
   "noticias.html": "Lees El Heraldo: lo nuevo, las fiestas y la historia de Mitopía. También está el buzón de JROV.",
   "omelette.html": "Tomas un pedazo al azar del omelette gigante, uno al día. Hay seis distintos.",
@@ -48,7 +48,7 @@
   "gelatina.html": ["Reino de Gelatina", "Aldea con una gelatina gigante al centro, tan grande que tiembla toda."],
   "pan.html": ["Villa del Pan", "Aldea alrededor de un pan gigante, recién salido de un horno del tamaño de una casa."],
   "sopa.html": ["Valle de la Sopa", "Aldea alrededor de un plato de sopa gigante que siempre está caliente."],
-  "omelette.html": ["Colina del Omurice", "Aldea alrededor de un omelette gigante que voltean entre veinte criaturas."]
+  "omelette.html": ["Colina del Omurice", "Aldea alrededor de un omelette gigante que voltean entre veinte Mitpets."]
  },
  "juegos": {
   "Cumbre del trineo": "La montaña más alta de Aldea Aurora, con un teleférico que sube hasta la nieve fresca.",

@@ -84,7 +84,7 @@ class YaCerrada(ConLosPasos):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        with mock.patch.object(cierre_de_todas, 'revisa_la_coherencia'):      # la copia no trae los dibujos que el Revisor mira
+        with mock.patch.object(cierre_de_todas, 'pasa_por_los_revisores'):    # la copia no trae los dibujos que miran
             cierre.ejecuta(argparse.Namespace(sitio=cls.carpeta.name, fecha='2026-12-28', hora='10:00'))
 
     def test_la_noticia_queda_en_la_portada_en_las_noticias_en_su_mes_y_en_las_novedades(self):

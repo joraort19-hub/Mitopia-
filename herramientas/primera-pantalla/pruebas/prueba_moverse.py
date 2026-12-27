@@ -87,8 +87,8 @@ class LasTierras(unittest.TestCase):
     def test_la_clave_y_el_nombre_con_articulo(self):
         self.assertEqual(moverse.clave_de_la_tierra('ciudad-aurora.html'), 'aurora')
         self.assertEqual(moverse.clave_de_la_tierra('isla.html'), 'isla')
-        self.assertEqual(moverse.nombre_con_articulo('ciudad-aurora.html', TIERRA, {}), 'de Aldea Aurora')
-        self.assertEqual(moverse.nombre_con_articulo('isla.html', TIERRA, {'isla.html': 'del Centro de Mitopía'}), 'del Centro de Mitopía')
+        self.assertEqual(moverse.nombre_con_articulo(TIERRA), 'de Aldea Aurora')
+        self.assertEqual(moverse.nombre_con_articulo(TIERRA.replace('Aldea Aurora', 'Centro de Mitopía')), 'del Centro de Mitopía')
 
     def test_la_caja_del_mapa_del_sitio_lista_cada_lugar_con_lo_que_hay(self):
         caja = moverse.caja_de_lugares('aurora', 'de Aldea Aurora', 'ciudad-aurora.html', moverse.lugares_del_mapa(TIERRA))
@@ -158,11 +158,11 @@ class LaTablaDeTiras(unittest.TestCase):
 
     def test_una_tierra_sin_la_lista_de_lugares_bajo_su_mapa_es_un_error_que_dice_cual(self):
         with self.assertRaisesRegex(parches.ParcheNoAplica, 'ciudad-aurora.html'):
-            moverse.arregla_las_tierras(self.sitio, {'tiras': {'ciudad-*.html': [['c.html', 'C']]}, 'nombre_con_articulo': {}, 'accesos': ACCESOS})
+            moverse.arregla_las_tierras(self.sitio, {'tiras': {'ciudad-*.html': [['c.html', 'C']]}, 'accesos': ACCESOS})
 
     def test_arreglar_una_tierra_dos_veces_deja_lo_mismo(self):
         self.sitio.escribe('ciudad-aurora.html', TIERRA)
-        de_las_tierras = {'tiras': {'ciudad-*.html': [['c.html', 'C']]}, 'nombre_con_articulo': {}, 'accesos': ACCESOS}
+        de_las_tierras = {'tiras': {'ciudad-*.html': [['c.html', 'C']]}, 'accesos': ACCESOS}
         cajas = moverse.arregla_las_tierras(self.sitio, de_las_tierras)
         una_vez = self.sitio.lee('ciudad-aurora.html')
         self.assertIn('class="mas-lugares"', una_vez)

@@ -21,7 +21,7 @@ const DEDO = 44;                          // pixeles que debe medir lo que se to
 const DONDE_EMPEZABA_EL_CONTENIDO = 370;  // en la v26.7, a 390 px de ancho
 const LA_FRANJA = 66;                     // a 390 px de ancho: la del tema principal, Bosque dorado, mide 65
 const MAXIMO_EN_LA_TIRA = 6;              // cinco destinos y, en las tierras del celular, su Aventura y su puesto
-const PESTANAS = { conCuenta: ['Inicio', 'Criatura', 'Mochila', 'Mapa', 'Menú'], deVisita: ['Inicio', 'Mapa', 'Juegos', 'Entrar', 'Menú'] };
+const PESTANAS = { conCuenta: ['Inicio', 'Mitpet', 'Mochila', 'Mapa', 'Menú'], deVisita: ['Inicio', 'Mapa', 'Juegos', 'Entrar', 'Menú'] };
 const SECCIONES_DEL_MENU = 8;
 const TIERRAS = 9;
 const PREMIO_DE_UN_PASO = 2000, PREMIO_DEL_FINAL = 10000;
@@ -133,7 +133,7 @@ async function revisaLaCabecera(navegador) {
   revisa(!(await seVe(pagina, '#tira')), 'en celular el listón de ocho menús ya no va arriba');
   revisa((await mide(pagina, '.estandarte')).alto <= LA_FRANJA, `fuera de la portada el estandarte es una franja: ${JSON.stringify(await mide(pagina, '.estandarte'))}`);
   revisa(barra && iguales(barra.pestanas, PESTANAS.conCuenta), `la barra de abajo lleva a ${PESTANAS.conCuenta.join(', ')}: ${JSON.stringify(barra)}`);
-  revisa(barra && iguales(barra.encendidas, ['Criatura']), `en el perfil queda encendida «Criatura»: ${JSON.stringify(barra && barra.encendidas)}`);
+  revisa(barra && iguales(barra.encendidas, ['Mitpet']), `en el perfil queda encendida «Mitpet»: ${JSON.stringify(barra && barra.encendidas)}`);
   revisa(barra && barra.pegadaAbajo && barra.chica >= DEDO, `la barra va pegada abajo y el dedo alcanza cada pestaña: ${JSON.stringify(barra)}`);
   revisa(await sinDesbordar(pagina), 'el perfil no se desborda a lo ancho');
   revisa(iguales(await loQueTapaElEstandarte(pagina), []), `el estandarte no tapa nada de lo que sigue: ${JSON.stringify(await loQueTapaElEstandarte(pagina))}`);

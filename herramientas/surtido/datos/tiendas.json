@@ -148,7 +148,7 @@
   {"clave": "heroes-puerto-viejo", "nombre": "Puerto Viejo", "tierra": "heroes", "tendero": "",
    "pagina": "puesto.html", "lema": "pescado, fruta, pan y bebidas del muelle", "escena": "int-heroes-puerto-viejo", "forma": "tienda",
    "propios": ["fresco", "pan", "galleta", "dulce", "bebida", "mar"], "comunes": ["fresco", "mar"]},
-  {"clave": "puesto-heroes", "nombre": "Puesto de Ciudad de los Héroes", "tierra": "heroes", "tendero": "",
+  {"clave": "puesto-heroes", "nombre": "Puesto de la Ciudad de los Héroes", "tierra": "heroes", "tendero": "",
    "pagina": "puesto.html", "lema": "capas, alas, joyas y artesanías", "escena": "", "forma": "tienda",
    "propios": [], "comunes": [],
    "puesto": true},

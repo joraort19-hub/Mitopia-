@@ -26,9 +26,9 @@
     if (!t) return "—"; var s = (Date.now() - new Date(t).getTime()) / 1000;
     if (s < 90) return "ahora"; if (s < 3600) return "hace " + Math.round(s / 60) + " min"; if (s < 86400) return "hace " + Math.round(s / 3600) + " h";
     if (s < 86400 * 30) return "hace " + Math.round(s / 86400) + (Math.round(s / 86400) === 1 ? " día" : " días");
-    return new Date(t).toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" });
+    return MITOPIA_VOZ.diaCorto(t);
   }
-  function fecha(t) { return t ? new Date(t).toLocaleString("es-MX", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "—"; }
+  function fecha(t) { return MITOPIA_VOZ.enTabla(t) || "—"; }
   function nombreObj(t, k) { var x = t === "acc" ? (D.acc || {})[k] : t === "pin" ? (D.pin || {})[k] : (D.com || {})[k]; return x ? x[0] : k; }
   function nombreJuego(j) { var a = document.querySelector('a[href="juego-' + j + '.html"]'); return a ? a.textContent.trim() : j; }
   function aviso(t, mal) { var a = document.getElementById("aviso"); if (!a) return; a.textContent = t; a.hidden = false; a.classList.toggle("mal", !!mal); }
@@ -210,7 +210,7 @@
     rpc("adm_jugador", { p_id: id }).then(function (d) {
       ficha.innerHTML = ""; var pf = d.perfil || {}, pa = d.partida, su = d.suspension;
       var cab = h("div", { class: "mn-ficha-cab" }, [retrato(pf.criatura, 84), h("div", null, [h("h3", { text: pf.nick || "?" }),
-        h("p", { text: "Nivel " + (pf.nivel || 1) + " · " + (pf.criaturas || 0) + (pf.criaturas === 1 ? " criatura" : " criaturas") + " · entró " + cuando(pf.creado) + " · visto " + cuando(pf.visto) }),
+        h("p", { text: "Nivel " + (pf.nivel || 1) + " · " + (pf.criaturas || 0) + (pf.criaturas === 1 ? " Mitpet" : " Mitpets") + " · entró " + cuando(pf.creado) + " · visto " + cuando(pf.visto) }),
         pf.lema ? h("p", { class: "nota", text: "«" + pf.lema + "»" }) : null]), boton("Cerrar", "gris", function () { ficha.hidden = true; })]);
       ficha.appendChild(cab);
       var dos = h("div", { class: "dos" });
@@ -218,7 +218,7 @@
       if (pa) {
         c1.cuerpo.appendChild(h("ul", { class: "mn-datos" }, [h("li", null, [h("b", { text: num(pa.mitopuntos) }), " Mitopuntos"]), h("li", null, [h("b", { text: num(pa.boveda || 0) }), " en la bóveda del banco"]),
           h("li", null, [h("b", { text: num(pa.comida) }), " comidas en la mochila"]), h("li", null, [h("b", { text: num(pa.accesorios) }), " accesorios"]),
-          h("li", { text: "Criaturas: " + ((pa.criaturas || []).map(function (c) { return c.nombre + " (" + ((D.esp || {})[c.especie] || [c.especie])[0] + ")"; }).join(", ") || "ninguna") }),
+          h("li", { text: "Mitpets: " + ((pa.criaturas || []).map(function (c) { return c.nombre + " (" + ((D.esp || {})[c.especie] || [c.especie])[0] + ")"; }).join(", ") || "ninguna") }),
           h("li", { class: "nota", text: "Guardada " + cuando(pa.actualizado) + " desde " + (pa.dispositivo || "?") + " · versión " + pa.version })]));
       } else c1.cuerpo.appendChild(h("p", { text: "Todavía no guarda su partida en la nube." }));
       dos.appendChild(c1);
@@ -482,7 +482,7 @@
         if (!cs.length) { copias.appendChild(h("p", { class: "nota", text: "Todavía no hay copias. Se toma una al día, la primera vez que guarda." })); return; }
         copias.appendChild(h("ul", { class: "mn-mini" }, cs.map(function (x) {
           var deCuando = (x.motivo === "diaria" ? "Como estaba el " : "Antes de regresarla el ") + fecha(x.tomada);
-          return h("li", null, [h("b", { text: deCuando }), " · " + num(x.mitopuntos) + " MP · nivel " + (x.nivel || 1) + " · " + x.criaturas + (x.criaturas === 1 ? " criatura" : " criaturas") + " · " + num(x.comida) + " comidas · " + num(x.accesorios) + " accesorios ",
+          return h("li", null, [h("b", { text: deCuando }), " · " + num(x.mitopuntos) + " MP · nivel " + (x.nivel || 1) + " · " + x.criaturas + (x.criaturas === 1 ? " Mitpet" : " Mitpets") + " · " + num(x.comida) + " comidas · " + num(x.accesorios) + " accesorios ",
             boton("Regresar a esta…", "gris", function () { regresa(x, deCuando); })]);
         })));
       }).catch(function (e) { fallo(copias, e); });

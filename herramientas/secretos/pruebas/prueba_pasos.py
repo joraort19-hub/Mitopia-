@@ -77,12 +77,10 @@ class LasPaginas(unittest.TestCase):
         self.assertIn('<div id="secretos-dyn">', album)
         self.assertNotIn('hallazgos-dyn', album)
 
-    def test_las_entradas_no_se_duplican(self):
-        for archivo, cambio in (('ayuda.html', paginas.en_la_ayuda), ('sitio.html', paginas.en_el_mapa_del_sitio)):
-            una = cambio(SITIO.lee(archivo))
-            with self.subTest(archivo):
-                self.assertEqual(cambio(una), una)
-                self.assertIn('secretos.html', una)
+    def test_la_entrada_de_la_ayuda_no_se_duplica(self):
+        una = paginas.en_la_ayuda(SITIO.lee('ayuda.html'))
+        self.assertEqual(paginas.en_la_ayuda(una), una)
+        self.assertIn('secretos.html', una)
 
     def test_el_menu_lleva_al_album(self):
         marco = SITIO.lee(SITIO.unico('marco.*.js'))

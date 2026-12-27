@@ -60,7 +60,7 @@ export function atrapar(J, cfg) {
   const { sorteo } = J, reglas = J.ajusta({ ...LLUVIA, maxMalos: cfg.maxMalos ?? LLUVIA.maxMalos });
 
   J.ent.on((evento) => { if (evento.tipo === 'toque' && J.jugando) meta = evento.nx * MEDIO_ANCHO; });
-  J.ayuda('Mueve a tu criatura con el dedo, el ratón o las flechas');
+  J.ayuda('Mueve a tu Mitpet con el dedo, el ratón o las flechas');
   // Para las pruebas: tocar la pantalla justo debajo de lo bueno que esté más cerca del suelo, si se llega sin pasar
   // por donde haya peligro (algo malo que esté por caer, lo que queme en el suelo); si está en peligro, hacerse a un lado.
   J.bot = () => {

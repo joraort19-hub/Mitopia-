@@ -31,7 +31,6 @@ class Pagina(NamedTuple):
     titulo: str
     descripcion: str
     palabras: str             # con las que la encuentra el buscador, en minúsculas y sin acentos
-    en_el_mapa_tras: str      # el renglón del Mapa del sitio al que sigue
 
     @property
     def tipo(self) -> str:
@@ -40,11 +39,11 @@ class Pagina(NamedTuple):
 
 PAGINAS = (
     Pagina('privacidad.html', 'Aviso de privacidad', 'Qué guarda Mitopía, para qué, quién lo ve y cómo se borra',
-           'aviso de privacidad datos personales servidor arco borrar cuenta', 'reglamento.html'),
+           'aviso de privacidad datos personales servidor arco borrar cuenta'),
     Pagina('terminos.html', 'Términos de uso', 'El trato entre tú y Mitopía, en palabras claras',
-           'terminos de uso y condiciones edad permiso licencia dibujos derechos', 'privacidad.html'),
+           'terminos de uso y condiciones edad permiso licencia dibujos derechos'),
     Pagina('familias.html', 'Mitopía para familias', 'Lo que mamás, papás y quienes cuidan quieren saber antes de decir que sí',
-           'mitopia para familias mamas papas padres madres tutores seguridad edad anuncios cuidado', 'terminos.html'),
+           'mitopia para familias mamas papas padres madres tutores seguridad edad anuncios cuidado'),
 )
 
 EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
@@ -140,9 +139,7 @@ def ejecuta(opciones) -> None:
         sitio.escribe(pagina.archivo, la_pagina(molde, pagina))
         sitio.cambia(sitio.unico('catalogo.*.js'),
                      lambda guion, pagina=pagina: catalogo.con_pagina(guion, pagina.archivo, pagina.titulo, pagina.palabras))
-        sitio.cambia(mapa_del_sitio.PAGINA, lambda html, pagina=pagina: mapa_del_sitio.con_pagina(
-            html, pagina.archivo, pagina.titulo, pagina.en_el_mapa_tras))
-    sitio.cambia(mapa_del_sitio.PAGINA, lambda html: mapa_del_sitio.con_la_cuenta(html, sitio))
+    mapa_del_sitio.al_dia(sitio)
     sitio.cambia('portal.js', lambda texto: parches.aplica_cambios(texto, EN_EL_PORTAL))
     sitio.cambia(sitio.unico('marco.*.js'), lambda texto: parches.aplica_cambios(texto, EN_EL_MARCO))
     sitio.cambia('en-linea.js', sin_el_retoque)

@@ -6,7 +6,6 @@ import unittest
 from comun import catalogo
 
 import cambios
-from cambios import reglamento
 
 from pruebas.copia_del_sitio import RAIZ_DEL_SITIO, ConLosPasos
 
@@ -39,14 +38,6 @@ class LaPagina(ConLosPasos):
 
     def test_el_buscador_lo_encuentra(self):
         self.assertIn('reglamento.html', str(catalogo.lee(self.sitio.lee(self.sitio.unico('catalogo.*.js')))))
-
-
-class LaCuentaDelMapaDelSitio(unittest.TestCase):
-    def test_suma_una_pagina_una_sola_vez(self):
-        antes = ('Todas las páginas de Mitopía (148). <li><a href="reabastecimiento.html">Guía de reabastecimiento</a></li>')
-        una = reglamento.en_el_mapa_del_sitio(antes)
-        self.assertIn('(149)', una)
-        self.assertEqual(reglamento.en_el_mapa_del_sitio(una), una)
 
 
 if __name__ == '__main__':

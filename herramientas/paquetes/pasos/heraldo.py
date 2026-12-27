@@ -4,7 +4,8 @@
  · ``heraldo-AAAA-MM.html`` guarda las de un mes, por día y plegadas: es el archivo, y nada se borra de ahí.
  · ``novedades.html`` dice qué trajo cada versión, en un renglón, con enlace a su noticia.
 
-``al_dia`` deja las tres al corriente a partir de lo que haya en el sitio. La corre el cierre de cada versión, después de
+``al_dia`` deja las tres al corriente a partir de lo que haya en el sitio, y dice las fechas como en todo Mitopía
+(«27 de diciembre, 2:55 p. m.»). La corre el cierre de cada versión, después de
 poner su noticia, así que nadie tiene que ordenar nada a mano. Se puede correr varias veces.
 
 El título y el resumen de cada versión salen de su noticia (el titular y la entrada). Los que se entienden mejor con otras
@@ -13,29 +14,28 @@ está en ``datos/versiones-anteriores.json``.
 """
 import itertools
 import re
-from datetime import date
 from typing import NamedTuple
 
-from comun import datos, parches
+from comun import datos, fechas, parches
 from comun.sitio import Sitio
 from pasos import paginas
 
-NOTICIAS, NOVEDADES = 'noticias.html', 'novedades.html'
+NOTICIAS, NOVEDADES, PORTADA = 'noticias.html', 'novedades.html', 'index.html'
 MESES = 'heraldo-*.html'
 AL_MANIFIESTO = (NOVEDADES, MESES)
 EN_NOTICIAS = 6                                     # las que se leen completas en noticias.html
 PRIMERA_CON_NOTICIA = (22, 1)                       # desde esta versión, cada una tiene su noticia
 ETAPAS_JUNTAS = 17                                  # hasta esta, las versiones van juntas en un solo grupo
 
-_DIAS = ('lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo')
-_LOS_MESES = ('enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre',
-              'noviembre', 'diciembre')
+# Cuándo salió una noticia: como la escribe su plantilla («2026-12-27</time> a las 14:55 HM») y como se lee («27 de diciembre, 2:55 p. m.»).
+_CUANDO_DE_LA_PLANTILLA = re.compile(r'<time data-fecha="([\d-]+)">[^<]*</time> a las ([\d:]+) HM')
+_CUANDO_SE_LEE = '<time data-fecha="%s" datetime="%sT%s">%s, %s</time>'
 
 # Una noticia como la pone el cierre, y la misma ya archivada en la página de su mes.
 _NOTICIA = re.compile(
     r'<article class="noticia (?P<tema>[\w-]+)" id="(?P<id>n\d+-\d+)"><div class="noticia-cab">(?P<cara>.*?)'
-    r'<div><h3>(?P<titulo>.*?)</h3><small>Publicado por <b>(?P<firma>.*?)</b> el <time data-fecha="(?P<fecha>[\d-]+)">[^<]*'
-    r'</time> a las (?P<hora>[\d:]+) HM</small></div><button class="meg".*?</button></div>'
+    r'<div><h3>(?P<titulo>.*?)</h3><small>Publicado por <b>(?P<firma>.*?)</b> el <time data-fecha="(?P<fecha>[\d-]+)" '
+    r'datetime="[\d-]+T(?P<hora>[\d:]+)">[^<]*</time></small></div><button class="meg".*?</button></div>'
     r'<div class="noticia-cuerpo">(?P<cuerpo>.*?)</div></article>', re.S)
 _ARCHIVADA = re.compile(
     r'<article class="archivada (?P<tema>[\w-]+)" id="(?P<id>n\d+-\d+)"><details><summary>(?P<cara>.*?)'
@@ -99,23 +99,24 @@ def archivo_del_mes(mes: str) -> str:
 
 def nombre_del_mes(mes: str) -> str:
     anio, numero = mes.split('-')
-    return '%s de %s' % (_LOS_MESES[int(numero) - 1].capitalize(), anio)
-
-
-def _nombre_del_dia(fecha: str) -> str:
-    dia = date.fromisoformat(fecha)
-    return '%s %d de %s' % (_DIAS[dia.weekday()].capitalize(), dia.day, _LOS_MESES[dia.month - 1])
+    return '%s de %s' % (fechas.MESES[int(numero) - 1].capitalize(), anio)
 
 
 def _cuantas(numero: int, una: str, varias: str) -> str:
     return '1 ' + una if numero == 1 else '%d %s' % (numero, varias)
 
 
+def con_las_fechas_dichas(pagina: str) -> str:
+    """La página con la fecha de cada noticia como se lee. Las que ya estaban así no cambian."""
+    return _CUANDO_DE_LA_PLANTILLA.sub(
+        lambda cuando: _CUANDO_SE_LEE % (cuando[1], cuando[1], cuando[2], fechas.dia(cuando[1]), fechas.hora(cuando[2])), pagina)
+
+
 # ---------- leer lo que hay ----------
 def las_noticias(pagina: str) -> list[Noticia]:
     """Las noticias de una página, archivadas o no. Si alguna no tiene la forma esperada, falla: no se pierde en silencio."""
     leidas = []
-    for articulo in _UN_ARTICULO.finditer(pagina):
+    for articulo in _UN_ARTICULO.finditer(con_las_fechas_dichas(pagina)):
         partes = _NOTICIA.match(articulo.group(0)) or _ARCHIVADA.match(articulo.group(0))
         if not partes:
             raise parches.ParcheNoAplica('una noticia no tiene la forma esperada: %s…' % articulo.group(0)[:120])
@@ -135,16 +136,17 @@ def todas(sitio: Sitio) -> list[Noticia]:
 # ---------- la página de un mes ----------
 def _archivada(noticia: Noticia) -> str:
     return ('<article class="archivada %(tema)s" id="%(id)s"><details><summary>%(cara)s<h3>%(titulo)s</h3><small><b>%(firma)s</b> · '
-            '<time datetime="%(fecha)sT%(hora)s">%(hora)s</time></small></summary><div class="archivada-cuerpo">%(cuerpo)s'
+            '<time datetime="%(fecha)sT%(hora)s">%(se_dice)s</time></small></summary><div class="archivada-cuerpo">%(cuerpo)s'
             '<p class="archivada-gusta"><button class="meg" data-post="%(id)s" aria-label="Me gusta"><i class="ic ic-corazon" '
-            'aria-hidden="true"></i><span>0</span></button></p></div></details></article>' % noticia._asdict())
+            'aria-hidden="true"></i><span>0</span></button></p></div></details></article>'
+            % {**noticia._asdict(), 'se_dice': fechas.hora(noticia.hora)})
 
 
 def _los_dias(noticias: list[Noticia]) -> str:
     dias = []
     for fecha, del_dia in itertools.groupby(noticias, key=lambda noticia: noticia.fecha):
         dias.append('<h2 class="dia"><span>%s</span></h2>\n%s'
-                    % (_nombre_del_dia(fecha), '\n'.join(_archivada(noticia) for noticia in del_dia)))
+                    % (fechas.dia_de_la_semana(fecha), '\n'.join(_archivada(noticia) for noticia in del_dia)))
     return '\n'.join(dias)
 
 
@@ -240,6 +242,8 @@ def pagina_de_novedades(molde: str, entregas: list[Entrega]) -> str:
 
 def al_dia(sitio: Sitio) -> int:
     """Reparte las noticias en sus meses y rehace novedades.html. Devuelve cuántas noticias hay en total."""
+    for pagina in filter(sitio.existe, (NOTICIAS, PORTADA)):
+        sitio.cambia(pagina, con_las_fechas_dichas)
     noticias = todas(sitio)
     por_mes = {mes: list(del_mes) for mes, del_mes in itertools.groupby(noticias, key=lambda noticia: noticia.mes)}
     sitio.cambia(NOTICIAS, lambda pagina: con_las_mas_nuevas(pagina, {una.id for una in noticias[:EN_NOTICIAS]}, por_mes))

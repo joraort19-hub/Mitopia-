@@ -17,7 +17,7 @@ import re
 
 from comun import parches
 from comun.sitio import Sitio
-from pasos import paginas
+from pasos import mapa_del_sitio, paginas
 
 from cambios import dato, recurso
 from cambios.modulos import CARPETA_EN_EL_SITIO, PATRON_DEL_CATALOGO
@@ -46,10 +46,6 @@ ENTRADAS = (
 ENLACES = (
     ('expediciones.html', '«Tus tesoros» en el «Ir a» de Expediciones', DESPUES,
      '<a href="expediciones.html" aria-current="page">Expediciones</a>', '<a href="tesoros.html">Tus tesoros</a>'),
-    ('sitio.html', 'las cuatro páginas en el mapa del sitio', DESPUES,
-     '<li><a href="expediciones.html">Expediciones</a></li>',
-     '<li><a href="tesoros.html">Tus tesoros</a></li><li><a href="resonancias.html">Libro de resonancias</a></li>'
-     '<li><a href="duelo.html">Duelo de tesoros</a></li><li><a href="botellas.html">Botellas al mar</a></li>'),
 )
 
 # Lo que la Ayuda dice del medidor de hoy: el premio diario del Duelo entra a él; el de la primera vez, no.
@@ -128,5 +124,6 @@ def ejecuta(opciones) -> None:
     cambios += [(archivo, sitio.cambia(archivo, lambda pagina, d=donde, a=ancla, n=nuevo: _pon_junto(pagina, d, a, n)))
                 for archivo, _, donde, ancla, nuevo in ENLACES]
     cambios.append((PAGINA_DE_AYUDA, sitio.cambia(PAGINA_DE_AYUDA, lambda pagina: parches.aplica_cambios(pagina, EN_LA_AYUDA_DEL_MEDIDOR))))
+    cambios.append((mapa_del_sitio.PAGINA, mapa_del_sitio.al_dia(sitio)))
     cambiados = sorted({archivo for archivo, cambio in cambios if cambio})
     print('paginas: %d archivos cambiados%s' % (len(cambiados), ': ' + ', '.join(cambiados) if cambiados else ' (todo estaba al día)'))

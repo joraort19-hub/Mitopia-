@@ -71,8 +71,16 @@ class PorMeses(ConUnSitio):
         self.assertNotIn('heraldo.js', self.sitio.lee('heraldo-2026-12.html'))
         self.assertIn('data-pagina="heraldo" data-id="2026-12"', self.sitio.lee('heraldo-2026-12.html'))
 
+    def test_la_fecha_y_la_hora_se_leen_como_en_todo_el_sitio(self):
+        self.sitio.escribe('index.html', noticia('n28-0', '2027-01-02', hora='14:05'))
+        heraldo.al_dia(self.sitio)
+        self.assertIn('<time data-fecha="2027-01-02" datetime="2027-01-02T14:05">2 de enero, 2:05\u00a0p.\u00a0m.</time></small>',
+                      self.sitio.lee('index.html'))
+        self.assertIn('datetime="2027-01-02T10:00">2 de enero, 10:00\u00a0a.\u00a0m.</time></small>', self.sitio.lee('noticias.html'))
+        self.assertIn('<time datetime="2027-01-02T10:00">10:00\u00a0a.\u00a0m.</time>', self.sitio.lee('heraldo-2027-01.html'))
+
     def test_una_noticia_con_otra_forma_detiene_el_paso_en_lugar_de_perderse(self):
-        self.sitio.cambia('noticias.html', lambda html: html.replace(' HM</small>', '</small>', 1))
+        self.sitio.cambia('noticias.html', lambda html: html.replace('</time></small>', '</time>, más o menos</small>', 1))
         with self.assertRaises(parches.ParcheNoAplica):
             heraldo.al_dia(self.sitio)
 

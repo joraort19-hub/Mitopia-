@@ -95,7 +95,7 @@
   /* El aviso del respaldo no pregunta nada para seguir jugando: la partida de la nube ya está puesta. */
   function resumen(S) {
     var criaturas = (S.pets || []).length;
-    return "nivel " + (S.level || 1) + ", " + Number(S.coins || 0).toLocaleString("es-MX") + " Mitopuntos y " + criaturas + (criaturas === 1 ? " criatura" : " criaturas");
+    return "nivel " + (S.level || 1) + ", " + Number(S.coins || 0).toLocaleString("es-MX") + " Mitopuntos y " + criaturas + (criaturas === 1 ? " Mitpet" : " Mitpets");
   }
   function recupera(L, r) {
     var meta = lee(metaK()) || { v: 0 };

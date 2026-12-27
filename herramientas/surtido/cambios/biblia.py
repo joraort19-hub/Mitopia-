@@ -89,7 +89,7 @@ def ejecuta(opciones) -> None:
     for archivo in (GUION, HOJA):
         sitio.escribe(archivo, recurso(archivo))
     sitio.escribe(PAGINA, pagina(sitio))
-    sitio.cambia(mapa_del_sitio.PAGINA, lambda mapa: mapa_del_sitio.con_la_cuenta(mapa, sitio))
+    mapa_del_sitio.al_dia(sitio)
     sitio.cambia('portal.js', con_la_puerta)
     sitio.cambia(sitio.unico('catalogo.*.js'), lambda guion: catalogo.con_pagina(guion, PAGINA, textos['pagina']['titulo'], sin_acentos('%(titulo)s %(palabras)s' % textos['pagina'])))
     sitio.cambia(sitio.unico('datos.[0-9a-f]*.js'), lambda guion: catalogo.con_la_clave_de_la_copia(guion, dato('version')['version']))

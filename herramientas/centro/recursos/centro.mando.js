@@ -121,7 +121,7 @@
         if (!cs.length) { copias.appendChild(h("p", { class: "nota", text: "Todavía no hay copias. Se toma una al día, la primera vez que guarda." })); return; }
         copias.appendChild(h("ul", { class: "mn-mini" }, cs.map(function (x) {
           var deCuando = (x.motivo === "diaria" ? "Como estaba el " : "Antes de regresarla el ") + fecha(x.tomada);
-          return h("li", null, [h("b", { text: deCuando }), " · " + num(x.mitopuntos) + " MP · nivel " + (x.nivel || 1) + " · " + x.criaturas + (x.criaturas === 1 ? " criatura" : " criaturas") + " · " + num(x.comida) + " comidas · " + num(x.accesorios) + " accesorios ",
+          return h("li", null, [h("b", { text: deCuando }), " · " + num(x.mitopuntos) + " MP · nivel " + (x.nivel || 1) + " · " + x.criaturas + (x.criaturas === 1 ? " Mitpet" : " Mitpets") + " · " + num(x.comida) + " comidas · " + num(x.accesorios) + " accesorios ",
             boton("Regresar a esta…", "gris", function () { regresa(x, deCuando); })]);
         })));
       }).catch(function (e) { fallo(copias, e); });
