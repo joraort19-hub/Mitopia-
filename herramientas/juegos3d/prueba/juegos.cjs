@@ -8,7 +8,7 @@
 // Sin --webgpu los juegos corren por WebGL2; con él, por WebGPU (sobre Vulkan por software).
 // Con --talento cada juego se juega con una criatura del talento que le conviene y el vínculo al máximo: además
 // de lo anterior, se revisa que el talento cuente (grado mejorado), que su chip se vea y que deje su estela.
-const { JUEGOS, abreNavegador, abreJuego } = require('./arnes.cjs');
+const { JUEGOS, SIN_BOT, abreNavegador, abreJuego, juegaElBot } = require('./arnes.cjs');
 const TALENTOS = require('../src/datos/talentos.json');
 
 const LLAMADAS_MAXIMAS = 100;      // presupuesto por cuadro, con sombras y resplandor
@@ -34,27 +34,11 @@ function opcion(nombre, porOmision) {
   return i > 0 ? process.argv[i + 1] : porOmision;
 }
 
-/** Lo que el bot del juego propone hacer ahora (o 'sin bot' si el juego no trae uno). */
-const PREGUNTA_AL_BOT = () => {
-  const J = window.__mj && window.__mj.J;
-  if (!J || !J.jugando) return null;
-  if (!J.bot) return 'sin bot';
-  const jugada = J.bot();
-  if (!jugada) return null;
-  if (jugada.p) { const enPantalla = J.m.aPantalla(jugada.p); return { x: enPantalla.x, y: enPantalla.y, manten: !!jugada.manten }; }
-  return jugada;
-};
-
+/** Una jugada: la del bot del juego o, si el juego no trae bot, una tecla o un toque al azar. */
 async function unaJugada(pagina) {
-  const jugada = await pagina.evaluate(PREGUNTA_AL_BOT);
-  if (jugada === 'sin bot') {
-    if (Math.random() < 0.6) await pagina.keyboard.press(TECLAS_AL_AZAR[Math.floor(Math.random() * TECLAS_AL_AZAR.length)]);
-    else await pagina.mouse.click(40 + Math.random() * (ANCHO - 80), 80 + Math.random() * (ALTO - 120));
-  } else if (jugada && jugada.manten) { await pagina.mouse.move(jugada.x, jugada.y); await pagina.mouse.down(); }
-  else if (jugada && jugada.x != null) await pagina.mouse.click(jugada.x, jugada.y);
-  else if (jugada && jugada.k) await pagina.keyboard.press('Space');
-  else if (jugada && jugada.baja) { await pagina.mouse.move(ANCHO / 2, ALTO / 2); await pagina.mouse.down(); }
-  else if (jugada && jugada.sube) await pagina.mouse.up();
+  if ((await juegaElBot(pagina)) !== SIN_BOT) return;
+  if (Math.random() < 0.6) await pagina.keyboard.press(TECLAS_AL_AZAR[Math.floor(Math.random() * TECLAS_AL_AZAR.length)]);
+  else await pagina.mouse.click(40 + Math.random() * (ANCHO - 80), 80 + Math.random() * (ALTO - 120));
 }
 
 /** Juega hasta que la partida termina. Devuelve el resultado y el máximo de llamadas de dibujo que se vio. */

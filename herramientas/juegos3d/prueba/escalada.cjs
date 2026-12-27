@@ -9,7 +9,7 @@
 //     Los pisos de verdad, uno por juego y con su duración real: el bot de cada juego intenta la meta y se anota
 //     cuántas veces la logra y cuánto tiempo le sobra. Sirve para afinar datos/escalada.json. Un piso que el bot no
 //     logra ni una vez cuenta como falla.
-const { JUEGOS, abreNavegador, abreJuego, esperaElJuego } = require('./arnes.cjs');
+const { JUEGOS, abreNavegador, abreJuego, esperaElJuego, juegaElBot } = require('./arnes.cjs');
 const PISOS = require('../src/datos/escalada.json').pisos;
 
 const DIA = '2026-12-26';
@@ -155,25 +155,6 @@ async function escaladaGuiada(navegador, { compilado, webgpu }) {
 
 // ------------------------------------------------------------ los pisos de verdad, con el bot de cada juego
 
-const PREGUNTA_AL_BOT = () => {
-  const J = window.__mj && window.__mj.J;
-  if (!J || !J.jugando || !J.bot) return null;
-  const jugada = J.bot();
-  if (!jugada) return null;
-  if (jugada.p) { const enPantalla = J.m.aPantalla(jugada.p); return { x: enPantalla.x, y: enPantalla.y, manten: !!jugada.manten }; }
-  return jugada;
-};
-
-async function unaJugada(pagina) {
-  const jugada = await pagina.evaluate(PREGUNTA_AL_BOT);
-  if (!jugada) return;
-  if (jugada.manten) { await pagina.mouse.move(jugada.x, jugada.y); await pagina.mouse.down(); }
-  else if (jugada.x != null) await pagina.mouse.click(jugada.x, jugada.y);
-  else if (jugada.k) await pagina.keyboard.press('Space');
-  else if (jugada.baja) { await pagina.mouse.move(ANCHO / 2, ALTO / 2); await pagina.mouse.down(); }
-  else if (jugada.sube) await pagina.mouse.up();
-}
-
 /** Juega el mismo piso varias veces seguidas (la escalada sigue mientras no junte tres fallos). */
 async function pisoDeVerdad(navegador, juego, { compilado, intentos }) {
   const { pagina, errores, cierra } = await abreJuego(navegador, {
@@ -186,7 +167,7 @@ async function pisoDeVerdad(navegador, juego, { compilado, intentos }) {
       await esperaElJuego(pagina);
       const limite = Date.now() + 240000;
       for (;;) {
-        await unaJugada(pagina);
+        await juegaElBot(pagina);
         const visto = await pagina.evaluate(() => ({ estado: window.__mj.estado, error: window.__mj.error || window.__mj.errorJs, llamadas: window.__mj.medidas().llamadas, pisos: window.__mj.escalada.registro.pisos }));
         llamadas = Math.max(llamadas, visto.llamadas);
         if (visto.error) { error = visto.error; break; }
