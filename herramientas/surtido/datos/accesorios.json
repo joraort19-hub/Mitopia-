@@ -1,0 +1,23 @@
+{
+ "_": "El giro de cada accesorio sale de su nombre: gana la primera regla que lo reconoce (cada una es el arranque del nombre). Si ninguna lo reconoce, el reparto falla: no se adivina. Lo legendario (origen «z» en el catálogo) sale de una en una en la vitrina de su tienda; si solo cabría en un puesto de artesanías, lo trae la caravana de Kiko. Lo que es premio (orígenes «p» y «g:arbol») no se vende.",
+ "de_leyenda": ["z"],
+ "premios": ["p", "g:arbol"],
+ "reglas": [
+  ["botica", "Mortero|Hoz de hierbas|Mochila de herborista|Poción|Frasco|Elixir"],
+  ["magia", "Varita|Libro de hechizos|Bola de cristal|Orbe|Esfera|Halo|Escoba|Sombrero de mago|Sombrero de copa|Atrapasueños|Amuleto|Talismán|Cetro|Cristal flotante|Cubo de runas|Cráneo|Espejo de almas|Lámpara mágica|Llave"],
+  ["jardineria", "Regadera|Pala de jardín|Red de mariposas|Guantes de trabajo|Sombrero de paja|Peineta floral|Abanico de pétalos|Corona de flores|Cesta de picnic"],
+  ["arte", "Paleta de pintor|Bote de pintura|Abanico pintado"],
+  ["papeleria", "Tintero|Pergamino|Mapa|Porta-pergaminos|Sello|Pluma y sello"],
+  ["costura", "Alfiletero|Tijeras|Ovillo"],
+  ["juguetes", "Peluche|Globos|Trompo|Rehilete|Canicas|Balón|Bola de nieve|Dados|Pipa de burbujas|Máscara|Cometa de papel"],
+  ["musica", "Laúd|Arpa|Flauta|Tambor|Maracas|Caja de música|Campanilla|Caracola|Silbato|Cuerno"],
+  ["luces", "Farol|Linterna|Lámpara|Candelabro|Faro"],
+  ["armas", "Escudo|Espada|Daga|Funda con|Guantelete|Arco y carcaj|Aljaba|Navaja|Hoz de luz|Martillo"],
+  ["ropa", "Capa|Bufanda|Botas|Guantes|Paraguas|Abanico|Sombrero"],
+  ["alas", "Alas|Jetpack"],
+  ["mochilas", "Mochila|Cantimplora|Cantarito|Monedero|Baúl|Cofre|Regalo"],
+  ["exploracion", "Brújula|Catalejo|Binoculares|Astrolabio|Lupa|Gafas|Monóculo|Reloj|Caña de pescar"],
+  ["joyas", "Anillo|Corona|Collar|Diadema|Medallón|Candado|Herradura|Trofeo|Huevo|Cáliz|Copa|Rosa|Espejo de mano|Corazón|Relicario|Pluma del fénix"],
+  ["artesania", "Caparazón|Concha|Estandarte|Tetera|Fragmento"]
+ ]
+}

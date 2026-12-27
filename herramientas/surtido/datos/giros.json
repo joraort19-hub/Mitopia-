@@ -1,0 +1,42 @@
+{
+ "_": "Los giros: las clases de producto que una tienda puede vender. «casa» es la tienda que recibe lo de ese giro cuando en la tierra del producto no hay quien lo venda; «puesto» quiere decir el puesto de artesanías de su tierra.",
+ "comida": {
+  "fresco":    {"nombre": "Frutas, verduras y despensa", "casa": "mercado"},
+  "pan":       {"nombre": "Pan", "casa": "pastel"},
+  "galleta":   {"nombre": "Galletas", "casa": "pastel"},
+  "pastel":    {"nombre": "Pasteles y tartas", "casa": "pastel"},
+  "dulce":     {"nombre": "Dulces y caramelos", "casa": "dulce-fabrica-de-caramelos"},
+  "chocolate": {"nombre": "Chocolates", "casa": "cocina"},
+  "te":        {"nombre": "Tés", "casa": "cocina"},
+  "bebida":    {"nombre": "Jugos y bebidas frías", "casa": "comedor"},
+  "helado":    {"nombre": "Helados", "casa": "dulce-heladeria-nube"},
+  "hielo":     {"nombre": "Paletas y raspados", "casa": "aurora-raspados-del-polo"},
+  "gelatina":  {"nombre": "Gelatinas", "casa": "dulce-museo-de-gelatina"},
+  "guiso":     {"nombre": "Platillos", "casa": "comedor"},
+  "sopa":      {"nombre": "Sopas", "casa": "comedor"},
+  "mar":       {"nombre": "Pescados y mariscos", "casa": "coralina-fonda-de-las-algas"},
+  "flores":    {"nombre": "Flores y néctares", "casa": "jardin"},
+  "manjar":    {"nombre": "Manjares de leyenda", "casa": "bazar"}
+ },
+ "accesorio": {
+  "magia":       {"nombre": "Objetos mágicos", "casa": "boutique"},
+  "juguetes":    {"nombre": "Juguetes", "casa": "juegos"},
+  "musica":      {"nombre": "Instrumentos", "casa": "cempasuchil-mariachi-del-mas-alla"},
+  "luces":       {"nombre": "Faroles y lámparas", "casa": "caldera-faroles-de-chispa"},
+  "armas":       {"nombre": "Escudos y espadas", "casa": "draco-forja-de-cristales"},
+  "ropa":        {"nombre": "Capas y abrigos", "casa": "puesto"},
+  "costura":     {"nombre": "Costura", "casa": "caldera-sastreria-de-tuercas"},
+  "jardineria":  {"nombre": "Jardinería", "casa": "jardin"},
+  "arte":        {"nombre": "Materiales de arte", "casa": "pinceles"},
+  "botica":      {"nombre": "Botica", "casa": "curiosidades"},
+  "papeleria":   {"nombre": "Papelería, pergaminos y mapas", "casa": "biblioteca"},
+  "alas":        {"nombre": "Alas", "casa": "puesto"},
+  "mochilas":    {"nombre": "Mochilas y bolsas", "casa": "puesto"},
+  "joyas":       {"nombre": "Joyas", "casa": "puesto"},
+  "exploracion": {"nombre": "Equipo de explorador", "casa": "coralina-baul-de-las-mareas"},
+  "artesania":   {"nombre": "Artesanías", "casa": "puesto"}
+ },
+ "pincel": {
+  "pincel":      {"nombre": "Pinceles", "casa": "pinceles"}
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "_": "Las piezas del cuarto se venden en la tienda de su familia; si su familia no tiene, en el puesto de su tierra. «piezas» manda sobre la familia.",
+ "familias": {
+  "Jardín, huerto y terraza": "jardin",
+  "Mueblería": "cuarto",
+  "Casa de autor": "cuarto",
+  "Autómatas y juguetes de colección": "cuarto",
+  "Alta cocina de colección": "cuarto",
+  "Instrumentos que suenan": "cuarto"
+ },
+ "piezas": {
+  "n246_carta_grulla_de_san_valentin": "biblioteca",
+  "n246_carroza_de_petalos_de_primaver": "jardin",
+  "n246_pastel_del_aniversario_de_mito": "dulce-villa-dulce",
+  "n246_caldero_de_calabaza_burbujeant": "cempasuchil-botica-de-pociones"
+ }
+}
