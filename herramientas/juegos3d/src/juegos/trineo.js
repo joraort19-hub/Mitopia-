@@ -1,13 +1,13 @@
 // Aldea Aurora · Trineo veloz: una bajada de noche, bajo la aurora, armada como teatro de papel.
 //
 // El escenario son recortes de ilustración (img/teatro/trineo; ver motor/teatro.js). El trineo sigue en 3D.
-import { corredor } from '../plantillas/corredor.js';
+import { alturaDelVuelo, corredor } from '../plantillas/corredor.js';
 import { malla, toon, azar, elige, texCanvas } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { abreTeatro } from '../motor/teatro.js';
 import { cieloConAuroraViva, huella, nevada, nieveQueBrilla } from '../firmas/aurora.js';
 
-export const meta = { titulo: 'Trineo veloz', ayuda: 'Baja la colina nevada: esquiva pinos y muñecos, salta los troncos y junta estrellas.', tiempo: 70, vidas: 3, factor: 14, tope: 30000, musica: [[0, 4, 7, 12, 7, 4, 9, 7], 330, 132] };
+export const meta = { titulo: 'Trineo veloz', ayuda: 'Baja la colina nevada: esquiva pinos y muñecos, salta los troncos y junta estrellas. Las rampas te lanzan por los aires: allá arriba nada te estorba.', tiempo: 70, vidas: 3, factor: 14, tope: 30000, musica: [[0, 4, 7, 12, 7, 4, 9, 7], 330, 132] };
 
 const PIEZAS = ['cielo', 'sierra', 'nieve', 'pino-a', 'pino-b', 'farol', 'tronco', 'muneco-de-nieve', 'roca-nevada', 'estrella'];
 const PINOS = ['pino-a', 'pino-b'];
@@ -25,6 +25,12 @@ const BOSQUE_DE_ATRAS = 0.65;         // de cada 10 pinos del borde, cuántos ll
 const HALO_DE_ESTRELLA = '#ffcf5c';
 const ALTURA_QUE_DEJA_HUELLA = 0.05;  // por encima de esto el trineo va en el aire
 const FAROL = { alto: 3.5, cada: 13, alturaDeLaLlama: 0.83, luz: '#ffb261' };
+/**
+ * La regla propia del trineo: rampas de nieve. Lanzan al trineo por los aires, donde nada le estorba, y dejan una
+ * hilera de estrellas a lo largo del vuelo. `sube` es la inclinación de la losa, en radianes.
+ */
+const RAMPA = { cada: 170, impulso: 13.5, bono: 20, ancho: 1.9, largo: 2.8, grueso: 0.16, sube: 0.3, nieve: '#eef4fc', riel: '#ff6b6b' };
+const NIEVE_DE_LA_RAMPA = { color: ['#ffffff', '#bfe6ff'], n: 18, vel: 5, sube: 2, vida: 0.6, tam: 0.3 };
 
 /** El trineo: dos patines curvos, travesaños y asiento. Va pegado a la criatura. */
 function trineo() {
@@ -37,6 +43,17 @@ function trineo() {
   }
   for (const z of [-0.45, 0.1, 0.6]) g.add(malla('caja', madera, [0, 0.2, z], [0.98, 0.07, 0.3]));
   g.add(malla('caja', toon('#f3e3c4'), [0, 0.26, 0.1], [0.7, 0.06, 0.9]));   // la manta
+  return g;
+}
+
+/** Una rampa: una losa de nieve que sube hacia donde va el trineo, sobre su bloque, con dos rieles de color para verla de lejos. */
+function rampa() {
+  const g = new THREE.Group(), nieve = toon(RAMPA.nieve), riel = toon(RAMPA.riel);
+  const alCentro = (Math.sin(RAMPA.sube) * RAMPA.largo) / 2;   // lo que sube el centro para que la orilla baja toque la pista
+  const inclinada = (pieza) => { pieza.rotation.x = RAMPA.sube; return pieza; };
+  g.add(inclinada(malla('caja', nieve, [0, alCentro, 0], [RAMPA.ancho, RAMPA.grueso, RAMPA.largo])));
+  for (const lado of [-1, 1]) g.add(inclinada(malla('caja', riel, [(lado * RAMPA.ancho) / 2, alCentro + 0.05, 0], [0.12, 0.22, RAMPA.largo])));
+  g.add(malla('caja', nieve, [0, alCentro, -RAMPA.largo / 2 + 0.3], [RAMPA.ancho, alCentro * 2, 0.6]));   // el bloque que la sostiene
   return g;
 }
 
@@ -115,6 +132,17 @@ export async function iniciar(J) {
     animaPremio: (o, t) => { o.rotation.z = Math.sin(t * 4 + o.position.z * 0.5) * 0.28; },
     decorar: (_, lado) => bosque(teatro, lado), decoradoOrientado: true,
     borde: { crear: (_, lado) => farol(teatro, lado), cada: FAROL.cada },
+    especial: {
+      crear: rampa, cada: RAMPA.cada, seQueda: true,
+      vuelo: (distancia, rapidez) => alturaDelVuelo(RAMPA.impulso, distancia / rapidez),
+      alTocar: (_, ruta, punto) => {
+        ruta.lanza(RAMPA.impulso);
+        J.sumar(RAMPA.bono, punto);
+        J.hud.aviso('¡Rampa!', 'oro');
+        J.part.emite(punto, NIEVE_DE_LA_RAMPA);
+        J.anotaRegla('rampa');
+      },
+    },
     extraEscena: () => {
       J.escena.add(
         teatro.telon('cielo', { ...TELON_DEL_CIELO, material: cieloConAuroraViva(teatro.textura('cielo'), teatro.luz) }),

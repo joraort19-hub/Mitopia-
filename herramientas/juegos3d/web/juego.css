@@ -12,6 +12,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 @keyframes late{40%{transform:scale(1.18)}}
 #h-tiempo.urge{background:#ffe1e8;color:#d6336c;animation:late .5s infinite}
 #h-vidas i{color:#ff4f7b;letter-spacing:.3vmin}#h-vidas s{color:#d9cfe0;text-decoration:none}
+/* El letrero propio del juego va al final de la fila: si es largo baja solo a otro renglón y los demás no se mueven. */
+#h-extra{order:1}#h-extra img{width:5.4vmin;height:5.4vmin;object-fit:contain}
 /* el talento con el que se juega: su icono y su nombre, con el color del talento */
 #h-talento{border-color:var(--talento,#fff);font-size:3.4vmin;padding-left:1vmin}
 #h-talento img{width:4.6vmin;height:4.6vmin;display:block}
