@@ -110,6 +110,7 @@ async def puerta(b):
     pend=json.loads(alm.get('s:mitopia_nube_pend') or '{}'); esp=hashlib.sha256('mitopia-nube|luna|Secreta-123'.encode()).hexdigest()
     chk('al entrar, lo que espera a la nube es la contraseña ya derivada (igual que la de siempre)',pend.get('d')==esp and pend.get('n')=='Luna' and 'c' not in pend,pend)
     chk('la contraseña escrita no queda en ningún almacén del navegador','Secreta-123' not in json.dumps(alm),[k for k,v in alm.items() if 'Secreta-123' in v])
+    await pg.wait_for_timeout(800)      # que termine de contestar la entrada anterior
     await pg.fill('#form-entrar [name=nick]','Ñandú Élfico'); await pg.fill('#form-entrar [name=clave]','ñ¿Clave 🎀 larga?')
     await pg.evaluate('localStorage.setItem("mitopia_cuentas",JSON.stringify({Lx2:{uid:"Lx2",nick:"Ñandú Élfico",salt:"s",hash:"00",creado:1}}))')
     p2=json.loads(await pg.evaluate('(function(){document.getElementById("form-entrar").requestSubmit();return sessionStorage.getItem("mitopia_nube_pend")})()') or '{}')
