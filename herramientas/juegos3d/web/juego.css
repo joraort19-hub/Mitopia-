@@ -40,13 +40,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 .cuenta.go{color:#ffd23f}
 @keyframes pum{from{transform:scale(2.2);opacity:0}30%{opacity:1}to{transform:scale(1)}}
 #h-aviso{position:absolute;left:0;right:0;top:20%;display:flex;flex-direction:column;align-items:center;gap:1vmin}
-.flota{font-weight:700;font-size:6vmin;color:#fff;-webkit-text-stroke:.9vmin #ff6fa5;paint-order:stroke;animation:sube 1.3s ease-out forwards}
+.flota{max-width:96%;text-align:center;font-weight:700;font-size:6vmin;color:#fff;-webkit-text-stroke:.9vmin #ff6fa5;paint-order:stroke;animation:sube-al-centro 1.3s ease-out forwards}
 .flota.oro{-webkit-text-stroke-color:#e8a317;color:#fff6bf}.flota.mal{-webkit-text-stroke-color:#5a4566}
 .flota-xy{position:absolute;transform:translate(-50%,-50%);font-weight:700;font-size:5vmin;color:#fff;-webkit-text-stroke:.8vmin #e8a317;paint-order:stroke;animation:sube 1s ease-out forwards;pointer-events:none}
 .flota-xy.mal{-webkit-text-stroke-color:#d6336c}
 .flota-xy.oro{color:#fff6bf;font-size:5.6vmin}
 @keyframes sube{from{transform:translate(-50%,0) scale(.6);opacity:0}20%{transform:translate(-50%,-2vmin) scale(1.1);opacity:1}to{transform:translate(-50%,-12vmin) scale(1);opacity:0}}
-.flota{transform:none}@keyframes sube2{}
+/* El aviso del centro ya está centrado por su caja: sube sin correrse a un lado (con «sube» se salía por la izquierda). */
+@keyframes sube-al-centro{from{transform:translateY(0) scale(.6);opacity:0}20%{transform:translateY(-2vmin) scale(1.1);opacity:1}to{transform:translateY(-12vmin) scale(1);opacity:0}}
 #h-ayuda{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);background:rgba(74,53,82,.75);color:#fff;border-radius:99px;padding:1vmin 3vmin;font-size:3.2vmin;opacity:0;transition:opacity .4s;white-space:nowrap}
 #h-ayuda.ver{opacity:1}
 .en-portada #h-ayuda.ver{opacity:0}
