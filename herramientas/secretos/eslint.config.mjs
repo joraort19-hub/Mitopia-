@@ -11,7 +11,7 @@ const REGLAS = {
 };
 
 // Lo que el bloque toma de portal.js, donde va metido: sus variables y funciones, con sus nombres cortos.
-const DEL_PORTAL = ['c', 'x', 'h', '_', 'z', 'p', 'b', 'q', 'D', 'K', 'xe', 'fe', 'je', 'W', 'se', 'qe', 'Le'];
+const DEL_PORTAL = ['c', 'x', 'h', '_', 'z', 'p', 'b', 'q', 'D', 'K', 'xe', 'fe', 'je', 'W', 'se', 'qe', 'Le', '$laPaginaFallo'];
 
 export default [
   {
@@ -36,7 +36,7 @@ export default [
   },
   {
     files: ['pruebas/*.mjs'],
-    languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: soloLectura(['URL', 'console']) },
+    languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: soloLectura(['URL', 'console', 'structuredClone']) },
     rules: REGLAS,
   },
 ];

@@ -92,6 +92,15 @@ test('leer lo guardado no le cambia nada a la partida: mirar no es avance para l
   assert.deepEqual(nueva, { clasico: {} });
 });
 
+test('lo que se encontró en la Farmacia antes de que cambiara de clave sigue ahí', () => {
+  const guardado = { hallados: { curiosidades: '2026-12-27', banco: '2026-12-27' }, vistas: { curiosidades: 3 }, pistas: { curiosidades: 1 }, pared: ['curiosidades', 'banco'] };
+  const partida = { clasico: { secretos: guardado } }, comoEstaba = structuredClone(partida), mio = reglas.guardadoDe(partida);
+  assert.deepEqual(mio.hallados, { farmacia: '2026-12-27', banco: '2026-12-27' });
+  assert.deepEqual([mio.vistas, mio.pistas, mio.pared], [{ farmacia: 3 }, { farmacia: 1 }, ['farmacia', 'banco']]);
+  assert.deepEqual(partida, comoEstaba, 'leer sigue sin cambiarle nada a la partida');
+  assert.ok(HISTORIAS.farmacia && !HISTORIAS.curiosidades);
+});
+
 test('las curiosidades se cuentan una vez cada una', () => {
   const mio = reglas.guardadoDe({ clasico: {} });
   assert.deepEqual([reglas.anotaLaCuriosidad(mio, 'banco', 1), reglas.anotaLaCuriosidad(mio, 'banco', 1), reglas.anotaLaCuriosidad(mio, 'banco', 0)], [1, 1, 2]);

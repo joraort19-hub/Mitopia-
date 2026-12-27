@@ -26,6 +26,13 @@ const ALTO_ENTRE_ANCHO = 9 / 16;             // todas las escenas son apaisadas 
 const DEDO = 22;                             // píxeles: una zona nunca es más chica que la yema de un dedo
 const TIBIO = 24, CALIENTE = 11;             // distancias al secreto, en % del ancho de la escena
 
+// Lugares que cambiaron de clave al mudarse de página: lo que se guardó con la de antes sigue siendo del jugador.
+const CLAVES_DE_ANTES = { curiosidades: 'farmacia' };      // la Farmacia, que en la v27.2 estrenó página propia
+
+const claveDeHoy = (clave) => CLAVES_DE_ANTES[clave] || clave;
+/** Una copia de esa tabla por lugares, con las claves de hoy. */
+const conClavesDeHoy = (tabla) => Object.fromEntries(Object.entries(tabla).map(([clave, valor]) => [claveDeHoy(clave), valor]));
+
 const esTabla = (cosa) => Boolean(cosa) && typeof cosa === 'object' && !Array.isArray(cosa);
 
 /**
@@ -35,7 +42,8 @@ const esTabla = (cosa) => Boolean(cosa) && typeof cosa === 'object' && !Array.is
 export function guardadoDe(partida) {
   const guardado = esTabla(partida.clasico.secretos) ? partida.clasico.secretos : {}, mio = { ...guardado };
   for (const parte of ['hallados', 'vistas', 'pistas', 'tesoros', 'gestos']) if (!esTabla(mio[parte])) mio[parte] = {};
-  if (!Array.isArray(mio.pared)) mio.pared = [];
+  for (const parte of ['hallados', 'vistas', 'pistas']) mio[parte] = conClavesDeHoy(mio[parte]);
+  mio.pared = Array.isArray(mio.pared) ? mio.pared.map(claveDeHoy) : [];
   return mio;
 }
 
