@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ambar">#FFC44D</color>
+    <color name="ambar_tocado">#F2AE2A</color>
+    <color name="tinta">#3B2466</color>
+    <color name="tinta_suave">#6A5A8C</color>
+    <color name="noche">#2B1A5E</color>
+    <color name="papel">#FBF3FF</color>
+    <color name="crema">#FFFAF0</color>
+    <color name="lila">#EADCFB</color>
+    <color name="lila_tocado">#D9C4F5</color>
+    <color name="peligro">#B3261E</color>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Las dos capas las dibuja fabrica/icono.py a partir del icono del sitio. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/icono_fondo" />
+    <foreground android:drawable="@drawable/icono_banda" />
+</adaptive-icon>
