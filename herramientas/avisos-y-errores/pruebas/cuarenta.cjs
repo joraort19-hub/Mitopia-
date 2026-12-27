@@ -84,7 +84,7 @@ const REVISIONES = [
   // --- mapas y tierras
   { que: 'Mapa del mundo', ruta: 'mapa.html', pantalla: 'laptop', preferencias: { piel: 'aurora' }, nube: { gente: GENTE }, hace: recorrido },
   { que: 'Centro de Mitopía', ruta: 'isla.html', pantalla: 'celular acostado', hace: recorrido },
-  { que: 'Centro de Mitopía, de noche', ruta: 'isla.html', pantalla: 'tableta', preferencias: { noche: 'si', piel: 'principal' }, hace: recorrido },
+  { que: 'Centro de Mitopía, de noche', ruta: 'isla.html', pantalla: 'tableta', preferencias: { noche: 'si', piel: 'aurora' }, hace: recorrido },
   { que: 'Mapa del mundo de visita', ruta: 'mapa.html', pantalla: 'celular', visita: true, hace: recorrido },
   // --- lo que acabas de hacer
   { que: 'Mochila: resultado de una acción', ruta: 'mochila.html', pantalla: 'celular', hace: despuesDe(async (pagina, mira) => {

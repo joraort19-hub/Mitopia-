@@ -1,7 +1,4 @@
 /* v23.0 · Temas del portal (ilustraciones de JROV). Todo cuelga de html[data-piel]; «clasico» deja el diseño anterior. */
-html[data-piel=principal]{--p-ban:url(img/pieles/principal-1320.webp);--p-ban2:url(img/pieles/principal-2640.webp);--p-banm:url(img/pieles/principal-m800.webp);--p-banm2:url(img/pieles/principal-m1200.webp);--p-r:7.456;
- --p-barra:linear-gradient(#c9eefc,#a9def5);--p-barra-t:#173a52;--p-barra-l:#e3b54c;--p-fondo:#fffaee;--p-panel:#fff6d8;--p-marco:#f6d77a;--p-marco2:#c9963f;
- --p-b1:#fff6c6;--p-b2:#ffe07f;--p-bb:#c9963f;--p-bt:#4a3416;--p-cinta:linear-gradient(#fff8e6,#ffe7a6);--p-cinta-t:#5a3a12;--p-pie:linear-gradient(#bfe6f8,#a6dcf5);--p-pie-t:#173a52;--p-af:#cfeffd}
 html[data-piel=bosque]{--p-ban:url(img/pieles/bosque-1320.webp);--p-ban2:url(img/pieles/bosque-2640.webp);--p-banm:url(img/pieles/bosque-m800.webp);--p-banm2:url(img/pieles/bosque-m1200.webp);--p-r:5.734;
  --p-barra:linear-gradient(#f7f0de,#ebe0c4);--p-barra-t:#3a3a22;--p-barra-l:#bf9e6b;--p-fondo:#f8f1e0;--p-panel:#f4ead2;--p-marco:#d9bd7c;--p-marco2:#9b7a3f;
  --p-b1:#fbf5e6;--p-b2:#eadbb8;--p-bb:#3f6b48;--p-bt:#2f3b22;--p-cinta:linear-gradient(#3c7a50,#2a5a3a);--p-cinta-t:#fbeec8;--p-pie:linear-gradient(#efe3c6,#e2d0aa);--p-pie-t:#3a3a22;--p-af:#e9f2df;
