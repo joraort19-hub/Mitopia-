@@ -12,7 +12,9 @@
 /* la espera no es una alarma: va sin marco, aparece solo si dura y enseña la salida cuando se alarga */
 .te-espera{border-color:transparent;background:none;animation:te-llega .3s .25s ease-out both}
 .te-espera .te-dibujo{transform-origin:50% 92%;animation:te-respira 3.6s ease-in-out infinite}
-.te-espera:not(.te-tarda) .te-salidas{display:none}
+/* aparta el lugar de lo que puede seguir, los botones y un texto más largo: al cambiar de tarjeta no se mueve la página */
+.te-espera:not(.te-tarda) .te-salidas{visibility:hidden}
+.te-espera:not(.te-chica) .te-texto{min-height:3em}
 @keyframes te-llega{from{opacity:0}}
 @keyframes te-respira{50%{transform:scale(1.015,.98)}}
 
@@ -27,6 +29,7 @@
 .marco-del-juego{position:relative;container-type:inline-size}
 .marco-del-juego>.tarjeta-estado{justify-content:center;max-width:none;min-height:100%;margin:0;border:0;border-radius:0;aspect-ratio:4/3;background:var(--tinte1)}
 .marco-del-juego>.te-espera{position:absolute;inset:0;z-index:1;aspect-ratio:auto}
+.marco-del-juego>.te-espera .te-texto{min-height:0}
 @container (max-width:460px){
  .marco-del-juego>.tarjeta-estado{gap:2px;padding:8px 12px}
  .marco-del-juego .te-dibujo{width:128px}
