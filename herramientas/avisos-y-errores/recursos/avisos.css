@@ -29,8 +29,9 @@
 .ra-lista>#aviso:after{content:"×";position:absolute;right:12px;top:50%;transform:translateY(-50%);font:700 20px/1 var(--red);opacity:.6}
 .lugar-del-aviso[style]{margin:0 0 16px}
 
-#nueva-version{display:flex;align-items:center;gap:10px;padding:10px 8px 10px 14px;background:#fff8e6;color:#3b2416;font:600 .95rem var(--red)}
-#nueva-version p{flex:1;margin:0}
+/* un aviso corto con su botón de cerrar: la versión nueva y la señal que se va o vuelve */
+.ra-nota{display:flex;align-items:center;gap:10px;padding:10px 8px 10px 14px;background:#fff8e6;color:#3b2416;font:600 .95rem var(--red)}
+.ra-nota p{flex:1;margin:0}
 
 /* la base: la conexión y tu Mitpet. La que tenga debajo algo que se lee o se toca se quita */
 .ra-base{position:relative;display:grid;grid-template-columns:auto auto;align-items:end;justify-content:end;gap:8px;pointer-events:none}
@@ -82,7 +83,7 @@ body:has(.chat-form input:focus) .ra-base{visibility:hidden}
  .menu-conexion span{margin-left:auto;font-size:.88rem}
  .aviso236 .a236-ic{width:40px;height:40px}
 }
-html.noche .ra-tarjeta.aviso236,html.noche #nueva-version{background:#2a2540;color:#f1ecff}
+html.noche .ra-tarjeta.aviso236,html.noche .ra-nota{background:#2a2540;color:#f1ecff}
 html.noche .aviso236 small{color:#cfc6e8}
 html.noche .aviso236 b,html.noche .aviso236.mas{color:#ffd9ea}
 html.noche .aviso236 .a236-r{background:#17402a;border-color:#3f8f62;color:#bff3d1}

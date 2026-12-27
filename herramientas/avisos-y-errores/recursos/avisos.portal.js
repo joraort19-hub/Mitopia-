@@ -492,7 +492,7 @@ function $versionNueva() {
   if (p("#nueva-version")) return;
   var tarjeta = z.createElement("div");
   tarjeta.id = "nueva-version";
-  tarjeta.className = "ra-tarjeta";
+  tarjeta.className = "ra-tarjeta ra-nota";
   tarjeta.setAttribute("role", "status");
   tarjeta.innerHTML = '<p>Hay una versión nueva de Mitopía.</p><button type="button" class="chico verde-b">Actualizar</button><button type="button" class="ra-cierra" aria-label="Ahora no">×</button>';
   p(".verde-b", tarjeta).addEventListener("click", function () { location.reload(); });

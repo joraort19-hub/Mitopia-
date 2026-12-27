@@ -40,8 +40,8 @@
   }
   /* después de cambiar algo que vale para todos: esta página lo pregunta ya, las demás en menos de un minuto */
   function avisaAlMundo() { cargado.resumen = 0; if (window.MitopiaNube && MitopiaNube.mundo) MitopiaNube.mundo(true); }
-  function cargando(el) { el.innerHTML = ""; el.appendChild(h("p", { class: "mn-cargando", text: "Cargando…" })); }
-  function fallo(el, e) { el.innerHTML = ""; el.appendChild(h("p", { class: "mn-error", text: "No se pudo cargar: " + (e && e.message || e) })); }
+  function cargando(el) { MITOPIA_ESTADO.pon(el, "espera", { chica: true }); }
+  function fallo(el, e) { MITOPIA_ESTADO.fallo(el, e, { titulo: "Esta parte no cargó", chica: true }); }
   function caja(titulo, extra) { var cuerpo = h("div", { class: "in" }); var c = h("div", { class: "caja" + (extra ? " " + extra : "") }, [h("h2", { text: titulo }), cuerpo]); c.cuerpo = cuerpo; return c; }
   function boton(txt, cls, fn) { return h("button", { type: "button", class: "btn chico " + (cls || ""), text: txt, onclick: fn }); }
   function retrato(pet, tam) {
@@ -641,7 +641,7 @@
   /* ---------- arranque: el servidor confirma que esta sesión es de JROV ---------- */
   function sinNube(t) {
     barra.querySelector(".mn-punto").className = "mn-punto no"; barra.querySelector(".mn-estado-t").textContent = t;
-    PEST.forEach(function (p) { if (p[0] !== "local") { paneles[p[0]].innerHTML = ""; paneles[p[0]].appendChild(h("p", { class: "mn-error", text: t })); } });
+    PEST.forEach(function (p) { if (p[0] !== "local") { MITOPIA_ESTADO.fallo(paneles[p[0]], new Error(t), { titulo: "Sin conexión con el servidor", chica: true }); } });
   }
   (function espera(n) {
     if (window.MitopiaNube) {

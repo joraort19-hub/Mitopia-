@@ -120,6 +120,12 @@
   }
   var esperando = null, avisaInicio, iniciado = new Promise(function (r) { avisaInicio = r; });
   function listo() { return iniciado.then(function () { return esperando || null; }); }
+  /* Si la conexión falló, la vuelve a intentar. Devuelve lo mismo que listo(). */
+  function reconecta() {
+    if (estado === "error") { ponEstado("conectando"); inicia2(); }
+    return listo();
+  }
+  addEventListener("online", reconecta);
 
   function entrar(L, clave) {
     return credenciales(L.nick, clave).then(function (cr) {
@@ -168,7 +174,7 @@
       if (ses) { try { sessionStorage.removeItem("mitopia_nube_pend"); } catch (e) {} return arranca(L, ses); }
       if (pend) return conectarCon(L, pend.d ? { d: pend.d } : pend.c);
       ponEstado("falta-clave"); return null;
-    }).catch(function (e) { ponEstado("error", e && e.message === "biblioteca" ? "No se pudo cargar la conexión." : texto(e && e.message, 80)); return null; });
+    }).catch(function (e) { ponEstado("error", texto(MITOPIA_ESTADO.dicho(e), 120)); return null; });
   }
 
   /* ---------- ya conectado ---------- */
@@ -197,7 +203,7 @@
       revisaRegalos();
       if (L.uid !== "admin-jrov") { revisaPremios(); revisaRespuestas(); }
       return { cliente: cliente, yo: yo };
-    }).catch(function (e) { ponEstado("error", /duplicate|unique/i.test(e && e.message || "") ? "Ese nombre ya lo usa otra persona en el mundo en línea." : texto(e && e.message, 80)); return null; });
+    }).catch(function (e) { ponEstado("error", /duplicate|unique/i.test(e && e.message || "") ? "Ese nombre ya lo usa otra persona en el mundo en línea." : texto(MITOPIA_ESTADO.dicho(e), 120)); return null; });
   }
   function pagina() {
     var p = (document.body && document.body.dataset.pagina) || (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
@@ -637,7 +643,7 @@
   }
 
   window.MitopiaNube = {
-    activo: activo, listo: listo, retrato: retrato, limpiaPet: limpiaPet, amable: amable, texto: texto, local: local, HUEVO: HUEVO,
+    activo: activo, listo: listo, reconecta: reconecta, retrato: retrato, limpiaPet: limpiaPet, amable: amable, texto: texto, local: local, HUEVO: HUEVO,
     estado: function () { return { estado: estado, detalle: detalle }; },
     yo: function () { return yo; }, cliente: function () { return cliente; }, gente: function () { return gente; }, pendientes: function () { return pendientes; },
     on: function (ev, f) { (oyentes[ev] = oyentes[ev] || []).push(f); },

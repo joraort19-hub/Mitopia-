@@ -58,10 +58,12 @@ function sirve(compilado, retoca) {
  * @param {object} opciones compilado (carpeta que reemplaza a juegos3d/), ancho, alto, celular (pantalla táctil),
  *   estado (lo guardado en el navegador, por ejemplo `cuentaDePrueba()`), densidad (pixeles por punto: 2 para
  *   capturas que verá una persona), antes (función, o lista de funciones, que corre en cada página antes que el
- *   código del sitio), retoca ({ archivo: (texto) => texto }: lo que se cambia de un archivo del sitio al servirlo)
+ *   código del sitio), retoca ({ archivo: (texto) => texto }: lo que se cambia de un archivo del sitio al servirlo),
+ *   prepara ((contexto) => promesa: lo último antes de abrir la página, por ejemplo para cortarle una petición),
+ *   hasta (qué se espera de la página antes de devolverla; «commit» para mirarla mientras carga)
  * @returns {Promise<{pagina, errores: string[], cierra: () => Promise<void>}>}
  */
-async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto = 600, celular = false, estado = undefined, densidad = 1, antes = null, retoca = {} } = {}) {
+async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto = 600, celular = false, estado = undefined, densidad = 1, antes = null, retoca = {}, prepara = null, hasta = 'load' } = {}) {
   const contexto = await navegador.newContext({
     viewport: { width: ancho, height: alto }, deviceScaleFactor: densidad, hasTouch: celular, isMobile: celular,
     storageState: estado, serviceWorkers: 'block',
@@ -69,6 +71,7 @@ async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto
   await contexto.route(esDeAfuera, (peticion) => peticion.abort());
   await contexto.route(ORIGEN + '/**', sirve(compilado && path.resolve(compilado), retoca));
   for (const guion of [].concat(antes || [])) await contexto.addInitScript(guion);
+  if (prepara) await prepara(contexto);
   const pagina = await contexto.newPage();
   const errores = [];
   pagina.on('console', (mensaje) => {
@@ -76,7 +79,7 @@ async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto
     if (mensaje.type() === 'error' && !(origen && esDeAfuera(new URL(origen)))) errores.push(mensaje.text().slice(0, 300));
   });
   pagina.on('pageerror', (error) => { if (!DEL_NAVEGADOR.test(String(error))) errores.push('ERROR DE PÁGINA ' + String(error).slice(0, 400)); });
-  await pagina.goto(`${ORIGEN}/${ruta}`);
+  await pagina.goto(`${ORIGEN}/${ruta}`, { waitUntil: hasta });
   return { pagina, errores, cierra: () => contexto.close() };
 }
 

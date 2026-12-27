@@ -191,7 +191,6 @@ legend{font:600 .95rem var(--red);color:var(--titulo);padding:0 8px}
 .applet{border:4px solid var(--borde);border-radius:14px;background:#000;overflow:hidden;margin:0 auto 12px}
 .applet iframe{display:block;width:100%;aspect-ratio:4/3;border:0;background:#000}
 .applet .pie-applet{display:flex;justify-content:space-between;background:var(--borde);color:#fff;font:600 .82rem var(--red);padding:4px 12px}
-.cargando{font:600 .95rem var(--red);color:#fff;text-align:center;padding:40px 12px}
 /* rueda y adviento */
 .rueda{width:260px;height:260px;margin:12px auto;border-radius:50%;border:8px solid var(--borde);position:relative;transition:transform 3.2s cubic-bezier(.12,.8,.2,1)}
 .flecha-rueda{width:0;height:0;margin:0 auto -16px;border:14px solid transparent;border-top:24px solid #d8352f;position:relative;z-index:2}
@@ -864,8 +863,6 @@ body[data-tra=cometa] .barco{clip-path:polygon(50% 0,92% 34%,50% 78%,56% 100%,46
 .emblema svg{position:absolute;inset:0;width:100%;height:100%}
 .emblema .ic{position:relative;width:52%;height:52%;background-color:#fff;margin:0}
 #emblema-ed .fila{align-items:center}
-.err-cria{text-align:center;margin:8px 0 12px}
-.err-cria img{display:block;margin:0 auto 8px;height:auto;max-width:60vw}
 .espacio #contenido{line-height:1.85;letter-spacing:.02em;word-spacing:.08em}
 .facil body,.facil #contenido,.facil .caja{font-family:Verdana,"Comic Neue",Tahoma,sans-serif;letter-spacing:.01em}
 html.acento-p body{--acento:var(--acento-p)}
@@ -1113,10 +1110,10 @@ html.noche #aviso-general[data-tono=alerta]{background:#4a2410;color:#ffdcc2}
 .mn-tonos{display:flex;gap:12px;flex-wrap:wrap}.mn-tonos label{font-weight:600}
 .mn-pausa{padding:8px 12px;border-radius:10px;background:#ffe3f1;border:2px solid #e8458b}
 .mn-msg{max-width:340px;overflow-wrap:anywhere}
-.mn-ok{color:#2b7a3b;font-weight:700}.mn-error{color:#a61e4d;font-weight:700}.mn-cargando{color:#5d5275}
+.mn-ok{color:#2b7a3b;font-weight:700}.mn-error{color:#a61e4d;font-weight:700}
 .mn-oculta{font-size:.85rem}
 html.noche .mn-estado,html.noche .mn-pestanas button:not([aria-selected=true]),html.noche .mn-tile,html.noche .mn-filtros input,html.noche .mn-filtros select,html.noche .mn-form input,html.noche .mn-form select,html.noche .mn-form textarea{background:#241b3d;color:#f4eeff}
-html.noche .mn-tile small,html.noche .mn-tile span,html.noche .mn-eje,html.noche .mn-mini li small,html.noche .mn-barra small,html.noche .mn-cargando{color:#d9cff2}
+html.noche .mn-tile small,html.noche .mn-tile span,html.noche .mn-eje,html.noche .mn-mini li small,html.noche .mn-barra small{color:#d9cff2}
 html.noche .mn-tile b,html.noche .mn-form label,html.noche .mn-premio-campos label{color:#fff}
 html.noche .mn-tile.ojo{background:#3d2312}
 html.noche .mn-ficha{background:#1d1633}
@@ -2669,8 +2666,9 @@ html.noche .mn-campos small,html.noche .mn-medida small,html.noche .mn-encuesta 
 .ra-lista>#aviso:after{content:"×";position:absolute;right:12px;top:50%;transform:translateY(-50%);font:700 20px/1 var(--red);opacity:.6}
 .lugar-del-aviso[style]{margin:0 0 16px}
 
-#nueva-version{display:flex;align-items:center;gap:10px;padding:10px 8px 10px 14px;background:#fff8e6;color:#3b2416;font:600 .95rem var(--red)}
-#nueva-version p{flex:1;margin:0}
+/* un aviso corto con su botón de cerrar: la versión nueva y la señal que se va o vuelve */
+.ra-nota{display:flex;align-items:center;gap:10px;padding:10px 8px 10px 14px;background:#fff8e6;color:#3b2416;font:600 .95rem var(--red)}
+.ra-nota p{flex:1;margin:0}
 
 /* la base: la conexión y tu Mitpet. La que tenga debajo algo que se lee o se toca se quita */
 .ra-base{position:relative;display:grid;grid-template-columns:auto auto;align-items:end;justify-content:end;gap:8px;pointer-events:none}
@@ -2722,7 +2720,7 @@ body:has(.chat-form input:focus) .ra-base{visibility:hidden}
  .menu-conexion span{margin-left:auto;font-size:.88rem}
  .aviso236 .a236-ic{width:40px;height:40px}
 }
-html.noche .ra-tarjeta.aviso236,html.noche #nueva-version{background:#2a2540;color:#f1ecff}
+html.noche .ra-tarjeta.aviso236,html.noche .ra-nota{background:#2a2540;color:#f1ecff}
 html.noche .aviso236 small{color:#cfc6e8}
 html.noche .aviso236 b,html.noche .aviso236.mas{color:#ffd9ea}
 html.noche .aviso236 .a236-r{background:#17402a;border-color:#3f8f62;color:#bff3d1}
@@ -2732,3 +2730,55 @@ html.pausa :is(#comp,.ab-cara) img{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.ra-tarjeta,.ra-lista>#aviso,.ra-globo,:is(#comp,.ab-cara) img{animation:none}}
 @media print{#rincon-avisos{display:none}}
 /* fin avisos */
+/* errores */
+/* La tarjeta de un estado: espera, falla, sin señal o falta tu cuenta. La arma window.MITOPIA_ESTADO (pref.js).
+   Fuente: herramientas/avisos-y-errores/recursos/errores.css */
+:root{--llego-la-hoja:si}      /* por aquí sabe pref.js que esta hoja llegó */
+.tarjeta-estado{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:560px;margin:8px auto 20px;padding:18px 20px 20px;border:3px solid var(--borde2);border-radius:20px;background:#fff;color:#3b2f52;text-align:center}
+.te-dibujo{display:block;width:240px;height:auto;max-width:70%}
+.te-titulo{margin:0;color:var(--titulo);font:700 1.45rem/1.2 var(--red)}
+.te-texto{margin:6px auto 0;max-width:42ch;font-size:1rem;line-height:1.5}
+.te-salidas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 0}
+.te-salidas:empty{display:none}
+.te-salidas .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0}
+
+/* la espera no es una alarma: va sin marco, aparece solo si dura y enseña la salida cuando se alarga */
+.te-espera{border-color:transparent;background:none;animation:te-llega .3s .25s ease-out both}
+.te-espera .te-dibujo{transform-origin:50% 92%;animation:te-respira 3.6s ease-in-out infinite}
+.te-espera:not(.te-tarda) .te-salidas{display:none}
+@keyframes te-llega{from{opacity:0}}
+@keyframes te-respira{50%{transform:scale(1.015,.98)}}
+
+/* dentro de un recuadro (una tabla, el chat): el dibujo al lado */
+.te-chica{flex-direction:row;max-width:none;margin:4px 0;padding:10px 14px;gap:14px;border-width:2px;text-align:left}
+.te-chica .te-dibujo{flex:none;width:104px}
+.te-chica .te-titulo{font-size:1.1rem}
+.te-chica .te-texto{margin:2px 0 0;font-size:.95rem;line-height:1.4}
+.te-chica .te-salidas{justify-content:flex-start;margin-top:8px}
+
+/* en el marco de un juego ocupa todo el marco; si es bajito (celular), el dibujo va al lado */
+.marco-del-juego{position:relative;container-type:inline-size}
+.marco-del-juego>.tarjeta-estado{justify-content:center;max-width:none;min-height:100%;margin:0;border:0;border-radius:0;aspect-ratio:4/3;background:var(--tinte1)}
+.marco-del-juego>.te-espera{position:absolute;inset:0;z-index:1;aspect-ratio:auto}
+@container (max-width:460px){
+ .marco-del-juego>.tarjeta-estado{gap:2px;padding:8px 12px}
+ .marco-del-juego .te-dibujo{width:128px}
+ .marco-del-juego .te-titulo{font-size:1.15rem}
+ .marco-del-juego .te-texto{margin-top:2px;font-size:.92rem;line-height:1.35}
+ .marco-del-juego .te-salidas{gap:8px;margin-top:8px}
+}
+
+@media (max-width:480px){
+ .tarjeta-estado{padding:14px 14px 18px}
+ .te-dibujo{width:200px}
+ .te-chica{gap:10px;padding:10px}
+ .te-chica .te-dibujo{width:76px}
+}
+html.noche .tarjeta-estado:not(.te-espera){border-color:#4a4580;background:#26224a;color:#e6e0f7}
+html.noche .te-espera{color:#e6e0f7}
+html.noche .te-titulo{color:#ffd9ea}
+html.noche .marco-del-juego>.tarjeta-estado{background:#26224a}
+html.pausa .te-dibujo{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.te-espera,.te-espera .te-dibujo{animation:none}}
+@media print{.tarjeta-estado{display:none}}
+/* fin errores */

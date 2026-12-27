@@ -18,22 +18,33 @@ const PANTALLAS = {
 
 const NUBE_FALSA = fs.readFileSync(path.resolve(__dirname, '..', '..', 'prueba-nube', 'sb-falso.js'), 'utf8');
 
-/** Corre en la página antes que el sitio: contesta lo que en-linea.js le pregunta a Supabase. `nube` dice qué contesta. */
+/**
+ * Corre en la página antes que el sitio: contesta lo que en-linea.js le pregunta a Supabase. `nube` dice qué contesta y,
+ * para probar fallas, qué función o tabla contesta con un error (`fallan`: { nombre: mensaje }, o «tabla:select» para
+ * que falle solo al leer, o «*» para que falle todo), cuál no contesta nunca (`cuelgan`: [nombre]) o que la cuenta no esté conectada (`sinSesion`).
+ * Lo que falla deja de fallar cuando la prueba vacía `window.__fallan`.
+ */
 function ponLaNube(nube) {
   const YO_ID = '11111111-1111-4111-8111-111111111111';
   const gente = (nube.gente || []).map((nick, i) => ({ id: `22222222-2222-4222-8222-${String(i).padStart(12, '0')}`, nick }));
   const usuario = { id: YO_ID, user_metadata: { nick: nube.yo } };
-  localStorage.setItem('mitopia_nube', JSON.stringify({ access_token: 'x', user: usuario }));
+  if (!nube.sinSesion) localStorage.setItem('mitopia_nube', JSON.stringify({ access_token: 'x', user: usuario }));
   const funciones = {
     mis_premios: () => nube.premio || [],
     mis_reportes: () => nube.respuestas || [],
     familiar_estado: () => ({ activo: false }),
+    ...Object.fromEntries(Object.entries(nube.contestan || {}).map(([funcion, dato]) => [funcion, () => dato])),
   };
   const tablas = {
     perfiles: (pregunta) => (pregunta.op === 'select' ? gente : null),
     regalos: () => null,
   };
+  window.__fallan = nube.fallan || {};
   window.__sb = async (que, dato) => {
+    const nombre = que === 'rpc' ? dato.name : que === 'q' ? dato.t : que;
+    if ((nube.cuelgan || []).includes(nombre)) return new Promise(() => {});
+    const mensaje = window.__fallan[nombre] || window.__fallan[`${nombre}:${dato && dato.op}`] || window.__fallan['*'];
+    if (mensaje) return { data: null, error: { message: mensaje } };
     if (que === 'rpc') return { data: (funciones[dato.name] || (() => null))(), error: null };
     if (que === 'q') return { data: (tablas[dato.t] || (() => null))(dato), count: dato.t === 'regalos' ? nube.regalos || 0 : 0, error: null };
     if (que === 'track') {
@@ -54,13 +65,14 @@ const llamada = (funcion, dato) => ({ content: `(${funcion})(${JSON.stringify(da
 
 /**
  * Abre una página del sitio. `pantalla` es el nombre de una de PANTALLAS; con `visita` no hay cuenta; `nube` conecta la
- * cuenta a una nube de mentira ({ gente, regalos, premio, respuestas }); `preferencias` es lo de Ajustes.
+ * cuenta a una nube de mentira ({ gente, regalos, premio, respuestas, contestan, fallan, cuelgan }); `preferencias` es
+ * lo de Ajustes; `prepara` y `hasta` son los de abrePagina (para cortar peticiones y para mirar la página mientras carga).
  */
-function abre(navegador, ruta, { pantalla = 'laptop', visita = false, nube = null, preferencias = null, densidad = 1, antes = [], retoca = {} } = {}) {
+function abre(navegador, ruta, { pantalla = 'laptop', visita = false, nube = null, preferencias = null, densidad = 1, antes = [], retoca = {}, prepara = null, hasta = 'load' } = {}) {
   const guiones = [].concat(antes);
   if (preferencias) guiones.push(llamada(ponLasPreferencias, preferencias));
   if (nube) guiones.push({ content: NUBE_FALSA }, llamada(ponLaNube, { yo: YO, ...nube }));
-  return abrePagina(navegador, ruta, { ...PANTALLAS[pantalla], estado: visita ? undefined : cuentaDePrueba(), densidad, antes: guiones, retoca });
+  return abrePagina(navegador, ruta, { ...PANTALLAS[pantalla], estado: visita ? undefined : cuentaDePrueba(), densidad, antes: guiones, retoca, prepara, hasta });
 }
 
 /** La página ya se ve (pref.js la tiene escondida mientras el portal la dibuja) y llegaron sus primeras tarjetas. */

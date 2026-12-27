@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+  <!-- Un momento: Zen espera con calma junto a un reloj de arena.
+       El Mitpet es el dibujo de JROV tal cual (img/especies); aquí solo se le pone al lado lo que explica qué pasa. -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="madera" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e9b06a"/><stop offset="1" stop-color="#b9773a"/></linearGradient>
+    <linearGradient id="arena" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffb3cf"/><stop offset="1" stop-color="#ff7fab"/></linearGradient>
+    <linearGradient id="vidrio" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#e9f8ff"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#cdeaf8"/></linearGradient>
+  </defs>
+  <ellipse cx="236" cy="330" rx="206" ry="20" fill="#e6e2f7"/>
+  <image href="../../../img/especies/zen.webp" x="34" y="34" width="286" height="299"/>
+  <!-- reloj de arena -->
+  <g stroke="#5b3417" stroke-width="5">
+    <path d="M342 208c0 34 34 40 34 62 0 22-34 28-34 50h84c0-22-34-28-34-50 0-22 34-28 34-62z" fill="url(#vidrio)"/>
+    <path d="M352 226h64c-3 16-28 26-32 38-4-12-29-22-32-38z" fill="url(#arena)" stroke="none"/>
+    <path d="M349 317c4-16 22-24 35-24s31 8 35 24z" fill="url(#arena)" stroke="none"/>
+    <path d="M384 262v32" stroke="#ff7fab" stroke-width="4"/>
+    <path d="M342 208c0 34 34 40 34 62 0 22-34 28-34 50h84c0-22-34-28-34-50 0-22 34-28 34-62z" fill="none"/>
+    <rect x="330" y="192" width="108" height="18" rx="9" fill="url(#madera)"/>
+    <rect x="330" y="316" width="108" height="18" rx="9" fill="url(#madera)"/>
+  </g>
+  <path d="M354 222c1 8 5 14 10 19" fill="none" stroke="#fff" stroke-width="4" opacity=".9"/>
+  <!-- burbujas de calma -->
+  <g fill="#fff" stroke="#8d7bd8" stroke-width="3.5">
+    <circle cx="322" cy="108" r="8"/><circle cx="350" cy="80" r="12"/><circle cx="392" cy="50" r="19"/>
+  </g>
+  <g fill="#8d7bd8"><circle cx="384" cy="50" r="2.6"/><circle cx="392" cy="50" r="2.6"/><circle cx="400" cy="50" r="2.6"/></g>
+  </g>
+</svg>
