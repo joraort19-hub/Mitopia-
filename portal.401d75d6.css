@@ -2387,6 +2387,8 @@ html.noche .mn-tiempos li{background:#2a2450;color:#efeaff}
 /* fin moderación */
 /* centro */
 /* piezas de las pestañas nuevas del Centro de mando */
+/* el botón naranja (lo que hay que pensar dos veces) se lee igual de día y de noche: su color va en la imagen de fondo, como en los demás */
+html body .btn.naranja{background:linear-gradient(#ffa94d,#e8590c);border-color:#a13d05;color:#fff;text-shadow:var(--contorno)}
 .mn-panel h3{margin:14px 0 6px}.mn-panel h4{margin:12px 0 4px}
 .mn-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 14px;align-items:start}
 .mn-campos.chicos{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}

@@ -96,7 +96,7 @@
   /* ---------- congelar una partida y regresarla a una copia (en la ficha del jugador) ---------- */
   function congela(j, listo) {
     var mot = h("input", { type: "text", maxlength: "160", placeholder: "Ej.: Ganó 20 millones en un minuto" });
-    modal("Congelar la partida de " + j.nick, [h("p", { text: "Podrá seguir jugando y su partida se guarda, pero no podrá regalar ni hacer trueques, y no saldrá en las tablas. Nada se borra: al descongelarla, todo vuelve." }),
+    modal("Congelar la partida de " + j.nick, [h("p", { text: "Podrá seguir jugando y su partida se guarda, pero no podrá regalar, hacer trueques ni lanzar botellas, y no saldrá en las tablas. Nada se borra: al descongelarla, todo vuelve." }),
       h("label", { class: "mn-modal-campo" }, ["Motivo (solo lo ves tú) ", mot])],
       [["Cancelar", "gris"], ["Congelar", "naranja", function () {
         rpc("adm_congelar", { p_id: j.id, p_motivo: mot.value.trim() }).then(function () { aviso("La partida de " + j.nick + " quedó congelada."); listo(); }).catch(function (e) { aviso(e.message, true); });

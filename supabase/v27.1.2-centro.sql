@@ -501,7 +501,7 @@ language plpgsql security definer set search_path = public as $$
 begin
   if mitopia_congelado(new.de) or (tg_op = 'UPDATE' and mitopia_congelado((to_jsonb(new)->>'para')::uuid)) then
     raise exception '%', case when mitopia_congelado(auth.uid())
-      then 'Tu partida está en revisión: puedes seguir jugando, pero por ahora no puedes regalar ni hacer trueques.'
+      then 'Tu partida está en revisión: puedes seguir jugando, pero por ahora no puedes regalar, hacer trueques ni lanzar botellas.'
       else 'Este trueque está en pausa. Inténtalo más tarde.' end using errcode = 'P0001';
   end if;
   return new;
@@ -510,6 +510,17 @@ create or replace trigger zz_congelado before insert on public.regalos  for each
 create or replace trigger zz_congelado before insert on public.trueques for each row execute function public.mitopia_en_revision();
 create or replace trigger zz_congelado_acepta before update on public.trueques for each row
   when (new.estado = 'aceptado' and old.estado = 'abierto') execute function public.mitopia_en_revision();
+
+-- Una botella al mar (v26.9) es un trueque a ciegas: se cierra con ellos, y quien está en revisión no lanza. Si ese
+-- archivo no se ha corrido no hay tabla que cuidar; al correrlo después, hay que volver a correr este.
+do $$ begin
+  if to_regclass('public.botellas') is not null then
+    create or replace trigger ab_interruptor before insert on public.botellas for each row execute function public.mitopia_interruptor('trueques');
+    create or replace trigger ab_interruptor_pesca before update of para on public.botellas for each row
+      when (old.para is null and new.para is not null) execute function public.mitopia_interruptor('trueques');
+    create or replace trigger zz_congelado before insert on public.botellas for each row execute function public.mitopia_en_revision();
+  end if;
+end $$;
 
 create or replace function public.adm_congelar(p_id uuid, p_motivo text default '') returns json
 language plpgsql security definer set search_path = public as $$

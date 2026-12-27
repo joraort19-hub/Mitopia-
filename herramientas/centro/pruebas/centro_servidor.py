@@ -88,6 +88,9 @@ class ConServidor(unittest.TestCase):
     def responde(self, jugador: str, trueque: int, acepta: bool = True) -> dict:
         return self.servidor.como(jugador, 'select trueque_responder(%s, %s)', trueque, acepta)
 
+    def lanza_una_botella(self, jugador: str, objeto: str) -> dict:
+        return self.servidor.como(jugador, 'select botella_lanzar(%s, 5)', objeto)
+
     def en_la_plaza(self, jugador: str) -> None:
         self.servidor.como(jugador, "insert into plaza(sala, tipo, texto) values ('plaza', 'hola', '')")
 
@@ -224,6 +227,17 @@ class Interruptores(ConServidor):
         self.assertEqual(self.partida(self.sol)['inv'], {'taco': 9})
         self.servidor.como(self.luna, 'select trueque_cancelar(%s)', abierto)      # cancelar siempre se puede
 
+    def test_las_botellas_al_mar_son_trueques(self):
+        for quien, nombre, objeto in ((self.luna, 'Luna', 'capa'), (self.sol, 'Sol', 'brujula')):
+            self.guarda(quien, nombre, self.partida(quien)['version'], owned=[objeto, 'reloj_' + nombre.lower()])
+            self.lanza_una_botella(quien, objeto)
+        self.ajusta('apagados', ['trueques'])
+        self.no_deja('trueques están en pausa', self.lanza_una_botella, self.luna, 'reloj_luna')
+        self.no_deja('trueques están en pausa', self.servidor.como, self.luna, 'select botella_pescar(5)')
+        self.assertEqual(self.partida(self.luna)['owned'], ['reloj_luna'])          # no perdió nada
+        self.ajusta('apagados', [])
+        self.assertEqual(self.servidor.como(self.luna, 'select botella_pescar(5)')['botella']['objeto'], 'brujula')
+
     def test_el_registro(self):
         self.ajusta('apagados', ['registro'])
         self.no_deja('no se pueden crear cuentas', self.servidor.jugador, 'Nueva')
@@ -309,7 +323,9 @@ class Congelar(ConServidor):
         self.no_deja(EN_REVISION, self.propone, self.luna, self.sol)
         self.no_deja(EN_REVISION, self.responde, self.luna, abierto)
         self.no_deja('en pausa', self.responde, self.sol, suyo)
-        self.assertTrue(self.guarda(self.luna, 'Luna', self.partida(self.luna)['version'], coins=5, inv={'manzana': 9})['ok'])
+        self.assertTrue(self.guarda(self.luna, 'Luna', self.partida(self.luna)['version'], coins=5, inv={'manzana': 9}, owned=['capa'])['ok'])
+        self.no_deja(EN_REVISION, self.lanza_una_botella, self.luna, 'capa')
+        self.assertEqual(self.partida(self.luna)['owned'], ['capa'])
         self.assertTrue(self.servidor.juega(self.luna, 'nado', 500)['ok'])
         en_revision = [self.servidor.como(quien, 'select mi_bloqueo()')['congelado'] for quien in (self.luna, self.sol)]
         self.assertEqual(en_revision, [True, False])

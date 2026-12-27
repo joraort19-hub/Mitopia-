@@ -40,7 +40,7 @@
   var EN_PAUSA = {
     plaza: "La Plaza está cerrada por ahora.", trueques: "Los trueques están en pausa por ahora.", regalos: "Los regalos están en pausa por ahora.",
     registro: "Por ahora no se pueden crear cuentas nuevas.", juego: "Este juego está cerrado por ahora.",
-    congelado: "Tu partida está en revisión: puedes seguir jugando, pero por ahora no puedes regalar ni hacer trueques."
+    congelado: "Tu partida está en revisión: puedes seguir jugando, pero por ahora no puedes regalar, hacer trueques ni lanzar botellas."
   };
   function conPunto(frase) { return /[.!?…]$/.test(frase) ? frase : frase + "."; }
   function enRevision() { try { return !!JSON.parse(sessionStorage.getItem("mitopia_bloq245")).d.congelado; } catch (e) { return false; } }   /* lo pregunta portal.js al entrar */

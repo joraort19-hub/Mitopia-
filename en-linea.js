@@ -240,7 +240,7 @@
   function metaK() { return "mitopia_nube_sync:" + yo.id; }
   function dispositivo() { var u = navigator.userAgent || ""; return /iPhone|iPad/.test(u) ? "iPhone o iPad" : /Android/.test(u) ? "Android" : /Windows/.test(u) ? "Windows" : /Mac/.test(u) ? "Mac" : /Linux/.test(u) ? "Linux" : "otro"; }
   var subiendo = null;
-  /* huella de la partida sin lo que cambia solo con mirar páginas (visitas, hambre, hora del último guardado) */
+  /* huella de la partida sin lo que cambia solo con mirar páginas (visitas, hambre, hora del último guardado, libro del día) */
   function canon(x) {
     if (Array.isArray(x)) return "[" + x.map(canon).join(",") + "]";
     if (x && typeof x === "object") return "{" + Object.keys(x).sort().map(function (k) { return JSON.stringify(k) + ":" + canon(x[k]); }).join(",") + "}";
@@ -248,7 +248,7 @@
   }
   function huella(S) {
     if (!S) return "";
-    var c = JSON.parse(JSON.stringify(S)); delete c.last; delete c.firma; delete c._f;
+    var c = JSON.parse(JSON.stringify(S)); delete c.last; delete c.firma; delete c._f; delete c.libro;
     if (c.clasico) { delete c.clasico.visitas; delete c.clasico.visReg; delete c.clasico.visRegD; delete c.clasico.visRegF; }
     (c.pets || []).forEach(function (p) { if (p) delete p.needs; });
     var t = canon(c), h1 = 2166136261, h2 = 5381;
@@ -492,7 +492,7 @@
   var EN_PAUSA = {
     plaza: "La Plaza está cerrada por ahora.", trueques: "Los trueques están en pausa por ahora.", regalos: "Los regalos están en pausa por ahora.",
     registro: "Por ahora no se pueden crear cuentas nuevas.", juego: "Este juego está cerrado por ahora.",
-    congelado: "Tu partida está en revisión: puedes seguir jugando, pero por ahora no puedes regalar ni hacer trueques."
+    congelado: "Tu partida está en revisión: puedes seguir jugando, pero por ahora no puedes regalar, hacer trueques ni lanzar botellas."
   };
   function conPunto(frase) { return /[.!?…]$/.test(frase) ? frase : frase + "."; }
   function enRevision() { try { return !!JSON.parse(sessionStorage.getItem("mitopia_bloq245")).d.congelado; } catch (e) { return false; } }   /* lo pregunta portal.js al entrar */

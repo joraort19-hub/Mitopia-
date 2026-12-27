@@ -1,0 +1,19 @@
+{
+ "molde": "expediciones.html",
+ "paginas": [
+  {"archivo": "tesoros.html", "tipo": "tesoros", "titulo": "Tus tesoros", "descripcion": "Lo que saben hacer tus objetos de colección", "vuelve": ["mochila.html", "Mochila"]},
+  {"archivo": "resonancias.html", "tipo": "resonancias", "titulo": "Libro de resonancias", "descripcion": "Cada objeto despierta en un rincón de Mitopía", "vuelve": ["tesoros.html", "Tus tesoros"]},
+  {"archivo": "duelo.html", "tipo": "duelo", "titulo": "Duelo de tesoros", "descripcion": "Cada objeto es una carta: su rareza da la fuerza, su tierra el elemento y su familia la habilidad", "vuelve": ["tesoros.html", "Tus tesoros"]},
+  {"archivo": "botellas.html", "tipo": "botellas", "titulo": "Botellas al mar", "descripcion": "Lanza un objeto al mar de Ciudad Coralina y pesca el de alguien más", "vuelve": ["ciudad-coralina.html", "Ciudad Coralina"]}
+ ],
+ "ir_a": [
+  ["tesoros.html", "Tus tesoros"],
+  ["expediciones.html", "Maleta de expedición"],
+  ["resonancias.html", "Libro de resonancias"],
+  ["duelo.html", "Duelo de tesoros"],
+  ["botellas.html", "Botellas al mar"],
+  ["jardin.html", "Cápsulas del tiempo"]
+ ],
+ "con_hoja": ["expediciones.html", "criatura.html", "jardin.html"],
+ "con_catalogo": ["expediciones.html", "jardin.html"]
+}

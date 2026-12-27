@@ -31,7 +31,7 @@
   /* ---------- interruptores ---------- */
   var QUE_SE_APAGA = [
     ["plaza", "La Plaza en vivo", "Cerrada, nadie platica ni manda gestos ahí."],
-    ["trueques", "Los trueques", "En pausa, nadie propone ni acepta. Los que esperan no se pierden."],
+    ["trueques", "Los trueques", "En pausa, nadie propone ni acepta. Los que esperan no se pierden, y las botellas al mar van solo con los habitantes."],
     ["regalos", "Los regalos entre jugadores", "En pausa, nadie manda. Los ya mandados se pueden abrir."],
     ["registro", "Las cuentas nuevas", "Cerradas, nadie nuevo se registra. Quien ya tiene cuenta entra igual."]
   ];

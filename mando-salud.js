@@ -84,7 +84,7 @@
   /* ---------- qué se usa ---------- */
   function uso(u) {
     var h = u.h, c = u.caja("Qué se usa de verdad"), dentro = h("div"), datos = u.datos;
-    var GRUPOS = [["Juegos", "juego", datos.juegos || {}, function (x) { return x[0]; }, "Partidas por juego"], ["Tierras", "lugar", datos.tierras || {}, function (x) { return x; }, "Visitas por tierra"], ["Tiendas", "tienda", datos.tiendas || {}, function (x) { return x[0]; }, "Visitas por tienda"]];
+    var GRUPOS = [["Juegos", "juego", Object.assign({ duelo: ["Duelo de tesoros"] }, datos.juegos), function (x) { return x[0]; }, "Partidas por juego"], ["Tierras", "lugar", datos.tierras || {}, function (x) { return x; }, "Visitas por tierra"], ["Tiendas", "tienda", datos.tiendas || {}, function (x) { return x[0]; }, "Visitas por tienda"]];
     function pide(dias) {
       u.cargando(dentro);
       u.rpc("adm_uso", { p_dias: dias }).then(function (todo) {

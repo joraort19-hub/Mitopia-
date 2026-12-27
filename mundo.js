@@ -18,7 +18,7 @@
 
   /* ---------- arriba de la página: el aviso para todos y el premio doble ---------- */
   var ICONO_DEL_TONO = { fiesta: "🎉 ", alerta: "⚠️ " };
-  var PAGINAS_DEL_DOBLE = { portada: ["juegos", "ruedas"], juegos: ["juegos"], juego: ["juegos"], rueda: ["ruedas"] };
+  var PAGINAS_DEL_DOBLE = { portada: ["juegos", "ruedas"], juegos: ["juegos"], juego: ["juegos"], duelo: ["juegos"], rueda: ["ruedas"] };
   var DONDE_ES_DOBLE = { juegos: "en los juegos", ruedas: "en las ruedas" };
 
   /* una línea del cuadro de avisos; sin texto, la quita */
@@ -83,7 +83,7 @@
      juego. La partida de cada quien se sigue guardando debajo, y en cuanto JROV termina la página vuelve sola. */
   var GRACIAS_POR_ESPERAR = "Estamos arreglando cosas para que todo quede mejor.";
   function mantenimiento() {
-    var m = MUNDO.mantenimiento(), manta = document.getElementById("mantenimiento"), jugando = document.querySelector("#applet iframe");
+    var m = MUNDO.mantenimiento(), manta = document.getElementById("mantenimiento"), jugando = document.querySelector("#applet iframe, .ts-mesa");   /* un juego del Salón o un duelo de tesoros */
     if (!m || jugando && !manta) { if (manta) { manta.remove(); tapa(false); } return; }
     if (!manta) {
       manta = crea("div", "manta-mundo"); manta.id = "mantenimiento";

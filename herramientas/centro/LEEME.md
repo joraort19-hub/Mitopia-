@@ -21,6 +21,7 @@ python3 -I aplica.py mundo        # lo que JROV decide y vale para todos: avisos
 python3 -I aplica.py respuesta    # la tarjeta con la respuesta a quien reporta
 python3 -I aplica.py economia     # palancas, premio doble y libro del día
 (cd ../v268 && python3 -I aplica.py medidor)    # el tope de los juegos toma su palanca de «economia»
+(cd ../tesoros && python3 -I aplica.py modulos && python3 -I aplica.py paginas)    # lo mismo con el duelo y las botellas
 python3 -I aplica.py heraldo      # noticias de JROV, encuesta y buzón
 python3 -I aplica.py conteos      # conteos anónimos y errores de las páginas
 python3 -I aplica.py mando        # el Centro de mando y sus pestañas
@@ -67,6 +68,9 @@ Mundo
 - El mantenimiento cierra las páginas, no el guardado: nadie pierde lo que ya jugó.
 - Los días de premio doble duplican también el tope diario; si no, quien ya juega mucho no ganaría nada ese día.
 - Cancelar o rechazar un trueque se puede siempre, aunque los trueques estén apagados.
+- Una botella al mar (v26.9) es un trueque a ciegas: con los trueques apagados, las botellas van y vienen solo entre los
+  habitantes, y quien está en revisión no lanza. Si `v26.9-botellas.sql` se corre después de `v27.1.2-centro.sql`, hay que
+  volver a correr este.
 
 Economía y partidas
 - El libro cuenta desde esta versión y sin la cuenta de JROV. Los premios automáticos van en «Regalos y diarias».
