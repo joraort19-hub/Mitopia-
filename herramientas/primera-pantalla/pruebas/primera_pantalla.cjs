@@ -46,6 +46,13 @@ async function va(pagina, ruta, { conAvisos = false } = {}) {
   await pagina.goto(new URL(ruta, ORIGEN + '/').href);
   await pagina.waitForFunction(() => !document.documentElement.classList.contains('cargando245'), null, { timeout: 15000 });
   if (!conAvisos) await apartaLosAvisos(pagina);
+  await despideAlVendedor(pagina);
+}
+
+/** El vendedor ambulante llega a ciertas horas y empuja lo que sigue: se despide con su «×», como lo haría cualquiera. */
+async function despideAlVendedor(pagina) {
+  const cerrar = pagina.locator('#ambulante > button');
+  if (await cerrar.isVisible()) await cerrar.click();
 }
 
 /** Cambia la partida guardada: `cambio` es el cuerpo de una función que recibe la partida `c` (y `dato`). */
@@ -104,6 +111,16 @@ const laBarra = (pagina) => pagina.evaluate(() => {
 
 const laTira = (pagina) => pagina.evaluate(() => [...document.querySelectorAll('.ir-a a')].filter((enlace) => enlace.getClientRects().length).map((enlace) => enlace.textContent.trim()));
 
+/** Los enlaces y botones de la primera pantalla que no se pueden tocar porque el estandarte les queda encima. */
+const loQueTapaElEstandarte = (pagina) => pagina.evaluate(() => {
+  const estandarte = document.querySelector('.estandarte');
+  return [...document.querySelectorAll('a,button')].filter((uno) => {
+    if (estandarte.contains(uno) || !uno.getClientRects().length) return false;
+    const caja = uno.getBoundingClientRect(), encima = document.elementFromPoint(caja.left + caja.width / 2, caja.top + caja.height / 2);
+    return !!encima && estandarte.contains(encima);
+  }).map((uno) => uno.textContent.trim().slice(0, 40));
+});
+
 // ------------------------------------------------------------ 1. cabecera que se recoge
 
 async function revisaLaCabecera(navegador) {
@@ -118,6 +135,7 @@ async function revisaLaCabecera(navegador) {
   revisa(barra && iguales(barra.encendidas, ['Criatura']), `en el perfil queda encendida «Criatura»: ${JSON.stringify(barra && barra.encendidas)}`);
   revisa(barra && barra.pegadaAbajo && barra.chica >= DEDO, `la barra va pegada abajo y el dedo alcanza cada pestaña: ${JSON.stringify(barra)}`);
   revisa(await sinDesbordar(pagina), 'el perfil no se desborda a lo ancho');
+  revisa(iguales(await loQueTapaElEstandarte(pagina), []), `el estandarte no tapa nada de lo que sigue: ${JSON.stringify(await loQueTapaElEstandarte(pagina))}`);
   await captura(pagina, 'cabecera-perfil');
 
   await va(pagina, 'isla.html');
@@ -189,6 +207,11 @@ async function revisaLaCabecera(navegador) {
   const cuentaDeVisita = await deVisita.pagina.evaluate(() => [...document.querySelectorAll('#menu-total .menu-cuenta a')].map((boton) => boton.textContent.trim()));
   revisa(iguales(cuentaDeVisita, ['Entrar', 'Crear cuenta']), `de visita el menú ofrece entrar o crear la cuenta: ${JSON.stringify(cuentaDeVisita)}`);
   await captura(deVisita.pagina, 'cabecera-visita-menu');
+  for (const ruta of ['mapa.html', 'ayuda.html', 'juegos.html']) {
+    await va(deVisita.pagina, ruta);
+    const tapados = await loQueTapaElEstandarte(deVisita.pagina);
+    revisa(tapados.length === 0, `de visita, en ${ruta} el estandarte no tapa las migas ni los botones de sonido: ${JSON.stringify(tapados)}`);
+  }
   await va(deVisita.pagina, 'entrar.html');
   revisa((await laBarra(deVisita.pagina)) === null, 'al entrar o crear la cuenta no hay barra: taparía el formulario');
   revisa(deVisita.errores.length === 0, 'cabecera de visita sin errores: ' + deVisita.errores.join(' | '));
