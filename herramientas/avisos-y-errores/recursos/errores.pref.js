@@ -118,16 +118,18 @@ window.MITOPIA_ESTADO = (function () {
 
   /* ---------- qué pasó ---------- */
 
+  function mensajeDe(error) { return typeof error === "string" ? error : String(error && error.message || ""); }
+
   function esDeLaRed(error) {
-    var mensaje = String(error && error.message || error || "");
+    var mensaje = mensajeDe(error);
     return navigator.onLine === false || mensaje === SIN_RED || /failed to fetch|networkerror|load failed|fetch failed|network request|^biblioteca$/i.test(mensaje);
   }
 
   /* Los avisos del servidor ya vienen escritos para quien juega; los de sus tripas, en inglés, no se enseñan. */
   function dicho(error) {
-    var mensaje = String(error && error.message || error || "");
-    if (!mensaje || esDeLaRed(error)) return SIN_RED;
-    return /\b(JWT|permission denied|schema cache|violates|constraint|timeout|does not exist|undefined|null value|cannot read|is not a)\b/i.test(mensaje)
+    var mensaje = mensajeDe(error);
+    if (esDeLaRed(error)) return SIN_RED;
+    return !mensaje || /\b(JWT|permission denied|schema cache|violates|constraint|timeout|does not exist|undefined|null value|cannot read|is not a)\b/i.test(mensaje)
       ? "El servidor no pudo contestar. Inténtalo otra vez en un momento." : mensaje;
   }
 

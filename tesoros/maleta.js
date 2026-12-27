@@ -273,7 +273,6 @@
       portal.pinta();
       decora();
       portal.avisa(dicho);
-      portal.uno('#aviso').scrollIntoView({ block: 'nearest' });
     }
 
     const tarjetaDe = (elemento) => elemento.closest('.exp237');

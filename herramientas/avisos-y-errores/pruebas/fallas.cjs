@@ -95,6 +95,7 @@ const FALLAS = [
   { nombre: 'pintor', que: 'una página falla al dibujarse', ruta: 'jardin.html', ...noDibuja('M.jardin'), estado: 'falla' },
   { nombre: 'mapa', que: 'el mapa falla: «Volver al mapa» no serviría', ruta: 'mapa.html', ...corta('**/portal.js'), estado: 'falla', salida: 'Ir al inicio' },
   { nombre: 'tesoros', que: 'no llega el código de un juego de objetos', ruta: 'duelo.html', ...corta('**/tesoros/duelo.js'), estado: 'falla', despues: '#duelo-dyn .caja' },
+  { nombre: 'secretos', que: 'no llega el Álbum de secretos', ruta: 'secretos.html', ...corta('**/secretos/entrada.js'), estado: 'falla' },
   { nombre: 'colorear', que: 'no llega el dibujo para colorear', ruta: 'colorear.html', ...noExiste('**/img/colorear/*.svg'), estado: 'falla', chica: true, despues: '.col-caja svg' },
   { nombre: 'perdida', que: 'la página no existe', ruta: '404.html', estado: '404' },
   { nombre: 'sin-conexion', que: 'la página «Sin conexión»', ruta: 'sin-conexion.html', estado: 'sin-senal' },

@@ -34,6 +34,10 @@ CAMBIOS_EN_EL_PORTAL: tuple[Cambio, ...] = (
      'return pideModulos(modulos).catch(function (error) {\n'
      '          if (modulos === DE_LA_PAGINA[_] && !M[_]) $laPaginaFallo(error); else console.error(error);\n'
      '        });'),
+    ('el Álbum de secretos que no llega',
+     '        return listos[0].empieza(puerta(), clave);\n      }).catch(function (error) { console.error(error); });',
+     '        return listos[0].empieza(puerta(), clave);\n'
+     '      }).catch(function (error) { if (_ === "secretos") $laPaginaFallo(error); else console.error(error); });'),
     ('el dibujo para colorear que no llega',
      'fetch("img/colorear/"+g+".svg").then(function(y){return y.text()})',
      'fetch("img/colorear/"+g+".svg").then(function(y){if(!y.ok)throw new Error("Ese dibujo no llegó. Vuelve a intentarlo.");return y.text()})'),

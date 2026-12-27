@@ -19,6 +19,7 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 PASOS = {
     'avisos': 'un solo lugar para avisos, conexión y el globo del Mitpet',
     'errores': 'esperas y fallas con un dibujo, una explicación y salida',
+    'cierre': 'noticia, versión y copia sin conexión (siempre al final)',
 }
 
 
