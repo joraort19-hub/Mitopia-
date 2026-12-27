@@ -31,7 +31,7 @@
   function fecha(t) { return t ? new Date(t).toLocaleString("es-MX", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "—"; }
   function nombreObj(t, k) { var x = t === "acc" ? (D.acc || {})[k] : t === "pin" ? (D.pin || {})[k] : (D.com || {})[k]; return x ? x[0] : k; }
   function nombreJuego(j) { var a = document.querySelector('a[href="juego-' + j + '.html"]'); return a ? a.textContent.trim() : j; }
-  function aviso(t, mal) { var a = document.getElementById("aviso"); if (!a) return; a.textContent = t; a.hidden = false; a.classList.toggle("mal", !!mal); a.scrollIntoView({ block: "nearest" }); clearTimeout(aviso.t); aviso.t = setTimeout(function () { a.hidden = true; }, 6000); }
+  function aviso(t, mal) { var a = document.getElementById("aviso"); if (!a) return; a.textContent = t; a.hidden = false; a.classList.toggle("mal", !!mal); }
   function rpc(n, args) {
     return C.rpc(n, args || {}).then(function (r) {
       if (r.error) { var m = r.error.message || "Error del servidor"; if (/Solo la administración|42501/.test(m)) m = "El servidor dice que esta sesión ya no es de administración. Vuelve a entrar como JROV."; throw new Error(m); }
@@ -40,8 +40,8 @@
   }
   /* después de cambiar algo que vale para todos: esta página lo pregunta ya, las demás en menos de un minuto */
   function avisaAlMundo() { cargado.resumen = 0; if (window.MitopiaNube && MitopiaNube.mundo) MitopiaNube.mundo(true); }
-  function cargando(el) { el.innerHTML = ""; el.appendChild(h("p", { class: "mn-cargando", text: "Cargando…" })); }
-  function fallo(el, e) { el.innerHTML = ""; el.appendChild(h("p", { class: "mn-error", text: "No se pudo cargar: " + (e && e.message || e) })); }
+  function cargando(el) { MITOPIA_ESTADO.pon(el, "espera", { chica: true }); }
+  function fallo(el, e) { MITOPIA_ESTADO.fallo(el, e, { titulo: "Esta parte no cargó", chica: true }); }
   function caja(titulo, extra) { var cuerpo = h("div", { class: "in" }); var c = h("div", { class: "caja" + (extra ? " " + extra : "") }, [h("h2", { text: titulo }), cuerpo]); c.cuerpo = cuerpo; return c; }
   function boton(txt, cls, fn) { return h("button", { type: "button", class: "btn chico " + (cls || ""), text: txt, onclick: fn }); }
   function retrato(pet, tam) {
@@ -639,15 +639,15 @@
   APARTE.forEach(function (p) { CARGA[p.id] = function () { p.carga(piezas(), paneles[p.id]); }; });
 
   /* ---------- arranque: el servidor confirma que esta sesión es de JROV ---------- */
-  function sinNube(t) {
+  function sinNube(t, motivo) {
     barra.querySelector(".mn-punto").className = "mn-punto no"; barra.querySelector(".mn-estado-t").textContent = t;
-    PEST.forEach(function (p) { if (p[0] !== "local") { paneles[p[0]].innerHTML = ""; paneles[p[0]].appendChild(h("p", { class: "mn-error", text: t })); } });
+    PEST.forEach(function (p) { if (p[0] !== "local") { MITOPIA_ESTADO.fallo(paneles[p[0]], motivo || new Error(t), { titulo: "Sin conexión con el servidor", chica: true }); } });
   }
   (function espera(n) {
     if (window.MitopiaNube) {
       if (!MitopiaNube.activo) return sinNube("Esta copia de Mitopía no tiene conexión con el Mundo en línea. Solo funciona la pestaña «Este dispositivo».");
       return MitopiaNube.listo().then(function (r) {
-        if (!r || !r.cliente) { var e = MitopiaNube.estado(); return sinNube("No se pudo conectar con el servidor" + (e.detalle ? ": " + e.detalle : ".")); }
+        if (!r || !r.cliente) { var e = MitopiaNube.estado(); return sinNube(e.detalle || "No se pudo conectar con el servidor.", e.detalle); }
         C = r.cliente; cache.yo = r.yo && r.yo.id;
         return rpc("es_admin").then(function (si) {
           if (si !== true) return sinNube("El servidor no reconoce esta sesión como administradora.");
@@ -656,7 +656,7 @@
           var act = PEST.filter(function (p) { return !paneles[p[0]].hidden; })[0][0]; abre(act, false);
           if (act !== "resumen") rpc("adm_resumen").then(function (x) { cache.resumen = x; marca("moderacion", (x.alertas | 0) + (x.reportes | 0)); }).catch(function () {});
         });
-      }).catch(function (e) { sinNube("No se pudo conectar con el servidor: " + (e && e.message || e)); });
+      }).catch(function (e) { sinNube(MITOPIA_ESTADO.dicho(e), e); });
     }
     if (n > 80) return sinNube("No se pudo cargar la conexión con el Mundo en línea.");
     setTimeout(function () { espera(n + 1); }, 100);
