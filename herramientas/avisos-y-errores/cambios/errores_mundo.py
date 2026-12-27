@@ -11,8 +11,7 @@ CAMBIOS_EN_LA_CONEXION: tuple[Cambio, ...] = (
      'ponEstado("error", e && e.message === "biblioteca" ? "No se pudo cargar la conexión." : texto(e && e.message, 80));',
      'ponEstado("error", texto(MITOPIA_ESTADO.dicho(e), 120));'),
     ('y la cuenta que no se pudo conectar',
-     '"Ese nombre ya lo usa otra persona en el mundo en línea." : texto(e && e.message, 80));',
-     '"Ese nombre ya lo usa otra persona en el mundo en línea." : texto(MITOPIA_ESTADO.dicho(e), 120));'),
+     ' : texto(e && e.message, 80)); return null; });', ' : texto(MITOPIA_ESTADO.dicho(e), 120)); return null; });'),
     ('la conexión se puede volver a intentar sin abrir otra vez la página',
      '  function listo() { return iniciado.then(function () { return esperando || null; }); }\n\n',
      '  function listo() { return iniciado.then(function () { return esperando || null; }); }\n'

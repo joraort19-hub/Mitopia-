@@ -35,12 +35,13 @@ def ejecuta(opciones) -> None:
                              ('plaza.js', mundo.CAMBIOS_EN_LA_PLAZA), ('reglamento.js', mundo.CAMBIOS_EN_EL_REGLAMENTO),
                              ('mando-nube.js', mundo.CAMBIOS_EN_EL_MANDO)):
         sitio.cambia(archivo, lambda codigo, cambios=cambios: parches.aplica_cambios(codigo, cambios))
-    for pagina in paginas.QUE_SE_DIBUJAN_SOLAS:
-        cambia(pagina + '.html', paginas.CARGANDO, paginas.HUECO)
+    que_se_dibujan_solas = paginas.que_se_dibujan_solas(sitio)
+    for pagina in que_se_dibujan_solas:
+        cambia(pagina, paginas.CARGANDO, paginas.HUECO)
     for pagina, recuadro in paginas.RECUADROS.items():
         cambia(pagina, *recuadro)
     cambia('404.html', *paginas.PERDIDA)
     cambia('sin-conexion.html', *paginas.SIN_CONEXION)
     sitio.cambia(sitio.unico('portal.*.css'), paginas.cambia_la_hoja)
     sitio.cambia('sw.js', paginas.cambia_lo_esencial)
-    print('errores: esperas y fallas con salida en %d páginas, los juegos y el Mundo en línea' % len(paginas.QUE_SE_DIBUJAN_SOLAS))
+    print('errores: esperas y fallas con salida en %d páginas, los juegos y el Mundo en línea' % len(que_se_dibujan_solas))

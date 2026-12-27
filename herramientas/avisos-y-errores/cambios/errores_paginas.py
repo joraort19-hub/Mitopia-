@@ -1,13 +1,12 @@
 """Cargas y errores con salida (P15), en las páginas, pref.js, la hoja de estilo y la copia sin conexión."""
 from comun import parches
+from comun.sitio import Sitio
 
 from cambios import recurso
 
 # ---------- páginas ----------
 
-QUE_SE_DIBUJAN_SOLAS = ('botellas', 'clubes', 'coleccion', 'duelo', 'encargos', 'expediciones', 'familia', 'hallazgos',
-                                'instalar', 'logros', 'misiones', 'misterio', 'mundo', 'puesto', 'resonancias', 'sabores', 'tesoros',
-                                'torneo', 'trueques')
+# Las páginas que dibuja su propio guion guardan un hueco para la espera. Se reconocen por lo que decían.
 CARGANDO, HUECO = '<p class="centro">Cargando…</p>', '<div data-espera></div>'
 
 PERDIDA = (
@@ -28,6 +27,14 @@ RECUADROS = {
     'ajustes.html': ('id="pieles-dyn"><p>Cargando temas…</p></div>', 'id="pieles-dyn"></div>'),
     'reglamento.html': ('id="tus-reportes-dyn"><p class="nota">Cargando tus reportes…</p></div>', 'id="tus-reportes-dyn"></div>'),
 }
+
+
+def que_se_dibujan_solas(sitio: Sitio) -> list[str]:
+    paginas = [pagina for pagina in sitio.archivos('*.html') if CARGANDO in sitio.lee(pagina) or HUECO in sitio.lee(pagina)]
+    if not paginas:
+        raise parches.ParcheNoAplica('ninguna página dice «Cargando…» ni guarda el hueco de la espera')
+    return paginas
+
 
 # ---------- pref.js ----------
 
