@@ -1,7 +1,9 @@
 import re
+import tempfile
 import unittest
 
 from comun import parches
+from comun.sitio import Sitio
 from pasos import cierre
 
 
@@ -84,6 +86,31 @@ class Version(unittest.TestCase):
     def test_falla_si_el_portal_no_trae_el_pie(self):
         with self.assertRaises(parches.ParcheNoAplica):
             cierre.pon_la_version_en_el_portal('nada', '25.5')
+
+
+class ElRevisorDeCoherencia(unittest.TestCase):
+    """Ninguna versión se cierra si el revisor (herramientas/surtido, paso «revisa») encuentra algo mal."""
+
+    def setUp(self):
+        carpeta = tempfile.TemporaryDirectory()
+        self.addCleanup(carpeta.cleanup)
+        self.sitio = Sitio(carpeta.name)
+        self.sitio.escribe('noticias.html', PAGINA)
+
+    def test_con_una_falla_no_se_cierra_ni_se_escribe_nada(self):
+        with self.assertRaises(cierre.NoSePuedeCerrar):                       # un sitio sin tiendas ni catálogo no puede pasar
+            cierre.cierra(self.sitio, {'version': '27.2', 'noticias_en_la_portada': 3, 'al_manifiesto': []}, noticia('n27-2'), retratos_nuevos=False)
+        self.assertEqual(self.sitio.lee('noticias.html'), PAGINA)
+
+    def test_lo_que_encuentra_se_lee_en_el_error(self):
+        revisor = self.sitio.ruta('revisor.py')
+        self.sitio.escribe('revisor.py', 'print("✗ dibujo · Farol: no tiene dibujo")\nraise SystemExit("1 falla")')
+        with self.assertRaisesRegex(cierre.NoSePuedeCerrar, '(?s)Farol: no tiene dibujo.*1 falla'):
+            cierre.revisa_la_coherencia(self.sitio, [revisor])
+
+    def test_si_todo_esta_en_su_lugar_sigue(self):
+        self.sitio.escribe('revisor.py', '')
+        cierre.revisa_la_coherencia(self.sitio, [self.sitio.ruta('revisor.py')])
 
 
 if __name__ == '__main__':

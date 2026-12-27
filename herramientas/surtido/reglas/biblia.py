@@ -28,14 +28,26 @@ UN_PUESTO = 'El puesto de artesanías de %s. Aquí la gente vende lo que hace co
 class SinTexto(Exception):
     """Hay lugares de los que nadie ha escrito qué son o para qué sirven."""
 
+    def __init__(self, cosas: list[str]):
+        super().__init__('la Biblia no sabe qué decir de: ' + ', '.join(cosas))
+        self.cosas = cosas
 
-def letreros(mapa: str) -> dict[str, str]:
-    """``{nombre: dirección}`` de los letreros de un mapa. Cada lugar tiene dos zonas (el letrero y su dibujo): cuenta una vez."""
-    hallados = {}
+
+def zonas(mapa: str) -> list[tuple[str, str]]:
+    """``[(nombre, dirección)]`` de todo lo que se toca en un mapa. Cada lugar tiene dos zonas: el letrero y su dibujo."""
+    halladas = []
     for etiqueta in _LETRERO.findall(mapa):
         direccion, rotulo = _DIRECCION.search(etiqueta), _ROTULO.search(etiqueta)
         if direccion and rotulo:
-            hallados.setdefault(html.unescape(rotulo.group(1)).split(' · ')[0], html.unescape(direccion.group(1)))
+            halladas.append((html.unescape(rotulo.group(1)).split(' · ')[0], html.unescape(direccion.group(1))))
+    return halladas
+
+
+def letreros(mapa: str) -> dict[str, str]:
+    """``{nombre: dirección}`` de los lugares de un mapa: cada uno cuenta una vez, con la dirección de su primera zona."""
+    hallados: dict[str, str] = {}
+    for nombre, direccion in zonas(mapa):
+        hallados.setdefault(nombre, direccion)
     return hallados
 
 
@@ -98,7 +110,7 @@ class Lugares:
             clave = pagina.removesuffix('.html')
             self._pon(clave, nombre, CENTRO, pagina, 'img/aldeas/%s-480.webp' % clave, que, self._para(pagina), self._quien_atiende(pagina, TENDERO_EN_SU_PUERTA))
         if self._sin_texto:
-            raise SinTexto('la Biblia no sabe qué decir de: ' + ', '.join(self._sin_texto))
+            raise SinTexto(self._sin_texto)
         return self.fichas
 
     def _del_mapa(self, tierra: str, nombre: str, direccion: str) -> None:

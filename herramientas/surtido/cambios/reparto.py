@@ -19,6 +19,7 @@ from cambios import recurso, reparto_de_hoy
 from reglas.tabla import tabla_del_sitio
 
 BLOQUE = 'surtido'
+TABLA = 'MDAT.surtido='                                # dónde queda la tabla, en datos.*.js
 PRINCIPIO_DE_LA_API = 'window.MITOPIA_CLASICA={retrato:be,'
 
 # Lo que cada parte vieja del portal decidía por su cuenta: (de dónde, hasta dónde), las dos puntas incluidas.
@@ -129,7 +130,7 @@ def configura(argumentos) -> None:
 
 
 def con_la_tabla(datos: str, tabla: dict) -> str:
-    return parches.pon_bloque(datos, BLOQUE, 'MDAT.surtido=%s;' % parches.json_compacto(tabla))
+    return parches.pon_bloque(datos, BLOQUE, '%s%s;' % (TABLA, parches.json_compacto(tabla)))
 
 
 def portal(texto: str) -> str:

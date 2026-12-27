@@ -165,6 +165,11 @@ class LoQueNoSeVende(unittest.TestCase):
         self.assertEqual(hecho.tiendas_de(('com', 'pz_sopa')), [])
         self.assertEqual(len(hecho.premios), 2)
 
+    def test_de_un_premio_se_sabe_que_clase_de_cosa_es_aunque_no_se_venda(self):
+        hecho = reparto(accesorio('Capa de estreno', 'isla', fuente='p', precio=0), accesorio('Cosa rara', 'isla', fuente='p', precio=0))
+        self.assertEqual(hecho.giro_de(('acc', 'capa_de_estreno')), 'ropa')
+        self.assertEqual(hecho.giro_de(('acc', 'cosa_rara')), '')
+
 
 class SurtidoDeUnaTienda(unittest.TestCase):
     def test_una_tienda_lista_lo_suyo_del_mas_barato_al_mas_caro(self):

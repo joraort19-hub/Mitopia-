@@ -47,6 +47,7 @@ test('las once familias tienen piezas, y «Joyas y amuletos» no se queda con la
   assert.equal(pieza('o24_brujula_dorada').familia, 'guias');
   assert.equal(pieza('hada').familia, 'alas');
   assert.equal(pieza('mago').familia, 'abrigos');
+  assert.equal(pieza('o24_sello_de_cera').familia, 'oficios');
 });
 
 test('solo las piezas legendarias (los tres niveles más altos) llevan bitácora', () => {

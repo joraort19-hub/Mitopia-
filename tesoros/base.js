@@ -51,7 +51,7 @@
     { clave: 'defensas', nombre: 'Escudos y armas', una: 'un escudo o un arma', empieza: 'escudo|estandarte|funda|arco|guantelete|espada|daga|hoz de luz|navaja celestial|fragmento' },
     { clave: 'juguetes', nombre: 'Juguetes', una: 'un juguete', empieza: 'peluche|globos|trompo|rehilete|canicas|bal[oó]n|ovillo|bola de nieve|dados|pipa de burbujas|m[aá]scara' },
     { clave: 'abrigos', nombre: 'Abrigos', una: 'un abrigo', empieza: 'capa|bufanda|caparaz[oó]n|concha|botas|sombrero|paraguas|guantes|abanico' },
-    { clave: 'oficios', nombre: 'Herramientas', una: 'una herramienta', empieza: 'regadera|pala|red|ca[nñ]a|mortero|escoba|paleta|bote|tijeras|alfiletero|tintero|libro|varita|poci[oó]n|frasco|elixir|tetera|hoz de hierbas|pluma y sello|martillo|navaja multiusos' },
+    { clave: 'oficios', nombre: 'Herramientas', una: 'una herramienta', empieza: 'regadera|pala|red|ca[nñ]a|mortero|escoba|paleta|bote|tijeras|alfiletero|tintero|libro|varita|poci[oó]n|frasco|elixir|tetera|hoz de hierbas|pluma y sello|sello|martillo|navaja multiusos' },
     { clave: 'joyas', nombre: 'Joyas y amuletos', una: 'una joya', empieza: '' },
   ];
   for (const familia of FAMILIAS) familia.reconoce = familia.empieza ? new RegExp(`^(?:${familia.empieza})(?![a-záéíóúñ])`, 'i') : /^/;

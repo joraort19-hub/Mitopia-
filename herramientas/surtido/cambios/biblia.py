@@ -26,6 +26,7 @@ MOLDE = 'farmacia.html'
 # Las reglas de para qué sirve cada objeto (maleta y duelo) son de herramientas/tesoros: aquí solo se leen.
 GUIONES = ('tesoros/base.js', 'tesoros/maleta.js', 'tesoros/duelo.js', DATOS, GUION)
 BLOQUE = 'biblia'
+TABLA = 'window.MITOPIA_BIBLIA_DATOS='                # dónde quedan los datos, en biblia.datos.js
 GUION_DEL_PORTAL = '<script src="portal.js"></script>'
 _CUANTAS_PAGINAS = re.compile(r'Todas las páginas de Mitopía \(\d+\)')
 _DE_LA_TIERRA = re.compile(r'<a class="tierra" href="(?:isla|ciudad-([a-z]+))\.html".*?<small[^>]*>([^<]*)</small>', re.S)
@@ -84,7 +85,7 @@ def ejecuta(opciones) -> None:
     sitio, textos = Sitio(opciones.sitio), dato('biblia')
     datos = datos_de_la_biblia(sitio)
     sitio.escribe(DATOS, '/* Lo que la Biblia sabe de cada cosa. Lo escribe herramientas/surtido, paso «biblia». */\n'
-                         'window.MITOPIA_BIBLIA_DATOS=%s;\n' % parches.json_compacto(datos))
+                         '%s%s;\n' % (TABLA, parches.json_compacto(datos)))
     for archivo in (GUION, HOJA):
         sitio.escribe(archivo, recurso(archivo))
     sitio.escribe(PAGINA, pagina(sitio))

@@ -32,6 +32,10 @@ _CLASE_DE_GIROS = {COMIDA: 'comida', ACCESORIO: 'accesorio', PINCEL: 'pincel', P
 class SinLugar(Exception):
     """Hay productos que las tablas no saben dónde poner."""
 
+    def __init__(self, cosas: list[str]):
+        super().__init__('sin tienda: ' + ', '.join(cosas))
+        self.cosas = cosas
+
 
 @dataclass(frozen=True)
 class Tablas:
@@ -69,10 +73,12 @@ class Reparto:
         self._caravana = [tienda['clave'] for tienda in tablas.tiendas if tienda.get('caravana')]
         sin_lugar = []
         for producto in productos:
+            ficha = self._clasifica(producto)
             if self._es_premio(producto):
                 self.premios.append(producto.clave)
+                if ficha:
+                    self._fichas[producto.clave] = ficha
                 continue
-            ficha = self._clasifica(producto)
             motivos = self._tiendas_para(producto, ficha) if ficha else {}
             if not motivos:
                 sin_lugar.append('%s (%s)' % (producto.nombre, producto.id))
@@ -80,7 +86,7 @@ class Reparto:
             self._fichas[producto.clave] = ficha
             self._motivos[producto.clave] = motivos
         if sin_lugar:
-            raise SinLugar('sin tienda: ' + ', '.join(sin_lugar))
+            raise SinLugar(sin_lugar)
 
     # ---- lo que se pregunta ----
 
@@ -93,7 +99,8 @@ class Reparto:
         return self._motivos[clave][tienda]
 
     def giro_de(self, clave: Clave) -> str:
-        return self._fichas[clave].giro
+        """Qué clase de cosa es; vacío solo en los premios que las tablas no reconocen."""
+        return self._fichas[clave].giro if clave in self._fichas else ''
 
     def tierras_de(self, clave: Clave) -> tuple[str, ...]:
         """Las tierras del producto; vacío si es de todas."""
