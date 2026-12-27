@@ -41,7 +41,7 @@ class Quita(unittest.TestCase):
 
     def test_en_la_panaderia_la_tira_usa_el_nombre_corto_y_el_titulo_el_completo(self):
         self.assertEqual(quita.cambia_la_panaderia(self.PANADERIA),
-                         '<h1>Panadería de Pelusa Hada</h1><p>Todo recién salido del horno</p><nav><a aria-current="page">Panadería</a></nav>'
+                         '<h1>Panadería de Pompón Dulce</h1><p>Todo recién salido del horno</p><nav><a aria-current="page">Panadería</a></nav>'
                          '<span class="frase">Pasteles, galletas y pan: todo calientito.</span><div id="surtido-dyn"></div>')
 
     def test_del_comedor_solo_sale_su_tarjeta(self):

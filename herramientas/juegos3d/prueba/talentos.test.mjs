@@ -27,7 +27,7 @@ test('cada especie del juego tiene un talento, y ninguna que ya no exista', () =
 test('los talentos se reparten parejo entre las especies', () => {
   const porTalento = Object.values(cuenta(Object.values(TABLA.especies)));
   assert.equal(porTalento.length, 6);
-  assert.ok(Math.max(...porTalento) - Math.min(...porTalento) <= 1, String(porTalento));
+  assert.ok(Math.max(...porTalento) - Math.min(...porTalento) <= 2, String(porTalento));   // hasta dos: tres especies se retiraron en la 28.0 y las demás conservan su talento
 });
 
 test('a cada juego le conviene un talento, con su texto de efecto y de mejora', () => {

@@ -172,7 +172,7 @@ var ck0=S.cocinar;S.cocinar=function(r,o){var i=ck0(r,o);try{i[1]||(m237().cnt.c
 var cp0=S.comprar;S.comprar=function(r,o){var i=cp0(r,o);try{i[1]||(m237().cnt.comprar=(m237().cnt.comprar|0)+1)}catch(e){}return i};
 var kt0=kt;kt=function(){var r=kt0.apply(this,arguments);try{if(x&&c){var m=m237(),gap=Date.now()-(c.last||Date.now());gap>=18*HR&&m.cartaD!==D()&&c.pets.length&&nuevaCarta(m,gap)}}catch(e){console.error(e)}return r};
 var Kn0=Kn;Kn=function(){try{x&&c&&revisa()}catch(e){console.error(e)}return Kn0()};
-Ea.push(["secretos","Buscasecretos (30 secretos de los mapas)","kipo",function(a){return Object.keys((a.clasico.m237||{}).hz||{}).length>=30}],["alma","Alma gemela (vínculo máximo)","pelusa",function(a){return a.pets.some(function(t){return(t.vin|0)>=1e3})}],["viajera","Viajera (10 expediciones)","pipin",function(a){return((a.clasico.m237||{}).expTot|0)>=10}]);
+Ea.push(["secretos","Buscasecretos (30 secretos de los mapas)","kipo",function(a){return Object.keys((a.clasico.m237||{}).hz||{}).length>=30}],["alma","Alma gemela (vínculo máximo)","nutro",function(a){return a.pets.some(function(t){return(t.vin|0)>=1e3})}],["viajera","Viajera (10 expediciones)","pipin",function(a){return((a.clasico.m237||{}).expTot|0)>=10}]);
 
 /* ---------- lo que se ve ---------- */
 function barra(v,n){var pc=Math.max(0,Math.min(100,Math.round(v/n*100)));return'<span class="barra236" role="meter" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+Math.min(v,n)+'"><i style="width:'+pc+'%"></i></span>'}

@@ -4,7 +4,7 @@
   {"clave": "mercado", "nombre": "Supermercado", "tierra": "isla", "tendero": "Nutro",
    "pagina": "mercado.html", "lema": "frutas, verduras, pescado y bebidas con Nutro", "escena": "supermercado", "forma": "tienda",
    "propios": ["fresco", "bebida"], "comunes": ["fresco", "mar", "bebida"]},
-  {"clave": "pastel", "nombre": "Panadería", "tierra": "isla", "tendero": "Pelusa Hada",
+  {"clave": "pastel", "nombre": "Panadería", "tierra": "isla", "tendero": "Pompón Dulce",
    "pagina": "pastel.html", "lema": "pan, galletas y pasteles", "escena": "panaderia", "forma": "tienda",
    "propios": ["pan", "galleta", "pastel"], "comunes": ["pan", "galleta", "pastel"]},
   {"clave": "cocina", "nombre": "Cafetería", "tierra": "isla", "tendero": "Misha",

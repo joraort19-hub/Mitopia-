@@ -9,7 +9,7 @@ hasta 4,000 MP. Tenía dos puertas, la Panadería del Centro y el salón de Vill
 | Antes | Ahora |
 |---|---|
 | Diaria «Pastel gigante» y su lugar en la cuenta de pendientes | ya no está: hay una diaria menos |
-| `pastel.html`, con la rebanada y un mostrador | la Panadería de Pelusa Hada, una tienda completa |
+| `pastel.html`, con la rebanada y un mostrador | la Panadería de Pompón Dulce, una tienda completa |
 | `pastel.html?en=dulce-villa-dulce` | la Pastelería de Villa Dulce, con el mismo dibujo de JROV |
 | Tarjeta en el Comedor de los Gigantes | quedan los otros cuatro: omelette, gelatina, sopa y pan |
 | Menú: Eventos → Diarias | Menú: Tiendas → Panadería |

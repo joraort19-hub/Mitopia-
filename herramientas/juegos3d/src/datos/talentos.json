@@ -11,9 +11,9 @@
   "especies": {
     "aeris": "alas", "celeste": "alas", "flamas": "alas", "pip": "alas", "plumas": "alas", "siseo": "alas", "zumbis": "alas",
     "burbu": "aletas", "croac": "aletas", "keta": "aletas", "nebulo": "aletas", "nutro": "aletas", "pipin": "aletas",
-    "aullo": "zancada", "brinco": "zancada", "chispita": "zancada", "pelusa": "zancada", "zarpon": "zancada", "zig": "zancada",
-    "gordis": "fuerza", "jabato": "fuerza", "krok": "fuerza", "pintas": "fuerza", "rino": "fuerza", "ruge": "fuerza",
-    "brotin": "suerte", "kipo": "suerte", "peco": "suerte", "pelusi": "suerte", "pompon": "suerte", "rulito": "suerte",
+    "aullo": "zancada", "brinco": "zancada", "chispita": "zancada", "zarpon": "zancada", "zig": "zancada",
+    "gordis": "fuerza", "jabato": "fuerza", "krok": "fuerza", "pintas": "fuerza", "ruge": "fuerza",
+    "kipo": "suerte", "peco": "suerte", "pelusi": "suerte", "pompon": "suerte", "rulito": "suerte",
     "draco": "memoria", "ignis": "memoria", "mono": "memoria", "ruko": "memoria", "trompo": "memoria", "zen": "memoria"
   },
   "juegos": {
