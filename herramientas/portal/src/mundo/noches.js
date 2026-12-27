@@ -1,0 +1,141 @@
+import { daExperiencia } from '../cuenta/progreso.js';
+import { cuentaId } from '../cuenta/sesion.js';
+import { mundoVivo } from './vivo.js';
+import { busca } from '../nucleo/dom.js';
+import { dosCifras } from '../nucleo/numeros.js';
+import { archivoDeLaPagina, PAGINA } from '../nucleo/pagina.js';
+import { claveDelDia, DIA } from '../nucleo/tiempo.js';
+import { partida } from '../partida/partida.js';
+
+/* ---------- noches especiales ---------- */
+const LLUVIAS_DE_ESTRELLAS = {
+  '01-03': 'lluvia de estrellas Cuadrántidas',
+  '04-22': 'lluvia de estrellas Líridas',
+  '05-06': 'lluvia de estrellas Eta Acuáridas',
+  '08-12': 'lluvia de estrellas Perseidas',
+  '08-13': 'lluvia de estrellas Perseidas',
+  '10-21': 'lluvia de estrellas Oriónidas',
+  '11-17': 'lluvia de estrellas Leónidas',
+  '12-13': 'lluvia de estrellas Gemínidas',
+  '12-14': 'lluvia de estrellas Gemínidas',
+  '12-22': 'lluvia de estrellas Úrsidas',
+};
+
+export function fechaDeLaNoche() {
+  const fecha = new Date();
+  if (fecha.getHours() < 6) {
+    fecha.setDate(fecha.getDate() - 1);
+  }
+  return fecha;
+}
+
+function esDeNoche() {
+  const hora = new Date().getHours();
+  return hora >= 19 || hora < 6;
+}
+
+function edadDeLaLuna(fecha) {
+  const instante = new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate(), 23).getTime();
+  return ((((instante - Date.UTC(2000, 0, 6, 18, 14)) / DIA) % 29.530588853) + 29.530588853) % 29.530588853;
+}
+
+function nocheDe(fecha) {
+  const texto = `${dosCifras(fecha.getMonth() + 1)}-${dosCifras(fecha.getDate())}`;
+  if (LLUVIAS_DE_ESTRELLAS[texto]) {
+    return {
+      id: 'estrellas',
+      nombre: `Noche de ${LLUVIAS_DE_ESTRELLAS[texto]}`,
+      txt: 'Caen estrellas fugaces sobre Mitopía. Busca una en el mapa y pide un deseo.',
+    };
+  }
+  if (texto === '12-21') {
+    return {
+      id: 'solsticio',
+      nombre: 'La noche más larga del año',
+      txt: 'Es el solsticio de invierno: hay más tiempo para mirar las estrellas.',
+    };
+  }
+  if (texto === '06-21') {
+    return {
+      id: 'solsticio',
+      nombre: 'La noche más corta del año',
+      txt: 'Es el solsticio de verano: las luciérnagas salen temprano.',
+    };
+  }
+  if (Math.abs(edadDeLaLuna(fecha) - 14.765) < 1) {
+    return {
+      id: 'luna',
+      nombre: 'Noche de luna llena',
+      txt: 'La luna llena ilumina las nueve tierras. Dicen que las estrellas fugaces cumplen deseos.',
+    };
+  }
+  return null;
+}
+
+export function nocheDeHoy() {
+  if (esDeNoche()) {
+    return nocheDe(fechaDeLaNoche());
+  } else {
+    return null;
+  }
+}
+
+export function proximaNoche() {
+  const fecha = new Date();
+  fecha.setHours(12);
+  for (let dias = 0; dias < 40; dias++) {
+    const noche = nocheDe(fecha);
+    if (noche) {
+      return {
+        n: noche,
+        d: new Date(fecha),
+      };
+    }
+    fecha.setDate(fecha.getDate() + 1);
+  }
+  return null;
+}
+
+export function pintaLaEstrella() {
+  const noche = nocheDeHoy();
+  const mapa = busca('.mapa');
+  if (!noche || !mapa || !cuentaId || (PAGINA !== 'mapa' && PAGINA !== 'isla')) {
+    return;
+  }
+  const mundo = mundoVivo();
+  const hoy = claveDelDia(fechaDeLaNoche());
+  if (mundo.noche === hoy) {
+    return;
+  }
+  const enlace = document.createElement('a');
+  enlace.className = 'estrella240';
+  enlace.href = `${archivoDeLaPagina()}?accion=estrella240`;
+  enlace.setAttribute('aria-label', 'Una estrella fugaz. Tócala para pedir un deseo.');
+  enlace.innerHTML = '<span></span>';
+  mapa.appendChild(enlace);
+}
+
+export const DESEOS = [
+  'que nunca se acabe el pan dulce',
+  'que todos los Mitpets duerman calientitos',
+  'volver a encontrar la semilla dorada',
+  'que mañana haya arcoíris',
+  'que mis amigos ganen el torneo',
+  'una fiesta en cada tierra',
+];
+
+export function pideUnDeseo(datos, mensajes) {
+  const noche = nocheDeHoy();
+  const mundo = mundoVivo();
+  const hoy = claveDelDia(fechaDeLaNoche());
+  if (!noche || (PAGINA !== 'mapa' && PAGINA !== 'isla')) {
+    return ['La estrella ya se fue. Vuelve en una noche especial.', 1];
+  }
+  if (mundo.noche === hoy) {
+    return ['Ya pediste tu deseo de esta noche.', 1];
+  }
+  mundo.noche = hoy;
+  partida.coins += 3000;
+  daExperiencia(2, mensajes);
+  return [`Pediste un deseo: «${DESEOS[Math.floor(Math.random() * DESEOS.length)]}». La estrella te dejó 3,000 MP.`];
+}

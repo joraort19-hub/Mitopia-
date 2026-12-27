@@ -1,0 +1,200 @@
+import { escribeEnElDiario } from '../cuenta/diario.js';
+import { cuentaId } from '../cuenta/sesion.js';
+import { regala } from '../economia/libro.js';
+import { cajaDeCartas } from './cartas.js';
+import { VIAJES } from './expediciones.js';
+import { cualMitpet } from './fichas.js';
+import { avisaJunto } from '../nucleo/avisos.js';
+import { barraDeAvance, busca, escapa, signo } from '../nucleo/dom.js';
+import { acota, azarDe, masMitopuntos } from '../nucleo/numeros.js';
+import { conLugar, DATOS, TIERRAS } from '../nucleo/pagina.js';
+import { cuantoFalta } from '../nucleo/tiempo.js';
+import { comidasDeTienda } from '../partida/objetos.js';
+import { partida } from '../partida/partida.js';
+
+export function vida() {
+  const avance = partida.clasico;
+  let guardado = avance.m237;
+  if (!guardado || typeof guardado != 'object') {
+    guardado = avance.m237 = {};
+  }
+  ['cnt', 'hz', 'cad', 'expD'].forEach(clave => {
+    if (!guardado[clave] || typeof guardado[clave] != 'object') {
+      guardado[clave] = {};
+    }
+  });
+  if (!Array.isArray(guardado.cartas)) {
+    guardado.cartas = [];
+  }
+  if (!Array.isArray(guardado.hist)) {
+    guardado.hist = [];
+  }
+  guardado.expTot = guardado.expTot | 0;
+  return guardado;
+}
+
+export function saboresProbados() {
+  const sab = (partida.clasico.m236 || {}).sab || {};
+  let cuenta = 0;
+  for (const clave in sab) {
+    if (DATOS.com[clave] && sab[clave] > 0) {
+      cuenta++;
+    }
+  }
+  return cuenta;
+}
+
+/* ---------- personalidad y vínculo ---------- */
+const NIVELES_DE_VINCULO = [
+  [0, 'Recién llegados'],
+  [30, 'Conocidos'],
+  [100, 'Amigos'],
+  [250, 'Grandes amigos'],
+  [500, 'Mejores amigos'],
+  [1000, 'Almas gemelas'],
+];
+
+const GUSTOS_DE_CUIDADO = {
+  acariciar: 'los apapachos',
+  banar: 'los baños de burbujas',
+  jugar: 'jugar a la pelota',
+  descansar: 'las siestas largas',
+};
+
+const PERSONALIDADES = {
+  juguetona: 'Siempre quiere una partida más, y otra, y otra.',
+  valiente: 'No le teme a nada… salvo a quedarse sin postre.',
+  timida: 'Habla bajito, pero te cuenta todo cuando están a solas.',
+  curiosa: 'Abre cada cajón y pregunta por qué el cielo es azul.',
+  dormilona: 'Puede dormir en cualquier lugar, hasta de pie.',
+  glotona: 'Huele la comida desde la otra orilla del río.',
+};
+
+function nivelDeVinculo(puntos) {
+  let cuenta = 0;
+  for (let indice = 0; indice < NIVELES_DE_VINCULO.length; indice++) {
+    if (puntos >= NIVELES_DE_VINCULO[indice][0]) {
+      cuenta = indice;
+    }
+  }
+  return cuenta;
+}
+
+export function gustosDe(mitpet) {
+  const azar = azarDe(`gusto${mitpet.species}${mitpet.born || mitpet.name}`);
+  const comidas = comidasDeTienda();
+  const claves = Object.keys(TIERRAS);
+  const otroClaves = Object.keys(GUSTOS_DE_CUIDADO);
+  return {
+    com: comidas[Math.floor(azar() * comidas.length)],
+    tie: claves[Math.floor(azar() * claves.length)],
+    act: otroClaves[Math.floor(azar() * otroClaves.length)],
+  };
+}
+
+export function sumaVinculo(mitpet, puntos, msg) {
+  if (!mitpet || !(puntos > 0)) {
+    return;
+  }
+  mitpet.vin = (mitpet.vin | 0) + puntos;
+  const clave = nivelDeVinculo(mitpet.vin);
+  if (clave > (mitpet.vinN | 0)) {
+    mitpet.vinN = clave;
+    const monto = clave * 3000;
+    regala(monto);
+    escribeEnElDiario(`¡Ahora somos ${NIVELES_DE_VINCULO[clave][1].toLowerCase()}!`);
+    const gustos = gustosDe(mitpet);
+    const extra =
+      clave === 1
+        ? ` Ya sabes su comida favorita: ${DATOS.com[gustos.com][0]}.`
+        : clave === 2
+          ? ` Ya sabes su tierra favorita: ${TIERRAS[gustos.tie]}.`
+          : clave === 3
+            ? ` Ya sabes lo que más le gusta: ${GUSTOS_DE_CUIDADO[gustos.act]}.`
+            : '';
+    avisaJunto(
+      signo('corazon'),
+      `${mitpet.name} y tú: ${NIVELES_DE_VINCULO[clave][1]}`,
+      `Su vínculo creció.${extra}`,
+      masMitopuntos(monto),
+    );
+    if (msg) {
+      msg.push(`¡Su vínculo creció: ahora son ${NIVELES_DE_VINCULO[clave][1].toLowerCase()}!`);
+    }
+  }
+}
+
+export function mejorVinculo() {
+  let cuenta = 0;
+  partida.pets.forEach(mitpet => {
+    cuenta = Math.max(cuenta, mitpet.vin | 0);
+  });
+  return cuenta;
+}
+
+export function estrechaElVinculoAlComer(respuesta, datos, mensajes) {
+  const mitpet = partida.pets[+datos.get('i')];
+  const gustos = gustosDe(mitpet);
+  const fav = datos.get('comida') === gustos.com;
+  sumaVinculo(mitpet, fav ? 6 : 2, mensajes);
+  if (fav) {
+    mitpet.needs.f = acota((mitpet.needs.f | 0) + 10, 0, 100);
+    respuesta[0] += ` ¡Es su comida favorita!${mitpet.vinN >= 1 ? '' : ' (ahora ya lo sabes)'}`;
+    if (mitpet.vinN < 1) {
+      mitpet.favVista = 1;
+    }
+  }
+}
+
+export function estrechaElVinculoAlCuidar(respuesta, datos, mensajes) {
+  const mitpet = partida.pets[+datos.get('i')];
+  const gustos = gustosDe(mitpet);
+  const fav = datos.get('tipo') === gustos.act;
+  sumaVinculo(mitpet, fav ? 6 : 3, mensajes);
+  if (fav) {
+    respuesta[0] += ' ¡Le encanta!';
+  }
+}
+
+/* ---------- lo que se ve ---------- */
+
+function cajaDelVinculo(clave) {
+  const mitpet = partida.pets[clave];
+  const vin = mitpet.vin | 0;
+  const otroClave = nivelDeVinculo(vin);
+  const sig = NIVELES_DE_VINCULO[otroClave + 1];
+  const gustos = gustosDe(mitpet);
+  const per = PERSONALIDADES[mitpet.persona] || '';
+  function fila(leGusta, etiqueta, val) {
+    return `<li><b>${etiqueta}:</b> ${leGusta ? escapa(val) : '<span class="nota">??? <small>(se descubre con más vínculo)</small></span>'}</li>`;
+  }
+  return `<div class="caja vinculo237"><h2>${signo('corazon')} Vínculo y gustos</h2><div class="in"><p><b>${escapa(mitpet.name)} y tú:</b> ${NIVELES_DE_VINCULO[otroClave][1]}${sig ? ` · faltan ${sig[0] - vin} puntos para «${sig[1]}»` : ' · ¡el vínculo más fuerte que existe!'}</p>${barraDeAvance(sig ? vin - NIVELES_DE_VINCULO[otroClave][0] : 1, sig ? sig[0] - NIVELES_DE_VINCULO[otroClave][0] : 1)}<ol class="vin237">${NIVELES_DE_VINCULO.map((nivele, indice) => `<li class="${indice <= otroClave ? 'ok' : ''}">${nivele[1]}</li>`).join('')}</ol><ul>${per ? `<li><b>Personalidad:</b> ${escapa(per)}</li>` : ''}${fila(otroClave >= 1 || mitpet.favVista, 'Comida favorita', DATOS.com[gustos.com][0])}${fila(otroClave >= 2, 'Tierra favorita', TIERRAS[gustos.tie])}${fila(otroClave >= 3, 'Lo que más le gusta', GUSTOS_DE_CUIDADO[gustos.act])}</ul><small class="nota">El vínculo crece al darle de comer, darle cuidados, jugar partidas y salir de expedición. Con su comida favorita y lo que más le gusta crece más rápido.</small><p class="fila"><a class="btn chico" href="expediciones.html">${signo('mapa')} Expediciones</a><a class="btn chico" href="encargos.html">${signo('tienda')} Encargos de los tenderos</a></p></div></div>`;
+}
+
+export function pintaElVinculo() {
+  const criaturaDyn = busca('#criatura-dyn');
+  if (!criaturaDyn || !cuentaId || !partida.pets.length) {
+    return;
+  }
+  const mitpet = cualMitpet();
+  const otroMitpet = partida.pets[mitpet];
+  let html = '';
+  if (otroMitpet.exp) {
+    html += `<p class="viaje237">${signo('mapa')} <b>${escapa(otroMitpet.name)}</b> está de ${VIAJES[otroMitpet.exp.dur][0].toLowerCase()} ${escapa(conLugar('en', otroMitpet.exp.tie))}. Vuelve en <span data-fin="${otroMitpet.exp.fin}">${cuantoFalta(otroMitpet.exp.fin - Date.now())}</span>. <a href="expediciones.html">Ver expediciones</a></p>`;
+  }
+  const dos = criaturaDyn.querySelector('.dos');
+  if (dos) {
+    dos.insertAdjacentHTML('afterend', html + cajaDelVinculo(mitpet));
+  } else {
+    criaturaDyn.insertAdjacentHTML('beforeend', html + cajaDelVinculo(mitpet));
+  }
+  criaturaDyn.insertAdjacentHTML('beforeend', cajaDeCartas());
+}
+
+export function gustosDelMitpet(clave) {
+  return partida.pets[clave] && gustosDe(partida.pets[clave]);
+}
+
+export function nivelDelVinculo(mitpet) {
+  return nivelDeVinculo(mitpet.vin | 0) + 1;
+}

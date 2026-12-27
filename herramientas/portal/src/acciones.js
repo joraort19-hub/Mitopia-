@@ -1,0 +1,343 @@
+import { apuntaElCuidado, apuntaEnElDiario } from './cuenta/diario.js';
+import { cambiaElAvatar, guardaElEmblema } from './cuenta/pasaporte.js';
+import { guardaLasPreferencias } from './cuenta/preferencias.js';
+import { saleDeLaCuenta } from './cuenta/sesion.js';
+import { cobraLosIntereses, deposita, retira } from './economia/banco.js';
+import {
+  compraLaCosa,
+  cortaDelFrutal,
+  excava,
+  lee,
+  sumaLoDeLasHerramientas,
+  usaLaCosa,
+} from './economia/curiosidades.js';
+import { giraLaRueda } from './economia/ruedas.js';
+import {
+  almacenRapido,
+  ampliaLaTienda,
+  compraleAUnJugador,
+  cuelgaEnLaGaleria,
+  guardaLaTienda,
+  ponLosPrecios,
+  retiraLaCaja,
+  sacaDeLaCajaFuerte,
+  sacaDelMostrador,
+} from './economia/tienda-propia.js';
+import { anotaLaCompraRegional, compra, compraAlVendedor, entregaElEncargo } from './economia/tiendas.js';
+import { pideTuEstatua } from './enlinea/estatuas.js';
+import { guardaEnElMundo } from './enlinea/mundo.js';
+import { giraEnElServidorSiSePuede } from './enlinea/ruedas.js';
+import { recuerdaLoQueComio } from './marco/adornos.js';
+import { cambiaElSonido } from './marco/barra.js';
+import { llenaConComidaEspecial } from './mitpet/cuidados.js';
+import { noEstaEnCasa, saleDeExpedicion } from './mitpet/expediciones.js';
+import {
+  adopta,
+  cambiaDeCompania,
+  cuentaElCuidado,
+  cuida,
+  daDeComer,
+  lavaElColor,
+  pinta,
+  reaccionaALaComida,
+  reaccionaAlCuidado,
+  recuerdaElPincel,
+  recuerdaLoUltimo,
+  renombra,
+} from './mitpet/fichas.js';
+import { estrechaElVinculoAlComer, estrechaElVinculoAlCuidar } from './mitpet/vinculo.js';
+import { cobraLaColeccion, usaElTitulo } from './mundo/coleccion.js';
+import { cuentaLoCocinado, cuentaLoComprado, empiezaElEncargo } from './mundo/encargos.js';
+import { daFamaPorElHallazgo } from './mundo/fama.js';
+import { celebraLaFiesta } from './mundo/fiestas.js';
+import { encuentraElSecreto } from './mundo/hallazgos.js';
+import {
+  buscaEnLaPlaya,
+  comeElFruto,
+  cuelgaUnListon,
+  descuelgaElListon,
+  miraEnElRincon,
+  pideAlManantial,
+} from './mundo/isla.js';
+import { plantaLaSemilla, resuelveElCapitulo } from './mundo/misterio.js';
+import { pideUnDeseo } from './mundo/noches.js';
+import { completaLaVitrina, descubreElSecreto, recogeElHuevo } from './mundo/tierras.js';
+import { saludaAlViajero } from './mundo/vivo.js';
+import { cocina } from './paginas/cocina.js';
+import { compraElMueble, guardaElMueble, mueveElMueble } from './paginas/cuarto.js';
+import {
+  abreLaPuertaDeHoy,
+  anotaLaMordida,
+  dona,
+  recogeElRegalo,
+  rompeLaPinata,
+  tomaDelArbol,
+  tomaUnPedazo,
+} from './paginas/diarias.js';
+import { cosecha, siembra } from './paginas/jardin.js';
+import {
+  mandaAviso,
+  mandaBazar,
+  mandaBloquear,
+  mandaBorraVisita,
+  mandaCopia,
+  mandaDesbloqueo,
+  mandaMonedas,
+  mandaPerdona,
+  mandaRegalo,
+} from './paginas/mando.js';
+import { anotaElSabor, anotaLoCocinado, anotaLoComprado } from './paginas/misiones.js';
+import { daMeGusta, firma, guardaLosRecados, visitaAUnVecino } from './paginas/vecinos.js';
+
+export const ACCIONES = {
+  salir: {
+    hace: saleDeLaCuenta,
+  },
+  adoptar: {
+    hace: adopta,
+    siSaleBien: [recuerdaLoUltimo, apuntaEnElDiario],
+  },
+  activa: {
+    hace: cambiaDeCompania,
+  },
+  renombrar: {
+    hace: renombra,
+  },
+  cuidar: {
+    antes: [noEstaEnCasa],
+    hace: cuida,
+    siSaleBien: [reaccionaAlCuidado, recuerdaLoUltimo, apuntaElCuidado, cuentaElCuidado, estrechaElVinculoAlCuidar],
+  },
+  comer: {
+    antes: [noEstaEnCasa],
+    hace: daDeComer,
+    siSaleBien: [
+      reaccionaALaComida,
+      recuerdaLoUltimo,
+      apuntaEnElDiario,
+      recuerdaLoQueComio,
+      anotaElSabor,
+      estrechaElVinculoAlComer,
+      llenaConComidaEspecial,
+    ],
+  },
+  comprar: {
+    hace: compra,
+    siSaleBien: [recuerdaLoUltimo, apuntaEnElDiario, anotaLaCompraRegional, anotaLoComprado, cuentaLoComprado],
+  },
+  pintar: {
+    hace: pinta,
+    siSaleBien: [recuerdaElPincel, recuerdaLoUltimo, apuntaEnElDiario],
+  },
+  lavar: {
+    hace: lavaElColor,
+  },
+  depositar: {
+    hace: deposita,
+  },
+  retirar: {
+    hace: retira,
+  },
+  intereses: {
+    hace: cobraLosIntereses,
+  },
+  regalo: {
+    hace: recogeElRegalo,
+  },
+  sonido: {
+    hace: cambiaElSonido,
+  },
+  firmar: {
+    hace: firma,
+  },
+  megusta: {
+    hace: daMeGusta,
+  },
+  rueda: {
+    antes: [giraEnElServidorSiSePuede],
+    hace: giraLaRueda,
+  },
+  platillo: {
+    hace: tomaUnPedazo,
+    siSaleBien: [anotaLaMordida],
+  },
+  donar: {
+    hace: dona,
+  },
+  tomar: {
+    hace: tomaDelArbol,
+  },
+  adviento: {
+    hace: abreLaPuertaDeHoy,
+  },
+  avatar: {
+    hace: cambiaElAvatar,
+  },
+  tienda_guardar: {
+    hace: guardaLaTienda,
+  },
+  tienda_ampliar: {
+    hace: ampliaLaTienda,
+  },
+  tienda_precios: {
+    hace: ponLosPrecios,
+  },
+  tienda_sacar: {
+    hace: sacaDelMostrador,
+  },
+  tienda_retirar: {
+    hace: retiraLaCaja,
+  },
+  almacen: {
+    hace: almacenRapido,
+  },
+  cf_sacar: {
+    hace: sacaDeLaCajaFuerte,
+  },
+  galeria: {
+    hace: cuelgaEnLaGaleria,
+  },
+  comprar_jugador: {
+    hace: compraleAUnJugador,
+  },
+  huevo: {
+    hace: recogeElHuevo,
+    siSaleBien: [apuntaEnElDiario, completaLaVitrina],
+  },
+  encargo: {
+    hace: entregaElEncargo,
+  },
+  ambulante: {
+    hace: compraAlVendedor,
+  },
+  secreto: {
+    hace: descubreElSecreto,
+  },
+  sembrar: {
+    hace: siembra,
+  },
+  cosechar: {
+    hace: cosecha,
+    siSaleBien: [sumaLoDeLasHerramientas],
+  },
+  cocinar: {
+    hace: cocina,
+    siSaleBien: [anotaLoCocinado, cuentaLoCocinado],
+  },
+  pinata: {
+    hace: rompeLaPinata,
+  },
+  visita: {
+    hace: visitaAUnVecino,
+  },
+  buzon: {
+    hace: guardaLosRecados,
+  },
+  fruto: {
+    hace: comeElFruto,
+    siSaleBien: [sumaLoDeLasHerramientas],
+  },
+  manantial: {
+    hace: pideAlManantial,
+    siSaleBien: [sumaLoDeLasHerramientas],
+  },
+  playa: {
+    hace: buscaEnLaPlaya,
+    siSaleBien: [sumaLoDeLasHerramientas],
+  },
+  rincon: {
+    hace: miraEnElRincon,
+    siSaleBien: [sumaLoDeLasHerramientas],
+  },
+  liston: {
+    hace: cuelgaUnListon,
+  },
+  liston_quita: {
+    hace: descuelgaElListon,
+  },
+  cosa_compra: {
+    hace: compraLaCosa,
+  },
+  cosa_usa: {
+    hace: usaLaCosa,
+  },
+  leer: {
+    hace: lee,
+  },
+  frutal: {
+    hace: cortaDelFrutal,
+  },
+  excavar: {
+    hace: excava,
+  },
+  emblema: {
+    hace: guardaElEmblema,
+  },
+  expedicion: {
+    hace: saleDeExpedicion,
+  },
+  cadena: {
+    hace: empiezaElEncargo,
+  },
+  hallazgo: {
+    hace: encuentraElSecreto,
+    siSaleBien: [daFamaPorElHallazgo],
+  },
+  visita240: {
+    antes: [guardaEnElMundo],
+    hace: saludaAlViajero,
+  },
+  estrella240: {
+    antes: [guardaEnElMundo],
+    hace: pideUnDeseo,
+  },
+  fiesta240: {
+    antes: [guardaEnElMundo],
+    hace: celebraLaFiesta,
+  },
+  misterio240: {
+    antes: [guardaEnElMundo],
+    hace: resuelveElCapitulo,
+  },
+  plantar240: {
+    antes: [guardaEnElMundo],
+    hace: plantaLaSemilla,
+  },
+  coleccion240: {
+    antes: [guardaEnElMundo],
+    hace: cobraLaColeccion,
+  },
+  titulo240: {
+    antes: [guardaEnElMundo],
+    hace: usaElTitulo,
+  },
+  estatua241: {
+    antes: [guardaEnElMundo],
+    hace: pideTuEstatua,
+  },
+  mueble: {
+    hace: compraElMueble,
+  },
+  mover: {
+    hace: mueveElMueble,
+  },
+  guardar243: {
+    hace: guardaElMueble,
+  },
+};
+
+export const SIN_CUENTA = {
+  pref: guardaLasPreferencias,
+};
+
+export const DE_MANDO = {
+  adm_monedas: mandaMonedas,
+  adm_bloquear: mandaBloquear,
+  adm_desbloqueo: mandaDesbloqueo,
+  adm_perdona: mandaPerdona,
+  adm_bazar: mandaBazar,
+  adm_regalo: mandaRegalo,
+  adm_aviso: mandaAviso,
+  adm_copia: mandaCopia,
+  adm_borra_visita: mandaBorraVisita,
+};

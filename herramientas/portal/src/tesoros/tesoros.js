@@ -1,0 +1,401 @@
+import { escribeEnElDiario } from '../cuenta/diario.js';
+import { daExperiencia } from '../cuenta/progreso.js';
+import { cuentaId } from '../cuenta/sesion.js';
+import { porDoble } from '../economia/libro.js';
+import { medidorCuentas, topeDelDia } from '../economia/medidor.js';
+import { surtido } from '../economia/surtido.js';
+import { pintaLaBarra } from '../marco/barra.js';
+import { VIAJES } from '../mitpet/expediciones.js';
+import { cualMitpet } from '../mitpet/fichas.js';
+import { imagenDe, pintaLosRetratos } from '../mitpet/retrato.js';
+import { gustosDelMitpet, sumaVinculo } from '../mitpet/vinculo.js';
+import { avisaJunto, avisoDeLaPagina, muestraLosAvisos } from '../nucleo/avisos.js';
+import { busca, escapa, todos } from '../nucleo/dom.js';
+import { laPaginaFallo } from '../nucleo/errores.js';
+import { azarDe, miles } from '../nucleo/numeros.js';
+import { consulta, CUAL, DATOS, PAGINA, TIERRAS } from '../nucleo/pagina.js';
+import { hayPagina, hazAccion, pintaLaPagina } from '../nucleo/registro.js';
+import { claveDelDia } from '../nucleo/tiempo.js';
+import { ventana } from '../nucleo/ventanas.js';
+import { da, icono, quita, valorDe } from '../partida/objetos.js';
+import { guardaLaPartida, partida } from '../partida/partida.js';
+
+/* Lo que el portal espera antes de mostrar la página (junto con las letras y el catálogo): que los módulos de los
+   tesoros que cambian su acomodo ya la hayan pintado. Así la maleta, el sueño, las cápsulas o el aviso de un rincón
+   no empujan lo que ya se estaba viendo. Se cumple siempre, también si un módulo no llega, y el portal tiene su
+   propio límite de espera. */
+export let tesorosAvisaQueYaPintaron;
+
+export const tesorosYaPintaron = new Promise(avisa => {
+  tesorosAvisaQueYaPintaron = avisa;
+});
+
+/* Por ciento que vale de más una pieza añejada en una cápsula del tiempo, según los días que pasó enterrada. */
+const TESOROS_ANEJO = {
+  30: 10,
+  90: 25,
+  365: 100,
+};
+
+/* Los grados de una pieza con bitácora: [puntos de historia que pide, por ciento que vale de más, cómo se le dice]. */
+const TESOROS_GRADOS = [
+  [30, 35, 'de leyenda'],
+  [15, 20, 'célebre'],
+  [5, 10, 'con historia'],
+];
+
+/* Los puntos de historia que da cada cosa vivida: un viaje, un duelo ganado, un dueño anterior y cada hito (despertar
+   en su rincón, ser el tesoro de un Mitpet, salir de una cápsula del tiempo). */
+const TESOROS_PUNTOS = {
+  viaje: 1,
+  duelo: 2,
+  dueno: 2,
+  hito: 3,
+};
+
+/* Lo que la partida guarda de los tesoros; si aún no guarda nada, una hoja en blanco que no se escribe. */
+function tesorosGuardado() {
+  return (partida && partida.clasico && partida.clasico.tesoros) || {};
+}
+
+/* Cuántos ejemplares de una pieza tienes: en la mochila, en la caja fuerte, en el mostrador de tu tienda y enterrados
+   en cápsulas del tiempo. */
+export function tesorosEjemplares(id) {
+  const clave = `acc:${id}`,
+    enVenta = partida.tienda && partida.tienda.stock && partida.tienda.stock[clave];
+  return (
+    (partida.owned.indexOf(id) >= 0 ? 1 : 0) +
+    ((partida.cajaFuerte || {})[clave] | 0) +
+    (enVenta && enVenta.n > 0 ? enVenta.n | 0 : 0) +
+    (tesorosGuardado().capsulas || []).filter(capsula => capsula.id === id).length
+  );
+}
+
+/* La historia de una pieza en números: sus puntos, su grado y cuánto vale de más (en por ciento). Los puntos salen
+   de su bitácora, con lo que vale cada cosa en $TESOROS_PUNTOS. */
+export function tesorosHistoria(id) {
+  const mio = tesorosGuardado(),
+    hoja = (mio.bitacora || {})[id],
+    anejo = (mio.anejo || {})[id];
+  let puntos = 0,
+    grado = null;
+  if (hoja) {
+    puntos =
+      TESOROS_PUNTOS.viaje * (hoja.v | 0) +
+      TESOROS_PUNTOS.duelo * (hoja.g | 0) +
+      TESOROS_PUNTOS.dueno * Math.max(0, (hoja.u | 0) - 1) +
+      TESOROS_PUNTOS.hito * (((mio.ecos || {})[id] ? 1 : 0) + (hoja.s ? 1 : 0) + (anejo ? 1 : 0));
+    grado = TESOROS_GRADOS.filter(fila => puntos >= fila[0])[0] || null;
+  }
+  const porAnejo = anejo ? TESOROS_ANEJO[anejo.d] | 0 : 0;
+  return {
+    puntos: puntos,
+    grado: grado ? grado[2] : '',
+    porHistoria: grado ? grado[1] : 0,
+    porAnejo: porAnejo,
+    masValor: (grado ? grado[1] : 0) + porAnejo,
+  };
+}
+
+/* El valor de una pieza con lo que ha vivido. El portal lo usa en tu tienda: el precio que propone y qué tan pronto
+   se vende. Solo cambia el de los accesorios con marcas; todo lo demás vale lo de siempre. Las marcas son de un solo
+   ejemplar: mientras tengas dos iguales no se sabe cuál es cuál, y los dos valen lo de catálogo. */
+/* Las marcas de una pieza (añejada, bitácora, descanso) son de ese ejemplar: se van con él cuando sale de tus manos. */
+export function tesorosLimpia() {
+  const mio = partida && partida.clasico && partida.clasico.tesoros;
+  if (!mio) return;
+  ['anejo', 'bitacora', 'descanso'].forEach(parte => {
+    for (const id in mio[parte]) tesorosEjemplares(id) || delete mio[parte][id];
+  });
+}
+
+/* Se limpia al leer la partida, que es cuando tu tienda vende: antes de que una compra traiga otro ejemplar. */
+/* Lo que la maleta le dejó al Mitpet para cuando vuelva (lo llama el regreso de las expediciones): `animo` trae
+   cuánto sube cada necesidad, por ejemplo { f: 20, e: 30 }. */
+export function tesorosAlVolver(criatura, expedicion) {
+  const animo = expedicion.animo;
+  if (!criatura.needs || !animo) return;
+  for (const necesidad in animo) {
+    if (necesidad in criatura.needs)
+      criatura.needs[necesidad] = Math.max(0, Math.min(100, (criatura.needs[necesidad] | 0) + (animo[necesidad] | 0)));
+  }
+}
+
+/* Cobra un premio que se puede ganar todos los días en un juego de los tesoros (hoy, las victorias repetidas del
+   Duelo). Son Mitopuntos de juego, así que entran al medidor del día como los de cualquier partida: se paga lo que
+   quepa, y en un día de premio doble, el doble. Devuelve cuánto se pagó. El medidor no reparte aquí experiencia: cada juego de los tesoros da la suya. */
+function tesorosCobraDelDia(juego, premio) {
+  const cuentas = medidorCuentas({
+    tope: topeDelDia(),
+    experienciaPorPartida: 0,
+    partidasConExperiencia: 0,
+  });
+  const cuenta = cuentas.cobra(
+    cuentas.delDia(partida.clasico.medidor, claveDelDia()),
+    juego,
+    premio * porDoble('juegos'),
+  );
+  partida.clasico.medidor = cuenta.hoy;
+  partida.coins += cuenta.pagado;
+  return cuenta.pagado;
+}
+
+export function tesoros() {
+  const CARPETA = 'tesoros/',
+    HOJA = `${CARPETA}tesoros.css`;
+  const CATALOGO = 'datos-obj.b6dae286.js'; // el paso «modulos» escribe aquí el nombre que tiene en el sitio
+  /* Los módulos de cada página (base.js va siempre). Las que no están aquí solo piden algo si una pieza despierta
+     en ese lugar o si toca contar el sueño de hoy. */
+  const DE_LA_PAGINA = {
+    expediciones: ['maleta'],
+    criatura: ['suenos'],
+    jardin: ['capsulas'],
+    tesoros: ['maleta', 'rivales', 'duelo', 'ecos', 'resonancias', 'cofre'],
+    resonancias: ['ecos', 'resonancias'],
+    duelo: ['rivales', 'duelo'],
+    botellas: ['rivales', 'ecos', 'botellas'],
+  };
+  /* Donde no se interrumpe: los juegos llenan la pantalla y el Centro de mando es de trabajo. */
+  const SIN_AVISOS = {
+    juego: 1,
+    aventura: 1,
+    mando: 1,
+    entrar: 1,
+  };
+  const pedidos = {};
+
+  /* El lugar que se está viendo: el que vistió lugares.js («?en=…») o, si no hay, el edificio de esta página. */
+  function lugar() {
+    return document.documentElement.getAttribute('data-lugar') || PAGINA;
+  }
+  function pideGuion(direccion) {
+    if (!pedidos[direccion]) {
+      pedidos[direccion] = new Promise((listo, falla) => {
+        const guion = document.createElement('script');
+        guion.src = direccion;
+        guion.onload = () => {
+          listo();
+        };
+        guion.onerror = () => {
+          delete pedidos[direccion];
+          falla(new Error(`No se pudo cargar ${direccion}`));
+        };
+        document.head.appendChild(guion);
+      });
+    }
+    return pedidos[direccion];
+  }
+
+  /* La hoja de estilos: las páginas de los tesoros ya la traen; en las demás se pide antes de pintar nada. */
+  function pideHoja() {
+    if (busca(`link[href="${HOJA}"]`)) return Promise.resolve();
+    return new Promise(lista => {
+      const hoja = document.createElement('link');
+      hoja.rel = 'stylesheet';
+      hoja.href = HOJA;
+      hoja.onload = hoja.onerror = () => {
+        lista();
+      };
+      document.head.appendChild(hoja);
+    });
+  }
+  function pideCatalogo() {
+    return DATOS.acc && Object.keys(DATOS.acc).length ? Promise.resolve() : pideGuion(CATALOGO);
+  }
+
+  /* Pone al día los Mitopuntos y el nivel que se ven arriba. El portal vuelve a pintar su cabecera desde cero y
+     cuenta con que la página se recargue: aquí se le devuelven el retrato, el reloj que ya andaba y el título del
+     jugador, y se corrige la barra de hasta arriba, que el portal pinta una sola vez. */
+  function ponLaCabecera() {
+    const cabecera = busca('#jugador'),
+      titulo = busca('.titulo-j', cabecera),
+      barra = busca('.enlaces a[href="banco.html"] b');
+    const seQuedan = ['.avatar', '#reloj'].map(cual => [cual, busca(cual, cabecera)]);
+    pintaLaBarra();
+    seQuedan.forEach(par => {
+      busca(par[0], cabecera).replaceWith(par[1]);
+    });
+    if (titulo) busca('.quien small', cabecera).prepend(titulo, ' · ');
+    if (barra) barra.textContent = `${miles(partida.coins)} MP`;
+  }
+
+  /* La puerta: lo único del portal que ven los módulos de tesoros/. */
+  function puerta() {
+    return {
+      cuenta: cuentaId,
+      pagina: PAGINA,
+      id: CUAL,
+      consulta: consulta,
+      datos: DATOS,
+      tierras: TIERRAS,
+      lugar: lugar,
+      /* «de la Caldera de Engranes», «al Centro de Mitopía»: el nombre de una tierra dentro de una frase. */
+      enFrase: function (preposicion, tierra) {
+        return MITOPIA_VOZ.lugar(preposicion, TIERRAS[tierra]);
+      },
+      conArticulos: function (texto) {
+        return MITOPIA_VOZ.conArticulos(texto);
+      },
+      partida: function () {
+        return partida;
+      },
+      guarda: function () {
+        return guardaLaPartida();
+      },
+      hoy: claveDelDia,
+      azar: azarDe,
+      escapa: escapa,
+      numero: miles,
+      uno: busca,
+      todos: todos,
+      icono: function (id, lado) {
+        return icono('acc', id, lado);
+      },
+      /* Las tiendas que venden una pieza. Las legendarias no están siempre: llegan de una en una a la vitrina. */
+      tiendasDe: function (id) {
+        return surtido.reglas.donde('acc', id).map(clave => {
+          const tienda = surtido.reglas.tienda(clave);
+          return {
+            nombre: tienda.nombre,
+            tierra: surtido.conArticulo(tienda.tierra),
+            enlace: surtido.reglas.direccion(clave),
+            deVezEnCuando: surtido.reglas.venta('acc', id) === 'leyenda',
+          };
+        });
+      },
+      retrato: imagenDe,
+      pintaRetratos: pintaLosRetratos,
+      /* El índice de la criatura que se está viendo (la de «?i=…» o la activa). */
+      criaturaVista: cualMitpet,
+      /* Suma (o resta) Mitopuntos y pone al día la cabecera. */
+      paga: function (mitopuntos) {
+        partida.coins = Math.max(0, partida.coins + mitopuntos);
+        ponLaCabecera();
+      },
+      /* Paga un premio de todos los días por el medidor de los juegos: devuelve lo que cupo. */
+      cobraDelDia: function (juego, premio) {
+        const pagado = tesorosCobraDelDia(juego, premio);
+        ponLaCabecera();
+        return pagado;
+      },
+      /* Empieza una partida de un juego de los tesoros: se suma, sin decir de quién, a «Qué se usa de verdad». */
+      empieza: function (juego) {
+        if (window.MITOPIA_CONTEOS) window.MITOPIA_CONTEOS.cuenta(`juego:${juego}`);
+      },
+      avisa: avisoDeLaPagina,
+      dialogo: ventana,
+      tarjeta: function (icono, titulo, texto, premio) {
+        avisaJunto(icono, titulo, texto, premio || '');
+        muestraLosAvisos();
+      },
+      experiencia: function (puntos) {
+        const avisos = [];
+        daExperiencia(puntos, avisos);
+        ponLaCabecera();
+        return avisos;
+      },
+      diario: escribeEnElDiario,
+      valor: function (id) {
+        return valorDe(`acc:${id}`);
+      },
+      historia: tesorosHistoria,
+      ejemplares: tesorosEjemplares,
+      anejo: TESOROS_ANEJO,
+      grados: TESOROS_GRADOS,
+      puntosDeHistoria: TESOROS_PUNTOS,
+      pon: function (id) {
+        return da(partida, `acc:${id}`);
+      },
+      quita: function (id) {
+        return quita(partida, `acc:${id}`);
+      },
+      sumaVinculo: function (criatura, puntos) {
+        const avisos = [];
+        sumaVinculo(criatura, puntos, avisos);
+        return avisos;
+      },
+      gustos: function (indice) {
+        return gustosDelMitpet(indice);
+      },
+      /* Manda a una criatura de expedición con las reglas de siempre. Devuelve [aviso, 1 si no se pudo]. */
+      saleDeExpedicion: function (indice, tierra, duracion) {
+        return hazAccion(
+          'expedicion',
+          new URLSearchParams({
+            i: indice,
+            tierra: tierra,
+            dur: duracion,
+          }),
+          [],
+        );
+      },
+      /* Las filas de cada viaje: { paseo: [nombre, milisegundos, [MP mínimos, MP máximos], …], … }. */
+      duraciones: function () {
+        return VIAJES;
+      },
+      /* Vuelve a pintar lo que el portal pinta en esta página, con sus retratos. */
+      pinta: function () {
+        pintaLaPagina(PAGINA);
+        pintaLosRetratos();
+      },
+      nube: function () {
+        return window.MitopiaNube || null;
+      },
+      pideModulos: pideModulos,
+    };
+  }
+
+  /* Lo que esta página pide, por grupos: cada grupo se descarga por su cuenta, para que si uno falla sigan los demás. */
+  function quePide() {
+    const mio = tesorosGuardado(),
+      deLaPagina = DE_LA_PAGINA[PAGINA] || [],
+      grupos = deLaPagina.length ? [deLaPagina] : [];
+    const falta = nombre => deLaPagina.indexOf(nombre) < 0;
+    if (SIN_AVISOS[PAGINA]) return grupos;
+    const hayPiezaNueva = (mio.cuenta | 0) !== partida.owned.length,
+      despiertaAqui = (mio.llamadas || []).indexOf(lugar()) >= 0;
+    if (falta('resonancias') && (hayPiezaNueva || despiertaAqui)) grupos.push(['ecos', 'resonancias']);
+    if (falta('suenos') && partida.pets.length && mio.suenoContado !== claveDelDia()) grupos.push(['suenos']);
+    return grupos;
+  }
+
+  /* Descarga y pone en marcha los módulos pedidos, una vez cada uno. Devuelve una promesa con lo que publican. */
+  let enMarcha = null,
+    publicado = {};
+  function pideModulos(nombres) {
+    const nuevos = nombres.filter(nombre => !(nombre in publicado));
+    const descargas = [pideHoja(), pideCatalogo(), pideGuion(`${CARPETA}base.js`)].concat(
+      nuevos.map(nombre => pideGuion(`${CARPETA + nombre}.js`)),
+    );
+    const anterior = enMarcha
+      ? enMarcha.catch(() => {
+          /* lo que falló antes ya se avisó */
+        })
+      : null;
+    enMarcha = Promise.all([anterior].concat(descargas)).then(() => {
+      const tesoros = window.MITOPIA_TESOROS,
+        entrada = puerta();
+      publicado.base = publicado.base || tesoros.base(entrada);
+      nuevos.forEach(nombre => {
+        if (!(nombre in publicado)) publicado[nombre] = tesoros[nombre](entrada, publicado.base, publicado) || true;
+      });
+      tesoros.enMarcha = Object.keys(publicado);
+      return publicado;
+    });
+    return enMarcha;
+  }
+  return {
+    /* Pide lo de esta página. Devuelve una promesa que se cumple cuando todo lo pedido ya pintó (o no llegó). */
+    empieza: function () {
+      const grupos = cuentaId && partida ? quePide() : [];
+      return Promise.all(
+        grupos.map(modulos =>
+          pideModulos(modulos).catch(error => {
+            if (modulos === DE_LA_PAGINA[PAGINA] && !hayPagina(PAGINA)) laPaginaFallo(error);
+            else console.error(error);
+          }),
+        ),
+      );
+    },
+  };
+}
