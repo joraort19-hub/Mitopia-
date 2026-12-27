@@ -3,7 +3,8 @@
 //     sus cinco premios, las cuentas cuadren y ningún cuadro pase del presupuesto de llamadas de dibujo;
 //   · «Jugar otra vez» juegue otra partida completa sin recargar la página ni dejar memoria de la anterior;
 //   · sobre la tarjeta final no quede nada del tablero;
-//   · la pausa detenga la partida a medio camino de una ficha y «Continuar» la siga donde iba;
+//   · la pausa detenga la partida a medio camino de una ficha, su menú quede encima de la tarjeta de una casilla y
+//     «Continuar» siga la partida donde iba;
 //   · en una computadora y en un celular de pie, el botón del dado se vea entero, no tape la tira de jugadores y
 //     tire el dado al tocarlo.
 //
@@ -128,6 +129,17 @@ const EL_DADO = () => {
   };
 };
 
+/** En pausa, con la tarjeta de una casilla abierta (puesta como las pone interfaz.js), ¿se puede tocar «Continuar»? */
+const SE_PUEDE_CONTINUAR = () => {
+  const tarjeta = document.createElement('div'), boton = document.querySelector('#h-menu [data-accion=continuar]');
+  tarjeta.className = 'evento breve';
+  tarjeta.innerHTML = '<div class="tarjeta"><span class="ico">🎁</span><b>¡Tarjeta de prueba!</b><p>Tapa el centro de la pantalla.</p></div>';
+  document.querySelector('#hud').appendChild(tarjeta);
+  const { left, top, width, height } = boton.getBoundingClientRect(), encima = document.elementFromPoint(left + width / 2, top + height / 2);
+  tarjeta.remove();
+  return encima === boton;
+};
+
 /** Tira el dado con el botón, a la velocidad de verdad, y pone pausa a medio camino de la ficha. */
 async function elDadoYLaPausa(navegador, compilado, { nombre, ancho, alto, celular }) {
   const { pagina, errores, cierra } = await abreJuego(navegador, { juego: 'tablero', parametros: 'demo&mudo&gl&esp=pelusi', compilado, ancho, alto, celular });
@@ -157,6 +169,7 @@ async function elDadoYLaPausa(navegador, compilado, { nombre, ancho, alto, celul
     if (distancia(alPausar.ficha, enPausa.ficha) > SE_MOVIO) fallas.push('la ficha siguió caminando en pausa');
     if (enPausa.turno !== alPausar.turno || enPausa.turnos !== alPausar.turnos) fallas.push('los turnos siguieron en pausa');
 
+    if (!(await pagina.evaluate(SE_PUEDE_CONTINUAR))) fallas.push('la tarjeta de una casilla tapa el menú de pausa');
     await pagina.click('#h-menu [data-accion=continuar]');
     await seMueve(enPausa.ficha, ESPERA_DE_UN_PASO).catch(() => fallas.push('al continuar, la ficha no siguió su camino'));
     const alFinal = await pagina.evaluate(COMO_VA);

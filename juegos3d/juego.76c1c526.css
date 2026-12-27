@@ -72,7 +72,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 #h-portada p:empty,#h-portada small:empty{display:none}
 #h-portada small{display:block;width:fit-content;max-width:88%;margin:1.2vmin auto 0;background:rgba(255,255,255,.92);color:#4a3552;border-radius:3vmin;padding:.9vmin 2.6vmin;font-size:2.9vmin;font-weight:600;line-height:1.25}
 /* pausa y ajustes */
-#h-menu{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(27,21,48,.55);pointer-events:auto}
+/* La pausa va encima de todo, también de lo que cada juego agrega después al marcador (tarjetas, ruleta, botones). */
+#h-menu{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;background:rgba(27,21,48,.55);pointer-events:auto}
 .tarjeta.pausa{min-width:56vmin}
 .tarjeta.pausa button{display:block;width:100%;margin-top:1.6vmin}
 .tarjeta button.secundario{background:linear-gradient(#c9b6ff,#9a7bf0);box-shadow:0 .8vmin 0 #6a4fc0}
