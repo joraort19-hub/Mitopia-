@@ -9,6 +9,7 @@ Un lugar existe cuando hay una ficha «int-<tierra>-<lugar>» con su escena expo
 Las excepciones están en datos/lugares.json:
   nombres            lugares que no se llaman como su letrero
   frases             lugares cuyo anfitrión dice otra cosa que la frase de su ficha
+  descripciones      lugares cuya ficha trae notas para quien dibuja: lo que se ve, sin ellas
   postales           lugares sin página: un toque del mapa de su tierra («?accion=…») muestra su escena como postal
   paginas_con_mapa   páginas cuyo contenido ya es un mapa grande: ahí la escena va en tamaño medio
   con_su_nombre      páginas sin nombre propio: el título, las migas y la pestaña dicen el nombre del lugar
@@ -109,9 +110,13 @@ def _nombre(lugar: str, ficha: dict, reglas: dict) -> str:
     return reglas['nombres'].get(lugar) or ficha['nombre'].split(' · ')[0]
 
 
-def _descripcion(nombre: str, ficha: dict) -> str:
-    """Texto alternativo de la escena: «Nombre: qué se ve», sin punto final."""
-    que_se_ve = re.search(r'Qué se ve: (.*?)(?: \| |$)', ficha['desc']).group(1).strip()
+def _descripcion(nombre: str, ficha: dict, propia: str | None = None) -> str:
+    """Texto alternativo de la escena: «Nombre: qué se ve», sin punto final.
+
+    Lo que se ve es lo que dice la ficha, salvo que el lugar tenga su propio texto (``descripciones`` en
+    datos/lugares.json).
+    """
+    que_se_ve = propia or re.search(r'Qué se ve: (.*?)(?: \| |$)', ficha['desc']).group(1).strip()
     texto = '%s: %s%s' % (nombre, que_se_ve[0].lower(), que_se_ve[1:])
     return re.sub(r'\s+', ' ', texto).rstrip('.')
 
@@ -140,7 +145,7 @@ def tabla_de_lugares(sitio: Sitio, interiores: dict, pagina_de: dict, reglas: di
         nombre = _nombre(lugar, ficha, reglas)
         tamano = 'chica' if pagina_de[lugar] in reglas['paginas_con_mapa'] else 0
         anfitrion = _anfitrion(sitio, ficha, reglas['frases'].get(lugar))
-        tabla[lugar] = [pagina_de[lugar], nombre, _descripcion(nombre, ficha), anfitrion, tamano]
+        tabla[lugar] = [pagina_de[lugar], nombre, _descripcion(nombre, ficha, reglas['descripciones'].get(lugar)), anfitrion, tamano]
     return tabla
 
 

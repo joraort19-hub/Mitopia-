@@ -2718,6 +2718,10 @@ html.noche .mn-campos small,html.noche .mn-medida small,html.noche .mn-encuesta 
 .surt-vitrina>h2,.surt-vitrina>p{color:#5a3d00}
 .surt-vitrina>p{margin:0 0 12px}
 .surt-faltan{margin:0 0 16px}
+.surt-juego{display:grid;grid-template-columns:minmax(0,240px) 1fr;gap:16px;align-items:center;margin:0 0 24px;padding:12px;border:2px solid var(--borde,#3b2416);border-radius:16px 12px 16px 12px;background:var(--papel,#fff)}
+.surt-juego img{display:block;width:100%;height:auto;border-radius:10px}
+.surt-juego h2{margin:0;font:600 1.15rem/1.2 var(--red);color:var(--titulo,#3b2416)}
+.surt-juego p{margin:4px 0 10px}
 .surt-vecinas{padding-top:16px;border-top:2px dashed color-mix(in srgb,var(--borde,#3b2416) 35%,transparent)}
 .surt-vecinas>b{flex:1 0 100%;font:600 1rem/1.2 var(--red);color:var(--titulo,#3b2416)}
 /* El mostrador: una sola fila que se desliza, para que lo demás de la página siga a la mano. */
@@ -2732,9 +2736,13 @@ html.noche .mn-campos small,html.noche .mn-medida small,html.noche .mn-encuesta 
 .surt-fila>.tarjetas{display:grid;grid-auto-flow:column;grid-auto-columns:132px;grid-template-columns:none;gap:12px;width:max-content;margin:0}
 .surt-fila .tarjeta{scroll-snap-align:start;scroll-margin-left:16px}
 .surt-mostrador .surt-faltan{margin:8px 0 0}
-html.noche .surt-giro>h2,html.noche .surt-vecinas>b{color:var(--texto)}
+html.noche .surt-giro>h2,html.noche .surt-vecinas>b,html.noche .surt-juego h2{color:var(--texto)}
 html.noche .surt-vitrina{background:linear-gradient(160deg,#3a3210,#2b2510);border-color:#a8861c}
 html.noche .surt-vitrina>h2,html.noche .surt-vitrina>p{color:#ffe9a0}
-@media (max-width:600px){.surt-fila>.tarjetas{grid-auto-columns:118px;gap:8px}.surt-vitrina{padding:12px 12px 0}}
+@media (max-width:600px){.surt-juego{grid-template-columns:minmax(0,120px) 1fr}.surt-fila>.tarjetas{grid-auto-columns:118px;gap:8px}.surt-vitrina{padding:12px 12px 0}}
 @media (prefers-reduced-motion:reduce){.surt-mostrador>summary::after{transition:none}}
+/* La lupa va en la esquina de arriba: abajo tapaba el precio. */
+#surtido-dyn .tarjeta .ver{top:4px;bottom:auto}
+/* En el celular el marco de un producto mide 70 px y su dibujo 76: se centra y se ajusta para que no salga cortado. */
+@media (max-width:820px){:is(#surtido-dyn,.bib-tarjetas) .tarjeta .marco-obj{place-content:center}:is(#surtido-dyn,.bib-tarjetas) .tarjeta .marco-obj>.ico{transform:scale(.84)}}
 /* fin surtido */

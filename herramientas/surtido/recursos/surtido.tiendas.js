@@ -58,8 +58,11 @@ var $surtido = (function () {
   function enlaces(tipo, id) {
     var venden = reglas.donde(tipo, id), sobran = venden.length - TIENDAS_QUE_SE_NOMBRAN;
     return venden.slice(0, TIENDAS_QUE_SE_NOMBRAN).map(function (clave) { return enlace(clave) + " (" + b(nombreDeTierra(reglas.tienda(clave).tierra)) + ")"; }).join(" o ") +
-      (sobran > 0 ? ' y <a href="biblia.html?ver=' + tipo + ":" + encodeURIComponent(id) + '">' + sobran + " más</a>" : "");
+      (sobran > 0 ? ' y <a href="' + ficha(tipo, id) + '">' + sobran + " más</a>" : "");
   }
+
+  /* La ficha de un producto en la Biblia de Mitopía. */
+  function ficha(tipo, id) { return "biblia.html?ver=" + tipo + ":" + encodeURIComponent(id); }
 
   /* ---------- piezas de la página ---------- */
   var icono = function (nombre) { return '<i class="ic ic-' + nombre + '" aria-hidden="true"></i>'; };
@@ -109,6 +112,14 @@ var $surtido = (function () {
     }).join("") + "</div>";
   }
 
+  /* El juego del Salón que se abre desde la tienda (la Juguetería del Dragón guarda la Torre del castillo). */
+  function juegoDeLaTienda(id) {
+    if (!id) return "";
+    var pagina = "juego-" + id + ".html", nombre = b(h.juegos[id][0]);
+    return '<section class="surt-juego" aria-label="' + nombre + '"><img src="img/juegos/' + id + '-2x.webp" width="640" height="360" alt="" loading="lazy"><div><h2>' + nombre +
+      '</h2><p>También se juega aquí.</p><a class="btn verde-b" href="' + pagina + '">' + icono("control") + " Jugar</a></div></section>";
+  }
+
   function cuantos(surtido) {
     return surtido.giros.reduce(function (suma, giro) { return suma + giro.ids.length; }, surtido.leyenda.length);
   }
@@ -131,7 +142,7 @@ var $surtido = (function () {
     if (surtido.leyenda.length) indice.push('<a class="btn chico" href="#giro-leyenda">' + icono("estrella") + " De leyenda</a>");
     return resumen(surtido) + (indice.length > 1 && !pocos ? '<nav class="surt-indice" aria-label="Qué vende esta tienda">' + indice.join("") + "</nav>" : "") +
       (pocos ? '<div class="tarjetas">' + sinEstantes(clave, surtido.giros) + "</div>" : surtido.giros.map(function (giro) { return estante(clave, giro); }).join("")) + vitrina(clave, surtido.leyenda) +
-      noLlegaron(clave, surtido.otroDia) + vecinas(clave);
+      noLlegaron(clave, surtido.otroDia) + juegoDeLaTienda(reglas.tienda(clave).juego) + vecinas(clave);
   }
 
   function sinEstantes(clave, giros) {
@@ -184,7 +195,7 @@ var $surtido = (function () {
     hueco.innerHTML = surtido.cerrado ? cerrada() + vecinas(clave) : FORMAS[tienda.forma](clave, surtido);
   }
 
-  return { reglas: reglas, aqui: aqui, regreso: regreso, enlace: enlace, enlaces: enlaces, nombreDeTierra: nombreDeTierra, retratos: retratos, pinta: pinta };
+  return { reglas: reglas, aqui: aqui, regreso: regreso, enlace: enlace, enlaces: enlaces, ficha: ficha, nombreDeTierra: nombreDeTierra, retratos: retratos, pinta: pinta };
 })();
 window.MITOPIA_SURTIDO = $surtido;
 

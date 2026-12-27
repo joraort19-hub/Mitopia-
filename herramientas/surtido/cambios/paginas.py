@@ -7,7 +7,8 @@
     Curiosidades, que es la tienda del Capitán Ancla en Ciudad Coralina; y ``puesto.html``, donde abren las tiendas de
     las tierras que no tienen otra página.
  3. Las páginas que ya no hacen falta (los pasillos del mercado y de la boutique) llevan a la de hoy (``mudadas``).
- 4. Mapas y noticias: cada letrero, botón o enlace de una tienda abre su dirección y dice lo que vende.
+ 4. Mapas y noticias: cada letrero, botón o enlace de una tienda abre su dirección y dice lo que vende (la Farmacia
+    abría las curiosidades, y la Juguetería del Dragón, un juego).
  5. Menú, buscador, Primeros pasos, Mapa del sitio y Guía de reabastecimiento.
 
 Después de este paso se corren, en este orden, los que leen los mapas: ``paquetes/integra.py lugares`` (las escenas de
@@ -34,13 +35,11 @@ MENU = 'marco.*.js'
 
 _ENCARGO = re.compile(r'<div class="encargo" id="encargo">.*?</p></div>', re.S)
 _LETRERO = re.compile(r'<area\b[^>]*>')
+_DIRECCION = re.compile(r'href="([^"]*)"')
+_NOMBRE = re.compile(r'alt="([^"·]*?)(?: · [^"]*)?"')      # el texto de un letrero es «Nombre · qué hay ahí»
 _BOTON_DEL_PUESTO = re.compile(r'(<p class="puesto243"><a class="btn verde-b" href=")[^"]*("><span><i class="ic ic-tienda" aria-hidden="true"></i> )[^<]*(</span><small>)[^<]*(</small></a></p>)')
 _ENLACE_A_UN_PUESTO = re.compile(r'puesto\.html\?t=([a-z]+)')
 _ENLACE_A_UN_LUGAR = re.compile(r'[a-z0-9-]+\.html\?en=([a-z]+-[a-z0-9-]+)')
-_CUANTAS_PAGINAS = re.compile(r'Todas las páginas de Mitopía \(\d+\)')
-
-# La Farmacia del Centro abría la página de las curiosidades.
-LETRERO_DE_LA_FARMACIA = re.compile(r'(<area\b[^>]*href=")curiosidades\.html("[^>]*alt="Farmacia\b)')
 
 SECCION_DE_LA_BOUTIQUE = ('<section><h4><i class=\\"ic ic-percha g\\" aria-hidden=\\"true\\"></i>Boutique</h4>', '</section>')
 SECCION_DE_LAS_TIERRAS = (
@@ -100,6 +99,10 @@ class Direcciones:
     def clave_de(self, direccion: str) -> str:
         return next((clave for clave in self.tiendas if self.de(clave) == direccion), '')
 
+    def del_letrero(self, nombre: str, tierra: str) -> str:
+        """La tienda de esa tierra que se llama como el letrero, abra lo que abra hoy."""
+        return next((clave for clave, tienda in self.tiendas.items() if tienda['tierra'] == tierra and tienda['nombre'] == nombre), '')
+
 
 # ---------------------------------------------------------------- las páginas
 
@@ -146,13 +149,14 @@ def sin_mudadas(pagina: str, mudadas: dict) -> str:
 # ---------------------------------------------------------------- mapas, menú y textos
 
 def con_letreros(mapa: str, direcciones: Direcciones, tierra: str) -> str:
-    """El mapa de una tierra: cada letrero de tienda dice qué vende, y el botón grande abre su puesto."""
+    """El mapa de una tierra: cada letrero de tienda abre su tienda y dice qué vende, y el botón grande abre su puesto."""
     def letrero(hallado: re.Match) -> str:
         etiqueta = hallado.group(0)
-        direccion = re.search(r'href="([^"]*)"', etiqueta)
-        clave = direccion and direcciones.clave_de(direccion.group(1))
+        direccion, nombre = _DIRECCION.search(etiqueta), _NOMBRE.search(etiqueta)
+        clave = nombre and direcciones.del_letrero(html.unescape(nombre.group(1)), tierra) or direccion and direcciones.clave_de(direccion.group(1))
         if not clave:
             return etiqueta
+        etiqueta = _DIRECCION.sub('href="%s"' % direcciones.de(clave), etiqueta)
         return re.sub(r'alt="([^"·]*?)(?: · [^"]*)?"', lambda rotulo: 'alt="%s · %s"' % (rotulo.group(1), html.escape(direcciones.tiendas[clave]['lema'])), etiqueta)
 
     puesto = direcciones.tiendas[direcciones.puestos[tierra]]
@@ -201,7 +205,7 @@ def ejecuta(opciones) -> None:
     for patron in MAPAS:
         for archivo in sitio.archivos(patron):
             tierra = archivo.removesuffix('.html').removeprefix('ciudad-')
-            sitio.cambia(archivo, lambda mapa: con_letreros(LETRERO_DE_LA_FARMACIA.sub(r'\1farmacia.html\2', direcciones.al_dia(mapa)), direcciones, tierra))
+            sitio.cambia(archivo, lambda mapa: con_letreros(direcciones.al_dia(mapa), direcciones, tierra))
     sitio.cambia('noticias.html', lambda pagina: sin_mudadas(direcciones.al_dia(pagina), de_las_paginas['mudadas']))
 
     sitio.cambia(sitio.unico(MENU), con_menu)
@@ -210,6 +214,4 @@ def ejecuta(opciones) -> None:
     sitio.cambia('sitio.html', lambda pagina: parches.aplica_cambios(parches.quita(pagina, PASILLOS_DEL_SUPERMERCADO), EN_EL_MAPA_DEL_SITIO))
     sitio.cambia(sitio.unico('catalogo.*.js'), lambda guion: con_buscador(guion, de_las_paginas['buscador'], de_las_paginas['mudadas']))
     sitio.cambia(sitio.unico('datos.[0-9a-f]*.js'), lambda datos: catalogo.con_la_clave_de_la_copia(datos, version))
-    cuantas = len(sitio.archivos('*.html')) - len(de_las_paginas['mudadas'])
-    sitio.cambia('sitio.html', lambda pagina: _CUANTAS_PAGINAS.sub('Todas las páginas de Mitopía (%d)' % cuantas, pagina))
     print('paginas: %d tiendas en %d páginas, %d páginas mudadas' % (len(tabla['tiendas']), len({t['pagina'] for t in tabla['tiendas'].values()}), len(de_las_paginas['mudadas'])))

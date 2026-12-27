@@ -44,7 +44,7 @@ class SurtidoDeMitopia(unittest.TestCase):
             ('com', 'fantasma_dulce'): 'cempasuchil-dulceria-calaverita', ('com', 'taco'): 'caldera-fonda-del-fogon',
             ('acc', 'o24_linterna_de_laton'): 'caldera-faroles-de-chispa', ('acc', 'o24_mortero_de_piedra'): 'farmacia',
             ('acc', 'o24_escudo_de_madera'): 'draco-forja-de-cristales', ('acc', 'e24_peluche_oso'): 'juegos',
-            ('acc', 'o24_regadera'): 'jardin', ('acc', 'o24_mapa_del_tesoro'): 'biblioteca',
+            ('acc', 'o24_trompo_de_madera'): 'draco-jugueteria-del-dragon', ('acc', 'o24_regadera'): 'jardin', ('acc', 'o24_mapa_del_tesoro'): 'biblioteca',
         }
         for (tipo, clave), tienda in casos.items():
             self.assertIn(tienda, self.tiendas(tipo, clave), clave)

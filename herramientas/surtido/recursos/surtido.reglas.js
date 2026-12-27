@@ -1,6 +1,6 @@
 /* Qué hay hoy en cada tienda, cuántas piezas quedan, qué se puede comprar y dónde se vende cada cosa. Sin página.
    La tabla (MDAT.surtido) la arma herramientas/surtido: { giros: { giro: [tipo, nombre] }, tiendas: { clave: { nombre,
-   tierra, tendero, pagina, forma, vende: { giro: "id id id" } } } }. Tipos: com, acc, pin y pz (piezas del cuarto).
+   tierra, tendero, pagina, forma, vende: { giro: "id id id" }, juego } } }. Tipos: com, acc, pin y pz (piezas del cuarto).
    De los accesorios, los de fuente «t:…» rotan cada día y los de fuente «z» son legendarios; los demás están siempre.
    `mundo`: { tabla, catalogo(), pieza(id), tierra(id), azar(semilla), dia(), turno(), bazarAbierto(), comprado(tienda, id) }. */
 function $surtidoDe(mundo) {

@@ -5,6 +5,7 @@ from reglas.reparto import Reparto
 _TIPO_DE_LA_CLASE = {'comida': COMIDA, 'accesorio': ACCESORIO, 'pincel': PINCEL, 'pieza': PIEZA}
 _DEL_LETRERO = ('nombre', 'tierra', 'tendero', 'lema', 'escena', 'pagina', 'forma')
 _MARCAS = ('puesto', 'caravana')                       # solo viajan si la tienda las tiene
+_SOLO_ALGUNAS = ('juego',)
 
 
 def tabla_del_sitio(reparto: Reparto) -> dict:
@@ -24,6 +25,7 @@ def tabla_del_sitio(reparto: Reparto) -> dict:
         tiendas[tienda['clave']] = {
             **{campo: tienda[campo] for campo in _DEL_LETRERO},
             **{campo: 1 for campo in _MARCAS if tienda.get(campo)},
+            **{campo: tienda[campo] for campo in _SOLO_ALGUNAS if tienda.get(campo)},
             'vende': {giro: ' '.join(por_giro[giro]) for giro in dict.fromkeys([*tienda['propios'], *orden]) if giro in por_giro},
         }
     return {'giros': {giro: dato for giro, dato in orden.items() if giro in con_venta}, 'tiendas': tiendas}
