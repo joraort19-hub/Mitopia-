@@ -49,11 +49,11 @@ async function va(pagina, ruta, { conAvisos = false } = {}) {
   await despideAlVendedor(pagina);
 }
 
-/** El vendedor ambulante llega a ciertas horas y empuja lo que sigue: se despide con su «×», como lo haría cualquiera. */
-async function despideAlVendedor(pagina) {
-  const cerrar = pagina.locator('#ambulante > button');
-  if (await cerrar.isVisible()) await cerrar.click();
-}
+/** El vendedor ambulante llega a ciertas horas y empuja lo que sigue: se despide con su «×», de un golpe porque puede irse solo. */
+const despideAlVendedor = (pagina) => pagina.evaluate(() => {
+  const cerrar = document.querySelector('#ambulante > button');
+  if (cerrar) cerrar.click();
+});
 
 /** Cambia la partida guardada: `cambio` es el cuerpo de una función que recibe la partida `c` (y `dato`). */
 function cambiaLaPartida(pagina, cambio, dato = null) {
@@ -176,7 +176,8 @@ async function revisaLaCabecera(navegador) {
   await captura(pagina, 'cabecera-menu');
   await pagina.tap('#menu-total details:nth-of-type(1) > summary');        // la más larga, y arriba de la que sigue
   await pagina.tap('#menu-total details:nth-of-type(5) > summary');
-  const trasPlegarLaDeArriba = await pagina.evaluate(() => {
+  const trasPlegarLaDeArriba = await pagina.evaluate(async () => {
+    await new Promise((dibujado) => requestAnimationFrame(() => requestAnimationFrame(dibujado)));
     const deLaHoja = (cual) => document.querySelector('#menu-total ' + cual).getBoundingClientRect();
     return { nombre: Math.round(deLaHoja('details[open] > summary').top), cabecera: Math.round(deLaHoja('.menu-cab').bottom), barra: Math.round(document.querySelector('#abajo').getBoundingClientRect().top) };
   });
@@ -519,6 +520,22 @@ async function revisaLaMudanza(navegador) {
   revisa(errores.length === 0, 'mudanza sin errores: ' + errores.join(' | '));
   await cierra();
 
+  // un botón que recarga la página cuando la tarjeta de arriba cambia de alto (del festejo a la tira): sigue en su lugar
+  const conNoticias = await abreConCuenta(navegador, CELULAR, RECIEN_LLEGADA + 'c.stats.comidas=1;c.clasico.mirado={festejo:1};', { ini: 1, p: 2 });
+  await va(conNoticias.pagina, 'noticias.html');
+  const meGusta = conNoticias.pagina.locator('.meg[data-post]').nth(1), arribaDe = async () => Math.round((await meGusta.boundingBox()).y);
+  revisa((await laMudanza(conNoticias.pagina)).clase === 'mud-escena mud-festejo', 'en el Heraldo el Mitpet festeja el paso recién cumplido');
+  await meGusta.evaluate((boton) => boton.scrollIntoView({ block: 'center' }));
+  const antesDelToque = [await arribaDe(), await meGusta.innerText()];
+  await Promise.all([conNoticias.pagina.waitForNavigation({ waitUntil: 'load' }), meGusta.tap()]);
+  await conNoticias.pagina.waitForFunction(() => !document.documentElement.classList.contains('cargando245'));
+  await conNoticias.pagina.waitForTimeout(400);
+  const despuesDelToque = [await arribaDe(), await meGusta.innerText()];
+  revisa((await laMudanza(conNoticias.pagina)).clase === 'mud-tira' && antesDelToque[1] !== despuesDelToque[1], `al dar «me gusta» el festejo ya es una tira y la cuenta cambió: ${JSON.stringify([antesDelToque, despuesDelToque])}`);
+  revisa(Math.abs(despuesDelToque[0] - antesDelToque[0]) <= 8, `y el botón que tocaste sigue donde estaba: de ${antesDelToque[0]} a ${despuesDelToque[0]}`);
+  revisa(conNoticias.errores.length === 0, 'mudanza en el Heraldo sin errores: ' + conNoticias.errores.join(' | '));
+  await conNoticias.cierra();
+
   // el final: con el sitio como está (los accesorios ya tienen uso) el regalo es una mochila para la maleta de
   // expedición; servido sin esa parte, un mueble
   for (const [conTesoros, regalo, destino] of [[true, 'mochila', 'expediciones.html'], [false, 'mueble', 'cuarto.html']]) {
@@ -601,6 +618,24 @@ const marcoGuardado = (pagina) => pagina.waitForFunction(() => {
   try { const marco = JSON.parse(sessionStorage.getItem('mitopia_marco') || 'null'); return !!marco && !!marco.partes['#jugador'] && Object.keys(marco.retratos || {}).length > 0; } catch (error) { return false; }
 }, null, { timeout: 15000 }).then(() => true, () => false);
 
+/** Lo que cae, sube o cruza el mapa (copos, burbujas, nubes) avanza sin cambiar de `top`, `bottom` ni `left`: así el
+    navegador no vuelve a acomodar la página en cada cuadro. Devuelve lo que no avanza y lo que sí la acomoda. */
+const revisaLoQueFlota = (pagina) => pagina.evaluate(async () => {
+  const deLaDecoracion = [...document.querySelectorAll('.vida238 :is(.p238,.nube238)')];
+  const toma = () => deLaDecoracion.map((pieza) => {
+    const estilo = getComputedStyle(pieza), caja = pieza.getBoundingClientRect();
+    return { puesto: [estilo.top, estilo.bottom, estilo.left].join(' '), x: caja.x, y: caja.y };
+  });
+  const antes = toma();
+  await new Promise((listo) => setTimeout(listo, 400));
+  const despues = toma();
+  return {
+    piezas: deLaDecoracion.length,
+    quietas: antes.filter((pieza, i) => pieza.x === despues[i].x && pieza.y === despues[i].y).length,
+    acomodan: deLaDecoracion.filter((pieza, i) => antes[i].puesto !== despues[i].puesto).map((pieza) => pieza.className),
+  };
+});
+
 async function revisaElInstante(navegador) {
   const retoca = {};
   const { pagina, errores, cierra } = await abreConCuenta(navegador, CELULAR, DE_VETERANO, null, { antes: anotaComoLlega, retoca });
@@ -664,6 +699,22 @@ async function revisaElInstante(navegador) {
   await va(pagina, 'criatura.html');
   const enLaBarra = await pagina.evaluate(() => document.querySelector('#jugador').textContent.replace(/[^\d]/g, ' '));
   revisa(enLaBarra.replace(/ /g, '').includes(String(monedas)), `la barra del jugador muestra los Mitopuntos de ahora (${monedas}), no los guardados: ${JSON.stringify(enLaBarra.trim().slice(0, 80))}`);
+
+  // guardar las preferencias pasa por una página que sale sin leer la partida: va sin marco, que la necesita
+  await va(pagina, 'ajustes.html');
+  await marcoGuardado(pagina);
+  const guardarPreferencias = pagina.locator('form:has([name="accion"][value="pref"]) button[type=submit], form:has([name="accion"][value="pref"]) button:not([type])').first();
+  await Promise.all([pagina.waitForURL(/aviso=Preferencias/), guardarPreferencias.click()]);
+  await pagina.waitForFunction(() => !document.documentElement.classList.contains('cargando245'));
+  revisa(errores.length === 0, 'guardar las preferencias no deja errores: ' + errores.join(' | '));
+  errores.length = 0;
+
+  // la nieve, las burbujas y las nubes de los mapas, que ahora salen en la primera pantalla
+  for (const ruta of ['ciudad-aurora.html', 'ciudad-coralina.html']) {
+    await va(pagina, ruta);
+    const flota = await revisaLoQueFlota(pagina);
+    revisa(flota.piezas > 0 && flota.quietas === 0 && flota.acomodan.length === 0, `en ${ruta} la decoración se mueve sin volver a acomodar la página: ${JSON.stringify(flota)}`);
+  }
 
   // sin el portal, lo único que puede poner el marco es el arranque: así se ve que es él quien lo adelanta
   revisa(await marcoGuardado(pagina), 'el marco se vuelve a guardar en cada página');

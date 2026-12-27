@@ -215,6 +215,13 @@ function $enlaceQueLleva(enlace, aqui) {
   return destino.origin === actual.origin && !(destino.hash && sinAncla(destino) === sinAncla(actual));
 }
 
+/* ¿Es el mismo elemento? Por su texto, sin contar las cifras: el botón que tocaste puede volver con su cuenta cambiada
+   («me gusta»: de 4 a 5). Lo usa el regreso a tu lugar después de una acción (v24.7). */
+function $mismoSalvoLaCuenta(antes, ahora) {
+  var sinCifras = function (texto) { return texto.replace(/\d[\d.,]*/g, "#"); };
+  return sinCifras(antes) === sinCifras(ahora);
+}
+
 function $paginasAlInstante() {
   var YENDO = "yendo";                        /* clase del enlace tocado mientras llega su página */
   var ILUSTRACIONES = 2;                      /* cuántas ilustraciones de la página siguiente se adelantan */
