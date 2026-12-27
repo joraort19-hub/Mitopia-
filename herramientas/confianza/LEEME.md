@@ -71,6 +71,13 @@ Ninguno borra datos y los dos se pueden correr varias veces.
   versión sale de su noticia; los que se dicen mejor con otras palabras están en `../paquetes/datos/novedades.json`.
 - **Los enlaces viejos siguen sirviendo:** `noticias.html#n26-5` lleva a su mes y abre esa noticia.
 
+## Un arreglo de paso
+
+El modo «Alto contraste» de Ajustes venía de la v22 con dos fallas que se vieron al revisar estas páginas: a los botones
+de color les quitaba el fondo, así que su letra blanca quedaba sobre blanco, y de noche dejaba letra negra sobre fondo
+oscuro. Lo corrige el bloque «contraste» de `pieles.css` (`recursos/contraste.pieles.css`, paso `paginas`), que vale para
+todo Mitopía.
+
 ## Las pruebas
 
 Desde esta carpeta:
@@ -81,6 +88,7 @@ python3 pruebas/borrar_servidor.py                               # las reglas de
 python3 pruebas/notas_servidor.py
 python3 pruebas/cuenta_nube.py [carpeta]                         # navegador y servidor juntos
 python3 pruebas/novedades_navegador.py [carpeta]                 # navegador, sin servidor
+python3 pruebas/contraste_navegador.py                           # que todo se lea en alto contraste, de día y de noche
 ```
 
 Las del servidor y la nube necesitan lo mismo que `../centro/LEEME.md`: un Postgres local, `playwright`,

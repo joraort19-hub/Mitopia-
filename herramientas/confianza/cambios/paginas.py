@@ -8,6 +8,7 @@ Qué deja este paso en el sitio:
     este dispositivo».
  4. Los textos que contaban otra cosa: Acerca de, Entrar, Ayuda y el retoque que en-linea.js les hacía al vuelo.
  5. El Mapa del sitio y el buscador.
+ 6. pieles.css: con «Alto contraste», los botones de color y los textos de noche se leen, también en estas páginas.
 
 No hay dibujos nuevos: los iconos y la cara de Don Sabio ya estaban en el sitio.
 """
@@ -146,6 +147,7 @@ def ejecuta(opciones) -> None:
     sitio.cambia(sitio.unico('marco.*.js'), lambda texto: parches.aplica_cambios(texto, EN_EL_MARCO))
     sitio.cambia('en-linea.js', sin_el_retoque)
     sitio.cambia('entrar.html', en_entrar)
+    sitio.cambia('pieles.css', lambda hoja: parches.pon_bloque(hoja, 'contraste', recurso('contraste.pieles.css')))
     for archivo, cambios in EN_LAS_PAGINAS.items():
         sitio.cambia(archivo, lambda texto, cambios=cambios: parches.aplica_cambios(texto, cambios))
     sitio.cambia(sitio.unico('datos.[0-9a-f]*.js'),

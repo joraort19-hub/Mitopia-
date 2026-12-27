@@ -247,3 +247,16 @@ html.contraste.noche .textos-nuevos{background:#000;border-color:#fff;color:#fff
 html body .btn.rojo{background:linear-gradient(#e03131,#b02525);border-color:#7a1414;color:#fff;text-shadow:var(--contorno)}
 @media (max-width:760px){.textos-nuevos{align-items:flex-start;padding:12px}}
 /* fin cuenta */
+/* contraste */
+/* El modo «Alto contraste» de Ajustes. Venía de la v22 con dos fallas: a los botones de color les quitaba el fondo y su
+   letra blanca quedaba sobre blanco; y de noche dejaba la letra negra sobre el fondo oscuro.
+   Fuente: herramientas/confianza/recursos/contraste.pieles.css */
+html.contraste :is(.btn,button):is(.azul,.verde-b,.naranja,.rosa){background:#0b3d91;color:#fff;text-shadow:none}
+html.contraste :is(.noticia-cab :is(small,b,time),.baldosa small){color:#fff}
+html.contraste.noche body{color:#fff}
+html.contraste.noche :is(.nota,small){color:#eee}
+html.contraste.noche :is(.btn,button){border-color:#fff}
+html.contraste.noche .elige-piel{color:#fff}
+html.contraste.noche .salto{background:#000;color:#fff}
+html.contraste.noche :is(.btn,button).chico:not(.azul,.verde-b,.naranja,.rosa){background-color:#000;color:#fff}
+/* fin contraste */
