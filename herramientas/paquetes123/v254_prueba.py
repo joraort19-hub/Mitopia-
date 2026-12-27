@@ -41,7 +41,7 @@ def archivos():
     chk('cierre: lugares.js va en el manifiesto y los interiores nuevos no', 'lugares.js' in MAN and not any(k.startswith('img/interiores/int-') and k[15:].rsplit('-', 1)[0] in L for k in MAN))
     hu = hashlib.sha256(json.dumps(MAN, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()[:10]
     chk('cierre: versión 25.4 o posterior y huella iguales en sw.js y version.json', float(ver['version']) >= 25.4 and ver['huella'] == hu and "CACHE='mitopia-clasica-%s'" % hu in sw, ver)
-    chk('cierre: noticia n25-4 en noticias y portada (la portada conserva 3)', all('id="n25-4"' in (R / f).read_text(encoding='utf-8') for f in ('noticias.html', 'index.html')) and len(re.findall(r'<article class="noticia[^"]*" id="n25-', (R / 'index.html').read_text(encoding='utf-8'))) == 3)
+    chk('cierre: la noticia n25-4 sigue en noticias y la portada conserva las 3 más nuevas', 'id="n25-4"' in (R / 'noticias.html').read_text(encoding='utf-8') and len(re.findall(r'<article class="noticia[^"]*" id="n\d+-', (R / 'index.html').read_text(encoding='utf-8'))) == 3)
     f2 = [f for f in ['img/ui/pas-%s%s.webp' % (k, g) for k in ('comerciante', 'ahorro', 'constancia', 'nivel-10') for g in ('', '-gris')] + ['img/misterio/mis-%s.webp' % k for k in ('cap-1', 'cap-2', 'cap-3', 'cap-4', 'final', 'flores')]
           + ['img/especies/pintados/aeris-navideno.webp', 'img/especies/pintados/burbu-abuelito.webp'] + ['img/objetos/arte/%s-1.webp' % k for k in COLG + BOTAS] if not (R / f).is_file()]
     chk('archivos: medallas, viñetas, pintadas y piezas para vestir', not f2, f2)

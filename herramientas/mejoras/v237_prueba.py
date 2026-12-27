@@ -48,7 +48,10 @@ async def main():
     await pg.screenshot(path='/tmp/v237-encargos.png',full_page=True)
     # vínculo y comida favorita
     fav=await pg.evaluate('MITOPIA_V237.gustos(0).com')
-    await ir('mercado.html?accion=comprar&t=com&id=%s&tienda=mercado'%fav);a=await av();chk('comprar comida favorita',('Compraste' in a) or ('compraste' in a.lower()),a)
+    await ir('mercado.html?accion=comprar&t=com&id=%s&tienda=mercado'%fav);a=await av();agotada='Agotado' in a
+    chk('comprar comida favorita',agotada or 'compraste' in a.lower(),a)
+    if agotada:                      # el surtido cambia por horas: si a esta hora no hay, la comida llega de regalo
+      await pg.evaluate('id=>{const M=MITOPIA_CLASICA,quien=localStorage.getItem("mitopia_sesion"),c=M.lee(quien);c.inv[id]=(c.inv[id]|0)+1;M.escribe(quien,c)}',fav)
     await ir('mochila.html?accion=comer&i=0&comida=%s'%fav,1200);a=await av()
     chk('comida favorita reconocida','comida favorita' in a,a)
     v=(await P())[0].get('vin',0);chk('vínculo sube con la favorita (+6)',v>=6,v)

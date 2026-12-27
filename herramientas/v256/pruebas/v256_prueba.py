@@ -4,6 +4,7 @@
              JavaScript del sitio tiene buena sintaxis y el cierre de la versión está completo
   menus      los ocho desplegables: un toque abre y se queda, otro elige, tocar fuera cierra; cada opción lleva
              a su página, y abrir o cerrar un menú no hace nada más
+  hoja       los mismos ocho menús en el celular: las secciones de la hoja «Menú» de la barra de abajo (v27.0)
   mochila    Tu comida, Tu mochila, Pinceles mágicos y Accesorios, de arriba a abajo
   lugares    mapas y lugares se ven igual a las 10 de la noche que a mediodía, y sin clima
   celular    todas las páginas a 360 y 390 px: sin desbordar, sin errores y sin enlaces rotos; las ventanas caben
@@ -44,6 +45,7 @@ from chrome_de_pruebas import ORIGEN, Aparato, Chrome  # noqa: E402
 
 VERSION = dato('version')['version']
 CELULARES, COMPUTADORA = (390, 360), 1280
+TABLETAS = (834, 912)                              # con el dedo y con el listón de menús, que en el celular ya no va (v27.0)
 MENUS = ('Ayuda', 'Eventos', 'Lugares', 'Criaturas', 'Juegos', 'Tiendas', 'Comunidad', 'Mi cuenta')
 RECUADROS_DE_LA_MOCHILA = ['Tu comida', 'Tu mochila', 'Pinceles mágicos', 'Accesorios']
 PAGINA_SIN_MENU_PROPIO = 'acerca.html'            # desde aquí se elige una opción que lleva a la página en que ya se está
@@ -283,6 +285,66 @@ async def revisa_los_menus_con_raton(taller: Chrome) -> None:
     await aparato.cierra()
 
 
+# ---------------------------------------------------------------- la hoja «Menú» del celular
+
+HOJA_DEL_MENU = '#menu-total'
+SECCIONES_ABIERTAS = """() => [...document.querySelectorAll('#menu-total details[open] > summary')].map(titulo => titulo.textContent.trim())"""
+OPCIONES_DE_LA_HOJA = """() => [...document.querySelectorAll('#menu-total details > .panel')].map(panel =>
+  [...panel.querySelectorAll('a, button')].map(opcion => opcion.getAttribute('href') || ''))"""
+# La sección abierta cabe a lo ancho, su nombre queda entre la cabecera de la hoja y la barra de abajo, nada tapa lo que
+# sigue y la página no se ensancha (en un celular eso la encoge o la deja deslizarse de lado).
+SECCION_A_LA_VISTA = """ancho => { const seccion = document.querySelector('#menu-total details[open]'); if (!seccion) return false;
+  const medida = nodo => nodo.getBoundingClientRect(), panel = seccion.querySelector('.panel'), nombre = medida(seccion.querySelector('summary')), caja = medida(panel);
+  const desde = medida(document.querySelector('.menu-cab')).bottom, hasta = medida(document.querySelector('#abajo')).top;
+  const alMedio = document.elementFromPoint(caja.left + caja.width / 2, (Math.max(caja.top, desde) + Math.min(caja.bottom, hasta)) / 2);
+  return nombre.top >= desde && nombre.top < hasta && caja.left >= -1 && caja.right <= ancho + 1 && caja.width > 200
+      && (caja.top >= hasta || (!!alMedio && panel.contains(alMedio))) && innerWidth === ancho && document.documentElement.scrollWidth <= ancho; }"""
+
+
+async def _toca_la_seccion(aparato: Aparato, cual: int) -> None:
+    """Un toque en una sección de la hoja; si la hoja no está abierta, antes toca «Menú» en la barra de abajo."""
+    if not await aparato.pagina.locator(HOJA_DEL_MENU).count():
+        await aparato.toca('#abre-menu')
+    await aparato.pagina.locator(HOJA_DEL_MENU + ' details > summary').nth(cual).tap()
+    await aparato.pagina.wait_for_timeout(250)
+
+
+async def revisa_la_hoja_del_menu(taller: Chrome, ancho: int) -> None:
+    aparato, en = await taller.aparato(ancho), ' a %d px' % ancho
+    pagina = aparato.pagina
+    await aparato.abre('ayuda.html')
+    partida, cargas = await aparato.partida_guardada(), []
+    pagina.on('framenavigated', lambda marco: marco == pagina.main_frame and cargas.append(marco.url))
+
+    se_quedan, a_la_vista = [], []
+    for cual, nombre in enumerate(MENUS):                                    # sin plegar la anterior: se pliega sola
+        await _toca_la_seccion(aparato, cual)
+        se_quedan.append(await pagina.evaluate(SECCIONES_ABIERTAS) == [nombre])
+        a_la_vista.append(await pagina.evaluate(SECCION_A_LA_VISTA, ancho))
+    revisa('hoja%s: con un toque, cada uno de los 8 menús se abre solo él' % en, all(se_quedan), se_quedan)
+    revisa('hoja%s: el menú abierto cabe, su nombre queda a la vista y la página no se ensancha' % en, all(a_la_vista), a_la_vista)
+    await _toca_la_seccion(aparato, len(MENUS) - 1)
+    revisa('hoja%s: otro toque en su nombre lo cierra' % en, await pagina.evaluate(SECCIONES_ABIERTAS) == [])
+    en_la_hoja, en_el_liston = await pagina.evaluate(OPCIONES_DE_LA_HOJA), await pagina.evaluate(OPCIONES_DE_LOS_MENUS)
+    revisa('hoja%s: trae las mismas opciones que el listón, en el mismo orden' % en, en_la_hoja == en_el_liston and len(en_la_hoja) == len(MENUS))
+    await aparato.toca('#cierra-menu')
+    revisa('hoja%s: «Cerrar» la quita, y abrirla y cerrarla no cambia de página ni toca la partida' % en,
+           not await pagina.locator(HOJA_DEL_MENU).count() and not cargas and await aparato.partida_guardada() == partida, cargas)
+
+    desviadas = []
+    for cual, opciones in enumerate(en_la_hoja):
+        await aparato.abre(PAGINA_SIN_MENU_PROPIO, 600)
+        await _toca_la_seccion(aparato, cual)
+        async with pagina.expect_navigation(wait_until='domcontentloaded', timeout=8000):
+            await pagina.locator(HOJA_DEL_MENU + ' details[open] .panel').locator('a, button').first.tap(timeout=5000)
+        if _pagina_de(pagina.url) != opciones[0]:
+            desviadas.append((MENUS[cual], opciones[0], pagina.url))
+    revisa('hoja%s: la primera opción de cada menú lleva a su página' % en, not desviadas, desviadas)
+    revisa('hoja%s: sin errores de JavaScript ni archivos que falten' % en,
+           not aparato.errores and not aparato.faltan, (aparato.errores[:3], aparato.faltan[:3]))
+    await aparato.cierra()
+
+
 # ---------------------------------------------------------------- mochila
 
 async def revisa_la_mochila(taller: Chrome, ancho: int) -> None:
@@ -310,7 +372,7 @@ async def _mira_el_lugar(aparato: Aparato, lugar: str) -> tuple[dict, float]:
     """Lo que se sabe de la ilustración de un lugar y qué tan clara se ve en pantalla (0 negro, 1 blanco)."""
     await aparato.abre(lugar, 1600)
     dibujo = aparato.pagina.locator(LA_ILUSTRACION).first
-    await dibujo.scroll_into_view_if_needed()
+    await dibujo.evaluate("dibujo => dibujo.scrollIntoView({ block: 'center' })")      # lejos de las barras de arriba y de abajo
     foto = Image.open(io.BytesIO(await dibujo.screenshot())).convert('L')
     return await aparato.pagina.evaluate(RASTROS_DEL_CLIMA_Y_LA_NOCHE), ImageStat.Stat(foto).mean[0] / 255
 
@@ -470,8 +532,8 @@ async def revisa_los_atuendos(taller: Chrome, ancho: int) -> None:
 
     await aparato.abre('mochila.html', 1800)
     recuadro = await pagina.evaluate(RECUADRO_DE_ACCESORIOS)
-    revisa('atuendos%s: la mochila muestra las %d piezas, también las que estaban puestas, como piezas para comerciar' % (en, len(PIEZAS)),
-           bool(recuadro) and recuadro['piezas'] == len(PIEZAS) and not recuadro['enlazadas'] and 'comerciar' in recuadro['nota'], recuadro)
+    revisa('atuendos%s: la mochila muestra las %d piezas, también las que estaban puestas, y dice que se pueden vender' % (en, len(PIEZAS)),
+           bool(recuadro) and recuadro['piezas'] == len(PIEZAS) and not recuadro['enlazadas'] and 'venderlas en tu tienda' in recuadro['nota'], recuadro)
     await aparato.abre('tienda-almacen.html', 1500)
     almacen = await pagina.evaluate("document.querySelector('main').innerText")
     revisa('atuendos%s: el Almacén rápido deja mover las %d piezas a la tienda' % (en, len(PIEZAS)),
@@ -493,7 +555,7 @@ async def revisa_los_atuendos(taller: Chrome, ancho: int) -> None:
            and len(despues['accesorios']) == len(PIEZAS) + 1, comprado)
 
     await aparato.abre('ciudad-caldera.html', 1500)
-    letreros = await pagina.evaluate('''() => [...document.querySelectorAll('a[href*="sastreria"]')].map(letrero => letrero.getAttribute('href'))''')
+    letreros = await pagina.evaluate('''() => [...document.querySelectorAll('a[href*="sastreria"], area[href*="sastreria"]')].map(letrero => letrero.getAttribute('href'))''')
     await aparato.abre(SASTRERIA, 1500)
     lugar = await pagina.evaluate("() => ({ lugar: document.documentElement.dataset.lugar || '', recibe: (document.querySelector('.anf254') || {}).innerText || '' })")
     revisa('atuendos%s: la Sastrería de Tuercas, que abría el Vestidor, abre la Boutique con su anfitrión' % en,
@@ -525,11 +587,16 @@ async def revisa_el_buscador(taller: Chrome, ancho: int) -> None:
 # ---------------------------------------------------------------- todo junto
 
 async def menus(taller: Chrome) -> None:
-    for ancho in CELULARES:
+    for ancho in TABLETAS:
         await revisa_abrir_y_cerrar_al_toque(taller, ancho)
-    await revisa_las_opciones(taller, CELULARES[0], todas=True)
-    await revisa_las_opciones(taller, CELULARES[1], todas=False)
+    await revisa_las_opciones(taller, TABLETAS[0], todas=True)
+    await revisa_las_opciones(taller, TABLETAS[1], todas=False)
     await revisa_los_menus_con_raton(taller)
+
+
+async def hoja(taller: Chrome) -> None:
+    for ancho in CELULARES:
+        await revisa_la_hoja_del_menu(taller, ancho)
 
 
 async def mochila(taller: Chrome) -> None:
@@ -557,7 +624,7 @@ async def busca(taller: Chrome) -> None:
     await revisa_el_buscador(taller, CELULARES[0])
 
 
-CON_NAVEGADOR = {'menus': menus, 'mochila': mochila, 'lugares': lugares, 'celular': celular, 'atuendos': atuendos, 'buscador': busca}
+CON_NAVEGADOR = {'menus': menus, 'hoja': hoja, 'mochila': mochila, 'lugares': lugares, 'celular': celular, 'atuendos': atuendos, 'buscador': busca}
 
 
 async def revisa_con_navegador(temas: list[str]) -> None:

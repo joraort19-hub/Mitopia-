@@ -156,6 +156,14 @@ async function revisaLaCabecera(navegador) {
   revisa(seccion.abiertas.length === 1 && seccion.abiertas[0] === hoja.secciones[4], `las secciones se abren de una en una: ${JSON.stringify(seccion.abiertas)}`);
   revisa(seccion.enlaces >= 4 && seccion.chico >= DEDO - 4, `y la abierta muestra sus enlaces al alcance del dedo: ${JSON.stringify(seccion)}`);
   await captura(pagina, 'cabecera-menu');
+  await pagina.tap('#menu-total details:nth-of-type(1) > summary');        // la más larga, y arriba de la que sigue
+  await pagina.tap('#menu-total details:nth-of-type(5) > summary');
+  const trasPlegarLaDeArriba = await pagina.evaluate(() => {
+    const deLaHoja = (cual) => document.querySelector('#menu-total ' + cual).getBoundingClientRect();
+    return { nombre: Math.round(deLaHoja('details[open] > summary').top), cabecera: Math.round(deLaHoja('.menu-cab').bottom), barra: Math.round(document.querySelector('#abajo').getBoundingClientRect().top) };
+  });
+  revisa(trasPlegarLaDeArriba.nombre >= trasPlegarLaDeArriba.cabecera && trasPlegarLaDeArriba.nombre < trasPlegarLaDeArriba.barra,
+    `al abrir una sección se pliega la de arriba y su nombre sigue a la vista: ${JSON.stringify(trasPlegarLaDeArriba)}`);
   await pagina.keyboard.press('Escape');
   const cerrada = await pagina.evaluate(() => ({ hoja: !!document.querySelector('#menu-total'), fondo: document.documentElement.classList.contains('menu-completo'), foco: document.activeElement && document.activeElement.id, avisa: document.querySelector('#abre-menu').getAttribute('aria-expanded') }));
   revisa(iguales(cerrada, { hoja: false, fondo: false, foco: 'abre-menu', avisa: 'false' }), `Escape la cierra y devuelve el foco al botón: ${JSON.stringify(cerrada)}`);

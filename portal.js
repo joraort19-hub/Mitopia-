@@ -3180,6 +3180,12 @@ function $menuCompleto(tira, boton, hayCuenta) {
     if (devuelveElFoco) boton.focus({ preventScroll: true });
   }
 
+  /* Al abrir una sección se pliega la que estaba abierta: si iba arriba, todo sube y su nombre quedaría detrás de la
+     cabecera de la hoja. Se corrige antes de que se dibuje; cuando el nombre ya se ve, no se mueve nada. */
+  function dejaElNombreALaVista(nombre) {
+    requestAnimationFrame(function () { nombre.scrollIntoView({ block: "nearest" }); });
+  }
+
   function abre() {
     var nueva = z.createElement("div");
     nueva.id = HOJA;
@@ -3194,6 +3200,9 @@ function $menuCompleto(tira, boton, hayCuenta) {
     boton.setAttribute("aria-expanded", "true");
     p("#cierra-menu", nueva).addEventListener("click", function () { cierra(true); });
     p("#cierra-menu", nueva).focus({ preventScroll: true });
+    O(".menu-seccion > summary", nueva).forEach(function (nombre) {
+      nombre.addEventListener("click", function () { dejaElNombreALaVista(nombre); });
+    });
   }
 
   boton.setAttribute("aria-haspopup", "dialog");

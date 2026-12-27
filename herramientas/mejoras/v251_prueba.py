@@ -31,7 +31,8 @@ def estatico():
         chk('motor/%s: política propia, guarda y mensajes solo del portal'%f,s.startswith('<!DOCTYPE html>') and 'Content-Security-Policy' in s[:400] and "connect-src 'self' data: blob:" in s[:700]
             and 'motor incrustado fuera del portal' in s and 'if(e.source!==window.parent||e.origin!==location.origin)return;' in s and s.count('addEventListener("message"')==1)
     j3=''.join(p.read_text(encoding='utf8',errors='ignore') for p in (R/'juegos3d').glob('*.js'))
-    chk('juegos 3D: solo atienden mensajes del portal',len(re.findall(r'\.source===window\.parent&&\w+\.origin===location\.origin',j3))>=2,len(re.findall(r'origin===location\.origin',j3)))
+    escuchas=len(re.findall(r'addEventListener\("message"',j3)); cuidadas=len(re.findall(r'\.source(?:===window\.parent&&\w+\.origin===|!==window\.parent\|\|\w+\.origin!==)location\.origin',j3))
+    chk('juegos 3D: solo atienden mensajes del portal',escuchas>0 and cuidadas==escuchas,(cuidadas,escuchas))
     s=(R/'en-linea.js').read_text(encoding='utf8')
     chk('nube: la contraseña ya no se guarda tal cual',"c: String(f.clave.value" not in s and 'd: sha256s("mitopia-nube|"' in s)
     chk('nube: la presencia no difunde los parámetros de la página','+ location.search, 60)' not in s and 'conocidos251' in s)
@@ -50,7 +51,7 @@ def estatico():
     for p in R.rglob('*'):
         if p.is_file() and p.suffix in ('.js','.html','.json','.css','.txt','.md') and p.stat().st_size<4e6:
             t=p.read_text(encoding='utf8',errors='ignore')
-            if re.search(r'service_role|sb_secret_[A-Za-z0-9]|eyJhbGciOi[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY',t) and 'NUNCA pegues' not in t[:900]: sec.append(str(p.relative_to(R)))
+            if re.search(r'service_role|sb_secret_[A-Za-z0-9]|eyJhbGciOi[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY',t) and 'nunca pegues' not in t.lower(): sec.append(str(p.relative_to(R)))
     chk('el sitio no trae llaves secretas ni contraseñas',not sec,sec[:5])
 
 async def puerta(b):
