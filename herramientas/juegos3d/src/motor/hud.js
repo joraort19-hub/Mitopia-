@@ -1,5 +1,6 @@
 // Mitopía · interfaz sobre el juego: marcadores, avisos, portada, pausa y tarjeta final.
 import { CALIDADES, NOMBRE_DE_CALIDAD } from './ajustes.js';
+import { alternaPantallaCompleta } from './pantalla.js';
 
 export const espera = (ms) => new Promise((resuelve) => setTimeout(resuelve, ms));
 
@@ -40,10 +41,7 @@ export class Hud {
     this.$ = (selector) => raiz.querySelector(selector);
     this._puntosVistos = null;
     this._propios = new Set(raiz.children); // lo demás lo agrega cada juego y se va con él
-    this.$('#h-pant').onclick = () => {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
-    };
+    this.$('#h-pant').onclick = () => alternaPantallaCompleta(document, screen);
   }
 
   // ------------------------------------------------------------ marcadores

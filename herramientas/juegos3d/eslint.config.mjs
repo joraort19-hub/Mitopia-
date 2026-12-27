@@ -6,7 +6,7 @@
 
 const DEL_NAVEGADOR = [
   'URL', 'URLSearchParams', 'addEventListener', 'console', 'document', 'innerHeight', 'innerWidth', 'location',
-  'navigator', 'performance', 'removeEventListener', 'requestAnimationFrame', 'setTimeout', 'window',
+  'navigator', 'performance', 'removeEventListener', 'requestAnimationFrame', 'screen', 'setTimeout', 'window',
 ];
 // Las pruebas corren en Node y mandan funciones a la página: por eso también nombran `document` y `window`.
 const DE_LAS_PRUEBAS = ['URL', '__dirname', 'console', 'document', 'process', 'window'];

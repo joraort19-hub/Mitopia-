@@ -4,6 +4,7 @@
 // inercia y le suma portada viva, apertura al acelerar, golpe de impacto, sacudida amortiguada y acercamiento.
 // El director también maneja el tiempo del juego: pausa de impacto y cámara lenta.
 import * as THREE from 'three/webgpu';
+import { campoParaPantalla } from './pantalla.js';
 
 const RIGIDEZ_DE_POSICION = 16; // qué tan pronto alcanza la vista al trípode (más alto = más pegada)
 const RIGIDEZ_DE_GIRO = 20;
@@ -157,7 +158,7 @@ export class Cine {
     this._golpe *= Math.exp(-9 * dtReal);
     if (this._acercaResto > 0) this._acercaResto -= dtReal; else this._acercaMeta = 0;
     this._acerca += (this._acercaMeta - this._acerca) * amortigua(6, dtReal);
-    const campo = t.fov + this._velocidad * APERTURA_AL_ACELERAR - this._golpe - this._acerca;
+    const campo = campoParaPantalla(t.fov, t.aspect) + this._velocidad * APERTURA_AL_ACELERAR - this._golpe - this._acerca;
     if (Math.abs(campo - vista.fov) > 0.01 || vista.aspect !== t.aspect || vista.near !== t.near || vista.far !== t.far) {
       vista.fov = campo; vista.aspect = t.aspect; vista.near = t.near; vista.far = t.far;
       vista.updateProjectionMatrix();
