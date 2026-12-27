@@ -180,8 +180,8 @@ const REVISIONES = [
   { que: 'Clubes', ruta: 'clubes.html', pantalla: 'tableta acostada', preferencias: { piel: 'aurora' }, hace: recorrido },
   { que: 'Trueques', ruta: 'trueques.html', pantalla: 'computadora', preferencias: { noche: 'si', piel: 'real' }, hace: recorrido },
   // --- tiendas y listas largas
-  { que: 'Mercado: todas sus comidas', ruta: 'mercado.html', pantalla: 'laptop', nube: { gente: GENTE }, hace: recorrido },
-  { que: 'Mercado, letra grande', ruta: 'mercado.html', pantalla: 'celular', preferencias: { letra: 'grande', piel: 'nevada' }, hace: recorrido },
+  { que: 'Supermercado: lo que vende y sus vecinas', ruta: 'mercado.html', pantalla: 'laptop', nube: { gente: GENTE }, hace: recorrido },
+  { que: 'Biblia de Mitopía: todas las tiendas, letra grande', ruta: 'biblia.html?ver=tiendas', pantalla: 'celular', preferencias: { letra: 'grande', piel: 'nevada' }, hace: recorrido },
   { que: 'Especies: la lista completa', ruta: 'especies.html', pantalla: 'tableta', visita: true, preferencias: { piel: 'jengibre' }, hace: recorrido },
   { que: 'Juegos', ruta: 'juegos.html', pantalla: 'celular acostado', visita: true, preferencias: { noche: 'si' }, hace: recorrido },
   { que: 'El Heraldo', ruta: 'noticias.html', pantalla: 'laptop', preferencias: { letra: 'enorme' }, hace: recorrido },
