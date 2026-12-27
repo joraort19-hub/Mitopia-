@@ -25,7 +25,7 @@ async def pagina(ctx, et):
     return pg
 async def cuenta(pg, nick, especie, nombre):
     await pg.goto(S.ORI + '/entrar.html'); await pg.wait_for_timeout(800)
-    await pg.fill('#form-crear [name=nick]', nick); await pg.fill('#form-crear [name=clave]', 'clave1'); await pg.fill('#form-crear [name=clave2]', 'clave1'); await pg.check('#form-crear [name=reglas]')
+    await pg.fill('#form-crear [name=nick]', nick); await pg.fill('#form-crear [name=clave]', 'clave1'); await pg.fill('#form-crear [name=clave2]', 'clave1'); await pg.check('#form-crear [name=reglas]'); await pg.check('#form-crear [name=permiso]')
     await pg.click('#form-crear button'); await pg.wait_for_timeout(2000)
     await pg.evaluate("([e,n])=>{const f=document.querySelector('#adoptar-form');f.especie.value=e;f.nombre.value=n;f.requestSubmit()}", [especie, nombre]); await pg.wait_for_timeout(2500)
 async def txt(pg, sel): return await pg.evaluate("s=>[...document.querySelectorAll(s)].map(x=>x.textContent.trim()).join(' | ')", sel)

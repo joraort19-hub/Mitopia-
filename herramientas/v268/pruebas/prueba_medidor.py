@@ -59,7 +59,8 @@ FRASES = (
 # Lo que el módulo del portal busca dentro de la tira: p(".md-barra", tira) o p("i", barra).
 _BUSCA_EN_LA_TIRA = re.compile(r'\bp\("(\.md-[a-z]+)", tira\)')
 _UN_TOPE_ESCRITO = re.compile(r'\d[\d,.]* (?:de )?Mitopuntos al día')
-NOTICIAS = ('noticias.html', 'index.html')          # la noticia de la versión sí dice el tope del día en que se publicó
+# La noticia de la versión sí dice el tope del día en que se publicó.
+NOTICIAS = ('noticias.html', 'index.html', *SITIO.archivos('heraldo-*.html'))
 
 
 def sin_la_marca(puesto):

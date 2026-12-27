@@ -263,7 +263,7 @@
       if (salaAct !== id) return; var antes = estado; estado = e;
       if (e === "listo" && antes !== "listo") { linea("sis", null, "Estás en " + S.n + ". " + S.d + "."); canal.envia(Object.assign({ t: "hola", u: YO }, YO_DATOS)); }
       else if (e === "error") linea("sis", null, "No se pudo conectar con la sala. Revisa tu conexión; se volverá a intentar sola.");
-      else if (e === "sin-nube") MITOPIA_ESTADO.sinMundo(log, { para: "platicar en la Plaza", chica: true, alReintentar: function () { sala(id); } });
+      else if (e === "sin-nube") { var st = NUBE.estado(); linea("sis", null, (st.detalle ? st.detalle + " " : "") + "Para entrar a la plaza, conecta tu cuenta en Mundo en línea."); var ln = el("p", "plz-l sis"); var la = el("a", null, "Conectar mi cuenta →"); la.href = "jugadores.html"; ln.appendChild(la); log.appendChild(ln); }
       btn.disabled = e !== "listo";
     });
     try { sessionStorage.setItem("mitopia_plaza_sala", id); } catch (e) {}

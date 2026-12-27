@@ -69,7 +69,7 @@ html[data-piel]:not([data-piel=clasico]) .tira>div>button,html[data-piel]:not([d
 #lateral .pl-b{flex:1;display:inline-block;padding:6px 4px;border-radius:10px;background:linear-gradient(var(--p-b1),var(--p-b2));border:2px solid var(--p-bb);color:var(--p-bt);font:700 .78rem var(--red,inherit);text-decoration:none}
 #lateral .pl-activa.pl-vacia p{font-size:.85rem}
 #lateral .elige-piel{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:12px;border:2px dashed var(--p-marco2);background:var(--p-panel);color:inherit;font:600 .82rem var(--red,inherit);cursor:pointer}
-html[data-piel=nevada] #lateral .pl-botones,html[data-piel=nochebuena] #lateral .pl-botones,html[data-piel=nevada] #lateral .elige-piel,html[data-piel=nochebuena] #lateral .elige-piel{color:#fff}
+html[data-piel=nevada] #lateral .pl-botones,html[data-piel=nochebuena] #lateral .pl-botones{color:#fff}
 /* nieve en las orillas de los temas navideños */
 html[data-piel=nevada] #lateral .pl-botones a,html[data-piel=nochebuena] #lateral .pl-botones a,html[data-piel=jengibre] #lateral .pl-botones a{position:relative}
 html[data-piel=nevada] #lateral .pl-botones a:before,html[data-piel=nochebuena] #lateral .pl-botones a:before,html[data-piel=jengibre] #lateral .pl-botones a:before{content:"";position:absolute;left:6px;right:6px;top:-5px;height:9px;border-radius:9px 9px 6px 6px;background:radial-gradient(circle at 20% 100%,#fff 5px,#0000 6px),radial-gradient(circle at 55% 90%,#fff 6px,#0000 7px),radial-gradient(circle at 85% 100%,#fff 5px,#0000 6px),#fff;opacity:.95;box-shadow:0 1px 0 #cfe3ef}
@@ -151,6 +151,8 @@ html.noche .mn-temas button{background:#241b3d;color:#f4eeff}
 .abre22{animation:abre22 .8s cubic-bezier(.2,1.7,.4,1) both}
 @keyframes abre22{0%{transform:scale(.55) rotate(-6deg);opacity:0}60%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.flota22,.abre22{animation:none}}
+/* v23.2 · la criatura que acompaña ya no tapa el menú lateral en pantallas anchas */
+@media (min-width:1100px){#comp.duerme,#comp.asoma,#comp.fija{left:auto;right:18px}#comp.duerme .glo,#comp.asoma .glo,#comp.fija .glo{left:auto;right:6px;text-align:center}#comp.duerme .glo:after,#comp.asoma .glo:after,#comp.fija .glo:after{left:auto;right:18px}}
 /* v23.2 · moneda pintada (no de pixel art) en las ruedas */
 .r22-disco span .moneda{flex:none;width:5.6cqi;height:5.6cqi;filter:drop-shadow(0 0 .4cqi rgba(0,0,0,.55))}
 /* celular256 */
@@ -219,3 +221,42 @@ html.noche #pie input::placeholder{color:#cfc6e8}
  html[data-piel]:not([data-piel=clasico]) .noticia{margin-inline:-18px}
 }
 /* fin noticias */
+/* cuenta */
+/* la cinta de la portada que avisa de textos nuevos y la caja «Borrar mi cuenta» de Ajustes.
+   Fuente: herramientas/confianza/recursos/cuenta.portal.css */
+.textos-nuevos{display:flex;gap:14px;align-items:center;margin:0 0 16px;padding:12px 16px;border:2px solid var(--borde2);border-left:8px solid var(--borde);border-radius:14px;background:#fff;box-shadow:var(--sombra)}
+.textos-nuevos>img{flex:none;border-radius:50%;background:var(--tinte1)}
+.textos-nuevos p{margin:0;line-height:1.5}
+.textos-nuevos .fila{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+html.noche .textos-nuevos{background:var(--papel);color:var(--texto)}
+html.contraste .textos-nuevos{background:#fff;border-color:#000;color:#000}
+html.contraste.noche .textos-nuevos{background:#000;border-color:#fff;color:#fff}
+#borrar-cuenta{scroll-margin-top:16px}
+#borrar-cuenta h3{margin:0 0 4px;font:600 1.05rem var(--red)}
+#borrar-cuenta .dos{margin:12px 0}
+#borrar-cuenta .dos ul{margin:0;padding-left:20px;line-height:1.5}
+.bc-form{display:grid;gap:12px;max-width:420px;margin-top:14px;padding:14px 16px;border:2px solid #c92a2a;border-radius:14px}
+.bc-form label{display:grid;gap:4px;font-weight:700}
+.bc-form input{width:100%;box-sizing:border-box;min-height:44px}
+.bc-form small{font-weight:400}
+.bc-form p{margin:0;line-height:1.45}
+.bc-form .fila{display:flex;flex-wrap:wrap;gap:10px}
+.bc-dice:empty{display:none}
+.bc-dice{padding:8px 12px;border-radius:10px;background:var(--tinte1);color:#2b2340}
+.bc-dice.mal{background:#ffe1e1;color:#7a1414}
+html body .btn.rojo{background:linear-gradient(#e03131,#b02525);border-color:#7a1414;color:#fff;text-shadow:var(--contorno)}
+@media (max-width:760px){.textos-nuevos{align-items:flex-start;padding:12px}}
+/* fin cuenta */
+/* contraste */
+/* El modo «Alto contraste» de Ajustes. Venía de la v22 con dos fallas: a los botones de color les quitaba el fondo y su
+   letra blanca quedaba sobre blanco; y de noche dejaba la letra negra sobre el fondo oscuro.
+   Fuente: herramientas/confianza/recursos/contraste.pieles.css */
+html.contraste :is(.btn,button):is(.azul,.verde-b,.naranja,.rosa){background:#0b3d91;color:#fff;text-shadow:none}
+html.contraste :is(.noticia-cab :is(small,b,time),.baldosa small){color:#fff}
+html.contraste.noche body{color:#fff}
+html.contraste.noche :is(.nota,small){color:#eee}
+html.contraste.noche :is(.btn,button){border-color:#fff}
+html.contraste.noche .elige-piel{color:#fff}
+html.contraste.noche .salto{background:#000;color:#fff}
+html.contraste.noche :is(.btn,button).chico:not(.azul,.verde-b,.naranja,.rosa){background-color:#000;color:#fff}
+/* fin contraste */

@@ -116,8 +116,9 @@ def revisa_los_archivos() -> None:
            and "CACHE='mitopia-clasica-%s'" % huella in trabajador, version)
     noticia = 'id="n%s"' % VERSION.replace('.', '-')
     portada = lee('index.html')
-    revisa('cierre: la noticia sigue en noticias y la portada conserva las 3 más nuevas',
-           noticia in lee('noticias.html') and len(re.findall(r'<article class="noticia', portada)) == 3)
+    heraldo = [lee(pagina.name) for pagina in SITIO.glob('heraldo-*.html')]       # desde la v27.5, El Heraldo se guarda por meses
+    revisa('cierre: la noticia sigue en El Heraldo y la portada conserva las 3 más nuevas',
+           any(noticia in pagina for pagina in heraldo) and len(re.findall(r'<article class="noticia', portada)) == 3)
     revisa('cierre: el pie dice la versión publicada', '"v%s"' % version['version'] in lee('portal.js'))
 
 

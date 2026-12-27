@@ -156,6 +156,7 @@ class Nube:
         await pagina.fill('#form-crear [name=clave]', CLAVE)
         await pagina.fill('#form-crear [name=clave2]', CLAVE)
         await pagina.check('#form-crear [name=reglas]')
+        await pagina.check('#form-crear [name=permiso]')
         await pagina.click('#form-crear button')
         await pagina.wait_for_timeout(2000)
         await pagina.evaluate("([especie, nombre]) => { const f = document.querySelector('#adoptar-form'); f.especie.value = especie; f.nombre.value = nombre; f.requestSubmit(); }", [especie, criatura])

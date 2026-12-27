@@ -7,7 +7,7 @@ async def main():
         pg=await ctx.new_page(); errs=[]
         pg.on('pageerror',lambda e:errs.append('PE '+str(e))); pg.on('console',lambda m: m.type=='error' and errs.append('CE '+m.text))
         await pg.goto(S.ORI+'/entrar.html'); await pg.wait_for_timeout(1200)
-        await pg.fill('#form-crear [name=nick]','Prueba208'); await pg.fill('#form-crear [name=clave]','Clave-208x'); await pg.fill('#form-crear [name=clave2]','Clave-208x'); await pg.check('#form-crear [name=reglas]')
+        await pg.fill('#form-crear [name=nick]','Prueba208'); await pg.fill('#form-crear [name=clave]','Clave-208x'); await pg.fill('#form-crear [name=clave2]','Clave-208x'); await pg.check('#form-crear [name=reglas]'); await pg.check('#form-crear [name=permiso]')
         await pg.click('#form-crear button'); await pg.wait_for_timeout(2500)
         print('tras crear', pg.url)
         await pg.goto(S.ORI+'/adoptar.html'); await pg.wait_for_timeout(1500)
