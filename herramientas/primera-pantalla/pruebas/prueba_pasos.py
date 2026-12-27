@@ -136,15 +136,20 @@ class Mudanza(PasoSobreElPortal, unittest.TestCase):
 
 class Instante(PasoSobreElPortal, unittest.TestCase):
     paso = instante
-    PORTAL = lo_de_antes(instante.CAMBIOS_EN_EL_PORTAL) + 'O(".pags a")[0];}' + FINAL_DEL_PORTAL
-    FUNCIONES = ('$marcoClave', '$marcoFirma', '$marcoFijo', '$paginaPorPreparar', '$enlaceQueLleva', '$paginasAlInstante')
+    PORTAL = lo_de_antes(instante.CAMBIOS_EN_EL_PORTAL) + FINAL_DEL_PORTAL
+    FUNCIONES = ('$marcoClave', '$marcoFirma', '$marcoFijo', '$paginaPorPreparar', '$enlaceQueLleva', '$mismoSalvoLaCuenta', '$paginasAlInstante')
 
     def test_queda_un_solo_preparador_de_paginas(self):
         """Quien ya pedía la página al pasar por su enlace usa el preparador nuevo: cada página se pide una vez."""
         portal = instante.cambia_el_portal(self.PORTAL)
-        self.assertIn('function yr(){var e=$alInstante.prepara;var n=O(".pags a")', portal)
+        self.assertIn('function yr(){var e=$alInstante.prepara;var n=', portal)
         self.assertNotIn('rel="prefetch"', portal)
         self.assertEqual(recurso('instante.portal.js').count('$paginasAlInstante()'), 2)      # donde se define y donde se crea la única
+
+    def test_al_volver_de_una_accion_el_boton_se_reconoce_aunque_cambie_su_cuenta(self):
+        """Primero por su texto exacto; si no aparece, el que está en su lugar, si solo cambió de cifras."""
+        portal = instante.cambia_el_portal(self.PORTAL)
+        self.assertLess(portal.index('firma246(e)===v.f'), portal.index('e=e||enSuLugar;if(e&&$mismoSalvoLaCuenta(v.f||"",firma246(e))'))
 
     def test_si_el_portal_ya_no_adelanta_como_antes_el_error_dice_cual(self):
         with self.assertRaisesRegex(parches.ParcheNoAplica, 'quien adelantaba la página siguiente'):

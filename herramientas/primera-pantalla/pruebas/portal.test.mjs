@@ -335,7 +335,7 @@ test('la tarjetita de premio de un paso dice cuál fue y va primero', () => {
 
 // ------------------------------------------------------------ páginas que abren al instante
 
-const instante = monta('instante.portal.js', ['$paginaPorPreparar', '$enlaceQueLleva', '$marcoClave', '$marcoFirma']);
+const instante = monta('instante.portal.js', ['$paginaPorPreparar', '$enlaceQueLleva', '$marcoClave', '$marcoFirma', '$mismoSalvoLaCuenta']);
 const AQUI = 'https://mitopia.test/criatura.html?i=0';
 const enlace = (href, extra = {}) => ({ target: '', hasAttribute: (atributo) => atributo in extra, getAttribute: () => href, ...extra });
 
@@ -370,4 +370,12 @@ test('la firma de una criatura no cambia con sus necesidades, pero sí con lo qu
 test('la clave de un retrato distingue de quién es, su gesto y su tamaño', () => {
   assert.equal(instante.$marcoClave('activa', undefined, '46'), 'activa||46');
   assert.notEqual(instante.$marcoClave('activa', 'love', '46'), instante.$marcoClave('activa', undefined, '46'));
+});
+
+test('al volver de una acción, el botón que tocaste se reconoce aunque su cuenta haya cambiado', () => {
+  assert.equal(instante.$mismoSalvoLaCuenta('4', '5'), true);
+  assert.equal(instante.$mismoSalvoLaCuenta('Votar (1,204)', 'Votar (1,205)'), true);
+  assert.equal(instante.$mismoSalvoLaCuenta('Comprar', 'Comprar'), true);
+  assert.equal(instante.$mismoSalvoLaCuenta('Colgar', 'Quitar'), false);
+  assert.equal(instante.$mismoSalvoLaCuenta('', '7'), false);
 });
