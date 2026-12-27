@@ -4475,7 +4475,8 @@ function $surtidoDe(mundo) {
 
   function nombreDe(tipo, id) { return fila(tipo, id)[tipo === "pz" ? 1 : 0]; }
 
-  function precio(tipo, id) { return fila(tipo, id)[{ com: 5, acc: 2, pin: 1, pz: 2 }[tipo]] || 0; }
+  /* 0: no se vende, o ya no existe (una página vieja puede seguir nombrándolo). */
+  function precio(tipo, id) { return (fila(tipo, id) || [])[{ com: 5, acc: 2, pin: 1, pz: 2 }[tipo]] || 0; }
 
   /* Cómo se vende un producto: «siempre», «rota», «leyenda» o «premio» (no se vende: se gana). */
   function venta(tipo, id) {
@@ -4551,6 +4552,7 @@ function $surtidoDe(mundo) {
 
   /* Piezas que le quedan a la tienda hasta el próximo reabastecimiento. La legendaria del día nunca amanece agotada. */
   function piezas(clave, tipo, id) {
+    if (!fila(tipo, id)) return 0;
     var semilla = clave + "|" + id + "|" + mundo.turno(), como = venta(tipo, id), tope = PIEZAS[tipo] || PIEZAS[como];
     var llegan = como !== "leyenda" && mundo.azar(semilla)() < SE_AGOTA ? 0 : 1 + Math.floor(mundo.azar(semilla + "b")() * tope);
     return Math.max(0, llegan - mundo.comprado(clave, id));
@@ -4772,7 +4774,21 @@ var $surtido = (function () {
     z.title = tienda.nombre + " · Mitopía";
   }
 
-  function pinta() {
+  /* La Guía de estilo enseña una tarjeta de cada rareza: objetos que hoy están a la venta, en la tienda que los tiene. */
+  function pintaLasRarezas() {
+    var hueco = p("#rarezas-dyn"), deCada = [];
+    if (!hueco) return;
+    reglas.claves().forEach(function (clave) {
+      reglas.hoy(clave).giros.concat({ tipo: "acc", ids: reglas.hoy(clave).leyenda }).forEach(function (estante) {
+        if (estante.tipo === "acc") estante.ids.forEach(function (id) { var rareza = Ga(h.acc[id][3]); deCada[rareza] = deCada[rareza] || carta(clave, "acc", id); });
+      });
+    });
+    hueco.innerHTML = deCada.join("");
+  }
+
+  function pinta() { pintaLasRarezas(); pintaLaTienda(); }
+
+  function pintaLaTienda() {
     var hueco = p("#surtido-dyn"), clave = hueco && aqui();
     if (!hueco) return;
     if (!clave) { hueco.remove(); return; }

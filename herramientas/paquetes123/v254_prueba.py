@@ -27,7 +27,7 @@ def archivos():
     for t, pg in ((t, v[1]) for t, v in T.items()):          # todas las tierras con lugares, también las que llegaron después
         h = (R / pg).read_text(encoding='utf-8')
         for m in re.finditer(r'href="([a-z0-9-]+\.html)\?en=([a-z0-9-]+)"', h):
-            if m.group(1) == 'rueda.html': continue
+            if m.group(1) == 'rueda.html' or m.group(2).startswith('puesto-'): continue          # la rueda y los puestos no son lugares
             usados.add(m.group(2))
             if m.group(2) not in L or L[m.group(2)][0] != m.group(1) or not m.group(2).startswith(t + '-'): malos.append((pg, m.group(0)))
     chk('archivos: los letreros de los mapas llevan a lugares que existen, en su página y en su tierra', not malos, malos[:4])
@@ -41,7 +41,7 @@ def archivos():
     chk('cierre: lugares.js va en el manifiesto y los interiores nuevos no', 'lugares.js' in MAN and not any(k.startswith('img/interiores/int-') and k[15:].rsplit('-', 1)[0] in L for k in MAN))
     hu = hashlib.sha256(json.dumps(MAN, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()[:10]
     chk('cierre: versión 25.4 o posterior y huella iguales en sw.js y version.json', float(ver['version']) >= 25.4 and ver['huella'] == hu and "CACHE='mitopia-clasica-%s'" % hu in sw, ver)
-    chk('cierre: la noticia n25-4 sigue en noticias y la portada conserva las 3 más nuevas', 'id="n25-4"' in (R / 'noticias.html').read_text(encoding='utf-8') and len(re.findall(r'<article class="noticia[^"]*" id="n\d+-', (R / 'index.html').read_text(encoding='utf-8'))) == 3)
+    chk('cierre: la noticia n25-4 sigue en su mes y la portada conserva las 3 más nuevas', 'id="n25-4"' in (R / 'heraldo-2026-12.html').read_text(encoding='utf-8') and len(re.findall(r'<article class="noticia[^"]*" id="n\d+-', (R / 'index.html').read_text(encoding='utf-8'))) == 3)
     f2 = [f for f in ['img/ui/pas-%s%s.webp' % (k, g) for k in ('comerciante', 'ahorro', 'constancia', 'nivel-10') for g in ('', '-gris')] + ['img/misterio/mis-%s.webp' % k for k in ('cap-1', 'cap-2', 'cap-3', 'cap-4', 'final', 'flores')]
           + ['img/especies/pintados/aeris-navideno.webp', 'img/especies/pintados/burbu-abuelito.webp'] + ['img/objetos/arte/%s-1.webp' % k for k in COLG + BOTAS] if not (R / f).is_file()]
     chk('archivos: medallas, viñetas, pintadas y piezas para vestir', not f2, f2)
@@ -82,13 +82,13 @@ async def main():
         e = await ir('cocina.html')
         chk('sin «?en=» la Cocina queda como antes', not e['lugar'] and not e['esc'] and not e['pil'] and 'lugares.js' not in ped, e)
         e = await ir('cocina.html?en=aurora-chocolateria-alpina')
-        chk('Chocolatería alpina: escena, pastilla, migas, tierra y flecha de volver', e['lugar'] == 'aurora-chocolateria-alpina' and e['esc'] and 'Chocolatería alpina' in e['pil'] and 'Aldea Aurora' in e['migas'] and e['tierra'] == 'aurora' and e['volver'] == 'ciudad-aurora.html' and e['vieja'] == 0, e)
+        chk('Chocolatería alpina: escena, pastilla, migas, tierra y flecha de volver', e['lugar'] == 'aurora-chocolateria-alpina' and e['esc'] and 'Aldea Aurora' in e['pil'] and 'Aldea Aurora > Chocolatería alpina' in e['migas'] and e['tierra'] == 'aurora' and e['volver'] == 'ciudad-aurora.html' and e['vieja'] == 0, e)
         chk('Chocolatería alpina: te recibe su anfitrión', 'te recibe' in e['anf'], e)
         cls = await pg.evaluate('new Promise(r=>{let s=0;new PerformanceObserver(l=>{for(const x of l.getEntries())if(!x.hadRecentInput)s+=x.value}).observe({type:"layout-shift",buffered:true});setTimeout(()=>r(s),700)})')
         chk('Chocolatería alpina: sin saltos al cargar', cls < 0.02, cls)
         for k in ('isla-museo', 'caldera-estacion-de-vapor', 'cempasuchil-mariachi-del-mas-alla', 'coralina-' + [x for x in L if x.startswith('coralina-')][0][9:], 'draco-' + [x for x in L if x.startswith('draco-')][0][6:], 'dulce-museo-de-gelatina'):
             e = await ir(L[k][0] + '?en=' + k); chk('lugar %s: escena y regreso a su tierra' % k, e['lugar'] == k and e['esc'] and e['volver'] == TIERRA[k.split('-')[0]] and e['ancho'] <= 1, e)
-        e = await ir('cocina.html?en=dulce-museo-de-gelatina'); chk('clave de otra página: no hace nada', not e['lugar'] and not e['esc'], e)
+        e = await ir('cocina.html?en=dulce-museo-de-gelatina'); chk('con la clave de otra página, llega a la suya', e['u'] == L['dulce-museo-de-gelatina'][0] + '?en=dulce-museo-de-gelatina' and e['esc'], e)
         e = await ir('cocina.html?en=%3Cimg%20src=x%20onerror=alert(1)%3E'); chk('clave inventada: no hace nada', not e['lugar'] and not e['esc'], e)
         del ped[:]; await pg.goto(O + '/buscar.html?q=corona&en=acc'); await pg.wait_for_timeout(1500)
         chk('el buscador sigue usando «en» como filtro y no pide lugares', 'lugares.js' not in ped and await pg.evaluate('document.querySelectorAll("#buscar-dyn .tabla tr").length') > 0)

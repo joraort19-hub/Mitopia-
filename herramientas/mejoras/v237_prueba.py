@@ -48,7 +48,8 @@ async def main():
     await pg.screenshot(path='/tmp/v237-encargos.png',full_page=True)
     # vínculo y comida favorita
     fav=await pg.evaluate('MITOPIA_V237.gustos(0).com')
-    await ir('mercado.html?accion=comprar&t=com&id=%s&tienda=mercado'%fav);a=await av();agotada='Agotado' in a
+    tienda,donde=await pg.evaluate('id=>{const r=MITOPIA_SURTIDO.reglas,t=r.donde("com",id)[0];return [t,r.direccion(t)]}',fav)   # v27.2: cada comida, en su tienda
+    await ir('%s%saccion=comprar&t=com&id=%s&tienda=%s'%(donde,'&' if '?' in donde else '?',fav,tienda));a=await av();agotada='Agotado' in a
     chk('comprar comida favorita',agotada or 'compraste' in a.lower(),a)
     if agotada:                      # el surtido cambia por horas: si a esta hora no hay, la comida llega de regalo
       await pg.evaluate('id=>{const M=MITOPIA_CLASICA,quien=localStorage.getItem("mitopia_sesion"),c=M.lee(quien);c.inv[id]=(c.inv[id]|0)+1;M.escribe(quien,c)}',fav)

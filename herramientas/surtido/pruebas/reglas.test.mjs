@@ -99,6 +99,14 @@ test('las piezas en existencia dependen de qué es, no de en qué página se ven
   assert.equal(muchas('aurora-faroles', 'acc', 'corona'), 1);
 });
 
+test('de lo que ya no existe no queda ninguna pieza, no tiene precio y no se compra', () => {
+  for (const tipo of ['acc', 'com', 'pin', 'pz']) {
+    assert.equal(mundo().piezas('mercado', tipo, 'retirado'), 0);
+    assert.equal(mundo().precio(tipo, 'retirado'), 0);
+    assert.equal(mundo().impide('mercado', tipo, 'retirado'), 'Ese objeto no está a la venta.');
+  }
+});
+
 test('lo comprado se descuenta de lo que queda', () => {
   const turno = Array.from({ length: 50 }, (_, n) => `t${n}`).find((t) => mundo({ turno: t }).piezas('mercado', 'com', 'manzana') > 3);
   const quedaban = mundo({ turno }).piezas('mercado', 'com', 'manzana');

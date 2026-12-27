@@ -172,7 +172,7 @@ corre('duelo', async (navegador, pantalla) => {
   await pagina.waitForSelector('.ts-mesa[data-fase="elige"]');
   await zona.locator('.ts-sale').click();
   assert.equal(await zona.locator('.ts-liga').count(), 3, 'dejar el duelo regresa a la sala');
-  assert.ok(await companera.isVisible(), 'de vuelta en la sala, tu criatura regresa');
+  await companera.waitFor({ state: 'visible', timeout: 5000 });      // de vuelta en la sala, tu criatura regresa (cuando la página se aquieta)
   assert.equal((await partida(pagina)).clasico.tesoros.duelo.jugados, 1, 'un duelo que se deja no cuenta');
   await cierra();
 
