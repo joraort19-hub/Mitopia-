@@ -534,8 +534,8 @@ async def revisa_los_atuendos(taller: Chrome, ancho: int) -> None:
 
     await aparato.abre('mochila.html', 1800)
     recuadro = await pagina.evaluate(RECUADRO_DE_ACCESORIOS)
-    revisa('atuendos%s: la mochila muestra las %d piezas, también las que estaban puestas, y dice que se pueden vender' % (en, len(PIEZAS)),
-           bool(recuadro) and recuadro['piezas'] == len(PIEZAS) and not recuadro['enlazadas'] and 'venderlas en tu tienda' in recuadro['nota'], recuadro)
+    revisa('atuendos%s: la mochila muestra las %d piezas, también las que estaban puestas, y dice para qué sirven' % (en, len(PIEZAS)),
+           bool(recuadro) and recuadro['piezas'] == len(PIEZAS) and not recuadro['enlazadas'] and 'trueque' in recuadro['nota'], recuadro)
     await aparato.abre('tienda-almacen.html', 1500)
     almacen = await pagina.evaluate("document.querySelector('main').innerText")
     revisa('atuendos%s: el Almacén rápido deja mover las %d piezas a la tienda' % (en, len(PIEZAS)),

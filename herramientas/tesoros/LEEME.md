@@ -173,7 +173,7 @@ De unidad, desde esta carpeta:
 
 ```
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"     # los pasos (41)
-node --test pruebas/*.test.mjs                                    # las reglas contra los 481 objetos y el bloque del portal (41)
+node --test pruebas/*.test.mjs                                    # las reglas contra los 481 objetos y el bloque del portal (42)
 node /opt/node-tools/node_modules/eslint/bin/eslint.js .          # revisión del código
 ```
 
