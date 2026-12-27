@@ -1,5 +1,5 @@
 {
- "_": "Las páginas que cambian con el reparto. enteras: su tienda ocupa la página, debajo de quien atiende. mostradores: la página tiene otro quehacer y la tienda va antes de él. renombradas: se llaman como la tienda que son (nombre de antes, nombre de hoy). nuevas: su contenido está en recursos/<archivo>. mudadas: ya no existen; llevan a la de hoy. buscador: cómo las llama y con qué palabras las encuentra la base de datos (minúsculas y sin acentos).",
+ "_": "Las páginas que cambian con el reparto. enteras: su tienda ocupa la página, debajo de quien atiende. mostradores: la página tiene otro quehacer y la tienda va antes de él. renombradas: se llaman como la tienda que son (nombre de antes, nombre de hoy). nuevas: su contenido está en recursos/<archivo>. mudadas: ya no existen; llevan a la de hoy. buscador: cómo las llama y con qué otras palabras, además de su título, las encuentra la base de datos.",
  "enteras": ["mercado.html", "boutique.html", "pinceles.html", "bazar.html"],
  "mostradores": ["pastel.html", "cocina.html", "comedor.html", "juegos.html", "biblioteca.html", "jardin.html", "sopa.html", "pan.html", "gelatina.html"],
  "renombradas": {
@@ -20,17 +20,17 @@
   "boutique-varios-1.html": ["boutique.html", "Tienda de Magia"]
  },
  "buscador": {
-  "mercado.html": ["Supermercado de Nutro", "supermercado de nutro mercado comida fruta verdura"],
-  "boutique.html": ["Tienda de Magia de Pelusi", "tienda de magia boutique de pelusi varitas alas capas"],
-  "bazar.html": ["Bazar de Kiko", "bazar de kiko caravana legendario"],
-  "pinceles.html": ["Centro de Arte de Pincelito", "centro de arte pinceles de pincelito pintura"],
-  "farmacia.html": ["Farmacia del Dr. Herbita", "farmacia del doctor herbita remedios hierbas te"],
-  "curiosidades.html": ["El Baúl de las Curiosidades", "el baul de las curiosidades baul de las mareas cofres postales explorador"],
-  "pastel.html": ["Panadería y Pastel gigante", "panaderia pastel gigante pan galletas pasteles"],
-  "cocina.html": ["Cafetería y Cocina", "cafeteria cocina recetas chocolate te galletas"],
-  "comedor.html": ["Tienda de Comida y Comedor de los Gigantes", "tienda de comida comedor de los gigantes platillos sopas"],
-  "juegos.html": ["Juguetería y Salón de juegos", "jugueteria salon de juegos juguetes"],
-  "biblioteca.html": ["Librería y Biblioteca", "libreria biblioteca libros papel tinta diario"],
-  "jardin.html": ["Floristería y Jardín", "floristeria jardin flores regadera plantas"]
+  "mercado.html": ["Supermercado de Nutro", "mercado comida fruta verdura"],
+  "boutique.html": ["Tienda de Magia de Pelusi", "boutique varitas alas capas"],
+  "bazar.html": ["Bazar de Kiko", "caravana legendario"],
+  "pinceles.html": ["Centro de Arte de Pincelito", "pinceles pintura"],
+  "farmacia.html": ["Farmacia del Dr. Herbita", "doctor remedios hierbas te"],
+  "curiosidades.html": ["El Baúl de las Curiosidades", "baul de las mareas cofres postales explorador"],
+  "pastel.html": ["Panadería y Pastel gigante", "pan galletas pasteles"],
+  "cocina.html": ["Cafetería y Cocina", "recetas chocolate te galletas"],
+  "comedor.html": ["Tienda de Comida y Comedor de los Gigantes", "platillos sopas"],
+  "juegos.html": ["Juguetería y Salón de juegos", "juguetes"],
+  "biblioteca.html": ["Librería y Biblioteca", "libros papel tinta diario"],
+  "jardin.html": ["Floristería y Jardín", "flores regadera plantas"]
  }
 }

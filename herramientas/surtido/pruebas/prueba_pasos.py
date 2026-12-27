@@ -4,6 +4,9 @@ import re
 import subprocess
 import unittest
 
+from comun import catalogo
+from comun.texto import sin_acentos
+
 import cambios
 
 from pruebas.copia_del_sitio import RAIZ_DEL_SITIO, ConLosPasos
@@ -30,6 +33,11 @@ class LosPasos(ConLosPasos):
             with self.subTest(nombre):
                 revision = subprocess.run(['node', '--check', self.sitio.ruta(nombre)], capture_output=True, text=True)
                 self.assertEqual(revision.returncode, 0, revision.stderr[:400])
+
+    def test_el_buscador_encuentra_cada_pagina_por_su_titulo_completo(self):
+        del_buscador = catalogo.lee(self.sitio.lee(self.sitio.unico('catalogo.*.js')))
+        perdidas = [del_buscador['pags'][numero][1] for numero, palabras in del_buscador['idx']['pag'] if not palabras.startswith(sin_acentos(del_buscador['pags'][numero][1]))]
+        self.assertEqual(perdidas, [])
 
     def test_ningun_enlace_lleva_a_una_pagina_mudada_ni_a_una_que_no_existe(self):
         mudadas = cambios.dato('paginas')['mudadas']

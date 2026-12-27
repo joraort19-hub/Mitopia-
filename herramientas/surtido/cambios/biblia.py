@@ -15,6 +15,7 @@ import re
 
 from comun import catalogo, parches
 from comun.sitio import Sitio
+from comun.texto import sin_acentos
 from pasos import paginas
 
 from cambios import dato, recurso, reparto_de_hoy
@@ -92,6 +93,6 @@ def ejecuta(opciones) -> None:
     cuantas = len(sitio.archivos('*.html')) - len(dato('paginas')['mudadas'])
     sitio.cambia('sitio.html', lambda mapa: _CUANTAS_PAGINAS.sub('Todas las páginas de Mitopía (%d)' % cuantas, mapa))
     sitio.cambia('portal.js', con_la_puerta)
-    sitio.cambia(sitio.unico('catalogo.*.js'), lambda guion: catalogo.con_pagina(guion, PAGINA, textos['pagina']['titulo'], textos['pagina']['palabras']))
+    sitio.cambia(sitio.unico('catalogo.*.js'), lambda guion: catalogo.con_pagina(guion, PAGINA, textos['pagina']['titulo'], sin_acentos('%(titulo)s %(palabras)s' % textos['pagina'])))
     sitio.cambia(sitio.unico('datos.[0-9a-f]*.js'), lambda guion: catalogo.con_la_clave_de_la_copia(guion, dato('version')['version']))
     print('biblia: %d productos, %d lugares y %d tierras' % (len(datos['productos']), len(datos['lugares']), len(datos['tierras'])))
