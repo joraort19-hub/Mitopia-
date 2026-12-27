@@ -88,7 +88,7 @@ table{{width:100%;border-collapse:collapse;font-size:9pt}} th{{background:#8a2d8
 dl{{display:grid;grid-template-columns:29mm 1fr;gap:.8mm 3mm;margin:2mm 0 0}} dt{{font-weight:700;color:#8a2d8a}} dd{{margin:0}}
 .pie{{font-size:8.5pt;color:#8a7a95}}
 </style></head><body>
-<div class="portada"><img class="logo" src="file://{W}/img/pieles/principal-m1200.webp"><h1>Mecánicas de los juegos</h1><p>Los 27 juegos de las nueve tierras de Mitopía: cómo se juegan, cómo se ganan puntos, qué los vuelve difíciles y cuántos Mitopuntos pagan. El Gran Tablero de dados no se incluye.</p>
+<div class="portada"><img class="logo" src="file://{W}/img/pieles/bosque-m1200.webp"><h1>Mecánicas de los juegos</h1><p>Los 27 juegos de las nueve tierras de Mitopía: cómo se juegan, cómo se ganan puntos, qué los vuelve difíciles y cuántos Mitopuntos pagan. El Gran Tablero de dados no se incluye.</p>
 <div class="mosaico">{''.join(f'<img src="file://{W}/img/juegos/{j[0]}.webp">' for j in J[:18])}</div><p class="pie">Versión del portal v23.3 · diciembre de 2026</p></div>
 <div class="reglas"><h2>Reglas que comparten todos los juegos</h2><ul>
 <li><b>Dónde están.</b> Hay 3 juegos por tierra (27 en total). Se llega desde el Salón de juegos o desde el mapa de cada tierra. Se juegan en 3D en el navegador (WebGPU, o WebGL2 si no hay).</li>

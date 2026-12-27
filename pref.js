@@ -237,8 +237,77 @@ window.MITOPIA_ESTADO = (function () {
 /* fin estados */
 /* preferencias que se aplican antes de dibujar la página: letra, movimiento, modo noche y ahorro de datos */
 (function(){try{var p=JSON.parse(localStorage.getItem('mitopia_pref')||'{}'),h=document.documentElement,c='',H=new Date().getHours();if(p.letra==='grande')c+=' letra-grande';if(p.letra==='enorme')c+=' letra-enorme';if(p.quieto||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches&&p.quieto!==false))c+=' quieto';if(p.noche==='si'||(p.noche!=='no'&&(H>=20||H<6)))c+=' noche';if(p.ahorro||(navigator.connection&&navigator.connection.saveData&&p.ahorro!==false))c+=' ahorro';if(p.dens&&p.dens!=='comoda')c+=' dens-'+p.dens;if(p.contraste||(window.matchMedia&&matchMedia('(prefers-contrast: more)').matches&&p.contraste!==false))c+=' contraste';if(p.dalton)c+=' dalton';if(p.espacio)c+=' espacio';if(p.facil)c+=' facil';if(p.unamano)c+=' unamano';if(p.luci)c+=(c.indexOf(' noche')<0?' noche':'')+' luci';if(p.acento&&/^#[0-9a-fA-F]{6}$/.test(p.acentoC||'')){h.style.setProperty('--acento-p',p.acentoC);c+=' acento-p'}c+=H<6||H>=20?' m-noche':H<9?' m-amanecer':H<18?' m-dia':' m-tarde';h.className+=c}catch(e){}})();
-/* v23.0 · tema del portal antes de dibujar */
-(function(){try{var p=JSON.parse(localStorage.getItem('mitopia_pref')||'{}')||{},G=null;try{var o=JSON.parse(localStorage.getItem('mitopia_tema_global')||'null');G=o&&o.g;if(G&&(!G.piel||G.hasta&&Date.parse(G.hasta)<=Date.now()))G=null}catch(e){}var v=G&&G.modo==='forzar'?G.piel:p.piel||(G?G.piel:'principal'),h=document.documentElement,L=['principal','bosque','aurora','real','nevada','nochebuena','jengibre','clasico'];if(v==='auto'){var d=new Date(),m=d.getMonth();v=m===11||(m===0&&d.getDate()<=6)?'nevada':'principal'}if(L.indexOf(v)<0)v='principal';h.setAttribute('data-piel',v);if(p.pielFondo==='tema')h.className+=' piel-fondo'}catch(e){document.documentElement.setAttribute('data-piel','principal')}})();
+/* temas */
+/* Los temas del portal (ilustraciones de JROV): cuáles hay, con cuál abre Mitopía y cuál le toca a esta persona.
+   Es la única lista: de aquí la toman el selector (portal.js) y el Centro de mando (mando-nube.js). Cada tema tiene sus
+   colores en pieles.css, dentro de html[data-piel=<clave>], y sus dibujos en img/pieles/.
+   Va en pref.js porque se decide antes de que la página se pinte. Fuente: herramientas/pieles/recursos/temas.pref.js */
+(function () {
+  var PRINCIPAL = "bosque";                    /* el que ve quien no ha elegido ninguno */
+  var POR_TEMPORADA = "auto";                  /* la opción que cambia sola: Navidad, y el resto del año el principal */
+  var DE_NAVIDAD = "nevada";
+  var LISTA = [                                /* clave, nombre y descripción; en este orden salen */
+    ["bosque", "Bosque dorado", "Pergamino, hojas y filigrana"],
+    ["aurora", "Aurora", "Perla, nácar y cielo de aurora"],
+    ["real", "Real", "Azul marino y oro"],
+    ["nevada", "Navidad nevada", "Nieve, luces y listones rojos"],
+    ["nochebuena", "Nochebuena", "Noche azul, faroles y muérdago"],
+    ["jengibre", "Casita de jengibre", "Galleta, glaseado y bastones"],
+    ["clasico", "Clásico", "El portal de antes de que hubiera temas"]
+  ];
+
+  function guardado(clave) {
+    try { return JSON.parse(localStorage.getItem(clave) || "null") || {}; } catch (e) { return {}; }
+  }
+  function tema(clave) { return LISTA.filter(function (t) { return t[0] === clave; })[0]; }
+  function esNavidad() {                       /* del 1 de diciembre al 6 de enero */
+    var hoy = new Date(), mes = hoy.getMonth();
+    return mes === 11 || (mes === 0 && hoy.getDate() <= 6);
+  }
+
+  var TEMAS = window.MITOPIA_TEMAS = {
+    PRINCIPAL: PRINCIPAL,
+    LISTA: LISTA,
+    /* el que eligió esta persona; vacío si no ha elegido o si el suyo ya no existe (entonces ve el principal) */
+    elegido: function () {
+      var clave = guardado("mitopia_pref").piel;
+      return clave === POR_TEMPORADA || tema(clave) ? clave : "";
+    },
+    /* el que JROV puso para todos en el Centro de mando { piel, modo, hasta }, o null (lo trae en-linea.js) */
+    paraTodos: function () {
+      var g = guardado("mitopia_tema_global").g;
+      return g && g.piel && (!g.hasta || Date.parse(g.hasta) > Date.now()) ? g : null;
+    },
+    /* solo si es un evento: se ve aunque la persona haya elegido otro */
+    evento: function () {
+      var g = TEMAS.paraTodos();
+      return g && g.modo === "forzar" ? g : null;
+    },
+    /* el suyo cuando no hay evento: el que eligió, el que JROV propone a quien no ha elegido, o el principal */
+    suyo: function () {
+      var g = TEMAS.paraTodos();
+      return TEMAS.elegido() || (g && g.modo !== "forzar" ? g.piel : PRINCIPAL);
+    },
+    puesto: function () {
+      var evento = TEMAS.evento();
+      return evento ? evento.piel : TEMAS.suyo();
+    },
+    /* la clave que se pinta: «por temporada» se resuelve con la fecha, y una que ya no existe cae en el principal */
+    dibujo: function (clave) {
+      if (clave === POR_TEMPORADA) return esNavidad() ? DE_NAVIDAD : PRINCIPAL;
+      return tema(clave) ? clave : PRINCIPAL;
+    },
+    nombre: function (clave) {
+      var nombre = tema(TEMAS.dibujo(clave))[1];
+      return clave === POR_TEMPORADA ? "Automático (" + nombre + ")" : nombre;
+    }
+  };
+
+  var raiz = document.documentElement;
+  raiz.setAttribute("data-piel", TEMAS.dibujo(TEMAS.puesto()));
+  if (guardado("mitopia_pref").pielFondo === "tema") raiz.className += " piel-fondo";
+})();
+/* fin temas */
 /* lugares */
 /* Lugares de cada tierra: «?en=<lugar>» viste la página con la escena de ese lugar (lugares.js). Una acción o un
    formulario que vuelve a la misma página te deja en el mismo lugar; pescar o buscar conchas en el Centro de Mitopía trae su postal.

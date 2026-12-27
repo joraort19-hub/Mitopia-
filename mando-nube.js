@@ -595,7 +595,7 @@
     cP.cuerpo.appendChild(h("p", { class: "nota", text: "Les aparece una ventanita de regalo la próxima vez que entren. Lo reciben en su partida de la nube, así que funciona en cualquier dispositivo." }));
   }
   /* ---------- v23.1 · tema del portal que JROV fija para todos ---------- */
-  var TEMAS = [["principal", "Principal"], ["bosque", "Bosque dorado"], ["aurora", "Aurora"], ["real", "Real"], ["nevada", "Navidad nevada"], ["nochebuena", "Nochebuena"], ["jengibre", "Casita de jengibre"], ["clasico", "Clásico"], ["auto", "Por temporada"]];
+  var TEMAS = window.MITOPIA_TEMAS.LISTA.concat([["auto", "Por temporada"]]);     /* la lista está en pref.js */
   function nombreTema(id) { var t = TEMAS.filter(function (x) { return x[0] === id; })[0]; return t ? t[1] : id; }
   function textoTema(t) { return nombreTema(t.piel) + (t.modo === "omision" ? " · solo para quien no ha elegido" : " · para todos (evento)") + (t.hasta ? " · hasta " + fecha(t.hasta) : " · sin fecha de fin"); }
   function temaGlobal(el) {
@@ -621,7 +621,7 @@
         }).catch(function (e) { aviso(e.message, true); });
     }
     function actual() {
-      rpc("tema_vigente").then(function (t) { estado.textContent = t && t.piel ? "Ahora: " + textoTema(t) : "Ahora no hay tema para todos: cada quien ve el que eligió (o el Principal)."; }).catch(function (e) { estado.textContent = "No se pudo leer el tema actual: " + e.message; });
+      rpc("tema_vigente").then(function (t) { estado.textContent = t && t.piel ? "Ahora: " + textoTema(t) : "Ahora no hay tema para todos: cada quien ve el que eligió, y quien no ha elegido, el principal (" + nombreTema(window.MITOPIA_TEMAS.PRINCIPAL) + ")."; }).catch(function (e) { estado.textContent = "No se pudo leer el tema actual: " + e.message; });
       rpc("adm_temas").then(function (as) {
         hist.innerHTML = ""; var ahora = Date.now();
         (as || []).slice(0, 5).forEach(function (a) { var vivo = !a.hasta || new Date(a.hasta).getTime() > ahora; hist.appendChild(h("li", null, [h("b", { text: (vivo ? "● " : "") + nombreTema(a.piel) + (a.modo === "omision" ? " (sin forzar)" : " (evento)") }), h("small", { text: fecha(a.desde) + (a.hasta ? " → " + fecha(a.hasta) : " · sin fecha de fin") })])); });

@@ -93,7 +93,7 @@ class YaCerrada(ConLosPasos):
         for archivo in ('index.html', heraldo.NOTICIAS, 'heraldo-2026-12.html'):
             self.assertEqual(self.sitio.lee(archivo).count('id="%s"' % id_), 1, archivo)
         novedades = self.sitio.lee(heraldo.NOVEDADES)
-        self.assertIn('La versión más nueva<b class="version">%s</b>' % numero, novedades)
+        self.assertIn('<b class="version">%s</b>' % numero, novedades)            # la de arriba puede ser una versión posterior
         self.assertIn('href="heraldo-2026-12.html#%s"' % id_, novedades)
 
     def test_todo_lo_nuevo_se_puede_leer_sin_conexion(self):
