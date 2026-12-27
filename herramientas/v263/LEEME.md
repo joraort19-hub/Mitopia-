@@ -10,8 +10,16 @@ sonido; esta versión es la banda sonora por capas de la propuesta 9.
 - **Siguen el reloj del mundo:** al cambiar de página el tema retoma donde iba.
 - **Viene apagada.** Se enciende con el botón «♪ Música» que hay en cada página, o en Ajustes.
 
-Con la misma compilación de los juegos entra un arreglo de pantalla: en un celular de pie los juegos ya se ven
-enteros (ver «Pantallas angostas» en el LEEME de `../juegos3d`).
+Con la misma compilación de los juegos entran arreglos de encuadre (ver «Pantallas angostas» y «Reglas del motor»
+en el LEEME de `../juegos3d`):
+
+- en un celular de pie los juegos se ven enteros, y el botón de pantalla completa acuesta el celular;
+- la mascota se ve completa en los 27 (en 8 quedaba cortada, fuera de cuadro o tapada) y en Gol de héroe el
+  balón espera a la vista;
+- en Luciérnagas y Fantasmas ningún blanco nace ni vuela fuera de la pantalla;
+- el letrero de ayuda de abajo dobla a dos renglones en pantallas angostas.
+
+`node ../juegos3d/prueba/encuadre.cjs` vigila todo eso.
 
 La música misma (los temas, cómo se escribe uno y cómo suena cada nota) está en `../paisaje-sonoro`, con su LEEME.
 Esta carpeta es la herramienta que lleva la versión al sitio.
