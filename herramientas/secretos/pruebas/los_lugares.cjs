@@ -5,7 +5,6 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { HISTORIAS, abre, hoja, misSecretos, toca } = require('./escenario.cjs');
-const { apartaLosAvisos } = require('../../juegos3d/prueba/arnes.cjs');
 
 const argumento = (nombre, siNo) => { const lugar = process.argv.indexOf(nombre); return lugar > 0 ? process.argv[lugar + 1] : siNo; };
 const [parte, partes] = argumento('--parte', '1/1').split('/').map(Number);
@@ -28,8 +27,8 @@ const laEscena = (direccion) => /interiores\/(.+)-\d+\.\w+$/.exec(direccion)[1];
       const invitacion = pagina.locator('.sc-invita');
       await invitacion.waitFor({ timeout: 8000 });
       const enLaPagina = await pagina.locator('.sc-con-secreto img').getAttribute('src');
-      await apartaLosAvisos(pagina);
-      await invitacion.click();
+      // El clic va directo al botón: así no importa la carta o el aviso que ese día tape la página, ni hay que esperarlos.
+      await invitacion.evaluate((boton) => boton.click());
       await pagina.waitForSelector('.sc-mirador[open] .sc-pide');
       assert.equal(laEscena(await pagina.locator('.sc-escena img').getAttribute('src')), laEscena(enLaPagina), 'el mirador abre otra ilustración');
       await toca(pagina, HISTORIAS[clave].secreto);
