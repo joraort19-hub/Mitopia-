@@ -1,0 +1,146 @@
+{
+ "isla": {
+  "nombre": "Centro de Mitopía",
+  "enFrase": "el Centro de Mitopía",
+  "hilo": "La maga, el encapuchado, el caballerito, el gato naranja y la elfa buscan «el secreto» por todos lados. Siempre pasan junto a él.",
+  "final": {
+   "titulo": "Lo que todos buscaban",
+   "relato": "Los buscadores te alcanzan por fin en la Plaza, sin aliento: la maga, el encapuchado, el caballerito, el gato naranja y la elfa. «¿Y? ¿Cuál era el secreto?». Vacías la bolsa: una llave sin número, un pan muy duro, una rosa de más, un mapa con un rincón en blanco. Se quedan callados. En todos los lugares, alguien había guardado algo para quien llegara después. «Entonces el secreto éramos nosotros», dice el caballerito. El gato ya lo sabía. Nadie le preguntó."
+  },
+  "tesoro": {
+   "nombre": "La Llave de la Casita",
+   "descripcion": "Copia de la última llave del Hotel. No abre una puerta: abre todas las que se alegran de verte.",
+   "necesidad": "f",
+   "gesto": "{mitpet} le da vueltas a la llave y se acuerda de que aquí siempre hay lugar."
+  },
+  "titulo": "Alma de los Primeros Días"
+ },
+ "aurora": {
+  "nombre": "Aldea Aurora",
+  "enFrase": "Aldea Aurora",
+  "hilo": "Un invierno, la aurora se apagó. En cada rincón de la aldea quedó algo de aquella noche larguísima.",
+  "final": {
+   "titulo": "La noche en que la aurora volvió",
+   "relato": "Aquel invierno el cielo se apagó y nadie supo cómo arreglarlo, así que hicieron lo que sabían: prendieron una vela, calentaron una olla, tejieron una bufanda y mecieron a los niños en un caballito. Al final escribieron gracias, aunque no hubiera mucho que agradecer. Esa noche la aurora volvió. No la encendió ninguna máquina: se asomó porque allá abajo había tanta luz que le dio curiosidad. Desde entonces, cuando alguien entra en calor en la aldea, ella baja un poquito."
+  },
+  "tesoro": {
+   "nombre": "La Esfera de la Aurora",
+   "descripcion": "Una bola de nieve con un pedacito de aurora adentro. Si la agitas, nieva verde y rosa.",
+   "necesidad": "e",
+   "gesto": "{mitpet} mira nevar verde y rosa hasta que se le cierran los ojos. Qué siesta tan rica."
+  },
+  "titulo": "Amistad de la Aurora"
+ },
+ "caldera": {
+  "nombre": "Caldera de Engranes",
+  "enFrase": "la Caldera de Engranes",
+  "hilo": "Debajo de las calles trabaja la Gran Máquina. Tiene nueve piezas y nadie sabe para qué sirve.",
+  "final": {
+   "titulo": "Para qué sirve la Gran Máquina",
+   "relato": "Juntas las nueve piezas en la mesa del Consejo: una rueda, un engranito, un reloj, un foco, un medidor, un eco, un latido, un hilo y un robotito dormido. La Consejera Remache las acomoda y la máquina se ve entera por fin. No fabrica nada. Los fundadores la hicieron para una sola cosa: latir mientras todos estén bien. «Por eso nunca se ha parado», dice el Jefe Pistón. Vuelve a contar las piezas y se te queda viendo. «Nueve… y diez»."
+  },
+  "tesoro": {
+   "nombre": "El Corazoncito de la Gran Máquina",
+   "descripcion": "Un engrane de cobre del tamaño de una nuez que late muy despacio. Si se acelera, es que alguien acaba de llegar a casa.",
+   "necesidad": "e",
+   "gesto": "{mitpet} respira al compás del engrane y se levanta con la cuerda completa."
+  },
+  "titulo": "Décima Pieza de la Gran Máquina"
+ },
+ "cempasuchil": {
+  "nombre": "Pueblo Cempasúchil",
+  "enFrase": "Pueblo Cempasúchil",
+  "hilo": "Cada año llega un Visitante que no recuerda su nombre. El pueblo entero le guarda las pistas.",
+  "final": {
+   "titulo": "El nombre del Visitante",
+   "relato": "Un sombrero de paja, una canción bajita, las manos color naranja y una semilla. La noche más larga del año, el pueblo entero lo espera en el campo. Llega despacio, con tierra en los zapatos. «Perdonen, no me acuerdo de mi nombre». Tula le enseña la semilla y Doña Hogaza, las flores secas de cien años. «No importa —dice Azuquita—. Nosotros le pusimos el suyo a todo esto». El Visitante mira el campo naranja y por fin se acuerda: sembró la primera flor para que nadie se perdiera al volver."
+  },
+  "tesoro": {
+   "nombre": "La Maceta del Visitante",
+   "descripcion": "Una macetita de barro con la semilla del hombrecito. Florece todo el año y huele a tarde de feria.",
+   "necesidad": "f",
+   "gesto": "{mitpet} riega la flor y tararea una canción que nadie le enseñó."
+  },
+  "titulo": "Manos de Cempasúchil"
+ },
+ "coralina": {
+  "nombre": "Ciudad Coralina",
+  "enFrase": "Ciudad Coralina",
+  "hilo": "Todo en la ciudad se mece un poquito. Los vecinos ya saben por qué, y hablan bajito.",
+  "final": {
+   "titulo": "Buenas noches, Abuela",
+   "relato": "Esperas al jueves. Los vecinos guardan los platos, amarran las macetas y se toman de la mano. La ciudad se inclina despacito, como un barco contento, y se vuelve a acomodar. Entonces, por primera vez en cien años, un ojo enorme y tranquilo se abre al borde de la calle. La Abuela mira las luces, huele el pan y te mira a ti. «Qué bonito sueño», dice, con una voz que hace cosquillas en los pies. Y se vuelve a dormir. Nadie le dijo que no era un sueño."
+  },
+  "tesoro": {
+   "nombre": "La Caracola de la Abuela",
+   "descripcion": "Si te la pegas al oído, se oye roncar muy bajito a una ballena. No hay mejor arrullo en el mar.",
+   "necesidad": "e",
+   "gesto": "{mitpet} se acurruca junto a la caracola y duerme al paso de la Abuela."
+  },
+  "titulo": "Familia de la Abuela"
+ },
+ "draco": {
+  "nombre": "Isla Draco",
+  "enFrase": "Isla Draco",
+  "hilo": "Hay huellas de garritas en la ceniza y una gárgola que respira. Alguien muy grande se está escondiendo.",
+  "final": {
+   "titulo": "Brasita sin esconderse",
+   "relato": "Una noche de niebla, la gárgola tibia baja de su repisa y camina hasta ti. Es del tamaño de un gorrión y tiembla un poquito. «Si me hago grande… ¿vas a correr?». Le dices que no. Brasita respira hondo y crece, y crece, hasta tapar la luna. Se asoman la Archimaga, el pintor, la Hermana Prisma y el Forjador. Nadie corre. «¡Ya sabíamos, Brasita! —le gritan—. ¿Ya cenaste?». Desde esa noche duerme del tamaño que se le antoja."
+  },
+  "tesoro": {
+   "nombre": "La Escama de Brasita",
+   "descripcion": "Roja, tibia y del tamaño de una moneda. Un dragón regala solo una en toda su vida.",
+   "necesidad": "l",
+   "gesto": "{mitpet} se seca junto a la escama tibia y queda esponjosito."
+  },
+  "titulo": "Confianza de Brasita"
+ },
+ "dulce": {
+  "nombre": "Villa Dulce",
+  "enFrase": "Villa Dulce",
+  "hilo": "La Bisabuela Azúcar repartió su mejor receta en ocho papelitos, para que nadie la hiciera a solas.",
+  "final": {
+   "titulo": "La receta de la Bisabuela Azúcar",
+   "relato": "Juntas los ocho papelitos en la cocina del Chef Merengue: miel para compartir, un lugar de más, paciencia, un pedacito de nube, una risa, un temblorcito, alguien que sostenga y un deseo para alguien más. «No dice harina. ¡No dice cuánto azúcar!». El Chef voltea el último papel y ahí está la letra de la Bisabuela: «No es la receta de un pastel, mi vida. Es la de una fiesta. El pastel, háganlo como puedan». Quedó chueco. Estaba buenísimo."
+  },
+  "tesoro": {
+   "nombre": "El Pastelito de la Bisabuela",
+   "descripcion": "Le quitas una rebanada y a la mañana siguiente está entero otra vez. Nadie se ha quejado.",
+   "necesidad": "h",
+   "gesto": "{mitpet} se come una rebanada. Mañana el pastelito estará entero."
+  },
+  "titulo": "Ingrediente Secreto de Villa Dulce"
+ },
+ "heroes": {
+  "nombre": "Ciudad de los Héroes",
+  "enFrase": "la Ciudad de los Héroes",
+  "hilo": "Todos los héroes tienen estatua, menos quien salvó el puerto la noche de la tormenta. Nadie sabe quién fue.",
+  "final": {
+   "titulo": "La estatua de Cualquiera",
+   "relato": "La ciudad se junta para develar la última estatua. El General Laurel jala la tela y no hay bronce ni espada: hay un banquito rojo, vacío, del tamaño de alguien de siete años. La placa dice: «Cualquiera». Al fondo, una vocecita pregunta si ya van a servir la cena. Todos voltean. «¿Fuiste tú?». Se encoge de hombros, con las agujetas hechas moño. Y el General explica para qué es el banquito: «Para que se suba quien sigue»."
+  },
+  "tesoro": {
+   "nombre": "La Medalla de Cualquiera",
+   "descripcion": "De cartón, crayón y un moño de agujeta. En el palacio hay medallas de oro; ninguna pesa tanto.",
+   "necesidad": "f",
+   "gesto": "{mitpet} se para derechito frente a la medalla. Cualquiera puede."
+  },
+  "titulo": "Cualquiera lo Habría Hecho"
+ },
+ "oasis": {
+  "nombre": "Oasis Espejismo",
+  "enFrase": "el Oasis Espejismo",
+  "hilo": "A lo lejos se ve una ciudad que no está. Cada día se acerca un poquito más.",
+  "final": {
+   "titulo": "La Ciudad del Espejismo",
+   "relato": "Hoy el calor no tiembla: las torres blancas están ahí, del otro lado del puente, muy quietas. Los faroles se prenden de un lado y del otro. El niño de la cometa llega corriendo y se para a un paso de ti. «¡Eres de verdad! ¡Allá nadie me creía!». En su ciudad cuentan una leyenda sobre un oasis que aparece a lo lejos, con gente amable que siempre sirve un vaso de más. El Mercader Dátil ya está sacando otra bandeja."
+  },
+  "tesoro": {
+   "nombre": "La Puertita del Espejismo",
+   "descripcion": "Un arco de arena del tamaño de tu mano. Si miras a través, alguien del otro lado te saluda.",
+   "necesidad": "l",
+   "gesto": "Por el arco entra aire de agua fresca y {mitpet} queda como recién salido del manantial."
+  },
+  "titulo": "Vecindad del Espejismo"
+ }
+}

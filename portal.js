@@ -885,7 +885,7 @@ function plazaEstatua(){
 /* ---------- títulos ---------- */
 function titulos(){
   var m=m240(),L=[];TIE().forEach(function(k){(m.famaN[k]|0)>=4&&L.push("Leyenda de "+$tt[k])});
-  m.mis.fin&&L.push("Guardián del Gran Árbol");CT.forEach(function(t,i){m.col[i]&&L.push("Coleccionista de "+t[1])});return L
+  m.mis.fin&&L.push("Guardián del Gran Árbol");L=L.concat($titulosDeSecretos());CT.forEach(function(t,i){m.col[i]&&L.push("Coleccionista de "+t[1])});return L
 }
 S.titulo240=function(a,e){var t=String(a.get("t")||""),m=m240();if(t&&titulos().indexOf(t)<0)return["Ese título todavía no es tuyo.",1];m.tit=t||"";return[t?"Ahora tu título es «"+t+"».":"Quitaste tu título."]};
 
@@ -901,7 +901,7 @@ M.mundo=function(){
   var fam=caja("Tu fama en las tierras","estrella")+'<p class="mini">Ganas fama al visitar cada tierra (una vez al día), al jugar sus juegos, al saludar a los viajeros y al encontrar sus secretos. En la <b>hora dorada</b> de cada tierra la visita vale el doble y te dan una propina de 2,000 MP.</p><table class="tabla239 fama240"><thead><tr><th>Tierra</th><th>Hora dorada de hoy</th><th>Tu fama</th></tr></thead><tbody>'
     +TIE().map(function(k){var v=m.fama[k]|0,nv=nivelF(v),sig=FN[nv+1],hd=horaDorada(k),ya=enHora(k);return'<tr><td><a href="'+$tp(k)+'">'+$escudo(k,28)+b($tt[k])+"</a></td><td"+(ya?' class="dorada240"':"")+">"+pad(hd)+":00 a "+pad(hd+1)+":00"+(ya?" · <b>¡ahora!</b>":"")+"</td><td><b>"+FN[nv][1]+"</b> "+(sig?barra(v-FN[nv][0],sig[0]-FN[nv][0])+'<small class="nota">'+v+" de "+sig[0]+"</small>":'<small class="ok240">Máximo</small>')+"</td></tr>"}).join("")+"</tbody></table></div></div>";
   var md=mdHoy(),cal=caja("Calendario de fiestas","calendario")+'<ul class="cal240">'+FI.map(function(o){var ahora=dentro(md,o);return'<li class="'+(ahora?"ahora":"")+'"><b>'+b(o[1])+"</b> · "+b(fechaTxt(o[2]))+(o[2]===o[3]?"":" al "+b(fechaTxt(o[3])))+(ahora?' <span class="ok240">¡Hoy!</span>':"")+'<br><small class="nota">'+b(o[6])+" Regalo: 2 × "+b(nomCom(comidaO(o[4])))+" y 5,000 MP.</small></li>"}).join("")+"</ul></div></div>";
-  var ti=caja("Tus títulos","trofeo")+(tit.length?'<p>Tu título se muestra en tu estatua de la Plaza.</p><div class="tit240">'+tit.map(function(t){return'<a class="btn'+(m.tit===t?" verde-b":"")+'" href="mundo.html?accion=titulo240&t='+encodeURIComponent(t)+'">'+b(t)+"</a>"}).join("")+(m.tit?'<a class="btn" href="mundo.html?accion=titulo240&t=">Sin título</a>':"")+"</div>":'<p class="nota">Gana títulos siendo «Leyenda» en una tierra, resolviendo el misterio del Gran Árbol o completando niveles de la Gran Colección.</p>')+"</div></div>";
+  var ti=caja("Tus títulos","trofeo")+(tit.length?'<p>Tu título se muestra en tu estatua de la Plaza.</p><div class="tit240">'+tit.map(function(t){return'<a class="btn'+(m.tit===t?" verde-b":"")+'" href="mundo.html?accion=titulo240&t='+encodeURIComponent(t)+'">'+b(t)+"</a>"}).join("")+(m.tit?'<a class="btn" href="mundo.html?accion=titulo240&t=">Sin título</a>':"")+"</div>":'<p class="nota">Gana títulos siendo «Leyenda» en una tierra, resolviendo el misterio del Gran Árbol, completando la historia de una tierra en el Álbum de secretos o completando niveles de la Gran Colección.</p>')+"</div></div>";
   var mas='<div class="mas240"><a href="misterio.html">'+ico("arbol")+"<b>El misterio del Gran Árbol</b><span>"+capsResueltos()+' de 4 capítulos</span></a><a href="coleccion.html">'+ico("trofeo")+"<b>Gran Colección</b><span>"+pcCol(coleccion())+' %</span></a><a href="clubes.html">'+ico("personas")+'<b>Clubes del barrio</b><span>en línea</span></a><a href="instalar.html">'+ico("isla")+"<b>Instalar Mitopía</b><span>en tu celular</span></a></div>";
   el.innerHTML=hoy+mas+fam+cal+ti
 };
@@ -2941,6 +2941,99 @@ function $tesoros() {
   }
 });
 /* fin tesoros */
+/* secretos */
+/* Los secretos de los interiores: cada ilustración cuenta la historia de su lugar y esconde un secreto en uno de sus
+   detalles. Aquí va solo lo que hace falta en todas las páginas: qué lugares tienen historia, los títulos que se ganan
+   al completar cada tierra y la puerta por la que los módulos usan el portal. Lo demás vive en la carpeta secretos/ del
+   sitio (fuente: herramientas/secretos/recursos/secretos/) y se descarga solo donde hace falta.
+
+   Usa del portal: c, x, h, _, z, p, b, q, D, K, xe, fe, je, W, se, qe, Le. */
+
+/* La señal de que este sitio ya tiene secretos en sus interiores: existe en todas las páginas desde que corre el portal. */
+window.MITOPIA_SECRETOS = window.MITOPIA_SECRETOS || {};
+
+/* Los edificios del Centro que tienen ilustración, por su tipo de página. Los demás lugares llegan con «?en=…». */
+var $SECRETOS_EDIFICIOS = {"banco":1,"donaciones":1,"pinceles":1,"bazar":1,"cocina":1,"noticias":1,"comedor":1,"jugadores":1,"curiosidades":1,"jardin":1,"criaturas":1,"juegos":1,"biblioteca":1,"boutique":1,"adoptar":1,"pastel":1,"fuente":1,"plaza":1,"tiendas":1,"mercado":1};
+/* El título que se gana al completar la historia de cada tierra, y el de las nueve (clave «fin»). */
+var $SECRETOS_TITULOS = {"isla":"Alma de los Primeros Días","aurora":"Amistad de la Aurora","caldera":"Décima Pieza de la Gran Máquina","cempasuchil":"Manos de Cempasúchil","coralina":"Familia de la Abuela","draco":"Confianza de Brasita","dulce":"Ingrediente Secreto de Villa Dulce","heroes":"Cualquiera lo Habría Hecho","oasis":"Vecindad del Espejismo","fin":"Cronista de Mitopía"};
+
+/* Los títulos que ya ganó el jugador (los suma la lista de títulos de Mundo vivo). */
+function $titulosDeSecretos() {
+  var mio = c && c.clasico && c.clasico.secretos, ganados = [];
+  if (!mio) return ganados;
+  for (var tierra in $SECRETOS_TITULOS) {
+    if (tierra === "fin" ? mio.fin : (mio.tesoros || {})[tierra]) ganados.push($SECRETOS_TITULOS[tierra]);
+  }
+  return ganados;
+}
+
+function $secretos() {
+  var HOJA = "secretos/secretos.css";
+  /* Las páginas que no son un interior y también traen algo de los secretos: el álbum, la repisa del Cuarto y las
+     postales del Río y la Orilla, que se abren sobre el mapa del Centro. */
+  var OTRAS_PAGINAS = { secretos: 1, cuarto: 1, isla: 1 };
+
+  /* El lugar que se está viendo, si tiene historia: el que vistió lugares.js o el edificio de esta página. */
+  function lugar() {
+    return z.documentElement.getAttribute("data-lugar") || ($SECRETOS_EDIFICIOS[_] ? _ : "");
+  }
+
+  /* La hoja de estilos se pide antes de pintar nada, para que nada se vea sin vestir. */
+  function pideHoja() {
+    if (p('link[href="' + HOJA + '"]')) return Promise.resolve();
+    return new Promise(function (lista) {
+      var hoja = z.createElement("link");
+      hoja.rel = "stylesheet";
+      hoja.href = HOJA;
+      hoja.onload = hoja.onerror = function () { lista(); };
+      z.head.appendChild(hoja);
+    });
+  }
+
+  /* La puerta: lo único del portal que ven los módulos de secretos/. */
+  function puerta() {
+    return {
+      pagina: _,
+      partida: function () { return c; },
+      guarda: function () { return Le(); },
+      hoy: function () { return D(); },
+      escapa: b, numero: q, uno: p, avisa: se,
+      /* Suma Mitopuntos y pone al día la cabecera. */
+      paga: function (mitopuntos) { c.coins += mitopuntos; qe(); },
+      /* Suma experiencia. Devuelve los avisos de subir de nivel. */
+      experiencia: function (puntos) { var avisos = []; fe(puntos, avisos); return avisos; },
+      diario: W,
+      nombreDeComida: function (id) { return h.com[id] ? h.com[id][0] : ""; },
+      iconoDeComida: function (id, lado) { return K("com", id, lado); },
+      daComida: function (id) { return h.com[id] ? je(c, "com:" + id) : false; },
+      /* El Mitpet que se está viendo (el de «?i=…» o el activo), o null. */
+      mitpet: function () { return c.pets[xe()] || null; },
+      /* Le sube una necesidad (h hambre, e energía, f felicidad, l limpieza) a ese Mitpet. */
+      hazleBien: function (necesidad, puntos) {
+        var criatura = c.pets[xe()];
+        if (!criatura || !criatura.needs) return false;
+        criatura.needs[necesidad] = Math.max(0, Math.min(100, (+criatura.needs[necesidad] || 0) + puntos));
+        return true;
+      }
+    };
+  }
+
+  return {
+    empieza: function () {
+      var clave = lugar();
+      if (!x || !c || !clave && !OTRAS_PAGINAS[_]) return;
+      Promise.all([import("./secretos/entrada.js"), pideHoja()]).then(function (listos) {
+        return listos[0].empieza(puerta(), clave);
+      }).catch(function (error) { console.error(error); });
+    }
+  };
+}
+
+/* Empieza cuando el portal ya pintó la página. */
+(function (empieza) { z.readyState === "loading" ? z.addEventListener("DOMContentLoaded", empieza) : empieza(); })(function () {
+  try { $secretos().empieza(); } catch (error) { console.error(error); }
+});
+/* fin secretos */
 (function(a){z.readyState==="loading"?z.addEventListener("DOMContentLoaded",a):a()})(function(){try{var paisaje=$paisaje();paisaje.empieza();$discos(paisaje).empieza()}catch(e){console.error(e)}});/* medidor268 */
 /* El medidor del día (v26.8): cuántos Mitopuntos pagan los juegos en un día. Es uno solo para los 27 juegos del Salón
    y la Escalada: cada partida paga su premio mientras el medidor tenga lugar, y la que ya no cabe entera paga lo que
@@ -4402,6 +4495,6 @@ window.MITOPIA_CLASICA={retrato:be,ico:K,existencias:Na,firma:Ma,lee:function(a)
 
 ;(function(){var f=function(){try{window.__v208=1;var c=document.querySelector(".copy");if(c&&c.firstChild&&c.firstChild.nodeValue)c.firstChild.nodeValue=c.firstChild.nodeValue.replace("v20.7","v20.8")}catch(e){}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",function(){setTimeout(f,0)}):setTimeout(f,0)})();
 
-;(function(){var f=function(){try{var c=document.querySelector(".copy");if(c&&c.firstChild&&c.firstChild.nodeValue)c.firstChild.nodeValue=c.firstChild.nodeValue.replace(/v2(?:0\.[789]|1\.[01]|2\.[0-9]|3\.[0-9]|4\.[0-9]|5\.[0123456789]|6\.[0123456789]|7\.[0])/,"v27.1");document.querySelectorAll('.tira a[href="vecinos.html"]').forEach(function(v){if(v.parentNode.querySelector('a[href="plaza.html"]'))return;[["jugadores.html","ic-mapa","Mundo en línea"],["plaza.html","ic-personas","Plaza en vivo"]].forEach(function(x){var a=document.createElement("a");a.href=x[0];a.innerHTML='<i class="ic '+x[1]+'" aria-hidden="true"></i>'+x[2]+'<span class=etiq>NUEVO</span>';v.parentNode.insertBefore(a,v)})})}catch(e){}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",function(){setTimeout(f,0)}):setTimeout(f,0)})();
+;(function(){var f=function(){try{var c=document.querySelector(".copy");if(c&&c.firstChild&&c.firstChild.nodeValue)c.firstChild.nodeValue=c.firstChild.nodeValue.replace(/v2(?:0\.[789]|1\.[01]|2\.[0-9]|3\.[0-9]|4\.[0-9]|5\.[0123456789]|6\.[0123456789]|7\.[012])/,"v27.3");document.querySelectorAll('.tira a[href="vecinos.html"]').forEach(function(v){if(v.parentNode.querySelector('a[href="plaza.html"]'))return;[["jugadores.html","ic-mapa","Mundo en línea"],["plaza.html","ic-personas","Plaza en vivo"]].forEach(function(x){var a=document.createElement("a");a.href=x[0];a.innerHTML='<i class="ic '+x[1]+'" aria-hidden="true"></i>'+x[2]+'<span class=etiq>NUEVO</span>';v.parentNode.insertBefore(a,v)})})}catch(e){}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",function(){setTimeout(f,0)}):setTimeout(f,0)})();
 
 ;(function(){if(window.MitopiaNube||document.querySelector('script[src="en-linea.js"]'))return;var c=document.createElement("script");c.src="social-config.js";c.onload=function(){if(!window.MITOPIA_SOCIAL||!window.MITOPIA_SOCIAL.url)return;var e=document.createElement("script");e.src="en-linea.js";document.head.appendChild(e)};document.head.appendChild(c)})();
