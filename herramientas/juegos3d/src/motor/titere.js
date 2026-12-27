@@ -16,6 +16,14 @@ const ANCLAS_GENERICAS = Object.freeze({ cabeza: [0.5, 0.3, 0.27], cuello: [0.5,
 const PROPORCION_DEL_RETRATO = 260 / 250;
 const BLANCO_DE_CALCOMANIA = 0.93;
 const SOMBRA = { color: '#28143c', fuerza: 0.45 };
+/**
+ * Una cámara alta ve la ilustración aplastada y, hacia las orillas, ladeada. Conforme la cámara sube, el títere
+ * deja de estar de pie y se pone de frente a la pantalla: `desde` es la altura de mirada (en radianes) donde
+ * empieza a hacerlo y `tramo` lo que tarda en quedar de frente del todo.
+ */
+const DE_FRENTE = { desde: 0.3, tramo: 0.4 };
+
+const _ejeY = new THREE.Vector3(0, 1, 0);
 
 // Carácter del movimiento. Subir la rigidez lo hace más nervioso; subir el freno, más pesado.
 const RESORTE_DE_CUERPO = { rigidez: 150, freno: 13 };
@@ -103,6 +111,8 @@ export class Titere {
     const aTexturaU = (u) => marco[0] + u * marco[2];
     const aTexturaV = (v) => 1 - (marco[1] + v * marco[3]); // las coordenadas de textura crecen hacia arriba
 
+    /** Ancho de la ilustración en el mundo (su alto es `alto`): sin los márgenes vacíos de la imagen. */
+    this.ancho = marco[2] * anchoTextura;
     this.geometria = new THREE.PlaneGeometry(anchoTextura, altoTextura, COLUMNAS, FILAS);
     this.geometria.translate(-(marco[0] + marco[2] / 2 - 0.5) * anchoTextura, (vPies - 0.5) * altoTextura, 0);
     this._posiciones = this.geometria.attributes.position;
@@ -246,8 +256,10 @@ export class Titere {
     this.gesto.rotation.z = vaiven;
     this.gesto.scale.x = this._giro.avanza(this.mira, dt);
     if (this.mirarCamara) {
-      const camara = this.m.vista.position;
-      this.pivote.rotation.y = Math.atan2(camara.x - posicion.x, camara.z - posicion.z);
+      const vista = this.m.vista, dx = vista.position.x - posicion.x, dz = vista.position.z - posicion.z;
+      const altura = Math.atan2(vista.position.y - posicion.y, Math.hypot(dx, dz));
+      const deFrente = Math.min(1, Math.max(0, (altura - DE_FRENTE.desde) / DE_FRENTE.tramo));
+      this.pivote.quaternion.setFromAxisAngle(_ejeY, Math.atan2(dx, dz)).slerp(vista.quaternion, deFrente);
     }
     const cerca = Math.max(0.3, 1 - (this.alturaY + saltito) * 0.25);
     this.sombra.scale.setScalar(cerca);
