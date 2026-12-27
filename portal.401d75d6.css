@@ -2304,6 +2304,27 @@ button .disco-estado{font-weight:700}
 html.quieto .con-disco .disco-nota:nth-last-of-type(1){opacity:1}
 @media (prefers-reduced-motion:reduce){.gira .disco-vinilo,.con-disco .disco-nota{animation:none}.con-disco .disco-nota:nth-last-of-type(1){opacity:1}}
 /* fin paisaje */
+/* medidor268 */
+/* El medidor del día de los Mitopuntos (v26.8). Fuente: herramientas/v268/recursos/medidor.css */
+
+/* La tira: título, barra y cuenta en un renglón; debajo, lo que sigue. La página la trae escondida y el portal la
+   llena antes de mostrarla. Los colores salen de los del tema, así que de noche se ve bien sin reglas aparte. */
+.medidor-dia{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 12px;margin:0 0 14px;padding:8px 14px;
+  background:var(--tarjeta,#fbf3e3);color:var(--texto,#2b2b2b);border:2px solid var(--borde2,#b9a6ff);border-radius:12px}
+.medidor-dia[hidden]{display:none}
+.applet+.medidor-dia{margin-top:12px}
+.md-titulo{display:flex;align-items:center;gap:6px;font:600 .95rem var(--red)}
+.md-barra{height:16px;border-radius:8px;overflow:hidden;background:color-mix(in srgb,currentColor 14%,#0000);box-shadow:inset 0 1px 2px #0003}
+.md-barra i{display:block;height:100%;border-radius:8px;background:linear-gradient(#ffe27a,#f6b81c 55%,#e09a00);transition:width .6s ease-out}
+.medidor-dia.lleno .md-barra i{background:linear-gradient(#a5e89f,#3fb34f 55%,#2c8f3b)}
+.md-cuenta{font:600 .9rem var(--red);white-space:nowrap}
+.md-nota{grid-column:1/-1;font-size:.78rem;opacity:.85}
+@media (max-width:560px){
+  .medidor-dia{grid-template-columns:1fr auto;padding:8px 12px}
+  .md-barra{grid-column:1/-1;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){.md-barra i{transition:none}}
+/* fin medidor268 */
 /* mundo */
 /* el premio doble, en el cuadro de avisos */
 #aviso-general .aviso-doble{display:block}
