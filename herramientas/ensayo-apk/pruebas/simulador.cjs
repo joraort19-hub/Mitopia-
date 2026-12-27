@@ -55,7 +55,7 @@ class Celular {
   }
 
   async toca(texto) {
-    const lugar = await hasta(`que aparezca «${texto}»`, async () => (await this.textos()).find((uno) => uno.texto.startsWith(texto)));
+    const lugar = await hasta(`que aparezca «${texto}»`, async () => (await this.textos()).find((uno) => uno.texto.toLowerCase().startsWith(texto.toLowerCase())));
     await this.corre(`input tap ${Math.round(lugar.x)} ${Math.round(lugar.y)}`);
   }
 
@@ -131,6 +131,7 @@ async function guardaArchivos(celular, pagina) {
 }
 
 async function pantallaCompleta(celular, pagina) {
+  await celular.corre('settings put secure immersive_mode_confirmations confirmed');   // si no, Android explica encima cómo salir
   await pagina.evaluate(() => {
     document.body.innerHTML = '<button id="grande" style="position:fixed;inset:0;font-size:40px">Pantalla completa</button>';
     document.querySelector('#grande').onclick = () => document.documentElement.requestFullscreen();
