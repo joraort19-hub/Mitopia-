@@ -65,6 +65,11 @@ export class Hud {
     chip.classList.add('late');
   }
 
+  /** Guarda el marcador de puntos en un juego que no los lleva (el Gran Tablero cuenta los Mitopuntos de su bolsa). */
+  sinPuntos(si) {
+    this.raiz.classList.toggle('sin-puntos', si);
+  }
+
   tiempo(segundos) {
     const chip = this.$('#h-tiempo');
     chip.hidden = segundos == null;

@@ -166,6 +166,7 @@ class Sesion {
     if (!sigue()) return;
     this.logica = logica || {};
     m.hud.puntos(0);
+    m.hud.sinPuntos(meta.sinPuntos === true);
     if (J.vidas != null) m.hud.vidas(J.vidas, meta.vidas);
     m.hud.tiempo(J.restante);
     m.hud.talento(J.talento.grado > 0 ? J.talento.ficha : null);
@@ -187,14 +188,14 @@ class Sesion {
     if (nivel) m.hud.reto(nivel.di, { conPuntos: true });
     J.jugando = true;
     this.estado('jugando');
-    m.hud.botonDePausa(!meta.sinPausa, () => this.pausa());
+    m.hud.botonDePausa(true, () => this.pausa());
     if (meta.musica) m.son.tema(meta.musica);
     if (this.logica.empieza) this.logica.empieza();
   }
 
   pausa() {
     const m = this.m;
-    if (publico.estado !== 'jugando' || m.pausa || this.meta.sinPausa) return;
+    if (publico.estado !== 'jugando' || m.pausa) return;
     m.pausa = true;
     this.estado('pausa');
     m.hud.menuDePausa({ ...m.ajustes }, {
@@ -260,7 +261,7 @@ class Sesion {
       hasta: !meta.premioFijo,
       nota: deVisita ? NOTA_DE_VISITA : enPortal ? meta.notaFin || NOTA_DE_PREMIO : '',
       foto: this.foto,
-    }, () => (meta.recargaAlRepetir ? location.reload() : this.nueva()));
+    }, () => this.nueva());
     avisaAlPortal({ tipo: 'fin', juego: id, puntos, mitopuntos, talento, ...resultado.extra });
   }
 }
