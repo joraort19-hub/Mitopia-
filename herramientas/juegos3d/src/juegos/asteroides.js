@@ -87,7 +87,7 @@ export function iniciar(J) {
     alAcertar: () => enElCielo.enciende(),
     alFallar: () => enElCielo.apaga(),
     update: (J, dt) => enElCielo.avanza(dt),
-    materialDelSuelo: arenaConViento(ARENA_DE_NOCHE).material, camara: [0, 2.5, 11], mira: [0, 4, 0], posMascota: [0, 0, 5], sep: 0.8, vida: 2.2, tolerancia: 1.2, probMalo: 0.16, sonido: 'brillo', suelo: true,
+    materialDelSuelo: arenaConViento(ARENA_DE_NOCHE).material, camara: [0, 2.5, 11], mira: [0, 4, 0], mascotaEn: [0, -0.74], sep: 0.8, vida: 2.2, tolerancia: 1.2, probMalo: 0.16, sonido: 'brillo', suelo: true,
     lugares: () => [0, azar(3.5, 8), azar(-3, 0)],
     ambiente: { cielo: CIELO, cieloVivo: cieloEstrellado(CIELO, { cuantas: 0.6, fugaces: false }), niebla: '#1a1638', cerca: 20, lejos: 60, luzCielo: 0x9090ff, luzSuelo: 0x403060, hemi: 0.8, solFuerza: 0.5 },
     buenos: [ { crear: estrella('#fff6bf'), anima, datos: datos('#fff6bf'), alturaClic: 0 }, { crear: estrella('#bfe6ff'), anima, datos: datos('#bfe6ff'), alturaClic: 0 } ],

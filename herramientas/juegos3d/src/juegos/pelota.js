@@ -19,6 +19,10 @@ const PUNTOS = { gol: 30, porMetroDeEsquina: 6, aro: 50 };
 // Talento Fuerza, por grado: [sin talento, activo, mejorado]: el tiro vuela en menos tiempo y el portero alcanza menos.
 const TIRO_POTENTE = { duracion: [1, 0.8, 0.68], alcanceDelPortero: [1, 0.8, 0.62] };
 const GEOMETRIA_DE_ARO = comparte(new THREE.TorusGeometry(0.45, 0.07, 8, 28));
+const RADIO_DEL_BALON = 0.28;
+// Lugares de la pantalla (−1 a 1): el balón espera abajo al centro, a la vista, y la mascota a su lado.
+const BALON_EN = [0, -0.7];
+const MASCOTA_EN = [-0.36, -0.62];
 
 const _direccion = new THREE.Vector3();
 const _tiroDelBot = new THREE.Vector3();
@@ -34,7 +38,7 @@ function texturaDePasto() {
 
 function creaBalon() {
   const balon = new THREE.Group();
-  balon.add(malla('esfera', toon('#ffffff'), [0, 0, 0], 0.28));
+  balon.add(malla('esfera', toon('#ffffff'), [0, 0, 0], RADIO_DEL_BALON));
   for (let i = 0; i < 6; i++) {
     const parche = malla('esfera', toon('#3a2a52'), [0, 0, 0], 0.09, false);
     parche.position.copy(_direccion.randomDirection().multiplyScalar(0.25));
@@ -66,9 +70,9 @@ export async function iniciar(J) {
   const portero = J.criatura(await texImagen('../img/especies/' + elige(PORTEROS) + '.webp'), 1.9);
   portero.g.position.set(0, 0, fondo + 0.4);
   const yo = J.criatura(J.texPet, 1.4);
-  yo.g.position.set(-1.4, 0, 4.2);
+  m.sueloEn(...MASCOTA_EN, yo.g.position);
   const balon = creaBalon();
-  const saque = new THREE.Vector3(0, 0.28, 3.6);
+  const saque = m.sueloEn(...BALON_EN, new THREE.Vector3()).setY(RADIO_DEL_BALON);
   balon.position.copy(saque);
   escena.add(balon);
 

@@ -14,14 +14,24 @@ const VIDA_TRAS_MUDARSE = 0.75;                // un blanco que se muda de lugar
 const TOLERANCIA_CON_SUERTE = [1, 1.35, 1.6];  // suerte: el toque vale aunque caiga más lejos del blanco
 const ALCANCE_DE_LA_FUERZA = [0, 2.4, 3.6];    // fuerza: el golpe llega también a los blancos buenos a esta distancia
 const VIDA_CON_MEMORIA = [1, 1.25, 1.45];      // memoria: los blancos se quedan a la vista más tiempo
+const MASCOTA_ABAJO_A_LA_IZQUIERDA = [-0.56, -0.68]; // dónde se para la mascota en la pantalla si el juego no dice otra cosa
+// Hasta dónde de la pantalla de diseño (de −1 a 1) puede andar un blanco de lugar al azar: arriba queda libre el marcador.
+const A_LA_VISTA = { lados: 0.9, arriba: 0.68, abajo: -0.9 };
+const INTENTOS_DE_LUGAR = 6;                   // cuántos lugares al azar se piden antes de dejar pasar el turno
+const SIN_VUELO = [0, 0];
+const HACIA = [-1, 1];
 
 const _centro = new THREE.Vector3();
 
 /**
  * @param {object} J la partida
  * @param {object} cfg
- *   ambiente, colorSuelo, materialDelSuelo (uno propio: un suelo con firma), camara [x, y, z], mira [x, y, z], posMascota, extraEscena(J): el lugar
- *   lugares: lista de [x, y, z] (uno por blanco a la vez) o función que devuelve una posición
+ *   ambiente, colorSuelo, materialDelSuelo (uno propio: un suelo con firma), camara [x, y, z], mira [x, y, z], extraEscena(J): el lugar
+ *   mascotaEn [nx, ny]: en qué lugar de la pantalla se para la mascota, de −1 a 1 (por omisión, abajo a la izquierda).
+ *     Se dice por lo que se ve y no por coordenadas del mundo para que siempre quede entera dentro de cuadro
+ *   lugares: lista de [x, y, z] (uno por blanco a la vez) o función que devuelve una posición al azar. De las
+ *     posiciones al azar solo se usan las que dejan al blanco a la vista: uno fuera de la pantalla no se puede tocar
+ *   vuelo [x, y]: cuánto se aleja de su lugar un blanco que se mueve, para que tampoco se salga al moverse
  *   buenos, malos: [{ crear(J), anima(blanco, dt, t, asomo), datos(J), alturaClic, pts, color, alTocar(J, blanco) }]
  *   especial: uno de premio mayor · probMalo · vida (segundos a la vista) · sep (segundos entre blancos)
  *   multiples: a veces salen dos juntos · tolerancia: qué tan cerca hay que tocar · sonido, forma: del acierto
@@ -46,7 +56,7 @@ export function blancos(J, cfg) {
   m.camara.position.set(...(cfg.camara || [0, 5.5, 10]));
   m.camara.lookAt(...(cfg.mira || [0, 1.5, 0]));
   const yo = J.criatura(J.texPet, 1.6);
-  yo.g.position.set(...(cfg.posMascota || [-5.5, 0, 3]));
+  m.sueloEn(...(cfg.mascotaEn || MASCOTA_ABAJO_A_LA_IZQUIERDA), yo.g.position);
 
   const vivos = [];
   let faltaParaNacer = 0.8, jugado = 0;
@@ -55,8 +65,27 @@ export function blancos(J, cfg) {
   const alcanceDeLaFuerza = J.talento.segun('fuerza', ALCANCE_DE_LA_FUERZA);
   const vidaALaVista = (cfg.vida ?? 1.6) * J.talento.segun('memoria', VIDA_CON_MEMORIA);
 
+  /** ¿Un blanco nacido ahí se ve siempre en la pantalla de diseño, con todo y lo que se aleja al moverse? */
+  function quedaALaVista(lugar) {
+    const [vueloX, vueloY] = cfg.vuelo || SIN_VUELO;
+    for (const haciaX of HACIA) for (const haciaY of HACIA) {
+      m.enDiseno(_centro.set(lugar[0] + haciaX * vueloX, lugar[1] + haciaY * vueloY, lugar[2]), _centro);
+      if (Math.abs(_centro.x) > A_LA_VISTA.lados || _centro.y > A_LA_VISTA.arriba || _centro.y < A_LA_VISTA.abajo) return false;
+    }
+    return true;
+  }
+
+  /** Un lugar al azar del juego que quede a la vista; si en unos intentos no sale ninguno, esta vez no nace nada. */
+  function lugarAlAzar() {
+    for (let intento = 0; intento < INTENTOS_DE_LUGAR; intento++) {
+      const lugar = cfg.lugares(J);
+      if (quedaALaVista(lugar)) return lugar;
+    }
+    return null;
+  }
+
   function lugarLibre() {
-    if (typeof cfg.lugares === 'function') return cfg.lugares(J);
+    if (typeof cfg.lugares === 'function') return lugarAlAzar();
     const libres = cfg.lugares.filter((lugar) => !vivos.some((blanco) => blanco.lugar === lugar));
     return libres.length ? elige(libres) : null;
   }

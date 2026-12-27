@@ -45,7 +45,7 @@ export function iniciar(J) {
   const bolas = [], nieva = nevada(J, NEVADA_LIGERA), cuenta = tercias(J);
   const juego = blancos(J, {
     alAcertar: (J, blanco) => cuenta.atina(blanco.def.crear, blanco.o.position),
-    materialDelSuelo: nieveQueBrilla({ tinte: '#f4f9ff' }).material, camara: [0, 4, 11], mira: [0, 1.6, 0], posMascota: [0, 0, 6.5], lugares: L, sep: 0.95, vida: 1.7, probMalo: 0.18, sonido: 'pop', forma: 'estrella',
+    materialDelSuelo: nieveQueBrilla({ tinte: '#f4f9ff' }).material, camara: [0, 4, 11], mira: [0, 1.6, 0], mascotaEn: [0, -0.74], lugares: L, sep: 0.95, vida: 1.7, probMalo: 0.18, sonido: 'pop', forma: 'estrella',
     ambiente: { cielo: ['#7da7e8', '#dcecff', '#ffffff'], niebla: '#e8f3ff', cerca: 20, lejos: 70 },
     buenos: [ { crear: patito, anima, alturaClic: 0.6 }, { crear: oso, anima, alturaClic: 0.8, pts: 12 }, { crear: trompo, anima, alturaClic: 0.6 } ],
     malos: [ { crear: regalo, anima, alturaClic: 0.5, alTocar: (J) => J.sumar(-25) } ],

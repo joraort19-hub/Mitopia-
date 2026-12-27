@@ -7,7 +7,8 @@ import { espectral, petalosAlViento, tapeteDePetalos } from '../firmas/cempasuch
 export const meta = { titulo: 'Linterna valiente', ayuda: 'Fantasmitas juguetones flotan por el panteón florido: alúmbralos con tu linterna para que se vuelvan pétalos. La luz se queda un momento donde tocas: déjala en su camino.', tiempo: 60, factor: 10, tope: 30000, musica: 'cempasuchil' };
 const fantasma = (col = '#ffffff') => () => { const g = new THREE.Group(); const m = espectral(col); g.add(malla('esfera', m, [0, 0.9, 0], [0.55, 0.62, 0.5])); g.add(malla('cono', m, [0, 0.4, 0], [0.55, 0.7, 0.5])); g.children[1].rotation.x = Math.PI; for (const s of [-1, 1]) g.add(malla('esfera', toon('#3a2a52'), [s * 0.18, 1.0, 0.43], [0.08, 0.11, 0.05], false)); g.add(malla('esfera', toon('#ff8fc5'), [0, 0.82, 0.46], [0.07, 0.05, 0.03], false)); return g; };
 // El cuerpo (las dos primeras piezas) comparte un material propio de cada fantasma: basta con desvanecer ese.
-const anima = (v, dt, t, k) => { v.o.position.set(v.base.x + Math.sin(t * 1.3 + v.base.z) * 1.2, v.base.y + Math.sin(t * 2.4 + v.base.x) * 0.35, v.base.z); v.o.scale.setScalar(Math.max(0.001, k)); v.o.children[0].material.opacity = k; };
+const VAIVEN = { x: 1.2, y: 0.35 };           // cuánto se aleja de su lugar cada fantasma al flotar
+const anima = (v, dt, t, k) => { v.o.position.set(v.base.x + Math.sin(t * 1.3 + v.base.z) * VAIVEN.x, v.base.y + Math.sin(t * 2.4 + v.base.x) * VAIVEN.y, v.base.z); v.o.scale.setScalar(Math.max(0.001, k)); v.o.children[0].material.opacity = k; };
 const _meta = new THREE.Vector3(), _mota = new THREE.Vector3();
 const MOTA_DE_LUZ = { color: '#ffd8a8', n: 1, vel: 0.3, gravedad: -0.2, vida: 2.5, tam: 0.12 };
 const CIELO = ['#1a1440', '#3e2c78', '#8a5aa8'];
@@ -19,8 +20,8 @@ export function iniciar(J) {
   const rayoDeLaLuz = new THREE.Ray();
   const sopla = petalosAlViento(J, { porSegundo: 4 });
   return blancos(J, {
-    materialDelSuelo: tapeteDePetalos('#3a2a52'), camara: [0, 4.2, 10], mira: [0, 2, 0], posMascota: [-5.5, 0, 4], sep: 0.9, vida: 2.4, tolerancia: 1.1, probMalo: 0,
-    lugares: () => [azar(-6, 6), azar(0.6, 3.6), azar(-4, 1.5)],
+    materialDelSuelo: tapeteDePetalos('#3a2a52'), camara: [0, 4.2, 10], mira: [0, 2, 0], sep: 0.9, vida: 2.4, tolerancia: 1.1, probMalo: 0,
+    lugares: () => [azar(-6, 6), azar(0.6, 3.6), azar(-4, 1.5)], vuelo: [VAIVEN.x, VAIVEN.y],
     ambiente: { cielo: CIELO, cieloVivo: cieloEstrellado(CIELO, { bruma: '#b08cff' }), niebla: '#2e2258', cerca: 14, lejos: 45, luzCielo: 0xa898e8, luzSuelo: 0x4a2a68, hemi: 1.4, solFuerza: 0.8, sol: 0x9fb4ff },
     buenos: [ { crear: fantasma('#ffffff'), anima, alturaClic: 0.9 }, { crear: fantasma('#d0bfff'), anima, alturaClic: 0.9, pts: 12 }, { crear: fantasma('#bfe9ff'), anima, alturaClic: 0.9 } ],
     especial: { crear: fantasma('#ffd23f'), anima, pts: 40, color: ['#ffd23f', '#ff9f1c'] },
