@@ -148,6 +148,14 @@ async function elDadoYLaPausa(navegador, compilado, { nombre, ancho, alto, celul
     ([x, y, z, tolerancia]) => { const p = window.__mj.J.protagonista.g.position; return Math.hypot(p.x - x, p.y - y, p.z - z) > tolerancia; },
     [...desde, SE_MOVIO], { timeout: ms },
   );
+  // La pausa pudo caer cuando la ficha ya había llegado a su casilla: entonces lo que sigue es el turno de alguien más.
+  const sigueLaPartida = async ({ ficha, turno, turnos }) => pagina.waitForFunction(
+    ([x, y, z, tolerancia, turno, turnos]) => {
+      const p = window.__mj.J.protagonista.g.position;
+      return Math.hypot(p.x - x, p.y - y, p.z - z) > tolerancia || window.__mj.turnos !== turnos || document.querySelector('.tab-turno').textContent !== turno;
+    },
+    [...ficha, SE_MOVIO, turno, turnos], { timeout: ESPERA_DE_UN_PASO },
+  );
   try {
     await pagina.waitForSelector('.tab-dado:not([hidden])', { timeout: ESPERA_DE_UN_PASO });
     await pagina.waitForTimeout(600);                       // que la tira termine de acomodarse
@@ -171,7 +179,7 @@ async function elDadoYLaPausa(navegador, compilado, { nombre, ancho, alto, celul
 
     if (!(await pagina.evaluate(SE_PUEDE_CONTINUAR))) fallas.push('la tarjeta de una casilla tapa el menú de pausa');
     await pagina.click('#h-menu [data-accion=continuar]');
-    await seMueve(enPausa.ficha, ESPERA_DE_UN_PASO).catch(() => fallas.push('al continuar, la ficha no siguió su camino'));
+    await sigueLaPartida(enPausa).catch(() => fallas.push('al continuar, la partida no siguió'));
     const alFinal = await pagina.evaluate(COMO_VA);
     if (alFinal.error) fallas.push('el juego falló: ' + alFinal.error);
   } catch (error) {
