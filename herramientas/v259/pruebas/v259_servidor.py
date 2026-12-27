@@ -28,7 +28,7 @@ class MarcasDeAntes(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        base_nueva(salvo=(REGLAS_DE_TALENTOS,))
+        base_nueva(antes_de=REGLAS_DE_TALENTOS)
         cls.servidor = Servidor()
         cls.ana = cls.servidor.jugador('Ana')
         cls.servidor.raiz("insert into records(jugador, juego, puntos) values (%s, 'trineo', 700)", cls.ana)

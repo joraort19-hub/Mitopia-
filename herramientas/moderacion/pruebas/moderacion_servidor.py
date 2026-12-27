@@ -257,7 +257,7 @@ class SobreDatosQueYaEstaban(unittest.TestCase):
     """La base como estaba antes de esta versión, con un reporte pendiente, y encima las reglas nuevas, dos veces."""
 
     def test_nada_se_pierde(self):
-        base_nueva(salvo=(REGLAS_DE_MODERACION,))
+        base_nueva(antes_de=REGLAS_DE_MODERACION)
         servidor = Servidor()
         self.addCleanup(servidor.cierra)
         luna, sol = servidor.jugador('Luna'), servidor.jugador('Sol')
