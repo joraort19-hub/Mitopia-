@@ -18,9 +18,10 @@ from playwright.async_api import async_playwright
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'v256' / 'pruebas'))
 
-from nube_de_pruebas import CLAVE, Dispositivo, Nube, base_nueva  # noqa: E402,F401  (va después de poner la ruta)
+from nube_de_pruebas import CLAVE, ORIGEN, Dispositivo, Nube, base_nueva  # noqa: E402,F401  (va después de poner la ruta)
 
 CAPTURAS = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
+RAIZ_DEL_SITIO = pathlib.Path(__file__).resolve().parents[3]
 CLAVE_INVENTADA = 'clave-de-prueba'
 ID_DE_JROV = '00000000-0000-4000-8000-0000000000a1'
 CONSULTAS_SIN_CUENTA = 'https://prueba.supabase.co/rest/v1/rpc/*'

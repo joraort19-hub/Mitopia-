@@ -75,7 +75,7 @@
     }
     c.cuerpo.appendChild(h("p", { class: "mn-form mn-periodo" }, [selector(u, [[7, "Llegaron en los últimos 7 días"], [30, "Llegaron en los últimos 30 días"], [90, "Llegaron en los últimos 3 meses"]], 30, pide)]));
     c.cuerpo.appendChild(dentro);
-    c.cuerpo.appendChild(h("p", { class: "nota", text: "Se cuentan dispositivos nuevos, sin nombre ni rastro de quién es cada uno. No cuentan los que ya jugaban antes de esta versión, ni quien pide no ser medido en su navegador, ni tú." }));
+    c.cuerpo.appendChild(h("p", { class: "nota", text: "Se cuentan dispositivos nuevos, sin nombre ni rastro de quién es cada uno. No cuentan los que ya jugaban antes de esta versión, ni quien pide no ser medido en su navegador, ni lo que haces con tu cuenta." }));
     pide(30);
     return c;
   }

@@ -42,6 +42,13 @@
     };
   }
 
+  /* ---------- la salud del sitio en una línea, para el Resumen (la mide mando-salud.js) ---------- */
+  function lineaDeSalud() {
+    var frase = h("span", { text: "⏱️ Midiendo la salud del sitio…" });
+    window.MITOPIA_SEMAFORO(piezas()).then(function (dicho) { frase.textContent = dicho; });
+    return h("p", { class: "mn-salud-linea" }, [frase, boton("Ver Salud", "", function () { abre("salud", true); })]);
+  }
+
   /* ---------- alertas por jugador, y qué tanto hace falta para que avisen ---------- */
   function alertas(el) {
     cargando(el);

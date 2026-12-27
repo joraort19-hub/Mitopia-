@@ -46,6 +46,8 @@ EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
     ('las rebanadas de la rueda',
      'TX=["5,000","10,000","Comida","25,000","¡Nada!","Pincel","50,000","100,000"],W=window.Rueda22&&Rueda22.crea(a,RQ[0],SL.map(function(o){return"<b>"+TX[o]+"</b>"+IC[o]}));',
      'W=window.Rueda22&&Rueda22.crea(a,RQ[0],SL.map(function(o){return"<b></b>"+IC[o]})),$rotula=function(){$rotulaLaRueda(a,SL)};$rotula();addEventListener("mitopia-mundo",$rotula);'),
+    ('la lista «Premios de la rueda»', 't.map(function(l){return"<li><b>"+b(l[0])+"</b> <span>"+l[1]+" %</span></li>"})',
+     't.map(function(l,i){return"<li><b>"+b($listaDeLaRueda()[i])+"</b> <span>"+l[1]+" %</span></li>"})'),
     ('el cuadro del premio de la rueda',
      'var premio=function(o,obj,msg,rk){', 'var premio=function(o,obj,msg,rk,mp){'),
     ('el cuadro no vuelve a escribir los premios', ',MP=[5e3,1e4,0,25e3,0,0,5e4,1e5],t=obj?', ',t=obj?'),

@@ -24,9 +24,12 @@ function $rotulosDeLaRueda(rebanadas){
   var mp=$premiosDeLaRueda().map(q),dice=[mp[0],mp[1],"Comida",mp[3],"¡Nada!","Pincel",mp[6],mp[7]];
   return{rebanadas:rebanadas.map(function(lugar){return dice[lugar]}),todo:"Rueda de premios: "+[mp[0],mp[1],mp[3]].join(", ")+" y "+mp[6]+" Mitopuntos, algo de comer, un pincel, nada o el premio mayor de "+mp[7]+" Mitopuntos"};
 }
+/* los mismos ocho lugares, como los nombra la lista «Premios de la rueda» */
+function $listaDeLaRueda(){return $premiosDeLaRueda().map(function(mp,lugar){return lugar===7?"Premio mayor: "+q(mp)+" MP":mp?q(mp)+" MP":["Algo de comer","¡Nada!","Un pincel"][[2,4,5].indexOf(lugar)]})}
 function $rotulaLaRueda(rueda,rebanadas){
   var dice=$rotulosDeLaRueda(rebanadas);rueda.setAttribute("aria-label",dice.todo);
   O(".r22-disco>span>b",rueda).forEach(function(b0,i){b0.textContent=dice.rebanadas[i]});
+  O(".premios240 li b").forEach(function(b0,i){b0.textContent=$listaDeLaRueda()[i]});
 }
 /* Si JROV mueve algo o empieza un día de premio doble con la página abierta: el banco se corrige, el medidor de los juegos se
    vuelve a pintar y el juego que esté corriendo se entera. La calculadora y la rueda se escuchan solas. */

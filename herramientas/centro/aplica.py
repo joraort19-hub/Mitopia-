@@ -22,6 +22,7 @@ PASOS = {
     'respuesta': 'la respuesta a quien reporta',
     'economia': 'las palancas (interés, ruedas), el premio doble y el libro del día',
     'heraldo': 'las noticias que JROV escribe, la encuesta y el buzón',
+    'conteos': 'los conteos anónimos y los errores de las páginas',
     'mando': 'el Centro de mando: cola de reportes, silencio, alertas, partidas congeladas y las pestañas nuevas',
     'cierre': 'noticia, versión y manifiesto sin conexión',
 }

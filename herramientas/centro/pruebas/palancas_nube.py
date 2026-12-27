@@ -45,6 +45,8 @@ async def la_rueda(e: Escenario, luna: Dispositivo, por: int, vueltas: int) -> i
     rotulos = await luna.pagina.eval_on_selector_all(ROTULOS, 'todos => todos.map(b => b.textContent)')
     esperados = [con_comas(mp * por) for mp in PALANCAS['rueda']]
     revisa('la rueda lleva escritos los premios de JROV (×%d)' % por, all(x in rotulos for x in esperados) and 'Comida' in rotulos and '' not in rotulos, rotulos)
+    lista = await luna.pagina.eval_on_selector_all('.premios240 li b', 'todos => todos.map(b => b.textContent)')
+    revisa('y la lista de premios también (×%d)' % por, lista == [esperados[0] + ' MP', esperados[1] + ' MP', 'Algo de comer', esperados[2] + ' MP', '¡Nada!', 'Un pincel', esperados[3] + ' MP', 'Premio mayor: %s MP' % esperados[4]], lista)
     ganado = 0
     for _ in range(vueltas):
         antes = (await luna.partida())['monedas']

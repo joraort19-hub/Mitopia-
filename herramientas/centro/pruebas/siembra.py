@@ -34,7 +34,7 @@ def dos_semanas(e: Escenario, jugadores: list[str]) -> None:
         for clave, n in (('embudo:llega', 20), ('embudo:cuenta', 11), ('embudo:adopta', 10), ('embudo:juega', 6), ('embudo:regresa', 3),
                          ('juego:trineo', 14), ('juego:lava', 9), ('juego:torre', 4), ('lugar:isla', 12), ('lugar:aurora', 3), ('tienda:mercado', 8), ('tienda:bazar', 2)):
             conteos.append("(mitopia_hoy() - %d, '%s', %d)" % (dia, clave, n))
-    e.nube.sql('insert into economia_dia(dia, jugador, origen, nace, gasta) values %s; insert into conteos(dia, clave, n) values %s; select 1' % (', '.join(renglones), ', '.join(conteos)))
+    e.nube.sql('insert into economia_dia(dia, jugador, origen, nace, gasta) values %s; insert into conteos(dia, clave, n) values %s on conflict (dia, clave) do update set n = conteos.n + excluded.n; select 1' % (', '.join(renglones), ', '.join(conteos)))
     for _ in range(7):
         e.nube.sql("select anota_error($$%s$$, 'plaza.html', '26.7')" % ERROR)
 

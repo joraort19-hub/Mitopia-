@@ -97,7 +97,7 @@
         ["Cuentas en pausa", r.suspendidos, "no pueden escribir"], ["Premios sin recibir", r.premios, "esperando a su jugador"]];
       var g = h("div", { class: "mn-tiles" });
       T.forEach(function (t) { g.appendChild(h("div", { class: "mn-tile" + (t[3] ? " " + t[3] : "") }, [h("small", { text: t[0] }), h("b", { text: num(t[1]) }), h("span", { text: t[2] })])); });
-      P.appendChild(g);
+      P.appendChild(lineaDeSalud()); P.appendChild(g);
       if (r.aviso && r.aviso.texto) P.appendChild(h("p", { class: "mn-aviso-actual tono-" + (r.aviso.tono || "info") }, [h("b", { text: "Aviso publicado: " }), r.aviso.texto]));
       var lt = h("p", { class: "mn-aviso-actual mn-tema-actual", hidden: true }); P.appendChild(lt);
       rpc("tema_vigente").then(function (t) { if (!t || !t.piel) return; lt.hidden = false; lt.appendChild(h("b", { text: "Tema para todos: " })); lt.appendChild(document.createTextNode(textoTema(t))); }).catch(function () {});
@@ -400,6 +400,13 @@
       },
       limpia: cambiaDeTipo
     };
+  }
+
+  /* ---------- la salud del sitio en una línea, para el Resumen (la mide mando-salud.js) ---------- */
+  function lineaDeSalud() {
+    var frase = h("span", { text: "⏱️ Midiendo la salud del sitio…" });
+    window.MITOPIA_SEMAFORO(piezas()).then(function (dicho) { frase.textContent = dicho; });
+    return h("p", { class: "mn-salud-linea" }, [frase, boton("Ver Salud", "", function () { abre("salud", true); })]);
   }
 
   /* ---------- alertas por jugador, y qué tanto hace falta para que avisen ---------- */

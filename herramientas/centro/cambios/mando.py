@@ -75,6 +75,8 @@ EN_EL_CENTRO: tuple[parches.Cambio, ...] = (
      'boton("Ver jugador", "", function () { abre("jugadores", true); setTimeout(function () { var f = paneles.jugadores.querySelector(".mn-ficha"); '
      'if (f) abreFicha(m.de, f); }, 300); })',
      'boton("Ver jugador", "", function () { verJugador(m.de); })'),
+    ('el Resumen empieza por la salud del sitio',
+     '      P.appendChild(g);\n      if (r.aviso', '      P.appendChild(lineaDeSalud()); P.appendChild(g);\n      if (r.aviso'),
     ('el Resumen dice si hay silencio',
      '      var dos = h("div", { class: "dos" });\n      /* jugadores nuevos por día',
      '      var ls = h("p", { class: "mn-aviso-actual tono-alerta", hidden: true }); P.appendChild(ls);\n'

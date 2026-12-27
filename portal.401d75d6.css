@@ -2429,4 +2429,6 @@ html.noche .mn-tiempos li{background:#2a2450;color:#efeaff}
 .mn-tile.mal{border-color:#c92a2a;background:#fff0f0}
 html.noche .mn-tile.mal{background:#43181c}
 html.noche .mn-campos small,html.noche .mn-medida small,html.noche .mn-encuesta small,html.noche .mn-interruptor small,html.noche .mn-leyenda small,html.noche .mn-par small{color:#d9cff2}
+/* Resumen: la salud del sitio, antes que nada */
+.mn-salud-linea{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 12px;font-weight:700}
 /* fin centro */
