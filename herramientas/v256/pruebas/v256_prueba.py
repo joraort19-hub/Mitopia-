@@ -44,6 +44,7 @@ from chrome_de_pruebas import ORIGEN, Aparato, Chrome  # noqa: E402
 
 VERSION = dato('version')['version']
 CELULARES, COMPUTADORA = (390, 360), 1280
+TABLETAS = (834, 912)                              # con el dedo y con el listón de menús, que en el celular ya no va (v27.0)
 MENUS = ('Ayuda', 'Eventos', 'Lugares', 'Criaturas', 'Juegos', 'Tiendas', 'Comunidad', 'Mi cuenta')
 RECUADROS_DE_LA_MOCHILA = ['Tu comida', 'Tu mochila', 'Pinceles mágicos', 'Accesorios']
 PAGINA_SIN_MENU_PROPIO = 'acerca.html'            # desde aquí se elige una opción que lleva a la página en que ya se está
@@ -97,8 +98,9 @@ def revisa_los_archivos() -> None:
     # empieza por el título; después puede llevar otras palabras con las que alguien la buscaría
     corridas = [(numero, texto) for numero, texto in catalogo['idx']['pag'] if not texto.startswith(sin_acentos(catalogo['pags'][numero][1]))]
     revisa('archivos: en el buscador, cada texto de búsqueda apunta a su página', not corridas, corridas[:4])
-    revisa('archivos: el catálogo se guarda en el navegador con la clave de la versión',
-           '"ver":"%s"' % VERSION in lee(next(SITIO.glob('datos.[0-9a-f]*.js')).name))
+    clave = re.search(r'"ver":"([\d.]+)"', lee(next(SITIO.glob('datos.[0-9a-f]*.js')).name)).group(1)
+    revisa('archivos: el catálogo se guarda en el navegador con la clave de la versión %s o una posterior' % VERSION,
+           float(clave) >= float(VERSION), clave)
 
     trabajador = lee('sw.js')
     manifiesto = parches.lee_tabla(trabajador, 'const MAN=')
@@ -526,10 +528,10 @@ async def revisa_el_buscador(taller: Chrome, ancho: int) -> None:
 # ---------------------------------------------------------------- todo junto
 
 async def menus(taller: Chrome) -> None:
-    for ancho in CELULARES:
+    for ancho in TABLETAS:
         await revisa_abrir_y_cerrar_al_toque(taller, ancho)
-    await revisa_las_opciones(taller, CELULARES[0], todas=True)
-    await revisa_las_opciones(taller, CELULARES[1], todas=False)
+    await revisa_las_opciones(taller, TABLETAS[0], todas=True)
+    await revisa_las_opciones(taller, TABLETAS[1], todas=False)
     await revisa_los_menus_con_raton(taller)
 
 
