@@ -25,8 +25,8 @@ function tamborDorado() {
   return g;
 }
 
-/** El redoble de la partida, como ganchos del molde de ritmo. */
-function redoble(J) {
+/** El redoble de la partida, como ganchos del molde de ritmo. `conLetrero`: si se anuncia también en el marcador. */
+function redoble(J, conLetrero) {
   let quedan = 0;   // segundos de redoble
   return {
     /** Marca qué notas son tambores dorados: la primera que caiga pasado cada plazo. */
@@ -44,7 +44,7 @@ function redoble(J) {
       quedan = REDOBLE.dura;
       J.son.fx('racha');
       J.hud.aviso('¡Redoble!', 'oro');
-      J.hud.extra('¡Redoble! Toca lo que quieras');
+      if (conLetrero) J.hud.extra('¡Redoble! Toca lo que quieras');
       J.anotaRegla('redoble');
     },
     alTocarEnVano(_, carril, punto) {
@@ -59,19 +59,26 @@ function redoble(J) {
     avanza(dt) {
       if (quedan <= 0 || !J.jugando) return;
       quedan -= dt;
-      if (quedan <= 0) J.hud.extra('');
+      if (quedan <= 0 && conLetrero) J.hud.extra('');
     },
   };
 }
 
-export async function iniciar(J) {
-  const amigo = await texImagen('../img/especies/zarpon.webp');
-  const { avanza, ...elRedoble } = redoble(J);
-  return ritmo(J, {
+/**
+ * La canción del desfile y su lugar, como los pide el molde de ritmo. Los comparte el duelo con el guardián de Ciudad de
+ * los Héroes, que usa el letrero del marcador para otra cosa.
+ */
+export function escenario(J, { conLetrero = true } = {}) {
+  const { avanza, ...elRedoble } = redoble(J, conLetrero);
+  return {
     ...elRedoble, update: (_, dt) => avanza(dt),
-    bpm: 108, vel: 9.5, notas: [196, 262, 330, 392], timbre: 'square', pista: '#f6e7c8', colores: ['#ff6b6b', '#ffd23f', '#4dabf7', '#7ee08a'], amigo,
+    bpm: 108, vel: 9.5, notas: [196, 262, 330, 392], timbre: 'square', pista: '#f6e7c8', colores: ['#ff6b6b', '#ffd23f', '#4dabf7', '#7ee08a'],
     golpeSonido: (J) => J.son.ruido(0.08, 0.12, 900),
     ambiente: { cielo: CIELO, cieloVivo: cieloDeHeroes(CIELO), niebla: '#fff1d0', cerca: 18, lejos: 75, sol: 0xfff0c0 },
     extraEscena: (J) => { banderines(J, TENDIDOS); for (let i = 0; i < 10; i++) { const c = new THREE.Group(); c.add(malla('cil', toon('#f2e6d0'), [0, 2, 0], [0.45, 4, 0.45])); c.add(malla('caja', toon('#e0cfa8'), [0, 4.1, 0], [1.2, 0.3, 1.2])); c.add(malla('esfera', brillante(elige(['#ffd23f', '#ff6b6b', '#4dabf7']), 1.6), [0, 4.5, 0], 0.3, false)); c.position.set(elige([-1, 1]) * azar(5, 9), 0, -i * 4); J.escena.add(c); } const s = malla('caja', toon('#e8d6b0'), [0, -0.3, -15], [60, 0.4, 70], false); J.escena.add(s); },
-  });
+  };
+}
+
+export async function iniciar(J) {
+  return ritmo(J, { ...escenario(J), amigo: await texImagen('../img/especies/zarpon.webp') });
 }

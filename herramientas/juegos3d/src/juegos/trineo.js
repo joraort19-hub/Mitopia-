@@ -34,7 +34,7 @@ const RAMPA = { cada: 170, impulso: 13.5, bono: 20, ancho: 1.9, largo: 2.8, grue
 const NIEVE_DE_LA_RAMPA = { color: ['#ffffff', '#bfe6ff'], n: 18, vel: 5, sube: 2, vida: 0.6, tam: 0.3 };
 
 /** El trineo: dos patines curvos, travesaños y asiento. Va pegado a la criatura. */
-function trineo() {
+export function trineo() {
   const g = new THREE.Group(), madera = toon('#c98a4b'), patin = toon('#8a5a34');
   for (const lado of [-1, 1]) {
     g.add(malla('caja', patin, [lado * 0.42, 0.06, 0.05], [0.09, 0.09, 1.7]));
@@ -114,11 +114,12 @@ function estrella(teatro) {
 const _rocio = new THREE.Vector3();
 const NIEVE_AL_PASO = { color: '#ffffff', n: 1, vel: 2, dir: new THREE.Vector3(0, 0.6, 1), gravedad: 3, vida: 0.5, tam: 0.3, normal: true, brillo: 1 };
 
-export async function iniciar(J) {
+/** La colina, como la pide el molde de carrera. La comparte el duelo con el guardián de Aldea Aurora. */
+export async function paisaje(J) {
   const teatro = await abreTeatro('trineo', PIEZAS, LUZ_DE_LUNA);
   const nieva = nevada(J), surcos = huella(J);
   let nieve;
-  return corredor(J, {
+  return {
     trote: false, montura: trineo,
     ambiente: NOCHE,
     texSuelo: teatro.mosaico('nieve'), repiteSuelo: 9, texPista: texturaDeLaPista(),
@@ -159,5 +160,9 @@ export async function iniciar(J) {
       surcos.pisa(s.x, 0, s.y < ALTURA_QUE_DEJA_HUELLA);
       if (J.jugando && s.y < ALTURA_QUE_DEJA_HUELLA && Math.random() < dt * (20 + s.vel)) J.part.emite(_rocio.set(s.x + (Math.random() - 0.5) * 0.9, 0.12, 0.5), NIEVE_AL_PASO);
     },
-  });
+  };
+}
+
+export async function iniciar(J) {
+  return corredor(J, await paisaje(J));
 }

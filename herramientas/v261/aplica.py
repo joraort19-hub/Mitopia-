@@ -18,7 +18,6 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 # En el orden en que se corren.
 PASOS = {
     'juegos': 'compila los juegos 3D, que ya traen los niveles de Aventura, y reemplaza juegos3d/',
-    'aventura': 'la página de la Aventura del Centro de Mitopía con su sendero, el botón en el mapa y el módulo que guarda las estrellas',
     'cierre': 'noticia, versión y manifiesto sin conexión',
 }
 

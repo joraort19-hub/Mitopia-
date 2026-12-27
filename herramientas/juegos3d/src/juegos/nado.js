@@ -67,10 +67,11 @@ function aire(J) {
 const BURBUJA = { color: '#ffffff', n: 1, vel: 1, sube: 1, gravedad: -2, vida: 1.2, tam: 0.16 };
 const CIELO = ['#0a6b9c', '#2fb3d9', '#9ff0ff'];
 const FONDO = -1; // altura de la arena
-export function iniciar(J) {
+/** El arrecife, como lo pide el molde de carrera. Lo comparte el duelo con el guardián de Ciudad Coralina. */
+export function paisaje(J) {
   let fondo = null; // el fondo marino, con su luz que baila
   const elAire = aire(J);
-  return corredor(J, {
+  return {
     modo: 'nadar', pistaVisible: false,
     ambiente: { cielo: CIELO, cieloVivo: cieloBajoElAgua(CIELO), niebla: '#3fb8d9', cerca: 10, lejos: 70, luzCielo: 0xc8f6ff, luzSuelo: 0x2a6f8f, sol: 0xc8f6ff, hemi: 1.8 },
     suelo: '#f0d9a8', motas: ['#e6c98f', '#ffffff', '#ffb3c1'], pisoY: FONDO,
@@ -84,5 +85,7 @@ export function iniciar(J) {
       elAire.avanza(dt, t, s);
       if (Math.random() < dt * 14) J.part.emite(_burbuja.set(s.x + azar(-0.3, 0.3), s.y + 0.8, 0.3), BURBUJA);
     },
-  });
+  };
 }
+
+export const iniciar = (J) => corredor(J, paisaje(J));

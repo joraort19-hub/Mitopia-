@@ -8,7 +8,7 @@
 //
 // Aquí va lo que decide el juego: cuántas estrellas da una partida. Lo que se guarda (las mejores estrellas de
 // cada nivel, qué niveles están abiertos y los Mitopuntos por estrella nueva) lo lleva el portal, que es quien
-// tiene la partida guardada: herramientas/v261/recursos/aventura.portal.js.
+// tiene la partida guardada: herramientas/v266/recursos/aventura.portal.js.
 //
 // Los niveles están en datos/aventuras.json. Este archivo no depende del motor: lo cargan igual el juego y las
 // pruebas de Node.

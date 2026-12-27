@@ -8,7 +8,7 @@ const luz = (col, s = 0.22) => () => { const g = new THREE.Group(); g.add(malla(
 const polilla = () => { const g = new THREE.Group(); g.add(malla('cap', toon('#5a4a6a'), [0, 0, 0], [0.18, 0.3, 0.18], false)); for (const x of [-1, 1]) g.add(malla('esfera', toon('#7a6a8a'), [x * 0.35, 0.05, 0], [0.38, 0.08, 0.3], false)); return g; };
 const REVOLOTEO = { x: 1.4, y: 0.8, z: 0.6 }; // cuánto se aleja de su lugar cada luciérnaga al volar
 const anima = (v, dt, t, k) => { v.o.position.set(v.base.x + Math.sin(t * v.fx + v.f) * REVOLOTEO.x, v.base.y + Math.sin(t * v.fy + v.f * 2) * REVOLOTEO.y, v.base.z + Math.cos(t * v.fx * 0.7 + v.f) * REVOLOTEO.z); v.o.scale.setScalar(Math.max(0.001, k)); };
-const datos = () => ({ fx: azar(1, 2.4), fy: azar(1.5, 3), f: azar(0, 6) });
+const datos = ({ sorteo }) => ({ fx: sorteo.azar(1, 2.4), fy: sorteo.azar(1.5, 3), f: sorteo.azar(0, 6) });
 const CIELO = ['#141a44', '#34447a', '#7a5aa8'];
 // La regla propia de este juego: cada luciérnaga atrapada va al frasco. Lleno, se toca el frasco para soltarlas: su luz
 // atrapa de un golpe todas las que estén volando y da un premio. Mientras está lleno ya no le cabe ninguna más.
@@ -65,7 +65,7 @@ export function iniciar(J) {
     bot: () => (elFrasco.lleno() ? { p: elFrasco.centro } : null),
     update: (J, dt, t) => elFrasco.avanza(t),
     colorSuelo: '#2b3a4a', camara: [0, 4, 10], mira: [0, 2.2, 0], mascotaEn: [-0.5, -0.66], sep: 0.7, vida: 2.6, tolerancia: 1.0, probMalo: 0.15, sonido: 'brillo',
-    lugares: () => [azar(-6, 6), azar(1, 4.5), azar(-4, 2)], vuelo: [REVOLOTEO.x, REVOLOTEO.y],
+    lugares: ({ sorteo }) => [sorteo.azar(-6, 6), sorteo.azar(1, 4.5), sorteo.azar(-4, 2)], vuelo: [REVOLOTEO.x, REVOLOTEO.y],
     ambiente: { cielo: CIELO, cieloVivo: cieloDeDraco(CIELO), niebla: '#26305e', cerca: 14, lejos: 50, luzCielo: 0xa8b4ff, luzSuelo: 0x4a3a78, hemi: 1.5, solFuerza: 0.9, sol: 0xa0b0ff },
     buenos: [ { crear: luz('#c6ff7a'), anima, datos, alturaClic: 0 }, { crear: luz('#7affd8'), anima, datos, alturaClic: 0 } ],
     malos: [ { crear: polilla, anima, datos, alturaClic: 0, alTocar: (J) => J.sumar(-20) } ],

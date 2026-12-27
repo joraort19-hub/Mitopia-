@@ -1,14 +1,12 @@
 """Pruebas de la v26.1.
 
-  prueba_*.py                 de unidad: los cambios del paso «aventura» sobre textos de muestra y la tabla de niveles, sin navegador
-  aventura_portal.test.mjs    de unidad, con Node: las reglas de lo que guarda el portal ($aventuraAvance) con la tabla de niveles
-  aventura.cjs                en navegador, sobre el sitio ya armado: la página de la Aventura de visita y con cuenta
+  prueba_version.py     de unidad: la noticia y la versión
 
-Los niveles dentro del motor se prueban en herramientas/juegos3d/prueba (aventura.test.mjs y aventura.cjs).
+Lo demás de esta versión (la página de la Aventura, su sendero y lo que guarda el portal) se prueba en herramientas/v266,
+a donde se mudó el paso «aventura».
 
-Correr las de unidad (desde herramientas/v261):
+Correr (desde herramientas/v261):
   python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"
-  node --test pruebas/*.test.mjs
 """
 import os
 import sys

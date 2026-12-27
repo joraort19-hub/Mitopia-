@@ -9,7 +9,7 @@ const CIELO = ['#07061a', '#1d1a4a', '#5a3a6a'];
 const ARENA_DE_NOCHE = { clara: '#4c4078', sombra: '#322858', polvo: '#7566a8' };
 const estrella = (col, s = 0.38) => () => { const g = new THREE.Group(); const e = estrellaGema(col, s); g.add(e); return g; };
 const anima = (v, dt) => { const tt = v.edad / v.vida; v.o.position.set(v.base.x + v.dir * (tt * 16 - 8), v.base.y - tt * 3, v.base.z); v.o.rotation.z += dt * 5; v.o.scale.setScalar(Math.max(0.001, Math.min(1, v.edad * 6))); if (Math.random() < 0.6) v.J.part.emite(v.o.position, { color: v.col, n: 1, vel: 0.4, gravedad: 0, vida: 0.5, tam: 0.35 }); };
-const datos = (col) => (J) => ({ dir: Math.random() < 0.5 ? -1 : 1, J, col });
+const datos = (col) => (J) => ({ dir: J.sorteo.elige([-1, 1]), J, col });
 // La regla propia de este juego: cada estrella tocada enciende un punto de una constelación, al fondo del cielo. Fallar
 // un toque o tocar un cometa la apaga y hay que empezarla otra vez; completarla da premio y sale la siguiente.
 const CONSTELACION = { bono: 80, z: -18, punto: { apagado: 0.1, encendido: 0.3 }, grosor: 0.07, pausa: 1.4, color: '#fff6bf', linea: '#bfe6ff' };
@@ -88,7 +88,7 @@ export function iniciar(J) {
     alFallar: () => enElCielo.apaga(),
     update: (J, dt) => enElCielo.avanza(dt),
     materialDelSuelo: arenaConViento(ARENA_DE_NOCHE).material, camara: [0, 2.5, 11], mira: [0, 4, 0], mascotaEn: [0, -0.74], sep: 0.8, vida: 2.2, tolerancia: 1.2, probMalo: 0.16, sonido: 'brillo', suelo: true,
-    lugares: () => [0, azar(3.5, 8), azar(-3, 0)],
+    lugares: ({ sorteo }) => [0, sorteo.azar(3.5, 8), sorteo.azar(-3, 0)],
     ambiente: { cielo: CIELO, cieloVivo: cieloEstrellado(CIELO, { cuantas: 0.6, fugaces: false }), niebla: '#1a1638', cerca: 20, lejos: 60, luzCielo: 0x9090ff, luzSuelo: 0x403060, hemi: 0.8, solFuerza: 0.5 },
     buenos: [ { crear: estrella('#fff6bf'), anima, datos: datos('#fff6bf'), alturaClic: 0 }, { crear: estrella('#bfe6ff'), anima, datos: datos('#bfe6ff'), alturaClic: 0 } ],
     malos: [ { crear: () => { const g = new THREE.Group(); g.add(malla('esfera', brillante('#ff5c5c', 2.2), [0, 0, 0], 0.32, false)); return g; }, anima, datos: datos('#ff5c5c'), alturaClic: 0, alTocar: (J) => J.sumar(-25) } ],

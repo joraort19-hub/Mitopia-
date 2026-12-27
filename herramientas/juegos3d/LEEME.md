@@ -10,6 +10,7 @@ src/main.js        arranque de la página y ciclo de las partidas (portada viva,
 src/nucleo.js      el motor: escena, luces, las dos cámaras, el bucle y la limpieza entre partidas
 src/partida.js     la partida `J` que recibe cada juego: marcador, racha, vidas y temporizadores con el reloj del juego
 src/talentos.js    talentos de especie: con qué talento entra una criatura a un juego y cuánto cuenta (ver abajo)
+src/sorteo.js      el azar de una partida: al azar de verdad o, en un nivel de Aventura, siempre el mismo
 src/reto.js        retos: una meta concreta para una partida de segundos («junta 5 estrellas»); no depende del motor
 src/escalada/      la Escalada del Gran Árbol (ver abajo)
   reglas.js          puntos, fallos, mejoras y la escalada de cada día; no depende del motor
@@ -18,7 +19,11 @@ src/escalada/      la Escalada del Gran Árbol (ver abajo)
 src/aventura/      Aventuras por tierra (ver abajo)
   reglas.js          cuántas estrellas da una partida y si la tabla de una tierra se puede recorrer; no depende del motor
   nivel.js           un nivel de la tabla, listo para jugarse: su reto, sus segundos y su pista
-  duelo-isla.js      el duelo con el guardián del Centro de Mitopía: una carrera contra Monedita
+  duelo.js           lo que comparten los duelos: el guardián, como criatura con vida, y el marcador de quién va ganando
+  duelo-carrera.js   duelo de carrera: los dos corren la misma pista
+  duelo-melodia.js   duelo de melodía: los dos tocan la misma canción
+  duelo-punteria.js  duelo de puntería: los dos buscan los mismos blancos
+  duelo-<tierra>.js  el duelo de cada tierra, sobre el terreno de uno de sus juegos (el de Isla Draco es una subida)
 src/kit.js         piezas compartidas: materiales, texturas pintadas, decorados, figuras fundidas
 src/motor/         un módulo por oficio
   lotes.js           todo lo repetido se dibuja junto (InstancedMesh), sin que los juegos cambien su código
@@ -249,9 +254,10 @@ no se leen: ahí la escalada es siempre la del día.
 
 ## Aventuras por tierra
 
-Cada tierra puede tener un camino de 10 niveles: 9 con sus tres juegos (tres de cada uno, alternados) y al final el
-duelo con su guardián. Una partida normal es al azar y sin final; un nivel tiene una pista fija, escrita a mano, y
-una meta («Llega a la meta sin chocar», «Encuentra las 6 parejas»). La primera tierra es el Centro de Mitopía.
+Cada una de las nueve tierras tiene un camino de 10 niveles: 9 con sus tres juegos (tres de cada uno, alternados) y al
+final el duelo con su guardián. Una partida normal es al azar y sin final; un nivel es siempre igual para todos y tiene
+una meta («Llega a la meta sin chocar», «Encuentra las 6 parejas»). Los de carrera y los memoramas traen su pista o su
+tablero escritos; en los demás, lo que sale al azar lo decide un sorteo con la semilla del nivel (ver «El sorteo»).
 
 **La tabla (`src/datos/aventuras.json`).** Por nivel: `juego`, `titulo`, `di` (la meta, como se le dice al jugador),
 `pide` (estrellas de la tierra que hay que juntar para que se abra), `reto` (uno de los de `src/reto.js`),
@@ -260,16 +266,27 @@ una meta («Llega a la meta sin chocar», «Encuentra las 6 parejas»). La prime
 
 | Juego | Qué lee de `pista` |
 |---|---|
-| los del molde corredor | `recorrido` (ver abajo) y `cuenta`: qué cuenta como paso para la meta, `aro` o `premio` |
+| todos | `cuenta`: qué cuenta como paso para la meta: `premio`, `aro` o la regla propia del juego (`rampa`, `tercia`, `frasco`…, el nombre con que llama a `J.anotaRegla`) |
+| todos | `ajustes`: otros valores para la tabla de reglas del juego (`{ "cada": 1.1 }`); un nombre que esa tabla no tenga es un error |
+| los del molde corredor | `recorrido` (ver abajo) |
 | los del molde memoria | `tablero`: columnas, filas, cámara y `reparto`, la carta de cada casilla; `especies`, las criaturas de las cartas |
 | Pelota de la aldea | `estrellas`: dónde sale cada una, en orden; `segundaPelota`: a qué segundo entra |
-| el duelo | `recorrido` y `rival`: qué tan rápido va el guardián, contra la rapidez de la pista |
+| los duelos | `rival`: qué tan bueno es el guardián; cada clase de duelo dice en qué lo mide (ver «Los duelos») |
 
 Un juego recibe su nivel en `J.nivel` (nulo en una partida normal) y no sabe nada de estrellas ni de tramos.
 
+**El sorteo (`src/sorteo.js`).** Lo que decide el juego (qué sale, dónde, cada cuánto) se pide a `J.sorteo`, no a
+`Math.random`. En una partida normal es azar de verdad. En un nivel sale de su semilla (`isla-3`), así que quien lo
+repite se encuentra lo mismo y puede aprendérselo, y las estrellas se afinan con partidas que se pueden comparar. Lo
+que solo adorna (chispas, nubes, árboles) sigue con `azar` y `elige`: si gastara números del sorteo, un cambio de
+adorno cambiaría los niveles.
+
+**Las reglas de un juego que un nivel puede ajustar** van en una tabla arriba del archivo (`LAGUNA`, `VAIVEN`…) y se
+leen con `J.ajusta(TABLA)`.
+
 **Pistas fijas (`src/plantillas/recorrido.js`).** Un recorrido es `{ rapidez, cada, filas }`: metros por segundo,
 metros entre filas y una cadena por fila. Cada carácter es un carril: `.` nada, `1` a `9` el obstáculo de ese número,
-`*` una hilera de premios y `o` un aro. En los juegos que vuelan, una fila son tres grupos, de abajo hacia arriba
+`*` una hilera de premios, `o` un aro y `x` la pieza especial del juego (una rampa, un imán). En los juegos que vuelan, una fila son tres grupos, de abajo hacia arriba
 (`'... .o. 2..'`). La pista termina en un arco de meta, una fila después de la última. `mejorCamino` busca el mejor
 recorrido posible sin tocar obstáculos; las pruebas lo usan para exigir que toda pista se pueda pasar y que su meta
 se alcance con margen.
@@ -291,22 +308,32 @@ tercera se gana sin equivocarse y usando hasta medio reloj. En la pelota, la ter
 varias estrellas. El jugador automático confirma que cada meta se logra, pero no juega como un niño: la dificultad
 real hay que verla con jugadores.
 
-**El duelo (`src/aventura/duelo-isla.js`).** Tiene mecánica propia y no sale en el Salón de juegos: es una carrera
-contra Monedita por el cielo del Vuelo de hadas. Pasar por un aro da un impulso y chocar frena; el marcador de arriba
-enseña el avance de los dos. El guardián se ve con su retrato, que ya estaba en el sitio.
+**Los duelos (`src/aventura/duelo-*.js`).** Tienen mecánica propia y no salen en el Salón de juegos. Cada uno pasa en el
+terreno de un juego de su tierra, que lo presta con una función exportada (`paisaje`, `escenario`, `torre`):
+
+| Clase | Tierras | Cómo se gana | Qué es `rival` |
+|---|---|---|---|
+| carrera | Centro de Mitopía (vuelo), Aldea Aurora (trineo), Caldera (vagoneta), Coralina (nado), Oasis (dunas) | cruzar la meta antes; algo de la pista impulsa (aro, rampa, imán, espejismo) y chocar frena | por cuánto multiplica la rapidez de la pista |
+| melodía | Villa Dulce (Ritmo de caramelo), Ciudad de los Héroes (Ritmo de tambores) | tocar más notas de la misma canción | qué parte de las notas le salen, de 0 a 1 |
+| puntería | Pueblo Cempasúchil (Calaveritas) | juntar primero los que pide la meta; el guardián toma el que más tiempo lleva a la vista | cada cuántos segundos toma uno |
+| subida | Isla Draco (Torre del castillo) | llegar primero a los metros que pide la meta | metros por segundo |
+
+Los puntos por ventaja (llegar antes, tocar más notas) son los que dan la segunda y la tercera estrella. El guardián es
+un dibujo de JROV que ya estaba en el sitio (`guardian.retrato`): un Mitpet, con la misma vida que el de quien juega,
+o el retrato de Monedita, en un medallón que vuela.
 
 **Lo que no decide el juego.** El juego dice cuántas estrellas dio la partida y nada más: no sabe cuáles tenía el
 jugador. Guardar las mejores, abrir los niveles y dar los Mitopuntos por cada estrella nueva es del portal
-(`../v261/recursos/aventura.portal.js`), que es quien tiene la partida guardada.
+(`../v266/recursos/aventura.portal.js`), que es quien tiene la partida guardada.
 
 Para ver un nivel suelto: `juegos3d/juego.html?j=<juego>&demo&nivel=<tierra>-<número>`, por ejemplo
 `?j=vuelohada&demo&nivel=isla-1`. Para afinar las estrellas de un nivel se corre
 `node prueba/aventura.cjs isla --niveles <número>`, que lo juega con el bot de su juego e imprime los puntos de
 cada intento.
 
-**Para sumar otra tierra:** sus 10 niveles en `aventuras.json` (las pruebas de `prueba/aventura.test.mjs` revisan la
-tabla entera), un módulo para su duelo en `src/aventura/` dado de alta en `main.js`, y su sendero en
-`../v261/datos/senderos.json` (o en la herramienta de la versión que toque).
+**Para cambiar un nivel o sumar otra tierra:** los niveles en `aventuras.json` (las pruebas de `prueba/aventura.test.mjs`
+revisan la tabla entera), un módulo para su duelo en `src/aventura/` dado de alta en `main.js`, y su sendero en
+`../v266/datos/senderos.json`.
 
 ## El Gran Tablero
 
@@ -363,8 +390,8 @@ Los ganchos de cada molde están descritos en el comentario de su función (`cor
 
 - **Un gancho que da puntos va antes del acierto.** Con una meta (un piso de la Escalada), el acierto que la logra
   termina la partida y lo que se sume después ya no cuenta. Los moldes llaman a la regla en ese orden.
-- **Una pista fija no lleva piezas especiales.** En un nivel de Aventura el recorrido trae escrito todo lo que
-  hay en la pista; la rampa o el imán solo salen en pistas al azar. Las demás reglas sí cuentan en un nivel.
+- **En una pista fija la pieza especial va donde esté escrita.** En un nivel de Aventura el recorrido trae todo lo que
+  hay en la pista: la rampa o el imán salen donde dice `x`, no cada tantas unidades. Las demás reglas cuentan igual.
 - **Cada regla anota cuando actúa** con `J.anotaRegla('rampa')`. No cambia nada del juego: es lo que lee la prueba
   para saber que la regla de verdad pasó (`J.reglas`).
 - **Las piezas de una regla siguen las reglas del motor:** materiales compartidos de `kit.js` para que entren al
@@ -458,7 +485,7 @@ node prueba/mira.cjs trineo --captura /tmp/trineo.png    # abre un juego, guarda
 node prueba/juegos.cjs --talento          # los 27, cada uno con una criatura de su talento y vínculo de nivel 6
 node prueba/escalada.cjs                  # una escalada guiada de 9 pisos: reglas, letreros, mejoras, final y «Jugar otra vez»
 node prueba/escalada.cjs --pisos          # los 27 pisos de verdad: el bot de cada juego intenta su meta (--intentos N)
-node prueba/aventura.cjs isla             # los 10 niveles de una Aventura, cada uno tres veces con el bot de su juego
+node prueba/aventura.cjs                  # los 90 niveles de Aventura, cada uno tres veces con el bot de su juego; o solo los de una tierra: aventura.cjs aurora
 node prueba/reglas.cjs                    # los 17 juegos de molde, hasta ver actuar la regla propia de cada uno
 node prueba/encuadre.cjs                  # los 27 en 4:3 y en celular de pie: mascota entera, ayuda a la vista y nada jugable fuera de cuadro
 node prueba/sonido.cjs                    # los 27 con el sonido encendido: el tema de su tierra suena, avanza y no satura

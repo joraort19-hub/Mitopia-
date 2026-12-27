@@ -1,0 +1,300 @@
+{
+ "nota": "El sendero de cada Aventura sobre el mapa de su tierra. Los niveles están en herramientas/juegos3d/src/datos/aventuras.json; aquí va lo que es de la página: pagina (el archivo), molde (una página de juego de esa tierra, de donde sale el marco con su tema), nombre y descripcion (el título de la página y lo que dice al compartirla), tierra (cómo se llama) y enElMapa (la página de su mapa, donde va el botón de entrada), mapa (la ilustración que ya está en el sitio: imagen, tamanos para srcset, chico para el recuadro del Salón, grande para armar imágenes, y ancho y alto en px), paradas (el centro de cada nivel sobre el mapa, en px de esas medidas, en orden), caraDelGuardian (la de la última parada) y portadaDelDuelo (imagen y tamanos). Las que están en img/guardianes las arma el paso «guardianes».",
+ "isla": {
+  "pagina": "aventura-isla.html",
+  "molde": "juego-vuelohada.html",
+  "nombre": "Aventura del Centro de Mitopía",
+  "descripcion": "Diez niveles por el Centro de Mitopía y un duelo con su guardián",
+  "tierra": "Centro de Mitopía",
+  "enElMapa": "isla.html",
+  "mapa": {
+   "imagen": "img/isla.webp",
+   "tamanos": "img/isla-480.webp 480w, img/isla.webp 960w, img/isla-2x.webp 1920w",
+   "ancho": 960,
+   "alto": 720,
+   "chico": "img/isla-480.webp",
+   "grande": "img/isla-2x.webp"
+  },
+  "paradas": [
+   [528, 605],
+   [617, 498],
+   [735, 442],
+   [747, 212],
+   [575, 215],
+   [400, 215],
+   [240, 225],
+   [160, 369],
+   [270, 560],
+   [459, 412]
+  ],
+  "caraDelGuardian": "img/tenderos22/arbol-retrato.webp",
+  "portadaDelDuelo": {
+   "imagen": "img/tenderos22/arbol-800.webp",
+   "tamanos": "img/tenderos22/arbol-800.webp 800w, img/tenderos22/arbol-1600.webp 1600w"
+  }
+ },
+ "aurora": {
+  "pagina": "aventura-aurora.html",
+  "molde": "juego-trineo.html",
+  "nombre": "Aventura de Aldea Aurora",
+  "descripcion": "Diez niveles por Aldea Aurora y un duelo con su guardián",
+  "tierra": "Aldea Aurora",
+  "enElMapa": "ciudad-aurora.html",
+  "mapa": {
+   "imagen": "img/ciudad-aurora.webp",
+   "tamanos": "img/ciudad-aurora-480.webp 480w, img/ciudad-aurora.webp 960w, img/ciudad-aurora-2x.webp 1920w",
+   "ancho": 960,
+   "alto": 640,
+   "chico": "img/ciudad-aurora-480.webp",
+   "grande": "img/ciudad-aurora-2x.webp"
+  },
+  "paradas": [
+   [130, 510],
+   [284, 435],
+   [484, 470],
+   [620, 460],
+   [800, 464],
+   [885, 356],
+   [700, 350],
+   [440, 340],
+   [250, 290],
+   [95, 242]
+  ],
+  "caraDelGuardian": "img/guardianes/pipin-cara.webp",
+  "portadaDelDuelo": {
+   "imagen": "img/guardianes/pipin-2x.webp",
+   "tamanos": "img/guardianes/pipin.webp 640w, img/guardianes/pipin-2x.webp 1280w"
+  }
+ },
+ "caldera": {
+  "pagina": "aventura-caldera.html",
+  "molde": "juego-lava.html",
+  "nombre": "Aventura de la Caldera de Engranes",
+  "descripcion": "Diez niveles por la Caldera de Engranes y un duelo con su guardián",
+  "tierra": "Caldera de Engranes",
+  "enElMapa": "ciudad-caldera.html",
+  "mapa": {
+   "imagen": "img/ciudad-caldera.webp",
+   "tamanos": "img/ciudad-caldera-480.webp 480w, img/ciudad-caldera.webp 960w, img/ciudad-caldera-2x.webp 1920w",
+   "ancho": 960,
+   "alto": 640,
+   "chico": "img/ciudad-caldera-480.webp",
+   "grande": "img/ciudad-caldera-2x.webp"
+  },
+  "paradas": [
+   [290, 490],
+   [430, 430],
+   [540, 515],
+   [650, 425],
+   [775, 495],
+   [870, 298],
+   [735, 226],
+   [600, 300],
+   [400, 300],
+   [190, 230]
+  ],
+  "caraDelGuardian": "img/guardianes/ignis-cara.webp",
+  "portadaDelDuelo": {
+   "imagen": "img/guardianes/ignis-2x.webp",
+   "tamanos": "img/guardianes/ignis.webp 640w, img/guardianes/ignis-2x.webp 1280w"
+  }
+ },
+ "coralina": {
+  "pagina": "aventura-coralina.html",
+  "molde": "juego-nado.html",
+  "nombre": "Aventura de Ciudad Coralina",
+  "descripcion": "Diez niveles por Ciudad Coralina y un duelo con su guardián",
+  "tierra": "Ciudad Coralina",
+  "enElMapa": "ciudad-coralina.html",
+  "mapa": {
+   "imagen": "img/ciudad-coralina.webp",
+   "tamanos": "img/ciudad-coralina-480.webp 480w, img/ciudad-coralina.webp 960w, img/ciudad-coralina-2x.webp 1920w",
+   "ancho": 960,
+   "alto": 640,
+   "chico": "img/ciudad-coralina-480.webp",
+   "grande": "img/ciudad-coralina-2x.webp"
+  },
+  "paradas": [
+   [882, 509],
+   [805, 395],
+   [565, 430],
+   [430, 490],
+   [270, 470],
+   [90, 370],
+   [290, 295],
+   [430, 180],
+   [620, 260],
+   [830, 180]
+  ],
+  "caraDelGuardian": "img/guardianes/keta-cara.webp",
+  "portadaDelDuelo": {
+   "imagen": "img/guardianes/keta-2x.webp",
+   "tamanos": "img/guardianes/keta.webp 640w, img/guardianes/keta-2x.webp 1280w"
+  }
+ },
+ "cempasuchil": {
+  "pagina": "aventura-cempasuchil.html",
+  "molde": "juego-calaveritas.html",
+  "nombre": "Aventura de Pueblo Cempasúchil",
+  "descripcion": "Diez niveles por Pueblo Cempasúchil y un duelo con su guardián",
+  "tierra": "Pueblo Cempasúchil",
+  "enElMapa": "ciudad-cempasuchil.html",
+  "mapa": {
+   "imagen": "img/ciudad-cempasuchil.webp",
+   "tamanos": "img/ciudad-cempasuchil-480.webp 480w, img/ciudad-cempasuchil.webp 960w, img/ciudad-cempasuchil-2x.webp 1920w",
+   "ancho": 960,
+   "alto": 640,
+   "chico": "img/ciudad-cempasuchil-480.webp",
+   "grande": "img/ciudad-cempasuchil-2x.webp"
+  },
+  "paradas": [
+   [190, 515],
+   [320, 450],
+   [480, 517],
+   [650, 450],
+   [780, 410],
+   [740, 265],
+   [590, 320],
+   [385, 250],
+   [245, 215],
+   [482, 131]
+  ],
+  "caraDelGuardian": "img/guardianes/nebulo-cara.webp",
+  "portadaDelDuelo": {
+   "imagen": "img/guardianes/nebulo-2x.webp",
+   "tamanos": "img/guardianes/nebulo.webp 640w, img/guardianes/nebulo-2x.webp 1280w"
+  }
+ },
+ "draco": {
+  "pagina": "aventura-draco.html",
+  "molde": "juego-guardianes.html",
+  "nombre": "Aventura de Isla Draco",
+  "descripcion": "Diez niveles por Isla Draco y un duelo con su guardián",
+  "tierra": "Isla Draco",
+  "enElMapa": "ciudad-draco.html",
+  "mapa": {
+   "imagen": "img/ciudad-draco.webp",
+   "tamanos": "img/ciudad-draco-480.webp 480w, img/ciudad-draco.webp 960w, img/ciudad-draco-2x.webp 1920w",
+   "ancho": 960,
+   "alto": 640,
+   "chico": "img/ciudad-draco-480.webp",
+   "grande": "img/ciudad-draco-2x.webp"
+  },
+  "paradas": [
+   [100, 310],
+   [228, 359],
+   [330, 450],
+   [464, 424],
+   [600, 410],
+   [813, 448],
+   [885, 230],
+   [678, 294],
+   [521, 298],
+   [570, 156]
+  ],
+  "caraDelGuardian": "img/guardianes/draco-cara.webp",
+  "portadaDelDuelo": {
+   "imagen": "img/guardianes/draco-2x.webp",
+   "tamanos": "img/guardianes/draco.webp 640w, img/guardianes/draco-2x.webp 1280w"
+  }
+ },
+ "dulce": {
+  "pagina": "aventura-dulce.html",
+  "molde": "juego-petalos.html",
+  "nombre": "Aventura de Villa Dulce",
+  "descripcion": "Diez niveles por Villa Dulce y un duelo con su guardián",
+  "tierra": "Villa Dulce",
+  "enElMapa": "ciudad-dulce.html",
+  "mapa": {
+   "imagen": "img/ciudad-dulce.webp",
+   "tamanos": "img/ciudad-dulce-480.webp 480w, img/ciudad-dulce.webp 960w, img/ciudad-dulce-2x.webp 1920w",
+   "ancho": 960,
+   "alto": 640,
+   "chico": "img/ciudad-dulce-480.webp",
+   "grande": "img/ciudad-dulce-2x.webp"
+  },
+  "paradas": [
+   [530, 500],
+   [410, 430],
+   [287, 376],
+   [90, 450],
+   [155, 315],
+   [290, 245],
+   [450, 290],
+   [625, 330],
+   [800, 420],
+   [790, 165]
+  ],
+  "caraDelGuardian": "img/guardianes/pompon-cara.webp",
+  "portadaDelDuelo": {
+   "imagen": "img/guardianes/pompon-2x.webp",
+   "tamanos": "img/guardianes/pompon.webp 640w, img/guardianes/pompon-2x.webp 1280w"
+  }
+ },
+ "heroes": {
+  "pagina": "aventura-heroes.html",
+  "molde": "juego-pelota.html",
+  "nombre": "Aventura de la Ciudad de los Héroes",
+  "descripcion": "Diez niveles por la Ciudad de los Héroes y un duelo con su guardián",
+  "tierra": "Ciudad de los Héroes",
+  "enElMapa": "ciudad-heroes.html",
+  "mapa": {
+   "imagen": "img/ciudad-heroes.webp",
+   "tamanos": "img/ciudad-heroes-480.webp 480w, img/ciudad-heroes.webp 960w, img/ciudad-heroes-2x.webp 1920w",
+   "ancho": 960,
+   "alto": 640,
+   "chico": "img/ciudad-heroes-480.webp",
+   "grande": "img/ciudad-heroes-2x.webp"
+  },
+  "paradas": [
+   [410, 515],
+   [270, 460],
+   [190, 345],
+   [315, 285],
+   [510, 265],
+   [545, 400],
+   [690, 440],
+   [690, 285],
+   [835, 370],
+   [865, 221]
+  ],
+  "caraDelGuardian": "img/guardianes/plumas-cara.webp",
+  "portadaDelDuelo": {
+   "imagen": "img/guardianes/plumas-2x.webp",
+   "tamanos": "img/guardianes/plumas.webp 640w, img/guardianes/plumas-2x.webp 1280w"
+  }
+ },
+ "oasis": {
+  "pagina": "aventura-oasis.html",
+  "molde": "juego-dunas.html",
+  "nombre": "Aventura del Oasis Espejismo",
+  "descripcion": "Diez niveles por el Oasis Espejismo y un duelo con su guardián",
+  "tierra": "Oasis Espejismo",
+  "enElMapa": "ciudad-oasis.html",
+  "mapa": {
+   "imagen": "img/ciudad-oasis.webp",
+   "tamanos": "img/ciudad-oasis-480.webp 480w, img/ciudad-oasis.webp 960w, img/ciudad-oasis-2x.webp 1920w",
+   "ancho": 960,
+   "alto": 640,
+   "chico": "img/ciudad-oasis-480.webp",
+   "grande": "img/ciudad-oasis-2x.webp"
+  },
+  "paradas": [
+   [690, 517],
+   [450, 488],
+   [290, 430],
+   [150, 365],
+   [110, 205],
+   [265, 285],
+   [420, 225],
+   [560, 185],
+   [585, 320],
+   [800, 130]
+  ],
+  "caraDelGuardian": "img/guardianes/zarpon-cara.webp",
+  "portadaDelDuelo": {
+   "imagen": "img/guardianes/zarpon-2x.webp",
+   "tamanos": "img/guardianes/zarpon.webp 640w, img/guardianes/zarpon-2x.webp 1280w"
+  }
+ }
+}

@@ -2,6 +2,8 @@
 //
 // Cada juego trae además su regla propia (un redoble, dulces que brincan de carril): el molde le deja preparar la
 // canción, mover sus notas y decidir qué pasa con un acierto o con un toque sin nota (ver `ritmo`).
+//
+// La canción la decide `J.sorteo`: en un nivel de Aventura es siempre la misma. Un nivel puede ajustar `bpm` y `vel`.
 import { THREE } from '../nucleo.js';
 import { ambiente, malla, toon, brillante } from '../kit.js';
 import { comparte, retira } from '../motor/recursos.js';
@@ -25,14 +27,14 @@ const GEOMETRIA_DE_ARO = comparte(new THREE.TorusGeometry(0.66, 0.06, 8, 32));
 const _punto = new THREE.Vector3();
 
 /** La canción: una lista de notas { momento, carril } que se aprieta después de los primeros 15 segundos. */
-function componeCancion(duracion, tiempoPorNota) {
+function componeCancion(duracion, tiempoPorNota, sorteo) {
   const notas = [];
   let momento = PRIMERA_NOTA;
   for (let compas = 0; momento < duracion; compas++) {
-    const carriles = Math.random() < 0.15 ? [Math.floor(Math.random() * 4)] : PATRON[compas % PATRON.length];
-    for (const carril of carriles) notas.push({ momento, carril, o: null, lista: false, perdida: false });
+    const carriles = sorteo.probable(0.15) ? [sorteo.entero(CARRILES.length)] : PATRON[compas % PATRON.length];
+    for (const carril of carriles) notas.push({ momento, carril, o: null, lista: false, perdida: false, paso: false });
     const denso = momento >= 15 ? 0.5 : 1;
-    const redoble = momento > 20 && Math.random() < 0.15 ? 0.5 : 1;
+    const redoble = momento > 20 && sorteo.probable(0.15) ? 0.5 : 1;
     momento += tiempoPorNota * denso * redoble;
   }
   return notas;
@@ -48,6 +50,8 @@ function componeCancion(duracion, tiempoPorNota) {
  *     mueveNota(nota, falta, carriles): en cada cuadro, mueve la figura de una nota a la que le faltan `falta` segundos
  *       (ya viene puesta en su carril); `carriles` son las x de los cuatro
  *     alAcertar(J, nota): al tocar bien una nota
+ *     alPasar(J, nota, amigo): al llegar el momento exacto de una nota, la toque o no quien juega
+ *     alAcabar(J): al terminarse la canción, antes de cerrar la partida
  *     alTocarEnVano(J, carril, punto): un toque sin nota; si devuelve true, no rompe la racha
  *     bot(J): para las pruebas, qué carril tocar cuando no pasa ninguna nota (o null)
  */
@@ -59,7 +63,8 @@ export function ritmo(J, cfg) {
   const margen = J.talento.segun('suerte', MARGEN_CON_SUERTE);
   const ventana = { perfecto: VENTANA.perfecto * margen, bien: VENTANA.bien * margen, perdida: Math.max(VENTANA.perdida, VENTANA.bien * margen + 0.02) };
   let notasPerdonadas = J.talento.segun('memoria', NOTAS_QUE_PERDONA_LA_MEMORIA);
-  const rapidez = cfg.vel || 9, tiempoPorNota = 60 / (cfg.bpm || 112);
+  const { bpm, vel: rapidez } = J.ajusta({ bpm: cfg.bpm || 112, vel: cfg.vel || 9 });
+  const tiempoPorNota = 60 / bpm;
   m.camara.position.set(0, 5.2, 6.4);
   m.camara.lookAt(0, 0, -6);
 
@@ -79,7 +84,7 @@ export function ritmo(J, cfg) {
   let amigo = null;
   if (cfg.amigo) { amigo = J.criatura(cfg.amigo, 1.6); amigo.g.position.set(5, 0, -1.5); }
 
-  const notas = componeCancion((J.restante || 60) - 1, tiempoPorNota);
+  const notas = componeCancion((J.restante || 60) - 1, tiempoPorNota, J.sorteo);
   if (cfg.preparaCancion) cfg.preparaCancion(notas);
   const creaNota = cfg.crearNota || ((carril) => malla('esfera', toon(colores[carril], { emisivo: colores[carril], intensidad: 0.3 }), [0, 0, 0], 0.42));
   let inicio = null, pendientes = notas.length, tiempos = 0;
@@ -140,6 +145,7 @@ export function ritmo(J, cfg) {
     update(dt, t) {
       const ahora = reloj();
       for (const nota of notas) {
+        if (!nota.paso && ahora >= nota.momento && J.jugando) { nota.paso = true; if (cfg.alPasar) cfg.alPasar(J, nota, amigo); }
         if (nota.lista) continue;
         const z = -(nota.momento - ahora) * rapidez;
         if (z < Z_DE_APARICION) break; // las notas van en orden: las siguientes tampoco se ven aún
@@ -164,7 +170,7 @@ export function ritmo(J, cfg) {
         circulo.boton.material.emissiveIntensity = 0.25 + circulo.luz * 1.6;
         circulo.boton.scale.set(0.62 + circulo.luz * 0.12, 0.12, 0.62 + circulo.luz * 0.12);
       }
-      if (J.jugando && pendientes === 0) J.fin('meta');
+      if (J.jugando && pendientes === 0) { if (cfg.alAcabar) cfg.alAcabar(J); J.fin('meta'); }
       if (cfg.update) cfg.update(J, dt, t);
     },
   };

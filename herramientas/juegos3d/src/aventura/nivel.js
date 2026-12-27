@@ -1,9 +1,10 @@
 // Mitopía · Aventuras por tierra: un nivel, listo para jugarse.
 //
 // Junta lo que la tabla dice de un nivel (datos/aventuras.json) con lo que hay que calcular: cuánto dura, si su
-// pista tiene largo propio, y cuántas estrellas da un resultado. No depende del motor.
+// pista tiene largo propio, la semilla de su sorteo y cuántas estrellas da un resultado. No depende del motor.
 import AVENTURAS from '../datos/aventuras.json' with { type: 'json' };
 import { segundosDelRecorrido } from '../plantillas/recorrido.js';
+import { semillaDe } from '../sorteo.js';
 import { estrellasDe, puntosDeLaSiguiente } from './reglas.js';
 
 // Segundos de más sobre lo que tarda la pista: quien va a cruzar la meta no pierde por el reloj.
@@ -25,7 +26,7 @@ export function nivelDeAventura(pedido) {
   return {
     tierra: pedido.tierra, numero: pedido.nivel, juego: nivel.juego, titulo: nivel.titulo, di: nivel.di, reto: nivel.reto,
     segundos: pista.recorrido ? segundosDelRecorrido(pista.recorrido) + MARGEN_DEL_RELOJ : nivel.segundos,
-    pista,
+    pista: { ...pista, semilla: semillaDe(pedido.tierra + '-' + pedido.nivel), guardian: tierra.guardian },
     estrellas: (resultado) => estrellasDe(nivel, resultado),
     puntosDeLaSiguiente: (ganadas) => puntosDeLaSiguiente(nivel, ganadas),
   };

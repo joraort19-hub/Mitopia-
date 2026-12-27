@@ -21,7 +21,7 @@ export function iniciar(J) {
   const sopla = petalosAlViento(J, { porSegundo: 4 });
   return blancos(J, {
     materialDelSuelo: tapeteDePetalos('#3a2a52'), camara: [0, 4.2, 10], mira: [0, 2, 0], sep: 0.9, vida: 2.4, tolerancia: 1.1, probMalo: 0,
-    lugares: () => [azar(-6, 6), azar(0.6, 3.6), azar(-4, 1.5)], vuelo: [VAIVEN.x, VAIVEN.y],
+    lugares: ({ sorteo }) => [sorteo.azar(-6, 6), sorteo.azar(0.6, 3.6), sorteo.azar(-4, 1.5)], vuelo: [VAIVEN.x, VAIVEN.y],
     ambiente: { cielo: CIELO, cieloVivo: cieloEstrellado(CIELO, { bruma: '#b08cff' }), niebla: '#2e2258', cerca: 14, lejos: 45, luzCielo: 0xa898e8, luzSuelo: 0x4a2a68, hemi: 1.4, solFuerza: 0.8, sol: 0x9fb4ff },
     buenos: [ { crear: fantasma('#ffffff'), anima, alturaClic: 0.9 }, { crear: fantasma('#d0bfff'), anima, alturaClic: 0.9, pts: 12 }, { crear: fantasma('#bfe9ff'), anima, alturaClic: 0.9 } ],
     especial: { crear: fantasma('#ffd23f'), anima, pts: 40, color: ['#ffd23f', '#ff9f1c'] },

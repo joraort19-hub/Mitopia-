@@ -25,11 +25,15 @@ function brinca(J, blanco) {
   J.anotaRegla('brinco');
   return true;
 }
-export function iniciar(J) {
+/** Las macetas y sus calaveritas, como las pide el molde de blancos. Las comparte el duelo con el guardián de Pueblo Cempasúchil. */
+export function escenario(J) {
   const sopla = petalosAlViento(J, { porSegundo: 4, altura: [2, 6] });
   const L = []; for (const z of [-2.2, 0.4, 3]) for (const x of [-3.2, 0, 3.2]) L.push([x + z * 0.1, 0, z]);
-  return blancos(J, {
+  return {
     materialDelSuelo: tapeteDePetalos('#6b3fa0'), camara: [0, 8, 9], mira: [0, 0, 0.4], mascotaEn: [-0.5, -0.8], lugares: L, sep: 0.85, vida: 1.3, probMalo: 0.2, multiples: true, seMuda: brinca,
+    alAcertar: (J, blanco) => { if (blanco.seMudo) J.anotaRegla('alcanzada'); },
+    // Cuando un nivel pide alcanzarlas después de su brinco, hay que esperarlo.
+    leConviene: (J, blanco) => blanco.seMudo || J.nivel?.cuenta !== 'alcanzada',
     ambiente: { cielo: CIELO, cieloVivo: cieloEstrellado(CIELO, { desde: 0.6, bruma: null }), niebla: '#5a3478', cerca: 15, lejos: 50, luzCielo: 0xffd7a8, luzSuelo: 0x5a3080, hemi: 1.4 },
     buenos: [ { crear: calavera('#b197fc'), anima, alturaClic: 0.5 }, { crear: calavera('#4dabf7'), anima, alturaClic: 0.5 }, { crear: calavera('#7ee08a'), anima, alturaClic: 0.5, pts: 12 } ],
     malos: [ { crear: gatito, anima, alturaClic: 0.5, alTocar: (J) => J.sumar(-25) } ],
@@ -40,5 +44,7 @@ export function iniciar(J) {
       for (let i = 0; i < 16; i++) { const p = malla('caja', toon(elige(['#ff6fa5', '#ffd23f', '#4dabf7', '#7ee08a', '#ff9f1c'])), [-8 + i, 4.5 + Math.sin(i) * 0.2, -5], [0.8, 0.6, 0.02], false); J.escena.add(p); }
     },
     update: (J, dt) => sopla(dt),
-  });
+  };
 }
+
+export const iniciar = (J) => blancos(J, escenario(J));

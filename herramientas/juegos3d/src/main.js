@@ -29,7 +29,9 @@ const JUEGOS = {
   memorama: () => import('./juegos/memorama.js'), asteroides: () => import('./juegos/asteroides.js'), dunas: () => import('./juegos/dunas.js'),
   tablero: () => import('./tablero/tablero.js'),
   escalada: () => import('./escalada/escalada.js'),
-  dueloisla: () => import('./aventura/duelo-isla.js'),
+  dueloisla: () => import('./aventura/duelo-isla.js'), dueloaurora: () => import('./aventura/duelo-aurora.js'), duelocaldera: () => import('./aventura/duelo-caldera.js'),
+  duelocoralina: () => import('./aventura/duelo-coralina.js'), duelocempasuchil: () => import('./aventura/duelo-cempasuchil.js'), duelodraco: () => import('./aventura/duelo-draco.js'),
+  duelodulce: () => import('./aventura/duelo-dulce.js'), dueloheroes: () => import('./aventura/duelo-heroes.js'), duelooasis: () => import('./aventura/duelo-oasis.js'),
 };
 
 const DURACION_DE_PORTADA = 3400; // milisegundos que se ve el título sobre el escenario (un toque lo salta)

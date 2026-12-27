@@ -12,6 +12,7 @@ const PISTAS = [0, 3, 6];                   // veces que la caracola que sigue b
 const DUDA_ANTES_DE_LA_PISTA = 2.5;         // segundos sin tocar nada en su turno
 const BRILLO_DE_LA_PISTA = 0.55;
 const NOTAS_AL_EMPEZAR_BREVE = 4;            // partida breve: la primera melodía ya viene así de larga
+const MELODIA = { notas: 1 };                // cuántas notas trae la primera melodía; un nivel de Aventura puede pedir más
 export const meta = { titulo: 'Coro de caracolas', ayuda: 'Las caracolas cantan una melodía: escucha, mira cuáles brillan y repítela en el mismo orden.', tiempo: 120, vidas: 3, factor: 9, tope: 30000 };
 export function iniciar(J) {
   const m = J.m, e = J.escena;
@@ -38,7 +39,8 @@ export function iniciar(J) {
   });
   for (let i = 0; i < 12; i++) { const c = new THREE.Group(); const col = elige(['#ff7a8a', '#ffb347', '#b197fc', '#ff8fc5', '#4fd1c5']); for (let k = 0; k < 4; k++) { const b = malla('cap', toon(col), [azar(-0.4, 0.4), azar(0.6, 1.4), azar(-0.4, 0.4)], [0.25, azar(1, 2), 0.25]); b.rotation.set(azar(-0.5, 0.5), 0, azar(-0.5, 0.5)); c.add(b); } c.position.set(elige([-1, 1]) * azar(5, 10), 0, azar(-10, 1)); e.add(c); }
   const yo = J.criatura(J.texPet, 1.6); yo.g.position.set(0, 0, 2.6);
-  let sec = [], paso = 0, turno = false, ronda = 0;
+  const sec = [], primeraMelodia = J.breve ? NOTAS_AL_EMPEZAR_BREVE : J.ajusta(MELODIA).notas;
+  let paso = 0, turno = false, ronda = 0;
   const memoria = J.talento.de('memoria');
   let pistas = PISTAS[memoria], duda = 0;
   const ilumina = (i, d = 0.35) => { conchas[i].luz = 1; J.son.nota(NOT[i], 0, d, 'sine', 0.16); J.son.nota(NOT[i] * 2, 0, d, 'triangle', 0.04); J.part.emite(_punto.copy(conchas[i].g.position).setY(1.6), { color: [COL[i], '#ffffff'], n: 8, vel: 2.5, sube: 1, forma: 'estrella' }); };
@@ -47,7 +49,8 @@ export function iniciar(J) {
     for (const i of sec) { if (!J.jugando) return; ilumina(i, 0.4); await J.espera(Math.max(0.26, 0.56 - ronda * 0.018) * CALMA_DE_LA_MELODIA[memoria]); }
     paso = 0; turno = true; duda = 0; J.hud.ayuda('¡Tu turno!');
   }
-  function nuevaRonda() { ronda++; sec.push(Math.floor(Math.random() * 4)); J.hud.extra('<i>♫</i> Ronda ' + ronda); toca(); }
+  const otraNota = () => sec.push(J.sorteo.entero(conchas.length));
+  function nuevaRonda() { ronda++; otraNota(); J.hud.extra('<i>♫</i> Ronda ' + ronda); toca(); }
   async function elige_(i) {
     if (!turno || !J.jugando) return; duda = 0; ilumina(i);
     if (i === sec[paso]) { paso++; J.sumar(10); if (paso === sec.length) { turno = false; J.acierto(); J.sumar(25 * ronda, _punto.copy(conchas[i].g.position).setY(2)); J.son.fx('gana'); yo.apretar(1); await J.espera(0.8); nuevaRonda(); } }
@@ -61,7 +64,7 @@ export function iniciar(J) {
   });
   return {
     empieza() {
-      if (J.breve) while (sec.length < NOTAS_AL_EMPEZAR_BREVE - 1) sec.push(Math.floor(Math.random() * 4));
+      while (sec.length < primeraMelodia - 1) otraNota();
       nuevaRonda();
     },
     update(dt, t) {

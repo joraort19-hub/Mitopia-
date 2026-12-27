@@ -172,6 +172,59 @@ async function juegaElBot(pagina, marco = pagina) {
   return jugada;
 }
 
+/**
+ * Corre dentro de la página: juega la partida en curso hasta que termina, cuadro por cuadro y sin dibujar, así que un
+ * nivel de un minuto toma un par de segundos. El motor, el juego y la entrada son los de siempre: solo se cambian el
+ * reloj (lo adelanta esta función) y el dibujo (no se hace). Se queda así: la página ya no sirve para capturas.
+ */
+const JUEGA_SIN_DIBUJAR = async ({ reaccion, limite }) => {
+  const mj = window.__mj, motor = mj.J.m, lienzo = motor.canvas, PASO = 1000 / 60;
+  if (!window.__reloj) {
+    let ahora = performance.now();
+    motor.render.setAnimationLoop(null);
+    motor.render.render = () => {};
+    performance.now = () => ahora;
+    const { port1, port2 } = new MessageChannel();
+    window.__reloj = {
+      /** Un cuadro más; al volver ya se cumplieron las promesas que el juego tenía a medias. */
+      cuadro: () => new Promise((resuelve) => { ahora += PASO; motor._cuadro(); port1.onmessage = resuelve; port2.postMessage(0); }),
+    };
+  }
+  let abajo = false;
+  const apunta = (tipo, x, y) => {
+    const caja = lienzo.getBoundingClientRect();
+    lienzo.dispatchEvent(new PointerEvent(tipo, { pointerId: 1, clientX: caja.left + x, clientY: caja.top + y, bubbles: true }));
+  };
+  const teclea = (tipo) => dispatchEvent(new KeyboardEvent(tipo, { code: 'Space' }));
+  const hace = (jugada) => {
+    if (jugada.k) { teclea('keydown'); teclea('keyup'); return; }
+    if (jugada.sube) { apunta('pointerup', 0, 0); abajo = false; return; }
+    const lugar = jugada.p ? motor.aPantalla(jugada.p) : jugada, x = lugar.x ?? motor.ancho / 2, y = lugar.y ?? motor.alto / 2;
+    if (jugada.manten || jugada.baja) { apunta(abajo ? 'pointermove' : 'pointerdown', x, y); abajo = true; return; }
+    apunta('pointerdown', x, y);
+    apunta('pointerup', x, y);
+  };
+  let falta = 0;
+  for (let cuadros = limite * 60; cuadros > 0 && !mj.fin && !mj.error && !mj.errorJs; cuadros--) {
+    falta -= PASO / 1000;
+    if (falta <= 0 && mj.J.jugando) { const jugada = mj.J.bot && mj.J.bot(); if (jugada) { hace(jugada); falta = reaccion; } }
+    await window.__reloj.cuadro();
+  }
+  if (abajo) apunta('pointerup', 0, 0);
+  const cierre = { fin: mj.fin, error: mj.error || mj.errorJs || (mj.fin ? null : 'el juego no terminó a tiempo'), reglas: { ...mj.J.reglas } };
+  while (mj.fin && !document.querySelector('#otra')) { await window.__reloj.cuadro(); await new Promise((resuelve) => setTimeout(resuelve, 5)); }
+  return cierre;
+};
+
+/**
+ * Juega sin dibujar la partida que está en curso y espera su tarjeta final. Sirve para medir muchas partidas seguidas;
+ * lo que se ve y las llamadas de dibujo se prueban dibujando (ver `juegaElBot`).
+ * @param {object} opciones reaccion: segundos de juego entre una jugada del bot y la siguiente (una persona anda por
+ *   0.3; con 0.06 casi no falla) · limite: segundos de juego antes de darla por atorada
+ * @returns {Promise<{fin: object|null, error: string|null, reglas: object}>}
+ */
+const juegaSinDibujar = (pagina, { reaccion = 0.3, limite = 150 } = {}) => pagina.evaluate(JUEGA_SIN_DIBUJAR, { reaccion, limite });
+
 /** Los 27 juegos, tal como los conoce el motor. El Gran Tablero se prueba aparte (tablero.cjs). */
 const JUEGOS = [
   'vuelohada', 'memoplaza', 'rebotecoco', 'trineo', 'patinaje', 'juguetes', 'lava', 'vagoneta', 'meteoritos', 'nado', 'coro', 'rebotelago',
@@ -181,5 +234,5 @@ const JUEGOS = [
 
 module.exports = {
   ORIGEN, SITIO, JUEGOS, SIN_BOT, abreNavegador, abrePagina, abreJuego, esperaElJuego, juegaElBot, cuentaDePrueba, apartaLosAvisos,
-  ponElOido, escucha,
+  ponElOido, escucha, juegaSinDibujar,
 };

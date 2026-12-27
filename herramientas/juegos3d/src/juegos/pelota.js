@@ -15,6 +15,8 @@ const COLORES_DE_TRIBUNA = ['#ff6b6b', '#4dabf7', '#ffd23f', '#7ee08a'];
 const DURACION_DEL_TIRO = 0.62;  // segundos de vuelo del balón
 const ALCANCE_DEL_PORTERO = 1.05;          // metros a cada lado
 const ALTURA_QUE_ALCANZA_EL_PORTERO = 2.3;  // un tiro más alto que esto se le escapa
+// El portero: metros que se equivoca, a lo más, al adivinar el tiro (con cada gol, menos). Un nivel de Aventura puede ajustarlo.
+const PORTERO = { error: 1.4 };
 const PUNTOS = { gol: 30, porMetroDeEsquina: 6, aro: 50 };
 // Talento Fuerza, por grado: [sin talento, activo, mejorado]: el tiro vuela en menos tiempo y el portero alcanza menos.
 const TIRO_POTENTE = { duracion: [1, 0.8, 0.68], alcanceDelPortero: [1, 0.8, 0.62] };
@@ -78,14 +80,14 @@ export async function iniciar(J) {
 
   const aros = [];
   function ponAro() {
-    const aro = malla(GEOMETRIA_DE_ARO, brillante('#ffd23f', 2.2), [elige([-1, 1]) * azar(2.2, 3.0), azar(0.6, 2.2), fondo + 0.1], 1, false);
+    const aro = malla(GEOMETRIA_DE_ARO, brillante('#ffd23f', 2.2), [J.sorteo.elige([-1, 1]) * J.sorteo.azar(2.2, 3.0), J.sorteo.azar(0.6, 2.2), fondo + 0.1], 1, false);
     escena.add(aro);
     aros.push(aro);
   }
   ponAro();
 
   let tirando = false, porteroX = 0, porteroMeta = 0, goles = 0;
-  const fuerza = J.talento.de('fuerza');
+  const fuerza = J.talento.de('fuerza'), { error: errorMaximo } = J.ajusta(PORTERO);
   const duracionDelTiro = DURACION_DEL_TIRO * TIRO_POTENTE.duracion[fuerza];
   const alcanceDelPortero = ALCANCE_DEL_PORTERO * TIRO_POTENTE.alcanceDelPortero[fuerza];
   const planoDeGol = new THREE.Plane(new THREE.Vector3(0, 0, 1), -fondo);
@@ -98,6 +100,7 @@ export async function iniciar(J) {
       if (aros[i].position.distanceTo(destino) >= 0.7) continue;
       puntos += PUNTOS.aro;
       J.hud.aviso('¡Por el aro!', 'oro');
+      J.cuenta('aro');
       retira(aros[i]);
       aros.splice(i, 1);
       J.luego(0.6, ponAro);
@@ -122,7 +125,7 @@ export async function iniciar(J) {
     J.son.fx('golpe');
     yo.apretar(1);
     // El portero adivina: va hacia el tiro con error, y cada gol lo vuelve más certero.
-    const error = azar(-1.4, 1.4) * (1 - Math.min(0.6, goles * 0.04));
+    const error = J.sorteo.azar(-errorMaximo, errorMaximo) * (1 - Math.min(0.6, goles * 0.04));
     porteroMeta = limita(destino.x + error, -ancho / 2 + 0.6, ancho / 2 - 0.6);
     const curva = azar(-0.8, 0.8);
     await J.anima(duracionDelTiro, (k) => {
@@ -147,8 +150,15 @@ export async function iniciar(J) {
     tirando = false;
   }
 
-  // El bot patea alto y a la esquina contraria al portero: ahí no hay atajada.
-  J.bot = () => (tirando ? null : { p: _tiroDelBot.set(porteroX > 0 ? -ancho / 2 + 0.6 : ancho / 2 - 0.6, (ALTURA_QUE_ALCANZA_EL_PORTERO + alto) / 2, fondo) });
+  // El bot patea alto y a la esquina contraria al portero: ahí no hay atajada. En un nivel que cuenta los goles por el
+  // aro, patea al aro, por su orilla de arriba.
+  J.bot = () => {
+    if (tirando) return null;
+    const [aro] = J.nivel && J.nivel.cuenta === 'aro' ? aros : [];
+    if (aro) _tiroDelBot.copy(aro.position).setY(aro.position.y + 0.5);
+    else _tiroDelBot.set(porteroX > 0 ? -ancho / 2 + 0.6 : ancho / 2 - 0.6, (ALTURA_QUE_ALCANZA_EL_PORTERO + alto) / 2, fondo);
+    return { p: _tiroDelBot };
+  };
   J.ent.on((evento) => { if (evento.tipo === 'toque') tira(evento.nx, evento.ny); });
   J.ayuda('Toca la portería donde quieras patear');
 

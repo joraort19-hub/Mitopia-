@@ -175,7 +175,7 @@ export function memoria(J, cfg) {
     if (bloqueado || elegidas.length) return null;
     const cerradas = cartas.filter((carta) => !carta.hecha && !carta.abierta);
     if (cerradas.length < 2) return null;
-    const a = cerradas.splice(Math.floor(Math.random() * cerradas.length), 1)[0], b = elige(cerradas);
+    const a = cerradas.splice(J.sorteo.entero(cerradas.length), 1)[0], b = J.sorteo.elige(cerradas);
     [a.lugar, b.lugar] = [b.lugar, a.lugar];
     a.salto = b.salto = 1;
     return [a.o.position, b.o.position];

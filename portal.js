@@ -2052,7 +2052,7 @@ function $juegosDelSalonCon(records) {
    Cuántas estrellas da una partida lo decide el juego (herramientas/juegos3d, src/aventura/). Aquí va lo que se
    guarda: las mejores estrellas de cada nivel, qué niveles están abiertos y los Mitopuntos por cada estrella nueva.
    Los niveles los trae la página: cada parada del sendero dice su juego, su meta y cuántas estrellas pide (los
-   escribe herramientas/v261/cambios/aventura.py a partir de la tabla de niveles del juego).
+   escribe herramientas/v266/cambios/aventura.py a partir de la tabla de niveles del juego).
 
    Con cuenta, las estrellas van en la partida guardada (clasico.aventuras). De visita se juega igual, pero las
    estrellas duran lo que dure abierta la página.
@@ -2061,7 +2061,7 @@ function $juegosDelSalonCon(records) {
    partida guardada), Y (la criatura que acompaña), kt (vuelve a leer la partida), Le (la guarda), se (aviso),
    fe (experiencia), qe, Wa y ke (vuelven a pintar el recuadro del jugador), Jg (dirección del juego), Jm (manda
    «jugar» con el retrato), $talentos y $visita.
-   Fuente: herramientas/v261/recursos/aventura.portal.js */
+   Fuente: herramientas/v266/recursos/aventura.portal.js */
 
 /* Lo que se guarda de una Aventura y lo que eso abre, sin página.
    niveles: [{ pide }], en orden; `pide` son las estrellas de la tierra que abren ese nivel.
@@ -2693,6 +2693,6 @@ function $discos(paisaje) {
 
 ;(function(){var f=function(){try{window.__v208=1;var c=document.querySelector(".copy");if(c&&c.firstChild&&c.firstChild.nodeValue)c.firstChild.nodeValue=c.firstChild.nodeValue.replace("v20.7","v20.8")}catch(e){}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",function(){setTimeout(f,0)}):setTimeout(f,0)})();
 
-;(function(){var f=function(){try{var c=document.querySelector(".copy");if(c&&c.firstChild&&c.firstChild.nodeValue)c.firstChild.nodeValue=c.firstChild.nodeValue.replace(/v2(?:0\.[789]|1\.[01]|2\.[0-9]|3\.[0-9]|4\.[0-9]|5\.[0123456789]|6\.[01234])/,"v26.5");document.querySelectorAll('.tira a[href="vecinos.html"]').forEach(function(v){if(v.parentNode.querySelector('a[href="plaza.html"]'))return;[["jugadores.html","ic-mapa","Mundo en línea"],["plaza.html","ic-personas","Plaza en vivo"]].forEach(function(x){var a=document.createElement("a");a.href=x[0];a.innerHTML='<i class="ic '+x[1]+'" aria-hidden="true"></i>'+x[2]+'<span class=etiq>NUEVO</span>';v.parentNode.insertBefore(a,v)})})}catch(e){}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",function(){setTimeout(f,0)}):setTimeout(f,0)})();
+;(function(){var f=function(){try{var c=document.querySelector(".copy");if(c&&c.firstChild&&c.firstChild.nodeValue)c.firstChild.nodeValue=c.firstChild.nodeValue.replace(/v2(?:0\.[789]|1\.[01]|2\.[0-9]|3\.[0-9]|4\.[0-9]|5\.[0123456789]|6\.[012345])/,"v26.6");document.querySelectorAll('.tira a[href="vecinos.html"]').forEach(function(v){if(v.parentNode.querySelector('a[href="plaza.html"]'))return;[["jugadores.html","ic-mapa","Mundo en línea"],["plaza.html","ic-personas","Plaza en vivo"]].forEach(function(x){var a=document.createElement("a");a.href=x[0];a.innerHTML='<i class="ic '+x[1]+'" aria-hidden="true"></i>'+x[2]+'<span class=etiq>NUEVO</span>';v.parentNode.insertBefore(a,v)})})}catch(e){}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",function(){setTimeout(f,0)}):setTimeout(f,0)})();
 
 ;(function(){if(window.MitopiaNube||document.querySelector('script[src="en-linea.js"]'))return;var c=document.createElement("script");c.src="social-config.js";c.onload=function(){if(!window.MITOPIA_SOCIAL||!window.MITOPIA_SOCIAL.url)return;var e=document.createElement("script");e.src="en-linea.js";document.head.appendChild(e)};document.head.appendChild(c)})();

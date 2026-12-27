@@ -26,6 +26,11 @@ export function campoParaPantalla(campo, aspecto) {
   return Math.min(CAMPO_MAXIMO, aGrados(mitad) * 2);
 }
 
+/** Cuánto se ve hacia cada lado del centro, en unidades del mundo, a esa `distancia` de la cámara y en esa pantalla. */
+export function medioAnchoALaVista({ fov, aspect }, distancia) {
+  return distancia * Math.tan(aRadianes(campoParaPantalla(fov, aspect)) / 2) * aspect;
+}
+
 /**
  * Entra a pantalla completa o sale de ella. Al entrar pide acostar la pantalla: un celular gira solo y una
  * computadora lo rechaza sin que pase nada. Al salir, el navegador suelta el giro por su cuenta.

@@ -1,7 +1,7 @@
 // Pruebas de la pantalla (src/motor/pantalla.js): se corren con `npm run prueba`.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { alternaPantallaCompleta, campoParaPantalla } from '../src/motor/pantalla.js';
+import { alternaPantallaCompleta, campoParaPantalla, medioAnchoALaVista } from '../src/motor/pantalla.js';
 
 const CAMPO = 55;
 const DE_DISENO = 4 / 3;
@@ -59,6 +59,13 @@ test('en un celular de pie, por alargado que sea, se ve todo el ancho de la pant
     const campo = campoParaPantalla(CAMPO, aspecto);
     assert.ok(Math.abs(anchoVisto(campo, aspecto) - anchoVisto(CAMPO, DE_DISENO)) < 1e-9, 'aspecto ' + aspecto);
   }
+});
+
+test('a la misma distancia se ve hacia los lados al menos lo mismo que en la pantalla de diseño', () => {
+  const seVe = (aspect, distancia = 10) => medioAnchoALaVista({ fov: CAMPO, aspect }, distancia);
+  for (const aspecto of [...CELULARES_DE_PIE, TABLETA_DE_PIE]) assert.ok(Math.abs(seVe(aspecto) - seVe(DE_DISENO)) < 1e-9);
+  assert.ok(seVe(16 / 9) > seVe(DE_DISENO));
+  assert.ok(Math.abs(seVe(DE_DISENO, 20) - 2 * seVe(DE_DISENO)) < 1e-9);
 });
 
 test('en una rendija el campo llega a su tope y no pasa de ahí', () => {

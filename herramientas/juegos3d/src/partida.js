@@ -11,6 +11,7 @@ import { THREE } from './nucleo.js';
 import { Criatura } from './kit.js';
 import { CAPAS_MAXIMAS } from './motor/sonido.js';
 import { creaReto } from './reto.js';
+import { creaSorteo } from './sorteo.js';
 import { creaTalento } from './talentos.js';
 
 const INVENCIBLE_TRAS_GOLPE = 1.2;  // segundos sin recibir otro golpe
@@ -32,7 +33,8 @@ export function premioPorPuntos(puntos, meta) {
 /**
  * @param {object} c contexto: { id, motor, datos, modulo, texPet, duracion (segundos o null), alTerminar(resultado) }
  *   y, para una partida con meta: reto ({ tipo, cuanto }, ver reto.js), breve (true si dura pocos segundos) y
- *   nivel (lo propio de un nivel de Aventura: su pista fija y lo que cada juego necesite; ver datos/aventuras.json)
+ *   nivel (lo propio de un nivel de Aventura: su semilla, su pista fija, los ajustes a las reglas del juego y qué
+ *   cuenta para su meta; ver aventura/nivel.js y datos/aventuras.json)
  *   `alTerminar` recibe { motivo, puntos, mitopuntos, extra } y, si había reto, reto: { logrado, sobra (segundos) }
  */
 export function creaPartida(c) {
@@ -54,7 +56,8 @@ export function creaPartida(c) {
     talento,            // con qué talento entra la criatura y cuánto cuenta en este juego (ver talentos.js)
     reto,               // la meta de esta partida, o null: una partida normal se juega por puntos (ver reto.js)
     breve: c.breve === true, // dura pocos segundos (un piso de la Escalada): el juego entra en acción sin calentamiento
-    nivel: c.nivel ?? null,  // la pista fija de un nivel de Aventura, o null: una partida normal arma la suya al azar
+    nivel: c.nivel ?? null,  // lo propio de un nivel de Aventura, o null: una partida normal arma su pista al azar
+    sorteo: creaSorteo(c.nivel ? c.nivel.semilla : null),   // el azar que decide qué sale: en un nivel, siempre el mismo (ver sorteo.js)
     puntos: 0,
     vidas: reto ? null : meta.vidas ?? null,
     restante: duracion == null ? null : duracion + SEGUNDOS_DE_MEMORIA[talento.de('memoria')],
@@ -75,9 +78,26 @@ export function creaPartida(c) {
       return criatura;
     },
 
+    /**
+     * Las reglas de un juego (rapidez, cada cuánto sale algo…) con los cambios que pida el nivel de Aventura en
+     * `ajustes`. Sin nivel, o si no pide ninguno, quedan tal cual.
+     */
+    ajusta(reglas) {
+      const ajustes = (J.nivel && J.nivel.ajustes) || {};
+      const desconocido = Object.keys(ajustes).find((nombre) => !(nombre in reglas));
+      if (desconocido) throw new Error('El nivel ajusta «' + desconocido + '» y ' + c.id + ' no tiene esa regla');
+      return { ...reglas, ...ajustes };
+    },
+
+    /** Pasó algo que un nivel puede contar para su meta (`que`: 'premio', 'aro', 'rampa'…): si es lo suyo, es un paso. */
+    cuenta(que) {
+      if (J.nivel && J.nivel.cuenta === que) J.paso();
+    },
+
     /** Anota que la regla propia del juego actuó (`que`: 'rampa', 'espejismo'…). Ver prueba/reglas.cjs. */
     anotaRegla(que) {
       J.reglas[que] = (J.reglas[que] || 0) + 1;
+      J.cuenta(que);
     },
 
     /** Suma (o resta) puntos. Con `pos`, el número flota sobre ese punto del mundo. */
