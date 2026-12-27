@@ -60,7 +60,8 @@ Los bloques de código van en portal.js antes de `window.MITOPIA_CLASICA={retrat
 - No hay barra en una página de juego (el juego ocupa la pantalla) ni al entrar o crear la cuenta (taparía el
   formulario al abrirse el teclado). Lo dice `$barraDeAbajoNoVa()`, y lo respeta también el arranque de pref.js.
 - El menú completo copia sus enlaces del listón (`marco.*.js`), que sigue siendo la única lista de páginas: lo que
-  se sume al listón aparece solo en la hoja. Las secciones se abren de una en una.
+  se sume al listón aparece solo en la hoja. Las secciones se abren de una en una, y el nombre de la que abres queda
+  siempre a la vista aunque se pliegue otra más arriba.
 - La portada conserva su estandarte grande.
 
 **Moverse (2)**
@@ -120,10 +121,14 @@ Los bloques de código van en portal.js antes de `window.MITOPIA_CLASICA={retrat
 
 ## Lo que se tocó de otras versiones
 
-- Pruebas que miraban lo que esta versión cambió: `mejoras/v236_prueba.py` (Don Sabio es ahora la mudanza) y
-  `paquetes123/v254_prueba.py` (a un lugar de Villa Dulce se entra por el letrero del mapa).
+- Pruebas que miraban lo que esta versión cambió: `mejoras/v236_prueba.py` (Don Sabio es ahora la mudanza),
+  `paquetes123/v254_prueba.py` (a un lugar de Villa Dulce se entra por el letrero del mapa) y
+  `v256/pruebas/v256_prueba.py` (los menús con el dedo se revisan en tableta y hay un tema nuevo, `hoja`, para la hoja
+  «Menú» del celular).
 - Pruebas que ya venían atrasadas: `ruedas-regalo-cofre/tierras_prueba.py` y `mejoras/v240_prueba.py` (Centro de
-  Mitopía, v26.4) y `mejoras/v238_prueba.py` (el botón «≈ Ambiente» va en las migas desde la v26.5).
+  Mitopía, v26.4), `mejoras/v238_prueba.py` (el botón «≈ Ambiente» va en las migas desde la v26.5),
+  `mejoras/v237_prueba.py` (fallaba a las horas en que la comida favorita está agotada) y `mejoras/v251_prueba.py`
+  (reconoce las dos formas en que los juegos revisan quién les habla).
 - `yr()` del portal (v20) ya no pide páginas: usa `$alInstante.prepara`.
 - `tarjetaSabio()` e `Ir()` del portal (v23.6) quedan vacías.
 

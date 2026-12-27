@@ -26,7 +26,8 @@
  .menu-cuenta .btn{flex:1 1 40%;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
  .menu-seccion{margin:8px 12px 0;border:2px solid var(--borde2);border-radius:14px;background:#fff;overflow:hidden}
  html.noche .menu-seccion{background:#26224a;border-color:#4a4580}
- .menu-seccion>summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;font:700 1.05rem var(--red);color:var(--titulo);cursor:pointer;list-style:none}
+ /* el margen es lo que tapan la cabecera de la hoja y la barra de abajo, para que el nombre quede siempre a la vista */
+ .menu-seccion>summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;font:700 1.05rem var(--red);color:var(--titulo);cursor:pointer;list-style:none;scroll-margin:72px 0 80px}
  .menu-seccion>summary::-webkit-details-marker{display:none}
  .menu-seccion>summary:after{content:"";margin-left:auto;width:9px;height:9px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .15s}
  .menu-seccion[open]>summary{background:var(--tinte2)}
