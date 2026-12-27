@@ -1,14 +1,35 @@
 // Pruebas de unidad del paisaje sonoro en el portal (v26.3), con Node:  node --test pruebas/*.test.mjs
 //   · qué tema y cuántas capas le tocan a cada página ($paisajeDe, en recursos/paisaje.portal.js)
 //   · que cada tierra que el portal puede pedir tenga su tema en herramientas/paisaje-sonoro
+//   · que el bloque solo use del portal lo que desde su lugar se alcanza (pide `npm install` en ../juegos3d)
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { test } from 'node:test';
 
 import { PROFUNDIDAD } from '../../paisaje-sonoro/src/partitura.js';
 import { TEMAS } from '../../paisaje-sonoro/src/temas.js';
 
 const MODULO = readFileSync(new URL('../recursos/paisaje.portal.js', import.meta.url), 'utf8');
+const PORTAL = readFileSync(new URL('../../../portal.js', import.meta.url), 'utf8');
+const ANCLA_EN_EL_PORTAL = 'window.MITOPIA_CLASICA={retrato:be,';   // donde cambios/paisaje.py pone el bloque
+const DEL_NAVEGADOR = ['window', 'sessionStorage', 'Promise', 'Object', 'String'];
+
+// El analizador es el de ESLint, que ya está instalado para revisar los juegos.
+const pide = createRequire(new URL('../../juegos3d/package.json', import.meta.url));
+const espree = pide('espree'), alcances = pide('eslint-scope');
+const analiza = (fuente) => alcances.analyze(espree.parse(fuente, { ecmaVersion: 2022, range: true }), { ecmaVersion: 2022 });
+
+/** Los nombres que un trozo de código usa sin declararlos él mismo. */
+function nombresQueVienenDeFuera(fuente) {
+  return [...new Set(analiza(fuente).globalScope.through.map((uso) => uso.identifier.name))];
+}
+
+/** Los nombres que se alcanzan desde un lugar del código: los de la función que lo envuelve y los de las de más afuera. */
+function nombresAlAlcance(fuente, lugar) {
+  const envuelven = analiza(fuente).scopes.filter((alcance) => alcance.block.range[0] <= lugar && lugar < alcance.block.range[1]);
+  return new Set(envuelven.flatMap((alcance) => alcance.variables.map((variable) => variable.name)));
+}
 
 // La regla no usa nada del portal: se arma sola.
 const { $paisajeDe } = new Function(MODULO + '\nreturn { $paisajeDe };')();
@@ -49,4 +70,12 @@ test('todo lo que el portal puede pedir tiene tema y capas', () => {
       assert.ok(PROFUNDIDAD[pedido.sitio] >= 1, pedido.sitio);
     }
   }
+});
+
+test('el bloque solo usa del portal lo que se alcanza desde donde va puesto', () => {
+  const lugar = PORTAL.indexOf(ANCLA_EN_EL_PORTAL);
+  assert.ok(lugar > 0, 'portal.js ya no trae la línea junto a la que va el bloque');
+  const alAlcance = nombresAlAlcance(PORTAL, lugar);
+  const faltan = nombresQueVienenDeFuera(MODULO).filter((nombre) => !DEL_NAVEGADOR.includes(nombre) && !alAlcance.has(nombre));
+  assert.deepEqual(faltan, [], 'el bloque usa nombres que ahí no existen: ' + faltan.join(', '));
 });

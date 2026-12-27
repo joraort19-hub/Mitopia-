@@ -84,7 +84,7 @@ class LaHoja(unittest.TestCase):
         boton = re.search(r'\.musica263\{([^}]*)\}', cambios.recurso('paisaje.css')).group(1)
         self.assertIn('font:600 .82rem var(--red)', boton)
         self.assertIn('padding:2px 12px', boton)
-        self.assertIn('.musica263::after{content:"";position:absolute;inset:-9px', cambios.recurso('paisaje.css'))
+        self.assertIn('.musica263::after{content:"";position:absolute;inset:-8px -6px -12px}', cambios.recurso('paisaje.css'))
 
 
 class LaNoticia(unittest.TestCase):

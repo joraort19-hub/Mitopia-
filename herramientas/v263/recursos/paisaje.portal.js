@@ -9,8 +9,9 @@
    Aquí va lo que decide el portal: qué tierra y cuántas capas le tocan a la página, la preferencia y el botón.
 
    Del portal usa: p (busca un elemento), z (document), _ (tipo de página), R (parámetros de la dirección), ae (las
-   preferencias), T (lo guardado en el navegador), Ye (el sonido del portal, dueño del contexto de audio), tierra()
-   (la tierra de un mapa), TI (la tabla de tierras) y $tt (sus nombres).
+   preferencias), T (lo guardado en el navegador), Ye (el sonido del portal, dueño del contexto de audio), $ti (la
+   tierra del mapa que se está viendo) y $tt (los nombres de las tierras). Solo eso: lo demás del portal vive dentro
+   de otros bloques y desde aquí no se alcanza (lo vigila pruebas/paisaje_portal.test.mjs).
    Fuente: herramientas/v263/recursos/paisaje.portal.js */
 
 /* Qué tema le toca a una página y qué tan adentro está, sin página: se prueba suelto.
@@ -29,10 +30,16 @@ function $paisajeDe(pagina, deLaPagina, lugar, tierras, recordada) {
 
 function $paisaje() {
   var GUION = "paisaje-sonoro.js", PREFERENCIAS = "mitopia_pref", RECORDADA = "mitopia_tierra_sonora";
+  var MUNDO = "central";                      // el tema del mapa del mundo, que no es de ninguna tierra
   var GESTOS = ["pointerdown", "keydown"];     // los navegadores solo dejan sonar después de uno
   var que = null, boton = null, pedido = null;
 
   function encendida() { return ae().musica === true; }
+
+  /* La tierra del mapa que se está viendo; en una página que no es un mapa, ninguna. */
+  function delMapa() { return _ === "mapa" ? MUNDO : $ti; }
+
+  function conTema() { return Object.keys($tt).concat(MUNDO); }
 
   function recordada() {
     try { return sessionStorage.getItem(RECORDADA) || ""; } catch (error) { return ""; }
@@ -73,7 +80,7 @@ function $paisaje() {
   }
 
   function pinta() {
-    var si = encendida(), nombre = que.tierra === "central" ? "el mapa del mundo" : $tt[que.tierra];
+    var si = encendida(), nombre = que.tierra === MUNDO ? "el mapa del mundo" : $tt[que.tierra];
     boton.classList.toggle("on", si);
     boton.setAttribute("aria-pressed", si ? "true" : "false");
     boton.textContent = si ? "♪ Música" : "♪ Música (apagada)";
@@ -109,7 +116,7 @@ function $paisaje() {
     /* Al cargar una página, ya pintada por el portal (lo llama el arranque que pone cambios/paisaje.py). */
     empieza: function () {
       if (p(".musica263") || !(window.AudioContext || window.webkitAudioContext)) return;
-      que = $paisajeDe(_, tierra(), R.get("en"), Object.keys(TI), recordada());
+      que = $paisajeDe(_, delMapa(), R.get("en"), conTema(), recordada());
       if (!que) return;
       recuerda(que.tierra);
       ponElBoton();

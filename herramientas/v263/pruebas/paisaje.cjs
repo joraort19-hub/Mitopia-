@@ -20,8 +20,14 @@ const DEDO = 40;                              // pixeles que debe medir lo que s
 const fallas = [];
 const revisa = (condicion, queSeEsperaba) => { if (!condicion) fallas.push(queSeEsperaba); };
 
-/** Corre en cada página antes que el sitio: todo lo que va a las bocinas pasa también por un medidor (window.__oido). */
+/**
+ * Corre en cada página antes que el sitio: todo lo que va a las bocinas pasa también por un medidor (window.__oido).
+ * El mapa del mundo y el de la Isla traen su ambiente (olas, pájaros), que va por las mismas bocinas: aquí se apaga,
+ * para que lo único que pueda sonar sea la música.
+ */
 function ponElOido() {
+  const guardadas = JSON.parse(localStorage.getItem('mitopia_pref') || '{}');
+  localStorage.setItem('mitopia_pref', JSON.stringify({ ...guardadas, ambiente: false }));
   const conecta = AudioNode.prototype.connect, medidores = new Map();
   AudioNode.prototype.connect = function (destino, ...resto) {
     if (destino instanceof AudioDestinationNode) {
@@ -143,6 +149,8 @@ async function conCuenta(navegador) {
 async function enCelularYDeVisita(navegador) {
   const abierta = await abrePagina(navegador, MUNDO.pagina, { ancho: 390, alto: 844, celular: true, antes: ponElOido });
   const { pagina } = abierta;
+  // El portal pinta la página antes de mostrarla: hasta entonces nada de ella se puede tocar.
+  await pagina.waitForSelector(BOTON, { state: 'visible', timeout: 8000 }).catch(() => { /* lo dice la revisión de abajo */ });
   const medidas = await pagina.evaluate((selector) => {
     const b = document.querySelector(selector);
     if (!b) return null;

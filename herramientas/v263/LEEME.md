@@ -65,13 +65,18 @@ Correr un paso dos veces deja lo mismo que correrlo una. **El servidor no cambia
   el de la Isla si aún no pasó por ninguna.
 - **En las páginas de juego y de Aventura el portal calla:** ahí el tema lo lleva el juego, para que no suenen dos.
 - **En los juegos la música sigue como estaba:** encendida de inicio, con su botón de sonido y el menú de pausa.
-- **El «Ambiente» de los mapas** (viento, mar, campanas) es otra cosa y no cambia: tiene su propio botón.
+- **El «Ambiente» de los mapas** (viento, mar, campanas) es otra cosa y no cambia: tiene su propio botón. Tampoco
+  cambia el ambiente de página que ya había (olas en el mapa del mundo, pájaros en la Isla): suena junto con la
+  música, y la prueba de navegador lo apaga para medir solo la música.
+- **El bloque del portal solo usa lo que alcanza.** Va al nivel principal de `portal.js`; las tablas de tierras
+  del ambiente (`TI`, `tierra()`) viven dentro de otro bloque y desde ahí no existen. Por eso la tierra de la
+  página sale de `$ti` y `$tt`. Una prueba con Node revisa que el bloque no use ningún nombre fuera de su alcance.
 
 ## Pruebas
 
 ```
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"     # el paso sobre un portal de muestra y el del sitio, la noticia y la versión
-node --test pruebas/*.test.mjs                                      # qué tema y cuántas capas le tocan a cada página
+node --test pruebas/*.test.mjs                                      # qué tema le toca a cada página y que el bloque solo use lo que alcanza
 NODE_PATH=/opt/node-tools/node_modules node pruebas/paisaje.cjs     # navegador: el botón, la preferencia y lo que suena en un mapa, un lugar y un juego
 ```
 
