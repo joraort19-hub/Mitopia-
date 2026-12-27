@@ -1,0 +1,34 @@
+{
+ "nota": "El sendero de cada Aventura sobre el mapa de su tierra. Los niveles están en herramientas/juegos3d/src/datos/aventuras.json; aquí va lo que es de la página: pagina (el archivo), molde (una página de juego de esa tierra, de donde sale el marco con su tema), nombre y descripcion (el título de la página y lo que dice al compartirla), tierra (cómo se llama) y enElMapa (la página de su mapa, donde va el botón de entrada), mapa (la ilustración que ya está en el sitio: imagen, tamanos para srcset, chico para el recuadro del Salón, y ancho y alto en px), paradas (el centro de cada nivel sobre el mapa, en px de esas medidas, en orden) y portadaDelDuelo (la ilustración del guardián que ya está en el sitio: imagen y tamanos).",
+ "isla": {
+  "pagina": "aventura-isla.html",
+  "molde": "juego-vuelohada.html",
+  "nombre": "Aventura de la Isla",
+  "descripcion": "Diez niveles por la Isla del Gran Árbol y un duelo con su guardián",
+  "tierra": "Isla del Gran Árbol",
+  "enElMapa": "isla.html",
+  "mapa": {
+   "imagen": "img/isla.webp",
+   "tamanos": "img/isla-480.webp 480w, img/isla.webp 960w, img/isla-2x.webp 1920w",
+   "ancho": 960,
+   "alto": 720,
+   "chico": "img/isla-480.webp"
+  },
+  "paradas": [
+   [505, 595],
+   [650, 590],
+   [710, 455],
+   [770, 240],
+   [575, 215],
+   [400, 215],
+   [240, 290],
+   [100, 400],
+   [270, 560],
+   [430, 400]
+  ],
+  "portadaDelDuelo": {
+   "imagen": "img/tenderos22/arbol-800.webp",
+   "tamanos": "img/tenderos22/arbol-800.webp 800w, img/tenderos22/arbol-1600.webp 1600w"
+  }
+ }
+}
