@@ -5,6 +5,7 @@
 // con la partida: «Otra vez» puede arrancar una nueva sin recargar la página.
 //
 // Una partida puede traer un reto (ver reto.js): una meta que, al lograrse o perderse, la termina antes de tiempo.
+// En un nivel de Aventura solo la termina perderla: lograda la meta, se sigue jugando por puntos hasta el final.
 // Con reto no hay vidas: la partida se gana o se pierde por su meta, y un golpe solo cuesta lo que la meta diga.
 import { THREE } from './nucleo.js';
 import { Criatura } from './kit.js';
@@ -30,7 +31,8 @@ export function premioPorPuntos(puntos, meta) {
 
 /**
  * @param {object} c contexto: { id, motor, datos, modulo, texPet, duracion (segundos o null), alTerminar(resultado) }
- *   y, para una partida con meta: reto ({ tipo, cuanto }, ver reto.js) y breve (true si dura pocos segundos)
+ *   y, para una partida con meta: reto ({ tipo, cuanto }, ver reto.js), breve (true si dura pocos segundos) y
+ *   nivel (lo propio de un nivel de Aventura: su pista fija y lo que cada juego necesite; ver datos/aventuras.json)
  *   `alTerminar` recibe { motivo, puntos, mitopuntos, extra } y, si había reto, reto: { logrado, sobra (segundos) }
  */
 export function creaPartida(c) {
@@ -44,6 +46,7 @@ export function creaPartida(c) {
   const duracion = c.duracion ?? meta.tiempo ?? null;
   const reto = c.reto ? creaReto(c.reto) : null;
   let golpesQueParaLaFuerza = GOLPES_QUE_PARA_LA_FUERZA[talento.de('fuerza')], faltaParaEstela = 0;
+  let metaCelebrada = false;   // en un nivel de Aventura, la meta ya se logró y se sigue jugando por puntos
 
   const J = {
     id: c.id, m, son: m.son, hud: m.hud, ent: m.ent, escena: m.escena, camara: m.camara, cine: m.cine, part: m.particulas,
@@ -51,6 +54,7 @@ export function creaPartida(c) {
     talento,            // con qué talento entra la criatura y cuánto cuenta en este juego (ver talentos.js)
     reto,               // la meta de esta partida, o null: una partida normal se juega por puntos (ver reto.js)
     breve: c.breve === true, // dura pocos segundos (un piso de la Escalada): el juego entra en acción sin calentamiento
+    nivel: c.nivel ?? null,  // la pista fija de un nivel de Aventura, o null: una partida normal arma la suya al azar
     puntos: 0,
     vidas: reto ? null : meta.vidas ?? null,
     restante: duracion == null ? null : duracion + SEGUNDOS_DE_MEMORIA[talento.de('memoria')],
@@ -234,11 +238,21 @@ export function creaPartida(c) {
     },
   };
 
-  /** Pinta lo que se lleva del reto y, si ya se logró o se perdió, termina la partida ahí mismo. */
+  /**
+   * Pinta lo que se lleva del reto. Perderlo termina la partida ahí mismo, y lograrlo también, salvo en un nivel
+   * de Aventura: ahí la meta se celebra y se sigue jugando hasta el final de la pista o del reloj, porque las
+   * estrellas que faltan se ganan por puntos y todos deben tener el mismo trecho para juntarlos.
+   */
   function revisaElReto() {
     if (!J.jugando) return;
     if (reto.tipo !== 'sinChocar') m.hud.avanceDelReto(reto.avance);
-    if (reto.decidido) J.fin(reto.logrado ? 'meta' : undefined);
+    if (reto.perdido) { J.fin(); return; }
+    if (!reto.logrado) return;
+    if (!J.nivel) { J.fin('meta'); return; }
+    if (metaCelebrada) return;
+    metaCelebrada = true;
+    m.son.fx('racha');
+    m.hud.aviso('¡Meta lograda!', 'oro');
   }
   return J;
 }

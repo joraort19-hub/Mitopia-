@@ -1,0 +1,194 @@
+{
+  "nota": "Aventuras por tierra: los 10 niveles de cada tierra. Por nivel: juego, titulo, di (la meta, como se le dice al jugador), pide (estrellas de la tierra que hay que juntar para que se abra; los niveles que piden lo mismo forman un tramo), reto (ver src/reto.js), estrellas (puntos que piden la segunda y la tercera), segundos (si el juego no trae pista con largo propio) y pista (lo fijo del nivel; cada juego lee lo suyo: recorrido y cuenta en los de carrera, ver src/plantillas/recorrido.js; tablero y especies en el memorama; estrellas y segundaPelota en la pelota; rival en el duelo). premios: Mitopuntos que da el portal por cada estrella nueva y por vencer al guardián la primera vez.",
+  "premios": { "porEstrella": 1000, "porGuardian": 10000 },
+  "tierras": {
+    "isla": {
+      "titulo": "Aventura de la Isla del Gran Árbol",
+      "guardian": { "nombre": "Monedita", "retrato": "img/tenderos22/arbol-retrato.webp" },
+      "niveles": [
+        {
+          "juego": "vuelohada", "titulo": "Primer vuelo", "di": "Llega a la meta sin chocar",
+          "pide": 0, "reto": { "tipo": "sinChocar" }, "estrellas": [230, 330],
+          "pista": {
+            "recorrido": {
+              "rapidez": 12, "cada": 14,
+              "filas": [
+                "... .*. ...",
+                "... ... ...",
+                "... 1.. ...",
+                "... ..* ...",
+                "... .1. ...",
+                "..* ... ...",
+                "... ... ..2",
+                ".o. ... ...",
+                "... ... ...",
+                "1.. .*. ...",
+                "... 2.2 ...",
+                "... ... .*.",
+                ".1. ... ...",
+                "... ... o..",
+                "... .2. ...",
+                "... *.. ..."
+              ]
+            }
+          }
+        },
+        {
+          "juego": "memoplaza", "titulo": "Parejas de la plaza", "di": "Encuentra las 3 parejas",
+          "pide": 0, "reto": { "tipo": "aciertos", "cuanto": 3 }, "segundos": 30, "estrellas": [460, 540],
+          "pista": {
+            "especies": ["pelusi", "zig", "mono"],
+            "tablero": { "columnas": 3, "filas": 2, "camara": 0.7, "reparto": [0, 1, 2, 2, 0, 1] }
+          }
+        },
+        {
+          "juego": "rebotecoco", "titulo": "Cabecitas", "di": "Logra 8 rebotes",
+          "pide": 0, "reto": { "tipo": "aciertos", "cuanto": 8 }, "segundos": 30, "estrellas": [140, 190],
+          "pista": {}
+        },
+        {
+          "juego": "vuelohada", "titulo": "Aros de luz", "di": "Pasa por 6 aros de luz",
+          "pide": 4, "reto": { "tipo": "pasos", "cuanto": 6 }, "estrellas": [400, 470],
+          "pista": {
+            "cuenta": "aro",
+            "recorrido": {
+              "rapidez": 13, "cada": 13,
+              "filas": [
+                "... .o. ...",
+                "... 1.. ...",
+                "... ... ..o",
+                "... .2. ...",
+                "o.. ... ...",
+                "... ..1 ...",
+                "... .o. ...",
+                "1.. ... ..2",
+                "... ... .o.",
+                ".1. ... ...",
+                "... *.. ...",
+                "... ... 2..",
+                "..o ... ...",
+                "... .1. ...",
+                "... o.. ...",
+                "... ... ...",
+                "... 2.2 ...",
+                "... .o. ...",
+                "... ... 1..",
+                ".*. ... ...",
+                "... ..o ...",
+                "... .*. ..."
+              ]
+            }
+          }
+        },
+        {
+          "juego": "memoplaza", "titulo": "Seis parejas", "di": "Encuentra las 6 parejas",
+          "pide": 4, "reto": { "tipo": "aciertos", "cuanto": 6 }, "segundos": 50, "estrellas": [900, 1100],
+          "pista": {
+            "especies": ["aeris", "croac", "gordis", "kipo", "draco", "pelusi"],
+            "tablero": { "columnas": 4, "filas": 3, "camara": 0.85, "reparto": [0, 3, 1, 5, 4, 2, 0, 4, 1, 5, 3, 2] }
+          }
+        },
+        {
+          "juego": "rebotecoco", "titulo": "Que no toque el pasto", "di": "Logra 6 rebotes seguidos",
+          "pide": 4, "reto": { "tipo": "racha", "cuanto": 6 }, "segundos": 40, "estrellas": [230, 370],
+          "pista": { "estrellas": [[-3, 5], [3, 6], [0, 4.5], [-4.5, 6.5], [4.5, 5]] }
+        },
+        {
+          "juego": "vuelohada", "titulo": "Lluvia de Mitopuntos", "di": "Junta 40 Mitopuntos antes de la meta",
+          "pide": 10, "reto": { "tipo": "pasos", "cuanto": 40 }, "estrellas": [650, 700],
+          "pista": {
+            "cuenta": "premio",
+            "recorrido": {
+              "rapidez": 14.5, "cada": 12,
+              "filas": [
+                "... .*. ...",
+                "... 1.. ...",
+                "... ..* ...",
+                "... .2. ...",
+                "..* ... ...",
+                "... ... 1..",
+                ".*. ... ...",
+                "... ..2 ...",
+                "*.. ... ...",
+                "... 1.. ...",
+                "... *.. ...",
+                ".2. ... ...",
+                "... ... *..",
+                "... .1. ...",
+                "... ... .*.",
+                "... ... 2..",
+                "... ... ..*",
+                "... .1. ...",
+                "... ..* ...",
+                "..2 ... ...",
+                "... .*. ...",
+                "1.. ... ..1",
+                ".*. ... ...",
+                "... 2.2 ...",
+                "... .*. ...",
+                "... ... .2.",
+                "... *.. ...",
+                "... ..* ..."
+              ]
+            }
+          }
+        },
+        {
+          "juego": "memoplaza", "titulo": "Memoria de campeón", "di": "Encuentra las 8 parejas",
+          "pide": 10, "reto": { "tipo": "aciertos", "cuanto": 8 }, "segundos": 70, "estrellas": [1200, 1550],
+          "pista": {
+            "especies": ["zig", "mono", "aeris", "croac", "gordis", "kipo", "draco", "pelusi"],
+            "tablero": { "columnas": 4, "filas": 4, "camara": 1, "reparto": [3, 0, 6, 1, 5, 2, 7, 4, 1, 7, 3, 5, 6, 4, 0, 2] }
+          }
+        },
+        {
+          "juego": "rebotecoco", "titulo": "Lluvia de estrellas", "di": "Toca 5 estrellas con la pelota",
+          "pide": 10, "reto": { "tipo": "pasos", "cuanto": 5 }, "segundos": 45, "estrellas": [400, 540],
+          "pista": { "segundaPelota": 15, "estrellas": [[0, 5], [-3.5, 5.5], [3.5, 5.5], [-1.5, 6.5], [2, 4.5], [-5, 5], [5, 6]] }
+        },
+        {
+          "juego": "dueloisla", "titulo": "Duelo con Monedita", "di": "Llega a la meta antes que Monedita",
+          "pide": 18, "reto": { "tipo": "pasos", "cuanto": 1 }, "estrellas": [580, 750],
+          "pista": {
+            "rival": 1.05,
+            "recorrido": {
+              "rapidez": 14, "cada": 12,
+              "filas": [
+                "... .o. ...",
+                "... 1.. ...",
+                "... ..o ...",
+                "... .2. ...",
+                "..o ... ...",
+                "1.. ... ...",
+                ".o. ... ...",
+                "... ..1 ...",
+                "... o.. ...",
+                ".2. ... ...",
+                "... ... o..",
+                "... .1. ...",
+                "... ... .o.",
+                "... ... 2..",
+                "... ... ..o",
+                "... .*. ...",
+                "... ..o ...",
+                "..1 ... ...",
+                "... .o. ...",
+                "... 2.2 ...",
+                ".o. ... ...",
+                "... 1.. ...",
+                "o.. ... ...",
+                "... ... .1.",
+                "... o.. ...",
+                "... ..2 ...",
+                "... .o. ...",
+                "1.. ... ..2",
+                "... ... .o.",
+                "... .*. ..."
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -17,7 +17,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 #h-talento img{width:4.6vmin;height:4.6vmin;display:block}
 /* la meta de la partida (un piso de la Escalada): la frase y, debajo, la barra de lo que se lleva */
 #h-reto{flex-direction:column;align-items:stretch;gap:.7vmin;border-radius:3vmin;border-color:#ffd23f;padding:.9vmin 2.2vmin 1.1vmin;font-size:3.6vmin}
-#h-reto i{display:block;height:1.5vmin;border-radius:99px;background:rgba(74,53,82,.16);overflow:hidden}
+#h-reto i{display:block;position:relative;height:1.5vmin;border-radius:99px;background:rgba(74,53,82,.16);overflow:hidden}
+#h-reto i u{position:absolute;top:0;bottom:0;width:1.1vmin;margin-left:-.55vmin;border-radius:99px;background:#7a4fd8;transition:left .2s}
 #h-reto i b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd23f,#ff9f43);transform-origin:left center;transform:scaleX(0);transition:transform .2s}
 .con-reto #h-pts{display:none}
 #h-pant,#h-son,#h-pausa{position:absolute;top:2.2%;pointer-events:auto;width:7.5vmin;height:7.5vmin;border-radius:50%;border:.5vmin solid #fff;background:rgba(255,255,255,.85);font:700 4vmin Fredoka,sans-serif;color:#7a4fd8;cursor:pointer;box-shadow:0 .6vmin 0 rgba(74,53,82,.25)}
@@ -77,7 +78,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 .foto{display:block;position:relative;margin:1.5vmin auto;width:46vmin;max-width:100%;border:.8vmin solid #fff;border-radius:2.4vmin;overflow:hidden;box-shadow:0 .8vmin 0 rgba(74,53,82,.2);transform:rotate(-2deg)}
 .foto img{display:block;width:100%;max-height:38vmin;object-fit:cover}
 .foto span{position:absolute;right:1vmin;bottom:1vmin;background:rgba(255,255,255,.92);border-radius:99px;padding:.4vmin 1.6vmin;font-size:2.4vmin;font-weight:700;color:#7a4fd8}
-@media (prefers-reduced-motion:reduce){.chip.late,#h-racha[data-nivel="3"],.dado-btn{animation:none}}
+@media (prefers-reduced-motion:reduce){.chip.late,#h-racha[data-nivel="3"],.dado-btn,.tarjeta .estrellas .si{animation:none}}
 /* tablero */
 .panel-t{position:absolute;pointer-events:auto}
 .dado-btn{font:700 5vmin Fredoka,sans-serif;color:#fff;background:linear-gradient(#ffb36b,#ff7a5c);border:.7vmin solid #fff;border-radius:3vmin;padding:1.6vmin 4.5vmin;box-shadow:0 1vmin 0 #c2493a;cursor:pointer;animation:late 1.2s infinite}
@@ -126,3 +127,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1530;font-family:Fr
 .tarjeta button.esc-opcion.doble{background:linear-gradient(#fff,#ffeef6);border-color:#ff6fa5;box-shadow:0 .8vmin 0 #d94d86}
 .tarjeta button.esc-opcion.doble b{color:#c2307a}
 .tarjeta .detalle{font-size:4.6vmin;font-weight:700;color:#7a4fd8}
+.tarjeta .estrellas{margin:.6vmin 0;font-size:9.5vmin;line-height:1;letter-spacing:1.2vmin}
+.tarjeta .estrellas i{font-style:normal;color:#ded6ea}
+.tarjeta .estrellas .si{display:inline-block;color:#ffc21f;text-shadow:0 .4vmin 0 #e08a00;animation:estrella-ganada .5s both}
+.tarjeta .estrellas .si:nth-child(2){animation-delay:.18s}
+.tarjeta .estrellas .si:nth-child(3){animation-delay:.36s}
+@keyframes estrella-ganada{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.25)}100%{transform:scale(1)}}

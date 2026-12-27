@@ -1,7 +1,8 @@
 // Mitopía · retos: una meta concreta para una partida corta («junta 5 estrellas», «llega sin chocar»).
 //
 // Una partida normal no tiene reto: se juega por puntos hasta que se acaba el tiempo. Con reto, la partida termina
-// en cuanto la meta se logra o se vuelve imposible. Lo usan los pisos de la Escalada del Gran Árbol.
+// en cuanto la meta se logra o se vuelve imposible. Lo usan los pisos de la Escalada del Gran Árbol y los niveles
+// de Aventura; en un nivel, lograr la meta no termina la partida (ver partida.js).
 //
 // Este archivo no depende del motor: lo cargan igual el juego y las pruebas de Node.
 

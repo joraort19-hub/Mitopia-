@@ -6,7 +6,7 @@ export const espera = (ms) => new Promise((resuelve) => setTimeout(resuelve, ms)
 const ESQUELETO = `
 <div class="hud-sup">
   <div class="chip" id="h-marcha" hidden></div>
-  <div class="chip" id="h-reto" hidden><span></span><i><b></b></i></div>
+  <div class="chip" id="h-reto" hidden><span></span><i><b></b><u hidden></u></i></div>
   <div class="chip" id="h-pts"><i>★</i><b>0</b></div>
   <div class="chip racha" id="h-racha" hidden><i>✦</i><b></b></div>
   <div class="chip" id="h-extra" hidden></div>
@@ -24,6 +24,13 @@ const ESQUELETO = `
 <div id="h-menu" hidden></div>`;
 
 const numero = (n) => Math.floor(n).toLocaleString('es-MX');
+const ESTRELLAS_DE_UN_NIVEL = 3;
+
+/** El renglón de estrellas de un nivel de Aventura: las ganadas, encendidas. */
+function estrellasGanadas(ganadas) {
+  const estrellas = Array.from({ length: ESTRELLAS_DE_UN_NIVEL }, (_, i) => '<i' + (i < ganadas ? ' class="si"' : '') + '>★</i>').join('');
+  return '<p class="estrellas" role="img" aria-label="' + ganadas + ' de ' + ESTRELLAS_DE_UN_NIVEL + ' estrellas">' + estrellas + '</p>';
+}
 const siNo = (valor) => (valor ? 'Sí' : 'No');
 
 export class Hud {
@@ -101,12 +108,14 @@ export class Hud {
 
   /**
    * La meta de la partida (reto.js): la frase y una barra con lo que se lleva. Sin texto, se quita.
-   * Con meta a la vista, el marcador de puntos del juego se guarda: lo que cuenta es la barra.
+   * Con meta a la vista, el marcador de puntos del juego se guarda: lo que cuenta es la barra. `conPuntos` lo deja
+   * (un nivel de Aventura: la meta da la primera estrella y los puntos, las otras dos).
    */
-  reto(texto) {
+  reto(texto, { conPuntos = false } = {}) {
     const chip = this.$('#h-reto');
     chip.hidden = !texto;
-    this.raiz.classList.toggle('con-reto', !!texto);
+    this.raiz.classList.toggle('con-reto', !!texto && !conPuntos);
+    this.rivalEnElReto(null);
     chip.querySelector('span').textContent = texto || '';
     this._avanceVisto = null;
     this.avanceDelReto(0);
@@ -125,6 +134,13 @@ export class Hud {
     if (centesimas === this._avanceVisto) return;
     this._avanceVisto = centesimas;
     this.$('#h-reto b').style.transform = 'scaleX(' + centesimas / 100 + ')';
+  }
+
+  /** Una marca sobre la barra de la meta: por dónde va el rival de un duelo, de 0 a 1. Con null, se quita. */
+  rivalEnElReto(fraccion) {
+    const marca = this.$('#h-reto u');
+    marca.hidden = fraccion == null;
+    if (fraccion != null) marca.style.left = Math.round(1000 * Math.max(0, Math.min(1, fraccion))) / 10 + '%';
   }
 
   // ------------------------------------------------------------ avisos
@@ -234,13 +250,14 @@ export class Hud {
   }
 
   /**
-   * Tarjeta final. `datos`: { titulo, detalle (un renglón bajo el título), puntos (o null), mitopuntos, hasta (bool),
-   * nota, foto (URL o null) }.
+   * Tarjeta final. `datos`: { titulo, detalle (un renglón bajo el título), estrellas (de 0 a 3, en un nivel de
+   * Aventura), puntos (o null), mitopuntos, hasta (bool), nota, foto (URL o null) }.
    * @param {() => void} alRepetir «Jugar otra vez»
    */
   tarjetaFinal(datos, alRepetir) {
     const partes = ['<div class="tarjeta fin"><b>' + datos.titulo + '</b>'];
     if (datos.detalle) partes.push('<p class="detalle">' + datos.detalle + '</p>');
+    if (datos.estrellas != null) partes.push(estrellasGanadas(datos.estrellas));
     if (datos.foto) partes.push('<a class="foto" download="mitopia-foto.jpg" href="' + datos.foto + '" title="Guardar la foto"><img alt="Foto de tu partida" src="' + datos.foto + '"><span>Guardar foto</span></a>');
     if (datos.puntos != null) partes.push('<p class="pts">' + numero(datos.puntos) + ' puntos</p>');
     if (datos.mitopuntos > 0) partes.push('<p class="mp"><span class="moneda"></span> ' + (datos.hasta ? 'hasta ' : '') + numero(datos.mitopuntos) + ' Mitopuntos</p>');

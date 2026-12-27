@@ -6,13 +6,16 @@
 //            el jugador pidió entrar sin talento, `sinTalento`
 //   juego → «fin»    al terminar, con puntos, Mitopuntos y el talento que contó en la partida ('' si ninguno)
 //            La Escalada agrega `escalada`: { dia, pisos, registro }, lo que el servidor repite para validarla.
-// Demo: ?j=<juego>&demo y, a gusto, mudo, rapido, esp, vin, sintalento, dur (segundos) y, en la Escalada, dia (AAAA-MM-DD)
-//       u orden (juegos separados por comas).
+// Un nivel de Aventura: el portal agrega a «jugar» `aventura`: { tierra, nivel } y el juego contesta en «fin» con
+//            `aventura`: { tierra, nivel, estrellas }; los Mitopuntos de un nivel los da el portal, por estrella nueva.
+// Demo: ?j=<juego>&demo y, a gusto, mudo, rapido, esp, vin, sintalento, dur (segundos), nivel (<tierra>-<número>, un
+//       nivel de Aventura) y, en la Escalada, dia (AAAA-MM-DD) u orden (juegos separados por comas).
 // Estados de una partida: preparando → intro (portada viva) → jugando ⇄ pausa → fin → otra partida.
 import { Motor, espera } from './nucleo.js';
 import { texCriatura } from './kit.js';
 import { tomaFoto } from './motor/foto.js';
 import { creaPartida } from './partida.js';
+import { nivelDeAventura } from './aventura/nivel.js';
 
 const JUEGOS = {
   vuelohada: () => import('./juegos/vuelohada.js'), memoplaza: () => import('./juegos/memoplaza.js'), rebotecoco: () => import('./juegos/rebotecoco.js'),
@@ -26,12 +29,17 @@ const JUEGOS = {
   memorama: () => import('./juegos/memorama.js'), asteroides: () => import('./juegos/asteroides.js'), dunas: () => import('./juegos/dunas.js'),
   tablero: () => import('./tablero/tablero.js'),
   escalada: () => import('./escalada/escalada.js'),
+  dueloisla: () => import('./aventura/duelo-isla.js'),
 };
 
 const DURACION_DE_PORTADA = 3400; // milisegundos que se ve el título sobre el escenario (un toque lo salta)
 const ESPERA_ANTES_DE_LA_FOTO = 1200;
 const NOTA_DE_PREMIO = 'El premio se suma si te quedan partidas con premio hoy.';
 const NOTA_DE_VISITA = 'Juegas de visita. Crea tu cuenta gratis para ganar Mitopuntos y guardar tus récords.';
+const NOTA_DE_NIVEL = 'Cada estrella nueva te da Mitopuntos.';
+const NOTA_DE_NIVEL_DE_VISITA = 'Juegas de visita. Crea tu cuenta gratis para guardar tus estrellas.';
+const NIVEL_EN_LA_DIRECCION = /^([a-z]+)-(\d+)$/;   // ?nivel=isla-3
+const ORDINAL_DE_LA_ESTRELLA = ['primera', 'segunda', 'tercera'];
 
 const parametros = new URLSearchParams(location.search);
 const id = JUEGOS[parametros.get('j')] ? parametros.get('j') : 'trineo';
@@ -65,6 +73,21 @@ function esperaJugar() {
   });
 }
 
+/** Lo que la tarjeta final de un nivel dice de la estrella que sigue a las `ganadas`. */
+function loQuePideLaSiguiente(nivel, ganadas) {
+  if (ganadas === 0) return 'La primera estrella se gana al lograr la meta.';
+  const puntos = nivel.puntosDeLaSiguiente(ganadas);
+  if (puntos == null) return '¡Las tres estrellas de este nivel!';
+  return 'La ' + ORDINAL_DE_LA_ESTRELLA[ganadas] + ' estrella pide ' + puntos.toLocaleString('es-MX') + ' puntos.';
+}
+
+/** El nivel de Aventura que se pidió jugar: lo dice el portal en «jugar» o, en la demostración, la dirección. */
+function nivelPedido(datos) {
+  if (enPortal) return datos.aventura || null;
+  const escrito = NIVEL_EN_LA_DIRECCION.exec(parametros.get('nivel') || '');
+  return escrito ? { tierra: escrito[1], nivel: +escrito[2] } : null;
+}
+
 /**
  * Lo que la demostración y las pruebas le pueden pedir a un juego hecho de otros juegos (la Escalada). Dentro del
  * portal no vale nada de esto: ahí todos juegan con las mismas reglas.
@@ -87,14 +110,18 @@ function falla(texto) {
   publico.error = texto;
 }
 
-/** Lleva las partidas sucesivas de un juego: la primera y cada «Jugar otra vez». */
+/**
+ * Lleva las partidas sucesivas de un juego: la primera y cada «Jugar otra vez».
+ * Con `nivel` (ver aventura/nivel.js) cada partida es ese nivel de Aventura: pista fija, meta y estrellas.
+ */
 class Sesion {
-  constructor(motor, modulo, datos, texPet) {
+  constructor(motor, modulo, datos, texPet, nivel = null) {
     this.m = motor;
     this.modulo = modulo;
     this.meta = modulo.meta || {};
     this.datos = datos;
     this.texPet = texPet;
+    this.nivel = nivel;
     this.J = null;
     this.logica = null;
     this.turno = 0; // cada partida tiene su turno: lo que una anterior dejó a medias se descarta
@@ -113,7 +140,7 @@ class Sesion {
   }
 
   async nueva() {
-    const m = this.m, meta = this.meta;
+    const m = this.m, meta = this.meta, nivel = this.nivel;
     const turno = ++this.turno, sigue = () => turno === this.turno;
     const esLaPrimera = turno === 1;
     if (this.J) this.J.cancela();
@@ -128,7 +155,9 @@ class Sesion {
 
     const J = creaPartida({
       id, motor: m, datos: this.datos, modulo: this.modulo, texPet: this.texPet,
-      duracion: parametros.has('dur') ? +parametros.get('dur') : null,
+      duracion: nivel ? nivel.segundos : parametros.has('dur') ? +parametros.get('dur') : null,
+      reto: nivel ? nivel.reto : null,
+      nivel: nivel ? nivel.pista : null,
       alTerminar: (resultado) => this.termina(J, resultado, sigue),
     });
     this.J = publico.J = J;
@@ -145,7 +174,8 @@ class Sesion {
     if (!meta.sinIntro) {
       this.estado('intro');
       m.cine.enfoca();
-      m.hud.portada(meta.titulo, meta.ayuda, J.talento.loQueHace());
+      if (nivel) m.hud.portada('Nivel ' + nivel.numero + ' · ' + nivel.titulo, nivel.di, J.talento.loQueHace());
+      else m.hud.portada(meta.titulo, meta.ayuda, J.talento.loQueHace());
       const toque = new Promise((resuelve) => m.ent.on((evento) => { if (evento.tipo === 'toque' || evento.tipo === 'tecla') resuelve(); }));
       await Promise.race([espera(parametros.has('rapido') ? 200 : DURACION_DE_PORTADA), toque]);
       if (!sigue()) return;
@@ -154,6 +184,7 @@ class Sesion {
       await m.hud.cuenta(m.son, sigue);
       if (!sigue()) return;
     }
+    if (nivel) m.hud.reto(nivel.di, { conPuntos: true });
     J.jugando = true;
     this.estado('jugando');
     m.hud.botonDePausa(!meta.sinPausa, () => this.pausa());
@@ -183,16 +214,19 @@ class Sesion {
 
   /** Cierre de cine: la criatura celebra (o se entristece), la cámara se le acerca y sale la tarjeta con su foto. */
   async termina(J, resultado, sigue) {
-    const m = this.m, meta = this.meta;
+    const m = this.m, meta = this.meta, nivel = this.nivel;
     const { motivo, puntos, mitopuntos } = resultado;
-    const loLogro = motivo === 'meta', completo = loLogro || motivo === 'tiempo';
-    publico.fin = { puntos, mitopuntos };
+    // Un nivel se gana por su meta; una partida normal que llega al final del reloj también está completa.
+    const loLogro = nivel ? resultado.reto.logrado : motivo === 'meta', completo = loLogro || (!nivel && motivo === 'tiempo');
+    const estrellas = nivel ? nivel.estrellas({ logrado: loLogro, puntos }) : null;
+    publico.fin = nivel ? { puntos, mitopuntos: 0, estrellas } : { puntos, mitopuntos };
     this.estado('fin');
     m.son.alto();
     m.son.fx(loLogro ? 'gana' : 'fin');
     m.hud.botonDePausa(false);
     m.hud.racha(0);
     m.hud.ayuda('');      // la indicación de cómo jugar no acompaña al cierre
+    if (nivel) { m.hud.reto(''); m.hud.extra(''); }
 
     const estrella = J.protagonista;
     if (estrella) {
@@ -208,6 +242,17 @@ class Sesion {
     if (!sigue()) return;
 
     const deVisita = this.datos.visita === true;      // el portal lo dice cuando quien juega no tiene cuenta
+    const talento = J.talento.grado > 0 ? J.talento.id : '';
+    if (nivel) {
+      m.hud.tarjetaFinal({
+        titulo: loLogro ? '¡Nivel superado!' : '¡Casi! Inténtalo otra vez',
+        estrellas, puntos, mitopuntos: 0,
+        nota: [loQuePideLaSiguiente(nivel, estrellas), deVisita ? NOTA_DE_NIVEL_DE_VISITA : enPortal ? NOTA_DE_NIVEL : ''].filter(Boolean).join(' '),
+        foto: this.foto,
+      }, () => this.nueva());
+      avisaAlPortal({ tipo: 'fin', juego: id, puntos, mitopuntos: 0, talento, aventura: { tierra: nivel.tierra, nivel: nivel.numero, estrellas } });
+      return;
+    }
     m.hud.tarjetaFinal({
       titulo: loLogro ? '¡Lo lograste!' : '¡Fin del juego!',
       puntos: meta.sinPuntos ? null : puntos,
@@ -216,7 +261,7 @@ class Sesion {
       nota: deVisita ? NOTA_DE_VISITA : enPortal ? meta.notaFin || NOTA_DE_PREMIO : '',
       foto: this.foto,
     }, () => (meta.recargaAlRepetir ? location.reload() : this.nueva()));
-    avisaAlPortal({ tipo: 'fin', juego: id, puntos, mitopuntos, talento: J.talento.grado > 0 ? J.talento.id : '', ...resultado.extra });
+    avisaAlPortal({ tipo: 'fin', juego: id, puntos, mitopuntos, talento, ...resultado.extra });
   }
 }
 
@@ -240,6 +285,8 @@ async function arranca() {
   botonDeSonido.onclick = () => { sonido.on = !sonido.on; pintaSonido(); };
   pintaSonido();
 
+  const pedido = nivelPedido(datos), nivel = pedido ? nivelDeAventura(pedido) : null;
+  if (pedido && (!nivel || nivel.juego !== id)) { falla('Ese nivel de Aventura no existe.'); return; }
   const texPet = await texCriatura(datos, datos.pet && datos.pet.species);
   // Un juego lleva sus partidas con `Sesion`; uno hecho de otros juegos (la Escalada) trae su propio director.
   const sesion = modulo.dirige
@@ -247,7 +294,7 @@ async function arranca() {
       motor, datos, texPet, juegos: JUEGOS, publico, enPortal, avisaAlPortal, falla,
       opciones: enPortal ? {} : opcionesDeDemostracion(),
     })
-    : new Sesion(motor, modulo, datos, texPet);
+    : new Sesion(motor, modulo, datos, texPet, nivel);
   publico.terminar = () => sesion.J && sesion.J.fin();
   motor.bucle((dt, tiempo) => sesion.cuadro(dt, tiempo));
   await sesion.nueva();
