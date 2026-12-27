@@ -8,6 +8,7 @@ const CADA = { alInicio: 1.0, minimo: 0.35 };  // segundos entre un blanco y el 
 const TIEMPO_DE_SALIDA = 0.17;                 // lo que tarda en esconderse al acabarse su vida
 const PUNTOS_BASE = 10;
 const BONO_MAXIMO_DE_RACHA = 15;
+const VIDA_TRAS_MUDARSE = 0.75;                // un blanco que se muda de lugar se queda menos tiempo que la primera vez
 
 // Lo que cambia cada talento, por grado: [sin talento, activo, mejorado] (ver talentos.js).
 const TOLERANCIA_CON_SUERTE = [1, 1.35, 1.6];  // suerte: el toque vale aunque caiga más lejos del blanco
@@ -24,9 +25,18 @@ const _centro = new THREE.Vector3();
  *   buenos, malos: [{ crear(J), anima(blanco, dt, t, asomo), datos(J), alturaClic, pts, color, alTocar(J, blanco) }]
  *   especial: uno de premio mayor · probMalo · vida (segundos a la vista) · sep (segundos entre blancos)
  *   multiples: a veces salen dos juntos · tolerancia: qué tan cerca hay que tocar · sonido, forma: del acierto
- *   alTocar(J, evento): en cada toque, haya dado o no · update(J, dt, t)
+ *   update(J, dt, t, mesa)
  *
- * Cada blanco es { o, def, malo, lugar, base, edad, vida, tocado, desdeTocado, ...datos }.
+ * Para la regla propia de cada juego:
+ *   alTocar(J, evento, mesa): en cada toque, antes de ver si dio en un blanco. Si devuelve true, el toque era para
+ *     otra cosa del juego (un frasco, una palanca) y no cuenta como fallo
+ *   alAcertar(J, blanco, mesa): se tocó un blanco bueno · alFallar(J, mesa): el toque no dio en nada o dio en uno malo
+ *   seMuda(J, blanco): a un blanco se le acabó el tiempo sin que lo tocaran y hay un lugar libre: ¿brinca ahí en
+ *     vez de esconderse? Si devuelve true, brinca. Cada blanco se muda una sola vez
+ *   bot(): a dónde tocaría el jugador automático de las pruebas por la regla propia, o nada
+ * `mesa` es lo que el juego puede usar del molde: { vivos, acierta(blanco), blancoBajo(rayo) }.
+ *
+ * Cada blanco es { o, def, malo, lugar, base, edad, vida, tocado, desdeTocado, seMudo, valePor, ...datos }.
  */
 export function blancos(J, cfg) {
   const m = J.m, escena = J.escena;
@@ -80,8 +90,10 @@ export function blancos(J, cfg) {
   function acierta(blanco) {
     const posicion = blanco.o.position;
     blanco.tocado = true;
+    // La regla del juego va antes del acierto: si con él se logra la meta de la partida, termina ahí y ya no sumaría.
+    if (cfg.alAcertar) cfg.alAcertar(J, blanco, mesa);
     J.acierto();
-    J.sumar((blanco.def.pts ?? PUNTOS_BASE) + Math.min(BONO_MAXIMO_DE_RACHA, J.racha * 2), _centro.copy(posicion).setY(posicion.y + 1));
+    J.sumar(((blanco.def.pts ?? PUNTOS_BASE) + Math.min(BONO_MAXIMO_DE_RACHA, J.racha * 2)) * (blanco.valePor ?? 1), _centro.copy(posicion).setY(posicion.y + 1));
     J.son.fx(blanco.def === cfg.especial ? 'brillo' : (cfg.sonido || 'pop'));
     J.part.emite(_centro.setY(posicion.y + 0.6), { color: blanco.def.color || ['#ffd23f', '#ffffff'], n: 14, vel: 4, forma: cfg.forma || 'estrella' });
     yo.apretar(0.7);
@@ -99,23 +111,42 @@ export function blancos(J, cfg) {
 
   function toca(nx, ny) {
     const blanco = blancoBajo(m.rayo(nx, ny).ray);
-    if (!blanco) { J.fallo(); return; }
-    if (!blanco.malo) {
+    if (blanco && !blanco.malo) {
       acierta(blanco);
       if (alcanceDeLaFuerza > 0) alcanzaALosVecinos(blanco);
       return;
     }
-    blanco.tocado = true;
-    J.golpe(blanco.o.position);
-    if (blanco.def.alTocar) blanco.def.alTocar(J, blanco);
+    if (blanco) {
+      blanco.tocado = true;
+      J.golpe(blanco.o.position);
+      if (blanco.def.alTocar) blanco.def.alTocar(J, blanco);
+    } else J.fallo();
+    if (cfg.alFallar) cfg.alFallar(J, mesa);
   }
 
+  /** Un blanco al que se le acabó el tiempo brinca a otro lugar, si el juego lo pide y hay dónde. */
+  function seMudo(blanco) {
+    if (blanco.seMudo || !cfg.seMuda) return false;
+    const lugar = lugarLibre();
+    if (!lugar || !cfg.seMuda(J, blanco)) return false;
+    blanco.seMudo = true;
+    blanco.lugar = lugar;
+    blanco.base.set(...lugar);
+    blanco.o.position.copy(blanco.base);
+    blanco.edad = 0;
+    blanco.vida *= VIDA_TRAS_MUDARSE;
+    return true;
+  }
+
+  const mesa = { vivos, acierta, blancoBajo };
   J.ent.on((evento) => {
     if (evento.tipo !== 'toque' || !J.jugando) return;
+    if (cfg.alTocar && cfg.alTocar(J, evento, mesa) === true) return;
     toca(evento.nx, evento.ny);
-    if (cfg.alTocar) cfg.alTocar(J, evento);
   });
   J.bot = () => {
+    const propio = cfg.bot && cfg.bot();
+    if (propio) return propio;
     const blanco = vivos.find((v) => !v.tocado && !v.malo && v.edad > 0.12 && v.edad < v.vida);
     return blanco && { p: blanco.o.position.clone().setY(blanco.o.position.y + alturaDeToque(blanco)) };
   };
@@ -141,6 +172,7 @@ export function blancos(J, cfg) {
           if (queda <= 0) { retira(blanco.o); vivos.splice(i, 1); }
           continue;
         }
+        if (blanco.edad > blanco.vida && seMudo(blanco)) continue;
         // «asomo» va de 0 a 1 al aparecer y vuelve a 0 al esconderse.
         const entrando = Math.min(1, blanco.edad * 6);
         const saliendo = blanco.edad > blanco.vida ? Math.max(0, 1 - (blanco.edad - blanco.vida) * 6) : 1;
@@ -149,7 +181,7 @@ export function blancos(J, cfg) {
         else blanco.o.scale.setScalar(Math.max(0.001, asomo));
         if (blanco.edad > blanco.vida + TIEMPO_DE_SALIDA) { retira(blanco.o); vivos.splice(i, 1); }
       }
-      if (cfg.update) cfg.update(J, dt, t);
+      if (cfg.update) cfg.update(J, dt, t, mesa);
     },
   };
 }

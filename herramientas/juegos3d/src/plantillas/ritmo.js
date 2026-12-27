@@ -1,4 +1,7 @@
 // Mitopía · molde de ritmo: las notas bajan por cuatro carriles y se tocan al llegar a su círculo.
+//
+// Cada juego trae además su regla propia (un redoble, dulces que brincan de carril): el molde le deja preparar la
+// canción, mover sus notas y decidir qué pasa con un acierto o con un toque sin nota (ver `ritmo`).
 import { THREE } from '../nucleo.js';
 import { ambiente, malla, toon, brillante } from '../kit.js';
 import { comparte, retira } from '../motor/recursos.js';
@@ -38,8 +41,15 @@ function componeCancion(duracion, tiempoPorNota) {
 /**
  * @param {object} J la partida
  * @param {object} cfg bpm, vel (unidades por segundo), notas (cuatro frecuencias), timbre, colores, pista (color),
- *   crearNota(carril, J), golpeSonido(J, carril), amigo (textura de una criatura que acompaña), ambiente, extraEscena(J),
+ *   crearNota(carril, J, nota), golpeSonido(J, carril), amigo (textura de una criatura que acompaña), ambiente, extraEscena(J),
  *   update(J, dt, t): efectos propios del juego en cada cuadro
+ *   La regla propia del juego:
+ *     preparaCancion(notas): antes de empezar, marca o cambia las notas ({ momento, carril, … }; el carril es donde se tocan)
+ *     mueveNota(nota, falta, carriles): en cada cuadro, mueve la figura de una nota a la que le faltan `falta` segundos
+ *       (ya viene puesta en su carril); `carriles` son las x de los cuatro
+ *     alAcertar(J, nota): al tocar bien una nota
+ *     alTocarEnVano(J, carril, punto): un toque sin nota; si devuelve true, no rompe la racha
+ *     bot(J): para las pruebas, qué carril tocar cuando no pasa ninguna nota (o null)
  */
 export function ritmo(J, cfg) {
   const m = J.m, escena = J.escena;
@@ -70,6 +80,7 @@ export function ritmo(J, cfg) {
   if (cfg.amigo) { amigo = J.criatura(cfg.amigo, 1.6); amigo.g.position.set(5, 0, -1.5); }
 
   const notas = componeCancion((J.restante || 60) - 1, tiempoPorNota);
+  if (cfg.preparaCancion) cfg.preparaCancion(notas);
   const creaNota = cfg.crearNota || ((carril) => malla('esfera', toon(colores[carril], { emisivo: colores[carril], intensidad: 0.3 }), [0, 0, 0], 0.42));
   let inicio = null, pendientes = notas.length, tiempos = 0;
   const reloj = () => (inicio == null ? -99 : m.tiempo - inicio);
@@ -89,8 +100,14 @@ export function ritmo(J, cfg) {
       const d = Math.abs(nota.momento - ahora);
       if (d < diferencia) { diferencia = d; cercana = nota; }
     }
-    if (!cercana) { J.fallo(); J.son.nota(180, 0, 0.12, 'square', 0.05); return; }
+    if (!cercana) {
+      if (cfg.alTocarEnVano && cfg.alTocarEnVano(J, carril, _punto.set(CARRILES[carril], 0.5, 0))) return;
+      J.fallo();
+      J.son.nota(180, 0, 0.12, 'square', 0.05);
+      return;
+    }
     cierra(cercana);
+    if (cfg.alAcertar) cfg.alAcertar(J, cercana);
     J.acierto();
     const perfecto = diferencia < ventana.perfecto;
     J.sumar((perfecto ? PUNTOS.perfecto : PUNTOS.bien) + Math.min(PUNTOS.bonoMaximoDeRacha, J.racha));
@@ -108,11 +125,14 @@ export function ritmo(J, cfg) {
   });
   J.ayuda('Toca cada carril cuando la nota llegue al círculo (o usa ← ↓ ↑ →)', 6);
 
-  // Para las pruebas: tocar el carril de la nota que está pasando por su círculo.
+  // Para las pruebas: tocar el carril de la nota que está pasando por su círculo; sin nota, lo que pida la regla del juego.
+  const toqueEnElCarril = (carril) => ({ x: ((carril + 0.5) / CARRILES.length) * m.ancho, y: m.alto * 0.6 });
   J.bot = () => {
     const ahora = reloj();
     const nota = notas.find((candidata) => !candidata.lista && !candidata.perdida && Math.abs(candidata.momento - ahora) < OIDO_DEL_BOT);
-    return nota ? { x: ((nota.carril + 0.5) / CARRILES.length) * m.ancho, y: m.alto * 0.6 } : null;
+    if (nota) return toqueEnElCarril(nota.carril);
+    const carril = cfg.bot ? cfg.bot(J) : null;
+    return carril == null ? null : toqueEnElCarril(carril);
   };
 
   return {
@@ -123,8 +143,9 @@ export function ritmo(J, cfg) {
         if (nota.lista) continue;
         const z = -(nota.momento - ahora) * rapidez;
         if (z < Z_DE_APARICION) break; // las notas van en orden: las siguientes tampoco se ven aún
-        if (!nota.o) { nota.o = creaNota(nota.carril, J); escena.add(nota.o); }
+        if (!nota.o) { nota.o = creaNota(nota.carril, J, nota); escena.add(nota.o); }
         nota.o.position.set(CARRILES[nota.carril], 0.45, z);
+        if (cfg.mueveNota) cfg.mueveNota(nota, nota.momento - ahora, CARRILES);
         nota.o.rotation.y += dt * 2;
         if (!nota.perdida && ahora - nota.momento > ventana.perdida) {
           nota.perdida = true;
