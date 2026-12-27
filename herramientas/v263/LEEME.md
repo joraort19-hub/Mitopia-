@@ -17,7 +17,12 @@ en el LEEME de `../juegos3d`):
 - la mascota se ve completa en los 27 (en 8 quedaba cortada, fuera de cuadro o tapada) y en Gol de héroe el
   balón espera a la vista;
 - en Luciérnagas y Fantasmas ningún blanco nace ni vuela fuera de la pantalla;
-- el letrero de ayuda de abajo dobla a dos renglones en pantallas angostas.
+- el letrero de ayuda de abajo dobla a dos renglones en pantallas angostas, y nada lo tapa (en Saltos de héroe lo
+  tapaba la barra de carga);
+- de pie ya no se asoma el borde del mundo: el cielo pintado del Trineo se desvanece hacia la bóveda y a la Torre
+  del castillo no se le ve la base;
+- los avisos que flotan al centro ya no pisan el marcador, y en los dos memoramas la sombra de un árbol ya no cae
+  sobre las cartas.
 
 `node ../juegos3d/prueba/encuadre.cjs` vigila todo eso.
 

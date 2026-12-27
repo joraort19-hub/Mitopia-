@@ -6,11 +6,15 @@
 // Cada juego trae además su regla propia (una criatura buscada, un viento que cambia cartas de lugar): el molde le
 // avisa de lo que pasa y le deja pedir cosas por medio de `mesa` (ver `memoria`).
 import { THREE } from '../nucleo.js';
-import { ambiente, elige, malla, suaviza, toon, texCanvas } from '../kit.js';
+import { ambiente, azar, elige, malla, suaviza, toon, texCanvas, COPA_DE_ARBOL } from '../kit.js';
+import { daSombraEn } from '../motor/sombra.js';
 
 // El tablero breve: 3 parejas para una partida de segundos, con la cámara más cerca (`camara` es fracción de la distancia).
 const TABLERO = { completo: { columnas: 4, filas: 4, camara: 1 }, breve: { columnas: 3, filas: 2, camara: 0.7 } };
 const CARTA = { ancho: 1.5, alto: 1.9, grueso: 0.08, separacion: 0.28 };
+// Los árboles que rodean la mesa: cuántos, por dónde (a cada lado, y de fondo a frente), a qué altura va su pie y
+// cuántos lugares se le buscan a cada uno antes de dejarlo sin plantar.
+const ARBOLEDA = { arboles: 8, lado: [5.5, 9], fondo: [-6, 6], pie: -0.4, intentos: 12 };
 const PAUSA_AL_COMPARAR = 0.52;
 const PRONTITUD_AL_MUDARSE = 7;           // qué tan aprisa llega una carta a su lugar nuevo
 const PUNTOS = { pareja: 100, porRacha: 20, porSegundoRestante: 8 };
@@ -88,6 +92,38 @@ function texturaDelDorso() {
     g.textBaseline = 'middle';
     g.fillText('M', 128, 168);
   });
+}
+
+/** Lo que ocupan en el suelo las cartas del tablero completo: ahí no debe caer la sombra de ningún adorno. */
+function zonaDeCartas() {
+  const { columnas, filas } = TABLERO.completo;
+  return {
+    medioAncho: (columnas * (CARTA.ancho + CARTA.separacion) - CARTA.separacion) / 2,
+    medioFondo: (filas * (CARTA.alto + CARTA.separacion) - CARTA.separacion) / 2,
+  };
+}
+
+/**
+ * Planta los árboles que rodean la mesa, cada uno donde su sombra no cae sobre las cartas: una carta en sombra se
+ * lee peor. Del lado del sol eso los deja más lejos de la mesa; si a uno no se le halla lugar, no se planta.
+ * Se llama desde `extraEscena`, con el sol del ambiente ya puesto.
+ * @param {'bola'|'palmera'} tipo el árbol de `arbol` que se planta: de él salen las medidas de su copa
+ * @param {[number, number]} tamanos del más chico al más grande
+ * @param {(tamano: number) => THREE.Object3D} crea hace un árbol de ese tamaño
+ */
+export function arboleda(J, tipo, tamanos, crea) {
+  const cartas = zonaDeCartas(), copa = COPA_DE_ARBOL[tipo], sol = J.m.sol && J.m.sol.position;
+  for (let i = 0; i < ARBOLEDA.arboles; i++) {
+    const tamano = azar(...tamanos), lado = elige([-1, 1]);
+    for (let intento = 0; intento < ARBOLEDA.intentos; intento++) {
+      const x = lado * azar(...ARBOLEDA.lado), z = azar(...ARBOLEDA.fondo);
+      if (daSombraEn(cartas, sol, { x, z, alto: copa.alto * tamano, alcance: copa.alcance * tamano })) continue;
+      const arbol = crea(tamano);
+      arbol.position.set(x, ARBOLEDA.pie, z);
+      J.escena.add(arbol);
+      break;
+    }
+  }
 }
 
 /**

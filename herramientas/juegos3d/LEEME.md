@@ -68,6 +68,10 @@ portal/            guiones antiguos que generaron las páginas juego-*.html (ya 
   su lugar (`vuelo: [x, y]`) y también eso cuenta.
 - **La mascota mira a la pantalla.** El títere gira sobre su eje para dar la cara a la cámara y, cuando la
   cámara lo mira desde arriba (Calaveritas), se inclina hacia ella: de pie y de canto se vería aplastado.
+- **Lo que adorna no tapa lo que se lee.** Ni con su sombra: los árboles de los memoramas se plantan con
+  `arboleda()` (molde de memoria), que busca para cada uno un lugar donde su sombra no caiga sobre las cartas
+  (`motor/sombra.js` hace la cuenta con el sol del ambiente y las medidas de `COPA_DE_ARBOL`). En el marcador,
+  los avisos del centro nacen debajo de las fichas, lleven uno o dos renglones, y al subir no las pisan.
 - **Lo repetido va por lote.** Una malla hecha con `malla()` que use una figura de `G` y un material guardado
   (`toon`, `brillante`) se dibuja junto con sus iguales en una sola llamada. Un material que se anima se pide con
   `unico: true`; si el objeto tiene muchas piezas, se funden con `fundidas()`.
@@ -384,13 +388,25 @@ del aparato, y en un celular de pie lo de los lados se quedaba fuera. `motor/pan
   lo que se podía tocar en 4:3 se puede tocar en cualquier celular de pie. El juego no se entera: sigue moviendo
   su trípode y `Cine` aplica la apertura a la vista.
 
-De pie se ve más cielo y más suelo que en 4:3. Un telón pintado no alcanza a cubrirlo, así que el del cielo se
-desvanece arriba y deja ver la bóveda, que lleva ahí su mismo color (`cieloConAuroraViva`, en `firmas/aurora.js`).
-El letrero de ayuda de abajo dobla a dos renglones en vez de salirse.
+De pie se ve más cielo y más suelo que en 4:3: la cámara llega a ver más del doble hacia arriba y hacia abajo.
+Lo que en 4:3 terminaba fuera de cuadro ahí se asoma, así que:
+
+- Un telón pintado no alcanza a cubrirlo: el del cielo se desvanece arriba y deja ver la bóveda, que lleva ahí
+  su mismo color (`cieloConAuroraViva`, en `firmas/aurora.js`).
+- Lo que no debe tener fin va con la cámara, como la bóveda: la torre de «Torre del castillo» no tiene base ni
+  punta que se le pueda ver.
+- Lo que nace o se retira fuera de la vista se cuenta con la pantalla más alta, no con la de 4:3 (`FUERA_DE_VISTA`
+  en `juegos/ascenso.js`).
+
+El letrero de ayuda de abajo dobla a dos renglones en vez de salirse. Lo que un juego ponga al pie de la pantalla
+(una barra de fuerza o de carga) va a la altura `SOBRE_LA_AYUDA` de `motor/hud.js`, que libra el letrero también
+cuando dobla.
 
 Un juego nuevo se compone para 4:3 y se mira también de pie (`node prueba/mira.cjs <juego> --ancho 390 --alto 844`).
 `node prueba/encuadre.cjs` lo vigila en los 27: abre cada uno en 4:3 y en un celular de pie y falla si la
-mascota no se ve entera o si el jugador automático quiere tocar algo que quedó fuera de la pantalla.
+mascota no se ve entera, si algo tapa el letrero de ayuda, si un aviso pisa el marcador o si el jugador automático
+quiere tocar algo que quedó fuera de la pantalla. Lo que la prueba no ve (un borde del mundo que se asoma) se busca a ojo en sus capturas:
+`--capturas <carpeta>`.
 
 ## Compilar
 
@@ -419,7 +435,7 @@ node prueba/escalada.cjs                  # una escalada guiada de 9 pisos: regl
 node prueba/escalada.cjs --pisos          # los 27 pisos de verdad: el bot de cada juego intenta su meta (--intentos N)
 node prueba/aventura.cjs isla             # los 10 niveles de una Aventura, cada uno tres veces con el bot de su juego
 node prueba/reglas.cjs                    # los 17 juegos de molde, hasta ver actuar la regla propia de cada uno
-node prueba/encuadre.cjs                  # los 27 en 4:3 y en celular de pie: mascota entera y nada jugable fuera de cuadro
+node prueba/encuadre.cjs                  # los 27 en 4:3 y en celular de pie: mascota entera, ayuda a la vista y nada jugable fuera de cuadro
 node prueba/sonido.cjs                    # los 27 con el sonido encendido: el tema de su tierra suena, avanza y no satura
 npm run prueba                            # talentos, retos, Escalada, Aventuras, música y pantalla, sin navegador
 npm run revisa                            # nombres sin definir o sin usar en src/ y prueba/ (unos segundos)

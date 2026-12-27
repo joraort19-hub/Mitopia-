@@ -1,8 +1,9 @@
 // Isla del Gran Árbol · Memorama de la plaza (con las criaturas de Mitopía)
-import { memoria, caraImagen } from '../plantillas/memoria.js';
+import { memoria, arboleda, caraImagen } from '../plantillas/memoria.js';
 import { ESPECIES, NOMBRES, nube, arbol, azar, elige, malla, texImagen, toon } from '../kit.js';
 import { follaje, hojasQueCaen, pradera } from '../firmas/granarbol.js';
 export const meta = { titulo: 'Memorama de la plaza', ayuda: 'Encuentra las parejas de criaturas de Mitopía. ¡Mientras más rápido, más puntos! El letrero dice a quién se busca: su pareja vale más.', tiempo: 75, factor: 9, tope: 30000, musica: 'isla' };
+const ARBOLES = { tamanos: [1, 1.6], copas: ['#5cc98a', '#ff8fc5', '#7fd17f'], tronco: '#8a5a3c' };
 const PRADO = { centro: [0, -0.6, 0], medidas: [30, 0.4, 30], color: '#9ee39b', suelo: -0.4 };
 /** La regla propia de la plaza: «Se busca». El letrero pide a una criatura y, mientras la pide, su pareja vale más. */
 const SE_BUSCA = { bono: 120, chispas: { color: ['#ffd23f', '#ffffff'], n: 22, vel: 4.5, forma: 'estrella' } };
@@ -45,6 +46,8 @@ export async function iniciar(J) {
       J.escena.add(malla('cil', toon(PRADO.color), PRADO.centro, PRADO.medidas, false));
       pradera(J, { matas: 3000, x: [-14, 14], z: [-12, 8], libre: juntoALaMesa, suelo: PRADO.suelo });
       caen = hojasQueCaen(J, { porSegundo: 3, x: [-13, -6], z: [-6, 4], altura: [3, 6] });
-      for (let i = 0; i < 6; i++) { const n = nube(azar(1.5, 2.5)); n.position.set(azar(-20, 20), azar(-3, -1), azar(-25, -12)); J.escena.add(n); } for (let i = 0; i < 8; i++) { const a = arbol('bola', follaje(elige(['#5cc98a', '#ff8fc5', '#7fd17f'])), '#8a5a3c', azar(1, 1.6)); a.position.set(elige([-1, 1]) * azar(5.5, 9), -0.4, azar(-6, 6)); J.escena.add(a); } },
+      for (let i = 0; i < 6; i++) { const n = nube(azar(1.5, 2.5)); n.position.set(azar(-20, 20), azar(-3, -1), azar(-25, -12)); J.escena.add(n); }
+      arboleda(J, 'bola', ARBOLES.tamanos, (tamano) => arbol('bola', follaje(elige(ARBOLES.copas)), ARBOLES.tronco, tamano));
+    },
   });
 }

@@ -1,6 +1,6 @@
 // Oasis Espejismo · Memorama del oasis
-import { memoria, caraDibujo } from '../plantillas/memoria.js';
-import { arbol, azar, elige, malla } from '../kit.js';
+import { memoria, arboleda, caraDibujo } from '../plantillas/memoria.js';
+import { arbol, malla } from '../kit.js';
 import { aguaDelOasis, arenaConViento } from '../firmas/oasis.js';
 export const meta = { titulo: 'Memorama del oasis', ayuda: 'Las arenas del oasis esconden tesoros por pares. Encuéntralos antes de que se acabe el tiempo. Ojo con el viento: cada tanto cambia dos cartas de lugar.', tiempo: 75, factor: 9, tope: 30000, musica: 'oasis' };
 const D = {
@@ -13,6 +13,9 @@ const D = {
   sol: (g) => { g.fillStyle = '#ff9f1c'; for (let i = 0; i < 12; i++) { g.save(); g.rotate(i * 0.52); g.fillRect(-8, -95, 16, 40); g.restore(); } g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(0, 0, 55, 0, 7); g.fill(); },
   lampara: (g) => { g.fillStyle = '#c9a227'; g.beginPath(); g.ellipse(0, 20, 70, 30, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(60, 15); g.lineTo(100, -10); g.lineTo(65, 30); g.fill(); g.fillRect(-12, -20, 24, 20); g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(100, -20, 12, 0, 7); g.fill(); },
 };
+const PALMERAS = { tamanos: [1.2, 1.8], copa: '#3fae7a', tronco: '#a8703a' };
+const ARENA = { centro: [0, -0.6, 0], medidas: [30, 0.4, 30] };
+const OJO_DE_AGUA = { centro: [0, -0.45, -9], medidas: [5, 0.2, 2.5] };
 /** La regla propia del oasis: el viento. Cada tanto sopla y dos cartas boca abajo cambian de lugar, a la vista de todos. */
 const VIENTO = { primero: 7, cada: 9, arena: { color: ['#f3cf86', '#ffffff'], n: 14, vel: 3, sube: 1.5, vida: 0.7, tam: 0.28 } };
 
@@ -40,6 +43,10 @@ export function iniciar(J) {
     caras, mesa: '#f3cf86', chispas: ['#ffd23f', '#ff9f1c', '#fff'],
     update: (_, dt, t, mesa) => sopla(dt, mesa),
     ambiente: { cielo: ['#57b8ff', '#ffe3b0', '#ffd08a'], niebla: '#ffe1b3', cerca: 18, lejos: 60, sol: 0xfff0c0 },
-    extraEscena: (J) => { for (let i = 0; i < 8; i++) { const a = arbol('palmera', '#3fae7a', '#a8703a', azar(1.2, 1.8)); a.position.set(elige([-1, 1]) * azar(5.5, 9), -0.4, azar(-6, 6)); J.escena.add(a); } const s = malla('cil', arenaConViento().material, [0, -0.6, 0], [30, 0.4, 30], false); J.escena.add(s); const ag = malla('cil', aguaDelOasis(), [0, -0.45, -9], [5, 0.2, 2.5], false); J.escena.add(ag); },
+    extraEscena: (J) => {
+      arboleda(J, 'palmera', PALMERAS.tamanos, (tamano) => arbol('palmera', PALMERAS.copa, PALMERAS.tronco, tamano));
+      J.escena.add(malla('cil', arenaConViento().material, ARENA.centro, ARENA.medidas, false));
+      J.escena.add(malla('cil', aguaDelOasis(), OJO_DE_AGUA.centro, OJO_DE_AGUA.medidas, false));
+    },
   });
 }

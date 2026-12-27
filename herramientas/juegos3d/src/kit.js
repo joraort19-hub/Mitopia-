@@ -193,6 +193,11 @@ export function arbol(tipo = 'pino', c1 = '#5cc98a', c2 = '#8a5a3c', s = 1) {
   else if (tipo === 'dulce') { g.children[0].material = toon('#fff'); g.add(malla('esfera', copa, [0, 1.5 * s, 0], [0.9 * s, 0.9 * s, 0.25 * s])); g.add(malla('toro', toon('#fff'), [0, 1.5 * s, 0.05 * s], [0.6 * s, 0.6 * s, 0.6 * s])); }
   return g;
 }
+/**
+ * La copa de cada árbol de `arbol`, por unidad de tamaño: a qué altura abre y hasta dónde alcanza a la redonda.
+ * Con eso se sabe por dónde cae su sombra (`motor/sombra.js`). Si cambia la figura de un árbol, cambia aquí.
+ */
+export const COPA_DE_ARBOL = Object.freeze({ bola: { alto: 1.6, alcance: 1.3 }, palmera: { alto: 2.4, alcance: 1.75 } });
 export function roca(color = '#a99bb8', s = 1) { const r = malla('dodeca', toon(color), [0, 0.4 * s, 0], [s, 0.75 * s, s * 0.9]); r.rotation.set(Math.random(), Math.random() * 3, 0); return r; }
 export function cristal(color = '#8fd3ff', s = 1, brilla = 0.6) {
   const g = new THREE.Group();
