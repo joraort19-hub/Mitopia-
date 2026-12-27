@@ -17,6 +17,8 @@ ANCHO_CON_RATON = 1000                                                # de aquí
 # El rincón de avisos (v27.4) se esconde entero: si solo se vaciara, sacaría los que están en la fila.
 APARTA_LOS_AVISOS = '''() => { document.querySelectorAll('.dlg').forEach(ventana => ventana.remove());
   const rincon = document.querySelector('#rincon-avisos'); if (rincon) rincon.style.display = 'none'; }'''
+# Mientras una página se funde en la siguiente (`@view-transition`), el navegador no le pasa los toques a ninguna de las dos.
+YA_SE_FUNDIO = "() => !document.getAnimations().some(({ effect }) => (effect.pseudoElement || '').startsWith('::view-transition'))"
 # La hora del día que ve la página, fija, para probar el día y la noche sin esperar a que anochezca.
 HORA_FIJA = 'Date.prototype.getHours = function () { return %d; };'
 
@@ -63,6 +65,7 @@ class Aparato:
 
     async def se_asienta(self, espera_ms: int = 900) -> None:
         await self.pagina.wait_for_timeout(espera_ms)
+        await self.pagina.wait_for_function(YA_SE_FUNDIO)
         await self.pagina.evaluate(APARTA_LOS_AVISOS)
 
     async def toca(self, selector: str, con_texto: str | None = None) -> None:

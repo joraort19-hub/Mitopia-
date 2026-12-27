@@ -1448,8 +1448,8 @@ var restaura=function(){if(vuelto246)return;var t="";try{t=(performance.getEntri
   if(t==="navigate"){var q=new URLSearchParams(location.search),u=o.__ult;if(!((q.has("aviso")||vuelve247)&&u&&u.p===location.pathname&&Date.now()-u.ts<2e4&&u.v))return;v=u.v;var av=p("#aviso");av&&!av.hidden&&av.classList.add("flota247")}
   else if(t!=="reload"&&t!=="back_forward")return;else v=o[posK()];if(!v)return;y=typeof v==="number"?v:v.y;if(!(y>0))return;if(v.r){var e=busca246(v.r);
   /* v24.7: si arriba apareció algo nuevo (tu listón, una receta) el camino cambia: se busca el mismo elemento por su texto dentro del mismo bloque, el más cercano a donde estaba */
-  if(!(e&&firma246(e)===v.f)&&v.f){e=null;var r0=typeof v.r[0]==="string"?z.getElementById(v.r[0].slice(1)):z.body,ul=v.r[v.r.length-1],tg=ul&&typeof ul!=="string"?ul[0].split(".")[0]:"";if(r0&&tg){var mj=1e9;[].forEach.call(r0.getElementsByTagName(tg),function(c){if(firma246(c)===v.f){var d=Math.abs(arriba246(c)-v.t-y);d<mj&&(mj=d,e=c)}})}}
-  if(e&&firma246(e)===v.f&&isFinite(v.t)){var y2=Math.round(arriba246(e)-v.t);isFinite(y2)&&(y=Math.max(0,y2))}}meta246=y;scrollTo(0,y);
+  var enSuLugar=e;if(!(e&&firma246(e)===v.f)&&v.f){e=null;var r0=typeof v.r[0]==="string"?z.getElementById(v.r[0].slice(1)):z.body,ul=v.r[v.r.length-1],tg=ul&&typeof ul!=="string"?ul[0].split(".")[0]:"";if(r0&&tg){var mj=1e9;[].forEach.call(r0.getElementsByTagName(tg),function(c){if(firma246(c)===v.f){var d=Math.abs(arriba246(c)-v.t-y);d<mj&&(mj=d,e=c)}})}}
+  e=e||enSuLugar;if(e&&$mismoSalvoLaCuenta(v.f||"",firma246(e))&&isFinite(v.t)){var y2=Math.round(arriba246(e)-v.t);isFinite(y2)&&(y=Math.max(0,y2))}}meta246=y;scrollTo(0,y);
   addEventListener("load",function(){toco246||Math.abs(scrollY-meta246)<=2||scrollTo(0,meta246)},{once:!0})};
 /* se muestra cuando ya está todo: las letras (Fredoka, Comic Neue) y el catálogo de objetos (puestos, tiendas), que llega después */
 var listo=function(){var hecho=0,fin=function(){if(hecho)return;hecho=1;try{restaura()}catch(e){}z.documentElement.classList.remove("cargando245")},esp=[],f=z.fonts;
@@ -4270,6 +4270,13 @@ function $enlaceQueLleva(enlace, aqui) {
   }
   var sinAncla = function (direccion) { return direccion.origin + direccion.pathname + direccion.search; };
   return destino.origin === actual.origin && !(destino.hash && sinAncla(destino) === sinAncla(actual));
+}
+
+/* ¿Es el mismo elemento? Por su texto, sin contar las cifras: el botón que tocaste puede volver con su cuenta cambiada
+   («me gusta»: de 4 a 5). Lo usa el regreso a tu lugar después de una acción (v24.7). */
+function $mismoSalvoLaCuenta(antes, ahora) {
+  var sinCifras = function (texto) { return texto.replace(/\d[\d.,]*/g, "#"); };
+  return sinCifras(antes) === sinCifras(ahora);
 }
 
 function $paginasAlInstante() {
