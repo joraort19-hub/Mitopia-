@@ -2221,3 +2221,17 @@ html.noche .tal-opc b,html.noche .tal-opc small{color:var(--texto)}
   .av-guardian{--lado:54px}
 }
 /* fin aventura261 */
+/* paisaje263 */
+/* Paisaje sonoro (v26.3): el botón de la música, al final del caminito de migas de cada página.
+   Fuente: herramientas/v263/recursos/paisaje.css */
+.musica263{position:relative;margin-left:auto;min-height:0;font:600 .82rem var(--red);line-height:inherit;padding:2px 12px;border-radius:999px;border:2px solid #cdbd9c;background:#fffdf6;color:#4a3a2a;box-shadow:none;cursor:pointer;white-space:nowrap}
+/* El dedo alcanza 40 px de alto sin que el renglón de las migas crezca: una zona invisible alrededor del botón.
+   Se mide desde adentro del borde (2 px). Crece más hacia abajo que hacia arriba: cuando el botón baja a un
+   segundo renglón, arriba le queda una miga a 6 px y no debe pisarla. */
+.musica263::after{content:"";position:absolute;inset:-8px -6px -12px}
+.musica263.on{background:#e7f9ec;border-color:#2fae5f;color:#1f5d36}
+html.noche .musica263{background:#2c2850;border-color:#4a4580;color:#e6e0ff}
+html.noche .musica263.on{background:#1f4a33;border-color:#2fae5f;color:#dff7e6}
+/* La portada no tiene migas: ahí el botón va en su propio renglón, a la derecha. */
+.fila-musica263{display:flex;justify-content:flex-end;margin:0 0 8px}
+/* fin paisaje263 */
