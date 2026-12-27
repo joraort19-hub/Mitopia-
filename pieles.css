@@ -69,7 +69,7 @@ html[data-piel]:not([data-piel=clasico]) .tira>div>button,html[data-piel]:not([d
 #lateral .pl-b{flex:1;display:inline-block;padding:6px 4px;border-radius:10px;background:linear-gradient(var(--p-b1),var(--p-b2));border:2px solid var(--p-bb);color:var(--p-bt);font:700 .78rem var(--red,inherit);text-decoration:none}
 #lateral .pl-activa.pl-vacia p{font-size:.85rem}
 #lateral .elige-piel{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:12px;border:2px dashed var(--p-marco2);background:var(--p-panel);color:inherit;font:600 .82rem var(--red,inherit);cursor:pointer}
-html[data-piel=nevada] #lateral .pl-botones,html[data-piel=nochebuena] #lateral .pl-botones{color:#fff}
+html[data-piel=nevada] #lateral .pl-botones,html[data-piel=nochebuena] #lateral .pl-botones,html[data-piel=nevada] #lateral .elige-piel,html[data-piel=nochebuena] #lateral .elige-piel{color:#fff}
 /* nieve en las orillas de los temas navideños */
 html[data-piel=nevada] #lateral .pl-botones a,html[data-piel=nochebuena] #lateral .pl-botones a,html[data-piel=jengibre] #lateral .pl-botones a{position:relative}
 html[data-piel=nevada] #lateral .pl-botones a:before,html[data-piel=nochebuena] #lateral .pl-botones a:before,html[data-piel=jengibre] #lateral .pl-botones a:before{content:"";position:absolute;left:6px;right:6px;top:-5px;height:9px;border-radius:9px 9px 6px 6px;background:radial-gradient(circle at 20% 100%,#fff 5px,#0000 6px),radial-gradient(circle at 55% 90%,#fff 6px,#0000 7px),radial-gradient(circle at 85% 100%,#fff 5px,#0000 6px),#fff;opacity:.95;box-shadow:0 1px 0 #cfe3ef}
@@ -151,8 +151,6 @@ html.noche .mn-temas button{background:#241b3d;color:#f4eeff}
 .abre22{animation:abre22 .8s cubic-bezier(.2,1.7,.4,1) both}
 @keyframes abre22{0%{transform:scale(.55) rotate(-6deg);opacity:0}60%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.flota22,.abre22{animation:none}}
-/* v23.2 · la criatura que acompaña ya no tapa el menú lateral en pantallas anchas */
-@media (min-width:1100px){#comp.duerme,#comp.asoma,#comp.fija{left:auto;right:18px}#comp.duerme .glo,#comp.asoma .glo,#comp.fija .glo{left:auto;right:6px;text-align:center}#comp.duerme .glo:after,#comp.asoma .glo:after,#comp.fija .glo:after{left:auto;right:18px}}
 /* v23.2 · moneda pintada (no de pixel art) en las ruedas */
 .r22-disco span .moneda{flex:none;width:5.6cqi;height:5.6cqi;filter:drop-shadow(0 0 .4cqi rgba(0,0,0,.55))}
 /* celular256 */
