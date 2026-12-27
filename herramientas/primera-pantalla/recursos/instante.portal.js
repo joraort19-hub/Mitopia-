@@ -1,0 +1,311 @@
+/* Páginas que abren al instante (mejora 5). Mitopía carga una página completa en cada toque; para que se sienta
+   como caminar y no como esperar:
+
+   1. El marco no parpadea. Lo que es igual en todas las páginas (la barra de la cuenta, el listón, la barra del
+      jugador con tu Mitpet y tus Mitopuntos, el menú lateral y la barra de abajo) se guarda al salir de cada página
+      y pref.js lo pone en la siguiente antes del primer cuadro. Aquí se guarda, y al cargar se siembran los
+      retratos, que el portal vuelve a pedir en cada página y tardan un instante en llegar.
+   2. La página siguiente se prepara cuando el dedo toca el enlace: se pide la página y, de lo que trae, las hojas
+      de estilo y las primeras ilustraciones, para que ya estén guardadas cuando abra. Con ratón o teclado, la
+      página se pide desde que pasan por su enlace (lo que el portal ya hacía) y lo demás al bajar el botón. Con el
+      ahorro de datos encendido no se adelanta nada.
+   3. La página anterior se queda a la vista hasta que la nueva está dibujada (lo hace la hoja de estilo,
+      instante.css); mientras, el enlace tocado queda hundido para que se note que el toque sí entró.
+
+   No se dibuja la página siguiente por adelantado: al abrir, cada página cuenta la visita y hace lo que su
+   dirección le pide, y eso solo puede pasar cuando de verdad se abre.
+
+   Del portal usa: p y O (buscan uno o varios elementos), z (document), c (la partida), Y (la criatura activa) y
+   Oe (espera a que la página esté quieta).
+   Fuente: herramientas/primera-pantalla/recursos/instante.portal.js */
+
+var $MARCO = {
+  GUARDADO: "mitopia_marco",                  /* memoria de la pestaña; la lee pref.js antes de pintar */
+  SESION: "mitopia_sesion",                   /* de quién es la partida abierta en este aparato */
+  PARTES: [".barra-piel", "#tira", "#jugador", "#lateral"],
+  BARRA: "#abajo",
+  NITIDEZ: 2,                                 /* los retratos se guardan al doble de su tamaño en pantalla */
+  CALIDAD: 0.9
+};
+
+/* La clave de un retrato del marco: de quién es, con qué cara y de qué tamaño. */
+function $marcoClave(criatura, gesto, lado) {
+  return criatura + "|" + (gesto || "") + "|" + lado;
+}
+
+/* Lo que distingue a una criatura de otra a la vista: todo menos sus necesidades, que cambian a cada rato. */
+function $marcoFirma(criatura) {
+  return criatura ? JSON.stringify(criatura, function (campo, valor) { return campo === "needs" ? undefined : valor; }) : "";
+}
+
+function $marcoFijo() {
+  var RELOJ = "#reloj";                       /* cambia cada segundo: eso no es un cambio del marco */
+  var copias = {};                            /* dirección de un retrato en esta página → su copia en datos */
+  var guardadoPendiente = false;
+
+  function aLaVista(parte) {
+    return !!parte && parte.getClientRects().length > 0;
+  }
+
+  /* Las partes del marco que esta página tiene y dibuja: [[selector, parte], …]. En el celular son menos. */
+  function partes() {
+    return $MARCO.PARTES.map(function (selector) { return [selector, p(selector)]; })
+      .filter(function (par) { return aLaVista(par[1]) && par[1].firstChild; });
+  }
+
+  function retratos(parte) {
+    return O("img[data-criatura]", parte);
+  }
+
+  function retratosDelMarco() {
+    return partes().reduce(function (todos, par) { return todos.concat(retratos(par[1])); }, []);
+  }
+
+  function claveDe(imagen) {
+    return $marcoClave(imagen.dataset.criatura, imagen.dataset.expr, imagen.getAttribute("width"));
+  }
+
+  /* Los retratos del portal son direcciones «blob:», que mueren con la página: aquí se copian a una dirección de
+     datos, que la página siguiente sí puede mostrar. Sin retrato dibujado todavía, no hay copia. */
+  function copia(imagen) {
+    var direccion = imagen.currentSrc || imagen.src;
+    if (!/^blob:/.test(direccion)) return "";
+    if (!copias[direccion] && imagen.complete && imagen.naturalWidth) {
+      var lado = (+imagen.getAttribute("width") || imagen.width) * $MARCO.NITIDEZ, lienzo = z.createElement("canvas");
+      lienzo.width = lienzo.height = lado;
+      try {
+        lienzo.getContext("2d").drawImage(imagen, 0, 0, lado, lado);
+        copias[direccion] = lienzo.toDataURL("image/webp", $MARCO.CALIDAD);
+      } catch (e) {
+        copias[direccion] = "";               /* sin copia, ese retrato llega como siempre */
+      }
+    }
+    return copias[direccion] || "";
+  }
+
+  /* El html de una parte como debe llegar a la página siguiente: con sus retratos en datos y sin menús abiertos. */
+  function htmlDe(parte, retratosGuardados) {
+    var gemela = parte.cloneNode(true), originales = retratos(parte);
+    retratos(gemela).forEach(function (imagen, i) {
+      var guardado = copia(originales[i]);
+      if (guardado) {
+        imagen.setAttribute("src", guardado);
+        retratosGuardados[claveDe(imagen)] = guardado;
+      }
+    });
+    O(".abierto", gemela).forEach(function (abierto) { abierto.classList.remove("abierto"); });
+    O('[aria-expanded="true"]', gemela).forEach(function (boton) { boton.setAttribute("aria-expanded", "false"); });
+    return gemela.innerHTML;
+  }
+
+  /* La barra de abajo viaja sin pestaña encendida: pref.js enciende la de la página a la que llega. */
+  function htmlDeLaBarra(barra) {
+    var gemela = barra.cloneNode(true);
+    O("[aria-current]", gemela).forEach(function (pestana) { pestana.removeAttribute("aria-current"); });
+    O("[aria-expanded]", gemela).forEach(function (boton) { boton.setAttribute("aria-expanded", "false"); });
+    return gemela.innerHTML;
+  }
+
+  function sesion() {
+    try { return localStorage.getItem($MARCO.SESION) || ""; } catch (e) { return ""; }
+  }
+
+  function lee() {
+    try {
+      var marco = JSON.parse(sessionStorage.getItem($MARCO.GUARDADO) || "null");
+      return marco && marco.de === sesion() ? marco : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function guarda() {
+    var marco = { de: sesion(), activa: $marcoFirma(c && Y()), partes: {}, retratos: {} }, barra = p($MARCO.BARRA);
+    guardadoPendiente = false;
+    partes().forEach(function (par) { marco.partes[par[0]] = htmlDe(par[1], marco.retratos); });
+    if (aLaVista(barra)) marco.barra = { html: htmlDeLaBarra(barra), noVa: $barraDeAbajoNoVa() };
+    try {
+      sessionStorage.setItem($MARCO.GUARDADO, JSON.stringify(marco));
+    } catch (e) { /* memoria llena o cerrada: la página siguiente carga como siempre */ }
+  }
+
+  /* El marco se guarda con la página quieta, para que salir de ella no cueste nada; si cambió justo antes de
+     salir (acabas de ganar Mitopuntos), se guarda al salir. */
+  function guardaLuego() {
+    if (guardadoPendiente) return;
+    guardadoPendiente = true;
+    Oe().then(function () { if (guardadoPendiente) guarda(); });
+  }
+
+  function alSalir() {
+    if (guardadoPendiente) guarda();
+  }
+
+  /* Vuelve a guardar cuando el portal redibuja una parte o cuando llega un retrato que faltaba. */
+  function vigilaLosCambios() {
+    var vigia = new MutationObserver(function (cambios) {
+      var cambioElMarco = cambios.some(function (cambio) {
+        var donde = cambio.target.nodeType === 1 ? cambio.target : cambio.target.parentElement;
+        return !(donde && donde.closest(RELOJ));
+      });
+      if (cambioElMarco) guardaLuego();
+    });
+    partes().forEach(function (par) { vigia.observe(par[1], { childList: true, subtree: true }); });
+    retratosDelMarco().forEach(function (imagen) {
+      if (!copia(imagen)) imagen.addEventListener("load", guardaLuego, { once: true });
+    });
+  }
+
+  /* El portal acaba de redibujar el marco y sus retratos llegan un instante después: mientras, se ve el de la página
+     anterior. Si la criatura activa cambió, no se siembra nada. La marca «listo2» es la que la hoja de estilo pide
+     para mostrar un retrato; el portal la vuelve a poner cuando llega el suyo. */
+  function siembra() {
+    var marco = lee();
+    if (!marco || !marco.retratos || marco.activa !== $marcoFirma(c && Y())) return;
+    retratosDelMarco().forEach(function (imagen) {
+      var guardado = marco.retratos[claveDe(imagen)];
+      if (!guardado || imagen.dataset.listo2) return;
+      imagen.src = guardado;
+      imagen.dataset.listo2 = "1";
+    });
+  }
+
+  return {
+    empieza: function () {
+      siembra();
+      addEventListener("load", function () {
+        Oe().then(function () {
+          guarda();
+          vigilaLosCambios();
+        });
+      });
+      addEventListener("pagehide", alSalir);
+    }
+  };
+}
+
+/* De una dirección, la página que hay que preparar: su dirección sin consulta ni ancla, o "" si no es una página de
+   esta misma carpeta, si pide una acción o si es la página donde ya estás. `aqui` es la dirección actual. */
+function $paginaPorPreparar(direccion, aqui) {
+  var destino, actual;
+  try {
+    destino = new URL(direccion, aqui);
+    actual = new URL(aqui);
+  } catch (e) {
+    return "";
+  }
+  var carpeta = function (ruta) { return ruta.slice(0, ruta.lastIndexOf("/") + 1); };
+  if (destino.origin !== actual.origin || !/^https?:$/.test(destino.protocol)) return "";
+  if (!/\.html$/.test(destino.pathname) || carpeta(destino.pathname) !== carpeta(actual.pathname)) return "";
+  if (destino.pathname === actual.pathname || /(^|[?&])accion=/.test(destino.search)) return "";
+  return destino.origin + destino.pathname;
+}
+
+/* ¿Tocar este enlace lleva a otra página de Mitopía en esta misma pestaña? `aqui` es la dirección actual. */
+function $enlaceQueLleva(enlace, aqui) {
+  var destino, actual;
+  if (enlace.target === "_blank" || enlace.hasAttribute("download")) return false;
+  try {
+    destino = new URL(enlace.getAttribute("href"), aqui);
+    actual = new URL(aqui);
+  } catch (e) {
+    return false;
+  }
+  var sinAncla = function (direccion) { return direccion.origin + direccion.pathname + direccion.search; };
+  return destino.origin === actual.origin && !(destino.hash && sinAncla(destino) === sinAncla(actual));
+}
+
+function $paginasAlInstante() {
+  var YENDO = "yendo";                        /* clase del enlace tocado mientras llega su página */
+  var ILUSTRACIONES = 2;                      /* cuántas ilustraciones de la página siguiente se adelantan */
+  var ANCHO_DE_ILUSTRACION = 300;             /* px: de ahí para arriba es una ilustración, no un icono */
+  var PEDIDA = 1, COMPLETA = 2;               /* hasta dónde se preparó una página: solo ella, o también lo que trae */
+  var preparadas = {};                        /* dirección de la página → PEDIDA | COMPLETA */
+  var vistos = new WeakSet();                 /* enlaces por los que ya pasó el ratón o el teclado */
+
+  function conAhorro() {
+    return z.documentElement.classList.contains("ahorro");
+  }
+
+  /* Pide un archivo para que quede guardado; la respuesta no se usa aquí. */
+  function trae(direccion) {
+    return fetch(direccion, { credentials: "same-origin" });
+  }
+
+  /* De la página que llegó, sus hojas de estilo y sus primeras ilustraciones. */
+  function adelanta(html) {
+    var pagina = new DOMParser().parseFromString(html, "text/html");
+    O('link[rel="stylesheet"][href]', pagina).forEach(function (hoja) {
+      if (!p('link[rel="stylesheet"][href="' + hoja.getAttribute("href") + '"]')) trae(hoja.getAttribute("href")).catch(function () {});
+    });
+    O("main img[src]", pagina).filter(function (imagen) {
+      return imagen.getAttribute("loading") !== "lazy" && +imagen.getAttribute("width") >= ANCHO_DE_ILUSTRACION;
+    }).slice(0, ILUSTRACIONES).forEach(function (imagen) {
+      var adelantada = new Image();
+      ["sizes", "srcset", "src"].forEach(function (atributo) {
+        if (imagen.hasAttribute(atributo)) adelantada.setAttribute(atributo, imagen.getAttribute(atributo));
+      });
+    });
+  }
+
+  /* Prepara la página de esa dirección. Con el ratón o el teclado encima de su enlace basta pedirla; con el dedo o
+     el botón ya abajo (`completa`) se piden también sus hojas de estilo y sus primeras ilustraciones. */
+  function prepara(direccion, completa) {
+    var pagina = $paginaPorPreparar(direccion, location.href), hasta = completa ? COMPLETA : PEDIDA;
+    if (!pagina || preparadas[pagina] >= hasta || conAhorro()) return;
+    preparadas[pagina] = hasta;
+    trae(pagina).then(function (respuesta) {
+      return completa && respuesta.ok ? respuesta.text() : "";
+    }).then(function (html) {
+      if (html) adelanta(html);
+    }).catch(function () { /* sin red: la página abrirá de su copia guardada, como siempre */ });
+  }
+
+  function enlaceDe(evento) {
+    var enlace = evento.target.closest && evento.target.closest("a[href],area[href]");
+    return enlace && $enlaceQueLleva(enlace, location.href) ? enlace : null;
+  }
+
+  /* El ratón o el teclado llegan a un enlace: puede que lo abran. */
+  function alAcercarse(evento) {
+    var enlace = enlaceDe(evento);
+    if (!enlace || vistos.has(enlace)) return;
+    vistos.add(enlace);
+    prepara(enlace.getAttribute("href"), false);
+  }
+
+  /* El dedo o el botón del ratón bajan sobre un enlace: lo van a abrir. */
+  function alTocar(evento) {
+    var enlace = enlaceDe(evento);
+    if (enlace) prepara(enlace.getAttribute("href"), true);
+  }
+
+  /* El toque que sí lleva a otra página: sin teclas de «abrir aparte» y sin que nadie lo haya cancelado. */
+  function alIr(evento) {
+    var enlace = evento.target.closest && evento.target.closest("a[href]");
+    var aparte = evento.button || evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey;
+    if (enlace && !aparte && !evento.defaultPrevented && $enlaceQueLleva(enlace, location.href)) enlace.classList.add(YENDO);
+  }
+
+  /* Al volver con «atrás», la página guardada no debe traer un enlace hundido. */
+  function alVolver(evento) {
+    if (evento.persisted) O("." + YENDO).forEach(function (enlace) { enlace.classList.remove(YENDO); });
+  }
+
+  return {
+    /* Para quien sabe de antemano cuál página sigue (la siguiente de una lista por páginas). */
+    prepara: function (direccion) { prepara(direccion, false); },
+
+    empieza: function () {
+      z.addEventListener("mouseover", alAcercarse, { passive: true });
+      z.addEventListener("focusin", alAcercarse);
+      z.addEventListener("touchstart", alTocar, { passive: true });
+      z.addEventListener("mousedown", alTocar, { passive: true });
+      addEventListener("click", alIr);        /* en la ventana: corre después de quien pudiera cancelar el toque */
+      addEventListener("pageshow", alVolver);
+    }
+  };
+}
+
+/* Una sola para toda la página: así cada página siguiente se pide una vez, la pida quien la pida. */
+var $alInstante = $paginasAlInstante();

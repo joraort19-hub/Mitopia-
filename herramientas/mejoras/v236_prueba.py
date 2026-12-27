@@ -1,4 +1,5 @@
-# Prueba de v23.6: misiones del día, sellos de visita, libro de sabores, logros, camino de niveles, Don Sabio
+# Prueba de v23.6: misiones del día, sellos de visita, libro de sabores, logros, camino de niveles y la primera hora guiada
+# (desde la v27.0 la guía se ve como «la mudanza de tu Mitpet»: herramientas/primera-pantalla; sus pasos y premios son los mismos)
 import asyncio,sys,re,json
 sys.path.insert(0,'/root/w/volver')
 from prueba import ctx_,O
@@ -17,18 +18,19 @@ async def main():
     async def txt(sel): return await pg.evaluate('(document.querySelector(%s)||{}).innerText||""'%json.dumps(sel))
     async def monedas(): return await pg.evaluate('MITOPIA_V236.mp()')
     await ir('index.html')
-    chk('portada: sin tarjeta de Don Sabio mientras está el recorrido',not await pg.evaluate('!!document.querySelector(".sabio236")') or await pg.evaluate('!document.querySelector("#recorrido")'))
+    chk('portada: ya no salen la tarjeta de Don Sabio ni el recorrido de bienvenida',not await pg.evaluate('!!document.querySelector(".sabio236, #recorrido")'))
+    chk('portada: el paso recién cumplido se festeja',await pg.evaluate('!!document.querySelector("aside.mudanza.mud-festejo")'))
     av=await txt('.avisos236')
     chk('primer sello de visita avisado','primer sello' in av.lower(),av)
-    chk('Don Sabio: paso 1 (ya tiene criatura)','Don Sabio' in av and 'Paso 1' in av,av)
+    chk('la mudanza: paso 1 (ya tiene criatura)','La mudanza: paso 1 de 6' in av,av)
     m=await M()
     chk('m236 creado con 3 misiones',m and len(m['mis']['l'])==3,m)
     chk('día 1 contado',m['dias']==1,m.get('dias'))
     chk('guía en el paso 1 cumplido',m['guia'].get('p')==1,m['guia'])
     await ir('isla.html')
-    s=await txt('.sabio236')
-    chk('isla: tarjeta de Don Sabio con el paso 2','Dale de comer' in s and 'paso 2 de 6' in s,s)
-    av2=await txt('.avisos236');chk('isla: no repite los avisos','sello' not in av2.lower() and 'Don Sabio' not in av2 and 'Medalla' not in av2,av2)
+    s=await txt('aside.mudanza')
+    chk('isla: tira de la mudanza con el paso 2','Su primera comida en casa' in s and 'paso 2 de 6' in s,s)
+    av2=await txt('.avisos236');chk('isla: no repite los avisos','sello' not in av2.lower() and 'La mudanza' not in av2 and 'Medalla' not in av2,av2)
     await ir('misiones.html')
     t=await txt('#misiones-dyn')
     chk('misiones: 3 tarjetas',await pg.evaluate('document.querySelectorAll(".mision236").length')==3,t)
@@ -106,11 +108,11 @@ async def main():
     chk('aviso de 7 sellos y medalla Corazón fiel','7 sellos' in av and ('Corazón fiel' in av or 'premios más' in av),av)
     # ocultar la guía
     await ir('isla.html')
-    if await pg.evaluate('!!document.querySelector(".sabio236 button")'):
-      await pg.click('.sabio236 button');await pg.wait_for_timeout(300)
-      chk('ocultar guía la quita',not await pg.evaluate('!!document.querySelector(".sabio236")'))
+    if await pg.evaluate('!!document.querySelector("aside.mudanza .mud-guarda")'):
+      await pg.click('aside.mudanza .mud-guarda');await pg.wait_for_timeout(300)
+      chk('ocultar guía la quita',not await pg.evaluate('!!document.querySelector("aside.mudanza")'))
       await ir('isla.html')
-      chk('guía oculta al recargar',not await pg.evaluate('!!document.querySelector(".sabio236")'))
+      chk('guía oculta al recargar',not await pg.evaluate('!!document.querySelector("aside.mudanza")'))
       await ir('misiones.html')
       chk('misiones ofrece mostrarla otra vez',await pg.evaluate('!!document.querySelector("#guia236")'))
       await pg.click('#guia236');await pg.wait_for_timeout(1200)

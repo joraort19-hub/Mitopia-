@@ -1,0 +1,68 @@
+{
+ "_": "La tira corta «Ir a» de cada página (mejora 2). Las páginas de un grupo comparten los destinos esenciales de su lugar; la página donde estás, si no es uno de ellos, se suma al final con el nombre que ya tenía en su tira. Las páginas que no aparecen aquí conservan su tira, que ya era corta.",
+ "maximo_de_destinos": 5,
+ "grupos": [
+  {
+   "lugar": "Ayuda",
+   "tira": [["ayuda.html", "Ayuda"], ["guia.html", "Primeros pasos"], ["sitio.html", "Mapa del sitio"], ["buscar.html", "Base de datos"], ["ajustes.html", "Ajustes"]],
+   "paginas": ["ayuda.html", "guia.html", "sitio.html", "buscar.html", "acerca.html", "estilo.html", "reabastecimiento.html", "calculadora.html"]
+  },
+  {
+   "lugar": "Ajustes",
+   "tira": [["ajustes.html", "Ajustes"], ["familia.html", "Cuenta familiar"], ["instalar.html", "Instalar Mitopía"], ["ayuda.html", "Ayuda"], ["sitio.html", "Mapa del sitio"]],
+   "paginas": ["ajustes.html"]
+  },
+  {
+   "lugar": "Tus criaturas",
+   "tira": [["criaturas.html", "Mis criaturas"], ["criatura.html", "Perfil"], ["mochila.html", "Mochila"], ["cuarto.html", "Cuarto"], ["fuente.html", "Piscina Arcoíris"]],
+   "paginas": ["criaturas.html", "criatura.html", "mochila.html", "cuarto.html", "fuente.html", "adoptar.html", "especies.html", "jardin.html", "cocina.html", "fondos.html", "colorear.html", "foto.html"]
+  },
+  {
+   "lugar": "Cada día",
+   "tira": [["diarias.html", "Diarias"], ["regalo.html", "Regalo diario"], ["rueda.html", "Rueda del Gran Árbol"], ["misiones.html", "Misiones del día"], ["comedor.html", "Comedor de los Gigantes"]],
+   "paginas": ["diarias.html", "regalo.html", "rueda.html", "comedor.html", "pastel.html", "donaciones.html", "adviento.html", "gelatina.html", "omelette.html", "pan.html", "sopa.html", "pinata.html"]
+  },
+  {
+   "lugar": "Misiones y logros",
+   "tira": [["misiones.html", "Misiones del día"], ["logros.html", "Logros"], ["sabores.html", "Libro de sabores"], ["diarias.html", "Diarias"], ["cocina.html", "Cocina"]],
+   "paginas": ["misiones.html", "logros.html", "sabores.html"]
+  },
+  {
+   "lugar": "Lugares del Centro",
+   "tira": [["mapa.html", "Mapa del mundo"], ["isla.html", "Centro de Mitopía"], ["pasaporte.html", "Pasaporte"], ["album.html", "Álbum"], ["arbol.html", "Dentro del árbol"]],
+   "paginas": ["pasaporte.html", "album.html", "arbol.html", "cielo.html", "mirador.html", "biblioteca.html", "calendario.html"]
+  },
+  {
+   "lugar": "Mapa del mundo",
+   "tira": [["mapa.html", "Mapa del mundo"], ["isla.html", "Centro de Mitopía"], ["pasaporte.html", "Pasaporte"], ["album.html", "Álbum"], ["mirador.html", "Mirador"]],
+   "paginas": ["mapa.html"]
+  },
+  {
+   "lugar": "Comunidad",
+   "tira": [["noticias.html", "El Heraldo"], ["jugadores.html", "Mundo en línea"], ["plaza.html", "Plaza en vivo"], ["vecinos.html", "Vecinos"], ["records.html", "Salón de la fama"]],
+   "paginas": ["noticias.html", "jugadores.html", "plaza.html", "vecinos.html", "visitas.html", "casa.html", "avatares.html"]
+  },
+  {
+   "lugar": "Tiendas del Centro",
+   "tira": [["mercado.html", "Mercado"], ["boutique.html", "Boutique"], ["bazar.html", "Bazar"], ["pinceles.html", "Pinceles"], ["banco.html", "Banco"]],
+   "paginas": ["mercado.html", "mercado-2.html", "mercado-3.html", "boutique.html", "boutique-espalda-1.html", "boutique-espalda-2.html", "boutique-espalda-3.html", "boutique-espalda-4.html", "boutique-mano-1.html", "boutique-mano-2.html", "boutique-varios-1.html", "bazar.html", "pinceles.html", "banco.html", "curiosidades.html"]
+  },
+  {
+   "lugar": "Tu tienda",
+   "tira": [["tiendas.html", "Explorar tiendas"], ["tienda.html", "Frente de mi tienda"], ["tienda-existencias.html", "Existencias"], ["tienda-caja.html", "Caja"], ["tienda-almacen.html", "Almacén rápido"]],
+   "paginas": ["tiendas.html", "tienda.html", "tienda-existencias.html", "tienda-caja.html", "tienda-almacen.html", "tienda-editar.html", "tienda-ventas.html", "caja-fuerte.html", "galeria.html"]
+  }
+ ],
+ "tierras": {
+  "_": "Los mapas del Centro de Mitopía y de las ocho tierras. Su tira empieza con los accesos de la tierra (su Aventura y su puesto), que en el celular toman el lugar de los botones grandes de arriba del mapa; en pantallas anchas los botones grandes siguen y esos destinos no se repiten en la tira. «accesos» da el nombre corto de cada botón según su clase; un botón que lleve una de esas clases y otra más (el de las botellas al mar) entra a la tira con el nombre que trae.",
+  "accesos": [
+   {"clase_del_boton": "av-entrada", "texto": "★ Aventura"},
+   {"clase_del_boton": "puesto243", "texto": "Puesto"}
+  ],
+  "tiras": {
+   "isla.html": [["mapa.html", "Mapa del mundo"], ["arbol.html", "Dentro del árbol"], ["mirador.html", "Mirador"], ["pasaporte.html", "Pasaporte"]],
+   "ciudad-*.html": [["mapa.html", "Mapa del mundo"], ["isla.html", "Centro de Mitopía"], ["pasaporte.html", "Pasaporte"]]
+  },
+  "nombre_con_articulo": {"isla.html": "del Centro de Mitopía"}
+ }
+}

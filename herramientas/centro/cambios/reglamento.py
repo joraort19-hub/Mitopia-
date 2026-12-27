@@ -29,7 +29,6 @@ _HOJA_DEL_PORTAL = re.compile(r'<link rel="stylesheet" href="pieles\.css">')
 _GUION_DEL_PORTAL = '<script src="portal.js"></script>\n'
 GUIONES_DE_LA_PAGINA = '<script src="social-config.js"></script>\n<script src="en-linea.js"></script>\n<script src="reglamento.js"></script>\n'
 
-_ENLACE = '<a href="reglamento.html">Reglamento</a>'
 _CUANTAS_PAGINAS = re.compile(r'(Todas las páginas de Mitopía \()(\d+)(\)\.)')
 _EN_LA_LISTA_DEL_SITIO = '<li><a href="reglamento.html">Reglamento de Mitopía</a></li>\n'
 
@@ -50,14 +49,12 @@ EN_EL_MARCO: tuple[parches.Cambio, ...] = (
 )
 EN_LAS_PAGINAS: dict[str, tuple[parches.Cambio, ...]] = {
     'arbol.html': (
-        ('la lista «Ir a» del Gran Árbol', '<a href="mirador.html">Mirador</a>', _ENLACE + '<a href="mirador.html">Mirador</a>'),
         ('la tabla tallada en el tronco', '<div id="arbol-dyn"></div>',
          '<div class="caja" id="reglamento"><h2>El Reglamento, tallado en el tronco</h2><div class="in"><p>Diez reglas para que '
          'todos estemos a gusto, y qué hacer si alguien no las sigue.</p><p><a class="btn chico" href="reglamento.html">'
          '<i class="ic ic-arbol" aria-hidden="true"></i> Leer el Reglamento</a></p></div></div><div id="arbol-dyn"></div>'),
     ),
     'ayuda.html': (
-        ('la lista «Ir a» de Ayuda', '<a href="guia.html">Primeros pasos</a>', '<a href="guia.html">Primeros pasos</a>' + _ENLACE),
         ('la pregunta de qué hacer si alguien molesta', '<div class="caja"><h2>Olvidé mi contraseña</h2>',
          '<div class="caja"><h2>¿Qué hago si alguien me molesta?</h2><div class="in"><p>Repórtalo: en el chat de tu club, con '
          '«Reportar» debajo del mensaje; en la Plaza y los muros, desde el perfil de esa persona. Te contestamos cuando lo '

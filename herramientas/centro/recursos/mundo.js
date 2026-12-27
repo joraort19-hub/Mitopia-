@@ -48,18 +48,14 @@
     if (!t) return null;
     var enlace = crea("a", "hoy-tarjeta"), dibujo = crea("img"), letras = crea("span");
     enlace.href = t[0] + ".html";
-    dibujo.src = "img/" + t[1] + ".webp"; dibujo.width = 64; dibujo.height = 64; dibujo.alt = "";
+    dibujo.src = "img/" + t[1] + ".webp"; dibujo.width = 40; dibujo.height = 40; dibujo.alt = "";
     letras.appendChild(crea("b", null, t[2])); letras.appendChild(crea("small", null, cual.frase || t[3]));
     enlace.appendChild(dibujo); enlace.appendChild(letras);
     return enlace;
   }
   function destacados() {
     if (pagina().pagina !== "portada") return;
-    var lugar = document.getElementById("destacados-hoy"), heraldo = document.getElementById("heraldo-tuyo"), hay = MUNDO.lee("destacados") || {};
-    if (!lugar) {
-      if (!heraldo) return;
-      lugar = crea("div", "hoy-tarjetas"); lugar.id = "destacados-hoy"; heraldo.parentNode.insertBefore(lugar, heraldo);
-    }
+    var lugar = document.getElementById("destacados-hoy"), hay = MUNDO.lee("destacados") || {};
     var tarjetas = ["juego", "tierra", "tienda"].map(function (que) { return hay[que] && hay[que].id ? tarjeta(que, hay[que]) : null; }).filter(Boolean);
     lugar.textContent = "";
     if (tarjetas.length) lugar.appendChild(crea("h2", null, "Destacado en Mitopía"));

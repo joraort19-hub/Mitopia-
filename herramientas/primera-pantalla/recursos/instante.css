@@ -1,0 +1,23 @@
+/* Páginas que abren al instante (mejora 5). Fuente: herramientas/primera-pantalla/recursos/instante.css */
+/* Las partes del marco que pref.js puso con lo de la página anterior no se esconden mientras la página carga. */
+html.cargando245 :is(.barra-piel,#tira,#jugador,#lateral)[data-marco-puesto]{visibility:visible}
+/* El buscador espera escondido a que el portal lo pase del estandarte a la barra de la cuenta: antes se asomaba un
+   instante sobre el estandarte. En el tema clásico vive en el estandarte y no se esconde. */
+html.cargando245:not([data-piel=clasico]) .estandarte>.busca{visibility:hidden}
+/* Entre una página y otra, la anterior se queda a la vista hasta que la nueva está dibujada, y entonces una se
+   funde en la otra; antes la hoja se veía en blanco mientras el portal dibujaba. La transición entera espera en
+   pausa lo que dura «cargando245» (pref.js lo quita a los 3.2 s pase lo que pase) y corre al quitarse. */
+html.cargando245::view-transition-group(*),html.cargando245::view-transition-old(*),html.cargando245::view-transition-new(*){animation-play-state:paused}
+/* El estandarte, la barra del jugador y la de abajo pasan de una página a la otra por su cuenta: quietos si no
+   cambian de sitio, deslizándose si cambian. Con algo que cubre la pantalla (el menú completo, un diálogo, el
+   selector de temas, un aviso a pantalla completa) viajan con la página, para no pintarse encima de eso. */
+.estandarte{view-transition-name:estandarte}
+#jugador{view-transition-name:jugador}
+#abajo{view-transition-name:barra-de-abajo}
+html:has(#menu-total,.dlg,.piel-modal,.mn-modal,.mpv245,.bloq245,.descanso239,#arranque) :is(.estandarte,#jugador){view-transition-name:none}
+html:has(.dlg,.piel-modal,.mn-modal,.mpv245,.bloq245,.descanso239,#arranque) #abajo{view-transition-name:none}
+/* El enlace que tocaste queda hundido mientras llega su página (la anterior sigue a la vista hasta entonces). */
+.ir-a a.yendo,html.noche .ir-a a.yendo{background:#5b3d00;border-color:#3d2800;color:#fff}
+.btn.yendo{transform:translateY(3px);box-shadow:inset 0 2px 4px #0004;filter:brightness(.95)}
+.quieto .btn.yendo{transform:none}
+.hoy-tarjeta.yendo,.mas-lugares a.yendo{filter:brightness(.94)}
