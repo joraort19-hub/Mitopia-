@@ -23,11 +23,12 @@ def archivos():
     falt = [k + s for k in L for s in ('-640.avif', '-640.webp', '-1280.avif', '-1280.webp', '-1920.avif', '-1920.webp', '-2688.avif') if not (R / 'img/interiores' / ('int-' + k + s)).is_file()]
     chk('archivos: cada lugar tiene sus 7 tamaños de imagen', not falt, falt[:5])
     chk('archivos: la página de cada lugar existe', all((R / v[0]).is_file() for v in L.values()), [v[0] for v in L.values() if not (R / v[0]).is_file()])
-    malos = []; usados = set()
+    malos = []; usados = set(); tiendas = re.findall(r'"([a-z]+-[a-z0-9-]+)":\{"nombre"', next(R.glob('datos.*.js')).read_text(encoding='utf-8'))
     for t, pg in ((t, v[1]) for t, v in T.items()):          # todas las tierras con lugares, también las que llegaron después
         h = (R / pg).read_text(encoding='utf-8')
         for m in re.finditer(r'href="([a-z0-9-]+\.html)\?en=([a-z0-9-]+)"', h):
             if m.group(1) == 'rueda.html' or m.group(2).startswith('puesto-'): continue          # la rueda y los puestos no son lugares
+            if m.group(2) in tiendas and m.group(2) not in L and m.group(1) == 'puesto.html': continue          # una tienda que aún no tiene interior dibujado
             usados.add(m.group(2))
             if m.group(2) not in L or L[m.group(2)][0] != m.group(1) or not m.group(2).startswith(t + '-'): malos.append((pg, m.group(0)))
     chk('archivos: los letreros de los mapas llevan a lugares que existen, en su página y en su tierra', not malos, malos[:4])

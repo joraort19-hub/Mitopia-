@@ -102,7 +102,7 @@ def revisa_los_archivos() -> None:
     revisa('archivos: en el buscador, cada texto de búsqueda apunta a su página', not corridas, corridas[:4])
     clave = re.search(r'"ver":"([\d.]+)"', lee(next(SITIO.glob('datos.[0-9a-f]*.js')).name)).group(1)
     revisa('archivos: el catálogo se guarda en el navegador con la clave de la versión %s o una posterior' % VERSION,
-           float(clave) >= float(VERSION), clave)
+           [int(parte) for parte in clave.split('.')] >= [int(parte) for parte in VERSION.split('.')], clave)
 
     trabajador = lee('sw.js')
     manifiesto = parches.lee_tabla(trabajador, 'const MAN=')
