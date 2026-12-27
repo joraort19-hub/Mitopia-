@@ -120,8 +120,10 @@ Los bloques de código van en portal.js antes de `window.MITOPIA_CLASICA={retrat
 
 ## Lo que se tocó de otras versiones
 
-- `paquetes123/v254_prueba.py`, `v256/pruebas/v256_prueba.py` y las demás pruebas que miraban el menú de antes: ver
-  la lista en el mensaje del commit.
+- Pruebas que miraban lo que esta versión cambió: `mejoras/v236_prueba.py` (Don Sabio es ahora la mudanza) y
+  `paquetes123/v254_prueba.py` (a un lugar de Villa Dulce se entra por el letrero del mapa).
+- Pruebas que ya venían atrasadas: `ruedas-regalo-cofre/tierras_prueba.py` y `mejoras/v240_prueba.py` (Centro de
+  Mitopía, v26.4) y `mejoras/v238_prueba.py` (el botón «≈ Ambiente» va en las migas desde la v26.5).
 - `yr()` del portal (v20) ya no pide páginas: usa `$alInstante.prepara`.
 - `tarjetaSabio()` e `Ir()` del portal (v23.6) quedan vacías.
 
