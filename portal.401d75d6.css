@@ -2349,7 +2349,8 @@ html.quieto .con-disco .disco-nota:nth-last-of-type(1){opacity:1}
  .menu-cuenta .btn{flex:1 1 40%;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
  .menu-seccion{margin:8px 12px 0;border:2px solid var(--borde2);border-radius:14px;background:#fff;overflow:hidden}
  html.noche .menu-seccion{background:#26224a;border-color:#4a4580}
- .menu-seccion>summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;font:700 1.05rem var(--red);color:var(--titulo);cursor:pointer;list-style:none}
+ /* el margen es lo que tapan la cabecera de la hoja y la barra de abajo, para que el nombre quede siempre a la vista */
+ .menu-seccion>summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;font:700 1.05rem var(--red);color:var(--titulo);cursor:pointer;list-style:none;scroll-margin:72px 0 80px}
  .menu-seccion>summary::-webkit-details-marker{display:none}
  .menu-seccion>summary:after{content:"";margin-left:auto;width:9px;height:9px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .15s}
  .menu-seccion[open]>summary{background:var(--tinte2)}
@@ -2600,6 +2601,17 @@ html:has(.dlg,.piel-modal,.mn-modal,.mpv245,.bloq245,.descanso239,#arranque) #ab
 .quieto .btn.yendo{transform:none}
 .hoy-tarjeta.yendo,.mas-lugares a.yendo{filter:brightness(.94)}
 /* fin instante */
+/* menus anchos */
+/* Los menús «Juegos» y «Tiendas» están a la mitad del listón y sus paneles son anchos: pegados a su botón se salían de
+   la pantalla en tabletas y ventanas medianas, y la página entera se ensanchaba. Se abren al centro del listón y, si no
+   caben, se angostan. Los 4 px son el relleno del listón: sin ellos el ratón perdería el menú al bajar al panel.
+   Fuente: herramientas/centro/recursos/menus.portal.css */
+@media (min-width:821px){
+ .tira>div:is(:nth-child(5),:nth-child(6)){position:static}
+ .tira>div:is(:nth-child(5),:nth-child(6))>.mega{top:calc(100% - 4px);left:0;right:0;width:max-content;max-width:100%;margin:auto;box-sizing:border-box}
+ .tira>div:is(:nth-child(5),:nth-child(6))>.mega a{white-space:normal}
+}
+/* fin menus anchos */
 /* mundo */
 /* el premio doble, en el cuadro de avisos */
 #aviso-general .aviso-doble{display:block}

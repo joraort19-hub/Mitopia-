@@ -31,12 +31,19 @@ python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versi�
 
 Correr un paso dos veces deja lo mismo que correrlo una. Cada archivo de `cambios/` dice arriba qué deja en el sitio.
 
-## Antes de publicar el sitio: Supabase
+## El día de la publicación
 
-1. `supabase/v27.1.1-moderacion.sql`, `v27.1.2-centro.sql` y `v27.1.3-celular.sql`, en ese orden. También se pueden correr
-   dos veces. La tercera enciende las extensiones `pg_net` y `pg_cron`.
+La v27.1 lleva dentro la 26.8, la 26.9 y la 27.0: salen juntas. Primero la base, después el sitio.
+
+1. En Supabase, un archivo a la vez y en este orden (cada uno se puede correr dos veces): `supabase/v26.9-botellas.sql`,
+   `v27.1.1-moderacion.sql`, `v27.1.2-centro.sql` y `v27.1.3-celular.sql`, que enciende las extensiones `pg_net` y `pg_cron`.
 2. La función `supabase/functions/avisa-celular/` (`index.js` y `empuje.js`), **sin revisión de JWT**: la llama el propio
    servidor con un pase de un solo uso que caduca a los 10 minutos.
+3. El sitio: fundir la rama en `main` con un commit de fusión, no aplastado, para que las ramas que van encima no choquen.
+4. Mirar que la página publicada diga la huella de `version.json` y que el Centro de mando abra Moderación, Mundo,
+   Economía, Heraldo y Salud.
+5. JROV activa su dispositivo en Centro de mando → Salud → «Avisos en tu celular» y toca «Mandar un aviso de prueba». En
+   iPhone, antes hay que añadir Mitopía a la pantalla de inicio.
 
 No hay que guardar ningún secreto a mano: las llaves de los avisos se hacen en el navegador de JROV la primera vez que
 activa un dispositivo y se quedan en el Vault de Supabase.
@@ -49,6 +56,13 @@ activa un dispositivo y se quedan en el Vault de Supabase.
   número que JROV puede mover. Los de fábrica están en `datos/palancas.json`.
 - **`MITOPIA_CONTEOS.cuenta(clave)`** (`conteos.js`) es el único que cuenta usos. Las claves válidas las decide el servidor.
 - **Cada pestaña del Centro vive en su archivo** (`mando-<nombre>.js`) y se apunta en `window.MITOPIA_PANELES`.
+
+## Dos arreglos de paso
+
+Los dos venían de antes, los encontraron las pruebas y los pone el paso `reglamento`:
+- El pie de cada página se lee con cualquier tema (`pie.pieles.css`); con los claros, su texto quedaba blanco sobre claro.
+- Los paneles de los menús Juegos y Tiendas se abren al centro del listón (`menus.portal.css`); en tabletas y ventanas
+  medianas se salían de la pantalla y ensanchaban la página.
 
 ## Decisiones que conviene conocer
 

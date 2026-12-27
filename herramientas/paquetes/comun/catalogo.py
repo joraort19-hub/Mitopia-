@@ -32,8 +32,7 @@ def escribe(catalogo: dict) -> str:
 def con_pagina(guion: str, archivo: str, titulo: str, palabras: str) -> str:
     """El catálogo con esa página en el buscador, que la encuentra por ``palabras`` (en minúsculas y sin acentos).
 
-    «pags» es ``[[archivo, título], …]``; «idx.pag» es ``[[número en pags, texto para buscar], …]``. Una página que ya
-    estaba se queda en su lugar: si nada cambió, el catálogo sale idéntico.
+    «pags» es ``[[archivo, título], …]``; «idx.pag» es ``[[número en pags, texto para buscar], …]``.
     """
     catalogo = lee(guion)
     archivos = [pagina[0] for pagina in catalogo['pags']]
@@ -42,22 +41,29 @@ def con_pagina(guion: str, archivo: str, titulo: str, palabras: str) -> str:
         catalogo['pags'].append([archivo, titulo])
     numero = archivos.index(archivo)
     catalogo['pags'][numero] = [archivo, titulo]
-    para_buscar = catalogo['idx']['pag']
-    lugar = next((cual for cual, entrada in enumerate(para_buscar) if entrada[0] == numero), len(para_buscar))
-    para_buscar[lugar:lugar + 1] = [[numero, palabras]]
+    buscador = catalogo['idx']['pag']
+    lugar = next((lugar for lugar, (de_la_pagina, _) in enumerate(buscador) if de_la_pagina == numero), len(buscador))
+    buscador[lugar:lugar + 1] = [[numero, palabras]]
     return escribe(catalogo)
 
 
-def _en_orden(version: str) -> tuple:
-    return tuple(int(parte) for parte in version.split('.'))
+def sin_pagina(guion: str, archivo: str) -> str:
+    """El catálogo sin esa página en el buscador. Las que iban detrás cambian de número en «pags» y en «idx.pag»."""
+    catalogo = lee(guion)
+    archivos = [pagina[0] for pagina in catalogo['pags']]
+    if archivo not in archivos:
+        return guion
+    sale = archivos.index(archivo)
+    del catalogo['pags'][sale]
+    catalogo['idx']['pag'] = [[numero - (numero > sale), palabras] for numero, palabras in catalogo['idx']['pag'] if numero != sale]
+    return escribe(catalogo)
 
 
 def con_la_clave_de_la_copia(datos_js: str, version: str) -> str:
-    """Deja ``"ver":"<versión>"`` en datos.*.js. Debe haber una sola clave.
-
-    La clave no retrocede: volver a correr el paso de una versión vieja no toca la que puso una más nueva.
-    """
+    """Deja ``"ver":"<versión>"`` en datos.*.js. Debe haber una sola clave, y nunca baja: repetir el paso de una versión
+    anterior no hace que los navegadores se queden con una copia vieja del catálogo."""
     halladas = _CLAVE_DE_LA_COPIA.findall(datos_js)
     if len(halladas) != 1:
         raise parches.ParcheNoAplica('clave de la copia del catálogo: se esperaba 1 y hay %d' % len(halladas))
-    return _CLAVE_DE_LA_COPIA.sub('"ver":"%s"' % max(halladas[0], version, key=_en_orden), datos_js)
+    mas_nueva = max(halladas[0], version, key=lambda una: [int(parte) for parte in una.split('.')])
+    return _CLAVE_DE_LA_COPIA.sub('"ver":"%s"' % mas_nueva, datos_js)

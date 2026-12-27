@@ -9,8 +9,8 @@
  html[data-piel]:not([data-piel=clasico]) body:not([data-pagina=portada]) .estandarte:before{aspect-ratio:var(--p-r);background-image:var(--p-ban);border-radius:10px}
  html[data-piel=jengibre] body:not([data-pagina=portada]) .estandarte{margin:0}
  html[data-piel=jengibre] body:not([data-pagina=portada]) .estandarte:before{border-radius:0}
- /* Sin listón debajo, todo el estandarte lleva a la portada. */
- html[data-piel]:not([data-piel=clasico]) .estandarte .logo{left:0;right:0;bottom:0}
+ /* Sin listón debajo, todo el estandarte lleva a la portada; su dibujo, que no se ve, no debe salirse y tapar lo que sigue. */
+ html[data-piel]:not([data-piel=clasico]) .estandarte .logo{left:0;right:0;bottom:0;overflow:hidden}
  html[data-piel]:not([data-piel=clasico]) .estandarte{margin-bottom:0}
 
  /* Tema clásico: una franja con el nombre de Mitopía, sin criaturas, banderines ni adornos de fiesta, que no caben. */

@@ -1,7 +1,7 @@
 // Cada objeto despierta en un lugar, en el navegador: el libro, la pista, el aviso en el lugar y el despertar.
 //   node herramientas/tesoros/pruebas/resonancias.cjs [--capturas <carpeta>]
 const assert = require('node:assert/strict');
-const { abre, partida, esperaLosTesoros, captura, sinDesborde, botonesAlDedo, corre } = require('./escenario.cjs');
+const { abre, partida, esperaLosTesoros, captura, sinDesborde, botonesAlDedo, cabeceraAlDia, corre } = require('./escenario.cjs');
 const { apartaLosAvisos } = require('../../juegos3d/prueba/arnes.cjs');
 
 corre('resonancias', async (navegador, pantalla) => {
@@ -21,6 +21,7 @@ corre('resonancias', async (navegador, pantalla) => {
   await regadera.locator('.ts-pista').click();
   assert.match(await libro.locator('.ts-hoja', { hasText: 'Regadera' }).textContent(), /Despierta en la Floristería/);
   assert.equal((await partida(pagina)).coins, antes.coins - 500);
+  await cabeceraAlDia(pagina, 'al pagar una pista');
   assert.equal(await libro.locator('.ts-hoja', { hasText: 'Regadera' }).locator('a.btn').getAttribute('href'), 'jardin.html');
 
   // En su lugar, algo vibra; al tocarlo la pieza despierta y paga su premio.
@@ -33,6 +34,7 @@ corre('resonancias', async (navegador, pantalla) => {
   await pagina.click('.ts-despierta');
   await pagina.waitForSelector('dialog.ts-ventana-eco[open]');
   assert.match(await pagina.locator('dialog.ts-ventana-eco').textContent(), /¡Regadera despertó!.*Tu regadera se llena sola en la Floristería/s);
+  await botonesAlDedo(pagina, 'dialog.ts-ventana-eco :is(button, a.btn)', 'la ventana de la pieza que despierta');
   await captura(pagina, `resonancias-3-despierta-${pantalla}`, { completa: false });
   await pagina.click('dialog.ts-ventana-eco button.ts-cierra.verde-b');
   const despues = await partida(pagina);
