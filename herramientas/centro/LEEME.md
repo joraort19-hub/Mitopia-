@@ -50,6 +50,13 @@ activa un dispositivo y se quedan en el Vault de Supabase.
 - **`MITOPIA_CONTEOS.cuenta(clave)`** (`conteos.js`) es el único que cuenta usos. Las claves válidas las decide el servidor.
 - **Cada pestaña del Centro vive en su archivo** (`mando-<nombre>.js`) y se apunta en `window.MITOPIA_PANELES`.
 
+## Dos arreglos de paso
+
+Los dos venían de antes, los encontraron las pruebas y los pone el paso `reglamento`:
+- El pie de cada página se lee con cualquier tema (`pie.pieles.css`); con los claros, su texto quedaba blanco sobre claro.
+- Los paneles de los menús Juegos y Tiendas se abren al centro del listón (`menus.portal.css`); en tabletas y ventanas
+  medianas se salían de la pantalla y ensanchaban la página.
+
 ## Decisiones que conviene conocer
 
 **Manda el servidor.** Los letreros evitan que alguien escriba en balde, pero quien rechaza el texto, el regalo o el
