@@ -31,7 +31,7 @@
   function fecha(t) { return t ? new Date(t).toLocaleString("es-MX", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "—"; }
   function nombreObj(t, k) { var x = t === "acc" ? (D.acc || {})[k] : t === "pin" ? (D.pin || {})[k] : (D.com || {})[k]; return x ? x[0] : k; }
   function nombreJuego(j) { var a = document.querySelector('a[href="juego-' + j + '.html"]'); return a ? a.textContent.trim() : j; }
-  function aviso(t, mal) { var a = document.getElementById("aviso"); if (!a) return; a.textContent = t; a.hidden = false; a.classList.toggle("mal", !!mal); a.scrollIntoView({ block: "nearest" }); clearTimeout(aviso.t); aviso.t = setTimeout(function () { a.hidden = true; }, 6000); }
+  function aviso(t, mal) { var a = document.getElementById("aviso"); if (!a) return; a.textContent = t; a.hidden = false; a.classList.toggle("mal", !!mal); }
   function rpc(n, args) {
     return C.rpc(n, args || {}).then(function (r) {
       if (r.error) { var m = r.error.message || "Error del servidor"; if (/Solo la administración|42501/.test(m)) m = "El servidor dice que esta sesión ya no es de administración. Vuelve a entrar como JROV."; throw new Error(m); }

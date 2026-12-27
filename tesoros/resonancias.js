@@ -103,7 +103,7 @@
       const anterior = portal.uno('.ts-llamada');
       if (anterior) anterior.remove();
       const aqui = portal.pagina === 'resonancias' ? [] : lasDeAqui();
-      const aviso = portal.uno('#aviso');
+      const aviso = window.MITOPIA_AVISOS.lugarDelAviso();
       if (!aqui.length || !aviso) return;
       const llamada = document.createElement('div');
       llamada.className = 'ts-llamada';

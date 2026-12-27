@@ -407,13 +407,14 @@
     });
   }
   function revisaRegalos() {
-    cliente.from("regalos").select("id", { count: "exact", head: true }).eq("para", yo.id).is("reclamado", null).then(function (r) { pendientes = (r && r.count) || 0; emite("regalos", pendientes); pinta(); });
+    cliente.from("regalos").select("id", { count: "exact", head: true }).eq("para", yo.id).is("reclamado", null).then(function (r) { pendientes = (r && r.count) || 0; emite("regalos", pendientes); pinta(); avisaDeLosRegalos(); });
   }
 
   /* (v22.4) premios que manda JROV desde el Centro de mando */
   function nombreObjeto(t, k) { var D = window.MDAT || {}, x = t === "acc" ? (D.acc || {})[k] : t === "pin" ? (D.pin || {})[k] : (D.com || {})[k]; return x ? x[0] : k; }
+  var premioEnFila = false;      /* ya hay uno armado, esperando a que se cierre otra ventana */
   function revisaPremios() {
-    if (document.querySelector(".premio-jrov")) return;
+    if (premioEnFila || document.querySelector(".premio-jrov")) return;
     cliente.rpc("mis_premios").then(function (r) {
       var ps = (r && !r.error && Array.isArray(r.data)) ? r.data : []; if (!ps.length) return;
       var mp = 0, cosas = [], notas = [];
@@ -446,7 +447,8 @@
           try { sessionStorage.setItem("mitopia_paso251a", JSON.stringify({ t: Date.now() })); } catch (e) {} location.replace(u + "?aviso=" + encodeURIComponent("¡Recibiste el premio de JROV! Ya está en tu partida."));
         }).catch(function () { msg.textContent = "No se pudo conectar. Intenta de nuevo."; b.disabled = l.disabled = false; });
       });
-      document.body.appendChild(d); b.focus();
+      premioEnFila = true;
+      window.MITOPIA_AVISOS.cuandoSeDesocupe(function () { premioEnFila = false; document.body.appendChild(d); b.focus(); });
     });
   }
 /* mundo */
@@ -561,7 +563,7 @@
     p.then(function (nuevas) { if (nuevas.length) muestraLaRespuesta(nuevas); }).catch(function () {});
   }
   function muestraLaRespuesta(nuevas) {
-    var r = nuevas[0], otras = nuevas.length - 1, c = el("aside", "nube-respuesta"); c.setAttribute("role", "status");
+    var r = nuevas[0], otras = nuevas.length - 1, c = el("aside", "nube-respuesta ra-tarjeta"); c.setAttribute("role", "status");
     var cara = el("img"); cara.src = "img/tenderos22/centro-retrato.webp"; cara.alt = ""; cara.width = cara.height = 56; c.appendChild(cara);
     var d = el("div"); c.appendChild(d);
     d.appendChild(el("b", null, "Contestamos tu reporte" + (r.sobre ? " sobre " + texto(r.sobre, 20) : "")));
@@ -569,22 +571,42 @@
     if (otras) d.appendChild(el("p", null, "Y hay " + otras + (otras === 1 ? " respuesta más." : " respuestas más.")));
     var botones = el("p", "nube-respuesta-botones"), ya = el("button", "btn chico verde-b", "Entendido"), ver = el("a", null, "Ver mis reportes");
     ya.type = "button"; ver.href = "reglamento.html#tus-reportes"; botones.appendChild(ya); botones.appendChild(ver); d.appendChild(botones);
-    ya.addEventListener("click", function () { leiMisRespuestas(); c.remove(); });
-    document.body.appendChild(c);
+    ya.addEventListener("click", function () { leiMisRespuestas(); window.MITOPIA_AVISOS.quita(c); });
+    window.MITOPIA_AVISOS.mensaje(c);
   }
 /* fin moderación */
+/* avisos */
+  /* ---------- un regalo que espera ----------
+     La cuenta va en la pastilla (en el celular, en el menú); la primera vez en cada visita también sale una tarjeta en
+     el rincón de avisos. Fuente: herramientas/avisos-y-errores/recursos/avisos.en-linea.js */
+  function avisaDeLosRegalos() {
+    var YA_LO_DIJE = "mitopia_regalos_dichos", DURA = 9000, dichos = 0;
+    try { dichos = +sessionStorage.getItem(YA_LO_DIJE) || 0; } catch (e) { /* sin memoria: se vuelve a decir */ }
+    if (pendientes <= dichos || !window.MITOPIA_AVISOS || pagina().p === "jugadores") return;
+    try { sessionStorage.setItem(YA_LO_DIJE, pendientes); } catch (e) { /* sin memoria: se vuelve a decir */ }
+    var tarjeta = el("a", "ra-tarjeta aviso236");
+    tarjeta.href = "jugadores.html#buzon";
+    tarjeta.setAttribute("role", "status");
+    tarjeta.appendChild(el("span", "a236-ic", "🎁"));
+    tarjeta.appendChild(el("b", null, pendientes === 1 ? "Tienes un regalo esperando" : "Tienes " + pendientes + " regalos esperando"));
+    tarjeta.appendChild(el("small", null, "Ábrelos en tu buzón del Mundo en línea."));
+    window.MITOPIA_AVISOS.mensaje(tarjeta, { dura: DURA });
+  }
+/* fin avisos */
   /* ---------- aviso flotante ---------- */
   var caja = null, abierto = false;
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function pinta() {
     if (!activo || estado === "apagado" || estado === "sin-cuenta" || !document.body) return;
     if (/^(jugadores)$/.test((document.body.dataset || {}).pagina || "")) return;
+    if (!window.MITOPIA_AVISOS) return;      /* sin el portal no hay dónde ponerla */
     if (!caja) {
       caja = el("div", "nube-aviso"); caja.setAttribute("role", "region"); caja.setAttribute("aria-label", "Mundo en línea");
-      document.body.appendChild(caja);
+      window.MITOPIA_AVISOS.base().appendChild(caja);
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && abierto) { abierto = false; pinta(); } });
     }
     var ids = Object.keys(gente), aqui = ids.filter(function (k) { return !gente[k].yo && gente[k].p === pagina().p; });
+    var teniaElFoco = !!document.activeElement && document.activeElement.classList.contains("nube-pildora");
     caja.innerHTML = "";
     var b = el("button", "nube-pildora"); b.type = "button"; b.setAttribute("aria-expanded", abierto ? "true" : "false");
     var punto = el("i", "nube-punto " + (estado === "conectado" ? "si" : estado === "conectando" ? "medio" : "no")); punto.setAttribute("aria-hidden", "true"); b.appendChild(punto);
@@ -595,6 +617,7 @@
     } else b.appendChild(el("span", "nube-texto", estado === "conectando" ? "Conectando…" : "Sin conectar"));
     b.addEventListener("click", function () { abierto = !abierto; pinta(); });
     caja.appendChild(b);
+    if (teniaElFoco) b.focus({ preventScroll: true });
     if (!abierto) return;
     var pan = el("div", "nube-panel");
     if (estado === "conectado") {
@@ -616,7 +639,7 @@
   window.MitopiaNube = {
     activo: activo, listo: listo, retrato: retrato, limpiaPet: limpiaPet, amable: amable, texto: texto, local: local, HUEVO: HUEVO,
     estado: function () { return { estado: estado, detalle: detalle }; },
-    yo: function () { return yo; }, cliente: function () { return cliente; }, gente: function () { return gente; },
+    yo: function () { return yo; }, cliente: function () { return cliente; }, gente: function () { return gente; }, pendientes: function () { return pendientes; },
     on: function (ev, f) { (oyentes[ev] = oyentes[ev] || []).push(f); },
     conectar: function (clave) { var L = local(); if (!L) return Promise.resolve(null); esperando = biblioteca().then(function () { crea(L.uid === "admin-jrov"); return conectarCon(L, clave); }); return esperando; },
     entrarAdmin: entrarAdmin, revisaPremios: function () { if (cliente && yo) revisaPremios(); }, mundo: elMundo, consulta: consulta, respeta: respeta,
