@@ -9,6 +9,9 @@
 .ts-novedad{background:#fff6d4;border:2px dashed #f0c419;border-radius:12px;padding:var(--e2) var(--e3);font:var(--t2) var(--sans);color:#5a3d00}
 .ts-vacio{text-align:center;padding:var(--e4) var(--e3);color:#5b4a3c}
 
+/* La etiqueta dorada lleva letra oscura: con el contorno oscuro que el portal le pone a todas no se lee. */
+.ts-rareza.rz.rz4{text-shadow:none}
+
 /* Un botón que es una ficha entera (una pieza, una familia): sin el dorado ni el salto de los botones del portal. */
 button.ts-plano{background:#fffdf6;background-image:none;border:2px solid #e8d9b8;border-radius:12px;color:var(--texto,#2b2b2b);box-shadow:none;text-shadow:none;transform:none;filter:none;font:var(--t2) var(--sans);transition:border-color .12s,background-color .12s}
 button.ts-plano:hover{transform:none;box-shadow:none;filter:none;border-color:var(--borde,#3c4ac3);color:var(--texto,#2b2b2b)}
