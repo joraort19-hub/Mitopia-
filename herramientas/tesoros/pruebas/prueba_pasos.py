@@ -20,6 +20,8 @@ PORTAL = (
     'Te({titulo:"¡Volvió!",texto:"Trajo: "+out.join(", ")+".","")});}'
     'window.MITOPIA_V237={gustos:gustos,nivelDeVinculo:function(t){return nivelVin(t.vin|0)+1}};'
     'M.mochila=function(){a.innerHTML="<p>Son piezas de colección para comerciar: ponlas a la venta en tu tienda o cámbialas en un trueque.</p>"};\n'
+    'var listo=function(){var esp=[];h.__cat&&typeof h.__cat.then==="function"&&'
+    'esp.push(h.__cat.then(function(){return new Promise(function(r){setTimeout(r,0)})}));Promise.all(esp).then(quieto,quieto)};\n'
     '(function(a){z.readyState==="loading"?z.addEventListener("DOMContentLoaded",a):a()})(function(){try{var paisaje=$paisaje();'
     'paisaje.empieza()}catch(e){}});\n')
 
@@ -83,6 +85,11 @@ class ElBloqueDelPortal(unittest.TestCase):
     def test_la_mochila_dice_para_que_sirven_los_accesorios(self):
         self.assertIn('<a href="tesoros.html">Ver tus tesoros</a>', self.portal)
         self.assertNotIn('para comerciar: ponlas a la venta', self.portal)
+
+    def test_la_pagina_espera_a_los_tesoros_para_mostrarse(self):
+        """La espera va fuera de la condición del catálogo: cuenta también en las páginas que no lo piden."""
+        self.assertIn('setTimeout(r,0)})}));esp.push($tesorosYaPintaron);Promise.all(esp).then(quieto,quieto)', self.portal)
+        self.assertIn('var $tesorosYaPintaron = new Promise(', self.portal)
 
     def test_volver_a_correr_el_paso_no_cambia_nada(self):
         self.assertEqual(modulos.cambia_el_portal(self.portal, CATALOGO), self.portal)

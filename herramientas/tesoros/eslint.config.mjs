@@ -35,13 +35,13 @@ export default [
     files: ['pruebas/*.cjs'],
     languageOptions: {
       ecmaVersion: 'latest', sourceType: 'commonjs',
-      globals: soloLectura(['URL', '__dirname', 'console', 'document', 'localStorage', 'process', 'require', 'window']),
+      globals: soloLectura(['MutationObserver', 'Storage', 'URL', '__dirname', 'console', 'document', 'localStorage', 'process', 'require', 'window']),
     },
     rules: REGLAS,
   },
   {
     files: ['pruebas/*.mjs'],
-    languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: soloLectura(['URL', 'URLSearchParams', 'console', 'process']) },
+    languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: soloLectura(['URL', 'URLSearchParams', 'console', 'process', 'queueMicrotask']) },
     rules: REGLAS,
   },
 ];
