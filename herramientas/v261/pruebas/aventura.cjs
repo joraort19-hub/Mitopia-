@@ -15,6 +15,7 @@ const NIVELES = AVENTURAS.tierras[TIERRA].niveles, GUARDIAN = AVENTURAS.tierras[
 const PAGINA = `${SENDEROS[TIERRA].pagina}?j3d=${encodeURIComponent('rapido&mudo&gl')}`;
 const ESPERA_DEL_FIN = 300000;
 const INTENTOS = 3;               // el bot casi siempre logra el nivel 1 a la primera; se le dan tres
+const ESTRELLAS_POR_NIVEL = 3;    // las que da un nivel (src/aventura/reglas.js del motor)
 
 const fallas = [];
 const revisa = (condicion, queSeEsperaba) => { if (!condicion) fallas.push(queSeEsperaba); };
@@ -153,14 +154,7 @@ async function conCuenta(navegador) {
   revisa(elegida(alVolver) === 2, 'al volver está elegido el nivel que sigue: ' + elegida(alVolver));
 
   // Con las estrellas que pide, el duelo se abre; vencer al guardián paga su premio una sola vez.
-  await pagina.evaluate(({ tierra, estrellas }) => {
-    const cuenta = localStorage.getItem('mitopia_sesion'), guardada = window.MITOPIA_CLASICA.lee(cuenta);
-    guardada.clasico.aventuras[tierra] = estrellas;
-    window.MITOPIA_CLASICA.escribe(cuenta, guardada);
-  }, { tierra: TIERRA, estrellas: NIVELES.map((nivel, i) => (i < NIVELES.length - 1 ? 2 : 0)) });
-  await pagina.reload();
-  await pagina.waitForSelector('.av-parada.elegida');
-  await apartaLosAvisos(pagina);
+  await ponEstrellas(pagina, NIVELES.map((nivel, i) => (i < NIVELES.length - 1 ? 2 : 0)));
   const casiTodo = await sendero(pagina);
   revisa(abiertas(casiTodo).length === NIVELES.length, 'con 2 estrellas en cada nivel se abre todo el camino: ' + abiertas(casiTodo));
   revisa(elegida(casiTodo) === NIVELES.length, 'toca el duelo, que es el único sin estrellas');
@@ -180,11 +174,25 @@ async function conCuenta(navegador) {
   await abierta.cierra();
 }
 
+/** Deja guardadas las estrellas de cada nivel, como si ya se hubieran ganado, y abre la página otra vez. */
+async function ponEstrellas(pagina, estrellas) {
+  await pagina.evaluate(({ tierra, estrellas }) => {
+    const cuenta = localStorage.getItem('mitopia_sesion'), guardada = window.MITOPIA_CLASICA.lee(cuenta);
+    guardada.clasico.aventuras = { ...guardada.clasico.aventuras, [tierra]: estrellas };
+    window.MITOPIA_CLASICA.escribe(cuenta, guardada);
+  }, { tierra: TIERRA, estrellas });
+  await pagina.reload();
+  await pagina.waitForSelector('.av-parada.elegida');
+  await apartaLosAvisos(pagina);
+}
+
 /** En un celular el sendero ocupa todo el ancho y las paradas, con sus estrellas, no se enciman ni se salen del mapa. */
 async function enCelular(navegador) {
-  const abierta = await abrePagina(navegador, PAGINA, { ancho: 360, alto: 740, celular: true });
+  const abierta = await abrePagina(navegador, PAGINA, { estado: cuentaDePrueba(), ancho: 360, alto: 740, celular: true });
   const { pagina } = abierta;
   await pagina.waitForSelector('.av-parada.elegida');
+  // Una parada cerrada no enseña estrellas: con todo el camino ganado se ven las diez hileras.
+  await ponEstrellas(pagina, NIVELES.map(() => ESTRELLAS_POR_NIVEL));
   const medidas = await pagina.evaluate(() => {
     const caja = (elemento) => { const r = elemento.getBoundingClientRect(); return { x: r.left, y: r.top, ancho: r.width, alto: r.height }; };
     return {
@@ -197,6 +205,7 @@ async function enCelular(navegador) {
   revisa(medidas.pagina <= medidas.ventana, `en celular la página no se desborda a lo ancho: ${medidas.pagina} de ${medidas.ventana}`);
   medidas.paradas.forEach((parada, i) => {
     revisa(cabeEnElMapa(parada), `en celular la parada ${i + 1} queda dentro del mapa`);
+    revisa(medidas.estrellas[i].ancho > 0, `en celular la parada ${i + 1} enseña sus estrellas`);
     revisa(cabeEnElMapa(medidas.estrellas[i]), `en celular las estrellas de la parada ${i + 1} no las corta el borde del mapa`);
     revisa(parada.ancho >= 40 && parada.alto >= 40, `en celular la parada ${i + 1} mide al menos 40 px para el dedo: ${parada.ancho}`);
     medidas.paradas.slice(i + 1).forEach((otra, j) => {
