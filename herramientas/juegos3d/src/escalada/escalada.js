@@ -143,7 +143,7 @@ export function dirige(c) {
     J.jugando = true;
     estado('jugando');
     hud.botonDePausa(true, pausa);
-    if (J.meta.musica) m.son.tema(...J.meta.musica);
+    if (J.meta.musica) m.son.tema(J.meta.musica);
     if (logica.empieza) logica.empieza();
   }
 

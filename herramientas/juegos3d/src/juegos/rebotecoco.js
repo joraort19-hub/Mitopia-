@@ -10,7 +10,7 @@ const PRONTITUD = { alDedo: [14, 22, 28], conTeclas: [13, 18, 22] };
 // Un nivel de Aventura (J.nivel) no deja nada al azar: la pelota sale y bota siempre igual, las estrellas aparecen
 // donde el nivel dice ({ estrellas: [[x, y], …], segundaPelota: segundos }) y cada estrella tocada es un paso de su meta.
 const DE_NIVEL = { saque: { x: 1.5, empuje: -0.8 }, bote: 10.2, estrellaCada: 3 };
-export const meta = { titulo: 'Pelota de la aldea', ayuda: 'Que la pelota no toque el pasto: muévete debajo para rebotarla con la cabeza. Si la pelota toca una estrella, ¡puntos extra!', tiempo: 60, vidas: 3, factor: 12, tope: 30000, musica: [[0, 4, 7, 12, 9, 7, 4, 2], 330, 118] };
+export const meta = { titulo: 'Pelota de la aldea', ayuda: 'Que la pelota no toque el pasto: muévete debajo para rebotarla con la cabeza. Si la pelota toca una estrella, ¡puntos extra!', tiempo: 60, vidas: 3, factor: 12, tope: 30000, musica: 'isla' };
 export function iniciar(J) {
   const m = J.m, e = J.escena, ANCHO = 6.5, nivel = J.nivel;
   const lugaresDeEstrella = nivel ? nivel.estrellas || [] : null;   // null: donde caiga; una lista vacía: el nivel no tiene estrellas

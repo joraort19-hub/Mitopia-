@@ -4,7 +4,7 @@ import { malla, toon, brillante, arbol, estrellaGema, azar, elige } from '../kit
 import { THREE } from '../nucleo.js';
 import { cieloEstrellado } from '../firmas/cielo.js';
 import { arenaConViento } from '../firmas/oasis.js';
-export const meta = { titulo: 'Estrellas fugaces', ayuda: 'Sobre las dunas cruzan estrellas fugaces: tócalas antes de que se pierdan. Evita los cometas rojos. Seis seguidas sin fallar dibujan una constelación en el cielo.', tiempo: 60, factor: 10, tope: 30000, musica: [[0, 4, 7, 11, 14, 11, 7, 4], 294, 92] };
+export const meta = { titulo: 'Estrellas fugaces', ayuda: 'Sobre las dunas cruzan estrellas fugaces: tócalas antes de que se pierdan. Evita los cometas rojos. Seis seguidas sin fallar dibujan una constelación en el cielo.', tiempo: 60, factor: 10, tope: 30000, musica: 'oasis' };
 const CIELO = ['#07061a', '#1d1a4a', '#5a3a6a'];
 const ARENA_DE_NOCHE = { clara: '#4c4078', sombra: '#322858', polvo: '#7566a8' };
 const estrella = (col, s = 0.38) => () => { const g = new THREE.Group(); const e = estrellaGema(col, s); g.add(e); return g; };

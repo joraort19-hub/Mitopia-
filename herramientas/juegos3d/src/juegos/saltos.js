@@ -4,7 +4,7 @@ import { THREE } from '../nucleo.js';
 import { retira } from '../motor/recursos.js';
 import { cieloDeHeroes } from '../firmas/heroes.js';
 
-export const meta = { titulo: 'Saltos de héroe', ayuda: 'Mantén presionado para cargar el salto y suelta para brincar a la siguiente columna. Caer en el centro da puntos dobles.', tiempo: 60, vidas: 3, factor: 11, tope: 30000, musica: [[0, 4, 7, 11, 12, 7, 4, 2], 294, 110] };
+export const meta = { titulo: 'Saltos de héroe', ayuda: 'Mantén presionado para cargar el salto y suelta para brincar a la siguiente columna. Caer en el centro da puntos dobles.', tiempo: 60, vidas: 3, factor: 11, tope: 30000, musica: 'heroes' };
 
 const ALCANCE_MAXIMO = 7.2;       // distancia del salto con la carga completa
 const CARGA_POR_SEGUNDO = 0.75;

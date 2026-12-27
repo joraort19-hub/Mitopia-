@@ -5,7 +5,7 @@ import { THREE } from '../nucleo.js';
 import { comparte } from '../motor/recursos.js';
 import { cieloEstrellado } from '../firmas/cielo.js';
 import { petalosAlViento, tapeteDePetalos } from '../firmas/cempasuchil.js';
-export const meta = { titulo: 'Calaveritas traviesas', ayuda: 'Las calaveritas de azúcar se asoman por las macetas de cempasúchil: tócalas rápido. ¡A los gatitos no! La que se te escapa brinca a otra maceta, y ahí vale doble.', tiempo: 60, factor: 10, tope: 30000, musica: [[0, 3, 5, 7, 10, 7, 5, 3], 262, 124] };
+export const meta = { titulo: 'Calaveritas traviesas', ayuda: 'Las calaveritas de azúcar se asoman por las macetas de cempasúchil: tócalas rápido. ¡A los gatitos no! La que se te escapa brinca a otra maceta, y ahí vale doble.', tiempo: 60, factor: 10, tope: 30000, musica: 'cempasuchil' };
 function texCalavera(col) { return texCanvas(256, 256, (g) => { g.fillStyle = '#fffaf2'; g.fillRect(0, 0, 256, 256); g.fillStyle = col; g.beginPath(); g.arc(85, 120, 34, 0, 7); g.arc(171, 120, 34, 0, 7); g.fill(); g.fillStyle = '#ff6fa5'; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(85 + Math.cos(i) * 34, 120 + Math.sin(i) * 34, 7, 0, 7); g.fill(); } g.fillStyle = '#5a3d2b'; g.beginPath(); g.moveTo(128, 150); g.lineTo(116, 172); g.lineTo(140, 172); g.fill(); g.strokeStyle = '#5a3d2b'; g.lineWidth = 6; g.beginPath(); g.moveTo(90, 200); g.lineTo(166, 200); g.stroke(); for (let x = 100; x <= 156; x += 14) { g.beginPath(); g.moveTo(x, 190); g.lineTo(x, 210); g.stroke(); } g.fillStyle = '#7ee08a'; g.beginPath(); g.arc(128, 60, 16, 0, 7); g.fill(); }); }
 const CABEZA = comparte(new THREE.SphereGeometry(0.55, 24, 18));
 const _pieles = new Map(); // color → material con la cara pintada; se pinta una sola vez

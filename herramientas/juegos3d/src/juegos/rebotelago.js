@@ -4,7 +4,7 @@ import { THREE } from '../nucleo.js';
 import { comparte, retira } from '../motor/recursos.js';
 import { laguna } from '../firmas/coralina.js';
 
-export const meta = { titulo: 'Conchas saltarinas', ayuda: 'Lanza conchas planas sobre la laguna. Detén la barra de fuerza en la zona dorada para que reboten muchas veces.', tiempo: 60, factor: 11, tope: 30000, musica: [[0, 2, 4, 7, 9, 12, 9, 7], 262, 96] };
+export const meta = { titulo: 'Conchas saltarinas', ayuda: 'Lanza conchas planas sobre la laguna. Detén la barra de fuerza en la zona dorada para que reboten muchas veces.', tiempo: 60, factor: 11, tope: 30000, musica: 'coralina' };
 
 const ZONA_DORADA = { desde: 0.62, hasta: 0.78, centro: 0.70, exacto: 0.03 };
 // Talento Aletas, por grado: [sin talento, activo, mejorado].

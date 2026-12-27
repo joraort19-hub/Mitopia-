@@ -4,7 +4,7 @@ import { malla, toon, brillante, linterna, arbol, azar, elige } from '../kit.js'
 import { THREE } from '../nucleo.js';
 import { cieloEstrellado } from '../firmas/cielo.js';
 import { espectral, petalosAlViento, tapeteDePetalos } from '../firmas/cempasuchil.js';
-export const meta = { titulo: 'Linterna valiente', ayuda: 'Fantasmitas juguetones flotan por el panteón florido: alúmbralos con tu linterna para que se vuelvan pétalos. La luz se queda un momento donde tocas: déjala en su camino.', tiempo: 60, factor: 10, tope: 30000, musica: [[0, 3, 7, 8, 7, 3, 2, 3], 220, 100] };
+export const meta = { titulo: 'Linterna valiente', ayuda: 'Fantasmitas juguetones flotan por el panteón florido: alúmbralos con tu linterna para que se vuelvan pétalos. La luz se queda un momento donde tocas: déjala en su camino.', tiempo: 60, factor: 10, tope: 30000, musica: 'cempasuchil' };
 const fantasma = (col = '#ffffff') => () => { const g = new THREE.Group(); const m = espectral(col); g.add(malla('esfera', m, [0, 0.9, 0], [0.55, 0.62, 0.5])); g.add(malla('cono', m, [0, 0.4, 0], [0.55, 0.7, 0.5])); g.children[1].rotation.x = Math.PI; for (const s of [-1, 1]) g.add(malla('esfera', toon('#3a2a52'), [s * 0.18, 1.0, 0.43], [0.08, 0.11, 0.05], false)); g.add(malla('esfera', toon('#ff8fc5'), [0, 0.82, 0.46], [0.07, 0.05, 0.03], false)); return g; };
 // El cuerpo (las dos primeras piezas) comparte un material propio de cada fantasma: basta con desvanecer ese.
 const anima = (v, dt, t, k) => { v.o.position.set(v.base.x + Math.sin(t * 1.3 + v.base.z) * 1.2, v.base.y + Math.sin(t * 2.4 + v.base.x) * 0.35, v.base.z); v.o.scale.setScalar(Math.max(0.001, k)); v.o.children[0].material.opacity = k; };

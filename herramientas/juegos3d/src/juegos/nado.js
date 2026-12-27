@@ -3,7 +3,7 @@ import { corredor } from '../plantillas/corredor.js';
 import { malla, toon, brillante, azar, elige } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { bajoElMar, cieloBajoElAgua } from '../firmas/coralina.js';
-export const meta = { titulo: 'Nado entre corales', ayuda: 'Nada por el arrecife de Coralina: junta perlas y esquiva medusas y erizos. Tus burbujas de aire se gastan: pasa por los aros de burbujas para reponerlas.', tiempo: 70, vidas: 3, factor: 13, tope: 30000, musica: [[0, 2, 4, 7, 9, 7, 4, 2], 294, 108] };
+export const meta = { titulo: 'Nado entre corales', ayuda: 'Nada por el arrecife de Coralina: junta perlas y esquiva medusas y erizos. Tus burbujas de aire se gastan: pasa por los aros de burbujas para reponerlas.', tiempo: 70, vidas: 3, factor: 13, tope: 30000, musica: 'coralina' };
 function medusa() { const g = new THREE.Group(); g.add(malla('esfera', toon('#ff8fc5', { emisivo: '#ff8fc5', intensidad: 0.4, transparente: true, opacidad: 0.85 }), [0, 0.2, 0], [0.55, 0.4, 0.55])); for (let i = 0; i < 5; i++) g.add(malla('cil', toon('#ffc2dd'), [Math.cos(i * 1.25) * 0.3, -0.35, Math.sin(i * 1.25) * 0.3], [0.04, 0.8, 0.04], false)); return g; }
 const ARRIBA = new THREE.Vector3(0, 1, 0), _pua = new THREE.Vector3();
 function erizo() { const g = new THREE.Group(); g.add(malla('esfera', toon('#5b3f8c'), [0, 0, 0], 0.45)); for (let i = 0; i < 14; i++) { const p = malla('cono', toon('#7a5cc0'), [0, 0, 0], [0.08, 0.6, 0.08], false); _pua.randomDirection(); p.quaternion.setFromUnitVectors(ARRIBA, _pua); p.position.copy(_pua).multiplyScalar(0.5); g.add(p); } return g; }

@@ -4,7 +4,7 @@ import { THREE } from '../nucleo.js';
 import { retira } from '../motor/recursos.js';
 import { cieloDeDraco } from '../firmas/draco.js';
 
-export const meta = { titulo: 'Torre del castillo', ayuda: 'Sube saltando por las plataformas de la torre de Isla Draco. Muévete a los lados y junta estrellas.', tiempo: 60, vidas: 3, factor: 11, tope: 30000, musica: [[0, 2, 4, 7, 9, 7, 4, 2], 294, 132] };
+export const meta = { titulo: 'Torre del castillo', ayuda: 'Sube saltando por las plataformas de la torre de Isla Draco. Muévete a los lados y junta estrellas.', tiempo: 60, vidas: 3, factor: 11, tope: 30000, musica: 'draco' };
 
 const ANCHO = 4.6;                 // medio ancho de la torre por donde se puede saltar
 const GRAVEDAD = 22;

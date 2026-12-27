@@ -3,7 +3,7 @@ import { atrapar } from '../plantillas/atrapar.js';
 import { malla, toon, brillante, cristal, roca, azar, elige } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { aireCaliente, brasas, campoDeLava, laderaConLava, lavaDeCharco } from '../firmas/caldera.js';
-export const meta = { titulo: 'Lluvia de meteoritos', ayuda: 'Sobre la Caldera caen cristales de fuego: atrápalos y esquiva los meteoritos. Cada meteorito deja un cráter al rojo vivo: ¡no lo pises hasta que se apague!', tiempo: 60, vidas: 3, factor: 12, tope: 30000, musica: [[0, 3, 7, 10, 7, 3, 5, 7], 165, 132] };
+export const meta = { titulo: 'Lluvia de meteoritos', ayuda: 'Sobre la Caldera caen cristales de fuego: atrápalos y esquiva los meteoritos. Cada meteorito deja un cráter al rojo vivo: ¡no lo pises hasta que se apague!', tiempo: 60, vidas: 3, factor: 12, tope: 30000, musica: 'caldera' };
 const meteoro = () => { const g = new THREE.Group(); g.add(roca('#5a4040', 0.6)); g.children[0].position.y = 0; g.add(malla('esfera', brillante('#ff7a1a', 2.2), [0, 0.5, 0], [0.45, 0.8, 0.45], false)); return g; };
 const _crater = new THREE.Vector3();
 // La regla propia de este juego: el meteorito que toca el suelo deja un cráter al rojo vivo. Primero avisa (crece) y

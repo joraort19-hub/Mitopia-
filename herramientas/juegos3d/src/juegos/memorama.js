@@ -2,7 +2,7 @@
 import { memoria, caraDibujo } from '../plantillas/memoria.js';
 import { arbol, azar, elige, malla } from '../kit.js';
 import { aguaDelOasis, arenaConViento } from '../firmas/oasis.js';
-export const meta = { titulo: 'Memorama del oasis', ayuda: 'Las arenas del oasis esconden tesoros por pares. Encuéntralos antes de que se acabe el tiempo. Ojo con el viento: cada tanto cambia dos cartas de lugar.', tiempo: 75, factor: 9, tope: 30000, musica: [[0, 1, 4, 5, 7, 5, 4, 1], 262, 96] };
+export const meta = { titulo: 'Memorama del oasis', ayuda: 'Las arenas del oasis esconden tesoros por pares. Encuéntralos antes de que se acabe el tiempo. Ojo con el viento: cada tanto cambia dos cartas de lugar.', tiempo: 75, factor: 9, tope: 30000, musica: 'oasis' };
 const D = {
   luna: (g) => { g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(0, 0, 70, 0, 7); g.fill(); g.fillStyle = '#fffaf0'; g.beginPath(); g.arc(30, -20, 62, 0, 7); g.fill(); },
   palmera: (g) => { g.strokeStyle = '#a8703a'; g.lineWidth = 18; g.beginPath(); g.moveTo(0, 90); g.quadraticCurveTo(-10, 10, 10, -40); g.stroke(); g.fillStyle = '#3fae7a'; for (let i = 0; i < 6; i++) { g.save(); g.translate(10, -40); g.rotate(i * 1.05); g.beginPath(); g.ellipse(45, 0, 48, 14, 0, 0, 7); g.fill(); g.restore(); } },

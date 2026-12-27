@@ -6,7 +6,7 @@ import { espectral, petalosAlViento, tapeteDePetalos } from '../firmas/cempasuch
 import { retira } from '../motor/recursos.js';
 
 const _punto = new THREE.Vector3();
-export const meta = { titulo: 'Espíritus de colores', ayuda: 'Los espíritus suben desde el altar. Toca solo los que son del color de la vela encendida.', tiempo: 60, factor: 10, tope: 30000, musica: [[0, 3, 7, 10, 12, 10, 7, 5], 233, 108] };
+export const meta = { titulo: 'Espíritus de colores', ayuda: 'Los espíritus suben desde el altar. Toca solo los que son del color de la vela encendida.', tiempo: 60, factor: 10, tope: 30000, musica: 'cempasuchil' };
 const CIELO = ['#1c1240', '#5a2f78', '#ff9f6b'];
 const COLS = [['rosa', '#ff6fa5'], ['naranja', '#ff9f1c'], ['morado', '#b197fc'], ['azul', '#4dabf7']];
 // Talento Memoria, por grado: [sin talento, activo, mejorado].

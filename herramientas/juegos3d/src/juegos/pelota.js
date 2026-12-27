@@ -4,7 +4,7 @@ import { THREE } from '../nucleo.js';
 import { comparte, retira } from '../motor/recursos.js';
 import { banderines, cieloDeHeroes } from '../firmas/heroes.js';
 
-export const meta = { titulo: 'Gol de héroe', ayuda: 'Toca dentro de la portería para patear. Al portero le cuesta llegar a las esquinas, y los aros dorados dan puntos extra.', tiempo: 60, factor: 10, tope: 30000, musica: [[0, 4, 7, 4, 9, 7, 4, 2], 262, 120] };
+export const meta = { titulo: 'Gol de héroe', ayuda: 'Toca dentro de la portería para patear. Al portero le cuesta llegar a las esquinas, y los aros dorados dan puntos extra.', tiempo: 60, factor: 10, tope: 30000, musica: 'heroes' };
 
 const PORTERIA = { ancho: 7, alto: 2.8, z: -8 };
 const PORTEROS = ['zarpon', 'rino', 'trompo', 'krok', 'jabato'];

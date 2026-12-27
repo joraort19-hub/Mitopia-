@@ -1,4 +1,9 @@
-// Mitopía · sonido sintetizado con Web Audio (sin archivos): efectos y un tema que crece con la racha.
+// Mitopía · sonido sintetizado con Web Audio (sin archivos): efectos y el tema de la tierra, que crece con la racha.
+//
+// El tema no se escribe aquí: es el del paisaje sonoro del sitio (../../../paisaje-sonoro), el mismo que suena en el
+// mapa y en los edificios de esa tierra. En un juego se oyen sus tres capas y la racha le suma adornos.
+import { ruidoDe, suenaNota, suenaRuido } from '../../../paisaje-sonoro/src/bocina.js';
+import { ADORNOS, PROFUNDIDAD, partituraDe, pasoDelReloj } from '../../../paisaje-sonoro/src/partitura.js';
 
 const EFECTOS = {
   punto: (s) => { s.nota(1046, 0, 0.08, 'triangle', 0.12); s.nota(1568, 0.06, 0.12, 'triangle', 0.1); },
@@ -17,8 +22,8 @@ const EFECTOS = {
   racha: (s) => [784, 988, 1175].forEach((f, i) => s.nota(f, i * 0.06, 0.14, 'triangle', 0.09)),
 };
 
-/** Capas que se suman al tema según la racha (0 = solo melodía y bajo). */
-export const CAPAS_MAXIMAS = 3;
+/** Adornos que la racha le suma al tema (0 = el tema tal cual: base, melodía y ritmo). */
+export const CAPAS_MAXIMAS = ADORNOS;
 
 export class Sonido {
   constructor() {
@@ -49,46 +54,14 @@ export class Sonido {
     if (!this.on) return;
     const ctx = this._contexto();
     if (!ctx) return;
-    const oscilador = ctx.createOscillator(), ganancia = ctx.createGain(), t = ctx.currentTime + cuando;
-    oscilador.type = onda;
-    oscilador.frequency.setValueAtTime(frecuencia, t);
-    if (desliza) oscilador.frequency.exponentialRampToValueAtTime(Math.max(30, frecuencia * desliza), t + dura);
-    ganancia.gain.setValueAtTime(0.0001, t);
-    ganancia.gain.exponentialRampToValueAtTime(volumen, t + 0.012);
-    ganancia.gain.exponentialRampToValueAtTime(0.0001, t + dura);
-    oscilador.connect(ganancia);
-    ganancia.connect(this.master);
-    oscilador.start(t);
-    oscilador.stop(t + dura + 0.05);
-  }
-
-  /** El ruido de cada duración se genera una vez y se reutiliza. */
-  _bufferDeRuido(ctx, dura) {
-    const clave = Math.round(dura * 1000);
-    let buffer = this._ruidos.get(clave);
-    if (!buffer) {
-      const n = Math.floor(ctx.sampleRate * dura);
-      buffer = ctx.createBuffer(1, n, ctx.sampleRate);
-      const datos = buffer.getChannelData(0);
-      for (let i = 0; i < n; i++) datos[i] = (Math.random() * 2 - 1) * (1 - i / n);
-      this._ruidos.set(clave, buffer);
-    }
-    return buffer;
+    suenaNota(ctx, this.master, ctx.currentTime + cuando, frecuencia, dura, onda, volumen, desliza);
   }
 
   ruido(dura = 0.2, volumen = 0.12, corte = 1200) {
     if (!this.on) return;
     const ctx = this._contexto();
     if (!ctx) return;
-    const fuente = ctx.createBufferSource(), filtro = ctx.createBiquadFilter(), ganancia = ctx.createGain();
-    fuente.buffer = this._bufferDeRuido(ctx, dura);
-    filtro.type = 'lowpass';
-    filtro.frequency.value = corte;
-    ganancia.gain.value = volumen;
-    fuente.connect(filtro);
-    filtro.connect(ganancia);
-    ganancia.connect(this.master);
-    fuente.start();
+    suenaRuido(ctx, this.master, ctx.currentTime, ruidoDe(ctx, this._ruidos, dura), volumen, corte);
   }
 
   fx(nombre) {
@@ -96,9 +69,13 @@ export class Sonido {
     if (efecto) efecto(this); else this.nota(660, 0, 0.1);
   }
 
-  /** Arranca el tema del juego: una escala (en semitonos), su nota base y su tempo. */
-  tema(escala = [0, 4, 7, 11, 12, 7, 4, 2], base = 262, bpm = 104) {
-    this._tema = { escala, base, paso: 60 / bpm / 2, i: 0, falta: 0 };
+  /**
+   * Arranca el tema de una tierra (el id que usa el sitio: 'isla', 'aurora'…). Entra en el paso que va sonando en
+   * el mundo, así que al llegar del mapa la música sigue y no vuelve a empezar.
+   */
+  tema(tierra) {
+    const partitura = partituraDe(tierra);
+    this._tema = { partitura, i: pasoDelReloj(partitura, Date.now()), falta: 0 };
   }
 
   alto() { this._tema = null; this.capas = 0; }
@@ -110,18 +87,17 @@ export class Sonido {
     tema.falta -= dt;
     while (tema.falta <= 0) {
       this._tocaPaso(tema);
-      tema.i++;
-      tema.falta += tema.paso;
+      tema.i = (tema.i + 1) % tema.partitura.pasos.length;
+      tema.falta += tema.partitura.paso;
     }
   }
 
   _tocaPaso(tema) {
-    const { escala, base, paso, i } = tema;
-    const grado = (n) => Math.pow(2, escala[n % escala.length] / 12);
-    this.nota(base * grado(i), 0, paso * 0.9, 'triangle', 0.035);
-    if (i % 4 === 0) this.nota((base / 2) * grado(Math.floor(i / 4)), 0, paso * 3, 'sine', 0.045);
-    if (this.capas >= 1 && i % 2 === 1) this.ruido(0.05, 0.03, 6000);
-    if (this.capas >= 2 && i % 2 === 0) this.nota(base * 2 * grado(i + 2), 0, paso * 0.6, 'sine', 0.022);
-    if (this.capas >= 3) this.nota(base * 1.5 * grado(i), 0, paso * 0.45, 'square', 0.012);
+    const profundidad = PROFUNDIDAD.juego + this.capas;
+    for (const sonido of tema.partitura.pasos[tema.i]) {
+      if (sonido.capa >= profundidad) continue;
+      if (sonido.ruido) this.ruido(sonido.dura, sonido.volumen, sonido.corte);
+      else this.nota(sonido.frecuencia, 0, sonido.dura, sonido.onda, sonido.volumen, sonido.desliza);
+    }
   }
 }

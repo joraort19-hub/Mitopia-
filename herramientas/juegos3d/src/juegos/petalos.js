@@ -3,7 +3,7 @@ import { atrapar } from '../plantillas/atrapar.js';
 import { malla, toon, arbol, hongo, nube, azar, elige, estrellaGema } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { caramelo, gelatinas, sueloDeAzucar } from '../firmas/dulce.js';
-export const meta = { titulo: 'Lluvia de dulces', ayuda: 'Llueven dulces sobre Villa Dulce: atrapa caramelos y paletas, pero cuidado con los chiles picosos. Cada dulce llena la piñata: cuando se rompe, llueven puros dulces y valen doble.', tiempo: 60, vidas: 3, factor: 12, tope: 30000, musica: [[0, 4, 7, 12, 11, 7, 4, 2], 392, 120] };
+export const meta = { titulo: 'Lluvia de dulces', ayuda: 'Llueven dulces sobre Villa Dulce: atrapa caramelos y paletas, pero cuidado con los chiles picosos. Cada dulce llena la piñata: cuando se rompe, llueven puros dulces y valen doble.', tiempo: 60, vidas: 3, factor: 12, tope: 30000, musica: 'dulce' };
 const dulce = (col) => () => { const g = new THREE.Group(); g.add(malla('esfera', caramelo(col), [0, 0, 0], 0.4)); for (const s of [-1, 1]) { const w = malla('cono', caramelo(col), [s * 0.52, 0, 0], [0.22, 0.36, 0.22]); w.rotation.z = s * Math.PI / 2; g.add(w); } return g; };
 const paleta = () => { const g = new THREE.Group(); g.add(malla('cil', toon('#ffffff'), [0, -0.5, 0], [0.05, 0.9, 0.05])); g.add(malla('cil', caramelo('#ff6fa5'), [0, 0.15, 0], [0.5, 0.12, 0.5])); g.children[1].rotation.x = Math.PI / 2; g.add(malla('toro', toon('#fff'), [0, 0.15, 0.03], [0.32, 0.32, 0.3])); return g; };
 const chile = () => { const g = new THREE.Group(); const c = malla('cap', toon('#e03131'), [0, 0, 0], [0.35, 0.7, 0.35]); c.rotation.z = 0.5; g.add(c); g.add(malla('cil', toon('#2f9e44'), [0.25, 0.5, 0], [0.07, 0.3, 0.07])); return g; };

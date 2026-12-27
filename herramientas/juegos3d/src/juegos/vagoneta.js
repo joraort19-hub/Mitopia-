@@ -3,7 +3,7 @@ import { corredor } from '../plantillas/corredor.js';
 import { roca, malla, toon, brillante, cristal, azar, elige, texCanvas } from '../kit.js';
 import { THREE } from '../nucleo.js';
 import { aireCaliente, brasas, campoDeLava } from '../firmas/caldera.js';
-export const meta = { titulo: 'Vagoneta de engranes', ayuda: 'Viaja en vagoneta por las minas: cambia de riel, salta las vallas y junta cristales brillantes. Con el imán, los cristales vienen solos.', tiempo: 70, vidas: 3, factor: 14, tope: 30000, musica: [[0, 7, 3, 7, 5, 7, 3, 10], 220, 150] };
+export const meta = { titulo: 'Vagoneta de engranes', ayuda: 'Viaja en vagoneta por las minas: cambia de riel, salta las vallas y junta cristales brillantes. Con el imán, los cristales vienen solos.', tiempo: 70, vidas: 3, factor: 14, tope: 30000, musica: 'caldera' };
 function valla() { const g = new THREE.Group(); const m = toon('#c9a227'); g.add(malla('caja', toon('#ff6b6b'), [0, 0.55, 0], [1.6, 0.25, 0.15])); g.add(malla('caja', m, [-0.7, 0.35, 0], [0.12, 0.7, 0.12])); g.add(malla('caja', m, [0.7, 0.35, 0], [0.12, 0.7, 0.12])); return g; }
 function carro() { const g = new THREE.Group(); g.add(malla('caja', toon('#7a5c4a'), [0, 0.8, 0], [1.6, 1.1, 1.6])); g.add(malla('caja', toon('#c9a227'), [0, 1.38, 0], [1.7, 0.1, 1.7])); for (const x of [-0.6, 0.6]) for (const z of [-0.6, 0.6]) { const r = malla('cil', toon('#3a3a44'), [x, 0.25, z], [0.25, 0.1, 0.25]); r.rotation.z = Math.PI / 2; g.add(r); } return g; }
 /** La vagoneta del jugador: caja de madera con aro dorado y cuatro ruedas. */

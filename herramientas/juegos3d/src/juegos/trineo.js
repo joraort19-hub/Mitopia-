@@ -7,7 +7,7 @@ import { THREE } from '../nucleo.js';
 import { abreTeatro } from '../motor/teatro.js';
 import { cieloConAuroraViva, huella, nevada, nieveQueBrilla } from '../firmas/aurora.js';
 
-export const meta = { titulo: 'Trineo veloz', ayuda: 'Baja la colina nevada: esquiva pinos y muñecos, salta los troncos y junta estrellas. Las rampas te lanzan por los aires: allá arriba nada te estorba.', tiempo: 70, vidas: 3, factor: 14, tope: 30000, musica: [[0, 4, 7, 12, 7, 4, 9, 7], 330, 132] };
+export const meta = { titulo: 'Trineo veloz', ayuda: 'Baja la colina nevada: esquiva pinos y muñecos, salta los troncos y junta estrellas. Las rampas te lanzan por los aires: allá arriba nada te estorba.', tiempo: 70, vidas: 3, factor: 14, tope: 30000, musica: 'aurora' };
 
 const PIEZAS = ['cielo', 'sierra', 'nieve', 'pino-a', 'pino-b', 'farol', 'tronco', 'muneco-de-nieve', 'roca-nevada', 'estrella'];
 const PINOS = ['pino-a', 'pino-b'];
