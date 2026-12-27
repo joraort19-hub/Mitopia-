@@ -40,10 +40,14 @@ const LO_QUE_SE_LEE = () => {
   return [document.title, document.body.innerText, ...letreros].join('\n');
 };
 
-/** Los títulos y las migas que se salen de su lugar o de la pantalla. */
+/** Los títulos y las migas que se salen de su lugar o de la pantalla. Desde la v27.0 las migas van en un renglón y, si
+    no caben, se recortan con puntos suspensivos (el nombre completo va en el título, justo abajo): eso no es salirse. */
 const LO_QUE_SE_SALE = () => [...document.querySelectorAll('.titulo-pag h1,.titulo-pag p,.migas a,.migas span')]
   .filter((e) => e.getClientRects().length)
-  .filter((e) => { const c = e.getBoundingClientRect(); return c.left < -1 || c.right > window.innerWidth + 1 || e.scrollWidth > e.clientWidth + 2; })
+  .filter((e) => {
+    const caja = e.getBoundingClientRect(), conPuntos = getComputedStyle(e).textOverflow === 'ellipsis';
+    return caja.left < -1 || caja.right > window.innerWidth + 1 || (!conPuntos && e.scrollWidth > e.clientWidth + 2);
+  })
   .map((e) => e.tagName.toLowerCase() + ' «' + e.textContent.trim().slice(0, 50) + '»');
 
 /** Los renglones en los que se parte el subtítulo de la página del Centro. */
