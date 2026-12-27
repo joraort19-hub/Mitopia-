@@ -8,7 +8,7 @@ async def main():
         pg.on('pageerror',lambda e:errs.append('PE '+str(e)[:200])); pg.on('console',lambda m: m.type=='error' and errs.append('CE '+m.text[:200]))
         pg.on('response',lambda r: r.status>=400 and errs.append('404 '+r.url[-60:]))
         await pg.goto(S.ORI+'/entrar.html'); await pg.wait_for_timeout(1200)
-        await pg.fill('#form-crear [name=nick]','Prueba223'); await pg.fill('#form-crear [name=clave]','Clave-223x'); await pg.fill('#form-crear [name=clave2]','Clave-223x'); await pg.check('#form-crear [name=reglas]')
+        await pg.fill('#form-crear [name=nick]','Prueba223'); await pg.fill('#form-crear [name=clave]','Clave-223x'); await pg.fill('#form-crear [name=clave2]','Clave-223x'); await pg.check('#form-crear [name=reglas]'); await pg.check('#form-crear [name=permiso]')
         await pg.click('#form-crear button'); await pg.wait_for_timeout(2500)
         await pg.goto(S.ORI+'/adoptar.html?especie=boti#adoptar-form'); await pg.wait_for_timeout(1500)
         await pg.screenshot(path='/tmp/t_adoptar.png',full_page=False)

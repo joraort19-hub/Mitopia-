@@ -213,3 +213,29 @@ html[data-piel]:not([data-piel=clasico]) #pie :is(h4,.copy){color:inherit}
 html.noche #pie :is(input,select){background:#2a2450;color:#fff}
 html.noche #pie input::placeholder{color:#cfc6e8}
 /* fin pie */
+/* cuenta */
+/* la cinta de la portada que avisa de textos nuevos y la caja «Borrar mi cuenta» de Ajustes.
+   Fuente: herramientas/confianza/recursos/cuenta.portal.css */
+.textos-nuevos{display:flex;gap:14px;align-items:center;margin:0 0 16px;padding:12px 16px;border:2px solid var(--borde2);border-left:8px solid var(--borde);border-radius:14px;background:#fff;box-shadow:var(--sombra)}
+.textos-nuevos>img{flex:none;border-radius:50%;background:var(--tinte1)}
+.textos-nuevos p{margin:0;line-height:1.5}
+.textos-nuevos .fila{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+html.noche .textos-nuevos{background:var(--papel);color:var(--texto)}
+html.contraste .textos-nuevos{background:#fff;border-color:#000;color:#000}
+html.contraste.noche .textos-nuevos{background:#000;border-color:#fff;color:#fff}
+#borrar-cuenta{scroll-margin-top:16px}
+#borrar-cuenta h3{margin:0 0 4px;font:600 1.05rem var(--red)}
+#borrar-cuenta .dos{margin:12px 0}
+#borrar-cuenta .dos ul{margin:0;padding-left:20px;line-height:1.5}
+.bc-form{display:grid;gap:12px;max-width:420px;margin-top:14px;padding:14px 16px;border:2px solid #c92a2a;border-radius:14px}
+.bc-form label{display:grid;gap:4px;font-weight:700}
+.bc-form input{width:100%;box-sizing:border-box;min-height:44px}
+.bc-form small{font-weight:400}
+.bc-form p{margin:0;line-height:1.45}
+.bc-form .fila{display:flex;flex-wrap:wrap;gap:10px}
+.bc-dice:empty{display:none}
+.bc-dice{padding:8px 12px;border-radius:10px;background:var(--tinte1);color:#2b2340}
+.bc-dice.mal{background:#ffe1e1;color:#7a1414}
+html body .btn.rojo{background:linear-gradient(#e03131,#b02525);border-color:#7a1414;color:#fff;text-shadow:var(--contorno)}
+@media (max-width:760px){.textos-nuevos{align-items:flex-start;padding:12px}}
+/* fin cuenta */

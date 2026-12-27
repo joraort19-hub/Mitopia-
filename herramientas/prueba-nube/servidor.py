@@ -87,11 +87,13 @@ class Falso:
     def signup(s, a):
         if a['email'] in s.users: return {'error': {'message': 'User already registered'}}
         uid = str(uuid.uuid4()); s.users[a['email']] = {'id': uid, 'pw': a['password'], 'nick': (a.get('data') or {}).get('nick')}
-        c = s.db.cursor(); c.execute('insert into auth.users values (%s)', (uid,)); s.db.commit()
+        c = s.db.cursor(); c.execute('insert into auth.users(id, last_sign_in_at) values (%s, now())', (uid,)); s.db.commit()
         return s.sesion(a['email'])
     def signin(s, a):
         u = s.users.get(a['email'])
         if not u or u['pw'] != a['password']: return {'error': {'message': 'Invalid login credentials'}}
+        c = s.db.cursor(); c.execute('update auth.users set last_sign_in_at = now() where id = %s', (u['id'],)); esta = c.rowcount; s.db.commit()
+        if not esta: del s.users[a['email']]; return {'error': {'message': 'Invalid login credentials'}}      # la cuenta se borró
         return s.sesion(a['email'])
     def sesion(s, em):
         u = s.users[em]; return {'session': {'access_token': 'x', 'user': {'id': u['id'], 'email': em, 'user_metadata': {'nick': u['nick']}}}, 'error': None}

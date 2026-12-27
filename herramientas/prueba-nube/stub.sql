@@ -1,6 +1,6 @@
 -- Simula lo mínimo de Supabase para probar el esquema en un Postgres normal
 create schema if not exists auth;
-create table if not exists auth.users (id uuid primary key);
+create table if not exists auth.users (id uuid primary key, last_sign_in_at timestamptz);   -- la hora en que escribió su contraseña por última vez
 do $$ begin
   if not exists (select 1 from pg_roles where rolname='anon') then create role anon nologin; end if;
   if not exists (select 1 from pg_roles where rolname='authenticated') then create role authenticated nologin; end if;

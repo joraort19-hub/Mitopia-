@@ -8,7 +8,7 @@ async def main():
         pg=await ctx.new_page(); errs=[]
         pg.on('pageerror',lambda e:errs.append('PE '+pg.url.split('/')[-1][:30]+' '+str(e)[:160])); pg.on('console',lambda m: m.type=='error' and errs.append('CE '+pg.url.split('/')[-1][:30]+' '+m.text[:160]))
         await pg.goto(S.ORI+'/entrar.html'); await pg.wait_for_timeout(1000)
-        await pg.fill('#form-crear [name=nick]','Prueba208'); await pg.fill('#form-crear [name=clave]','Clave-208x'); await pg.fill('#form-crear [name=clave2]','Clave-208x'); await pg.check('#form-crear [name=reglas]')
+        await pg.fill('#form-crear [name=nick]','Prueba208'); await pg.fill('#form-crear [name=clave]','Clave-208x'); await pg.fill('#form-crear [name=clave2]','Clave-208x'); await pg.check('#form-crear [name=reglas]'); await pg.check('#form-crear [name=permiso]')
         await pg.click('#form-crear button'); await pg.wait_for_timeout(2500)
         await pg.evaluate("(()=>{const f=document.querySelector('#adoptar-form');f.especie.value='conejo';f.nombre.value='Nube'})()")
         await pg.evaluate("document.querySelector('#adoptar-form').requestSubmit()"); await pg.wait_for_timeout(3000)

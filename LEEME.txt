@@ -13,10 +13,16 @@ Cómo abrirlo
 
 Cuentas y partidas
   - Cada persona crea su cuenta con nombre de jugador y contraseña.
-  - Todo se guarda en el navegador de ESE dispositivo. Las contraseñas se guardan como huella cifrada.
+  - La partida se guarda en el navegador y, con internet, también en el servidor de Mitopía. Las contraseñas,
+    solo como huella cifrada. Qué se guarda y quién lo ve: privacidad.html.
   - Las cuentas y partidas de la versión 17 siguen funcionando si se abre desde el mismo lugar
     (la misma dirección web o la misma app).
-  - Para pasar una partida a otro dispositivo: Ajustes → Descargar mi partida / Cargar una partida.
+  - Para seguir una partida en otro dispositivo: entrar ahí con el mismo nombre y contraseña.
+    Sin internet: Ajustes → Descargar mi partida / Cargar una partida.
+  - Para borrar la cuenta: Ajustes → Borrar mi cuenta.
+
+De quién es cada cosa
+  - El código, con licencia MIT. Los dibujos, personajes, música e historias, todos los derechos reservados (LICENSE).
 
 Centro de mando
   - Solo para JROV: Ajustes → Centro de mando (o entrar con el nombre JROV).
