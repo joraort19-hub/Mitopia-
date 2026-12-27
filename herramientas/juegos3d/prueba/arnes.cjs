@@ -49,16 +49,17 @@ function sirve(compilado) {
  * @param {string} ruta la página, con sus parámetros: «juegos.html», «juegos3d/juego.html?j=trineo»
  * @param {object} opciones compilado (carpeta que reemplaza a juegos3d/), ancho, alto, celular (pantalla táctil),
  *   estado (lo guardado en el navegador, por ejemplo `cuentaDePrueba()`), densidad (pixeles por punto: 2 para
- *   capturas que verá una persona)
+ *   capturas que verá una persona), antes (función que corre en cada página antes que el código del sitio)
  * @returns {Promise<{pagina, errores: string[], cierra: () => Promise<void>}>}
  */
-async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto = 600, celular = false, estado = undefined, densidad = 1 } = {}) {
+async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto = 600, celular = false, estado = undefined, densidad = 1, antes = null } = {}) {
   const contexto = await navegador.newContext({
     viewport: { width: ancho, height: alto }, deviceScaleFactor: densidad, hasTouch: celular, isMobile: celular,
     storageState: estado, serviceWorkers: 'block',
   });
   await contexto.route(esDeAfuera, (peticion) => peticion.abort());
   await contexto.route(ORIGEN + '/**', sirve(compilado && path.resolve(compilado)));
+  if (antes) await contexto.addInitScript(antes);
   const pagina = await contexto.newPage();
   const errores = [];
   pagina.on('console', (mensaje) => {
