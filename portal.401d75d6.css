@@ -2716,7 +2716,7 @@ html.noche .mn-campos small,html.noche .mn-medida small,html.noche .mn-encuesta 
 #rincon-avisos:has(.nube-panel) .ra-globo,body.con-mudanza .ra-globo,body[data-pagina=portada]:has(.hoy:not([hidden])) .ra-globo{display:none}
 
 /* con una ventana encima, los avisos esperan; al imprimir no salen */
-html:has([aria-modal="true"]:not([hidden]),dialog[open],.manta-mundo) #rincon-avisos{visibility:hidden}
+html:has([aria-modal="true"]:not([hidden]),dialog[open],.manta-mundo,.ts-mesa:not([data-fase="final"])) #rincon-avisos{visibility:hidden}
 /* una ventana a la vez: la de abajo se ve cuando se cierra la de encima */
 body>:is(.dlg,.premio-jrov):has(~:is([aria-modal="true"]:not([hidden]),dialog[open])){visibility:hidden}
 /* una ventana más alta que la pantalla (celular acostado, letra enorme) desliza su texto: los botones siguen a la vista */

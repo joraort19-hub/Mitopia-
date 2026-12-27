@@ -41,7 +41,7 @@ test('lo que no se leyó sale en la página siguiente; lo leído, no', () => {
 
   const segunda = pagina(guardado);
   const pendientes = segunda.$porLeer.suma([premio('medalla')]);
-  assert.deepEqual(titulos(pendientes), [mision.t, 'medalla']);
+  assert.deepEqual(titulos(pendientes), ['medalla', mision.t], 'primero lo de ahora');
   assert.deepEqual(segunda.$porLeer.suma([]), [], 'en la misma página no se repite');
   segunda.$porLeer.leidos(pendientes);
   assert.deepEqual(guardado, {});

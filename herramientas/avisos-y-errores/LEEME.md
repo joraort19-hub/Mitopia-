@@ -70,7 +70,7 @@ v27.3 y la v27.5. Los juegos no pasan por aquí: si choca `juegos3d/`, se vuelve
 ## Decisiones que conviene conocer
 
 **Avisos (P14)**
-- La columna va abajo a la derecha; en el celular, arriba de la barra. Nada sale con una ventana abierta, y el reloj de
+- La columna va abajo a la derecha; en el celular, arriba de la barra. Nada sale con una ventana abierta ni a la mitad de un duelo, y el reloj de
   cada aviso se detiene con el ratón encima.
 - A la vez salen tres avisos en computadora y dos en el celular; lo demás hace fila.
 - Los premios del día (sellos, misiones, medallas, cofres) se juntan: dos tarjetas y «Y 4 premios más» (una en el celular),

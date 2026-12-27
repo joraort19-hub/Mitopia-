@@ -4424,7 +4424,7 @@ function $regala(mp){$libro(c,$origenDe(_));c.coins+=mp;$libro(c,"regalos")}
    En el celular no sobra una esquina: ahí la base no flota. Tu Mitpet va en la barra de abajo, en su pestaña, y la
    conexión es el primer renglón del menú. Lo demás es igual.
 
-   Mientras hay una ventana abierta (una carta, un premio, el menú) nada sale y ningún reloj corre.
+   Mientras hay una ventana abierta (una carta, un premio, el menú) o un duelo a la mitad, nada sale y ningún reloj corre.
 
    Del portal usa: p y O (buscan uno o varios elementos), z (document), U (body), b (texto seguro), _ (el tipo de la
    página), x (hay cuenta), c (la partida), Y (la criatura activa), ae (las preferencias), ne (retrato de una
@@ -4445,8 +4445,8 @@ function $rincon() {
   var ID = "rincon-avisos";
   var CELULAR = "(max-width:820px)";          /* el mismo corte que la hoja de estilo */
   var A_LA_VEZ = { celular: 2, computadora: 3 };
-  /* Lo que cubre la página entera: mientras está abierto, los avisos esperan. */
-  var VENTANAS = '[aria-modal="true"]:not([hidden]),dialog[open],.manta-mundo';
+  /* Lo que pide toda la atención: lo que cubre la página entera y un duelo a la mitad. Mientras tanto, los avisos esperan. */
+  var VENTANAS = '[aria-modal="true"]:not([hidden]),dialog[open],.manta-mundo,.ts-mesa:not([data-fase="final"])';
   var ALTO_MAXIMO = .55;                      /* parte de la pantalla que puede ocupar la lista */
   var LATIDO = 250, SALIDA = 260;             /* milisegundos */
   var DURA_EL_GLOBO = 6500;
@@ -4776,11 +4776,12 @@ function $porLeer() {
   }
 
   return ($porLeer.unico = {
-    /* Suma los nuevos y devuelve lo que hay que enseñar: la primera vez en cada página, también lo que quedó pendiente. */
+    /* Suma los nuevos y devuelve lo que hay que enseñar: primero lo de ahora y, la primera vez en cada página, después
+       lo que quedó pendiente. */
     suma: function (nuevos) {
       var pendientes = $porLeer.retomado ? [] : deLaPaginaAnterior();
       $porLeer.retomado = true;
-      var porEnsenar = pendientes.concat(nuevos);
+      var porEnsenar = nuevos.concat(pendientes);
       lista = lista.concat(porEnsenar);
       if (porEnsenar.length) guarda();
       return porEnsenar;
