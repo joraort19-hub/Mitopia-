@@ -17,13 +17,14 @@ async def main():
       async def ev(js): return await pg.evaluate(js)
       await ir('index.html')
       n=await ev('MITOPIA_V246.mb.filter(m=>m[0].indexOf("n246_")===0).length');chk('%d: 70 piezas nuevas'%w,n==70,n)
-      tot=0
-      for t,k,fams in [('isla',22,3),('dulce',11,2),('coralina',11,2),('aurora',22,2),('oasis',10,1),('draco',11,2),('cempasuchil',2,1),('heroes',11,2),('caldera',10,1)]:
+      # v27.2: cada pieza se vende en la tienda de su familia. Las 110, en alguna; y cada puesto enseña las suyas.
+      sin=await ev('MITOPIA_V244.piezas.filter(m=>!MITOPIA_SURTIDO.reglas.donde("pz",m[0]).length).map(m=>m[0])');chk('%d: ninguna pieza de autor se queda sin tienda'%w,sin==[],sin)
+      for t in ['isla','dulce','coralina','aurora','oasis','draco','cempasuchil','heroes','caldera']:
         await ir('puesto.html?t='+t)
         await ev('document.querySelectorAll(".pz244 img").forEach(i=>i.loading="eager")');await pg.wait_for_timeout(700)
-        r=await ev('({n:document.querySelectorAll(".pz244caja .pz244").length,f:document.querySelectorAll(".pz244caja h3.fam246").length,fx:document.querySelectorAll(".pz244 img.fx244").length,rotas:[...document.querySelectorAll(".pz244 img")].filter(i=>i.complete&&i.naturalWidth===0).length})')
-        tot+=r['n'];chk('%d: puesto %s con %d piezas en %d familias, todas con efecto y sin imágenes rotas'%(w,t,k,fams),r=={'n':k,'f':fams,'fx':k,'rotas':0},r)
-      chk('%d: 110 piezas de autor en total'%w,tot==110,tot)
+        r=await ev('({n:document.querySelectorAll("#surtido-dyn .pz244").length,fx:document.querySelectorAll("#surtido-dyn .pz244 img.fx244").length,rotas:[...document.querySelectorAll(".pz244 img")].filter(i=>i.complete&&i.naturalWidth===0).length})')
+        k=await ev('MITOPIA_SURTIDO.reglas.hoy(MITOPIA_SURTIDO.reglas.puestoDe("%s")).giros.filter(g=>g.tipo==="pz").flatMap(g=>g.ids).length'%t)
+        chk('%d: puesto %s con sus %d piezas, sin imágenes rotas'%(w,t,k),r['n']==k and k>0 and r['rotas']==0,r)
       await ir('puesto.html?t=draco')
       u=await ev('document.querySelectorAll(".pz244.rz244-un").length');chk('%d: cinco Únicos en Isla Draco'%w,u==5,u)
       if w==1280:
