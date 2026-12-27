@@ -28,7 +28,6 @@
     const criaturas = () => portal.partida().pets || [];
     const plural = (cuantos, uno, varios) => `${numero(cuantos)} ${cuantos === 1 ? uno : varios}`;
     const escudo = (tierra, lado = 20) => (tierra ? `<img class="ts-escudo" src="img/escudos/esc-${tierra}-64.webp" width="${lado}" height="${lado}" alt="">` : '');
-    const rareza = (ficha) => `<span class="rz rz${base.tono(ficha.nivel)}">${escapa(ficha.rareza)}</span>`;
 
     // ------------------------------------------------------------ cómo va cada uso
 
@@ -113,7 +112,7 @@
         `<div class="ts-familias" role="group" aria-label="Ver una familia">${filtros.map(([clave, nombre, cuantas]) => `<button type="button" class="ts-plano ts-familia${clave === familiaVista ? ' abierta' : ''}" ` +
           `data-familia="${clave}" aria-pressed="${clave === familiaVista}">${clave ? base.dibujo(clave) : ''}${nombre} <small>${cuantas}</small></button>`).join('')}</div>` +
         `<ul class="ts-fichas">${vistas.map((ficha) => `<li><button type="button" class="ts-plano ts-ficha" data-id="${escapa(ficha.id)}">${portal.icono(ficha.id, 64)}` +
-          `<b class="ts-nombre">${escapa(ficha.nombre)}</b><small>${rareza(ficha)}</small><small>${base.dibujo(ficha.familia, 14)} ${escapa(base.familia(ficha.familia).nombre)}</small>${senas(ficha)}</button></li>`).join('')}</ul>` +
+          `<b class="ts-nombre">${escapa(ficha.nombre)}</b><small>${base.rareza(ficha)}</small><small>${base.dibujo(ficha.familia, 14)} ${escapa(base.familia(ficha.familia).nombre)}</small>${senas(ficha)}</button></li>`).join('')}</ul>` +
         '<p class="nota">Toca un objeto para ver lo que sabe hacer y, si es legendario, lo que ha vivido.</p></div></div>';
     }
 
@@ -172,7 +171,7 @@
       if (!ficha) return;
       const familia = base.familia(ficha.familia);
       base.ventana(escapa(ficha.nombre),
-        `<div class="ts-ficha-cab">${portal.icono(ficha.id, 96)}<div><p>${rareza(ficha)} ${base.dibujo(ficha.familia, 16)} ${escapa(familia.nombre)}` +
+        `<div class="ts-ficha-cab">${portal.icono(ficha.id, 96)}<div><p>${base.rareza(ficha)} ${base.dibujo(ficha.familia, 16)} ${escapa(familia.nombre)}` +
         `${ficha.tierra ? ` · ${escudo(ficha.tierra)} ${escapa(tierras[ficha.tierra])}` : ''}</p><p class="ts-valor">${loQueVale(ficha)}</p><p class="ts-senas">${senas(ficha)}</p></div></div>` +
         `<h3>Lo que sabe hacer</h3><ul class="ts-sabe"><li>${enLaMaleta(ficha)}</li><li>${enElDuelo(ficha)}</li><li>${suRincon(ficha)}</li><li>${enCapsula(ficha)}</li></ul>` +
         `<h3>Lo que ha vivido</h3>${bitacora(ficha)}`, 'ts-ventana-ficha');

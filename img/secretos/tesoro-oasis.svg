@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<!-- Dibujo provisional hecho por código. El definitivo lo ilustra JROV (ver la ficha de los nueve tesoros). -->
+<defs>
+<linearGradient id="arena" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9b8"/><stop offset=".6" stop-color="#e9bd6c"/><stop offset="1" stop-color="#b98437"/></linearGradient>
+<linearGradient id="alba" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7fd6ee"/><stop offset=".7" stop-color="#fff0c9"/><stop offset="1" stop-color="#ffd59a"/></linearGradient>
+<clipPath id="hueco"><path d="M68 168V96c0-24 14-38 32-38s32 14 32 38v72z"/></clipPath>
+<radialGradient id="suelo"><stop offset="0" stop-color="#3b2416" stop-opacity=".35"/><stop offset="1" stop-color="#3b2416" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="100" cy="184" rx="62" ry="10" fill="url(#suelo)"/>
+<g stroke="#4a2f1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="url(#arena)" d="M34 176V88c0-42 28-68 66-68s66 26 66 68v88z"/>
+<path fill="url(#alba)" d="M68 168V96c0-24 14-38 32-38s32 14 32 38v72z"/>
+<g clip-path="url(#hueco)" stroke="#8a7a9a" stroke-width="3">
+<path fill="#fff" d="M74 146v-34l7-9 7 9v34zM112 146v-42l7-10 7 10v42zM88 146v-24q12-14 24 0v24z"/>
+<path fill="#f7dda5" stroke="none" d="M60 146h80v30H60z"/>
+<path fill="#e2574c" stroke-width="2" d="m94 74 8-8 8 8-8 10z"/><path fill="none" stroke-width="2" d="M102 84q-4 10 2 20"/></g>
+<path fill="none" d="M68 168V96c0-24 14-38 32-38s32 14 32 38v72"/>
+<path fill="none" stroke="#b98437" stroke-width="4" d="M42 118h18M140 118h18M44 146h16M140 146h16M52 66l14 12M148 66l-14 12M100 24v20"/>
+<path fill="#2fa7b8" stroke-width="4" d="m100 26 7 9-7 9-7-9z"/>
+<path fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5" d="M46 84q4-26 26-40"/>
+<path fill="#f3cf86" d="M24 176q12-12 28-6 20-8 28 6zM120 176q12-14 28-6 18-8 30 6z"/>
+</g>
+</svg>

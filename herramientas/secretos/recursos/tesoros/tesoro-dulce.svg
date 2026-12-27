@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<!-- Dibujo provisional hecho por código. El definitivo lo ilustra JROV (ver la ficha de los nueve tesoros). -->
+<defs>
+<linearGradient id="masa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe2b0"/><stop offset="1" stop-color="#e5ab63"/></linearGradient>
+<linearGradient id="betun" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd6e6"/><stop offset="1" stop-color="#ff8db6"/></linearGradient>
+<radialGradient id="suelo"><stop offset="0" stop-color="#3b2416" stop-opacity=".35"/><stop offset="1" stop-color="#3b2416" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="100" cy="184" rx="62" ry="10" fill="url(#suelo)"/>
+<g stroke="#4a2f1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="100" cy="172" rx="78" ry="13" fill="#fdf6ff"/>
+<path fill="url(#masa)" d="M40 104h120v58q-60 16-120 0z"/>
+<path fill="none" stroke="#ff8db6" stroke-width="9" d="M44 136q56 14 112 0"/>
+<path fill="url(#betun)" d="M36 104c0-26 28-40 64-40s64 14 64 40c0 14-12 16-16 6-4 14-20 16-24 2-4 16-22 16-26 0-4 14-20 12-24-2-4 12-20 10-22-2-4 8-16 6-16-4z"/>
+<path fill="#fff" d="M80 66q2-18 20-20 18 2 20 20-20 8-40 0z"/>
+<path fill="#e8353f" d="M100 20c14 0 20 10 18 20-2 10-10 16-18 16s-16-6-18-16c-2-10 4-20 18-20z"/>
+<path fill="#5fb14e" stroke-width="4" d="M86 22q14-10 28 0-14 10-28 0z"/>
+<g stroke-width="5"><path stroke="#6fd0ff" d="m62 84 6 4"/><path stroke="#ffd23f" d="m84 82-4 6"/><path stroke="#8be07a" d="m124 82 6 4"/><path stroke="#ffd23f" d="m142 88-6 4"/><path stroke="#6fd0ff" d="m104 80 2 6"/></g>
+<path fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5" d="M52 92q4-10 16-14"/>
+</g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<!-- Dibujo provisional hecho por código. El definitivo lo ilustra JROV (ver la ficha de los nueve tesoros). -->
+<defs>
+<radialGradient id="escama" cx=".42" cy=".3" r=".85"><stop offset="0" stop-color="#ffb07a"/><stop offset=".45" stop-color="#e8452f"/><stop offset="1" stop-color="#8c1626"/></radialGradient>
+<radialGradient id="tibio"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb13d" stop-opacity="0"/></radialGradient>
+<radialGradient id="suelo"><stop offset="0" stop-color="#3b2416" stop-opacity=".35"/><stop offset="1" stop-color="#3b2416" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="100" cy="184" rx="62" ry="10" fill="url(#suelo)"/>
+<g stroke="#4a2f1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="100" cy="100" r="92" fill="url(#tibio)" stroke="none"/>
+<path fill="url(#escama)" d="M100 176C54 150 40 108 50 62q24-8 50-34 26 26 50 34c10 46-4 88-50 114z"/>
+<path fill="none" stroke="#ffcf9a" stroke-width="4" d="M100 48v106M82 66q-6 34 10 68M118 66q6 34-10 68"/>
+<path fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="7" d="M62 78q-2 20 4 36"/>
+<g fill="#ffe58a" stroke-width="3"><path d="m154 40 5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/><path d="m36 128 4 8 8 4-8 4-4 8-4-8-8-4 8-4z"/></g>
+</g>
+</svg>

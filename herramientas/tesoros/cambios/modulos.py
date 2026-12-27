@@ -43,7 +43,7 @@ CAMBIOS_EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
     ('la mochila dice para qué sirven ahora los accesorios',
      'Son piezas de colección para comerciar: ponlas a la venta en tu tienda o cámbialas en un trueque.',
      'Son piezas de colección: van en la maleta de las expediciones, pelean en el Duelo de tesoros y despiertan en su rincón de Mitopía. '
-     'También puedes venderlas en tu tienda. <a href="tesoros.html">Ver tus tesoros</a>'),
+     'También puedes venderlas en tu tienda o cambiarlas en un trueque. <a href="tesoros.html">Ver tus tesoros</a>'),
 )
 
 
