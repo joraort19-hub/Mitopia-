@@ -25,7 +25,7 @@ import html
 
 from comun import imagenes, parches
 from comun.sitio import Sitio
-from pasos import portadas
+from pasos import paginas, portadas
 
 from cambios import recurso
 
@@ -43,8 +43,6 @@ FRANJA_DE_LA_PORTADA = (0, 300, 1280, 1020)    # izquierda, arriba, derecha y ab
 
 PAGINA = 'juego-%s.html' % JUEGO
 MOLDE_DE_LA_PAGINA = 'juego-vuelohada.html'    # una página de juego de la Isla
-ANTES_DEL_CONTENIDO = '<div id="aviso" class="aviso" role="status" hidden></div>\n'
-DESPUES_DEL_CONTENIDO = '\n</main>'
 HUECO_DE_LA_PORTADA = '<!--portada-->'
 BOTON_DE_JUGAR = '<p><button id="jugar" class="verde-b grande">▶ ¡Jugar!</button></p>'
 
@@ -116,14 +114,9 @@ def exporta_la_portada(sitio: Sitio) -> list[str]:
 
 def arma_la_pagina(molde: str, contenido: str) -> str:
     """La página de la Escalada: el molde con su título, su descripción y su contenido."""
-    titulo, descripcion = html.escape(TITULO + ' · Mitopía'), html.escape(DESCRIPCION)
-    pagina = parches.sustituye_entre(molde, '<title>', '</title>', titulo)
-    pagina = parches.sustituye_entre(pagina, '<meta name="description" content="', '">', descripcion)
-    pagina = parches.sustituye_entre(pagina, '<meta property="og:title" content="', '">', titulo)
-    pagina = parches.sustituye_entre(pagina, '<meta property="og:description" content="', '">', descripcion)
-    pagina = parches.sustituye_entre(pagina, 'data-pagina="juego" data-id="', '"', JUEGO)
-    contenido = parches.reemplaza(contenido.strip('\n'), HUECO_DE_LA_PORTADA, portadas.inicio_de_juego(JUEGO, html.escape(TITULO), BOTON_DE_JUGAR))
-    return parches.sustituye_entre(pagina, ANTES_DEL_CONTENIDO, DESPUES_DEL_CONTENIDO, contenido)
+    pagina = paginas.con_identidad(paginas.con_titulo(molde, TITULO, DESCRIPCION), 'juego', JUEGO)
+    contenido = parches.reemplaza(contenido, HUECO_DE_LA_PORTADA, portadas.inicio_de_juego(JUEGO, html.escape(TITULO), BOTON_DE_JUGAR))
+    return paginas.con_contenido(pagina, contenido)
 
 
 # ---------- el Salón de juegos ----------
