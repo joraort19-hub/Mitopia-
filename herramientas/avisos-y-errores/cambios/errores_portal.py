@@ -133,7 +133,8 @@ CAMBIOS_EN_EL_PORTAL: tuple[Cambio, ...] = (
      '  var SIN_LA_TABLA = { titulo: "No llegó la tabla de hoy", texto: "Puedes subir igual, pero sin conexión esa escalada no entrará a la tabla.", chica: true };\n'),
     ('escalada: la tabla que no llega',
      '    }, function () {\n      caja.innerHTML = antes + SIN_CONEXION;\n    });',
-     '    }, function (error) {\n      MITOPIA_ESTADO.fallo(caja, error, Object.assign({ alReintentar: function () { trae(caja, conexion, antes); } }, SIN_LA_TABLA));\n    });'),
+     '    }, function (error) {\n      MITOPIA_ESTADO.fallo(caja, error, Object.assign({ alReintentar: function () { trae(caja, conexion, antes); } }, SIN_LA_TABLA));\n'
+     '      caja.insertAdjacentHTML("afterbegin", antes);\n    });'),
     ('escalada: por qué no hay conexión',
      '        if (!conexion) { caja.innerHTML = SIN_CONEXION; return; }\n',
      '        if (!conexion) { MITOPIA_ESTADO.sinMundo(caja, Object.assign({ alReintentar: function () { $escalada().pagina(juego); } }, SIN_LA_TABLA)); return; }\n'),

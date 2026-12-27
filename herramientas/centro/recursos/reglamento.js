@@ -27,10 +27,14 @@
     muestra([lista]);
   }
 
-  var SIN_CONEXION = ["Aquí verás la respuesta de cada reporte que envíes con tu cuenta conectada al mundo en línea.", ["Conectar mi cuenta", "jugadores.html"]];
   if (!N || !N.activo) { nota("El mundo en línea está apagado en esta copia de Mitopía, así que no hay reportes."); return; }
-  N.listo().then(function (r) {
-    if (!r) { nota.apply(null, SIN_CONEXION); return; }
-    return N.misReportes().then(function (reportes) { pinta(reportes); N.leiMisRespuestas(); });
-  }).catch(function () { nota("No se pudieron cargar tus reportes. Vuelve a abrir esta página en un momento."); });
+  function pide() {
+    var estado = window.MITOPIA_ESTADO, opciones = { chica: true, alReintentar: pide };
+    estado.pon(raiz, "espera", { chica: true, texto: "Buscamos tus reportes.", alReintentar: pide });
+    N.listo().then(function (r) {
+      if (!r) { estado.sinMundo(raiz, opciones); return; }
+      return N.misReportes().then(function (reportes) { pinta(reportes); N.leiMisRespuestas(); });
+    }).catch(function (error) { estado.fallo(raiz, error, opciones); });
+  }
+  pide();
 })();

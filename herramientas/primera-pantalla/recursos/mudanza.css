@@ -33,8 +33,6 @@ html:not(.quieto) .mud-festejo .mud-mitpet img,html:not(.quieto) .mud-final .mud
 @keyframes mud-brinca{40%{transform:translateY(-12px) scale(1.04,.97)}}
 .mud-festejo,.mud-final{padding-right:12px;background:linear-gradient(135deg,#fff8e4,#e9fbe9)}
 
-/* Con la mudanza en pantalla, la criatura que acompaña no abre su globo (antes tapaba el texto de la guía). */
-body.con-mudanza #comp .glo{display:none}
 
 /* En «Hoy en Mitopía», la tarjeta de la mudanza lleva su color. */
 .hoy-tarjeta.de-mudanza{border-left-color:var(--acento)}

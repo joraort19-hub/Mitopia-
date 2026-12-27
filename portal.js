@@ -1973,6 +1973,7 @@ function $escalada() {
       caja.innerHTML = antes + tablaDelDia(datos);
     }, function (error) {
       MITOPIA_ESTADO.fallo(caja, error, Object.assign({ alReintentar: function () { trae(caja, conexion, antes); } }, SIN_LA_TABLA));
+      caja.insertAdjacentHTML("afterbegin", antes);
     });
   }
 

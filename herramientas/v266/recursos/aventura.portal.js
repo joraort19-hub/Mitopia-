@@ -207,14 +207,8 @@ function $aventura() {
   function abre() {
     var nivel = elegido, criatura = x ? Y() : $visita().mitpet();
     if (!criatura) { se(SIN_CRIATURA, true); return; }
-    var marco = p("#av-marco", caja), lugar = p("#applet", caja), ventana = z.createElement("iframe");
-    lugar.innerHTML = '<div class="cargando">Cargando…</div>';
-    ventana.src = Jg(nivel.juego);
-    ventana.title = "Nivel " + nivel.numero + ": " + nivel.titulo;
-    ventana.setAttribute("allow", "autoplay; fullscreen");
-    ventana.setAttribute("allowfullscreen", "");
-    ventana.style.visibility = "hidden";
-    lugar.appendChild(ventana);
+    var marco = p("#av-marco", caja);
+    var ventana = $marcoDelJuego.abre(p("#applet", caja), Jg(nivel.juego), "Nivel " + nivel.numero + ": " + nivel.titulo, abre);
     ponTexto("#av-pie", "Nivel " + nivel.numero + " de " + niveles.length);
     marco.hidden = false;
     marco.scrollIntoView({ block: "nearest" });
@@ -223,10 +217,9 @@ function $aventura() {
 
   /* El juego ya cargó: se le dice con quién se juega y qué nivel es. */
   function empieza() {
-    var nivel = enJuego.nivel, ventana = enJuego.ventana, cargando = p(".cargando", caja);
+    var nivel = enJuego.nivel, ventana = enJuego.ventana;
     var mensaje = { tipo: "jugar", juego: nivel.juego, pet: JSON.parse(JSON.stringify(enJuego.criatura)), aventura: { tierra: tierra, nivel: nivel.numero } };
-    if (cargando) cargando.remove();
-    ventana.style.visibility = "visible";
+    $marcoDelJuego.ensena(ventana);
     if (x) Jm(ventana.contentWindow, enJuego.criatura, Object.assign(mensaje, { sonido: c.sound !== false, musica: c.music !== false }, $talentos().alJugar(enJuego.criatura)));
     else ventana.contentWindow.postMessage(Object.assign(mensaje, { sonido: true, musica: true, visita: true }), location.origin);
     ventana.focus();

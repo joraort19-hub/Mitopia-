@@ -80,7 +80,7 @@ function $secretos() {
       if (!x || !c || !clave && !OTRAS_PAGINAS[_]) return;
       Promise.all([import("./secretos/entrada.js"), pideHoja()]).then(function (listos) {
         return listos[0].empieza(puerta(), clave);
-      }).catch(function (error) { console.error(error); });
+      }).catch(function (error) { if (_ === "secretos") $laPaginaFallo(error); else console.error(error); });
     }
   };
 }

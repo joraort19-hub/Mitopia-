@@ -58,7 +58,8 @@ function $marcoFijo() {
   }
 
   function retratosDelMarco() {
-    return partes().reduce(function (todos, par) { return todos.concat(retratos(par[1])); }, []);
+    var barra = p($MARCO.BARRA);
+    return partes().reduce(function (todos, par) { return todos.concat(retratos(par[1])); }, barra ? [].slice.call(retratos(barra)) : []);
   }
 
   function claveDe(imagen) {
@@ -99,8 +100,9 @@ function $marcoFijo() {
   }
 
   /* La barra de abajo viaja sin pestaña encendida: pref.js enciende la de la página a la que llega. */
-  function htmlDeLaBarra(barra) {
-    var gemela = barra.cloneNode(true);
+  function htmlDeLaBarra(barra, retratosGuardados) {
+    var gemela = barra.cloneNode(false);
+    gemela.innerHTML = htmlDe(barra, retratosGuardados);
     O("[aria-current]", gemela).forEach(function (pestana) { pestana.removeAttribute("aria-current"); });
     O("[aria-expanded]", gemela).forEach(function (boton) { boton.setAttribute("aria-expanded", "false"); });
     return gemela.innerHTML;
@@ -123,7 +125,7 @@ function $marcoFijo() {
     var marco = { de: sesion(), activa: $marcoFirma(c && Y()), partes: {}, retratos: {} }, barra = p($MARCO.BARRA);
     guardadoPendiente = false;
     partes().forEach(function (par) { marco.partes[par[0]] = htmlDe(par[1], marco.retratos); });
-    if (aLaVista(barra)) marco.barra = { html: htmlDeLaBarra(barra), noVa: $barraDeAbajoNoVa() };
+    if (aLaVista(barra)) marco.barra = { html: htmlDeLaBarra(barra, marco.retratos), noVa: $barraDeAbajoNoVa() };
     try {
       sessionStorage.setItem($MARCO.GUARDADO, JSON.stringify(marco));
     } catch (e) { /* memoria llena o cerrada: la página siguiente carga como siempre */ }

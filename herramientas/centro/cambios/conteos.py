@@ -2,7 +2,8 @@
 
 Qué deja este paso en el sitio:
  1. ``conteos.js`` (nuevo) y su bloque en pref.js, que lo carga en todas las páginas cuando ya terminaron de cargar.
- 2. portal.js: si una página truena al mostrarse, el portal ya atrapaba el error; ahora además lo deja anotado.
+ 2. portal.js: si una página truena al mostrarse, el portal ya atrapaba el error; ahora además lo deja anotado. Desde la
+    v27.4 lo anota ``$laPaginaFallo`` (herramientas/avisos-y-errores), que también lo explica a quien juega.
  3. acerca.html: el apartado de Privacidad dice qué se cuenta y qué no (y que la partida puede ir a la nube).
 """
 from comun import parches
@@ -13,8 +14,8 @@ from cambios import recurso
 BLOQUE = 'conteos'
 EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
     ('una página que truena al mostrarse queda anotada',
-     'try{v()}catch(m){console.error(m),se("Esta página tuvo un problema',
-     'try{v()}catch(m){console.error(m),window.MITOPIA_AL_ABRIR&&MITOPIA_AL_ABRIR.fallas.push({error:m}),se("Esta página tuvo un problema'),
+     'try{v()}catch(m){console.error(m),se("Esta página tuvo un problema al mostrarse. Recárgala.",!0)}',
+     'try{v()}catch(m){$laPaginaFallo(m)}'),
 )
 ABRE_LA_PRIVACIDAD = '<div class="caja" id=privacidad>'
 CIERRA_LA_PRIVACIDAD = '</p></div></div>'
