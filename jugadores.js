@@ -125,6 +125,7 @@
       if (soy) {
         var fl = el("form", "plz-form"), il = el("input"); il.maxLength = 80; il.value = p.lema || ""; il.placeholder = "Tu lema (lo verán los demás)"; il.setAttribute("aria-label", "Tu lema");
         var bl = el("button", "btn", "Guardar lema"); bl.type = "submit"; fl.appendChild(il); fl.appendChild(bl); dd.appendChild(fl);
+        N.respetaElSilencio(fl, [fl], "Por ahora no se puede cambiar el lema.");
         fl.addEventListener("submit", function (e) { e.preventDefault(); C.from("perfiles").update({ lema: N.amable(il.value, 80) }).eq("id", YO.id).then(function (x) { aviso(x.error ? "No se guardó: " + x.error.message : "Lema guardado.", !!x.error); }); });
       } else if (enl) { var ap = el("a", "btn", "Ir a donde está"); ap.href = enl.u; dd.appendChild(ap); }
       muro(C, YO, p, soy);
@@ -137,6 +138,7 @@
     if (!soy || true) {
       var f = el("form", "plz-form"), i = el("input"); i.maxLength = 160; i.placeholder = soy ? "Escribe algo en tu muro" : "Déjale un mensaje amable a " + p.nick; i.setAttribute("aria-label", "Mensaje");
       var b = el("button", "btn", "Publicar"); b.type = "submit"; f.appendChild(i); f.appendChild(b); m.appendChild(f);
+      N.respetaElSilencio(f, [f], "Por ahora nadie puede escribir, pero puedes seguir jugando.");
       f.addEventListener("submit", function (e) { e.preventDefault(); var t = N.amable(i.value, 160); if (!t) return; b.disabled = true; C.from("muro").insert({ para: p.id, texto: t }).then(function (x) { b.disabled = false; if (x.error) aviso(x.error.message, true); else { i.value = ""; carga(); } }); });
     }
     m.appendChild(lista);
@@ -170,6 +172,7 @@
     var nt = el("input"); nt.maxLength = 80; nt.placeholder = "Nota (opcional)"; nt.setAttribute("aria-label", "Nota");
     var b = el("button", "btn", "Enviar regalo 🎁"); b.type = "submit";
     [s, cn, nt, b].forEach(function (x) { f.appendChild(x); }); g.appendChild(f);
+    N.respetaElSilencio(f, [nt], "Los regalos sí se pueden mandar, sin nota.");
     g.appendChild(el("p", "plz-nota", "El objeto sale de tu partida guardada en la nube (el servidor revisa que lo tengas) y le llega a " + p.nick + " a su buzón. Máximo 15 regalos al día."));
     f.addEventListener("submit", function (e) {
       e.preventDefault(); var k = s.value, n = Math.max(1, Math.min(5, +cn.value || 1)), d2 = window.MITOPIA_CLASICA.lee(L.uid);
@@ -194,6 +197,11 @@
     [["groserias", "Groserías"], ["datos_personales", "Pide o comparte datos personales"], ["acoso", "Acoso o burlas"], ["spam", "Mensajes repetidos"], ["otro", "Otro"]].forEach(function (x) { var o = el("option", null, x[1]); o.value = x[0]; s.appendChild(o); });
     var t = el("input"); t.maxLength = 300; t.placeholder = "¿Qué pasó? (opcional)"; t.setAttribute("aria-label", "Detalle"); var b = el("button", "btn", "Enviar reporte"); b.type = "submit";
     [s, t, b].forEach(function (x) { f.appendChild(x); }); i.appendChild(f);
-    f.addEventListener("submit", function (e) { e.preventDefault(); b.disabled = true; C.from("reportes").insert({ sobre: p.id, motivo: s.value, texto: N.texto(t.value, 300) }).then(function (x) { aviso(x.error ? x.error.message : "Gracias. La administración revisará el reporte.", !!x.error); d.open = false; }); });
+    var nota = el("p", "plz-nota", "Nunca le decimos a nadie quién avisó. Las reglas y tus reportes están en el "), re = el("a", null, "Reglamento");
+    re.href = "reglamento.html"; nota.appendChild(re); nota.appendChild(document.createTextNode(".")); i.appendChild(nota);
+    f.addEventListener("submit", function (e) { e.preventDefault(); b.disabled = true; C.from("reportes").insert({ sobre: p.id, motivo: s.value, texto: N.texto(t.value, 300) }).then(function (x) {
+      b.disabled = false; aviso(x.error ? x.error.message : "Gracias por avisar. Lo vamos a revisar y aquí mismo te contestaremos.", !!x.error);
+      if (!x.error) { f.reset(); d.open = false; }
+    }); });
   }
 })();

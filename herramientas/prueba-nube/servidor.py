@@ -54,7 +54,9 @@ class Falso:
                 ks = list(b.keys()); vals = [b[k] for k in ks]
                 sql = f"insert into {t}({','.join(ks)}) values ({','.join(['%s']*len(ks))})"
                 if op == 'upsert': sql += f" on conflict ({a['onConflict']}) do update set " + ','.join(f'{k}=excluded.{k}' for k in ks)
-                r, e = s.tx(uid, sql + ' returning *', [psycopg2.extras.Json(v) if isinstance(v,(dict,list)) else v for v in vals])
+                # como Supabase, no lee la fila que escribe (quien reporta no puede leer «reportes»), salvo que alguien la espere en vivo
+                en_vivo = any(f['table'] == t for fs in s.pgsubs.values() for f in fs)
+                r, e = s.tx(uid, sql + (' returning *' if en_vivo else ''), [psycopg2.extras.Json(v) if isinstance(v,(dict,list)) else v for v in vals])
                 if e: return {'data': None, 'error': e}
                 if r: s.notifica(t, json.loads(json.dumps(r[0], default=str)))
             return {'data': None, 'error': None}
