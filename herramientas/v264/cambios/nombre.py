@@ -10,8 +10,8 @@ donde hay espacio: la cabecera de su página, su letrero y su tarjeta en el mapa
     mapas, la miga de las páginas y los botones que decían «la isla» con minúscula.
  3. Copia el mapa del mundo con la placa del centro vuelta a rotular (recursos/mapa/, hecha con placa.py).
  4. Vuelve a compilar paisaje-sonoro.js, que lleva escrito el nombre de cada tema.
- 5. Pone en la hoja de estilos el bloque ``titulo264`` (recursos/titulo.css): los títulos, que ahora son más
-    largos, se parten bien cuando no caben en un renglón.
+ 5. Pone en la hoja de estilos el bloque ``textos264`` (recursos/textos.css): los títulos y los botones que
+    ahora son más largos se acomodan bien cuando no caben en un renglón.
 
 No cambian los identificadores (``isla``, isla.html, aventura-isla.html, ``?t=isla``), las otras tierras que se
 llaman isla (Isla Draco, Isla Errante, Isla del Puerto Blanco), los nombres propios de objetos («Tren de juguete
@@ -88,7 +88,7 @@ def pendientes(texto: str) -> list[str]:
 # (archivo, qué es, texto de antes, texto nuevo, cuántas veces). Corren después de ``renombra``: su texto de antes
 # ya trae el nombre nuevo. El archivo puede llevar huella («nuevo.*.css»).
 CAMBIOS_A_MANO = (
-    # Cada mitad va junta (.junto, en recursos/titulo.css): en un celular el renglón se parte solo entre las dos.
+    # Cada mitad va junta (.junto, en recursos/textos.css): en un celular el renglón se parte solo entre las dos.
     ('isla.html', 'la cabecera lleva el subtítulo',
      '<h1>Centro de Mitopía</h1><p>Toca un edificio para entrar</p>',
      '<h1>Centro de Mitopía</h1><p><span class="junto">Lugar del Gran Árbol ·</span> '
@@ -141,7 +141,7 @@ COMPILADOS = (arma.GUION,)
 
 MAPA_ROTULADO = ('mapa-central.webp', 'mapa-central-2x.webp', 'mapa-central-480.webp')
 
-BLOQUE_DEL_TITULO = 'titulo264'
+BLOQUE_DE_LA_HOJA = 'textos264'
 
 
 def configura(argumentos) -> None:
@@ -193,7 +193,7 @@ def ejecuta(opciones) -> None:
     if sitio.escribe(arma.GUION, arma.compila()):
         cambiados.add(arma.GUION)
     hoja = sitio.unico('portal.*.css')
-    if sitio.cambia(hoja, lambda estilos: parches.pon_bloque(estilos, BLOQUE_DEL_TITULO, recurso('titulo.css'))):
+    if sitio.cambia(hoja, lambda estilos: parches.pon_bloque(estilos, BLOQUE_DE_LA_HOJA, recurso('textos.css'))):
         cambiados.add(hoja)
     revisa(sitio, textos + list(COMPILADOS))
     print('nombre: %d archivos cambiados%s' % (len(cambiados), '' if cambiados else ' (todo estaba al día)'))

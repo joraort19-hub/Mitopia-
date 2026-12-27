@@ -1,6 +1,0 @@
-/* v26.4: el nombre nuevo de la tierra del centro alargó los títulos. Cuando el título de una página o el renglón
-   que lleva debajo no caben en un renglón, se parten en dos parejos en vez de dejar una palabra sola
-   («Aventura del / Centro de Mitopía»). Fuente: herramientas/v264/recursos/titulo.css */
-.titulo-pag h1,.titulo-pag p{text-wrap:balance}
-/* Lo que va .junto no se parte: el renglón de abajo se corta entre una frase y la otra, nunca a media frase. */
-.titulo-pag .junto{white-space:nowrap}

@@ -25,7 +25,7 @@ Las reglas, los premios y el trato con el portal no cambiaron.
 aplica.py         único punto de entrada: python3 -I aplica.py <paso> [--sitio <raíz>] [opciones]
 placa.py          vuelve a rotular la placa del centro del mapa del mundo; se corrió una vez (ver abajo)
 cambios/          un módulo por paso; cada uno explica arriba qué cambia
-recursos/         titulo.css (los títulos largos), la noticia y mapa/ (el mapa del mundo ya rotulado)
+recursos/         textos.css (los textos que se alargaron), la noticia y mapa/ (el mapa del mundo ya rotulado)
 datos/            version.json: la versión que se cierra y lo que entra a la copia sin conexión
 pruebas/          de unidad, del servidor y de navegador (ver abajo)
 ```

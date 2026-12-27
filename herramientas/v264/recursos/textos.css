@@ -1,0 +1,8 @@
+/* v26.4: el nombre nuevo de la tierra del centro alargó algunos textos, y en un celular ya no caben en un renglón.
+   Fuente: herramientas/v264/recursos/textos.css */
+/* El título de una página y el renglón de abajo se parten en dos parejos, sin dejar una palabra sola. */
+.titulo-pag h1,.titulo-pag p{text-wrap:balance}
+/* Lo que va .junto no se parte: el renglón de abajo se corta entre una frase y la otra, nunca a media frase. */
+.titulo-pag .junto{white-space:nowrap}
+/* Los botones de una noticia, cuando uno baja al renglón siguiente, no quedan pegados al de arriba. */
+.noticia-cuerpo .btn{margin-block:4px}

@@ -142,8 +142,8 @@ class ElPaso(unittest.TestCase):
 
     def test_el_bloque_de_la_hoja_entra_una_sola_vez_y_dice_de_donde_sale(self):
         hoja = self.sitio.lee(self.sitio.unico('portal.*.css'))
-        self.assertEqual(hoja.count('/* %s */' % nombre.BLOQUE_DEL_TITULO), 1)
-        self.assertIn('Fuente: herramientas/v264/recursos/titulo.css', hoja)
+        self.assertEqual(hoja.count('/* %s */' % nombre.BLOQUE_DE_LA_HOJA), 1)
+        self.assertIn('Fuente: herramientas/v264/recursos/textos.css', hoja)
 
     def test_se_puede_volver_a_correr(self):
         antes = contenido(self.sitio)
