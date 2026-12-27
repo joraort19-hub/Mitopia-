@@ -3435,10 +3435,6 @@ function $hoyEnMitopia() {
     return nombres;
   }
 
-  function recuerdos() {
-    return c.clasico.hoy = c.clasico.hoy || {};
-  }
-
   /* Lo que la portada sabe de tu partida (ver $hoyTarjetas). */
   function leeLaPartida(ahora) {
     var expediciones = window.MITOPIA_V237 && window.MITOPIA_V237.m() || {}, misiones = [];
@@ -3453,7 +3449,7 @@ function $hoyEnMitopia() {
       diarias: Math.max(0, xt() - misiones.filter(function (una) { return !una.hecha; }).length),
       fiestas: qa().map(function (fiesta) { return fiesta[1]; }),
       aventuras: c.clasico.aventuras || {},
-      ultimaAventura: recuerdos().aventura || "",
+      ultimaAventura: $loMirado(c).aventura || "",
       tierras: tierras(),
       companera: Y() ? Y().name : ""
     };
@@ -3513,8 +3509,8 @@ function $hoyEnMitopia() {
 
   /* En la página de una Aventura se anota cuál fue, para que la portada sepa dónde te quedaste. */
   function recuerdaLaAventura() {
-    if (_ !== "aventura" || !A || recuerdos().aventura === A) return;
-    recuerdos().aventura = A;
+    if (_ !== "aventura" || !A || $loMirado(c).aventura === A) return;
+    $loMirado(c).aventura = A;
     Le();
   }
 
@@ -3691,8 +3687,9 @@ function $avisosDeHoy(portada) {
    primera foto.
 
    Lo que se guarda no cambia: el avance sigue en clasico.m236.guia (p: pasos cumplidos; fin; oculta; vet: quien
-   ya conocía Mitopía y no lleva guía). La mudanza suma ahí: visto (hasta qué paso ya se festejó), mud (terminó
-   como mudanza), regalo (el mueble que recibió) y cierre (ya cerró la tarjeta final).
+   ya conocía Mitopía y no lleva guía). La mudanza suma ahí: mud (terminó como mudanza), regalo (el objeto que
+   recibió) y cierre (ya cerró la tarjeta final). Hasta qué paso ya se festejó no es avance, se anota con solo
+   abrir una página: va con lo mirado ($loMirado(c).festejo), que la nube no cuenta como un cambio.
 
    Los premios y cuándo se cumple cada paso siguen en el módulo de progreso (v23.6), que toma de aquí los textos.
    Mientras la tarjeta está en pantalla, la criatura que acompaña no abre su globo: antes tapaba el texto de la guía.
@@ -3742,13 +3739,14 @@ function $mudanzaGuion() {
 
 /* Qué le toca mostrar a la mudanza en una página, sin página: null (nada) o
    { que: "final" } · { que: "festejo", paso, sigue } · { que: "paso", paso, enSuLugar }.
-   `guia` es clasico.m236.guia y `pagina` el tipo de página (data-pagina). */
-function $mudanzaQueToca(guia, pagina) {
+   `guia` es clasico.m236.guia, `pagina` el tipo de página (data-pagina) y `festejados` hasta qué paso ya se
+   festejó ($loMirado(c).festejo). */
+function $mudanzaQueToca(guia, pagina, festejados) {
   if (!guia || guia.vet || $mudanzaGuion().SIN_TARJETA.indexOf(pagina) >= 0) return null;
   if (guia.fin) return guia.mud && !guia.cierre ? { que: "final" } : null;
   if (guia.oculta) return null;
   var cumplidos = guia.p | 0;
-  if ((guia.visto | 0) < cumplidos) return { que: "festejo", paso: cumplidos - 1, sigue: cumplidos };
+  if ((festejados | 0) < cumplidos) return { que: "festejo", paso: cumplidos - 1, sigue: cumplidos };
   return { que: "paso", paso: cumplidos, enSuLugar: $mudanzaGuion().PASOS[cumplidos].lugares.indexOf(pagina) >= 0 };
 }
 
@@ -3907,7 +3905,7 @@ function $mudanza() {
     /* Al cargar una página, después de la portada. */
     empieza: function () {
       if (!x || !c || !c.clasico || !p("#contenido")) return;
-      var avance = guia(), toca = $mudanzaQueToca(avance, _);
+      var toca = $mudanzaQueToca(guia(), _, $loMirado(c).festejo);
       if (!toca) {
         ke();                         /* los retratos de las tarjetitas de premio, si las hay */
         return;
@@ -3916,7 +3914,7 @@ function $mudanza() {
         ponElFinal();
       } else if (toca.que === "festejo") {
         ponLaTarjeta("mud-escena mud-festejo", festejo(toca.paso, toca.sigue));
-        avance.visto = toca.sigue;
+        $loMirado(c).festejo = toca.sigue;
         Le();
       } else if (_ === "portada") {
         ponElPasoEnLaPortada(toca.paso);
@@ -4243,6 +4241,17 @@ function $paginasAlInstante() {
 var $alInstante = $paginasAlInstante();
 (function(a){z.readyState==="loading"?z.addEventListener("DOMContentLoaded",a):a()})(function(){try{$marcoFijo().empieza();$alInstante.empieza()}catch(e){console.error(e)}});
 /* fin instante */
+/* lo-mirado */
+/* Lo que el portal anota con solo mirar una página: la última Aventura que abriste (aventura; la usa «Hoy en
+   Mitopía») y hasta qué paso de la mudanza ya se festejó (festejo). Va todo junto en clasico.mirado porque no es
+   avance: la nube lo deja fuera de la huella con la que compara partidas (huella() en en-linea.js), así que mirar
+   páginas en un aparato nunca le gana a lo que se jugó en otro y todavía no subía. Viaja con la partida en la
+   siguiente subida, y lo que se anote aquí debe poder perderse sin que nadie pierda nada.
+   Fuente: herramientas/primera-pantalla/recursos/mirado.portal.js */
+function $loMirado(partida) {
+  return partida.clasico.mirado = partida.clasico.mirado || {};
+}
+/* fin lo-mirado */
 /* economía */
 /* Las palancas que JROV mueve en el Centro de mando, el premio doble y el libro del día.
    Las palancas y el doble llegan en MITOPIA_MUNDO (pref.js), que no los cree para siempre: sin noticias del servidor, o si
