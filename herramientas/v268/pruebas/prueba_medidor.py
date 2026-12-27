@@ -183,6 +183,11 @@ class LosTextos(unittest.TestCase):
         for texto in [nueva for _, (_, _, nueva) in FRASES] + [cambios.recurso('ayuda.html'), TIRA]:
             self.assertIsNone(re.search(r'\d{2,}', sin_la_marca(texto).replace('27 juegos', '')), texto[:60])
 
+    def test_el_salon_dice_que_el_gran_tablero_no_llena_el_medidor(self):
+        _, _, subtitulo = medidor.FRASE_DEL_SALON
+        self.assertLess(subtitulo.index('llenan tu medidor'), subtitulo.index('Gran Tablero'))
+        self.assertIn('el Gran Tablero, con su Cofre aparte', subtitulo)
+
     def test_si_la_pagina_no_trae_la_frase_el_paso_dice_cual_fallo(self):
         with self.assertRaisesRegex(parches.ParcheNoAplica, 'la Escalada: cómo premia'):
             medidor.pon_la_frase(TIERRA, medidor.FRASE_DE_LA_ESCALADA)
