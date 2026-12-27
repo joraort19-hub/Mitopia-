@@ -1,17 +1,16 @@
-"""La fila de cinco Mitpets del Comedor de los Gigantes: una sola lámina con un cuadro por criatura."""
+"""Una fila de cinco Mitpets: una sola lámina con un cuadro por criatura, como la espera portal.css (`--est`)."""
 from pathlib import Path
 
 from PIL import Image
 
-CRIATURAS = ('jabato', 'pintas', 'gordis', 'rulito', 'zumbis')
 CUADRO = 480                # cada criatura va centrada en su cuadro y con los pies en el mismo renglón
 MAXIMO = 448
 SUELO = 472
 
 
-def exporta(especies: str, destino: str) -> None:
-    lamina = Image.new('RGBA', (CUADRO * len(CRIATURAS), CUADRO))
-    for lugar, criatura in enumerate(CRIATURAS):
+def exporta(especies: str, criaturas: list[str], destino: str) -> None:
+    lamina = Image.new('RGBA', (CUADRO * len(criaturas), CUADRO))
+    for lugar, criatura in enumerate(criaturas):
         dibujo = Image.open(Path(especies) / (criatura + '.webp')).convert('RGBA')
         dibujo = dibujo.crop(dibujo.getchannel('A').getbbox())
         escala = MAXIMO / max(dibujo.size)

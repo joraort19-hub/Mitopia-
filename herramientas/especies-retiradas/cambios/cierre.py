@@ -1,8 +1,8 @@
 """Cierre de la versión: noticia, versión en el pie y copia sin conexión. Siempre al final.
 
 Usa los mismos pasos que el cierre de herramientas/paquetes (pasos/cierre.py), con la noticia y la versión de esta
-carpeta (recursos/noticia.html y datos/version.json). A la copia sin conexión entran los juegos, que se compilaron de nuevo,
-y salen solas las imágenes que ya no existen.
+carpeta (recursos/noticia.html y datos/version.json). A la copia sin conexión entran los juegos, que se compilaron de nuevo, y
+las filas de cinco Mitpets; salen solas las imágenes que ya no existen.
 """
 from comun.sitio import Sitio
 from pasos import cierre

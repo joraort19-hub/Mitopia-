@@ -117,7 +117,24 @@ corre('tres especies se despiden', async (navegador, pantalla) => {
     assert.equal(await pagina.locator('.avisos236 > *', { hasText: 'nueva especie' }).count(), 0, 'el aviso salió otra vez');
   } }, { ...conLosDeAntes, conAvisos: true });
 
-  const pendientes = [seConvierte, ...PAGINAS.map((una) => () => con(una))];
+  // En el tema «Clásico» el estandarte lleva una fila de Mitpets, distinta en cada tema de página.
+  const elClasico = () => con({ ruta: 'index.html', nombre: 'clasico', revisa: async (pagina) => {
+    await pagina.evaluate(() => {
+      const preferencias = JSON.parse(localStorage.getItem('mitopia_pref') || '{}');
+      localStorage.setItem('mitopia_pref', JSON.stringify({ ...preferencias, piel: 'clasico' }));
+    });
+    await pagina.reload();
+    const fila = pagina.locator('.estandarte .cr:visible');
+    await fila.first().waitFor();
+    const carga = await fila.first().evaluate((criatura) => {
+      const dibujo = new Image();
+      dibujo.src = getComputedStyle(criatura).backgroundImage.slice(5, -2);
+      return dibujo.decode().then(() => true, () => false);
+    });
+    assert.ok(carga, 'la fila de Mitpets del estandarte no carga');
+  } });
+
+  const pendientes = [seConvierte, elClasico, ...PAGINAS.map((una) => () => con(una))];
   await Promise.all(Array.from({ length: A_LA_VEZ }, async () => { while (pendientes.length) await pendientes.shift()(); }));
   return errores;
 });

@@ -7,7 +7,7 @@ portal se lo cuenta una sola vez. Es el mismo trato que tuvieron las seis especi
 2. motor/ (las 4 copias): las medidas con las que el motor coloca cada dibujo.
 3. portal.js: logros, avisos vacíos, viñetas, un viajero, los talentos y el aviso del cambio.
 4. Las páginas: el Refugio, la Enciclopedia, la frase de talentos de los juegos, el pie y las noticias.
-5. img/: sus dibujos, y los de «criaturas/e-*» que ya ninguna página usaba y las seguían mostrando.
+5. img/: sus dibujos.
 
 De ellas solo queda su id en la tabla de equivalencias, que nadie ve: sin ella, una partida guardada con una de las tres
 no sabría en qué especie se convierte. Lo que sale de las tablas de otras herramientas (el reparto de talentos de los
@@ -148,16 +148,12 @@ def cambia_las_menciones(texto: str) -> str:
 
 
 # ------------------------------------------------------------------------------------------------ las imágenes
-# Láminas de cinco criaturas de los mapas viejos: las páginas ya solo usan la del Comedor.
-LAMINA_EN_USO = 'img/criaturas/e-mercado.webp'
 DIBUJOS_DE_UNA_ESPECIE = ('img/especies/%s.*', 'img/especies/%s-*', 'img/especies/pintados/%s-*',
                           'img/criaturas/?-%s.*', 'img/colorear/%s.*')
 
 
 def imagenes_que_salen(sitio: Sitio) -> list[str]:
-    de_ellas = [archivo for especie in SUCESORA for patron in DIBUJOS_DE_UNA_ESPECIE for archivo in sitio.archivos(patron % especie)]
-    sin_uso = [archivo for archivo in sitio.archivos('img/criaturas/e-*.webp') if archivo != LAMINA_EN_USO]
-    return de_ellas + sin_uso
+    return [archivo for especie in SUCESORA for patron in DIBUJOS_DE_UNA_ESPECIE for archivo in sitio.archivos(patron % especie)]
 
 
 def configura(argumentos) -> None:

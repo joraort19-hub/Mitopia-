@@ -6,7 +6,7 @@ import unittest
 from comun import parches
 from comun.sitio import Sitio
 
-from cambios import CARPETA, RETIRADAS, SUCESORA, quita
+from cambios import CARPETA, RETIRADAS, SUCESORA, dato, quita
 
 SITIO = Sitio(os.path.dirname(os.path.dirname(CARPETA)))
 NOMBRES = '|'.join([*RETIRADAS, *(datos['nombre'] for datos in RETIRADAS.values())])
@@ -96,10 +96,18 @@ class EnElSitio(unittest.TestCase):
                            'img/criaturas/b-%s.webp', 'img/colorear/%s.svg'):
                 self.assertTrue(SITIO.existe(dibujo % especie), dibujo % especie)
 
-    def test_ninguna_pagina_pide_un_dibujo_que_ya_no_esta(self):
-        for archivo in [*SITIO.archivos('*.html'), 'portal.js', 'lugares.js', 'biblia.datos.js', SITIO.unico('marco.*.js')]:
-            for dibujo in set(re.findall(r'img/(?:criaturas|especies|colorear|tenderos22)/[\w/-]+\.(?:webp|avif|svg)', SITIO.lee(archivo))):
+    def test_nadie_pide_un_dibujo_que_ya_no_esta(self):
+        for archivo in [archivo for patron in ('*.html', '*.js', '*.css') for archivo in SITIO.archivos(patron)]:
+            for dibujo in set(re.findall(r'(?<![\w/.-])img/[\w./-]+\.(?:webp|avif|png|svg|jpg)', SITIO.lee(archivo))):
                 self.assertTrue(SITIO.existe(dibujo), '%s pide %s' % (archivo, dibujo))
+
+    def test_en_las_filas_van_cinco_especies_de_hoy_sin_repetirse(self):
+        especies = set(especies_del_sitio())
+        for tema, criaturas in dato('filas').items():
+            with self.subTest(tema):
+                self.assertTrue(SITIO.existe('img/criaturas/e-%s.webp' % tema))
+                self.assertEqual(len(set(criaturas)), 5)
+                self.assertEqual(set(criaturas) - especies, set())
 
     def test_la_copia_sin_conexion_trae_los_juegos_nuevos_y_nada_que_ya_no_este(self):
         manifiesto = parches.lee_tabla(SITIO.lee('sw.js'), 'const MAN=')
