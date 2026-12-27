@@ -620,8 +620,8 @@ export const LUGARES = {
  },
  "dulce-villa-dulce": {
   "tierra": "dulce",
-  "nombre": "Pastel gigante",
-  "enFrase": "el Pastel gigante",
+  "nombre": "Pastelería de Villa Dulce",
+  "enFrase": "la Pastelería de Villa Dulce",
   "pagina": "pastel.html?en=dulce-villa-dulce"
  },
  "heroes-faro-del-puerto": {

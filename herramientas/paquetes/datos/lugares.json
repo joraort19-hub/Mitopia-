@@ -1,10 +1,11 @@
 {
  "nombres": {
-  "dulce-villa-dulce": "Pastel gigante",
+  "dulce-villa-dulce": "Pastelería de Villa Dulce",
   "isla-rio": "Muelle de pesca del río"
  },
  "frases": {
-  "caldera-sastreria-de-tuercas": "Telas finas y piezas de colección: mira sin prisa."
+  "caldera-sastreria-de-tuercas": "Telas finas y piezas de colección: mira sin prisa.",
+  "dulce-villa-dulce": "Todo recién hecho, ¡y con betún de más!"
  },
  "descripciones": {
   "aurora-pinata-del-dia": "Plaza nevada con una cuerda entre dos postes donde cuelga la piñata. Las criaturas esperan su turno con palos de madera",
@@ -14,6 +15,7 @@
   "draco-forja-de-cristales": "Forja mágica abovedada: un horno donde arde fuego azul, un yunque de cristal y piezas brillantes que flotan esperando su forma. Vitrinas con joyas y espadas de cristal",
   "dulce-montana-de-gomitas": "Ladera de gomitas de colores con un arco de caramelo donde se cuelga la piñata",
   "dulce-torre-dona": "Plaza al pie de la Torre Dona, con puestos de algodón de azúcar y la entrada a la rueda",
+  "dulce-villa-dulce": "Salón de pastelería fina con columnas de barquillo, sillones de galleta y charolas de pastelitos. Del techo de betún cuelga una lámpara de velitas",
   "isla-fuente-de-los-deseos": "Fuente de piedra con agua turquesa llena de monedas brillantes. En el borde, Monedita entrega el regalo del día",
   "isla-museo": "Gran sala con techo de vigas y claraboya. Al centro, el pedestal de la estatua de la semana. Alrededor, vitrinas de cristal con estampas enmarcadas: una pared por tierra",
   "oasis-manantial-espejismo": "Manantial de agua turquesa rodeado de mosaicos y palmeras. Sobre el agua flota un reflejo de arcoíris, como un espejismo"
@@ -24,7 +26,7 @@
  },
  "paginas_con_mapa": ["mapa.html", "gelatina.html", "sopa.html", "pan.html"],
  "con_su_nombre": ["puesto.html", "cocina.html", "comedor.html", "juegos.html", "pan.html", "sopa.html", "gelatina.html", "pastel.html", "curiosidades.html"],
- "sin_nombre_propio": ["puesto.html"],
+ "sin_nombre_propio": ["puesto.html", "pastel.html"],
  "lugar_de_la_pagina": {
   "curiosidades.html": "coralina-baul-de-las-mareas"
  },

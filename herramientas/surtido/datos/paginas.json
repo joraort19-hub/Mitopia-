@@ -1,7 +1,7 @@
 {
  "_": "Las páginas que cambian con el reparto. enteras: su tienda ocupa la página, debajo de quien atiende. mostradores: la página tiene otro quehacer y la tienda va antes de él. renombradas: se llaman como la tienda que son (nombre de antes, nombre de hoy). nuevas: su contenido está en recursos/<archivo>. mudadas: ya no existen; llevan a la de hoy. buscador: cómo las llama y con qué otras palabras, además de su título, las encuentra la base de datos.",
- "enteras": ["mercado.html", "boutique.html", "pinceles.html", "bazar.html"],
- "mostradores": ["pastel.html", "cocina.html", "comedor.html", "juegos.html", "biblioteca.html", "jardin.html", "sopa.html", "pan.html", "gelatina.html"],
+ "enteras": ["mercado.html", "pastel.html", "boutique.html", "pinceles.html", "bazar.html"],
+ "mostradores": ["cocina.html", "comedor.html", "juegos.html", "biblioteca.html", "jardin.html", "sopa.html", "pan.html", "gelatina.html"],
  "renombradas": {
   "boutique.html": ["Boutique de Pelusi", "Tienda de Magia de Pelusi"],
   "pinceles.html": ["Pinceles de Pincelito", "Centro de Arte de Pincelito"]
@@ -26,7 +26,7 @@
   "pinceles.html": ["Centro de Arte de Pincelito", "pinceles pintura"],
   "farmacia.html": ["Farmacia del Dr. Herbita", "doctor remedios hierbas te"],
   "curiosidades.html": ["El Baúl de las Curiosidades", "baul de las mareas cofres postales explorador"],
-  "pastel.html": ["Panadería y Pastel gigante", "pan galletas pasteles"],
+  "pastel.html": ["Panadería de Pelusa Hada", "pan galletas pasteles pasteleria"],
   "cocina.html": ["Cafetería y Cocina", "recetas chocolate te galletas"],
   "comedor.html": ["Tienda de Comida y Comedor de los Gigantes", "platillos sopas"],
   "juegos.html": ["Juguetería y Salón de juegos", "juguetes"],

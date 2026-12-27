@@ -208,6 +208,12 @@
     return tira;
   }
 
+  /* Barra «IR A»: el botón de donde estás dice el nombre del lugar cuando la página no es, además, otra cosa. */
+  function ponLaTira(irA) {
+    var actual = irA.querySelector("[aria-current]");
+    if (actual && SIN_NOMBRE_PROPIO[pagina]) actual.textContent = lugar.nombre;
+  }
+
   /* Escena del lugar (y quien recibe) justo debajo de la barra «IR A» o, si no hay, del título. */
   function ponLaEscena(ancla) {
     var figura = crea("figure", "escena22 lug254" + (lugar.tamano ? " " + lugar.tamano : ""));
@@ -236,7 +242,7 @@
     if (!hecho.cuerpo && documento.body) { hecho.cuerpo = true; pintaElCuerpo(); }
     if (!hecho.migas && migas && (titulo || yaLlegoTodo)) { hecho.migas = true; ponLasMigas(migas); }
     if (!hecho.titulo && titulo && (irA || yaLlegoTodo)) { hecho.titulo = true; ponElTitulo(titulo); }
-    if (!hecho.escena && ancla && (ancla.nextSibling || yaLlegoTodo)) { hecho.escena = true; ponLaEscena(ancla); }
+    if (!hecho.escena && ancla && (ancla.nextSibling || yaLlegoTodo)) { hecho.escena = true; if (irA) ponLaTira(irA); ponLaEscena(ancla); }
     noDescargues(contenido);
 
     if (yaLlegoTodo && vigia) { vigia.disconnect(); vigia = null; }

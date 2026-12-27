@@ -104,7 +104,7 @@
     'dulce-montana-de-gomitas': ['pinata', 'la Montaña de gomitas', ['juguetes', 'alas'], ['Una gomita rueda desde la cima, rebota tres veces y cae en tu mano.', 'La montaña entera tiembla como gelatina y suelta risitas.']],
     'dulce-museo-de-gelatina': ['gelatina', 'el Museo de gelatina', ['joyas', 'luces', 'guias'], ['Una gelatina transparente se ilumina y deja ver algo guardado en su centro.', 'Las gelatinas de la vitrina tiemblan al mismo ritmo, como si bailaran.']],
     'dulce-torre-dona': ['rueda', 'la Torre Dona', ['relojes', 'juguetes', 'instrumentos'], ['La dona de arriba gira como rueda de la fortuna y deja caer chispitas.', 'El glaseado de la torre cambia de color de abajo hacia arriba.']],
-    'dulce-villa-dulce': ['pastel', 'el Pastel gigante', ['mochilas', 'oficios', 'luces'], ['Las velitas del pastel gigante se encienden solas, una por cada deseo.', 'Una rebanada se separa apenas y deja ver un relleno que brilla.']],
+    'dulce-villa-dulce': ['pastel', 'la Pastelería de Villa Dulce', ['mochilas', 'oficios', 'luces'], ['Las velitas de la lámpara se encienden solas, una por cada deseo.', 'Un pastelito se parte apenas y deja ver un relleno que brilla.']],
 
     // ---------- Ciudad de los Héroes ----------
     'heroes-faro-del-puerto': ['mapa', 'el Faro del Puerto', ['luces', 'guias', 'alas'], ['El faro da una vuelta de más y su luz se queda un momento sobre ti.', 'Desde lo alto se ve un barco que saluda con una bandera y desaparece.']],

@@ -72,7 +72,7 @@ def _oracion(texto: str) -> str:
 
 
 def lo_que_vende(lema: str) -> str:
-    """El lema de un mostrador sin el otro quehacer de su página: «pan, galletas y el pastel gigante» → «pan y galletas»."""
+    """El lema de un mostrador sin el otro quehacer de su página: «gelatinas, gomitas y la gelatina gigante» → «gelatinas y gomitas»."""
     *vende, _quehacer = re.split(r', y | y |, ', lema)
     return ' y '.join(parte for parte in (', '.join(vende[:-1]), vende[-1]) if parte)
 
