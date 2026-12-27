@@ -18,8 +18,8 @@ const _boca = new THREE.Vector3();
 /** El frasco: un vaso con tapa y, adentro, una luz que crece con cada luciérnaga. */
 function frasco(J) {
   const [x, y, z] = FRASCO.lugar, centro = new THREE.Vector3(x, y + FRASCO.alto / 2, z);
-  const vidrio = malla('cil', toon('#dff6ff', { transparente: true, opacidad: 0.28 }), [x, y + FRASCO.alto / 2, z], [FRASCO.radio, FRASCO.alto, FRASCO.radio], false);
-  const tapa = malla('cil', toon('#8a5a3c'), [x, y + FRASCO.alto + 0.06, z], [FRASCO.radio * 1.08, 0.12, FRASCO.radio * 1.08], false);
+  const vidrio = malla('cil', toon('#eafaff', { transparente: true, opacidad: 0.42 }), [x, y + FRASCO.alto / 2, z], [FRASCO.radio, FRASCO.alto, FRASCO.radio], false);
+  const tapa = malla('cil', toon('#d9ab78'), [x, y + FRASCO.alto + 0.06, z], [FRASCO.radio * 1.08, 0.12, FRASCO.radio * 1.08], false);
   const luzDeAdentro = malla('esfera', brillante(FRASCO.luz, 3), [x, y + FRASCO.alto * 0.45, z], 0.001, false);
   J.escena.add(vidrio, tapa, luzDeAdentro);
   let adentro = 0;
