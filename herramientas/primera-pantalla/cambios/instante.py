@@ -12,6 +12,9 @@
 No se dibuja la página siguiente por adelantado (solo se baja): cada página cuenta su visita y ejecuta su acción al
 cargar, y dibujada antes de tiempo podría escribir encima de una partida más nueva.
 
+Al volver de una acción que recarga la página, el botón tocado se reconoce aunque su cuenta haya cambiado
+(``$mismoSalvoLaCuenta``) y se queda donde estaba.
+
 Va después del paso ``cabecera``, que es quien pone la barra de abajo y dice dónde no va.
 """
 from comun import parches
@@ -30,6 +33,13 @@ CAMBIOS_EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
      'i.target.closest("a[href],area[href]");s&&e(s.getAttribute("href"))};z.addEventListener("mouseover",t,{passive:!0}),'
      'z.addEventListener("touchstart",t,{passive:!0}),z.addEventListener("focusin",t);var n=',
      'function yr(){var e=$alInstante.prepara;var n='),
+    # Tras una acción se vuelve al botón tocado, buscado por su texto (v24.7). Si su cuenta cambió no lo reconocía y
+    # quedaba a la misma altura de antes, movido lo que la tarjeta de arriba (la mudanza) hubiera cambiado de alto.
+    ('al volver de una acción se recuerda qué elemento está en el lugar del botón tocado',
+     'if(!(e&&firma246(e)===v.f)&&v.f){e=null;var r0=', 'var enSuLugar=e;if(!(e&&firma246(e)===v.f)&&v.f){e=null;var r0='),
+    ('y si solo cambió su cuenta, es el mismo',
+     'if(e&&firma246(e)===v.f&&isFinite(v.t)){var y2=',
+     'e=e||enSuLugar;if(e&&$mismoSalvoLaCuenta(v.f||"",firma246(e))&&isFinite(v.t)){var y2='),
 )
 
 
