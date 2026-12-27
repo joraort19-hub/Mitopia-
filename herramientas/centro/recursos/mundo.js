@@ -19,7 +19,7 @@
   /* ---------- arriba de la página: el aviso para todos y el premio doble ---------- */
   var ICONO_DEL_TONO = { fiesta: "🎉 ", alerta: "⚠️ " };
   var PAGINAS_DEL_DOBLE = { portada: ["juegos", "ruedas"], juegos: ["juegos"], juego: ["juegos"], rueda: ["ruedas"] };
-  var DONDE_ES_DOBLE = { juegos: "en los juegos", ruedas: "en la Rueda del Gran Árbol" };
+  var DONDE_ES_DOBLE = { juegos: "en los juegos", ruedas: "en las ruedas" };
 
   /* una línea del cuadro de avisos; sin texto, la quita */
   function linea(cuadro, clase, texto) {

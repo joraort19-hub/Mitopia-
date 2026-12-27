@@ -3,10 +3,10 @@
     return { h: h, num: num, cuando: cuando, fecha: fecha, aviso: aviso, rpc: rpc, avisaAlMundo: avisaAlMundo, cargando: cargando, fallo: fallo, caja: caja, boton: boton, retrato: retrato,
       modal: modal, barras: barras, camposDePremio: camposDePremio, premioTxt: premioTxt, verJugador: verJugador, nombreJuego: nombreJuego, temas: TEMAS, nombreTema: nombreTema, datos: D };
   }
-  /* barras acostadas, una por renglón: [[nombre, cantidad, lo que se lee], …]. La más larga llena el ancho. */
-  function barras(filas) {
+  /* barras acostadas, una por renglón: [[nombre, cantidad, lo que se lee], …]. La más larga llena el ancho; `clase` cambia su color. */
+  function barras(filas, clase) {
     var mayor = Math.max.apply(null, [1].concat(filas.map(function (f) { return +f[1] || 0; })));
-    return h("ul", { class: "mn-renglones" }, filas.map(function (f) {
+    return h("ul", { class: "mn-renglones" + (clase ? " " + clase : "") }, filas.map(function (f) {
       return h("li", null, [h("span", { text: f[0] }), h("b", { text: f[2] == null ? num(f[1]) : f[2] }), h("i", { style: "--v:" + (+f[1] || 0) / mayor * 100, "aria-hidden": "true" })]);
     }));
   }

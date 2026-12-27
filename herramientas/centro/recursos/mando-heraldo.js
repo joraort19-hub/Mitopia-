@@ -108,7 +108,7 @@
         }))));
       }).catch(function (e) { u.fallo(tabla, e); });
     }
-    c.cuerpo.appendChild(h("p", { class: "mn-form" }, [dias])); c.cuerpo.appendChild(tabla);
+    c.cuerpo.appendChild(h("p", { class: "mn-form mn-periodo" }, [dias])); c.cuerpo.appendChild(tabla);
     c.cuerpo.appendChild(h("p", { class: "nota", text: "Los jugadores eligen de listas fijas, así que aquí no llega texto que haya que moderar. Cada quien deja hasta 5 recados al día." }));
     pide();
     return c;

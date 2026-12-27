@@ -78,6 +78,7 @@ class Escenario:
             await ruta.fulfill(status=400 if error else 200, body=json.dumps(error or respuesta['data']), headers={**permisos, 'content-type': 'application/json'})
 
         await aparato.contexto.route(CONSULTAS_SIN_CUENTA, consulta)
+        aparato.contexto.set_default_timeout(8000)          # todo se sirve desde el disco: si tarda más, algo falta
         return aparato
 
     async def abre(self, aparato: Dispositivo, pagina: str, espera_ms: int = 3500) -> None:

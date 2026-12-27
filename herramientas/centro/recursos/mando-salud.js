@@ -65,15 +65,15 @@
     function pide(dias) {
       u.cargando(dentro);
       u.rpc("adm_embudo", { p_dias: dias }).then(function (pasos) {
-        var llegan = pasos[0].n, caida = null;
+        var llegan = pasos[0].n, caida = null;          /* caida: [el paso donde más se quedan, cuántos] */
         dentro.innerHTML = "";
         if (!llegan) { dentro.appendChild(h("p", { class: "nota", text: "Todavía no hay visitas nuevas en esos días." })); return; }
         dentro.appendChild(u.barras(pasos.map(function (p) { return [PASOS[p.paso], p.n, u.num(p.n) + " · " + Math.round(p.n / llegan * 100) + " %"]; })));
-        pasos.slice(1, 4).forEach(function (p, i) { var seVan = pasos[i].n - p.n; if (seVan > 0 && (!caida || seVan > caida[1])) caida = [p.paso, seVan]; });
-        if (caida) dentro.appendChild(h("p", null, ["Donde más se quedan: antes de «", h("b", { text: PASOS[caida[0]].toLowerCase() }), "» (" + u.num(caida[1]) + (caida[1] === 1 ? " persona)." : " personas).")]));
+        pasos.slice(1, 4).forEach(function (p, i) { var seVan = pasos[i].n - p.n; if (seVan > 0 && (!caida || seVan > caida[1])) caida = [i, seVan]; });
+        if (caida) dentro.appendChild(h("p", null, ["Donde más se quedan: entre «", h("b", { text: PASOS[pasos[caida[0]].paso].toLowerCase() }), "» y «", h("b", { text: PASOS[pasos[caida[0] + 1].paso].toLowerCase() }), "» (" + u.num(caida[1]) + " de " + u.num(pasos[caida[0]].n) + ")."]));
       }).catch(function (e) { u.fallo(dentro, e); });
     }
-    c.cuerpo.appendChild(h("p", { class: "mn-form" }, [selector(u, [[7, "Llegaron en los últimos 7 días"], [30, "Llegaron en los últimos 30 días"], [90, "Llegaron en los últimos 3 meses"]], 30, pide)]));
+    c.cuerpo.appendChild(h("p", { class: "mn-form mn-periodo" }, [selector(u, [[7, "Llegaron en los últimos 7 días"], [30, "Llegaron en los últimos 30 días"], [90, "Llegaron en los últimos 3 meses"]], 30, pide)]));
     c.cuerpo.appendChild(dentro);
     c.cuerpo.appendChild(h("p", { class: "nota", text: "Se cuentan dispositivos nuevos, sin nombre ni rastro de quién es cada uno. No cuentan los que ya jugaban antes de esta versión, ni quien pide no ser medido en su navegador, ni tú." }));
     pide(30);
@@ -97,7 +97,7 @@
         });
       }).catch(function (e) { u.fallo(dentro, e); });
     }
-    c.cuerpo.appendChild(h("p", { class: "mn-form" }, [selector(u, [[7, "Últimos 7 días"], [30, "Últimos 30 días"], [90, "Últimos 3 meses"]], 7, pide)]));
+    c.cuerpo.appendChild(h("p", { class: "mn-form mn-periodo" }, [selector(u, [[7, "Últimos 7 días"], [30, "Últimos 30 días"], [90, "Últimos 3 meses"]], 7, pide)]));
     c.cuerpo.appendChild(dentro);
     c.cuerpo.appendChild(h("p", { class: "nota", text: "Cada dispositivo cuenta una vez al día por lugar." }));
     pide(7);

@@ -24,7 +24,7 @@
     u.rpc("adm_economia", { p_dias: dias }).then(function (e) {
       var hoy = e.serie[e.serie.length - 1], nace = suma(e.serie, "nace"), gasta = suma(e.serie, "gasta");
       el.innerHTML = "";
-      el.appendChild(h("p", { class: "mn-form" }, [h("select", { "aria-label": "Días que se muestran", onchange: function () { dias = +this.value; elTablero(u, el); } },
+      el.appendChild(h("p", { class: "mn-form mn-periodo" }, [h("select", { "aria-label": "Días que se muestran", onchange: function () { dias = +this.value; elTablero(u, el); } },
         [[7, "Últimos 7 días"], [14, "Últimos 14 días"], [30, "Últimos 30 días"]].map(function (x) { return h("option", { value: x[0], text: x[1], selected: x[0] === dias }); }))]));
       el.appendChild(h("div", { class: "mn-tiles" }, [["Nacieron hoy", hoy.nace, "Mitopuntos que ganaron los jugadores"], ["Se gastaron hoy", hoy.gasta, "Mitopuntos que salieron del mundo"],
         ["Cada día quedan de más", Math.round((nace - gasta) / dias), "promedio de estos " + dias + " días"], ["En manos de todos", e.circulando, "a la mano, en la bóveda y en su tienda"]].map(function (t) {
@@ -58,7 +58,7 @@
     var c = u.caja("De dónde salen y a dónde van"), nacen = origenes.filter(function (o) { return o.nace; }), van = origenes.filter(function (o) { return o.gasta; });
     [["Nacen en", nacen, "nace"], ["Se gastan en", van, "gasta"]].forEach(function (x) {
       c.cuerpo.appendChild(u.h("h4", { text: x[0] }));
-      c.cuerpo.appendChild(x[1].length ? u.barras(x[1].sort(function (a, b) { return b[x[2]] - a[x[2]]; }).map(function (o) { return [DE_DONDE[o.origen] || o.origen, o[x[2]]]; })) : u.h("p", { class: "nota", text: "Nada en estos días." }));
+      c.cuerpo.appendChild(x[1].length ? u.barras(x[1].sort(function (a, b) { return b[x[2]] - a[x[2]]; }).map(function (o) { return [DE_DONDE[o.origen] || o.origen, o[x[2]]]; }), x[2]) : u.h("p", { class: "nota", text: "Nada en estos días." }));
     });
     return c;
   }

@@ -16,14 +16,16 @@
   }
   function parrafos(texto) { return String(texto || "").split(/\n\s*\n|\n/).map(function (p) { return p.trim(); }).filter(Boolean); }
 
+  function enMexico(cuando) { return new Date(cuando).toLocaleString("sv-SE", { timeZone: "America/Mexico_City" }).slice(0, 16); }      /* 2026-12-27 09:30 */
+
   /* ---------- noticias ---------- */
   function noticia(n) {
-    var quien = CRONISTAS[n.cara] || CRONISTAS.jrov || ["JROV", "icon-192.png"], cuando = new Date(n.creado);
+    var quien = CRONISTAS[n.cara] || CRONISTAS.jrov || ["JROV", "icon-192.png"], cuando = enMexico(n.creado);
     var a = crea("article", "noticia tema-isla del-centro"), cab = crea("div", "noticia-cab"), cara = crea("img"), titulos = crea("div"), pie = crea("small"), cuerpo = crea("div", "noticia-cuerpo");
     a.id = "h" + n.id;
     cara.src = quien[1]; cara.alt = ""; cara.width = 50; cara.height = 50;
     pie.appendChild(document.createTextNode("Publicado por ")); pie.appendChild(crea("b", null, quien[0]));
-    pie.appendChild(document.createTextNode(" el " + cuando.toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" })));
+    pie.appendChild(document.createTextNode(" el " + cuando.slice(0, 10) + " a las " + cuando.slice(11) + " HM"));
     titulos.appendChild(crea("h3", null, n.titulo)); titulos.appendChild(pie);
     cab.appendChild(cara); cab.appendChild(titulos); a.appendChild(cab);
     if (n.entrada) { var entrada = crea("div", "verde"); entrada.appendChild(crea("b", null, n.entrada)); cuerpo.appendChild(entrada); }
@@ -34,33 +36,36 @@
     a.appendChild(cuerpo);
     return a;
   }
-  /* cada noticia va antes de la primera del sitio que sea más vieja; en la portada, solo las que son más nuevas que la última */
+  /* cada noticia va antes de la primera del sitio que no sea más nueva; en el archivo, si todas lo son, va al final. La
+     portada enseña siempre las mismas: por cada noticia de JROV que entra, sale la más vieja. */
   function pon(noticias) {
-    Array.prototype.forEach.call(document.querySelectorAll("main .noticia.del-centro"), function (x) { x.remove(); });
+    Array.prototype.forEach.call(document.querySelectorAll("main .del-centro"), function (x) { x.remove(); });
     var delSitio = Array.prototype.filter.call(document.querySelectorAll("main article.noticia"), function (x) { return x.querySelector("time[data-fecha]"); });
     if (!delSitio.length) return;
-    function dia(x) { return x.querySelector("time[data-fecha]").dataset.fecha; }
-    noticias.slice(0, portada ? EN_LA_PORTADA : EN_EL_ARCHIVO).forEach(function (n) {
-      var suDia = new Date(n.creado).toLocaleDateString("sv-SE", { timeZone: "America/Mexico_City" });
-      var siguiente = delSitio.filter(function (x) { return dia(x) <= suDia; })[0], ultima = delSitio[delSitio.length - 1];
-      if (siguiente) siguiente.parentNode.insertBefore(noticia(n), siguiente);
-      else if (!portada) ultima.parentNode.insertBefore(noticia(n), ultima.nextSibling);
+    var caben = portada ? Math.min(EN_LA_PORTADA, noticias.length) : noticias.length;
+    noticias.slice(0, caben).forEach(function (n) {
+      var suDia = enMexico(n.creado).slice(0, 10), siguiente = delSitio.filter(function (x) { return x.querySelector("time").dataset.fecha <= suDia; })[0];
+      if (siguiente) siguiente.before(noticia(n)); else if (!portada) delSitio[delSitio.length - 1].after(noticia(n));
     });
+    if (portada) delSitio.forEach(function (x, i) { x.hidden = i >= delSitio.length - document.querySelectorAll("main .del-centro").length; });
   }
 
-  /* ---------- la encuesta y el buzón (noticias.html) ---------- */
+  /* ---------- la encuesta y el buzón (noticias.html) ----------
+     `llama` hace la consulta con la cuenta de quien juega. Sin ella: `null` es que no tiene cuenta y `undefined`, que
+     todavía se está conectando (se pinta lo mismo, con el botón apagado). */
   var RECADOS = [["gusta", "💛 Me gusta"], ["mejora", "🛠️ Se puede mejorar"], ["falla", "🐞 Algo falla"]];
   var TEMAS = [["juegos", "Los juegos"], ["tierras", "Las tierras"], ["mitpets", "Los Mitpets"], ["plaza", "La Plaza"], ["tiendas", "Las tiendas"], ["clubes", "Los clubes"], ["mapa", "El mapa"], ["celular", "Cómo se ve en el celular"]];
-  function cajon(titulo) { var c = crea("div", "caja"), dentro = crea("div", "in"); c.appendChild(crea("h2", null, titulo)); c.appendChild(dentro); c.dentro = dentro; return c; }
   function pideCuenta(dentro, para) {
     var p = crea("p", null, "Entra con tu cuenta " + para + ". "), a = crea("a", null, "Entrar"); a.href = "entrar.html"; p.appendChild(a); dentro.appendChild(p);
   }
   function encuesta(e, llama) {
-    var c = cajon("La encuesta de Mitopía"), dentro = c.dentro;
+    var c = crea("div", "caja"), dentro = crea("div", "in"); c.id = "encuesta";
+    c.appendChild(crea("h2", null, "La encuesta de Mitopía")); c.appendChild(dentro);
     dentro.appendChild(crea("p", "encuesta-pregunta", e.pregunta));
     if (e.votos) { resultados(dentro, e); return c; }
-    if (!llama) { e.opciones.forEach(function (o) { dentro.appendChild(crea("p", "encuesta-opcion", o)); }); pideCuenta(dentro, "para votar"); return c; }
-    var f = crea("form"), grupo = crea("fieldset"), msg = crea("p", "nota"), votar = crea("button", "btn verde-b", "Votar"); msg.setAttribute("role", "status");
+    if (llama === null) { e.opciones.forEach(function (o) { dentro.appendChild(crea("p", "encuesta-opcion", o)); }); pideCuenta(dentro, "para votar"); return c; }
+    var f = crea("form"), grupo = crea("fieldset"), msg = crea("p", "nota"), votar = crea("button", "btn verde-b", "Votar");
+    msg.setAttribute("role", "status"); votar.disabled = !llama;
     grupo.appendChild(crea("legend", "vh", e.pregunta));
     e.opciones.forEach(function (o, i) {
       var l = crea("label", "encuesta-opcion"), r = crea("input"); r.type = "radio"; r.name = "opcion"; r.value = i; r.required = true;
@@ -68,9 +73,9 @@
     });
     f.appendChild(grupo); f.appendChild(votar); f.appendChild(msg);
     f.addEventListener("submit", function (ev) {
-      ev.preventDefault(); var opcion = +f.elements.opcion.value; votar.disabled = true;
-      llama("encuesta_votar", { p_id: e.id, p_opcion: opcion }).then(function (x) {
-        f.remove(); resultados(dentro, { opciones: e.opciones, votos: x.votos, mi_voto: opcion });
+      ev.preventDefault(); votar.disabled = true;
+      llama("encuesta_votar", { p_id: e.id, p_opcion: +f.elements.opcion.value }).then(function (queda) {
+        guarda("encuesta", queda); f.remove(); resultados(dentro, queda);
       }).catch(function (x) { votar.disabled = false; msg.textContent = x.message; });
     });
     dentro.appendChild(f);
@@ -85,9 +90,8 @@
     dentro.appendChild(ul); dentro.appendChild(crea("p", "nota", "¡Gracias por votar! Así va la encuesta."));
   }
   function buzon(llama) {
-    var c = cajon("El buzón de Mitopía"), dentro = c.dentro;
-    dentro.appendChild(crea("p", null, "Cuéntale a JROV qué te gusta y qué se puede mejorar. Elige de las listas; tu nombre no sale en el recado."));
-    if (!llama) { pideCuenta(dentro, "para dejar un recado"); return c; }
+    var dentro = document.getElementById("buzon-dyn"); dentro.textContent = "";
+    if (!llama) { pideCuenta(dentro, "para dejar un recado"); return; }
     var f = crea("form", "fila"), msg = crea("p", "nota"), manda = crea("button", "btn verde-b", "Dejar recado"); msg.setAttribute("role", "status");
     function lista(nombre, etiqueta, opciones) {
       var s = crea("select"); s.name = nombre; s.setAttribute("aria-label", etiqueta);
@@ -100,31 +104,29 @@
         .then(function () { msg.textContent = "¡Gracias! Tu recado ya está en el buzón."; }).catch(function (x) { msg.textContent = x.message; }).then(function () { manda.disabled = false; });
     });
     dentro.appendChild(f); dentro.appendChild(msg);
-    return c;
   }
-  function participa(abierta, llama) {
-    var primera = document.querySelector("main article.noticia"), lugar = document.getElementById("heraldo-participa"); if (!primera) return;
-    if (!lugar) { lugar = crea("div", "dos"); lugar.id = "heraldo-participa"; primera.parentNode.insertBefore(lugar, primera); }
-    lugar.textContent = "";
-    if (abierta) lugar.appendChild(encuesta(abierta, llama));
-    lugar.appendChild(buzon(llama));
+  function ponLaEncuesta(abierta, llama) {
+    var lugar = document.getElementById("heraldo-participa"), antes = document.getElementById("encuesta");
+    if (antes) antes.remove();
+    if (abierta) lugar.insertBefore(encuesta(abierta, llama), lugar.firstChild);
   }
 
   /* ---------- lo guardado primero, lo del servidor después ---------- */
-  var guardado = null; try { guardado = JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { /* nada guardado */ }
-  if (Array.isArray(guardado)) pon(guardado);
-  addEventListener("mitopia-mundo", function pregunta() {
-    removeEventListener("mitopia-mundo", pregunta);
+  var guardado = {}; try { guardado = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { /* nada guardado */ }
+  function guarda(que, valor) { guardado[que] = valor; try { localStorage.setItem(CLAVE, JSON.stringify(guardado)); } catch (e) { /* sin espacio */ } }
+  if (guardado.noticias) pon(guardado.noticias);
+  if (!portada && guardado.encuesta) ponLaEncuesta(guardado.encuesta);
+  addEventListener("mitopia-mundo", function () {
     var nube = window.MitopiaNube;
     nube.consulta("heraldo_noticias", { p_cuantas: EN_EL_ARCHIVO }).then(function (noticias) {
-      if (JSON.stringify(noticias) === JSON.stringify(guardado)) return;
-      try { localStorage.setItem(CLAVE, JSON.stringify(noticias)); } catch (e) { /* sin espacio */ }
-      pon(noticias);
+      if (JSON.stringify(noticias) === JSON.stringify(guardado.noticias)) return;
+      guarda("noticias", noticias); pon(noticias);
     }).catch(function () { /* sin conexión se queda lo guardado */ });
     if (portada) return;
     nube.listo().then(function (sesion) {
       var llama = sesion && sesion.cliente ? function (funcion, datos) { return sesion.cliente.rpc(funcion, datos || {}).then(function (r) { if (r.error) throw r.error; return r.data; }); } : null;
-      (llama ? llama("encuesta_vigente") : nube.consulta("encuesta_vigente")).then(function (abierta) { participa(abierta, llama); }).catch(function () { /* sin conexión no hay buzón */ });
-    });
-  });
+      buzon(llama);
+      return (llama || nube.consulta)("encuesta_vigente", {}).then(function (abierta) { guarda("encuesta", abierta); ponLaEncuesta(abierta, llama); });
+    }).catch(function () { /* sin conexión se queda lo guardado */ });
+  }, { once: true });
 })();

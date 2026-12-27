@@ -2,3 +2,6 @@ window.MDAT={"esp":{"aeris":["Aeris","Criatura de Mitopía","Dragoncito + Alas d
 /* tiendas */
 MDAT.tiendas={"mercado":["Supermercado de Nutro","supermercado"],"boutique":["Boutique de Pelusi","magia"],"bazar":["Bazar de Kiko","bazar"],"pinceles":["Pinceles de Pincelito","arte"],"curiosidades":["El Baúl de las Curiosidades","farmacia"],"tiendas":["Tiendas de jugadores","subastas"]};
 /* fin tiendas */
+/* cronistas */
+MDAT.cronistas={"jrov":["JROV","icon-192.png"],"sabio":["Don Sabio","img/especies/zen.webp"],"arbol":["El Gran Árbol","img/especies/nebulo.webp"],"prisma":["Alcaldesa Prisma","img/especies/aeris.webp"],"celeste":["Celeste","img/especies/celeste.webp"],"pelusi":["Pelusi","img/especies/pelusi.webp"],"yema":["Chef Yema","img/especies/pip.webp"],"pincelito":["Pincelito","img/especies/pompon.webp"],"lavanda":["Hada Lavanda","img/especies/flamas.webp"]};
+/* fin cronistas */

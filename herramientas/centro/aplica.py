@@ -20,7 +20,8 @@ PASOS = {
     'reglamento': 'la página del Reglamento, con «Tus reportes», y sus enlaces por todo el mundo',
     'mundo': 'lo que JROV decide y vale para todos: avisos, premio doble, destacados, cierres y mantenimiento',
     'respuesta': 'la respuesta a quien reporta',
-    'mando': 'en el Centro de mando: la cola de reportes con sus tiempos y el silencio general',
+    'heraldo': 'las noticias que JROV escribe, la encuesta y el buzón',
+    'mando': 'el Centro de mando: cola de reportes, silencio, alertas, partidas congeladas y las pestañas nuevas',
     'cierre': 'noticia, versión y manifiesto sin conexión',
 }
 
