@@ -397,6 +397,7 @@ async def revisa_los_lugares(taller: Chrome, ancho: int) -> None:
 # ---------------------------------------------------------------- todas las páginas en el celular
 
 MIDE_LA_PAGINA = r'''() => {
+  for (const animacion of document.getAnimations()) if (animacion.effect.getComputedTiming().endTime < Infinity) animacion.finish();   // en las páginas de atrás se quedan a medias (el vendedor ambulante entra de lado)
   const ancho = document.documentElement.clientWidth;
   const nombre = nodo => (nodo.tagName.toLowerCase() + (nodo.id ? '#' + nodo.id : '') + (typeof nodo.className === 'string' && nodo.className ? '.' + nodo.className.trim().split(/\s+/).slice(0, 2).join('.') : '')).slice(0, 60);
   const visible = nodo => { const caja = nodo.getBoundingClientRect(), estilo = getComputedStyle(nodo); return caja.width > 1 && caja.height > 1 && estilo.visibility !== 'hidden' && estilo.display !== 'none' && +estilo.opacity > 0.05; };
