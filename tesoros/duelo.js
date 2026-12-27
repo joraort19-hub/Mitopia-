@@ -201,12 +201,24 @@
 
   /**
    * Cómo terminó el duelo: 'yo', 'el', 'empate' o '' si sigue. Se acaba antes si ya nadie puede alcanzar al otro.
-   * Con los mismos puntos gana quien se llevó la última ronda; solo hay empate si ninguna ronda tuvo ganador.
+   * Con los mismos puntos gana quien se llevó la última ronda con ganador; solo hay empate si ninguna ronda tuvo ganador.
    */
   function terminado(duelo) {
     const { yo, el } = duelo, quedan = rondasQueQuedan(duelo);
     if (quedan && Math.abs(yo.puntos - el.puntos) <= quedan + duelo.enJuego - 1) return '';
     return yo.puntos > el.puntos ? 'yo' : el.puntos > yo.puntos ? 'el' : duelo.ultima || 'empate';
+  }
+
+  /** Cómo se cuenta el final: el título y, si los puntos no lo explican solos, el porqué. */
+  function comoTermino({ yo, el }, resultado, nombre) {
+    if (resultado === 'empate') return { titulo: 'Empate', porque: 'Ninguna ronda tuvo ganador.' };
+    if (yo.puntos === el.puntos) {
+      return {
+        titulo: resultado === 'yo' ? '¡Ganaste en el desempate!' : `Ganó ${nombre} en el desempate`,
+        porque: `Quedaron ${yo.puntos} a ${el.puntos} y la última ronda con ganador fue ${resultado === 'yo' ? 'tuya' : `de ${nombre}`}.`,
+      };
+    }
+    return { titulo: resultado === 'yo' ? `¡Ganaste ${yo.puntos} a ${el.puntos}!` : `Ganó ${nombre}, ${el.puntos} a ${yo.puntos}`, porque: '' };
   }
 
   /**
@@ -344,7 +356,7 @@
         `<li>Empiezas con ${MANO} cartas en la mano. Cada ronda tú y tu rival ponen una carta a la vez y la más fuerte gana un punto.</li>` +
         `<li>La tierra de tu carta suma ${VENTAJA} si vence a la de la carta rival, y cada familia tiene su habilidad.</li>` +
         '<li>Si empatan, el punto se queda en la mesa y la ronda siguiente vale uno más.</li>' +
-        `<li>Se juegan las ${MAZO} cartas y gana el duelo quien junte más puntos. Si quedan iguales, gana quien se llevó la última ronda.</li></ol>` +
+        `<li>Se juegan las ${MAZO} cartas y gana el duelo quien junte más puntos. Si quedan iguales, gana quien se llevó la última ronda con ganador.</li></ol>` +
         '<p><a href="tesoros.html#familias">Ver las once habilidades y la rueda de las tierras</a></p></details>' +
         (cartas.length ? '' : '<p class="ts-novedad">Todavía no tienes objetos de colección: jugarás con cartas de práctica. Los objetos se consiguen en la Boutique, en el puesto de cada tierra y en las expediciones.</p>') +
         `<p class="ts-nota centro">Duelos jugados: ${elMarcador.jugados | 0} · ganados: ${elMarcador.ganados | 0}. Vencer a un rival por primera vez da el premio de su liga; ` +
@@ -460,7 +472,7 @@
         fallo.gana === 'yo' ? `¡Ganas la ronda!${vale(fallo.vale)}` : fallo.gana === 'el' ? `La ronda es de ${escapa(rival.nombre)}${vale(fallo.vale)}` : 'Empate';
       let abajo;
       if (final) {
-        abajo = `<div class="ts-final ${final.resultado}">${retrato(rival, 72)}<div><h3>${final.titulo}</h3><p class="ts-dicho">«${escapa(final.dicho)}»</p>` +
+        abajo = `<div class="ts-final ${final.resultado}">${retrato(rival, 72)}<div><h3>${final.titulo}</h3>${final.porque ? `<p>${final.porque}</p>` : ''}<p class="ts-dicho">«${escapa(final.dicho)}»</p>` +
           `<p class="ts-ganado">${final.premio}</p><p class="ts-final-botones"><button type="button" class="chico gris ts-sale">Volver a la sala</button><button type="button" class="chico verde-b ts-reta" data-rival="${rival.clave}">Revancha</button></p></div></div>`;
       } else if (fase === 'fallo') {
         abajo = `<ul class="ts-cronica">${cronica(fallo)}</ul><p class="centro"><button type="button" class="verde-b ts-sigue">${terminado(duelo) ? 'Ver el resultado' : 'Siguiente ronda'}</button></p>`;
@@ -539,10 +551,9 @@
       }
       const avisos = portal.experiencia(EXPERIENCIA[resultado]);
       portal.guarda();
-      const marca = `${duelo.yo.puntos} a ${duelo.el.puntos}`;
       mesa.final = {
         resultado,
-        titulo: resultado === 'yo' ? `¡Ganaste ${marca}!` : resultado === 'el' ? `Ganó ${escapa(rival.nombre)}, ${duelo.el.puntos} a ${duelo.yo.puntos}` : `Empate a ${duelo.yo.puntos}`,
+        ...comoTermino(duelo, resultado, escapa(rival.nombre)),
         dicho: resultado === 'yo' ? rival.pierde : resultado === 'el' ? rival.gana : 'Quedamos a mano. La siguiente lo decide.',
         premio: loGanado + (avisos.length ? ` ${avisos.map(escapa).join(' ')}` : ''),
       };
@@ -575,6 +586,6 @@
 
   tesoros.duelo.reglas = {
     MAZO, MANO, VENTAJA, POR_TESORO, PAGADOS_AL_DIA, PASAN, PRACTICA, HABILIDADES,
-    cartaDe, completa, pesoDe, cabe, armaSolo, mazoDe, baraja, empieza, cuenta, resuelve, juega, rondasQueQuedan, terminado, eligeRival, premioDe,
+    cartaDe, completa, pesoDe, cabe, armaSolo, mazoDe, baraja, empieza, cuenta, resuelve, juega, rondasQueQuedan, terminado, comoTermino, eligeRival, premioDe,
   };
 })(window.MITOPIA_TESOROS = window.MITOPIA_TESOROS || {});
