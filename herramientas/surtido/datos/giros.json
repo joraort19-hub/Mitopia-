@@ -38,5 +38,8 @@
  },
  "pincel": {
   "pincel":      {"nombre": "Pinceles", "casa": "pinceles"}
+ },
+ "pieza": {
+  "cuarto":      {"nombre": "Piezas para tu cuarto", "casa": "puesto"}
  }
 }

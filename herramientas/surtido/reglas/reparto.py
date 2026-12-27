@@ -22,7 +22,7 @@ from reglas.catalogo import ACCESORIO, COMIDA, PIEZA, PINCEL, Clave, Producto
 CENTRO = 'isla'
 EN_SU_PUESTO = 'puesto'                               # la casa de los giros que se quedan en su tierra
 GIRO_DE_PINCEL, GIRO_DE_PIEZA = 'pincel', 'cuarto'
-_CLASE_DE_GIROS = {COMIDA: 'comida', ACCESORIO: 'accesorio', PINCEL: 'pincel'}
+_CLASE_DE_GIROS = {COMIDA: 'comida', ACCESORIO: 'accesorio', PINCEL: 'pincel', PIEZA: 'pieza'}
 
 
 class SinLugar(Exception):
@@ -38,6 +38,11 @@ class Tablas:
     comidas: dict
     pinceles: dict
     muebles: dict
+
+
+def tablas_de(dato) -> Tablas:
+    """Las tablas de una carpeta de datos. ``dato(nombre)`` lee ``datos/<nombre>.json``."""
+    return Tablas(dato('tiendas')['tiendas'], *(dato(nombre) for nombre in ('giros', 'accesorios', 'comidas', 'pinceles', 'muebles')))
 
 
 @dataclass(frozen=True)

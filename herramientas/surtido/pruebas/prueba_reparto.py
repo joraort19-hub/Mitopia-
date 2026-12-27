@@ -4,13 +4,15 @@ import unittest
 from reglas.catalogo import Producto
 from reglas.reparto import Reparto, SinLugar, Tablas
 
+LETRERO = {'nombre': '', 'tendero': '', 'pagina': 'puesto.html', 'forma': 'tienda'}      # lo que el reparto no mira
 TIENDAS = [
-    {'clave': 'mercado', 'tierra': 'isla', 'propios': ['fresco'], 'comunes': ['fresco']},
-    {'clave': 'magia', 'tierra': 'isla', 'propios': ['magia', 'ropa'], 'comunes': ['magia']},
-    {'clave': 'puesto-isla', 'tierra': 'isla', 'propios': [], 'comunes': [], 'puesto': True},
-    {'clave': 'forja', 'tierra': 'draco', 'propios': ['armas'], 'comunes': [], 'tambien': ['acc:varita', 'pz:trono']},
-    {'clave': 'frutas-de-draco', 'tierra': 'draco', 'propios': ['fresco', 'joyas'], 'comunes': ['fresco'], 'puesto': True},
-    {'clave': 'caravana', 'tierra': 'isla', 'propios': [], 'comunes': [], 'caravana': True},
+    {'clave': 'mercado', 'nombre': 'Mercado', 'tendero': 'Nutro', 'pagina': 'mercado.html', 'forma': 'tienda',
+     'tierra': 'isla', 'propios': ['fresco'], 'comunes': ['fresco']},
+    {'clave': 'magia', **LETRERO, 'tierra': 'isla', 'propios': ['magia', 'ropa'], 'comunes': ['magia']},
+    {'clave': 'puesto-isla', **LETRERO, 'tierra': 'isla', 'propios': [], 'comunes': [], 'puesto': True},
+    {'clave': 'forja', **LETRERO, 'tierra': 'draco', 'propios': ['armas'], 'comunes': [], 'tambien': ['acc:varita', 'pz:trono']},
+    {'clave': 'frutas-de-draco', **LETRERO, 'tierra': 'draco', 'propios': ['fresco', 'joyas'], 'comunes': ['fresco'], 'puesto': True},
+    {'clave': 'caravana', **LETRERO, 'tierra': 'isla', 'propios': [], 'comunes': [], 'caravana': True},
 ]
 GIROS = {
     'comida': {'fresco': {'nombre': 'Frutas', 'casa': 'mercado'}},
@@ -22,6 +24,7 @@ GIROS = {
         'artesania': {'nombre': 'Artesanías', 'casa': 'puesto'},
     },
     'pincel': {'pincel': {'nombre': 'Pinceles', 'casa': 'magia'}},
+    'pieza': {'cuarto': {'nombre': 'Para el cuarto', 'casa': 'puesto'}},
 }
 ACCESORIOS = {
     'de_leyenda': ['z'], 'premios': ['p'],
