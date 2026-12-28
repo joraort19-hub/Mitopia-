@@ -231,7 +231,7 @@ export function ponLosTrucos() {
   }
 }
 
-function numeroUnico(mitpet) {
+export function numeroUnico(mitpet) {
   if (mitpet && mitpet.born) {
     return (azarDe(`unica${mitpet.name}${mitpet.born}`)() * 4294967295) >>> 0;
   } else {

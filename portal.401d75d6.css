@@ -3230,3 +3230,30 @@ html.noche .chat-reglas a{color:#4a2fb0}
 @media(max-width:600px){.calcos .calco{width:84px;height:84px}}
 @media(prefers-reduced-motion:reduce){.calcos .calco{animation:none}}
 /* fin calcomanias */
+/* familia */
+/* El retrato de familia, en Mis Mitpets y en el Modo foto. Fuente: herramientas/viajeros/recursos/familia.css */
+.rf{margin:26px 0 6px;text-align:center;scroll-margin-top:90px}
+.rf h2,.rf p{text-align:center}
+.rf>.rf-invita{position:relative;display:block;width:min(420px,100%);min-height:0;margin:12px auto 0;padding:0;border:0;border-radius:18px;background:none;box-shadow:none;cursor:pointer}
+.rf-invita:before{content:"";position:absolute;left:6.25%;top:9.1%;width:87.5%;height:72.7%;background:url(img/foto/estudio-bosque.webp) 50%/cover}
+.rf-invita img{position:relative;display:block;width:100%;height:auto;transition:transform .2s}
+.rf-invita .btn{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);white-space:nowrap}
+.rf>.rf-invita:hover{background:none;filter:none;transform:none}
+.rf-invita:hover .btn{filter:brightness(1.06)}
+.rf-estudio canvas{display:block;width:min(960px,100%);height:auto;margin:14px auto;border-radius:12px;box-shadow:var(--sombra-b);transition:opacity .2s}
+.rf.revela canvas{opacity:.45}
+.rf-form{justify-content:center}
+.rf .rf-marcos{background:none;box-shadow:none;flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;padding:6px 8px 10px;border:0}
+.rf-marcos legend{width:100%;padding:0;text-align:center;font:600 1rem var(--red)}
+.rf-marcos label{position:relative;cursor:pointer}
+.rf-marcos input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.rf-marcos span{display:block;padding:6px;border:3px solid #0000;border-radius:14px;line-height:0;transition:border-color .15s}
+.rf-marcos img{width:104px;height:auto}
+.rf-marcos label:hover span{border-color:#0002}
+.rf-marcos input:checked+span{border-color:var(--borde);background:#fff8}
+.rf-marcos input:focus-visible+span{outline:3px solid #1c7ed6;outline-offset:2px}
+html.noche .rf-marcos input:checked+span{background:#ffffff1f}
+.rf-botones{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+@media(max-width:600px){.rf-marcos{gap:4px}.rf-marcos img{width:84px}}
+@media(prefers-reduced-motion:reduce){.rf-invita img,.rf-estudio canvas{transition:none}}
+/* fin familia */

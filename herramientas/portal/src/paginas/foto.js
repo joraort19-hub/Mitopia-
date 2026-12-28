@@ -74,7 +74,7 @@ export function pintaFoto() {
   const mitpet = mitpetActivo();
   const marcos = Object.keys(MARCOS).map(clave => [clave, MARCOS[clave].nombre, `img/foto/marco-${clave}.webp`]);
   const adornos = ADORNOS.map(([id, nombre]) => [id, nombre, dibujoDeAdorno(id)]);
-  fotoDyn.innerHTML = `<form class="fila centro" id="f-form">${escenarios()}${lista('ges', 'Gesto', GESTOS)}${lista('pos', 'Pose', POSES)}${lista('lado', 'Lado', LADOS)}${fichas('Marco', 'marco', 'radio', [['', 'Sin marco']].concat(marcos))}${fichas('Adornos', 'adorno', 'checkbox', adornos)}</form><canvas id="f-lienzo" width="1280" height="640" class="foto-lienzo" role="img" aria-label="Vista previa de la foto"></canvas><p class="centro"><button type="button" class="verde-b" id="f-guarda">${signo('cuadro')} Guardar foto</button></p>`;
+  fotoDyn.innerHTML = `<form class="fila centro" id="f-form">${escenarios()}${lista('ges', 'Gesto', GESTOS)}${lista('pos', 'Pose', POSES)}${lista('lado', 'Lado', LADOS)}${fichas('Marco', 'marco', 'radio', [['', 'Sin marco']].concat(marcos))}${fichas('Adornos', 'adorno', 'checkbox', adornos)}</form><canvas id="f-lienzo" width="1280" height="640" class="foto-lienzo" role="img" aria-label="Vista previa de la foto"></canvas><p class="centro"><button type="button" class="verde-b" id="f-guarda">${signo('cuadro')} Guardar foto</button></p>${partida.pets.length > 1 ? '<p class="centro">¿Quieres a todos juntos? Haz el <a href="criaturas.html#retrato-de-familia">retrato de familia</a>.</p>' : ''}`;
   const formulario = busca('#f-form');
   const lienzo = busca('#f-lienzo');
   let cuenta = 0;
