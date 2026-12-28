@@ -54,6 +54,9 @@
   {"nombre": "Origami: el papel se quedó sin relleno", "ajustes": {"hondo": 0.3, "cuerpo": [240, 226, 198], "facetas": true, "limpia": 60}, "objetos": ["abanico_origami"]},
   {"nombre": "Origami: el papel se quedó sin relleno", "ajustes": {"hondo": 0.5, "forma": "punta", "cuerpo": [240, 226, 198], "facetas": true, "limpia": 60}, "objetos": ["facetadas_origami"]},
   {"nombre": "Origami: el papel se quedó sin relleno", "ajustes": {"hondo": 0.13, "cuerpo": [240, 226, 198], "facetas": true, "limpia": 60}, "objetos": ["libelula_origami"]},
-  {"nombre": "Origami: el papel se quedó sin relleno", "ajustes": {"hondo": 0.2, "cuerpo": [236, 221, 192], "facetas": true, "limpia": 40}, "objetos": ["caracol_origami"]}
+  {"nombre": "Origami: el papel se quedó sin relleno", "ajustes": {"hondo": 0.2, "cuerpo": [236, 221, 192], "facetas": true, "limpia": 40}, "objetos": ["caracol_origami"]},
+  {"nombre": "Mitpets con pincel faraónico: el pedestal quedó cortado", "carpeta": "especies/pintados", "ajustes": {"hondo": 0.05, "forma": "pedestal", "minimo": 200}, "objetos": ["siseo-faraon", "zen-faraon", "peco-faraon"]},
+  {"nombre": "Mitpets con pincel faraónico: el pedestal quedó cortado", "carpeta": "especies/pintados", "ajustes": {"hondo": 0.02, "forma": "pedestal", "minimo": 200}, "objetos": ["pintas-faraon"]},
+  {"nombre": "Mitpets con pincel faraónico: el pedestal quedó cortado", "carpeta": "especies/pintados", "ajustes": {"hondo": 0.05, "forma": "pedestal", "minimo": 200, "manchas": [[584, 110], [752, 455]]}, "objetos": ["flamas-faraon"]}
  ]
 }

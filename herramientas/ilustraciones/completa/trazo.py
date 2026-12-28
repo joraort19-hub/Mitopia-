@@ -46,12 +46,12 @@ def quita_papel(m: np.ndarray, tolerancia: float) -> np.ndarray:
     return m
 
 
-def sin_motas(m: np.ndarray) -> np.ndarray:
-    """Quita los restos sueltos y desvaídos que no forman parte del dibujo."""
+def sin_motas(m: np.ndarray, todas: bool) -> np.ndarray:
+    """Quita los restos sueltos que no forman parte del dibujo: los desvaídos o, con ``todas``, cualquiera."""
     hay = (m[..., 3] > 8).astype(np.uint8)
     n, partes, datos, _ = cv2.connectedComponentsWithStats(hay, connectivity=8)
     firmeza = np.bincount(partes.ravel(), m[..., 3].ravel(), n) / np.maximum(1, datos[:, cv2.CC_STAT_AREA])
-    motas = [i for i in range(1, n) if datos[i, cv2.CC_STAT_AREA] < hay.size * .004 and firmeza[i] < 170]
+    motas = [i for i in range(1, n) if datos[i, cv2.CC_STAT_AREA] < hay.size * .004 and (todas or firmeza[i] < 170)]
     m[np.isin(partes, motas)] = 0
     return m
 
@@ -82,6 +82,17 @@ def da_cuerpo(m: np.ndarray, color, desde: int, facetas: bool = False) -> np.nda
     llena = np.dstack([m[..., :3] * a + base * (1 - a), np.full((alto, ancho), 255, np.float32)])
     suave = cv2.GaussianBlur(cv2.erode(dentro.astype(np.float32), np.ones((3, 3))), (0, 0), .6)[..., None]
     return np.clip(m * (1 - suave) + llena * suave, 0, 255).astype(np.uint8)
+
+
+def quita_mancha(m: np.ndarray, puntos, parecido: int = 7) -> np.ndarray:
+    """Borra las manchas de fondo que se quedaron pegadas al dibujo: cada una se reconoce por un punto suyo."""
+    rgb = m[..., :3].copy()
+    mancha = np.zeros((m.shape[0] + 2, m.shape[1] + 2), np.uint8)
+    for punto in puntos:
+        cv2.floodFill(rgb, mancha, tuple(punto), 0, (parecido,) * 3, (parecido,) * 3, cv2.FLOODFILL_MASK_ONLY | 255 << 8 | 4)
+    mancha = cv2.morphologyEx(mancha[1:-1, 1:-1], cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
+    m[..., 3] = (m[..., 3] * (1 - cv2.GaussianBlur((mancha > 0).astype(np.float32), (0, 0), .7))).astype(np.uint8)
+    return m
 
 
 def ajusta(m: np.ndarray) -> np.ndarray:
@@ -202,6 +213,9 @@ def cierre(alfa: np.ndarray, tramo: tuple[int, int], hondo: float, forma: str, t
     izq, der = (float(np.clip(_pendiente(alfa, x, lado), -tope, tope)) for x, lado in ((a, -1), (b, 1)))
     baja = ancho * hondo
     p0, p3 = np.array([a, y]), np.array([b, y])
+    if forma == 'pedestal':
+        canto = min(12., baja * .4)
+        return np.array([p0, p0 + [0, baja - canto], p0 + [canto, baja], p3 + [-canto, baja], p3 + [0, baja - canto], p3])
     if forma == 'punta':
         fondo = (p0 + [izq * baja, baja] + p3 + [der * baja, baja]) / 2
         fondo[0] = np.clip(fondo[0], a - ancho / 2, b + ancho / 2)
