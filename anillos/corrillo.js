@@ -8,7 +8,7 @@ import { HOJA_DORADA, abreVentana, dice, laCara } from './piezas.js';
 import { PAQUETES } from './rumores/indice.js';
 import { cuantasOyo, enMitopia, guardadoDe, oyeLaVersion, PARA_ACLARAR, porOirEn, yaAbrio } from './reglas.js';
 
-const DONDE_SUBE_LA_HOJA = { x: 56.5, y: 74 };      // en % del mapa del Centro: en el agua, arriba del segundo puente
+const DONDE_SUBE_LA_HOJA = { x: 63, y: 71 };        // en % del mapa del Centro: en el agua, entre los dos puentes
 
 function cuentaElRumor(portal, tierra, porOir, alCerrar) {
   const mio = guardadoDe(portal.partida()), { escapa } = portal;
