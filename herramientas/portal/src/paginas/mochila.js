@@ -4,6 +4,7 @@ import { cualMitpet, eligeMitpet } from '../mitpet/fichas.js';
 import { gustosDelMitpet } from '../mitpet/vinculo.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { DATOS, nombreDeRango } from '../nucleo/pagina.js';
+import { vacioDibujado } from '../nucleo/vacios.js';
 import { icono } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
 
@@ -70,8 +71,10 @@ export function pintaMochila() {
       const suma = claves.reduce((suma, clave) => suma + (partida.inv[clave] | 0), 0);
       html += `<form class="comedor" action="mochila.html" method="get"><input type="hidden" name="accion" value="comer"><input type="hidden" name="i" value="${mitpet ?? ''}"><div class="comedor-vista" aria-hidden="true"><span class="comedor-ico">${icono('com', clave, 72)}</span><div><b class="comedor-nom">${escapa(DATOS.com[clave][0])}</b><small class="comedor-ef">${escapa(mitpets(clave))}</small><span class="etiq comedor-n">Tienes ${partida.inv[clave]}</span></div></div><label for="sel-comida" class="comedor-et">Elige qué comida le das <small>(${claves.length}${claves.length === 1 ? ' tipo, ' : ' tipos, '}${suma} en total)</small></label><select id="sel-comida" name="comida" required>${comidas.length && platillos.length ? `<optgroup label="Comida">${comidas.map(opcion).join('')}</optgroup><optgroup label="Pedazos de platillos gigantes">${platillos.map(opcion).join('')}</optgroup>` : claves.map(opcion).join('')}</select>${mitpet != null ? `<p class="nota comedor-sug">★ = la que mejor llena la pancita de ${escapa(partida.pets[mitpet].name)} sin desperdiciar.</p>` : ''}<button class="verde-b"${mitpet != null ? '' : ' disabled'}>${signo('comida')}${mitpet != null ? ` Darle de comer a ${escapa(partida.pets[mitpet].name)}` : ' Adopta un Mitpet para darle de comer'}</button></form><details class="comedor-todo"><summary>Ver toda mi comida en tabla</summary><table class="tabla"><tr><th></th><th>Comida</th><th>Tienes</th><th></th></tr>${claves.map(clave => filaDeComida(mitpet, clave, partida.inv[clave])).join('')}</table></details>`;
     } else {
-      html +=
-        '<p class="centro">No tienes comida. Visita el <a href="mercado.html">Supermercado</a> o la <a href="pastel.html">Panadería</a>.</p>';
+      html += vacioDibujado(
+        'mochila',
+        'No tienes comida. Visita el <a href="mercado.html">Supermercado</a> o la <a href="pastel.html">Panadería</a>.',
+      );
     }
     html += '</div></div>';
     const pinceles = Object.keys(partida.brushes).filter(clave => DATOS.pin[clave] && partida.brushes[clave] > 0);

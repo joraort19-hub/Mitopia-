@@ -1,38 +1,16 @@
-/* El pasaporte del viajero, los avatares y la credencial. */
+/* El pasaporte del viajero y la credencial. */
+import { avatarElegido, medallonDeAvatar } from './avatares.js';
 import { COLORES_DE_EMBLEMA, cuentas, emblemaDe, FORMAS_DE_EMBLEMA, SIGNOS_DE_EMBLEMA } from './cuentas.js';
 import { clasico } from './diario.js';
-import { LOGROS, medallas, tituloDeNivel } from './progreso.js';
+import { medallas, tituloDeNivel } from './progreso.js';
 import { cuentaId } from './sesion.js';
 import { retrato } from '../mitpet/retrato.js';
 import { frutosDelArbol } from '../mundo/isla.js';
+import { vitrinaDeSorpresas } from '../mundo/sorpresas.js';
 import { escudo } from '../mundo/tierras.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { cuantasTierras, paginaDeTierra, TIERRAS } from '../nucleo/pagina.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
-
-export function cambiaElAvatar(datos) {
-  const id = datos.get('id');
-  if (id && !partida.clasico.logros[id]) {
-    return ['Todavía no ganas ese avatar.', 1];
-  } else {
-    partida.clasico.avatar = id || '';
-    return [id ? 'Avatar cambiado.' : 'Ahora se muestra el retrato de tu Mitpet.'];
-  }
-}
-
-export function pintaAvatares() {
-  const avataresDyn = busca('#avatares-dyn');
-  if (avataresDyn) {
-    const logros = cuentaId ? partida.clasico.logros : {};
-    const avatar = cuentaId ? partida.clasico.avatar : '';
-    avataresDyn.innerHTML = `<div class="tarjetas">${LOGROS.map(logro => {
-      const si = !!logros[logro[0]];
-      return `<div class="tarjeta${si ? '' : ' agotado'}"><div class="marco-obj"><img src="img/especies/${logro[2]}.svg" alt=""></div><b>${escapa(logro[1])}</b><small>${si ? `Lo ganaste el ${MITOPIA_VOZ.dia(logros[logro[0]])}` : 'Bloqueado'}</small>${si ? (avatar === logro[0] ? '<span class="etiq">En uso</span>' : `<a class="btn chico azul" href="avatares.html?accion=avatar&id=${logro[0]}">Usar</a>`) : ''}</div>`;
-    }).join(
-      '',
-    )}</div>${cuentaId && avatar ? '<p class="centro"><a class="btn gris chico" href="avatares.html?accion=avatar&id=">Usar el retrato de mi Mitpet</a></p>' : ''}`;
-  }
-}
 
 export function pintaPasaporte() {
   const pasaporteDyn = busca('#pasaporte-dyn');
@@ -48,7 +26,7 @@ export function pintaPasaporte() {
     const tierras = cuantasTierras(visTie);
     const sorpresas = cuantasTierras(avance.huevos);
     const lista = medallas();
-    pasaporteDyn.innerHTML = `<div class="pasaporte"><div class="pas-cab">${signo('isla', 'g')}<div><b>${escapa((cuentas()[cuentaId] || {}).nick || '')}</b><br><small>${escapa(tituloDeNivel())} · nivel ${partida.level}</small></div></div><h2>Sellos de tierras <small>(${tierras} de ${claves.length})</small></h2><div class="sellos">${claves
+    pasaporteDyn.innerHTML = `<div class="pasaporte"><div class="pas-cab">${medallonDeAvatar(avance.avatar, 64) || signo('isla', 'g')}<div><b>${escapa((cuentas()[cuentaId] || {}).nick || '')}</b><br><small>${escapa(tituloDeNivel())} · nivel ${partida.level}</small></div></div><h2>Sellos de tierras <small>(${tierras} de ${claves.length})</small></h2><div class="sellos">${claves
       .map((clave, indice) => {
         if (visTie[clave]) {
           return `<a class="sello" href="${paginaDeTierra(clave)}" style="--g:${((indice * 37) % 21) - 10}deg;--c:var(--p-${['rosa', 'cielo', 'menta', 'mandarina', 'uva', 'turquesa', 'coral'][indice % 7]})">${escudo(clave, 56)}<b>${escapa(TIERRAS[clave])}</b><small>${escapa(visTieF[clave] || '')} · ${visTie[clave]}${visTie[clave] > 1 ? ' visitas' : ' visita'}</small></a>`;
@@ -58,7 +36,7 @@ export function pintaPasaporte() {
       })
       .join(
         '',
-      )}</div><h2>Vitrina de sorpresas <small>(${sorpresas} de ${claves.length})</small></h2><div class="vitrina-s">${claves.map(clave => `<span class="${avance.huevos && avance.huevos[clave] ? 'hay' : ''}" title="${escapa(TIERRAS[clave])}${avance.huevos && avance.huevos[clave] ? ': encontrada' : ': aún escondida'}">${signo('estrella')}</span>`).join('')}</div>${avance.vitrina ? '<p class="verde"><b>¡Vitrina completa!</b> Ganaste el premio de 50,000 Mitopuntos.</p>' : '<p class="nota">Hay una sorpresa escondida en cada tierra. Al completar las 9 hay un premio de 50,000 Mitopuntos.</p>'}<h2>Medallas <small>(${lista.filter(uno => uno[2]).length} de ${lista.length})</small></h2><div class="medallas">${lista.map(uno => `<div class="medalla${uno[2] ? ' ganada' : ''}">${signo(uno[3], 'g')}<b>${uno[0]}</b><small>${uno[1]}</small></div>`).join('')}</div></div>`;
+      )}</div><h2>Vitrina de sorpresas <small>(${sorpresas} de ${claves.length})</small></h2>${vitrinaDeSorpresas(avance.huevos)}${avance.vitrina ? '<p class="verde"><b>¡Vitrina completa!</b> Ganaste el premio de 50,000 Mitopuntos.</p>' : '<p class="nota">Hay una sorpresa escondida en cada tierra. Al completar las 9 hay un premio de 50,000 Mitopuntos.</p>'}<h2>Medallas <small>(${lista.filter(uno => uno[2]).length} de ${lista.length})</small></h2><div class="medallas">${lista.map(uno => `<div class="medalla${uno[2] ? ' ganada' : ''}">${signo(uno[3], 'g')}<b>${uno[0]}</b><small>${uno[1]}</small></div>`).join('')}</div></div>`;
   }
 }
 
@@ -138,11 +116,32 @@ function dibujaLaCredencial() {
   pincel.fill();
   pincel.lineWidth = 6;
   pincel.stroke();
-  function muestra() {
+  function descarga() {
     const enlace = document.createElement('a');
     enlace.download = 'credencial-mitopia.png';
     enlace.href = lienzo.toDataURL('image/png');
     enlace.click();
+  }
+  function muestra() {
+    const avatar = avatarElegido();
+    if (!avatar || avatar.clase === 'logro') {
+      descarga();
+      return;
+    }
+    /* El avatar, en un medallón sobre la orilla del retrato. */
+    const imagen = new Image();
+    imagen.onload = () => {
+      pincel.save();
+      pincel.beginPath();
+      pincel.arc(278, 398, 54, 0, 7);
+      pincel.stroke();
+      pincel.clip();
+      pincel.drawImage(imagen, 224, 344, 108, 108);
+      pincel.restore();
+      descarga();
+    };
+    imagen.onerror = descarga;
+    imagen.src = `img/avatares/${avatar.id}-c.webp`;
   }
   if (!mitpet) {
     muestra();

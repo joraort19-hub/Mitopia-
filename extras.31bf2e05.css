@@ -2,8 +2,6 @@
 
 .casita{max-width:520px;margin:0 auto 16px;padding:0 16px 16px;background:#c0392b;border:4px solid #7a1f14;border-top:0;position:relative;margin-top:96px}
 .casita:before{content:"";position:absolute;left:-28px;right:-28px;top:-92px;height:92px;background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 3px 0 #a9d8ff)}
-.casita .adviento a,.casita .adviento span{border-radius:8px 8px 2px 2px;border:3px solid #7a1f14;background:#3a2a5c;color:#b9a6ff;box-shadow:inset 0 0 0 2px #0003}
-.casita .adviento .ya{background:radial-gradient(circle,#fff3b0,#ffd23f);color:#8a5a00;box-shadow:0 0 0 3px #ffd23f66}.casita .adviento .hoy{background:#ffd23f;color:#7a1f14}
 /* --- 17, 19, 34 · pasaporte, vitrina y medallas --- */
 .pasaporte{background:#fbf3e3;border:3px solid #7a4a1e;border-radius:8px 16px 16px 8px;padding:16px;box-shadow:inset 12px 0 0 #7a4a1e22,var(--sombra-b)}
 .pas-cab{display:flex;align-items:center;gap:12px;font:600 1.15rem var(--red);border-bottom:2px dashed #7a4a1e55;padding-bottom:8px}.pas-cab .ic{width:40px;height:40px}
@@ -13,9 +11,6 @@
 a.sello{color:var(--c,#c2255c);border:3px double currentColor;outline:2px dashed currentColor;outline-offset:-10px;transform:rotate(var(--g,0deg));opacity:.92;background:radial-gradient(#fff0 55%,color-mix(in srgb,currentColor 12%,#0000))}
 a.sello small{font:600 .72rem var(--sans);display:block;margin-top:4px;color:#5a4a3a}
 .sello.vacio-s{border:2px dashed #b9a98a;color:#b9a98a}.sello.vacio-s small{font:.72rem var(--sans)}
-.vitrina-s{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;background:#7a4a1e;padding:8px;border-radius:8px}
-.vitrina-s span{aspect-ratio:1;background:#3b2416;border-radius:4px;display:grid;place-content:center}.vitrina-s .ic{width:60%;height:60%;min-width:12px;min-height:12px;background:#6b4a2c}
-.vitrina-s .hay{background:#fff6d4}.vitrina-s .hay .ic{background:#e8a300}
 .medallas{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
 .medalla{text-align:center;padding:12px 8px;border:2px dashed #b9a98a;border-radius:12px;color:#8a7a66;display:grid;justify-items:center;gap:4px}
 .medalla .ic{width:44px;height:44px;padding:8px;border-radius:50%;background:#b9a98a;box-sizing:content-box;-webkit-mask:none;mask:none;position:relative}
@@ -49,17 +44,6 @@ a.sello small{font:600 .72rem var(--sans);display:block;margin-top:4px;color:#5a
 .estampa{position:relative;aspect-ratio:4/3;background-size:200% 200%;border:5px solid #fff;outline:2px dotted #b9a98a;box-shadow:var(--sombra-b);display:grid;place-items:center}
 .estampa i{position:absolute;right:2px;bottom:2px;font:700 .72rem var(--red);font-style:normal;background:#fff;color:#3b2416;border-radius:50%;width:18px;height:18px;display:grid;place-items:center}
 .estampa.falta{background:repeating-linear-gradient(45deg,#0000 0 6px,#3b241612 6px 8px);border-color:#0000;outline-style:dashed;box-shadow:none;color:#b9a98a;font:700 1.15rem var(--red)}
-.jardin{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:24px 16px 16px;border-radius:16px;border:3px solid #7a4a1e;background:linear-gradient(#cfeeff 0 52%,#9bd67a 52% 58%,#7a4a1e 58%)}
-.jardin.est-j-invierno{background:linear-gradient(#e7f1fb 0 52%,#fff 52% 58%,#7a4a1e 58%)}.jardin.est-j-otono{background:linear-gradient(#ffe8cc 0 52%,#e8a04a 52% 58%,#7a4a1e 58%)}
-.maceta{display:grid;justify-items:center;gap:4px;text-align:center;color:#fff}.maceta b{font:700 .95rem var(--red);text-shadow:0 1px 0 #0006}.maceta small{color:#fff}
-.planta{position:relative;width:88px;height:120px}
-.planta:after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:40px;background:#c0672e;border:3px solid #3b2416;border-radius:4px 4px 14px 14px;box-shadow:inset 0 6px 0 #ffffff33,0 -8px 0 -2px #8a4a1e}
-.planta i{position:absolute;left:50%;bottom:38px;display:none}
-.e1 .planta i:first-child,.e2 .planta i:first-child,.e3 .planta i:first-child{display:block;width:5px;margin-left:-2px;background:#2f9e44;border-radius:3px}
-.e1 .planta i:first-child{height:18px}.e2 .planta i:first-child{height:44px}.e3 .planta i:first-child{height:62px}
-.e1 .planta i:nth-child(2),.e2 .planta i:nth-child(2),.e3 .planta i:nth-child(2){display:block;width:22px;height:12px;background:#51cf66;border:2px solid #2b8a3e;border-radius:0 100% 0 100%;margin-left:0;bottom:50px}
-.e2 .planta i:nth-child(2){bottom:66px;width:28px;height:16px}.e3 .planta i:nth-child(2){bottom:78px;width:30px;height:18px;box-shadow:-34px 8px 0 -2px #51cf66}
-.e3 .planta i:nth-child(3){display:block;bottom:92px;width:22px;height:22px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffc9c9,#fa5252 60%,#c92a2a);border:2px solid #3b2416}
 .fogon{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:center;background:#fff3e0;border:3px solid #3b2416;border-radius:16px;padding:16px;margin:0 0 16px;box-shadow:var(--sombra-b)}.fogon .mas{font:700 1.5rem var(--red);padding-bottom:4px}.fogon label{font:600 .82rem var(--red)}.fogon select{max-width:220px}
 .recetario{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 .recetario li{display:grid;grid-template-columns:44px 1fr;gap:0 8px;align-items:center;border-bottom:1px dashed var(--borde2);padding-bottom:4px}.recetario li .ico{grid-row:1/3}.recetario li span{font-size:.72rem;color:#6a5a50}
@@ -98,3 +82,74 @@ body[data-pagina=guia] main ol{list-style:none;padding:0;margin:0}body[data-pagi
 .pinata-zona.act-huevos #pinata:after{border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:repeating-linear-gradient(#ffd6e0 0 12px,#fff 12px 16px,#a5d8ff 16px 28px,#fff 28px 32px)}.pinata-zona.act-huevos #pinata i{display:none}.pinata-zona.act-huevos #pinata:before{display:none}
 .pinata-zona.act-ofrenda #pinata:after{border-radius:8px 8px 0 0;background:linear-gradient(#0000 0 30%,#e8590c 30% 34%,#0000 34% 62%,#e8590c 62% 66%,#0000 66%),#7a4a1e;box-shadow:inset 0 0 0 4px #ffd43b}.pinata-zona.act-ofrenda #pinata i{width:10px;height:14px;left:70px;top:26px;clip-path:none;border-radius:50% 50% 20% 20%;background:#ffd43b;border:0;transform-origin:5px 49px}.pinata-zona.act-ofrenda #pinata:before{display:none}
 .jardin-deco i{width:60px;height:60px}
+/* jardin */
+/* El claro del jardín. Cada pieza trae su lugar en % de la escena: --x el centro, --y donde pisa, --alto lo que mide. */
+.claro282{position:relative;isolation:isolate;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#4f6c30 url(img/jardin/claro.webp) center/100% 100% no-repeat;box-shadow:inset 0 0 0 3px #3b2416,0 4px 0 #0002}
+.pj282{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);height:calc(var(--alto)*1%);width:auto;max-width:none;transform:translate(-50%,-100%);filter:drop-shadow(0 5px 4px #14200a88)}
+html:not(.quieto) .maceta282.e2,html:not(.quieto) .maceta282.e3{animation:mece282 4.6s ease-in-out infinite;transform-origin:0 0}
+@keyframes mece282{0%,100%{transform:translate(-50%,-100%) skewX(-.8deg)}50%{transform:translate(-50%,-100%) skewX(.8deg)}}
+.fichas282{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fichas282 li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 10px;text-align:center;background:#fffdf4;border:2px solid var(--borde2);border-radius:14px}
+.fichas282 img{height:76px;width:100%;object-fit:contain}
+.fichas282 div{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;width:100%}
+.fichas282 b{font:600 var(--t3)/1.15 var(--red)}
+.fichas282 span,.fichas282 small{font-size:var(--t2);line-height:1.3}
+.fichas282 .btn,.fichas282 small{margin-top:auto}
+.piezas282{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.piezas282 li{flex-direction:row;text-align:left;gap:12px}
+.piezas282 img{flex:0 0 84px;width:84px;height:84px}
+.piezas282 div{align-items:flex-start}
+html.noche .claro282{box-shadow:inset 0 0 0 3px #120b2c}
+html.noche .fichas282 li{background:#2a2450;color:#efeaff}
+@media (max-width:700px){
+ /* En celular la escena es cuadrada: se ve el centro del claro, que es donde van las piezas. */
+ .claro282{aspect-ratio:1;background-image:url(img/jardin/claro-celular.webp)}
+ .pj282{left:calc((var(--x) - 21.875)*1.7778%)}
+ .fichas282{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+ .fichas282 li{padding:10px 6px}
+ .piezas282{grid-template-columns:1fr}
+ .piezas282 li{padding:10px 12px}
+}
+@media (prefers-reduced-motion:reduce){.maceta282{animation:none!important}}
+/* fin jardin */
+/* fiestas y foto */
+/* La piñata en su patio y las fichas del Modo foto. */
+.pinata-zona.act-pinata{padding:0;border:0;background:none}
+.act-pinata #pinata{display:block;width:min(560px,100%);height:auto;aspect-ratio:1;margin:0 auto 12px;padding:0;overflow:hidden;border-radius:18px;background:linear-gradient(#8fd0ee,#ffe7bd 62%,#f3cf94);box-shadow:0 0 0 4px #7a4a1e,0 8px 0 #0002}
+.act-pinata #pinata:before,.act-pinata #pinata:after{display:none}
+.act-pinata.rota #pinata{opacity:1;filter:none}
+.act-pinata .patio{position:absolute;inset:0;width:100%;height:100%}
+.act-pinata .colgada{position:absolute;left:31.5%;top:25.2%;width:37%;height:auto;transform-origin:49% 0}
+html:not(.quieto) .act-pinata .colgada{animation:mece-pinata 5s ease-in-out infinite}
+.act-pinata #pinata.golpe{animation:none}
+html:not(.quieto) .act-pinata .golpe .colgada{animation:golpe-pinata .7s ease-out}
+.act-pinata .colgada.resto,html:not(.quieto) .act-pinata .colgada.resto{animation:none;left:33%;top:59%;width:30%;transform:rotate(68deg);transform-origin:50% 50%}
+html:not(.quieto) .act-pinata.se-rompe .colgada{animation:se-rompe .9s cubic-bezier(.4,0,.8,.6) both}
+@keyframes mece-pinata{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes golpe-pinata{20%{transform:rotate(calc(var(--lado,1)*24deg))}50%{transform:rotate(calc(var(--lado,1)*-15deg))}75%{transform:rotate(calc(var(--lado,1)*7deg))}to{transform:none}}
+@keyframes se-rompe{12%{transform:scale(1.12) rotate(6deg)}to{transform:translateY(92%) rotate(68deg) scale(.8)}}
+#pinata .papel282{position:absolute;left:auto;top:auto;transform:none;clip-path:none;border:0;animation:papel282 var(--d,1.4s) cubic-bezier(.2,.7,.5,1) both;pointer-events:none}
+#pinata .d-confeti-1{background:url(img/particulas/confeti-1.webp) center/contain no-repeat;width:22px;height:22px}
+#pinata .d-confeti-2{background:url(img/particulas/confeti-2.webp) center/contain no-repeat;width:22px;height:22px}
+#pinata .d-confeti-3{background:url(img/particulas/confeti-3.webp) center/contain no-repeat;width:22px;height:22px}
+#pinata .d-confeti-4{background:url(img/particulas/confeti-4.webp) center/contain no-repeat;width:15px;height:15px}
+@keyframes papel282{0%{transform:translate(0,0) scale(.3)}45%{transform:translate(var(--x),var(--y)) rotate(var(--g))}100%{transform:translate(calc(var(--x)*1.25),calc(var(--y) + 260px)) rotate(calc(var(--g)*2));opacity:0}}
+
+.foto-fichas{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:6px 8px 10px;border:2px solid var(--borde2);border-radius:14px}
+.foto-fichas legend{padding:0 8px;font:600 var(--t3) var(--red);color:var(--titulo)}
+.foto-fichas label{position:relative;cursor:pointer}
+.foto-fichas input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.foto-fichas span{display:grid;place-items:center;width:72px;height:72px;padding:4px;border:3px solid var(--borde2);border-radius:14px;background:#fffdf4;font:600 var(--t2)/1.15 var(--red);text-align:center;transition:transform .15s}
+.foto-fichas img{width:100%;height:100%;object-fit:contain}
+.foto-fichas label:hover span{transform:translateY(-2px)}
+.foto-fichas input:checked+span{border-color:var(--borde);background:#fff1b8;box-shadow:0 0 0 2px var(--borde)}
+.foto-fichas input:focus-visible+span{outline:3px solid #1c7ed6;outline-offset:3px}
+html.noche .foto-fichas span{background:#2a2450;color:#efeaff}
+html.noche .foto-fichas input:checked+span{background:#4a3f86}
+@media (max-width:600px){.foto-fichas span{width:60px;height:60px}}
+@media (prefers-reduced-motion:reduce){.act-pinata .colgada{animation:none!important}}
+
+/* La carta de un Mitpet juguetón, en el papel que pintó JROV: cada renglón del texto cae en un renglón del papel. */
+.carta237.carta282{--a:min(420px,78vw);box-sizing:border-box;width:var(--a);height:calc(var(--a)*1.25);margin:10px auto 14px;padding:calc(var(--a)*.316) calc(var(--a)*.125) 0 calc(var(--a)*.155);border:0;border-radius:0;background:url(img/cartas/juguetona.webp) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 6px 6px #0003);color:#4a3322;font-size:calc(var(--a)*.0395);line-height:calc(var(--a)*.0807)}
+.carta237.carta282 small{font-size:.92em;color:#8a4a2a}
+/* fin fiestas y foto */

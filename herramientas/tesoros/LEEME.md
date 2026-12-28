@@ -1,7 +1,7 @@
 # Los objetos de colección con uso (v26.9)
 
 Seis de los diez usos para objetos que JROV revisó el 27 de diciembre de 2026 (los que aprobó: 1, 2, 4, 6, 8 y 9). Desde
-el 25 de diciembre los Mitpets ya no se visten, así que los 481 accesorios del catálogo solo servían para comerciar.
+el 25 de diciembre los Mitpets ya no se visten, así que los accesorios del catálogo (481 entonces, 510 desde la v28.2) solo servían para comerciar.
 Ahora cada pieza sirve por lo que ya trae escrito: su **familia** (qué clase de cosa es), su **rareza** y su **tierra**.
 
 | Uso | Dónde se juega | Módulo |
@@ -172,7 +172,7 @@ De unidad, desde esta carpeta:
 
 ```
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"     # los pasos (41)
-node --test pruebas/*.test.mjs                                    # las reglas contra los 481 objetos
+node --test pruebas/*.test.mjs                                    # las reglas contra los 510 objetos
 node /opt/node-tools/node_modules/eslint/bin/eslint.js .          # revisión del código
 ```
 

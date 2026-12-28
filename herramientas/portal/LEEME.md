@@ -66,6 +66,8 @@ escribir, pero no agrega funciones que falten: nada de `Object.hasOwn`, `.at()` 
 - `paginas.test.mjs` abre **cada página del sitio**, de visita y con cuenta, y falla si alguna deja un error.
 - `tablas.test.mjs` revisa que toda página y toda acción que nombra el sitio existan en las tablas.
 - `armado.test.mjs` revisa que `portal.js` sea lo que sale de esta fuente.
+- `paginas.test.mjs` abre todas las páginas del sitio y pide memoria; si Node se cierra a media vuelta (SIGABRT o SIGSEGV), se corre
+  con `NODE_OPTIONS=--max-old-space-size=8192 npm run prueba`.
 - Una prueba que necesita un portal distinto (una página que falla al dibujarse, por ejemplo) lo arma con un módulo cambiado:
   `arma({ 'paginas/jardin.js': codigo => … })`. Si el cambio no encuentra lo que busca, falla y lo dice.
 - Las demás cuidan las cuentas: el medidor del día, las Aventuras, qué hay en cada tienda, cuánto vale una pieza, qué dice

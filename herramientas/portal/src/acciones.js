@@ -1,7 +1,8 @@
 /* Lo que se puede hacer en Mitopía: cada `?accion=…` de una dirección con la función que la hace, lo que se revisa antes
    y lo que sigue si salió bien. Una acción que no está en estas tablas no existe. */
 import { apuntaElCuidado, apuntaEnElDiario } from './cuenta/diario.js';
-import { cambiaElAvatar, guardaElEmblema } from './cuenta/pasaporte.js';
+import { cambiaElAvatar } from './cuenta/avatares.js';
+import { guardaElEmblema } from './cuenta/pasaporte.js';
 import { guardaLasPreferencias } from './cuenta/preferencias.js';
 import { saleDeLaCuenta } from './cuenta/sesion.js';
 import { cobraLosIntereses, deposita, retira } from './economia/banco.js';
@@ -70,6 +71,7 @@ import {
   tomaDelArbol,
   tomaUnPedazo,
 } from './paginas/diarias.js';
+import { usaLaPieza } from './paginas/jardin-piezas.js';
 import { cosecha, siembra } from './paginas/jardin.js';
 import {
   mandaAviso,
@@ -214,6 +216,9 @@ export const ACCIONES = {
   cosechar: {
     hace: cosecha,
     siSaleBien: [daAlgoDeMas],
+  },
+  jardin_usa: {
+    hace: usaLaPieza,
   },
   cocinar: {
     hace: cocina,

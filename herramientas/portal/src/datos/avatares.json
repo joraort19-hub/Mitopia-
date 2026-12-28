@@ -1,0 +1,98 @@
+{
+  "obras": [
+    { "id": "g-draco", "nombre": "Dragón de vitral", "tecnica": "Vitral emplomado", "cuenta": "estampas", "meta": 18 },
+    { "id": "g-grifo", "nombre": "Grifo de papel", "tecnica": "Origami", "cuenta": "diario", "meta": 7 },
+    { "id": "g-celeste", "nombre": "Unicornio en flor", "tecnica": "Lápiz de color", "cuenta": "cosechas", "meta": 3 },
+    { "id": "g-siseo", "nombre": "Serpiente tallada", "tecnica": "Madera tallada", "cuenta": "muebles", "meta": 8 },
+    { "id": "g-pingu", "nombre": "Pingüino de neón", "tecnica": "Pintura digital", "cuenta": "aurora", "meta": 5 },
+    {
+      "id": "g-cuernitos",
+      "nombre": "Cervatillo de cristal",
+      "tecnica": "Cristal facetado",
+      "cuenta": "hallazgos",
+      "meta": 9
+    },
+    { "id": "g-flamas", "nombre": "Dragón de gelatina", "tecnica": "Gelatina", "cuenta": "comidas", "meta": 30 },
+    {
+      "id": "g-dino",
+      "nombre": "Tiranosaurio a tinta",
+      "tecnica": "Tinta sobre papel",
+      "cuenta": "secretos",
+      "meta": 5
+    },
+    { "id": "g-tiburon", "nombre": "Tiburón de barrio", "tecnica": "Grafiti", "cuenta": "juegos", "meta": 5 },
+    {
+      "id": "g-krok",
+      "nombre": "Cocodrilo de hielo",
+      "tecnica": "Escultura en hielo",
+      "cuenta": "expediciones",
+      "meta": 5
+    },
+    { "id": "g-jabato", "nombre": "Jabalí de gis", "tecnica": "Gis sobre pizarrón", "cuenta": "misiones", "meta": 10 },
+    { "id": "g-kawaii", "nombre": "Dino de cuento", "tecnica": "Ilustración kawaii", "cuenta": "vinculo", "meta": 300 }
+  ],
+  "visitas": [1, 2, 4, 7],
+  "retratos": {
+    "bienvenida": [
+      ["r-azulin", "Azulín"],
+      ["r-nubecita", "Nubecita"],
+      ["r-espinita", "Espinita"],
+      ["r-retumbo", "Retumbo"],
+      ["r-cosmo", "Cosmo"]
+    ],
+    "isla": [
+      ["r-hojita", "Hojita"],
+      ["r-avellana", "Avellana"],
+      ["r-semillita", "Semillita"],
+      ["r-otono", "Otoño"]
+    ],
+    "aurora": [
+      ["r-escarchin", "Escarchín"],
+      ["r-algodon", "Algodón"],
+      ["r-lobezno", "Lobezno"],
+      ["r-mechas", "Mechas"]
+    ],
+    "caldera": [
+      ["r-topacio", "Topacio"],
+      ["r-guijarro", "Guijarro"],
+      ["r-chamuco", "Chamuco"],
+      ["r-brasita", "Brasita"]
+    ],
+    "coralina": [
+      ["r-olita", "Olita"],
+      ["r-doradin", "Doradín"],
+      ["r-gotita", "Gotita"],
+      ["r-colmillo", "Colmillo"]
+    ],
+    "cempasuchil": [
+      ["r-cerezo", "Cerezo"],
+      ["r-lunita", "Lunita"],
+      ["r-remiendo", "Remiendo"],
+      ["r-lucero", "Lucero"]
+    ],
+    "draco": [
+      ["r-grifito", "Grifito"],
+      ["r-rugidito", "Rugidito"],
+      ["r-serpentin", "Serpentín"],
+      ["r-ventisca", "Ventisca"]
+    ],
+    "dulce": [
+      ["r-quesito", "Quesito"],
+      ["r-menta", "Menta"],
+      ["r-bombon", "Bombón"],
+      ["r-ensueno", "Ensueño"]
+    ],
+    "heroes": [
+      ["r-rebote", "Rebote"],
+      ["r-canelo", "Canelo"],
+      ["r-torito", "Torito"],
+      ["r-rayitas", "Rayitas"]
+    ],
+    "oasis": [
+      ["r-cocolin", "Cocolín"],
+      ["r-antifaz", "Antifaz"],
+      ["r-rocio", "Rocío"],
+      ["r-leoncio", "Leoncio"]
+    ]
+  }
+}

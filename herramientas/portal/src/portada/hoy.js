@@ -8,7 +8,7 @@ import { almacen } from '../nucleo/almacen.js';
 import { enUnRato } from '../nucleo/arranque.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { CUAL, PAGINA, TIERRAS } from '../nucleo/pagina.js';
-import { LO_QUE_TARDA } from '../paginas/jardin.js';
+import { loQueTarda } from '../paginas/jardin-piezas.js';
 import { misionesDeHoy } from '../paginas/misiones.js';
 import { guardaLaPartida, mitpetActivo, partida } from '../partida/partida.js';
 
@@ -349,7 +349,7 @@ export function hoyEnMitopia() {
         cuando: viaje.t,
         trajo: viaje.out || [],
       })),
-      macetas: (partida.clasico.jardin || []).map(maceta => (maceta ? maceta.t + LO_QUE_TARDA : null)),
+      macetas: (partida.clasico.jardin || []).map(maceta => (maceta ? maceta.t + loQueTarda() : null)),
       caja: partida.tienda ? partida.tienda.caja | 0 : 0,
       misiones: misiones,
       diarias: Math.max(0, cuantoFaltaHoy() - misiones.filter(una => !una.hecha).length),

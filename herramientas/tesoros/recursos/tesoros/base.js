@@ -43,15 +43,15 @@
   // nombre, y «joyas» se queda con lo que nadie reconoció.
   const FAMILIAS = [
     { clave: 'relojes', nombre: 'Relojes', una: 'un reloj', empieza: 'reloj' },
-    { clave: 'alas', nombre: 'Alas', una: 'unas alas', empieza: 'alas|jetpack|cometa' },
+    { clave: 'alas', nombre: 'Alas', una: 'unas alas', empieza: 'alas|jetpack|cometa|hoja planeadora|h[eé]lice' },
     { clave: 'mochilas', nombre: 'Mochilas y cofres', una: 'una mochila', empieza: 'mochila|cesta|cofre|ba[uú]l|monedero|aljaba|porta-pergaminos|regalo|cantimplora|cantarito' },
     { clave: 'luces', nombre: 'Luces', una: 'una luz', empieza: 'farol|linterna|l[aá]mpara|candelabro|faro|halo|orbe|esfera|bola de cristal|cristal' },
-    { clave: 'guias', nombre: 'Guías', una: 'una guía', empieza: 'br[uú]jula|mapa|catalejo|binoculares|astrolabio|lupa|gafas|mon[oó]culo|pergamino|llave' },
-    { clave: 'instrumentos', nombre: 'Instrumentos', una: 'un instrumento', empieza: 'la[uú]d|arpa|flauta|tambor|maracas|caja de m[uú]sica|campanilla|caracola|silbato|cuerno' },
-    { clave: 'defensas', nombre: 'Escudos y armas', una: 'un escudo o un arma', empieza: 'escudo|estandarte|funda|arco|guantelete|espada|daga|hoz de luz|navaja celestial|fragmento' },
-    { clave: 'juguetes', nombre: 'Juguetes', una: 'un juguete', empieza: 'peluche|globos|trompo|rehilete|canicas|bal[oó]n|ovillo|bola de nieve|dados|pipa de burbujas|m[aá]scara' },
-    { clave: 'abrigos', nombre: 'Abrigos', una: 'un abrigo', empieza: 'capa|bufanda|caparaz[oó]n|concha|botas|sombrero|paraguas|guantes|abanico' },
-    { clave: 'oficios', nombre: 'Herramientas', una: 'una herramienta', empieza: 'regadera|pala|red|ca[nñ]a|mortero|escoba|paleta|bote|tijeras|alfiletero|tintero|libro|varita|poci[oó]n|frasco|elixir|tetera|hoz de hierbas|pluma y sello|sello|martillo|navaja multiusos' },
+    { clave: 'guias', nombre: 'Guías', una: 'una guía', empieza: 'br[uú]jula|mapa|catalejo|binoculares|astrolabio|lupa|gafas|lentes|anteojos|mon[oó]culo|pergamino|llave' },
+    { clave: 'instrumentos', nombre: 'Instrumentos', una: 'un instrumento', empieza: 'la[uú]d|arpa|flauta|tambor|maracas|caja de m[uú]sica|campanilla|caracola|silbato|cuerno|pandero|guitarr[oó]n' },
+    { clave: 'defensas', nombre: 'Escudos y armas', una: 'un escudo o un arma', empieza: 'escudo|yelmo|estandarte|bander[ií]n|funda|arco|guantelete|espada|daga|hoz de luz|navaja celestial|fragmento' },
+    { clave: 'juguetes', nombre: 'Juguetes', una: 'un juguete', empieza: 'peluche|globos|trompo|rehilete|canicas|bal[oó]n|ovillo|bola de nieve|dados|pipa de burbujas|m[aá]scara|antifaz|cuernitos' },
+    { clave: 'abrigos', nombre: 'Abrigos', una: 'un abrigo', empieza: 'capa|bufanda|caparaz[oó]n|concha|botas|sombrero|paraguas|guantes|abanico|sandalias|bata|turbante|velo' },
+    { clave: 'oficios', nombre: 'Herramientas', una: 'una herramienta', empieza: 'regadera|pala|red|ca[nñ]a|mortero|escoba|paleta|bote|tijeras|alfiletero|tintero|libro|varita|poci[oó]n|frasco|elixir|tetera|hoz de hierbas|pluma y sello|sello|martillo|navaja multiusos|tenazas|cuchar[oó]n' },
     { clave: 'joyas', nombre: 'Joyas y amuletos', una: 'una joya', empieza: '' },
   ];
   for (const familia of FAMILIAS) familia.reconoce = familia.empieza ? new RegExp(`^(?:${familia.empieza})(?![a-záéíóúñ])`, 'i') : /^/;
@@ -105,7 +105,7 @@
   const RENGLONES = 40;                      // los que guarda cada bitácora: los más nuevos
 
   // Los nombres que van en plural («sus alas», no «su alas»).
-  const EN_PLURAL = /^(alas|globos|botas|guantes|maracas|canicas|dados|gafas|binoculares|tijeras)(?![a-záéíóúñ])/i;
+  const EN_PLURAL = /^(alas|globos|botas|guantes|maracas|canicas|dados|gafas|binoculares|tijeras|lentes|anteojos|cuernitos|tenazas|aretes|sandalias)(?![a-záéíóúñ])/i;
 
   /** «su» o «sus», según el nombre de la pieza. */
   function su(nombre) {

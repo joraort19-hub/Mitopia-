@@ -1,0 +1,11 @@
+[
+  ["chispas", "Frasco de chispas", 0.42, 0.18, 0.78],
+  ["corazones", "Móvil de corazones", 0.46, 0.5, 0.23],
+  ["copos", "Copos de nieve", 0.4, 0.22, 0.26],
+  ["estrella", "Calcomanía de estrella", 0.22, 0.88, 0.16],
+  ["corazon", "Calcomanía de corazón", 0.22, 0.12, 0.16],
+  ["nube", "Calcomanía de nube", 0.26, 0.31, 0.12],
+  ["luna", "Calcomanía de luna", 0.22, 0.69, 0.14],
+  ["sol", "Calcomanía de sol", 0.24, 0.5, 0.14],
+  ["flor", "Calcomanía de flor", 0.22, 0.88, 0.8]
+]

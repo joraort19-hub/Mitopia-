@@ -69,5 +69,6 @@ export const PAGINAS_SIN_CUENTA = {
   404: 1,
   sinconexion: 1,
   colorear: 1,
+  avatares: 1,
   calendario: 1,
 };

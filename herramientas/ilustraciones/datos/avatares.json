@@ -1,0 +1,33 @@
+{
+ "obras": {
+  "g-grifo": {"archivo": "grifo_origami", "cara": [0.71, 0.4, 0.5]},
+  "g-flamas": {"archivo": "Flamas_gelly", "cara": [0.44, 0.31, 0.52]},
+  "g-siseo": {"archivo": "Siseo_bebe_madera", "cara": [0.5, 0.3, 0.46]},
+  "g-draco": {"archivo": "draco_en_vitrales", "cara": [0.46, 0.31, 0.5]},
+  "g-jabato": {"archivo": "Jabato_gis_dibujo", "cara": [0.49, 0.36, 0.6]},
+  "g-dino": {"archivo": "Dino_dibujo", "cara": [0.67, 0.32, 0.46]},
+  "g-tiburon": {"archivo": "tiburon_grafitti", "cara": [0.5, 0.33, 0.6]},
+  "g-pingu": {"archivo": "pingu_con_fondo_tecnol_gico", "cara": [0.52, 0.34, 0.56]},
+  "g-cuernitos": {"archivo": "cuernitos_cristalino", "cara": [0.46, 0.33, 0.58]},
+  "g-celeste": {"archivo": "Celeste_bebe", "cara": [0.4, 0.32, 0.56]},
+  "g-krok": {"archivo": "Krok_hielo", "cara": [0.53, 0.32, 0.48]},
+  "g-kawaii": {"archivo": "dino_kawaii", "cara": [0.37, 0.3, 0.46]}
+ },
+ "hoja": {
+  "archivo": "mascotas_peque_as_prueba",
+  "radio": 89.4,
+  "medio": 110,
+  "columnas": [269, 632, 996, 1359, 1722, 2085, 2448],
+  "renglones": [159, 398, 639, 879, 1118],
+  "ultimo_renglon": {"y": 1357, "columnas": [450, 813, 1176, 1540, 1904, 2267]},
+  "retratos": [
+   "r-azulin", "r-hojita", "r-rebote", "r-topacio", "r-escarchin", "r-rocio", "r-semillita",
+   "r-retumbo", "r-grifito", "r-olita", "r-canelo", "r-mechas", "r-rugidito", "r-cosmo",
+   "r-serpentin", "r-cerezo", "r-colmillo", "r-algodon", "r-quesito", "r-torito", "r-gotita",
+   "r-doradin", "r-lunita", "r-rayitas", "r-cocolin", "r-brasita", "r-lobezno", "r-menta",
+   "r-antifaz", "r-guijarro", "r-nubecita", "r-espinita", "r-ensueno", "r-avellana", "r-otono",
+   "r-leoncio", "r-ventisca", "r-chamuco", "r-lucero", "r-remiendo", "r-bombon"
+  ],
+  "solo_el_circulo": ["r-lucero"]
+ }
+}

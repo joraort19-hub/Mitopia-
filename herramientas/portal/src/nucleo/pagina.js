@@ -33,6 +33,11 @@ export function dibujoDeTierra(tierra) {
   }
 }
 
+/* El mapa en 3:2, para los marcos que comparten todas las tierras: el del Centro es el único que mide 4:3. */
+export function vistaDeTierra(tierra) {
+  return tierra === 'isla' ? 'img/isla-3x2-480.webp' : dibujoDeTierra(tierra);
+}
+
 export function cuantasTierras(visitas) {
   return Object.keys(TIERRAS).filter(clave => visitas && visitas[clave]).length;
 }

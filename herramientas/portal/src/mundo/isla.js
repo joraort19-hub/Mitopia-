@@ -6,7 +6,7 @@ import { hayBazar } from '../economia/surtido.js';
 import { imagenDe, pintaLosRetratos } from '../mitpet/retrato.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
-import { cuantasTierras, DATOS, dibujoDeTierra, PAGINA, paginaDeTierra, QUIETO, TIERRAS } from '../nucleo/pagina.js';
+import { cuantasTierras, DATOS, PAGINA, paginaDeTierra, QUIETO, TIERRAS, vistaDeTierra } from '../nucleo/pagina.js';
 import { claveDelDia, estacion, HOY } from '../nucleo/tiempo.js';
 import { ganaUnaComida } from '../partida/objetos.js';
 import { guardaLaPartida, mitpetActivo, partida } from '../partida/partida.js';
@@ -509,7 +509,7 @@ export function pintaElDiaEnElCentro() {
     if (cuentaId) {
       cumpleDeseos();
     }
-    islaDyn.innerHTML = `<p class="fila isla-barra"><button type="button" class="btn chico" id="isla-zoom" aria-pressed="false">Acercar</button><a class="btn chico verde" href="arbol.html">${signo('arbol')} Entrar al árbol</a><a class="btn chico azul" href="mirador.html">${signo('mapa')} Mirador</a><a class="btn chico" href="tiendas.html">${signo('bolsa')} Tiendas</a>${cuentaId ? `<a class="btn chico azul${marcas['pesca:isla'] ? ' hecho' : ''}" href="isla.html?accion=manantial">${signo('gota')} Manantial${marcas['pesca:isla'] ? ' (mañana)' : ''}</a><a class="btn chico${marcas['isla:playa'] ? ' hecho' : ''}" href="isla.html?accion=playa">${signo('estrella')} Playa${marcas['isla:playa'] ? ' (mañana)' : ''}</a>` : ''}</p><p class="isla-susurro"><b>El árbol susurra:</b> «${escapa(susurroDeHoy())}»</p><p class="isla-nota">${escapa(datos[clave])}${cuentaId ? ` · tu rama tiene ${frutosDelArbol()}${frutosDelArbol() === 1 ? ' farolito' : ' farolitos'}` : ''}</p>`;
+    islaDyn.innerHTML = `<p class="fila isla-barra"><button type="button" class="btn chico" id="isla-zoom" aria-pressed="false">Acercar</button><a class="btn chico verde-b" href="arbol.html">${signo('arbol')} Entrar al árbol</a><a class="btn chico azul" href="mirador.html">${signo('mapa')} Mirador</a><a class="btn chico" href="tiendas.html">${signo('bolsa')} Tiendas</a>${cuentaId ? `<a class="btn chico azul${marcas['pesca:isla'] ? ' hecho' : ''}" href="isla.html?accion=manantial">${signo('gota')} Manantial${marcas['pesca:isla'] ? ' (mañana)' : ''}</a><a class="btn chico${marcas['isla:playa'] ? ' hecho' : ''}" href="isla.html?accion=playa">${signo('estrella')} Playa${marcas['isla:playa'] ? ' (mañana)' : ''}</a>` : ''}</p><p class="isla-susurro"><b>El árbol susurra:</b> «${escapa(susurroDeHoy())}»</p><p class="isla-nota">${escapa(datos[clave])}${cuentaId ? ` · tu rama tiene ${frutosDelArbol()}${frutosDelArbol() === 1 ? ' farolito' : ' farolitos'}` : ''}</p>`;
   }
 }
 
@@ -544,7 +544,7 @@ export function pintaArbol() {
       )
         .map(deseo => `<option value="${deseo[0]}">${escapa(deseo[1])}</option>`)
         .join('')}</select> <button class="btn chico" type="submit">Colgar listón</button></form></div></div>`;
-      html += `<div class="caja"><h2>El fruto de hoy</h2><div class="in"><p>${marcas['isla:fruto'] ? 'Hoy ya recogiste tu fruto. Mañana madura otro.' : 'Hay un fruto maduro en la copa. <a class="btn chico verde" href="arbol.html?accion=fruto">Sacudir la rama</a>'} Llevas ${avance.frutos | 0} frutos.</p></div></div>`;
+      html += `<div class="caja"><h2>El fruto de hoy</h2><div class="in"><p>${marcas['isla:fruto'] ? 'Hoy ya recogiste tu fruto. Mañana madura otro.' : 'Hay un fruto maduro en la copa. <a class="btn chico verde-b" href="arbol.html?accion=fruto">Sacudir la rama</a>'} Llevas ${avance.frutos | 0} frutos.</p></div></div>`;
     }
     html += `<p class="fila"><a class="btn" href="regalo.html">${signo('regalo')} Regalo diario</a><a class="btn azul" href="mirador.html">${signo('mapa')} Subir al mirador</a><a class="btn gris" href="isla.html">Salir al Centro de Mitopía</a></p>`;
     arbolDyn.innerHTML = html;
@@ -564,7 +564,7 @@ export function pintaMirador() {
         cuenta++;
       }
       html += si
-        ? `<a class="mir-isla f${indice % 3}" href="${paginaDeTierra(clave)}"><img src="${dibujoDeTierra(clave)}" width="96" height="54" loading="lazy" alt=""><b>${escapa(TIERRAS[clave])}</b></a>`
+        ? `<a class="mir-isla f${indice % 3}" href="${paginaDeTierra(clave)}"><img src="${vistaDeTierra(clave)}" width="96" height="64" loading="lazy" alt=""><b>${escapa(TIERRAS[clave])}</b></a>`
         : `<span class="mir-isla f${indice % 3} lejos" title="Una tierra que aún no visitas"><i></i><b>¿?</b></span>`;
     });
     html += `</div><i class="mir-baranda"></i></div><p class="centro">Desde aquí distingues <b>${cuenta}</b> de ${claves.length} tierras. Las que aún no visitas se pierden en la bruma: viaja a ellas desde el <a href="mapa.html">mapa del mundo</a>.</p><p class="fila"><a class="btn" href="cielo.html">${signo('estrella')} Mirar el cielo</a><a class="btn gris" href="arbol.html">Bajar</a></p>`;

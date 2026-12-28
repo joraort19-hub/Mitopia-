@@ -1,0 +1,163 @@
+{
+  "isla": [
+    [
+      "nubes",
+      "Nubes de paseo sobre la copa",
+      "Desde el Mirador se les ven las formas.",
+      "mirador.html",
+      "Subir al Mirador"
+    ],
+    [
+      "petalos",
+      "Llueven pétalos en el pueblo",
+      "La Floristería abrió todas sus ventanas.",
+      "jardin.html",
+      "Ir a tu jardín"
+    ],
+    [
+      "viento",
+      "Viento fresco entre las ramas",
+      "Buen día para ver qué cayó del Gran Árbol.",
+      "arbol.html",
+      "Entrar al árbol"
+    ]
+  ],
+  "aurora": [
+    ["nieve", "Nieva despacito", "La laguna amaneció lisa como un espejo.", "juego-patinaje.html", "Ir a patinar"],
+    ["viento", "Viento de montaña", "El trineo casi baja solo.", "juego-trineo.html", "Subir al trineo"],
+    [
+      "niebla",
+      "Niebla entre los pinos",
+      "Dentro de la chocolatería se está mejor.",
+      "cocina.html?en=aurora-chocolateria-alpina",
+      "Entrar por un chocolate"
+    ]
+  ],
+  "caldera": [
+    [
+      "nubes",
+      "Nubes de vapor sobre las chimeneas",
+      "La estación sale puntual, pero no se ve el reloj.",
+      "mapa.html?en=caldera-estacion-de-vapor",
+      "Ir a la estación"
+    ],
+    [
+      "viento",
+      "Sopla aire caliente del túnel",
+      "Las vagonetas van más rápido que ayer.",
+      "juego-vagoneta.html",
+      "Subir a una vagoneta"
+    ]
+  ],
+  "coralina": [
+    [
+      "marea",
+      "Marea alta",
+      "Las olas trajeron cosas nuevas al baúl.",
+      "curiosidades.html?en=coralina-baul-de-las-mareas",
+      "Ver el Baúl de las mareas"
+    ],
+    ["marea", "Marea de caracolas", "Hoy el eco de la torre se oye en toda la bahía.", "juego-coro.html", "Oír el coro"]
+  ],
+  "cempasuchil": [
+    [
+      "petalos",
+      "Lluvia de pétalos naranjas",
+      "Marcan el camino hasta el panteón.",
+      "donaciones.html?en=cempasuchil-panteon-de-las-ofrendas",
+      "Seguir los pétalos"
+    ],
+    [
+      "viento",
+      "El viento mueve el papel picado",
+      "Los músicos ya están afinando.",
+      "juegos.html?en=cempasuchil-mariachi-del-mas-alla",
+      "Oír al mariachi"
+    ],
+    [
+      "nubes",
+      "Nubes bajas y olor a pan",
+      "En la panadería acaban de sacar una charola.",
+      "pan.html?en=cempasuchil-panaderia-calabaza",
+      "Ir por pan"
+    ]
+  ],
+  "draco": [
+    [
+      "niebla",
+      "Niebla alrededor del castillo",
+      "Con esta luz se ven mejor las luciérnagas.",
+      "juego-luciernagas.html",
+      "Buscar luciérnagas"
+    ],
+    [
+      "viento",
+      "Viento alto entre las torres",
+      "Los dirigibles salen con las velas llenas.",
+      "mapa.html?en=draco-puerto-de-dirigibles",
+      "Ir al puerto"
+    ],
+    [
+      "nubes",
+      "Las nubes pasan debajo de la isla",
+      "El Estudio del Pintor tiene la mejor vista.",
+      "colorear.html?en=draco-estudio-del-pintor",
+      "Entrar al estudio"
+    ]
+  ],
+  "dulce": [
+    [
+      "nubes",
+      "Nubes de algodón de azúcar",
+      "La heladería las sirve en vaso o en cono.",
+      "comedor.html?en=dulce-heladeria-nube",
+      "Ir a la heladería"
+    ],
+    [
+      "petalos",
+      "Llueven pétalos de azúcar",
+      "La fábrica los guarda para sus caramelos.",
+      "cocina.html?en=dulce-fabrica-de-caramelos",
+      "Visitar la fábrica"
+    ]
+  ],
+  "heroes": [
+    [
+      "viento",
+      "Viento a favor en el puerto",
+      "Las banderas del Coliseo no paran quietas.",
+      "juego-pelota.html",
+      "Entrar al Coliseo"
+    ],
+    [
+      "nubes",
+      "Nubes blancas sobre las columnas",
+      "El huerto agradece un rato de sombra.",
+      "jardin.html?en=heroes-huerto-de-olivos",
+      "Ir al huerto"
+    ],
+    [
+      "marea",
+      "Mar picado junto al faro",
+      "Los barcos descargaron temprano en el muelle.",
+      "puesto.html?en=heroes-puerto-viejo",
+      "Ver qué llegó"
+    ]
+  ],
+  "oasis": [
+    [
+      "viento",
+      "El viento dibuja dunas nuevas",
+      "Ninguna carrera repite el camino de ayer.",
+      "juego-dunas.html",
+      "Correr por las dunas"
+    ],
+    [
+      "nubes",
+      "Una nube cruza el desierto",
+      "Todos salieron a verla desde el puente.",
+      "juegos.html?en=oasis-puente-de-las-palmeras",
+      "Ir al puente"
+    ]
+  ]
+}

@@ -78,7 +78,7 @@ function tierrasDeHoy() {
   return cuenta;
 }
 
-function cuantasEstampas() {
+export function cuantasEstampas() {
   const estampas = partida.clasico.estampas || {};
   let cuenta = 0;
   for (const tierra in TIERRAS) {

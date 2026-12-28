@@ -8,10 +8,12 @@ import { ajustesDelSitio, hayBazar } from '../economia/surtido.js';
 import { vacio } from '../mitpet/fichas.js';
 import { almacen } from '../nucleo/almacen.js';
 import { archivoDe, marcaElPase } from '../nucleo/direccion.js';
-import { busca, escapa, todos } from '../nucleo/dom.js';
+import { lanzaConfeti } from '../nucleo/confeti.js';
+import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { azarDe, enteroAlAzar, miles, unoDe } from '../nucleo/numeros.js';
-import { consulta, CUAL, DATOS, nombresDeTierras } from '../nucleo/pagina.js';
+import { consulta, CUAL, DATOS, nombresDeTierras, sinMovimiento } from '../nucleo/pagina.js';
 import { claveDelDia, MES } from '../nucleo/tiempo.js';
+import { vacioDibujado } from '../nucleo/vacios.js';
 import {
   comidaAlAzar,
   da,
@@ -26,6 +28,7 @@ import {
   todoLoQueTiene,
 } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
+import { loQueTarda } from './jardin-piezas.js';
 import { sonido } from '../sonido/efectos.js';
 
 export function pedazosDeHoy() {
@@ -180,15 +183,24 @@ export function abreLaPuertaDeHoy(datos, mensajes) {
   if (clave % 6 === 0 && lista.length) {
     const uno = lista[Math.floor(azar() * lista.length)];
     partida.owned.push(uno);
+    partida.clasico.advientoTrajo[clave] = `acc:${uno}`;
     html = ` ¡y ${DATOS.acc[uno][0]}!`;
   } else {
     const claves = Object.keys(DATOS.com);
     const comida = claves[Math.floor(azar() * claves.length)];
     da(partida, `com:${comida}`);
+    partida.clasico.advientoTrajo[clave] = `com:${comida}`;
     html = ` y ${DATOS.com[comida][0]}.`;
   }
   daExperiencia(4, mensajes);
-  return [`Puertita ${clave}: ${miles(suma)} Mitopuntos${html}`];
+  return [
+    `Puertita ${clave}: ${miles(suma)} Mitopuntos${html}`,
+    0,
+    null,
+    {
+      puerta: clave,
+    },
+  ];
 }
 
 export function pintaRegalo() {
@@ -325,6 +337,30 @@ export function pintaPlatillo() {
   }
 }
 
+const PUERTAS = 24;
+
+function hojaDeLaPuerta(como) {
+  return `<img class="${como}" src="img/fiestas/puerta-${como}.webp" width="214" height="300" alt="" decoding="async">`;
+}
+
+/* Lo que había detrás de una puerta que ya se abrió: su regalo, o un moño si se abrió antes de que se anotara. */
+function loQueHabia(dia) {
+  const trajo = cuentaId && partida.clasico.advientoTrajo[dia];
+  return `<span class="puerta-regalo">${trajo && queEs(trajo).r ? iconoDe(trajo, 44) : signo('regalo')}</span>`;
+}
+
+function puertaDeAdviento(numero, dia, enDiciembre, yaAbierta) {
+  const numerito = `<b>${numero}</b>`;
+  if (yaAbierta) {
+    const recien = +consulta.get('puerta') === numero ? ' recien' : '';
+    return `<span class="puerta ya${recien}" title="Puerta ${numero}, abierta">${hojaDeLaPuerta('abierta')}${loQueHabia(numero)}${recien ? hojaDeLaPuerta('cerrada') : ''}${numerito}</span>`;
+  }
+  if (enDiciembre && numero === dia && cuentaId) {
+    return `<a class="puerta hoy" href="adviento.html?accion=adviento" aria-label="Abrir la puerta ${numero}">${hojaDeLaPuerta('cerrada')}${numerito}</a>`;
+  }
+  return `<span class="puerta${enDiciembre && numero < dia ? ' paso' : ' pronto'}">${hojaDeLaPuerta('cerrada')}${numerito}</span>`;
+}
+
 export function pintaAdviento() {
   const advientoDyn = busca('#adviento-dyn');
   if (advientoDyn) {
@@ -332,23 +368,11 @@ export function pintaAdviento() {
     const cumple = fecha.getMonth() === 11;
     const dia = fecha.getDate();
     const adviento = cuentaId ? partida.clasico.adviento : {};
-    advientoDyn.innerHTML = `${cumple && dia <= 24 ? '' : '<div class="aviso">El calendario abre del 1 al 24 de diciembre. ¡Te esperamos!</div>'}<div class="adviento">${Array.apply(
-      null,
-      {
-        length: 24,
-      },
-    )
-      .map((cada, indice) => {
-        const suma = indice + 1;
-        if (adviento[suma]) {
-          return '<span class="ya" title="Abierta">✔</span>';
-        } else if (cumple && suma === dia && cuentaId) {
-          return `<a class="hoy" href="adviento.html?accion=adviento" aria-label="Abrir puerta ${suma}">${suma}</a>`;
-        } else {
-          return `<span class="${cumple && suma < dia ? '' : 'pronto'}">${suma}</span>`;
-        }
-      })
-      .join('')}</div>`;
+    const puertas = [];
+    for (let numero = 1; numero <= PUERTAS; numero++) {
+      puertas.push(puertaDeAdviento(numero, dia, cumple, !!adviento[numero]));
+    }
+    advientoDyn.innerHTML = `${cumple && dia <= 24 ? '' : '<div class="aviso">El calendario abre del 1 al 24 de diciembre. ¡Te esperamos!</div>'}<div class="adviento">${puertas.join('')}</div>`;
   }
 }
 
@@ -453,7 +477,7 @@ export function pintaDonaciones() {
           .join('')}</div>`
       : vacio('plumas', 2, 'El árbol está vacío. ¡Sé la primera persona en donar!');
     const parte = todoLoQueTiene(partida).slice(0, 40);
-    html += `<div class="caja"><h2>Donar algo de tu mochila</h2><div class="in">${parte.length ? `<div class="tarjetas">${parte.map(cada => `<div class="tarjeta"><div class="marco-obj">${iconoDe(cada[0], 64)}</div><b>${escapa(nombreDe(cada[0]))}</b><small>× ${cada[1]}</small><a class="btn chico rosa" data-confirma="¿Donar ${escapa(nombreDe(cada[0]))}?" href="donaciones.html?accion=donar&k=${encodeURIComponent(cada[0])}">Donar</a></div>`).join('')}</div>` : vacio('nebulo', 1, 'Tu mochila está vacía.')}</div></div>`;
+    html += `<div class="caja"><h2>Donar algo de tu mochila</h2><div class="in">${parte.length ? `<div class="tarjetas">${parte.map(cada => `<div class="tarjeta"><div class="marco-obj">${iconoDe(cada[0], 64)}</div><b>${escapa(nombreDe(cada[0]))}</b><small>× ${cada[1]}</small><a class="btn chico rosa" data-confirma="¿Donar ${escapa(nombreDe(cada[0]))}?" href="donaciones.html?accion=donar&k=${encodeURIComponent(cada[0])}">Donar</a></div>`).join('')}</div>` : vacioDibujado('mochila', 'Tu mochila está vacía.')}</div></div>`;
     donacionesDyn.innerHTML = html;
   }
 }
@@ -479,66 +503,103 @@ export function rompeLaPinata(datos) {
   ];
 }
 
-export function pintaPinata() {
-  const pinataDyn = busca('#pinata-dyn');
-  if (pinataDyn) {
-    if (!cuentaId) {
-      MITOPIA_ESTADO.faltaCuenta(pinataDyn, 'romper la piñata');
-      return;
-    }
-    const pinata = (partida.clasico.premios[claveDelDia()] || {}).pinata;
-    let cuenta = 0;
-    pinataDyn.innerHTML = `<div class="pinata-zona${pinata ? ' rota' : ''}"><button type="button" id="pinata" aria-label="Piñata: dale siete golpes"${pinata ? ' disabled' : ''}><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button><p id="pinata-t">${pinata ? 'La de hoy ya se rompió. ¡Vuelve mañana!' : 'Dale siete golpes para romperla.'}</p></div>`;
-    const laPinata = busca('#pinata');
-    if (!pinata) {
-      laPinata.addEventListener('click', () => {
-        cuenta++;
-        laPinata.classList.remove('golpe');
-        laPinata.offsetWidth;
-        laPinata.classList.add('golpe');
-        sonido.fx('clic');
-        busca('#pinata-t').textContent = cuenta < 7 ? `¡Dale, dale, dale! Llevas ${cuenta} de 7.` : '¡Crac!';
-        if (cuenta >= 7) {
-          marcaElPase(`${archivoDe()}pinata.html`, 'pinata');
-          location.href = `pinata.html?accion=pinata&g=${cuenta}`;
-        }
-      });
-    }
+/* Lo que se hace en esa página cambia con la época. La piñata se cuelga en el patio que pintó JROV; las demás van sobre
+   su propio dibujo (extras.css). */
+const EPOCAS = {
+  pinata: { rotulo: 'Piñata: dale siete golpes', dice: 'Dale siete golpes para romperla.' },
+  ofrenda: {
+    titulo: 'Ofrenda del día',
+    rotulo: 'Ofrenda: toca siete veces',
+    dice: 'Coloca los siete elementos de la ofrenda: toca siete veces.',
+  },
+  huevos: {
+    titulo: 'Búsqueda de huevos',
+    rotulo: 'Arbusto: sacúdelo siete veces',
+    dice: 'Sacude el arbusto siete veces para encontrar los huevos.',
+  },
+  faroles: {
+    titulo: 'Faroles del día',
+    rotulo: 'Faroles: toca siete veces',
+    dice: 'Enciende los siete faroles: toca siete veces.',
+  },
+};
+const GOLPES = 7;
+
+function epocaDeHoy() {
+  if (MES === 11 || MES === 0) {
+    return 'pinata';
   }
+  if (MES === 9 || MES === 10) {
+    return 'ofrenda';
+  }
+  return MES >= 2 && MES <= 4 ? 'huevos' : 'faroles';
 }
 
-export function vistePinata() {
-  const pinataZona = busca('.pinata-zona');
-  if (pinataZona) {
-    const mes = MES;
-    const texto =
-      mes === 11 || mes === 0
-        ? 'pinata'
-        : mes === 9 || mes === 10
-          ? 'ofrenda'
-          : mes >= 2 && mes <= 4
-            ? 'huevos'
-            : 'faroles';
-    const datos = {
-      pinata: 'Dale siete golpes para romperla.',
-      ofrenda: 'Coloca los siete elementos de la ofrenda: toca siete veces.',
-      huevos: 'Sacude el arbusto siete veces para encontrar los huevos.',
-      faroles: 'Enciende los siete faroles: toca siete veces.',
+function patioDeLaPinata() {
+  return '<img class="patio" src="img/fiestas/patio-de-la-pinata.webp" width="1024" height="1024" alt="Un patio de pueblo con papel picado, faroles y una fuente" decoding="async">';
+}
+
+function pinataColgada(rota) {
+  return `<img class="colgada${rota ? ' resto' : ''}" src="img/fiestas/pinata.webp" width="379" height="459" alt="" decoding="async">`;
+}
+
+function golpea(boton) {
+  boton.classList.remove('golpe');
+  boton.offsetWidth; // para que la animación vuelva a empezar
+  boton.classList.add('golpe');
+  sonido.fx('clic');
+}
+
+function escuchaLosGolpes(boton, zona, enElPatio) {
+  let golpes = 0;
+  boton.addEventListener('click', () => {
+    if (golpes >= GOLPES) {
+      return;
+    }
+    golpes++;
+    golpea(boton);
+    boton.style.setProperty('--lado', golpes % 2 ? 1 : -1);
+    if (enElPatio) {
+      lanzaConfeti(boton, 4 + golpes * 2, 50, 46);
+    }
+    busca('#pinata-t').textContent = golpes < GOLPES ? `¡Dale, dale, dale! Llevas ${golpes} de ${GOLPES}.` : '¡Crac!';
+    if (golpes < GOLPES) {
+      return;
+    }
+    marcaElPase(`${archivoDe()}pinata.html`, 'pinata');
+    const sigue = () => {
+      location.href = `pinata.html?accion=pinata&g=${golpes}`;
     };
-    pinataZona.classList.add(`act-${texto}`);
-    pinataZona.dataset.act = texto;
-    const pinataT = busca('#pinata-t');
-    if (pinataT && !pinataZona.classList.contains('rota')) {
-      pinataT.textContent = datos[texto];
+    if (enElPatio && !sinMovimiento()) {
+      zona.classList.add('se-rompe');
+      lanzaConfeti(boton, 70, 50, 46);
+      setTimeout(sigue, 1100);
+    } else {
+      sigue();
     }
-    const titulo = busca('.titulo-pag h1');
-    if (titulo && texto !== 'pinata') {
-      titulo.textContent = {
-        ofrenda: 'Ofrenda del día',
-        huevos: 'Búsqueda de huevos',
-        faroles: 'Faroles del día',
-      }[texto];
-    }
+  });
+}
+
+export function pintaPinata() {
+  const pinataDyn = busca('#pinata-dyn');
+  if (!pinataDyn) {
+    return;
+  }
+  if (!cuentaId) {
+    MITOPIA_ESTADO.faltaCuenta(pinataDyn, 'romper la piñata');
+    return;
+  }
+  const rota = !!(partida.clasico.premios[claveDelDia()] || {}).pinata;
+  const epoca = epocaDeHoy();
+  const enElPatio = epoca === 'pinata';
+  const picos = '<i></i>'.repeat(GOLPES);
+  pinataDyn.innerHTML = `<div class="pinata-zona act-${epoca}${rota ? ' rota' : ''}"><button type="button" id="pinata" aria-label="${EPOCAS[epoca].rotulo}"${rota ? ' disabled' : ''}>${enElPatio ? patioDeLaPinata() + pinataColgada(rota) : picos}</button><p id="pinata-t" role="status">${rota ? 'La de hoy ya se rompió. ¡Vuelve mañana!' : EPOCAS[epoca].dice}</p></div>`;
+  const zona = busca('.pinata-zona', pinataDyn);
+  if (EPOCAS[epoca].titulo) {
+    busca('.titulo-pag h1').textContent = EPOCAS[epoca].titulo;
+  }
+  if (!rota) {
+    escuchaLosGolpes(busca('#pinata'), zona, enElPatio);
   }
 }
 
@@ -596,7 +657,7 @@ export function pintaCalendario() {
       if (cuentaId) {
         (avance.jardin || []).forEach(cada => {
           if (cada) {
-            const fecha = new Date(cada.t + 172800000);
+            const fecha = new Date(cada.t + loQueTarda());
             if (
               fecha.getMonth() === esteDia.getMonth() &&
               fecha.getDate() === dia &&

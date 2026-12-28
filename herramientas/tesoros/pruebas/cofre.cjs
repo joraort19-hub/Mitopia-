@@ -26,7 +26,7 @@ corre('tus tesoros', async (navegador, pantalla) => {
     assert.ok(fs.existsSync(path.join(SITIO, enlace)), `${enlace} existe`);
   }
   assert.match(await zona.locator('.ts-usos').textContent(), /Grifito sueña con «Catalejo»/);
-  assert.match(await zona.locator('.ts-usos').textContent(), /Has despertado 1 de 481/);
+  assert.match(await zona.locator('.ts-usos').textContent(), /Has despertado 1 de 510/);
   assert.match(await zona.locator('.ts-usos').textContent(), /Has vencido a 1 de 12 rivales/);
   assert.match(await zona.locator('.ts-usos').textContent(), /1 cápsula lista para desenterrar/);
   assert.equal(await zona.locator('.ts-ficha').count(), 13);

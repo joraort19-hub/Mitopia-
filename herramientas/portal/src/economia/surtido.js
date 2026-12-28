@@ -4,9 +4,10 @@ import { escudo } from '../mundo/tierras.js';
 import { almacen } from '../nucleo/almacen.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
-import { consulta, DATOS, PAGINA, TIERRAS } from '../nucleo/pagina.js';
+import { consulta, DATOS, dibujoDeTierra, PAGINA, TIERRAS } from '../nucleo/pagina.js';
 import { tieneLaClave } from '../nucleo/tablas.js';
 import { claveDelDia, claveDeTurno } from '../nucleo/tiempo.js';
+import { vacioDibujado } from '../nucleo/vacios.js';
 import { fraseDelObjeto } from '../nucleo/ventanas.js';
 import { mueblesDeHoy } from '../paginas/cuarto.js';
 import MUEBLES from '../datos/muebles.json' with { type: 'json' };
@@ -18,6 +19,9 @@ import { libro, origenDe } from './libro.js';
 import { tarjetaDeObjeto } from './tarjetas.js';
 
 export const MAXIMO_DE_MITPETS = 5;
+
+/* Los puestos de tierra que ya pintó JROV: clave de la tienda y su dibujo en img/puestos. */
+const PUESTOS_DIBUJADOS = { 'puesto-isla': 'isla' };
 
 export function ajustesDelSitio() {
   const cfgClasico = almacen.get('mitopia_cfg_clasico', {}) || {};
@@ -419,7 +423,10 @@ export const surtido = (function () {
 
   /* ---------- las formas de una tienda ---------- */
   function cerrada() {
-    return `<div class="aviso">La caravana de Kiko no está hoy. Llega cada <b>${enSerie(ajustesDelSitio().bazarDias.map(dia => DIAS[dia]))}</b>.</div>`;
+    return vacioDibujado(
+      'cerrada',
+      `La caravana de Kiko no está hoy. Llega cada <b>${enSerie(ajustesDelSitio().bazarDias.map(dia => DIAS[dia]))}</b>.`,
+    );
   }
   function tiendaEntera(clave, surtido) {
     const pocos = cuantos(surtido) - surtido.leyenda.length <= POCOS;
@@ -467,6 +474,14 @@ export const surtido = (function () {
       return `<details class="caja surt-mostrador"${acabaDeComprar ? ' open' : ''}><summary>${titulo(reglas.tienda(clave), surtido)}</summary><div class="in">${mostrador(clave, surtido)}</div></details>`;
     },
   };
+
+  /* El puesto que ya tiene dibujo propio se ve en su tierra, con el mapa de fondo. */
+  function alAireLibre(clave, tienda) {
+    const dibujo = PUESTOS_DIBUJADOS[clave];
+    return dibujo
+      ? `<figure class="puesto282"><img class="puesto282-tierra" src="${dibujoDeTierra(tienda.tierra).replace('-480', '')}" width="960" height="640" alt="" decoding="async"><img class="puesto282-puesto" src="img/puestos/${dibujo}.webp" width="879" height="900" alt="${escapa(tienda.nombre)}: un carrito de madera con techo de hojas, bajo un árbol lleno de faroles" decoding="async"></figure>`
+      : '';
+  }
 
   /* El puesto de una tierra no es un lugar de su mapa: su nombre, su pastilla y el camino de vuelta se ponen aquí (los de
      los demás los pone lugares.js antes de pintar). */
@@ -522,7 +537,9 @@ export const surtido = (function () {
     const tienda = reglas.tienda(clave);
     const surtido = reglas.hoy(clave);
     if (PAGINA === 'puesto' && !document.documentElement.hasAttribute('data-lugar')) ponElNombre(tienda);
-    hueco.innerHTML = surtido.cerrado ? cerrada() + vecinas(clave) : FORMAS[tienda.forma](clave, surtido);
+    hueco.innerHTML = surtido.cerrado
+      ? cerrada() + vecinas(clave)
+      : alAireLibre(clave, tienda) + FORMAS[tienda.forma](clave, surtido);
   }
   return {
     reglas: reglas,

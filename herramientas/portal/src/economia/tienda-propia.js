@@ -2,13 +2,14 @@
 import { cuentas } from '../cuenta/cuentas.js';
 import { cuentaId, nombreDeCuenta } from '../cuenta/sesion.js';
 import { tarjetaDeObjeto } from './tarjetas.js';
-import { opcionesDeMitpets, vacio } from '../mitpet/fichas.js';
+import { opcionesDeMitpets } from '../mitpet/fichas.js';
 import { imagenDe } from '../mitpet/retrato.js';
 import { almacen } from '../nucleo/almacen.js';
 import { avisoDeLaPagina } from '../nucleo/avisos.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { acota, miles, unoDe } from '../nucleo/numeros.js';
 import { consulta, cuerpo, DATOS, nombresDeTierras } from '../nucleo/pagina.js';
+import { vacioDibujado } from '../nucleo/vacios.js';
 import {
   dibujoDelDiseno,
   disenoVigente,
@@ -355,11 +356,11 @@ export function pintaTiendaEditar() {
     const elegido = disenoVigente(tienda.diseno);
     const texto = todosLosDisenos()
       .map(diseno => {
-        return `<label class="tarjeta" style="cursor:pointer"><div class="marco-obj" style="width:100%;height:auto;aspect-ratio:16/9"><img src="${dibujoDelDiseno(diseno)}" alt="" loading="lazy" style="width:100%;height:100%;max-width:100%;max-height:none;object-fit:cover"></div><input type="radio" name="diseno" value="${diseno}"${diseno === elegido ? ' checked' : ''}> <b>${escapa(nombreDelDiseno(diseno))}</b><small>${DATOS.temas[
+        return `<label class="tarjeta diseno282"><div class="marco-obj"><img src="${dibujoDelDiseno(diseno)}" alt="" loading="lazy"></div><input type="radio" name="diseno" value="${diseno}"${diseno === elegido ? ' checked' : ''}> <b>${escapa(nombreDelDiseno(diseno))}</b><small>${DATOS.temas[
           `d-${diseno}`
         ].cr
           .slice(0, 3)
-          .map(cada => `<img src="img/especies/${cada}.svg" width="28" height="28" alt="">`)
+          .map(cada => `<img src="img/especies/${cada}.webp" width="34" height="34" alt="" loading="lazy">`)
           .join('')}</small></label>`;
       })
       .join('');
@@ -436,7 +437,7 @@ export function pintaTiendaAlmacen() {
             .join(
               '',
             )}</table><p class="centro"><button class="verde-b">Mover objetos</button></p><p class="nota centro">Se mueve una pieza por fila.</p></form>`
-        : '<p class="centro">Tu mochila está vacía.</p>');
+        : vacioDibujado('mochila', 'Tu mochila está vacía.'));
   }
 }
 
@@ -464,9 +465,8 @@ export function pintaGaleria() {
 }
 
 function sinTienda() {
-  return vacio(
-    'jabato',
-    2,
+  return vacioDibujado(
+    'cerrada',
     'Tu local todavía está cerrado y con las luces apagadas.',
     '<a class="btn verde-b" href="tienda-editar.html">Abrir mi tienda</a>',
   );

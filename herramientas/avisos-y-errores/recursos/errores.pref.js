@@ -10,7 +10,7 @@
      enLaPagina()                     el hueco de la página donde va el estado de toda ella
    `opciones`: titulo y texto (en vez de los del estado), chica (dentro de un recuadro: sin «Volver al mapa»),
    salidas ([{ texto, va }] en vez de las del estado) y alReintentar (qué hace «Reintentar»; si no se dice, vuelve a
-   abrir la página). Los dibujos salen de herramientas/avisos-y-errores/dibujos.
+   abrir la página). Los dibujos: herramientas/ilustraciones (paso dibujos) y herramientas/avisos-y-errores/dibujos.
    Fuente: herramientas/avisos-y-errores/recursos/errores.pref.js */
 window.MITOPIA_ESTADO = (function () {
   var raiz = document.documentElement;
@@ -22,7 +22,7 @@ window.MITOPIA_ESTADO = (function () {
   var ESTADOS = {
     espera: {
       titulo: "Un momento…", texto: "Ya casi está.", siTarda: "Está tardando más de lo normal.",
-      dibujo: "Zen espera con calma junto a un reloj de arena", salidas: [REINTENTAR, AL_MAPA]
+      dibujo: "Un Mitpet con cuernitos corre tras una brújula dorada", salidas: [REINTENTAR, AL_MAPA]
     },
     falla: {
       titulo: "Algo se atoró aquí", texto: "Vuelve a intentarlo. Lo que ya tenías guardado sigue en su lugar.",
@@ -30,7 +30,7 @@ window.MITOPIA_ESTADO = (function () {
     },
     "sin-senal": {
       titulo: "Se fue la señal", texto: "Revisa tu conexión a internet y vuelve a intentarlo. Lo que ya tenías guardado sigue en su lugar.",
-      dibujo: "Pipín señala una nube que se quedó sin ondas", salidas: [REINTENTAR, AL_MAPA]
+      dibujo: "Un Mitpet con alas, sentado en una nube, sostiene un cable desconectado", salidas: [REINTENTAR, AL_MAPA]
     },
     cuenta: {
       titulo: "Aquí hace falta tu cuenta", texto: "Entra con tu nombre y contraseña y vuelves a este mismo lugar.",
@@ -51,8 +51,8 @@ window.MITOPIA_ESTADO = (function () {
 
   function dibujo(cual, que) {
     var imagen = hazlo("img", "te-dibujo");
-    imagen.width = 240;
-    imagen.height = 180;
+    imagen.width = 320;
+    imagen.height = 240;
     imagen.alt = que;
     imagen.addEventListener("error", function () { imagen.remove(); });      /* sin señal y sin copia guardada: queda el texto */
     imagen.src = "img/estados/" + cual + ".webp";

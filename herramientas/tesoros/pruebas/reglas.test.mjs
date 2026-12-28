@@ -24,7 +24,7 @@ const TIERRAS = Object.keys(MDAT.tierras);
 // ------------------------------------------------------------ la base: familias, rareza y rueda
 
 test('cada pieza del catálogo tiene familia, nivel y lo demás que usan los módulos', () => {
-  assert.equal(FICHAS.length, 481);
+  assert.equal(FICHAS.length, 510);
   const claves = BASE.FAMILIAS.map((familia) => familia.clave);
   for (const ficha of FICHAS) {
     assert.ok(claves.includes(ficha.familia), `${ficha.id}: familia ${ficha.familia}`);
