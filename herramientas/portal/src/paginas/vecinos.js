@@ -31,6 +31,7 @@ export function firma(datos) {
       t: Date.now(),
       x: parte,
       a: partida.clasico.avatar || '',
+      m: partida.clasico.marco || '',
     });
     almacen.set('mitopia_visitas', visitas.slice(0, 60));
     return ['¡Gracias por firmar el libro de visitas!'];
@@ -68,7 +69,7 @@ export function pintaVecinos() {
           .map(clave => {
             const cuenta = lasCuentas[clave];
             const tabla = almacen.get(llaveDePartida(clave), null) || {};
-            return `<tr><td>${medallonDeAvatar((tabla.clasico || {}).avatar, 32)} <b>${escapa(cuenta.nick)}</b>${clave === cuentaId ? ' <span class="etiq">tú</span>' : ''}</td><td>${MITOPIA_VOZ.diaCorto(cuenta.creado || 0)}</td><td class="n">${(tabla.pets || []).length}</td><td class="n">${tabla.level || 1}</td><td>${tabla.tienda ? `<a href="tienda.html?u=${encodeURIComponent(clave)}">${escapa(tabla.tienda.nombre)}</a>` : '—'}</td></tr>`;
+            return `<tr><td>${medallonDeAvatar((tabla.clasico || {}).avatar, 32, (tabla.clasico || {}).marco)} <b>${escapa(cuenta.nick)}</b>${clave === cuentaId ? ' <span class="etiq">tú</span>' : ''}</td><td>${MITOPIA_VOZ.diaCorto(cuenta.creado || 0)}</td><td class="n">${(tabla.pets || []).length}</td><td class="n">${tabla.level || 1}</td><td>${tabla.tienda ? `<a href="tienda.html?u=${encodeURIComponent(clave)}">${escapa(tabla.tienda.nombre)}</a>` : '—'}</td></tr>`;
           })
           .join('')}</table>`
       : '<p>No hay cuentas en este dispositivo.</p>';
@@ -79,14 +80,15 @@ export function pintaVisitas() {
   const visitasDyn = busca('#visitas-dyn');
   if (visitasDyn) {
     const visitas = almacen.get('mitopia_visitas', []) || [];
-    const firmante = avatar =>
-      medallonDeAvatar(avatar, 48) || mascotaDePapel('pompon', 0, 40, ';display:inline-block;vertical-align:middle');
+    const firmante = visita =>
+      medallonDeAvatar(visita.a, 48, visita.m) ||
+      mascotaDePapel('pompon', 0, 40, ';display:inline-block;vertical-align:middle');
     visitasDyn.innerHTML =
       (cuentaId
         ? `<fieldset><legend>${signo('pluma')} Firma el libro</legend><form action="visitas.html" method="get"><input type="hidden" name="accion" value="firmar"><textarea name="texto" maxlength="200" required placeholder="¡Saluda a quien use Mitopía en este dispositivo!"></textarea><button class="verde-b">Firmar</button></form></fieldset>`
         : '<p><a href="entrar.html">Entra</a> para firmar el libro.</p>') +
       (visitas.length
-        ? `<div class="libro-abierto" id="libro">${visitas.map(visita => `<article>${firmante(visita.a)} <b>${escapa(visita.n)}</b> escribió:<br>${escapa(visita.x)}<br><small>${MITOPIA_VOZ.diaYHora(visita.t)}</small>${soyAdmin ? ` <a class="btn chico gris" href="visitas.html?accion=adm_borra_visita&t=${visita.t}">Borrar</a>` : ''}</article>`).join('')}</div>`
+        ? `<div class="libro-abierto" id="libro">${visitas.map(visita => `<article>${firmante(visita)} <b>${escapa(visita.n)}</b> escribió:<br>${escapa(visita.x)}<br><small>${MITOPIA_VOZ.diaYHora(visita.t)}</small>${soyAdmin ? ` <a class="btn chico gris" href="visitas.html?accion=adm_borra_visita&t=${visita.t}">Borrar</a>` : ''}</article>`).join('')}</div>`
         : vacio('rulito', 2, 'Las páginas están en blanco. ¡Sé la primera persona en firmar!'));
   }
 }

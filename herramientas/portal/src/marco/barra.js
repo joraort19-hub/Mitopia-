@@ -1,6 +1,7 @@
 /* La barra del jugador: tu Mitpet, tus Mitopuntos, el reloj y las monedas que suben contando. */
 import { emblemaDe } from '../cuenta/cuentas.js';
 import { avatarElegido, dibujoDeAvatar } from '../cuenta/avatares.js';
+import { conMarco } from '../cuenta/marcos.js';
 import { cuantoFaltaHoy, experienciaQuePide } from '../cuenta/progreso.js';
 import { cuentaId, nombreDeCuenta, soyAdmin } from '../cuenta/sesion.js';
 import { NECESIDADES } from '../mitpet/fichas.js';
@@ -108,7 +109,8 @@ function avatarDeLaBarra(mitpet) {
   } else if (mitpet) {
     dibujo = imagenDe('activa', 46, mitpet.name);
   }
-  return `<a class="avatar" href="${mitpet ? `criatura.html?i=${partida.active}` : 'adoptar.html'}" title="${mitpet ? escapa(mitpet.name) : 'Adoptar'}">${dibujo}</a>`;
+  const retrato = `<a class="avatar" href="${mitpet ? `criatura.html?i=${partida.active}` : 'adoptar.html'}" title="${mitpet ? escapa(mitpet.name) : 'Adoptar'}">${dibujo}</a>`;
+  return conMarco(retrato, partida.clasico.marco);
 }
 
 function necesidadDeLaBarra(mitpet) {

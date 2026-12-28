@@ -1,5 +1,6 @@
 /* Cómo se abre una página: quién entra, qué acción se pidió, qué se pinta y cuándo se muestra. */
 import { avataresNuevos, presentaLosAvatares } from '../cuenta/avatares.js';
+import { marcosNuevos } from '../cuenta/marcos.js';
 import { cuentaId, soyAdmin, tieneLlaveDeMando } from '../cuenta/sesion.js';
 import { escuchaElBoton } from '../economia/rueda-que-gira.js';
 import { ajustesDelSitio, surtido } from '../economia/surtido.js';
@@ -250,6 +251,7 @@ function abreLaPagina() {
     cuentaLaVisita();
     partida.clasico.visitas++;
     lista = avataresNuevos();
+    marcosNuevos();
     guardaLaPartida();
   }
   avisaAlLlegar();

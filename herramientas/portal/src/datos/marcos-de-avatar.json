@@ -1,0 +1,20 @@
+[
+  { "id": "ramita", "nombre": "Ramita del Gran Árbol", "cuenta": "bienvenida", "meta": 0 },
+  { "id": "bronce", "nombre": "Aro de bronce", "cuenta": "medallas", "meta": 3 },
+  { "id": "plata", "nombre": "Aro de plata", "cuenta": "medallas", "meta": 12 },
+  { "id": "oro", "nombre": "Corona de oro", "cuenta": "medallas", "meta": 24 },
+  { "id": "isla", "nombre": "Raíces y faroles", "cuenta": "guardian", "tierra": "isla", "meta": 1 },
+  { "id": "aurora", "nombre": "Escarcha boreal", "cuenta": "guardian", "tierra": "aurora", "meta": 1 },
+  { "id": "caldera", "nombre": "Engrane encendido", "cuenta": "guardian", "tierra": "caldera", "meta": 1 },
+  { "id": "coralina", "nombre": "Perlas y coral", "cuenta": "guardian", "tierra": "coralina", "meta": 1 },
+  { "id": "cempasuchil", "nombre": "Pétalos y velas", "cuenta": "guardian", "tierra": "cempasuchil", "meta": 1 },
+  { "id": "draco", "nombre": "Escamas de dragón", "cuenta": "guardian", "tierra": "draco", "meta": 1 },
+  { "id": "dulce", "nombre": "Dona glaseada", "cuenta": "guardian", "tierra": "dulce", "meta": 1 },
+  { "id": "heroes", "nombre": "Laurel de héroe", "cuenta": "guardian", "tierra": "heroes", "meta": 1 },
+  { "id": "oasis", "nombre": "Mosaico del Oasis", "cuenta": "guardian", "tierra": "oasis", "meta": 1 },
+  { "id": "explorador", "nombre": "Rosa de los vientos", "cuenta": "tierras", "meta": 9 },
+  { "id": "amistad", "nombre": "Listón de la amistad", "cuenta": "vinculo", "meta": 500 },
+  { "id": "secretos", "nombre": "Cerrojo secreto", "cuenta": "secretos", "meta": 20 },
+  { "id": "cumbre", "nombre": "Cumbre entre nubes", "cuenta": "escalada", "meta": 1500 },
+  { "id": "misterio", "nombre": "Noche del misterio", "cuenta": "misterio", "meta": 4 }
+]

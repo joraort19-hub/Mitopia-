@@ -19,6 +19,7 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 # En el orden en que se corren.
 PASOS = {
     'historias': 'historias.js: la historia de cada producto, para la lupa y la Biblia',
+    'marcos': 'img/marcos: los marcos de avatar',
     'estilos': 'los estilos de la lupa, los marcos, la tarjeta, los personajes, las calcomanías y el retrato',
 }
 
