@@ -46,9 +46,9 @@ export function pinta(comun, panel) {
   const temas = (lista) => `<ul class="an-temas">${lista.map(({ titulo, que, aDonde, icono, fecha, hecho }) =>
     `<li><a class="an-tema${hecho ? ' an-hecho' : ''}" href="${aDonde}">${ic(icono)}<span><b>${escapa(titulo)}${!hecho && diasEntre(fecha, hoy) < DIAS_DE_NUEVO ? ' <span class="an-nuevo">nuevo</span>' : ''}</b>${hecho ? '' : `<small>${escapa(que)}</small>`}</span></a></li>`).join('')}</ul>`;
   const viene = [
-    ['un capítulo del gran misterio', laQueSigue(LOS_CAPITULOS, ABRE, hoy)],
-    ['otra leyenda', laQueSigue(LEYENDAS.filter(({ oculta }) => !oculta).map(({ id }) => id), ABRE, hoy)],
-    ['más rumores', laQueSigue(Object.keys(PAQUETES), ABRE, hoy)],
+    ['llega un capítulo del gran misterio', laQueSigue(LOS_CAPITULOS, ABRE, hoy)],
+    ['llega otra leyenda', laQueSigue(LEYENDAS.filter(({ oculta }) => !oculta).map(({ id }) => id), ABRE, hoy)],
+    ['llegan más rumores', laQueSigue(Object.keys(PAQUETES), ABRE, hoy)],
   ].filter(([, sigue]) => sigue).sort(([, una], [, otra]) => una.fecha.localeCompare(otra.fecha));
   panel.innerHTML = `
     ${dice('rulito', loQueDiceRulito(comun), 84)}
@@ -56,7 +56,7 @@ export function pinta(comun, panel) {
     <div class="caja"><h2>${ic('estrella')} Por averiguar</h2><div class="in">${porAveriguar.length ? temas(porAveriguar) : '<p>Ya averiguaste todo lo que se podía averiguar hoy.</p>'}
       ${yaSabido.length ? `<details class="an-ya-sabido"><summary>Lo que ya sabes <small>${yaSabido.length}</small></summary>${temas(yaSabido)}</details>` : ''}</div></div>
     <div class="caja"><h2>${ic('calendario')} Lo que viene</h2><div class="in">${viene.length
-    ? `<ul class="an-viene">${viene.map(([que, { fecha }]) => `<li><b>${conMayuscula(cuando(fecha, hoy))}</b> llega ${que}.</li>`).join('')}</ul><p class="an-nota">Cada actualización de Mitopía es un anillo nuevo del Gran Árbol, y casi siempre adelanta algo de esta lista.</p>`
+    ? `<ul class="an-viene">${viene.map(([que, { fecha }]) => `<li><b>${conMayuscula(cuando(fecha, hoy))}</b> ${que}.</li>`).join('')}</ul><p class="an-nota">Cada actualización de Mitopía es un anillo nuevo del Gran Árbol, y casi siempre adelanta algo de esta lista.</p>`
     : '<p>Todo lo que el árbol tenía guardado ya está a la vista. Con el siguiente anillo llega algo más.</p>'}</div></div>`;
   const lista = panel.querySelector('.an-vivo ul');
   const pintaLoVivo = () => {
