@@ -198,7 +198,7 @@ export const LUGARES = {
  },
  "estadio": {
   "tierra": "isla",
-  "nombre": "Estadio del Gran Árbol",
+  "nombre": "Estadio de la Raíz",
   "pagina": "estadio.html"
  },
  "heroes-faro-del-puerto": {

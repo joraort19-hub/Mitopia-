@@ -3,7 +3,7 @@
 //
 // Con `--capitulos c1,c2` juega solo esos, como si los de antes ya estuvieran resueltos: así se puede repartir en partes.
 const assert = require('node:assert/strict');
-const { CAPITULOS, CUANDO_TODO_ABRIO, abre, aLaVista, argumento, botonesAlDedo, cabeceraAlDia, captura, conCapitulos, corre, misAnillos, mitopuntos, sinDesborde, va } = require('./escenario.cjs');
+const { CAPITULOS, CUANDO_TODO_ABRIO, abre, aLaVista, alCentro, argumento, botonesAlDedo, cabeceraAlDia, captura, conCapitulos, corre, misAnillos, mitopuntos, sinDesborde, va } = require('./escenario.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -19,7 +19,7 @@ async function buscaLaHuella(pagina, pantalla, capitulo, pista) {
   await va(pagina, LUGARES[pista.lugar].pagina, '.an-huella');
   const antes = await mitopuntos(pagina);      // ya en la página: algunas (el Banco) pagan algo al llegar
   await sinDesborde(pagina, `${donde} en ${pantalla}`);
-  await pagina.locator('.an-huella').evaluate((hoja) => hoja.scrollIntoView({ block: 'center' }));
+  await alCentro(pagina, '.an-huella');
   await aLaVista(pagina, '.an-huella', `la hoja de ${donde}`);
   await captura(pagina, `${pantalla}-${donde}`, { completa: false });
   await pagina.locator('.an-huella').click();
@@ -88,7 +88,12 @@ corre('investigacion', async (navegador, pantalla) => {
   if (mio.resueltos[CAPITULOS[CAPITULOS.length - 1].id]) {
     await va(pagina, 'estadio.html', '#undecimo-asiento .co-hueco .an-hojita');
     assert.match(await pagina.locator('#undecimo-asiento .co-placa').textContent(), /^Vaivén vuelve/);
-    await captura(pagina, `${pantalla}-estadio-con-vaiven`);
+    await alCentro(pagina, '#undecimo-asiento');
+    await captura(pagina, `${pantalla}-estadio-con-vaiven`, { completa: false });
+    await va(pagina, 'campeones.html', '#hueco-del-muro .an-hojita');
+    assert.equal(await pagina.locator('#hueco-del-muro b').textContent(), 'Don Sabio y Vaivén');
+    await alCentro(pagina, '#hueco-del-muro');
+    await captura(pagina, `${pantalla}-muro-con-su-placa`, { completa: false });
   }
   await cierra();
   return errores;

@@ -1,6 +1,6 @@
 // Los rumores: un vecino los cuenta en el mapa de cada tierra, uno más por día, y en la página se comparan y se aclaran.
 const assert = require('node:assert/strict');
-const { CUANDO_TODO_ABRIO, PAQUETES, abre, aLaVista, cabeceraAlDia, captura, corre, misAnillos, mitopuntos, sinDesborde, va } = require('./escenario.cjs');
+const { CUANDO_TODO_ABRIO, PAQUETES, abre, aLaVista, alCentro, cabeceraAlDia, captura, corre, misAnillos, mitopuntos, sinDesborde, va } = require('./escenario.cjs');
 
 const TIERRAS = Object.keys(require('../datos/corrillos.json')), PREMIO = 1500;
 const paginaDe = (tierra) => (tierra === 'isla' ? 'isla.html' : `ciudad-${tierra}.html`);
@@ -12,7 +12,7 @@ async function oye(pagina, pantalla, tierra) {
   await pagina.waitForSelector('.an-franja small');
   await sinDesborde(pagina, `el mapa de ${tierra} en ${pantalla}`);
   const vecino = pagina.locator('.an-corrillo');
-  await vecino.evaluate((boton) => boton.scrollIntoView({ block: 'center' }));
+  await alCentro(pagina, '.an-corrillo');
   await aLaVista(pagina, '.an-corrillo', `el corrillo de ${tierra} en ${pantalla}`);
   await captura(pagina, `${pantalla}-corrillo-${tierra}`, { completa: false });
   await vecino.click();

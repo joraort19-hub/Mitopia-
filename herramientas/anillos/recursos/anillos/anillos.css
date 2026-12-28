@@ -232,7 +232,7 @@ button.an-huella{position:absolute;z-index:4;width:56px;height:56px;min-width:0;
 button.an-huella:hover,button.an-huella:focus-visible{background:radial-gradient(circle,#ffe07a99,#ffe07a00 70%)}
 .an-huella.an-ya .an-hojita{animation:none;opacity:.85;filter:grayscale(.45) drop-shadow(0 0 2px #3a2300)}
 #undecimo-asiento{position:relative}
-#undecimo-asiento>.an-huella{top:0;right:-10px;transform:none}
+#undecimo-asiento>.an-huella{top:-14px;left:-14px;transform:none}
 #undecimo-asiento .co-hueco .an-hojita,.an-de-la-placa .an-hojita{display:block;width:48px;height:48px;margin:auto}
 
 /* ---------- los mapas: el corrillo y la hoja del río ---------- */

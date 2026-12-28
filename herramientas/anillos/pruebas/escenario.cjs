@@ -72,6 +72,9 @@ async function mitopuntos(pagina) {
   return coins - 1000 * level * (level + 1);
 }
 
+/** Deja algo a media pantalla, lejos de las barras de arriba y de abajo. */
+const alCentro = (pagina, selector) => pagina.locator(selector).evaluate((cosa) => cosa.scrollIntoView({ block: 'center' }));
+
 module.exports = {
-  ...tesoros, CAPITULOS, LEYENDAS, PAQUETES, CUANDO_TODO_ABRIO, abre, abreDeVisita, conCapitulos, misAnillos, mitopuntos, va,
+  ...tesoros, CAPITULOS, LEYENDAS, PAQUETES, CUANDO_TODO_ABRIO, abre, abreDeVisita, alCentro, conCapitulos, misAnillos, mitopuntos, va,
 };
