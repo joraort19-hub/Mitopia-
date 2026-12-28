@@ -53,17 +53,31 @@ class Taller(unittest.TestCase):
         self.assertEqual(self.sube(), {'sobra': None})
         self.assertEqual(self.del_mundo(), {})
         muestras = {'img/arbol-dentro.webp': ARBOL + '/a1.webp', 'img/arbol-dentro-2x.webp': ARBOL + '/a2.webp'}
-        self.assertEqual(self.aprueba(muestras), {'sobran': []})
+        self.assertEqual(self.aprueba(muestras), {'original': None, 'muestras': []})
         self.assertEqual(self.del_mundo(), muestras)
 
     def test_el_nuevo_espera_y_el_de_antes_sigue_a_la_vista(self):
         self.sube()
-        self.aprueba({'img/arbol-dentro.webp': ARBOL + '/a1.webp'})
-        self.assertEqual(self.sube(ARBOL + '/m2.webp'), {'sobra': ARBOL + '/m1.webp'})
-        self.assertEqual(self.del_mundo(), {'img/arbol-dentro.webp': ARBOL + '/a1.webp'})
+        self.assertEqual(self.sube(ARBOL + '/m2.webp'), {'sobra': ARBOL + '/m1.webp'}, 'uno que nadie aprobó no se guarda')
+        self.aprueba({'img/arbol-dentro.webp': ARBOL + '/a2.webp'})
+        self.assertEqual(self.sube(ARBOL + '/m3.webp'), {'sobra': None}, 'el original del que ya se ve se queda')
+        self.assertEqual(self.del_mundo(), {'img/arbol-dentro.webp': ARBOL + '/a2.webp'})
         (dibujo,) = self.manda('adm_dibujos')
         self.assertTrue(dibujo['por_aprobar'] and dibujo['aprobado'])
-        self.assertEqual(self.aprueba({'img/arbol-dentro.webp': ARBOL + '/b1.webp'}), {'sobran': [ARBOL + '/a1.webp']})
+        self.assertEqual(self.aprueba({'img/arbol-dentro.webp': ARBOL + '/a3.webp'}), {'original': ARBOL + '/m2.webp', 'muestras': [ARBOL + '/a2.webp']})
+
+    def test_descartar(self):
+        self.sube()
+        self.assertEqual(self.manda('adm_dibujo_descarta', ARBOL), {'original': ARBOL + '/m1.webp'})
+        self.assertEqual(self.manda('adm_dibujos'), [], 'la pieza vuelve a faltar')
+        self.sube()
+        self.aprueba({'img/arbol-dentro.webp': ARBOL + '/a1.webp'})
+        self.assertEqual(self.manda('adm_dibujo_descarta', ARBOL), {'original': None}, 'no hay ninguno esperando')
+        self.sube(ARBOL + '/m2.webp')
+        self.assertEqual(self.manda('adm_dibujo_descarta', ARBOL), {'original': ARBOL + '/m2.webp'})
+        (dibujo,) = self.manda('adm_dibujos')
+        self.assertEqual((dibujo['original'], dibujo['por_aprobar'], dibujo['ancho']), (ARBOL + '/m1.webp', False, 1536), 'el aprobado sigue igual')
+        self.assertEqual(self.del_mundo(), {'img/arbol-dentro.webp': ARBOL + '/a1.webp'})
 
     def test_sin_lugar_en_el_sitio_queda_guardado(self):
         self.sube('raiz-fuerte/m.png', 'raiz-fuerte')
@@ -74,14 +88,16 @@ class Taller(unittest.TestCase):
     def test_retirar_devuelve_el_de_antes(self):
         self.sube()
         self.aprueba({'img/arbol-dentro.webp': ARBOL + '/a1.webp'})
-        self.assertEqual(self.manda('adm_dibujo_retira', ARBOL), {'original': ARBOL + '/m1.webp', 'muestras': [ARBOL + '/a1.webp']})
+        self.sube(ARBOL + '/m2.webp')
+        self.assertEqual(self.manda('adm_dibujo_retira', ARBOL), {'originales': [ARBOL + '/m1.webp', ARBOL + '/m2.webp'], 'muestras': [ARBOL + '/a1.webp']})
         self.assertEqual((self.del_mundo(), self.manda('adm_dibujos')), ({}, []))
-        self.assertEqual(self.manda('adm_dibujo_retira', ARBOL), {'original': None, 'muestras': []})
+        self.assertEqual(self.manda('adm_dibujo_retira', ARBOL), {'originales': [], 'muestras': []})
 
     def test_solo_la_administracion(self):
         self.sube()
         for orden in (lambda: self.manda('adm_dibujos', quien=self.luna), lambda: self.sube(quien=self.luna),
-                      lambda: self.aprueba({}, quien=self.luna), lambda: self.manda('adm_dibujo_retira', ARBOL, quien=self.luna)):
+                      lambda: self.aprueba({}, quien=self.luna), lambda: self.manda('adm_dibujo_retira', ARBOL, quien=self.luna),
+                      lambda: self.manda('adm_dibujo_descarta', ARBOL, quien=self.luna)):
             with self.assertRaisesRegex(psycopg2.Error, 'Solo la administración'):
                 orden()
         for consulta in ('select * from dibujos', 'select mitopia_dibujos_vigentes()'):

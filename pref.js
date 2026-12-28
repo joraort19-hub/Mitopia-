@@ -560,9 +560,9 @@ window.MITOPIA_VOZ = (function () {
     });
     return tabla;
   }
-  var tabla = deMuestra() || aprobados();
+  var muestra = deMuestra(), tabla = muestra || aprobados();
   function de(archivo) { return Object.prototype.hasOwnProperty.call(tabla, archivo) ? tabla[archivo] : ""; }
-  window.MITOPIA_DIBUJOS = { de: de };
+  window.MITOPIA_DIBUJOS = { de: de, esMuestra: !!muestra };
   if (!Object.keys(tabla).length || !window.MutationObserver) return;
 
   /* «a.webp 640w, a-2x.webp 1280w»: si algún tamaño no tiene dibujo nuevo, se queda solo el que sí */
@@ -579,8 +579,14 @@ window.MITOPIA_VOZ = (function () {
       if (pone !== tiene) { cambio = true; imagen.setAttribute(cual, pone); }
     });
     if (!cambio || imagen.nodeName !== "IMG") return;
-    /* sin señal, o si el dibujo ya no está en la nube, vuelve el del sitio */
-    imagen.addEventListener("error", function () { ["srcset", "src"].forEach(function (cual) { if (antes[cual]) imagen.setAttribute(cual, antes[cual]); }); }, { once: true });
+    /* sin señal, o si el dibujo ya no está en la nube, vuelve el del sitio, y en esta página ya no se insiste con él */
+    imagen.addEventListener("error", function () {
+      ["srcset", "src"].forEach(function (cual) {
+        if (!antes[cual]) return;
+        antes[cual].split(",").forEach(function (uno) { delete tabla[uno.trim().split(/\s+/)[0]]; });
+        imagen.setAttribute(cual, antes[cual]);
+      });
+    }, { once: true });
   }
   function revisa(nodo) {
     if (nodo.nodeType !== 1) return;

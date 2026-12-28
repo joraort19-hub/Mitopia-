@@ -21,6 +21,7 @@ PASOS = {
     'mirador': 'el Mirador de la copa, por capas',
     'dibujos': 'los dibujos aprobados en el Centro de mando toman su lugar en el sitio',
     'mando': 'la pestaña «Arte» del Centro de mando',
+    'arreglos': 'lo que se halló al revisar y venía de antes',
     'cierre': 'noticia, versión y copia sin conexión (siempre al final)',
 }
 

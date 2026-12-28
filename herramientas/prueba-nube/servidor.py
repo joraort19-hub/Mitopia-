@@ -1,11 +1,11 @@
 """Backend falso de Supabase para Playwright: Postgres real (mismas reglas) + tiempo real en memoria."""
-import os, json, uuid, asyncio, re, psycopg2, psycopg2.extras
+import os, json, uuid, asyncio, re, base64, psycopg2, psycopg2.extras
 DSN = "host=/tmp port=5499 user=postgres dbname=" + os.environ.get("MITOPIA_BASE", "m")   # cada prueba en su base: así corren varias a la vez
 EMB = {('regalos','perfiles'):'de', ('records','perfiles'):'jugador', ('regalos','perfiles!regalos_de_fkey'):'de', ('muro','perfiles!muro_de_fkey'):'de'}
 class Falso:
     def __init__(s):
         s.db = psycopg2.connect(DSN); s.db.autocommit = False
-        s.users = {}; s.subs = {}; s.pres = {}; s.log = []; s.pgsubs = {}
+        s.users = {}; s.subs = {}; s.pres = {}; s.log = []; s.pgsubs = {}; s.guardados = {}
     def tx(s, uid, sql, args=()):
         c = s.db.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
         try:
@@ -74,6 +74,28 @@ class Falso:
         r, e = s.tx(a.get('uid'), f"select public.{n}(" + ','.join(f'{k} := %s' for k in ks) + ") as r", vals)
         if e: return {'data': None, 'error': e}
         return {'data': json.loads(json.dumps(r[0]['r'], default=str)) if r else None, 'error': None}
+    def archivos(s, a):
+        """Los almacenes de Supabase: storage.objects decide con sus reglas quién guarda, lee y quita; los bytes viven en memoria."""
+        op, uid, cubo = a['op'], a.get('uid'), a['cubo']
+        if op == 'pon':
+            c = s.db.cursor(); c.execute('select file_size_limit, allowed_mime_types from storage.buckets where id = %s', (cubo,)); tope, tipos = c.fetchone(); s.db.commit()
+            foto = base64.b64decode(a['b64'])
+            if a['tipo'] not in tipos: return {'data': None, 'error': {'message': 'mime type %s is not supported' % a['tipo']}}
+            if len(foto) > tope: return {'data': None, 'error': {'message': 'The object exceeded the maximum allowed size'}}
+            _, e = s.tx(uid, 'insert into storage.objects(bucket_id, name) values (%s, %s)', (cubo, a['ruta']))
+            if e: return {'data': None, 'error': e}
+            s.guardados[(cubo, a['ruta'])] = (a['tipo'], foto); return {'data': {'path': a['ruta']}, 'error': None}
+        rutas = a.get('rutas') or [a['ruta']]
+        if op == 'quita':
+            r, e = s.tx(uid, 'delete from storage.objects where bucket_id = %s and name = any(%s) returning name', (cubo, rutas))
+            for f in r or []: s.guardados.pop((cubo, f['name']), None)
+            return {'data': r, 'error': e}
+        r, e = s.tx(uid, 'select name from storage.objects where bucket_id = %s and name = any(%s)', (cubo, rutas))
+        ve = {f['name'] for f in r or []}
+        if op == 'firma': return {'data': [{'path': x, 'signedUrl': '/storage/v1/object/sign/%s/%s' % (cubo, x) if x in ve else ''} for x in rutas], 'error': e}
+        if a['ruta'] not in ve: return {'data': None, 'error': {'message': 'Object not found'}}
+        tipo, foto = s.guardados[(cubo, a['ruta'])]
+        return {'data': {'tipo': tipo, 'b64': base64.b64encode(foto).decode()}, 'error': None}
     def recibe_json(s, funcion):
         c = s.db.cursor(); c.execute("select a.nombre from pg_proc p, unnest(p.proargnames, p.proargtypes::oid[]) as a(nombre, tipo) where p.proname = %s and a.tipo in ('jsonb'::regtype, 'json'::regtype)", (funcion,))
         nombres = {f[0] for f in c.fetchall()}; s.db.commit(); return nombres
@@ -110,6 +132,7 @@ class Falso:
         s.log.append(op)
         if op == 'q': return s.q(a)
         if op == 'rpc': return s.rpc(a)
+        if op == 'archivos': return s.archivos(a)
         if op == 'signup': return s.signup(a)
         if op == 'signin': return s.signin(a)
         page = source['page']

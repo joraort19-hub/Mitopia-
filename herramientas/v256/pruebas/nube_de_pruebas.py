@@ -15,6 +15,8 @@ PRUEBA_NUBE = HERRAMIENTAS / 'prueba-nube'
 ORIGEN = 'https://mitopia.test'            # https: el navegador solo deriva las llaves de la cuenta en origen seguro
 CLAVE = 'clave1'
 CONFIGURACION = b'window.MITOPIA_SOCIAL={url:"https://prueba.supabase.co",clave:"sb_publishable_prueba",dominio:"jugadores.mitopia.app"};'
+ALMACENES = re.compile(r'^https://prueba\.supabase\.co/storage/v1/object/(public|sign)/')
+LA_NUBE_DE_VERDAD = re.compile(r'https://[a-z0-9]+\.supabase\.co')
 DE_AFUERA = re.compile(r'^(?!%s/)(?!data:|blob:|about:)' % re.escape(ORIGEN))
 
 
@@ -139,10 +141,28 @@ class Nube:
         async def biblioteca(ruta):
             await ruta.fulfill(status=200, body=BIBLIOTECA_FALSA, headers={'content-type': 'text/javascript'})
 
+        async def pagina_del_sitio(ruta):
+            """Las páginas dejan mostrar imágenes de la nube de verdad; aquí, de la de prueba."""
+            archivo = sitio.ROOT / ruta.request.url[len(ORIGEN) + 1:].split('?')[0].split('#')[0]
+            if archivo.is_file():
+                await ruta.fulfill(status=200, body=LA_NUBE_DE_VERDAD.sub('https://prueba.supabase.co', archivo.read_text('utf8')), headers={'content-type': 'text/html'})
+            else:
+                await ruta.fulfill(status=404, body='no')
+
+        async def archivo_guardado(ruta):
+            """Las imágenes de los almacenes: las públicas y las firmadas, como las sirve Supabase."""
+            tipo_y_foto = self.servidor.guardados.get(tuple(ruta.request.url.split('/object/')[1].split('?')[0].split('/', 2)[1:])) if aparato.con_red else None
+            if tipo_y_foto:
+                await ruta.fulfill(status=200, body=tipo_y_foto[1], headers={'content-type': tipo_y_foto[0]})
+            else:
+                await ruta.abort()
+
         await contexto.route(DE_AFUERA, lambda ruta: ruta.abort())
         await contexto.route(ORIGEN + '/**', sitio.serve)
+        await contexto.route(re.compile(re.escape(ORIGEN) + r'/[\w-]*\.html(\?|#|$)'), pagina_del_sitio)
         await contexto.route(ORIGEN + '/social-config.js', configuracion)
         await contexto.route(ORIGEN + '/lib/supabase-2.120.0.js', biblioteca)
+        await contexto.route(ALMACENES, archivo_guardado)
         await contexto.expose_binding('__sb', self.servidor.binding)
         pagina.on('pageerror', lambda error: self.errores.append(str(error)[:160]))
         pagina.on('framenavigated', lambda marco: marco == pagina.main_frame and self.servidor.limpia_pagina(pagina))

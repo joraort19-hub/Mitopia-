@@ -1,7 +1,7 @@
 /* El Mirador de la copa: las nueve tierras a lo lejos, desde lo más alto del Gran Árbol. Va por capas (la vista, las tierras
    y el barandal) y cada una se mueve un poco distinto con el ratón, para que se sienta la distancia. */
 import { clasico } from '../cuenta/diario.js';
-import { dibujoNuevo } from '../nucleo/dibujos.js';
+import { dibujoNuevo, esLaMuestra } from '../nucleo/dibujos.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { paginaDeTierra, sinMovimiento, TIERRAS, vistaDeTierra } from '../nucleo/pagina.js';
 
@@ -15,12 +15,12 @@ const NUBES = 3;
 
 function tierraALoLejos(clave, fila, columna) {
   const lugar = `mir-tierra f${fila} c${columna}`;
+  const suIsla = `img/mirador/lejos-${clave}.webp`;
   const visitada = (clasico()?.visTie || {})[clave] | 0;
-  if (!visitada) {
+  if (!visitada && !esLaMuestra(suIsla)) {
     const nube = ((fila + columna) % NUBES) + 1;
     return `<span class="${lugar} lejos" title="Una tierra que aún no visitas"><img src="img/particulas/nube-${nube}.webp" width="120" height="80" alt=""><b>¿?</b></span>`;
   }
-  const suIsla = `img/mirador/lejos-${clave}.webp`;
   const dibujada = dibujoNuevo(suIsla);
   return `<a class="${lugar}${dibujada ? ' isla-propia' : ''}" href="${paginaDeTierra(clave)}"><img src="${dibujada ? suIsla : vistaDeTierra(clave)}" width="120" height="80" alt=""><b>${escapa(TIERRAS[clave])}</b></a>`;
 }

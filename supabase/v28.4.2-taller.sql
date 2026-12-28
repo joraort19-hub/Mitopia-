@@ -17,6 +17,7 @@ create table if not exists public.dibujos (
   subido      timestamptz not null default now(),
   por_aprobar boolean not null default true,
   aprobado    timestamptz,
+  vigente     jsonb,                                                              -- { original, archivo, ancho, alto } del último aprobado
   muestras    jsonb not null default '{}'::jsonb                                  -- { archivo del sitio: su lugar en «dibujos» }
 );
 comment on table public.dibujos is 'Dibujos que JROV sube desde el Centro de mando. Solo se leen y se cambian con las funciones adm_dibujo*.';
@@ -43,7 +44,7 @@ begin
 end $$;
 
 -- Llegó un dibujo. Si la pieza ya tenía uno aprobado, ese sigue a la vista hasta que se apruebe el nuevo.
--- Devuelve la ruta del que estaba esperando, para quitarlo del almacén.
+-- Devuelve la ruta del que estaba esperando, para quitarlo del almacén; la del aprobado se queda.
 create or replace function public.adm_dibujo_guarda(p_pieza text, p_nombre text, p_archivo text, p_original text, p_ancho int, p_alto int) returns json
 language plpgsql security definer set search_path = public as $$
 declare v_antes text;
@@ -51,7 +52,7 @@ begin
   perform mitopia_exige_admin();
   if split_part(p_original, '/', 1) <> p_pieza then
     raise exception 'El dibujo no está en la carpeta de su pieza' using errcode = '22023'; end if;
-  select original into v_antes from dibujos where pieza = p_pieza;
+  select original into v_antes from dibujos where pieza = p_pieza and original is distinct from vigente->>'original';
   insert into dibujos (pieza, nombre, archivo, original, ancho, alto)
   values (p_pieza, p_nombre, left(coalesce(p_archivo, ''), 160), p_original, p_ancho, p_alto)
   on conflict (pieza) do update set nombre = excluded.nombre, archivo = excluded.archivo, original = excluded.original,
@@ -73,16 +74,36 @@ $$;
 -- Aprobar. Con muestras, el dibujo sale en su lugar; sin ellas, queda guardado para la versión que estrene su lugar.
 create or replace function public.adm_dibujo_aprueba(p_pieza text, p_muestras jsonb default '{}'::jsonb) returns json
 language plpgsql security definer set search_path = public as $$
-declare v_antes jsonb;
+declare v dibujos;
 begin
   perform mitopia_exige_admin();
   if not mitopia_muestras_validas(p_pieza, p_muestras) then
     raise exception 'Alguno de los archivos del dibujo no es válido' using errcode = '22023'; end if;
-  select muestras into v_antes from dibujos where pieza = p_pieza for update;
+  select * into v from dibujos where pieza = p_pieza for update;
   if not found then raise exception 'Ese dibujo ya no está en el taller' using errcode = 'P0001'; end if;
-  update dibujos set por_aprobar = false, aprobado = now(), muestras = p_muestras where pieza = p_pieza;
-  return json_build_object('sobran', (select coalesce(json_agg(value), '[]'::json) from jsonb_each_text(v_antes)
-                                      where value not in (select value from jsonb_each_text(p_muestras))));
+  update dibujos set por_aprobar = false, aprobado = now(), muestras = p_muestras,
+    vigente = jsonb_build_object('original', v.original, 'archivo', v.archivo, 'ancho', v.ancho, 'alto', v.alto) where pieza = p_pieza;
+  return json_build_object(
+    'original', nullif(v.vigente->>'original', v.original),
+    'muestras', (select coalesce(json_agg(value), '[]'::json) from jsonb_each_text(v.muestras)
+                 where value not in (select value from jsonb_each_text(p_muestras))));
+end $$;
+
+-- Descartar el que espera. Si la pieza ya tenía uno aprobado, ese se queda como estaba; si no, la pieza vuelve a faltar.
+create or replace function public.adm_dibujo_descarta(p_pieza text) returns json
+language plpgsql security definer set search_path = public as $$
+declare v dibujos;
+begin
+  perform mitopia_exige_admin();
+  select * into v from dibujos where pieza = p_pieza and por_aprobar for update;
+  if not found then return json_build_object('original', null); end if;
+  if v.vigente is null then
+    delete from dibujos where pieza = p_pieza;
+  else
+    update dibujos set por_aprobar = false, original = v.vigente->>'original', archivo = v.vigente->>'archivo',
+      ancho = (v.vigente->>'ancho')::int, alto = (v.vigente->>'alto')::int where pieza = p_pieza;
+  end if;
+  return json_build_object('original', v.original);
 end $$;
 
 -- Retirar: vuelve el dibujo de antes. Devuelve lo que hay que quitar de cada almacén.
@@ -92,8 +113,9 @@ declare v dibujos;
 begin
   perform mitopia_exige_admin();
   delete from dibujos where pieza = p_pieza returning * into v;
-  if v.pieza is null then return json_build_object('original', null, 'muestras', '[]'::json); end if;
-  return json_build_object('original', v.original, 'muestras', (select coalesce(json_agg(value), '[]'::json) from jsonb_each_text(v.muestras)));
+  if v.pieza is null then return json_build_object('originales', '[]'::json, 'muestras', '[]'::json); end if;
+  return json_build_object('originales', (select json_agg(distinct o) from unnest(array[v.original, v.vigente->>'original']) o where o is not null),
+    'muestras', (select coalesce(json_agg(value), '[]'::json) from jsonb_each_text(v.muestras)));
 end $$;
 
 -- ---------- Lo que pregunta el sitio ----------
@@ -123,7 +145,7 @@ do $$ declare f text; begin
   foreach f in array array['mitopia_muestras_validas(text, jsonb)', 'mitopia_dibujos_vigentes()'] loop
     execute format('revoke all on function public.%s from public, anon, authenticated', f);
   end loop;
-  foreach f in array array['adm_dibujos()', 'adm_dibujo_guarda(text, text, text, text, int, int)', 'adm_dibujo_aprueba(text, jsonb)', 'adm_dibujo_retira(text)'] loop
+  foreach f in array array['adm_dibujos()', 'adm_dibujo_guarda(text, text, text, text, int, int)', 'adm_dibujo_aprueba(text, jsonb)', 'adm_dibujo_descarta(text)', 'adm_dibujo_retira(text)'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;

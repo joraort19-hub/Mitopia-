@@ -5,3 +5,8 @@
 export function dibujoNuevo(archivo) {
   return window.MITOPIA_DIBUJOS?.de(archivo) || '';
 }
+
+/** ¿Se está mirando ese dibujo desde el Centro de mando, antes de aprobarlo? Entonces se ve aunque la partida no lo tenga. */
+export function esLaMuestra(archivo) {
+  return Boolean(window.MITOPIA_DIBUJOS?.esMuestra && dibujoNuevo(archivo));
+}
