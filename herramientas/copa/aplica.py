@@ -22,6 +22,7 @@ PASOS = {
     'paginas': 'las cinco páginas de la Copa, la sala del Duelo y su lugar en el mapa del sitio',
     'estilos': 'la hoja de la campaña: lo que se ve de la Copa en las demás páginas',
     'anuncios': 'los caminos que llegan a la Copa: el menú, la Ayuda y el buscador',
+    'letrero': 'el mapa de Isla Draco, con el letrero «Sala de los Vitrales»',
     'cierre': 'la noticia, la versión y la copia sin conexión; siempre al final',
 }
 

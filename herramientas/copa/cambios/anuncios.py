@@ -27,8 +27,8 @@ def _enlace(archivo: str, icono: str, nombre: str, nuevo: str = '') -> str:
 
 _LA_COPA = r'<section><h4><i class=\"ic ic-trofeo g\" aria-hidden=\"true\"></i>Copa del Gran Árbol</h4>' + ''.join((
     _enlace('estadio.html', 'arbol', 'Estadio de la Raíz', _NUEVO), _enlace('copa.html', 'trofeo', 'Las tres copas', _NUEVO),
-    _enlace('estelar.html', 'reloj', 'Duelos en vivo'), _enlace('los-diez.html', 'personas', 'Los Diez'),
-    _enlace('campeones.html', 'estrella', 'Muro de Campeones'))) + '</section>'
+    _enlace('estelar.html', 'ojo', 'Duelos en vivo'), _enlace('los-diez.html', 'personas', 'Los Diez'),
+    _enlace('campeones.html', 'cuadro', 'Muro de Campeones'))) + '</section>'
 _LAS_DIARIAS = r'<section><h4><i class=\"ic ic-calendario g\" aria-hidden=\"true\"></i>Diarias</h4>'
 _LA_ESCALADA = 'La Escalada del Gran Árbol</a>'
 EN_EL_MARCO: tuple[parches.Cambio, ...] = (
