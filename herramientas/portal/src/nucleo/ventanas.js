@@ -3,7 +3,7 @@ import { busca, escapa, signo, todos } from './dom.js';
 import { intenta } from './intenta.js';
 import { azarDe, miles } from './numeros.js';
 import { cuerpo, DATOS, QUIETO, sinMovimiento } from './pagina.js';
-import { icono, pedazoDe, RAREZAS } from '../partida/objetos.js';
+import { nivelDeRareza, pedazoDe, piezaEnGrande, RAREZAS } from '../partida/objetos.js';
 import { sonido } from '../sonido/efectos.js';
 
 export function ventanaDePedazo(id) {
@@ -12,7 +12,7 @@ export function ventanaDePedazo(id) {
   if (comida && pedazo) {
     ventana({
       titulo: pedazo.tier >= 3 ? `¡¡Pedazo ${RAREZAS[pedazo.tier].toLowerCase()}!!` : '¡Te tocó un pedazo!',
-      icono: icono('com', id, 76),
+      pieza: ['com', id],
       nombre: comida[0],
       texto: `Rareza: ${RAREZAS[pedazo.tier]}. Ya está en tu mochila.`,
       botones: [
@@ -106,16 +106,20 @@ export function confeti() {
   }
 }
 
+/* Una ventana: su título, lo que enseña y sus botones. ``pieza`` ([tipo, id]) es un objeto, en grande y sin marco; ``icono`` es
+   cualquier otro dibujo, ya en HTML. ``antesDeCerrar`` recibe la ventana cuando todavía se ve; ``alCerrar``, cuando ya no está. */
 export function ventana(opciones) {
   const recuadro = document.createElement('div');
   recuadro.className = 'dlg';
   recuadro.setAttribute('role', 'dialog');
   recuadro.setAttribute('aria-modal', 'true');
   recuadro.setAttribute('aria-label', opciones.titulo);
-  const ten = busca('.interior .ten');
-  recuadro.innerHTML = `<div class="dlg-caja">${ten && opciones.asoma !== false ? `<span class="asoma" style="--ten:${getComputedStyle(ten).getPropertyValue('--ten')}"></span>` : ''}<div class="dlg-cab">${escapa(opciones.titulo)}<button type="button" aria-label="Cerrar">${signo('cerrar')}</button></div><div class="dlg-cuerpo">${opciones.html || ''}${opciones.icono ? `<div class="marco-obj"${opciones.tipo ? ` data-t="${opciones.tipo}"` : ''}>${opciones.icono}</div>` : ''}${opciones.nombre ? `<b style="font:600 var(--t3) var(--red)">${escapa(opciones.nombre)}</b>` : ''}${opciones.precio != null ? `<div style="font:700 var(--t3) var(--red);color:#7a5b00">${miles(opciones.precio)} MP</div>` : ''}<p>${escapa(opciones.texto || '')}</p>${opciones.pie || ''}</div><div class="dlg-pie"></div></div>`;
+  recuadro.innerHTML = `<div class="dlg-caja"><div class="dlg-cab">${escapa(opciones.titulo)}<button type="button" aria-label="Cerrar">${signo('cerrar')}</button></div><div class="dlg-cuerpo">${loQueEnsena(opciones)}<p>${escapa(opciones.texto || '')}</p>${opciones.pie || ''}</div><div class="dlg-pie"></div></div>`;
   const dlgPie = busca('.dlg-pie', recuadro);
   function cierra() {
+    if (opciones.antesDeCerrar) {
+      opciones.antesDeCerrar(recuadro);
+    }
     recuadro.remove();
     document.removeEventListener('keydown', alTeclear);
     if (opciones.alCerrar) {
@@ -168,23 +172,25 @@ export function ventana(opciones) {
   return recuadro;
 }
 
+function loQueEnsena({ html, pieza, icono, nombre, precio }) {
+  const partes = [html || ''];
+  if (pieza) partes.push(piezaEnGrande(...pieza));
+  if (icono) partes.push(`<div class="dlg-dibujo">${icono}</div>`);
+  if (nombre) partes.push(`<b class="dlg-nombre">${escapa(nombre)}</b>`);
+  if (precio != null) partes.push(`<div class="dlg-precio">${miles(precio)} MP</div>`);
+  return partes.join('');
+}
+
 export function ventanaDeCompra(tipo, id) {
-  const objeto = (tipo === 'acc' ? DATOS.acc || {} : tipo === 'com' ? DATOS.com : DATOS.pin)[id];
+  const objeto = (DATOS[tipo] || {})[id];
   if (objeto) {
-    const lista = tipo === 'pin' ? ['Ir a la fuente', 'fuente.html'] : ['Ir a la mochila', 'mochila.html'];
-    const ten = busca('.interior .ten');
-    if (ten) {
-      ten.style.setProperty('--k', 4);
-      ten.classList.add('brinca');
-      setTimeout(() => {
-        ten.style.setProperty('--k', 1);
-      }, 1100);
-    }
-    ventana({
+    const lista = tipo === 'pin' ? ['Ir a la Piscina Arcoíris', 'fuente.html'] : ['Ir a la mochila', 'mochila.html'];
+    const recuadro = ventana({
       titulo: '¡Comprado!',
-      html: `<div class="bolsa" style="margin-top:40px"><i></i>${icono(tipo, id, 64)}</div>`,
+      pieza: [tipo, id],
       nombre: objeto[0],
       texto: 'Ya está en tu mochila.',
+      antesDeCerrar: vuelaALaMochila,
       botones: [
         {
           txt: 'Seguir comprando',
@@ -197,6 +203,7 @@ export function ventanaDeCompra(tipo, id) {
         },
       ],
     });
+    recuadro.classList.add('comprado');
     confeti();
   }
   intenta(() => {
@@ -207,94 +214,42 @@ export function ventanaDeCompra(tipo, id) {
   });
 }
 
-export function vuelaALaMochila() {
-  const dlgCuerpoComprado = busca('.dlg-cuerpo.comprado');
-  const ico = dlgCuerpoComprado && busca('.marco-obj .ico', dlgCuerpoComprado);
-  const aPildora = busca('#jugador a.pildora[href="mochila.html"]');
-  const cercano = dlgCuerpoComprado && dlgCuerpoComprado.closest('.dlg');
-  if (!!ico && !!aPildora && !!cercano && !QUIETO) {
-    cercano.addEventListener(
-      'click',
-      evento => {
-        if (!!evento.target.closest('button') || evento.target === cercano) {
-          const recuadro = ico.getBoundingClientRect();
-          const deLaPildora = aPildora.getBoundingClientRect();
-          const elemento = ico.cloneNode(true);
-          elemento.classList.add('vuela');
-          elemento.style.left = `${recuadro.left}px`;
-          elemento.style.top = `${recuadro.top}px`;
-          cuerpo.appendChild(elemento);
-          requestAnimationFrame(() => {
-            elemento.style.transform = `translate(${deLaPildora.left - recuadro.left}px,${deLaPildora.top - recuadro.top}px) scale(.25)`;
-            elemento.style.opacity = '.2';
-          });
-          setTimeout(() => {
-            elemento.remove();
-            aPildora.classList.add('sube');
-          }, 650);
-        }
-      },
-      {
-        once: true,
-        capture: true,
-      },
-    );
+/* Al cerrar la ventana, lo que se compró vuela hasta el botón de la mochila que se ve: en el celular, el de la barra de abajo. */
+function vuelaALaMochila(recuadro) {
+  const dibujo = busca('.pieza > :last-child', recuadro);
+  const mochila = todos('#abajo a[href="mochila.html"], #jugador a[href="mochila.html"]').find(
+    enlace => enlace.getClientRects().length,
+  );
+  if (!dibujo || !mochila || sinMovimiento()) {
+    return;
   }
+  const desde = dibujo.getBoundingClientRect();
+  const hasta = mochila.getBoundingClientRect();
+  const vuela = dibujo.cloneNode(true);
+  vuela.classList.add('vuela');
+  vuela.setAttribute('aria-hidden', 'true');
+  vuela.style.setProperty('--lado', `${desde.width}px`);
+  vuela.style.left = `${desde.left}px`;
+  vuela.style.top = `${desde.top}px`;
+  cuerpo.appendChild(vuela);
+  const lleva = `translate(${hasta.left + hasta.width / 2 - desde.left - desde.width / 2}px,${hasta.top + hasta.height / 2 - desde.top - desde.height / 2}px)`;
+  const viaje = vuela.animate(
+    [
+      { transform: 'none', opacity: 1 },
+      { transform: `${lleva} scale(.18)`, opacity: 0.35 },
+    ],
+    { duration: 650, easing: 'cubic-bezier(.5,-.3,.7,1)', fill: 'forwards' },
+  );
+  viaje.onfinish = () => {
+    vuela.remove();
+    mochila.classList.add('sube');
+    setTimeout(() => mochila.classList.remove('sube'), 900);
+  };
 }
 
-const MULETILLAS = ['¡Ay, corazón!', 'Mira nomás,', '¡Órale!', 'Fíjate que', '¡Qué buen gusto!', 'Anda, anda,'];
+const MULETILLAS = ['¡Ay, corazón!', '¡Mira nomás!', '¡Órale!', '¡Qué buen gusto!'];
 
 /* ---------- carta de objeto nuevo con brillo por rareza ---------- */
-
-export function nivelDeRareza(tipo, id) {
-  if (tipo === 'acc') {
-    const accesorio = (DATOS.acc || {})[id];
-    if (!accesorio) {
-      return 0;
-    }
-    const texto = String(accesorio[3] || '');
-    if (/Legend|nico/.test(texto)) {
-      return 4;
-    } else if (/Muy raro|Súper|Mega|Ultra|Mágico/.test(texto)) {
-      return 3;
-    } else if (/Raro/.test(texto)) {
-      return 2;
-    } else if (/Poco/.test(texto)) {
-      return 1;
-    } else {
-      return 0;
-    }
-  }
-  if (tipo === 'com') {
-    const pedazo = pedazoDe(id);
-    if (pedazo) {
-      return Math.min(4, pedazo.tier);
-    }
-    const cuantos = (DATOS.com[id] || [])[5] | 0;
-    if (cuantos >= 4000) {
-      return 2;
-    } else if (cuantos >= 3000) {
-      return 1;
-    } else {
-      return 0;
-    }
-  }
-  if (tipo === 'pin') {
-    const precio = ((DATOS.pin || {})[id] || [])[1] | 0;
-    if (precio >= 300000) {
-      return 4;
-    } else if (precio >= 150000) {
-      return 3;
-    } else if (precio >= 60000) {
-      return 2;
-    } else if (precio >= 20000) {
-      return 1;
-    } else {
-      return 0;
-    }
-  }
-  return 0;
-}
 
 function brillaPorRareza(clave, nombre) {
   const dentroDe = todos('.dlg').pop();
@@ -307,10 +262,6 @@ function brillaPorRareza(clave, nombre) {
   }
   dlgCaja.classList.add('rz238', `r${clave}`);
   const dlgCuerpo = busca('.dlg-cuerpo', dentroDe);
-  const obj = busca('.bolsa,.marco-obj', dlgCuerpo);
-  if (obj) {
-    obj.insertAdjacentHTML('afterbegin', '<span class="rayos238" aria-hidden="true"></span>');
-  }
   if (dlgCuerpo) {
     dlgCuerpo.insertAdjacentHTML('afterbegin', `<span class="etq-rz238 r${clave}">${nombre || RAREZAS[clave]}</span>`);
   }
@@ -332,12 +283,9 @@ function brillaPorRareza(clave, nombre) {
 }
 
 function despideAlComprador(tipo, id) {
-  const elemento = busca('.interior .dice b');
+  const tendero = busca('.interior .dice b');
   const ultimaVentana = todos('.dlg .dlg-cuerpo').pop();
-  if (ultimaVentana) {
-    ultimaVentana.classList.add('comprado');
-  }
-  if (!elemento || !ultimaVentana) {
+  if (!tendero || !ultimaVentana) {
     return;
   }
   function escoge(semilla, frases) {
@@ -347,7 +295,7 @@ function despideAlComprador(tipo, id) {
     `voz${id}`,
     tipo === 'com'
       ? [
-          'Recién hecho, para que te lo comas calientito.',
+          'Está en su punto, ¡buen provecho!',
           'De eso ya casi no me queda, ¡buen ojo!',
           'Vuelve pronto, que mañana hay más.',
         ]
@@ -361,6 +309,6 @@ function despideAlComprador(tipo, id) {
   );
   ultimaVentana.insertAdjacentHTML(
     'beforeend',
-    `<p class="voz"><b>${escapa(elemento.textContent)}:</b> ${escoge(`mul${elemento.textContent}`, MULETILLAS)} «${frase}»</p>`,
+    `<p class="voz"><b>${escapa(tendero.textContent)}</b> dice: «${escoge(`mul${tendero.textContent}`, MULETILLAS)} ${frase}»</p>`,
   );
 }

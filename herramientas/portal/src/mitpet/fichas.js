@@ -3,7 +3,6 @@ import { cuentas } from '../cuenta/cuentas.js';
 import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia, marcasDeHoy } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
-import { graficaDelBanco } from '../economia/banco.js';
 import { MAXIMO_DE_MITPETS } from '../economia/surtido.js';
 import { pintaLaBarra } from '../marco/barra.js';
 import { diaEspecialDeHoy } from '../mundo/fiestas.js';
@@ -12,10 +11,10 @@ import { busca, escapa, signo } from '../nucleo/dom.js';
 import { acota, azarDe } from '../nucleo/numeros.js';
 import { consulta, DATOS, PAGINA, QUIETO } from '../nucleo/pagina.js';
 import { tieneLaClave } from '../nucleo/tablas.js';
-import { claveDelDia, DIA, HOY } from '../nucleo/tiempo.js';
+import { claveDelDia, HOY } from '../nucleo/tiempo.js';
 import { vacioDibujado } from '../nucleo/vacios.js';
 import { confeti } from '../nucleo/ventanas.js';
-import { icono, quita } from '../partida/objetos.js';
+import { pieza, quita } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
 import { vigente } from '../pociones/estado.js';
 import { barrasDe } from '../pociones/proteccion.js';
@@ -316,7 +315,7 @@ export function pintaPiscina() {
     const claves = Object.keys(partida.brushes).filter(clave => DATOS.pin[clave] && partida.brushes[clave] > 0);
     let html = `${eligeMitpet('fuente.html', mitpet)}<div class="centro">${imagenDe(mitpet, 220, `Retrato de ${otroMitpet.name}`)}<p><b>${escapa(otroMitpet.name)}</b> · ${otroMitpet.paint && DATOS.pin[otroMitpet.paint] ? `pintada con ${escapa(DATOS.pin[otroMitpet.paint][0])}` : 'colores originales'}</p></div>`;
     html += claves.length
-      ? `<p class="centro">Elige un pincel: al sumergirte en la fuente se usa uno y cambian los colores.</p><div class="tarjetas">${claves.map(clave => `<div class="tarjeta"><div class="marco-obj">${icono('pin', clave, 64)}</div><b>${escapa(DATOS.pin[clave][0])}</b><small>× ${partida.brushes[clave]}</small><a class="btn chico azul" data-confirma="¿Pintar a ${escapa(otroMitpet.name)} con el ${escapa(DATOS.pin[clave][0])}? Se usará un pincel." href="fuente.html?accion=pintar&i=${mitpet}&pincel=${encodeURIComponent(clave)}">Pintar</a></div>`).join('')}</div>`
+      ? `<p class="centro">Elige un pincel: al sumergirte en la fuente se usa uno y cambian los colores.</p><div class="tarjetas">${claves.map(clave => `<div class="tarjeta de-objeto">${pieza('pin', clave)}<b>${escapa(DATOS.pin[clave][0])}</b><small>× ${partida.brushes[clave]}</small><a class="btn chico azul" data-confirma="¿Pintar a ${escapa(otroMitpet.name)} con el ${escapa(DATOS.pin[clave][0])}? Se usará un pincel." href="fuente.html?accion=pintar&i=${mitpet}&pincel=${encodeURIComponent(clave)}">Pintar</a></div>`).join('')}</div>`
       : '<div class="azulito"><img src="img/especies/brinco.svg" width="56" height="56" alt=""><span>No tienes pinceles. Cómpralos con el <a href="pinceles.html">Pincelito</a>.</span></div>';
     if (otroMitpet.paint) {
       html += `<p class="centro"><a class="btn gris" data-confirma="¿Usar el jabón arcoíris por 15,000 Mitopuntos?" href="fuente.html?accion=lavar&i=${mitpet}">Jabón arcoíris · 15,000 MP</a></p>`;
@@ -480,14 +479,29 @@ export function loQuePiensa(mitpet) {
   }
 }
 
+/* El mismo Mitpet en sus tres etapas; la de hoy va resaltada y las que faltan, en silueta. */
+const ETAPAS = [
+  ['Bebé', 0, 72],
+  ['Joven', 100, 96],
+  ['Mayor', 999, 120],
+];
+
+function etapasDeSuVida(mitpet) {
+  const suEtapa = etapa(mitpet);
+  const lugar = ETAPAS.findIndex(([nombre]) => nombre === suEtapa);
+  const pasos = ETAPAS.map(([nombre, talla, lado], indice) => {
+    const cuando = indice === lugar ? ' class="aqui" aria-current="step"' : indice > lugar ? ' class="falta"' : '';
+    return `<li${cuando}>${imagenDe({ ...mitpet, growth: talla }, lado, `${mitpet.name} de ${nombre.toLowerCase()}`, ' data-expr="happy"')}<b>${nombre}</b></li>`;
+  });
+  return `<ol class="etapas" aria-label="Etapas de ${escapa(mitpet.name)}">${pasos.join('')}</ol>`;
+}
+
 export function pintaLaVidaDelMitpet() {
   const criaturaDyn = busca('#criatura-dyn');
   if (!!criaturaDyn && !!partida.pets.length) {
     const mitpet = cualMitpet();
     const otroMitpet = partida.pets[mitpet];
     const avance = clasico();
-    const talla = crecimiento(otroMitpet);
-    const cuenta = talla < 60 ? 0 : talla < 200 ? 1 : 2;
     if (otroMitpet.born) {
       const fecha = new Date(otroMitpet.born);
       const anio = HOY.getFullYear();
@@ -514,7 +528,7 @@ export function pintaLaVidaDelMitpet() {
     const lista = (avance.diario || []).slice(-7).reverse();
     criaturaDyn.insertAdjacentHTML(
       'beforeend',
-      `<div class="dos"><div class="caja"><h2>Crecimiento</h2><div class="in"><div class="regla" role="img" aria-label="Etapa: ${etapa(otroMitpet)}">${['Bebé', 'Joven', 'Mayor'].map((cada, indice) => `<span class="${indice === cuenta ? 'aqui' : indice < cuenta ? 'ya' : ''}" style="--h:${40 + indice * 24}px"><i></i>${cada}</span>`).join('')}</div><p class="nota">Bebé los 2 primeros días, joven hasta el sexto y ya mayor después.</p></div></div><div class="caja"><h2>Diario de ${escapa(otroMitpet.name)}</h2><div class="in diario">${lista.length ? lista.map(uno => `<p><b>${MITOPIA_VOZ.dia(uno[0])}</b> ${uno[1].map(escapa).join(' ')}</p>`).join('') : '<p class="nota">Todavía no hay nada escrito. Lo que vivan ustedes dos se anota aquí solo.</p>'}</div></div></div>`,
+      `<div class="dos"><div class="caja"><h2>Crecimiento</h2><div class="in">${etapasDeSuVida(otroMitpet)}<p class="nota">Bebé los 2 primeros días, joven hasta el sexto y ya mayor después.</p></div></div><div class="caja"><h2>Diario de ${escapa(otroMitpet.name)}</h2><div class="in diario">${lista.length ? lista.map(uno => `<p><b>${MITOPIA_VOZ.dia(uno[0])}</b> ${uno[1].map(escapa).join(' ')}</p>`).join('') : '<p class="nota">Todavía no hay nada escrito. Lo que vivan ustedes dos se anota aquí solo.</p>'}</div></div></div>`,
     );
   }
 }
@@ -537,19 +551,5 @@ export function ponLaConvivencia() {
       );
       pintaLosRetratos();
     }
-  }
-  const regla = busca('#criatura-dyn .regla');
-  const elDeLaFicha = partida.pets[cualMitpet()];
-  if (regla && elDeLaFicha && elDeLaFicha.born && !busca('.crayon', regla.parentNode)) {
-    const dias = Math.max(7, Math.min(30, Math.ceil((Date.now() - elDeLaFicha.born) / DIA) + 1));
-    const alturas = Array.from({ length: dias }, (_, dia) =>
-      dia < 2 ? 40 + dia * 6 : dia < 6 ? 58 + (dia - 2) * 5 : Math.min(100, 80 + (dia - 6) * 1.5),
-    );
-    regla.insertAdjacentHTML(
-      'afterend',
-      graficaDelBanco(alturas, '#e64980')
-        .replace('M</text>', '</text>')
-        .replace(/aria-label="[^"]*"/, 'aria-label="Gráfica de crecimiento: bebé, joven y mayor"'),
-    );
   }
 }

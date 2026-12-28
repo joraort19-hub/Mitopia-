@@ -135,7 +135,7 @@ function ensenaLaCarta() {
   guardaLaPartida();
   ventana({
     titulo: '¡Tienes una carta!',
-    icono: `<img src="img/especies/${escapa(especieDeHoy(carta.sp))}.webp" width="76" height="76" alt="">`,
+    icono: `<img src="img/especies/${escapa(especieDeHoy(carta.sp))}.webp" width="145" height="160" alt="">`,
     nombre: `De ${carta.de}`,
     texto: `${carta.txt} Regalo: ${regaloDeLaCarta(carta)}.`,
     botones: [

@@ -18,9 +18,10 @@ import {
   comidaAlAzar,
   da,
   guardaEnLaMochila,
-  icono,
   iconoDe,
   nombreDe,
+  pieza,
+  piezaDe,
   queEs,
   quita,
   RAREZAS,
@@ -332,7 +333,7 @@ export function pintaPlatillo() {
         if (plato) {
           cuenta++;
         }
-        return `<div class="tarjeta"><div class="marco-obj${plato ? '' : ' silueta'}">${icono('com', cada[0], 76)}</div><b>${plato ? escapa(DATOS.com[cada[0]][0]) : '???'}</b><span class="rz rz${cada[1]}">${RAREZAS[cada[1]]}</span><small>${plato ? `Encontrado × ${plato}` : 'Sin encontrar'}</small></div>`;
+        return `<div class="tarjeta de-objeto${plato ? '' : ' silueta'}">${pieza('com', cada[0])}<b>${plato ? escapa(DATOS.com[cada[0]][0]) : '???'}</b><span class="rz rz${cada[1]}">${RAREZAS[cada[1]]}</span><small>${plato ? `Encontrado × ${plato}` : 'Sin encontrar'}</small></div>`;
       })
       .join('');
     platilloDyn.innerHTML = `<p class="centro">${cuentaId ? (mordidas ? '<b>Ya tomaste tu pedazo de hoy.</b> Vuelve mañana por otro.' : `<a class="btn grande verde-b" href="${CUAL}.html?accion=platillo&p=${CUAL}">Tomar un pedazo al azar</a>`) : '<a href="entrar.html">Entra</a> para tomar tu pedazo.'}</p><div class="caja"><h2>Colección de pedazos (${cuenta} de ${plato[1].length})</h2><div class="in"><div class="tarjetas">${texto}</div><p class="centro nota">Los pedazos más raros alimentan más y valen más en tu tienda. <a href="comedor.html">Ver las probabilidades</a>.</p></div></div>`;
@@ -428,6 +429,9 @@ export function pintaLasMordidas() {
   }
 }
 
+/* El nombre va a media frase («de una visita»), salvo que sea el de una cuenta. */
+const deQuien = regalo => (regalo.de === 'Una visita' ? 'una visita' : regalo.de);
+
 export function pintaDonaciones() {
   const donacionesDyn = busca('#donaciones-dyn');
   if (donacionesDyn) {
@@ -449,37 +453,19 @@ export function pintaDonaciones() {
       } catch (error) {}
     }
     const cuantos = (partida.clasico.donTomadas[claveDelDia()] || {}).n | 0;
-    const DONDE_CUELGA = [
-      [44, 8],
-      [24, 22],
-      [64, 20],
-      [10, 40],
-      [38, 36],
-      [60, 42],
-      [82, 38],
-      [22, 58],
-      [50, 56],
-      [74, 60],
-    ];
     const donados = arbol.filter(cada => queEs(cada.k).r);
-    let html = `<p class="centro">Puedes tomar hasta <b>5</b> objetos al día (llevas ${cuantos}). Lo que dones cuelga de las ramas para quien lo necesite.</p><div class="arbol-don">${donados
-      .slice(0, 10)
-      .map(
-        (cada, indice) =>
-          `<div class="cuelga" style="left:${DONDE_CUELGA[indice][0]}%;top:${DONDE_CUELGA[indice][1]}%;animation-delay:-${indice * 0.4}s"><a href="donaciones.html?accion=tomar&t=${cada.t}" title="${escapa(nombreDe(cada.k))} · de ${escapa(cada.de)}" aria-label="Tomar ${escapa(nombreDe(cada.k))}">${iconoDe(cada.k, 48)}</a></div>`,
-      )
-      .join('')}</div>`;
+    let html = `<p class="centro">Puedes tomar hasta <b>5</b> objetos al día (llevas ${cuantos}). Lo que dones se queda aquí para quien lo necesite.</p>`;
     html += donados.length
       ? `<div class="tarjetas">${donados
           .slice(0, 48)
           .map(
             cada =>
-              `<div class="tarjeta"><div class="marco-obj">${iconoDe(cada.k, 76)}</div><b>${escapa(nombreDe(cada.k))}</b><small>de ${escapa(cada.de)}</small><a class="btn chico verde-b" href="donaciones.html?accion=tomar&t=${cada.t}">Tomar</a></div>`,
+              `<div class="tarjeta de-objeto">${piezaDe(cada.k)}<b>${escapa(nombreDe(cada.k))}</b><small>de ${escapa(deQuien(cada))}</small><a class="btn chico verde-b" href="donaciones.html?accion=tomar&t=${cada.t}">Tomar</a></div>`,
           )
           .join('')}</div>`
       : vacio('plumas', 2, 'El árbol está vacío. ¡Sé la primera persona en donar!');
     const parte = todoLoQueTiene(partida).slice(0, 40);
-    html += `<div class="caja"><h2>Donar algo de tu mochila</h2><div class="in">${parte.length ? `<div class="tarjetas">${parte.map(cada => `<div class="tarjeta"><div class="marco-obj">${iconoDe(cada[0], 64)}</div><b>${escapa(nombreDe(cada[0]))}</b><small>× ${cada[1]}</small><a class="btn chico rosa" data-confirma="¿Donar ${escapa(nombreDe(cada[0]))}?" href="donaciones.html?accion=donar&k=${encodeURIComponent(cada[0])}">Donar</a></div>`).join('')}</div>` : vacioDibujado('mochila', 'Tu mochila está vacía.')}</div></div>`;
+    html += `<div class="caja"><h2>Donar algo de tu mochila</h2><div class="in">${parte.length ? `<div class="tarjetas">${parte.map(cada => `<div class="tarjeta de-objeto">${piezaDe(cada[0])}<b>${escapa(nombreDe(cada[0]))}</b><small>× ${cada[1]}</small><a class="btn chico rosa" data-confirma="¿Donar ${escapa(nombreDe(cada[0]))}?" href="donaciones.html?accion=donar&k=${encodeURIComponent(cada[0])}">Donar</a></div>`).join('')}</div>` : vacioDibujado('mochila', 'Tu mochila está vacía.')}</div></div>`;
     donacionesDyn.innerHTML = html;
   }
 }
@@ -605,6 +591,31 @@ export function pintaPinata() {
   }
 }
 
+/* Lo que pasa en el mes, con nombre completo: en los cuadros de un celular no cabe. Los días seguidos van juntos. */
+function agendaDelMes(porDia) {
+  const agenda = [];
+  porDia.forEach(({ dia, sucesos }) => {
+    sucesos
+      .filter(([tipo]) => tipo !== 'puesto')
+      .forEach(([tipo, nombre]) => {
+        const sigue = agenda.find(cada => cada.nombre === nombre && cada.hasta === dia - 1);
+        if (sigue) {
+          sigue.hasta = dia;
+        } else {
+          agenda.push({ tipo, nombre, desde: dia, hasta: dia });
+        }
+      });
+  });
+  return agenda.length
+    ? `<ul class="cal-agenda" aria-label="Lo que pasa este mes">${agenda
+        .map(
+          ({ tipo, nombre, desde, hasta }) =>
+            `<li class="cal-e e-${tipo}"><b>${desde === hasta ? `Día ${desde}` : `Del ${desde} al ${hasta}`}</b> ${escapa(nombre)}</li>`,
+        )
+        .join('')}</ul>`
+    : '';
+}
+
 export function pintaCalendario() {
   const calendarioDyn = busca('#calendario-dyn');
   if (calendarioDyn) {
@@ -629,6 +640,7 @@ export function pintaCalendario() {
     for (let cuenta = 0; cuenta < (primerDia.getDay() + 6) % 7; cuenta++) {
       html += '<span class="cal-c vacio"></span>';
     }
+    const porDia = [];
     for (let dia = 1; dia <= diasDelMes; dia++) {
       const mesYDia = `${suFiestas}-${fiestasDelMes(dia)}`;
       const lista = [];
@@ -673,8 +685,9 @@ export function pintaCalendario() {
       if (esteDia.getDay() === 0 || esteDia.getDay() === 6) {
         lista.push(['puesto', 'Puestos en la plaza']);
       }
-      html += `<div class="cal-c${`${esteDia.getFullYear()}-${esteDia.getMonth()}-${dia}` === hoy ? ' hoy' : ''}${lista.some(uno => uno[0] === 'fiesta') ? ' con-fiesta' : ''}" role="cell"><b>${dia}</b>${lista.map(uno => `<span class="cal-e e-${uno[0]}" title="${escapa(uno[1])}">${escapa(uno[1])}</span>`).join('')}</div>`;
+      porDia.push({ dia, sucesos: lista });
+      html += `<div class="cal-c${`${esteDia.getFullYear()}-${esteDia.getMonth()}-${dia}` === hoy ? ' cal-hoy' : ''}${lista.some(uno => uno[0] === 'fiesta') ? ' con-fiesta' : ''}" role="cell"><b>${dia}</b>${lista.map(uno => `<span class="cal-e e-${uno[0]}" title="${escapa(uno[1])}">${escapa(uno[1])}</span>`).join('')}</div>`;
     }
-    calendarioDyn.innerHTML = `${html}</div></div><p class="cal-ley mini centro"><span class="cal-e e-fiesta">Fiesta</span> <span class="cal-e e-cumple">Cumpleaños</span> <span class="cal-e e-cosecha">Cosecha</span> <span class="cal-e e-puesto">Puestos de fin de semana</span></p>`;
+    calendarioDyn.innerHTML = `${html}</div></div>${agendaDelMes(porDia)}<p class="cal-ley mini centro"><span class="cal-e e-fiesta">Fiesta</span> <span class="cal-e e-cumple">Cumpleaños</span> <span class="cal-e e-cosecha">Cosecha</span> <span class="cal-e e-puesto">Puestos de fin de semana</span></p>`;
   }
 }

@@ -6,7 +6,8 @@ import { busca, escapa } from '../nucleo/dom.js';
 import { enteroAlAzar, miles } from '../nucleo/numeros.js';
 import { conLugar, consulta, DATOS, dibujoDeTierra, PAGINA, TIERRAS } from '../nucleo/pagina.js';
 import { tieneLaClave } from '../nucleo/tablas.js';
-import { ganaUnaComida } from '../partida/objetos.js';
+import { vacioDibujado } from '../nucleo/vacios.js';
+import { ganaUnaComida, piezaCon } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
 
 const FAMILIAS = {
@@ -99,12 +100,13 @@ function enLaTienda(cual, familia) {
   const seColecciona = familia === 'rec';
   const enlace = accion => `curiosidades.html?ver=${familia}&accion=${accion}&k=${cual.id}`;
   const botones = [];
-  if (tengo) botones.push(`<small class="exist">Tienes ${seColecciona ? 'uno' : tengo}</small>`);
   if (tengo && !seColecciona) botones.push(`<a class="btn chico verde-b" href="${enlace('cosa_usa')}">Abrir</a>`);
   if (!tengo || !seColecciona) {
-    botones.push(`<a class="btn chico" href="${enlace('cosa_compra')}">Comprar · ${miles(cual.precio)} MP</a>`);
+    botones.push(`<a class="btn chico" href="${enlace('cosa_compra')}">Comprar</a>`);
   }
-  return `<div class="tarjeta cosa"><div class="marco-obj">${cual.dibujo}</div><b>${escapa(cual.nombre)}</b>${botones.join('')}</div>`;
+  const precio = `${miles(cual.precio)} MP`;
+  const dato = !tengo ? precio : seColecciona ? 'Ya está en tu repisa' : `${precio} · Tienes ${tengo}`;
+  return `<div class="tarjeta de-objeto cosa">${piezaCon(cual.dibujo)}<b>${escapa(cual.nombre)}</b><small>${dato}</small><div class="cosa-haz">${botones.join('')}</div></div>`;
 }
 
 function botonDeFamilia(familia, activa) {
@@ -114,6 +116,12 @@ function botonDeFamilia(familia, activa) {
 
 const COFRE_ABIERTO =
   '<figure class="premio22 cofre-cur"><img class="abre22" src="img/premios/cofre-abierto.webp" srcset="img/premios/cofre-abierto-2x.webp 2x" width="220" height="227" alt="El cofre del tesoro, abierto y lleno de monedas"></figure>';
+
+const SIN_VIAJES = vacioDibujado(
+  'nada',
+  'Todavía no visitas ninguna tierra. Cuando conozcas la primera, su postal te espera aquí.',
+  '<p><a class="btn verde-b" href="mapa.html">Elegir a dónde ir</a></p>',
+);
 
 export function pintaCuriosidades() {
   const lugar = busca('#curiosidades-dyn');
@@ -132,11 +140,7 @@ export function pintaCuriosidades() {
     .map(una => botonDeFamilia(una, familia))
     .join(
       '',
-    )}</nav><p class="centro"><b>${nombre}.</b> ${explica}${pedazos ? ` · Mapa del tesoro: ${pedazos} de 4 pedazos.` : ''}</p><div class="tarjetas">${enVenta
-    .map(cual => enLaTienda(cual, familia))
-    .join(
-      '',
-    )}</div><p class="centro mini">Las curiosidades se pagan con los Mitopuntos de tu bolsa. Tienes ${miles(partida.coins)}.</p>`;
+    )}</nav><p class="centro"><b>${nombre}.</b> ${explica}${pedazos ? ` · Mapa del tesoro: ${pedazos} de 4 pedazos.` : ''}</p>${enVenta.length ? `<div class="tarjetas">${enVenta.map(cual => enLaTienda(cual, familia)).join('')}</div>` : SIN_VIAJES}<p class="centro mini">Las curiosidades se pagan con los Mitopuntos de tu bolsa. Tienes ${miles(partida.coins)}.</p>`;
 }
 
 export function ponRecuerdosEnElPasaporte() {

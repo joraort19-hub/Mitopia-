@@ -107,7 +107,6 @@ export function cuentaSuHistoria(personaje) {
   const regalo = seConocen(personaje);
   const recuadro = ventana({
     titulo: personaje.nombre,
-    asoma: false,
     html: `<div class="pj"><div class="pj-escena">${suEscena(personaje)}</div><div class="pj-saludo">${laFigura(personaje, 256)}<p class="pj-dice">${escapa(personaje.dice)}</p></div><p class="pj-donde">${escapa(`Vive en ${personaje.lugar}`)}</p><p class="pj-historia">${escapa(personaje.historia)}</p>${regalo ? `<p class="pj-regalo"><img src="img/personajes/${personaje.id}-c.webp" width="64" height="64" alt="">${escapa(regalo)}</p>` : ''}${cuentaId ? '' : '<p class="pj-regalo">Con una cuenta, su calcomanía se queda contigo.</p>'}</div>`,
     botones: [
       { txt: `Ir ${alLugar(personaje.lugar)}`, cls: 'azul', href: personaje.pagina },

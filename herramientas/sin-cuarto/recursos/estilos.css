@@ -11,7 +11,6 @@
 .calle-de-los-vecinos .quien-recibe{position:absolute;left:42%;bottom:3%;width:23%;translate:-50%}
 .calle-de-los-vecinos .quien-recibe::before{content:"";position:absolute;left:16%;right:16%;bottom:2%;height:12%;border-radius:50%;background:radial-gradient(closest-side,#2b1a0a99,#2b1a0a00)}
 .calle-de-los-vecinos .quien-recibe img{position:relative}
-#casa-dyn .fila.centro{justify-content:center}
 #casa-dyn .marco-obj .ic{width:56px;height:56px}
 html:not(.quieto) .calle-de-los-vecinos .quien-recibe{animation:sale-a-recibirte .5s ease-out both}
 @keyframes sale-a-recibirte{from{opacity:0;transform:translateY(-14%) scale(.86)}}

@@ -144,7 +144,7 @@ table.tabla td.c{text-align:center}table.tabla td.n{text-align:right;font:600 .9
 .btn.azul,button.azul{background:linear-gradient(#8cc4ff,#2f7fe0);border-color:#1b56a8;color:#fff;text-shadow:0 1px 0 #0005}
 .btn.rosa,button.rosa{background:linear-gradient(#ffb3d6,#e8458b);border-color:#a8235e;color:#fff;text-shadow:0 1px 0 #0005}
 .btn.gris,button.gris,button:disabled{background:linear-gradient(#f2f2f2,#cfcfcf);border-color:#9a9a9a;color:#444;text-shadow:none}
-button:disabled{cursor:not-allowed;opacity:.7}
+button:disabled:disabled{cursor:not-allowed;opacity:.75;text-shadow:none;color:#444}
 .btn.chico,button.chico{font-size:.72rem;padding:2px 12px}.btn.grande,button.grande{font-size:1.15rem;padding:8px 20px}
 .fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.centro{text-align:center}.nota{font-size:.72rem;color:#666}
 input[type=text],input[type=password],input[type=number],input[type=search],select,textarea{font:.95rem var(--sans);border:2px solid #cfcfcf;border-radius:8px;padding:4px 8px;background:#fff;max-width:100%}
@@ -159,7 +159,6 @@ legend{font:600 .95rem var(--red);color:var(--titulo);padding:0 8px}
 .dlg-cab{position:relative;color:#fff;font:600 1.15rem var(--red);text-align:center;padding:8px 40px}
 .dlg-cab button{position:absolute;right:8px;top:7px;width:28px;height:28px;border-radius:50%;padding:0;background:#d8352f;border:2px solid #fff;color:#fff;font:700 .95rem var(--sans)}
 .dlg-cuerpo{padding:16px 20px;text-align:center}
-.dlg-cuerpo .marco-obj{width:84px;height:84px;margin:0 auto 8px;border:1px solid #ccc;border-radius:4px;display:grid;place-items:center;background:#fff}
 .dlg-pie{display:flex;gap:12px;padding:12px 16px}.dlg-pie>*{flex:1;font-size:.95rem;padding:8px}
 /* noticias (estilo de portal de fans) */
 .noticia{margin:0 -28px 20px}
@@ -297,28 +296,17 @@ body{color:var(--texto)}
 /* tarjetas: cinta de rareza, fondo por tipo, sellos */
 .tarjeta{background:var(--tarjeta);content-visibility:auto;contain-intrinsic-size:auto 190px;overflow:hidden}
 .tarjeta .marco-obj{border-radius:8px;border:2px solid #0000001a;position:relative}
-.tarjeta[data-t=com] .marco-obj,.dlg [data-t=com]{background:radial-gradient(circle at 50% 60%,#fff,#fff1d6)}.tarjeta[data-t=acc] .marco-obj{background:radial-gradient(circle at 50% 60%,#fff,#f1e9ff)}.tarjeta[data-t=pin] .marco-obj{background:radial-gradient(circle at 50% 60%,#fff,#dff3ff)}
 .tarjeta[data-rz]:before{content:"";position:absolute;left:-24px;top:8px;width:80px;height:16px;transform:rotate(-45deg);background:var(--rzc,#8a8a8a);box-shadow:0 2px 0 #0002;z-index:2}
 [data-rz="1"]{--rzc:#3fb34f}[data-rz="2"]{--rzc:#2f7fe0}[data-rz="3"]{--rzc:#9b30ff}[data-rz="4"]{--rzc:#ffb300}
-.tarjeta[data-rz="3"] .marco-obj{box-shadow:0 0 0 3px #fff,0 0 0 5px #c9a2ff;background:radial-gradient(circle,#fff 40%,#0000 41%),repeating-conic-gradient(#e9d8ff 0 12deg,#fff 12deg 24deg)}
-.tarjeta[data-rz="4"]{border-color:#e0a800}.tarjeta[data-rz="4"] .marco-obj{border:3px double #e0a800;background:radial-gradient(circle,#fff 40%,#0000 41%),repeating-conic-gradient(#ffe9a0 0 10deg,#fff 10deg 20deg);overflow:hidden}
-.tarjeta[data-rz="4"] .marco-obj:after{content:"";position:absolute;inset:-20% auto -20% -60%;width:40%;background:linear-gradient(90deg,#fff0,#ffffffd9,#fff0);transform:skewX(-20deg);animation:destello 3.2s ease-in-out infinite}
-@keyframes destello{0%,60%{transform:translateX(0) skewX(-20deg)}100%{transform:translateX(520%) skewX(-20deg)}}
-.tarjeta.agotado{opacity:1;filter:none}.tarjeta.agotado .marco-obj,.tarjeta.agotado b,.tarjeta.agotado .precio{opacity:.45;filter:grayscale(.8)}
+.tarjeta[data-rz="4"]{border-color:#e0a800}
+.tarjeta.agotado{opacity:1;filter:none}.tarjeta.agotado .pieza,.tarjeta.agotado b,.tarjeta.agotado .precio{opacity:.45;filter:grayscale(.8)}
 .tarjeta.agotado:after{content:"AGOTADO";position:absolute;left:50%;top:40px;transform:translate(-50%,0) rotate(-14deg);font:700 var(--t2) var(--red);color:#c0392b;border:3px double #c0392b;border-radius:4px;padding:0 8px;background:#ffffffd9;letter-spacing:1px;z-index:3}
 .tarjeta .sello{top:0;right:8px;background:#e8458b;border-radius:0;padding:4px 4px 12px;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);font-size:var(--t1);z-index:3}
 .tarjeta .ver{position:absolute;right:4px;bottom:4px;width:24px;height:24px;padding:0;border-radius:50%;background:#fff;border:2px solid var(--borde2);box-shadow:none;color:var(--borde);display:grid;place-items:center;z-index:3}
 .tarjeta .ver .ic{width:14px;height:14px}
 .cerca{width:256px;height:256px;max-width:100%;margin:0 auto;border-radius:16px;background:radial-gradient(circle,#fff,var(--tinte2));border:2px solid var(--borde2);display:grid;place-items:center}
 .ficha{font:var(--t2)/1.5 var(--comic);font-style:italic;color:#5a4a40}
-/* diálogos: tendera asomada, bolsa con sello, confeti */
 .dlg-caja{position:relative;overflow:visible}.dlg-cab{border-radius:10px 10px 0 0}.dlg-pie{border-radius:0 0 10px 10px}
-.asoma{position:absolute;left:16px;top:-62px;width:88px;height:64px;background:var(--ten) 0 0/500% auto no-repeat;background-position:75% 0;z-index:-1;animation:asoma .35s ease-out}
-@keyframes asoma{from{transform:translateY(40px)}}
-.bolsa{position:relative;width:104px;height:112px;margin:0 auto 8px;background:var(--borde);border-radius:8px 8px 16px 16px;display:grid;place-items:center;box-shadow:inset 0 -8px 0 #0002}
-.bolsa:before{content:"";position:absolute;left:28px;right:28px;top:-18px;height:24px;border:5px solid var(--titulo);border-bottom:0;border-radius:24px 24px 0 0}
-.bolsa i{width:40px;height:40px;background:#ffffffd9;-webkit-mask:var(--emb-i) center/contain no-repeat;mask:var(--emb-i) center/contain no-repeat}
-.bolsa .ico{position:absolute;top:-34px;left:50%;margin-left:-32px;filter:drop-shadow(0 2px 0 #0003)}
 .confeti{position:fixed;left:50%;top:38%;width:8px;height:8px;z-index:120;pointer-events:none;animation:confeti 1.1s steps(11) forwards}
 @keyframes confeti{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
 /* noticias y avisos */
@@ -327,15 +315,13 @@ body{color:var(--texto)}
 .noticia-cab img,.noticia-cab .mo{border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 3px var(--acento);background-color:var(--tinte1);flex:none}
 .verde,.azulito,.amarillito{position:relative;padding-left:48px}
 .verde:before,.azulito:before,.amarillito:before{content:"";position:absolute;left:12px;top:10px;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
-.azulito:has(>img):before,.azulito:has(>.ten):before{display:none}.azulito:has(>img),.azulito:has(>.ten){padding-left:16px}
-.estante:empty{display:none}
+.azulito:has(>img):before{display:none}.azulito:has(>img){padding-left:16px}
 .baldosa{border:4px solid #fff;border-radius:8px;box-shadow:0 0 0 1px #0003,0 4px 0 #0002;transition:transform .15s}.baldosa:nth-child(odd){transform:rotate(-1.5deg)}.baldosa:nth-child(even){transform:rotate(1.2deg)}.baldosa:hover{transform:rotate(0) scale(1.05)}
-.baldosa span{background:var(--borde);color:#fff;text-align:left;border-radius:0 0 12px 0;right:auto;padding:0 8px;font-family:var(--comic)}.baldosa small{color:#ffffffd9}
 /* separadores decorativos */
 .sep{height:16px;margin:16px 0;background:var(--borde2);-webkit-mask:var(--sep) 0 50%/48px 16px repeat-x;mask:var(--sep) 0 50%/48px 16px repeat-x}
 /* tablas: encabezado redondeado y papel rayado */
 table.tabla{border-radius:16px}table.tabla th{color:var(--sobre)}table.tabla th:first-child{border-radius:12px 0 0 0}table.tabla th:last-child{border-radius:0 12px 0 0}
-table.tabla td{background:repeating-linear-gradient(#fff 0 27px,#dfe8f5 27px 28px);border-top:0}table.tabla tr:nth-child(even) td{background:repeating-linear-gradient(var(--tinte1) 0 27px,#dfe8f5 27px 28px)}
+table.tabla td{background:#fff}table.tabla tr:nth-child(even) td{background:var(--tinte1)}
 .caja>h2{color:var(--sobre)}
 /* necesidades con icono y carita */
 .nec{display:grid;grid-template-columns:24px 1fr 24px;gap:8px;align-items:center;margin:0 0 8px}.nec .barra{margin:0;height:16px;border-radius:8px}.nec .ic{width:20px;height:20px;color:var(--c)}
@@ -364,10 +350,6 @@ img[data-criatura]:not([data-listo2]){background:radial-gradient(closest-side,#f
 .interior .letrero{position:relative;display:inline-block;font:700 var(--t4) var(--red);color:#fff8e0;background:repeating-linear-gradient(90deg,#9a6230 0 22px,#8a5528 22px 24px),#9a6230;border:3px solid #5a3414;border-radius:8px;padding:4px 24px;box-shadow:0 4px 0 #0003;text-shadow:0 2px 0 #5a3414;transform:rotate(-1.5deg);z-index:2}
 .interior .letrero:before,.interior .letrero:after{content:"";position:absolute;top:-19px;width:3px;height:16px;background:#5a3414}.interior .letrero:before{left:16px}.interior .letrero:after{right:16px}
 .interior .letrero.neon{background:#1b1035;border-color:#ff6fa5;color:#fff;text-shadow:0 0 6px #ff6fa5,0 0 14px #ff6fa5;box-shadow:0 0 0 3px #1b1035,0 0 16px #ff6fa599}
-.estante{display:flex;justify-content:center;gap:8px;margin:16px auto 0;padding:8px 16px 0;max-width:560px;min-height:64px;border-bottom:8px solid #8a5528;box-shadow:0 4px 0 #5a3414;position:relative;z-index:1}
-.estante .ico{filter:drop-shadow(0 2px 0 #0002)}.estante a{display:block;transition:transform .15s}.estante a:hover{transform:translateY(-4px)}
-.ten{position:relative;display:block;width:176px;height:176px;margin:8px auto -40px;background:var(--ten) 0 0/500% 100% no-repeat;background-position:calc(var(--k,3)*25%) 0;z-index:1}
-.ten.brinca{animation:brinca .5s ease-out 2}@keyframes brinca{50%{transform:translateY(-22px)}}
 .mostrador{position:relative;height:56px;margin:0 -16px;background:repeating-linear-gradient(90deg,#b97a3f 0 46px,#a56a33 46px 48px);border-top:6px solid #7a4a1e;z-index:2}
 .mostrador:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:#ffffff26}
 .interior .dice{position:relative;z-index:3;margin:-44px auto 16px;max-width:560px;background:#fff;border:2px solid var(--titulo);border-radius:16px;padding:4px 16px;font-size:var(--t2);font-weight:bold}
@@ -376,7 +358,6 @@ img[data-criatura]:not([data-listo2]){background:radial-gradient(closest-side,#f
 .int-boutique{--pared:#ffe3f0;--pared2:#ffd3e6;--piso:#e9b8cf}.int-boutique:before,.int-boutique:after{content:"";position:absolute;top:0;width:72px;height:70%;background:repeating-linear-gradient(90deg,#e8458b 0 10px,#cf306c 10px 20px);border-radius:0 0 60% 0;z-index:1}.int-boutique:after{right:0;border-radius:0 0 0 60%}.int-boutique:before{left:0}
 .int-bazar{--pared:#3a2466;--pared2:#44297a;--piso:#7a4a1e}.int-bazar:before{content:"";position:absolute;left:0;right:0;top:0;height:44px;background:radial-gradient(ellipse 60px 44px at 60px 0,#ff9f1c 98%,#0000) 0 0/120px 44px repeat-x,radial-gradient(ellipse 60px 34px at 60px 0,#c264d9 98%,#0000) 60px 0/120px 44px repeat-x}
 .int-bazar:after{content:"";position:absolute;right:24px;bottom:64px;width:72px;height:48px;background:#9a6230;border:3px solid #5a3414;border-radius:12px 12px 4px 4px;box-shadow:inset 0 14px 0 #b97a3f,-560px 0 0 -6px #9a6230;z-index:1}
-.int-bazar .estante:before,.int-bazar .estante:after{content:"";position:absolute;top:-40px;width:20px;height:32px;background:#ffd23f;border:3px solid #7a4a1e;border-radius:8px 8px 12px 12px;box-shadow:0 0 0 6px #ffd23f33}.int-bazar .estante:before{left:-8px}.int-bazar .estante:after{right:-8px}
 .int-pinceles{--pared:#e3f6ff;--pared2:#d3efff;--piso:#9fd0ff}.int-pinceles:after{content:"";position:absolute;left:24px;bottom:60px;width:40px;height:44px;background:#ff6fa5;border:3px solid var(--tinta);border-radius:4px 4px 8px 8px;box-shadow:52px 0 0 #ffd23f,52px 0 0 3px var(--tinta),104px 0 0 #3ecf8e,104px 0 0 3px var(--tinta);z-index:1}
 .int-banco{--pared:#f1e6d0;--pared2:#e8dabd;--piso:#b89a6a}
 .boveda{position:absolute;right:32px;top:72px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#c9ced6 0 16%,#8a93a0 17% 22%,#dfe4ea 23% 62%,#8a93a0 63% 70%,#b9c0ca 71%);border:4px solid #4a5360;z-index:1}
@@ -396,12 +377,7 @@ img[data-criatura]:not([data-listo2]){background:radial-gradient(closest-side,#f
 .feria{position:relative;width:300px;margin:0 auto;padding-bottom:56px}.feria:before{content:"";position:absolute;left:50%;bottom:0;width:120px;height:150px;margin-left:-60px;background:var(--borde);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);z-index:-1}
 .feria .rueda{box-shadow:0 0 0 8px #fff,0 0 0 12px var(--titulo);border-color:var(--titulo)}.feria .luces{position:absolute;inset:-14px -14px 42px;border-radius:50%;border:6px dotted #ffd23f;animation:late 1s steps(2) infinite;pointer-events:none}
 .rueda span .ic{display:block;margin:0 auto 2px;width:18px;height:18px}
-.arbol-don{position:relative;height:420px;margin:0 auto 16px;max-width:560px;background:var(--arbol) center bottom/contain no-repeat}
-.arbol-don .cuelga{position:absolute;width:64px;text-align:center;animation:mece 3s ease-in-out infinite alternate;transform-origin:50% -20px}.arbol-don .cuelga:before{content:"";position:absolute;left:50%;top:-20px;height:20px;border-left:2px solid var(--tinta)}
-.arbol-don .cuelga a{display:block;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:2px}@keyframes mece{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 .fuente-svg{display:block;width:280px;max-width:100%;margin:0 auto}
-.cuna{border-radius:16px 16px 8px 8px;background:linear-gradient(#fff 0 62%,#0000 62%),repeating-linear-gradient(90deg,var(--borde2) 0 6px,#fff 6px 20px);border-bottom:8px solid var(--borde)}
-.cuna .marco-obj{background:none;border:0;margin-bottom:-8px}
 .maquina{background:linear-gradient(var(--borde) 0 18px,#2a2440 18px);border:3px solid var(--titulo);border-radius:16px 16px 8px 8px;padding-top:24px;color:#fff}
 .maquina .marco-obj{border:4px solid #111;border-radius:12px;background:#000}.maquina b{color:#fff}.maquina small{color:#cfc8ff}
 .maquina:after{content:"";display:block;height:16px;margin:8px 16px 0;background:radial-gradient(circle at 20% 50%,#ff6fa5 0 5px,#0000 6px),radial-gradient(circle at 70% 50%,#ffd23f 0 4px,#0000 5px),radial-gradient(circle at 84% 50%,#3ecf8e 0 4px,#0000 5px)}
@@ -430,7 +406,7 @@ html.noche main{background-image:var(--emb),linear-gradient(var(--tinte1),var(--
 html.noche .jugador{background:linear-gradient(var(--tinte2),var(--tinte1))}html.noche .jugador .quien b,html.noche .titulo-pag h1{color:var(--titulo)}
 html.noche .caja,html.noche fieldset,html.noche .pildora,html.noche .mega,html.noche .interior .dice,html.noche .dlg-caja{background:var(--papel);color:var(--texto)}
 html.noche .tarjeta b,html.noche .tarjeta .precio,html.noche .titulo-pag p,html.noche .nota,html.noche .tarjeta small,html.noche .resumen,html.noche .mega a{color:var(--texto)}
-html.noche table.tabla td,html.noche table.tabla tr:nth-child(even) td{background:repeating-linear-gradient(var(--papel) 0 27px,#3a3566 27px 28px);color:var(--texto)}
+html.noche table.tabla td{background:var(--papel);color:var(--texto)}html.noche table.tabla tr:nth-child(even) td{background:color-mix(in srgb,var(--papel) 88%,#fff);color:var(--texto)}
 html.noche .tira{background:#231d44f2}html.noche input,html.noche select,html.noche textarea{background:#2a2450;color:#fff;border-color:#4a4380}
 html.noche .verde{background:#1f3a2a;color:#bfe8c8;border-color:#2f5a40}html.noche .verde b{color:#8ef0a8}html.noche .azulito{background:#1d2f4a;border-color:#2f4a70}html.noche .aviso{background:#3a3210;color:#ffe9a0}
 html.noche a{color:var(--borde)}html.noche .cielo:after{background:linear-gradient(180deg,#0000 55%,#0d0b1e99)}html.noche .logo small{background:#1d1838d9}
@@ -439,7 +415,7 @@ html.noche .mordida{background:var(--tinte1)}html.noche .interior{--pared:#2a245
 @media print{#sitio{border:0;box-shadow:none;max-width:none}.jugador,.ir-a,.tira,.busca,.sup,.esq,.btn,button,.volver{display:none!important}body{background:#fff!important}main{background:#fff!important;padding:0}
  table.tabla tr{break-inside:avoid;display:inline-block;width:48%;vertical-align:top;border:2px dashed #999;border-radius:12px;margin:1%}table.tabla td{background:#fff!important;display:block;border:0}.modelo img,.modelo .rot{min-width:0}.titulo-pag h1:after{content:" · Álbum de Mitopía"}}
 @media (max-width:820px){.estandarte{border-radius:0}.logo{width:190px;left:8px;top:36px;transform:none}.cr.c3{left:auto}#sitio>.esq{display:none}.interior{min-height:0}.boveda{right:8px;width:80px;height:80px}.pila{left:8px;width:56px}
- .libro-abierto{columns:1}.ten{width:136px;height:136px}.mesa-gigante{height:220px}.fiesta-hoy{bottom:48px}.int-boutique:before,.int-boutique:after{width:32px}.podio div{width:96px}}
+ .libro-abierto{columns:1}.mesa-gigante{height:220px}.fiesta-hoy{bottom:48px}.int-boutique:before,.int-boutique:after{width:32px}.podio div{width:96px}}
 /* ---------- añadidos v19: pie con criaturas dormidas, tarjetas ligeras, sueño ---------- */
 .duermen{display:flex;justify-content:center;gap:24px;margin:-48px 0 0;pointer-events:none}.duermen .mo{filter:drop-shadow(0 3px 0 #0002)}
 .tarjetas>.tarjeta{content-visibility:auto;contain-intrinsic-size:auto 176px}
@@ -452,7 +428,6 @@ details.modelo summary{cursor:pointer;font:600 var(--t2) var(--red);color:var(--
 html.noche .ir-a a{color:#3b2416}html.noche .sup a{color:#fff}html.noche .logo-svg{filter:drop-shadow(0 3px 0 #0006)}
 /* v19.1 · bebés asomándose en las cunas del Refugio */
 .bb{display:block;width:96px;aspect-ratio:1;margin:0 auto;background:var(--hoja) 0 0/300% 100% no-repeat;transition:transform .2s}
-.cuna:hover .bb,.cuna:focus .bb{background-position:100% 0;transform:translateY(-4px)}
 .cuna:nth-child(3n) .bb{background-position:50% 0}
 .mapa .en-escena{position:absolute;left:9%;bottom:7%;width:11%;min-width:56px;pointer-events:none;filter:drop-shadow(0 4px 0 #0003)}.mapa .en-escena img{width:100%;height:auto;display:block}
 
@@ -551,9 +526,8 @@ html.dens-lista .tarjeta .precio{grid-column:3;grid-row:1/4;transform:none}
 .tarjeta .precio:after{content:"";position:absolute;left:6px;bottom:100%;width:1px;height:10px;background:#8a5a00;transform:rotate(12deg);transform-origin:bottom}
 html.noche .tarjeta .precio{background:#3a3210;color:#ffe9a0}
 /* --- 59 · un solo sistema de insignias --- */
-.etiq,.ins{display:inline-block;font:700 .72rem var(--sans);letter-spacing:.4px;text-transform:uppercase;color:#fff;background:#3fb34f;border:1.5px solid #0003;border-radius:4px 8px 4px 8px;padding:1px 8px;vertical-align:1px}
-.ins.oferta,.etiq.oferta{background:#e8590c}.ins.ultimo{background:#b4321f}.ins.tuyo{background:#1c7ed6}.ins.raro,.etiq.rosa{background:#c2255c}
-.tarjeta .ins{position:absolute;top:4px;left:4px;z-index:2;transform:rotate(-6deg)}
+.etiq{display:inline-block;font:700 .72rem var(--sans);letter-spacing:.4px;text-transform:uppercase;color:#fff;background:#3fb34f;border:1.5px solid #0003;border-radius:4px 8px 4px 8px;padding:1px 8px;vertical-align:1px}
+.etiq.oferta{background:#e8590c}.etiq.rosa{background:#c2255c}
 /* --- 61 · avance como sendero con huellas --- */
 .nivel{position:relative;height:10px;background:repeating-linear-gradient(90deg,#e9dcc0 0 6px,#f6eedd 6px 10px);border-color:#cdbd9c;overflow:visible}
 .nivel i{display:block;height:100%;border-radius:5px;background:repeating-linear-gradient(90deg,var(--borde) 0 6px,var(--acento) 6px 10px);position:relative}
@@ -616,7 +590,7 @@ html.noche .mapa .niebla{background:radial-gradient(closest-side,#3a3a66f2 55%,#
 .heraldo-tuyo{border-style:double;border-width:4px}.heraldo-tuyo h2 .ic{width:20px;height:20px;vertical-align:-4px;margin-right:4px;background:currentColor}
 .heraldo-tuyo ul{margin:0;padding-left:20px;columns:2 260px;column-gap:24px}.heraldo-tuyo li{margin:0 0 4px;break-inside:avoid}
 /* --- 132 · pincelada del color junto al pincel --- */
-.tarjeta .trazo{position:absolute;right:6px;top:8px;width:34px;height:12px;background:var(--c);border-radius:60% 40% 50% 50%/70% 60% 40% 30%;transform:rotate(-14deg);box-shadow:inset 0 -3px 0 #0000001f,inset 0 2px 0 #ffffff59;z-index:2}
+.tarjeta .trazo{position:absolute;left:8px;top:10px;width:34px;height:12px;background:var(--c);border-radius:60% 40% 50% 50%/70% 60% 40% 30%;transform:rotate(-14deg);box-shadow:inset 0 -3px 0 #0000001f,inset 0 2px 0 #ffffff59;z-index:2}
 .tarjeta .trazo:after{content:"";position:absolute;right:-5px;top:3px;width:8px;height:5px;border-radius:50%;background:var(--c)}
 /* --- 38, 180 · voz de la tendera y vitrina del día --- */
 .voz{background:var(--tinte1);border-radius:12px 12px 12px 2px;padding:8px 12px;margin:8px 0 0;font-family:var(--comic);text-align:left}
@@ -632,19 +606,13 @@ html.noche .mapa .niebla{background:radial-gradient(closest-side,#3a3a66f2 55%,#
 html.noche .interior:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(circle at 16% 64%,#ffd98a66 0,#ffb84d26 14%,#0000 30%),radial-gradient(circle at 50% 0,#ffe9a02e,#0000 50%)}
 html.noche .interior:not(.int-carreta) .mostrador:after{content:"";position:absolute;left:12%;bottom:100%;width:16px;height:24px;border-radius:5px 5px 3px 3px;background:radial-gradient(circle at 50% 55%,#fff6c9,#ffb84d 60%,#8a5a00);border:2px solid #3b2416;box-shadow:0 0 18px 6px #ffcf7066}
 /* --- 193–200 · lugares con escena propia (decoración alrededor de lo que ya hay) --- */
-body[data-pagina=fuente] main:before{position:static!important;display:block;margin:0 auto -8px}body[data-pagina=fuente] main:before,.tema-pinceles .interior:after{content:"";position:absolute;left:6%;bottom:30%;width:72px;height:120px;pointer-events:none;background:conic-gradient(from 200deg at 50% 100%,#ff6b6b99,#ffd43b99,#69db7c99,#4dabf799,#9775fa99,#0000 42%);clip-path:polygon(50% 100%,0 0,100% 0);filter:blur(1px);transform-origin:50% 100%}
-@keyframes chorro{50%{transform:scaleY(1.12) rotate(2deg)}}html:not(.quieto) body[data-pagina=fuente] main:before{animation:chorro 2.2s ease-in-out infinite}
-body[data-pagina=visitas] .caja{background-image:repeating-linear-gradient(#0000 0 27px,#9ec5ee66 27px 28px);border-left:6px double #d9482f66}
-body[data-pagina=visitas] main:before{content:"";display:block;width:44px;height:44px;margin:0 0 -8px auto;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 50% 30%,#3b2416 0 9px,#0000 10px),radial-gradient(circle at 50% 70%,#2b2b52 0 18px,#0000 19px)}
+.tema-pinceles .interior:after{content:"";position:absolute;left:6%;bottom:30%;width:72px;height:120px;pointer-events:none;background:conic-gradient(from 200deg at 50% 100%,#ff6b6b99,#ffd43b99,#69db7c99,#4dabf799,#9775fa99,#0000 42%);clip-path:polygon(50% 100%,0 0,100% 0);filter:blur(1px);transform-origin:50% 100%}
 body[data-pagina=noticias] .noticia:first-of-type .noticia-cab{font-size:1.15em;border-bottom:4px double #fff}
 body[data-pagina=noticias] main>.caja:first-of-type{border-style:double;border-width:6px}
 body[data-pagina=donaciones] .interior:after,body[data-pagina=regalo] .interior:after{content:"";position:absolute;right:8%;top:16%;width:16px;height:44px;border-radius:2px 2px 8px 8px;background:var(--cinta,#ff6fa5);box-shadow:26px 10px 0 #ffd23f,54px -4px 0 #4dabf7;transform:rotate(6deg);pointer-events:none}
 html.est-otono body[data-pagina=donaciones] .interior,html.est-otono body[data-pagina=regalo] .interior{--pared:#ffe8cc;--pared2:#ffd8a8}html.est-invierno body[data-pagina=donaciones] .interior,html.est-invierno body[data-pagina=regalo] .interior{--pared:#edf6ff;--pared2:#dcebfb}
 body[data-pagina=rueda] .interior{background-image:linear-gradient(#0000 0 68%,var(--piso,#c99a5b) 68%),repeating-linear-gradient(90deg,#ff6b6b33 0 40px,#fff3 40px 80px),repeating-linear-gradient(90deg,var(--pared,#fff3dc) 0 40px,var(--pared2,#ffe9c4) 40px 80px)}
 html.noche body[data-pagina=rueda] .interior .letrero,html.noche body[data-pagina=juegos] .interior .letrero{box-shadow:0 0 12px #ffd23f,0 0 28px #ff6fa5}
-body[data-pagina=adoptar] .tarjeta .marco-obj{border-radius:8px 8px 40% 40%;border:3px solid #c99a5b;border-top-width:6px;background:#fff8e6}
-.tema-banco .tabla{background:repeating-linear-gradient(#fff 0 27px,#e7f5ff 27px 28px);border-left:8px solid #1c7ed6}
-body[data-pagina=comedor] .tarjeta:before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:6px;background:repeating-linear-gradient(#c99a5b 0 3px,#0000 3px 12px);border-left:2px solid #c99a5b;border-right:2px solid #c99a5b;opacity:.6;pointer-events:none}
 body[data-pagina=juegos] .tarjeta{border-top:10px solid #3b2416;border-radius:16px 16px 8px 8px}
 body[data-pagina=juegos] .tarjeta:after{content:"";position:absolute;top:-8px;left:50%;width:36px;height:6px;margin-left:-20px;border-radius:3px;background:repeating-linear-gradient(90deg,#ff6b6b 0 8px,#ffd43b 8px 16px,#69db7c 16px 24px,#4dabf7 24px 36px)}
 @keyframes luces{50%{filter:hue-rotate(90deg)}}html:not(.quieto) body[data-pagina=juegos] .tarjeta:hover:after{animation:luces .5s steps(2) infinite}
@@ -658,7 +626,7 @@ html.noche .encargo,html.noche #ambulante,html.noche .rec-caja{background:#2c285
 #recorrido{margin:0 0 16px}.rec-caja{display:flex;gap:16px;align-items:center;background:#e7f5ff;border:3px solid #1c7ed6;border-radius:16px;padding:12px 16px;box-shadow:var(--sombra-b)}
 .rec-caja h3{margin:0 0 4px;font:700 1.15rem var(--red)}.rec-caja h3 .ic{width:20px;height:20px;vertical-align:-3px}.rec-caja p{margin:0 0 8px}
 .rec-pasos i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#a5d8ff;margin-right:8px}.rec-pasos i.aqui{background:#1c7ed6;transform:scale(1.3)}
-@media (max-width:600px){.rec-caja{flex-direction:column;text-align:center}.rec-caja .fila{justify-content:center}}@keyframes titila{50%{opacity:.6}}html:not(.quieto) .const.si circle:nth-child(odd){animation:titila 3s ease-in-out infinite}
+@media (max-width:600px){.rec-caja{flex-direction:column;text-align:center}.rec-caja .fila{justify-content:center}}@keyframes titila{50%{opacity:.6}}html:not(.quieto) .const-si circle:nth-child(odd){animation:titila 3s ease-in-out infinite}
 .conviven .ic{width:16px;height:16px;vertical-align:-2px;background:#e64980}
 @keyframes t-saludar{20%,60%{transform:rotate(-10deg)}40%,80%{transform:rotate(10deg)}}@keyframes t-girar{to{transform:rotate(360deg)}}@keyframes t-bailar{25%{transform:translateX(-10px) rotate(-6deg)}50%{transform:translateY(-12px)}75%{transform:translateX(10px) rotate(6deg)}}
 img.t-saludar{animation:t-saludar .9s}img.t-girar{animation:t-girar .8s ease-in-out}img.t-bailar{animation:t-bailar .8s 2}
@@ -688,11 +656,6 @@ html.noche .marco-nat.rama{background:#0f1f1a}html.noche .marco-nat.roca{backgro
 .interior .ventana:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000 calc(50% - 2px),#8a5528 calc(50% - 2px) calc(50% + 2px),#0000 calc(50% + 2px)),linear-gradient(#0000 calc(50% - 2px),#8a5528 calc(50% - 2px) calc(50% + 2px),#0000 calc(50% + 2px))}
 .interior .ventana.isla{background-image:url(img/isla.webp);background-size:260%;background-position:50% 30%}
 @media (max-width:600px){.interior .ventana{width:64px;height:48px;top:40px;left:8px}}
-@keyframes abre-caja{0%{transform:scale(.3) translateY(30px);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:none}}@keyframes tapa{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-46px) rotate(-24deg);opacity:0}}
-.dlg-cuerpo.comprado .marco-obj{position:relative;overflow:visible}
-html:not(.quieto) .dlg-cuerpo.comprado .marco-obj .ico{animation:abre-caja .6s .25s both}
-.dlg-cuerpo.comprado .marco-obj:before{content:"";position:absolute;left:-6px;right:-6px;top:-10px;height:22px;z-index:3;border:3px solid #3b2416;border-radius:6px;background:var(--borde) linear-gradient(90deg,#0000 calc(50% - 7px),#ffd23f calc(50% - 7px) calc(50% + 7px),#0000 calc(50% + 7px));pointer-events:none;opacity:0}
-html:not(.quieto) .dlg-cuerpo.comprado .marco-obj:before{animation:tapa .55s ease-in both;opacity:1}
 @keyframes golpe{25%{transform:rotate(16deg)}60%{transform:rotate(-12deg)}100%{transform:none}}
 .aviso.con-dibujo{padding-left:64px;min-height:44px}.aviso.con-dibujo:before{display:none}.aviso.con-dibujo .mo{position:absolute;left:10px;top:50%;transform:translateY(-50%)}html.noche body[data-pagina=guia] main ol>li{background:#231f44}
 /* 70 · enciclopedia como cartas coleccionables */
@@ -710,9 +673,6 @@ body[data-pagina=regalo] .interior .mostrador{opacity:.85}
 #arranque{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#fff8e6;transition:opacity .5s}#arranque.fin{opacity:0;pointer-events:none}
 #arranque svg{width:min(80vw,520px)}#arranque text{font:700 2.2rem Fredoka,sans-serif;fill:#ff6fa5;fill-opacity:0;stroke:#3b2416;stroke-width:3;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;animation:traza 1.2s ease-out forwards,rellena .4s 1s forwards}
 @keyframes traza{to{stroke-dashoffset:0}}@keyframes rellena{to{fill-opacity:1}}
-#estante a{position:relative}.etq-p{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:12px;background:#fff6d4;border:1.5px solid #c9a227;border-radius:3px;padding:0 4px;font:700 .72rem/1.4 var(--red);color:#3b2416;white-space:nowrap;z-index:2}
-.deco-ran{position:absolute;width:44px;height:44px;opacity:.16;pointer-events:none;z-index:0;background:var(--titulo)}.deco-ran.d1{right:26px;top:56px;transform:rotate(12deg)}.deco-ran.d2{right:92px;top:112px;width:30px;height:30px;transform:rotate(-14deg)}.deco-ran.d3{left:140px;top:70px;width:34px;height:34px;transform:rotate(-8deg)}
-.ico.vuela{position:fixed;z-index:200;transition:transform .6s cubic-bezier(.5,-.3,.7,1),opacity .6s;pointer-events:none}
 /* 72 · icono de ranura; 134 · marca y número de colección */
 .tarjeta small .ic{width:12px;height:12px;vertical-align:-2px;margin-right:4px;background:currentColor}
 .tarjeta .serie{display:block;font:700 .72rem var(--sans);color:#8a5a00}.tarjeta .serie i{display:inline-block;width:9px;height:9px;margin-right:4px;border:1.5px solid #8a5a00;border-radius:50%;box-shadow:inset 0 0 0 1.5px #fff6d4,inset 0 0 0 4px #c9a227;vertical-align:-1px}
@@ -725,15 +685,6 @@ html.noche .tarjeta .serie{color:#ffd66b}html.dens-compacta .tarjeta .serie{disp
  body[data-pagina=portada] main>.noticia:first-of-type .noticia-cab h3{font-size:1.5rem}body[data-pagina=portada] main>.noticia:first-of-type .noticia-cuerpo{font-size:1.15rem}
  body[data-pagina=portada] main>.noticia~.noticia{display:inline-block;width:calc(50% - 10px);vertical-align:top;margin-right:12px}body[data-pagina=portada] main>.noticia~.noticia~.noticia{margin-right:0}
  body[data-pagina=portada] main>.noticia~.noticia .noticia-cuerpo{columns:auto;max-height:230px;overflow:hidden;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}}
-/* 130 · cada comida en su vajilla; 133 · legendarios con fondo de escena; 188 · mercado por puestos con toldo */
-.tarjeta[data-t=com] .marco-obj{background:radial-gradient(ellipse 44% 13% at 50% 86%,#fff 0 78%,#cfd8e3 80% 96%,#0000 98%),#fff7ea}
-.tarjeta[data-t=com]:nth-child(4n+2) .marco-obj{background:radial-gradient(ellipse 38% 22% at 50% 84%,#e0a070 0 70%,#b0713a 72% 96%,#0000 98%),#fff7ea}
-.tarjeta[data-t=com]:nth-child(4n+3) .marco-obj{background:radial-gradient(ellipse 46% 12% at 50% 87%,#8bd17c 0 80%,#4a9a48 82% 96%,#0000 98%),#fff7ea}
-.tarjeta[data-t=com]:nth-child(4n) .marco-obj{background:radial-gradient(ellipse 40% 15% at 50% 86%,#c97b4a 0 74%,#8a4a1e 76% 96%,#0000 98%),#fff7ea}
-.tarjeta[data-rz="4"] .marco-obj{background:radial-gradient(circle at 50% 110%,#ffe9a0 0 30%,#0000 31%),repeating-conic-gradient(from 0deg at 50% 100%,#fff6d4 0 12deg,#ffe9a0 12deg 24deg);border:2px solid #c9a227}
-body[data-pagina=mercado] .tarjetas>.tarjeta{border-top:0;padding-top:20px}
-body[data-pagina=mercado] .tarjetas>.tarjeta>.ins{top:18px}
-body[data-pagina=mercado] .tarjetas>.tarjeta:after{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:16px;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,var(--toldo,#e8590c) 0 14px,#fff 14px 28px);border:2px solid #3b241655;box-shadow:0 3px 0 #3b24161f}
 body[data-pagina=mercado] .tarjetas>.tarjeta:nth-child(4n+2){--toldo:#2f9e44}body[data-pagina=mercado] .tarjetas>.tarjeta:nth-child(4n+3){--toldo:#1c7ed6}body[data-pagina=mercado] .tarjetas>.tarjeta:nth-child(4n){--toldo:#c2255c}
 
 /* --- octava capa: 129 comida en tres estados, 127 motivo regional, 136 objetos de temporada --- */
@@ -743,14 +694,6 @@ body[data-pagina=mercado] .tarjetas>.tarjeta:nth-child(4n+2){--toldo:#2f9e44}bod
 .come .ico{-webkit-mask:radial-gradient(circle,#000 0 70%,#0000 72%) 100% 0/22px 22px no-repeat,linear-gradient(#000,#000);mask:radial-gradient(circle,#000 0 70%,#0000 72%) 100% 0/22px 22px no-repeat,linear-gradient(#000,#000);-webkit-mask-composite:xor;mask-composite:exclude;animation:muerde 2.4s forwards}
 .come .migas-c{position:absolute;inset:0;background:radial-gradient(3px 3px at 30% 78%,#c99a5b 98%,#0000),radial-gradient(2.5px 2.5px at 52% 86%,#b0713a 98%,#0000),radial-gradient(3px 2.5px at 70% 76%,#c99a5b 98%,#0000),radial-gradient(2px 2px at 44% 68%,#e0b47a 98%,#0000),radial-gradient(2px 2px at 62% 64%,#b0713a 98%,#0000);opacity:0;animation:migas 2.4s forwards}
 html.quieto .come .ico{animation:none;opacity:0}html.quieto .come .migas-c{animation:none;opacity:1}
-body[data-motivo] .tarjeta[data-tienda^="r:"] .marco-obj{border:0;box-shadow:0 0 0 2px #fff,0 0 0 8px var(--tinte2);outline:2px solid var(--borde2);outline-offset:6px}
-body[data-motivo=grecas] .tarjeta[data-tienda^="r:"] .marco-obj{box-shadow:0 0 0 2px #fff;border:6px solid;border-image:repeating-linear-gradient(90deg,var(--borde) 0 6px,var(--tinte2) 6px 9px,var(--borde) 9px 12px,#fff 12px 18px) 6}
-body[data-motivo=olas] .tarjeta[data-tienda^="r:"] .marco-obj{box-shadow:0 0 0 2px #fff;border:6px solid;border-image:repeating-radial-gradient(circle at 50% 120%,var(--borde) 0 3px,#fff 3px 6px,var(--tinte2) 6px 9px) 6}
-body[data-motivo=copos] .tarjeta[data-tienda^="r:"] .marco-obj{box-shadow:0 0 0 2px #fff;border:6px solid;border-image:repeating-conic-gradient(var(--borde) 0 15deg,#fff 15deg 45deg) 6}
-body[data-motivo=hojas] .tarjeta[data-tienda^="r:"] .marco-obj{box-shadow:0 0 0 2px #fff;border:6px solid;border-image:repeating-linear-gradient(45deg,var(--borde) 0 5px,#fff 5px 8px,var(--tinte2) 8px 13px,#fff 13px 16px) 6}
-html.est-invierno .tarjeta.comprable .marco-obj:after,html.est-invierno #estante a:after{content:"";position:absolute;left:8%;right:8%;top:-3px;height:9px;border-radius:8px 8px 50% 50%;background:#fff;box-shadow:0 1px 0 #cfe3f5;z-index:2;pointer-events:none;opacity:.95;inset-block-end:auto;width:auto;transform:none;animation:none}
-html.est-primavera .tarjeta.comprable .marco-obj:after{content:"";position:absolute;right:3px;top:3px;left:auto;bottom:auto;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#ffd43b 0 30%,#ff8fab 32% 100%);z-index:2;pointer-events:none;transform:none;animation:none}
-html.est-otono .tarjeta.comprable .marco-obj:after{content:"";position:absolute;right:3px;top:3px;left:auto;bottom:auto;width:13px;height:10px;border-radius:0 100% 0 100%;background:#e8590c;z-index:2;pointer-events:none;transform:rotate(-20deg);animation:none}
 
 /* --- novena capa --- */
 .cerca-v{display:grid;place-items:center;margin:0 auto 8px;width:256px;max-width:100%;background:radial-gradient(circle,#fff 40%,#fff6d4);border:3px solid #3b2416;border-radius:16px;box-shadow:var(--sombra-b)}.cerca-v svg{display:block;max-width:100%;height:auto}
@@ -760,19 +703,10 @@ html.est-otono .tarjeta.comprable .marco-obj:after{content:"";position:absolute;
 @keyframes cae-estrella{from{transform:translate(0,0);opacity:0}15%{opacity:1}to{transform:translate(-220px,170px);opacity:0}}
 .suceso-luz{position:absolute;right:8%;top:6%;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #fff8,60px 20px 0 0 #fff,-140px 10px 0 0 #ffe9a0,-320px 34px 0 0 #fff,-520px 6px 0 0 #ffe9a0;z-index:2;pointer-events:none;animation:cae-estrella 2.6s linear infinite}
 body[data-suceso] .estandarte .cielo{filter:saturate(1.15) brightness(.96)}
-.tarjeta[data-v] .marco-obj{background:radial-gradient(ellipse 44% 13% at 50% 86%,#fff 0 78%,#cfd8e3 80% 96%,#0000 98%),#fff7ea!important}
-.tarjeta[data-v=cuenco] .marco-obj{background:radial-gradient(ellipse 38% 22% at 50% 84%,#e0a070 0 70%,#b0713a 72% 96%,#0000 98%),#fff7ea!important}
-.tarjeta[data-v=hoja] .marco-obj{background:radial-gradient(ellipse 46% 12% at 50% 87%,#8bd17c 0 80%,#4a9a48 82% 96%,#0000 98%),#fff7ea!important}
-.tarjeta[data-v=jarrito] .marco-obj{background:radial-gradient(ellipse 40% 15% at 50% 86%,#c97b4a 0 74%,#8a4a1e 76% 96%,#0000 98%),#fff7ea!important}
 /* 64 · colores para daltonismo: el verde y el rojo de «bien / mal» pasan a azul y naranja, y además se distinguen por forma */
 html.dalton .btn.verde-b,html.dalton button.verde-b{background-color:#1c6fd6;border-color:#0b3d91}html.dalton .aviso.mal{background:#fff0d9;border-color:#d9730d;border-style:dashed;border-width:3px}
 html.dalton .verde{background:#e3efff;border-color:#1c6fd6}html.dalton .rz1{background:#1c6fd6}html.dalton .medalla.ganada{border-style:double;border-width:4px}
 html.dalton .tarjeta.agotado{background-image:repeating-linear-gradient(45deg,#0000 0 8px,#3b241614 8px 10px)}html.dalton .ya-vi{background:#1c6fd6}html.dalton .necesidad{color:#a84300;text-decoration:underline wavy}
-/* 135 · el empaque cambia con la tienda: canasta, bolsa, cofre, tubo */
-.tema-mercado .dlg-cuerpo.comprado .marco-obj:before{border-radius:50% 50% 6px 6px;background:repeating-linear-gradient(90deg,#c99a5b 0 6px,#a8763a 6px 12px);height:26px}
-.tema-boutique .dlg-cuerpo.comprado .marco-obj:before{border-radius:6px 6px 0 0;height:18px;background:var(--borde);box-shadow:inset 0 -5px 0 #fff6}.tema-boutique .dlg-cuerpo.comprado .marco-obj:after{content:"";position:absolute;left:30%;right:30%;top:-24px;height:18px;border:3px solid #3b2416;border-bottom:0;border-radius:50% 50% 0 0;z-index:3;opacity:.9;inset-block-end:auto;background:none;filter:none;width:auto;animation:none;transform:none}
-.tema-bazar .dlg-cuerpo.comprado .marco-obj:before{border-radius:22px 22px 4px 4px;height:30px;background:#8a5528 linear-gradient(90deg,#0000 calc(50% - 5px),#ffd23f calc(50% - 5px) calc(50% + 5px),#0000 calc(50% + 5px))}
-.tema-pinceles .dlg-cuerpo.comprado .marco-obj:before{left:30%;right:30%;top:-16px;height:30px;border-radius:8px 8px 2px 2px;background:linear-gradient(#fff 0 30%,var(--borde) 30%)}
 /* 182 · la pared de cada tienda regional lleva el motivo de su región */
 body[data-motivo=grecas] .interior{background-image:linear-gradient(#0000 0 68%,var(--piso,#c99a5b) 68%),repeating-linear-gradient(90deg,#3b241614 0 8px,#0000 8px 16px,#3b241614 16px 20px,#0000 20px 40px),repeating-linear-gradient(90deg,var(--pared,#fff3dc) 0 40px,var(--pared2,#ffe9c4) 40px 80px)}
 body[data-motivo=olas] .interior{background-image:linear-gradient(#0000 0 68%,var(--piso,#c99a5b) 68%),repeating-radial-gradient(circle at 20px 0,#1c7ed61f 0 4px,#0000 4px 18px),repeating-linear-gradient(90deg,var(--pared,#e7f5ff) 0 40px,var(--pared2,#d0ebff) 40px 80px)}
@@ -781,7 +715,6 @@ body[data-motivo=hojas] .interior{background-image:linear-gradient(#0000 0 68%,v
 #criatura-dyn{min-height:560px}
 
 /* --- décima capa --- */
-.ten,.asoma{background-size:800% 100%}.ten{background-position:calc(var(--k,3)*14.2857%) 0}.asoma{background-size:800% auto;background-position:42.857% 0}
 .pano{margin:0 0 16px;border:3px solid var(--borde);border-radius:12px;overflow:hidden;background:#fffaf0}.pano summary{cursor:pointer;padding:8px 12px;font:700 .95rem var(--red);color:var(--titulo)}.pano summary .ic{width:18px;height:18px;vertical-align:-3px;background:currentColor}
 html.noche .pano{background:#231f44}
 .pano-v{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;border-top:3px solid var(--borde)}
@@ -835,9 +768,6 @@ input[type=file]{min-height:26px}
 @keyframes isla-anda{0%{left:var(--x0);top:var(--y0)}100%{left:var(--x1);top:var(--y1)}}
 @media(max-width:560px){.rot-isla{display:block}.isla-m .estado-t{display:none}.isla-m.zoom .rot-isla{display:none}.isla-m.zoom .estado-t{display:block}.mir-islas{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){.fruto,.liston,.animalito,.rincon{animation:none}.rincon{opacity:.5}}
-.cosa .marco-obj svg{width:64px;height:64px;display:block;margin:auto;filter:drop-shadow(2px 3px 0 #3b241626)}
-.cosa small{display:block;line-height:1.3}
-.cosa .btn{margin-top:4px}
 .pegadas,.repisa,.jardin-deco{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-end;margin:8px 0}
 .pegadas i,.repisa i,.jardin-deco i{display:block;width:44px;height:44px;line-height:0}
 .pegadas i:nth-child(odd){transform:rotate(-8deg)}
@@ -869,8 +799,6 @@ html.acento-p body{--acento:var(--acento-p)}
 #menu a:hover .ic,#abajo a:hover .ic,.pildora:hover .ic{animation:ic-gesto .5s ease-in-out}
 .quieto #menu a:hover .ic,.quieto #abajo a:hover .ic,.quieto .pildora:hover .ic{animation:none}
 .vista-r{position:absolute;z-index:60;width:190px;background:#fffaf0;color:#3b2416;border:3px solid #3b2416;border-radius:14px;padding:12px;box-shadow:4px 5px 0 #3b241633;text-align:center;pointer-events:none;animation:vr-sale .16s ease-out}
-.vista-r .vr-ico{display:grid;place-items:center;height:96px;overflow:hidden}
-.vista-r .vr-ico>*{transform:scale(1.22);transform-origin:50% 50%}
 .vista-r b{display:block;font:700 .95rem/1.25 var(--red)}
 .vista-r small{display:block;font-size:.72rem;line-height:1.35}
 .vista-r .precio{position:static;display:inline-block;margin:4px 0 2px;transform:none}
@@ -966,12 +894,11 @@ html.acento-p body{--acento:var(--acento-p)}
 .tema-d-escudos{--borde:#3077b0;--borde2:#a7d6fb;--tinte1:#f3f9fe;--tinte2:#fcf8e8;--acento:#ffd23f;--titulo:#204c6f}html.noche .tema-d-escudos{--borde:#63b5f8;--borde2:#2b5b82;--tinte1:#14232e;--tinte2:#182d3f;--acento:#ffd23f;--titulo:#cee8fd}
 .tema-d-desierto{--borde:#9d6a24;--borde2:#ffd8a3;--tinte1:#fefaf3;--tinte2:#e8f3fc;--acento:#4dabf7;--titulo:#6f4d20}html.noche .tema-d-desierto{--borde:#ffba5c;--borde2:#825d2b;--tinte1:#2e2314;--tinte2:#3f2e18;--acento:#4dabf7;--titulo:#ffe9cc}
 .tema-d-nevada{--borde:#3077b0;--borde2:#a7d6fb;--tinte1:#f3f9fe;--tinte2:#fcf8e8;--acento:#ffd23f;--titulo:#204c6f}html.noche .tema-d-nevada{--borde:#63b5f8;--borde2:#2b5b82;--tinte1:#14232e;--tinte2:#182d3f;--acento:#ffd23f;--titulo:#cee8fd}
-/* v22.1 cunas */.cuna b,.cuna small{position:relative;z-index:1;color:#4a3552;text-shadow:0 1px 0 #fff}.cuna b{display:block;margin-top:12px}
 
 /* v22.3 · legibilidad: contraste de los textos de día y de noche */
 :root{--contorno:0 1px 0 rgba(30,18,60,.85),1px 0 0 rgba(30,18,60,.45),-1px 0 0 rgba(30,18,60,.45),0 -1px 0 rgba(30,18,60,.35),0 0 3px rgba(30,18,60,.6)}
-.caja>h2,table.tabla th,.noticia-cab,.baldosa span,.pie-applet,.tira .mega h4,button.verde-b,button.azul,.pags a,.pags i,.ins,.etiq{text-shadow:var(--contorno)}
-html.noche .caja>h2,html.noche table.tabla th,html.noche .noticia-cab,html.noche .baldosa span,html.noche .pie-applet,html.noche .tira .mega h4{background-color:color-mix(in srgb,var(--borde) 58%,#120b2c)}
+.caja>h2,table.tabla th,.noticia-cab,.pie-applet,.tira .mega h4,button.verde-b,button.azul,.pags a,.pags i,.etiq{text-shadow:var(--contorno)}
+html.noche .caja>h2,html.noche table.tabla th,html.noche .noticia-cab,html.noche .pie-applet,html.noche .tira .mega h4{background-color:color-mix(in srgb,var(--borde) 58%,#120b2c)}
 .pags a,html.noche .pags a,.pags i{color:#fff}
 .ir-a a[aria-current="page"],html.noche .ir-a a[aria-current="page"]{color:#fff!important;background:#5b3d00}
 html.noche .ir-a a{color:#3d2a00}
@@ -982,10 +909,6 @@ footer a,html.noche footer a{color:#fff}
 footer .copy{color:#efedf6}
 footer input,footer select{background:#716b84}
 footer input::placeholder{color:#f1eff7}
-html.noche .tarjeta.cuna b,html.noche .tarjeta.cuna small{color:#2b2350;text-shadow:0 1px 0 #fff}
-html.noche .estante .ico{filter:drop-shadow(0 0 2px #fffd) drop-shadow(0 0 5px #fff8)}
-.cuna b{display:inline-block;background:#fff;border:2px solid var(--borde2);border-radius:10px;padding:1px 10px;margin-top:10px}
-.cuna small{display:inline-block;background:#fffffff2;border-radius:8px;padding:0 7px;margin:3px 4px 0;line-height:1.35}
 footer .copy{margin-bottom:40px}
 html.noche a{color:color-mix(in srgb,var(--borde) 78%,#fff)}
 html body .btn.verde-b,html body button.verde-b,html body .btn.azul,html body .btn.rosa,html body button.azul,html body button.rosa,.rz,.tablero-rot{text-shadow:var(--contorno)}
@@ -1003,12 +926,9 @@ html:not(.noche) main .pags a,html.noche main .pags a{color:#fff}
 html.noche .btn:not(.verde-b):not(.azul):not(.rosa):not(.gris){background-color:#efe9fc}
 html.noche .vacio p{color:#d5cabd}
 .marco-fama figcaption{text-shadow:var(--contorno)}
-html .regla span{color:#6e604e}
-html.noche .regla span{color:#c9bba5}
 html:not(.noche) .dice b,html:not(.noche) .titulo-pag p b{color:color-mix(in srgb,var(--borde) 78%,#000)}
 html.noche .ramas-sitio li a,html.noche .ramas-sitio li small{color:#1d1838}
 html.noche a.btn:not(.verde-b):not(.azul):not(.rosa):not(.gris){color:#3d2a00}
-@media (max-width:520px){.estante{gap:2px;padding:8px 2px 0;max-width:300px}.estante a{width:46px;display:flex;justify-content:center}.estante .ico{flex:none;transform:scale(.8);transform-origin:50% 100%}.estante .etq-p{font-size:.56rem;padding:0 2px;margin-top:8px}}
 .caja>h2.sub-mapa{color:var(--sobre)!important}
 html.noche .plz-charla time{opacity:1;color:#d9d2f5}
 /* v22.4 · comedor de la mochila: la comida se elige en una lista desplegable */
@@ -1305,10 +1225,7 @@ body[data-tierra=isla] .marco238,body[data-tierra=central] .marco238{background:
 .quieto .int-foto picture.tnd img,.quieto .pl-activa .pl-retr{animation:none}
 @media (prefers-reduced-motion:reduce){.int-foto picture.tnd img,.pl-activa .pl-retr{animation:none}}
 /* carta de objeto nuevo */
-.rz238{position:relative;overflow:hidden}
-.rz238 .bolsa,.rz238 .marco-obj{position:relative;isolation:isolate}
-.rayos238{position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-110px 0 0 -110px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--rz) 0 10deg,transparent 10deg 24deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%);animation:rr238 9s linear infinite;opacity:.75}
-@keyframes rr238{to{transform:rotate(360deg)}}
+.rz238{position:relative}
 .rz238.r0{--rz:#c9c2d6}.rz238.r1{--rz:#5fd38a}.rz238.r2{--rz:#5aa8ff}.rz238.r3{--rz:#b77bff}.rz238.r4{--rz:#ffcf3f}
 .rz238.r3 .dlg-cab,.rz238.r4 .dlg-cab{background:linear-gradient(90deg,var(--rz),#ff8fd0,var(--rz));background-size:200% 100%;animation:cab238 3s linear infinite}
 @keyframes cab238{to{background-position:200% 0}}
@@ -1319,7 +1236,7 @@ body[data-tierra=isla] .marco238,body[data-tierra=central] .marco238{background:
 .confeti238{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .confeti238 i{position:absolute;top:-10px;width:7px;height:10px;background:hsl(var(--h),90%,60%);animation:cf238 var(--d) ease-in var(--r) forwards}
 @keyframes cf238{to{transform:translateY(520px) rotate(540deg);opacity:0}}
-.quieto .rayos238,.quieto .rz238 .dlg-cab{animation:none}
+.quieto .rz238 .dlg-cab{animation:none}
 /* botones que se sienten */
 body:not([data-pagina=juego]) :is(.btn,button,.pl-b){transition:transform .09s ease,box-shadow .09s ease,filter .12s}
 @media (hover:hover){.btn:hover,button:hover{filter:brightness(1.06)}}
@@ -1527,7 +1444,6 @@ html.noche .chat-lista,body.noche .chat-lista{background:#221c3a}
 .puesto243{text-align:center;margin:10px 0 14px}
 .puesto243 .btn{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:10px 18px}
 .puesto243 .btn small{font-weight:400;opacity:.85}
-.rel243 .bloq243 .marco-obj{filter:grayscale(1) opacity(.5)}
 .rel243 .tarjeta small{display:block}
 /* fin v24.3 */
 @keyframes brillo244{0%,100%{opacity:.5;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}
@@ -2622,8 +2538,6 @@ html.noche .surt-vitrina>h2,html.noche .surt-vitrina>p{color:#ffe9a0}
 /* La lupa va en la esquina de arriba: abajo tapaba el precio. Si está el listón «Tuyo», va debajo de él. */
 #surtido-dyn .tarjeta .ver{top:4px;bottom:auto}
 #surtido-dyn .tarjeta .sello~.ver{top:38px}
-/* En el celular el marco de un producto mide 70 px y su dibujo 76: se centra y se ajusta para que no salga cortado. */
-@media (max-width:820px){:is(#surtido-dyn,.bib-tarjetas) .tarjeta .marco-obj{place-content:center}:is(#surtido-dyn,.bib-tarjetas) .tarjeta .marco-obj>.ico{transform:scale(.84)}}
 /* fin surtido */
 /* avisos */
 /* El rincón de avisos: una sola columna para todo lo que flota sobre la página. Como todo vive en la misma columna,
@@ -2886,7 +2800,6 @@ html:not(.quieto) .av-ganados .avatar:nth-child(5){animation-delay:.32s}
 .calle-de-los-vecinos .quien-recibe{position:absolute;left:42%;bottom:3%;width:23%;translate:-50%}
 .calle-de-los-vecinos .quien-recibe::before{content:"";position:absolute;left:16%;right:16%;bottom:2%;height:12%;border-radius:50%;background:radial-gradient(closest-side,#2b1a0a99,#2b1a0a00)}
 .calle-de-los-vecinos .quien-recibe img{position:relative}
-#casa-dyn .fila.centro{justify-content:center}
 #casa-dyn .marco-obj .ic{width:56px;height:56px}
 html:not(.quieto) .calle-de-los-vecinos .quien-recibe{animation:sale-a-recibirte .5s ease-out both}
 @keyframes sale-a-recibirte{from{opacity:0;transform:translateY(-14%) scale(.86)}}
@@ -2959,7 +2872,6 @@ html.noche .cielo282 small,html.noche .cielos282 small{color:#cfc8f0}
 .puesto282{position:relative;margin:0 0 16px;aspect-ratio:2;border-radius:16px;overflow:hidden;border:3px solid var(--borde)}
 .puesto282-tierra{position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;filter:blur(7px) saturate(1.1) brightness(1.08)}
 .puesto282-puesto{position:absolute;left:50%;bottom:2%;height:95%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 8px 8px #0006)}
-.puesto243 .btn img{width:190px;height:auto;margin:2px 0 4px}
 @media (max-width:600px){.puesto282{aspect-ratio:1.1}}
 
 /* Las puertas del adviento */
@@ -3020,7 +2932,7 @@ html.con-secreto main .escena22{padding-bottom:64px;background:linear-gradient(#
 .platos282{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .tarjeta[data-plato] .marco-obj{position:relative;overflow:visible}
 .tarjeta[data-plato] .marco-obj:before{content:none}
-.tarjeta[data-plato] .marco-obj img{position:absolute;inset:0 0 0 6px;width:calc(100% - 6px);height:100%;max-width:none;max-height:none;object-fit:contain;object-position:50% 100%}
+.tarjeta[data-plato] .marco-obj img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:50% 100%}
 @media (max-width:820px){.platos282{grid-template-columns:1fr 1fr}}
 
 /* La mesa de los gigantes: las escaleras se apoyan en la mesa y no sobre el platillo; en el celular nadie se sale */
@@ -3262,6 +3174,286 @@ html.noche .rf-marcos input:checked+span{background:#ffffff1f}
 @media(max-width:600px){.rf-marcos{gap:4px}.rf-marcos img{width:84px}}
 @media(prefers-reduced-motion:reduce){.rf-invita img,.rf-estudio canvas{transition:none}}
 /* fin familia */
+/* ventanas */
+/* Las ventanas que enseñan algo: el objeto en grande y sin marco, con la luz de su rareza detrás.
+   Fuente: herramientas/acabados/recursos/ventanas.css */
+
+/* Un objeto: --lado manda en todo lo de adentro, también en la casilla de la hoja de dibujos (partida/objetos.js). */
+.pieza{--lado:200px;--rz:#c9c2d6;position:relative;isolation:isolate;display:grid;place-items:center;width:var(--lado);height:var(--lado);max-width:100%;margin:8px auto 12px}
+.pieza[data-rz="1"]{--rz:#5fd38a}
+.pieza[data-rz="2"]{--rz:#5aa8ff}
+.pieza[data-rz="3"]{--rz:#b77bff}
+.pieza[data-rz="4"]{--rz:#ffcf3f}
+.pieza-luz,.pieza-luz:before{position:absolute;border-radius:50%}
+.pieza-luz{inset:-6%;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--rz) 42%,transparent),color-mix(in srgb,var(--rz) 20%,transparent) 45%,transparent 70%)}
+/* De noche la luz va más clara en el centro: hay objetos de tinta oscura que se perdían en el fondo. */
+html.noche .pieza-luz{background:radial-gradient(circle,color-mix(in srgb,var(--rz) 45%,#fff) -20%,color-mix(in srgb,var(--rz) 55%,transparent) 30%,color-mix(in srgb,var(--rz) 18%,transparent) 52%,transparent 70%)}
+/* Desde «Raro», además, rayos que dan vueltas despacio. */
+.pieza:is([data-rz="2"],[data-rz="3"],[data-rz="4"]) .pieza-luz:before{content:"";inset:0;background:repeating-conic-gradient(color-mix(in srgb,var(--rz) 34%,transparent) 0 11deg,transparent 11deg 24deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 69%);mask:radial-gradient(circle,#000 25%,transparent 69%);animation:pieza-rayos 26s linear infinite}
+@keyframes pieza-rayos{to{transform:rotate(360deg)}}
+.pieza>:last-child{filter:drop-shadow(0 6px 5px #3b241638);animation:pieza-llega .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pieza-llega{from{transform:translateY(18px) scale(.7);opacity:0}}
+/* Lo comprado, camino a la mochila. */
+.vuela{position:fixed;z-index:200;margin:0;pointer-events:none}
+
+/* Lo que no es un objeto: el Mitpet que escribe una carta, los Mitopuntos de la rueda. */
+.dlg-dibujo{display:grid;place-items:center;margin:4px auto 10px}
+.dlg-dibujo img{display:block;width:auto;height:160px;max-width:100%}
+.dlg-dibujo :is(.mpm245,.nada245){width:132px;height:132px}
+.dlg-dibujo .mpm245 .moneda{width:128px;height:128px}
+.dlg-dibujo .nada245 .ic{width:104px;height:104px}
+
+.dlg-nombre{display:block;font:600 var(--t4) var(--red)}
+.dlg-precio{font:700 var(--t3) var(--red);color:#7a5b00}
+html.noche .dlg-precio{color:#ffd97a}
+
+/* Un celular acostado no tiene altura para tanto. */
+@media (max-height:520px){.pieza{--lado:120px;margin:0 auto 6px}.dlg-dibujo img{height:104px}.dlg-dibujo :is(.mpm245,.nada245),.dlg-dibujo .mpm245 .moneda{width:96px;height:96px}}
+@media (max-height:520px){
+ .lupa-mesa{flex-basis:176px}
+ .lupa-vidrio{width:88px;height:88px}
+ .tv-postal{width:min(280px,100%);box-sizing:border-box;margin:0 auto}
+ .pj-escena{width:min(330px,100%);margin:0 auto}
+ .pj-saludo{max-width:420px;margin:-36px auto 8px}
+ .pj-saludo img{width:92px;height:auto}
+}
+html.quieto .pieza *,html.quieto .pieza-luz:before{animation:none!important}
+@media (prefers-reduced-motion:reduce){.pieza>:last-child,.pieza-luz:before{animation:none!important}}
+
+/* El listón cubre la orilla de arriba de la caja (se asomaba un arquito) y la X se lee: el icono de bastones no se distinguía sobre el rojo. */
+.dlg-caja .dlg-cab{margin-top:-3px;border-radius:12px 12px 0 0}
+.dlg-cab button{display:grid;place-items:center;top:50%;width:32px;height:32px;min-height:0;transform:translateY(-50%);font-size:0}
+.dlg-cab button>*{display:none}
+.dlg-cab button:before,.dlg-cab button:after{content:"";grid-area:1/1;width:16px;height:4px;border-radius:2px;background:#fff;transform:rotate(45deg)}
+.dlg-cab button:after{transform:rotate(-45deg)}
+/* fin ventanas */
+/* tarjetas */
+/* Las tarjetas de objetos: el dibujo grande y sin marco (.pieza, del bloque «ventanas»), su nombre, cuántos quedan y, siempre a la
+   misma altura en la fila, el precio o su botón. Fuente: herramientas/acabados/recursos/tarjetas.css */
+.de-objeto{display:flex;flex-direction:column;align-items:center;contain-intrinsic-size:auto 232px}
+.de-objeto>.pieza{flex:none;--lado:96px;margin:8px auto}
+.de-objeto small:empty{display:none}
+.de-objeto small.ultima{color:#a8321a;font-weight:700}
+html.noche .de-objeto small.ultima{color:#ffb199}
+/* El precio cuelga de su cordón: el hueco de arriba es suyo. */
+.de-objeto>.precio{margin-top:auto;white-space:nowrap}
+.de-objeto>.precio:before{margin-top:-3px}
+.de-objeto>:nth-last-child(1 of small,.etiq,.rz){margin-bottom:14px}
+.de-objeto>.btn{margin-top:auto}
+.de-objeto.agotado:after{top:46px}
+.silueta .pieza-luz{display:none}
+.silueta>.pieza>.ico{filter:brightness(0)}
+html.noche .silueta>.pieza>.ico{filter:brightness(0) invert(1)}
+.bloq243>.pieza{filter:grayscale(1) opacity(.5)}
+
+/* El mercado, por puestos: el toldo va en el fondo de la tarjeta. */
+body[data-pagina=mercado] .de-objeto{border-top-width:2px;padding-top:20px;background:repeating-linear-gradient(90deg,var(--toldo,#e8590c) 0 14px,#fff 14px 28px) 0 0/100% 13px no-repeat,linear-gradient(#3b241638,#3b24160a) 0 13px/100% 5px no-repeat,var(--tarjeta)}
+
+/* La pieza de leyenda es una sola al día: va al centro de su vitrina y en grande. */
+html:not(.dens-lista) .surt-vitrina>.tarjetas:has(>:only-child){grid-template-columns:minmax(0,230px);justify-content:center}
+html:not(.dens-lista) .surt-vitrina .de-objeto:only-child>.pieza{--lado:150px}
+
+/* Los cofres y las postales del Baúl de las mareas: se compran o se abren desde su tarjeta. */
+.cosa svg{display:block;width:88%;height:88%}
+.cosa-haz{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:auto}
+.cosa-haz .btn{margin:0}
+html.dens-lista .cosa{padding-right:12px}
+html.dens-lista .cosa-haz{grid-column:3;grid-row:1/4;margin:0}
+
+/* La vista rápida que sale al pasar el ratón. */
+.vista-r .pieza{--lado:128px;margin:0 auto 6px}
+
+@media (max-width:820px){
+ .de-objeto>.pieza{--lado:84px}
+ .de-objeto>.precio{padding:2px 7px 2px 14px;font-size:.8rem}
+ .de-objeto>.precio:before{left:4px}
+}
+html.dens-compacta .de-objeto{contain-intrinsic-size:auto 170px}
+html.dens-compacta .de-objeto>.pieza{--lado:64px;margin:4px auto}
+html.dens-compacta .de-objeto>.precio{padding:1px 6px 1px 13px;font-size:.76rem}
+html.dens-lista .de-objeto{display:grid;grid-template-columns:52px minmax(0,1fr) auto;padding-right:44px;contain-intrinsic-size:auto 68px}
+html.dens-lista .de-objeto>.pieza{--lado:52px;margin:0;grid-row:1/4}
+html.dens-lista .de-objeto>:is(b,small){grid-column:2;margin-bottom:0}
+html.dens-lista .de-objeto>:is(.precio,.btn){grid-column:3;grid-row:1/4;margin:0}
+html.dens-lista .de-objeto>.precio:after{content:none}
+html.dens-lista .de-objeto>.ver,html.dens-lista #surtido-dyn .de-objeto>.ver{top:50%;right:10px;margin:0;transform:translateY(-50%)}
+html.dens-lista .de-objeto:before{left:-30px;top:3px;height:12px}
+html.dens-lista .de-objeto.agotado:after{left:36px;top:18px;font-size:.62rem;padding:0 4px;letter-spacing:0}
+html.dens-lista body[data-pagina=mercado] .de-objeto{padding-top:18px}
+/* En lista todo va de arriba abajo: también los mostradores, que en las otras vistas son una fila que se desliza, y los platillos gigantes. */
+html.dens-lista .surt-fila{overflow-x:visible}
+html.dens-lista .surt-fila>.tarjetas{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);gap:4px;width:auto}
+html.dens-lista .platos282{grid-template-columns:minmax(0,1fr)}
+/* fin tarjetas */
+/* paginas */
+/* Lo que se veía encimado, cortado o vacío, página por página.
+   Fuente: herramientas/acabados/recursos/paginas.css */
+
+/* El puesto de cada tierra: su dibujo a un lado y el texto al otro, sobre papel. */
+html body .puesto243 .btn:has(>img){display:inline-grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto auto 1fr;align-items:center;justify-items:start;column-gap:18px;max-width:100%;padding:12px 24px 12px 16px;border:3px solid var(--borde);border-radius:18px;background:#fffaf0;box-shadow:var(--sombra);color:#3b2416;text-align:left;text-shadow:none;white-space:normal}
+.puesto243 .btn:has(>img):before,.puesto243 .btn:has(>img):after{content:none}
+.puesto243 .btn:has(>img):hover{background:#fff}
+.puesto243 .btn>img{grid-row:1/5;width:auto;height:132px;margin:0}
+.puesto243 .btn>img~span{grid-row:2;font:700 var(--t4)/1.2 var(--red);color:var(--titulo)}
+.puesto243 .btn>img~small{grid-row:3;font-size:var(--t2);opacity:1}
+html.noche .puesto243 .btn:has(>img){background:#2a2450;color:#efeaff}
+html.noche .puesto243 .btn>img~span{color:#fff}
+
+/* Las baldosas de la portada son postales: el dibujo entero arriba y su letrero abajo. */
+.baldosa{display:flex;flex-direction:column;aspect-ratio:auto;background:#fffaf0 top/100% auto no-repeat}
+.baldosa:before{content:"";display:block;aspect-ratio:7/4}
+.baldosa span{position:static;flex:1;padding:7px 6px 8px;border-radius:0;background:#fffaf0;color:#3b2416;text-align:center;text-shadow:none;font:700 var(--t2)/1.2 var(--red)}
+.baldosa small{margin-top:2px;color:#6b5a4a;font:var(--t1)/1.25 var(--sans)}
+html.noche .baldosa,html.noche .baldosa span{background-color:#2a2450;color:#fff}
+html.noche .baldosa small{color:#d9cff2}
+
+/* El saludo de la portada, en su tarjeta como las demás noticias: se salía del marco de la página. */
+@media (min-width:760px){body[data-pagina=portada] #noticias-hoy>.noticia{margin-inline:0;border:2px solid var(--borde2);border-radius:16px;overflow:hidden}}
+
+/* Perfil del Mitpet en pantalla ancha: retrato y datos lado a lado, y sus cuidados a todo el ancho (quedaba un hueco debajo de los datos). */
+@media (min-width:700px){
+ .dos:has(>.centro245){grid-template-rows:auto auto 1fr auto;row-gap:0}
+ .centro245{display:contents}
+ .centro245>:is(h2,p,.retrato-vivo){justify-self:center}
+ .dos>.centro245~.caja{grid-area:1/2/4/3}
+ .centro245>.cuida245{grid-column:1/-1;max-width:none;margin:16px 0!important}
+ .cuida245 .nec245{grid-template-columns:1fr 1fr;gap:10px 28px}
+ .cuida245 .acc245{display:flex;flex-wrap:wrap;justify-content:center}
+}
+
+/* El mismo Mitpet en sus tres etapas. */
+.etapas{display:flex;align-items:flex-end;justify-content:space-evenly;gap:8px;margin:0 0 10px;padding:0;list-style:none}
+.etapas li{display:grid;justify-items:center;gap:6px;text-align:center}
+.etapas b{padding:2px 12px;border-radius:99px;font:600 var(--t2)/1.4 var(--red);color:#5c4a3a;background:#0000000d}
+.etapas .aqui b{background:var(--borde);color:var(--sobre)}
+.etapas .falta img{filter:grayscale(1) opacity(.45)}
+html.noche .etapas b{color:#e6defa;background:#ffffff1a}
+html.noche .etapas .aqui b{background:#efeaff;color:#2a2450}
+
+/* Con quién convivió hoy: los dos retratos a un lado y la frase completa al otro. */
+.conviven{display:flex;align-items:center;gap:12px}
+.conviven .juntas{display:flex;flex:none;margin:0}
+
+/* Tablas: renglones de papel liso; el número y su encabezado, del mismo lado. */
+table.tabla td{border-top:1px solid #3b24161a}
+table.tabla:has(td.n:nth-child(2)) th:nth-child(2),table.tabla:has(td.n:nth-child(3)) th:nth-child(3),table.tabla:has(td.n:nth-child(4)) th:nth-child(4),table.tabla:has(td.n:nth-child(5)) th:nth-child(5),table.tabla:has(td.n:nth-child(6)) th:nth-child(6){text-align:right}
+html.noche table.tabla td{border-top-color:#ffffff1f}
+#calc{margin-bottom:14px}
+
+/* Fama en las tierras: el avance debajo de su nivel; en celular, la tierra a un lado y la fama al otro. */
+.fama240 .barra236{display:block;margin:4px 0 2px auto}
+.fama240 .nota{display:block}
+
+/* Calendario: el día de hoy y la agenda del mes. */
+.cal-agenda{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.cal-agenda .cal-e{padding:7px 12px;border-radius:10px;font:500 var(--t2)/1.35 var(--sans);white-space:normal}
+.cal-agenda b{margin-right:6px;font-family:var(--red)}
+
+/* La repisa de recuerdos: ancha, con sus postales de pie. */
+#pasaporte-dyn>*+.caja{margin-top:20px}
+.repisa{align-items:center;min-height:64px;padding:0 8px 6px;border-radius:0 0 4px 4px}
+.repisa .mini{padding-bottom:6px;text-align:center}
+
+/* «Por tus logros» respira igual que las demás secciones. */
+.av-logros{margin-top:32px}
+
+/* El Refugio: cada bebé de cuerpo entero y sus datos sobre papel limpio (tenían barrotes detrás del texto y un marco que los cortaba). */
+.cuna{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px 12px}
+.tarjeta.cuna .marco-obj{width:100%;height:auto;margin:0;border:0;border-radius:0;background:none;overflow:visible}
+.tarjeta.cuna .marco-obj:before{left:26%;right:26%;bottom:2px}
+.cuna .bb{position:relative;z-index:1;width:min(100%,132px)}
+.cuna:is(:hover,:focus-visible) .bb{background-position:100% 0}
+.cuna b{font:700 var(--t3)/1.2 var(--red)}
+.cuna small{font-size:var(--t1);line-height:1.3}
+.cuna .tal-linea{margin-top:auto;padding-top:2px}
+
+/* El cielo: primero las constelaciones que ya brillan, con la figura de su Mitpet; las que faltan, juntas y en chico. */
+.cielo-n{padding:18px 16px;border:3px solid #3b2416;border-radius:16px;background:radial-gradient(ellipse at 50% 0,#27306e,#0e1030 70%)}
+.cielo-n h2{margin:18px 0 8px;padding:0;border:0;background:none;text-align:center;font:600 var(--t3)/1.2 var(--red);color:#aab2e8}
+.const-si{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,220px));justify-content:center;gap:12px}
+.const-no{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:4px 10px}
+.const{display:block;border-radius:14px;padding:6px;text-align:center;text-decoration:none;color:#fff6c9}
+.const svg{display:block;width:100%;height:auto}
+.const-figura{position:relative;display:block}
+.const-figura svg{position:relative}
+.const img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.34}
+.const b{font:600 var(--t3) var(--red)}
+.const-si .const{background:#ffffff0d}
+.const:is(:hover,:focus-visible){background:#ffffff1c}
+.const-si .const:is(:hover,:focus-visible) img{opacity:.6}
+
+/* El pie llega hasta el final de la página: debajo se asomaba una tira del fondo. */
+@media (max-width:1320px){html[data-piel]:not([data-piel=clasico]) :is(#sitio,#pie){margin-bottom:0;border-radius:0}}
+@media (max-width:820px){
+ body:has(#pie){padding-bottom:0}
+ html #sitio>#pie{padding-bottom:76px}
+}
+
+/* De noche, el mundo vivo y la Gran Colección, con el papel oscuro de las demás tarjetas; y los enlaces que van sobre las fichas
+   de papel claro (tesoros), con tinta oscura. */
+html.noche :is(.cal240 li,a.col240-f,.mas240 a){border-color:#ffffff2e;background:var(--papel);color:var(--texto)}
+html.noche .cal240 li.ahora{border-color:#e85d9b;background:#3d1f38}
+html.noche .cal240 small{color:inherit}
+html.noche :is(.ts-donde li,.ts-prestado,.ts-uso,.ts-fam,.ts-sueno-hoy,.ts-rival,.ts-lote) a:not(.btn){color:#2f3aa0}
+
+/* El buscador de arriba es una sola pastilla: antes se veía una caja dentro de otra, y de noche una oscura dentro de una blanca. */
+html .barra-piel .busca :is(input,input:focus){padding:4px 0;border:0;background:none;box-shadow:none;color:#2b2140}
+html .barra-piel .busca input::placeholder{color:#6d6488}
+.barra-piel .busca:focus-within{outline:3px solid var(--acento,#ff6fa5);outline-offset:1px}
+
+/* La insignia de rareza va siempre en un renglón, y la dorada sin el contorno que la dejaba borrosa. */
+.rz,.etiq{white-space:nowrap}
+.rz4{text-shadow:none}
+.tarjeta>.etiq{margin-left:0;padding-inline:5px;letter-spacing:0}
+
+/* La portada de visita: el Heraldo guarda altura para las noticias de tu partida; mientras no las hay, su invitación va al centro. */
+.heraldo-tuyo{display:flex;flex-direction:column}
+.heraldo-tuyo>.in{flex:1}
+.heraldo-tuyo>.in:not(:has(ul)){display:grid;align-content:center;justify-items:center;text-align:center}
+
+/* Formularios centrados de verdad, y con aire antes de lo que cambian. */
+.fila.centro{justify-content:center}
+.pasaporte .fila.centro{justify-content:flex-start}
+form.fila.centro{margin-bottom:14px}
+#sel-comida{text-overflow:ellipsis}
+.caja>.mapa-mundo{padding-inline:16px}
+.sellos236{display:grid;grid-template-columns:repeat(auto-fill,86px);justify-content:center}
+/* Las muestras de la paleta llevan su nombre en una etiqueta clara: en blanco no se leía sobre el amarillo. */
+.muestra div{padding:38px 0 0;overflow:hidden}
+.muestra span{display:block;padding:5px 4px;color:#3b2416;background:#fffaf0;text-shadow:none}
+
+/* Nada de letra que no se alcanza a leer. */
+.btn.chico>small,.ramas-sitio a>small,.nota small,small>.ts-nivel{font-size:var(--t1)}
+.a236-ic>img{object-fit:contain}
+
+@media (min-width:821px) and (max-width:1000px){
+ .barra-piel{gap:8px;padding-inline:10px}
+ .barra-piel .enlaces{flex-wrap:nowrap;gap:4px 8px;font-size:.84rem;white-space:nowrap}
+}
+@media (max-width:600px){
+ :is(#form-entrar,#form-crear) input:is([type=text],[type=password]){width:100%}
+ body .fogon{display:grid;justify-items:stretch;gap:8px}
+ body .fogon select{width:100%;max-width:none}
+ .fogon .mas{line-height:1;text-align:center}
+ .fogon>button{justify-self:center;margin-top:6px}
+ /* La hoja de modelo, en dos renglones de cinco poses: en uno solo no se distinguían. */
+ .modelo img{min-width:0;aspect-ratio:5/1;object-fit:cover;object-position:left}
+ .modelo:after{content:"";display:block;aspect-ratio:5/1;background:url(img/criaturas/m-plumas.webp) right/200% 100%}
+}
+@media (max-width:640px){
+ .fama240 thead{display:none}
+ .fama240 tr{display:grid;grid-template-columns:1fr auto;column-gap:12px;padding:8px 0;border-bottom:1px solid #8080a040}
+ .fama240 td,.fama240 td:nth-child(2){padding:2px 4px;border:0;font-size:var(--t2)}
+ .fama240 td:nth-child(2):before{content:"Hora dorada: "}
+ .fama240 td:nth-child(3){display:block;grid-area:1/2/3/3;text-align:right}
+ .fama240 .barra236{width:96px}
+}
+/* En un celular los nombres no caben en el cuadro del día: queda la marca de color y el nombre va en la agenda. */
+@media (max-width:560px){
+ .cal-c .cal-e{height:7px;margin:3px 0;padding:0;font-size:0}
+ .cal-agenda{grid-template-columns:1fr}
+}
+/* fin paginas */
 /* pociones */
 /* El frasquito de agua que brota al día en cada mapa. */
 .agua-mapa{position:absolute;z-index:4;display:block;width:44px;height:58px;margin:-46px 0 0 -22px;filter:drop-shadow(0 0 5px #fffbe0) drop-shadow(0 2px 2px #0006);animation:agua-flota 3.2s ease-in-out infinite}

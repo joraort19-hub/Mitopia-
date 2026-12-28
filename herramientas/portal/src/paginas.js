@@ -63,6 +63,7 @@ import { pintaMisterio } from './mundo/misterio.js';
 import { ponLaMarcaDelTesoro } from './mundo/tesoro-enterrado.js';
 import { ponElSecretoDelDia } from './mundo/tierras.js';
 import { pintaElMundoVivo, pintaMundo } from './mundo/vivo.js';
+import { pantallaDeArranque } from './marco/adornos.js';
 import { respondeALosGestos } from './marco/gestos.js';
 import {
   abreLaVentanaDeLaTienda,
@@ -72,7 +73,6 @@ import {
   ponAvisosYGuia,
   ponEncargoYVendedor,
   ponLuzYVitrinas,
-  ponMascotaYEstante,
   ponMotivosYComida,
   ponTablasYRotulos,
 } from './nucleo/pasos.js';
@@ -195,7 +195,7 @@ export const EN_TODAS = [
   ponEncargoYVendedor,
   abreLaVentanaDeLaTienda,
   ponAvisosYGuia,
-  ponMascotaYEstante,
+  pantallaDeArranque,
   ponMotivosYComida,
   ponLuzYVitrinas,
   ponTablasYRotulos,

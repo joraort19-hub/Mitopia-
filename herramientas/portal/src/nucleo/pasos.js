@@ -2,15 +2,8 @@
 import { preferencias } from '../cuenta/preferencias.js';
 import { tituloDeNivel } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
-import {
-  adornaElEstante,
-  etiquetaElEstante,
-  ponLasInsignias,
-  ponLaVajilla,
-  ponLoMasRaro,
-  ponLosTrazos,
-} from '../economia/tarjetas.js';
-import { gestosDelTendero, pintaElEncargo, ponAlVendedor } from '../economia/tiendas.js';
+import { ponLoMasRaro, ponLosTrazos } from '../economia/tarjetas.js';
+import { pintaElEncargo, ponAlVendedor } from '../economia/tiendas.js';
 import { rotulaElJuego } from '../juegos/puente.js';
 import {
   comeEnElAviso,
@@ -19,7 +12,6 @@ import {
   globoDeAyuda,
   mideLaCarga,
   mideLaRespuesta,
-  pantallaDeArranque,
   ponElContador,
   tablasQueSeDeslizan,
   vigilaLaVersion,
@@ -41,7 +33,7 @@ import { companera, muestraLosAvisos } from './avisos.js';
 import { busca, escapa } from './dom.js';
 import { consulta, cuerpo, DE_NOCHE, PAGINA, raiz } from './pagina.js';
 import { estacion } from './tiempo.js';
-import { confeti, vuelaALaMochila } from './ventanas.js';
+import { confeti } from './ventanas.js';
 
 export function animaLaPagina() {
   enUnRato().then(() => {
@@ -122,16 +114,6 @@ export function abreLaVentanaDeLaTienda() {
 export function ponAvisosYGuia() {
   dibujaElAviso();
   dibujaLaGuia();
-  enUnRato().then(ponLasInsignias);
-}
-
-export function ponMascotaYEstante() {
-  pantallaDeArranque();
-  adornaElEstante();
-  enUnRato().then(() => {
-    etiquetaElEstante();
-    vuelaALaMochila();
-  });
 }
 
 export function ponMotivosYComida() {
@@ -143,14 +125,12 @@ export function ponLuzYVitrinas() {
     window.MITOPIA_CLASICA.lz = [comprime, descomprime];
   } catch (error) {}
   luzDelDia();
-  ponLaVajilla();
   trucosAlTocar();
   mideLaRespuesta();
   enUnRato().then(parpadea);
 }
 
 export function ponTablasYRotulos() {
-  gestosDelTendero();
   rotulaElJuego();
   tablasQueSeDeslizan();
 }

@@ -16,7 +16,6 @@ import { DATOS } from '../nucleo/pagina.js';
 import { hazAccion } from '../nucleo/registro.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { ventana } from '../nucleo/ventanas.js';
-import { icono } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
 
 /* ---------- ruedas: girar sin salir de la página ---------- */
@@ -88,6 +87,7 @@ function ensenaElPremio(casilla, obj, msg, clave, monto) {
   ];
   const partes = obj ? obj.split(':') : null;
   let dibujo;
+  let pieza;
   let nom;
   const bts = [
     {
@@ -97,7 +97,7 @@ function ensenaElPremio(casilla, obj, msg, clave, monto) {
   ];
   const quedan = VUELTAS_AL_DIA - vueltasDeHoy(clave);
   if (partes && DATOS[partes[0]] && DATOS[partes[0]][partes[1]]) {
-    dibujo = icono(partes[0], partes[1], 96);
+    pieza = partes;
     nom = DATOS[partes[0]][partes[1]][0];
     bts.push(
       partes[0] === 'com'
@@ -136,9 +136,9 @@ function ensenaElPremio(casilla, obj, msg, clave, monto) {
   ventana({
     titulo: lista[casilla] || '¡Premio!',
     icono: dibujo,
+    pieza,
     nombre: nom,
     texto: msg,
-    tipo: 'rueda',
     html: `<span class="rz245 rueda245">${escapa((RUEDAS[clave] || ['Rueda'])[0])}</span>`,
     botones: bts,
   });

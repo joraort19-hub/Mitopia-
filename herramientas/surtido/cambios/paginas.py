@@ -44,8 +44,9 @@ _ENLACE_A_UN_PUESTO = re.compile(r'puesto\.html\?t=([a-z]+)')
 _ENLACE_A_UN_LUGAR = re.compile(r'[a-z0-9-]+\.html\?en=([a-z]+-[a-z0-9-]+)')
 
 SECCION_DE_LA_BOUTIQUE = ('<section><h4><i class=\\"ic ic-percha g\\" aria-hidden=\\"true\\"></i>Boutique</h4>', '</section>')
+TITULO_DE_LAS_TIERRAS = '<h4><i class=\\"ic ic-mapa g\\" aria-hidden=\\"true\\"></i>Por las tierras</h4>'
 SECCION_DE_LAS_TIERRAS = (
-    '<section><h4><i class=\\"ic ic-mapa g\\" aria-hidden=\\"true\\"></i>Por las tierras</h4>'
+    '<section>' + TITULO_DE_LAS_TIERRAS +
     '<a href=\\"biblia.html?ver=tiendas\\"><i class=\\"ic ic-tienda\\" aria-hidden=\\"true\\"></i>Todas las tiendas</a>'
     '<a href=\\"farmacia.html\\"><i class=\\"ic ic-gota\\" aria-hidden=\\"true\\"></i>Farmacia</a>'
     '<a href=\\"biblia.html\\"><i class=\\"ic ic-libro\\" aria-hidden=\\"true\\"></i>Biblia de Mitopía</a></section>')
@@ -169,7 +170,7 @@ def con_letreros(mapa: str, direcciones: Direcciones, tierra: str) -> str:
 
 def con_menu(marco: str) -> str:
     marco = parches.aplica_cambios(marco, EN_EL_MENU)
-    if SECCION_DE_LAS_TIERRAS in marco:
+    if TITULO_DE_LAS_TIERRAS in marco:                 # ya está, aunque otra versión le haya sumado renglones
         return marco
     abre, cierra = SECCION_DE_LA_BOUTIQUE
     desde = marco.index(abre)

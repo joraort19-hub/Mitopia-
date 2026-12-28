@@ -192,7 +192,7 @@
 
   /**
    * Pinta la página en #biblia-dyn. `portal` es la puerta que arma el portal: { consulta, escapa, numero, uno, datos (MDAT),
-   * tiendas (las reglas del surtido), dibujo(tipo, id, lado), rareza(tipo, id), frase(tipo, id),
+   * tiendas (las reglas del surtido), dibujo(tipo, id, lado), pieza(tipo, id), piezaEnGrande(tipo, id), rareza(tipo, id), frase(tipo, id),
    * platillo(id), esEspecial(id), escudo(tierra, lado), tesoros: { base, maleta, duelo, papeles },
    * pociones: { sabe(id), aguas() } }.
    */
@@ -246,7 +246,7 @@
 
     function tarjeta(tipo, id) {
       const pie = seVende(tipo, id) ? `${numero(surtido.precio(tipo, id))} MP` : 'Premio';
-      return `<a class="tarjeta" href="${deLaFicha(tipo, id)}"><div class="marco-obj">${portal.dibujo(tipo, id, 76)}</div>
+      return `<a class="tarjeta de-objeto" href="${deLaFicha(tipo, id)}">${portal.pieza(tipo, id)}
         <b>${escapa(nombreDe(tipo, id))}</b><small>${pie}</small></a>`;
     }
 
@@ -386,7 +386,7 @@
       const tierra = tipo === 'acc' ? base.pieza(id).tierra : reglas.tierrasDe(`${tipo}:${id}`)[0];
       const grupo = reglas.grupos(tipo).find(({ ids }) => ids.includes(id)), delGrupo = deLosProductos(tipo, grupo.clave);
       ponElTitulo(nombre, PRODUCTOS[tipo], [[grupo.nombre, delGrupo]]);
-      return `<article class="caja bib-ficha"><div class="bib-dibujo">${portal.dibujo(tipo, id, 144)}<button type="button" class="btn chico" data-lupa="${tipo}:${escapa(id)}">${ic('lupa')} Verlo de cerca</button></div><div><h2>Qué es</h2><p>${escapa(queEs(tipo, id))}</p>
+      return `<article class="caja bib-ficha"><div class="bib-dibujo">${portal.piezaEnGrande(tipo, id)}<button type="button" class="btn chico" data-lupa="${tipo}:${escapa(id)}">${ic('lupa')} Verlo de cerca</button></div><div><h2>Qué es</h2><p>${escapa(queEs(tipo, id))}</p>
         <p class="bib-datos">${rareza ? `<span class="rz ${rareza.clase}">${escapa(rareza.nombre)}</span>` : ''}${tierra ? linkDeTierra(tierra) : ''}</p>
         ${frase ? `<p class="bib-frase">«${escapa(frase)}»</p>` : ''}</div></article>` +
         caja('Para qué sirve', paraQueSirve(tipo, id)) + caja('Quién lo vende', quienLoVende(tipo, id)) +
