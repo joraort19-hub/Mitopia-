@@ -100,7 +100,7 @@ function enLaTienda(cual, familia) {
   const enlace = accion => `curiosidades.html?ver=${familia}&accion=${accion}&k=${cual.id}`;
   const botones = [];
   if (tengo) botones.push(`<small class="exist">Tienes ${seColecciona ? 'uno' : tengo}</small>`);
-  if (tengo && !seColecciona) botones.push(`<a class="btn chico verde" href="${enlace('cosa_usa')}">Abrir</a>`);
+  if (tengo && !seColecciona) botones.push(`<a class="btn chico verde-b" href="${enlace('cosa_usa')}">Abrir</a>`);
   if (!tengo || !seColecciona) {
     botones.push(`<a class="btn chico" href="${enlace('cosa_compra')}">Comprar · ${miles(cual.precio)} MP</a>`);
   }
