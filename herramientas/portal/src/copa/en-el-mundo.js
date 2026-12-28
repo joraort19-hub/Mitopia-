@@ -1,10 +1,13 @@
 /* La campaña de la Copa del Gran Árbol: lo que se ve de ella fuera de sus páginas, desde que se publica hasta un día
    después de que cierra.
 
-   - En la portada (también de visita), un anuncio con la cuenta regresiva, Los Diez y la invitación de Don Sabio.
-   - En las demás páginas, un listón delgado que dice qué está pasando; se puede quitar por el resto del día.
-   - En los mapas sale a pasear quien compite por esa tierra (viajeros/personajes.js) y, en los del Centro, el emblema.
+   - En la portada (también de visita), un anuncio con la cuenta regresiva, Los Diez y la invitación de Don Sabio. En un
+     celular va debajo de «Hoy en Mitopía», que ocupa la primera pantalla y lleva arriba la señal de la Copa.
+   - En las demás páginas, un listón delgado que dice qué está pasando; se puede quitar por el resto del día. En un
+     celular no sale en los mapas, que tienen que caber enteros en la primera pantalla.
+   - En los mapas sale a pasear quien compite por esa tierra (viajeros/personajes.js) y, en el del Centro, el emblema.
    - Quienes atienden las tiendas también hablan de la Copa. */
+import { cuentaId } from '../cuenta/sesion.js';
 import { almacen } from '../nucleo/almacen.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { PAGINA } from '../nucleo/pagina.js';
@@ -14,6 +17,7 @@ import { miCopa } from './estado.js';
 
 const CADA = 1000;
 const QUITADO = 'copa_liston'; /* el día en que quitaste el listón */
+const CELULAR = '(max-width:700px)'; /* la misma medida de copa/en-todas.css */
 export const EVENTO = 'mitopia-copa'; /* se avisa en el documento cuando abre o cierra algo de la Copa */
 
 /* Las páginas de la Copa ya lo dicen todo; en los juegos, el Centro de mando y la entrada no se interrumpe. */
@@ -75,19 +79,27 @@ function daCuerda() {
 const nombre = clave => escapa(porClave[clave].nombre);
 const losQueJuegan = ({ yo, el, final }) => (final ? 'la Gran Final' : `${nombre(yo)} contra ${nombre(el)}`);
 
-/* Qué se dice según cómo va: { titulo, dice, hasta, pagina, boton }. */
+/* Qué se dice según cómo va: { titulo, corto, dice, hasta, pagina, boton }. `corto` es para el listón. */
 function loQueSeAnuncia() {
   const { fase, torneo, cambia } = enQueVa();
   const { vivo } = losDuelos();
   const ganada = torneo && (miCopa().torneos[torneo.clave] || {}).ganada;
   if (fase === 'antes') {
     const dice = 'Tres días. Diez rivales. Una Copa. Los premios de la primera edición no se vuelven a entregar.';
-    return { titulo: 'La Copa empieza en', dice, hasta: cambia, pagina: 'estadio.html', boton: 'Entrar al Estadio' };
+    return {
+      titulo: 'La Copa empieza en',
+      corto: 'Empieza en',
+      dice,
+      hasta: cambia,
+      pagina: 'estadio.html',
+      boton: 'Entrar al Estadio',
+    };
   }
   if (fase === 'despues') {
     const dice = 'Los nombres de quienes ganaron ya están en la raíz.';
     return {
       titulo: 'La primera Copa ya es historia',
+      corto: 'Mira quién ganó',
       dice,
       pagina: 'campeones.html',
       boton: 'Ver el Muro de Campeones',
@@ -95,14 +107,16 @@ function loQueSeAnuncia() {
   }
   if (vivo) {
     const dice = `Se juega ${losQueJuegan(vivo)} en la Mesa Raíz.`;
-    return { titulo: 'Duelo en vivo', dice, pagina: 'estelar.html', boton: 'Entrar a verlo', vivo: true };
+    const titulo = 'Duelo en vivo';
+    return { titulo, corto: titulo, dice, pagina: 'estelar.html', boton: 'Entrar a verlo', vivo: true };
   }
   const ultima = torneo === COPA.torneos[COPA.torneos.length - 1];
-  const falta = ultima ? 'La Copa cierra en' : 'La siguiente copa abre en';
+  const titulo = ultima ? 'La Copa cierra en' : 'La siguiente copa abre en';
+  const corto = ultima ? 'Cierra en' : 'La siguiente, en';
   const dice = ganada
     ? `La ${torneo.nombre} ya es tuya. ${ultima ? '¿Te falta otra? Las tres siguen abiertas.' : 'Mañana se abre otra.'}`
     : `Hoy está en juego la ${torneo.nombre}. Entrar es gratis y puedes intentarlo cuantas veces quieras.`;
-  return { titulo: falta, dice, hasta: cambia, pagina: 'copa.html', boton: 'Jugar la Copa' };
+  return { titulo, corto, dice, hasta: cambia, pagina: 'copa.html', boton: 'Jugar la Copa' };
 }
 
 const boton = ({ pagina, boton: texto, vivo }, clase) =>
@@ -125,10 +139,21 @@ export function anuncioDeLaCopa(donde) {
 function ponEnLaPortada() {
   const antes = busca('.copa-anuncio');
   const contenido = busca('#contenido');
+  const hoy = busca('#hoy', contenido);
   const nuevo = document.createElement('div');
   nuevo.innerHTML = anuncioDeLaCopa('portada');
   if (antes) antes.replaceWith(...nuevo.childNodes);
-  else contenido.insertBefore(nuevo.firstChild, busca('#hoy', contenido) || contenido.firstChild);
+  else if (hoy && cuentaId && matchMedia(CELULAR).matches) (busca('#destacados-hoy') || hoy).after(nuevo.firstChild);
+  else contenido.insertBefore(nuevo.firstChild, hoy || contenido.firstChild);
+  const senal = busca('.copa-senal');
+  if (senal) senal.outerHTML = senalDeLaCopa();
+}
+
+/* La señal de la Copa para el encabezado de «Hoy en Mitopía» (portada/hoy.js): se ve desde la primera pantalla. */
+export function senalDeLaCopa() {
+  if (!seAnuncia()) return '';
+  const { vivo, pagina } = loQueSeAnuncia();
+  return `<a class="copa-senal${vivo ? ' en-vivo' : ''}" href="${pagina}">${vivo ? 'Copa en vivo' : 'La Copa'}</a>`;
 }
 
 /* El listón de las demás páginas. */
@@ -138,7 +163,7 @@ function ponElListon() {
   const liston = document.createElement('aside');
   liston.className = `copa-liston${dicho.vivo ? ' en-vivo' : ''}`;
   liston.setAttribute('aria-label', 'Copa del Gran Árbol');
-  liston.innerHTML = `<a href="${dicho.pagina}"><img src="img/duelo/emblema.svg" width="32" height="32" alt=""><span class="copa-dicho"><b>Copa del Gran Árbol</b> <span>${dicho.titulo}</span></span>${dicho.hasta ? relojDeLaCopa(dicho.hasta) : ''}</a><button type="button" aria-label="Quitar este aviso por hoy">×</button>`;
+  liston.innerHTML = `<a class="copa-ir" href="${dicho.pagina}"><img src="img/duelo/emblema.svg" width="32" height="32" alt=""><span class="copa-dicho"><b>Copa del Gran Árbol</b> <span>${dicho.corto}</span></span>${dicho.hasta ? relojDeLaCopa(dicho.hasta) : ''}</a><button type="button" aria-label="Quitar este aviso por hoy">×</button>`;
   busca('button', liston).addEventListener('click', () => {
     almacen.set(QUITADO, claveDelDia());
     liston.remove();
@@ -149,16 +174,15 @@ function ponElListon() {
 
 /* ------------------------------------------------------------ en los mapas y en las tiendas */
 
-/* Dónde va el emblema en los mapas del Centro y del mundo (por ciento): bajo el Gran Árbol, sin tapar letreros. */
-const EN_LOS_MAPAS = { isla: [52, 45], mapa: [50, 47] };
+/* Dónde va el emblema en el mapa del Centro: en el camino junto al río, sin tapar edificios, letreros ni a quien pasea. */
+const EN_EL_CENTRO = 'left:57%;top:85%';
 
 function ponElEmblema() {
   const mapa = busca('.mapa');
-  const lugar = EN_LOS_MAPAS[PAGINA];
-  if (!mapa || !lugar || busca('.copa-en-el-mapa', mapa)) return;
+  if (!mapa || PAGINA !== 'isla' || busca('.copa-en-el-mapa', mapa)) return;
   mapa.insertAdjacentHTML(
     'beforeend',
-    `<a class="copa-en-el-mapa" href="estadio.html" style="left:${lugar[0]}%;top:${lugar[1]}%"><img src="img/duelo/emblema.svg" width="72" height="72" alt=""><span><b>Estadio de la Raíz</b></span></a>`,
+    `<a class="copa-en-el-mapa" href="estadio.html" style="${EN_EL_CENTRO}"><img src="img/duelo/emblema.svg" width="72" height="72" alt=""><b>Estadio<span> de la Raíz</span></b></a>`,
   );
 }
 
@@ -182,14 +206,22 @@ function daDeQueHablar() {
   });
 }
 
+/* Lo que toca poner en esta página: el anuncio, el listón o nada. */
+function cualAnuncio() {
+  if (PAGINA === 'portada') return ponEnLaPortada;
+  const enUnMapa = busca('.mapa') && matchMedia(CELULAR).matches;
+  if (SIN_LISTON.includes(PAGINA) || enUnMapa || almacen.get(QUITADO) === claveDelDia()) return null;
+  return ponElListon;
+}
+
 /* Todo lo de la campaña que toca en esta página. Se llama antes de que la página se muestre: así nada brinca. */
 export function laCampana() {
   daCuerda();
   if (!seAnuncia()) return;
   ponElEmblema();
   daDeQueHablar();
-  const pon = PAGINA === 'portada' ? ponEnLaPortada : SIN_LISTON.includes(PAGINA) ? null : ponElListon;
-  if (!pon || (pon === ponElListon && almacen.get(QUITADO) === claveDelDia())) return;
+  const pon = cualAnuncio();
+  if (!pon) return;
   pon();
   document.addEventListener(EVENTO, () => {
     if (pon === ponEnLaPortada || busca('.copa-liston')) pon();

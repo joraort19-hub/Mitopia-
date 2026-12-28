@@ -33,7 +33,7 @@ html main .co-falta p a:not(.btn){color:#ffe58a}
 .co-caminos b{color:#1f5a41;font:600 var(--t3)/1.15 var(--red)}
 .co-caminos small{font:var(--t1)/1.3 var(--sans);color:#5b4a3c}
 
-.co-grada{margin:0 0 var(--e3);padding:var(--e3) var(--e4) var(--e4);border:4px solid #6b3f1d;border-radius:22px;background:repeating-linear-gradient(90deg,#0000 0 118px,#6b3f1d22 118px 120px),linear-gradient(#e9c791,#cf9f5f);color:#3b2416}
+.co-grada{margin:0 0 var(--e3);padding:var(--e3) var(--e4) var(--e4);border:4px solid #6b3f1d;border-radius:22px;background:repeating-linear-gradient(90deg,#0000 0 118px,#6b3f1d22 118px 120px),linear-gradient(#e9c791,#cf9f5f) #dcb37a;color:#3b2416}
 .co-grada h2{margin:0;padding:0;border:0;background:none;box-shadow:none;color:#3b2416;font:700 var(--t5)/1.2 var(--red);text-align:left;text-shadow:none}
 .co-grada>p{margin:var(--e1) 0 var(--e3);max-width:none}
 .co-grada ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:var(--e3) var(--e2);margin:0;padding:0}
