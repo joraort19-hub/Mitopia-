@@ -1,7 +1,7 @@
 /* La Copa del Gran Árbol: lo que tu partida guarda de ella, en `clasico.copa`:
 
      aficion      la tierra a la que apoyas, o ''
-     torneos      { raiz: { intentos, llave: { semilla, ronda, porra } | null, ganada: cuándo } , … }
+     torneos      { raiz: { intentos, llave: { semilla, ronda, porra } | null, ganada: cuándo, placa: su número } , … }
      corona       cuándo ganaste las tres
      estampas     { avellana: 1 | 2, … }: 1 si viste jugar a quien sale en ella, 2 (dorada) si le ganaste en la Copa
      pronosticos  { número del duelo: a quién le fuiste }

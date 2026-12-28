@@ -1,4 +1,5 @@
 /* Qué pinta cada página (por el `data-pagina` de su <body>, en orden) y lo que se pone en todas. */
+import { laCampana } from './copa/en-el-mundo.js';
 import { pintaEntrar } from './cuenta/entrar.js';
 import { pintaAvatares } from './cuenta/avatares.js';
 import { pintaPasaporte, ponLaCredencial } from './cuenta/pasaporte.js';
@@ -205,6 +206,7 @@ export const EN_TODAS = [
   ambientaLaTierra,
   ponElCieloDeHoy,
   atiendeALaFamilia,
+  laCampana,
   pintaElMundoVivo,
   pintaAlPersonaje,
   ponElAguaEnElMapa,

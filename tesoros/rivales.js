@@ -84,6 +84,7 @@
       clave: 'centro', nombre: 'Don Sabio', local: 'el Gran Árbol', liga: 3, astucia: 3, tierra: 'draco', familias: ['guias', 'luces', 'oficios'],
       niveles: [6, 7, 8, 8, 9, 10],
       saluda: 'He leído todos los duelos que se han jugado. Este todavía no.', gana: 'Así está escrito. Pero los libros también se reescriben.', pierde: 'Hoy aprendí algo nuevo. Eso no me pasa seguido.',
+      pista: '¿Que quién jugó el primer duelo? Mira nada más qué tarde se hizo. ¿Ya probaste el pan de la plaza?',
     },
   ];
 

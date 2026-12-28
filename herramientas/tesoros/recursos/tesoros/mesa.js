@@ -5,11 +5,12 @@
 // reglas están en cartas.js. Quien abre un duelo dice contra quién, con qué cartas y qué hacer al terminar.
 //
 //   mesa.abre({ zona, rival, mias, suyas, de, campo, rotulo, alTerminar, porque })
-//     rival       { nombre, cara(lado), astucia, firma, bajo, gana, pierde, saluda }
+//     rival       { nombre, cara(lado), astucia, firma, bajo, gana, pierde, saluda, pista }
 //     de          lo que trae cada lado al empezar (`empieza` de cartas.js)
 //     alTerminar  (resultado, duelo) → { premio, botones }: lo que se ganó y qué se puede hacer después
 //   mesa.atiende(boton)  si el botón es de la mesa, lo atiende y responde true
 //   mesa.tablero(…) y mesa.alDia(nodo, …)   solo el dibujo, para quien lleva el duelo por su cuenta (los duelos en vivo)
+//   mesa.tuCara(lado)    el Mitpet que está contigo
 //
 // Usa de `portal`: uno, escapa, azar, quieto, sonido, confeti, partida, criaturaVista, retrato y pintaRetratos.
 (function (tesoros) {
@@ -173,7 +174,8 @@
     function elFinal() {
       const { rival, final } = mesa;
       return `<div class="ts-final ${final.resultado}">${rival.cara(72)}<div><h3>${final.titulo}</h3>${final.porque ? `<p>${final.porque}</p>` : ''}<p class="ts-dicho">«${escapa(final.dicho)}»</p>` +
-        `<div class="ts-ganado">${final.premio}</div><p class="ts-final-botones">${final.botones}</p></div></div>`;
+        `<div class="ts-ganado">${final.premio}</div>${final.resultado === 'yo' && rival.pista ? `<p class="ts-pista">Antes de irse, ${escapa(rival.nombre)} te dice bajito: «${escapa(rival.pista)}»</p>` : ''}` +
+        `<p class="ts-final-botones">${final.botones}</p></div></div>`;
     }
 
     // --- el duelo en curso
@@ -297,6 +299,6 @@
     }
 
     enCelular.addEventListener('change', () => { if (mesa) pinta(true); });
-    return { abre, cierra, atiende, tablero, alDia, laCuenta, abierta: () => !!mesa, vuela, suena };
+    return { abre, cierra, atiende, tablero, alDia, tuCara, abierta: () => !!mesa };
   };
 })(window.MITOPIA_TESOROS = window.MITOPIA_TESOROS || {});

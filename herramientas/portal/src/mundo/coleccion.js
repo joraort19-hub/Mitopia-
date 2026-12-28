@@ -1,6 +1,7 @@
 /* La Gran Colección: los álbumes, sus premios y los títulos que se ganan. */
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
+import { titulosDeLaCopa } from '../copa/regalos.js';
 import { capitulosResueltos } from './misterio.js';
 import { mundoVivo } from './vivo.js';
 import { barraDeAvance, busca, caja, escapa, pideCuenta, signo } from '../nucleo/dom.js';
@@ -179,7 +180,7 @@ export function titulosGanados() {
   if (mundo.mis.fin) {
     lista.push('Guardián del Gran Árbol');
   }
-  lista = lista.concat(titulosDeSecretos(), titulosDeLaBotica());
+  lista = lista.concat(titulosDeSecretos(), titulosDeLaBotica(), titulosDeLaCopa());
   NIVELES_DE_COLECCION.forEach((nivele, indice) => {
     if (mundo.col[indice]) {
       lista.push(`Coleccionista de ${nivele[1]}`);

@@ -152,7 +152,7 @@ export function tesoros(elPaisaje) {
   const DE_LAS_POCIONES = ['papeles', 'pociones/libro', 'pociones/recetario', 'pociones/alacena', 'pociones/trazos'];
   /* El tablero del Duelo: las cartas, los campos, la mesa y Los Diez. Lo comparten la sala del Duelo y la Copa. */
   const EL_TABLERO = ['cartas', 'firmas', 'campos', 'mesa', 'copa/diez', 'copa/combatientes'];
-  const LOS_PARTIDOS = [...EL_TABLERO, 'copa/partidos', 'copa/tabla'];
+  const DE_LA_COPA = [...EL_TABLERO, 'copa/comun', 'copa/partidos', 'copa/tabla'];
   /* Los módulos de cada página (base.js va siempre). Los de una carpeta se publican con su nombre a secas: «caldero». Las
      que no están aquí solo piden algo si una pieza despierta en ese lugar o si toca contar el sueño de hoy. */
   const DE_LA_PAGINA = {
@@ -173,11 +173,11 @@ export function tesoros(elPaisaje) {
     ],
     resonancias: ['ecos', 'resonancias'],
     duelo: ['rivales', ...EL_TABLERO, 'mazos', 'duelo'],
-    estadio: [...LOS_PARTIDOS, 'copa/estadio'],
-    copa: [...LOS_PARTIDOS, 'mazos', 'copa/llave', 'copa/torneo'],
-    estelar: [...LOS_PARTIDOS, 'copa/envivo'],
-    'los-diez': [...EL_TABLERO, 'copa/fichas'],
-    campeones: [...LOS_PARTIDOS, 'copa/campeones'],
+    estadio: [...DE_LA_COPA, 'copa/estadio'],
+    copa: [...DE_LA_COPA, 'mazos', 'copa/llave', 'copa/torneo'],
+    estelar: [...DE_LA_COPA, 'copa/transmision', 'copa/envivo'],
+    'los-diez': ['rivales', ...DE_LA_COPA, 'mazos', 'copa/fichas'],
+    campeones: [...DE_LA_COPA, 'copa/campeones'],
     botellas: ['rivales', 'ecos', 'botellas'],
     subastas: ['papeles', 'rivales', 'subastas'],
     prestamos: ['papeles', 'rivales', 'prestamos'],

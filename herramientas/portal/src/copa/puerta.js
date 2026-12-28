@@ -1,7 +1,7 @@
 /* Lo que las páginas de la Copa (carpeta tesoros/copa/ del sitio) y la sala del Duelo usan del portal. */
 import { cuentaId } from '../cuenta/sesion.js';
-import { COPA, enQueVa, losDuelos, PROGRAMA } from './calendario.js';
-import { anuncioDeLaCopa } from './en-el-mundo.js';
+import { abreElTorneo, CIERRA, COPA, enQueVa, losDuelos, PROGRAMA } from './calendario.js';
+import { anuncioDeLaCopa, relojDeLaCopa } from './en-el-mundo.js';
 import { apuntaEnLaCopa, copasGanadas, miCopa, miTorneo } from './estado.js';
 import { daLaEstampa, entregaLaCopa } from './regalos.js';
 
@@ -9,6 +9,8 @@ export const puertaDeLaCopa = {
   datos: COPA,
   programa: PROGRAMA,
   enQueVa,
+  abre: abreElTorneo,
+  cierra: CIERRA,
   duelos: losDuelos,
   conCuenta: () => !!cuentaId,
   /* lo guardado, para leer; y para escribir (después, portal.guarda) */
@@ -19,4 +21,5 @@ export const puertaDeLaCopa = {
   entrega: entregaLaCopa,
   estampa: daLaEstampa,
   anuncio: anuncioDeLaCopa,
+  reloj: relojDeLaCopa,
 };

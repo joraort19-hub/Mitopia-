@@ -180,8 +180,10 @@ button.ts-elige-campo.elegida,button.ts-elige-campo.elegida:hover{border-color:#
 .ts-final.yo{border-color:#f0c419;background:linear-gradient(135deg,#fffbe0,#e7f9ec)}
 .ts-final h3{margin:0 0 var(--e1);font:600 var(--t5) var(--red);color:#20286f}
 .ts-final p,.ts-ganado{margin:0 0 var(--e2)}
+.ts-pista{margin:0 0 var(--e2);padding:var(--e2) var(--e3);border-left:4px solid #b87410;border-radius:0 10px 10px 0;background:#fff6d4;color:#5a3d00;font-style:italic}
 .ts-final-botones{display:flex;flex-wrap:wrap;gap:var(--e2)}
 .ts-final-botones :is(button,.btn){min-height:44px}
+.ts-final-botones .btn{display:inline-flex;align-items:center;justify-content:center}
 
 @media (max-width:700px){
   .ts-abanico{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -232,6 +234,8 @@ button.ts-elige-campo.elegida,button.ts-elige-campo.elegida:hover{border-color:#
   .ts-activa .ts-medalla,.recien .ts-suma,.recien .ts-medalla,.recien .vencida,.ts-veredicto{animation:none}
   button.ts-naipe .ts-carta{transition:none}
 }
+
+.ts-rival.ts-te-espera{box-shadow:0 0 0 4px #f2b632,0 8px 20px #0003}
 
 /* ---------- de noche ---------- */
 /* Las cartas, las bandas y las cuentas siguen siendo de papel claro. */

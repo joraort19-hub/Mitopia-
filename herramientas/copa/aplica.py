@@ -19,6 +19,8 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 # En el orden en que se corren.
 PASOS = {
     'modulos': 'los módulos de la Copa, en tesoros/copa; sus dibujos, en img/duelo, y su tabla para el portal',
+    'paginas': 'las cinco páginas de la Copa, la sala del Duelo y su lugar en el mapa del sitio',
+    'estilos': 'la hoja de la campaña: lo que se ve de la Copa en las demás páginas',
 }
 
 

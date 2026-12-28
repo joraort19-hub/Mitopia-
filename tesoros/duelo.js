@@ -206,7 +206,17 @@
         portal.uno(`.ts-elige-campo[data-campo="${boton.dataset.campo}"]`, zona).focus({ preventScroll: true });
       } else if (boton.matches('.ts-sale')) pintaSala();
     });
+    /** Con «?rival=avellana» en la dirección (así llega quien viene de su ficha), la sala abre en la tarjeta de ese rival. */
+    function vaConElRival() {
+      const reto = portal.uno(`.ts-reta[data-rival="${String(new URLSearchParams(window.location.search).get('rival')).replace(/[^\w-]/g, '')}"]`, zona);
+      if (!reto) return;
+      const tarjeta = reto.closest('.ts-rival');
+      tarjeta.classList.add('ts-te-espera');
+      tarjeta.scrollIntoView({ block: 'center' });
+    }
+
     pintaSala();
+    vaConElRival();
     return { pintaSala };
   };
 

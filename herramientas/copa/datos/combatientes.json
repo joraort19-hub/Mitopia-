@@ -5,7 +5,8 @@
   "de_cerca": "Ahorra hasta en la mesa. Mientras todo el mundo pelea por un punto, Avellana lo empata, lo guarda y lo cobra después con intereses.",
   "consejo": "No le regales empates: cada uno se lo guarda para la siguiente carta.",
   "porra": "¡Una nuez, dos nueces, Avellana gana a veces… y otra vez!",
-  "saluda": "Traje cartas para hoy, para mañana y una por si vienes.", "gana": "Bien invertido. Te guardé una nuez de consuelo.", "pierde": "Me vaciaste el cajón. Con gusto: jugaste precioso."
+  "saluda": "Traje cartas para hoy, para mañana y una por si vienes.", "gana": "Bien invertido. Te guardé una nuez de consuelo.", "pierde": "Me vaciaste el cajón. Con gusto: jugaste precioso.",
+  "pista": "Esta nuez no es mía. Se la guardo a alguien que dijo “ahorita vuelvo”. Ya va para muchísimo."
  },
  {
   "clave": "mechas", "nombre": "Mechas", "apodo": "La Avalancha", "tierra": "aurora", "firma": "avalancha", "astucia": 2,
@@ -26,10 +27,11 @@
  {
   "clave": "colmillo", "nombre": "Colmillo", "apodo": "El Bibliotecario", "tierra": "coralina", "firma": "lectura", "astucia": 3,
   "familias": ["oficios", "guias"], "forma": "suave", "pesa": {"18": [10, 12, 13], "33": [26, 28, 30], "48": [41, 42, 44], "vivo": 31}, "colores": ["#2f86c4", "#123e63"],
-  "de_cerca": "Lee a sus rivales como quien lee un cuento. Si haces dos veces lo mismo, ya se sabe el final. Los jueves no juega: es noche de lectura.",
+  "de_cerca": "Lee a sus rivales como quien lee un cuento. Si haces dos veces lo mismo, ya se sabe el final. Los jueves son noche de lectura y nada lo saca de casa. Casi nada.",
   "consejo": "Cambia de familia en cada ronda. Si repites, tu carta pierde fuerza.",
   "porra": "¡Página una, página dos, Colmillo te leyó!",
-  "saluda": "Buenas noches. ¿Me ayudas a escribir el siguiente capítulo?", "gana": "Y colorín, colorado. Qué buen final.", "pierde": "Ese giro no lo vi venir. Lo voy a releer."
+  "saluda": "Buenas noches. ¿Me ayudas a escribir el siguiente capítulo?", "gana": "Y colorín, colorado. Qué buen final.", "pierde": "Ese giro no lo vi venir. Lo voy a releer.",
+  "pista": "Leí completo el libro de los duelos. Bueno, completo no: le falta la primera página. La quitaron con mucho cuidado."
  },
  {
   "clave": "remiendo", "nombre": "Remiendo", "apodo": "El Último Hilo", "tierra": "cempasuchil", "firma": "hilo", "astucia": 2,
@@ -37,7 +39,8 @@
   "de_cerca": "Nadie lo ha visto rendirse. Parece que ya se le acabó el duelo, y entonces saca las dos cartas que traía cosidas por dentro.",
   "consejo": "Junta ventaja al principio: sus dos últimas cartas son las más fuertes.",
   "porra": "¡Hilo, aguja y dedal, Remiendo cierra al final!",
-  "saluda": "Si pierdes, te sientas conmigo. Si ganas, también.", "gana": "Era el último hilo. Aguantó. Ven, te doy un abrazo.", "pierde": "Mira, me salió un parche nuevo. Este es de hoy."
+  "saluda": "Si pierdes, te sientas conmigo. Si ganas, también.", "gana": "Era el último hilo. Aguantó. Ven, te doy un abrazo.", "pierde": "Mira, me salió un parche nuevo. Este es de hoy.",
+  "pista": "¿Ves este hilo? No es mío. Ya lo traía cuando desperté. Es de una despedida."
  },
  {
   "clave": "ventisca", "nombre": "Ventisca", "apodo": "Aliento de Escarcha", "tierra": "draco", "firma": "escarcha", "astucia": 2,
@@ -77,6 +80,7 @@
   "de_cerca": "Vino a estudiar el planeta y se inscribió por error. Ve la rueda de las tierras desde el otro lado, así que con él todo funciona al revés.",
   "consejo": "Piensa la rueda al revés: la tierra que siempre pierde, con Cosmo gana.",
   "porra": "¡De este lado y del revés, Cosmo cuenta hasta tres!",
-  "saluda": "Vengo en son de paz. Y a ganar, si se puede.", "gana": "Anotaré en mi libreta: «aquí se aplaude con las dos manos».", "pierde": "En mi planeta esto también se llama perder. Suena mejor."
+  "saluda": "Vengo en son de paz. Y a ganar, si se puede.", "gana": "Anotaré en mi libreta: «aquí se aplaude con las dos manos».", "pierde": "En mi planeta esto también se llama perder. Suena mejor.",
+  "pista": "Miré el undécimo asiento por el otro lado, desde arriba. No estaba vacío."
  }
 ]
