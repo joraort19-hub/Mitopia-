@@ -71,6 +71,7 @@ async function esperaElAviso(pagina, titulo) {
   const aviso = pagina.locator('.avisos236 > *', { hasText: titulo });
   for (let vuelta = 0; vuelta < 40 && !await aviso.isVisible(); vuelta++) {
     await pagina.evaluate((elTitulo) => {
+      document.querySelectorAll('.dlg').forEach((carta) => carta.remove());      // con una carta abierta, los avisos esperan
       const primero = document.querySelector('.avisos236 > *');
       if (primero && !primero.textContent.includes(elTitulo)) window.MITOPIA_AVISOS.quita(primero);
     }, titulo);

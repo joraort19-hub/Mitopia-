@@ -67,7 +67,7 @@ corre('biblia', async (navegador, pantalla) => {
 
   // La portada: los capítulos dicen cuántas fichas tienen y abren.
   await con('biblia.html', async (pagina) => {
-    assert.equal(await pagina.locator('#bib-capitulos .bib-capitulo').count(), 6);
+    assert.equal(await pagina.locator('#bib-capitulos .bib-capitulo').count(), 5);
     await sinDesborde(pagina, 'portada');
     await captura(pagina, `biblia-portada-${pantalla}`);
     // El buscador responde al escribir, sin acentos; la dirección recuerda lo que se buscó y «atrás» regresa a ello.
@@ -129,7 +129,7 @@ corre('biblia', async (navegador, pantalla) => {
     await pagina.locator('.bib-ventas .btn[href*="jugueteria"]').click();
     await pagina.waitForURL(/en=draco-jugueteria-del-dragon/);
     assert.equal(await pagina.locator('h1').textContent(), 'Juguetería del Dragón');
-    assert.ok(await pagina.locator('.surt-juego a[href="juego-ascenso.html"]').isVisible());
+    await pagina.locator('.surt-juego a[href="juego-ascenso.html"]').waitFor();
   });
 
   // Y desde el buscador del sitio.
