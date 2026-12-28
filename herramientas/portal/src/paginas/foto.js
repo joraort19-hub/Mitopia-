@@ -1,117 +1,123 @@
 /* El Modo foto, las páginas para colorear y los fondos de pantalla. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { pideDibujo } from '../mitpet/dibujante.js';
+import { sinMitpets } from '../mitpet/fichas.js';
 import { retrato } from '../mitpet/retrato.js';
 import { avisoDeLaPagina } from '../nucleo/avisos.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
-import { consulta, cuerpo, DATOS, DE_NOCHE, TIERRAS } from '../nucleo/pagina.js';
+import { consulta, cuerpo, DATOS, dibujoDeTierra, TIERRAS } from '../nucleo/pagina.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
+import { ADORNOS, dibujoDeAdorno, MARCOS, tomaLaFoto, traeImagen } from './foto-toma.js';
+
+const GESTOS = [
+  ['happy', 'Feliz'],
+  ['proud', 'Orgullo'],
+  ['naughty', 'Travesura'],
+  ['shy', 'Pena'],
+  ['focus', 'Concentración'],
+  ['surprised', 'Sorpresa'],
+  ['love', 'Amor'],
+  ['sleep', 'Sueño'],
+];
+const POSES = [
+  ['stand', 'De pie'],
+  ['wave', 'Saludando'],
+  ['jump', 'Saltando'],
+  ['curl', 'Acurrucándose'],
+];
+const LADOS = [
+  ['0.1', 'Izquierda'],
+  ['0.5', 'Centro'],
+  ['0.9', 'Derecha'],
+];
+
+function lista(id, rotulo, opciones) {
+  return `<label>${rotulo} <select id="f-${id}">${opciones.map(uno => `<option value="${uno[0]}">${escapa(uno[1])}</option>`).join('')}</select></label>`;
+}
+
+/* Fichas con dibujo: de una sola (radio) o de varias (checkbox). */
+function fichas(rotulo, nombre, tipo, opciones) {
+  return `<fieldset class="foto-fichas"><legend>${rotulo}</legend>${opciones
+    .map(
+      ([valor, dice, dibujo], indice) =>
+        `<label title="${escapa(dice)}"><input type="${tipo}" name="${nombre}" value="${valor}"${tipo === 'radio' && !indice ? ' checked' : ''}><span>${dibujo ? `<img src="${dibujo}" alt="${escapa(dice)}" width="64" height="64" loading="lazy" decoding="async">` : escapa(dice)}</span></label>`,
+    )
+    .join('')}</fieldset>`;
+}
 
 export function pintaFoto() {
   const fotoDyn = busca('#foto-dyn');
-  if (fotoDyn) {
-    if (!cuentaId || !partida.pets.length) {
-      fotoDyn.innerHTML = `<p>${cuentaId ? '<a href="adoptar.html">Adopta un Mitpet</a>' : '<a href="entrar.html">Entra</a>'} para tomar fotos.</p>`;
-      return;
-    }
-    const mitpet = mitpetActivo();
-    const lista = [
-      ['happy', 'Feliz'],
-      ['proud', 'Orgullo'],
-      ['naughty', 'Travesura'],
-      ['shy', 'Pena'],
-      ['focus', 'Concentración'],
-      ['surprised', 'Sorpresa'],
-      ['love', 'Amor'],
-      ['sleep', 'Sueño'],
-    ];
-    const POSES = [
-      ['stand', 'De pie'],
-      ['wave', 'Saludando'],
-      ['jump', 'Saltando'],
-      ['curl', 'Acurrucándose'],
-    ];
-    function carga(direccion, lista) {
-      return `<label>${direccion[1]} <select id="f-${direccion[0]}">${lista.map(uno => `<option value="${uno[0]}">${escapa(uno[1])}</option>`).join('')}</select></label>`;
-    }
-    fotoDyn.innerHTML = `<form class="fila centro" id="f-form">${carga(['esc', 'Escenario'], [['isla', 'Centro de Mitopía']].concat(Object.keys(DATOS.reg).map(clave => [clave, DATOS.reg[clave][0]])))}${carga(['ges', 'Gesto'], lista)}${carga(['pos', 'Pose'], POSES)}<label>Lado <select id="f-lado"><option value="0">Izquierda</option><option value="1">Centro</option><option value="2">Derecha</option></select></label></form><canvas id="f-lienzo" width="860" height="430" class="foto-lienzo" role="img" aria-label="Vista previa de la foto"></canvas><p class="centro"><button type="button" class="verde-b" id="f-guarda">${signo('cuadro')} Guardar foto</button></p>`;
-    const fLienzo = busca('#f-lienzo');
-    const pincel = fLienzo.getContext('2d');
-    let cuenta = 0;
-    function pinta() {
-      const vuelta = ++cuenta;
-      const valor = busca('#f-esc').value;
-      const imagen = new Image();
-      const mitpetDibujado = new Image();
-      let listas = 0;
-      function acaba() {
-        if (!(++listas < 2) && vuelta === cuenta) {
-          pincel.clearRect(0, 0, 860, 430);
-          try {
-            const naturalWidth = imagen.naturalWidth;
-            const naturalHeight = imagen.naturalHeight;
-            let ancho = naturalWidth;
-            let alto = naturalWidth / 2;
-            if (alto > naturalHeight) {
-              alto = naturalHeight;
-              ancho = naturalHeight * 2;
-            }
-            pincel.drawImage(
-              imagen,
-              (naturalWidth - ancho) / 2,
-              (naturalHeight - alto) * 0.55,
-              ancho,
-              alto,
-              0,
-              0,
-              860,
-              430,
-            );
-          } catch (error) {}
-          const lugarX = [90, 330, 570][+busca('#f-lado').value];
-          pincel.fillStyle = '#0000002e';
-          pincel.beginPath();
-          pincel.ellipse(lugarX + 100, 396, 62, 10, 0, 0, 7);
-          pincel.fill();
-          try {
-            pincel.drawImage(mitpetDibujado, lugarX, 200, 200, 200);
-          } catch (error) {}
-          fLienzo.dataset.listo = vuelta;
-        }
+  if (!fotoDyn) {
+    return;
+  }
+  if (!cuentaId) {
+    MITOPIA_ESTADO.faltaCuenta(fotoDyn, 'tomarle fotos a tu Mitpet');
+    return;
+  }
+  if (!partida.pets.length) {
+    fotoDyn.innerHTML = sinMitpets();
+    return;
+  }
+  const mitpet = mitpetActivo();
+  const marcos = Object.keys(MARCOS).map(clave => [clave, MARCOS[clave].nombre, `img/foto/marco-${clave}.webp`]);
+  const adornos = ADORNOS.map(([id, nombre]) => [id, nombre, dibujoDeAdorno(id)]);
+  const tierras = Object.keys(TIERRAS).map(clave => [clave, TIERRAS[clave]]);
+  fotoDyn.innerHTML = `<form class="fila centro" id="f-form">${lista('esc', 'Escenario', tierras)}${lista('ges', 'Gesto', GESTOS)}${lista('pos', 'Pose', POSES)}${lista('lado', 'Lado', LADOS)}${fichas('Marco', 'marco', 'radio', [['', 'Sin marco']].concat(marcos))}${fichas('Adornos', 'adorno', 'checkbox', adornos)}</form><canvas id="f-lienzo" width="1280" height="640" class="foto-lienzo" role="img" aria-label="Vista previa de la foto"></canvas><p class="centro"><button type="button" class="verde-b" id="f-guarda">${signo('cuadro')} Guardar foto</button></p>`;
+  const formulario = busca('#f-form');
+  const lienzo = busca('#f-lienzo');
+  let cuenta = 0;
+  function pinta() {
+    const vuelta = ++cuenta;
+    const tierra = busca('#f-esc').value;
+    const marco = busca('[name=marco]:checked', formulario).value;
+    const puestos = ADORNOS.filter(adorno => busca(`[name=adorno][value=${adorno[0]}]`, formulario).checked);
+    const gesto = {
+      expr: busca('#f-ges').value,
+      pose: busca('#f-pos').value,
+    };
+    Promise.all([
+      traeImagen(dibujoDeTierra(tierra).replace('-480', '-2x')),
+      retrato(mitpet, gesto).then(respuesta => traeImagen(respuesta || `img/especies/${mitpet.species}.webp`)),
+      marco ? traeImagen(`img/foto/marco-${marco}.webp`) : null,
+      Promise.all(puestos.map(adorno => traeImagen(dibujoDeAdorno(adorno[0])))),
+    ]).then(([paisaje, suRetrato, dibujoDelMarco, dibujos]) => {
+      if (vuelta !== cuenta) {
+        return;
       }
-      imagen.onload = imagen.onerror = acaba;
-      mitpetDibujado.onload = mitpetDibujado.onerror = acaba;
-      imagen.src = valor === 'isla' ? 'img/isla.webp' : `img/regiones/${valor}${DE_NOCHE ? '-n' : ''}.webp`;
-      retrato(mitpet, {
-        expr: busca('#f-ges').value,
-        pose: busca('#f-pos').value,
-      }).then(respuesta => {
-        mitpetDibujado.src = respuesta || `img/especies/${mitpet.species}.svg`;
-      });
-    }
-    todos('#f-form select').forEach(elemento => {
-      elemento.addEventListener('change', pinta);
-    });
-    pinta();
-    busca('#f-guarda').addEventListener('click', () => {
-      try {
-        fLienzo.toBlob(dibujo => {
-          if (!dibujo) {
-            return avisoDeLaPagina('No se pudo guardar la foto.', true);
-          }
-          const enlace = document.createElement('a');
-          enlace.href = URL.createObjectURL(dibujo);
-          enlace.download = `foto-${busca('#f-esc').value}.png`;
-          cuerpo.appendChild(enlace);
-          enlace.click();
-          enlace.remove();
-          avisoDeLaPagina('Foto guardada.');
-        }, 'image/png');
-      } catch (error) {
-        avisoDeLaPagina('Este navegador no dejó guardar la foto.', true);
-      }
+      tomaLaFoto(
+        lienzo,
+        {
+          paisaje,
+          mitpet: suRetrato,
+          lugar: +busca('#f-lado').value,
+          adornos: puestos.map((adorno, indice) => [adorno, dibujos[indice]]).filter(uno => uno[1]),
+        },
+        marco,
+        dibujoDelMarco,
+      );
+      lienzo.dataset.listo = vuelta;
     });
   }
+  formulario.addEventListener('change', pinta);
+  pinta();
+  busca('#f-guarda').addEventListener('click', () => {
+    try {
+      lienzo.toBlob(dibujo => {
+        if (!dibujo) {
+          return avisoDeLaPagina('No se pudo guardar la foto.', true);
+        }
+        const enlace = document.createElement('a');
+        enlace.href = URL.createObjectURL(dibujo);
+        enlace.download = `foto-${busca('#f-esc').value}.png`;
+        cuerpo.appendChild(enlace);
+        enlace.click();
+        enlace.remove();
+        avisoDeLaPagina('Foto guardada.');
+      }, 'image/png');
+    } catch (error) {
+      avisoDeLaPagina('Este navegador no dejó guardar la foto.', true);
+    }
+  });
 }
 
 export function ponLaPoseSentada() {
@@ -122,16 +128,12 @@ export function ponLaPoseSentada() {
 }
 
 export function ponLasVistas() {
-  const fForm = busca('#f-form');
   const fPos = busca('#f-pos');
-  if (!!fForm && !busca('#f-vis')) {
-    fForm.insertAdjacentHTML(
-      'beforeend',
+  if (fPos && !busca('#f-vis')) {
+    fPos.parentNode.insertAdjacentHTML(
+      'afterend',
       '<label>Vista <select id="f-vis"><option value="">De frente</option><option value="tres">Tres cuartos</option><option value="perfil">Perfil</option></select></label>',
     );
-    busca('#f-vis').addEventListener('change', () => {
-      fPos.dispatchEvent(new Event('change'));
-    });
   }
 }
 
@@ -186,8 +188,12 @@ export function pintaColorear() {
 export function pintaFondos() {
   const fondosDyn = busca('#fondos-dyn');
   if (fondosDyn) {
-    if (!cuentaId || !partida.pets.length) {
-      fondosDyn.innerHTML = `<p>${cuentaId ? '<a href="adoptar.html">Adopta un Mitpet</a>' : '<a href="entrar.html">Entra</a>'} para hacer tu fondo de pantalla.</p>`;
+    if (!cuentaId) {
+      MITOPIA_ESTADO.faltaCuenta(fondosDyn, 'hacer tu fondo de pantalla');
+      return;
+    }
+    if (!partida.pets.length) {
+      fondosDyn.innerHTML = sinMitpets();
       return;
     }
     const mitpet = mitpetActivo();

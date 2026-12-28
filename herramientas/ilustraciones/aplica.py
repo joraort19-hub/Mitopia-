@@ -20,6 +20,7 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 PASOS = {
     'avatares': 'la galería de autor y los retratos de bolsillo, en img/avatares/, con la página Avatares',
     'objetos': 'los objetos de las tierras y los instrumentos: piezas para el Cuarto y accesorios, con su historia en la Biblia',
+    'dibujos': 'lo que viste el mundo: partículas, cielos, sorpresas, puestos, fiestas, pantallas, papel de carta y fondos del Cuarto',
 }
 
 

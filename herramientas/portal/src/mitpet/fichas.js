@@ -333,9 +333,8 @@ export function vacio(especie, talla, texto, abajo) {
 }
 
 export function sinMitpets() {
-  return vacio(
-    'pompon',
-    1,
+  return vacioDibujado(
+    'nido',
     'Todavía no cuidas a ningún Mitpet. En el Refugio hay muchos esperando un hogar.',
     '<a class="btn verde-b" href="adoptar.html">Ir al Refugio</a>',
   );

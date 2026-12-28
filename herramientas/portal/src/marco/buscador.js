@@ -121,7 +121,7 @@ export function pintaBuscar() {
           const pagina = DATOS.pags[clave];
           return `<tr><td colspan="4"><a href="${pagina[0]}">${escapa(pagina[1])}</a></td></tr>`;
         });
-        buscarDyn.innerHTML = `<p class="centro" id="buscar-res">${miles(numero)} resultado${numero === 1 ? '' : 's'}${texto ? ` para «<b>${escapa(texto)}</b>»` : ''} <span class="nota">(${Math.round(performance.now() - ahora)} ms)</span></p>${html || vacio('pip', 4, 'No encontramos nada. Prueba con otra palabra.')}`;
+        buscarDyn.innerHTML = `<p class="centro" id="buscar-res">${miles(numero)} resultado${numero === 1 ? '' : 's'}${texto ? ` para «<b>${escapa(texto)}</b>»` : ''} <span class="nota">(${Math.round(performance.now() - ahora)} ms)</span></p>${html || vacioDibujado('nada', 'No encontramos nada. Prueba con otra palabra.')}`;
         todos('.mas-res', buscarDyn).forEach(elemento => {
           elemento.addEventListener('click', () => {
             const resultado = resultados[+elemento.dataset.k];

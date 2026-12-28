@@ -6,6 +6,7 @@ import { medallas, tituloDeNivel } from './progreso.js';
 import { cuentaId } from './sesion.js';
 import { retrato } from '../mitpet/retrato.js';
 import { frutosDelArbol } from '../mundo/isla.js';
+import { vitrinaDeSorpresas } from '../mundo/sorpresas.js';
 import { escudo } from '../mundo/tierras.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { cuantasTierras, paginaDeTierra, TIERRAS } from '../nucleo/pagina.js';
@@ -35,7 +36,7 @@ export function pintaPasaporte() {
       })
       .join(
         '',
-      )}</div><h2>Vitrina de sorpresas <small>(${sorpresas} de ${claves.length})</small></h2><div class="vitrina-s">${claves.map(clave => `<span class="${avance.huevos && avance.huevos[clave] ? 'hay' : ''}" title="${escapa(TIERRAS[clave])}${avance.huevos && avance.huevos[clave] ? ': encontrada' : ': aún escondida'}">${signo('estrella')}</span>`).join('')}</div>${avance.vitrina ? '<p class="verde"><b>¡Vitrina completa!</b> Ganaste el premio de 50,000 Mitopuntos.</p>' : '<p class="nota">Hay una sorpresa escondida en cada tierra. Al completar las 9 hay un premio de 50,000 Mitopuntos.</p>'}<h2>Medallas <small>(${lista.filter(uno => uno[2]).length} de ${lista.length})</small></h2><div class="medallas">${lista.map(uno => `<div class="medalla${uno[2] ? ' ganada' : ''}">${signo(uno[3], 'g')}<b>${uno[0]}</b><small>${uno[1]}</small></div>`).join('')}</div></div>`;
+      )}</div><h2>Vitrina de sorpresas <small>(${sorpresas} de ${claves.length})</small></h2>${vitrinaDeSorpresas(avance.huevos)}${avance.vitrina ? '<p class="verde"><b>¡Vitrina completa!</b> Ganaste el premio de 50,000 Mitopuntos.</p>' : '<p class="nota">Hay una sorpresa escondida en cada tierra. Al completar las 9 hay un premio de 50,000 Mitopuntos.</p>'}<h2>Medallas <small>(${lista.filter(uno => uno[2]).length} de ${lista.length})</small></h2><div class="medallas">${lista.map(uno => `<div class="medalla${uno[2] ? ' ganada' : ''}">${signo(uno[3], 'g')}<b>${uno[0]}</b><small>${uno[1]}</small></div>`).join('')}</div></div>`;
   }
 }
 

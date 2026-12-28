@@ -32,7 +32,6 @@ import { parpadea, pintaLosRetratos, trucosAlTocar } from '../mitpet/retrato.js'
 import { adornaElEstandarte, luzDelDia } from '../mundo/fiestas.js';
 import { daVidaALaIsla } from '../mundo/isla.js';
 import { nieblaDelMundo } from '../mundo/mapas.js';
-import { vistePinata } from '../paginas/diarias.js';
 import { comprime, descomprime } from '../partida/compresion.js';
 import { partida } from '../partida/partida.js';
 import { heraldoTuyo } from '../portada/portada.js';
@@ -144,7 +143,6 @@ export function ponLuzYVitrinas() {
     window.MITOPIA_CLASICA.lz = [comprime, descomprime];
   } catch (error) {}
   luzDelDia();
-  vistePinata();
   ponLaVajilla();
   trucosAlTocar();
   mideLaRespuesta();

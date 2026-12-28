@@ -419,7 +419,10 @@ export const surtido = (function () {
 
   /* ---------- las formas de una tienda ---------- */
   function cerrada() {
-    return `<div class="aviso">La caravana de Kiko no está hoy. Llega cada <b>${enSerie(ajustesDelSitio().bazarDias.map(dia => DIAS[dia]))}</b>.</div>`;
+    return vacioDibujado(
+      'cerrada',
+      `La caravana de Kiko no está hoy. Llega cada <b>${enSerie(ajustesDelSitio().bazarDias.map(dia => DIAS[dia]))}</b>.`,
+    );
   }
   function tiendaEntera(clave, surtido) {
     const pocos = cuantos(surtido) - surtido.leyenda.length <= POCOS;
@@ -467,6 +470,14 @@ export const surtido = (function () {
       return `<details class="caja surt-mostrador"${acabaDeComprar ? ' open' : ''}><summary>${titulo(reglas.tienda(clave), surtido)}</summary><div class="in">${mostrador(clave, surtido)}</div></details>`;
     },
   };
+
+  /* El puesto que ya tiene dibujo propio se ve en su tierra, con el mapa de fondo. */
+  function alAireLibre(clave, tienda) {
+    const dibujo = PUESTOS_DIBUJADOS[clave];
+    return dibujo
+      ? `<figure class="puesto282"><img class="puesto282-tierra" src="${dibujoDeTierra(tienda.tierra).replace('-480', '')}" width="960" height="640" alt="" decoding="async"><img class="puesto282-puesto" src="img/puestos/${dibujo}.webp" width="900" height="900" alt="${escapa(tienda.nombre)}: un carrito de madera con techo de hojas, bajo un árbol lleno de faroles" decoding="async"></figure>`
+      : '';
+  }
 
   /* El puesto de una tierra no es un lugar de su mapa: su nombre, su pastilla y el camino de vuelta se ponen aquí (los de
      los demás los pone lugares.js antes de pintar). */
@@ -522,7 +533,9 @@ export const surtido = (function () {
     const tienda = reglas.tienda(clave);
     const surtido = reglas.hoy(clave);
     if (PAGINA === 'puesto' && !document.documentElement.hasAttribute('data-lugar')) ponElNombre(tienda);
-    hueco.innerHTML = surtido.cerrado ? cerrada() + vecinas(clave) : FORMAS[tienda.forma](clave, surtido);
+    hueco.innerHTML = surtido.cerrado
+      ? cerrada() + vecinas(clave)
+      : alAireLibre(clave, tienda) + FORMAS[tienda.forma](clave, surtido);
   }
   return {
     reglas: reglas,

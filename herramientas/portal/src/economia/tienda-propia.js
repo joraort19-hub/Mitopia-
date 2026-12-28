@@ -436,7 +436,7 @@ export function pintaTiendaAlmacen() {
             .join(
               '',
             )}</table><p class="centro"><button class="verde-b">Mover objetos</button></p><p class="nota centro">Se mueve una pieza por fila.</p></form>`
-        : '<p class="centro">Tu mochila está vacía.</p>');
+        : vacioDibujado('mochila', 'Tu mochila está vacía.'));
   }
 }
 
@@ -464,9 +464,8 @@ export function pintaGaleria() {
 }
 
 function sinTienda() {
-  return vacio(
-    'jabato',
-    2,
+  return vacioDibujado(
+    'cerrada',
     'Tu local todavía está cerrado y con las luces apagadas.',
     '<a class="btn verde-b" href="tienda-editar.html">Abrir mi tienda</a>',
   );
