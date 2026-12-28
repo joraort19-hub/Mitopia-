@@ -96,7 +96,7 @@ const REVISIONES = [
     await mira('con un segundo resultado, que no salió bien');
   }) },
   { que: 'Mochila: resultado de una acción, de noche', ruta: 'mochila.html', pantalla: 'laptop', preferencias: { noche: 'si', piel: 'bosque' }, hace: despuesDe(async (pagina, mira) => {
-    await dice(pagina, 'Guardaste la Linterna de latón en tu cuarto. Puedes moverla cuando quieras desde la página de tu Cuarto.');
+    await dice(pagina, 'La Linterna de latón ya está en tu mochila. Puedes ver para qué sirve cuando quieras en la página de Tus tesoros.');
     await pagina.waitForTimeout(350);
     await mira('con el resultado');
   }) },
@@ -190,7 +190,7 @@ const REVISIONES = [
   { que: 'Un juego abierto', ruta: 'juego-trineo.html', pantalla: 'celular', visita: true, hace: recorrido },
   { que: 'Entrar o crear cuenta', ruta: 'entrar.html', pantalla: 'celular chico', visita: true, hace: recorrido },
   // --- quien necesita otra lectura
-  { que: 'Tu cuarto, sin animaciones y con alto contraste', ruta: 'cuarto.html', pantalla: 'laptop', preferencias: { quieto: true, contraste: true }, hace: recorrido },
+  { que: 'La Orquesta, sin animaciones y con alto contraste', ruta: 'orquesta.html', pantalla: 'laptop', preferencias: { quieto: true, contraste: true }, hace: recorrido },
   { que: 'Diarias, con lectura fácil, más espacio y una mano', ruta: 'diarias.html', pantalla: 'celular', preferencias: { facil: true, espacio: true, unamano: true }, hace: recorrido },
   { que: 'Logros, de noche, letra enorme', ruta: 'logros.html', pantalla: 'celular acostado', preferencias: { noche: 'si', letra: 'enorme' }, hace: recorrido },
 ];

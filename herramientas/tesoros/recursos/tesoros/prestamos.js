@@ -29,7 +29,7 @@
     { pide: 'Quiero música, pero nadie aquí sabe tocar. ¿Hay algo que toque por su cuenta?', todas: ['musica', 'solo'] },
     { pide: 'Extraño la costa. Algo que me la recuerde al escucharlo.', todas: ['mar', 'musica'] },
     { pide: 'Esta noche hay estrellas y quiero verlas bien.', todas: ['cielo'] },
-    { pide: 'Está nublado. ¿Algo que ponga un cielo con luz dentro de mi cuarto?', todas: ['cielo', 'luz'] },
+    { pide: 'Está nublado. ¿Algo que ponga un cielo con luz aquí adentro?', todas: ['cielo', 'luz'] },
     { pide: 'Mi aprendiz se pierde de aquí a la esquina. Algo para no perder el rumbo.', todas: ['rumbo'] },
     { pide: 'Viajo de noche. Algo que halle el camino mirando las estrellas.', todas: ['rumbo', 'cielo'] },
     { pide: 'Quiero ver mi tienda desde arriba. ¿Algo que vuele?', todas: ['vuela'] },

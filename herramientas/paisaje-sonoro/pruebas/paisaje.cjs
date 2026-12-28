@@ -3,7 +3,7 @@
 //   · al encenderlos suenan de verdad (se mide lo que sale a las bocinas), cada uno por su lado, y se guarda la preferencia;
 //   · cada página pide lo suyo: un mapa, un lugar de una tierra, una página que no es un lugar (sin ambiente) y nada en
 //     un juego (ahí el sonido lo lleva el juego); Ajustes dice la verdad de los dos;
-//   · en el Cuarto, un disco ganado se pone, gira y suena completo; el que falta dice con qué juegos se gana;
+//   · en la Orquesta, un disco ganado se pone, gira y suena completo; el que falta dice con qué juegos se gana;
 //   · al apagarlos callan y así se quedan; en celular los botones caben, no se enciman y el dedo los alcanza.
 //
 //   NODE_PATH=<donde esté playwright> node pruebas/paisaje.cjs [carpeta para las capturas]
@@ -16,7 +16,7 @@ const LUGAR = { pagina: 'cocina.html?en=aurora-chocolateria-alpina', musica: { t
 const ESTACION = { pagina: 'mapa.html?en=caldera-estacion-de-vapor', musica: { tierra: 'caldera', sitio: 'lugar' }, ambiente: { cual: 'maquinas', tierra: 'caldera', sitio: 'lugar' } };
 const SIN_LUGAR = { pagina: 'mochila.html', musica: { tierra: 'caldera', sitio: 'lugar' }, ambiente: null };      // sigue la última tierra
 const MUNDO = { pagina: 'mapa.html', musica: { tierra: 'central', sitio: 'mapa' }, ambiente: { cual: 'mar', tierra: 'central', sitio: 'mapa' } };
-const JUEGO = 'juego-trineo.html', CUARTO = 'cuarto.html';
+const JUEGO = 'juego-trineo.html', ORQUESTA = 'orquesta.html';
 const DE_AURORA = ['trineo', 'patinaje', 'juguetes'];
 const NOMBRES = { musica: ['♪ Música', '♪ Música (apagada)'], ambiente: ['≈ Ambiente', '≈ Ambiente (apagado)'] };
 const GUION = 'script[src="paisaje-sonoro.js"]';
@@ -163,8 +163,8 @@ const disco = (pagina, tierra) => pagina.evaluate((cual) => {
   };
 }, tierra);
 
-async function enElCuarto(pagina) {
-  await va(pagina, CUARTO);
+async function enLaOrquesta(pagina) {
+  await va(pagina, ORQUESTA);
   revisa((await pagina.locator('#discos .disco').count()) === 10, 'el estante trae los diez discos');
   revisa(/Tienes 1 de 10/.test(await pagina.locator('#discos').innerText()), 'y dice cuántos son tuyos');
   const deDulce = await disco(pagina, 'dulce');
@@ -177,17 +177,16 @@ async function enElCuarto(pagina) {
   deAurora = await disco(pagina, 'aurora');
   revisa(deAurora.puesto && deAurora.gira && deAurora.dice === 'Suena ahora', `al tocarlo se pone y gira: ${JSON.stringify(deAurora)}`);
   revisa(iguales((await loQueSuena(pagina)).musica, { tierra: 'aurora', sitio: 'disco' }), 'y suena completo');
-  revisa((await pagina.locator('.cuarto.con-disco .disco-nota').count()) === 3, 'del cuarto salen notas');
   revisa(/Campanas sobre la nieve/.test((await comoEsta(pagina)).musica.ayuda), 'el botón de la música dice qué disco suena');
   const pico = await escucha(pagina, 3000);
   revisa(pico > SE_OYE && pico < 0.5, `el disco sale a las bocinas (pico ${pico.toFixed(4)})`);
   await pagina.locator('#discos').scrollIntoViewIfNeeded();
-  await captura(pagina, 'cuarto-con-disco');
+  await captura(pagina, 'orquesta-con-disco');
 
   // Al volver sigue puesto; callar la música lo deja puesto y quieto; tocarlo mientras suena lo quita.
-  await va(pagina, CUARTO);
+  await va(pagina, ORQUESTA);
   await suena(pagina, 'musica');
-  revisa(iguales((await loQueSuena(pagina)).musica, { tierra: 'aurora', sitio: 'disco' }) && (await disco(pagina, 'aurora')).gira, 'al volver al Cuarto el disco sigue sonando');
+  revisa(iguales((await loQueSuena(pagina)).musica, { tierra: 'aurora', sitio: 'disco' }) && (await disco(pagina, 'aurora')).gira, 'al volver a la Orquesta el disco sigue sonando');
   await boton(pagina, 'musica').click();
   deAurora = await disco(pagina, 'aurora');
   revisa(deAurora.puesto && !deAurora.gira && deAurora.dice === 'Puesto, sin sonar', `con la música apagada el disco se queda puesto y quieto: ${JSON.stringify(deAurora)}`);
@@ -213,8 +212,8 @@ async function enComputadora(navegador) {
   await apartaLosAvisos(pagina);
   await recienLlegado(pagina);
   await enciendeYApaga(pagina);
-  await enElCuarto(pagina);
-  await pagina.goto(new URL(CUARTO, pagina.url()).href);
+  await enLaOrquesta(pagina);
+  await pagina.goto(new URL(ORQUESTA, pagina.url()).href);
   await pagina.waitForTimeout(1500);
   revisa((await pagina.locator('.aviso236', { hasText: 'Ganaste un disco' }).count()) === 0, 'el disco se anuncia una sola vez');
   revisa(abierta.errores.length === 0, 'paisaje sonoro con cuenta y en computadora sin errores: ' + abierta.errores.join(' | '));
@@ -259,15 +258,15 @@ async function enCelular(navegador) {
   const tocan = await loQueSuena(deVisita.pagina), pico = await escucha(deVisita.pagina, 3000);
   revisa(iguales(tocan, { musica: MUNDO.musica, ambiente: MUNDO.ambiente }), `de visita también se encienden, con lo del mapa del mundo: ${JSON.stringify(tocan)}`);
   revisa(pico > SE_OYE, `y salen a las bocinas (pico ${pico.toFixed(4)})`);
-  await va(deVisita.pagina, CUARTO);
-  revisa((await deVisita.pagina.locator('#discos').count()) === 0, 'de visita el Cuarto no tiene estante de discos');
+  await va(deVisita.pagina, ORQUESTA);
+  revisa((await deVisita.pagina.locator('#discos').count()) === 0, 'de visita la Orquesta no tiene estante de discos');
   revisa(deVisita.errores.length === 0, 'paisaje sonoro de visita y en celular sin errores: ' + deVisita.errores.join(' | '));
   await deVisita.cierra();
 
   const conCuenta = await abrePagina(navegador, LUGAR.pagina, { ...CELULAR, estado: cuentaConElDiscoDeAurora(), antes: ponElOido });
   await revisaEnCelular(conCuenta.pagina, MAPA.pagina, 2);
   await revisaEnCelular(conCuenta.pagina, LUGAR.pagina, 2);
-  await revisaEnCelular(conCuenta.pagina, CUARTO, 2);
+  await revisaEnCelular(conCuenta.pagina, ORQUESTA, 2);
   revisa(conCuenta.errores.length === 0, 'paisaje sonoro con cuenta y en celular sin errores: ' + conCuenta.errores.join(' | '));
   await conCuenta.cierra();
 }

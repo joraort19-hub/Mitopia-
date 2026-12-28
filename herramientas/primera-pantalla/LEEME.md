@@ -95,8 +95,7 @@ bloques de aquí van entre marcas `/* nombre */ … /* fin nombre */`: `instante
   festejo al cumplirlo y final con regalo.
 - Se retiró el recorrido de cinco tarjetas de la portada: la historia empieza desde «Hoy en Mitopía», donde el paso
   ocupa la tercera tarjeta.
-- El regalo del final es la mochila `e24_hoja_menta`, que sirve en la maleta de expedición. Si el sitio no tuviera
-  los objetos con uso (`window.MITOPIA_TESOROS`), sería el mueble «Baúl de viaje» del Cuarto.
+- El regalo del final es la mochila `e24_hoja_menta`, que sirve en la maleta de expedición.
 - Con la mudanza en pantalla, la criatura que acompaña no abre su globo: en el celular tapaba el texto.
 - La × la guarda para después; se retoma en Misiones del día.
 

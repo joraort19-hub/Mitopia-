@@ -18,7 +18,7 @@ const laEscena = (direccion) => /interiores\/(.+)-\d+\.\w+$/.exec(direccion)[1];
   await pagina.waitForSelector('a.sc-casilla');
   const { LUGARES } = await pagina.evaluate(() => import('./secretos/tablas.js').then((tablas) => ({ LUGARES: tablas.LUGARES })));
   // Las postales (isla.html?accion=…) solo abren si se llega desde un enlace del sitio: la del Río la recorre
-  // album_y_cuarto.cjs, y la de la Orilla sale por el mismo camino.
+  // album.cjs, y la de la Orilla sale por el mismo camino.
   const conPagina = Object.keys(LUGARES).filter((clave) => !LUGARES[clave].pagina.includes('accion=') && (!TIERRA || LUGARES[clave].tierra === TIERRA));
   const fallas = [], suyos = conPagina.filter((_, cual) => cual % partes === parte - 1);
   for (const clave of suyos) {

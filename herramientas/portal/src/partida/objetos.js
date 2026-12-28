@@ -3,6 +3,8 @@ import { escapa } from '../nucleo/dom.js';
 import { DATOS } from '../nucleo/pagina.js';
 import { partida } from './partida.js';
 import { tesorosEjemplares, tesorosHistoria } from '../tesoros/tesoros.js';
+import CON_DIBUJO_PROPIO from '../datos/dibujo-propio.json' with { type: 'json' };
+import RESPLANDORES from '../datos/resplandores.json' with { type: 'json' };
 
 export function queEs(cosa) {
   const parte = cosa.slice(0, 3);
@@ -51,6 +53,18 @@ export function icono(tipo, id, ancho) {
   const columna = objeto[cuantos - 2];
   const fila = objeto[cuantos - 1];
   return `<span class="ico" role="img" aria-label="${escapa(objeto[0])}" style="width:${ancho}px;height:${ancho}px;background-image:url(img/objetos/${hoja.pre}-${suHoja}.webp);background-size:${hoja.cols * ancho}px auto;background-position:-${columna * ancho}px -${fila * ancho}px"></span>`;
+}
+
+/* Un objeto de colección mirado de cerca: su dibujo grande y, detrás, la luz que lo rodea si la tiene. */
+export function dibujoDeCerca(id, lado) {
+  if (!CON_DIBUJO_PROPIO[id]) {
+    return icono('acc', id, lado);
+  }
+  const [izquierda, arriba, ancho, alto] = RESPLANDORES[id] || [];
+  const luz = ancho
+    ? `<img class="luz" src="img/objetos/fx/${id}.webp" alt="" style="left:${izquierda}%;top:${arriba}%;width:${ancho}%;height:${alto}%">`
+    : '';
+  return `<span class="de-cerca${luz ? ' con-luz' : ''}" style="--lado:${lado}px"><span>${luz}<img src="img/objetos/arte/${id}.webp" alt="${escapa(DATOS.acc[id][0])}"></span></span>`;
 }
 
 export function iconoDe(cosa, ancho) {

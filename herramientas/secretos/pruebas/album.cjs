@@ -1,14 +1,15 @@
-// El álbum, la repisa y la pared del Cuarto, las postales del Río y la Orilla y el título en Mundo vivo.
-//   node herramientas/secretos/pruebas/album_y_cuarto.cjs [--capturas <carpeta>]
+// El álbum, la repisa de los tesoros, las postales del Río y la Orilla y el título en Mundo vivo.
+//   node herramientas/secretos/pruebas/album.cjs [--capturas <carpeta>]
 const assert = require('node:assert/strict');
-const { HISTORIAS, TIERRAS, abre, botonesAlDedo, captura, conTierras, corre, lugaresDe, misSecretos, partida, sinDesborde, va } = require('./escenario.cjs');
+const { HISTORIAS, TIERRAS, abre, botonesAlDedo, captura, conTierras, corre, lugaresDe, partida, sinDesborde, va } = require('./escenario.cjs');
 
-corre('álbum y Cuarto', async (navegador, pantalla) => {
+corre('álbum', async (navegador, pantalla) => {
   // Con una partida nueva, el álbum enseña todo por encontrar y el camino a cada lugar.
   const nuevo = await abre(navegador, 'secretos.html', pantalla);
   await nuevo.pagina.waitForSelector('.sc-tierra');
   assert.match(await nuevo.pagina.locator('#secretos-dyn').textContent(), /Has encontrado 0 de 89 secretos/);
-  assert.equal(await nuevo.pagina.locator('a.sc-casilla').count(), 89);
+  assert.equal(await nuevo.pagina.locator('.sc-tierra a.sc-casilla').count(), 89);
+  assert.equal(await nuevo.pagina.locator('.sc-repisa .sc-silueta').count(), 9, 'la repisa enseña qué falta');
   assert.equal(await nuevo.pagina.locator('.sc-tierra').count(), 9);
   await nuevo.cierra();
 
@@ -39,7 +40,7 @@ corre('álbum y Cuarto', async (navegador, pantalla) => {
   }, cambia);
   const { necesidad } = TIERRAS.aurora.tesoro;
   await alMitpet(40);
-  await va(pagina, 'cuarto.html', '.sc-repisa');
+  await va(pagina, 'secretos.html', '.sc-repisa');
   const suma = async () => (await alMitpet(null)).reduce((total, needs) => total + needs[necesidad], 0);
   const antes = await suma();
   await pagina.click('[data-tesoro="aurora"]');
@@ -51,28 +52,20 @@ corre('álbum y Cuarto', async (navegador, pantalla) => {
   await pagina.click('[data-tesoro="aurora"]');
   assert.match(await pagina.locator('.sc-dice-repisa').textContent(), /ya hizo lo suyo por hoy/);
   assert.equal(await subio(), 15, 'una vez al día');
-  assert.equal(await pagina.locator('a.sc-casilla').count(), 8, 'los ocho que faltan llevan al álbum');
-
-  // La pared: caben cuatro, se descuelgan al tocarlos otra vez y siguen ahí al volver.
-  const recuerdos = pagina.locator('[data-recuerdo]');
-  assert.equal(await recuerdos.count(), van);
-  for (let cual = 0; cual < 5; cual++) await recuerdos.nth(cual).click();
-  assert.match(await pagina.locator('.sc-dice-repisa').textContent(), /caben 4/);
-  assert.equal(await pagina.locator('.sc-pared > span').count(), 4);
-  await recuerdos.nth(0).click();
-  assert.equal(await pagina.locator('.sc-pared > span').count(), 3);
-  await sinDesborde(pagina, 'el Cuarto');
+  assert.equal(await pagina.locator('.sc-repisa a.sc-casilla').count(), 8, 'los ocho que faltan llevan a su historia');
+  assert.equal(await pagina.locator('.sc-repisa a[href="#secretos-isla"]').count(), 1);
+  await sinDesborde(pagina, 'la repisa');
   if (pantalla === 'celular') await botonesAlDedo(pagina, '.sc-repisa button, .sc-repisa a', 'la repisa');
-  await va(pagina, 'cuarto.html', '.sc-pared > span');
-  assert.equal((await misSecretos(pagina)).pared.length, 3);
-  await captura(pagina, `album-2-cuarto-${pantalla}`);
+  await va(pagina, 'secretos.html#tesoros', '.sc-repisa');
+  assert.match(await pagina.locator('[data-tesoro="aurora"]').textContent(), /Vuelve mañana/, 'sigue descansando al volver');
+  await captura(pagina, `album-2-repisa-${pantalla}`);
 
   // El título de la tierra se puede elegir en Mundo vivo.
   await va(pagina, 'mundo.html', 'body[data-pagina="mundo"], main');
   await pagina.waitForFunction((titulo) => document.querySelector('main').textContent.includes(titulo), TIERRAS.aurora.titulo);
 
   // El Río no tiene página: del álbum se llega a su postal, sobre el mapa del Centro, y desde ella se explora.
-  await va(pagina, 'secretos.html', 'a.sc-casilla');
+  await va(pagina, 'secretos.html', '.sc-tierra a.sc-casilla');
   await Promise.all([pagina.waitForURL(/isla\.html/), pagina.click('a.sc-casilla[href*="accion=manantial"]')]);
   await pagina.waitForSelector('dialog.postal254 .sc-invita');
   await pagina.click('dialog.postal254 .sc-invita');

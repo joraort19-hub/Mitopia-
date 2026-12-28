@@ -1,7 +1,7 @@
 // Mitopía · secretos de los interiores: lo que pide cada página.
 //
 // En un interior pone sobre la ilustración la invitación a explorarla; lo demás (el mirador y la historia del lugar)
-// se descarga hasta que alguien la toca. En el álbum y en el Cuarto pinta lo suyo.
+// se descarga hasta que alguien la toca. En el álbum pinta lo suyo.
 import { guardadoDe } from './reglas.js';
 import { elMedallon, ic } from './piezas.js';
 
@@ -52,7 +52,6 @@ function esperaLaPostal(portal) {
 /** Lo llama el portal (bloque «secretos») cuando la página ya está pintada. */
 export async function empieza(portal, clave) {
   if (portal.pagina === 'secretos') return (await import('./album.js')).pintaElAlbum(portal);
-  if (portal.pagina === 'cuarto') return (await import('./repisa.js')).pintaLaRepisa(portal);
   if (portal.pagina === 'isla' && !clave) return esperaLaPostal(portal);
   const figura = [...document.querySelectorAll('main .escena22')].find((candidata) => candidata.offsetParent);
   if (figura) invita(portal, figura, clave);

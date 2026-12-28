@@ -91,10 +91,10 @@ test('leer lo guardado no le cambia nada a la partida: mirar no es avance para l
 });
 
 test('lo que se encontró en la Farmacia antes de que cambiara de clave sigue ahí', () => {
-  const guardado = { hallados: { curiosidades: '2026-12-27', banco: '2026-12-27' }, vistas: { curiosidades: 3 }, pistas: { curiosidades: 1 }, pared: ['curiosidades', 'banco'] };
+  const guardado = { hallados: { curiosidades: '2026-12-27', banco: '2026-12-27' }, vistas: { curiosidades: 3 }, pistas: { curiosidades: 1 } };
   const partida = { clasico: { secretos: guardado } }, comoEstaba = structuredClone(partida), mio = reglas.guardadoDe(partida);
   assert.deepEqual(mio.hallados, { farmacia: '2026-12-27', banco: '2026-12-27' });
-  assert.deepEqual([mio.vistas, mio.pistas, mio.pared], [{ farmacia: 3 }, { farmacia: 1 }, ['farmacia', 'banco']]);
+  assert.deepEqual([mio.vistas, mio.pistas], [{ farmacia: 3 }, { farmacia: 1 }]);
   assert.deepEqual(partida, comoEstaba, 'leer sigue sin cambiarle nada a la partida');
   assert.ok(HISTORIAS.farmacia && !HISTORIAS.curiosidades);
 });
@@ -105,17 +105,17 @@ test('las curiosidades se cuentan una vez cada una', () => {
   assert.equal(reglas.curiosidadesVistas(mio, 'plaza'), 0);
 });
 
-test('en la pared caben los recuerdos que caben, y se pueden descolgar', () => {
-  const mio = reglas.guardadoDe({ clasico: {} }), claves = Object.keys(LUGARES).slice(0, reglas.RECUERDOS_EN_LA_PARED + 1);
-  assert.deepEqual(claves.map((clave) => reglas.cuelga(mio, clave)), [...Array(reglas.RECUERDOS_EN_LA_PARED).fill('colgado'), 'sin-lugar']);
-  assert.equal(reglas.cuelga(mio, claves[0]), 'descolgado');
-  assert.equal(reglas.cuelga(mio, claves.at(-1)), 'colgado');
+test('lo que colgaba en la pared del Cuarto se olvida y los recuerdos se quedan', () => {
+  const partida = { clasico: { secretos: { hallados: { banco: '2026-12-27' }, pared: ['banco'] } } }, mio = reglas.guardadoDe(partida);
+  assert.equal(mio.pared, undefined);
+  assert.deepEqual(mio.hallados, { banco: '2026-12-27' });
+  assert.deepEqual(partida.clasico.secretos.pared, ['banco'], 'mirar no cambia la partida');
 });
 
 test('una partida con datos rotos no detiene nada', () => {
-  for (const roto of [null, 'x', [], { hallados: [], pared: {} }]) {
+  for (const roto of [null, 'x', [], { hallados: [], tesoros: 7 }]) {
     const mio = reglas.guardadoDe({ clasico: { secretos: roto } });
-    assert.deepEqual([mio.hallados, mio.pared], [{}, []]);
+    assert.deepEqual([mio.hallados, mio.tesoros], [{}, {}]);
   }
 });
 

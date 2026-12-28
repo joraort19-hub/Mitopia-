@@ -55,7 +55,7 @@ LUGARES_DE_MUESTRA = ('isla.html', 'ciudad-aurora.html', 'mapa.html', 'mercado.h
 NOCHE, MEDIODIA = 22, 12
 DIFERENCIA_DE_LUZ_TOLERADA = 0.03                 # la misma ilustración con sus animaciones en otro instante
 CELULAR_CHICO = (360, 640)
-PAGINAS_CON_CRIATURAS = ('criatura.html', 'criaturas.html', 'cuarto.html', 'jardin.html', 'foto.html', 'index.html')
+PAGINAS_CON_CRIATURAS = ('criatura.html', 'criaturas.html', 'jardin.html', 'foto.html', 'index.html')
 PUESTO_ANTES = ({'cabeza': 'mago', 'cuello': 'o24_bufanda_de_nube_con_arcoiris'}, {'cabeza': 'flores'})
 PIEZAS = ['mago', 'flores', 'o24_corona_real', 'o24_peineta_floral']
 SASTRERIA = 'puesto.html?en=caldera-sastreria-de-tuercas'

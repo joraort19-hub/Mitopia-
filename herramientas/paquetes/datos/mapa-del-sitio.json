@@ -4,7 +4,7 @@
  },
  "antes_de_los_lugares": [
   {"titulo": "Para empezar", "paginas": ["index.html", "entrar.html", "guia.html", "ayuda.html", "buscar.html", "biblia.html", "ajustes.html", "instalar.html", "sitio.html"]},
-  {"titulo": "Tus Mitpets", "paginas": ["criaturas.html", "criatura.html", "adoptar.html", "especies.html", "cuarto.html", "fuente.html", "foto.html"]},
+  {"titulo": "Tus Mitpets", "paginas": ["criaturas.html", "criatura.html", "adoptar.html", "especies.html", "fuente.html", "foto.html"]},
   {"titulo": "Cada día", "paginas": ["diarias.html", "misiones.html", "encargos.html", "regalo.html", "rueda.html", "pinata.html", "adviento.html", "calendario.html"]},
   {"titulo": "Comida gigante", "paginas": ["comedor.html", "omelette.html", "gelatina.html", "sopa.html", "pan.html"]},
   {"titulo": "Mochila y colecciones", "paginas": ["mochila.html", "coleccion.html", "album.html", "galeria.html", "avatares.html", "logros.html", "pasaporte.html", "sabores.html", "hallazgos.html", "secretos.html"]},

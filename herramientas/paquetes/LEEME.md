@@ -55,7 +55,6 @@ python3 -I integra.py interiores --arte <arte>      # escenas → img/interiores
 python3 -I integra.py lugares                       # lugares.js, letreros de los mapas, pref.js, estilos
 python3 -I integra.py portadas   --arte <arte>      # img/juegos/<id>{,-2x,-3x,-4x,-6x}.webp, tarjetas y pantalla de inicio de cada juego
 python3 -I integra.py escudos    --arte <arte>      # img/escudos/esc-<tierra>-{64,128,256}.webp, encabezados, mapa, pasaporte, fama
-python3 -I integra.py muebles    --arte <arte>      # piezas del cuarto: dibujo, resplandor y tablas MB243/FX244
 python3 -I integra.py accesorios --arte <arte>      # accesorios: dibujo, ícono y su caja en los 4 motores (N24A)
 python3 -I integra.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
@@ -68,7 +67,7 @@ uso o la tienda que le toca, la versión no se cierra y el error dice qué arreg
 ## Pruebas
 
 ```
-python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"    # 55 pruebas de las herramientas, sin sitio ni navegador
+python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"    # las pruebas de las herramientas, sin sitio ni navegador
 python3 pruebas/v255_prueba.py                                   # el sitio en Chrome, a 1280 y a 390 px (necesita playwright)
 ```
 
@@ -82,20 +81,20 @@ Las pruebas de versiones anteriores siguen valiendo y se corren igual que antes 
 | 12 interiores (Héroes 6, Oasis 4, Draco 2) | Lugares con `?en=<tierra>-<lugar>`, igual que los 57 de v25.4. Ya están los 69 en sus 9 tierras |
 | 27 portadas de juegos | Tarjetas de juego en cada mapa y en el Salón de juegos, pantalla de inicio de cada juego, miniatura en el Salón de la fama y en el torneo |
 | 10 escudos (9 tierras y Mitopía) | Encabezado de cada mapa, tarjetas de «Todas las tierras», sellos del pasaporte, fama, clima, torneo y la pastilla de cada lugar. En portal.js: `$escudo(tierra, lado)` |
-| 11 muebles premium | El mismo objeto con dibujo nuevo y un resplandor del color de su ficha (`img/objetos/fx/`, generado de su silueta) |
+| 11 piezas premium | El mismo objeto con dibujo nuevo y un resplandor del color de su ficha (`img/objetos/fx/`, generado de su silueta: `comun/resplandor.py`) |
 | 2 accesorios premium | El mismo objeto con dibujo nuevo, en la tienda y puesto |
 
 Decisiones que conviene conocer:
 
 - **Los 41 objetos premium de los paquetes 5 y 6 ya existían** en el juego con dibujo de JROV (misma ficha de nombre):
-  veinte muebles tenían uno por capas de v24.6, y la bufanda, el collar y las botas uno del paquete 1. Se compararon uno
+  veinte piezas tenían uno por capas de v24.6, y la bufanda, el collar y las botas uno del paquete 1. Se compararon uno
   por uno, el dibujo anterior junto al nuevo, y **solo 13 estrenan dibujo** (los de `datos/premium.json`): Chimenea dragón
   dormido, Tocador espejo de luna llena, Tapete constelación viva, Carrusel de criaturas en caja de música, Teatro de
   sombras kamishibai, Peluche nube dormilona, Tren de juguete Expreso Isla, Servicio de té dragón de jade, Fuente de
   chocolate cascada, Gelatina acuario, Croissant media luna, Capa de plumas de fénix pastel y Bufanda de nube con arcoíris.
   Conservan id, nombre, precio, tienda y lugar. Los otros 28 siguen con el dibujo publicado en v25.4, sin tocar: sus
   ilustraciones nuevas quedaron fuera del sitio.
-- **Tapete constelación viva**: está dibujado desde arriba; en el cuarto se acuesta sobre el piso (`recursos/muebles.css`).
+- Las piezas eran muebles del Cuarto, que se retiró en la v28.3; hoy son objetos de colección (`../sin-cuarto`).
 - Los interiores no entran a la copia sin conexión (pesan mucho; se guardan al visitarlos). Los escudos de 64 y 128 px sí.
 
 ## Para el siguiente paquete

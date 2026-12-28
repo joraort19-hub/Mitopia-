@@ -13,7 +13,7 @@
    {"texto": "vitrinas con dibujos de criaturas", "porque": "son láminas de naturalista"},
    {"texto": "Carrusel de criaturas en caja de música", "porque": "es el nombre de un objeto de JROV"},
    {"texto": "Nuestras criaturas ya tienen nombre oficial", "porque": "es la noticia en la que cambiaron de nombre"},
-   {"en": "^portal\\.js$", "texto": "img\\[data-pet\\].*|adviento casa criaturas cuarto", "porque": "es código"}
+   {"en": "^portal\\.js$", "texto": "img\\[data-pet\\].*|adviento casa criaturas", "porque": "es código"}
   ]
  },
  {

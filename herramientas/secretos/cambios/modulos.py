@@ -1,7 +1,7 @@
 """Las historias, los módulos de los secretos y su bloque en el portal.
 
- 1. Copia ``recursos/secretos/`` a la carpeta ``secretos/`` del sitio: las reglas, el mirador, el álbum, la repisa del
-    Cuarto y la hoja de estilos. Van tal cual, legibles; cada página pide solo los suyos.
+ 1. Copia ``recursos/secretos/`` a la carpeta ``secretos/`` del sitio: las reglas, el mirador, el álbum, la repisa de
+    los tesoros y la hoja de estilos. Van tal cual, legibles; cada página pide solo los suyos.
  2. Arma con los datos ``secretos/tablas.js`` (qué lugares hay, en qué página está cada uno, las tierras y el final de
     todo) y un ``secretos/historias/<tierra>.js`` por tierra, que se descarga al abrir un lugar de ella.
  3. Pone en el portal el bloque ``secretos`` (``portal/src/tesoros/secretos.js``) y suma los títulos de los secretos a la

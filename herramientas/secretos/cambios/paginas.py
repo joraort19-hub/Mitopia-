@@ -2,8 +2,8 @@
 
  1. Crea ``secretos.html`` a partir del Libro de hallazgos, que hace de molde. Su contenido lo pinta el módulo
     ``secretos/album.js``.
- 2. Pone las entradas: el menú Ayuda de cada página, «Ir a» del Libro de hallazgos y del Cuarto, el mapa del sitio, el
-    buscador y la Ayuda, que explica cómo se encuentran los secretos.
+ 2. Pone las entradas: el menú Ayuda de cada página, «Ir a» del Libro de hallazgos, el mapa del sitio, el buscador
+    y la Ayuda, que explica cómo se encuentran los secretos.
 
 Se puede volver a correr: no duplica nada, y lo que ya estaba queda con el texto de hoy.
 """
@@ -34,10 +34,6 @@ EN_LAS_PAGINAS: dict[str, tuple[parches.Cambio, ...]] = {
     'hallazgos.html': (
         ('«Ir a» del Libro de hallazgos', '<a href="hallazgos.html" aria-current="page">Libro de hallazgos</a>',
          '<a href="hallazgos.html" aria-current="page">Libro de hallazgos</a><a href="secretos.html">Álbum de secretos</a>'),
-    ),
-    'cuarto.html': (
-        ('«Ir a» del Cuarto', '<a href="cuarto.html" aria-current="page">Cuarto</a>',
-         '<a href="cuarto.html" aria-current="page">Cuarto</a><a href="secretos.html">Álbum de secretos</a>'),
     ),
 }
 

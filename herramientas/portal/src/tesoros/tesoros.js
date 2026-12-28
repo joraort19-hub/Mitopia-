@@ -264,6 +264,7 @@ export function tesoros(elPaisaje) {
       icono: function (id, lado) {
         return icono('acc', id, lado);
       },
+      deCerca: dibujoDeCerca,
       /* Las tiendas que venden una pieza. Las legendarias no están siempre: llegan de una en una a la vitrina. */
       tiendasDe: function (id) {
         return surtido.reglas.donde('acc', id).map(clave => {

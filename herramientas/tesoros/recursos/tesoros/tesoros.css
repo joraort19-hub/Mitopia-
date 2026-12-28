@@ -279,7 +279,7 @@ button.ts-ficha{display:grid;justify-items:center;align-content:start;gap:3px;wi
 .ts-sena.aneja{background:#ead9c2;color:#5a3a1a}
 .ts-sena.eco{background:#d9f5e0;color:#1d5a2a}
 .ts-sena.ocupada{background:#eee;color:#555}
-.ts-ficha-cab{display:grid;grid-template-columns:96px 1fr;gap:var(--e3);align-items:center;margin-bottom:var(--e2)}
+.ts-ficha-cab{display:grid;grid-template-columns:112px 1fr;gap:var(--e3);align-items:center;margin-bottom:var(--e2)}
 .ts-ficha-cab p{margin:0 0 var(--e1);font:var(--t2) var(--sans)}
 .ts-valor{color:#3b2416}
 .ts-ventana-ficha h3,.ts-fam h3{margin:var(--e3) 0 var(--e1);font:600 var(--t3) var(--red);color:var(--titulo,#20286f)}
@@ -305,8 +305,7 @@ button.ts-ficha{display:grid;justify-items:center;align-content:start;gap:3px;wi
 
 @media (max-width:700px){
   .ts-fichas{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ts-ficha-cab{grid-template-columns:72px 1fr;gap:var(--e2)}
-  .ts-ficha-cab>:first-child{transform:scale(.75);transform-origin:left center}
+  .ts-ficha-cab{gap:var(--e2)}
   .ts-rueda-caja{grid-template-columns:1fr;justify-items:center}
   .ts-rueda{--radio:92px}
   #coleccion h2 small{font-size:var(--t1)}

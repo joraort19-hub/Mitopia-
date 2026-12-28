@@ -21,7 +21,7 @@ async def el_tablero(e: Escenario, jrov: Dispositivo) -> None:
     await jrov.pagina.select_option('#pm-economia [aria-label="Días que se muestran"]', '7')
     await jrov.pagina.wait_for_timeout(900)
     revisa('se puede ver solo una semana', await jrov.pagina.locator('#pm-economia .mn-par').count() == 7)
-    revisa('dice de dónde salen y a dónde van', await dice(jrov, '#pm-economia', 'Los juegos', 'Las ruedas', 'Las tiendas', 'El Cuarto y la casa'))
+    revisa('dice de dónde salen y a dónde van', await dice(jrov, '#pm-economia', 'Los juegos', 'Las ruedas', 'Las tiendas', 'La casa y el jardín'))
     await jrov.pagina.click('#pm-economia .mn-tabla-datos summary')
     revisa('los mismos datos, como tabla', await jrov.pagina.locator('#pm-economia .mn-tabla-datos tr').count() == 8)
     revisa('la fila de quienes tienen más empieza por el que más tiene', (await jrov.ve('#pm-economia .mn-quienes li:first-child b')).startswith('Coral'), await jrov.ve('#pm-economia .mn-quienes'))

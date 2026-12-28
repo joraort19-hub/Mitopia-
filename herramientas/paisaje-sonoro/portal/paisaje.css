@@ -1,4 +1,4 @@
-/* Paisaje sonoro: los botones «Ambiente» y «Música» al final de las migas de cada página, y los discos del Cuarto.
+/* Paisaje sonoro: los botones «Ambiente» y «Música» al final de las migas de cada página, y los discos de la Orquesta.
    Fuente: herramientas/paisaje-sonoro/portal/paisaje.css */
 
 /* ---------- los botones ---------- */
@@ -49,12 +49,5 @@ button .disco-estado{font-weight:700}
 .disco.falta .disco-tapa{background:none;box-shadow:0 0 0 2px var(--disco) inset;opacity:.55}
 .disco.falta .escudo{filter:grayscale(1);opacity:.6}
 @keyframes disco-gira{to{transform:rotate(1turn)}}
-/* Mientras suena un disco, del cuarto salen notas. */
-.disco-nota{display:none}
-.con-disco .disco-nota{display:block;position:absolute;left:calc(50% + 7%);bottom:34%;z-index:8;font:700 clamp(18px,3vw,30px)/1 var(--red);color:#7b4fc9;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 8px #fff;opacity:0;pointer-events:none;animation:disco-sube 4.2s ease-out infinite}
-.con-disco .disco-nota:nth-of-type(2n){--va:-26px;animation-delay:1.4s}
-.con-disco .disco-nota:nth-of-type(3n){--va:34px;animation-delay:2.8s}
-@keyframes disco-sube{0%{transform:translate(0,0) scale(.7);opacity:0}18%{opacity:1}100%{transform:translate(var(--va,18px),-90px) rotate(12deg);opacity:0}}
-/* Con las animaciones quietas (en Ajustes o en el sistema) el disco no gira y se queda una sola nota. */
-html.quieto .con-disco .disco-nota:nth-last-of-type(1){opacity:1}
-@media (prefers-reduced-motion:reduce){.gira .disco-vinilo,.con-disco .disco-nota{animation:none}.con-disco .disco-nota:nth-last-of-type(1){opacity:1}}
+/* Con las animaciones quietas en el sistema, el disco puesto se asoma y no da vueltas. */
+@media (prefers-reduced-motion:reduce){.gira .disco-vinilo{animation:none}}
