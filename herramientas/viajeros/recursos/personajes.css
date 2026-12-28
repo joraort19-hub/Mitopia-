@@ -1,15 +1,21 @@
 /* Los personajes de los retratos: su figura en el mapa, su historia y el álbum de la página Avatares.
    Fuente: herramientas/viajeros/recursos/personajes.css */
-.pj-mapa{position:absolute;z-index:7;width:calc(clamp(50px,12%,110px)*var(--ancho,1));min-height:0;margin:0;padding:0;border:0;border-radius:12px;background:none;box-shadow:none;line-height:0;cursor:pointer;transform:translate(-50%,-100%)}
+.pj-mapa{position:absolute;z-index:7;width:calc(min(12%,110px)*var(--ancho,1));min-height:0;margin:0;padding:0;border:0;border-radius:12px;background:none;box-shadow:none;line-height:0;cursor:pointer;transform:translate(-50%,-100%)}
 .pj-mapa:before{content:"";position:absolute;left:18%;right:18%;bottom:-3%;height:12%;border-radius:50%;background:radial-gradient(closest-side,#1a12307a,#1a123000)}
-.pj-mapa:after{content:"";position:absolute;inset:-4px -10px} /* al dedo le toca un poco más que la figura */
+.pj-mapa:after{content:"";position:absolute;inset:-4% -10%} /* al dedo le toca un poco más que la figura, sin llegar a los letreros */
 .mapa .pj-mapa img{position:relative;width:100%;height:auto;transform-origin:50% 100%;animation:pj-respira 3.6s ease-in-out infinite;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}
-.pj-mapa span{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:1px 9px 2px;background:#fffdf6;color:#4a2f16;border:2px solid #4a2f16;border-radius:12px;font:600 13px/1.35 var(--red,system-ui);white-space:nowrap}
+.pj-mapa span{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:1px 9px 2px;background:#fffdf6;color:#4a2f16;border:2px solid #4a2f16;border-radius:12px;font:600 13px/1.35 var(--red,system-ui);white-space:nowrap;pointer-events:none}
+.pj-mapa b{font-weight:inherit}
 .pj-mapa span:after{content:"";position:absolute;left:50%;top:100%;width:8px;height:8px;margin:-4px 0 0 -5px;background:inherit;border:solid #4a2f16;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .pj-mapa.ya span{opacity:0;transition:opacity .15s}
 .pj-mapa:hover,.pj-mapa:active{background:none;transform:translate(-50%,-100%);filter:none}
 .pj-mapa:hover img,.pj-mapa:focus-visible img{animation-play-state:paused;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 8px #ffd84a)}
 .pj-mapa.ya:hover span,.pj-mapa.ya:focus-visible span{opacity:1}
+@media(max-width:700px){ /* en un mapa chico, el globo con su nombre taparía los letreros: basta una señal en su hombro */
+.pj-mapa span{left:88%;bottom:74%;width:16px;padding:0;border-width:1.5px;border-radius:50%;background:#ffd84a}
+.pj-mapa span:before{content:"!";font:700 12px/13px var(--red,system-ui)}
+.pj-mapa b,.pj-mapa span:after,.pj-mapa.ya span{display:none}
+}
 @keyframes pj-respira{50%{transform:scale(1.03,.97)}}
 
 .personaje .dlg-caja{width:min(640px,100%)}
@@ -49,5 +55,4 @@ html.noche .pj-album .falta img{filter:brightness(0) invert(1);opacity:.3}
 .pj-album ul{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
 .pj-album img{max-width:80px;height:72px}
 }
-@media(prefers-reduced-motion:reduce){.pj-mapa:after{content:"";position:absolute;inset:-4px -10px} /* al dedo le toca un poco más que la figura */
-.mapa .pj-mapa img{animation:none}}
+@media(prefers-reduced-motion:reduce){.mapa .pj-mapa img{animation:none}}

@@ -25,14 +25,16 @@ EN_LOS_JUGADORES: tuple[parches.Cambio, ...] = (
      'tx.appendChild(el("p", null, N.amable(x.texto, 160))); li.appendChild(tx);',
      'var dice = el("p"); dice.innerHTML = window.MITOPIA_CLASICA.calcomanias.enTexto(N.amable(x.texto, 160)); tx.appendChild(dice); li.appendChild(tx);'),
     ('y se ponen',
-     'f.appendChild(i); f.appendChild(b); m.appendChild(f);\n',
-     'f.appendChild(i); f.appendChild(b); m.appendChild(f); window.MITOPIA_CLASICA.calcomanias.pon(f, i);\n'),
+     '      N.respeta("silencio", f, [f], "Por ahora nadie puede escribir, pero puedes seguir jugando.");\n',
+     '      N.respeta("silencio", f, [f], "Por ahora nadie puede escribir, pero puedes seguir jugando.");\n'
+     '      window.MITOPIA_CLASICA.calcomanias.pon(f, i);\n'),
     ('las de la nota de un regalo se ven',
      'li.appendChild(el("span", null, g.cantidad + " × " + nombreObjeto(g.objeto) + " de " + ((g.perfiles || {}).nick || "alguien") + (g.nota ? ": «" + N.amable(g.nota, 80) + "»" : "")));',
      'var de = el("span", null, g.cantidad + " × " + nombreObjeto(g.objeto) + " de " + ((g.perfiles || {}).nick || "alguien")); if (g.nota) de.insertAdjacentHTML("beforeend", ": «" + window.MITOPIA_CLASICA.calcomanias.enTexto(N.amable(g.nota, 80)) + "»"); li.appendChild(de);'),
     ('y se ponen en la nota',
-     '[s, cn, nt, b].forEach(function (x) { f.appendChild(x); }); g.appendChild(f);\n',
-     '[s, cn, nt, b].forEach(function (x) { f.appendChild(x); }); g.appendChild(f); window.MITOPIA_CLASICA.calcomanias.pon(f, nt, { soloEscribe: true });\n'),
+     '    N.respeta("congelado", f, [f], "");\n',
+     '    N.respeta("congelado", f, [f], "");\n'
+     '    window.MITOPIA_CLASICA.calcomanias.pon(f, nt, { soloEscribe: true });\n'),
 )
 EN_LA_PLAZA: tuple[parches.Cambio, ...] = (
     ('un renglón de la charla sabe de quién es',

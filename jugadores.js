@@ -148,8 +148,9 @@
     var m = caja(soy ? "Tu muro" : "Muro de " + p.nick), lista = el("ul", "jug-muro");
     if (!soy || true) {
       var f = el("form", "plz-form"), i = el("input"); i.maxLength = 160; i.placeholder = soy ? "Escribe algo en tu muro" : "Déjale un mensaje amable a " + p.nick; i.setAttribute("aria-label", "Mensaje");
-      var b = el("button", "btn", "Publicar"); b.type = "submit"; f.appendChild(i); f.appendChild(b); m.appendChild(f); window.MITOPIA_CLASICA.calcomanias.pon(f, i);
+      var b = el("button", "btn", "Publicar"); b.type = "submit"; f.appendChild(i); f.appendChild(b); m.appendChild(f);
       N.respeta("silencio", f, [f], "Por ahora nadie puede escribir, pero puedes seguir jugando.");
+      window.MITOPIA_CLASICA.calcomanias.pon(f, i);
       f.addEventListener("submit", function (e) { e.preventDefault(); var t = N.amable(i.value, 160); if (!t) return; b.disabled = true; C.from("muro").insert({ para: p.id, texto: t }).then(function (x) { b.disabled = false; if (x.error) aviso(x.error.message, true); else { i.value = ""; carga(); } }); });
     }
     m.appendChild(lista);
@@ -182,10 +183,11 @@
     var cn = el("select"); cn.setAttribute("aria-label", "Cantidad"); [1, 2, 3, 4, 5].forEach(function (n) { var o = el("option", null, "× " + n); o.value = n; cn.appendChild(o); });
     var nt = el("input"); nt.maxLength = 80; nt.placeholder = "Nota (opcional)"; nt.setAttribute("aria-label", "Nota");
     var b = el("button", "btn", "Enviar regalo 🎁"); b.type = "submit";
-    [s, cn, nt, b].forEach(function (x) { f.appendChild(x); }); g.appendChild(f); window.MITOPIA_CLASICA.calcomanias.pon(f, nt, { soloEscribe: true });
+    [s, cn, nt, b].forEach(function (x) { f.appendChild(x); }); g.appendChild(f);
     N.respeta("silencio", f, [nt], "Los regalos sí se pueden mandar, sin nota.");
     N.respeta("regalos", f, [f], "Los que ya te mandaron siguen en tu buzón.");
     N.respeta("congelado", f, [f], "");
+    window.MITOPIA_CLASICA.calcomanias.pon(f, nt, { soloEscribe: true });
     g.appendChild(el("p", "plz-nota", "El objeto sale de tu partida guardada en la nube (el servidor revisa que lo tengas) y le llega a " + p.nick + " a su buzón. Máximo 15 regalos al día."));
     f.addEventListener("submit", function (e) {
       e.preventDefault(); var k = s.value, n = Math.max(1, Math.min(5, +cn.value || 1)), d2 = window.MITOPIA_CLASICA.lee(L.uid);

@@ -142,7 +142,7 @@ export function pintaAlPersonaje() {
   marca.style.top = `${personaje.y}%`;
   marca.style.setProperty('--ancho', FIGURAS[personaje.id][0] / LADO_DEL_RETRATO);
   marca.setAttribute('aria-label', `${personaje.nombre} anda por aquí. Toca para oír su historia.`);
-  marca.innerHTML = `${laFigura(personaje, 96)}<span aria-hidden="true">${escapa(personaje.nombre)}</span>`;
+  marca.innerHTML = `${laFigura(personaje, 96)}<span aria-hidden="true"><b>${escapa(personaje.nombre)}</b></span>`;
   marca.addEventListener('click', () => cuentaSuHistoria(personaje));
   mapa.appendChild(marca);
 }

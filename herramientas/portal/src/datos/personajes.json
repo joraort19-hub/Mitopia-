@@ -2,8 +2,8 @@
   "central": [
     {
       "id": "r-azulin",
-      "x": 47,
-      "y": 61,
+      "x": 48,
+      "y": 59.5,
       "escena": "correo",
       "lugar": "el Correo",
       "pagina": "jugadores.html",
@@ -23,7 +23,7 @@
     {
       "id": "r-espinita",
       "x": 32.5,
-      "y": 77,
+      "y": 82,
       "escena": "panaderia",
       "lugar": "la Panadería",
       "pagina": "pastel.html",
@@ -33,7 +33,7 @@
     {
       "id": "r-retumbo",
       "x": 66,
-      "y": 57,
+      "y": 58,
       "escena": "int-caldera-estacion-de-vapor",
       "lugar": "la Estación de vapor",
       "pagina": "mapa.html?en=caldera-estacion-de-vapor",
@@ -84,8 +84,8 @@
     },
     {
       "id": "r-otono",
-      "x": 66.5,
-      "y": 38,
+      "x": 71,
+      "y": 37.5,
       "escena": "libreria",
       "lugar": "la Librería",
       "pagina": "biblioteca.html",
@@ -116,8 +116,8 @@
     },
     {
       "id": "r-lobezno",
-      "x": 83.5,
-      "y": 38,
+      "x": 84,
+      "y": 34.5,
       "escena": "int-aurora-mirador-de-auroras",
       "lugar": "el Mirador de auroras",
       "pagina": "cielo.html?en=aurora-mirador-de-auroras",
@@ -126,7 +126,7 @@
     },
     {
       "id": "r-mechas",
-      "x": 65,
+      "x": 63,
       "y": 92,
       "escena": "int-aurora-chocolateria-alpina",
       "lugar": "la Chocolatería alpina",
@@ -181,7 +181,7 @@
     {
       "id": "r-olita",
       "x": 45,
-      "y": 41,
+      "y": 39,
       "escena": "int-coralina-refugio-del-arrecife",
       "lugar": "el Refugio del arrecife",
       "pagina": "adoptar.html?en=coralina-refugio-del-arrecife",
@@ -211,7 +211,7 @@
     {
       "id": "r-colmillo",
       "x": 39,
-      "y": 40,
+      "y": 39,
       "escena": "int-coralina-biblioteca-coralina",
       "lugar": "la Biblioteca coralina",
       "pagina": "biblioteca.html?en=coralina-biblioteca-coralina",
@@ -274,7 +274,7 @@
     },
     {
       "id": "r-rugidito",
-      "x": 71,
+      "x": 69,
       "y": 68,
       "escena": "int-draco-estudio-del-pintor",
       "lugar": "el Estudio del Pintor",
@@ -295,7 +295,7 @@
     {
       "id": "r-ventisca",
       "x": 57,
-      "y": 78,
+      "y": 74.5,
       "escena": "int-draco-capilla-de-los-vitrales",
       "lugar": "la Capilla de los Vitrales",
       "pagina": "album.html?en=draco-capilla-de-los-vitrales",
@@ -348,7 +348,7 @@
   "heroes": [
     {
       "id": "r-rebote",
-      "x": 41,
+      "x": 41.5,
       "y": 96,
       "escena": "int-heroes-huerto-de-olivos",
       "lugar": "el Huerto de olivos",
@@ -390,8 +390,8 @@
   "oasis": [
     {
       "id": "r-cocolin",
-      "x": 72.5,
-      "y": 89,
+      "x": 72,
+      "y": 92,
       "escena": "int-oasis-manantial-espejismo",
       "lugar": "el Manantial Espejismo",
       "pagina": "fuente.html?en=oasis-manantial-espejismo",
@@ -420,7 +420,7 @@
     },
     {
       "id": "r-leoncio",
-      "x": 72,
+      "x": 72.5,
       "y": 76,
       "escena": "int-oasis-caravana-errante",
       "lugar": "la Caravana errante",
