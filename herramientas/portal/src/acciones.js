@@ -1,7 +1,8 @@
 /* Lo que se puede hacer en Mitopía: cada `?accion=…` de una dirección con la función que la hace, lo que se revisa antes
    y lo que sigue si salió bien. Una acción que no está en estas tablas no existe. */
 import { apuntaElCuidado, apuntaEnElDiario } from './cuenta/diario.js';
-import { cambiaElAvatar, guardaElEmblema } from './cuenta/pasaporte.js';
+import { cambiaElAvatar } from './cuenta/avatares.js';
+import { guardaElEmblema } from './cuenta/pasaporte.js';
 import { guardaLasPreferencias } from './cuenta/preferencias.js';
 import { saleDeLaCuenta } from './cuenta/sesion.js';
 import { cobraLosIntereses, deposita, retira } from './economia/banco.js';

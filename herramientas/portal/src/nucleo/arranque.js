@@ -1,5 +1,5 @@
 /* Cómo se abre una página: quién entra, qué acción se pidió, qué se pinta y cuándo se muestra. */
-import { logrosNuevos } from '../cuenta/progreso.js';
+import { avataresNuevos, presentaLosAvatares } from '../cuenta/avatares.js';
 import { cuentaId, soyAdmin, tieneLlaveDeMando } from '../cuenta/sesion.js';
 import { escuchaElBoton } from '../economia/rueda-que-gira.js';
 import { ajustesDelSitio, surtido } from '../economia/surtido.js';
@@ -25,7 +25,7 @@ import { cambiaLaConsulta, conLugar, consulta, cuerpo, DATOS, estampaNueva, PAGI
 import { DE_MANDO, SIN_CUENTA } from '../acciones.js';
 import { EN_TODAS } from '../paginas.js';
 import { existeLaAccion, hazAccion, PAGINAS_SIN_CUENTA, pintaLaPagina } from './registro.js';
-import { pideConfirmacion, ventana, ventanaDeCompra, ventanaDePedazo } from './ventanas.js';
+import { pideConfirmacion, ventanaDeCompra, ventanaDePedazo } from './ventanas.js';
 import { guardaLaPartida, leeLaPartida, partida } from '../partida/partida.js';
 import { tesorosYaPintaron } from '../tesoros/tesoros.js';
 
@@ -224,26 +224,6 @@ function avisaAlLlegar() {
   }
 }
 
-function presentaElAvatar(logro) {
-  ventana({
-    titulo: '¡Nuevo avatar!',
-    icono: `<img src="img/especies/${logro[2]}.svg" width="76" height="76" alt="">`,
-    nombre: logro[1],
-    texto: 'Lograste una meta y ganaste un avatar. Puedes usarlo en tu perfil.',
-    botones: [
-      {
-        txt: 'Ver avatares',
-        cls: 'azul',
-        href: 'avatares.html',
-      },
-      {
-        txt: '¡Genial!',
-        cls: 'verde-b',
-      },
-    ],
-  });
-}
-
 function abreLaPagina() {
   if (noEntraAlMando()) {
     return;
@@ -269,7 +249,7 @@ function abreLaPagina() {
   if (cuentaId) {
     cuentaLaVisita();
     partida.clasico.visitas++;
-    lista = logrosNuevos();
+    lista = avataresNuevos();
     guardaLaPartida();
   }
   avisaAlLlegar();
@@ -304,7 +284,7 @@ function abreLaPagina() {
     ventanaDePedazo(consulta.get('pz'));
   }
   if (lista.length && !consulta.get('dlg')) {
-    presentaElAvatar(lista[0]);
+    presentaLosAvatares(lista);
   }
   const elemento = consulta.get('h') && document.getElementById(consulta.get('h'));
   if (elemento) {

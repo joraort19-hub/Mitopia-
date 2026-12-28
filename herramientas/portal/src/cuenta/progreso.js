@@ -47,7 +47,7 @@ export const LOGROS = [
   [
     'familia',
     'Familia mítica (3 Mitpets)',
-    'pompon',
+    'aullo',
     function (partida) {
       return partida.pets.length >= 3;
     },
@@ -135,7 +135,7 @@ export const LOGROS = [
   [
     'navidad',
     'Espíritu navideño (5 puertas de adviento)',
-    'brinco',
+    'krok',
     function (partida) {
       return Object.keys(partida.clasico.adviento).length >= 5;
     },
@@ -180,7 +180,7 @@ export const LOGROS = [
   [
     'gourmet',
     'Gourmet (50 sabores)',
-    'pompon',
+    'croac',
     function (partida) {
       const sab = (partida.clasico.m236 || {}).sab || {};
       return Object.keys(sab).length >= 50;
@@ -189,7 +189,7 @@ export const LOGROS = [
   [
     'misionero',
     'Misión cumplida (50 misiones)',
-    'pip',
+    'trompo',
     function (partida) {
       return ((partida.clasico.m236 || {}).misTot | 0) >= 50;
     },
@@ -197,7 +197,7 @@ export const LOGROS = [
   [
     'medallista',
     'Medallista (5 medallas de oro)',
-    'zarpon',
+    'ruge',
     function (partida) {
       const log = (partida.clasico.m236 || {}).log || {};
       let cuenta = 0;
@@ -212,7 +212,7 @@ export const LOGROS = [
   [
     'secretos',
     'Buscasecretos (30 secretos de los mapas)',
-    'kipo',
+    'nebulo',
     function (partida) {
       return Object.keys((partida.clasico.m237 || {}).hz || {}).length >= 30;
     },

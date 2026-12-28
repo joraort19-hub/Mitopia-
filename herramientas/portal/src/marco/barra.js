@@ -1,6 +1,7 @@
 /* La barra del jugador: tu Mitpet, tus Mitopuntos, el reloj y las monedas que suben contando. */
 import { emblemaDe } from '../cuenta/cuentas.js';
-import { cuantoFaltaHoy, experienciaQuePide, LOGROS } from '../cuenta/progreso.js';
+import { avatarElegido, dibujoDeAvatar } from '../cuenta/avatares.js';
+import { cuantoFaltaHoy, experienciaQuePide } from '../cuenta/progreso.js';
 import { cuentaId, nombreDeCuenta, soyAdmin } from '../cuenta/sesion.js';
 import { NECESIDADES } from '../mitpet/fichas.js';
 import { imagenDe } from '../mitpet/retrato.js';
@@ -100,10 +101,10 @@ function relojDeLaBarra() {
 }
 
 function avatarDeLaBarra(mitpet) {
-  const logro = partida.clasico.avatar && LOGROS.filter(logro => logro[0] === partida.clasico.avatar)[0];
+  const elegido = avatarElegido();
   let dibujo = '<img src="img/especies/pompon.svg" alt="">';
-  if (logro) {
-    dibujo = `<img src="img/especies/${logro[2]}.svg" alt="">`;
+  if (elegido) {
+    dibujo = dibujoDeAvatar(elegido);
   } else if (mitpet) {
     dibujo = imagenDe('activa', 46, mitpet.name);
   }
