@@ -2,7 +2,7 @@
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
-import { pintaLaBarra } from '../marco/barra.js';
+import { ponLaBarraAlDia } from '../marco/barra.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { laPaginaFallo } from '../nucleo/errores.js';
 import { miles } from '../nucleo/numeros.js';
@@ -38,6 +38,7 @@ export function anillos() {
     if (cuentaId && partida) {
       if (TIERRA) lista.push(['mapa', { tierra: TIERRA, ...DE_LOS_ANILLOS.corrillos[TIERRA] }]);
       if (DE_LOS_ANILLOS.conHuella.includes(lugarDeHoy())) lista.push(['huella', lugarDeHoy()]);
+      if (DE_LOS_ANILLOS.delRegreso.includes(PAGINA)) lista.push(['regreso']);
     }
     return lista;
   }
@@ -75,12 +76,13 @@ export function anillos() {
       /* Suma Mitopuntos y pone al día la cabecera. */
       paga: function (mitopuntos) {
         partida.coins += mitopuntos;
-        pintaLaBarra();
+        ponLaBarraAlDia();
       },
-      /* Suma experiencia. Devuelve los avisos de subir de nivel. */
+      /* Suma experiencia y pone al día la cabecera: subir de nivel regala Mitopuntos. Devuelve los avisos de subir de nivel. */
       experiencia: function (puntos) {
         const avisos = [];
         daExperiencia(puntos, avisos);
+        ponLaBarraAlDia();
         return avisos;
       },
       diario: escribeEnElDiario,

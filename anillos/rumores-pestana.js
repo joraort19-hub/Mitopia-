@@ -8,6 +8,9 @@ import { aclaraElRumor, cuantasOyo, laQueSigue, PARA_ACLARAR, versionesQueCorren
 import { PAQUETES } from './rumores/indice.js';
 import { LUGARES } from './lugares.js';
 
+/** «uno», «uno y otro», «uno, otro y otro más». */
+const enLista = (partes) => partes.join(', ').replace(/, (?=[^,]*$)/, ' y ');
+
 /** A dónde lleva un rumor aclarado: { pagina, texto }. */
 function aDonde({ lugar, enlace }) {
   if (enlace) return { pagina: enlace[0], texto: enlace[1] };
@@ -21,14 +24,14 @@ export async function pinta(comun, panel) {
 
   function versiones(paquete, rumor) {
     const corren = versionesQueCorren(ABRE, paquete.id, hoy, rumor.versiones.length), aclarado = Boolean(mio.rumores[rumor.id]);
-    const lineas = rumor.versiones.map((dicho, version) => {
-      if (yaLaOyo(mio, rumor, version)) return `<li>${laCara(dicho.retrato, 48)}<p><b>${escapa(dicho.quien)}</b> <small>${escapa(portal.enTierra(dicho.tierra))}</small><br>${escapa(dicho.dice)}</p></li>`;
-      if (aclarado) return '';
-      if (version < corren) return `<li class="an-por-oir"><span class="an-marca">?</span><p>También lo cuentan ${escapa(portal.enTierra(dicho.tierra, 'en'))}. <a href="${portal.paginaDeTierra(dicho.tierra)}">Ir a oírlo</a></p></li>`;
-      return '';
-    });
-    const porLlegar = rumor.versiones.length - corren;
-    if (!aclarado && porLlegar > 0) lineas.push(`<li class="an-por-oir"><span class="an-marca">…</span><p>Mañana lo cuentan en otra tierra.</p></li>`);
+    const lineas = rumor.versiones.filter((_, version) => yaLaOyo(mio, rumor, version))
+      .map((dicho) => `<li>${laCara(dicho.retrato, 48)}<p><b>${escapa(dicho.quien)}</b>, <small>${escapa(portal.enTierra(dicho.tierra, 'en'))}</small><br>${escapa(dicho.dice)}</p></li>`);
+    const porOir = rumor.versiones.filter((_, version) => version < corren && !yaLaOyo(mio, rumor, version))
+      .map(({ tierra }) => `<a href="${portal.paginaDeTierra(tierra)}">${escapa(portal.enTierra(tierra, 'en'))}</a>`);
+    const manana = corren < rumor.versiones.length ? ' Mañana, en otra tierra.' : '';
+    if (!aclarado && (porOir.length || manana)) {
+      lineas.push(`<li class="an-por-oir"><span class="an-marca">?</span><p>${porOir.length ? `${lineas.length ? 'También se cuenta' : 'Se cuenta'} ${enLista(porOir)}.` : ''}${manana}</p></li>`);
+    }
     return `<ul class="an-versiones">${lineas.join('')}</ul>`;
   }
   function pie(rumor) {

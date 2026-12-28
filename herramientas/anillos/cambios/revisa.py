@@ -32,7 +32,7 @@ def _del_misterio(capitulos: list[dict]) -> list[str]:
         if len({pista['id'] for pista in capitulo['pistas']}) != len(capitulo['pistas']):
             males.append('%s: dos huellas se llaman igual' % cual)
         males += ['%s.%s: la huella se sale de la ilustración' % (cual, pista['id']) for pista in capitulo['pistas']
-                  if not (0 < pista['x'] < 100 and 0 < pista['y'] < 100)]
+                  if 'ancla' not in pista and not (0 < pista['x'] < 100 and 0 < pista['y'] < 100)]
         if 'frase' in capitulo:
             frase = capitulo['frase']
             if len(frase['partes']) != len(frase['respuestas']) + 1:

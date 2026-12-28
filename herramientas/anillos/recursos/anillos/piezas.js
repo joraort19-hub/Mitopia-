@@ -25,6 +25,8 @@ export function dice(retrato, html, lado = 64) {
 
 export const parrafos = (textos, escapa) => textos.map((texto) => `<p>${escapa(texto)}</p>`).join('');
 
+export const conMayuscula = (texto) => texto.replace(/^./, (letra) => letra.toUpperCase());
+
 /** «5 de enero». */
 export function fechaDicha(fecha) {
   const [, mes, dia] = fecha.split('-').map(Number);
@@ -56,6 +58,19 @@ export function enRamas(texto, alfabeto, { conocidas = new Set(), puestas = {}, 
 export function loGanado(portal, { mitopuntos, avisos }, demas = '') {
   if (!mitopuntos) return '';
   return `<p class="an-ganado" role="status"><i class="an-moneda" aria-hidden="true"></i><span><b>+${portal.numero(mitopuntos)} MP</b>${demas}${avisos.map((aviso) => ` · ${aviso}`).join('')}</span></p>`;
+}
+
+/** Le pasa a `pon` el elemento de ese selector: ahora y cada vez que su página lo vuelva a pintar. */
+export function cadaQuePinten(selector, pon) {
+  let ultimo = null;
+  const mira = () => {
+    const puesto = document.querySelector(selector);
+    if (!puesto || puesto === ultimo) return;
+    ultimo = puesto;
+    pon(puesto);
+  };
+  new MutationObserver(mira).observe(document.querySelector('main'), { childList: true, subtree: true });
+  mira();
 }
 
 /** Una ventana sobre la página. Se cierra con su botón, con Escape o tocando afuera; al cerrarse, el foco vuelve a donde estaba. */

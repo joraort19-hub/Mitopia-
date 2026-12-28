@@ -4,6 +4,7 @@ const DE_CADA_PAGINA = {
   franja: () => import('./franja.js').then((modulo) => modulo.pintaLaFranja),
   mapa: () => import('./corrillo.js').then((modulo) => modulo.ponElCorrillo),
   huella: () => import('./rastro.js').then((modulo) => modulo.ponLaHuella),
+  regreso: () => import('./regreso.js').then((modulo) => modulo.ponElRegreso),
 };
 
 /** Lo llama el portal (bloque «anillos») con lo que toca en esta página: [['mapa', 'aurora'], ['franja', elemento]…]. */

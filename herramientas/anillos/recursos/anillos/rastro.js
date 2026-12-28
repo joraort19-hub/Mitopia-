@@ -1,9 +1,10 @@
 // Mitopía · Los Anillos del Gran Árbol: la hoja dorada que marca una huella en la ilustración de un lugar.
 //
-// Solo aparece en los lugares del capítulo que se está investigando. Va sobre el dibujo, en el detalle que dice su acertijo.
+// Solo aparece en los lugares del capítulo que se está investigando. Va sobre el dibujo, en el detalle que dice su acertijo, o
+// junto a la pieza de la página que diga su `ancla` (el undécimo asiento del Estadio).
 import { ABRE } from './agenda.js';
 import { CAPITULOS } from './misterios/indice.js';
-import { HOJA_DORADA, abreVentana, loGanado } from './piezas.js';
+import { HOJA_DORADA, abreVentana, cadaQuePinten, loGanado } from './piezas.js';
 import { claveDeLaPista, conPalabras, elAbierto, enMitopia, guardadoDe, juntaLaPista } from './reglas.js';
 
 const ACERCA = 3;                            // cuántas veces más grande se ve el detalle en la lente
@@ -51,8 +52,8 @@ export async function ponLaHuella(portal, clave) {
   if (!enEsteLugar) return;
   const capitulo = (await import(`./misterios/${abierto}.js`)).default, pista = capitulo.pistas.find(({ id }) => id === enEsteLugar.id);
   const figura = [...document.querySelectorAll('main .escena22')].find((candidata) => candidata.offsetParent);
-  const imagen = figura && figura.querySelector('img'), puesto = document.getElementById(pista.ancla || '');
-  if (!imagen && !puesto) return;
+  const imagen = !pista.ancla && figura && figura.querySelector('img');
+  if (!imagen && !pista.ancla) return;
 
   const hoja = document.createElement('button');
   hoja.type = 'button';
@@ -63,8 +64,8 @@ export async function ponLaHuella(portal, clave) {
     hoja.classList.toggle('an-ya', ya);
     hoja.setAttribute('aria-label', ya ? `La huella «${pista.titulo}», que ya encontraste` : 'Una hoja dorada que no estaba aquí antes');
   };
-  hoja.addEventListener('click', () => muestraLaHuella(portal, capitulo, pista, puesto ? null : imagen, nombra));
+  hoja.addEventListener('click', () => muestraLaHuella(portal, capitulo, pista, imagen, nombra));
   nombra();
-  if (puesto) puesto.append(hoja);
+  if (pista.ancla) cadaQuePinten(`#${pista.ancla}`, (puesto) => puesto.append(hoja));
   else sobreElDibujo(hoja, figura, imagen, pista);
 }

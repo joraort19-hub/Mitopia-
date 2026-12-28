@@ -10,6 +10,7 @@ const HISTORIAS_AL_DIA = 4;
 const DE_CADA_RATO = 2;                       // cuántas cosas sueltas se ven en cada parte del día
 const RATOS = [['madrugada', 0, 6], ['manana', 6, 12], ['tarde', 12, 19], ['noche', 19, 24]];
 const DIAS_DE_NOVEDAD = 5;                   // cuánto se habla de una versión nueva
+const DIAS_DE_MEMORIA = 30;                  // hasta cuándo se busca lo último que pasó en un lugar
 
 /** Azar que siempre sale igual para la misma semilla: una función que da números de 0 a 1. */
 export function azarDe(semilla) {
@@ -40,7 +41,7 @@ function loDelDia(lista, cuantos, numero, nombre) {
 
 /**
  * Todo lo que pasa en Mitopía ese día, en orden: [{ dia, minuto, lugar, texto }].
- * `vida` es el contenido de datos/vida.js y `nuevo` el anillo más nuevo ({ f: fecha, t: título }).
+ * `vida` es el contenido de sucesos.js y `nuevo` el anillo más nuevo ({ f: fecha, t: título }).
  */
 export function loQuePasaEl(dia, vida, nuevo) {
   const numero = diasEntre(PRIMER_DIA, dia), azar = azarDe(`dia${dia}`), pasa = [];
@@ -76,14 +77,25 @@ export function loUltimo(cuando, vida, nuevo, cuantas) {
     .reverse();
 }
 
+/** Lo último que pasó en alguno de esos lugares (`esAhi(lugar)`), aunque haya sido hace días. */
+export function loUltimoAhi(cuando, vida, nuevo, esAhi) {
+  for (let dias = 0; dias < DIAS_DE_MEMORIA; dias++) {
+    const suceso = loQuePasaEl(masDias(cuando.dia, -dias), vida, nuevo).reverse().find(({ lugar, minuto }) => esAhi(lugar) && (dias || minuto <= cuando.minuto));
+    if (suceso) return { ...suceso, hace: cuando.minuto - suceso.minuto + dias * 1440 };
+  }
+  return null;
+}
+
 /** En cuántos minutos pasa lo que sigue. */
 export function faltaParaLoQueSigue({ dia, minuto }, vida, nuevo) {
   const hoy = loQuePasaEl(dia, vida, nuevo).find((suceso) => suceso.minuto > minuto);
   return hoy ? hoy.minuto - minuto : 1440 - minuto + loQuePasaEl(masDias(dia, 1), vida, nuevo)[0].minuto;
 }
 
-/** «ahorita», «hace 12 min», «hace 3 h». */
+/** «ahorita», «hace 12 min», «hace 3 h», «ayer», «hace 4 días». */
 export function haceCuanto(minutos) {
   if (minutos < 3) return 'ahorita';
-  return minutos < 60 ? `hace ${minutos} min` : `hace ${Math.floor(minutos / 60)} h`;
+  if (minutos < 60) return `hace ${minutos} min`;
+  if (minutos < 1440) return `hace ${Math.floor(minutos / 60)} h`;
+  return minutos < 2880 ? 'ayer' : `hace ${Math.floor(minutos / 1440)} días`;
 }

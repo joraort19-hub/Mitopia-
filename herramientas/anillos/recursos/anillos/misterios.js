@@ -116,6 +116,7 @@ function pintaElAbierto(comun, capitulo, caja) {
     <h3 class="an-paso-del-caso">Las huellas <small>${van} de ${capitulo.pistas.length}</small></h3><p class="an-nota">Cada acertijo es un lugar. Ve y busca en su ilustración una hoja dorada que sube.</p><ul class="an-huellas">${lasHuellas(capitulo, mio, escapa)}</ul>
     <h3 class="an-paso-del-caso">Lo que pasó</h3><div class="an-lo-que-paso"></div></div>`;
   caja.addEventListener('click', (toque) => {
+    if (toque.target.closest('[data-sigue]')) comun.repinta();
     const boton = toque.target.closest('[data-donde]');
     if (!boton) return;
     boton.nextElementSibling.hidden = false;
@@ -129,6 +130,7 @@ function pintaElAbierto(comun, capitulo, caja) {
     const premio = resuelveElCapitulo(portal, mio, capitulo, capitulo.id === LOS_CAPITULOS[LOS_CAPITULOS.length - 1]);
     const comida = `${portal.iconoDeComida(capitulo.comida, 28)} ${escapa(portal.nombreDeComida(capitulo.comida))}`;
     pintaElResuelto(comun, capitulo, caja, loGanado(portal, premio, ` y ${comida}`));
+    caja.querySelector('.in').insertAdjacentHTML('beforeend', loQueDejaAbierto(comun));
     caja.scrollIntoView({ block: 'start' });
   };
   if (capitulo.orden) {
@@ -158,9 +160,21 @@ function pintaElResuelto(comun, capitulo, caja, premio = '') {
   if (capitulo.inscripcion) ponLaFrase(comun, caja.querySelector('.an-escrito'), capitulo.id, capitulo.inscripcion);
 }
 
+/** El capítulo que sigue después de los resueltos, o undefined si ya se resolvieron todos. */
+const elQueSigue = ({ mio, hoy }) => CAPITULOS.find(({ id }) => comoVa(mio, LOS_CAPITULOS, ABRE, id, hoy) !== 'resuelto');
+
+/** Al pie del capítulo recién resuelto: la puerta al que sigue, si ya abrió, o cuándo abre. */
+function loQueDejaAbierto(comun) {
+  const sigue = elQueSigue(comun);
+  if (sigue && comoVa(comun.mio, LOS_CAPITULOS, ABRE, sigue.id, comun.hoy) === 'abierto') {
+    return '<p class="an-botones"><button type="button" class="btn verde-b" data-sigue>Seguir con el capítulo que sigue</button></p>';
+  }
+  return `<div class="an-nota">${loQueFalta(comun)}</div>`;
+}
+
 function loQueFalta({ mio, hoy }) {
-  const sigue = CAPITULOS.find(({ id }) => comoVa(mio, LOS_CAPITULOS, ABRE, id, hoy) !== 'resuelto');
-  if (!sigue) return '<p>El undécimo asiento ya tiene dueño. Rulito cerró el cuaderno, lo volvió a abrir y le puso páginas nuevas.</p>';
+  const sigue = elQueSigue({ mio, hoy });
+  if (!sigue) return '<p><a href="estadio.html">El undécimo asiento</a> ya tiene dueño. Rulito cerró el cuaderno, lo volvió a abrir y le puso páginas nuevas.</p>';
   if (comoVa(mio, LOS_CAPITULOS, ABRE, sigue.id, hoy) !== 'lejos') return '';
   const faltan = diasEntre(hoy, ABRE[sigue.id]);
   return `<p><b>${sigue.titulo}.</b> ${sigue.gancho}</p><p>Este capítulo abre ${cuando(ABRE[sigue.id], hoy)}${faltan > 1 ? ', o antes, si al árbol le sale otro anillo' : ''}.</p>`;

@@ -31,6 +31,22 @@ export function pintaLaBarra() {
   }
 }
 
+/* Vuelve a pintar la barra a media página, después de pagar o de cobrar. `pintaLaBarra` la hace desde cero y cuenta con que
+   la página se recargue: aquí se le devuelven el retrato, el reloj que ya andaba y el título del jugador, y se corrige la
+   barra de hasta arriba, que se pinta una sola vez. */
+export function ponLaBarraAlDia() {
+  const jugador = busca('#jugador');
+  const titulo = busca('.titulo-j', jugador);
+  const arriba = busca('.enlaces a[href="banco.html"] b');
+  const seQuedan = ['.avatar', '#reloj'].map(cual => [cual, busca(cual, jugador)]);
+  pintaLaBarra();
+  seQuedan.forEach(([cual, elDeAntes]) => {
+    busca(cual, jugador).replaceWith(elDeAntes);
+  });
+  if (titulo) busca('.quien small', jugador).prepend(titulo, ' · ');
+  if (arriba) arriba.textContent = `${miles(partida.coins)} MP`;
+}
+
 export function ponElReloj() {
   const reloj = busca('#reloj');
   if (reloj) {

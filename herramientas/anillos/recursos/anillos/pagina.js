@@ -2,7 +2,6 @@
 //
 // Arriba, el tronco: un anillo por versión de Mitopía, que se toca o se recorre. Abajo, las pestañas; cada una vive en su
 // módulo y se descarga al abrirla. La pestaña va en la dirección (#rumores), así que se puede enlazar.
-import { ABRE } from './agenda.js';
 import { ANILLOS } from './anillos.js';
 import { ponElTronco } from './disco.js';
 import { elAlfabeto } from './escritura.js';

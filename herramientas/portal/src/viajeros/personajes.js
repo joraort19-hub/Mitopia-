@@ -6,7 +6,7 @@ import FIGURAS from '../datos/figuras.json' with { type: 'json' };
 import PERSONAJES from '../datos/personajes.json' with { type: 'json' };
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
-import { pintaLaBarra } from '../marco/barra.js';
+import { ponLaBarraAlDia } from '../marco/barra.js';
 import { mapaDeAqui, paginaDelMapa } from '../mundo/hallazgos.js';
 import { barraDeAvance, busca, escapa, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
@@ -76,7 +76,7 @@ function seConocen(personaje) {
   partida.coins += regalo;
   daExperiencia(2, avisos);
   guardaLaPartida();
-  pintaLaBarra();
+  ponLaBarraAlDia();
   const donde = personaje.mapa === 'central' ? 'del mapa del mundo' : conLugar('de', personaje.mapa);
   return [
     `Te dio su calcomanía y ${miles(regalo)} MP.`,

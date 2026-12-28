@@ -39,11 +39,10 @@ export default {
   {
    "id": "asiento",
    "lugar": "estadio",
-   "x": 50,
-   "y": 50,
+   "ancla": "undecimo-asiento",
    "acertijo": "Diez combatientes, once asientos.",
    "titulo": "Madera de otro año",
-   "texto": "Cuentas los lugares: [[el undécimo asiento]] no es como los demás. La madera es más vieja y la talló alguien que no era carpintero, con muchísimo cuidado. Quien juzga los duelos pasa lista cada mañana. Diez nombres. Al llegar al último asiento no dice ninguno. Dice: «Todavía no»."
+   "texto": "Cuentas los lugares: [[el undécimo asiento]] no es como los demás. La madera es más vieja y la talló alguien que no era carpintero, con muchísimo cuidado. A la placa le raspó el principio, donde iba un nombre. Quien juzga los duelos pasa lista cada mañana. Diez nombres. Al llegar al último asiento no dice ninguno. Dice: «Todavía no»."
   }
  ],
  "inscripcion": {

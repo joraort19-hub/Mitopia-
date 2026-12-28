@@ -4,7 +4,7 @@
 // contestar enseña tres letras de la escritura de ramas. Con las nueve aparece la última.
 import { ABRE } from './agenda.js';
 import { LEYENDAS } from './leyendas.js';
-import { abreVentana, cuando, dice, enRamas, laCara, loGanado, parrafos } from './piezas.js';
+import { abreVentana, conMayuscula, cuando, dice, enRamas, laCara, loGanado, parrafos } from './piezas.js';
 import { ponLaFrase } from './ramas.js';
 import { leeLaLeyenda, letrasConocidas, LAS_LETRAS, yaAbrio, yaSalioLaOculta } from './reglas.js';
 
@@ -44,8 +44,8 @@ export function pinta(comun, panel) {
   const conocidas = letrasConocidas(mio, LEYENDAS), completas = yaSalioLaOculta(mio, LEYENDAS);
   const tarjeta = (leyenda) => {
     const { id, tierra, titulo, narra, retrato, letras } = leyenda, leida = Boolean(mio.leidas[id]);
-    if (!yaAbrio(ABRE, id, hoy)) return `<li><div class="an-leyenda an-cerrada">${escudo(tierra, 44)}<span><b>${escapa(portal.enTierra(tierra))}</b><small>La cuentan ${cuando(ABRE[id], hoy)}</small></span></div></li>`;
-    return `<li><button type="button" class="an-leyenda${leida ? ' an-leida' : ''}" data-leyenda="${id}">${laCara(retrato, 60)}<span><b>${escapa(titulo)}</b><small>${escapa(narra)} · ${escapa(portal.enTierra(tierra))}</small>${leida ? enRamas(letras, alfabeto, { conocidas: new Set(letras) }) : '<small class="an-guarda">Guarda tres letras</small>'}</span></button></li>`;
+    if (!yaAbrio(ABRE, id, hoy)) return `<li><div class="an-leyenda an-cerrada">${escudo(tierra, 44)}<span><b>${escapa(conMayuscula(portal.enTierra(tierra)))}</b><small>La cuentan ${cuando(ABRE[id], hoy)}</small></span></div></li>`;
+    return `<li><button type="button" class="an-leyenda${leida ? ' an-leida' : ''}" data-leyenda="${id}">${laCara(retrato, 60)}<span><b>${escapa(titulo)}</b><small>${escapa(narra)}, ${escapa(portal.enTierra(tierra, 'en'))}</small>${leida ? enRamas(letras, alfabeto, { conocidas: new Set(letras) }) : '<small class="an-guarda">Guarda tres letras</small>'}</span></button></li>`;
   };
   const oculta = LEYENDAS.find((leyenda) => leyenda.oculta);
   panel.innerHTML = `

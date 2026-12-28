@@ -6,10 +6,9 @@ import { LUGARES } from './lugares.js';
 import { ic } from './piezas.js';
 import { enMitopia } from './reglas.js';
 import SUCESOS from './sucesos.js';
-import { faltaParaLoQueSigue, haceCuanto, loUltimo } from './vida.js';
+import { faltaParaLoQueSigue, haceCuanto, loUltimoAhi } from './vida.js';
 
 const MINUTO = 60000;
-const DE_UN_DIA = 60;                        // más sucesos de los que caben en un día: para buscar los de una tierra
 
 /** Un suceso, con su lugar enlazado: «Fonda de las algas · hace 12 min». */
 export function elSuceso({ lugar, texto, hace }, escapa) {
@@ -41,8 +40,7 @@ export function alPasarAlgo(elemento, repinta) {
 /** `sitio` es { elemento, tierra }: en un mapa se cuenta lo último de esa tierra; en la portada, lo último de todas. */
 export function pintaLaFranja(portal, { elemento, tierra }) {
   const pinta = () => {
-    const sucesos = loUltimo(enMitopia(), SUCESOS, NUEVO, DE_UN_DIA);
-    const suceso = tierra ? sucesos.find(({ lugar }) => LUGARES[lugar].tierra === tierra) : sucesos[0];
+    const suceso = loUltimoAhi(enMitopia(), SUCESOS, NUEVO, (lugar) => !tierra || LUGARES[lugar].tierra === tierra);
     if (suceso) elemento.innerHTML = `${ic('hoja')} <span>${elSuceso(suceso, portal.escapa)}</span> <a class="mas" href="anillos.html">Los Anillos »</a>`;
   };
   pinta();

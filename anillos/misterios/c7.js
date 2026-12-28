@@ -55,7 +55,7 @@ export default {
  "solucion": [
   "No hubo público. Fueron a la Mesa Raíz de madrugada, sin avisar, y yo solo sé esto porque quienes contamos cuentos tenemos el sueño ligero.",
   "{respuesta}",
-  "Se sentaron. Los dos. Oí crujir la raíz, o a lo mejor fueron las rodillas. Faltaba la buena. Vaivén desenvolvió lo que había ido a buscar: una tarde entera, de las de allá, todavía tibia, con todo y cometa. «Te gané», dijo. Don Sabio puso la mano sobre la madera. «Un asiento», dijo. «Te guardó el lugar cien años».",
+  "Se sentaron. Los dos. Oí crujir la raíz, o a lo mejor fueron las rodillas. Faltaba la buena. Vaivén desenvolvió lo que había ido a buscar: una tarde entera, de las de allá, todavía tibia, con todo y cometa. «Te gané», dijo. Don Sabio puso la mano sobre la madera. «Un asiento», dijo. «Te guardó el lugar cien años». En la placa ya estaba otra vez el nombre.",
   "Se quedaron viendo los dos tesoros mucho rato. Una tarde que no se acaba. Una espera que tampoco. Cada tesoro cuenta, y esos dos contaban lo mismo. «Empate», dijeron a la vez, y les dio tanta risa que despertaron a un pájaro.",
   "Al final sacaron el libro para pegar la primera página. Encajó perfecto. Vaivén señaló el marcador: «Qué bonita letra tenías». Don Sabio se acomodó los lentes. «Esa no es mi letra. Yo siempre creí que era la tuya».",
   "Se voltearon a ver. En aquella mesa eran dos. ¿Quién llevaba la cuenta? Allá arriba, el Gran Árbol hizo un ruido, como quien se aguanta la risa."

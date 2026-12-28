@@ -3,7 +3,7 @@ import { ABRE, NUEVO } from './agenda.js';
 import { alPasarAlgo, elSuceso } from './franja.js';
 import { LEYENDAS } from './leyendas.js';
 import { CAPITULOS } from './misterios/indice.js';
-import { cuando, dice, ic } from './piezas.js';
+import { conMayuscula, cuando, dice, ic } from './piezas.js';
 import { comoVa, diasEntre, elAbierto, enMitopia, laQueSigue, yaAbrio } from './reglas.js';
 import { PAQUETES } from './rumores/indice.js';
 import SUCESOS from './sucesos.js';
@@ -12,18 +12,20 @@ import { loUltimo } from './vida.js';
 const DIAS_DE_NUEVO = 3, SUCESOS_A_LA_VISTA = 7;
 const LOS_CAPITULOS = CAPITULOS.map(({ id }) => id);
 
-/** Lo que ya abrió, lo más nuevo primero: { id, titulo, que, aDonde, fecha, hecho, icono }. */
+/** Lo que ya abrió, lo más nuevo primero: { id, titulo, que, aDonde, fecha, hecho, icono }. Los rumores cuentan como uno. */
 function loAbierto({ mio, hoy }) {
   const capitulos = CAPITULOS.filter(({ id }) => ['abierto', 'resuelto'].includes(comoVa(mio, LOS_CAPITULOS, ABRE, id, hoy)))
     .map(({ id, titulo, gancho }) => ({ id, titulo, que: gancho, aDonde: '#misterios', icono: 'lupa', hecho: Boolean(mio.resueltos[id]) }));
   const leyendas = LEYENDAS.filter(({ id, oculta }) => !oculta && yaAbrio(ABRE, id, hoy))
     .map(({ id, titulo, narra }) => ({ id, titulo, que: `Una leyenda de los Oyentes. La cuenta ${narra}.`, aDonde: '#leyendas', icono: 'libro', hecho: Boolean(mio.leidas[id]) }));
-  const rumores = Object.keys(PAQUETES).filter((id) => yaAbrio(ABRE, id, hoy)).map((id) => ({
-    id, titulo: `${PAQUETES[id].length} rumores en el aire`, que: 'En cada tierra los cuentan distinto. Júntalos y averigua qué es cierto.', aDonde: '#rumores', icono: 'personas', hecho: PAQUETES[id].every((rumor) => mio.rumores[rumor]),
-  }));
-  return [...capitulos, ...leyendas, ...rumores]
+  const paquetes = Object.keys(PAQUETES).filter((id) => yaAbrio(ABRE, id, hoy)), porAclarar = paquetes.flatMap((id) => PAQUETES[id]).filter((rumor) => !mio.rumores[rumor]).length;
+  const losRumores = {
+    id: paquetes[paquetes.length - 1], titulo: porAclarar ? `${porAclarar === 1 ? 'Un rumor' : `${porAclarar} rumores`} por aclarar` : 'Los rumores que corrían',
+    que: 'En cada tierra los cuentan distinto. Júntalos y averigua qué es cierto.', aDonde: '#rumores', icono: 'personas', hecho: !porAclarar,
+  };
+  return [...capitulos, ...leyendas, losRumores]
     .map((pieza) => ({ ...pieza, fecha: ABRE[pieza.id] }))
-    .sort((una, otra) => una.hecho - otra.hecho || otra.fecha.localeCompare(una.fecha));
+    .sort((una, otra) => otra.fecha.localeCompare(una.fecha));
 }
 
 /** Lo que dice Rulito, según cómo va la investigación. */
@@ -40,6 +42,9 @@ function loQueDiceRulito({ mio, hoy }) {
 
 export function pinta(comun, panel) {
   const { portal, hoy } = comun, { escapa } = portal;
+  const abierto = loAbierto(comun), porAveriguar = abierto.filter(({ hecho }) => !hecho), yaSabido = abierto.filter(({ hecho }) => hecho);
+  const temas = (lista) => `<ul class="an-temas">${lista.map(({ titulo, que, aDonde, icono, fecha, hecho }) =>
+    `<li><a class="an-tema${hecho ? ' an-hecho' : ''}" href="${aDonde}">${ic(icono)}<span><b>${escapa(titulo)}${!hecho && diasEntre(fecha, hoy) < DIAS_DE_NUEVO ? ' <span class="an-nuevo">nuevo</span>' : ''}</b>${hecho ? '' : `<small>${escapa(que)}</small>`}</span></a></li>`).join('')}</ul>`;
   const viene = [
     ['un capítulo del gran misterio', laQueSigue(LOS_CAPITULOS, ABRE, hoy)],
     ['otra leyenda', laQueSigue(LEYENDAS.filter(({ oculta }) => !oculta).map(({ id }) => id), ABRE, hoy)],
@@ -48,10 +53,10 @@ export function pinta(comun, panel) {
   panel.innerHTML = `
     ${dice('rulito', loQueDiceRulito(comun), 84)}
     <div class="caja an-vivo"><h2>${ic('ojo')} Ahora mismo en Mitopía</h2><div class="in"><ul></ul><p class="an-nota">Pasa a la misma hora para todo el mundo, estés o no estés. El reloj es el de Mitopía.</p></div></div>
-    <div class="caja"><h2>${ic('estrella')} Por averiguar</h2><div class="in"><ul class="an-temas">${loAbierto(comun).map(({ titulo, que, aDonde, icono, fecha, hecho }) =>
-    `<li><a class="an-tema${hecho ? ' an-hecho' : ''}" href="${aDonde}">${ic(icono)}<span><b>${escapa(titulo)}${!hecho && diasEntre(fecha, hoy) < DIAS_DE_NUEVO ? ' <span class="an-nuevo">nuevo</span>' : ''}</b><small>${hecho ? 'Ya lo sabes' : escapa(que)}</small></span></a></li>`).join('')}</ul></div></div>
+    <div class="caja"><h2>${ic('estrella')} Por averiguar</h2><div class="in">${porAveriguar.length ? temas(porAveriguar) : '<p>Ya averiguaste todo lo que se podía averiguar hoy.</p>'}
+      ${yaSabido.length ? `<details class="an-ya-sabido"><summary>Lo que ya sabes <small>${yaSabido.length}</small></summary>${temas(yaSabido)}</details>` : ''}</div></div>
     <div class="caja"><h2>${ic('calendario')} Lo que viene</h2><div class="in">${viene.length
-    ? `<ul class="an-viene">${viene.map(([que, { fecha }]) => `<li><b>${cuando(fecha, hoy).replace(/^./, (letra) => letra.toUpperCase())}</b> llega ${que}.</li>`).join('')}</ul><p class="an-nota">Cada actualización de Mitopía es un anillo nuevo del Gran Árbol, y casi siempre adelanta algo de esta lista.</p>`
+    ? `<ul class="an-viene">${viene.map(([que, { fecha }]) => `<li><b>${conMayuscula(cuando(fecha, hoy))}</b> llega ${que}.</li>`).join('')}</ul><p class="an-nota">Cada actualización de Mitopía es un anillo nuevo del Gran Árbol, y casi siempre adelanta algo de esta lista.</p>`
     : '<p>Todo lo que el árbol tenía guardado ya está a la vista. Con el siguiente anillo llega algo más.</p>'}</div></div>`;
   const lista = panel.querySelector('.an-vivo ul');
   const pintaLoVivo = () => {
