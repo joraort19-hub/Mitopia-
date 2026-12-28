@@ -30,7 +30,7 @@ El nombre, el lema y los letreros de las dos tiendas viven en las tablas de otra
 (cd pastel-gigante && python3 -I aplica.py quita)
 (cd surtido && python3 -I aplica.py reparto && python3 -I aplica.py paginas)
 (cd paquetes && python3 -I integra.py lugares)
-(cd surtido && python3 -I aplica.py biblia && python3 -I aplica.py dibujos)
+(cd surtido && python3 -I aplica.py codice && python3 -I aplica.py dibujos)
 (cd primera-pantalla && python3 -I aplica.py moverse)
 (cd centro && python3 -I aplica.py economia)
 (cd tesoros && python3 -I aplica.py modulos && python3 -I aplica.py paginas)
@@ -53,7 +53,7 @@ archivos del sitio donde choquen y volver a correr la lista.
 
 | Tabla | Cambio |
 |---|---|
-| `surtido/datos/tiendas.json`, `paginas.json`, `biblia.json` | las dos son tiendas de página completa, con nombre y lema de tienda |
+| `surtido/datos/tiendas.json`, `paginas.json`, `codice.json` | las dos son tiendas de página completa, con nombre y lema de tienda |
 | `paquetes/datos/lugares.json` | nombre, frase y descripción de la pastelería; `pastel.html` entra a `sin_nombre_propio` |
 | `paquetes/recursos/lugares.fuente.js` | la tira «IR A» dice el nombre del lugar cuando la página no tiene uno propio ahí |
 | `primera-pantalla/datos/tiras.json` | la Panadería pasa de «Cada día» a «Tiendas del Centro» |

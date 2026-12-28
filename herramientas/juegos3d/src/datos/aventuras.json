@@ -866,7 +866,7 @@
           "pista": {}
         },
         {
-          "juego": "espiritus", "titulo": "Altar encendido", "di": "Junta 500 puntos",
+          "juego": "espiritus", "titulo": "Ofrenda encendida", "di": "Junta 500 puntos",
           "pide": 10, "reto": { "tipo": "puntos", "cuanto": 500 }, "segundos": 45, "estrellas": [770, 1110],
           "pista": { "ajustes": { "cada": 0.6, "rapidez": 1.4 } }
         },

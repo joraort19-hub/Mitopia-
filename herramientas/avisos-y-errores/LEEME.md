@@ -1,7 +1,7 @@
 # Avisos que no se enciman y errores con salida (v27.4)
 
 Dos de las veinte mejoras «para hacer a Mitopía más profesional» que JROV aprobó el 27 de diciembre de 2026. Van **encima
-de la v27.3** (los secretos de los interiores) montada sobre la v27.2 (qué vende cada tienda y la Biblia).
+de la v27.3** (los secretos de los interiores) montada sobre la v27.2 (qué vende cada tienda y el Códice).
 
 | Mejora | Qué cambia | Paso |
 |---|---|---|
@@ -70,7 +70,7 @@ lista sobre el sitio ya terminado no cambia nada.
 - **Un juego** se abre con `$marcoDelJuego.abre(lugar, dirección, título, otraVez)`: pone la espera, vigila que el juego
   arranque y, si no, lo explica. `ensena(ventana)` lo descubre antes, cuando el juego avisa que está listo.
 - **Una página que no terminó de dibujarse** llama a `$laPaginaFallo(error)`.
-- **Un guion que solo usa una página** (`biblia.js`) no pide nada especial: si no llega y su hueco `…-dyn` quedó vacío, ahí
+- **Un guion que solo usa una página** (`codice.js`) no pide nada especial: si no llega y su hueco `…-dyn` quedó vacío, ahí
   sale la tarjeta.
 
 ## Decisiones que conviene conocer

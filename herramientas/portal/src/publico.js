@@ -1,4 +1,4 @@
-/* Lo que el portal les presta a los demás archivos del sitio (en-linea.js, tesoros/, secretos/, biblia.js, borrar-cuenta.js).
+/* Lo que el portal les presta a los demás archivos del sitio (en-linea.js, tesoros/, secretos/, codice.js, borrar-cuenta.js).
    Lo que no está aquí es de adentro y puede cambiar sin avisar. */
 import { medallonDeAvatar } from './cuenta/avatares.js';
 import { CUENTA } from './cuenta/cuentas.js';

@@ -46,7 +46,7 @@ corren las que las leen (desde `herramientas/`, unos diez segundos; los juegos, 
 (cd juegos3d && python3 build.py)
 (cd surtido && python3 -I aplica.py reparto && python3 -I aplica.py paginas)
 (cd paquetes && python3 -I integra.py lugares)
-(cd surtido && python3 -I aplica.py biblia && python3 -I aplica.py dibujos)
+(cd surtido && python3 -I aplica.py codice && python3 -I aplica.py dibujos)
 (cd primera-pantalla && python3 -I aplica.py moverse)
 (cd tesoros && python3 -I aplica.py modulos && python3 -I aplica.py paginas)
 (cd secretos && python3 -I aplica.py modulos && python3 -I aplica.py paginas)

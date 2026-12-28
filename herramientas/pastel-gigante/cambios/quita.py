@@ -11,7 +11,7 @@ la mochila de quien las tenga y cada una se vende donde dice el reparto (herrami
 4. El menú (la Panadería pasa de «Diarias» a «Tiendas»), el Mapa del sitio y un enlace viejo de El Heraldo.
 5. datos.*.js: clave nueva para la copia del catálogo, porque el buscador llama distinto a la Panadería.
 
-El nombre de la pastelería de Villa Dulce, los letreros, la Biblia, el buscador y las historias salen de las tablas de
+El nombre de la pastelería de Villa Dulce, los letreros, el Códice, el buscador y las historias salen de las tablas de
 otras herramientas: después de este paso se corren los que dice LEEME.md. Se puede volver a correr: no cambia nada más.
 
 Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demás del sitio.

@@ -15,7 +15,7 @@ import { ponTusConteos } from './cuenta/tus-conteos.js';
 import { llenaLaPila, pintaBanco, ponLaGraficaDelBanco } from './economia/banco.js';
 import { pintaCuriosidades, ponRecuerdosEnElPasaporte } from './economia/curiosidades.js';
 import { pintaRueda, ponLosSignosDeLaRueda } from './economia/ruedas.js';
-import { pintaBiblia } from './economia/surtido.js';
+import { pintaCodice } from './economia/surtido.js';
 import {
   pintaCajaFuerte,
   pintaGaleria,
@@ -187,7 +187,7 @@ export const PAGINAS = {
   mundo: [pintaMundo],
   clubes: [pintaClubes],
   instalar: [pintaInstalar],
-  biblia: [pintaBiblia],
+  codice: [pintaCodice],
 };
 
 export const EN_TODAS = [

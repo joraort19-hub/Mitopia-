@@ -292,7 +292,7 @@ export default {
     "x": 39,
     "y": 60,
     "r": 5.5,
-    "texto": "La escalera sube al betún de arriba. Hay que quitarse los zapatos y prometer no hacer ángeles de merengue."
+    "texto": "La escalera sube al betún de arriba. Hay que quitarse los zapatos y prometer no echarse a nadar en el merengue."
    }
   ]
  }

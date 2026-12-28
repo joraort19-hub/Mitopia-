@@ -1,14 +1,14 @@
-// Las reglas de la Biblia (recursos/biblia.js) con un mundo chico, sin página: qué es, para qué sirve y por qué se vende ahí.
+// Las reglas del Códice (recursos/codice.js) con un mundo chico, sin página: qué es, para qué sirve y por qué se vende ahí.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-const fuente = readFileSync(new URL('../recursos/biblia.js', import.meta.url), 'utf8');
+const fuente = readFileSync(new URL('../recursos/codice.js', import.meta.url), 'utf8');
 const voz = readFileSync(new URL('../../voz/recursos/voz.pref.js', import.meta.url), 'utf8');
 const window = {};
 new Function('window', voz)(window);
 new Function('window', fuente)(window);
-const { reglasCon, sinAcentos, enLista } = window.MITOPIA_BIBLIA;
+const { reglasCon, sinAcentos, enLista } = window.MITOPIA_CODICE;
 
 const TIENDAS = {
   mercado: { nombre: 'Supermercado', tierra: 'isla', lema: 'fruta', vende: { fresco: 'manzana' } },

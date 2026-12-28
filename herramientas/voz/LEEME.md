@@ -46,7 +46,7 @@ Quedarse con los archivos del sitio de la versión nueva donde choquen y volver 
 que ninguna herramienta anterior regresa un texto viejo, se corren sus pasos en este orden y después otra vez los de aquí; la
 segunda vuelta no debe cambiar nada:
 
-pastel-gigante `quita` · surtido `reparto` y `paginas` · paquetes `integra.py lugares` · surtido `biblia` y `dibujos` ·
+pastel-gigante `quita` · surtido `reparto` y `paginas` · paquetes `integra.py lugares` · surtido `codice` y `dibujos` ·
 primera-pantalla `cabecera`, `moverse`, `portada` e `instante` · centro `mundo` y `economia` · tesoros `modulos` y `paginas` ·
 v265 `paisaje` · secretos `modulos` y `paginas` · avisos-y-errores `avisos` y `errores` · pieles `temas` · confianza `paginas`.
 

@@ -1,4 +1,4 @@
-"""Los cambios de la v27.2 (qué vende cada tienda, la Biblia y el revisor), un módulo por tema. Cada uno tiene
+"""Los cambios de la v27.2 (qué vende cada tienda, el Códice y el revisor), un módulo por tema. Cada uno tiene
 ``configura(argumentos)`` y ``ejecuta(opciones)``."""
 import os
 

@@ -1,17 +1,17 @@
-/* La Biblia de Mitopía: una ficha de cada objeto, comida, tienda y lugar que dice qué es, para qué sirve, quién lo vende
+/* El Códice de Mitopía: una ficha de cada objeto, comida, tienda y lugar que dice qué es, para qué sirve, quién lo vende
    y por qué. Direcciones:
-     biblia.html                      la portada: buscador y capítulos        biblia.html?q=farol     lo que encuentra
+     codice.html                      la portada: buscador y capítulos        codice.html?q=farol     lo que encuentra
      ?ver=com|acc|pin&giro=…          los productos, un giro a la vez         ?ver=tiendas            las tiendas, por tierra
      ?ver=lugares&tierra=…            los lugares de una tierra               ?ver=tierra:<tierra>    la ficha de una tierra
      ?ver=<tipo>:<id>                 la ficha de un producto                 ?ver=lugar:<clave>      la de un lugar o tienda
-   Lo que no sabe el sitio está en biblia.datos.js; lo demás se lo presta el portal (herramientas/portal/src/publico.js).
+   Lo que no sabe el sitio está en codice.datos.js; lo demás se lo presta el portal (herramientas/portal/src/publico.js).
 
    Quien quiera contar algo más en una ficha registra su apartado antes de que cargue portal.js:
-     MITOPIA_BIBLIA.apartado({ id: 'pociones', titulo: 'En el caldero', para: (ficha) => ficha.clase === 'com', pinta: (ficha, portal) => '…' });
-   `ficha`: { clase: 'com'|'acc'|'pin'|'lugar'|'tierra', id, nombre, tierras: [] }; `portal`, la misma puerta de `biblia.pinta`. `pinta` devuelve
+     MITOPIA_CODICE.apartado({ id: 'pociones', titulo: 'En el caldero', para: (ficha) => ficha.clase === 'com', pinta: (ficha, portal) => '…' });
+   `ficha`: { clase: 'com'|'acc'|'pin'|'lugar'|'tierra', id, nombre, tierras: [] }; `portal`, la misma puerta de `codice.pinta`. `pinta` devuelve
    HTML ya escapado.
-   Fuente: herramientas/surtido/recursos/biblia.js */
-(function (biblia) {
+   Fuente: herramientas/surtido/recursos/codice.js */
+(function (codice) {
   'use strict';
 
   const PRODUCTOS = { com: 'Comidas', acc: 'Objetos', pin: 'Pinceles' };
@@ -26,17 +26,17 @@
   /** Como `enSerie`, pero si algún nombre ya lleva «y» los separa con punto y coma: «escudos y espadas; joyas». */
   const enLista = (partes) => (partes.length > 1 && partes.some((parte) => / y |, /.test(parte)) ? partes.join('; ') : enSerie(partes));
 
-  biblia.sinAcentos = sinAcentos;
-  biblia.enLista = enLista;
+  codice.sinAcentos = sinAcentos;
+  codice.enLista = enLista;
 
   // ------------------------------------------------------------------ las reglas, sin página
 
   /**
-   * Lo que la Biblia responde. `mundo` es lo que sabe el sitio:
+   * Lo que el Códice responde. `mundo` es lo que sabe el sitio:
    * { nombres(): { 'com:pan': 'Pan' }, tierras: { isla: 'Centro de Mitopía' }, enFrase('de', nombre): 'del Centro de Mitopía', tiendas, giros (MDAT.surtido), donde(tipo, id),
-   *   precio(tipo, id), hoy(tienda), estaHoy(tienda, tipo, id), piezas(tienda, tipo, id), datos (biblia.datos.js) }.
+   *   precio(tipo, id), hoy(tienda), estaHoy(tienda, tipo, id), piezas(tienda, tipo, id), datos (codice.datos.js) }.
    */
-  biblia.reglasCon = function (mundo) {
+  codice.reglasCon = function (mundo) {
     const { tierras, tiendas, giros, datos, enFrase } = mundo;
     const nombreDeTienda = (clave) => tiendas[clave].nombre;
     const unir = (tipo, id) => `${tipo}:${id}`;
@@ -180,7 +180,7 @@
 
   const apartados = [];
   /** Suma un apartado a las fichas (ver arriba). Con un id que ya está, lo sustituye. */
-  biblia.apartado = function (nuevo) {
+  codice.apartado = function (nuevo) {
     const lugar = apartados.findIndex(({ id }) => id === nuevo.id);
     if (lugar < 0) apartados.push(nuevo); else apartados[lugar] = nuevo;
   };
@@ -191,13 +191,13 @@
   const EFECTOS_DE_COMER = [['Hambre', 'comida'], ['Energía', 'rayo'], ['Felicidad', 'feliz'], ['Limpieza', 'jabon']];
 
   /**
-   * Pinta la página en #biblia-dyn. `portal` es la puerta que arma el portal: { consulta, escapa, numero, uno, datos (MDAT),
+   * Pinta la página en #codice-dyn. `portal` es la puerta que arma el portal: { consulta, escapa, numero, uno, datos (MDAT),
    * tiendas (las reglas del surtido), dibujo(tipo, id, lado), pieza(tipo, id), piezaEnGrande(tipo, id), rareza(tipo, id), frase(tipo, id),
    * platillo(id), esEspecial(id), escudo(tierra, lado), tesoros: { base, maleta, duelo, papeles },
    * pociones: { sabe(id), aguas() } }.
    */
-  biblia.pinta = function (portal) {
-    const hueco = portal.uno('#biblia-dyn'), datos = window.MITOPIA_BIBLIA_DATOS;
+  codice.pinta = function (portal) {
+    const hueco = portal.uno('#codice-dyn'), datos = window.MITOPIA_CODICE_DATOS;
     if (!hueco || !datos) return;
     const { escapa, numero, tiendas: surtido } = portal, { lugares } = datos;
     const { base, maleta, duelo, papeles } = portal.tesoros;
@@ -214,7 +214,7 @@
       return nombres;
     }
 
-    const reglas = biblia.reglasCon({
+    const reglas = codice.reglasCon({
       nombres: todosLosNombres, enFrase: window.MITOPIA_VOZ.lugar, tierras, tiendas: tabla.tiendas, giros: tabla.giros, datos,
       donde: surtido.donde, precio: surtido.precio, hoy: surtido.hoy, piezas: surtido.piezas,
       estaHoy: surtido.estaHoy,
@@ -223,7 +223,7 @@
 
     // ---- direcciones
 
-    const TODA = 'biblia.html', TIENDAS = `${TODA}?ver=tiendas`;
+    const TODA = 'codice.html', TIENDAS = `${TODA}?ver=tiendas`;
     const deLaFicha = (clase, id) => `${TODA}?ver=${clase}:${encodeURIComponent(id)}`;
     const deLosProductos = (tipo, giro) => `${TODA}?ver=${tipo}${giro ? `&giro=${giro}` : ''}`;
     const deLosLugares = (tierra) => `${TODA}?ver=lugares&tierra=${tierra}`;
@@ -272,18 +272,18 @@
       }).join('')}</nav>`;
     }
 
-    /** El título, la pestaña y el camino de lo que se está viendo. `camino`: [[texto, enlace]…] entre la Biblia y esta ficha. */
+    /** El título, la pestaña y el camino de lo que se está viendo. `camino`: [[texto, enlace]…] entre el Códice y esta ficha. */
     function ponElTitulo(titulo, lema, camino = []) {
       const migaja = portal.uno('.migas [aria-current]');
-      const antes = [['Biblia de Mitopía', TODA], ...camino].map(([texto, enlace]) => `<a href="${escapa(enlace)}">${escapa(texto)}</a><i></i>`);
+      const antes = [['Códice de Mitopía', TODA], ...camino].map(([texto, enlace]) => `<a href="${escapa(enlace)}">${escapa(texto)}</a><i></i>`);
       migaja.insertAdjacentHTML('beforebegin', antes.join(''));
       migaja.textContent = portal.uno('.titulo-pag h1').textContent = titulo;
       portal.uno('.titulo-pag h1 + p').textContent = lema;
-      document.title = `${titulo} · Biblia de Mitopía`;
+      document.title = `${titulo} · Códice de Mitopía`;
     }
 
     const linkDeTierra = (tierra) => `<a href="${deLaFicha('tierra', tierra)}">${portal.escudo(tierra, 24)} ${escapa(tierras[tierra])}</a>`;
-    const alPie = (enlace, texto) => `<p class="fila bib-mas">${boton(enlace, texto, 'azul')}${boton(TODA, 'Toda la Biblia')}</p>`;
+    const alPie = (enlace, texto) => `<p class="fila bib-mas">${boton(enlace, texto, 'azul')}${boton(TODA, 'Todo el Códice')}</p>`;
     const deOtros = (ficha) => apartados.filter(({ para }) => para(ficha)).map(({ id, titulo, pinta }) => caja(titulo, pinta(ficha, portal), `bib-${id}`)).join('');
 
     // ---- para qué sirve un producto: [{ dibujo, titulo, texto (HTML ya escapado), enlace, ir }]
@@ -514,7 +514,7 @@
     else if (tiene(CAPITULOS, pedido)) hueco.innerHTML = CAPITULOS[pedido]();
     else {
       portada();
-      if (pedido) hueco.insertAdjacentHTML('afterbegin', '<div class="aviso">Esa ficha no está en la Biblia. Búscala por su nombre.</div>');
+      if (pedido) hueco.insertAdjacentHTML('afterbegin', '<div class="aviso">Esa ficha no está en el Códice. Búscala por su nombre.</div>');
     }
   };
-})(window.MITOPIA_BIBLIA = window.MITOPIA_BIBLIA || {});
+})(window.MITOPIA_CODICE = window.MITOPIA_CODICE || {});

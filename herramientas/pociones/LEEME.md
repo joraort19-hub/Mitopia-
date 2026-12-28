@@ -10,7 +10,7 @@ Son 45 (cinco por tierra, una de cada clase) y 5 Grandes Elixires. Se hacen en l
 | Tu Botiquín | `botiquin.html` | `botiquin.js` |
 | La Consulta | `consulta.html` | `consulta.js` |
 | La trastienda de la Botica | `puesto.html?en=cempasuchil-botica-de-pociones` | `trastienda.js` |
-| «En el caldero», en la Biblia | `biblia.html` | `en-la-biblia.js` |
+| «En el caldero», en el Códice | `codice.html` | `en-el-codice.js` |
 | Lo que hace cada una | todo el sitio | `../portal/src/pociones/` (`efectos.js`, `estado.js`, `usa.js`…) |
 | El agua de cada tierra | los nueve mapas | `../portal/src/pociones/aguas.js` |
 | Fama doble y hora dorada con cuenta | el Mundo en línea | `../../supabase/v29.0-pociones.sql` |
@@ -39,7 +39,7 @@ python3 -I aplica.py paginas
 python3 -I aplica.py estilos
 python3 -I aplica.py botica
 python3 -I ../tesoros/aplica.py modulos
-python3 -I ../surtido/aplica.py biblia
+python3 -I ../surtido/aplica.py codice
 python3 -I ../secretos/aplica.py modulos
 python3 -I ../taller/aplica.py mando
 (cd ../portal && npm run arma)
@@ -68,7 +68,7 @@ También puede llegar por el Centro de mando: el dibujo aprobado toma su lugar s
 - Lo que hace va en `../portal/src/pociones/efectos.js`. Si dura, ahí solo se enciende: el efecto lo pregunta el módulo al que le toca
   con `activaDe(...)` de `estado.js`.
 - Si cambia la fama o la hora dorada, el servidor también tiene que saberlo.
-- La Biblia y la Ayuda **no cuentan recetas**: solo nombran las pociones que esa partida ya conoce.
+- El Códice y la Ayuda **no cuentan recetas**: solo nombran las pociones que esa partida ya conoce.
 
 ## Pruebas
 

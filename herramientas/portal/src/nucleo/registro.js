@@ -65,7 +65,7 @@ export const PAGINAS_SIN_CUENTA = {
   mapa: 1,
   tiendas: 1,
   puesto: 1,
-  biblia: 1,
+  codice: 1,
   records: 1,
   juegos: 1,
   juego: 1,

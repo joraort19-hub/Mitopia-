@@ -1,4 +1,4 @@
-/* La Biblia de Mitopía (v27.2). Fuente: herramientas/surtido/recursos/biblia.css */
+/* El Códice de Mitopía (v27.2). Fuente: herramientas/surtido/recursos/codice.css */
 .bib-busca{margin:0 0 20px;padding:14px 16px;border:2px solid var(--borde2);border-radius:14px;background:var(--papel,#fff)}
 .bib-busca label{display:block;margin:0 0 8px;font:600 1.15rem/1.2 var(--red);color:var(--titulo)}
 .bib-busca>div{display:grid;grid-template-columns:1fr auto;gap:8px}

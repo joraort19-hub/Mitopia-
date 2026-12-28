@@ -1,8 +1,8 @@
-// Mitopía · pociones: el apartado «En el caldero» de las fichas de la Biblia (biblia.html).
+// Mitopía · pociones: el apartado «En el caldero» de las fichas del Códice (codice.html).
 //
 // Cuenta de cada comida, objeto y tierra lo que tiene que ver con las pociones, y desde la Botica abre sus cuatro páginas. Nunca
 // adelanta una receta: de una comida solo nombra las pociones que ya sabes hacer, y las demás se quedan en su acertijo.
-(function (tesoros, biblia, voz) {
+(function (tesoros, codice, voz) {
   'use strict';
 
   const BOTICA = 'cempasuchil-botica-de-pociones', EL_CALDERO = 'pociones.html', AL_CALDERO = 'Ir al caldero', SIGNO = '<i class="ic ic-gota" aria-hidden="true"></i>';
@@ -51,9 +51,9 @@
     lugar: () => LAS_PAGINAS.map(renglon),
   };
 
-  biblia.apartado({
+  codice.apartado({
     id: 'pociones', titulo: 'En el caldero',
     para: ({ clase, id }) => clase in DE_CADA_CLASE && (clase !== 'lugar' || id === BOTICA),
     pinta: (ficha, portal) => `<ul class="bib-usos">${DE_CADA_CLASE[ficha.clase](ficha, portal).filter(Boolean).join('')}</ul>`,
   });
-})(window.MITOPIA_TESOROS, window.MITOPIA_BIBLIA, window.MITOPIA_VOZ);
+})(window.MITOPIA_TESOROS, window.MITOPIA_CODICE, window.MITOPIA_VOZ);

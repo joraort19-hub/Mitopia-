@@ -173,8 +173,8 @@
     function pinta() {
       zona.innerHTML = `${losDeFuera()}<div class="caja ts-prestamos"><h2>${base.ic('personas')} Hoy necesitan algo</h2><div class="in">` +
         `<p class="ts-nota">Tres tenderos buscan algo y no saben cómo se llama. Descubre cuál de tus objetos sirve y préstaselo: vuelve en ${HORAS} horas con un pago y con amistad. Tienes ${INTENTOS} intentos con cada quien.</p>` +
-        `<ul class="ts-rivales">${mio.pedidos.map(tarjeta).join('')}</ul>${base.mias().length ? '<p class="nota">En la <a href="biblia.html?ver=objetos">Biblia</a> puedes ver para qué sirve cada objeto. Mañana llegan otros tres.</p>' :
-          '<p class="ts-vacio">Todavía no tienes objetos que prestar. Los venden en la <a href="boutique.html">Tienda de Magia</a> y en <a href="biblia.html?ver=tiendas">las tiendas de cada tierra</a>.</p>'}</div></div>${lasAmistades()}`;
+        `<ul class="ts-rivales">${mio.pedidos.map(tarjeta).join('')}</ul>${base.mias().length ? '<p class="nota">En el <a href="codice.html?ver=objetos">Códice</a> puedes ver para qué sirve cada objeto. Mañana llegan otros tres.</p>' :
+          '<p class="ts-vacio">Todavía no tienes objetos que prestar. Los venden en la <a href="boutique.html">Tienda de Magia</a> y en <a href="codice.html?ver=tiendas">las tiendas de cada tierra</a>.</p>'}</div></div>${lasAmistades()}`;
     }
 
     // ------------------------------------------------------------ prestar y recoger
@@ -204,7 +204,7 @@
         titulo: `Para ${escapa(elDe(pedido.quien).nombre)}`, nota: `«${escapa(PEDIDOS[pedido.cual].pide)}» ¿Qué le prestas?`,
         fichas: base.mias().sort((una, otra) => Number(Boolean(base.ocupada(una.id))) - Number(Boolean(base.ocupada(otra.id))) || una.nombre.localeCompare(otra.nombre, 'es')),
         impide: (ficha) => base.ocupada(ficha.id),
-        vacio: 'Todavía no tienes objetos que prestar. Los venden en la <a href="boutique.html">Tienda de Magia</a> y en <a href="biblia.html?ver=tiendas">las tiendas de cada tierra</a>.',
+        vacio: 'Todavía no tienes objetos que prestar. Los venden en la <a href="boutique.html">Tienda de Magia</a> y en <a href="codice.html?ver=tiendas">las tiendas de cada tierra</a>.',
         alElegir: (ficha) => presta(pedido, ficha),
       });
     }

@@ -1,4 +1,4 @@
-"""``historias.js``: la historia de cada producto. La cuentan la lupa de coleccionista (portal) y la ficha de la Biblia.
+"""``historias.js``: la historia de cada producto. La cuentan la lupa de coleccionista (portal) y la ficha del Códice.
 
 Los textos están en ``datos/historias.json`` (de aquí) y en ``../ilustraciones/datos/objetos.json`` (cada objeto de las tierras
 trae la suya). Un producto nuevo se suma en cualquiera de los dos; la prueba ``historias.test.mjs`` del portal avisa si falta alguno.

@@ -29,7 +29,7 @@
     {"id": "poc-eclipse-dorado", "nombre": "Eclipse Dorado", "tierra": "draco", "archivos": {"img/pociones/eclipse.webp": 480}},
     {"id": "poc-nido-de-monedas", "nombre": "Nido de Monedas", "tierra": "draco", "archivos": {"img/pociones/nido.webp": 480}}
   ]},
-  {"id": "redibujar", "nombre": "Doce objetos para volver a ilustrar", "porque": "Estaban cortados y los completé. Se pueden usar, pero merecen tu mano. Cada uno sale en cuanto lo apruebes.", "guia": "Mitopia-dibujos-para-volver-a-ilustrar.pdf", "lienzo": [2048, 2048], "fondo": "transparente", "donde": "Mochila, tiendas, Biblia y Gran Colección", "piezas": [
+  {"id": "redibujar", "nombre": "Doce objetos para volver a ilustrar", "porque": "Estaban cortados y los completé. Se pueden usar, pero merecen tu mano. Cada uno sale en cuanto lo apruebes.", "guia": "Mitopia-dibujos-para-volver-a-ilustrar.pdf", "lienzo": [2048, 2048], "fondo": "transparente", "donde": "Mochila, tiendas, Códice y Gran Colección", "piezas": [
     {"id": "obj-adv25", "nombre": "Capa de Nochebuena", "tierra": "aurora", "objeto": "adv25"},
     {"id": "obj-cal654", "nombre": "Alas de mariposa de rayos color menta", "tierra": "caldera", "objeto": "cal654"},
     {"id": "obj-hada", "nombre": "Alas de hada", "tierra": "isla", "objeto": "hada"},

@@ -1,13 +1,13 @@
-"""Lo que la Biblia sabe de cada cosa: con un mapa chico y, al final, con el sitio de verdad."""
+"""Lo que el Códice sabe de cada cosa: con un mapa chico y, al final, con el sitio de verdad."""
 import os
 import unittest
 
 from comun.sitio import Sitio
 
 import cambios
-from cambios.biblia import datos_de_la_biblia
+from cambios.codice import datos_del_codice
 from pruebas.prueba_reparto import accesorio, comida, reparto
-from reglas import biblia
+from reglas import codice
 
 RAIZ = os.path.dirname(os.path.dirname(cambios.CARPETA))
 MAPA = ('<area shape="rect" href="puesto.html?en=draco-forja" alt="Forja · escudos y espadas">'
@@ -18,40 +18,46 @@ MAPA = ('<area shape="rect" href="puesto.html?en=draco-forja" alt="Forja · escu
 
 class Letreros(unittest.TestCase):
     def test_cada_letrero_cuenta_una_vez_con_su_nombre_y_su_direccion(self):
-        self.assertEqual(biblia.letreros(MAPA), {
+        self.assertEqual(codice.letreros(MAPA), {
             'Forja': 'puesto.html?en=draco-forja', 'Torre': 'juego-ascenso.html', 'Casitas de piedra': 'casa.html?en=draco-casitas'})
 
 
 class ParaQueSirveUnaTienda(unittest.TestCase):
     def test_el_lema_de_un_mostrador_sin_el_otro_quehacer_de_su_pagina(self):
-        self.assertEqual(biblia.lo_que_vende('chocolates, tés, galletas y la cocina de recetas'), 'chocolates, tés y galletas')
-        self.assertEqual(biblia.lo_que_vende('dulces y caramelos, y la cocina de recetas'), 'dulces y caramelos')
-        self.assertEqual(biblia.lo_que_vende('instrumentos y el salón de juegos'), 'instrumentos')
+        self.assertEqual(codice.lo_que_vende('chocolates, tés, galletas y la cocina de recetas'), 'chocolates, tés y galletas')
+        self.assertEqual(codice.lo_que_vende('dulces y caramelos, y la cocina de recetas'), 'dulces y caramelos')
+        self.assertEqual(codice.lo_que_vende('instrumentos y el salón de juegos'), 'instrumentos')
 
 
 class PorQueDeCadaProducto(unittest.TestCase):
     def test_un_motivo_por_tienda_en_el_mismo_orden_y_sus_tierras(self):
         hecho = reparto(comida('manzana'), accesorio('Escudo de dragón', 'draco'))
-        self.assertEqual(biblia.productos(hecho), {'com:manzana': ['comun comun', ''], 'acc:escudo_de_dragón': ['tierra', 'draco']})
+        self.assertEqual(codice.productos(hecho), {'com:manzana': ['comun comun', ''], 'acc:escudo_de_dragón': ['tierra', 'draco']})
 
     def test_los_premios_no_tienen_motivo(self):
-        self.assertEqual(biblia.productos(reparto(accesorio('Corona', 'draco', fuente='p'))), {})
+        self.assertEqual(codice.productos(reparto(accesorio('Corona', 'draco', fuente='p'))), {})
 
 
 class LaDelSitio(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.sitio = Sitio(RAIZ)
-        cls.datos = datos_de_la_biblia(cls.sitio)
+        cls.datos = datos_del_codice(cls.sitio)
         cls.lugares = cls.datos['lugares']
 
     def test_cada_letrero_de_los_nueve_mapas_tiene_su_ficha(self):
         fichas = {(lugar['tierra'], lugar['enlace']) for lugar in self.lugares.values()}
         for tierra in self.datos['tierras']:
             mapa = self.sitio.lee('isla.html' if tierra == 'isla' else 'ciudad-%s.html' % tierra)
-            for nombre, direccion in biblia.letreros(mapa).items():
+            for nombre, direccion in codice.letreros(mapa).items():
                 with self.subTest(nombre):
                     self.assertIn((tierra, direccion.split('?accion=')[0]), fichas)
+
+    def test_un_lugar_que_cambio_de_nombre_conserva_su_clave(self):
+        self.assertEqual(self.lugares['draco-capilla-de-los-vitrales']['nombre'], 'Sala de los Vitrales')
+
+    def test_la_direccion_de_antes_lleva_al_codice_con_lo_que_pedia(self):
+        self.assertIn('data-va="codice.html" data-tal-cual', self.sitio.lee('biblia.html'))
 
     def test_cada_tienda_tiene_su_ficha_y_dice_que_se_compra(self):
         for clave in cambios.dato('tiendas')['tiendas']:
@@ -78,7 +84,7 @@ class LaDelSitio(unittest.TestCase):
             self.assertNotRegex(lugar['que'], r'el juego|sin dibujar|sin letras|decorativ|nunca de miedo|nada tétrico', clave)
 
     def test_ningun_texto_escrito_se_queda_sin_usar(self):
-        textos, usadas = cambios.dato('biblia'), {lugar['enlace'].split('?')[0] for lugar in self.lugares.values()}
+        textos, usadas = cambios.dato('codice'), {lugar['enlace'].split('?')[0] for lugar in self.lugares.values()}
         self.assertEqual([pagina for pagina in textos['paginas'] if pagina not in usadas], [])
 
 

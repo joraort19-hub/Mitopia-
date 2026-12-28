@@ -1,4 +1,4 @@
-"""Lo que la Biblia de Mitopía cuenta de cada producto, tienda y lugar (``biblia.datos.js``).
+"""Lo que el Códice de Mitopía cuenta de cada producto, tienda y lugar (``codice.datos.js``).
 
 No repite lo que el sitio ya sabe (nombres, precios, qué hay hoy en cada tienda): solo lleva por qué cada tienda vende
 lo que vende y qué es y para qué sirve cada lugar de los mapas.
@@ -15,6 +15,7 @@ _LETRERO = re.compile(r'<area\b[^>]*>')
 _DIRECCION = re.compile(r'href="([^"]*)"')
 _ROTULO = re.compile(r'alt="([^"]*)"')
 _PAGINA_DE_UN_JUEGO = re.compile(r'juego-(\w+)\.html$')
+_EN_ESA_ESCENA = re.compile(r'[?&]en=([\w-]+)')
 _ESCENA = re.compile(r'<img src="(img/(?:interiores/|arbol-dentro)[\w-]*\.webp)"[^>]*alt="[^":]*: ([^"]*)"')
 _ANCHO = re.compile(r'-\d+(?=\.webp$)')
 _QUIEN_ATIENDE = re.compile(r'<img src="img/tenderos22/([\w-]+)-\d+\.webp".*?<p class="dice"><b>([^<]*)</b> dice: «<span class="frase">([^<]*)</span>»', re.S)
@@ -30,7 +31,7 @@ class SinTexto(Exception):
     """Hay lugares de los que nadie ha escrito qué son o para qué sirven."""
 
     def __init__(self, cosas: list[str]):
-        super().__init__('la Biblia no sabe qué decir de: ' + ', '.join(cosas))
+        super().__init__('el Códice no sabe qué decir de: ' + ', '.join(cosas))
         self.cosas = cosas
 
 
@@ -85,7 +86,7 @@ class Lugares:
     """Las fichas de todos los lugares: los de los nueve mapas, las tiendas sin letrero y las aldeas gigantes.
 
     ``pagina(nombre)`` lee una página del sitio; ``escenas`` es la tabla ``LUGARES`` de lugares.js; ``juegos``,
-    ``{juego: [nombre, tierra]}``; ``textos``, el contenido de ``datos/biblia.json``.
+    ``{juego: [nombre, tierra]}``; ``textos``, el contenido de ``datos/codice.json``.
     """
 
     def __init__(self, reparto: Reparto, tierras: dict, escenas: dict, juegos: dict, textos: dict, pagina):
@@ -111,6 +112,9 @@ class Lugares:
 
     def _del_mapa(self, tierra: str, nombre: str, direccion: str) -> None:
         clave, pagina = '%s-%s' % (tierra, con_guiones(nombre)), direccion.split('?')[0]
+        escena = _EN_ESA_ESCENA.search(direccion)
+        if escena and escena.group(1) in self.escenas:              # un lugar que cambió de nombre conserva su clave
+            clave = escena.group(1)
         juego = _PAGINA_DE_UN_JUEGO.match(pagina)
         if clave in self.escenas:
             _pagina, nombre_del_lugar, descripcion, anfitrion, *_ = self.escenas[clave]
