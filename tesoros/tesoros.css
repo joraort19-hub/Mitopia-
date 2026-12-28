@@ -48,6 +48,8 @@ button.ts-familia{flex:none;display:inline-flex;align-items:center;gap:var(--e1)
 button.ts-familia small{font:var(--t1) var(--sans);opacity:.75}
 button.ts-familia.abierta,button.ts-familia.abierta:hover{background:var(--borde,#3c4ac3);border-color:var(--borde,#3c4ac3);color:#fff}
 .ts-lema{background:var(--tinte1,#f3f4fe);border-radius:12px;padding:var(--e2) var(--e3);font:var(--t2) var(--sans);margin:0 0 var(--e2)}
+.ts-busca{display:block;box-sizing:border-box;width:100%;min-height:44px;margin:0 0 var(--e2);padding:0 var(--e3);border:2px solid var(--borde2,#aab2f8);border-radius:22px;background:#fff;color:#2b2b2b;font:var(--t3) var(--sans)}
+.ts-busca:focus-visible{outline:3px solid #ffb300;outline-offset:1px}
 .ts-lista{list-style:none;margin:0;padding:0;display:grid;gap:var(--e1)}
 button.ts-pieza{display:grid;grid-template-columns:48px 1fr;gap:var(--e3);align-items:center;width:100%;min-height:64px;text-align:left;padding:var(--e1) var(--e2)}
 button.ts-pieza .ts-nombre{display:block;font:600 var(--t3) var(--red);color:var(--titulo,#20286f)}
@@ -352,10 +354,215 @@ button.ts-ficha{display:grid;justify-items:center;align-content:start;gap:3px;wi
 }
 @media (prefers-reduced-motion:reduce){.ts-ola,.ts-flota{animation:none}}
 
+/* ---------- quién trabaja: el ayudante de cuerda (Jardín) y el amuleto de la semana (la criatura) ---------- */
+.ts-trabaja{display:grid;grid-template-columns:128px 1fr;gap:var(--e3);align-items:center;padding:var(--e3);background:linear-gradient(135deg,#fffbe0,#eef6ff);border:2px solid #f0c419;border-radius:16px}
+.ts-trabaja p{margin:0 0 var(--e1);font:var(--t2)/1.45 var(--sans)}
+.ts-trabaja p.ts-dicho{margin-top:var(--e2);font:var(--t3)/1.4 var(--comic)}
+.ts-trabaja .ts-nombre{display:block;font:600 var(--t4) var(--red);color:var(--titulo,#20286f)}
+.ts-trabaja small{display:block;font:var(--t1) var(--sans);color:#5b4a3c;margin-top:var(--e1)}
+.ts-trabaja .ts-avance{max-width:320px}
+.ts-trabaja .fila{display:flex;flex-wrap:wrap;gap:var(--e2);margin:var(--e2) 0 0}
+.ts-trabaja .fila button{min-height:40px}
+.ts-trabaja-pieza{position:relative;display:grid;place-items:center;width:128px;height:128px;border-radius:50%;background:radial-gradient(circle,#fff 45%,#ffe9a8 72%,#fff0 73%)}
+.ts-ayudantes .ts-trabaja-pieza>:first-child{animation:ts-marcha 1.1s steps(2,jump-none) infinite alternate}
+@keyframes ts-marcha{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(-3px)}}
+/* La llave de cuerda, que gira en la espalda del autómata. */
+.ts-llave{position:absolute;right:0;top:44px;width:34px;height:34px;background:radial-gradient(circle at 25% 50%,#0000 4px,#d49a1c 5px 9px,#0000 10px),radial-gradient(circle at 75% 50%,#0000 4px,#d49a1c 5px 9px,#0000 10px),linear-gradient(#8a5a00,#8a5a00) 50% 50%/6px 14px no-repeat;animation:ts-da-cuerda 3s linear infinite}
+@keyframes ts-da-cuerda{to{transform:rotateX(360deg)}}
+.ts-cuida{background:radial-gradient(circle,#fff 40%,#ffd9ec 71%,#fff0 73%);animation:ts-brilla 2.4s ease-in-out infinite}
+.ts-cuerda i,.ts-semana i{background:linear-gradient(90deg,#ffd23f,#ff9f1c)}
+.ts-tareas{list-style:none;margin:0 0 var(--e2);padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--e2)}
+button.ts-tarea{display:grid;grid-template-columns:auto 1fr;gap:0 var(--e3);align-items:center;width:100%;height:100%;min-height:72px;padding:var(--e2) var(--e3);text-align:left}
+button.ts-tarea .ic{grid-row:1/span 2;font-size:2rem}
+button.ts-tarea b{align-self:end;font:600 var(--t3) var(--red);color:var(--titulo,#20286f)}
+button.ts-tarea small{align-self:start;font:var(--t1) var(--sans);color:#5b4a3c}
+/* Dónde se consigue lo que falta: pieza a la izquierda, su nombre y la tienda a la derecha. */
+.ts-donde li,.ts-prestado{display:grid;grid-template-columns:auto 1fr auto;gap:var(--e3);align-items:center;padding:var(--e1) var(--e2);background:#fffdf6;border:2px solid #e8d9b8;border-radius:12px}
+.ts-donde .ts-nombre,.ts-prestado .ts-nombre{display:block;font:600 var(--t3) var(--red);color:var(--titulo,#20286f)}
+.ts-donde small,.ts-prestado small{font:var(--t1) var(--sans);color:#5b4a3c}
+
+/* ---------- Se presta ---------- */
+.ts-prestamos .ts-rivales{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ts-pedido{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:stretch;justify-items:center;text-align:center;gap:var(--e2)}
+.ts-pedido>div{display:grid;grid-template-rows:auto auto 1fr auto auto;justify-items:center;width:100%}
+.ts-pedido .ts-rival-pie{justify-content:center}
+.ts-pedido .ts-dicho{font-size:var(--t3);background:#fff;border:2px solid #e8d9b8;border-radius:14px;padding:var(--e2) var(--e3);margin:var(--e2) 0;box-sizing:border-box;width:100%;display:grid;place-content:center}
+.ts-pedido .ts-rival-pie{margin-top:var(--e2)}
+.ts-amistad{white-space:nowrap;color:#5b4a3c}
+.ts-amistad span{color:#e0356f;letter-spacing:1px}
+.ts-amistad i{font-style:normal;color:#e3d8c4}
+.ts-prestado{padding:var(--e2) var(--e3)}
+.ts-prestado.lista{border-color:#f0c419;background:#fffbe0}
+.ts-prestado button{min-height:44px}
+.ts-respuesta{display:grid;grid-template-columns:auto 1fr;gap:var(--e3);align-items:start}
+.ts-respuesta p{margin:0 0 var(--e2)}
+.ts-respuesta .ts-dicho{font-size:var(--t3)}
+.ts-amistades ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:var(--e2)}
+.ts-amistades li{display:grid;grid-template-columns:auto 1fr;gap:0 var(--e2);align-items:center;font:var(--t1) var(--sans)}
+.ts-amistades .ts-retrato{grid-row:1/span 2}
+.ts-amistades li b{align-self:end;font:600 var(--t3) var(--red);color:var(--titulo,#20286f)}
+.ts-amistades li .ts-amistad{align-self:start}
+
+/* ---------- la Orquesta ---------- */
+/* El escenario: el mapa de la tierra al fondo, telón a los lados, los atriles en la tarima y tus Mitpets en primera fila. */
+.ts-escenario{--pulso:.6s;position:relative;isolation:isolate;overflow:hidden;padding:var(--e4) 50px 0;border:4px solid #8a5a2b;border-radius:20px 20px 12px 12px;background:#2a1636}
+.ts-escenario:before{content:"";position:absolute;inset:0 0 84px;z-index:-2;background:linear-gradient(#1a0f2e99,#1a0f2e33 45%,#1a0f2e99),var(--telon) 50% 40%/cover;filter:blur(2px);transform:scale(1.03)}
+.ts-escenario:after{content:"";position:absolute;inset:auto 0 0;height:88px;z-index:-1;background:linear-gradient(#0003,#0000 14px),repeating-linear-gradient(90deg,#b9763a 0 70px,#a8682f 70px 72px);border-top:4px solid #6b3f1a}
+.ts-telon{position:absolute;inset:0;z-index:-1;pointer-events:none;--pliegue:repeating-linear-gradient(90deg,#a3123a 0 9px,#c91f4c 9px 16px,#8a0c2e 16px 20px);background:var(--pliegue) 0 0/42px 100% no-repeat,var(--pliegue) 100% 0/42px 100% no-repeat;filter:drop-shadow(0 0 8px #0009)}
+.ts-telon:before{content:"";position:absolute;inset:0 0 auto;height:20px;background:radial-gradient(circle at 20px -4px,#d62a57 20px,#0000 21px) 0 0/40px 20px repeat-x;border-top:4px solid #f0c419}
+.ts-sillas{position:relative;list-style:none;margin:var(--e2) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--e2)}
+.ts-silla{display:grid}
+button.ts-sienta{display:grid;justify-items:center;align-content:start;gap:2px;width:100%;min-height:172px;padding:var(--e2) var(--e1);text-align:center;border-color:#f0c419;background:#fffdf6;box-shadow:0 4px 0 #0004}
+button.ts-sienta:hover{box-shadow:0 4px 0 #0004}
+button.ts-sienta b{font:600 var(--t3) var(--red);color:var(--titulo,#20286f)}
+button.ts-sienta small{font:var(--t1)/1.3 var(--sans);color:#5b4a3c}
+.ts-silla.vacia button.ts-sienta{border-style:dashed;background:#fffdf6e0}
+.ts-silla.vacia .ts-atril{font:600 2rem/1 var(--red);color:#b98a2a}
+button.ts-sienta .ts-elige-uno{margin-top:var(--e1);color:var(--borde,#3c4ac3);font-weight:700}
+.ts-atril{display:grid;place-items:center;width:76px;height:76px}
+.ts-senas{display:flex;flex-wrap:wrap;justify-content:center}
+.ts-publico{display:flex;justify-content:center;gap:var(--e2);height:84px;margin-top:var(--e3);padding-top:6px}
+.ts-publico span{display:block}
+.ts-musica{position:absolute;inset:0;pointer-events:none;opacity:0}
+.ts-musica i{position:absolute;bottom:88px;left:calc(12% + var(--sitio,0) * 18%);font:normal 700 26px/1 var(--red);color:#ffe66b;text-shadow:0 2px 4px #0009}
+.ts-musica i:nth-child(2){--sitio:1}.ts-musica i:nth-child(3){--sitio:2}.ts-musica i:nth-child(4){--sitio:3}.ts-musica i:nth-child(5){--sitio:4}
+.ts-escenario.suena .ts-musica{opacity:1}
+.ts-escenario.suena .ts-musica i{animation:ts-sube-nota calc(var(--pulso) * 6) linear infinite;animation-delay:calc(var(--sitio,0) * var(--pulso) * -1.3)}
+.ts-escenario.suena .ts-atril{animation:ts-compas calc(var(--pulso) * 2) ease-in-out infinite}
+.ts-escenario.suena li:nth-child(even) .ts-atril{animation-delay:calc(var(--pulso) * -1)}
+.ts-escenario.suena .ts-publico span{animation:ts-compas calc(var(--pulso) * 2) ease-in-out infinite}
+.ts-escenario.suena .ts-publico span:nth-child(even){animation-delay:calc(var(--pulso) * -1)}
+.ts-escenario.de-gala:before{animation:ts-luces calc(var(--pulso) * 8) ease-in-out infinite}
+@keyframes ts-sube-nota{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(18px,-230px) rotate(18deg);opacity:0}}
+@keyframes ts-compas{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes ts-luces{50%{filter:brightness(1.35) saturate(1.2)}}
+.ts-aplauso{margin:var(--e3) 0}
+.ts-aplauso p{margin:var(--e1) 0 0;text-align:center;font:var(--t2)/1.5 var(--sans)}
+.ts-medidor{display:block;margin-bottom:0}
+.ts-estrellas{color:#f0b400;letter-spacing:2px;white-space:nowrap;font-size:1.15em}
+.ts-estrellas i{font-style:normal;color:#d9d0bd}
+.ts-mandos{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--e2)}
+.ts-mandos button{min-height:44px;min-width:120px}
+.ts-dicho-orquesta{min-height:1.5em;margin:var(--e2) 0 0;text-align:center;font:var(--t2) var(--comic)}
+.ts-tierras{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e2)}
+button.ts-tierra-gira{position:relative;display:grid;justify-items:center;align-content:start;gap:2px;width:100%;height:100%;min-height:104px;padding:var(--e2);text-align:center}
+button.ts-tierra-gira b{font:600 var(--t2)/1.2 var(--red);color:var(--titulo,#20286f)}
+button.ts-tierra-gira .ts-sena{position:absolute;right:4px;top:4px}
+button.ts-tierra-gira.abierta,button.ts-tierra-gira.abierta:hover{border-color:var(--borde,#3c4ac3);background:#eef1ff;box-shadow:inset 0 0 0 1px var(--borde,#3c4ac3)}
+.ts-fin-concierto{text-align:center}
+.ts-fin-concierto .ts-estrellas{font-size:2.6rem}
+
+/* ---------- la Flota ---------- */
+:is(.ts-mi-flota,.ts-camino,.ts-orquesta,.ts-gira,.ts-prestamos,.ts-fuera,.ts-amistades,.ts-subastas,.ts-vende,.ts-sala,.ts-ayudantes,.ts-amuleto)>h2{display:flex;align-items:center;gap:var(--e2)}
+:is(.ts-mi-flota,.ts-camino,.ts-orquesta,.ts-gira,.ts-amistades) h2 small{margin-left:auto;font:var(--t2) var(--sans);opacity:.9}
+.ts-vehiculo{display:grid;justify-items:center;align-content:start;gap:2px;padding:var(--e2);background:#fffdf6;border:2px solid #e8d9b8;border-radius:12px;text-align:center}
+.ts-vehiculo.fuera{background:#f1f1f1;border-color:#ddd}
+.ts-vehiculo .ts-nombre{font:600 var(--t2)/1.2 var(--red);color:var(--titulo,#20286f)}
+.ts-vehiculo small{font:var(--t1) var(--sans);color:#5b4a3c}
+.ts-postales{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e3)}
+.ts-postal{display:grid;grid-template-rows:auto 1fr;align-content:start;gap:var(--e2);padding:var(--e2);background:#fffdf6;border:2px solid #e8d9b8;border-radius:8px;box-shadow:0 3px 8px #0000001f;color:#2b2b2b}
+.ts-postal figure{margin:0}
+.ts-postal figure>img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:4px}
+.ts-postal.falta figure>img{filter:grayscale(1) contrast(.75) brightness(1.15);opacity:.6}
+.ts-postal figcaption{margin-top:var(--e2)}
+.ts-postal figcaption b{display:block;font:600 var(--t3) var(--red);color:#20286f}
+.ts-postal figcaption small{display:flex;align-items:center;gap:4px;font:var(--t1) var(--sans);color:#5b4a3c}
+.ts-postal .ts-historia{margin:0;font:var(--t2)/1.5 var(--comic);color:#3b2416}
+.ts-postal .nota{margin:0;align-self:end}
+.ts-postal .ts-ve{min-height:44px;align-self:end}
+.ts-viajeros{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:var(--e2)}
+button.ts-viajero{display:grid;justify-items:center;gap:2px;width:100%;height:100%;min-height:120px;padding:var(--e2)}
+button.ts-viajero .ts-nombre{font:600 var(--t3) var(--red);color:var(--titulo,#20286f)}
+
+/* ---------- la Casa de Subastas ---------- */
+.ts-lotes{list-style:none;margin:0 0 var(--e2);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e3)}
+.ts-lote{display:grid;grid-template-rows:auto auto auto 1fr auto;justify-items:center;gap:var(--e1);padding:var(--e3) var(--e2);background:#fffdf6;border:2px solid #e8d9b8;border-radius:16px;text-align:center;color:#2b2b2b}
+.ts-lote.cerrado{background:#f3efe6}
+.ts-lote.cerrado .ts-pedestal>*{filter:grayscale(.7);opacity:.7}
+.ts-lote .ts-nombre,.ts-lote-nombre .ts-nombre{font:600 var(--t4)/1.2 var(--red);color:#20286f}
+.ts-lote small{font:var(--t1)/1.4 var(--sans);color:#5b4a3c}
+.ts-lote button{min-height:44px}
+/* El pedestal: la pieza sobre un cojín rojo, con luz detrás. */
+.ts-pedestal{position:relative;isolation:isolate;display:grid;place-items:start center;width:176px;max-width:100%;height:142px;background:radial-gradient(circle at 50% 42%,#ffe9a8,#ffe9a800 62%)}
+.ts-pedestal:before{content:"";position:absolute;z-index:-1;left:12%;right:12%;bottom:4px;height:40px;border-radius:50%;background:radial-gradient(ellipse at 50% 20%,#e85a80,#b51c46 55%,#860f30);box-shadow:0 5px 0 -1px #c98a00,0 9px 10px #0004}
+.ts-sin-reloj{display:flex;align-items:center;gap:var(--e2);min-height:44px;font:var(--t2) var(--sans);cursor:pointer}
+.ts-sin-reloj input{flex:none;width:20px;height:20px;margin:0;accent-color:#3c4ac3}
+.ts-tarima{display:grid;grid-template-columns:120px 1fr 176px;gap:var(--e3);align-items:center;padding:var(--e3);border-radius:16px;background:linear-gradient(#5b1230,#3b0b21);box-shadow:inset 0 0 0 2px #f0c419}
+.ts-tarima .ts-dicho{margin:0;padding:var(--e3);background:#fffdf6;border-radius:16px 16px 16px 4px;font-size:var(--t4);min-height:3.4em;display:grid;align-content:center}
+.ts-lote-nombre{margin:var(--e3) 0 0;text-align:center;font:var(--t2) var(--sans)}
+.ts-lote-nombre .ts-nombre{color:var(--titulo,#20286f)}
+.ts-lote-nombre small{display:block;color:#5b4a3c}
+.ts-precio{width:fit-content;min-width:220px;margin:var(--e2) auto var(--e3);padding:var(--e2) var(--e4);box-sizing:border-box;background:#fff6d4;border:3px solid #f0c419;border-radius:16px;text-align:center;color:#3d2a00}
+.ts-precio.mio{background:#e7f9ec;border-color:#2a7a1c;color:#174d12}
+.ts-precio b{display:block;font:700 var(--t6)/1.1 var(--red)}
+.ts-precio small{font:var(--t2) var(--sans);color:inherit}
+.ts-postores{list-style:none;margin:0 0 var(--e3);padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--e2)}
+.ts-postor{display:grid;justify-items:center;align-content:start;gap:2px;padding:var(--e2);background:#fffdf6;border:2px solid #e8d9b8;border-radius:16px;text-align:center;color:#2b2b2b;transition:transform .2s}
+.ts-postor b{font:600 var(--t3) var(--red);color:#20286f}
+.ts-postor small{font:var(--t1)/1.35 var(--sans);color:#5b4a3c}
+.ts-postor.va{border-color:#f0c419;background:#fffbe0;transform:translateY(-4px)}
+.ts-postor.duda .ts-retrato{border-color:#f0c419}
+.ts-postor.apurado .ts-retrato{border-color:#e0356f;animation:ts-tiembla .5s linear infinite}
+.ts-postor.fuera{opacity:.55}
+.ts-postor.fuera .ts-retrato{filter:grayscale(1)}
+@keyframes ts-tiembla{25%{transform:translateX(-1px)}75%{transform:translateX(1px)}}
+.ts-opciones{list-style:none;margin:0 0 var(--e2);padding:0;display:grid;gap:var(--e1)}
+.ts-ventana-venta h3{margin:var(--e2) 0 var(--e1);font:600 var(--t3) var(--red);color:var(--titulo,#20286f)}
+.ts-opcion{display:grid;grid-template-columns:auto 1fr;gap:var(--e3);align-items:center;min-height:52px;padding:var(--e1) var(--e3);background:#fffdf6;border:2px solid #e8d9b8;border-radius:12px;cursor:pointer}
+.ts-opcion:has(input:checked){border-color:var(--borde,#3c4ac3);background:#eef1ff}
+.ts-opcion:has(input:focus-visible){outline:3px solid #ffb300;outline-offset:2px}
+.ts-opcion input{width:20px;height:20px;margin:0;accent-color:#3c4ac3}
+.ts-opcion b{display:block;font:600 var(--t2) var(--red);color:var(--titulo,#20286f)}
+.ts-opcion small{font:var(--t1) var(--sans);color:#5b4a3c}
+:is(#subastas-dyn,#orquesta-dyn){scroll-margin-top:96px}
+
+@media (max-width:700px){
+  .ts-trabaja{grid-template-columns:1fr;justify-items:center;text-align:center;padding:var(--e2)}
+  .ts-trabaja .ts-avance{margin-inline:auto}
+  .ts-trabaja .fila{justify-content:center}
+  .ts-trabaja .fila button{min-height:44px}
+  .ts-prestamos .ts-rivales{grid-template-columns:1fr}
+  .ts-pedido{grid-template-columns:64px 1fr;grid-template-rows:auto;justify-items:start;text-align:left}
+  .ts-pedido>div{justify-items:start}
+  .ts-pedido .ts-dicho{place-content:start}
+  .ts-pedido .ts-rival-pie{justify-content:start}
+  .ts-pedido>.ts-retrato{width:64px;height:64px}
+  .ts-prestado{grid-template-columns:auto 1fr}
+  .ts-prestado button{grid-column:1/-1}
+  .ts-respuesta{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .ts-amistades ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ts-escenario{padding:var(--e4) 26px 0}
+  .ts-telon{background-size:18px 100%,18px 100%}
+  .ts-sillas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ts-silla:first-child{grid-column:1/-1}
+  button.ts-sienta{min-height:150px}
+  .ts-publico{gap:0}
+  .ts-mandos button{flex:1 1 40%}
+  .ts-tierras{gap:var(--e1)}
+  button.ts-tierra-gira{padding:var(--e2) 2px}
+  .ts-postales,.ts-lotes{grid-template-columns:1fr}
+  .ts-tarima{grid-template-columns:72px 1fr;padding:var(--e2);gap:var(--e2)}
+  .ts-tarima>.ts-retrato{width:72px;height:72px}
+  .ts-tarima .ts-dicho{font-size:var(--t3);padding:var(--e2)}
+  .ts-tarima .ts-pedestal{grid-column:1/-1;justify-self:center;height:112px}
+  .ts-tarima .ts-pedestal>*{transform:scale(.78);transform-origin:50% 0}
+  .ts-lote-nombre{margin-top:var(--e2)}
+  .ts-lote-nombre small{display:inline;margin-left:var(--e1)}
+  .ts-precio{margin:var(--e2) auto;padding-block:var(--e1)}
+  .ts-postores{margin-bottom:var(--e2)}
+  .ts-postores{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e1)}
+  .ts-vende .ts-saca-pieza{width:100%;min-height:44px}
+  :is(.ts-mi-flota,.ts-camino,.ts-orquesta,.ts-gira,.ts-amistades) h2 small{font-size:var(--t1);text-align:right}
+}
+@media (prefers-reduced-motion:reduce){
+  .ts-ayudantes .ts-trabaja-pieza>:first-child,.ts-llave,.ts-cuida,.ts-escenario *,.ts-escenario:before,.ts-postor .ts-retrato{animation:none!important}
+  .ts-postor{transition:none}
+}
+
 /* ---------- de noche ---------- */
 /* Las fichas y las ventanas son de papel claro también de noche: adentro sigue la tinta de día. */
-html.noche :is(dialog.ts-ventana,.ts-plano,.ts-familia,.ts-pieza,.ts-uso,.ts-fam,.ts-hoja,.ts-hoyo,.ts-plazo,.ts-rival,.ts-lado,.ts-final,.ts-cuenta,.ts-turno,.ts-llamada,.ts-sueno-hoy,.ts-eco-premio,.ts-nota-botella,.ts-va,.ts-carga){--titulo:#20286f;--texto:#2b2b2b}
-html.noche :is(dialog.ts-ventana,.ts-uso,.ts-fam,.ts-hoja,.ts-hoyo,.ts-rival,.ts-lado,.ts-final,.ts-cuenta,.ts-turno,.ts-llamada,.ts-sueno-hoy,.ts-eco-premio){color:var(--texto)}
+html.noche :is(dialog.ts-ventana,.ts-plano,.ts-familia,.ts-pieza,.ts-uso,.ts-fam,.ts-hoja,.ts-hoyo,.ts-plazo,.ts-rival,.ts-lado,.ts-final,.ts-cuenta,.ts-turno,.ts-llamada,.ts-sueno-hoy,.ts-eco-premio,.ts-nota-botella,.ts-va,.ts-carga,.ts-trabaja,.ts-donde li,.ts-prestado,.ts-sienta,.ts-vehiculo,.ts-postal,.ts-lote,.ts-postor){--titulo:#20286f;--texto:#2b2b2b}
+html.noche :is(dialog.ts-ventana,.ts-uso,.ts-fam,.ts-hoja,.ts-hoyo,.ts-rival,.ts-lado,.ts-final,.ts-cuenta,.ts-turno,.ts-llamada,.ts-sueno-hoy,.ts-eco-premio,.ts-trabaja,.ts-donde li,.ts-prestado,.ts-vehiculo){color:var(--texto)}
 /* Lo que se escribe directo sobre la página, en cambio, se aclara con ella. */
 html.noche :is(.ts-nota,.ts-vacio,.ts-lanzar span){color:var(--texto)}
 html.noche .ts-novedad a{color:#7a4a00}

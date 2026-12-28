@@ -4,16 +4,24 @@
   {"archivo": "tesoros.html", "tipo": "tesoros", "titulo": "Tus tesoros", "descripcion": "Lo que saben hacer tus objetos de colección", "vuelve": ["mochila.html", "Mochila"]},
   {"archivo": "resonancias.html", "tipo": "resonancias", "titulo": "Libro de resonancias", "descripcion": "Cada objeto despierta en un rincón de Mitopía", "vuelve": ["tesoros.html", "Tus tesoros"]},
   {"archivo": "duelo.html", "tipo": "duelo", "titulo": "Duelo de tesoros", "descripcion": "Cada objeto es una carta: su rareza da la fuerza, su tierra el elemento y su familia la habilidad", "vuelve": ["tesoros.html", "Tus tesoros"]},
-  {"archivo": "botellas.html", "tipo": "botellas", "titulo": "Botellas al mar", "descripcion": "Lanza un objeto al mar de Ciudad Coralina y pesca el de alguien más", "vuelve": ["ciudad-coralina.html", "Ciudad Coralina"]}
+  {"archivo": "botellas.html", "tipo": "botellas", "titulo": "Botellas al mar", "descripcion": "Lanza un objeto al mar de Ciudad Coralina y pesca el de alguien más", "vuelve": ["ciudad-coralina.html", "Ciudad Coralina"]},
+  {"archivo": "subastas.html", "tipo": "subastas", "titulo": "Casa de Subastas", "descripcion": "Puja contra los tenderos y vende al mejor postor", "vuelve": ["isla.html", "Centro de Mitopía"], "antes": "subastas-escena.html", "ademas": ["surtido-dyn"]},
+  {"archivo": "prestamos.html", "tipo": "prestamos", "titulo": "Se presta", "descripcion": "Descubre cuál de tus objetos necesita cada tendero", "vuelve": ["tesoros.html", "Tus tesoros"]},
+  {"archivo": "orquesta.html", "tipo": "orquesta", "titulo": "La Orquesta", "descripcion": "Forma tu banda: cada instrumento toca su parte", "vuelve": ["tesoros.html", "Tus tesoros"], "ademas": ["discos-dyn"]},
+  {"archivo": "flota.html", "tipo": "flota", "titulo": "La Flota", "descripcion": "Viaja a donde no se llega a pie", "vuelve": ["expediciones.html", "Expediciones"]}
  ],
  "ir_a": [
   ["tesoros.html", "Tus tesoros"],
+  ["prestamos.html", "Se presta"],
+  ["orquesta.html", "La Orquesta"],
+  ["flota.html", "La Flota"],
+  ["subastas.html", "Casa de Subastas"],
   ["expediciones.html", "Maleta de expedición"],
   ["resonancias.html", "Libro de resonancias"],
   ["duelo.html", "Duelo de tesoros"],
   ["botellas.html", "Botellas al mar"],
-  ["jardin.html", "Cápsulas del tiempo"]
+  ["jardin.html", "Jardín"]
  ],
  "con_hoja": ["expediciones.html", "criatura.html", "jardin.html"],
- "con_catalogo": ["expediciones.html", "jardin.html"]
+ "con_catalogo": ["criatura.html", "expediciones.html", "jardin.html"]
 }

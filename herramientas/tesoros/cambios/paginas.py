@@ -1,8 +1,9 @@
 """Las páginas de los tesoros y las entradas a ellas.
 
- 1. Crea las páginas nuevas (``datos/paginas.json``) a partir de una que ya existe, que hace de molde: «Tus tesoros»,
-    «Libro de resonancias», «Duelo de tesoros» y «Botellas al mar». Cada una trae la hoja de estilos de los tesoros
-    y el catálogo de objetos; su contenido lo pinta su módulo de la carpeta ``tesoros/``.
+ 1. Crea las páginas nuevas (``datos/paginas.json``) a partir de una que ya existe, que hace de molde. Cada una trae la
+    hoja de estilos de los tesoros y el catálogo de objetos; su contenido lo pinta su módulo de la carpeta ``tesoros/``.
+    ``antes`` es un recurso que va arriba de ese contenido (la escena de una tienda) y ``ademas``, los huecos que
+    llena el portal (el mostrador de la Casa de Subastas, el estante de discos de la Orquesta).
  2. Pone esa hoja y el catálogo en las páginas que ya existían y ahora los usan (Expediciones, la criatura, el Jardín).
  3. Pone las entradas: en el Salón de juegos (el duelo), en Ciudad Coralina (las botellas), en la Ayuda (para qué
     sirven los objetos), en «Ir a» de Expediciones y en el mapa del sitio. La de la mochila la pone el paso
@@ -103,7 +104,9 @@ def arma_la_pagina(molde: str, plantilla: str, de_la_pagina: dict, ir_a: list, c
     contenido = plantilla.format(
         titulo=html.escape(de_la_pagina['titulo']), descripcion=html.escape(de_la_pagina['descripcion']),
         vuelve=vuelve, vuelve_nombre=html.escape(vuelve_nombre), tipo=de_la_pagina['tipo'],
-        ir_a=_ir_a(ir_a, de_la_pagina['archivo']))
+        ir_a=_ir_a(ir_a, de_la_pagina['archivo']),
+        antes=recurso(de_la_pagina['antes']).strip('\n') if 'antes' in de_la_pagina else '',
+        ademas=''.join('<div id="%s"></div>' % hueco for hueco in de_la_pagina.get('ademas', ())))
     pagina = paginas.con_titulo(molde, de_la_pagina['titulo'], de_la_pagina['descripcion'])
     pagina = paginas.con_contenido(paginas.con_identidad(pagina, de_la_pagina['tipo'], ''), contenido)
     return con_catalogo(con_hoja(pagina), catalogo)

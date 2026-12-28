@@ -139,19 +139,34 @@ export function tesorosCobraDelDia(juego, premio) {
   return cuenta.pagado;
 }
 
-export function tesoros() {
+export function tesoros(elPaisaje) {
   const CARPETA = 'tesoros/';
   const HOJA = `${CARPETA}tesoros.css`;
   /* Los módulos de cada página (base.js va siempre). Las que no están aquí solo piden algo si una pieza despierta
      en ese lugar o si toca contar el sueño de hoy. */
   const DE_LA_PAGINA = {
     expediciones: ['maleta'],
-    criatura: ['suenos'],
-    jardin: ['capsulas'],
-    tesoros: ['maleta', 'rivales', 'duelo', 'ecos', 'resonancias', 'cofre'],
+    criatura: ['papeles', 'suenos', 'amuletos'],
+    jardin: ['papeles', 'capsulas', 'ayudantes'],
+    tesoros: [
+      'maleta',
+      'papeles',
+      'rivales',
+      'duelo',
+      'ecos',
+      'resonancias',
+      'orquesta',
+      'prestamos',
+      'flota',
+      'cofre',
+    ],
     resonancias: ['ecos', 'resonancias'],
     duelo: ['rivales', 'duelo'],
     botellas: ['rivales', 'ecos', 'botellas'],
+    subastas: ['papeles', 'rivales', 'subastas'],
+    prestamos: ['papeles', 'rivales', 'prestamos'],
+    orquesta: ['papeles', 'orquesta'],
+    flota: ['papeles', 'flota'],
   };
   /* Donde no se interrumpe: los juegos llenan la pantalla y el Centro de mando es de trabajo. */
   const SIN_AVISOS = {
@@ -338,6 +353,21 @@ export function tesoros() {
       pinta: function () {
         pintaLaPagina(PAGINA);
         pintaLosRetratos();
+      },
+      /* La música por instrumentos: la banda del jugador en lugar de la música de la página. */
+      orquesta: {
+        /* `timbres`: uno por silla, o ''. Devuelve una promesa que dice si empezó a sonar. */
+        toca: function (tierra, timbres) {
+          return elPaisaje.tocaLaBanda({ tierra: tierra, timbres: timbres });
+        },
+        calla: function () {
+          elPaisaje.tocaLaBanda(null);
+        },
+        /* Lo que dura un tiempo de lo que está sonando, en segundos. */
+        pulso: function () {
+          const estado = window.MitopiaPaisaje && window.MitopiaPaisaje.orquesta.estado();
+          return estado ? estado.pulso : 0.5;
+        },
       },
       nube: function () {
         return window.MitopiaNube || null;

@@ -10,7 +10,7 @@
 // `llamadas` (los lugares donde despierta algo que tienes) y `cuenta` (cuántas piezas había al calcularlas).
 //
 // Usa de `portal`: partida, guarda, paga, avisa, hoy, lugar, escapa, numero, icono, uno, tierras, datos, experiencia y
-// diario. De `base`: pieza, mias, tengo, quienLaLleva, guardado, anota, ventana, RUEDA, tu, enFrase y los textos.
+// diario. De `base`: pieza, mias, tengo, fuera, guardado, anota, ventana, RUEDA, tu, enFrase y los textos.
 (function (tesoros) {
   'use strict';
 
@@ -59,7 +59,6 @@
   tesoros.resonancias = function (portal, base, publicado) {
     const reglas = reglasCon(publicado.ecos, portal.tierras), escapa = portal.escapa, hoy = portal.hoy();
     const mio = base.guardado();
-    const conMayuscula = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1);
 
     const despierta = (id) => Boolean(mio.ecos[id]);
     const seSabeSuRincon = (id) => Boolean(mio.pistas[id]) && mio.pistas[id] <= Date.now();
@@ -78,7 +77,7 @@
     // ------------------------------------------------------------ en el lugar
 
     /** Las piezas que despiertan en el lugar que se está viendo y están en la mochila (no de viaje). */
-    const lasDeAqui = () => dormidas().filter((ficha) => reglas.rinconDe(ficha) === portal.lugar() && !base.quienLaLleva(ficha.id));
+    const lasDeAqui = () => dormidas().filter((ficha) => reglas.rinconDe(ficha) === portal.lugar() && !base.fuera(ficha.id));
 
     function despiertaLa(ficha) {
       const lugar = reglas.rinconDe(ficha), historia = reglas.historiaDe(ficha, base.tu, base.enFrase);
@@ -86,7 +85,7 @@
       delete mio.pistas[ficha.id];
       const avisos = portal.experiencia(EXPERIENCIA);
       portal.paga(PREMIO);
-      portal.diario(`${conMayuscula(base.enFrase(ficha.nombre))} despertó en ${reglas.nombreDe(lugar)}.`);
+      portal.diario(`${base.conMayuscula(base.enFrase(ficha.nombre))} despertó en ${reglas.nombreDe(lugar)}.`);
       base.anota(ficha.id, 'eco', reglas.nombreDe(lugar));
       ponAlDia();
       portal.guarda();
@@ -126,9 +125,9 @@
     }
 
     function hojaDormida(ficha) {
-      const lugar = reglas.rinconDe(ficha), tierra = portal.enFrase('de', reglas.tierraDe(lugar)), viajera = base.quienLaLleva(ficha.id);
+      const lugar = reglas.rinconDe(ficha), tierra = portal.enFrase('de', reglas.tierraDe(lugar)), fuera = base.fuera(ficha.id);
       let pista;
-      if (seSabeSuRincon(ficha.id)) pista = `<span>Despierta en <b>${escapa(reglas.nombreDe(lugar))}</b>.</span>${viajera ? `<small class="nota">Ahora está de viaje con ${escapa(viajera.name)}.</small>` : `<a class="btn chico verde-b" href="${escapa(reglas.direccionDe(lugar))}">Ir</a>`}`;
+      if (seSabeSuRincon(ficha.id)) pista = `<span>Despierta en <b>${escapa(reglas.nombreDe(lugar))}</b>.</span>${fuera ? `<small class="nota">Ahora ${escapa(fuera)}.</small>` : `<a class="btn chico verde-b" href="${escapa(reglas.direccionDe(lugar))}">Ir</a>`}`;
       else pista = `<span>Despierta en algún rincón <b>${escapa(tierra)}</b>.</span><button type="button" class="chico ts-pista" data-id="${escapa(ficha.id)}">Pista · ${portal.numero(PISTA)} MP</button>`;
       return `<li class="ts-hoja dormida">${portal.icono(ficha.id, 48)}<div><b class="ts-nombre">${escapa(ficha.nombre)}</b>${pista}</div></li>`;
     }

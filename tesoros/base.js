@@ -40,19 +40,20 @@
 
   // Cada familia: cómo se llama, con qué empieza el nombre de sus piezas, y lo que hace en la maleta y en el duelo
   // (lo cuentan maleta.js y duelo.js; aquí va solo el letrero). El orden importa: gana la primera que reconoce el
-  // nombre, y «joyas» se queda con lo que nadie reconoció.
+  // nombre, y «joyas» se queda con lo que nadie reconoció. Las piezas que antes decoraban el Cuarto (v28.3) traen su
+  // familia escrita en el catálogo, en el lugar de la ranura, porque su nombre no siempre la dice.
   const FAMILIAS = [
     { clave: 'relojes', nombre: 'Relojes', una: 'un reloj', empieza: 'reloj' },
-    { clave: 'alas', nombre: 'Alas', una: 'unas alas', empieza: 'alas|jetpack|cometa|hoja planeadora|h[eé]lice' },
+    { clave: 'alas', nombre: 'Alas y vehículos', una: 'unas alas o un vehículo', empieza: 'alas|jetpack|cometa|hoja planeadora|h[eé]lice' },
     { clave: 'mochilas', nombre: 'Mochilas y cofres', una: 'una mochila', empieza: 'mochila|cesta|cofre|ba[uú]l|monedero|aljaba|porta-pergaminos|regalo|cantimplora|cantarito' },
     { clave: 'luces', nombre: 'Luces', una: 'una luz', empieza: 'farol|linterna|l[aá]mpara|candelabro|faro|halo|orbe|esfera|bola de cristal|cristal' },
     { clave: 'guias', nombre: 'Guías', una: 'una guía', empieza: 'br[uú]jula|mapa|catalejo|binoculares|astrolabio|lupa|gafas|lentes|anteojos|mon[oó]culo|pergamino|llave' },
     { clave: 'instrumentos', nombre: 'Instrumentos', una: 'un instrumento', empieza: 'la[uú]d|arpa|flauta|tambor|maracas|caja de m[uú]sica|campanilla|caracola|silbato|cuerno|pandero|guitarr[oó]n' },
     { clave: 'defensas', nombre: 'Escudos y armas', una: 'un escudo o un arma', empieza: 'escudo|yelmo|estandarte|bander[ií]n|funda|arco|guantelete|espada|daga|hoz de luz|navaja celestial|fragmento' },
     { clave: 'juguetes', nombre: 'Juguetes', una: 'un juguete', empieza: 'peluche|globos|trompo|rehilete|canicas|bal[oó]n|ovillo|bola de nieve|dados|pipa de burbujas|m[aá]scara|antifaz|cuernitos' },
-    { clave: 'abrigos', nombre: 'Abrigos', una: 'un abrigo', empieza: 'capa|bufanda|caparaz[oó]n|concha|botas|sombrero|paraguas|guantes|abanico|sandalias|bata|turbante|velo' },
-    { clave: 'oficios', nombre: 'Herramientas', una: 'una herramienta', empieza: 'regadera|pala|red|ca[nñ]a|mortero|escoba|paleta|bote|tijeras|alfiletero|tintero|libro|varita|poci[oó]n|frasco|elixir|tetera|hoz de hierbas|pluma y sello|sello|martillo|navaja multiusos|tenazas|cuchar[oó]n' },
-    { clave: 'joyas', nombre: 'Joyas y amuletos', una: 'una joya', empieza: '' },
+    { clave: 'abrigos', nombre: 'Abrigo y descanso', una: 'un abrigo o un descanso', empieza: 'capa|bufanda|caparaz[oó]n|concha|botas|sombrero|paraguas|guantes|abanico|sandalias|bata|turbante|velo' },
+    { clave: 'oficios', nombre: 'Herramientas y cocina', una: 'una herramienta', empieza: 'regadera|pala|red|ca[nñ]a|mortero|escoba|paleta|bote|tijeras|alfiletero|tintero|libro|varita|poci[oó]n|frasco|elixir|tetera|hoz de hierbas|pluma y sello|sello|martillo|navaja multiusos|tenazas|cuchar[oó]n' },
+    { clave: 'joyas', nombre: 'Joyas y obras de arte', una: 'una joya o una obra de arte', empieza: '' },
   ];
   for (const familia of FAMILIAS) familia.reconoce = familia.empieza ? new RegExp(`^(?:${familia.empieza})(?![a-záéíóúñ])`, 'i') : /^/;
   const POR_CLAVE = Object.fromEntries(FAMILIAS.map((familia) => [familia.clave, familia]));
@@ -103,6 +104,7 @@
     mar: { viaje: true, cuenta: (quien) => `Cruzó el mar en una botella${quien ? ` que lanzó ${quien}` : ''}.` },
   };
   const RENGLONES = 40;                      // los que guarda cada bitácora: los más nuevos
+  const SIN_BUSCADOR = 12;                   // hasta cuántas piezas caben en una ventana sin que haga falta buscarlas
 
   // Los nombres que van en plural («sus alas», no «su alas»).
   const EN_PLURAL = /^(alas|globos|botas|guantes|maracas|canicas|dados|gafas|binoculares|tijeras|lentes|anteojos|cuernitos|tenazas|aretes|sandalias)(?![a-záéíóúñ])/i;
@@ -166,6 +168,15 @@
   }
   tesoros.numeroDe = numeroDe;
 
+  /** Ese texto con la primera letra en mayúscula. */
+  const conMayuscula = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1);
+
+  /** De qué local es un tendero: «del Bazar», «de la Farmacia». */
+  const deDonde = (local) => (local.startsWith('el ') ? `del ${local.slice(3)}` : `de ${local}`);
+
+  /** Un texto como lo compara una búsqueda: sin acentos y en minúsculas. */
+  const paraBuscar = (texto) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
   /** «a», «a y b», «a, b y c». */
   function enSerie(partes) {
     return partes.length < 2 ? partes.join('') : `${partes.slice(0, -1).join(', ')} y ${partes[partes.length - 1]}`;
@@ -184,13 +195,13 @@
         id, nombre, ranura, precio, rareza, fuente: String(fuente || ''),
         nivel: Math.max(1, RAREZAS.indexOf(rareza) + 1),
         tierra: Array.isArray(tierras) && portal.datos.tierras[tierras[0]] ? tierras[0] : '',
-        familia: familiaDe(id, nombre),
+        familia: familiaDe(id, nombre, ranura),
         conHistoria: CON_HISTORIA.test(rareza),
       };
     }
 
-    function familiaDe(id, nombre) {
-      if (!familiaPorId.has(id)) familiaPorId.set(id, FAMILIAS.find((familia) => familia.reconoce.test(nombre)).clave);
+    function familiaDe(id, nombre, ranura) {
+      if (!familiaPorId.has(id)) familiaPorId.set(id, POR_CLAVE[ranura] ? ranura : FAMILIAS.find((familia) => familia.reconoce.test(nombre)).clave);
       return familiaPorId.get(id);
     }
 
@@ -206,7 +217,7 @@
     function guardado() {
       const clasico = portal.partida().clasico;
       const mio = clasico.tesoros && typeof clasico.tesoros === 'object' ? clasico.tesoros : (clasico.tesoros = {});
-      for (const parte of ['descanso', 'ecos', 'pistas', 'anejo', 'bitacora', 'mazos', 'duelo', 'mar']) {
+      for (const parte of ['descanso', 'ecos', 'pistas', 'anejo', 'bitacora', 'mazos', 'duelo', 'mar', 'orquesta', 'subastas', 'prestamos', 'ayudante', 'flota']) {
         if (!mio[parte] || typeof mio[parte] !== 'object' || Array.isArray(mio[parte])) mio[parte] = {};
       }
       if (!Array.isArray(mio.capsulas)) mio.capsulas = [];
@@ -225,9 +236,25 @@
       return (portal.partida().owned || []).includes(id);
     }
 
-    /** El Mitpet que se llevó esa pieza en su maleta y sigue de viaje, o null. */
+    /** El Mitpet que se llevó esa pieza (en su maleta, o viaja en ella) y sigue de viaje, o null. */
     function quienLaLleva(id) {
-      return (portal.partida().pets || []).find((criatura) => criatura.exp && (criatura.exp.maleta || []).includes(id)) || null;
+      return (portal.partida().pets || []).find(({ exp }) => exp && (exp.vehiculo === id || (exp.maleta || []).includes(id))) || null;
+    }
+
+    /** El Mitpet que esa pieza cuida esta semana como amuleto, o null. */
+    function quienLaTrae(id, ahora = Date.now()) {
+      return (portal.partida().pets || []).find(({ amuleto }) => amuleto && amuleto.id === id && amuleto.hasta > ahora) || null;
+    }
+
+    /** Por qué esa pieza no está a la mano ahora mismo (de viaje, prestada, trabajando o cuidando); '' si lo está. */
+    function fuera(id, ahora = Date.now()) {
+      const viajera = quienLaLleva(id), { prestamos, ayudante } = guardado();
+      if (viajera) return `está de viaje con ${viajera.name}`;
+      const prestamo = (prestamos.fuera || []).find((uno) => uno.id === id && uno.vuelve > ahora);
+      if (prestamo) return `está en manos de ${prestamo.quien}`;
+      if (ayudante.id === id && ayudante.hasta > ahora) return `trabaja y le quedan ${cuantoFalta(ayudante.hasta - ahora)} de cuerda`;
+      const cuidada = quienLaTrae(id, ahora);
+      return cuidada ? `cuida a ${cuidada.name} ${cuantoFalta(cuidada.amuleto.hasta - ahora)} más` : '';
     }
 
     /** Hasta cuándo descansa esa pieza después de un viaje (0 si ya puede salir). */
@@ -238,10 +265,8 @@
 
     /** Por qué esa pieza no puede salir de la mochila ahora mismo; '' si puede. */
     function ocupada(id, ahora = Date.now()) {
-      const viajera = quienLaLleva(id);
-      if (viajera) return `está de viaje con ${viajera.name}`;
       const hasta = descansaHasta(id, ahora);
-      return hasta ? `descansa ${cuantoFalta(hasta - ahora)} más` : '';
+      return fuera(id, ahora) || (hasta ? `descansa ${cuantoFalta(hasta - ahora)} más` : '');
     }
 
     /** Olvida los descansos que ya pasaron, para que la lista no crezca sin fin. */
@@ -280,6 +305,51 @@
       if (tipo === 'sueno') laHoja.s = 1;
     }
 
+    // ------------------------------------------------------------ elegir una pieza
+
+    /**
+     * Abre una ventana con piezas para elegir una y la devuelve. `fichas` van en el orden en que llegan; `impide(ficha)`
+     * dice por qué no se puede elegir ('' si se puede); `detalle(ficha)`, el renglón de abajo (HTML); `alElegir(ficha)`
+     * corre con la ventana ya cerrada. Si no hay piezas, se lee `vacio` (HTML). `pie` es lo que va abajo, si hace falta.
+     * Cuando son muchas, arriba de la lista va un buscador.
+     */
+    function elige({ titulo, nota = '', fichas, impide = () => '', detalle = () => '', alElegir, vacio, clase = '', pie = '' }) {
+      const escapa = portal.escapa;
+      const filas = fichas.map((ficha) => {
+        const porQue = impide(ficha), renglon = porQue ? `No se puede: ${escapa(porQue)}.` : detalle(ficha);
+        return `<li><button type="button" class="ts-plano ts-pieza" data-id="${escapa(ficha.id)}"${porQue ? ' disabled' : ''}>${portal.icono(ficha.id, 48)}` +
+          `<span><b class="ts-nombre">${escapa(ficha.nombre)}</b><small>${escapa(ficha.rareza)}${ficha.tierra ? ` · ${escapa(portal.tierras[ficha.tierra])}` : ''}</small>` +
+          `${renglon ? `<small class="ts-efecto">${renglon}</small>` : ''}</span></button></li>`;
+      }).join('');
+      const buscador = fichas.length > SIN_BUSCADOR ? '<input type="search" class="ts-busca" placeholder="Buscar entre tus objetos" aria-label="Buscar entre tus objetos" autocomplete="off">' : '';
+      const marco = ventana(titulo, `${nota ? `<p class="ts-nota">${nota}</p>` : ''}${buscador}${filas ? `<ul class="ts-lista">${filas}</ul>` : `<p class="ts-vacio">${vacio}</p>`}${pie}`, clase);
+      marco.addEventListener('click', (toque) => {
+        const boton = toque.target.closest('.ts-pieza');
+        if (!boton || boton.disabled) return;
+        marco.close();
+        alElegir(pieza(boton.dataset.id));
+      });
+      if (buscador) filtraLaLista(marco, fichas);
+      return marco;
+    }
+
+    /** El buscador de una ventana con piezas: deja a la vista las que se llaman o son como lo que se escribe. */
+    function filtraLaLista(marco, fichas) {
+      const lista = marco.querySelector('.ts-lista'), cuerpo = marco.querySelector('.ts-ventana-cuerpo');
+      const renglones = [...lista.children], dicen = fichas.map((ficha) => paraBuscar([ficha.nombre, ficha.rareza, portal.tierras[ficha.tierra] || ''].join(' ')));
+      const ninguna = document.createElement('p');
+      ninguna.className = 'ts-vacio';
+      ninguna.textContent = 'Ninguno de tus objetos se llama así.';
+      ninguna.hidden = true;
+      lista.insertAdjacentElement('afterend', ninguna);
+      marco.querySelector('.ts-busca').addEventListener('input', (escrito) => {
+        cuerpo.style.minHeight = cuerpo.style.minHeight || `${cuerpo.offsetHeight}px`;        // que la ventana no brinque
+        const palabras = paraBuscar(escrito.target.value).split(/\s+/);
+        renglones.forEach((renglon, lugar) => { renglon.hidden = !palabras.every((palabra) => dicen[lugar].includes(palabra)); });
+        ninguna.hidden = renglones.some((renglon) => !renglon.hidden);
+      });
+    }
+
     const tono = (nivel) => TONOS[nivel] || 0;
     /** La etiqueta de rareza de una pieza, con el color que le da el portal. */
     const rareza = (ficha) => `<span class="rz rz${tono(ficha.nivel)} ts-rareza">${portal.escapa(ficha.rareza)}</span>`;
@@ -287,10 +357,10 @@
     return {
       RAREZAS, RUEDA, FAMILIAS, SUCESOS, RENGLONES, DIA, HORA, MINUTO,
       familia: (clave) => POR_CLAVE[clave] || POR_CLAVE.joyas,
-      dibujo, ic, su, tu, enFrase, cuantoFalta, fechaLarga, enSerie, ventana, numeroDe,
+      dibujo, ic, su, tu, enFrase, cuantoFalta, fechaLarga, enSerie, conMayuscula, deDonde, ventana, numeroDe,
       tono, rareza,
       dondeSeConsigue: (ficha) => dondeSeConsigueCon(portal.tiendasDe(ficha.id), ficha),
-      pieza, vence, guardado, mias, tengo, quienLaLleva, descansaHasta, ocupada, limpiaDescansos, tesoroDe, hoja, anota,
+      pieza, vence, guardado, mias, tengo, quienLaLleva, quienLaTrae, fuera, descansaHasta, ocupada, elige, limpiaDescansos, tesoroDe, hoja, anota,
     };
   };
 })(window.MITOPIA_TESOROS = window.MITOPIA_TESOROS || {});

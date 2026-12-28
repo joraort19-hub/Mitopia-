@@ -13,7 +13,7 @@ const REGLAS = {
 export default [
   {
     files: ['recursos/tesoros/*.js'],
-    languageOptions: { ecmaVersion: 'latest', sourceType: 'script', globals: soloLectura(['clearTimeout', 'console', 'document', 'location', 'setInterval', 'setTimeout', 'window']) },
+    languageOptions: { ecmaVersion: 'latest', sourceType: 'script', globals: soloLectura(['clearTimeout', 'console', 'document', 'location', 'setInterval', 'setTimeout', 'URL', 'window']) },
     rules: REGLAS,
   },
   {
