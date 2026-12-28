@@ -47,14 +47,19 @@ export function valorDe(clave) {
 const archivoDe = id => `img/objetos/arte/${id}.webp`;
 
 /* Un objeto en chico: su casilla en la hoja de dibujos o, si JROV aprobó uno nuevo, ese. */
-export function icono(tipo, id, ancho) {
+export function icono(tipo, id, ancho = 48) {
+  return casilla(tipo, id, veces => `${veces * ancho}px`);
+}
+
+/* La casilla de un objeto, al tamaño que diga ``por``: recibe cuántas casillas y contesta la medida para la hoja de estilos. */
+function casilla(tipo, id, por) {
   const hoja = DATOS.hojas && DATOS.hojas[tipo];
   const objeto = (tipo === 'acc' ? DATOS.acc || {} : DATOS[tipo] || {})[id];
+  const medida = `width:${por(1)};height:${por(1)}`;
   if (!hoja || !objeto) {
-    return `<span class="ico" style="width:${ancho || 48}px;height:${ancho || 48}px"></span>`;
+    return `<span class="ico" style="${medida}"></span>`;
   }
-  ancho = ancho || 48;
-  const caja = `<span class="ico" role="img" aria-label="${escapa(objeto[0])}" data-de="${tipo}:${escapa(id)}" style="width:${ancho}px;height:${ancho}px;`;
+  const caja = `<span class="ico" role="img" aria-label="${escapa(objeto[0])}" data-de="${tipo}:${escapa(id)}" style="${medida};`;
   const nuevo = tipo === 'acc' && dibujoNuevo(archivoDe(id));
   if (nuevo) {
     return `${caja}background:url(${nuevo}) center/contain no-repeat"></span>`;
@@ -63,21 +68,49 @@ export function icono(tipo, id, ancho) {
   const suHoja = objeto[cuantos - 3];
   const columna = objeto[cuantos - 2];
   const fila = objeto[cuantos - 1];
-  return `${caja}background-image:url(img/objetos/${hoja.pre}-${suHoja}.webp);background-size:${hoja.cols * ancho}px auto;background-position:-${columna * ancho}px -${fila * ancho}px"></span>`;
+  return `${caja}background-image:url(img/objetos/${hoja.pre}-${suHoja}.webp);background-size:${por(hoja.cols)} auto;background-position:${por(-columna)} ${por(-fila)}"></span>`;
 }
 
-/* Un objeto de colección mirado de cerca: su dibujo grande y, detrás, la luz que lo rodea si la tiene. */
+/* Un objeto sin marco, con la luz de su rareza detrás: así se ve en las tarjetas. Mide lo que diga --lado en la hoja de estilos,
+   de modo que cada pantalla y cada densidad lo acomoda sin volver a pintarlo. */
+export function pieza(tipo, id) {
+  return conSuLuz(tipo, id, casilla(tipo, id, porLado));
+}
+
+/* El mismo objeto para las ventanas: si tiene dibujo propio, ese, que es el que aguanta verse en grande. */
+export function piezaEnGrande(tipo, id) {
+  return tipo === 'acc' ? conSuLuz(tipo, id, dibujoDeCerca(id)) : pieza(tipo, id);
+}
+
+export function piezaDe(cosa) {
+  const objeto = queEs(cosa);
+  return pieza(objeto.t, objeto.id);
+}
+
+const porLado = veces => `calc(var(--lado)*${veces})`;
+
+function conSuLuz(tipo, id, dibujo) {
+  return piezaCon(dibujo, nivelDeRareza(tipo, id));
+}
+
+/* La misma luz detrás de un dibujo que no está en el catálogo, como los cofres del Baúl de las mareas. */
+export function piezaCon(dibujo, rareza = 0) {
+  return `<div class="pieza" data-rz="${rareza}"><span class="pieza-luz" aria-hidden="true"></span>${dibujo}</div>`;
+}
+
+/* Un objeto de colección mirado de cerca: su dibujo grande y, detrás, la luz que lo rodea si la tiene. Sin ``lado`` mide lo que
+   diga --lado donde se ponga. */
 export function dibujoDeCerca(id, lado) {
   const nuevo = dibujoNuevo(archivoDe(id));
   if (!CON_DIBUJO_PROPIO[id] && !nuevo) {
-    return icono('acc', id, lado);
+    return casilla('acc', id, lado ? veces => `${veces * lado}px` : porLado);
   }
   /* la luz se pintó con la silueta del dibujo de antes: con uno nuevo no coincide */
   const [izquierda, arriba, ancho, alto] = (!nuevo && RESPLANDORES[id]) || [];
   const luz = ancho
     ? `<img class="luz" src="img/objetos/fx/${id}.webp" alt="" style="left:${izquierda}%;top:${arriba}%;width:${ancho}%;height:${alto}%">`
     : '';
-  return `<span class="de-cerca${luz ? ' con-luz' : ''}" style="--lado:${lado}px"><span>${luz}<img src="${archivoDe(id)}" alt="${escapa(DATOS.acc[id][0])}"></span></span>`;
+  return `<span class="de-cerca${luz ? ' con-luz' : ''}"${lado ? ` style="--lado:${lado}px"` : ''}><span>${luz}<img src="${archivoDe(id)}" alt="${escapa(DATOS.acc[id][0])}"></span></span>`;
 }
 
 export function iconoDe(cosa, ancho) {
@@ -181,6 +214,22 @@ export function rarezaDe(tipo, id) {
   if (!pedazo && !nombre) return null;
   const nivel = pedazo ? pedazo.tier : nivelPorNombre(nombre);
   return { nombre: pedazo ? RAREZAS[nivel] : nombre, nivel, clase: `rz${nivel}` };
+}
+
+/* Qué tan raro es algo, de 0 a 4. Las comidas de siempre y los pinceles no llevan rareza escrita: la da su precio. */
+const PRECIO_POR_NIVEL = { com: [3000, 4000], pin: [20000, 60000, 150000, 300000] };
+
+export function nivelDeRareza(tipo, id) {
+  const pedazo = tipo === 'com' ? pedazoDe(id) : null;
+  if (pedazo) {
+    return Math.min(4, pedazo.tier);
+  }
+  if (tipo === 'acc') {
+    return nivelPorNombre(((DATOS.acc || {})[id] || [])[3]);
+  }
+  const objeto = (DATOS[tipo] || {})[id] || [];
+  const precio = objeto[tipo === 'com' ? 5 : 1] | 0;
+  return (PRECIO_POR_NIVEL[tipo] || []).filter(desde => precio >= desde).length;
 }
 
 export function nivelPorNombre(nombre) {

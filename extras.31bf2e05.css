@@ -19,10 +19,6 @@ a.sello small{font:600 .72rem var(--sans);display:block;margin-top:4px;color:#5a
 .medalla.ganada{border:2px solid #c9a227;background:#fff6d4;color:#3b2416}.medalla.ganada .ic{background:radial-gradient(circle at 34% 30%,#fff3b0,#f0b400 60%,#b8860b);box-shadow:0 0 0 3px #fff,0 0 0 5px #c9a227,var(--sombra-b)}
 /* --- 10, 25, 160 · diario, cumpleaños y regla de crecimiento --- */
 .diario p{margin:0 0 8px;padding:0 0 8px 12px;border-left:3px solid var(--borde2);font-family:var(--comic)}.diario b{font:600 .72rem var(--red);color:var(--titulo);display:block}
-.regla{display:flex;align-items:flex-end;justify-content:space-around;gap:8px;height:120px;padding:0 8px;border-bottom:4px solid #8a5528;background:repeating-linear-gradient(#0000 0 19px,#3b24161a 19px 20px)}
-.regla span{display:grid;justify-items:center;font:600 .72rem var(--red);color:#8a7a66}
-.regla span i{display:block;width:calc(var(--h)*.8);height:var(--h);border-radius:46% 46% 40% 40%;background:#d9cdb4;margin-bottom:4px}
-.regla .ya i{background:var(--tinte2);border:2px solid var(--borde2)}.regla .aqui{color:var(--titulo)}.regla .aqui i{background:var(--borde);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--borde)}
 /* --- 199 · enciclopedia como biblioteca --- */
 .lomos{display:flex;align-items:flex-end;gap:2px;overflow-x:auto;padding:16px 8px 0;margin:0 0 16px;border-bottom:10px solid #8a5528;box-shadow:0 4px 0 #5a3414;background:linear-gradient(#0000 0 70%,#3b24160f)}
 .lomos a{flex:0 0 26px;height:var(--h);background:var(--c);border:2px solid #3b241655;border-radius:4px 4px 0 0;display:grid;place-items:center;text-decoration:none;box-shadow:inset 3px 0 0 #ffffff40,inset -3px 0 0 #0000001f;transition:transform .15s}
@@ -32,9 +28,6 @@ a.sello small{font:600 .72rem var(--sans);display:block;margin-top:4px;color:#5a
 .galeria-fama{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;background:repeating-linear-gradient(90deg,#f3e3c4 0 32px,#eed9b2 32px 64px);padding:16px!important}
 .marco-fama{margin:0;padding:8px;background:#fff8e6;border:8px solid #b8860b;border-image:linear-gradient(135deg,#f6d365,#b8860b 45%,#f6d365 60%,#8a6508) 8;box-shadow:var(--sombra-b);text-align:center}
 .marco-fama figcaption{font:700 .72rem var(--red);background:#b8860b;color:#fff;border-radius:3px;margin-top:4px;padding:0 8px}
-.cielo-n{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;background:radial-gradient(ellipse at 50% 0,#27306e,#0e1030 70%);border:3px solid #3b2416;border-radius:16px;padding:16px}
-.const{display:block;text-align:center;text-decoration:none;color:#6f78b8;border-radius:12px;padding:4px}.const svg{width:100%;height:auto;display:block}.const b{font:600 .72rem var(--red)}
-.const.si{color:#fff6c9;background:#ffffff0d}
 .crayon{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
 
 /* --- quinta capa: álbum, jardín, cocina, marcas, clima, marco natural, ventana, empaque --- */

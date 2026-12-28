@@ -61,7 +61,6 @@ html.noche .cielo282 small,html.noche .cielos282 small{color:#cfc8f0}
 .puesto282{position:relative;margin:0 0 16px;aspect-ratio:2;border-radius:16px;overflow:hidden;border:3px solid var(--borde)}
 .puesto282-tierra{position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;filter:blur(7px) saturate(1.1) brightness(1.08)}
 .puesto282-puesto{position:absolute;left:50%;bottom:2%;height:95%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 8px 8px #0006)}
-.puesto243 .btn img{width:190px;height:auto;margin:2px 0 4px}
 @media (max-width:600px){.puesto282{aspect-ratio:1.1}}
 
 /* Las puertas del adviento */

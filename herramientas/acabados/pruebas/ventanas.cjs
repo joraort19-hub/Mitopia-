@@ -1,0 +1,43 @@
+// Cada ventana del sitio, abierta como la abre quien juega: cabe en la pantalla, nada se le sale y su X se ve.
+//   node ventanas.cjs [--parte 1/3] [--solo lupa] [--capturas <carpeta>]
+const { corre, esperaLaVentana, mezcla, loMalDeLaVentana } = require('./comun.cjs');
+const { esperaLaPagina } = require('../../avisos-y-errores/pruebas/escenario.cjs');
+
+const pica = (selector) => (pagina) => pagina.evaluate((cual) => {
+  const boton = document.querySelector(cual);
+  if (!boton) throw new Error(`no está ${cual}`);
+  boton.scrollIntoView({ block: 'center' });
+  boton.click();
+}, selector);
+const picaElQueDice = (texto) => (pagina) => pagina.evaluate((dice) => {
+  const boton = [...document.querySelectorAll('main button,main a.btn')].find((cada) => cada.textContent.includes(dice));
+  if (!boton) throw new Error(`no hay botón que diga «${dice}»`);
+  boton.scrollIntoView({ block: 'center' });
+  boton.click();
+}, texto);
+/** Para los botones que recargan la página y abren su ventana al volver. */
+const picaYVuelve = (selector) => async (pagina) => {
+  await Promise.all([pagina.waitForNavigation(), pica(selector)(pagina)]);
+  await esperaLaPagina(pagina, 1500);
+};
+
+const VENTANAS = [
+  { nombre: 'lupa', ruta: 'boutique.html', abre: pica('.de-objeto .ver') },
+  { nombre: 'lupa de comida', ruta: 'comedor.html', abre: pica('.de-objeto .ver') },
+  { nombre: 'lupa de leyenda', ruta: 'boutique.html', abre: pica('.surt-vitrina .ver') },
+  { nombre: 'agotado', ruta: 'boutique.html', abre: pica('.tarjeta.comprable.agotado') },
+  { nombre: 'pincel', ruta: 'pinceles.html', abre: pica('.tarjeta.comprable:not(.agotado)') },
+  { nombre: 'personaje', ruta: 'isla.html', abre: pica('.pj-mapa') },
+  { nombre: 'viajero', ruta: 'pasaporte.html', abre: pica('[data-vecino]') },
+  { nombre: 'avatar', ruta: 'avatares.html', abre: pica('.av-galeria li button,.av-galeria li a') },
+  { nombre: 'pedazo', ruta: 'omelette.html', abre: picaYVuelve('#platillo-dyn a.btn') },
+  { nombre: 'rueda', ruta: 'rueda.html', abre: picaElQueDice('Girar la rueda') },
+  { nombre: 'carta', ruta: 'ciudad-aurora.html', conVentanas: true },
+];
+const MODOS = [{ pantalla: 'laptop' }, { pantalla: 'celular' }, { pantalla: 'celular acostado' }];
+
+corre('las ventanas del sitio', mezcla(VENTANAS, MODOS), async (pagina, { abre }) => {
+  if (abre) await abre(pagina);
+  await esperaLaVentana(pagina);       // la rueda tarda en pararse
+  return pagina.evaluate(loMalDeLaVentana);
+});

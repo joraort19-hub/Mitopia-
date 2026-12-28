@@ -30,7 +30,7 @@ const PAGINAS = [
   { ruta: 'adoptar.html', revisa: async (pagina) => assert.equal(await pagina.locator('[data-esp]').count(), QUEDAN) },
   { ruta: 'especies.html', revisa: async (pagina) => {
     assert.equal(await pagina.locator('.mp245').count(), QUEDAN);
-    assert.equal(await pagina.locator('.mp245-cuenta').textContent(), `${QUEDAN} Mitpets`);
+    assert.equal(await pagina.locator('.mp245-cuenta').textContent(), '', 'con todos a la vista no hay nada que contar');
     for (const boton of await pagina.locator('[data-f]').all()) {
       const [, dice] = (await boton.textContent()).match(/\((\d+)\)/) || [];
       if (!dice) continue;

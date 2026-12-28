@@ -6,6 +6,7 @@ import { almacen, almacenDePestana } from '../nucleo/almacen.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { archivoDeLaPagina, cuerpo, QUIETO, raiz } from '../nucleo/pagina.js';
+import { pieza } from '../partida/objetos.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
 
 export function vibraAlTocar() {
@@ -65,15 +66,13 @@ function tomaElColorDelMitpet(gustos) {
 
 /* Al pasar de página, el dibujo que tocaste viaja hasta el dibujo principal de la siguiente. */
 function viajaElDibujo() {
-  const principal = busca(
-    '#contenido .mapa img, #contenido img[data-criatura], #contenido .marco-obj img, #contenido .interior .ten',
-  );
+  const principal = busca('#contenido .mapa img, #contenido img[data-criatura], #contenido .marco-obj img');
   if (principal) principal.style.viewTransitionName = 'viaje';
   document.addEventListener(
     'click',
     evento => {
       const enlace = evento.target.closest && evento.target.closest('a[href]');
-      const dibujo = enlace && (enlace.querySelector('img') || enlace.querySelector('.ico-obj,.marco-obj'));
+      const dibujo = enlace && (enlace.querySelector('img') || enlace.querySelector('.pieza,.marco-obj'));
       if (!dibujo) return;
       if (principal) principal.style.viewTransitionName = '';
       dibujo.style.viewTransitionName = 'viaje';
@@ -145,7 +144,6 @@ function vistaRapidaAlPasar() {
 
   function abre(tarjeta) {
     const precio = +tarjeta.dataset.p || 0;
-    const marco = busca('.marco-obj', tarjeta);
     const datos = todos('small', tarjeta)
       .map(renglon => renglon.textContent.trim())
       .filter(Boolean)
@@ -157,7 +155,7 @@ function vistaRapidaAlPasar() {
     ficha.className = 'vista-r';
     ficha.setAttribute('role', 'tooltip');
     ficha.innerHTML =
-      `<div class="vr-ico">${marco ? marco.innerHTML : ''}</div><b>${escapa(tarjeta.dataset.n || '')}</b>` +
+      `${pieza(tarjeta.dataset.t, tarjeta.dataset.id)}<b>${escapa(tarjeta.dataset.n || '')}</b>` +
       `${datos.map(dato => `<small>${escapa(dato)}</small>`).join('')}<span class="precio">${miles(precio)} MP</span>${siAlcanza}`;
     cuerpo.appendChild(ficha);
     const recuadro = tarjeta.getBoundingClientRect();

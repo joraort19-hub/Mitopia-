@@ -18,7 +18,19 @@ import {
   todosLosDisenos,
 } from './disenos-de-tienda.js';
 import { escribePartidaAjena, leePartidaDe } from '../partida/almacen.js';
-import { da, icono, iconoDe, nombreDe, queEs, quita, tiene, todoLoQueTiene, valorDe } from '../partida/objetos.js';
+import {
+  da,
+  icono,
+  iconoDe,
+  nombreDe,
+  pieza,
+  piezaDe,
+  queEs,
+  quita,
+  tiene,
+  todoLoQueTiene,
+  valorDe,
+} from '../partida/objetos.js';
 import { llaveDePartida, partida, partidaNueva, ponAlDia } from '../partida/partida.js';
 
 export function vendeEnAusencia(suPartida) {
@@ -334,7 +346,7 @@ export function pintaTienda() {
             const cosa = queEs(clave);
             const puesto = tienda.stock[clave];
             if (dueno === cuentaId) {
-              return `<div class="tarjeta"><div class="marco-obj">${iconoDe(clave, 76)}</div><b>${escapa(cosa.r[0])}</b><small>${puesto.n} en existencia</small><span class="precio">${miles(puesto.p)} MP</span></div>`;
+              return `<div class="tarjeta de-objeto">${piezaDe(clave)}<b>${escapa(cosa.r[0])}</b><small>${puesto.n} en existencia</small><span class="precio">${miles(puesto.p)} MP</span></div>`;
             } else {
               return tarjetaDeObjeto(cosa.t, cosa.id, `u:${dueno}`, puesto.p, puesto.n);
             }
@@ -446,7 +458,7 @@ export function pintaCajaFuerte() {
   if (cajaFuerteDyn) {
     const claves = Object.keys(partida.cajaFuerte).filter(clave => partida.cajaFuerte[clave] > 0 && queEs(clave).r);
     cajaFuerteDyn.innerHTML = claves.length
-      ? `<div class="tarjetas">${claves.map(clave => `<div class="tarjeta"><div class="marco-obj">${iconoDe(clave, 76)}</div><b>${escapa(nombreDe(clave))}</b><small>× ${partida.cajaFuerte[clave]}</small><a class="btn chico" href="caja-fuerte.html?accion=cf_sacar&k=${encodeURIComponent(clave)}">Sacar 1</a></div>`).join('')}</div>`
+      ? `<div class="tarjetas">${claves.map(clave => `<div class="tarjeta de-objeto">${piezaDe(clave)}<b>${escapa(nombreDe(clave))}</b><small>× ${partida.cajaFuerte[clave]}</small><a class="btn chico" href="caja-fuerte.html?accion=cf_sacar&k=${encodeURIComponent(clave)}">Sacar 1</a></div>`).join('')}</div>`
       : '<p class="centro">Tu caja fuerte está vacía. Guarda objetos con el <a href="tienda-almacen.html">Almacén rápido</a>.</p>';
   }
 }
@@ -458,7 +470,7 @@ export function pintaGaleria() {
       .filter(accesorio => (DATOS.acc || {})[accesorio])
       .map(accesorio => {
         const cumple = partida.galeria.indexOf(accesorio) >= 0;
-        return `<div class="tarjeta"><div class="marco-obj">${icono('acc', accesorio, 76)}</div><b>${escapa(DATOS.acc[accesorio][0])}</b>${cumple ? `<span class="etiq">En galería</span><a class="btn chico gris" href="galeria.html?accion=galeria&id=${encodeURIComponent(accesorio)}">Quitar</a>` : `<a class="btn chico" href="galeria.html?accion=galeria&id=${encodeURIComponent(accesorio)}">Agregar</a>`}</div>`;
+        return `<div class="tarjeta de-objeto">${pieza('acc', accesorio)}<b>${escapa(DATOS.acc[accesorio][0])}</b>${cumple ? `<span class="etiq">En galería</span><a class="btn chico gris" href="galeria.html?accion=galeria&id=${encodeURIComponent(accesorio)}">Quitar</a>` : `<a class="btn chico" href="galeria.html?accion=galeria&id=${encodeURIComponent(accesorio)}">Agregar</a>`}</div>`;
       })
       .join('')}</div>`;
   }

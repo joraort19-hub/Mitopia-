@@ -5,7 +5,7 @@ import { mundoVivo } from '../mundo/vivo.js';
 import { avisaJunto } from '../nucleo/avisos.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { DATOS } from '../nucleo/pagina.js';
-import { icono } from '../partida/objetos.js';
+import { pieza } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
 
 const RELIQUIAS = {
@@ -91,7 +91,7 @@ export function pintaLasReliquias() {
         if (si) {
           tiene++;
         }
-        return `<div class="tarjeta${si ? '' : ' bloq243'}"><div class="marco-obj">${icono('acc', id, 76)}</div><b>${escapa(accesorio[0])}</b><small>${si ? '¡Es tuya!' : `Se gana al ${COMO_SE_GANAN[RELIQUIAS[id]]}`}</small></div>`;
+        return `<div class="tarjeta de-objeto${si ? '' : ' bloq243'}">${pieza('acc', id)}<b>${escapa(accesorio[0])}</b><small>${si ? '¡Es tuya!' : `Se gana al ${COMO_SE_GANAN[RELIQUIAS[id]]}`}</small></div>`;
       })
       .join('');
     misterioDyn.insertAdjacentHTML(

@@ -31,7 +31,7 @@ const PARA_DONDE = {
 /* Pone el botón de la lupa en las tarjetas que enseñan un objeto. Las que son un enlace entero no llevan botón adentro. */
 export function ponLasLupas() {
   todos('.tarjeta').forEach(tarjeta => {
-    const dibujo = busca('.marco-obj [data-de]', tarjeta);
+    const dibujo = busca('[data-de]', tarjeta);
     const cosa = tarjeta.dataset.t && tarjeta.dataset.id ? `${tarjeta.dataset.t}:${tarjeta.dataset.id}` : '';
     const cual = cosa || (dibujo && dibujo.dataset.de);
     if (!cual || tarjeta.matches('a, .bloq243') || busca('.silueta, [data-lupa]', tarjeta) || !laFila(cual)) return;
@@ -58,7 +58,6 @@ export function abreLaLupa(cosa, vecinas) {
   const deLaPagina = (vecinas || []).filter(laFila);
   const recuadro = ventana({
     titulo: laFila(cosa)[0],
-    asoma: false,
     html: '<div class="lupa-hueco"></div>',
     botones: [
       { txt: 'Para qué sirve', cls: 'azul', href: surtido.ficha(...partes(cosa)) },

@@ -5,7 +5,7 @@ import { cuentaId } from '../cuenta/sesion.js';
 import { almacen } from '../nucleo/almacen.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
-import { consulta, DATOS, PAGINA, QUIETO } from '../nucleo/pagina.js';
+import { DATOS, PAGINA } from '../nucleo/pagina.js';
 import { claveDelDia, claveDeTurno, enHorasYMinutos, faltaParaElTurno } from '../nucleo/tiempo.js';
 import { comidaAlAzar, da, guardaEnLaMochila, icono, regalaObjetoDeColeccion } from '../partida/objetos.js';
 import { llaveDePartida, partida } from '../partida/partida.js';
@@ -102,18 +102,6 @@ export function hablaElTendero() {
         }
       }
     } catch (error) {}
-    const ten = busca('.ten', interior);
-    if (ten) {
-      setTimeout(() => {
-        ten.style.setProperty('--k', 0);
-      }, 1600);
-      ten.addEventListener('mouseenter', () => {
-        ten.style.setProperty('--k', 1);
-      });
-      ten.addEventListener('mouseleave', () => {
-        ten.style.setProperty('--k', 0);
-      });
-    }
   }
 }
 
@@ -245,51 +233,6 @@ export function anotaLaCompraRegional(respuesta, datos) {
     const accesorio = (DATOS.acc || {})[datos.get('id')];
     if (accesorio) {
       avance.compReg[tienda.slice(2)] = accesorio[0];
-    }
-  }
-}
-
-export function gestosDelTendero() {
-  const ten = busca('.interior .ten');
-  if (ten) {
-    function pasa(boton, sentido) {
-      ten.style.setProperty('--k', boton);
-      ten.dataset.gesto = boton;
-      clearTimeout(ten.__g);
-      if (sentido) {
-        ten.__g = setTimeout(() => {
-          ten.style.setProperty('--k', 0);
-          ten.dataset.gesto = 0;
-        }, sentido);
-      }
-    }
-    document.addEventListener(
-      'mouseover',
-      evento => {
-        const cercano = evento.target.closest && evento.target.closest('.tarjeta.comprable');
-        if (!!cercano && cercano !== ten.__c) {
-          ten.__c = cercano;
-          pasa(cercano.classList.contains('agotado') ? 6 : +cercano.dataset.rz >= 3 ? 2 : 3, 1800);
-        }
-      },
-      {
-        passive: true,
-      },
-    );
-    document.addEventListener('focusin', evento => {
-      const cercano = evento.target.closest && evento.target.closest('.tarjeta.comprable');
-      if (cercano) {
-        pasa(cercano.classList.contains('agotado') ? 6 : 3, 1800);
-      }
-    });
-    setInterval(() => {
-      if (!document.hidden && !ten.__c && !QUIETO) {
-        pasa([7, 5, 0][Math.floor(Math.random() * 3)], 2200);
-      }
-      ten.__c = null;
-    }, 7000);
-    if (consulta.get('dlg') === 'ok') {
-      pasa(5, 2600);
     }
   }
 }

@@ -5,7 +5,7 @@ import { gustosDelMitpet } from '../mitpet/vinculo.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { DATOS, nombreDeRango } from '../nucleo/pagina.js';
 import { vacioDibujado } from '../nucleo/vacios.js';
-import { icono } from '../partida/objetos.js';
+import { icono, pieza } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
 
 function filaDeComida(cual, id, cuantas) {
@@ -78,12 +78,12 @@ export function pintaMochila() {
     }
     html += '</div></div>';
     const pinceles = Object.keys(partida.brushes).filter(clave => DATOS.pin[clave] && partida.brushes[clave] > 0);
-    html += `<div class="caja"><h2>Pinceles mágicos</h2><div class="in">${pinceles.length ? `<div class="tarjetas">${pinceles.map(clave => `<a class="tarjeta" href="fuente.html"><div class="marco-obj">${icono('pin', clave, 64)}</div><b>${escapa(DATOS.pin[clave][0])}</b><small>× ${partida.brushes[clave]}</small></a>`).join('')}</div>` : '<p>No tienes pinceles. Mira la <a href="pinceles.html">tienda del Centro de Arte</a>.</p>'}</div></div>`;
+    html += `<div class="caja"><h2>Pinceles mágicos</h2><div class="in">${pinceles.length ? `<div class="tarjetas">${pinceles.map(clave => `<a class="tarjeta de-objeto" href="fuente.html">${pieza('pin', clave)}<b>${escapa(DATOS.pin[clave][0])}</b><small>× ${partida.brushes[clave]}</small></a>`).join('')}</div>` : '<p>No tienes pinceles. Mira la <a href="pinceles.html">tienda del Centro de Arte</a>.</p>'}</div></div>`;
     html += `<div class="caja"><h2>Accesorios (${partida.owned.length})</h2><div class="in"><p class="nota">Son piezas de colección: van en la maleta de las expediciones, pelean en el Duelo de tesoros y despiertan en su rincón de Mitopía. También puedes venderlas en tu tienda o cambiarlas en un trueque. <a href="tesoros.html">Ver tus tesoros</a></p><div class="tarjetas">${partida.owned
       .map(accesorio => {
         const suAccesorio = (DATOS.acc || {})[accesorio];
         if (suAccesorio) {
-          return `<div class="tarjeta"><div class="marco-obj">${icono('acc', accesorio, 64)}</div><b>${escapa(suAccesorio[0])}</b><small>${escapa(nombreDeRango(suAccesorio[1]))}</small></div>`;
+          return `<div class="tarjeta de-objeto">${pieza('acc', accesorio)}<b>${escapa(suAccesorio[0])}</b><small>${escapa(nombreDeRango(suAccesorio[1]))}</small></div>`;
         } else {
           return '';
         }

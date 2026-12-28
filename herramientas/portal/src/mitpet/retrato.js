@@ -213,7 +213,7 @@ export function ponLosTrucos() {
             partida.pets.length
         ];
       if (elActivo !== otroMitpet) {
-        html += `<p class="conviven">${signo('corazon')} Hoy ${escapa(otroMitpet.name)} ${['jugó a las escondidas con', 'durmió la siesta junto a', 'compartió su comida con', 'le enseñó un truco a'][Math.floor(azarDe(`conv${claveDelDia()}${mitpet}`)() * 4)]} <b>${escapa(elActivo.name)}</b>.</p>`;
+        html += `<p class="conviven"><span>${signo('corazon')} Hoy ${escapa(otroMitpet.name)} ${['jugó a las escondidas con', 'durmió la siesta junto a', 'compartió su comida con', 'le enseñó un truco a'][Math.floor(azarDe(`conv${claveDelDia()}${mitpet}`)() * 4)]} <b>${escapa(elActivo.name)}</b>.</span></p>`;
       }
     }
     criaturaDyn.insertAdjacentHTML('beforeend', `${html}</div></div>`);

@@ -149,7 +149,7 @@ async function botonesAlDedo(pagina, selector, donde) {
     return { texto: (boton.textContent || boton.getAttribute('aria-label') || '').trim().slice(0, 30), ancho: Math.round(caja.width), alto: Math.round(caja.height) };
   }).filter((boton) => boton.ancho < 40 || boton.alto < 40));
   assert.deepEqual(chicos, [], `${donde}: hay botones de menos de 40 px`);
-  const apretados = await pagina.$$eval(selector, (botones) => botones.filter((boton) => boton.offsetParent && boton.scrollWidth > boton.clientWidth + 1).map((boton) => boton.textContent.trim().slice(0, 30)));
+  const apretados = await pagina.$$eval(selector, (botones) => botones.filter((boton) => boton.offsetParent && boton.textContent.trim() && boton.scrollWidth > boton.clientWidth + 1).map((boton) => boton.textContent.trim().slice(0, 30)));
   assert.deepEqual(apretados, [], `${donde}: hay letreros que no caben en su botón`);
 }
 

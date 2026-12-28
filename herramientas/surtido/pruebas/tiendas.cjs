@@ -2,19 +2,11 @@
 // puede comprar en ella; las direcciones de antes llevan a la de hoy.
 //   node herramientas/surtido/pruebas/tiendas.cjs [--capturas <carpeta>] [--pantalla computadora|celular]
 const assert = require('node:assert/strict');
+const { enElDia } = require('../../juegos3d/prueba/arnes.cjs');
 const { abre, partida, captura, sinDesborde, botonesAlDedo, corre } = require('../../tesoros/pruebas/escenario.cjs');
 
 const MARTES = '2026-12-29T12:00:00', LUNES = '2026-12-28T12:00:00';
 const A_LA_VEZ = 4;
-
-/** Un guion que pone el reloj de la página en ese momento (y lo deja correr). */
-const enElDia = (momento) => `(() => {
-  const DeVerdad = Date, corre = new DeVerdad('${momento}').getTime() - DeVerdad.now();
-  window.Date = class extends DeVerdad {
-    constructor(...partes) { if (partes.length) super(...partes); else super(DeVerdad.now() + corre); }
-    static now() { return DeVerdad.now() + corre; }
-  };
-})()`;
 
 /** Corre `tarea` con cada cosa de la lista, varias a la vez. */
 async function cadaUna(lista, tarea) {
