@@ -158,7 +158,7 @@ export const LUGARES = {
  },
  "draco-capilla-de-los-vitrales": {
   "tierra": "draco",
-  "nombre": "Capilla de los Vitrales",
+  "nombre": "Sala de los Vitrales",
   "pagina": "album.html?en=draco-capilla-de-los-vitrales"
  },
  "draco-estudio-del-pintor": {

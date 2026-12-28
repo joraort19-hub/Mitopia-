@@ -7,7 +7,7 @@ recortada: «se necesita acomodar, de manera estética y con un acomodo totalmen
 | Qué | Cuánto | Dónde se ve |
 |---|---|---|
 | Avatares | 12 obras de autor y 41 retratos de bolsillo | `avatares.html`, el retrato de arriba y el pasaporte |
-| Objetos | 74 piezas y 29 accesorios, más un órgano de burbujas redibujado | las tiendas de cada tierra y su ficha en la Biblia |
+| Objetos | 74 piezas y 29 accesorios, más un órgano de burbujas redibujado | las tiendas de cada tierra y su ficha en el Códice |
 | Jardín | la escena del claro, la maceta, el brote, la flor y 17 piezas que hacen algo | `jardin.html` |
 | Mundo | partículas, cielo de hoy, puestos, sorpresas, adviento, piñata, Modo foto, cartas y pantallas vacías | mapas y páginas de cada cosa |
 | Completados | 207 objetos de la espalda y 5 Mitpets faraónicos | donde ya estaban |

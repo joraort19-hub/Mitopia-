@@ -2,6 +2,7 @@
    Los dibujos (img/marcos/) salen de herramientas/viajeros/dibujos/marcos.py. */
 import { cuentaId } from './sesion.js';
 import MARCOS from '../datos/marcos-de-avatar.json' with { type: 'json' };
+import { copasGanadas, miCopa } from '../copa/estado.js';
 import { capitulosResueltos } from '../mundo/misterio.js';
 import { barraDeAvance, escapa, signo } from '../nucleo/dom.js';
 import { avisaJunto } from '../nucleo/avisos.js';
@@ -58,6 +59,16 @@ const METAS = {
     dice: ({ meta }) => `Resuelve los ${meta} capítulos del misterio del Gran Árbol`,
     lleva: () => capitulosResueltos(),
     pagina: () => 'misterio.html',
+  },
+  copa: {
+    dice: () => 'Gana un torneo de la primera Copa del Gran Árbol',
+    lleva: () => Math.min(1, copasGanadas()),
+    pagina: () => 'copa.html',
+  },
+  corona: {
+    dice: () => 'Gana las tres copas de la primera edición',
+    lleva: () => (miCopa().corona ? 1 : 0),
+    pagina: () => 'copa.html',
   },
 };
 

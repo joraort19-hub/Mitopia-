@@ -235,7 +235,22 @@ def amistad():
     return '', aro(80, 7, '#fff') + liston + alrededor(9, 81, lambda n: corazon(7.4, '#ff5f7e' if n % 2 else '#ffb1cb'), desde=40, hasta=320) + en(85, 180, mono, giro=0) + en(84, 0, corazon(14, '#ff3f6c'), giro=0)
 
 
-MARCOS = [ramita, bronce, plata, oro, isla, aurora, caldera, cempasuchil, coralina, draco, dulce, heroes, oasis, explorador, secretos, cumbre, misterio, amistad]
+def copa():
+    """El de la primera Copa del Gran Árbol: hojas doradas sobre madera de raíz."""
+    dos = lambda n: hoja(21, 9, '#f2b632' if n % 2 else '#ffd968', '#8f5f0090')
+    carta = forma('M-8 -11h16a2 2 0 0 1 2 2v18a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-18a2 2 0 0 1 2 -2Z', '#1f5a41')
+    par = en(88, 0, '<g transform="translate(-8 0) rotate(-14)">%s</g><g transform="translate(8 0) rotate(14)">%s</g>' % (carta, carta.replace('#1f5a41', '#b3322b')), giro=0)
+    return '', aro(80, 12, '#8a5a2b') + aro(80, 3, '#e3b67c', 0) + alrededor(16, 80, dos, 26, 334) + par + en(84, 0, hoja(23, 11, '#ffd968', '#8f5f0090'), giro=0)
+
+
+def corona():
+    """El de quien ganó las tres copas: la Corona del Gran Árbol, de raíz, hojas y tres estrellas."""
+    puntas = forma('M-26 9 L-31 -14 Q-20 -6 -15 -16 Q-8 -8 0 -24 Q8 -8 15 -16 Q20 -6 31 -14 L26 9Z', '#ffd23f') + ''.join(bola(3.2, color, x=x, y=1, ancho=1.4) for x, color in ((-14, '#1f5a41'), (0, '#b3322b'), (14, '#3c8dd9')))
+    hojas = lambda n: hoja(22, 9, '#2f8a5b' if n % 2 else '#1f5a41')
+    return degradado('ma', '#fff3bd', '#ffc93c', '#c98512'), aro(80, 13, 'url(#ma)') + alrededor(12, 80, hojas, 42, 318) + ''.join(en(86, grados, estrella(11, '#ffe58a'), giro=0) for grados in (120, 180, 240)) + en(83, 0, puntas, giro=0)
+
+
+MARCOS = [ramita, bronce, plata, oro, isla, aurora, caldera, cempasuchil, coralina, draco, dulce, heroes, oasis, explorador, secretos, cumbre, misterio, amistad, copa, corona]
 
 
 def dibuja(marco) -> str:

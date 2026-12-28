@@ -1,4 +1,4 @@
-// Cómo de difícil es cada rival del Duelo de tesoros: miles de duelos jugados con las reglas de duelo.js.
+// Cómo de difícil es cada rival del Duelo de tesoros: miles de duelos jugados con las reglas de cartas.js, en el campo de cada rival.
 //   node herramientas/tesoros/pruebas/mide_el_duelo.mjs [duelos por rival = 400] [objetos del jugador = 30]
 //
 // En cada duelo el jugador tiene una colección distinta, sacada al azar del catálogo, y juega con el mazo que el
@@ -12,13 +12,13 @@ const RONDAS_A_LO_MAS = 40;
 // Cómo juega el jugador: 0 es al azar; lo demás, la astucia con la que elige (las mismas del rival).
 const MANERAS = [['al azar', 0], ['la más fuerte', 2], ['pensando', 3]];
 
-const BASE = baseCon(), REGLAS = TESOROS.duelo.reglas, { LIGAS, RIVALES } = TESOROS.rivales();
+const BASE = baseCon(), REGLAS = TESOROS.cartas.reglas, { LIGAS, RIVALES } = TESOROS.rivales();
 const FICHAS = Object.keys(MDAT.acc).map(BASE.pieza);
 const azar = azarFijo(7);
 
 /** Juega un duelo entero y dice quién ganó («yo», «el» o «empate») y en cuántas rondas. */
 function juega(rival, suMazo, miMazo, astucia) {
-  const duelo = REGLAS.empieza(miMazo, suMazo, azar);
+  const duelo = REGLAS.empieza(miMazo, suMazo, azar, { campo: rival.tierra });
   let rondas = 0;
   while (!REGLAS.terminado(duelo) && rondas++ < RONDAS_A_LO_MAS) {
     // Para elegir «como el rival», el jugador se mira desde el otro lado de la mesa.

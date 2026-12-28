@@ -1,4 +1,4 @@
-"""Qué vende cada tienda, la Biblia de Mitopía y el revisor de coherencia (v27.2): aplica al sitio los cambios de esta versión. Un paso por tema; ver LEEME.md.
+"""Qué vende cada tienda, el Códice de Mitopía y el revisor de coherencia (v27.2): aplica al sitio los cambios de esta versión. Un paso por tema; ver LEEME.md.
 
 Uso:  python3 aplica.py <paso> [--sitio <raíz del sitio>] [opciones del paso]
       python3 aplica.py --help          lista los pasos
@@ -19,7 +19,7 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 PASOS = {
     'reparto': 'la tabla de qué vende cada tienda y lo que el portal hace con ella: pintar, comprar, buscar y encargar',
     'paginas': 'las páginas de las tiendas: huecos, mostradores, la Farmacia, el Baúl de las mareas, mapas y enlaces',
-    'biblia': 'la Biblia de Mitopía: una ficha de cada objeto, comida, tienda y lugar (después de «paquetes/integra.py lugares»)',
+    'codice': 'el Códice de Mitopía: una ficha de cada objeto, comida, tienda y lugar (después de «paquetes/integra.py lugares»)',
     'dibujos': 'los dibujos que se veían borrados, rehechos con el arte de JROV (recursos/dibujos)',
     'revisa': 'el revisor de coherencia: no cambia nada, dice qué falta. El cierre de cualquier versión pasa por él',
     'cierre': 'noticia, versión y manifiesto sin conexión',

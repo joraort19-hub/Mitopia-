@@ -18,11 +18,11 @@ export const ABRE = {
  "l8": "2027-01-17",
  "l9": "2027-01-21",
  "p1": "2026-12-25",
- "p2": "2026-12-30",
- "p3": "2027-01-04",
- "p4": "2027-01-09",
- "p5": "2027-01-14",
- "p6": "2027-01-19"
+ "p2": "2026-12-28",
+ "p3": "2027-01-02",
+ "p4": "2027-01-07",
+ "p5": "2027-01-12",
+ "p6": "2027-01-17"
 };
 
-export const NUEVO = {"v": "29.0", "f": "2026-12-28", "t": "Doña Ruda enciende el caldero: 50 pociones por descubrir"};
+export const NUEVO = {"v": "29.1", "f": "2026-12-28", "t": "La Copa del Gran Árbol: tres días, diez rivales, una Copa"};

@@ -1,12 +1,13 @@
 // Mitopía · tesoros: las ligas y los rivales del Duelo de tesoros.
 //
-// Doce tenderos de Mitopía, cuatro por liga. De cada uno: su local (la clave es la de su retrato en
+// Doce tenderos de Mitopía, cuatro por liga (los de la Liga Nacional, que son diez, están en copa/diez.js). De cada uno: su local (la clave es la de su retrato en
 // img/tenderos22/), qué tan bien juega (astucia 1 a 3), su tierra y sus familias preferidas, los niveles de las seis
 // cartas de su mazo y lo que dice. Sus cartas no están escritas aquí: duelo.js las saca del catálogo con esas
 // preferencias, así que un objeto nuevo puede entrar a un mazo sin tocar este archivo.
 //
 // `peso` es lo más que pueden sumar los niveles de un mazo en esa liga (el tuyo y el del rival); `premio`, los
-// Mitopuntos por vencer a cada rival la primera vez; `diario`, los de las demás victorias (las primeras del día).
+// Mitopuntos por vencer a cada rival la primera vez; `diario`, los de las demás victorias (las primeras del día); `mazo`,
+// cuál de tus mazos se juega ahí: las ligas del mismo peso comparten el suyo.
 //
 // La dificultad sale de dos cosas: lo que pesa el mazo del rival (en las dos primeras ligas pesan menos que el
 // tope, para que quien llena su mazo lleve ventaja) y su astucia. Los niveles de cada mazo se ajustaron jugando
@@ -15,10 +16,13 @@
   'use strict';
 
   const LIGAS = [
-    { clave: 1, nombre: 'Liga de la Plaza', peso: 18, premio: 2000, diario: 500 },
-    { clave: 2, nombre: 'Liga de los Talleres', peso: 33, premio: 5000, diario: 1000 },
-    { clave: 3, nombre: 'Liga del Gran Árbol', peso: 48, premio: 10000, diario: 1500 },
+    { clave: 1, mazo: 1, nombre: 'Liga de la Plaza', peso: 18, premio: 2000, diario: 500 },
+    { clave: 2, mazo: 2, nombre: 'Liga de los Talleres', peso: 33, premio: 5000, diario: 1000 },
+    { clave: 3, mazo: 3, nombre: 'Liga del Gran Árbol', peso: 48, premio: 10000, diario: 1500 },
   ];
+
+  // Donde juegan Los Diez de la Copa. Está abierta desde el principio y no cuenta para abrir las otras.
+  const NACIONAL = { clave: 4, mazo: 2, nombre: 'Liga Nacional', peso: 33, premio: 8000, diario: 1500, ronda: 'semifinal' };
 
   const RIVALES = [
     {
@@ -80,8 +84,9 @@
       clave: 'centro', nombre: 'Don Sabio', local: 'el Gran Árbol', liga: 3, astucia: 3, tierra: 'draco', familias: ['guias', 'luces', 'oficios'],
       niveles: [6, 7, 8, 8, 9, 10],
       saluda: 'He leído todos los duelos que se han jugado. Este todavía no.', gana: 'Así está escrito. Pero los libros también se reescriben.', pierde: 'Hoy aprendí algo nuevo. Eso no me pasa seguido.',
+      pista: '¿Que quién jugó el primer duelo? Mira nada más qué tarde se hizo. ¿Ya probaste el pan de la plaza?',
     },
   ];
 
-  tesoros.rivales = () => ({ LIGAS, RIVALES });
+  tesoros.rivales = () => ({ LIGAS, NACIONAL, RIVALES });
 })(window.MITOPIA_TESOROS = window.MITOPIA_TESOROS || {});

@@ -64,7 +64,7 @@ Desde `herramientas/`:
 (cd centro && python3 -I aplica.py conteos && python3 -I aplica.py heraldo && python3 -I aplica.py mando)
 (cd confianza && python3 -I aplica.py paginas)
 (cd cimientos && python3 -I aplica.py carta && python3 -I aplica.py noche && python3 -I aplica.py inventario)
-(cd surtido && python3 -I aplica.py paginas && python3 -I aplica.py biblia)
+(cd surtido && python3 -I aplica.py paginas && python3 -I aplica.py codice)
 (cd voz && python3 -I aplica.py textos)
 (cd cimientos && python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM)
 ```

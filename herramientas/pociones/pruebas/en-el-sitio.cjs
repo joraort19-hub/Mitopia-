@@ -1,4 +1,4 @@
-// Los caminos que llegan a las pociones: la trastienda de la Botica, su Mirador, el menú, el buscador, la Ayuda, la Biblia, las
+// Los caminos que llegan a las pociones: la trastienda de la Botica, su Mirador, el menú, el buscador, la Ayuda, el Códice, las
 // Diarias, la mochila y los logros.
 //   node herramientas/pociones/pruebas/en-el-sitio.cjs [--capturas <carpeta>] [--pantalla computadora|celular]
 const assert = require('node:assert/strict');
@@ -72,25 +72,25 @@ corre('las pociones en el sitio', async (navegador, pantalla) => {
     await mira(pagina, '#pociones', 'ayuda');
   });
 
-  // La Biblia: nombra lo que ya se sabe hacer y se calla lo que falta por descubrir.
+  // El Códice: nombra lo que ya se sabe hacer y se calla lo que falta por descubrir.
   const apartado = async (pagina) => (await pagina.locator('#bib-pociones').textContent()).replace(/\s+/g, ' ');
-  await en('biblia.html?ver=com:zanahoria', async (pagina) => {
+  await en('codice.html?ver=com:zanahoria', async (pagina) => {
     assert.match(await apartado(pagina), /Raíz Fuerte/);
-    await mira(pagina, '#bib-pociones', 'biblia-comida');
+    await mira(pagina, '#bib-pociones', 'codice-comida');
   });
-  await en('biblia.html?ver=com:mango', async (pagina) => assert.doesNotMatch(await apartado(pagina), /Savia/));
-  await en('biblia.html?ver=acc:o24_reloj_de_arena_del_oasis', async (pagina) => {
+  await en('codice.html?ver=com:mango', async (pagina) => assert.doesNotMatch(await apartado(pagina), /Savia/));
+  await en('codice.html?ver=acc:o24_reloj_de_arena_del_oasis', async (pagina) => {
     assert.match(await apartado(pagina), /Reliquia del Elixir del Reloj sin Prisa.*familia «Relojes»/);
-    await mira(pagina, '#bib-pociones', 'biblia-reliquia');
+    await mira(pagina, '#bib-pociones', 'codice-reliquia');
   });
-  await en('biblia.html?ver=acc:m24_caldero_magico', async (pagina) => {
-    assert.match(await pagina.locator('#biblia-dyn').textContent(), /Utensilio de pociones/);
-    await mira(pagina, '.bib-usos', 'biblia-utensilio');
+  await en('codice.html?ver=acc:m24_caldero_magico', async (pagina) => {
+    assert.match(await pagina.locator('#codice-dyn').textContent(), /Utensilio de pociones/);
+    await mira(pagina, '.bib-usos', 'codice-utensilio');
   });
-  await en('biblia.html?ver=tierra:cempasuchil', async (pagina) => assert.match(await apartado(pagina), /pociones de Pueblo Cempasúchil.*Sabes hacer 1 de 5/));
-  await en(`biblia.html?ver=lugar:cempasuchil-botica-de-pociones`, async (pagina) => {
+  await en('codice.html?ver=tierra:cempasuchil', async (pagina) => assert.match(await apartado(pagina), /pociones de Pueblo Cempasúchil.*Sabes hacer 1 de 5/));
+  await en(`codice.html?ver=lugar:cempasuchil-botica-de-pociones`, async (pagina) => {
     assert.deepEqual(await destinos(pagina, '#bib-pociones'), LAS_CUATRO);
-    await mira(pagina, '#bib-pociones', 'biblia-botica');
+    await mira(pagina, '#bib-pociones', 'codice-botica');
   });
 
   // Lo que se hace cada día, lo que se lleva encima y lo que se ha logrado.

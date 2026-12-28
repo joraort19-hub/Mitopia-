@@ -5,7 +5,7 @@ bolsillo y las historias de los objetos; el Mirador, el tablero de arte y la sub
 
 | Propuesta | Dónde se ve | Dónde está |
 |---|---|---|
-| I21 Lupa de coleccionista | la lupa de cada tarjeta en tiendas, Mochila, Biblia… | `../portal/src/economia/lupa.js`, `datos/historias.json` |
+| I21 Lupa de coleccionista | la lupa de cada tarjeta en tiendas, Mochila, Códice… | `../portal/src/economia/lupa.js`, `datos/historias.json` |
 | I6 Marcos de avatar | `avatares.html`, el retrato de arriba, el perfil | `../portal/src/cuenta/marcos.js`, `../portal/src/datos/marcos-de-avatar.json`, `dibujos/marcos.py` |
 | I7 Tarjeta de viajero | al tocar el nombre de alguien | `../portal/src/viajeros/tarjeta.js`, `supabase/v28.4.1-tarjeta.sql` |
 | I8 Los 41 retratos cobran vida | los mapas, uno al día en cada uno | `../portal/src/viajeros/personajes.js`, `../portal/src/datos/personajes.json` |
@@ -30,7 +30,7 @@ tarjeta al conectar una cuenta.
 ## Reglas para quien siga
 
 - **Un producto nuevo necesita su historia.** `historias.test.mjs` falla si a alguno le falta. Se escribe en
-  `datos/historias.json`; las de los objetos de JROV están en `../ilustraciones/datos/objetos.json`. La Biblia enseña la misma.
+  `datos/historias.json`; las de los objetos de JROV están en `../ilustraciones/datos/objetos.json`. El Códice enseña la misma.
 - **Un retrato nuevo en Avatares necesita su personaje**: su tierra, su lugar y su historia en `personajes.json`. El paso
   `personajes` saca su figura sin fondo y su calcomanía.
 - **Una calcomanía viaja como texto** (`:azulin:`), así pasa por los filtros de siempre y el servidor no necesita saber de ella. Solo

@@ -76,7 +76,7 @@ export function pintaTiendas() {
         lista.push([clave, lasCuentas[clave].nick, suPartida.tienda, suPartida]);
       }
     }
-    let html = `${surtido.retratos('isla')}<p class="centro"><a class="btn azul" href="biblia.html?ver=tiendas">Todas las tiendas, tierra por tierra</a></p>`;
+    let html = `${surtido.retratos('isla')}<p class="centro"><a class="btn azul" href="codice.html?ver=tiendas">Todas las tiendas, tierra por tierra</a></p>`;
     html += `<div class="caja"><h2>Tiendas de jugadores (${lista.length})</h2><div class="in">${
       lista.length
         ? `<table class="tabla"><tr><th>Tienda</th><th>De quién es</th><th>Diseño</th><th>Objetos</th></tr>${lista

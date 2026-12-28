@@ -16,5 +16,7 @@
   { "id": "amistad", "nombre": "Listón de la amistad", "cuenta": "vinculo", "meta": 500 },
   { "id": "secretos", "nombre": "Cerrojo secreto", "cuenta": "secretos", "meta": 20 },
   { "id": "cumbre", "nombre": "Cumbre entre nubes", "cuenta": "escalada", "meta": 1500 },
-  { "id": "misterio", "nombre": "Noche del misterio", "cuenta": "misterio", "meta": 4 }
+  { "id": "misterio", "nombre": "Noche del misterio", "cuenta": "misterio", "meta": 4 },
+  { "id": "copa", "nombre": "Hojas de la Primera Copa", "cuenta": "copa", "meta": 1 },
+  { "id": "corona", "nombre": "Corona del Gran Árbol", "cuenta": "corona", "meta": 1 }
 ]

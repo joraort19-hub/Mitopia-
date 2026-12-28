@@ -1,0 +1,86 @@
+[
+ {
+  "clave": "avellana", "nombre": "Avellana", "apodo": "La Guardanueces", "tierra": "isla", "firma": "guardadito", "astucia": 3,
+  "familias": ["abrigos", "mochilas"], "forma": "pareja", "pesa": {"18": [9, 11, 12], "33": [23, 25, 27], "48": [39, 41, 42], "vivo": 26}, "colores": ["#d99a1f", "#7a4a12"],
+  "de_cerca": "Ahorra hasta en la mesa. Mientras todo el mundo pelea por un punto, Avellana lo empata, lo guarda y lo cobra después con intereses.",
+  "consejo": "No le regales empates: cada uno se lo guarda para la siguiente carta.",
+  "porra": "¡Una nuez, dos nueces, Avellana gana a veces… y otra vez!",
+  "saluda": "Traje cartas para hoy, para mañana y una por si vienes.", "gana": "Bien invertido. Te guardé una nuez de consuelo.", "pierde": "Me vaciaste el cajón. Con gusto: jugaste precioso.",
+  "pista": "Esta nuez no es mía. Se la guardo a alguien que dijo “ahorita vuelvo”. Ya va para muchísimo."
+ },
+ {
+  "clave": "mechas", "nombre": "Mechas", "apodo": "La Avalancha", "tierra": "aurora", "firma": "avalancha", "astucia": 2,
+  "familias": ["juguetes", "abrigos"], "forma": "picuda", "pesa": {"18": [11, 14, 15], "33": [27, 28, 30], "48": [43, 46, 46], "vivo": 28}, "colores": ["#a98be0", "#5a3f96"],
+  "de_cerca": "Con el fleco en los ojos nunca ha visto una carta de frente. Las reconoce por el sonido. Empieza despacito, y cuando se enoja baja la montaña entera.",
+  "consejo": "Si le ganas dos seguidas, guarda tu mejor carta: la tercera viene cargada.",
+  "porra": "¡Que se oiga, que retumbe, Mechas baja de la cumbre!",
+  "saluda": "Tus pasos suenan a que vienes a ganar. Los míos también.", "gana": "¿Gané? Avísame hacia dónde está el público.", "pierde": "Ganaste. Lo supe por cómo suspiró tu carta."
+ },
+ {
+  "clave": "brasita", "nombre": "Brasita", "apodo": "Llama Viva", "tierra": "caldera", "firma": "llama", "astucia": 2,
+  "familias": ["luces", "oficios"], "forma": "pareja", "pesa": {"18": [10, 11, 14], "33": [24, 27, 29], "48": [38, 41, 45], "vivo": 28}, "colores": ["#e8501f", "#8a1f10"],
+  "de_cerca": "Sale a la mesa con la llama arriba y no sabe esperar. Sus primeras dos rondas son las más temidas del Estadio. Después hay que echarle leña.",
+  "consejo": "Aguanta el arranque con cartas sencillas y gasta las buenas cuando se le baje la llama.",
+  "porra": "¡Brasa, brasa, brasita, que nadie te la quita!",
+  "saluda": "Me encendí de gusto. Cuidado con las primeras dos.", "gana": "¡Ardió bonito! ¿Otra, antes de que me enfríe?", "pierde": "Me apagaste con mucho estilo. Ya vuelvo a prender."
+ },
+ {
+  "clave": "colmillo", "nombre": "Colmillo", "apodo": "El Bibliotecario", "tierra": "coralina", "firma": "lectura", "astucia": 3,
+  "familias": ["oficios", "guias"], "forma": "suave", "pesa": {"18": [10, 12, 13], "33": [26, 28, 30], "48": [41, 42, 44], "vivo": 31}, "colores": ["#2f86c4", "#123e63"],
+  "de_cerca": "Lee a sus rivales como quien lee un cuento. Si haces dos veces lo mismo, ya se sabe el final. Los jueves son noche de lectura y nada lo saca de casa. Casi nada.",
+  "consejo": "Cambia de familia en cada ronda. Si repites, tu carta pierde fuerza.",
+  "porra": "¡Página una, página dos, Colmillo te leyó!",
+  "saluda": "Buenas noches. ¿Me ayudas a escribir el siguiente capítulo?", "gana": "Y colorín, colorado. Qué buen final.", "pierde": "Ese giro no lo vi venir. Lo voy a releer.",
+  "pista": "Leí completo el libro de los duelos. Bueno, completo no: le falta la primera página. La quitaron con mucho cuidado."
+ },
+ {
+  "clave": "remiendo", "nombre": "Remiendo", "apodo": "El Último Hilo", "tierra": "cempasuchil", "firma": "hilo", "astucia": 2,
+  "familias": ["juguetes", "relojes"], "forma": "pareja", "pesa": {"18": [9, 11, 13], "33": [24, 25, 26], "48": [39, 41, 44], "vivo": 27}, "colores": ["#e0709a", "#6d3a7a"],
+  "de_cerca": "Nadie lo ha visto rendirse. Parece que ya se le acabó el duelo, y entonces saca las dos cartas que traía cosidas por dentro.",
+  "consejo": "Junta ventaja al principio: sus dos últimas cartas son las más fuertes.",
+  "porra": "¡Hilo, aguja y dedal, Remiendo cierra al final!",
+  "saluda": "Si pierdes, te sientas conmigo. Si ganas, también.", "gana": "Era el último hilo. Aguantó. Ven, te doy un abrazo.", "pierde": "Mira, me salió un parche nuevo. Este es de hoy.",
+  "pista": "¿Ves este hilo? No es mío. Ya lo traía cuando desperté. Es de una despedida."
+ },
+ {
+  "clave": "ventisca", "nombre": "Ventisca", "apodo": "Aliento de Escarcha", "tierra": "draco", "firma": "escarcha", "astucia": 2,
+  "familias": ["alas", "luces"], "forma": "suave", "pesa": {"18": [12, 13, 14], "33": [27, 28, 28], "48": [43, 44, 45], "vivo": 29}, "colores": ["#3f9fd6", "#1d4f7d"],
+  "de_cerca": "Sopla una ronda sí y una no, y donde sopla las habilidades se congelan. Entre jugada y jugada dibuja helechos de hielo en la mesa.",
+  "consejo": "En las rondas pares pon fuerza pura: las habilidades se quedan congeladas.",
+  "porra": "¡Sopla, sopla, Ventisca, que la mesa se cristaliza!",
+  "saluda": "Espera a la segunda ronda. Va a valer la pena.", "gana": "Se congeló bonito. ¿Viste el helecho?", "pierde": "Me derretiste al mediodía, como a mi ventana."
+ },
+ {
+  "clave": "bombon", "nombre": "Bombón", "apodo": "El Pegajoso", "tierra": "dulce", "firma": "chocolate", "astucia": 2,
+  "familias": ["joyas", "instrumentos"], "forma": "picuda", "pesa": {"18": [11, 12, 13], "33": [25, 28, 29], "48": [42, 45, 47], "vivo": 27}, "colores": ["#9a5a34", "#4d2614"],
+  "de_cerca": "Todo lo que toca se queda pegado. Gana una ronda y tu siguiente carta sale con chocolate hasta las orejas. Reparte abrazos antes y después.",
+  "consejo": "Después de perder una ronda, juega una carta barata: esa es la que sale pegajosa.",
+  "porra": "¡Chocolate con cereza, Bombón pone la mesa!",
+  "saluda": "Un abrazo antes de empezar. Es de la buena suerte.", "gana": "Te quedó tantito chocolate aquí. Te queda bien.", "pierde": "¿Cuánto cuesta ganarme? Un abrazo. Ya lo pagaste."
+ },
+ {
+  "clave": "torito", "nombre": "Torito", "apodo": "El Jardinero Valiente", "tierra": "heroes", "firma": "raiz", "astucia": 2,
+  "familias": ["defensas", "mochilas"], "forma": "pareja", "pesa": {"18": [9, 10, 11], "33": [24, 26, 30], "48": [46, 47, 48], "vivo": 29}, "colores": ["#8a9a3a", "#4a3a1c"],
+  "de_cerca": "Lo entrenaron para embestir y prefirió regar. Entre más abajo va en el marcador, más hondo echa raíz, y de ahí no lo mueve nadie.",
+  "consejo": "No te confíes si vas arriba. Ahí es cuando sus cartas crecen.",
+  "porra": "¡Olé, olé, regadera, Torito nunca se queda!",
+  "saluda": "Pasa con cuidado, que acabo de regar la mesa.", "gana": "Floreció la jugada. Las estatuas aplauden.", "pierde": "Hazaña tuya. Se la voy a contar a las flores."
+ },
+ {
+  "clave": "leoncio", "nombre": "Leoncio", "apodo": "El Rey Despeinado", "tierra": "oasis", "firma": "melena", "astucia": 3,
+  "familias": ["defensas", "joyas"], "forma": "picuda", "pesa": {"18": [10, 11, 12], "33": [22, 24, 26], "48": [36, 37, 38], "vivo": 25}, "colores": ["#e0a020", "#7d4a0c"],
+  "de_cerca": "Un rey nunca pierde a la primera. Sacude la melena, declara empate y el público se lo cree. Pregunta por su cepillo en todas las entrevistas.",
+  "consejo": "Gasta una carta mediana en ganarle la primera: esa se la va a cobrar como empate.",
+  "porra": "¡Ruge, ruge, melena, Leoncio llena la arena!",
+  "saluda": "El rey soy yo. ¿Alguien vio mi cepillo?", "gana": "Un rey también sabe abrazar a quien pierde.", "pierde": "Te presto la corona. Solo tantito."
+ },
+ {
+  "clave": "cosmo", "nombre": "Cosmo", "apodo": "El Retador de las Estrellas", "tierra": "", "firma": "estrellas", "astucia": 3,
+  "familias": ["guias", "luces", "alas"], "forma": "suave", "pesa": {"18": [14, 15, 17], "33": [30, 31, 33], "48": [45, 46, 47], "vivo": 31}, "colores": ["#4a5fd0", "#1f1f6b"],
+  "de_cerca": "Vino a estudiar el planeta y se inscribió por error. Ve la rueda de las tierras desde el otro lado, así que con él todo funciona al revés.",
+  "consejo": "Piensa la rueda al revés: la tierra que siempre pierde, con Cosmo gana.",
+  "porra": "¡De este lado y del revés, Cosmo cuenta hasta tres!",
+  "saluda": "Vengo en son de paz. Y a ganar, si se puede.", "gana": "Anotaré en mi libreta: «aquí se aplaude con las dos manos».", "pierde": "En mi planeta esto también se llama perder. Suena mejor.",
+  "pista": "Miré el undécimo asiento por el otro lado, desde arriba. No estaba vacío."
+ }
+]

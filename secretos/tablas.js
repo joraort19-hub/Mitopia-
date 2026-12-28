@@ -88,7 +88,7 @@ export const TIERRAS = {
   "hilo": "Hay huellas de garritas en la ceniza y una gárgola que respira. Alguien muy grande se está escondiendo.",
   "final": {
    "titulo": "Brasita sin esconderse",
-   "relato": "Una noche de niebla, la gárgola tibia baja de su repisa y camina hasta ti. Es del tamaño de un gorrión y tiembla un poquito. «Si me hago grande… ¿vas a correr?». Le dices que no. Brasita respira hondo y crece, y crece, hasta tapar la luna. Se asoman la Archimaga, el pintor, la Hermana Prisma y el Forjador. Nadie corre. «¡Ya sabíamos, Brasita! —le gritan—. ¿Ya cenaste?». Desde esa noche duerme del tamaño que se le antoja."
+   "relato": "Una noche de niebla, la gárgola tibia baja de su repisa y camina hasta ti. Es del tamaño de un gorrión y tiembla un poquito. «Si me hago grande… ¿vas a correr?». Le dices que no. Brasita respira hondo y crece, y crece, hasta tapar la luna. Se asoman la Archimaga, el pintor, la Maga Prisma y el Forjador. Nadie corre. «¡Ya sabíamos, Brasita! —le gritan—. ¿Ya cenaste?». Desde esa noche duerme del tamaño que se le antoja."
   },
   "tesoro": {
    "nombre": "La Escama de Brasita",
@@ -554,8 +554,8 @@ export const LUGARES = {
  },
  "draco-capilla-de-los-vitrales": {
   "tierra": "draco",
-  "nombre": "Capilla de los Vitrales",
-  "enFrase": "la Capilla de los Vitrales",
+  "nombre": "Sala de los Vitrales",
+  "enFrase": "la Sala de los Vitrales",
   "pagina": "album.html?en=draco-capilla-de-los-vitrales"
  },
  "draco-estudio-del-pintor": {

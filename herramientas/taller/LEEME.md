@@ -19,7 +19,7 @@ antes que el sitio.** Los dos se pueden correr varias veces y el sitio anterior 
 
 ## El tablero de arte
 
-`datos/pendientes.json` es la lista de lo que falta por ilustrar, en el orden en que conviene hacerlo: 13 grupos, cada uno con su
+`datos/pendientes.json` es la lista de lo que falta por ilustrar, en el orden en que conviene hacerlo: 14 grupos, cada uno con su
 porqué, la guía en PDF que le toca y sus piezas. Cada pieza dice su lienzo, si lleva fondo, dónde se ve y qué archivos del sitio
 cambia (`archivos`: ruta y ancho). Las que no tienen `archivos` esperan una versión que les dé su lugar.
 

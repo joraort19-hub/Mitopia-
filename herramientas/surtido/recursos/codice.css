@@ -1,0 +1,94 @@
+/* El Códice de Mitopía (v27.2). Fuente: herramientas/surtido/recursos/codice.css */
+.bib-busca{margin:0 0 20px;padding:14px 16px;border:2px solid var(--borde2);border-radius:14px;background:var(--papel,#fff)}
+.bib-busca label{display:block;margin:0 0 8px;font:600 1.15rem/1.2 var(--red);color:var(--titulo)}
+.bib-busca>div{display:grid;grid-template-columns:1fr auto;gap:8px}
+.bib-busca input{min-width:0;min-height:44px;box-sizing:border-box;padding:4px 14px;font-size:1rem}
+.bib-busca button{margin:0;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.bib-cuenta{margin:0 0 10px;font-weight:bold}
+
+/* Lugares, tiendas y capítulos: la escena arriba y su nombre abajo. */
+.bib-lugares{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.bib-lugar{display:block;overflow:hidden;padding:0 0 10px;border:2px solid var(--borde2);border-radius:14px;color:inherit;background:var(--papel,#fff);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.bib-lugar:hover,.bib-lugar:focus-visible{transform:translateY(-3px);box-shadow:0 6px 0 color-mix(in srgb,var(--borde) 35%,transparent)}
+.bib-lugar img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#efe2c4}
+.bib-lugar b{display:block;margin:8px 12px 2px;font:600 1rem/1.2 var(--red);color:var(--titulo)}
+.bib-lugar small{display:-webkit-box;overflow:hidden;margin:0 12px;font-size:.78rem;font-weight:normal;line-height:1.35;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+.bib-capitulo b{font-size:1.15rem}
+.bib-capitulo img{object-fit:contain}
+#bib-capitulos{margin:0 0 20px}
+#bib-capitulos[hidden]{display:none}
+
+.bib-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.bib-lista a{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;min-height:60px;padding:6px 10px;border:2px solid var(--borde2);border-radius:12px;color:inherit;background:var(--papel,#fff);text-decoration:none}
+.bib-lista a:hover,.bib-lista a:focus-visible{border-color:var(--borde)}
+.bib-hallado{display:grid;place-items:center;height:48px}
+.bib-hallado>img{max-width:64px;max-height:48px;width:auto;height:auto;border-radius:6px}
+.bib-lista b,.bib-lista small{display:block}
+.bib-lista small{font-weight:normal}
+.bib-lista b{font:600 .95rem/1.2 var(--red);color:var(--titulo)}
+
+.bib-opciones{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.bib-opciones .btn{margin:0;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.bib-opciones small{opacity:.85}
+.bib-tarjetas .tarjeta{color:inherit;text-decoration:none}
+.bib-tarjetas .tarjeta.de-objeto>small{margin-bottom:0}
+
+/* Una ficha */
+.bib-ficha{display:grid;grid-template-columns:208px 1fr;gap:0 20px;align-items:center;padding:16px}
+.bib-ficha h2{margin:0 0 6px;padding:0;font:600 1.15rem/1.2 var(--red);color:var(--titulo);background:none}
+.bib-ficha p{margin:0 0 8px}
+.bib-dibujo{display:grid;place-items:center;gap:6px}
+.bib-dibujo>.pieza{--lado:176px;margin:6px auto 0}
+.bib-de-lugar{grid-template-columns:minmax(0,420px) 1fr}
+.bib-de-lugar>img{display:block;width:100%;height:auto;border-radius:10px}
+.bib-datos{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.bib-datos a{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-weight:bold}
+.bib-frase{font-style:italic}
+.bib-apartado .btn{margin:0}
+.bib-usos,.bib-ventas{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.bib-usos li,.bib-ventas li{display:grid;grid-template-columns:44px 1fr auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--borde2) 60%,transparent)}
+.bib-usos li:first-child,.bib-ventas li:first-child{border-top:0;padding-top:0}
+.bib-usos li:last-child,.bib-ventas li:last-child{padding-bottom:0}
+.bib-uso-dibujo{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:22px;color:var(--titulo);background:var(--tinte1)}
+.bib-usos b{font:600 1rem/1.25 var(--red);color:var(--titulo)}
+.bib-usos p{margin:2px 0 0;line-height:1.45}
+.bib-usos p b{font:inherit;font-weight:bold;color:inherit}
+.bib-usos .btn,.bib-ventas .btn{min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+.bib-efectos{display:flex;flex-wrap:wrap;gap:4px 16px}
+.bib-color{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 2px #0002,inset 0 6px 8px #fff8}
+.bib-precio{font-size:1.05rem}
+.bib-ventas li{grid-template-columns:64px 1fr auto}
+.bib-ventas img{display:block;width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--tinte1)}
+.bib-ventas small{display:block;line-height:1.4}
+.bib-hoy{color:#8a4b00}
+.bib-hoy.si{color:#1c6b2a}
+.bib-quien{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.bib-quien img{display:block;width:auto;max-width:100%;height:96px;border-radius:12px;object-fit:cover}
+.bib-quien p{margin:0;line-height:1.5}
+.bib-porque{margin:0;padding:0 0 0 20px}
+.bib-porque li+li{margin-top:6px}
+.bib-apartado h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:600 1rem/1.2 var(--red);color:var(--titulo)}
+.bib-apartado h3 small{font:700 .72rem/1 var(--sans);padding:4px 8px;border-radius:999px;color:var(--sobre,#fff);background:var(--borde)}
+.bib-todo{margin:0 0 20px}
+.bib-todo>summary{display:inline-flex;align-items:center;min-height:40px;cursor:pointer;list-style:none}
+.bib-todo>summary::-webkit-details-marker{display:none}
+.bib-todo[open]>summary{margin:0 0 12px}
+.bib-mas{margin:0 0 20px}
+.bib-mas .btn{margin:0;min-height:40px;display:inline-flex;align-items:center}
+
+html.noche .bib-hoy{color:#ffc78a}
+html.noche .bib-hoy.si{color:#9be3a8}
+html.noche :is(.bib-ficha h2,.bib-apartado h3,.bib-usos b,.bib-lugar b,.bib-lista b,.bib-busca label,.bib-uso-dibujo){color:var(--texto)}
+html.noche .bib-uso-dibujo{background:color-mix(in srgb,var(--borde) 45%,var(--papel))}
+
+@media (max-width:700px){
+.bib-ficha,.bib-de-lugar{grid-template-columns:1fr;gap:14px;padding:12px}
+.bib-lugares{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bib-lugar b{margin:8px 10px 2px}.bib-lugar small{margin:0 10px}
+.bib-usos li{grid-template-columns:44px 1fr 40px;gap:4px 10px}
+.bib-ventas li{grid-template-columns:56px 1fr 40px;gap:4px 10px}.bib-ventas img{width:56px;height:56px}
+/* Los botones de cada renglón se quedan en una flecha: el renglón ya dice a dónde van. */
+.bib-usos .btn,.bib-ventas .btn{justify-content:center;width:40px;min-height:40px;padding:0;border-radius:50%;font-size:0}
+.bib-usos .btn::after,.bib-ventas .btn::after{content:"";width:9px;height:9px;margin-left:-4px;border:solid currentColor;border-width:3px 3px 0 0;transform:rotate(45deg)}
+}
+@media (prefers-reduced-motion:reduce){.bib-lugar{transition:none}.bib-lugar:hover,.bib-lugar:focus-visible{transform:none}}

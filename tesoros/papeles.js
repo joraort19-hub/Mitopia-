@@ -506,11 +506,11 @@
     };
   }
 
-  // ------------------------------------------------------------ lo que la Biblia cuenta de cada pieza
+  // ------------------------------------------------------------ lo que el Códice cuenta de cada pieza
 
   const enSerie = (partes) => (partes.length < 2 ? partes.join('') : `${partes.slice(0, -1).join(', ')} y ${partes[partes.length - 1]}`);
 
-  /** Los usos de una pieza, para su ficha de la Biblia: [{ ic, titulo, texto, enlace, ir }]. */
+  /** Los usos de una pieza, para su ficha del Códice: [{ ic, titulo, texto, enlace, ir }]. */
   function usosDe(ficha) {
     const usos = [], timbre = timbreDe(ficha), caminos = caminosDe(ficha);
     if (timbre) {

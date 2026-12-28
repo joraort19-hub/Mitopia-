@@ -186,7 +186,7 @@ window.MITOPIA_ESTADO = (function () {
     pon(hueco, navigator.onLine === false ? "sin-senal" : "falla", { texto: "Una parte de esta página no llegó. Vuelve a intentarlo: lo que ya tenías guardado sigue en su lugar." });
   }
 
-  /* Un guion que solo usa esta página (biblia.js) no llegó: si el lugar que él dibuja quedó vacío, ahí se dice. */
+  /* Un guion que solo usa esta página (codice.js) no llegó: si el lugar que él dibuja quedó vacío, ahí se dice. */
   var faltoUnGuion = false;
   addEventListener("error", function (e) {
     if (e.target.tagName === "SCRIPT" && e.target.parentNode === document.body) faltoUnGuion = true;

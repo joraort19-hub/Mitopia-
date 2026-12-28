@@ -1,4 +1,4 @@
-/* Qué se vende en cada tienda, cuántas piezas quedan y cómo se pintan sus estantes y las fichas de la Biblia. */
+/* Qué se vende en cada tienda, cuántas piezas quedan y cómo se pintan sus estantes y las fichas del Códice. */
 import { COMIDAS_ESPECIALES } from '../mitpet/cuidados.js';
 import { escudo } from '../mundo/tierras.js';
 import { almacen } from '../nucleo/almacen.js';
@@ -383,9 +383,9 @@ export const surtido = (function () {
     );
   }
 
-  /* La ficha de un producto en la Biblia de Mitopía. */
+  /* La ficha de un producto en el Códice de Mitopía. */
   function ficha(tipo, id) {
-    return `biblia.html?ver=${tipo}:${encodeURIComponent(id)}`;
+    return `codice.html?ver=${tipo}:${encodeURIComponent(id)}`;
   }
 
   /* ---------- piezas de la página ---------- */
@@ -422,7 +422,7 @@ export const surtido = (function () {
   function vecinas(clave) {
     const tierra = reglas.tienda(clave).tierra;
     const otras = reglas.claves().filter(otra => otra !== clave && reglas.tienda(otra).tierra === tierra);
-    return `<nav class="surt-vecinas" aria-label="Más tiendas"><b>Más tiendas en ${escapa(conArticulo(tierra))}</b>${otras.map(otra => `<a class="btn chico" href="${reglas.direccion(otra)}">${escapa(reglas.tienda(otra).nombre)}</a>`).join('')}<a class="btn chico azul" href="biblia.html?ver=tiendas">Todas las tiendas de Mitopía</a></nav>`;
+    return `<nav class="surt-vecinas" aria-label="Más tiendas"><b>Más tiendas en ${escapa(conArticulo(tierra))}</b>${otras.map(otra => `<a class="btn chico" href="${reglas.direccion(otra)}">${escapa(reglas.tienda(otra).nombre)}</a>`).join('')}<a class="btn chico azul" href="codice.html?ver=tiendas">Todas las tiendas de Mitopía</a></nav>`;
   }
 
   /* Las tiendas de una tierra con el retrato de quien atiende: la portada de «Explorar tiendas». */
@@ -595,12 +595,12 @@ export function compraEnTienda(monto) {
   libro(partida, 'tiendas');
 }
 
-/* La puerta de la Biblia de Mitopía: lo que el portal le presta a biblia.js para pintar sus fichas (qué es cada cosa, ahí). */
-export function pintaBiblia() {
-  const ficheros = window.MITOPIA_BIBLIA;
+/* La puerta del Códice de Mitopía: lo que el portal le presta a codice.js para pintar sus fichas (qué es cada cosa, ahí). */
+export function pintaCodice() {
+  const ficheros = window.MITOPIA_CODICE;
   const tesoros = window.MITOPIA_TESOROS;
   const reglas = surtido.reglas;
-  if (!ficheros || !tesoros.maleta || !tesoros.duelo || !tesoros.papeles) return;
+  if (!ficheros || !tesoros.maleta || !tesoros.cartas || !tesoros.papeles) return;
   ficheros.pinta({
     consulta: consulta,
     escapa: escapa,
@@ -634,7 +634,7 @@ export function pintaBiblia() {
         tierras: DATOS.tierras,
       }),
       maleta: tesoros.maleta.reglas,
-      duelo: tesoros.duelo.reglas,
+      duelo: tesoros.cartas.reglas,
       papeles: tesoros.papeles.reglas,
     },
     pociones: { sabe: sabeHacer, aguas: lasAguas },

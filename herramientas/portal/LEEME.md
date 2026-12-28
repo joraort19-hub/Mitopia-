@@ -20,7 +20,7 @@ El cierre de cada versión (`../paquetes/pasos/cierre.py`) pone la versión en `
 src/principal.js     el arranque: qué se pone a andar en cada página y en qué orden. Es el único que hace algo al cargarse
 src/paginas.js       qué pinta cada página, por el data-pagina de su <body>
 src/acciones.js      qué hace cada ?accion=… de una dirección, qué se revisa antes y qué sigue si salió bien
-src/publico.js       lo que el portal les presta a los demás archivos del sitio (en-linea.js, tesoros/, secretos/, biblia.js…)
+src/publico.js       lo que el portal les presta a los demás archivos del sitio (en-linea.js, tesoros/, secretos/, codice.js…)
 src/version.js       la versión del pie y la clave de los retratos guardados
 
 src/nucleo/          lo que usan todos: almacén, avisos, fechas, números, ventanas, errores, la tabla de páginas

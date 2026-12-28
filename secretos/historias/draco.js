@@ -75,9 +75,9 @@ export default {
   ]
  },
  "draco-capilla-de-los-vitrales": {
-  "lugar": "la Capilla de los Vitrales",
+  "lugar": "la Sala de los Vitrales",
   "escena": "int-draco-capilla-de-los-vitrales",
-  "leyenda": "El atril de la Capilla tiene tallado un dragón de madera. La Hermana Prisma lo encera cada domingo y cada lunes lo encuentra más brilloso que como lo dejó, sobre todo del lomo, como si alguien se rascara ahí.",
+  "leyenda": "El atril de la Sala tiene tallado un dragón de madera. La Maga Prisma lo encera cada domingo y cada lunes lo encuentra más brilloso que como lo dejó, sobre todo del lomo, como si alguien se rascara ahí.",
   "acertijo": [
    "Cargo un libro en la cabeza",
    "y un dragón en la barriga;",
@@ -90,11 +90,11 @@ export default {
    "y": 81,
    "r": 6.5,
    "recuerdo": "El rascadero del dragón",
-   "relato": "Entre las tallas encuentras una escamita del tamaño de una lenteja, roja y tibia. La Hermana Prisma la pone a contraluz y pinta el piso de rosa. «Viene a ver los colores —dice bajito—. Se sienta en la última banca y no hace ruido»."
+   "relato": "Entre las tallas encuentras una escamita del tamaño de una lenteja, roja y tibia. La Maga Prisma la pone a contraluz y pinta el piso de rosa. «Viene a ver los colores —dice bajito—. Se sienta en la última banca y no hace ruido»."
   },
   "obsequio": {
    "comida": "galletaluna",
-   "porque": "La Hermana Prisma la parte en dos y deja la mitad en la última banca."
+   "porque": "La Maga Prisma la parte en dos y deja la mitad en la última banca."
   },
   "curiosidades": [
    {
@@ -107,7 +107,7 @@ export default {
     "x": 45,
     "y": 92,
     "r": 6,
-    "texto": "Los charquitos de luz del piso no mojan, pero los gatos los persiguen con una fe admirable."
+    "texto": "Los charquitos de luz del piso no mojan, pero los gatos los persiguen con un empeño admirable."
    }
   ]
  },

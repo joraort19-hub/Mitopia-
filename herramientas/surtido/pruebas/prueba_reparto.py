@@ -89,7 +89,7 @@ class DondeSeVende(unittest.TestCase):
 
 
 class PorQueSeVendeAhi(unittest.TestCase):
-    """El motivo de cada tienda: lo cuenta la Biblia de Mitopía en la ficha del producto."""
+    """El motivo de cada tienda: lo cuenta el Códice de Mitopía en la ficha del producto."""
 
     def motivos(self, producto):
         hecho = reparto(producto)

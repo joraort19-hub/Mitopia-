@@ -38,7 +38,7 @@ test('las listas de papeles.js solo nombran piezas que existen', () => {
   }
 });
 
-test('la Biblia cuenta los usos de cada pieza, con enlaces a páginas que existen', () => {
+test('el Códice cuenta los usos de cada pieza, con enlaces a páginas que existen', () => {
   for (const ficha of FICHAS) {
     for (const uso of PAPELES.usosDe(ficha)) {
       assert.ok(uso.titulo && uso.texto && uso.ir && uso.ic, `${ficha.id}: ${uso.titulo}`);

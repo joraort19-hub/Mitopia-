@@ -43,7 +43,7 @@
   }
   function piezaDeObjeto(id) {
     const suya = "obj-" + id;
-    return piezas.get(suya) || completa({ id: suya, objeto: id, nombre: u.datos.acc[id][0], lienzo: [1024, 1024], fondo: "transparente", donde: "Mochila, tiendas, Biblia y Gran Colección" }, {});
+    return piezas.get(suya) || completa({ id: suya, objeto: id, nombre: u.datos.acc[id][0], lienzo: [1024, 1024], fondo: "transparente", donde: "Mochila, tiendas, Códice y Gran Colección" }, {});
   }
   /* la pieza de un renglón del taller, aunque ya no esté en la lista */
   function piezaDe(fila) {

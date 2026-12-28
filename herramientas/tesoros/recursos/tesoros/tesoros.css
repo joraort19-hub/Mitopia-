@@ -156,37 +156,8 @@ button.ts-plazo small:last-child{justify-self:end}
 }
 @media (prefers-reduced-motion:reduce){.ts-hoyo.lista,.ts-hoyo.lista .ts-tierra>*{animation:none}}
 
-/* ---------- el Duelo de tesoros ---------- */
-/* La carta: el marco toma el color de su rareza (los mismos tonos que usa el portal). */
-.ts-carta{--marco:#9a8f7c;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;justify-items:center;align-items:center;gap:2px;box-sizing:border-box;width:100%;aspect-ratio:5/7;padding:5px 4px;border:3px solid var(--marco);border-radius:12px;background:linear-gradient(#fffdf6,#f4e9d2);color:#2b2b2b;text-align:center;overflow:hidden;box-shadow:0 3px 0 #0003}
-.ts-carta[data-banda="1"]{--marco:#2f9a41}
-.ts-carta[data-banda="2"]{--marco:#2f7fe0}
-.ts-carta[data-banda="3"]{--marco:#8a3fe0}
-.ts-carta[data-banda="4"]{--marco:#c98a00;background:linear-gradient(#fffbe0,#ffe59a)}
-.ts-carta-arriba{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:26px}
-.ts-fuerza{display:grid;place-items:center;min-width:26px;height:26px;padding:0 4px;box-sizing:border-box;border-radius:13px;background:var(--marco);color:#fff;font:700 15px/1 var(--red)}
-.ts-escudo{width:26px;height:26px;vertical-align:middle}
-.ts-carta-pieza{display:grid;place-items:center;min-height:0;font-size:2rem;color:var(--marco)}
-.ts-carta-nombre{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em;font:600 11px/1.15 var(--red);color:#3b2416}
-.ts-carta-nombre span{color:#c98a00}
-.ts-carta-don{display:flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;width:100%;padding:2px 3px;border-radius:8px;background:var(--marco);color:#fff;font:700 10px/1.3 var(--sans);white-space:nowrap}
-.ts-carta-don .ts-dibujo{vertical-align:0}
-.ts-reves{background:repeating-linear-gradient(45deg,#3c4ac3 0 8px,#5361d6 8px 16px);--marco:#20286f}
-.ts-reves:after{content:"★";grid-row:1/-1;font-size:2.2rem;color:#ffd23f;text-shadow:0 2px 0 #20286f}
-.ts-hueco{background:#ffffff22;border-style:dashed;--marco:#ffffffaa;color:#fff;font:600 var(--t2) var(--red);box-shadow:none;place-content:center}
-.ts-entra{animation:ts-voltea .35s ease-out}
-@keyframes ts-voltea{from{transform:rotateY(90deg) scale(.9);opacity:.3}}
-button.ts-naipe{display:block;width:100%;padding:0;border:0;background:none;border-radius:14px}
-button.ts-naipe:hover{background:none}
-button.ts-naipe .ts-carta{transition:transform .12s}
-button.ts-naipe.elegida .ts-carta{outline:4px solid #2a7a1c;outline-offset:1px;transform:translateY(-6px)}
-.ts-abanico{list-style:none;margin:0;padding:var(--e1);display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:var(--e2)}
-.ts-abanico.ts-elige{padding-top:var(--e2)}
-.ts-peso{font:var(--t2) var(--sans)}
-.ts-pie-botones{display:flex;gap:var(--e2)}
-.ts-efecto{color:#8a5a00}
-
-/* La sala: las ligas y sus rivales. */
+/* ---------- las ligas y los rivales (el Duelo, los préstamos) ---------- */
+/* Las cartas y el tablero del Duelo van aparte, en duelo.css. */
 .ts-como{max-width:720px;margin:0 auto var(--e3);background:var(--tinte1,#f3f4fe);border-radius:12px;padding:var(--e2) var(--e3);font:var(--t2) var(--sans)}
 .ts-como summary{cursor:pointer;font:600 var(--t3) var(--red);color:var(--titulo,#20286f);min-height:32px}
 .ts-como ol{margin:var(--e2) 0;padding-left:1.4em}
@@ -208,59 +179,12 @@ button.ts-naipe.elegida .ts-carta{outline:4px solid #2a7a1c;outline-offset:1px;t
 .ts-premio,.ts-vencido{flex:1 1 100%;font:700 var(--t1) var(--sans);color:#7a5b00}
 .ts-vencido{color:#1d6b2a}
 
-/* La mesa. */
-.ts-mesa{max-width:760px;margin:0 auto;display:grid;gap:var(--e2)}
-#duelo-dyn{scroll-margin-top:96px}
-.ts-en-la-mesa #comp{display:none}
-.ts-lado{display:flex;align-items:center;gap:var(--e2);padding:var(--e1) var(--e2);background:#fffdf6;border:2px solid #e8d9b8;border-radius:16px}
-.ts-lado>span:not(.ts-puntos){flex:1;min-width:0}
-.ts-lado .ts-nombre{display:block;font:600 var(--t3) var(--red);color:var(--titulo,#20286f)}
-.ts-lado small{display:block;font:var(--t1) var(--sans);color:#5b4a3c}
-.ts-puntos{display:grid;justify-items:center;min-width:56px;padding:2px var(--e2);background:#ffd23f;border:2px solid #c98a00;border-radius:12px;color:#3d2a00}
-.ts-puntos b{font:700 var(--t5)/1 var(--red)}
-.ts-puntos small{font:700 10px/1.2 var(--sans);color:#3d2a00}
-.ts-lado button{min-height:40px}
-.ts-tapete{padding:var(--e2) var(--e3) var(--e3);border:4px solid #8a5a2b;border-radius:20px;background:radial-gradient(ellipse at 50% 0,#3f8f6b,#27664b);color:#fff;box-shadow:inset 0 0 0 2px #ffffff22}
-.ts-ronda{margin:0 0 var(--e2);text-align:center;font:600 var(--t4) var(--red);color:#fff}
-.ts-ronda.yo{color:#ffe66b}
-.ts-ronda.el{color:#ffc9c9}
-.ts-jugadas{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--e2);align-items:start;justify-items:center}
-.ts-jugada{display:grid;justify-items:center;gap:var(--e2);width:100%}
-.ts-jugada>.ts-carta{width:min(132px,100%)}
-.ts-jugada>small{font:var(--t1) var(--sans);color:#e6f5ee;text-align:center}
-.ts-contra{align-self:center;font:600 var(--t2) var(--red);color:#ffe66b;text-transform:uppercase;letter-spacing:1px}
-.ts-cuenta{list-style:none;margin:0;padding:var(--e1) var(--e2);width:min(190px,100%);box-sizing:border-box;background:#fffdf6;border-radius:12px;color:#2b2b2b;font:var(--t1) var(--sans)}
-.ts-cuenta li{display:flex;justify-content:space-between;gap:var(--e2)}
-.ts-cuenta .ts-total{margin-top:2px;padding-top:2px;border-top:2px solid #e8d9b8;font:700 var(--t3) var(--red)}
-.ts-cronica{list-style:none;margin:0;padding:var(--e2) var(--e3);background:#fff6d4;border-radius:12px;font:var(--t2) var(--sans);color:#5a3d00}
-.ts-cronica:empty{display:none}
-.ts-sigue,.ts-juega{min-height:44px;min-width:180px}
-.ts-mano-rotulo{margin:0;font:600 var(--t2) var(--red);color:var(--titulo,#20286f);text-align:center}
-.ts-mano-rotulo b{color:#1d6b2a}
-.ts-mano{list-style:none;margin:0;padding:var(--e2) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,140px));justify-content:center;gap:var(--e3)}
-.ts-detalle{display:grid;justify-items:center;gap:var(--e2);min-height:96px;padding:var(--e2) var(--e3);background:var(--tinte1,#f3f4fe);border-radius:12px;font:var(--t2) var(--sans);text-align:center;scroll-margin-bottom:var(--e3)}
-.ts-detalle p{margin:0}
-.ts-final{display:grid;grid-template-columns:72px 1fr;gap:var(--e3);align-items:start;padding:var(--e3);border:3px solid #e8d9b8;border-radius:16px;background:#fffdf6}
-.ts-final.yo{border-color:#f0c419;background:linear-gradient(135deg,#fffbe0,#e7f9ec)}
-.ts-final h3{margin:0 0 var(--e1);font:600 var(--t5) var(--red);color:var(--titulo,#20286f)}
-.ts-final p{margin:0 0 var(--e2)}
-.ts-final-botones{display:flex;flex-wrap:wrap;gap:var(--e2)}
-.ts-final-botones button{min-height:44px}
-
 @media (max-width:700px){
   .ts-rival{grid-template-columns:72px 1fr;padding:var(--e2)}
   .ts-rival .ts-retrato{width:72px;height:72px}
   .ts-rival-pie button,.ts-tu-mazo button{min-height:44px}
-  .ts-tapete{padding:var(--e2)}
-  .ts-jugada>.ts-carta{width:min(104px,100%)}
-  .ts-mano{gap:var(--e2)}
-  .ts-lado button{min-height:44px}
-  /* La barra de abajo del celular mide 64 px (lo mismo que el portal le guarda al pie de la página). */
-  .ts-detalle{scroll-margin-bottom:calc(64px + env(safe-area-inset-bottom,0px) + var(--e3))}
   .ts-liga h2 small{font-size:var(--t1)}
-  .ts-abanico{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media (prefers-reduced-motion:reduce){.ts-entra{animation:none}button.ts-naipe .ts-carta{transition:none}}
 
 /* ---------- «Tus tesoros»: los usos, la colección, la ficha y la bitácora ---------- */
 .ts-usos{list-style:none;margin:0 0 var(--e3);padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:var(--e2)}

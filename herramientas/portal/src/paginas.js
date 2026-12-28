@@ -1,4 +1,5 @@
 /* Qué pinta cada página (por el `data-pagina` de su <body>, en orden) y lo que se pone en todas. */
+import { laCampana } from './copa/en-el-mundo.js';
 import { pintaEntrar } from './cuenta/entrar.js';
 import { pintaAvatares } from './cuenta/avatares.js';
 import { pintaPasaporte, ponLaCredencial } from './cuenta/pasaporte.js';
@@ -14,7 +15,7 @@ import { ponTusConteos } from './cuenta/tus-conteos.js';
 import { llenaLaPila, pintaBanco, ponLaGraficaDelBanco } from './economia/banco.js';
 import { pintaCuriosidades, ponRecuerdosEnElPasaporte } from './economia/curiosidades.js';
 import { pintaRueda, ponLosSignosDeLaRueda } from './economia/ruedas.js';
-import { pintaBiblia } from './economia/surtido.js';
+import { pintaCodice } from './economia/surtido.js';
 import {
   pintaCajaFuerte,
   pintaGaleria,
@@ -186,7 +187,7 @@ export const PAGINAS = {
   mundo: [pintaMundo],
   clubes: [pintaClubes],
   instalar: [pintaInstalar],
-  biblia: [pintaBiblia],
+  codice: [pintaCodice],
 };
 
 export const EN_TODAS = [
@@ -205,6 +206,7 @@ export const EN_TODAS = [
   ambientaLaTierra,
   ponElCieloDeHoy,
   atiendeALaFamilia,
+  laCampana,
   pintaElMundoVivo,
   pintaAlPersonaje,
   ponElAguaEnElMapa,

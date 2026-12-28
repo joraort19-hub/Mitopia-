@@ -6,7 +6,7 @@
     Pocionario responde también al nombre de cada poción.
  4. El dibujo del logro «Mano de botica», que sale del frasco de una poción de JROV.
 
-La entrada en la Botica la pinta ``recursos/pociones/trastienda.js``, y el apartado de la Biblia, ``recursos/pociones/en-la-biblia.js``.
+La entrada en la Botica la pinta ``recursos/pociones/trastienda.js``, y el apartado del Códice, ``recursos/pociones/en-el-codice.js``.
 """
 import unicodedata
 

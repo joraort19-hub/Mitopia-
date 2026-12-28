@@ -1,4 +1,4 @@
-/* La historia de cada producto de Mitopía, en dos o tres frases. La cuentan la lupa de coleccionista y la Biblia:
+/* La historia de cada producto de Mitopía, en dos o tres frases. La cuentan la lupa de coleccionista y el Códice:
      MITOPIA_HISTORIAS.de('acc', id, nombre)   el texto; '' si ese producto no tiene
    Casi todas están escritas una por una. Las piezas de una misma familia («Mochila con fresa color coral», «Alas de abanico de
    cobre») se arman con lo suyo de la familia, del motivo o el acabado y del color.

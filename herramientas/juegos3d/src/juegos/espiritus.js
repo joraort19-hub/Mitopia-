@@ -8,7 +8,7 @@ import { espectral, petalosAlViento, tapeteDePetalos } from '../firmas/cempasuch
 import { retira } from '../motor/recursos.js';
 
 const _punto = new THREE.Vector3();
-export const meta = { titulo: 'Espíritus de colores', ayuda: 'Los espíritus suben desde el altar. Toca solo los que son del color de la vela encendida.', tiempo: 60, factor: 10, tope: 30000, musica: 'cempasuchil' };
+export const meta = { titulo: 'Espíritus de colores', ayuda: 'Los espíritus suben desde la ofrenda. Toca solo los que son del color de la vela encendida.', tiempo: 60, factor: 10, tope: 30000, musica: 'cempasuchil' };
 const CIELO = ['#1c1240', '#5a2f78', '#ff9f6b'];
 const COLS = [['rosa', '#ff6fa5'], ['naranja', '#ff9f1c'], ['morado', '#b197fc'], ['azul', '#4dabf7']];
 // Segundos entre un espíritu y el siguiente (con el tiempo suben más seguido), lo aprisa que suben, qué parte sale del
@@ -19,7 +19,7 @@ const DE_MAS_EN_EL_CAMBIO = 3;       // segundos que puede tardar de más el cam
 // Talento Memoria, por grado: [sin talento, activo, mejorado].
 const LATIDO_DEL_COLOR_DE_LA_VELA = [0, 0.16, 0.16]; // cuánto crecen y se encogen los espíritus que sí hay que tocar
 const RESTA_AL_EQUIVOCARSE = [15, 15, 0];
-const MASCOTA_EN = [-0.6, -0.7];   // lugar de la pantalla (−1 a 1): abajo a la izquierda, entera y sin tapar el altar
+const MASCOTA_EN = [-0.6, -0.7];   // lugar de la pantalla (−1 a 1): abajo a la izquierda, entera y sin tapar la ofrenda
 export function iniciar(J) {
   const m = J.m, e = J.escena;
   ambiente(m, { cielo: CIELO, cieloVivo: cieloEstrellado(CIELO, { desde: 0.6, bruma: null }), niebla: '#4a2a68', cerca: 14, lejos: 50, luzCielo: 0xffd7a8, luzSuelo: 0x5a3080, hemi: 1.2, solFuerza: 1 });

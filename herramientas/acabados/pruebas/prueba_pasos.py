@@ -40,7 +40,7 @@ class LasHojas(unittest.TestCase):
 
     def test_los_objetos_no_llevan_marco(self):
         """El marco cuadrado queda para portadas, tiendas y casas; ningún objeto ni ventana lo usa."""
-        self.assertNotIn('marco-obj', SITIO.lee('biblia.js'))
+        self.assertNotIn('marco-obj', SITIO.lee('codice.js'))
         fuentes = os.path.join(SITIO.raiz, 'herramientas', 'portal', 'src')
         con_marco = {archivo for carpeta, _, archivos in os.walk(fuentes) for archivo in archivos
                      if 'marco-obj' in SITIO.lee(os.path.relpath(os.path.join(carpeta, archivo), SITIO.raiz))}
