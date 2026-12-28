@@ -266,7 +266,7 @@ async function enCelular(navegador) {
   const conCuenta = await abrePagina(navegador, LUGAR.pagina, { ...CELULAR, estado: cuentaConElDiscoDeAurora(), antes: ponElOido });
   await revisaEnCelular(conCuenta.pagina, MAPA.pagina, 2);
   await revisaEnCelular(conCuenta.pagina, LUGAR.pagina, 2);
-  await revisaEnCelular(conCuenta.pagina, ORQUESTA, 2);
+  await revisaEnCelular(conCuenta.pagina, ORQUESTA, 1);          // no es un lugar: lleva música, no ambiente
   revisa(conCuenta.errores.length === 0, 'paisaje sonoro con cuenta y en celular sin errores: ' + conCuenta.errores.join(' | '));
   await conCuenta.cierra();
 }

@@ -128,6 +128,12 @@
       portal.guarda();
     }
 
+    /** La pieza de un préstamo, dicha a media frase: «tu regadera de latón». */
+    function laTuya({ id }) {
+      const { nombre } = base.pieza(id);
+      return `${base.tu(nombre)} ${base.enFrase(nombre)}`;
+    }
+
     // ------------------------------------------------------------ lo que se ve
 
     const corazones = (puntos) => {
@@ -139,7 +145,7 @@
       const tendero = elDe(pedido.quien), nivel = nivelDeAmistad(mio.amistad[pedido.quien] | 0), prestamo = mio.fuera.find((uno) => uno.clave === pedido.quien);
       const { pide } = PEDIDOS[pedido.cual];
       let pie;
-      if (pedido.listo && prestamo) pie = `<small>Tiene ${portal.icono(prestamo.id, 28)} ${escapa(base.enFrase(base.pieza(prestamo.id).nombre))}.</small>`;
+      if (pedido.listo && prestamo) pie = `<small>Tiene ${portal.icono(prestamo.id, 28)} ${escapa(laTuya(prestamo))}.</small>`;
       else if (pedido.listo) pie = '<small class="ts-vencido">Ya quedó. ¡Gracias!</small>';
       else if (pedido.fallos >= INTENTOS) pie = '<small>«No te preocupes, ya lo resolví de otra manera. Mañana será otro día.»</small>';
       else pie = `<button type="button" class="verde-b ts-presta" data-lugar="${lugar}">Prestarle algo</button>${pedido.fallos ? '<small>Te queda un intento.</small>' : ''}`;
@@ -211,7 +217,7 @@
       if (regalo) portal.paga(regalo);
       portal.guarda();
       pinta();
-      portal.avisa([`${prestamo.quien} te devolvió ${base.enFrase(base.pieza(prestamo.id).nombre)}.`, pagado ? `Te pagó ${numero(pagado)} MP.` : 'Tu medidor de hoy ya está lleno, así que esta vez fue un favor.',
+      portal.avisa([`${prestamo.quien} te devolvió ${laTuya(prestamo)}.`, pagado ? `Te pagó ${numero(pagado)} MP.` : 'Tu medidor de hoy ya está lleno, así que esta vez fue un favor.',
         regalo ? `Ahora ${NIVELES[ahora].nombre.toLowerCase()} y te regaló ${numero(regalo)} MP.` : '', ...avisos].filter(Boolean).join(' '));
     }
 

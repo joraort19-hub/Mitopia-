@@ -29,7 +29,7 @@ dialog.ts-ventana::backdrop{background:#1a1230b3}
 .ts-ventana-cuerpo{padding:var(--e3);overflow:auto;overscroll-behavior:contain}
 .ts-ventana-cuerpo>p:first-child{margin-top:0}
 .ts-pie{position:sticky;bottom:calc(-1 * var(--e3));display:flex;justify-content:space-between;align-items:center;gap:var(--e2);margin:var(--e2) calc(-1 * var(--e3)) calc(-1 * var(--e3));padding:var(--e2) var(--e3);background:#fff;border-top:2px solid var(--borde2,#aab2f8);font:600 var(--t2) var(--red)}
-.ts-pie button{min-height:40px;min-width:96px}
+.ts-pie button{flex:none;min-height:40px;min-width:96px}
 
 /* ---------- la maleta de expedición ---------- */
 .ts-maleta{margin-top:var(--e2)}
