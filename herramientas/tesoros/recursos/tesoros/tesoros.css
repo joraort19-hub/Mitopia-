@@ -549,7 +549,7 @@ button.ts-viajero .ts-nombre{font:600 var(--t3) var(--red);color:var(--titulo,#2
   .ts-tarima .ts-pedestal{grid-column:1/-1;justify-self:center;height:112px}
   .ts-tarima .ts-pedestal>*{transform:scale(.78);transform-origin:50% 0}
   .ts-lote-nombre{margin-top:var(--e2)}
-  .ts-lote-nombre small{display:inline;margin-left:var(--e1)}
+  .ts-lote-nombre small{display:inline-block;margin-left:var(--e1)}
   .ts-precio{margin:var(--e2) auto;padding-block:var(--e1)}
   .ts-postores{margin-bottom:var(--e2)}
   .ts-postores{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e1)}
