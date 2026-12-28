@@ -1,4 +1,5 @@
 /* «Hoy en Mitopía», lo primero de la portada: lo que tu partida tiene para ti en este momento. */
+import { senalDeLaCopa } from '../copa/en-el-mundo.js';
 import { preferencias } from '../cuenta/preferencias.js';
 import { cuantoFaltaHoy, loMirado } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
@@ -377,11 +378,11 @@ export function hoyEnMitopia() {
     return `<a class="hoy-tarjeta" data-que="${tarjeta.que}" href="${escapa(tarjeta.pagina)}">${signo(tarjeta.icono)}<span><em>${escapa(tarjeta.rotulo)}</em><b>${escapa(tarjeta.titulo)}</b><small>${escapa(tarjeta.detalle)}</small></span></a>`;
   }
 
-  /* El encabezado del recuadro: «Hoy en Mitopía», la fecha y, si hay, la fiesta del día. */
+  /* El encabezado del recuadro: «Hoy en Mitopía», la Copa mientras se anuncia, la fecha y, si hay, la fiesta del día. */
   function escribeElEncabezado(fiestas) {
     const hoy = new Date();
     const fecha = `${DIAS[hoy.getDay()]} ${hoy.getDate()} de ${MESES[hoy.getMonth()]}`;
-    return `<div class="hoy-cab"><p class="hoy-rotulo"><b>Hoy en Mitopía</b><span>${fecha}</span>${fiestas.length ? `<a href="noticias.html#fiestas">${escapa(fiestas[0])}</a>` : ''}</p></div>`;
+    return `<div class="hoy-cab"><p class="hoy-rotulo"><b>Hoy en Mitopía</b>${senalDeLaCopa()}<span>${fecha}</span>${fiestas.length ? `<a href="noticias.html#fiestas">${escapa(fiestas[0])}</a>` : ''}</p></div>`;
   }
 
   /* Tu Mitpet en grande y cómo está. Si anda de expedición, su retrato sale desvanecido. */
