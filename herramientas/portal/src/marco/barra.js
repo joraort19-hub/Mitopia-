@@ -10,6 +10,7 @@ import { busca, escapa, signo } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { QUIETO } from '../nucleo/pagina.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
+import { nombreQueSeToca } from '../viajeros/tarjeta.js';
 
 export function cambiaElSonido(datos) {
   partida.sound = datos.get('v') === '1';
@@ -127,5 +128,5 @@ function necesidadDeLaBarra(mitpet) {
 function barraConCuenta() {
   const mitpet = mitpetActivo();
   const falta = cuantoFaltaHoy();
-  return `${avatarDeLaBarra(mitpet)}<span class="quien">${emblemaDe()}<b>${escapa(nombreDeCuenta)}</b>${soyAdmin ? ' <span class="etiq rosa">JROV</span>' : ''}<br><small>Nivel ${partida.level} <span class="nivel"><i style="width:${Math.round((partida.xp / experienciaQuePide()) * 100)}%"></i></span></small></span>${necesidadDeLaBarra(mitpet)}<span class="esp"></span><a class="campana" href="diarias.html" title="Diarias pendientes" aria-label="Diarias pendientes: ${falta}">${signo('campana', 'g')}${falta ? `<b>${falta}</b>` : ''}</a>${relojDeLaBarra()}<a class="pildora" href="banco.html" title="Tus Mitopuntos"><span class="moneda"></span>${miles(partida.coins)}</a><a class="pildora" href="mochila.html" title="Mochila" aria-label="Mochila">${signo('mochila')}</a><a class="btn gris chico" href="ajustes.html?accion=salir">Salir</a>`;
+  return `${avatarDeLaBarra(mitpet)}<span class="quien">${emblemaDe()}<b>${nombreQueSeToca(nombreDeCuenta, cuentaId)}</b>${soyAdmin ? ' <span class="etiq rosa">JROV</span>' : ''}<br><small>Nivel ${partida.level} <span class="nivel"><i style="width:${Math.round((partida.xp / experienciaQuePide()) * 100)}%"></i></span></small></span>${necesidadDeLaBarra(mitpet)}<span class="esp"></span><a class="campana" href="diarias.html" title="Diarias pendientes" aria-label="Diarias pendientes: ${falta}">${signo('campana', 'g')}${falta ? `<b>${falta}</b>` : ''}</a>${relojDeLaBarra()}<a class="pildora" href="banco.html" title="Tus Mitopuntos"><span class="moneda"></span>${miles(partida.coins)}</a><a class="pildora" href="mochila.html" title="Mochila" aria-label="Mochila">${signo('mochila')}</a><a class="btn gris chico" href="ajustes.html?accion=salir">Salir</a>`;
 }

@@ -182,7 +182,7 @@ export function ponLaCredencial() {
     }
     pasCab.insertAdjacentHTML(
       'afterend',
-      `<p class="fila centro"><button type="button" class="btn chico azul" id="cred-btn">${signo('cuadro')} Descargar mi credencial</button></p>`,
+      `<p class="fila centro"><button type="button" class="btn chico azul" id="cred-btn">${signo('cuadro')} Descargar mi credencial</button> <button type="button" class="btn chico verde-b" data-vecino="${escapa(cuentaId)}">${signo('personas')} Ver mi tarjeta de viajero</button></p>`,
     );
     busca('#cred-btn').addEventListener('click', dibujaLaCredencial);
   }

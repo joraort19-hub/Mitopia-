@@ -3,6 +3,7 @@ import { enPalabras, laNube, llamaAlServidor } from './nube.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { horaEnFrase } from '../nucleo/tiempo.js';
 import { ventana } from '../nucleo/ventanas.js';
+import { nombreQueSeToca } from '../viajeros/tarjeta.js';
 
 /* ---------- chat del club ---------- */
 const MOTIVOS_DE_REPORTE = [
@@ -49,7 +50,7 @@ export function chatDelClub(box, ctx) {
       const elemento = document.createElement('li');
       elemento.className = `chat-m${uno.mio ? ' mio' : ''}${uno.oculto ? ' oculto' : ''}`;
       elemento.dataset.id = uno.id;
-      elemento.innerHTML = `<b>${escapa(uno.nick)}</b> <time>${escapa(horaEnFrase(uno.creado))}</time>${uno.oculto ? ' <small class="nota">(en revisión: lo reportaron y solo tú lo ves)</small>' : ''}<p>${escapa(laNube().amable(uno.texto, 200))}</p><span class="chat-acc">${uno.mio ? '<button type="button" class="chat-borra" aria-label="Borrar mi mensaje">Borrar</button>' : `<button type="button" class="chat-rep" aria-label="Reportar el mensaje de ${escapa(uno.nick)}">Reportar</button>`}</span>`;
+      elemento.innerHTML = `${nombreQueSeToca(uno.nick)} <time>${escapa(horaEnFrase(uno.creado))}</time>${uno.oculto ? ' <small class="nota">(en revisión: lo reportaron y solo tú lo ves)</small>' : ''}<p>${escapa(laNube().amable(uno.texto, 200))}</p><span class="chat-acc">${uno.mio ? '<button type="button" class="chat-borra" aria-label="Borrar mi mensaje">Borrar</button>' : `<button type="button" class="chat-rep" aria-label="Reportar el mensaje de ${escapa(uno.nick)}">Reportar</button>`}</span>`;
       chatLista.appendChild(elemento);
     });
     if (!busca('.chat-m', chatLista)) {

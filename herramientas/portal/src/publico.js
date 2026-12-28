@@ -1,5 +1,6 @@
 /* Lo que el portal les presta a los demás archivos del sitio (en-linea.js, tesoros/, secretos/, biblia.js, borrar-cuenta.js).
    Lo que no está aquí es de adentro y puede cambiar sin avisar. */
+import { medallonDeAvatar } from './cuenta/avatares.js';
 import { CUENTA } from './cuenta/cuentas.js';
 import { esAdmin, tieneLlaveDeMando } from './cuenta/sesion.js';
 import { libro } from './economia/libro.js';
@@ -9,6 +10,7 @@ import { avisoDeAccion, rincon } from './nucleo/avisos.js';
 import { escribePartidaDe, firmaDe, leePartidaDe } from './partida/almacen.js';
 import { icono } from './partida/objetos.js';
 import { vistaAlAbrir } from './partida/partida.js';
+import { loQueSeComparte } from './viajeros/tarjeta.js';
 
 export function publica() {
   /* Los objetos de colección con uso: la maleta de expedición, los sueños del Mitpet, los rincones donde despierta cada
@@ -54,6 +56,8 @@ export function publica() {
     ico: icono,
     existencias: piezasEnVenta,
     firma: firmaDe,
+    tarjeta: loQueSeComparte,
+    medallon: medallonDeAvatar,
     lee: function (id) {
       return leePartidaDe(id);
     },

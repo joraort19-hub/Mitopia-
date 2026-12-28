@@ -181,6 +181,7 @@
   function arranca(L, ses) {
     yo = { id: ses.user.id, nick: L.nick };
     var perfil = { id: yo.id, nick: L.nick, nivel: L.nivel, criatura: limpiaPet(L.pet), criaturas: L.criaturas, pagina: pagina().p };
+    if (M().tarjeta) perfil.tarjeta = M().tarjeta(L.datos);
     var firma = JSON.stringify(perfil), ult = lee("mitopia_nube_perfil") || {};
     var p1 = (ult.f === firma && Date.now() - (ult.t || 0) < 3e5) ? Promise.resolve() :
       cliente.from("perfiles").upsert(perfil, { onConflict: "id" }).then(function (r) {

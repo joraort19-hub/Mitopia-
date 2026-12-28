@@ -12,6 +12,7 @@ import { consulta } from '../nucleo/pagina.js';
 import { escribePartidaDe, leePartidaDe } from '../partida/almacen.js';
 import { llaveDePartida, partida, ponAlDia } from '../partida/partida.js';
 import { especieDeHoy } from '../partida/retirados.js';
+import { nombreQueSeToca } from '../viajeros/tarjeta.js';
 
 export function firma(datos) {
   const parte = String(datos.get('texto') || '')
@@ -69,7 +70,7 @@ export function pintaVecinos() {
           .map(clave => {
             const cuenta = lasCuentas[clave];
             const tabla = almacen.get(llaveDePartida(clave), null) || {};
-            return `<tr><td>${medallonDeAvatar((tabla.clasico || {}).avatar, 32, (tabla.clasico || {}).marco)} <b>${escapa(cuenta.nick)}</b>${clave === cuentaId ? ' <span class="etiq">tú</span>' : ''}</td><td>${MITOPIA_VOZ.diaCorto(cuenta.creado || 0)}</td><td class="n">${(tabla.pets || []).length}</td><td class="n">${tabla.level || 1}</td><td>${tabla.tienda ? `<a href="tienda.html?u=${encodeURIComponent(clave)}">${escapa(tabla.tienda.nombre)}</a>` : '—'}</td></tr>`;
+            return `<tr><td>${medallonDeAvatar((tabla.clasico || {}).avatar, 32, (tabla.clasico || {}).marco)} ${nombreQueSeToca(cuenta.nick, clave)}${clave === cuentaId ? ' <span class="etiq">tú</span>' : ''}</td><td>${MITOPIA_VOZ.diaCorto(cuenta.creado || 0)}</td><td class="n">${(tabla.pets || []).length}</td><td class="n">${tabla.level || 1}</td><td>${tabla.tienda ? `<a href="tienda.html?u=${encodeURIComponent(clave)}">${escapa(tabla.tienda.nombre)}</a>` : '—'}</td></tr>`;
           })
           .join('')}</table>`
       : '<p>No hay cuentas en este dispositivo.</p>';
@@ -88,7 +89,7 @@ export function pintaVisitas() {
         ? `<fieldset><legend>${signo('pluma')} Firma el libro</legend><form action="visitas.html" method="get"><input type="hidden" name="accion" value="firmar"><textarea name="texto" maxlength="200" required placeholder="¡Saluda a quien use Mitopía en este dispositivo!"></textarea><button class="verde-b">Firmar</button></form></fieldset>`
         : '<p><a href="entrar.html">Entra</a> para firmar el libro.</p>') +
       (visitas.length
-        ? `<div class="libro-abierto" id="libro">${visitas.map(visita => `<article>${firmante(visita)} <b>${escapa(visita.n)}</b> escribió:<br>${escapa(visita.x)}<br><small>${MITOPIA_VOZ.diaYHora(visita.t)}</small>${soyAdmin ? ` <a class="btn chico gris" href="visitas.html?accion=adm_borra_visita&t=${visita.t}">Borrar</a>` : ''}</article>`).join('')}</div>`
+        ? `<div class="libro-abierto" id="libro">${visitas.map(visita => `<article>${firmante(visita)} ${cuentas()[visita.u] ? nombreQueSeToca(visita.n, visita.u) : `<b>${escapa(visita.n)}</b>`} escribió:<br>${escapa(visita.x)}<br><small>${MITOPIA_VOZ.diaYHora(visita.t)}</small>${soyAdmin ? ` <a class="btn chico gris" href="visitas.html?accion=adm_borra_visita&t=${visita.t}">Borrar</a>` : ''}</article>`).join('')}</div>`
         : vacio('rulito', 2, 'Las páginas están en blanco. ¡Sé la primera persona en firmar!'));
   }
 }

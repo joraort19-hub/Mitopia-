@@ -88,6 +88,11 @@ function medallaConDibujo(nivel, src) {
   })}</span>`;
 }
 
+/** La medalla de un logro de la página Logros, por su lugar en la lista. */
+export function medallaDeLogro(indice, nivel) {
+  return medallaConDibujo(nivel, `${CARPETA}log-${LOGROS_CON_DIBUJO[indice]}.webp`);
+}
+
 function nivelDelElemento(elemento) {
   const halla = /\bt(-?\d)\b/.exec(elemento.className);
   if (halla) {
@@ -129,10 +134,7 @@ export function ponInsigniasEnLogros() {
   todos('.logro236', logrosDyn).forEach((elemento, indice) => {
     const medalla = busca('.medalla236', elemento);
     if (medalla && LOGROS_CON_DIBUJO[indice]) {
-      medalla.outerHTML = medallaConDibujo(
-        nivelDelElemento(medalla),
-        `${CARPETA}log-${LOGROS_CON_DIBUJO[indice]}.webp`,
-      );
+      medalla.outerHTML = medallaDeLogro(indice, nivelDelElemento(medalla));
     }
   });
   todos('.resumen236 .medalla236', logrosDyn).forEach(elemento => {

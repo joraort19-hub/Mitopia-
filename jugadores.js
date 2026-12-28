@@ -121,7 +121,7 @@
   /* ---------- perfil de otro jugador ---------- */
   function perfil(C, YO, id) {
     if (!/^[0-9a-f-]{36}$/i.test(id)) { raiz.appendChild(el("p", null, "Ese jugador no existe.")); return; }
-    C.from("perfiles").select("id,nick,nivel,criatura,criaturas,lema,visto,creado").eq("id", id).maybeSingle().then(oFalla(raiz, empieza)).then(function (r) {
+    C.from("perfiles").select("id,nick,nivel,criatura,criaturas,lema,visto,creado,tarjeta").eq("id", id).maybeSingle().then(oFalla(raiz, empieza)).then(function (r) {
       var p = r.data; if (!p) { caja("No encontré a ese jugador").appendChild(el("p", null, "Puede que haya cerrado su cuenta.")); return; }
       var soy = p.id === YO.id, enl = N.gente()[p.id];
       document.title = p.nick + " · Mitopía";
@@ -129,7 +129,8 @@
       var cab = caja(soy ? "Así te ven los demás" : "Perfil de " + p.nick), fila = el("div", "jug-perfil"); cab.appendChild(fila);
       var im = el("img"); im.alt = (p.criatura && p.criatura.name) || ""; im.width = 200; im.height = 200; N.retrato(p.criatura, im); fila.appendChild(im);
       var dd = el("div"); fila.appendChild(dd);
-      dd.appendChild(el("h3", null, p.nick)); dd.appendChild(el("p", null, "Nivel " + p.nivel + " · " + p.criaturas + (p.criaturas === 1 ? " Mitpet" : " Mitpets") + (p.criatura ? " · con " + p.criatura.name : "")));
+      var nom = el("h3", null, p.nick), tj = p.tarjeta || {}; nom.insertAdjacentHTML("afterbegin", window.MITOPIA_CLASICA.medallon(tj.avatar, 56, tj.marco));
+      dd.appendChild(nom); dd.appendChild(el("p", null, "Nivel " + p.nivel + " · " + p.criaturas + (p.criaturas === 1 ? " Mitpet" : " Mitpets") + (p.criatura ? " · con " + p.criatura.name : "")));
       dd.appendChild(el("p", "plz-nota", enl ? "🟢 En línea ahora: " + (enl.t || enl.p) : "Visto " + hace(p.visto) + " · en Mitopía desde el " + MITOPIA_VOZ.dia(p.creado)));
       if (p.lema) dd.appendChild(el("p", "jug-lema", "«" + N.amable(p.lema, 80) + "»"));
       if (soy) {

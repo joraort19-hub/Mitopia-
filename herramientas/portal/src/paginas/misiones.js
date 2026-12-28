@@ -265,7 +265,7 @@ const SELLOS_DE_VISITA = [
 ];
 
 /* Logros: [id, nombre, qué cuenta, icono, valor, [bronce, plata, oro]] */
-const LOGROS_POR_NIVEL = [
+export const LOGROS_POR_NIVEL = [
   [
     'comidas',
     'Buen diente',
@@ -381,7 +381,7 @@ const LOGROS_POR_NIVEL = [
   ],
 ];
 
-const NIVELES = ['Bronce', 'Plata', 'Oro'];
+export const NIVELES = ['Bronce', 'Plata', 'Oro'];
 const PREMIO_POR_NIVEL = [5000, 15000, 40000];
 const EXPERIENCIA_POR_NIVEL = [5, 10, 20];
 

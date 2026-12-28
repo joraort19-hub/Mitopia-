@@ -9,6 +9,7 @@ import { cuentaId } from '../cuenta/sesion.js';
 import { conectaConLaNube, llamaAlServidor } from '../enlinea/nube.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
+import { nombreQueSeToca } from '../viajeros/tarjeta.js';
 
 export function escalada() {
   const JUEGO = 'escalada';
@@ -51,7 +52,7 @@ export function escalada() {
     return cuantos === 1 ? '1 piso' : `${miles(cuantos)} pisos`;
   }
   function renglon(fila) {
-    return `<tr${fila.yo ? ' class="yo"' : ''}><td class="c">${MEDALLAS[fila.lugar] || fila.lugar}</td><td>${escapa(fila.nick)} <small class="nota">nivel ${miles(fila.nivel)}</small></td><td class="n">${miles(fila.pisos)}</td><td class="n">${miles(fila.puntos)}</td></tr>`;
+    return `<tr${fila.yo ? ' class="yo"' : ''}><td class="c">${MEDALLAS[fila.lugar] || fila.lugar}</td><td>${nombreQueSeToca(fila.nick)} <small class="nota">nivel ${miles(fila.nivel)}</small></td><td class="n">${miles(fila.pisos)}</td><td class="n">${miles(fila.puntos)}</td></tr>`;
   }
 
   /* La tabla del día como la manda el servidor: { dia, jugadores, tabla: [{ lugar, nick, nivel, puntos, pisos, yo }],

@@ -29,6 +29,7 @@ import { existeLaAccion, hazAccion, PAGINAS_SIN_CUENTA, pintaLaPagina } from './
 import { pideConfirmacion, ventanaDeCompra, ventanaDePedazo } from './ventanas.js';
 import { guardaLaPartida, leeLaPartida, partida } from '../partida/partida.js';
 import { tesorosYaPintaron } from '../tesoros/tesoros.js';
+import { atiendeLosNombres } from '../viajeros/tarjeta.js';
 
 export function arranca() {
   intenta(puertaDeAcciones);
@@ -265,6 +266,7 @@ function abreLaPagina() {
   }
   surtido.pinta();
   preparaLasTarjetas();
+  atiendeLosNombres();
   preparaLosMapas();
   pideConfirmacion();
   pintaLosRetratos();
