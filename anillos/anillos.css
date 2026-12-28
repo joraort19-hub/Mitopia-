@@ -1,0 +1,290 @@
+/* Mitopía · Los Anillos del Gran Árbol: el tronco, las pestañas, las huellas en los lugares y los corrillos de los mapas.
+   Usa las medidas y colores del portal (--t1…--t6, --e1…--e5, --titulo, --borde, --red, --sans…).
+   Fuente: herramientas/anillos/recursos/anillos/anillos.css */
+
+/* ---------- la hoja dorada ---------- */
+.an-hojita{display:block;width:100%;height:100%;overflow:visible}
+.an-limbo{fill:#ffc93c;stroke:#8a5a00;stroke-width:2.5;stroke-linejoin:round}
+.an-nervio{fill:none;stroke:#a86f00;stroke-width:2;stroke-linecap:round}
+
+/* ---------- el tronco ---------- */
+.an-tronco{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;gap:var(--e4);margin:0 0 var(--e3);padding:var(--e3) var(--e4) var(--e3) var(--e3);border:3px solid #8a5a00;border-radius:18px;color:#fff3d6;background:radial-gradient(circle at 26% 46%,#4d5b2b 0,#26331d 44%,#141c12 100%);box-shadow:inset 0 0 60px #0008,var(--sombra);overflow:hidden}
+.an-disco{position:relative;aspect-ratio:1;min-width:0}
+.an-disco canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.an-sube{position:absolute;bottom:-6%;width:7%;aspect-ratio:1;opacity:0;pointer-events:none;filter:drop-shadow(0 0 8px #ffd45eaa);animation:an-sube 15s linear infinite}
+.an-sube:nth-of-type(1){left:4%;animation-delay:-2s}
+.an-sube:nth-of-type(2){left:90%;width:5%;animation-delay:-8s;animation-duration:19s}
+.an-sube:nth-of-type(3){left:80%;width:4%;animation-delay:-13s;animation-duration:22s}
+@keyframes an-sube{0%{opacity:0;transform:translate(0,0) rotate(-10deg)}12%{opacity:.95}50%{transform:translate(70%,-650%) rotate(24deg)}88%{opacity:.95}100%{opacity:0;transform:translate(-30%,-1500%) rotate(-16deg)}}
+.an-ficha{min-width:0}
+.an-del-anillo{min-height:272px;display:flex;flex-direction:column;justify-content:center}
+.an-ficha p{margin:0 0 10px}
+.an-mini,.an-fecha{font:600 var(--t2)/1.3 var(--sans);color:#e5d6b2}
+.an-ficha h2{margin:0 0 4px;padding:0;border:0;background:none;box-shadow:none;font:600 1.35rem/1.2 var(--red);color:#ffe39a;text-align:left;text-shadow:0 2px 0 #0007;text-wrap:balance}
+.an-cronica{font:var(--t3)/1.5 var(--sans);text-wrap:pretty}
+.an-trajo{display:flex;flex-wrap:wrap;gap:4px 14px;font:var(--t2)/1.4 var(--sans);color:#e5d6b2}
+.an-trajo b{color:#ffd45e;font-size:var(--t3)}
+a.an-noticia{color:#ffd45e;font-weight:700}
+.an-nuevo{display:inline-block;padding:1px 8px;border-radius:99px;background:#ffd45e;color:#3a2300;font:700 var(--t1)/1.5 var(--sans);vertical-align:middle}
+.an-frase{min-height:210px;max-height:250px;overflow:hidden;font:500 1.12rem/1.55 var(--red);color:#fff3d6;-webkit-mask-image:linear-gradient(#0000,#000 26%);mask-image:linear-gradient(#0000,#000 26%);display:block;align-content:end}
+.an-frase span{animation:an-dicha 1.6s ease-out}
+@keyframes an-dicha{from{color:#ffd45e;text-shadow:0 0 16px #ffd45e;opacity:0}35%{opacity:1}}
+.an-recorre{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.an-recorre input{flex:1;min-width:0;height:44px;margin:0;padding:0;border:0;background:none;box-shadow:none;appearance:none;cursor:pointer}
+.an-recorre input::-webkit-slider-runnable-track{height:10px;border-radius:9px;border:1px solid #0008;background:linear-gradient(90deg,#6b3d1d,#c58a4c 70%,#ffd45e)}
+.an-recorre input::-moz-range-track{height:10px;border-radius:9px;border:1px solid #0008;background:linear-gradient(90deg,#6b3d1d,#c58a4c 70%,#ffd45e)}
+.an-recorre input::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;border:3px solid #8a5a00;background:radial-gradient(circle,#ffd45e 0 25%,#fff3d6 30% 48%,#ffd45e 52%)}
+.an-recorre input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:3px solid #8a5a00;background:radial-gradient(circle,#ffd45e 0 25%,#fff3d6 30% 48%,#ffd45e 52%)}
+.an-recorre input:focus-visible{outline:3px solid #ffd45e;outline-offset:2px;border-radius:12px}
+button.an-paso{flex:none;width:44px;height:44px;min-width:44px;margin:0;padding:0 0 4px;border:2px solid #8a5a00;border-radius:50%;background:#3a2517;background-image:none;color:#ffd45e;font:700 1.6rem/1 var(--sans);box-shadow:none;text-shadow:none}
+button.an-paso:disabled{opacity:.35}
+button.an-escucha{min-height:44px;display:inline-flex;align-items:center;gap:8px}
+
+/* ---------- las pestañas ---------- */
+.an-pestanas{display:flex;gap:6px;margin:0 0 var(--e3);padding:6px;border:2px solid var(--borde2);border-radius:16px;background:var(--tarjeta);scroll-margin-top:12px}
+.an-pestana{flex:1 1 auto;display:grid;place-items:center;min-height:44px;padding:4px 10px;border-radius:11px;color:var(--texto);font:600 var(--t3)/1.1 var(--red);text-decoration:none;text-align:center}
+.an-pestana:hover{background:#0000000f}
+.an-pestana[aria-current]{background:var(--titulo,#6f4d20);color:#fff}
+.an-panel{min-height:420px}
+.an-panel>:first-child{margin-top:0}
+h2.an-sub{margin:var(--e4) 0 var(--e2);font:600 1.2rem/1.2 var(--red);color:var(--titulo);text-align:left}
+
+/* ---------- quien habla ---------- */
+.an-cara{flex:none;border-radius:50%;border:3px solid #e2b33c;background:#fff6d8;box-shadow:0 0 0 1px #8a5a00,0 2px 6px #0003;object-fit:cover}
+.an-rulito{object-position:50% 0;background:linear-gradient(#cfeeb0,#fff6d8)}
+.an-dice{display:flex;align-items:flex-start;gap:var(--e3);margin:0 0 var(--e3)}
+.an-globo{position:relative;flex:1;min-width:0;padding:12px 16px;border:2px solid #e2cf9f;border-radius:4px 18px 18px 18px;background:#fffdf4;color:#3b2a18;font:var(--t3)/1.55 var(--sans)}
+.an-globo p{margin:0 0 10px;max-width:70ch}
+.an-globo p:last-child{margin-bottom:0}
+.an-globo>b{display:block;margin:0 0 4px;font:600 var(--t3) var(--red);color:#7a4a00}
+.an-globo a{color:#7a3d00;font-weight:700}
+.an-nota{font:var(--t2)/1.45 var(--sans);color:#6a5847}
+.an-botones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:var(--e3) 0 0}
+.an-botones .btn,.an-botones button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding-inline:18px;margin:0}
+.an-marca{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px dashed #cbb68a;background:#f7eed8;color:#6d5320;font:600 var(--t3)/1 var(--red)}
+.an-moneda{flex:none;display:inline-block;width:34px;height:34px;background:var(--mon) center/contain no-repeat}
+.an-ganado{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 var(--e3);padding:8px 14px;border-radius:14px;background:#fff3cd;color:#4a2f06;font:var(--t2)/1.35 var(--sans);animation:an-llega .5s cubic-bezier(.2,.9,.3,1.3)}
+.an-ganado b{font:600 var(--t3) var(--red)}
+.an-ganado .icono,.an-ganado img{vertical-align:middle}
+@keyframes an-llega{from{opacity:0;transform:scale(.85)}}
+
+/* ---------- hoy ---------- */
+.an-vivo ul,.an-viene,.an-temas,.an-cuentas,.an-cabos,.an-escritos,.an-huellas,.an-versiones,.an-leyendas,.an-lista-de-anillos,.an-orden{list-style:none;margin:0;padding:0}
+.an-vivo li{position:relative;padding:8px 0 8px 24px;font:var(--t3)/1.45 var(--sans)}
+.an-vivo li:before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;background:#c9b07a}
+.an-vivo li:after{content:"";position:absolute;left:8px;top:26px;bottom:-14px;width:1px;background:#c9b07a88}
+.an-vivo li:last-child:after{display:none}
+.an-vivo li:first-child:before{background:#3faa2a;box-shadow:0 0 0 4px #3faa2a33;animation:an-late 2s ease-in-out infinite}
+.an-vivo small{white-space:nowrap;color:#6a5847}
+@keyframes an-late{50%{box-shadow:0 0 0 8px #3faa2a00}}
+.an-temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.an-temas li{display:flex}
+a.an-tema{flex:1;display:flex;align-items:center;gap:12px;min-width:0;padding:10px 12px;border:2px solid #e2cf9f;border-radius:14px;background:#fffdf4;color:#3b2a18;text-decoration:none}
+a.an-tema:hover{border-color:var(--titulo)}
+.an-tema .ic{flex:none;font-size:30px}
+.an-tema b{display:block;font:600 var(--t3)/1.25 var(--red)}
+.an-tema small{display:block;font:var(--t2)/1.35 var(--sans);color:#6a5847}
+.an-tema.an-hecho{background:#f1f6e6;border-color:#c9d8ad}
+.an-viene li{padding:6px 0}
+
+/* ---------- el gran misterio ---------- */
+.an-saga{margin:0 0 var(--e3);text-align:center}
+.an-saga h2{margin:0;font:600 1.6rem/1.2 var(--red);color:var(--titulo)}
+.an-saga p{margin:4px 0 12px}
+.an-avance{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
+.an-avance li{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px dashed #b99f6b;background:#f7eed8;color:#6d5320;font:600 var(--t3)/1 var(--red)}
+.an-avance .an-resuelto{padding:7px;border:2px solid #8a5a00;background:#fff3cd}
+.an-avance .an-abierto{border:3px solid #8a5a00;background:#ffd45e;color:#3a2300}
+.an-avance .an-lejos{opacity:.65}
+h3.an-paso-del-caso{margin:var(--e4) 0 var(--e2);font:600 1.1rem/1.2 var(--red);color:#7a4a00;text-align:left}
+h3.an-paso-del-caso small{font:600 var(--t2) var(--sans);opacity:.85}
+.an-huellas{display:grid;gap:10px}
+.an-huellas li{display:flex;align-items:flex-start;gap:12px;padding:12px;border:2px solid #e2b33c;border-radius:14px;background:#fff8dc;color:#3b2a18}
+.an-huellas .an-falta{border:2px dashed #cbb68a;background:#fffdf4}
+.an-huellas li>:last-child{flex:1;min-width:0}
+.an-huellas li:not(.an-falta) .an-marca{border:0;background:none;padding:3px}
+.an-huellas p{margin:0 0 6px}
+.an-huellas .an-donde-es{margin:0}
+.an-huellas summary{min-height:34px;display:list-item;align-content:center;cursor:pointer}
+.an-huellas summary b{font:600 var(--t3) var(--red)}
+.an-huellas details p{margin:8px 0 0}
+.an-donde-es a{display:inline-flex;align-items:center;min-height:36px;font-weight:700;color:#7a3d00}
+.an-donde-es a[hidden]{display:none}
+button.an-liga{min-height:36px;margin:0;padding:0;border:0;background:none;box-shadow:none;color:#7a3d00;font:700 var(--t2) var(--sans);text-decoration:underline;text-shadow:none}
+.an-dicho{padding:0 5px;border-radius:6px;background:#ffe07a;color:#3a2300;font-weight:700}
+.an-la-frase{margin:0 0 var(--e3);font:500 1.08rem/2.3 var(--red);color:var(--texto);text-wrap:pretty}
+.an-la-frase.an-lista{padding:12px 16px;border-left:4px solid #e2b33c;border-radius:0 12px 12px 0;background:#fff3cd;color:#4a2f06;line-height:1.5}
+button.an-hueco{display:inline-block;min-width:92px;min-height:38px;margin:0 2px;padding:2px 12px;border:2px dashed #b98a2e;border-radius:10px;background:#fffdf4;background-image:none;box-shadow:inset 0 2px 5px #0001;color:#4a2f06;font:600 var(--t3)/1.2 var(--red);text-shadow:none;vertical-align:middle}
+button.an-hueco.an-lleno{border-style:solid;background:#ffe07a}
+.an-palabras{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 var(--e2)}
+.an-palabras button{min-height:44px;margin:0;padding:4px 16px;border:2px solid #8a5a00;border-radius:99px;background:linear-gradient(#fffdf2,#ffe9a8);color:#4a2f06;font:600 var(--t3)/1.15 var(--red);text-shadow:none;box-shadow:0 2px 0 #8a5a00}
+.an-palabras button:disabled{opacity:.3;box-shadow:none}
+.an-orden{display:grid;gap:8px;margin:0 0 var(--e3)}
+.an-orden button{width:100%;min-height:52px;display:flex;align-items:center;gap:12px;margin:0;padding:8px 14px;border:2px solid #e2cf9f;border-radius:14px;background:#fffdf4;background-image:none;box-shadow:none;color:#3b2a18;font:var(--t3)/1.35 var(--sans);text-align:left;text-shadow:none}
+.an-orden button[aria-pressed=true]{border-color:#8a5a00;background:#fff3cd}
+.an-orden button[aria-pressed=true] .an-marca{border:2px solid #8a5a00;background:#ffd45e;color:#3a2300}
+.an-opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 var(--e3)}
+.an-opciones button{min-height:52px;margin:0;padding:8px 14px;border:2px solid #8a5a00;border-radius:14px;background:linear-gradient(#fffdf2,#ffedbb);color:#4a2f06;font:600 var(--t3)/1.25 var(--red);text-shadow:none;box-shadow:0 2px 0 #8a5a00}
+.an-opciones button[aria-pressed=true]{background:#ffd45e}
+.an-cabo{margin:var(--e3) 0;padding:12px 16px;border:2px dashed #7d6bb5;border-radius:14px;background:#f4f0ff;color:#372a63;font:var(--t3)/1.5 var(--sans)}
+.an-panel details>summary{cursor:pointer}
+details.caja>summary{padding:12px 16px;font:600 var(--t4)/1.25 var(--red);color:var(--titulo)}
+details.caja[open]>summary{border-bottom:2px solid var(--borde2)}
+.an-repaso summary{min-height:36px;align-content:center;font:600 var(--t3) var(--red);color:#7a4a00}
+
+/* ---------- la escritura de ramas ---------- */
+.an-ramas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 26px;margin:0 0 var(--e2)}
+.an-palabra-de-ramas{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.an-runa,button.an-runa{display:flex;flex-direction:column;align-items:center;gap:2px;width:46px;min-width:0;margin:0;padding:6px 2px 4px;border:2px solid #0000;border-radius:10px;background:#efe2c4;background-image:none;box-shadow:none;color:#4a2f06;text-shadow:none}
+button.an-runa{border-color:#b98a2e;background:#fffdf4;cursor:pointer}
+button.an-runa.an-tocada{border-color:#7a3d00;background:#ffe07a}
+.an-runa b{font:700 var(--t3)/1.2 var(--red);color:#7a5a24}
+.an-sabida b{color:#2d6a1f}
+.an-letra{display:block;width:34px;height:50px;fill:none;stroke:#5a3517;stroke-width:3.6;stroke-linecap:round;overflow:visible}
+.an-tallo{stroke-width:4.6}
+.an-hoja{fill:#6fae3b;stroke:#3f7a22;stroke-width:1.4}
+.an-donde{margin:0 0 var(--e2);text-align:center;font:var(--t2)/1.4 var(--sans);color:#6a5847}
+.an-traducido{margin:0 0 var(--e2);text-align:center;font:600 1.35rem/1.25 var(--red);color:#7a4a00}
+.an-escrito{margin:var(--e3) 0;padding:var(--e3) 12px;border:2px solid #e2cf9f;border-radius:16px;background:#fbf3e0}
+.an-teclas{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 var(--e2)}
+.an-teclas button{width:42px;min-width:0;height:44px;margin:0;padding:0;border:2px solid #8a5a00;border-radius:10px;background:#fffdf2;background-image:none;box-shadow:none;color:#4a2f06;font:700 var(--t3)/1 var(--red);text-shadow:none}
+.an-teclas button:disabled{opacity:.28}
+
+/* ---------- las leyendas ---------- */
+.an-leyendas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:0 0 var(--e3)}
+.an-leyendas li{display:flex}
+.an-leyenda,button.an-leyenda{flex:1;width:100%;display:flex;align-items:center;gap:14px;min-width:0;margin:0;padding:12px;border:2px solid #b98a2e;border-radius:16px;background:linear-gradient(#fffdf4,#fdf0cc);box-shadow:var(--sombra);color:#3b2a18;text-align:left;text-shadow:none;font:var(--t2)/1.35 var(--sans)}
+.an-leyenda>span{min-width:0}
+.an-leyenda b{display:block;font:600 var(--t3)/1.25 var(--red)}
+.an-leyenda small{display:block;color:#6a5847}
+.an-leyenda .an-ramas{justify-content:flex-start;gap:4px;margin:6px 0 0}
+.an-leyenda .an-runa{width:32px;padding:3px 0 1px}
+.an-leyenda .an-letra{width:22px;height:32px}
+.an-leyenda .an-runa b{font-size:var(--t2)}
+.an-cerrada{border-style:dashed;border-color:#cbb68a;background:#f7eed8;box-shadow:none}
+.an-cerrada img{opacity:.55}
+.an-leida{border-color:#8fae66;background:linear-gradient(#fdfff6,#eef6dc)}
+.an-guarda{margin-top:4px;font-weight:700}
+.an-la-oculta{border-color:#ffd45e;color:#fff3d6;background:radial-gradient(circle at 20% 50%,#4d5b2b,#1b2616)}
+.an-la-oculta small{color:#e5d6b2}
+
+/* ---------- los rumores ---------- */
+.an-rumores{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0 var(--e3);align-items:start}
+.an-rumor .in>p{margin:0 0 10px}
+.an-versiones{display:grid;gap:10px;margin:0 0 var(--e3)}
+.an-versiones li{display:flex;align-items:flex-start;gap:10px}
+.an-versiones p{flex:1;margin:0;padding:8px 12px;border-radius:4px 14px 14px 14px;background:#fff8e3;color:#3b2a18;font:var(--t2)/1.45 var(--sans)}
+.an-versiones p b{font:600 var(--t2) var(--red);color:#7a4a00}
+.an-versiones small{color:#6a5847}
+.an-por-oir .an-marca{margin-left:8px}
+.an-por-oir p{background:none;border:2px dashed #cbb68a}
+.an-por-oir a{display:inline-block;padding:4px 0;font-weight:700;color:#7a3d00}
+.an-rumor .an-opciones{grid-template-columns:1fr;gap:8px}
+.an-rumor .an-opciones button{min-height:44px;font-size:var(--t2);text-align:left}
+
+/* ---------- el árbol y el cuaderno ---------- */
+.an-frase-entera{max-width:none!important;margin:var(--e3) 0;font:500 1.15rem/1.7 var(--red)}
+.an-frase-entera button{display:inline;min-height:0;margin:0;padding:2px 1px;border:0;border-radius:5px;background:none;box-shadow:none;color:inherit;font:inherit;text-shadow:none}
+.an-frase-entera button:hover{background:#ffe07a;color:#3a2300}
+.an-frase-entera .an-la-nueva{padding:2px 7px;background:#ffd45e;color:#3a2300}
+.an-lista-de-anillos{display:grid;gap:4px}
+.an-lista-de-anillos button{width:100%;display:flex;align-items:flex-start;gap:12px;margin:0;padding:10px 8px;border:0;border-radius:12px;background:none;box-shadow:none;color:var(--texto);font:var(--t2)/1.45 var(--sans);text-align:left;text-shadow:none}
+.an-lista-de-anillos button:hover{background:#0000000d}
+.an-lista-de-anillos button>span:last-child{flex:1;min-width:0}
+.an-lista-de-anillos b{display:block;font:600 var(--t3)/1.25 var(--red)}
+.an-lista-de-anillos small{display:block;margin:0 0 3px;opacity:.8}
+.an-cuentas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.an-cuentas a{display:block;height:100%;padding:12px;border:2px solid #e2cf9f;border-radius:14px;background:#fffdf4;color:#3b2a18;text-align:center;text-decoration:none}
+.an-cuentas b{display:block;font:600 1.8rem/1.1 var(--red);color:#7a4a00}
+.an-cuentas b small{font-size:var(--t2)}
+.an-cuentas span{display:block;margin:4px 0 8px;font:var(--t2)/1.3 var(--sans)}
+.an-cuentas i{display:block;height:8px;border-radius:9px;background:linear-gradient(#e0a800,#e0a800) 0/var(--an-va) 100% no-repeat,#0000001c}
+.an-cabos{display:grid;gap:10px}
+.an-cabos li{padding:10px 14px;border:2px dashed #7d6bb5;border-radius:14px;background:#f4f0ff;color:#372a63}
+.an-cabos p{margin:0 0 2px;font:500 var(--t3)/1.4 var(--red)}
+.an-cabos small{opacity:.85}
+.an-escritos{display:grid;gap:8px}
+.an-escritos b{font:600 var(--t4) var(--red)}
+
+/* ---------- las ventanas ---------- */
+.an-ventana{width:min(620px,calc(100vw - 24px));max-width:none;max-height:min(86dvh,820px);margin:auto;padding:0;border:3px solid #8a5a00;border-radius:20px;background:#fffaf0;color:#3b2a18;box-shadow:0 18px 50px #0008;font:var(--t3)/1.55 var(--sans);overflow:hidden}
+.an-ventana[open]{display:flex;animation:an-llega .28s cubic-bezier(.2,.9,.3,1.15)}
+.an-ventana::backdrop{background:#141c12cc}
+.an-dentro{flex:1;min-width:0;padding:22px 22px 24px;overflow:auto;overscroll-behavior:contain}
+.an-ventana h3{margin:0 44px var(--e3) 0;font:600 1.35rem/1.2 var(--red);color:#7a4a00;text-align:left}
+.an-ventana p{margin:0 0 12px}
+button.an-cierra{position:absolute;z-index:2;top:10px;right:10px;width:44px;height:44px;min-width:44px;margin:0;padding:0;border-radius:50%;display:grid;place-items:center}
+.an-lectura{width:min(720px,calc(100vw - 24px))}
+.an-lectura .an-globo{font-size:1.02rem;line-height:1.65}
+.an-que-crees{padding:var(--e2) 0 0}
+.an-huella-ventana .an-dentro{padding-top:0;text-align:left}
+.an-lente{width:min(250px,62vw);aspect-ratio:1;margin:20px auto var(--e3);border:6px solid #8a5a00;border-radius:50%;background:#26331d center/cover no-repeat;box-shadow:0 0 0 3px #ffd45e,inset 0 0 34px #0007,0 8px 22px #0005}
+.an-sin-dibujo{display:grid;place-items:center;padding:56px}
+
+/* ---------- la huella en la ilustración de un lugar ---------- */
+main .escena22.an-con-hoja{position:relative}
+button.an-huella{position:absolute;z-index:4;width:56px;height:56px;min-width:0;margin:0;padding:12px;border:0;border-radius:50%;background:none;box-shadow:none;transform:translate(-50%,-50%);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.an-huella .an-hojita{filter:drop-shadow(0 0 2px #3a2300) drop-shadow(0 0 7px #ffe07a);animation:an-asoma 5s ease-in-out infinite}
+@keyframes an-asoma{0%{transform:translateY(30%) rotate(-14deg) scale(.7);opacity:0}25%{opacity:1}60%{transform:translateY(-22%) rotate(16deg) scale(1)}85%{opacity:1}100%{transform:translateY(-70%) rotate(-6deg) scale(.85);opacity:0}}
+button.an-huella:hover,button.an-huella:focus-visible{background:radial-gradient(circle,#ffe07a99,#ffe07a00 70%)}
+.an-huella.an-ya .an-hojita{animation:none;opacity:.85;filter:grayscale(.45) drop-shadow(0 0 2px #3a2300)}
+#undecimo-asiento{position:relative}
+#undecimo-asiento>.an-huella{top:0;right:-10px;transform:none}
+
+/* ---------- los mapas: el corrillo y la hoja del río ---------- */
+button.an-corrillo{position:absolute;z-index:6;width:clamp(44px,7%,62px);height:auto;aspect-ratio:1;min-width:0;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;transform:translate(-50%,-100%);cursor:pointer}
+.an-corrillo .an-cara{display:block;width:100%;height:100%;animation:an-cuchichea 3.4s ease-in-out infinite}
+.an-corrillo span{position:absolute;left:62%;bottom:88%;padding:2px 9px;border:2px solid #7a3d00;border-radius:12px 12px 12px 2px;background:#fffdf6;color:#5a2d00;font:700 12px/1.4 var(--red);white-space:nowrap;text-shadow:none}
+@keyframes an-cuchichea{0%,70%,100%{transform:none}76%{transform:rotate(-7deg)}82%{transform:rotate(7deg)}88%{transform:rotate(-4deg)}}
+button.an-corrillo:hover .an-cara,button.an-corrillo:focus-visible .an-cara{box-shadow:0 0 0 4px #ffd45e,0 0 16px #ffd45e}
+.an-hoja-del-rio{position:absolute;z-index:5;width:clamp(44px,5.4%,52px);aspect-ratio:1;padding:9px;transform:translate(-50%,-50%)}
+.an-hoja-del-rio .an-hojita{filter:drop-shadow(0 0 2px #3a2300) drop-shadow(0 0 8px #ffe07a);animation:an-del-rio 7s ease-in-out infinite}
+@keyframes an-del-rio{0%{transform:translateY(40%) rotate(-12deg) scale(.55);opacity:0}15%{opacity:1}50%{transform:translate(35%,-130%) rotate(22deg)}85%{opacity:1}100%{transform:translate(-10%,-330%) rotate(-10deg) scale(.8);opacity:0}}
+
+/* ---------- el renglón «Ahora mismo» ---------- */
+.an-franja{min-height:46px}
+.an-franja>span{flex:1 1 220px;min-width:0}
+.an-franja small{white-space:nowrap}
+
+/* ---------- pantallas angostas ---------- */
+@media (max-width:760px){
+  .an-tronco{grid-template-columns:minmax(0,1fr);gap:var(--e2);padding:12px 14px 16px}
+  .an-disco{width:min(100%,350px);margin:0 auto}
+  .an-del-anillo{min-height:236px}
+  .an-frase{min-height:170px;max-height:190px}
+  .an-escucha{width:100%;justify-content:center}
+  .an-pestanas{display:grid;grid-template-columns:repeat(3,1fr)}
+  .an-dice{gap:10px}
+  .an-dice>.an-cara{width:52px;height:52px}
+  .an-rumores,.an-temas,.an-leyendas{grid-template-columns:minmax(0,1fr)}
+  .an-dentro{padding:18px 16px 20px}
+  .an-runa,button.an-runa{width:44px}
+  .an-corrillo span{font-size:11px;padding:1px 7px}
+}
+
+/* ---------- de noche ---------- */
+html.noche :is(.an-globo,.an-tema,.an-orden button,.an-cuentas a,.an-huellas .an-falta,.an-escrito){background:#2a2450;border-color:#5a4f94;color:#efeaff}
+html.noche .an-globo>b,html.noche .an-traducido,html.noche .an-cuentas b{color:#ffe39a}
+html.noche :is(.an-globo a,.an-donde-es a,button.an-liga,.an-por-oir a,h3.an-paso-del-caso,.an-repaso summary){color:#ffd98a}
+html.noche :is(.an-nota,.an-donde,.an-tema small,.an-vivo small,.an-versiones small){color:#cfc4f2}
+html.noche .an-huellas li:not(.an-falta){background:#3a2f5e;border-color:#e2b33c;color:#efeaff}
+html.noche .an-versiones p{background:#332b60;color:#efeaff}
+html.noche .an-versiones p b{color:#ffe39a}
+html.noche .an-por-oir p{background:none;border-color:#5a4f94}
+html.noche .an-marca{background:#1d1838;border-color:#7d70bd;color:#efeaff}
+html.noche .an-huellas li:not(.an-falta) .an-marca{background:none}
+html.noche .an-tema.an-hecho{background:#26364a;border-color:#4a6a72}
+html.noche :is(.an-cabo,.an-cabos li){background:#2b2258;border-color:#8f7ee0;color:#e6deff}
+html.noche .an-orden button[aria-pressed=true]{background:#4a3a2a;border-color:#e2b33c}
+html.noche .an-pestana:hover,html.noche .an-lista-de-anillos button:hover{background:#ffffff14}
+html.noche .an-pestana[aria-current]{background:#ffd45e;color:#3a2300}
+html.noche .an-panel h2.an-sub,html.noche .an-saga h2,html.noche details.caja>summary{color:#ffe39a}
+html.noche .an-ventana{background:#241f45;color:#efeaff;border-color:#8a7cff}
+html.noche .an-ventana h3{color:#ffe39a}
+
+@media (prefers-reduced-motion:reduce){
+  .an-sube{display:none}
+  .an-huella .an-hojita,.an-hoja-del-rio .an-hojita,.an-corrillo .an-cara,.an-vivo li:first-child:before,.an-ganado,.an-ventana[open],.an-frase span{animation:none}
+}
+html.quieto .an-sube{display:none}
+html.quieto :is(.an-huella .an-hojita,.an-hoja-del-rio .an-hojita,.an-corrillo .an-cara,.an-vivo li:first-child:before,.an-ganado,.an-ventana[open],.an-frase span){animation:none}

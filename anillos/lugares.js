@@ -1,0 +1,314 @@
+// ARCHIVO GENERADO al cerrar cada versión (herramientas/paquetes/pasos/anillos.py). Los lugares que se nombran.
+
+export const LUGARES = {
+ "arbol": {
+  "tierra": "isla",
+  "nombre": "Dentro del Gran Árbol",
+  "pagina": "arbol.html"
+ },
+ "aurora-calendario-de-adviento": {
+  "tierra": "aurora",
+  "nombre": "Calendario de adviento",
+  "pagina": "adviento.html?en=aurora-calendario-de-adviento"
+ },
+ "aurora-chocolateria-alpina": {
+  "tierra": "aurora",
+  "nombre": "Chocolatería alpina",
+  "pagina": "cocina.html?en=aurora-chocolateria-alpina"
+ },
+ "aurora-mirador-de-auroras": {
+  "tierra": "aurora",
+  "nombre": "Mirador de auroras",
+  "pagina": "cielo.html?en=aurora-mirador-de-auroras"
+ },
+ "aurora-neveria-copo-dulce": {
+  "tierra": "aurora",
+  "nombre": "Nevería Copo Dulce",
+  "pagina": "puesto.html?en=aurora-neveria-copo-dulce"
+ },
+ "aurora-ropa-de-invierno": {
+  "tierra": "aurora",
+  "nombre": "Tienda de Ropa de invierno",
+  "pagina": "puesto.html?en=aurora-ropa-de-invierno"
+ },
+ "banco": {
+  "tierra": "isla",
+  "nombre": "Banco",
+  "pagina": "banco.html"
+ },
+ "bazar": {
+  "tierra": "isla",
+  "nombre": "Bazar",
+  "pagina": "bazar.html"
+ },
+ "biblioteca": {
+  "tierra": "isla",
+  "nombre": "Librería",
+  "pagina": "biblioteca.html"
+ },
+ "caldera-cafe-de-lava": {
+  "tierra": "caldera",
+  "nombre": "Café de lava",
+  "pagina": "comedor.html?en=caldera-cafe-de-lava"
+ },
+ "caldera-estacion-de-vapor": {
+  "tierra": "caldera",
+  "nombre": "Estación de vapor",
+  "pagina": "mapa.html?en=caldera-estacion-de-vapor"
+ },
+ "caldera-faroles-de-chispa": {
+  "tierra": "caldera",
+  "nombre": "Faroles de Chispa",
+  "pagina": "puesto.html?en=caldera-faroles-de-chispa"
+ },
+ "caldera-fonda-del-fogon": {
+  "tierra": "caldera",
+  "nombre": "Fonda del Fogón",
+  "pagina": "puesto.html?en=caldera-fonda-del-fogon"
+ },
+ "caldera-grutas-de-cuarzo": {
+  "tierra": "caldera",
+  "nombre": "Grutas de cuarzo",
+  "pagina": "caja-fuerte.html?en=caldera-grutas-de-cuarzo"
+ },
+ "caldera-taller-del-hojalatero": {
+  "tierra": "caldera",
+  "nombre": "Taller del Hojalatero",
+  "pagina": "puesto.html?en=caldera-taller-del-hojalatero"
+ },
+ "cempasuchil-casa-chueca": {
+  "tierra": "cempasuchil",
+  "nombre": "Casa Chueca",
+  "pagina": "juegos.html?en=cempasuchil-casa-chueca"
+ },
+ "cempasuchil-observatorio-de-la-luna": {
+  "tierra": "cempasuchil",
+  "nombre": "Observatorio de la Luna",
+  "pagina": "cielo.html?en=cempasuchil-observatorio-de-la-luna"
+ },
+ "cempasuchil-panaderia-calabaza": {
+  "tierra": "cempasuchil",
+  "nombre": "Panadería Calabaza",
+  "pagina": "pan.html?en=cempasuchil-panaderia-calabaza"
+ },
+ "cempasuchil-panteon-de-las-ofrendas": {
+  "tierra": "cempasuchil",
+  "nombre": "Panteón de las ofrendas",
+  "pagina": "donaciones.html?en=cempasuchil-panteon-de-las-ofrendas"
+ },
+ "cempasuchil-tianguis-de-la-ofrenda": {
+  "tierra": "cempasuchil",
+  "nombre": "Tianguis de la Ofrenda",
+  "pagina": "puesto.html?en=cempasuchil-tianguis-de-la-ofrenda"
+ },
+ "cielo": {
+  "tierra": "isla",
+  "nombre": "Cielo de constelaciones",
+  "pagina": "cielo.html"
+ },
+ "cocina": {
+  "tierra": "isla",
+  "nombre": "Cafetería",
+  "pagina": "cocina.html"
+ },
+ "coralina-acuario-de-perlas": {
+  "tierra": "coralina",
+  "nombre": "Acuario de perlas",
+  "pagina": "galeria.html?en=coralina-acuario-de-perlas"
+ },
+ "coralina-baul-de-las-mareas": {
+  "tierra": "coralina",
+  "nombre": "Baúl de las mareas",
+  "pagina": "curiosidades.html?en=coralina-baul-de-las-mareas"
+ },
+ "coralina-biblioteca-coralina": {
+  "tierra": "coralina",
+  "nombre": "Biblioteca coralina",
+  "pagina": "biblioteca.html?en=coralina-biblioteca-coralina"
+ },
+ "coralina-casitas-de-concha": {
+  "tierra": "coralina",
+  "nombre": "Casitas de concha",
+  "pagina": "casa.html?en=coralina-casitas-de-concha"
+ },
+ "coralina-fonda-de-las-algas": {
+  "tierra": "coralina",
+  "nombre": "Fonda de las algas",
+  "pagina": "sopa.html?en=coralina-fonda-de-las-algas"
+ },
+ "coralina-refugio-del-arrecife": {
+  "tierra": "coralina",
+  "nombre": "Refugio del arrecife",
+  "pagina": "adoptar.html?en=coralina-refugio-del-arrecife"
+ },
+ "coralina-taller-submarino": {
+  "tierra": "coralina",
+  "nombre": "Taller submarino",
+  "pagina": "puesto.html?en=coralina-taller-submarino"
+ },
+ "criaturas": {
+  "tierra": "isla",
+  "nombre": "Hotel",
+  "pagina": "criaturas.html"
+ },
+ "draco-barrio-de-las-gargolas": {
+  "tierra": "draco",
+  "nombre": "Barrio de las Gárgolas",
+  "pagina": "vecinos.html?en=draco-barrio-de-las-gargolas"
+ },
+ "draco-capilla-de-los-vitrales": {
+  "tierra": "draco",
+  "nombre": "Capilla de los Vitrales",
+  "pagina": "album.html?en=draco-capilla-de-los-vitrales"
+ },
+ "draco-estudio-del-pintor": {
+  "tierra": "draco",
+  "nombre": "Estudio del Pintor",
+  "pagina": "colorear.html?en=draco-estudio-del-pintor"
+ },
+ "draco-forja-de-cristales": {
+  "tierra": "draco",
+  "nombre": "Forja de cristales",
+  "pagina": "puesto.html?en=draco-forja-de-cristales"
+ },
+ "draco-puerto-de-dirigibles": {
+  "tierra": "draco",
+  "nombre": "Puerto de dirigibles",
+  "pagina": "mapa.html?en=draco-puerto-de-dirigibles"
+ },
+ "dulce-castillo-de-azucar": {
+  "tierra": "dulce",
+  "nombre": "Castillo de Azúcar",
+  "pagina": "juegos.html?en=dulce-castillo-de-azucar"
+ },
+ "dulce-fabrica-de-caramelos": {
+  "tierra": "dulce",
+  "nombre": "Fábrica de caramelos",
+  "pagina": "cocina.html?en=dulce-fabrica-de-caramelos"
+ },
+ "dulce-heladeria-nube": {
+  "tierra": "dulce",
+  "nombre": "Heladería Nube",
+  "pagina": "comedor.html?en=dulce-heladeria-nube"
+ },
+ "dulce-villa-dulce": {
+  "tierra": "dulce",
+  "nombre": "Pastelería de Villa Dulce",
+  "pagina": "pastel.html?en=dulce-villa-dulce"
+ },
+ "estadio": {
+  "tierra": "isla",
+  "nombre": "Estadio del Gran Árbol",
+  "pagina": "estadio.html"
+ },
+ "heroes-faro-del-puerto": {
+  "tierra": "heroes",
+  "nombre": "Faro del Puerto",
+  "pagina": "mapa.html?en=heroes-faro-del-puerto"
+ },
+ "heroes-huerto-de-olivos": {
+  "tierra": "heroes",
+  "nombre": "Huerto de olivos",
+  "pagina": "jardin.html?en=heroes-huerto-de-olivos"
+ },
+ "heroes-palacio-de-los-heroes": {
+  "tierra": "heroes",
+  "nombre": "Palacio de los Héroes",
+  "pagina": "records.html?en=heroes-palacio-de-los-heroes"
+ },
+ "heroes-puerto-viejo": {
+  "tierra": "heroes",
+  "nombre": "Puerto Viejo",
+  "pagina": "puesto.html?en=heroes-puerto-viejo"
+ },
+ "heroes-templo-de-las-musas": {
+  "tierra": "heroes",
+  "nombre": "Templo de las Musas",
+  "pagina": "biblioteca.html?en=heroes-templo-de-las-musas"
+ },
+ "isla-casitas-de-los-vecinos": {
+  "tierra": "isla",
+  "nombre": "Casitas de los vecinos",
+  "pagina": "casa.html?en=isla-casitas-de-los-vecinos"
+ },
+ "isla-fuente-del-reloj": {
+  "tierra": "isla",
+  "nombre": "Fuente del reloj",
+  "pagina": "diarias.html?en=isla-fuente-del-reloj"
+ },
+ "isla-globo": {
+  "tierra": "isla",
+  "nombre": "Estación del globo",
+  "pagina": "mapa.html?en=isla-globo"
+ },
+ "isla-globo-del-cielo": {
+  "tierra": "isla",
+  "nombre": "Globo del cielo",
+  "pagina": "cielo.html?en=isla-globo-del-cielo"
+ },
+ "isla-museo": {
+  "tierra": "isla",
+  "nombre": "Museo",
+  "pagina": "album.html?en=isla-museo"
+ },
+ "jardin": {
+  "tierra": "isla",
+  "nombre": "Floristería",
+  "pagina": "jardin.html"
+ },
+ "juegos": {
+  "tierra": "isla",
+  "nombre": "Juguetería",
+  "pagina": "juegos.html"
+ },
+ "jugadores": {
+  "tierra": "isla",
+  "nombre": "Correo",
+  "pagina": "jugadores.html"
+ },
+ "mercado": {
+  "tierra": "isla",
+  "nombre": "Supermercado",
+  "pagina": "mercado.html"
+ },
+ "noticias": {
+  "tierra": "isla",
+  "nombre": "El Heraldo",
+  "pagina": "noticias.html"
+ },
+ "oasis-bazar-del-oasis": {
+  "tierra": "oasis",
+  "nombre": "Bazar del Oasis",
+  "pagina": "puesto.html?en=oasis-bazar-del-oasis"
+ },
+ "oasis-caravana-errante": {
+  "tierra": "oasis",
+  "nombre": "Caravana errante",
+  "pagina": "tiendas.html?en=oasis-caravana-errante"
+ },
+ "oasis-manantial-espejismo": {
+  "tierra": "oasis",
+  "nombre": "Manantial Espejismo",
+  "pagina": "fuente.html?en=oasis-manantial-espejismo"
+ },
+ "oasis-puente-de-las-palmeras": {
+  "tierra": "oasis",
+  "nombre": "Puente de las Palmeras",
+  "pagina": "juegos.html?en=oasis-puente-de-las-palmeras"
+ },
+ "pastel": {
+  "tierra": "isla",
+  "nombre": "Panadería",
+  "pagina": "pastel.html"
+ },
+ "pinceles": {
+  "tierra": "isla",
+  "nombre": "Centro de Arte",
+  "pagina": "pinceles.html"
+ },
+ "plaza": {
+  "tierra": "isla",
+  "nombre": "Plaza",
+  "pagina": "plaza.html"
+ }
+};

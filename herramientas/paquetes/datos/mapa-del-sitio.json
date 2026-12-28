@@ -12,7 +12,7 @@
   {"titulo": "Pociones", "paginas": ["pociones.html", "pocionario.html", "botiquin.html", "consulta.html"]},
   {"titulo": "Mitopuntos y tiendas", "paginas": ["banco.html", "calculadora.html", "reabastecimiento.html", "mercado.html", "pastel.html", "boutique.html", "farmacia.html", "curiosidades.html", "pinceles.html", "bazar.html", "puesto.html"]},
   {"titulo": "Casa de Subastas y tu tienda", "paginas": ["subastas.html", "tienda.html", "tienda-editar.html", "tienda-existencias.html", "tienda-almacen.html", "tienda-caja.html", "tienda-ventas.html", "caja-fuerte.html", "tiendas.html"]},
-  {"titulo": "Rincones para visitar", "paginas": ["arbol.html", "misterio.html", "mirador.html", "cielo.html", "mundo.html", "biblioteca.html", "cocina.html", "jardin.html", "donaciones.html"]},
+  {"titulo": "Rincones para visitar", "paginas": ["arbol.html", "misterio.html", "anillos.html", "mirador.html", "cielo.html", "mundo.html", "biblioteca.html", "cocina.html", "jardin.html", "donaciones.html"]},
   {"titulo": "Con otras personas", "paginas": ["plaza.html", "jugadores.html", "vecinos.html", "casa.html", "visitas.html", "clubes.html", "trueques.html", "torneo.html", "records.html"]},
   {"titulo": "El Heraldo", "paginas": ["noticias.html", "novedades.html"], "y_los_demas": "heraldo-*.html", "por": "fecha"},
   {"titulo": "Acerca de Mitopía", "paginas": ["acerca.html", "carta.html", "familias.html", "familia.html", "reglamento.html", "privacidad.html", "terminos.html"]},
