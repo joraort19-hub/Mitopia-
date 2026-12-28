@@ -12,6 +12,7 @@ import { DATOS, PAGINA } from '../nucleo/pagina.js';
 import { claveDelDia, claveDeTurno } from '../nucleo/tiempo.js';
 import { progreso } from '../paginas/misiones.js';
 import { escribePartidaDe, leePartidaDe } from './almacen.js';
+import { pasaElCuartoALaMochila } from './lo-del-cuarto.js';
 import { tesorosLimpia } from '../tesoros/tesoros.js';
 
 export let partida = null;
@@ -165,6 +166,7 @@ export function ponAlDia(suPartida) {
   ].forEach(clave => {
     avance[clave] = avance[clave] || {};
   });
+  pasaElCuartoALaMochila(suPartida);
   return suPartida;
 }
 

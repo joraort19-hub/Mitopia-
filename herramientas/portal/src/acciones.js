@@ -61,7 +61,6 @@ import { daAlgoDeMas, excava } from './mundo/tesoro-enterrado.js';
 import { completaLaVitrina, descubreElSecreto, recogeElHuevo } from './mundo/tierras.js';
 import { saludaAlViajero } from './mundo/vivo.js';
 import { cocina } from './paginas/cocina.js';
-import { compraElMueble, guardaElMueble, mueveElMueble } from './paginas/cuarto.js';
 import {
   abreLaPuertaDeHoy,
   anotaLaMordida,
@@ -304,15 +303,6 @@ export const ACCIONES = {
   estatua241: {
     antes: [guardaEnElMundo],
     hace: pideTuEstatua,
-  },
-  mueble: {
-    hace: compraElMueble,
-  },
-  mover: {
-    hace: mueveElMueble,
-  },
-  guardar243: {
-    hace: guardaElMueble,
   },
 };
 

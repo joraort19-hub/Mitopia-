@@ -13,8 +13,8 @@ import re
 from PIL import Image
 
 from comun import catalogo as catalogo_del_sitio
-from comun import parches, portal
-from comun.productos import ACCESORIO, COMIDA, PIEZA, PINCEL
+from comun import parches
+from comun.productos import ACCESORIO, COMIDA, PINCEL
 from comun.sitio import Sitio
 
 from cambios import biblia as paso_biblia
@@ -26,7 +26,7 @@ from reglas.coherencia import Dibujo, Falla, Letrero, Objeto
 from reglas.reparto import CENTRO, Reparto, SinLugar
 
 OPACO = 200                                           # desde esta opacidad (de 255), un punto del dibujo se ve
-ARTE_DE_UNA_PIEZA, HOJA_DE_DIBUJOS, RETRATO = 'img/objetos/arte/%s.webp', 'img/objetos/%s-%s.webp', 'img/tenderos22/%s-retrato.webp'
+HOJA_DE_DIBUJOS, RETRATO = 'img/objetos/%s-%s.webp', 'img/tenderos22/%s-retrato.webp'
 FAMILIAS, EN_LA_MALETA, EN_EL_DUELO = 'tesoros/base.js', 'tesoros/maleta.js', 'tesoros/duelo.js'
 _FAMILIA = re.compile(r"\{ clave: '(\w+)', .*?, empieza: '([^']*)' \}")
 
@@ -59,7 +59,6 @@ class Evidencia:
                   for id_, producto in self._de(tipo) for fila in (self.datos[tipo][id_],)]
         vistos += [self._de_una_hoja(producto.nombre, ACCESORIO, '%s-%s' % (parte, fila[-3]), fila)
                    for id_, producto in self._de(ACCESORIO) for parte, fila in (self.accesorios[id_],)]
-        vistos += [Dibujo(producto.nombre, archivo, self._solidez(archivo)) for id_, producto in self._de(PIEZA) for archivo in (ARTE_DE_UNA_PIEZA % id_,)]
         for lugar in lugares.values():
             vistos += [self._entero(lugar['nombre'], archivo) for archivo in [lugar['imagen'], *lugar.get('anfitrion', ())[1:2]]]
         return vistos + [self._entero(tienda['nombre'], RETRATO % tienda['escena']) for tienda in self.publicada['tiendas'].values()
@@ -95,18 +94,16 @@ class Evidencia:
     def pinceles(self) -> dict[str, str | None]:
         return {producto.nombre: self.datos['pinc'].get(id_) for id_, producto in self._de(PINCEL)}
 
-    def piezas(self) -> dict[str, str]:
-        return {nombre: lugar for _id, nombre, _precio, lugar, *_resto in portal.lee_los_datos('muebles')}
-
-    def sitios_del_cuarto(self) -> set[str]:
-        return {lugar for _x, _y, _ancho, lugar, _capa in portal.lee_los_datos('lugares-del-cuarto')}
-
     def objetos(self) -> list[Objeto]:
         familias = [(clave, re.compile(r'(?:%s)(?![a-záéíóúñ])' % empieza if empieza else '', re.I)) for clave, empieza in _FAMILIA.findall(self.sitio.lee(FAMILIAS))]
         if not familias:
             raise parches.ParcheNoAplica('%s no trae las familias de los objetos' % FAMILIAS)
-        return [Objeto(producto.nombre, self.reparto.giro_de(producto.clave), next(clave for clave, empieza in familias if empieza.match(producto.nombre)))
-                for _, producto in self._de(ACCESORIO)]
+        claves, objetos = {clave for clave, _ in familias}, []
+        for id_, producto in self._de(ACCESORIO):
+            escrita = self.accesorios[id_][0]
+            familia = escrita if escrita in claves else next(clave for clave, empieza in familias if empieza.match(producto.nombre))
+            objetos.append(Objeto(producto.nombre, self.reparto.giro_de(producto.clave), familia, escrita in claves))
+        return objetos
 
     def familias_con_efecto(self) -> dict[str, set[str]]:
         return {'la maleta': self._claves_de(EN_LA_MALETA, 'EFECTOS'), 'el duelo': self._claves_de(EN_EL_DUELO, 'HABILIDADES')}
@@ -142,7 +139,6 @@ def fallas_de(sitio: Sitio) -> list[Falla]:
         *coherencia.comidas_sin_uso(hay.comidas()),
         *coherencia.objetos_sin_uso(hay.objetos(), tabla['familias'], hay.familias_con_efecto()),
         *coherencia.pinceles_sin_uso(hay.pinceles()),
-        *coherencia.piezas_sin_uso(hay.piezas(), hay.sitios_del_cuarto()),
         *coherencia.fuera_de_su_tienda(reparto, hay.publicada),
         *coherencia.tiendas_vacias(reparto),
         *coherencia.sin_precio(reparto),

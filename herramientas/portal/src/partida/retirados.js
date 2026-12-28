@@ -95,6 +95,27 @@ function devuelveLoQueCostaron() {
   }
 }
 
+/* A quien tenía piezas en el Cuarto se le cuenta, una vez, que ahora están en su mochila (lo-del-cuarto.js). */
+export function cuentaQueYaNoHayCuarto() {
+  const suyo = cuentaId && partida && partida.clasico && partida.clasico.sinCuarto;
+  if (!suyo) return;
+  delete partida.clasico.sinCuarto;
+  guardaLaPartida();
+  const dondeEstan =
+    suyo.piezas === 1
+      ? 'La pieza que tenías ahí está en tu mochila'
+      : `Las ${suyo.piezas} piezas que tenías ahí están en tu mochila`;
+  avisaJunto(
+    signo('mochila'),
+    'Tus piezas del Cuarto ya trabajan',
+    suyo.piezas
+      ? `El Cuarto cerró. ${dondeEstan}, con usos nuevos: subastar, prestar, tocar y viajar.`
+      : 'El Cuarto cerró y te devolvimos lo que costaron tus muebles.',
+    suyo.devuelto ? `+${miles(suyo.devuelto)} MP` : '',
+  );
+  muestraLosAvisos();
+}
+
 /* «Luna ahora es Chispita · Sol ahora es Rulito» */
 function dicenSuEspecie(mitpets) {
   return mitpets.map(mitpet => `${mitpet.name} ahora es ${DATOS.esp[mitpet.species][0]}`).join(' · ');

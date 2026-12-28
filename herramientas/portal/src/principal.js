@@ -21,9 +21,9 @@ import { busca } from './nucleo/dom.js';
 import { avisaSiSeVaLaSenal } from './nucleo/errores.js';
 import { intenta } from './nucleo/intenta.js';
 import { alCargar } from './nucleo/registro.js';
-import { revisaElCuarto } from './paginas/cuarto.js';
 import { escuchaLaInvitacion } from './paginas/instalar.js';
-import { avisaDeRetiradas, cambiaObjetosRetirados } from './partida/retirados.js';
+import { revisaLasReliquias } from './paginas/reliquias.js';
+import { avisaDeRetiradas, cambiaObjetosRetirados, cuentaQueYaNoHayCuarto } from './partida/retirados.js';
 import { avisosDeHoy, hoyEnMitopia } from './portada/hoy.js';
 import { mudanza } from './portada/mudanza.js';
 import { seDejaProbar } from './para-las-pruebas.js';
@@ -67,8 +67,9 @@ function unPocoDespues(paso, milisegundos) {
   alCargar(() => setTimeout(() => intenta(paso), milisegundos));
 }
 
-unPocoDespues(revisaElCuarto, 400);
+unPocoDespues(revisaLasReliquias, 400);
 unPocoDespues(cambiaObjetosRetirados, 450);
+unPocoDespues(cuentaQueYaNoHayCuarto, 500);
 unPocoDespues(avisaDeRetiradas, 650);
 
 alCargar(arranca);

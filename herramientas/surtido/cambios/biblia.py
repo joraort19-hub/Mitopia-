@@ -25,9 +25,9 @@ from reglas import biblia
 
 PAGINA, GUION, HOJA, DATOS = 'biblia.html', 'biblia.js', 'biblia.css', 'biblia.datos.js'
 MOLDE = 'farmacia.html'
-# Las reglas de para qué sirve cada objeto (maleta y duelo) son de herramientas/tesoros: aquí solo se leen.
+# Las reglas de para qué sirve cada objeto (la maleta, el duelo y los papeles que solo algunas piezas pueden tomar) son de herramientas/tesoros: aquí solo se leen.
 # «historias.js» es de herramientas/ilustraciones: por qué existe cada objeto de las tierras.
-GUIONES = ('tesoros/base.js', 'tesoros/maleta.js', 'tesoros/duelo.js', DATOS, GUION, 'historias.js')
+GUIONES = ('tesoros/base.js', 'tesoros/maleta.js', 'tesoros/duelo.js', 'tesoros/papeles.js', DATOS, GUION, 'historias.js')
 TABLA = 'window.MITOPIA_BIBLIA_DATOS='                # dónde quedan los datos, en biblia.datos.js
 GUION_DEL_PORTAL = '<script src="portal.js"></script>'
 _DE_LA_TIERRA = re.compile(r'<a class="tierra" href="(?:isla|ciudad-([a-z]+))\.html".*?<small[^>]*>([^<]*)</small>', re.S)
@@ -42,14 +42,14 @@ def tierras_del_mapa(mapa: str) -> dict[str, str]:
 
 
 def datos_de_la_biblia(sitio: Sitio) -> dict:
-    """``{productos, piezas, giros, lugares, tierras}``: lo que lleva biblia.datos.js."""
+    """``{productos, giros, lugares, tierras}``: lo que lleva biblia.datos.js."""
     reparto, textos = reparto_de_hoy(sitio), dato('biblia')
     del_sitio = parches.lee_tabla(sitio.lee(sitio.unico('datos.[0-9a-f]*.js')), 'window.MDAT=')
     escenas = parches.lee_tabla(sitio.lee('lugares.js'), 'LUGARES = ')
     lugares = biblia.Lugares(reparto, del_sitio['tierras'], escenas, del_sitio['juegos'], textos, sitio.lee).todas()
     como_son = tierras_del_mapa(sitio.lee('mapa.html'))
     return {
-        'productos': biblia.productos(reparto), 'piezas': biblia.piezas(reparto), 'giros': biblia.giros(reparto), 'lugares': lugares,
+        'productos': biblia.productos(reparto), 'giros': biblia.giros(reparto), 'lugares': lugares,
         'tierras': {tierra: como_son[tierra].rstrip('.') + '.' for tierra in del_sitio['tierras']},
     }
 

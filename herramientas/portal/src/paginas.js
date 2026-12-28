@@ -77,7 +77,6 @@ import { pintaAlbum } from './paginas/album.js';
 import { pintaBiblioteca } from './paginas/biblioteca.js';
 import { pintaCielo } from './paginas/cielo.js';
 import { eligeLosIngredientes, pintaCocina } from './paginas/cocina.js';
-import { pintaCuarto } from './paginas/cuarto.js';
 import {
   pintaAdviento,
   pintaCalendario,
@@ -97,7 +96,6 @@ import { pintaJardin } from './paginas/jardin.js';
 import { pintaElResumenDelMando, pintaLaRespuestaAlToque, pintaLasVitales, pintaMando } from './paginas/mando.js';
 import { pintaLogros, pintaMisiones, pintaSabores, ponLasMisionesEnDiarias } from './paginas/misiones.js';
 import { pintaLaMochilaConFiltros, pintaMochila } from './paginas/mochila.js';
-import { pintaLasPiezasDeTierra } from './paginas/muebles-de-tierra.js';
 import { pintaCalculadora, pintaElSalon, pintaLosRetratosDelSalon, pintaRecords } from './paginas/records.js';
 import { pintaLasReliquias } from './paginas/reliquias.js';
 import { pintaCasa, pintaVecinos, pintaVisitas } from './paginas/vecinos.js';
@@ -181,7 +179,6 @@ export const PAGINAS = {
   mundo: [pintaMundo],
   clubes: [pintaClubes],
   instalar: [pintaInstalar],
-  cuarto: [pintaCuarto, pintaLasPiezasDeTierra],
   biblia: [pintaBiblia],
 };
 

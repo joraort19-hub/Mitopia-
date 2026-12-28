@@ -40,19 +40,20 @@
 
   // Cada familia: cómo se llama, con qué empieza el nombre de sus piezas, y lo que hace en la maleta y en el duelo
   // (lo cuentan maleta.js y duelo.js; aquí va solo el letrero). El orden importa: gana la primera que reconoce el
-  // nombre, y «joyas» se queda con lo que nadie reconoció.
+  // nombre, y «joyas» se queda con lo que nadie reconoció. Las piezas que antes decoraban el Cuarto (v28.3) traen su
+  // familia escrita en el catálogo, en el lugar de la ranura, porque su nombre no siempre la dice.
   const FAMILIAS = [
     { clave: 'relojes', nombre: 'Relojes', una: 'un reloj', empieza: 'reloj' },
-    { clave: 'alas', nombre: 'Alas', una: 'unas alas', empieza: 'alas|jetpack|cometa|hoja planeadora|h[eé]lice' },
+    { clave: 'alas', nombre: 'Alas y vehículos', una: 'unas alas o un vehículo', empieza: 'alas|jetpack|cometa|hoja planeadora|h[eé]lice' },
     { clave: 'mochilas', nombre: 'Mochilas y cofres', una: 'una mochila', empieza: 'mochila|cesta|cofre|ba[uú]l|monedero|aljaba|porta-pergaminos|regalo|cantimplora|cantarito' },
     { clave: 'luces', nombre: 'Luces', una: 'una luz', empieza: 'farol|linterna|l[aá]mpara|candelabro|faro|halo|orbe|esfera|bola de cristal|cristal' },
     { clave: 'guias', nombre: 'Guías', una: 'una guía', empieza: 'br[uú]jula|mapa|catalejo|binoculares|astrolabio|lupa|gafas|lentes|anteojos|mon[oó]culo|pergamino|llave' },
     { clave: 'instrumentos', nombre: 'Instrumentos', una: 'un instrumento', empieza: 'la[uú]d|arpa|flauta|tambor|maracas|caja de m[uú]sica|campanilla|caracola|silbato|cuerno|pandero|guitarr[oó]n' },
     { clave: 'defensas', nombre: 'Escudos y armas', una: 'un escudo o un arma', empieza: 'escudo|yelmo|estandarte|bander[ií]n|funda|arco|guantelete|espada|daga|hoz de luz|navaja celestial|fragmento' },
     { clave: 'juguetes', nombre: 'Juguetes', una: 'un juguete', empieza: 'peluche|globos|trompo|rehilete|canicas|bal[oó]n|ovillo|bola de nieve|dados|pipa de burbujas|m[aá]scara|antifaz|cuernitos' },
-    { clave: 'abrigos', nombre: 'Abrigos', una: 'un abrigo', empieza: 'capa|bufanda|caparaz[oó]n|concha|botas|sombrero|paraguas|guantes|abanico|sandalias|bata|turbante|velo' },
-    { clave: 'oficios', nombre: 'Herramientas', una: 'una herramienta', empieza: 'regadera|pala|red|ca[nñ]a|mortero|escoba|paleta|bote|tijeras|alfiletero|tintero|libro|varita|poci[oó]n|frasco|elixir|tetera|hoz de hierbas|pluma y sello|sello|martillo|navaja multiusos|tenazas|cuchar[oó]n' },
-    { clave: 'joyas', nombre: 'Joyas y amuletos', una: 'una joya', empieza: '' },
+    { clave: 'abrigos', nombre: 'Abrigo y descanso', una: 'un abrigo o un descanso', empieza: 'capa|bufanda|caparaz[oó]n|concha|botas|sombrero|paraguas|guantes|abanico|sandalias|bata|turbante|velo' },
+    { clave: 'oficios', nombre: 'Herramientas y cocina', una: 'una herramienta', empieza: 'regadera|pala|red|ca[nñ]a|mortero|escoba|paleta|bote|tijeras|alfiletero|tintero|libro|varita|poci[oó]n|frasco|elixir|tetera|hoz de hierbas|pluma y sello|sello|martillo|navaja multiusos|tenazas|cuchar[oó]n' },
+    { clave: 'joyas', nombre: 'Joyas y obras de arte', una: 'una joya o una obra de arte', empieza: '' },
   ];
   for (const familia of FAMILIAS) familia.reconoce = familia.empieza ? new RegExp(`^(?:${familia.empieza})(?![a-záéíóúñ])`, 'i') : /^/;
   const POR_CLAVE = Object.fromEntries(FAMILIAS.map((familia) => [familia.clave, familia]));
@@ -184,13 +185,13 @@
         id, nombre, ranura, precio, rareza, fuente: String(fuente || ''),
         nivel: Math.max(1, RAREZAS.indexOf(rareza) + 1),
         tierra: Array.isArray(tierras) && portal.datos.tierras[tierras[0]] ? tierras[0] : '',
-        familia: familiaDe(id, nombre),
+        familia: familiaDe(id, nombre, ranura),
         conHistoria: CON_HISTORIA.test(rareza),
       };
     }
 
-    function familiaDe(id, nombre) {
-      if (!familiaPorId.has(id)) familiaPorId.set(id, FAMILIAS.find((familia) => familia.reconoce.test(nombre)).clave);
+    function familiaDe(id, nombre, ranura) {
+      if (!familiaPorId.has(id)) familiaPorId.set(id, POR_CLAVE[ranura] ? ranura : FAMILIAS.find((familia) => familia.reconoce.test(nombre)).clave);
       return familiaPorId.get(id);
     }
 

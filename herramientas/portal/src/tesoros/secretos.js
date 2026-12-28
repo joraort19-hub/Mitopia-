@@ -27,11 +27,10 @@ export function titulosDeSecretos() {
 
 export function secretos() {
   const HOJA = 'secretos/secretos.css';
-  /* Las páginas que no son un interior y también traen algo de los secretos: el álbum, la repisa del Cuarto y las
-     postales del Río y la Orilla, que se abren sobre el mapa del Centro. */
+  /* Las páginas que no son un interior y también traen algo de los secretos: el álbum y las postales del Río y la
+     Orilla, que se abren sobre el mapa del Centro. */
   const OTRAS_PAGINAS = {
     secretos: 1,
-    cuarto: 1,
     isla: 1,
   };
 

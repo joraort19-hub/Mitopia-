@@ -8,10 +8,6 @@ import { consulta, DATOS, PAGINA, TIERRAS } from '../nucleo/pagina.js';
 import { tieneLaClave } from '../nucleo/tablas.js';
 import { claveDelDia, claveDeTurno } from '../nucleo/tiempo.js';
 import { fraseDelObjeto } from '../nucleo/ventanas.js';
-import { mueblesDeHoy } from '../paginas/cuarto.js';
-import MUEBLES from '../datos/muebles.json' with { type: 'json' };
-import RAREZA_DE_MUEBLE from '../datos/rareza-de-muebles.json' with { type: 'json' };
-import { cartaDeMueble } from '../paginas/muebles-de-tierra.js';
 import { icono, nivelPorNombre, pedazoDe, RAREZAS } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
 import { libro, origenDe } from './libro.js';
@@ -38,9 +34,9 @@ export function hayBazar() {
 
 /* Qué hay hoy en cada tienda, cuántas piezas quedan, qué se puede comprar y dónde se vende cada cosa. Sin página.
    La tabla (MDAT.surtido) la arma herramientas/surtido: { giros: { giro: [tipo, nombre] }, tiendas: { clave: { nombre,
-   tierra, tendero, pagina, forma, vende: { giro: "id id id" }, juego } } }. Tipos: com, acc, pin y pz (piezas del cuarto).
+   tierra, tendero, pagina, forma, vende: { giro: "id id id" }, juego } } }. Tipos: com, acc y pin.
    De los accesorios, los de fuente «t:…» rotan cada día y los de fuente «z» son legendarios; los demás están siempre.
-   `mundo`: { tabla, catalogo(), pieza(id), tierra(id), azar(semilla), dia(), turno(), bazarAbierto(), comprado(tienda, id) }. */
+   `mundo`: { tabla, catalogo(), tierra(id), azar(semilla), dia(), turno(), bazarAbierto(), comprado(tienda, id) }. */
 export function surtidoDe(mundo) {
   const PIEZAS = {
     com: 12,
@@ -64,10 +60,10 @@ export function surtidoDe(mundo) {
     return tieneLaClave(tiendas, clave) ? tiendas[clave] : null;
   }
   function fila(tipo, id) {
-    return tipo === 'pz' ? mundo.pieza(id) : (mundo.catalogo()[tipo] || {})[id] || null;
+    return (mundo.catalogo()[tipo] || {})[id] || null;
   }
   function nombreDe(tipo, id) {
-    return fila(tipo, id)[tipo === 'pz' ? 1 : 0];
+    return fila(tipo, id)[0];
   }
 
   /* 0: no se vende, o ya no existe (una página vieja puede seguir nombrándolo). */
@@ -78,7 +74,6 @@ export function surtidoDe(mundo) {
           com: 5,
           acc: 2,
           pin: 1,
-          pz: 2,
         }[tipo]
       ] || 0
     );
@@ -254,16 +249,6 @@ export const surtido = (function () {
   const TIENDAS_QUE_SE_NOMBRAN = 2;
   const POCOS = 12; /* con pocos productos la tienda no se parte en estantes: van juntos, cada uno con su giro */
   const PAGINA_DE_LA_TIENDA = `${(location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '')}.html`;
-  let piezas = null;
-  function pieza(id) {
-    if (!piezas) {
-      piezas = {};
-      MUEBLES.forEach(cual => {
-        piezas[cual[0]] = cual;
-      });
-    }
-    return piezas[id] || null;
-  }
   function nombreDeTierra(id) {
     const tierra = TIERRAS[id];
     return id === 'isla' ? 'Centro de Mitopía' : Array.isArray(tierra) ? tierra[0] : tierra || id;
@@ -289,7 +274,6 @@ export const surtido = (function () {
     catalogo: function () {
       return DATOS;
     },
-    pieza: pieza,
     tierra: nombreDeTierra,
     azar: azarDe,
     dia: function () {
@@ -355,7 +339,6 @@ export const surtido = (function () {
   /* ---------- piezas de la página ---------- */
   const icono = nombre => `<i class="ic ic-${nombre}" aria-hidden="true"></i>`;
   function carta(clave, tipo, id, nota) {
-    if (tipo === 'pz') return cartaDeMueble(pieza(id));
     return tarjetaDeObjeto(
       tipo,
       id,
@@ -550,15 +533,7 @@ export function pintaBiblia() {
   const ficheros = window.MITOPIA_BIBLIA;
   const tesoros = window.MITOPIA_TESOROS;
   const reglas = surtido.reglas;
-  const piezas = {};
-  if (!ficheros || !tesoros.maleta || !tesoros.duelo) return;
-  MUEBLES.forEach(fila => {
-    piezas[fila[0]] = fila;
-  });
-  const deAutorHoy = mueblesDeHoy();
-  function esDeAutor(tipo, id) {
-    return tipo === 'pz' && piezas[id][5] === 'au';
-  }
+  if (!ficheros || !tesoros.maleta || !tesoros.duelo || !tesoros.papeles) return;
   function rareza(tipo, id) {
     const pedazo = tipo === 'com' ? pedazoDe(id) : null;
     if (pedazo)
@@ -566,14 +541,7 @@ export function pintaBiblia() {
         nombre: RAREZAS[pedazo.tier],
         clase: `rz${pedazo.tier}`,
       };
-    const nombre =
-      tipo === 'acc'
-        ? DATOS.acc[id][3]
-        : tipo === 'pz'
-          ? RAREZA_DE_MUEBLE[id]
-          : COMIDAS_ESPECIALES[id]
-            ? 'Ultra legendario'
-            : '';
+    const nombre = tipo === 'acc' ? DATOS.acc[id][3] : COMIDAS_ESPECIALES[id] ? 'Ultra legendario' : '';
     return nombre
       ? {
           nombre: nombre,
@@ -587,21 +555,12 @@ export function pintaBiblia() {
     numero: miles,
     uno: busca,
     datos: DATOS,
-    piezas: piezas,
     tiendas: reglas,
     rareza: rareza,
     escudo: escudo,
-    /* Las piezas de autor rotan aparte: la Mueblería enseña seis al día. */
-    estaHoy: function (tienda, tipo, id) {
-      return reglas.estaHoy(tienda, tipo, id) && (!esDeAutor(tipo, id) || deAutorHoy.indexOf(id) >= 0);
-    },
-    dibujo: function (tipo, id, lado) {
-      return tipo === 'pz'
-        ? `<img src="img/objetos/arte/${id}.webp" width="${lado}" height="${lado}" alt="" loading="lazy" decoding="async">`
-        : icono(tipo, id, lado);
-    },
+    dibujo: icono,
     frase: function (tipo, id) {
-      return tipo === 'pz' ? '' : fraseDelObjeto(tipo, id, DATOS[tipo][id]);
+      return fraseDelObjeto(tipo, id, DATOS[tipo][id]);
     },
     platillo: function (id) {
       const pedazo = pedazoDe(id);
@@ -622,6 +581,7 @@ export function pintaBiblia() {
       }),
       maleta: tesoros.maleta.reglas,
       duelo: tesoros.duelo.reglas,
+      papeles: tesoros.papeles.reglas,
     },
   });
 }

@@ -43,8 +43,8 @@ const DURA = Object.freeze({ bajo: 2 * CORCHEAS_POR_NEGRA, rasgueo: 0.8, brillo:
 const QUINTA = 4, TERCERA = 2;
 
 /** Un sonido de la partitura. Todos tienen los mismos campos: una nota lleva frecuencia y onda; un soplo de ruido, corte. */
-const nota = (capa, frecuencia, dura, onda, volumen, desliza = 0) => Object.freeze({ capa, ruido: false, frecuencia, dura, onda, volumen, desliza, corte: 0 });
-const soplo = (capa, dura, volumen, corte) => Object.freeze({ capa, ruido: true, frecuencia: 0, dura, onda: '', volumen, desliza: 0, corte });
+export const nota = (capa, frecuencia, dura, onda, volumen, desliza = 0) => Object.freeze({ capa, ruido: false, frecuencia, dura, onda, volumen, desliza, corte: 0 });
+export const soplo = (capa, dura, volumen, corte) => Object.freeze({ capa, ruido: true, frecuencia: 0, dura, onda: '', volumen, desliza: 0, corte });
 
 const GOLPE = Object.freeze({
   grave: (capa) => nota(capa, 118, 0.24, 'sine', 0.085, 0.36),

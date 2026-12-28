@@ -48,7 +48,6 @@ const TABLA = {
     mochilas: ['acc', 'Mochilas'],
     joyas: ['acc', 'Joyas'],
     pincel: ['pin', 'Pinceles'],
-    cuarto: ['pz', 'Piezas'],
   },
   tiendas: {
     mercado: {
@@ -90,7 +89,7 @@ const TABLA = {
       tendero: 'Chispa',
       pagina: 'puesto.html',
       forma: 'tienda',
-      vende: { luces: 'farol corona', cuarto: 'mesa' },
+      vende: { luces: 'farol corona' },
     },
     'puesto-aurora': {
       nombre: 'Puesto de Aurora',
@@ -108,7 +107,6 @@ function mundo({ dia = '2026-12-27', turno = `${dia}-2`, bazarAbierto = true, co
   return surtidoDe({
     tabla: TABLA,
     catalogo: () => CATALOGO,
-    pieza: id => (id === 'mesa' ? ['mesa', 'Mesa', 3000] : null),
     tierra: id => ({ isla: 'Centro de Mitopía', aurora: 'Aldea Aurora' })[id],
     azar: azarDe,
     dia: () => dia,
@@ -124,13 +122,13 @@ test('la pieza legendaria del día siempre llega: nunca amanece agotada, y es un
   assert.equal(mundo({ comprado: { 'aurora-faroles|corona': 1 } }).piezas('aurora-faroles', 'acc', 'corona'), 0);
 });
 
-test('la comida, los pinceles, los accesorios de siempre y las piezas del cuarto están todos los días', () => {
+test('la comida, los pinceles y los accesorios de siempre están todos los días', () => {
   assert.deepEqual(mundo().hoy('mercado').giros, [{ giro: 'fresco', nombre: 'Frutas', tipo: 'com', ids: ['manzana'] }]);
   assert.deepEqual(
     mundo()
       .hoy('aurora-faroles')
       .giros.map(giro => giro.ids),
-    [['farol'], ['mesa']],
+    [['farol']],
   );
 });
 
@@ -179,7 +177,7 @@ test('las piezas en existencia dependen de qué es, no de en qué página se ven
 });
 
 test('de lo que ya no existe no queda ninguna pieza, no tiene precio y no se compra', () => {
-  for (const tipo of ['acc', 'com', 'pin', 'pz']) {
+  for (const tipo of ['acc', 'com', 'pin']) {
     assert.equal(mundo().piezas('mercado', tipo, 'retirado'), 0);
     assert.equal(mundo().precio(tipo, 'retirado'), 0);
     assert.equal(mundo().impide('mercado', tipo, 'retirado'), 'Ese objeto no está a la venta.');
@@ -229,7 +227,6 @@ test('el puesto de una tierra se encuentra por la tierra', () => {
 
 test('cada producto sabe en qué tiendas está y si está hoy', () => {
   assert.deepEqual(mundo().donde('acc', 'farol'), ['aurora-faroles']);
-  assert.deepEqual(mundo().donde('pz', 'mesa'), ['aurora-faroles']);
   assert.equal(mundo().estaHoy('aurora-faroles', 'acc', 'farol'), true);
   assert.equal(mundo().estaHoy('puesto-aurora', 'acc', mundo().hoy('puesto-aurora').otroDia[0]), false);
 });

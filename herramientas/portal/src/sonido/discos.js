@@ -1,11 +1,11 @@
-/* Los discos del Cuarto: cada tierra tiene el suyo, con su tema completo.
+/* Los discos: cada tierra tiene el suyo, con su tema completo.
 
    Un disco se gana jugando los juegos donde suena su tema: los tres de la tierra o, para el del mapa del mundo, el
    Gran Tablero. No hay nada que comprar ni que reclamar: qué discos tiene un jugador se calcula de sus récords, así que
    quien ya había jugado los encuentra ganados. En clasico.discos se guardan dos cosas: cuáles ya se le anunciaron
    (vistos) y cuál puso (suena).
 
-   En el Cuarto hay un estante con los diez. Tocar uno lo pone y enciende la música; tocar el que suena lo quita. */
+   En la Orquesta hay un estante con los diez. Tocar uno lo pone y enciende la música; tocar el que suena lo quita. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { escudo } from '../mundo/tierras.js';
 import { avisaJunto, muestraLosAvisos } from '../nucleo/avisos.js';
@@ -44,7 +44,6 @@ export function discosDe(juegos, marcas) {
 }
 
 export function discos(paisaje) {
-  const NOTAS_AL_AIRE = 3;
   let discos = [];
   function ganado(disco) {
     return disco.faltan.length === 0;
@@ -74,8 +73,8 @@ export function discos(paisaje) {
       `<i class="disco-vinilo" data-tierra="${nuevos[0].tierra}"></i>`,
       nuevos.length === 1 ? '¡Ganaste un disco!' : `¡Ganaste ${nuevos.length} discos!`,
       nuevos.length === 1
-        ? `«${nuevos[0].titulo}», la música de ${deDonde(nuevos[0])}. Ponlo en tu Cuarto.`
-        : 'Con la música de las tierras donde has jugado. Ponlos en tu Cuarto.',
+        ? `«${nuevos[0].titulo}», la música de ${deDonde(nuevos[0])}. Ponlo en la Orquesta.`
+        : 'Con la música de las tierras donde has jugado. Ponlos en la Orquesta.',
     );
     muestraLosAvisos();
   }
@@ -91,7 +90,7 @@ export function discos(paisaje) {
     return `<${marca} class="disco${es ? '' : ' falta'}" data-tierra="${disco.tierra}"${es ? ' type="button"' : ''}><span class="disco-funda" aria-hidden="true">${es ? `<i class="disco-vinilo" data-tierra="${disco.tierra}"></i>` : ''}<span class="disco-tapa">${escudo(disco.tierra, 60)}</span></span><b>${escapa(disco.titulo)}</b><small>${escapa(deDonde(disco))}</small><small class="disco-estado">${es ? '' : queFalta(disco)}</small></${marca}>`;
   }
 
-  /* Deja el estante y el cuarto como lo que suena: el disco puesto da vueltas y del cuarto salen notas. */
+  /* Deja el estante como lo que suena: el disco puesto da vueltas. */
   function pinta() {
     const suyo = puesto();
     const suena = !!suyo && paisaje.musicaEncendida();
@@ -101,7 +100,6 @@ export function discos(paisaje) {
       boton.classList.toggle('gira', es && suena);
       busca('.disco-estado', boton).textContent = !es ? 'Poner' : suena ? 'Suena ahora' : 'Puesto, sin sonar';
     });
-    busca('#cuarto-dyn .cuarto').classList.toggle('con-disco', suena);
   }
   function toca(tierra) {
     const suyo = puesto();
@@ -112,16 +110,8 @@ export function discos(paisaje) {
     if (!quita) paisaje.enciendeLaMusica();
     pinta();
   }
-  function ponElEstante(cuarto) {
-    let notas = '';
-    let cuenta;
-    for (cuenta = 0; cuenta < NOTAS_AL_AIRE; cuenta++)
-      notas += `<i class="disco-nota" aria-hidden="true">${cuenta % 2 ? '♫' : '♪'}</i>`;
-    cuarto.insertAdjacentHTML('beforeend', notas);
-    (busca('#cuarto-dyn .cuarto + .nota') || cuarto).insertAdjacentHTML(
-      'afterend',
-      `<div class="caja" id="discos"><h2>Discos</h2><div class="in"><p>La música de cada tierra, completa, para que suene en este cuarto. Cada disco se gana en los juegos de su tierra. Tienes <b>${discos.filter(ganado).length}</b> de ${discos.length}.</p><div class="disco-fila">${discos.map(tarjeta).join('')}</div></div></div>`,
-    );
+  function ponElEstante(hueco) {
+    hueco.innerHTML = `<div class="caja" id="discos"><h2>Discos</h2><div class="in"><p>La música de cada tierra, completa, como la grabó su banda. Cada disco se gana en los juegos de su tierra. Tienes <b>${discos.filter(ganado).length}</b> de ${discos.length}.</p><div class="disco-fila">${discos.map(tarjeta).join('')}</div></div></div>`;
     todos('#discos button.disco').forEach(boton => {
       boton.addEventListener('click', () => {
         toca(boton.dataset.tierra);
@@ -133,13 +123,13 @@ export function discos(paisaje) {
   return {
     /* Al cargar una página, después de que paisaje empezó. */
     empieza: function () {
-      const cuarto = busca('#cuarto-dyn .cuarto');
+      const hueco = busca('#discos-dyn');
       if (!cuentaId || !partida || !partida.clasico) return;
       discos = discosDe(DATOS.juegos, Object.assign({}, partida.clasico.records, partida.clasico.recordsTalento)); // con talento o sin él
       anuncia();
-      if (!cuarto) return;
+      if (!hueco) return;
       paisaje.ponDisco(puesto());
-      ponElEstante(cuarto);
+      ponElEstante(hueco);
     },
   };
 }

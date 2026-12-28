@@ -3,7 +3,7 @@
     { "id": "g-draco", "nombre": "Dragón de vitral", "tecnica": "Vitral emplomado", "cuenta": "estampas", "meta": 18 },
     { "id": "g-grifo", "nombre": "Grifo de papel", "tecnica": "Origami", "cuenta": "diario", "meta": 7 },
     { "id": "g-celeste", "nombre": "Unicornio en flor", "tecnica": "Lápiz de color", "cuenta": "cosechas", "meta": 3 },
-    { "id": "g-siseo", "nombre": "Serpiente tallada", "tecnica": "Madera tallada", "cuenta": "muebles", "meta": 8 },
+    { "id": "g-siseo", "nombre": "Serpiente tallada", "tecnica": "Madera tallada", "cuenta": "prestamos", "meta": 8 },
     { "id": "g-pingu", "nombre": "Pingüino de neón", "tecnica": "Pintura digital", "cuenta": "aurora", "meta": 5 },
     {
       "id": "g-cuernitos",

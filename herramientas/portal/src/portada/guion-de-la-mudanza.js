@@ -1,7 +1,6 @@
 /* El guion de la mudanza de tu Mitpet: qué pasa en cada paso, qué dice y el regalo del final. */
 export const MUDANZA = {
-  /* El regalo del final, su primer objeto con función. Con los tesoros en el sitio (los accesorios ya sirven para
-     algo) es una mochila para la maleta de su primera expedición; mientras no estén, un mueble para su Cuarto. */
+  /* El regalo del final, su primer objeto con función: una mochila para la maleta de su primera expedición. */
   REGALOS: {
     mochila: {
       objeto: 'acc:e24_hoja_menta',
@@ -11,15 +10,6 @@ export const MUDANZA = {
       pagina: 'expediciones.html',
       lugar: 'expediciones',
       boton: 'Preparar su expedición',
-    },
-    mueble: {
-      objeto: 'm24_baul_de_viaje',
-      nombre: 'Baúl de viaje',
-      llego: 'su primer mueble',
-      uso: 'Está guardado en su Cuarto: sácalo de la Mueblería y elige dónde va.',
-      pagina: 'cuarto.html',
-      lugar: 'cuarto',
-      boton: 'Ir a su Cuarto',
     },
   },
   /* Páginas donde la mudanza no se asoma: ahí se está en otra cosa. */

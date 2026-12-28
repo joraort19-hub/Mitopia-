@@ -2,7 +2,8 @@
 
    Cada tierra tiene su tema. En su mapa suena la base; dentro de un edificio entra la melodía; en un juego entra el
    ritmo, y eso lo toca el juego mismo con la misma partitura. El tema sigue el reloj del mundo: al cambiar de
-   página retoma donde iba. En el Cuarto puede sonar uno de los discos ganados (discos).
+   página retoma donde iba. En la Orquesta puede sonar uno de los discos ganados (discos) o la banda del jugador
+   (herramientas/tesoros: orquesta.js), que calla a la música mientras toca.
 
    Y cada lugar tiene su ambiente: el horno y la campanita en la panadería, monedas en el banco, burbujas en Coralina.
    Una página que no es un lugar (Ajustes, la mochila) no tiene ambiente.
@@ -50,7 +51,7 @@ export const AMBIENTE_DE_LA_PAGINA = {
   feria: 'juegos pinata rueda',
   plaza: 'plaza vecinos',
   refugio: 'adoptar',
-  hogar: 'adviento casa criaturas cuarto',
+  hogar: 'adviento casa criaturas',
 };
 
 /* Los lugares de las tierras que no suenan como su página: el salón de juegos de las Grutas de hielo es una cueva. */
@@ -119,6 +120,7 @@ export function paisaje() {
   const GESTOS = ['pointerdown', 'keydown']; // los navegadores solo dejan sonar después de uno
   let que = null;
   let disco = null;
+  let banda = null; /* lo que se le pide a la orquesta mientras toca: [tierra, y el timbre de cada silla] */
   let pedido = null;
   let alCambiar = null;
 
@@ -193,26 +195,31 @@ export function paisaje() {
 
   /* Donde el botón no se ve (una página que esconde sus migas) tampoco suena: nada suena sin su botón para callarlo. */
   function puedeSonar(sonido) {
+    if (banda && sonido === musica) return false;
     return encendido(sonido) && !document.hidden && !!sonido.boton && sonido.boton.getClientRects().length > 0;
   }
   function suena() {
-    const contexto = sonidos.some(puedeSonar) && sonido.ctx();
-    if (!contexto) return;
+    const contexto = (sonidos.some(puedeSonar) || banda) && sonido.ctx();
+    if (!contexto) return Promise.resolve(false);
     if (contexto.state === 'suspended') contexto.resume();
-    pide().then(
+    return pide().then(
       () => {
+        const orquesta = window.MitopiaPaisaje.orquesta;
+        if (banda && !document.hidden) orquesta.toca.apply(orquesta, [contexto].concat(banda));
         sonidos.filter(puedeSonar).forEach(sonido => {
           const aparato = window.MitopiaPaisaje[sonido.clave];
           aparato.toca.apply(aparato, [contexto].concat(sonido.pide()));
         });
+        return true;
       },
-      () => {
-        /* sin el guion (sin conexión, por ejemplo) la página se queda en silencio */
-      },
+      () => false /* sin el guion (sin conexión, por ejemplo) la página se queda en silencio */,
     );
   }
   function calla(sonido) {
     if (window.MitopiaPaisaje) window.MitopiaPaisaje[sonido.clave].calla();
+  }
+  function callaLaOrquesta() {
+    if (window.MitopiaPaisaje) window.MitopiaPaisaje.orquesta.calla();
   }
   function pinta(sonido) {
     const si = encendido(sonido);
@@ -268,8 +275,10 @@ export function paisaje() {
       recuerda(que.tierra);
       ponLosBotones();
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden) sonidos.forEach(calla);
-        else suena();
+        if (document.hidden) {
+          sonidos.forEach(calla);
+          callaLaOrquesta();
+        } else suena();
       });
       if (!sonidos.some(encendido)) return;
       GESTOS.forEach(gesto => {
@@ -280,11 +289,20 @@ export function paisaje() {
       });
       suena();
     },
-    /* Para el Cuarto: pone un disco ({ tierra, titulo }) en lugar del tema de la página, o lo quita con null. */
+    /* Para el estante de discos: pone uno ({ tierra, titulo }) en lugar del tema de la página, o lo quita con null. */
     ponDisco: function (cual) {
       disco = cual;
       pinta(musica);
       suena();
+    },
+    /* Para la Orquesta: la banda del jugador toca el tema de una tierra ({ tierra, timbres: uno por silla o '' }) en lugar
+       de la música de la página; con null calla y la música vuelve, si estaba encendida. Devuelve una promesa que dice
+       si empezó a sonar. */
+    tocaLaBanda: function (cual) {
+      banda = cual ? [cual.tierra].concat(cual.timbres) : null;
+      if (banda) calla(musica);
+      else callaLaOrquesta();
+      return suena();
     },
     /* Enciende la música, como si se tocara su botón. */
     enciendeLaMusica: function () {
