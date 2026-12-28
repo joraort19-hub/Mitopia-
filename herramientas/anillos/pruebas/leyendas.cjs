@@ -13,6 +13,8 @@ async function lee(pagina, pantalla, leyenda) {
   assert.equal(await ventana.locator('h3').first().textContent(), leyenda.titulo);
   assert.equal(Object.keys((await misAnillos(pagina)).leidas || {}).length, yaLeidas, 'abrir una leyenda no debe contar como leída');
   await captura(pagina, `${pantalla}-${leyenda.id}`, { completa: false });
+  // La ventana llega creciendo: se mide cuando ya está en su tamaño.
+  await ventana.evaluate((caja) => Promise.all(caja.getAnimations().map((llegada) => llegada.finished)));
   await botonesAlDedo(pagina, '.an-ventana button', `${leyenda.id} en ${pantalla}`);
   await ventana.locator('[data-opcion="1"]').click();
   await ventana.locator('.an-ganado').waitFor();
