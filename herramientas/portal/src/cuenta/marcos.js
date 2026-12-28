@@ -92,7 +92,7 @@ export function marcosNuevos() {
   avisaJunto(
     `<img src="img/marcos/${primero.id}.svg" width="44" height="44" alt="">`,
     ganados.length === 1 ? `¡Marco nuevo: ${escapa(primero.nombre)}!` : `¡${ganados.length} marcos nuevos!`,
-    '<a href="avatares.html#marcos">Póntelo alrededor de tu avatar</a>',
+    'Póntelo alrededor de tu avatar, en la página Avatares.',
   );
 }
 

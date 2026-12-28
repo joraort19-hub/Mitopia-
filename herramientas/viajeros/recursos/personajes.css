@@ -1,0 +1,53 @@
+/* Los personajes de los retratos: su figura en el mapa, su historia y el álbum de la página Avatares.
+   Fuente: herramientas/viajeros/recursos/personajes.css */
+.pj-mapa{position:absolute;z-index:7;width:calc(clamp(50px,12%,110px)*var(--ancho,1));min-height:0;margin:0;padding:0;border:0;border-radius:12px;background:none;box-shadow:none;line-height:0;cursor:pointer;transform:translate(-50%,-100%)}
+.pj-mapa:before{content:"";position:absolute;left:18%;right:18%;bottom:-3%;height:12%;border-radius:50%;background:radial-gradient(closest-side,#1a12307a,#1a123000)}
+.pj-mapa:after{content:"";position:absolute;inset:-4px -10px} /* al dedo le toca un poco más que la figura */
+.mapa .pj-mapa img{position:relative;width:100%;height:auto;transform-origin:50% 100%;animation:pj-respira 3.6s ease-in-out infinite;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}
+.pj-mapa span{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:1px 9px 2px;background:#fffdf6;color:#4a2f16;border:2px solid #4a2f16;border-radius:12px;font:600 13px/1.35 var(--red,system-ui);white-space:nowrap}
+.pj-mapa span:after{content:"";position:absolute;left:50%;top:100%;width:8px;height:8px;margin:-4px 0 0 -5px;background:inherit;border:solid #4a2f16;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pj-mapa.ya span{opacity:0;transition:opacity .15s}
+.pj-mapa:hover,.pj-mapa:active{background:none;transform:translate(-50%,-100%);filter:none}
+.pj-mapa:hover img,.pj-mapa:focus-visible img{animation-play-state:paused;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 8px #ffd84a)}
+.pj-mapa.ya:hover span,.pj-mapa.ya:focus-visible span{opacity:1}
+@keyframes pj-respira{50%{transform:scale(1.03,.97)}}
+
+.personaje .dlg-caja{width:min(640px,100%)}
+.personaje .dlg-cuerpo{padding:12px 16px 8px;text-align:left}
+.personaje .dlg-cuerpo>p:empty{display:none}
+.pj p{margin:0}
+.pj-escena{border-radius:8px;overflow:hidden;line-height:0;box-shadow:0 0 0 2px #0002}
+.pj-escena img{display:block;width:100%;height:auto}
+.pj-saludo{position:relative;display:flex;align-items:flex-end;gap:16px;margin:-84px 0 10px 6px;pointer-events:none}
+.pj-saludo img{flex:none;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 5px 6px #1a123059)}
+.pj .pj-dice{position:relative;margin:0 0 6px;padding:10px 16px;background:#fffdf6;color:#4a2f16;border:2px solid #4a2f16;border-radius:18px;font:600 1.12rem/1.35 var(--red)}
+.pj-dice:before{content:"";position:absolute;left:-8px;bottom:18px;width:12px;height:12px;background:inherit;border:solid #4a2f16;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.pj .pj-donde{font-weight:700;color:var(--borde)}
+.pj .pj-historia{margin:4px 0 10px;font-size:1.06rem;line-height:1.6;text-wrap:pretty}
+.pj .pj-regalo{display:flex;align-items:center;gap:12px;padding:8px 14px;background:#fff3c9;color:#4a3505;border-radius:12px;font-weight:600}
+.pj-regalo img{flex:none;filter:drop-shadow(0 2px 2px #0004)}
+
+.pj-album ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.pj-album li>*{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;min-height:0;margin:0;padding:10px 6px;border:2px solid #0000;border-radius:14px;background:#ffffff8c;box-shadow:none;color:inherit;font:inherit;line-height:1.25;text-align:center;text-shadow:none}
+.pj-album li>button{cursor:pointer}
+.pj-album li>button:hover,.pj-album li>button:focus-visible{background:#fff;border-color:var(--borde);transform:none;filter:none}
+.pj-album img{max-width:96px;height:88px;object-fit:contain}
+.pj-album b{margin-top:6px;font:600 1rem/1.2 var(--red)}
+.pj-album small{font-size:.88rem}
+.pj-album .falta>*{background:none;border:2px dashed #0000002e}
+.pj-album .falta img{filter:brightness(0);opacity:.22}
+.pj-album .falta b{font-weight:500;font-size:.92rem}
+html.noche .pj-album li>*{background:#ffffff14}
+html.noche .pj-album li>button:hover,html.noche .pj-album li>button:focus-visible{background:#ffffff29}
+html.noche .pj-album .falta>*{background:none;border-color:#ffffff40}
+html.noche .pj-album .falta img{filter:brightness(0) invert(1);opacity:.3}
+@media(max-width:600px){
+.pj-mapa span{font-size:11px;padding:0 7px 1px}
+.pj-saludo{margin:-46px 0 8px -4px;gap:12px}
+.pj-saludo img{width:auto;max-width:136px;max-height:128px}
+.pj .pj-dice{padding:8px 12px;font-size:1rem}
+.pj-album ul{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.pj-album img{max-width:80px;height:72px}
+}
+@media(prefers-reduced-motion:reduce){.pj-mapa:after{content:"";position:absolute;inset:-4px -10px} /* al dedo le toca un poco más que la figura */
+.mapa .pj-mapa img{animation:none}}

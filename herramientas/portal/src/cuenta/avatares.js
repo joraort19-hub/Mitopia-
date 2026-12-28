@@ -10,6 +10,7 @@ import { DATOS, paginaDeTierra, TIERRAS } from '../nucleo/pagina.js';
 import { ventana } from '../nucleo/ventanas.js';
 import { cuantasEstampas } from '../paginas/misiones.js';
 import { partida } from '../partida/partida.js';
+import { atiendeElAlbumDePersonajes, laSeccionDePersonajes } from '../viajeros/personajes.js';
 
 const cuantos = tabla => Object.keys(tabla || {}).length;
 
@@ -266,11 +267,14 @@ export function pintaAvatares() {
   )
     .filter(tierra => tierra === 'bienvenida' || (DATOS.tierras || {})[tierra])
     .map(retratosDe)
-    .join('')}</div></section><section class="av-logros"><h2>Por tus logros</h2><ul>${todosLosAvatares()
+    .join(
+      '',
+    )}</div></section>${laSeccionDePersonajes()}<section class="av-logros"><h2>Por tus logros</h2><ul>${todosLosAvatares()
     .filter(avatar => avatar.clase === 'logro')
     .map(avatarDeLogro)
     .join('')}</ul></section>`;
   todos('.av-marco', zona).forEach(marco => {
     marco.addEventListener('click', () => ensenaLaObra(marco.dataset.obra));
   });
+  atiendeElAlbumDePersonajes(zona);
 }

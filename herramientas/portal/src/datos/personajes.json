@@ -1,0 +1,432 @@
+{
+  "central": [
+    {
+      "id": "r-azulin",
+      "x": 47,
+      "y": 61,
+      "escena": "correo",
+      "lugar": "el Correo",
+      "pagina": "jugadores.html",
+      "dice": "¡Carta para ti! Bueno, casi: todavía no la escribe nadie.",
+      "historia": "Azulín quería ser cartero, pero corre tan rápido que llegaba antes que las cartas. Tocaba la puerta, avisaba «¡ya viene!» y se iba. A la gente le gustó tanto que ahora ese es su trabajo: anuncia buenas noticias que todavía no han pasado. Dice que muchas se cumplen solo porque alguien ya las está esperando."
+    },
+    {
+      "id": "r-nubecita",
+      "x": 34,
+      "y": 37,
+      "escena": "int-isla-globo",
+      "lugar": "la Estación del globo",
+      "pagina": "mapa.html?en=isla-globo",
+      "dice": "¿Echamos una carrera? Cuento hasta tres… ¡tres!",
+      "historia": "Nubecita persigue la sombra de las nubes. Un día alcanzó una, y como no supo qué hacer con ella se quedó sentada adentro, muy fresca, hasta que la nube se deshizo. Desde entonces solo corre para llegar segunda. La Capitana Brisa la invita a subir al globo y ella siempre contesta lo mismo: desde arriba, las sombras no se dejan pisar."
+    },
+    {
+      "id": "r-espinita",
+      "x": 32.5,
+      "y": 77,
+      "escena": "panaderia",
+      "lugar": "la Panadería",
+      "pagina": "pastel.html",
+      "dice": "Buenos días. ¿O ya son buenas tardes? Venía en camino.",
+      "historia": "Espinita sale temprano por el pan y llega cuando ya es merienda. No es que camine despacio: es que saluda a cada flor, y hay muchas. Una mañana se dio prisa para no fallar, y todo el pueblo salió a preguntarle si estaba bien. Ahora le guardan un cuernito en una servilleta con su nombre. Siempre se lo come tibio."
+    },
+    {
+      "id": "r-retumbo",
+      "x": 66,
+      "y": 57,
+      "escena": "int-caldera-estacion-de-vapor",
+      "lugar": "la Estación de vapor",
+      "pagina": "mapa.html?en=caldera-estacion-de-vapor",
+      "dice": "Perdón por el ruido. Estaba caminando de puntitas.",
+      "historia": "Cuando Retumbo da un paso, tiemblan las tazas en tres tierras. Le daba tanta pena que aprendió a bailar ballet para pisar suavecito. No sirvió de nada, pero resultó que baila precioso. El Jefe Pistón sincroniza los trenes con sus ensayos: salen en el salto grande y llegan justo en la reverencia."
+    },
+    {
+      "id": "r-cosmo",
+      "x": 91,
+      "y": 42,
+      "escena": "int-isla-globo-del-cielo",
+      "lugar": "el Globo del cielo",
+      "pagina": "cielo.html?en=isla-globo-del-cielo",
+      "dice": "Vengo en son de paz. Y de merienda, si se puede.",
+      "historia": "Cosmo venía de muy lejos a estudiar nuestro planeta y se le acabó la libreta el primer día, en la página de los olores del pan. Mandó pedir otra. Mientras llega, ayuda a Lucerito con sus constelaciones: él sabe cómo se ven por detrás. Dice que de aquel lado Mitopía también es una estrella, y de las que guiñan."
+    }
+  ],
+  "isla": [
+    {
+      "id": "r-hojita",
+      "x": 55,
+      "y": 51,
+      "escena": "arbol",
+      "lugar": "el Gran Árbol",
+      "pagina": "arbol.html",
+      "dice": "Shhh. El árbol está a la mitad de una palabra.",
+      "historia": "Hojita se durmió una siesta en una rama del Gran Árbol y despertó con una hoja en la punta de la cola. No le estorba: cuando va a llover se enrosca, y cuando hay buenas noticias se pone más verde. Intentó devolverla una vez. El árbol, que habla muy despacio, tardó todo el verano en contestarle: «quédatela, así te encuentro»."
+    },
+    {
+      "id": "r-avellana",
+      "x": 47,
+      "y": 32,
+      "escena": "banco",
+      "lugar": "el Banco",
+      "pagina": "banco.html",
+      "dice": "Una para hoy, una para mañana y una por si vienes.",
+      "historia": "Avellana abrió la primera cuenta de nueces del Banco. Don Oro le explicó que ahí se guardan Mitopuntos, y ella le explicó que en febrero los Mitopuntos no se comen. Llegaron a un trato: cajón propio, sin intereses y con ventilación. Cada invierno saca justo la mitad. La otra mitad la reparte y anota en su libreta: «bien invertido»."
+    },
+    {
+      "id": "r-semillita",
+      "x": 82,
+      "y": 65,
+      "escena": "floristeria",
+      "lugar": "la Floristería",
+      "pagina": "jardin.html",
+      "dice": "Hoy crecí un poquito. ¿Se nota?",
+      "historia": "A Semillita la plantaron junto con otras cien, y fue la única que no salió. A la semana asomó un ojo, preguntó si ya era buena hora y se volvió a meter. Salió en otoño, cuando todas las demás se iban a dormir, y tuvo el jardín entero para ella. Si algo tuyo tarda en brotar, vete a sentar a su lado."
+    },
+    {
+      "id": "r-otono",
+      "x": 66.5,
+      "y": 38,
+      "escena": "libreria",
+      "lugar": "la Librería",
+      "pagina": "biblioteca.html",
+      "dice": "No me cuentes el final. Voy en el mismo capítulo desde ayer.",
+      "historia": "Otoño lee con la cola: la pone de separador y luego no se puede levantar. Así se ha perdido desfiles, meriendas y un eclipse. Dice que no importa, porque en el libro también había uno. Le gustan sobre todo las historias que se quedan a medias. Las termina caminando, y por eso siempre viene de algún lado con una sonrisa que no explica."
+    }
+  ],
+  "aurora": [
+    {
+      "id": "r-escarchin",
+      "x": 20,
+      "y": 100,
+      "escena": "int-aurora-ropa-de-invierno",
+      "lugar": "la tienda de Ropa de invierno",
+      "pagina": "puesto.html?en=aurora-ropa-de-invierno",
+      "dice": "No tengo frío. La bufanda es por elegancia.",
+      "historia": "La bufanda de Escarchín salió de la bufanda sin fin de Lanita: le tejió una vuelta de más y le dijo que era un sobrante. Él sabe que en esa bufanda no sobra nada. Por eso, cuando alguien nuevo llega temblando a la aldea, se la presta y se queda muy derecho, con las aletas pegadas al cuerpo, asegurando que hace calor."
+    },
+    {
+      "id": "r-algodon",
+      "x": 51,
+      "y": 64,
+      "escena": "int-aurora-neveria-copo-dulce",
+      "lugar": "la Nevería Copo Dulce",
+      "pagina": "puesto.html?en=aurora-neveria-copo-dulce",
+      "dice": "Puedes abrazarme. Pero avisa, que me esponjo.",
+      "historia": "Una mañana Nieves encontró en su congelador una bola de nieve de sabor desconocido. Iba a ponerle un barquillo cuando la nieve bostezó. Era Algodón, que se había metido por equivocación buscando su cama. Se hicieron amigos en el acto. Nieves todavía le pone un letrerito cuando lo ve dormido junto al mostrador: «no es helado»."
+    },
+    {
+      "id": "r-lobezno",
+      "x": 83.5,
+      "y": 38,
+      "escena": "int-aurora-mirador-de-auroras",
+      "lugar": "el Mirador de auroras",
+      "pagina": "cielo.html?en=aurora-mirador-de-auroras",
+      "dice": "¡Auuu! Era una pregunta. ¿Me contestas?",
+      "historia": "Lobezno le aullaba a la luna y la luna no contestaba, así que probó con la aurora. La primera noche no pasó nada. La segunda, tampoco. La tercera, un listón verde se movió justito al final de su aullido. Los del Mirador dicen que fue el viento. Él no discute: les sirve otra taza y sigue platicando con el cielo."
+    },
+    {
+      "id": "r-mechas",
+      "x": 65,
+      "y": 92,
+      "escena": "int-aurora-chocolateria-alpina",
+      "lugar": "la Chocolatería alpina",
+      "pagina": "cocina.html?en=aurora-chocolateria-alpina",
+      "dice": "¿Eres tú? Con este fleco nunca estoy segura.",
+      "historia": "Hace años que Mechas no ve por dónde camina, y nunca ha tropezado. Reconoce a todos por los pasos: los tuyos, dice, suenan a que traes algo que contar. Una vez Cacao le recortó el fleco para que viera la aldea. Miró todo un rato, muy contenta, y luego lo dejó crecer otra vez. «Es igualita a como se oye», explicó."
+    }
+  ],
+  "caldera": [
+    {
+      "id": "r-topacio",
+      "x": 64,
+      "y": 73,
+      "escena": "int-caldera-grutas-de-cuarzo",
+      "lugar": "las Grutas de cuarzo",
+      "pagina": "caja-fuerte.html?en=caldera-grutas-de-cuarzo",
+      "dice": "Camina despacio. Aquí abajo todo suena más grande.",
+      "historia": "Topacio cavaba túneles para no encontrarse con nadie. Uno salió a la Fonda, otro al Café y otro a media fiesta de cumpleaños. Se dio por vencido y puso letreros. Hoy media Caldera viaja por sus atajos, y él refunfuña mientras barre la entrada y revisa que haya luz. Si le das las gracias, se mete a su caparazón un ratito."
+    },
+    {
+      "id": "r-guijarro",
+      "x": 31,
+      "y": 74,
+      "escena": "int-caldera-taller-del-hojalatero",
+      "lugar": "el Taller del Hojalatero",
+      "pagina": "puesto.html?en=caldera-taller-del-hojalatero",
+      "dice": "No estoy de malas. Así es mi cara.",
+      "historia": "Guijarro frunce tanto el ceño que nadie se le acercaba, hasta que Hojalín le pidió ayuda para sostener una tuerca. La sostuvo cuatro horas sin moverse. Resultó que es el mejor asistente de la Caldera: paciente, firme y con dónde colgar las herramientas. Le hicieron una medalla de hojalata. La trae puesta por dentro, donde no se ve, y lo cuenta bajito."
+    },
+    {
+      "id": "r-chamuco",
+      "x": 85,
+      "y": 99,
+      "escena": "int-caldera-fonda-del-fogon",
+      "lugar": "la Fonda del Fogón",
+      "pagina": "puesto.html?en=caldera-fonda-del-fogon",
+      "dice": "¿Pica? Un poquito. Nomás un poquito. Tantito.",
+      "historia": "Chamuco hace travesuras con horario: de cuatro a cinco. Cambia la sal por azúcar, amarra dos cordones y esconde una cuchara. A las cinco en punto regresa todo a su lugar y pide disculpas mesa por mesa. Doña Brasa le tiene prohibido acercarse a los chiles, y por eso todos saben quién le puso ese sabor tan bueno al caldo."
+    },
+    {
+      "id": "r-brasita",
+      "x": 57,
+      "y": 88,
+      "escena": "int-caldera-cafe-de-lava",
+      "lugar": "el Café de lava",
+      "pagina": "comedor.html?en=caldera-cafe-de-lava",
+      "dice": "Me encendí de gusto. No de enojo. Fíjate bien.",
+      "historia": "A Brasita se le nota todo: se ríe y sube la llama, se apena y echa humo. Quiso aprender a disimular y estuvo una tarde entera apagada, contestando «todo bien». Esa tarde el Café se quedó frío y oscuro. Magma le llevó una silla junto a la ventana de la lava y le pidió, por favor, que volviera a ser exagerada."
+    }
+  ],
+  "coralina": [
+    {
+      "id": "r-olita",
+      "x": 45,
+      "y": 41,
+      "escena": "int-coralina-refugio-del-arrecife",
+      "lugar": "el Refugio del arrecife",
+      "pagina": "adoptar.html?en=coralina-refugio-del-arrecife",
+      "dice": "Si te pierdes, silba. Yo ya vengo en camino.",
+      "historia": "Olita llegó al Refugio cuando era pequeñita y lloraba con un silbido finito. Nana Coral le enseñó que ese silbido se oía hasta el otro lado del arrecife. Ahora sale cada tarde, antes de que oscurezca, y silba la misma tonada tres veces. Es para los que andan perdidos: la siguen y, sin saber cómo, ya están en casa."
+    },
+    {
+      "id": "r-doradin",
+      "x": 27,
+      "y": 35,
+      "escena": "int-coralina-acuario-de-perlas",
+      "lugar": "el Acuario de perlas",
+      "pagina": "galeria.html?en=coralina-acuario-de-perlas",
+      "dice": "¡Hola! ¿Ya nos conocíamos? ¡Qué gusto conocerte!",
+      "historia": "Dicen que Doradín olvida todo a los tres segundos. No es cierto. Se acuerda muy bien, pero descubrió que a la gente le encanta que la saluden como si fuera la primera vez, así que lo hace a propósito, con el mismo asombro, todos los días. Perlina es la única que sabe el truco. Le guarda el secreto porque a ella también la saluda así."
+    },
+    {
+      "id": "r-gotita",
+      "x": 64,
+      "y": 58,
+      "escena": "int-coralina-casitas-de-concha",
+      "lugar": "las Casitas de concha",
+      "pagina": "casa.html?en=coralina-casitas-de-concha",
+      "dice": "No me toques muy fuerte. ¡Ay! Ah, no, estoy bien.",
+      "historia": "Gotita pasó su primer año sin moverse, por miedo a reventar. Un día una corriente la arrastró contra un coral, una roca y la nariz de un tiburón. Rebotó en los tres. Se quedó pensando un rato y luego empezó a reírse, y con cada carcajada le salió una burbuja nueva. Esas que la siguen son todas las veces que creyó que no iba a poder."
+    },
+    {
+      "id": "r-colmillo",
+      "x": 39,
+      "y": 40,
+      "escena": "int-coralina-biblioteca-coralina",
+      "lugar": "la Biblioteca coralina",
+      "pagina": "biblioteca.html?en=coralina-biblioteca-coralina",
+      "dice": "Buenas tardes. ¿Me ayudas con esta palabra?",
+      "historia": "Cuando Colmillo entra a la Biblioteca, todos guardan silencio, y Don Marea está encantado. Pero Colmillo no entiende por qué nadie se sienta a su lado. Una sardina valiente le preguntó qué leía. Era un libro de cuentos para dormir. Ahora los lee en voz alta los jueves, hace todas las voces, y las sardinas le corrigen la del monstruo."
+    }
+  ],
+  "cempasuchil": [
+    {
+      "id": "r-cerezo",
+      "x": 63,
+      "y": 60,
+      "escena": "int-cempasuchil-tianguis-de-la-ofrenda",
+      "lugar": "el Tianguis de la Ofrenda",
+      "pagina": "puesto.html?en=cempasuchil-tianguis-de-la-ofrenda",
+      "dice": "Cuidado, traigo un nido. Y dos flores. Y un listón.",
+      "historia": "En los cuernos de Cerezo siempre hay algo colgado: papel picado, un farolito, la bufanda de alguien. Al principio se lo quitaba con mucho cuidado. Luego vio que la gente lo buscaba a él para encontrar lo que había perdido. Ahora recorre el Tianguis muy despacio, con la cabeza en alto, para que cada quien reconozca lo suyo."
+    },
+    {
+      "id": "r-lunita",
+      "x": 34,
+      "y": 31,
+      "escena": "int-cempasuchil-observatorio-de-la-luna",
+      "lugar": "el Observatorio de la Luna",
+      "pagina": "cielo.html?en=cempasuchil-observatorio-de-la-luna",
+      "dice": "Te veo de cabeza. Así también te ves bien.",
+      "historia": "Los demás murciélagos se confunden con la noche. Lunita no: es blanca y se le ve desde lejos. Le daba vergüenza, hasta que una niebla muy espesa tapó el camino al pueblo y todos siguieron la manchita clara que volaba adelante. Don Lunario anotó esa noche en su libro: «hubo dos lunas, y una daba vueltas»."
+    },
+    {
+      "id": "r-remiendo",
+      "x": 62,
+      "y": 90,
+      "escena": "int-cempasuchil-casa-chueca",
+      "lugar": "la Casa Chueca",
+      "pagina": "juegos.html?en=cempasuchil-casa-chueca",
+      "dice": "Este parche es de una cobija. Este, de una despedida.",
+      "historia": "Remiendo está hecho de pedacitos de cosas que alguien quiso mucho: una cobija, un delantal, la manga de un abrigo. Por eso sabe consolar de seis maneras distintas. En la Casa Chueca, cuando alguien pierde una partida, se le sienta en las piernas sin decir nada. Cada tanto le nace un parche nuevo. Nunca ha contado de dónde salen."
+    },
+    {
+      "id": "r-lucero",
+      "x": 77,
+      "y": 78,
+      "escena": "int-cempasuchil-panteon-de-las-ofrendas",
+      "lugar": "el Panteón de las ofrendas",
+      "pagina": "donaciones.html?en=cempasuchil-panteon-de-las-ofrendas",
+      "dice": "Me caí del cielo, pero fue queriendo.",
+      "historia": "Lucero estaba en su lugar del cielo cuando vio, muy abajo, una velita sola. Le pareció que necesitaba compañía y se dejó caer. La velita era la de la ofrenda más chiquita del Panteón. Desde esa noche duerme junto a ella, y el hueco que dejó allá arriba nadie lo ha llenado. Si miras bien, ahí la noche se ve más tranquila."
+    }
+  ],
+  "draco": [
+    {
+      "id": "r-grifito",
+      "x": 80,
+      "y": 76,
+      "escena": "int-draco-puerto-de-dirigibles",
+      "lugar": "el Puerto de dirigibles",
+      "pagina": "mapa.html?en=draco-puerto-de-dirigibles",
+      "dice": "Sí vuelo. Es que hoy traigo zapatos nuevos.",
+      "historia": "Grifito nació en la isla más alta del cielo y le dan miedo las alturas. Lo confesó una sola vez, muy bajito, delante del loro del Puerto. El loro repite todo, pero eso no lo repitió. El Capitán Nimbo le dio entonces el puesto más importante del muelle: sujetar la cuerda. Nadie la aprieta con tantas ganas."
+    },
+    {
+      "id": "r-rugidito",
+      "x": 71,
+      "y": 68,
+      "escena": "int-draco-estudio-del-pintor",
+      "lugar": "el Estudio del Pintor",
+      "pagina": "colorear.html?en=draco-estudio-del-pintor",
+      "dice": "¡GRRR! Significa «qué bonito te quedó».",
+      "historia": "Rugidito quería pintar murales, pero con sus brazos cortitos solo alcanza a pintar cosas chiquitas y muy de cerca. Maese Trazo le regaló un pincel de tres pelos. Ahora pinta miniaturas: castillos en una nuez, el mar en un botón. Cuando le gusta como quedan, ruge. Los vidrios del Estudio ya los cambiaron cuatro veces."
+    },
+    {
+      "id": "r-serpentin",
+      "x": 58,
+      "y": 63,
+      "escena": "int-draco-biblioteca-arcana",
+      "lugar": "la Biblioteca arcana",
+      "pagina": "biblioteca.html?en=draco-biblioteca-arcana",
+      "dice": "Sssaludos. Sssiéntate. Sssé un cuento.",
+      "historia": "Serpentín custodia el estante de los hechizos que salieron mal. Le parecen los mejores: el que quería oro y dio mostaza, el que hacía llover, pero hacia arriba. Los aprendices llegan apenados a dejar ahí los suyos. Él los lee despacio, se ríe con todo el cuerpo, que es muy largo, y les pone el mismo sello: «vuelve a intentarlo»."
+    },
+    {
+      "id": "r-ventisca",
+      "x": 57,
+      "y": 78,
+      "escena": "int-draco-capilla-de-los-vitrales",
+      "lugar": "la Capilla de los Vitrales",
+      "pagina": "album.html?en=draco-capilla-de-los-vitrales",
+      "dice": "Espera a que dé el sol. Va a valer la pena.",
+      "historia": "Los demás dragones echan fuego. A Ventisca le sale escarcha, y cuando era más chica creía que estaba descompuesta. Un día estornudó sobre un vidrio liso de la Capilla y quedó dibujado un helecho de hielo. La Hermana Prisma mandó quitar los colores de esa ventana. Es la única que cambia cada mañana, y se derrite justo al mediodía."
+    }
+  ],
+  "dulce": [
+    {
+      "id": "r-quesito",
+      "x": 37,
+      "y": 41,
+      "escena": "int-dulce-fabrica-de-caramelos",
+      "lugar": "la Fábrica de caramelos",
+      "pagina": "cocina.html?en=dulce-fabrica-de-caramelos",
+      "dice": "A mí lo que me gusta es el queso. No le digas a nadie.",
+      "historia": "Quesito vive en el lugar más dulce de Mitopía y no le gusta lo dulce. Lo guardó en secreto años, con los cachetes llenos por cortesía. Doña Melcocha lo descubrió y no se enojó: lo hizo catador. Es el único que puede probar cien caramelos sin empalagarse y decir la verdad. Le paga con un quesito fresco, envuelto como bombón."
+    },
+    {
+      "id": "r-menta",
+      "x": 7,
+      "y": 77,
+      "escena": "int-dulce-heladeria-nube",
+      "lugar": "la Heladería Nube",
+      "pagina": "comedor.html?en=dulce-heladeria-nube",
+      "dice": "Respira hondo. ¿Ves? Todo está más fresco.",
+      "historia": "Cuando hace mucho calor en la Villa y todos se ponen de malas, alguien va por Menta. Llega despacito, se enrosca en medio de la plaza y a los cinco minutos ya sopla una brisa. Nadie sabe cómo le hace. Nubi cree que es por el pelaje. Menta dice que solo se queda quieta, y que lo demás se va calmando para no hacer ruido."
+    },
+    {
+      "id": "r-bombon",
+      "x": 33,
+      "y": 69,
+      "escena": "int-dulce-villa-dulce",
+      "lugar": "la Pastelería de Villa Dulce",
+      "pagina": "pastel.html?en=dulce-villa-dulce",
+      "dice": "No me muerdas. Bueno, la cereza sí, si la pides.",
+      "historia": "Bombón se cayó de cachorro al río de chocolate y salió encantado, con una cucharada de crema en la cabeza. El Chef Merengue quiso lavarlo tres veces. Tres veces regresó al río. Al final le puso una cereza y declaró que estaba terminado. Los domingos se para en el aparador, muy serio, y la gente pregunta cuánto cuesta. Un abrazo, contesta."
+    },
+    {
+      "id": "r-ensueno",
+      "x": 68,
+      "y": 41,
+      "escena": "int-dulce-castillo-de-azucar",
+      "lugar": "el Castillo de Azúcar",
+      "pagina": "juegos.html?en=dulce-castillo-de-azucar",
+      "dice": "Anoche soñé contigo. Ibas ganando.",
+      "historia": "Ensueño recoge los sueños que la gente deja a medias cuando suena el despertador. Los guarda en las torres del Castillo, cada uno con su final pendiente, y por la noche los devuelve a su almohada. A veces se equivoca de casa. Si una mañana despiertas acordándote de un mar que no conoces, trátalo bien: alguien lo va a venir a buscar."
+    }
+  ],
+  "heroes": [
+    {
+      "id": "r-rebote",
+      "x": 41,
+      "y": 96,
+      "escena": "int-heroes-huerto-de-olivos",
+      "lugar": "el Huerto de olivos",
+      "pagina": "jardin.html?en=heroes-huerto-de-olivos",
+      "dice": "¡Boing! Digo, buenas tardes. ¡Boing!",
+      "historia": "Rebote nunca ha tocado el piso más de un segundo. En el Huerto lo quieren mucho en tiempo de cosecha: salta, sacude la rama más alta y las aceitunas caen solas. El olivo viejo es el único que logra detenerlo. Cuando atardece le baja una rama, Rebote se recarga y se queda ahí, con las orejas quietas, casi un minuto entero."
+    },
+    {
+      "id": "r-canelo",
+      "x": 25.5,
+      "y": 47,
+      "escena": "int-heroes-puerto-viejo",
+      "lugar": "el Puerto Viejo",
+      "pagina": "puesto.html?en=heroes-puerto-viejo",
+      "dice": "¿Vas o vienes? No importa. ¡Qué bueno que estás!",
+      "historia": "Canelo se sienta en el muelle a esperar. Nadie sabe a quién: recibe con la misma fiesta al capitán, al que vende redes y al que se bajó en el puerto equivocado. Un marinero le preguntó cuándo llegaba su dueño. Canelo movió la cola y le llevó la maleta. En el Puerto Viejo ya nadie llega sin que alguien lo esté esperando."
+    },
+    {
+      "id": "r-torito",
+      "x": 57,
+      "y": 74,
+      "escena": "int-heroes-palacio-de-los-heroes",
+      "lugar": "el Palacio de los Héroes",
+      "pagina": "records.html?en=heroes-palacio-de-los-heroes",
+      "dice": "Pasa, pasa. Con cuidado, que acabo de regar.",
+      "historia": "A Torito lo llevaron al Palacio para que posara de héroe, muy bravo, junto a las estatuas. Se quedó mirando una maceta y no hubo forma de moverlo. El General Laurel lo nombró jardinero. Riega a las seis, les cuenta a las flores las hazañas de cada estatua y, si una está triste, le inventa una hazaña a la flor."
+    },
+    {
+      "id": "r-rayitas",
+      "x": 71,
+      "y": 96,
+      "escena": "int-heroes-templo-de-las-musas",
+      "lugar": "el Templo de las Musas",
+      "pagina": "biblioteca.html?en=heroes-templo-de-las-musas",
+      "dice": "¿Quieres oír un poema? Es corto. Es de siete horas.",
+      "historia": "Rayitas escribía versos y los perdía todos, hasta que se le ocurrió anotarlos en su propio lomo. Cada raya es un poema. Los más viejos son los de la cola, y ya casi no se leen porque los abraza para dormir. La Musa Calíope le pidió permiso de copiarlos. Le faltan los de la panza: son de cosquillas y no se está quieto."
+    }
+  ],
+  "oasis": [
+    {
+      "id": "r-cocolin",
+      "x": 72.5,
+      "y": 89,
+      "escena": "int-oasis-manantial-espejismo",
+      "lugar": "el Manantial Espejismo",
+      "pagina": "fuente.html?en=oasis-manantial-espejismo",
+      "dice": "El agua está rica. Entra. Yo te cuido los zapatos.",
+      "historia": "Cocolín cuida los zapatos de quienes se meten al Manantial. Los acomoda por parejas, los bolea y a los que llegan muy cansados les sopla adentro. Nunca se ha perdido ni uno. Tiene su propia colección: un zapato solo, de una talla que no es de nadie. Lo encontró bajo el arco de roca, todavía mojado, y lo está esperando."
+    },
+    {
+      "id": "r-antifaz",
+      "x": 54,
+      "y": 45,
+      "escena": "int-oasis-bazar-del-oasis",
+      "lugar": "el Bazar del Oasis",
+      "pagina": "puesto.html?en=oasis-bazar-del-oasis",
+      "dice": "Yo no fui. Pero si faltan dátiles, te consigo otros.",
+      "historia": "Por su cara, siempre le echaban la culpa a Antifaz. Se cansó de explicar que nació así y decidió aprovecharlo: entra de noche a los puestos del Bazar y deja cosas. Un bolsillo remendado, una vela nueva, la moneda que a alguien le faltaba. El Mercader Dátil lo sabe. Cada noche deja la puerta sin llave y un vaso de té."
+    },
+    {
+      "id": "r-rocio",
+      "x": 47,
+      "y": 52,
+      "escena": "int-oasis-puente-de-las-palmeras",
+      "lugar": "el Puente de las Palmeras",
+      "pagina": "juegos.html?en=oasis-puente-de-las-palmeras",
+      "dice": "Zzzí. Digo, sí. Es que vengo volando.",
+      "historia": "Rocío se levanta antes que el sol y pone una gota en cada hoja del Oasis. Son muchas hojas y es muy pequeña, así que a veces no le alcanza el tiempo y termina con el sol ya encima. Las últimas gotas las pone en las flores del Puente, que son las que más saben esperar. Por eso ahí huele a mañana todo el día."
+    },
+    {
+      "id": "r-leoncio",
+      "x": 72,
+      "y": 76,
+      "escena": "int-oasis-caravana-errante",
+      "lugar": "la Caravana errante",
+      "pagina": "tiendas.html?en=oasis-caravana-errante",
+      "dice": "El rey soy yo. ¿Alguien vio mi cepillo?",
+      "historia": "Leoncio viaja con la Caravana porque un rey debe conocer su reino, y porque en su cueva no había con quién cenar. Al principio exigía la mejor almohada. Una noche de viento, los más chiquitos se metieron a dormir en su melena y él no se movió hasta que amaneció. Desde entonces ya no pide almohada. Dice que gobernar es eso."
+    }
+  ]
+}

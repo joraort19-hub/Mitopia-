@@ -103,6 +103,7 @@ import { pintaCalculadora, pintaElSalon, pintaLosRetratosDelSalon, pintaRecords 
 import { pintaLasReliquias } from './paginas/reliquias.js';
 import { pintaCasa, pintaVecinos, pintaVisitas } from './paginas/vecinos.js';
 import { pintaPortada } from './portada/portada.js';
+import { pintaAlPersonaje } from './viajeros/personajes.js';
 
 export const PAGINAS = {
   portada: [pintaPortada],
@@ -202,5 +203,6 @@ export const EN_TODAS = [
   ponElCieloDeHoy,
   atiendeALaFamilia,
   pintaElMundoVivo,
+  pintaAlPersonaje,
   conectaElMundo,
 ];

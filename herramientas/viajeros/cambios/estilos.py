@@ -6,7 +6,7 @@ from cambios import recurso, sin_opciones
 
 configura = sin_opciones
 
-BLOQUES = ('lupa', 'marcos', 'tarjeta')
+BLOQUES = ('lupa', 'marcos', 'tarjeta', 'personajes')
 
 
 def ejecuta(opciones) -> None:

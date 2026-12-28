@@ -20,6 +20,7 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 PASOS = {
     'historias': 'historias.js: la historia de cada producto, para la lupa y la Biblia',
     'marcos': 'img/marcos: los marcos de avatar',
+    'personajes': 'img/personajes: los 41 retratos como figura suelta y como calcomanía',
     'en_linea': 'la tarjeta de viajero en el perfil y en la Plaza',
     'estilos': 'los estilos de la lupa, los marcos, la tarjeta, los personajes, las calcomanías y el retrato',
 }
