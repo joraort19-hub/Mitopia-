@@ -361,7 +361,7 @@ function daVida(elemento, clave) {
   /* nubes: chicas y altas, para no tapar los letreros */
   if (SIN_NUBES.indexOf(clave) < 0) {
     for (let vuelta = 1; vuelta <= 3; vuelta++) {
-      html += `<b class="nube238 n${vuelta}" style="top:${(1 + azar() * 9).toFixed(1)}%;--d:${(90 + azar() * 60).toFixed(0)}s;--r:-${(azar() * 90).toFixed(0)}s;--s:${(0.75 + azar() * 0.5).toFixed(2)}"></b>`;
+      html += `<b class="nube238 n${vuelta}" style="top:${(0.5 + azar() * 2).toFixed(1)}%;--d:${(90 + azar() * 60).toFixed(0)}s;--r:-${(azar() * 90).toFixed(0)}s;--s:${(0.75 + azar() * 0.5).toFixed(2)}"></b>`;
     }
   }
   /* partículas del ambiente de la tierra */

@@ -1,4 +1,4 @@
-"""El patio de la piñata: la piñata suelta, para que se columpie al pegarle, y el patio sin ella.
+"""La piñata suelta, para que se columpie al pegarle. El patio sin ella lo hace ``completa/patio.py``.
 
 JROV pintó la escena entera. La piñata se recorta por su contorno (los picos) y, en los listones, por lo que se distingue
 del patio; lo que tapaba se rellena con los colores de alrededor, que ahí son el fondo del callejón con la luz de la tarde.
@@ -62,8 +62,9 @@ def _rellena(escena: np.ndarray, hueco: np.ndarray) -> np.ndarray:
     return np.where(hueco[..., None], grande, escena)
 
 
-def separa(escena: Image.Image) -> tuple[Image.Image, Image.Image]:
-    """La escena en dos: el patio sin la piñata y la piñata sola, en una capa del mismo tamaño."""
+def separa(escena: Image.Image) -> tuple[Image.Image, Image.Image, np.ndarray]:
+    """La escena en dos: el patio sin la piñata y la piñata sola, en una capa del mismo tamaño. Al final, el
+    hueco que dejó."""
     puntos = np.array(escena.resize((LADO, LADO), Image.LANCZOS)).astype(float)
     opaca = puntos[..., 3:] / 255
     con_alfa = np.concatenate([puntos[..., :3] * opaca, puntos[..., 3:]], -1)
@@ -76,15 +77,16 @@ def separa(escena: Image.Image) -> tuple[Image.Image, Image.Image]:
     capa = puntos.copy()
     capa[..., 3] = np.minimum(capa[..., 3], suave)
 
-    patio = _rellena(con_alfa, _crece(pinata, 3))
+    hueco = _crece(pinata, 3)
+    patio = _rellena(con_alfa, hueco)
     alfa = np.clip(patio[..., 3:], 0, 255)
     patio = np.concatenate([patio[..., :3] / np.maximum(alfa / 255, 1e-3), alfa], -1)
-    return tuple(Image.fromarray(np.clip(parte, 0, 255).round().astype('uint8'), 'RGBA') for parte in (patio, capa))
+    patio, capa = (Image.fromarray(np.clip(parte, 0, 255).round().astype('uint8'), 'RGBA') for parte in (patio, capa))
+    return patio, capa, hueco
 
 
 def exporta(raiz: str, carpeta_arte: str) -> None:
     sitio = Sitio(raiz)
-    patio, pinata = separa(imagenes.abre(os.path.join(carpeta_arte, 'nuevo/pin-escena.png'), 'RGBA'))
+    _, pinata, _ = separa(imagenes.abre(os.path.join(carpeta_arte, 'nuevo/pin-escena.png'), 'RGBA'))
     caja = tuple(round(parte * LADO / 100) for parte in CAJA_DE_LA_PINATA)
-    imagenes.guarda_webp(patio, sitio.ruta('img/fiestas/patio-de-la-pinata.webp'), CALIDAD)
     imagenes.guarda_webp(pinata.crop(caja), sitio.ruta('img/fiestas/pinata.webp'), CALIDAD)

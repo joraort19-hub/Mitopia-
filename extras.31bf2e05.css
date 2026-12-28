@@ -2,8 +2,6 @@
 
 .casita{max-width:520px;margin:0 auto 16px;padding:0 16px 16px;background:#c0392b;border:4px solid #7a1f14;border-top:0;position:relative;margin-top:96px}
 .casita:before{content:"";position:absolute;left:-28px;right:-28px;top:-92px;height:92px;background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 3px 0 #a9d8ff)}
-.casita .adviento a,.casita .adviento span{border-radius:8px 8px 2px 2px;border:3px solid #7a1f14;background:#3a2a5c;color:#b9a6ff;box-shadow:inset 0 0 0 2px #0003}
-.casita .adviento .ya{background:radial-gradient(circle,#fff3b0,#ffd23f);color:#8a5a00;box-shadow:0 0 0 3px #ffd23f66}.casita .adviento .hoy{background:#ffd23f;color:#7a1f14}
 /* --- 17, 19, 34 · pasaporte, vitrina y medallas --- */
 .pasaporte{background:#fbf3e3;border:3px solid #7a4a1e;border-radius:8px 16px 16px 8px;padding:16px;box-shadow:inset 12px 0 0 #7a4a1e22,var(--sombra-b)}
 .pas-cab{display:flex;align-items:center;gap:12px;font:600 1.15rem var(--red);border-bottom:2px dashed #7a4a1e55;padding-bottom:8px}.pas-cab .ic{width:40px;height:40px}
@@ -13,9 +11,6 @@
 a.sello{color:var(--c,#c2255c);border:3px double currentColor;outline:2px dashed currentColor;outline-offset:-10px;transform:rotate(var(--g,0deg));opacity:.92;background:radial-gradient(#fff0 55%,color-mix(in srgb,currentColor 12%,#0000))}
 a.sello small{font:600 .72rem var(--sans);display:block;margin-top:4px;color:#5a4a3a}
 .sello.vacio-s{border:2px dashed #b9a98a;color:#b9a98a}.sello.vacio-s small{font:.72rem var(--sans)}
-.vitrina-s{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;background:#7a4a1e;padding:8px;border-radius:8px}
-.vitrina-s span{aspect-ratio:1;background:#3b2416;border-radius:4px;display:grid;place-content:center}.vitrina-s .ic{width:60%;height:60%;min-width:12px;min-height:12px;background:#6b4a2c}
-.vitrina-s .hay{background:#fff6d4}.vitrina-s .hay .ic{background:#e8a300}
 .medallas{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
 .medalla{text-align:center;padding:12px 8px;border:2px dashed #b9a98a;border-radius:12px;color:#8a7a66;display:grid;justify-items:center;gap:4px}
 .medalla .ic{width:44px;height:44px;padding:8px;border-radius:50%;background:#b9a98a;box-sizing:content-box;-webkit-mask:none;mask:none;position:relative}
@@ -117,3 +112,44 @@ html.noche .fichas282 li{background:#2a2450;color:#efeaff}
 }
 @media (prefers-reduced-motion:reduce){.maceta282{animation:none!important}}
 /* fin jardin */
+/* fiestas y foto */
+/* La piñata en su patio y las fichas del Modo foto. */
+.pinata-zona.act-pinata{padding:0;border:0;background:none}
+.act-pinata #pinata{display:block;width:min(560px,100%);height:auto;aspect-ratio:1;margin:0 auto 12px;padding:0;overflow:hidden;border-radius:18px;background:linear-gradient(#8fd0ee,#ffe7bd 62%,#f3cf94);box-shadow:0 0 0 4px #7a4a1e,0 8px 0 #0002}
+.act-pinata #pinata:before,.act-pinata #pinata:after{display:none}
+.act-pinata.rota #pinata{opacity:1;filter:none}
+.act-pinata .patio{position:absolute;inset:0;width:100%;height:100%}
+.act-pinata .colgada{position:absolute;left:31.5%;top:25.2%;width:37%;height:auto;transform-origin:49% 0}
+html:not(.quieto) .act-pinata .colgada{animation:mece-pinata 5s ease-in-out infinite}
+.act-pinata #pinata.golpe{animation:none}
+html:not(.quieto) .act-pinata .golpe .colgada{animation:golpe-pinata .7s ease-out}
+.act-pinata .colgada.resto,html:not(.quieto) .act-pinata .colgada.resto{animation:none;left:33%;top:59%;width:30%;transform:rotate(68deg);transform-origin:50% 50%}
+html:not(.quieto) .act-pinata.se-rompe .colgada{animation:se-rompe .9s cubic-bezier(.4,0,.8,.6) both}
+@keyframes mece-pinata{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes golpe-pinata{20%{transform:rotate(calc(var(--lado,1)*24deg))}50%{transform:rotate(calc(var(--lado,1)*-15deg))}75%{transform:rotate(calc(var(--lado,1)*7deg))}to{transform:none}}
+@keyframes se-rompe{12%{transform:scale(1.12) rotate(6deg)}to{transform:translateY(92%) rotate(68deg) scale(.8)}}
+#pinata .papel282{position:absolute;left:auto;top:auto;transform:none;clip-path:none;border:0;animation:papel282 var(--d,1.4s) cubic-bezier(.2,.7,.5,1) both;pointer-events:none}
+#pinata .d-confeti-1{background:url(img/particulas/confeti-1.webp) center/contain no-repeat;width:22px;height:22px}
+#pinata .d-confeti-2{background:url(img/particulas/confeti-2.webp) center/contain no-repeat;width:22px;height:22px}
+#pinata .d-confeti-3{background:url(img/particulas/confeti-3.webp) center/contain no-repeat;width:22px;height:22px}
+#pinata .d-confeti-4{background:url(img/particulas/confeti-4.webp) center/contain no-repeat;width:15px;height:15px}
+@keyframes papel282{0%{transform:translate(0,0) scale(.3)}45%{transform:translate(var(--x),var(--y)) rotate(var(--g))}100%{transform:translate(calc(var(--x)*1.25),calc(var(--y) + 260px)) rotate(calc(var(--g)*2));opacity:0}}
+
+.foto-fichas{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:6px 8px 10px;border:2px solid var(--borde2);border-radius:14px}
+.foto-fichas legend{padding:0 8px;font:600 var(--t3) var(--red);color:var(--titulo)}
+.foto-fichas label{position:relative;cursor:pointer}
+.foto-fichas input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.foto-fichas span{display:grid;place-items:center;width:72px;height:72px;padding:4px;border:3px solid var(--borde2);border-radius:14px;background:#fffdf4;font:600 var(--t2)/1.15 var(--red);text-align:center;transition:transform .15s}
+.foto-fichas img{width:100%;height:100%;object-fit:contain}
+.foto-fichas label:hover span{transform:translateY(-2px)}
+.foto-fichas input:checked+span{border-color:var(--borde);background:#fff1b8;box-shadow:0 0 0 2px var(--borde)}
+.foto-fichas input:focus-visible+span{outline:3px solid #1c7ed6;outline-offset:3px}
+html.noche .foto-fichas span{background:#2a2450;color:#efeaff}
+html.noche .foto-fichas input:checked+span{background:#4a3f86}
+@media (max-width:600px){.foto-fichas span{width:60px;height:60px}}
+@media (prefers-reduced-motion:reduce){.act-pinata .colgada{animation:none!important}}
+
+/* La carta de un Mitpet juguetón, en el papel que pintó JROV: cada renglón del texto cae en un renglón del papel. */
+.carta237.carta282{--a:min(420px,78vw);box-sizing:border-box;width:var(--a);height:calc(var(--a)*1.25);margin:10px auto 14px;padding:calc(var(--a)*.316) calc(var(--a)*.125) 0 calc(var(--a)*.155);border:0;border-radius:0;background:url(img/cartas/juguetona.webp) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 6px 6px #0003);color:#4a3322;font-size:calc(var(--a)*.0395);line-height:calc(var(--a)*.0807)}
+.carta237.carta282 small{font-size:.92em;color:#8a4a2a}
+/* fin fiestas y foto */

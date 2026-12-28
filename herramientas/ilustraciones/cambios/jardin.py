@@ -12,13 +12,8 @@ EN_EL_PORTAL = ('html.noche .jardin{', '@keyframes mece{', '@media (max-width:52
 configura = sin_opciones
 
 
-def sin_reglas(estilos: str, comienzos: tuple[str, ...]) -> str:
-    """La hoja sin las líneas que empiezan así (en estas hojas cada regla o grupo va en su línea)."""
-    return ''.join(linea for linea in estilos.splitlines(keepends=True) if not linea.startswith(comienzos))
-
-
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
-    sitio.cambia(sitio.unico('portal.*.css'), lambda estilos: sin_reglas(estilos, EN_EL_PORTAL))
-    sitio.cambia(sitio.unico('extras.*.css'), lambda estilos: parches.pon_bloque(sin_reglas(estilos, EN_EXTRAS), 'jardin', recurso('jardin.css')))
+    sitio.cambia(sitio.unico('portal.*.css'), lambda estilos: parches.sin_lineas(estilos, EN_EL_PORTAL))
+    sitio.cambia(sitio.unico('extras.*.css'), lambda estilos: parches.pon_bloque(parches.sin_lineas(estilos, EN_EXTRAS), 'jardin', recurso('jardin.css')))
     print('jardin: estilos al día')

@@ -158,6 +158,7 @@ export function ponAlDia(suPartida) {
     'compras',
     'megusta',
     'adviento',
+    'advientoTrajo',
     'logros',
     'donTomadas',
     'platosDia',

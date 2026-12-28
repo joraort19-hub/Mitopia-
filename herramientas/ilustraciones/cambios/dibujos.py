@@ -3,21 +3,27 @@
  1. Los de ``datos/dibujos.json``: cada uno, recortado y al tamaño en que se ve (al doble, para pantallas finas).
  2. La puerta del adviento, cerrada (la de JROV) y abierta (la misma, con la hoja girada y la luz adentro).
  3. El papel de carta de un Mitpet juguetón, enderezado para escribir encima.
- 4. Los fondos del Cuarto, armados de frente con las paredes y los pisos que JROV pintó en perspectiva (``cuartos.py``).
+ 4. Los marcos del Modo foto, con su ventana abierta para que la foto se vea detrás.
+ 5. La piñata suelta (``pinata.py``); su patio lo hace ``completa/patio.py``.
+ 6. Los estudios del Modo foto, armados de frente con las paredes y los pisos que JROV pintó (``estudios.py``).
 """
+import json
 import os
 from concurrent.futures import ProcessPoolExecutor
 
 from PIL import Image, ImageChops, ImageDraw
 
-from comun import imagenes
+from comun import imagenes, parches
 from comun.sitio import Sitio
 
-from cambios import cuartos, dato
+from cambios import dato, estudios, pinata, recurso
 from cambios.planos import endereza, inclina, solo_la_figura
 
 CALIDAD = 86
-MARCO = 860                                           # los marcos de foto van enteros: la foto se acomoda en su ventana
+
+# Los marcos del Modo foto: la parte del dibujo que se usa, en %, y cuánto mide. Su ventana está en el portal.
+MARCOS_DE_FOTO = 'herramientas/portal/src/datos/marcos-de-foto.json'
+DEL_MARCO, LADO_DEL_MARCO = (10, 90), 900
 
 # La puerta del adviento, en % del dibujo.
 LADO_DE_LA_PUERTA = 300
@@ -28,6 +34,18 @@ LUZ = ((255, 252, 226), (255, 214, 96), (226, 128, 28))     # de adentro hacia a
 # El papel de carta: sus cuatro esquinas (la de arriba a la derecha está doblada: es donde estaría).
 PAPEL = [(32.5, 13.6), (80.4, 22.6), (62, 86), (12.2, 74)]
 ANCHO_DEL_PAPEL, ALTO_DEL_PAPEL = 720, 900
+
+
+# Los estilos de lo que antes se dibujaba con bordes y degradados.
+JUBILADOS_DEL_PORTAL = ('.nube238{', '.p238.hoja{', '.p238.copo{', '.p238.chispa{', '.p238.burbuja{', '.p238.petalo{', '.p238.brillo{',
+                        '.p238.confeti{', '.p238.grano{', '.mapa .huevo{', '@media (max-width:600px){.vitrina-s{', '.adviento', 'html.noche .adviento')
+JUBILADOS_DE_EXTRAS = ('.casita .adviento', '.vitrina-s')
+# El dibujo del puesto, en el botón que lleva a él: página, dirección, dibujo y su alto (todos miden 190 de ancho).
+PUESTOS = (('isla.html', 'puesto.html?en=puesto-isla', 'isla', 195), ('ciudad-oasis.html', 'puesto.html?en=oasis-bazar-del-oasis', 'oasis', 170))
+
+# La página perdida, con el dibujo nuevo: lo que decía de él y lo que dice ahora.
+PERDIDA = ('<img class="te-dibujo" src="img/estados/perdida.webp" width="240" height="180" alt="Nebulo busca en un mapa que se acaba antes de llegar">',
+           '<img class="te-dibujo" src="img/estados/perdida.webp" width="320" height="240" alt="Una criatura con un farol mira un poste lleno de flechas que apuntan a todos lados">')
 
 
 def configura(argumentos) -> None:
@@ -49,11 +67,8 @@ def en_su_lienzo(dibujo: Image.Image, ancho: int, alto: int) -> Image.Image:
 
 def exporta_uno(raiz: str, carpeta_arte: str, destino: str, ficha: dict) -> None:
     dibujo = _abre(carpeta_arte, ficha['archivo'])
-    if ficha.get('lado') == 0:                        # entero, sin recortar: hay medidas tomadas sobre él
-        lista = dibujo.resize((MARCO, MARCO), Image.LANCZOS)
-    else:
-        dibujo = imagenes.sin_orilla_transparente(solo_la_figura(dibujo, ficha['semilla']) if 'semilla' in ficha else dibujo)
-        lista = en_su_lienzo(dibujo, *ficha['cabe']) if 'cabe' in ficha else imagenes.que_quepa(dibujo, ficha['lado'])
+    dibujo = imagenes.sin_orilla_transparente(solo_la_figura(dibujo, ficha['semilla']) if 'semilla' in ficha else dibujo)
+    lista = en_su_lienzo(dibujo, *ficha['cabe']) if 'cabe' in ficha else imagenes.que_quepa(dibujo, ficha['lado'])
     imagenes.guarda_webp(lista, Sitio(raiz).ruta(destino), CALIDAD)
 
 
@@ -105,15 +120,51 @@ def exporta_el_papel(raiz: str, carpeta_arte: str) -> None:
     imagenes.guarda_webp(papel, Sitio(raiz).ruta('img/cartas/juguetona.webp'), CALIDAD)
 
 
-def ejecuta(opciones) -> None:
-    if not opciones.arte:
-        raise SystemExit('dibujos: hace falta --arte (la carpeta con los dibujos de JROV)')
-    sitio = Sitio(opciones.sitio)
+def _ventana(marco: dict, lado: int) -> Image.Image:
+    """Lo que deja ver el marco: su hueco, o su óvalo [centro x, centro y, medio ancho, medio alto, inclinación]."""
+    forma = Image.new('L', (lado, lado), 0)
+    lapiz = ImageDraw.Draw(forma)
+    if 'hueco' in marco:
+        lapiz.polygon([(x * lado / 100, y * lado / 100) for x, y in marco['hueco']], fill=255)
+        return forma
+    x, y, ancho, alto, giro = marco['ovalo']
+    lapiz.ellipse([parte * lado / 100 for parte in (x - ancho, y - alto, x + ancho, y + alto)], fill=255)
+    return forma.rotate(-giro, Image.BICUBIC, center=(x * lado / 100, y * lado / 100))
+
+
+def exporta_el_marco(raiz: str, carpeta_arte: str, clave: str, marco: dict) -> None:
+    dibujo = _abre(carpeta_arte, 'nuevo/' + marco['nombre'])
+    desde, hasta = (round(parte * dibujo.width / 100) for parte in DEL_MARCO)
+    dibujo = dibujo.crop((desde, desde, hasta, hasta))
+    ventana = ImageChops.invert(_ventana(marco, dibujo.width))
+    dibujo.putalpha(ImageChops.multiply(dibujo.getchannel('A'), ventana))
+    dibujo = dibujo.resize((LADO_DEL_MARCO, LADO_DEL_MARCO), Image.LANCZOS)
+    imagenes.guarda_webp(dibujo, Sitio(raiz).ruta('img/foto/marco-%s.webp' % clave), CALIDAD)
+
+
+def dibuja(sitio: Sitio, arte: str) -> int:
+    """Escribe todos los dibujos y devuelve cuántos son."""
     dibujos = {destino: ficha for destino, ficha in dato('dibujos').items() if destino != '_'}
+    marcos = json.loads(sitio.lee(MARCOS_DE_FOTO))
     with ProcessPoolExecutor() as varios:
-        hechos = [varios.submit(exporta_uno, sitio.raiz, opciones.arte, destino, ficha) for destino, ficha in dibujos.items()]
-        hechos += [varios.submit(parte, sitio.raiz, opciones.arte) for parte in (exporta_la_puerta, exporta_el_papel)]
-        hechos += [varios.submit(cuartos.exporta, sitio.raiz, opciones.arte, estilo) for estilo in cuartos.ESTILOS]
+        hechos = [varios.submit(exporta_uno, sitio.raiz, arte, destino, ficha) for destino, ficha in dibujos.items()]
+        hechos += [varios.submit(exporta_el_marco, sitio.raiz, arte, clave, marco) for clave, marco in marcos.items()]
+        hechos += [varios.submit(parte, sitio.raiz, arte) for parte in (exporta_la_puerta, exporta_el_papel, pinata.exporta)]
+        hechos += [varios.submit(estudios.exporta, sitio.raiz, arte, estilo) for estilo in estudios.ESTILOS]
         for hecho in hechos:
             hecho.result()
-    print('dibujos: %d, la puerta del adviento, el papel de carta y %d fondos del Cuarto' % (len(dibujos), len(cuartos.ESTILOS)))
+    return len(hechos)
+
+
+def ejecuta(opciones) -> None:
+    sitio = Sitio(opciones.sitio)
+    if opciones.arte:
+        print('dibujos: %d hechos' % dibuja(sitio, opciones.arte))
+    sitio.cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(parches.sin_lineas(hoja, JUBILADOS_DEL_PORTAL), 'dibujos del mundo', recurso('mundo.css')))
+    sitio.cambia(sitio.unico('extras.*.css'), lambda hoja: parches.pon_bloque(parches.sin_lineas(hoja, JUBILADOS_DE_EXTRAS), 'fiestas y foto', recurso('fiestas.css')))
+    for pagina, direccion, dibujo, alto in PUESTOS:
+        enlace = '<a class="btn verde-b" href="%s">' % direccion
+        imagen = '<img src="img/puestos/%s.webp" width="190" height="%d" alt="" decoding="async">' % (dibujo, alto)
+        sitio.cambia(pagina, lambda texto: parches.reemplaza(texto, enlace, enlace + imagen))
+    sitio.cambia('404.html', lambda texto: parches.reemplaza(texto, *PERDIDA))
+    print('dibujos: estilos y páginas al día')

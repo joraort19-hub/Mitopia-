@@ -59,6 +59,7 @@ function escribeUnaCarta(guardado, gap) {
     d: claveDelDia(),
     de: vivo.name,
     sp: vivo.species,
+    per: vivo.persona,
     txt: txt,
     reg: reg,
     nueva: 1,
@@ -84,7 +85,7 @@ export function cajaDeCartas() {
   if (!suVida.cartas.length) {
     return `<div class="caja cartas237"><h2>${signo('pluma')} Cartas de tus Mitpets</h2><div class="in"><p class="nota">Cuando vuelvas después de un día o más, uno de tus Mitpets te dejará una carta.</p></div></div>`;
   }
-  return `<div class="caja cartas237"><h2>${signo('pluma')} Cartas de tus Mitpets</h2><div class="in">${suVida.cartas.map((carta, indice) => `<details${indice ? '' : ' open'}><summary><b>${escapa(carta.de)}</b> · ${MITOPIA_VOZ.dia(carta.d)}</summary><p class="carta237">${escapa(carta.txt)}<br><small>Regalo: ${escapa(regaloDeLaCarta(carta))}</small></p></details>`).join('')}</div></div>`;
+  return `<div class="caja cartas237"><h2>${signo('pluma')} Cartas de tus Mitpets</h2><div class="in">${suVida.cartas.map((carta, indice) => `<details${indice ? '' : ' open'}><summary><b>${escapa(carta.de)}</b> · ${MITOPIA_VOZ.dia(carta.d)}</summary><p class="carta237${carta.per === 'juguetona' ? ' carta282' : ''}">${escapa(carta.txt)}<br><small>Regalo: ${escapa(regaloDeLaCarta(carta))}</small></p></details>`).join('')}</div></div>`;
 }
 
 function ensenaLaCarta() {

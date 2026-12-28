@@ -11,7 +11,10 @@ const HORA = 3600000;
 const idDe = sirve => PIEZAS.find(pieza => pieza.sirve === sirve).id;
 const con = (...usos) => Object.fromEntries(usos.map(uso => [idDe(uso), 0]));
 const enElJardin = (clasico, mas) => ({ partida: { pets: [], clasico, coins: 100000, ...mas } });
-const guardada = ventana => JSON.parse(ventana.localStorage.getItem('mitopia_v1:cuenta-de-prueba'));
+const guardada = ventana => {
+  const parte = cual => JSON.parse(ventana.localStorage.getItem(`mitopia_v1:cuenta-de-prueba${cual}`) || '{}');
+  return { ...parte(''), ...parte(':inv') };
+};
 
 async function haz(t, accion, clasico, mas) {
   const { ventana } = await abreUnaPagina(t, `jardin.html?accion=${accion}`, {

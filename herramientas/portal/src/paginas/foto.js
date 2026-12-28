@@ -1,5 +1,6 @@
 /* El Modo foto, las páginas para colorear y los fondos de pantalla. */
 import { cuentaId } from '../cuenta/sesion.js';
+import ESTUDIOS from '../datos/estudios-de-foto.json' with { type: 'json' };
 import { pideDibujo } from '../mitpet/dibujante.js';
 import { sinMitpets } from '../mitpet/fichas.js';
 import { retrato } from '../mitpet/retrato.js';
@@ -31,8 +32,20 @@ const LADOS = [
   ['0.9', 'Derecha'],
 ];
 
+const opcionesDe = pares => pares.map(uno => `<option value="${uno[0]}">${escapa(uno[1])}</option>`).join('');
+
 function lista(id, rotulo, opciones) {
-  return `<label>${rotulo} <select id="f-${id}">${opciones.map(uno => `<option value="${uno[0]}">${escapa(uno[1])}</option>`).join('')}</select></label>`;
+  return `<label>${rotulo} <select id="f-${id}">${opcionesDe(opciones)}</select></label>`;
+}
+
+/* El escenario: una de las tierras o uno de los estudios (estudios-de-foto.json). */
+function escenarios() {
+  const tierras = Object.keys(TIERRAS).map(clave => [clave, TIERRAS[clave]]);
+  return `<label>Escenario <select id="f-esc"><optgroup label="Las tierras">${opcionesDe(tierras)}</optgroup><optgroup label="El estudio">${opcionesDe(ESTUDIOS)}</optgroup></select></label>`;
+}
+
+function dibujoDelEscenario(cual) {
+  return TIERRAS[cual] ? dibujoDeTierra(cual).replace('-480', '-2x') : `img/foto/${cual}.webp`;
 }
 
 /* Fichas con dibujo: de una sola (radio) o de varias (checkbox). */
@@ -61,14 +74,12 @@ export function pintaFoto() {
   const mitpet = mitpetActivo();
   const marcos = Object.keys(MARCOS).map(clave => [clave, MARCOS[clave].nombre, `img/foto/marco-${clave}.webp`]);
   const adornos = ADORNOS.map(([id, nombre]) => [id, nombre, dibujoDeAdorno(id)]);
-  const tierras = Object.keys(TIERRAS).map(clave => [clave, TIERRAS[clave]]);
-  fotoDyn.innerHTML = `<form class="fila centro" id="f-form">${lista('esc', 'Escenario', tierras)}${lista('ges', 'Gesto', GESTOS)}${lista('pos', 'Pose', POSES)}${lista('lado', 'Lado', LADOS)}${fichas('Marco', 'marco', 'radio', [['', 'Sin marco']].concat(marcos))}${fichas('Adornos', 'adorno', 'checkbox', adornos)}</form><canvas id="f-lienzo" width="1280" height="640" class="foto-lienzo" role="img" aria-label="Vista previa de la foto"></canvas><p class="centro"><button type="button" class="verde-b" id="f-guarda">${signo('cuadro')} Guardar foto</button></p>`;
+  fotoDyn.innerHTML = `<form class="fila centro" id="f-form">${escenarios()}${lista('ges', 'Gesto', GESTOS)}${lista('pos', 'Pose', POSES)}${lista('lado', 'Lado', LADOS)}${fichas('Marco', 'marco', 'radio', [['', 'Sin marco']].concat(marcos))}${fichas('Adornos', 'adorno', 'checkbox', adornos)}</form><canvas id="f-lienzo" width="1280" height="640" class="foto-lienzo" role="img" aria-label="Vista previa de la foto"></canvas><p class="centro"><button type="button" class="verde-b" id="f-guarda">${signo('cuadro')} Guardar foto</button></p>`;
   const formulario = busca('#f-form');
   const lienzo = busca('#f-lienzo');
   let cuenta = 0;
   function pinta() {
     const vuelta = ++cuenta;
-    const tierra = busca('#f-esc').value;
     const marco = busca('[name=marco]:checked', formulario).value;
     const puestos = ADORNOS.filter(adorno => busca(`[name=adorno][value=${adorno[0]}]`, formulario).checked);
     const gesto = {
@@ -76,7 +87,7 @@ export function pintaFoto() {
       pose: busca('#f-pos').value,
     };
     Promise.all([
-      traeImagen(dibujoDeTierra(tierra).replace('-480', '-2x')),
+      traeImagen(dibujoDelEscenario(busca('#f-esc').value)),
       retrato(mitpet, gesto).then(respuesta => traeImagen(respuesta || `img/especies/${mitpet.species}.webp`)),
       marco ? traeImagen(`img/foto/marco-${marco}.webp`) : null,
       Promise.all(puestos.map(adorno => traeImagen(dibujoDeAdorno(adorno[0])))),

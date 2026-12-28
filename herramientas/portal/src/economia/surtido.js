@@ -479,7 +479,7 @@ export const surtido = (function () {
   function alAireLibre(clave, tienda) {
     const dibujo = PUESTOS_DIBUJADOS[clave];
     return dibujo
-      ? `<figure class="puesto282"><img class="puesto282-tierra" src="${dibujoDeTierra(tienda.tierra).replace('-480', '')}" width="960" height="640" alt="" decoding="async"><img class="puesto282-puesto" src="img/puestos/${dibujo}.webp" width="900" height="900" alt="${escapa(tienda.nombre)}: un carrito de madera con techo de hojas, bajo un árbol lleno de faroles" decoding="async"></figure>`
+      ? `<figure class="puesto282"><img class="puesto282-tierra" src="${dibujoDeTierra(tienda.tierra).replace('-480', '')}" width="960" height="640" alt="" decoding="async"><img class="puesto282-puesto" src="img/puestos/${dibujo}.webp" width="879" height="900" alt="${escapa(tienda.nombre)}: un carrito de madera con techo de hojas, bajo un árbol lleno de faroles" decoding="async"></figure>`
       : '';
   }
 

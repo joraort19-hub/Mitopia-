@@ -14,7 +14,8 @@ de la v27.3** (los secretos de los interiores) montada sobre la v27.2 (qué vend
 aplica.py      único punto de entrada: python3 -I aplica.py <paso> [--sitio <raíz>] [opciones]
 cambios/       un módulo por paso; «errores» se reparte en el portal, el Mundo en línea y las páginas
 recursos/      el código legible de cada bloque: <paso>.<archivo del sitio>; reglas-que-salen.* son las que se retiran
-dibujos/       los cinco estados en SVG; dibujos.cjs los convierte en img/estados/*.webp
+dibujos/       dos estados en SVG (cuenta y falla); dibujos.cjs los convierte en img/estados/*.webp. Los demás los pintó JROV
+               y los pone herramientas/ilustraciones
 datos/         version.json: la versión que se cierra
 pruebas/       de unidad (Python y Node) y de navegador
 ```
@@ -94,9 +95,9 @@ lista sobre el sitio ya terminado no cambia nada.
 **Errores (P15)**
 - Una espera no enseña su dibujo al instante (parpadearía): la página en blanco se cubre a los 3.2 segundos y las
   salidas aparecen a los 8.
-- Los dibujos son los Mitpets de JROV tal cual, con lo que explica la situación al lado: Zen espera, Rulito encuentra
-  unos engranes trabados, Pipin una nube sin ondas, Mono pide la llave y Nebulo se quedó sin mapa. Los de Rulito y Mono
-  llevan blanco detrás de los ojos, porque en su dibujo son transparentes.
+- Los dibujos son de JROV. Espera, sin señal y página perdida son escenas completas suyas (v28.2). En las otras dos va un
+  Mitpet suyo con lo que explica la situación al lado: Rulito encuentra unos engranes trabados y Mono pide la llave; los
+  dos llevan blanco detrás de los ojos, porque en su dibujo son transparentes.
 - «Reintentar» vuelve a pedir solo lo que falló cuando se puede; si no, abre la página otra vez. Al volver la señal, lo
   que se quedó sin conexión se reintenta solo.
 - Un «no hay» solo se dice cuando de verdad no hay. Buzón, perfil, muro y fama decían «no hay nada» también cuando el

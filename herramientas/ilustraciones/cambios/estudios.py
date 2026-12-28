@@ -1,7 +1,7 @@
-"""Los fondos del Cuarto. JROV pintó paredes, pisos y adornos en perspectiva; el Cuarto se ve de frente.
+"""Los estudios del Modo foto. JROV pintó paredes, pisos y adornos en perspectiva; la foto se toma de frente.
 
-Cada estilo endereza sus planos (``planos.py``) y arma una pared y un piso de 1600 × 800. La pared mide lo mismo que la
-del cuarto de siempre: el piso empieza donde el portal apoya los muebles de atrás.
+Cada estilo endereza sus planos (``planos.py``) y arma una pared y un piso de 1600 × 800, la forma de la foto apaisada: el
+Mitpet se para a la mitad del piso.
 """
 import os
 
@@ -99,12 +99,12 @@ def _piso(base: Image.Image) -> Image.Image:
 
 def _arma(pared: Image.Image, piso: Image.Image) -> Image.Image:
     """La pared, el piso y la sombra corta que los separa."""
-    cuarto = Image.new('RGBA', (ANCHO, ALTO))
-    cuarto.paste(pared, (0, 0))
-    cuarto.paste(piso, (0, PISO))
+    estudio = Image.new('RGBA', (ANCHO, ALTO))
+    estudio.paste(pared, (0, 0))
+    estudio.paste(piso, (0, PISO))
     sombra = Image.linear_gradient('L').resize((ANCHO, 30)).point(lambda valor: (255 - valor) * 80 // 255)
-    _sobre(cuarto, Image.merge('RGBA', [Image.new('L', sombra.size, tono) for tono in (58, 30, 16)] + [sombra]), (0, PISO))
-    return cuarto
+    _sobre(estudio, Image.merge('RGBA', [Image.new('L', sombra.size, tono) for tono in (58, 30, 16)] + [sombra]), (0, PISO))
+    return estudio
 
 
 def madera(carpeta_arte: str) -> Image.Image:
@@ -118,18 +118,18 @@ def madera(carpeta_arte: str) -> Image.Image:
 
 def bosque(carpeta_arte: str) -> Image.Image:
     base, adornos = _abre(carpeta_arte, 'cua-base'), _abre(carpeta_arte, 'cua-estilo-bosque')
-    cuarto = _arma(_tenido(_pared_lisa(base), '#d6e8bd'), _tenido(_piso(base), '#dcc79c'))
+    estudio = _arma(_tenido(_pared_lisa(base), '#d6e8bd'), _tenido(_piso(base), '#dcc79c'))
     escala = 13
     viga = solo_la_figura(_sin(adornos, EL_ARCO), [.5, .185])
-    _sobre(cuarto, _corrido(_pedazo(viga, VIGA_SOLA, escala), ANCHO), (0, 0))
+    _sobre(estudio, _corrido(_pedazo(viga, VIGA_SOLA, escala), ANCHO), (0, 0))
     mitad = round((VIGA[2] - VIGA[0]) / 2 * escala)
-    _sobre(cuarto, _pedazo(viga, (VIGA[0], VIGA[1], 50, VIGA[3]), escala), (0, 0))
-    _sobre(cuarto, _pedazo(viga, (50, VIGA[1], VIGA[2], VIGA[3]), escala), (ANCHO - mitad, 0))
-    # Cada tronco sale de la orilla del cuarto: ahí queda el corte donde el dibujo tenía el arco.
+    _sobre(estudio, _pedazo(viga, (VIGA[0], VIGA[1], 50, VIGA[3]), escala), (0, 0))
+    _sobre(estudio, _pedazo(viga, (50, VIGA[1], VIGA[2], VIGA[3]), escala), (ANCHO - mitad, 0))
+    # Cada tronco sale de la orilla del estudio: ahí queda el corte donde el dibujo tenía el arco.
     for caja, a_la_derecha in ((TRONCO_IZQUIERDO, True), (TRONCO_DERECHO, False)):
         tronco = _pedazo(adornos, caja, 10)
-        _sobre(cuarto, tronco, (ANCHO - tronco.width if a_la_derecha else 0, PISO - tronco.height + 52))
-    return cuarto
+        _sobre(estudio, tronco, (ANCHO - tronco.width if a_la_derecha else 0, PISO - tronco.height + 52))
+    return estudio
 
 
 def nubes(carpeta_arte: str) -> Image.Image:
@@ -142,16 +142,16 @@ def dulce(carpeta_arte: str) -> Image.Image:
     base = _abre(carpeta_arte, 'cua-base')
     tira = solo_la_figura(_sin(_abre(carpeta_arte, 'cua-estilo-dulce'), LO_DE_ATRAS), [.5, .7])
     tira = endereza(tira, TIRA_DE_PASTEL, 320, 280)
-    cuarto = _arma(_tenido(_pared_lisa(base), '#ffd9e8'), Image.blend(_tenido(_piso(base), '#ffe9c4'), Image.new('RGBA', (ANCHO, ALTO - PISO), '#ffe6c2'), .38))
-    _sobre(cuarto, _corrido(tira, ANCHO), (0, PISO - tira.height + 16))
+    estudio = _arma(_tenido(_pared_lisa(base), '#ffd9e8'), Image.blend(_tenido(_piso(base), '#ffe9c4'), Image.new('RGBA', (ANCHO, ALTO - PISO), '#ffe6c2'), .38))
+    _sobre(estudio, _corrido(tira, ANCHO), (0, PISO - tira.height + 16))
     # En el techo, la misma tira de cabeza y sin paletas: el betún cuelga.
     techo = ImageOps.flip(tira.crop((0, 122, tira.width, tira.height))).resize((267, 124), Image.LANCZOS)
-    _sobre(cuarto, _corrido(techo, ANCHO + 2).crop((0, 0, ANCHO, techo.height)), (0, -14))
-    return cuarto
+    _sobre(estudio, _corrido(techo, ANCHO + 2).crop((0, 0, ANCHO, techo.height)), (0, -14))
+    return estudio
 
 
 ESTILOS = {'madera': madera, 'bosque': bosque, 'nubes': nubes, 'dulce': dulce}
 
 
 def exporta(raiz: str, carpeta_arte: str, estilo: str) -> None:
-    imagenes.guarda_webp(ESTILOS[estilo](carpeta_arte).convert('RGB'), Sitio(raiz).ruta('img/cuarto/%s.webp' % estilo), CALIDAD)
+    imagenes.guarda_webp(ESTILOS[estilo](carpeta_arte).convert('RGB'), Sitio(raiz).ruta('img/foto/estudio-%s.webp' % estilo), CALIDAD)
