@@ -7,7 +7,7 @@ import vm from 'node:vm';
 export const SITIO = new URL('../../../', import.meta.url);
 export const RECURSOS = new URL('../recursos/', import.meta.url);
 export const HOY = '2026-12-27';
-const MODULOS = ['base', 'papeles', 'maleta', 'suenos', 'ecos', 'resonancias', 'capsulas', 'rivales', 'duelo', 'botellas', 'orquesta', 'prestamos', 'flota', 'subastas'];
+const MODULOS = ['base', 'papeles', 'maleta', 'suenos', 'ecos', 'resonancias', 'capsulas', 'rivales', 'cartas', 'firmas', 'campos', 'mazos', 'mesa', 'duelo', 'botellas', 'orquesta', 'prestamos', 'flota', 'subastas'];
 
 /**
  * Compara por contenido. Lo que devuelven los módulos nace en la página de mentira, con sus propias clases Array y
@@ -34,6 +34,8 @@ function abreElSitio() {
 }
 
 const VENTANA = abreElSitio();
+/** Carga otro guion en la misma página de mentira (los módulos de otra herramienta). */
+export const carga = (url) => vm.runInContext(readFileSync(url, 'utf8'), VENTANA, { filename: url.pathname });
 export const TESOROS = VENTANA.MITOPIA_TESOROS, MDAT = VENTANA.MDAT;
 
 /** La base de los tesoros con un portal de mentira: `partida` es lo que el jugador tiene guardado y `delPortal`, lo que cambia de la puerta. */

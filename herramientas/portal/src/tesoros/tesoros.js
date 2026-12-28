@@ -1,4 +1,6 @@
 /* Los usos de los objetos de colección: lo que hace falta en todas las páginas y la puerta de la carpeta tesoros/ del sitio. */
+import { puertaDeLaCopa } from '../copa/puerta.js';
+import { misTrofeos } from '../copa/regalos.js';
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
@@ -11,6 +13,7 @@ import { cualMitpet } from '../mitpet/fichas.js';
 import { imagenDe, pintaLosRetratos } from '../mitpet/retrato.js';
 import { gustosDelMitpet, sumaVinculo } from '../mitpet/vinculo.js';
 import { avisaJunto, avisoDeLaPagina, muestraLosAvisos } from '../nucleo/avisos.js';
+import { lanzaConfeti } from '../nucleo/confeti.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { laPaginaFallo } from '../nucleo/errores.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
@@ -147,6 +150,9 @@ export function tesoros(elPaisaje) {
   const HOJA = `${CARPETA}tesoros.css`;
   /* Lo que usan las cuatro páginas de las pociones: sus datos, sus reglas, lo que se tiene y cómo se dibuja. */
   const DE_LAS_POCIONES = ['papeles', 'pociones/libro', 'pociones/recetario', 'pociones/alacena', 'pociones/trazos'];
+  /* El tablero del Duelo: las cartas, los campos, la mesa y Los Diez. Lo comparten la sala del Duelo y la Copa. */
+  const EL_TABLERO = ['cartas', 'firmas', 'campos', 'mesa', 'copa/diez', 'copa/combatientes'];
+  const LOS_PARTIDOS = [...EL_TABLERO, 'copa/partidos', 'copa/tabla'];
   /* Los módulos de cada página (base.js va siempre). Los de una carpeta se publican con su nombre a secas: «caldero». Las
      que no están aquí solo piden algo si una pieza despierta en ese lugar o si toca contar el sueño de hoy. */
   const DE_LA_PAGINA = {
@@ -157,7 +163,7 @@ export function tesoros(elPaisaje) {
       'maleta',
       'papeles',
       'rivales',
-      'duelo',
+      'cartas',
       'ecos',
       'resonancias',
       'orquesta',
@@ -166,7 +172,12 @@ export function tesoros(elPaisaje) {
       'cofre',
     ],
     resonancias: ['ecos', 'resonancias'],
-    duelo: ['rivales', 'duelo'],
+    duelo: ['rivales', ...EL_TABLERO, 'mazos', 'duelo'],
+    estadio: [...LOS_PARTIDOS, 'copa/estadio'],
+    copa: [...LOS_PARTIDOS, 'mazos', 'copa/llave', 'copa/torneo'],
+    estelar: [...LOS_PARTIDOS, 'copa/envivo'],
+    'los-diez': [...EL_TABLERO, 'copa/fichas'],
+    campeones: [...LOS_PARTIDOS, 'copa/campeones'],
     botellas: ['rivales', 'ecos', 'botellas'],
     subastas: ['papeles', 'rivales', 'subastas'],
     prestamos: ['papeles', 'rivales', 'prestamos'],
@@ -186,6 +197,8 @@ export function tesoros(elPaisaje) {
   };
   /* Los de un lugar que comparte su página con otros: su clave de lugares.js. */
   const DEL_LUGAR = { 'cempasuchil-botica-de-pociones': [...DE_LAS_POCIONES, 'pociones/trastienda'] };
+  /* Las que se ven también sin cuenta: la Copa se anuncia a quien todavía no tiene una. */
+  const SIN_CUENTA = { estadio: 1, estelar: 1, 'los-diez': 1, campeones: 1 };
   /* Donde no se interrumpe: los juegos llenan la pantalla y el Centro de mando es de trabajo. */
   const SIN_AVISOS = {
     juego: 1,
@@ -271,7 +284,11 @@ export function tesoros(elPaisaje) {
       /* ¿Pidió en su equipo que las cosas no se muevan? */
       quieto: sinMovimiento,
       pociones: puertaDeLasPociones,
+      copa: puertaDeLaCopa,
+      /* las copas ganadas, que también son cartas del Duelo */
+      trofeos: misTrofeos,
       sonido: sonido,
+      confeti: lanzaConfeti,
       /* Las tiendas que venden una pieza. Las legendarias no están siempre: llegan de una en una a la vitrina. */
       tiendasDe: function (id) {
         return surtido.reglas.donde('acc', id).map(clave => {
@@ -427,7 +444,8 @@ export function tesoros(elPaisaje) {
   return {
     /* Pide lo de esta página. Devuelve una promesa que se cumple cuando todo lo pedido ya pintó (o no llegó). */
     empieza: function () {
-      const grupos = cuentaId && partida ? quePide() : [];
+      const deVisita = SIN_CUENTA[PAGINA] ? [DE_LA_PAGINA[PAGINA]] : [];
+      const grupos = cuentaId && partida ? quePide() : deVisita;
       return Promise.all(
         grupos.map(modulos =>
           pideModulos(modulos).catch(error => {

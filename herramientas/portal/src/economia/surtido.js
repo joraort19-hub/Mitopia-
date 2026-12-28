@@ -600,7 +600,7 @@ export function pintaBiblia() {
   const ficheros = window.MITOPIA_BIBLIA;
   const tesoros = window.MITOPIA_TESOROS;
   const reglas = surtido.reglas;
-  if (!ficheros || !tesoros.maleta || !tesoros.duelo || !tesoros.papeles) return;
+  if (!ficheros || !tesoros.maleta || !tesoros.cartas || !tesoros.papeles) return;
   ficheros.pinta({
     consulta: consulta,
     escapa: escapa,
@@ -634,7 +634,7 @@ export function pintaBiblia() {
         tierras: DATOS.tierras,
       }),
       maleta: tesoros.maleta.reglas,
-      duelo: tesoros.duelo.reglas,
+      duelo: tesoros.cartas.reglas,
       papeles: tesoros.papeles.reglas,
     },
     pociones: { sabe: sabeHacer, aguas: lasAguas },

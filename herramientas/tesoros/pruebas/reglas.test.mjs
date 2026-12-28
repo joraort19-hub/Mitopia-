@@ -246,15 +246,15 @@ test('las cápsulas: cuánto llevan, y la marca de añeja nunca baja', () => {
 
 // ------------------------------------------------------------ el duelo
 
-const DUELO = TESOROS.duelo.reglas;
-const { LIGAS, RIVALES } = TESOROS.rivales();
+const DUELO = TESOROS.cartas.reglas, SALA = TESOROS.duelo.reglas;
+const { LIGAS, NACIONAL, RIVALES } = TESOROS.rivales();
 const carta = (nivel, familia = '', tierra = '', mas = {}) => ({ id: `c${nivel}${familia}`, nombre: `Carta ${nivel}`, nivel, familia, tierra, tesoro: false, ...mas });
 const lado = (mas = {}) => ({ mas: null, enMano: 0, dado: 0, ...mas });
 const ronda = (mia, suya, de = {}) => DUELO.resuelve(mia, suya, { vence: BASE.vence, yo: lado(de.yo), el: lado(de.el) });
 const [VENCE, VENCIDA] = (() => { const una = TIERRAS.find((tierra) => TIERRAS.some((otra) => BASE.vence(tierra, otra))); return [una, TIERRAS.find((otra) => BASE.vence(una, otra))]; })();
 
-test('el duelo: las once familias tienen habilidad', () => {
-  igual(Object.keys(DUELO.HABILIDADES).sort(), BASE.FAMILIAS.map((familia) => familia.clave).sort());
+test('el duelo: las once familias tienen habilidad, y los trofeos de la Copa la suya', () => {
+  igual(Object.keys(DUELO.HABILIDADES).sort(), [...BASE.FAMILIAS.map((familia) => familia.clave), 'trofeos'].sort());
 });
 
 test('el duelo: gana la carta más fuerte; la tierra y el tesoro suman', () => {
@@ -367,14 +367,37 @@ test('el duelo: los doce rivales tienen retrato, liga y un mazo de seis cartas d
   }
 });
 
+test('el duelo: en su campo, la primera carta de esa tierra que pone cada lado suma 2; las demás ya no', () => {
+  const [tierra] = TIERRAS, mano = () => [carta(3, '', tierra), carta(3, '', tierra), carta(3)];
+  const duelo = DUELO.empieza([], [], azarFijo(), { campo: tierra });
+  Object.assign(duelo.yo, { mano: mano(), mazo: [] });
+  Object.assign(duelo.el, { mano: [carta(3), ...mano()], mazo: [] });
+  const primera = DUELO.juega(duelo, 0, 0, BASE.vence, azarFijo());
+  igual([primera.yo.fuerza, primera.el.fuerza], [3 + DUELO.EN_SU_CAMPO, 3], 'solo suma la de esa tierra');
+  const segunda = DUELO.juega(duelo, 0, 0, BASE.vence, azarFijo());
+  igual([segunda.yo.fuerza, segunda.el.fuerza], [3, 3 + DUELO.EN_SU_CAMPO], 'cada lado, una sola vez');
+});
+
+test('el duelo: un trofeo de la Copa suma 1 por cada hoja que lleva su lado, hasta 3', () => {
+  for (const [hojas, suma] of [[0, 0], [2, 2], [5, 3]]) assert.equal(ronda(carta(4, 'trofeos'), carta(4), { yo: { puntos: hojas } }).yo.fuerza, 4 + suma, `${hojas} hojas`);
+});
+
+test('la sala del duelo: el rango en la Fronda sube con las victorias', () => {
+  const { RANGOS, rangoDe } = SALA;
+  igual(rangoDe(0), { nombre: 'Semilla', lugar: 0, faltan: 1, sigue: 'Brote' });
+  igual(rangoDe(4), { nombre: 'Brote', lugar: 1, faltan: 1, sigue: 'Ramita' });
+  igual(rangoDe(900), { nombre: 'Copa', lugar: RANGOS.length - 1, faltan: 0, sigue: '' });
+});
+
 test('el duelo: el premio de la liga se paga una vez por rival; después, tres victorias al día', () => {
   const [plaza] = LIGAS;
-  assert.equal(DUELO.premioDe(plaza, false, 0), plaza.premio);
-  assert.equal(DUELO.premioDe(plaza, false, 5), plaza.premio, 'la primera vez no depende de lo pagado hoy');
-  assert.equal(DUELO.premioDe(plaza, true, 0), plaza.diario);
-  assert.equal(DUELO.premioDe(plaza, true, DUELO.PAGADOS_AL_DIA - 1), plaza.diario);
-  assert.equal(DUELO.premioDe(plaza, true, DUELO.PAGADOS_AL_DIA), 0);
+  assert.equal(SALA.premioDe(plaza, false, 0), plaza.premio);
+  assert.equal(SALA.premioDe(plaza, false, 5), plaza.premio, 'la primera vez no depende de lo pagado hoy');
+  assert.equal(SALA.premioDe(plaza, true, 0), plaza.diario);
+  assert.equal(SALA.premioDe(plaza, true, SALA.PAGADOS_AL_DIA - 1), plaza.diario);
+  assert.equal(SALA.premioDe(plaza, true, SALA.PAGADOS_AL_DIA), 0);
   assert.ok(LIGAS.every((liga, lugar) => !lugar || (liga.peso > LIGAS[lugar - 1].peso && liga.premio > LIGAS[lugar - 1].premio)));
+  assert.ok(NACIONAL.premio > LIGAS[1].premio && NACIONAL.premio < LIGAS[2].premio, 'la Nacional paga entre los Talleres y el Gran Árbol');
 });
 
 // ------------------------------------------------------------ las botellas

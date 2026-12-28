@@ -27,7 +27,7 @@ from reglas.reparto import CENTRO, Reparto, SinLugar
 
 OPACO = 200                                           # desde esta opacidad (de 255), un punto del dibujo se ve
 HOJA_DE_DIBUJOS, RETRATO = 'img/objetos/%s-%s.webp', 'img/tenderos22/%s-retrato.webp'
-FAMILIAS, EN_LA_MALETA, EN_EL_DUELO = 'tesoros/base.js', 'tesoros/maleta.js', 'tesoros/duelo.js'
+FAMILIAS, EN_LA_MALETA, EN_EL_DUELO = 'tesoros/base.js', 'tesoros/maleta.js', 'tesoros/cartas.js'
 _FAMILIA = re.compile(r"\{ clave: '(\w+)', .*?, empieza: '([^']*)' \}")
 
 

@@ -1,0 +1,238 @@
+/* Mitopía · tesoros: las cartas y la Mesa Raíz, el tablero del Duelo de tesoros.
+   La usan la sala del Duelo (duelo.html) y las páginas de la Copa del Gran Árbol. Va después de tesoros.css.
+
+   Los colores del Duelo: verde raíz #1f5a41, oro hoja #f2b632, madera #6b3f1d, crema #fff6dc y granate #b3322b.
+   En la mesa, lo tuyo va en verde y lo del rival en granate. */
+
+/* ---------- la carta ---------- */
+/* El marco toma el color de su rareza (los mismos tonos que usa el portal). La ventana del dibujo tiene el campo de su
+   tierra entero, con el cielo y el suelo del mismo tono arriba y abajo. */
+.ts-carta{--marco:#9a8f7c;--marco2:#6f6554;--cielo:#e9dfca;--suelo:#cbb893;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;justify-items:center;align-items:center;gap:3px;box-sizing:border-box;width:100%;aspect-ratio:5/7;padding:5px;border:3px solid var(--marco2);border-radius:12px;background:linear-gradient(#fffdf6,#f4e9d2);color:#2b2b2b;text-align:center;overflow:hidden;box-shadow:inset 0 0 0 2px var(--marco),0 3px 0 #0003,0 6px 12px #0002}
+.ts-carta[data-banda="1"]{--marco:#43b257;--marco2:#1f6e2d}
+.ts-carta[data-banda="2"]{--marco:#4b9bf5;--marco2:#1c57a3}
+.ts-carta[data-banda="3"]{--marco:#a868f0;--marco2:#5a24a0}
+.ts-carta[data-banda="4"]{--marco:#f2b632;--marco2:#8f5f00;background:linear-gradient(#fffbe0,#ffe59a)}
+.ts-carta-arriba{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:26px;margin-bottom:-12px}
+.ts-fuerza{display:grid;place-items:center;min-width:26px;height:26px;padding:0 4px;box-sizing:border-box;border-radius:13px;background:var(--marco2);border:2px solid #fff6dc;color:#fff;font:700 15px/1 var(--red)}
+.ts-escudo{width:26px;height:26px;vertical-align:middle}
+.ts-carta-pieza{display:grid;place-items:center;align-self:stretch;width:100%;min-height:0;box-sizing:border-box;padding-top:8px;border-radius:7px;background:linear-gradient(var(--cielo) 45%,var(--suelo) 55%);font-size:2rem;color:var(--marco2)}
+.ts-carta-pieza>*{filter:drop-shadow(0 0 5px #fffdf6) drop-shadow(0 2px 2px #0006);max-height:100%}
+.ts-carta[data-tierra="isla"]{--cielo:#8fae5a;--suelo:#7e9a52}
+.ts-carta[data-tierra="aurora"]{--cielo:#24406b;--suelo:#8fa3bf}
+.ts-carta[data-tierra="caldera"]{--cielo:#5e3f52;--suelo:#8d6a68}
+.ts-carta[data-tierra="coralina"]{--cielo:#5cc4d8;--suelo:#c3c9b0}
+.ts-carta[data-tierra="cempasuchil"]{--cielo:#3a3c63;--suelo:#8c6238}
+.ts-carta[data-tierra="draco"]{--cielo:#4b3552;--suelo:#66506a}
+.ts-carta[data-tierra="dulce"]{--cielo:#f6cbc6;--suelo:#efb9b8}
+.ts-carta[data-tierra="heroes"]{--cielo:#e5d9bd;--suelo:#cfc2a5}
+.ts-carta[data-tierra="oasis"]{--cielo:#f3cfa6;--suelo:#5fb0ab}
+.ts-carta[data-tierra="isla"] .ts-carta-pieza{background:url(../img/duelo/tierra-isla.webp) center/100% auto no-repeat,linear-gradient(var(--cielo) 50%,var(--suelo) 50%)}
+.ts-carta[data-tierra="aurora"] .ts-carta-pieza{background:url(../img/duelo/tierra-aurora.webp) center/100% auto no-repeat,linear-gradient(var(--cielo) 50%,var(--suelo) 50%)}
+.ts-carta[data-tierra="caldera"] .ts-carta-pieza{background:url(../img/duelo/tierra-caldera.webp) center/100% auto no-repeat,linear-gradient(var(--cielo) 50%,var(--suelo) 50%)}
+.ts-carta[data-tierra="coralina"] .ts-carta-pieza{background:url(../img/duelo/tierra-coralina.webp) center/100% auto no-repeat,linear-gradient(var(--cielo) 50%,var(--suelo) 50%)}
+.ts-carta[data-tierra="cempasuchil"] .ts-carta-pieza{background:url(../img/duelo/tierra-cempasuchil.webp) center/100% auto no-repeat,linear-gradient(var(--cielo) 50%,var(--suelo) 50%)}
+.ts-carta[data-tierra="draco"] .ts-carta-pieza{background:url(../img/duelo/tierra-draco.webp) center/100% auto no-repeat,linear-gradient(var(--cielo) 50%,var(--suelo) 50%)}
+.ts-carta[data-tierra="dulce"] .ts-carta-pieza{background:url(../img/duelo/tierra-dulce.webp) center/100% auto no-repeat,linear-gradient(var(--cielo) 50%,var(--suelo) 50%)}
+.ts-carta[data-tierra="heroes"] .ts-carta-pieza{background:url(../img/duelo/tierra-heroes.webp) center/100% auto no-repeat,linear-gradient(var(--cielo) 50%,var(--suelo) 50%)}
+.ts-carta[data-tierra="oasis"] .ts-carta-pieza{background:url(../img/duelo/tierra-oasis.webp) center/100% auto no-repeat,linear-gradient(var(--cielo) 50%,var(--suelo) 50%)}
+.ts-carta-nombre{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em;font:600 11px/1.15 var(--red);color:#3b2416}
+.ts-carta-nombre span{color:#b87410}
+.ts-carta-don{display:flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;width:100%;padding:2px 3px;border-radius:7px;background:var(--marco2);color:#fff;font:700 10px/1.3 var(--sans);white-space:nowrap}
+.ts-carta-don .ts-dibujo{vertical-align:0}
+.ts-carta.en-casa:after{content:"+2";position:absolute;top:32px;right:4px;padding:1px 6px;border-radius:9px;background:#1f5a41;border:2px solid #ffe58a;color:#fff;font:700 12px/1.3 var(--red)}
+.ts-reves{border-color:#0f2f21;background:#1f5a41 url(../img/duelo/reverso.svg) center/100% 100% no-repeat;box-shadow:0 3px 0 #0003,0 6px 12px #0002}
+.ts-hueco{background:#ffffff40;border:3px dashed #fff6dc;color:#3b2416;font:600 var(--t2) var(--red);box-shadow:none;place-content:center;grid-template-rows:auto}
+
+/* ---------- escoger cartas ---------- */
+button.ts-naipe{display:block;width:100%;padding:0;border:0;background:none;border-radius:14px}
+button.ts-naipe:hover{background:none}
+button.ts-naipe .ts-carta{transition:transform .14s,box-shadow .14s}
+button.ts-naipe:hover .ts-carta{transform:translateY(-4px)}
+button.ts-naipe.elegida .ts-carta{outline:4px solid #2a7a1c;outline-offset:1px;transform:translateY(-8px)}
+.ts-abanico{list-style:none;margin:0;padding:var(--e1);display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:var(--e2)}
+.ts-abanico.ts-elige{padding-top:var(--e3)}
+.ts-peso{font:var(--t2) var(--sans)}
+.ts-pie-botones{display:flex;gap:var(--e2)}
+.ts-efecto{color:#8a5a00}
+
+/* ---------- la sala: tu lugar en la Fronda y el campo ---------- */
+.ts-tu-lugar{display:grid;grid-template-columns:auto 1fr;gap:var(--e4);align-items:center;margin:0 0 var(--e3);padding:var(--e3) var(--e4);border:3px solid #6b3f1d;border-radius:20px;background:radial-gradient(circle at 12% 50%,#3f8f63 0,#1f5a41 55%,#123626);color:#fff6dc}
+.ts-tu-lugar p{margin:0 0 var(--e2);max-width:none}
+.ts-grito{font:700 var(--t5)/1.1 var(--red);color:#ffe58a}
+.ts-rangos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.ts-rangos li{display:grid;justify-items:center;padding:4px 2px;border-radius:10px;background:#ffffff1f;font:var(--t1) var(--sans);color:#fff6dc}
+.ts-rangos li.tuyo{background:#f2b632;color:#3b2416}
+.ts-rangos li[aria-current]{box-shadow:0 0 0 3px #fff6dc}
+.ts-rangos small{font-size:11px}
+.ts-campos ul{list-style:none;margin:0;padding:4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(144px,1fr));gap:var(--e2)}
+button.ts-elige-campo{display:grid;gap:4px;justify-items:center;align-content:start;width:100%;height:100%;min-height:44px;padding:6px;border-radius:12px;text-align:center}
+.ts-elige-campo img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px}
+.ts-elige-campo>img{object-fit:contain;background:#1f5a41}
+.ts-elige-campo b{font:600 var(--t1)/1.2 var(--red)}
+button.ts-elige-campo.elegida,button.ts-elige-campo.elegida:hover{border-color:#2a7a1c;background:#e7f9ec;box-shadow:inset 0 0 0 1px #2a7a1c}
+.ts-liga.nacional .ts-rival{border-color:#1f5a41;background:linear-gradient(160deg,#fffdf6 60%,#e5f3ea)}
+.ts-firma{margin:var(--e1) 0;font:var(--t2)/1.35 var(--sans);color:#3b2416}
+.ts-firma b{color:#1f5a41}
+
+/* ---------- el tablero ---------- */
+.ts-mesa{position:relative;max-width:960px;margin:0 auto;display:grid;gap:var(--e3)}
+#duelo-dyn,#copa-dyn{scroll-margin-top:96px}
+.ts-en-la-mesa #comp{display:none}
+/* El campo es la ilustración entera, detrás de todo; si la mesa pide más alto, sigue el suelo de ese lugar. */
+.ts-tablero{--suelo:#6f8f4a;position:relative;isolation:isolate;display:grid;align-content:space-between;gap:var(--e2);box-sizing:border-box;min-height:min(540px,56.25vw);padding:var(--e2);border:4px solid #3b2416;border-radius:22px;overflow:hidden;background:var(--suelo);box-shadow:0 8px 24px #0003;scroll-margin:96px 0 0}
+.ts-campo{position:absolute;inset:0 0 auto;z-index:-1}
+.ts-campo img{display:block;width:100%;height:auto}
+.ts-tablero[data-campo="aurora"]{--suelo:#5d7396}
+.ts-tablero[data-campo="caldera"]{--suelo:#5a4350}
+.ts-tablero[data-campo="coralina"]{--suelo:#8fb7b4}
+.ts-tablero[data-campo="cempasuchil"]{--suelo:#54402f}
+.ts-tablero[data-campo="draco"]{--suelo:#4a3950}
+.ts-tablero[data-campo="dulce"]{--suelo:#eab2b4}
+.ts-tablero[data-campo="heroes"]{--suelo:#bcae90}
+.ts-tablero[data-campo="oasis"]{--suelo:#3f9a9c}
+.ts-tablero[data-campo="cielo"]{--suelo:#4c3a63}
+
+/* La banda de cada lado. */
+.ts-lado{display:flex;align-items:center;gap:var(--e2);width:min(100%,820px);box-sizing:border-box;margin:0 auto;padding:4px var(--e2) 4px 4px;background:#fffdf6f2;border:3px solid #6b3f1d;border-radius:36px}
+.ts-mio{border-color:#1f5a41}
+.ts-suyo{border-color:#b3322b}
+.ts-datos{flex:1;min-width:0;display:flex;align-items:center;gap:var(--e2)}
+.ts-jugador{flex:1;min-width:0}
+.ts-lado .ts-nombre{display:block;font:600 var(--t3)/1.15 var(--red);color:#20286f}
+.ts-lado small{display:block;font:var(--t1)/1.25 var(--sans);color:#5b4a3c}
+.ts-trae{display:inline-block;padding:0 7px;border-radius:9px;background:#1f5a41;color:#fff6dc}
+.ts-mitpet{display:grid;place-items:center;box-sizing:border-box;overflow:hidden}
+.ts-mitpet img{max-width:100%;max-height:100%;object-fit:contain}
+.ts-monton{display:grid;justify-items:center}
+.ts-monton>span{display:flex;min-height:28px}
+.ts-monton i{width:20px;height:28px;margin-left:-8px;border:1px solid #fff6dc;border-radius:4px;background:url(../img/duelo/reverso.svg) center/100% 100%;box-shadow:0 1px 2px #0005}
+.ts-monton i:first-child{margin-left:0}
+.ts-puntos{display:flex;align-items:center;gap:2px;padding:2px 10px 2px 6px;background:#ffe58a;border:2px solid #b87410;border-radius:20px;color:#3d2a00}
+.ts-puntos b{min-width:.7em;font:700 var(--t5)/1 var(--red)}
+.ts-lado button{min-height:40px}
+
+/* La tabla, con sus raíces en las esquinas. */
+.ts-raiz{position:relative;z-index:0;width:min(100%,780px);box-sizing:border-box;margin:0 auto;padding:22px 34px 26px;transform:perspective(1500px) rotateX(9deg);transform-origin:50% 100%;filter:drop-shadow(0 12px 10px #0006)}
+.ts-raiz:before{content:"";position:absolute;inset:-4px;z-index:-1;border:84px solid #0000;border-image:url(../img/duelo/mesa.webp) 180 fill stretch}
+.ts-ronda{width:max-content;max-width:100%;margin:0 auto var(--e2);padding:2px var(--e4);border-radius:14px;background:#6b3f1d;box-shadow:inset 0 0 0 2px #e3b67c;color:#fff6dc;font:600 var(--t3)/1.4 var(--red);text-align:center}
+.ts-casillas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--rondas),minmax(0,1fr));gap:10px}
+.ts-casillas li{display:grid;justify-items:center;gap:5px}
+.ts-casilla{position:relative;display:block;width:100%;aspect-ratio:5/7;border-radius:12px;background:#3b24161f;box-shadow:inset 0 2px 5px #3b241666,0 1px 0 #ffffff4d}
+.ts-medalla{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;box-sizing:border-box;border:3px solid #6b3f1d;border-radius:50%;background:#e9c791;color:#5d3617;font:700 14px/1 var(--red)}
+.ts-medalla b{grid-area:1/1}
+.ts-medalla img{grid-area:1/1}
+.ts-medalla img+b{position:absolute;right:-9px;bottom:-7px;min-width:18px;padding:2px 3px;border-radius:9px;background:#3b2416;color:#ffe58a;font-size:12px}
+.ts-activa .ts-casilla{box-shadow:inset 0 2px 5px #3b241666,0 0 0 3px #ffe58a,0 0 16px 4px #ffe58a99}
+.ts-activa .ts-medalla{border-color:#b87410;background:#fff6dc;animation:ts-hoja-en-juego 1.6s ease-in-out infinite}
+@keyframes ts-hoja-en-juego{50%{transform:scale(1.14)}}
+[data-gana="yo"]>.ts-medalla{border-color:#1f5a41;background:#bfe8cc;transform:translateY(5px)}
+[data-gana="el"]>.ts-medalla{border-color:#b3322b;background:#f6cfc9;transform:translateY(-5px)}
+.ts-casilla .ts-carta{height:100%;aspect-ratio:auto;border-width:2px;padding:4px}
+.ts-casilla .ts-carta-nombre{font-size:10px}
+.ts-casilla .ts-carta-don{font-size:9px}
+.ts-casilla .fantasma{opacity:.72}
+.ts-casilla .vencida{filter:saturate(.35) brightness(.86);transform:rotate(-3deg)}
+.ts-suma{position:absolute;left:50%;bottom:-17px;z-index:1;min-width:32px;padding:1px 6px;box-sizing:border-box;transform:translateX(-50%);border:2px solid #3b2416;border-radius:12px;background:#ffe58a;color:#3b2416;font:700 17px/1.25 var(--red);text-align:center}
+.suya .ts-suma{top:-13px;bottom:auto}
+.recien .ts-suma{animation:ts-cae .3s .38s backwards}
+.recien .ts-medalla{animation:ts-sella .45s .5s backwards}
+.recien .vencida{animation:ts-pierde .4s .42s backwards}
+@keyframes ts-cae{from{opacity:0;transform:translateX(-50%) scale(2)}}
+@keyframes ts-sella{from{opacity:0;transform:scale(2.4) rotate(-90deg)}}
+@keyframes ts-pierde{from{filter:none;transform:none}40%{filter:none;transform:rotate(5deg) scale(1.04)}}
+
+/* Al sentarse: el campo entero y quién contra quién. No estorba para jugar. */
+.ts-presenta{position:absolute;inset:0;z-index:5;display:grid;align-content:center;justify-items:center;gap:var(--e3);background:linear-gradient(#1f5a41,#123626);pointer-events:none;animation:ts-se-va 2.2s forwards}
+.ts-presenta .ts-campo{inset:0;display:grid;align-content:center}
+.ts-contra{display:flex;align-items:center;justify-content:center;gap:var(--e4)}
+.ts-contra .ts-retrato{border-width:5px;border-color:#fff6dc;box-shadow:0 6px 18px #0007;animation:ts-entra-izq .5s backwards}
+.ts-contra .ts-mitpet{animation-name:ts-entra-der}
+.ts-contra>img:not(.ts-retrato){animation:ts-sella .5s .3s backwards;filter:drop-shadow(0 4px 8px #0007)}
+.ts-presenta>b{padding:var(--e1) var(--e4);border-radius:16px;background:#3b2416e6;color:#ffe58a;font:600 var(--t4) var(--red);text-align:center}
+@keyframes ts-se-va{0%,72%{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
+@keyframes ts-entra-izq{from{transform:translateX(-120px);opacity:0}}
+@keyframes ts-entra-der{from{transform:translateX(120px);opacity:0}}
+
+/* ---------- debajo del tablero ---------- */
+.ts-mano{list-style:none;margin:0;padding:var(--e2) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,148px));justify-content:center;gap:var(--e3)}
+.ts-mano li:first-child:not(:only-child){transform:rotate(-3deg)}
+.ts-mano li:last-child:not(:only-child){transform:rotate(3deg)}
+.ts-mano .ts-carta-nombre{font-size:13px}
+.ts-mano .ts-carta-don{font-size:12px}
+.ts-detalle{display:grid;justify-items:center;gap:var(--e2);margin-top:var(--e3);min-height:96px;box-sizing:border-box;padding:var(--e2) var(--e3);background:var(--tinte1,#f3f4fe);border-radius:14px;font:var(--t2) var(--sans);text-align:center;scroll-margin-bottom:var(--e3)}
+.ts-detalle p{margin:0}
+.ts-avisos,.ts-cronica{list-style:none;margin:0;padding:var(--e2) var(--e3);background:#fff6d4;border-radius:12px;font:var(--t2) var(--sans);color:#5a3d00}
+.ts-cronica:empty{display:none}
+.ts-sigue,.ts-juega{min-height:44px;min-width:200px}
+.ts-veredicto{display:grid;gap:var(--e2);animation:ts-asienta .35s .35s backwards}
+.ts-veredicto p{margin:0}
+@keyframes ts-asienta{from{opacity:0}}
+.ts-jugadas{display:grid;grid-template-columns:repeat(2,minmax(0,320px));justify-content:center;gap:var(--e3)}
+.ts-jugada{display:grid;align-content:start;padding:var(--e2) var(--e3);border:3px solid #1f5a41;border-radius:14px;background:#fffdf6;color:#2b2b2b}
+.ts-jugada+.ts-jugada{border-color:#b3322b}
+.ts-jugada>b{font:600 var(--t3)/1.2 var(--red);color:#20286f}
+.ts-jugada>small{font:var(--t1) var(--sans);color:#5b4a3c}
+[data-gana="yo"] .ts-jugada:first-child,[data-gana="el"] .ts-jugada:last-child{background:#fff1b8;box-shadow:0 0 0 3px #f2b632}
+.ts-cuenta{list-style:none;margin:var(--e1) 0 0;padding:0;font:var(--t2) var(--sans)}
+.ts-cuenta li{display:flex;justify-content:space-between;gap:var(--e2)}
+.ts-cuenta .ts-total{margin-top:2px;padding-top:2px;border-top:2px solid #e8d9b8;font:700 var(--t3) var(--red)}
+.ts-final{display:grid;grid-template-columns:72px 1fr;gap:var(--e3);align-items:start;padding:var(--e3);border:3px solid #b3322b;border-radius:16px;background:#fffdf6;color:#2b2b2b;scroll-margin-bottom:var(--e3)}
+.ts-final.yo{border-color:#f0c419;background:linear-gradient(135deg,#fffbe0,#e7f9ec)}
+.ts-final h3{margin:0 0 var(--e1);font:600 var(--t5) var(--red);color:#20286f}
+.ts-final p,.ts-ganado{margin:0 0 var(--e2)}
+.ts-final-botones{display:flex;flex-wrap:wrap;gap:var(--e2)}
+.ts-final-botones :is(button,.btn){min-height:44px}
+
+@media (max-width:700px){
+  .ts-abanico{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ts-tu-lugar{grid-template-columns:72px 1fr;gap:var(--e2);padding:var(--e3)}
+  .ts-tu-lugar img{width:72px;height:72px}
+  .ts-tu-lugar ol{grid-column:1/-1}
+  .ts-rangos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ts-campos ul{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:148px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:var(--e2)}
+  .ts-campos li{scroll-snap-align:start}
+  .ts-mesa{gap:var(--e2)}
+  .ts-tablero{min-height:0;padding:6px;border-width:3px;border-radius:18px;gap:6px}
+  .ts-lado{border-width:2px;padding:3px 6px 3px 3px}
+  .ts-datos{gap:6px}
+  .ts-lado small{font-size:11px}
+  .ts-lado button{min-height:44px;padding-inline:10px}
+  .ts-monton small{display:none}
+  .ts-monton i{width:16px;height:23px;margin-left:-9px}
+  .ts-puntos{padding:1px 8px 1px 4px}
+  .ts-raiz{padding:10px 12px 14px;transform:perspective(900px) rotateX(7deg)}
+  .ts-raiz:before{border-width:46px}
+  .ts-ronda{margin-bottom:12px;font-size:var(--t2)}
+  .ts-casillas{gap:5px}
+  .ts-casillas li{gap:3px}
+  .ts-casilla{border-radius:7px}
+  /* En una casilla de celular solo caben el dibujo y la fuerza a la que llegó. */
+  .ts-casilla .ts-carta{grid-template-rows:minmax(0,1fr);padding:2px;border-radius:7px;box-shadow:inset 0 0 0 1px var(--marco)}
+  .ts-casilla .ts-carta-arriba,.ts-casilla .ts-carta-nombre,.ts-casilla .ts-carta-don{display:none}
+  .ts-casilla .ts-carta-pieza{padding:0;border-radius:4px}
+  .ts-casilla .ts-carta-pieza>*{max-width:92%;height:auto}
+  .ts-casilla .ts-hueco{font-size:10px;line-height:1.1}
+  .ts-casilla .a-la-vista .ts-carta-arriba{display:flex;position:absolute;inset:0 0 auto;min-height:0}
+  .ts-suma{min-width:26px;bottom:-9px;font-size:14px;padding:0 4px}
+  .suya .ts-suma{top:-9px}
+  .ts-medalla{width:26px;height:26px;border-width:2px;font-size:12px}
+  .ts-medalla img{width:18px;height:18px}
+  .ts-mano{gap:var(--e2);padding-top:var(--e2)}
+  .ts-mano .ts-carta-nombre{font-size:11px}
+  .ts-mano .ts-carta-don{font-size:10px}
+  .ts-detalle{margin-top:var(--e2);scroll-margin-bottom:calc(64px + env(safe-area-inset-bottom,0px) + var(--e3))}
+  .ts-final{scroll-margin-bottom:calc(64px + env(safe-area-inset-bottom,0px) + var(--e3))}
+  .ts-jugadas{gap:var(--e2)}
+  .ts-jugada{padding:var(--e2)}
+  .ts-contra{gap:var(--e2)}
+  .ts-presenta>b{font-size:var(--t3)}
+}
+@media (prefers-reduced-motion:reduce){
+  .ts-presenta{display:none}
+  .ts-activa .ts-medalla,.recien .ts-suma,.recien .ts-medalla,.recien .vencida,.ts-veredicto{animation:none}
+  button.ts-naipe .ts-carta{transition:none}
+}
+
+/* ---------- de noche ---------- */
+/* Las cartas, las bandas y las cuentas siguen siendo de papel claro. */
+html.noche :is(.ts-detalle,.ts-mano){--titulo:#dfe3ff}
