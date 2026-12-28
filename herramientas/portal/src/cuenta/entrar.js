@@ -200,7 +200,7 @@ export function pintaEntrar() {
             salt: suma,
             hash: huellaDeLaClave(nuevaCuenta, valor, suma),
             creado: Date.now(),
-            terminos: TEXTOS_LEGALES,
+            terminos: TEXTOS_LEGALES.desde,
           };
           if (!almacen.set(LLAVE_DE_CUENTAS, lasCuentas)) {
             return volverA('#msg-crear', 'No se pudo guardar la cuenta: el almacenamiento está lleno.');

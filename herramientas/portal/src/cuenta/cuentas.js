@@ -194,12 +194,12 @@ export const CUENTA = {
   },
   alDia: function () {
     const cuenta = this.abierta();
-    return !cuenta || cuenta.terminos === TEXTOS_LEGALES;
+    return !cuenta || cuenta.terminos === TEXTOS_LEGALES.desde;
   },
   acepta: function () {
     const lasCuentas = cuentas();
     if (!lasCuentas[cuentaId]) return;
-    lasCuentas[cuentaId].terminos = TEXTOS_LEGALES;
+    lasCuentas[cuentaId].terminos = TEXTOS_LEGALES.desde;
     almacen.set(LLAVE_DE_CUENTAS, lasCuentas);
   },
 };

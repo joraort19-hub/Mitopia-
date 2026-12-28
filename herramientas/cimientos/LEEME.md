@@ -76,7 +76,7 @@ del sitio donde choquen y volver a correr la lista.
 1. `supabase/v28.1-cimientos.sql`, después de todos los de antes (el de la 28.0 incluido) y **antes que el sitio**: sin él, el servidor
    descarta las claves nuevas y el Buzón no recibe el tema de la Carta. No borra nada de los jugadores.
 2. La fecha del día en `datos/carta.json` y en `../confianza/datos/textos.json`. La segunda la leen los Términos, el Aviso y el portal,
-   que con ella enseña una vez en la portada que los textos cambiaron. Luego, `confianza paginas`, `cimientos carta` y
+   que con ella enseña una vez en la portada que los textos cambiaron y qué (`que_cambio`). Luego, `confianza paginas`, `cimientos carta` y
    `cimientos cierre`.
 
 ## Pruebas

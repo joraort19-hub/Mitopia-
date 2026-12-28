@@ -61,10 +61,10 @@ export function ponLaPagina({ html = '<!doctype html><body data-pagina="portada"
 
 let elPortal;
 
-/** `partida` es lo que tiene guardado quien juega (sin ella, es una visita); `noLlegan` dice qué archivos se pierden;
-    `vieneDe`, la página donde se tocó el enlace.
+/** `partida` es lo que tiene guardado quien juega (sin ella, es una visita); `cuenta`, lo que dice su cuenta además del
+    nombre; `noLlegan`, qué archivos se pierden; `vieneDe`, la página donde se tocó el enlace.
     La página se cierra al acabar la prueba `t`, le haya ido como le haya ido. */
-export async function abreUnaPagina(t, archivo, { partida = null, noLlegan = () => false, vieneDe } = {}) {
+export async function abreUnaPagina(t, archivo, { partida = null, cuenta = {}, noLlegan = () => false, vieneDe } = {}) {
   elPortal ||= arma();
   const portal = await elPortal;
   const pedidos = [];
@@ -96,7 +96,7 @@ export async function abreUnaPagina(t, archivo, { partida = null, noLlegan = () 
     beforeParse(ventana) {
       completa(ventana);
       if (!partida) return;
-      ventana.localStorage.setItem('mitopia_cuentas', JSON.stringify({ [CUENTA]: { nick: 'Prueba' } }));
+      ventana.localStorage.setItem('mitopia_cuentas', JSON.stringify({ [CUENTA]: { nick: 'Prueba', ...cuenta } }));
       ventana.localStorage.setItem('mitopia_sesion', CUENTA);
       ventana.localStorage.setItem(
         `mitopia_v1:${CUENTA}`,
