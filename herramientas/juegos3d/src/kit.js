@@ -312,8 +312,8 @@ export async function texCriatura(datos, especie) {
   else textura = await texImagen('../img/especies/' + cual + '.webp');
   return textura ? comparte(textura) : null;
 }
-export const NOMBRES = {"aeris": "Aeris", "aullo": "Aullo", "brinco": "Brinco", "brotin": "Brotín", "burbu": "Burbu", "celeste": "Celeste", "chispita": "Chispita", "croac": "Croac", "draco": "Draco", "flamas": "Flamas", "gordis": "Gordis", "ignis": "Ignis", "jabato": "Jabato", "keta": "Keta", "kipo": "Kipo", "krok": "Krok", "mono": "Mono", "nebulo": "Nebulo", "nutro": "Nutro", "peco": "Peco", "pelusa": "Pelusa", "pelusi": "Pelusi", "pintas": "Pintas", "pip": "Pip", "pipin": "Pipín", "plumas": "Plumas", "pompon": "Pompón", "rino": "Rino", "ruge": "Ruge", "ruko": "Ruko", "rulito": "Rulito", "siseo": "Siseo", "trompo": "Trompo", "zarpon": "Zarpón", "zen": "Zen", "zig": "Zig", "zumbis": "Zumbis"};
-// Solo las especies que existen hoy (v25.0: 37). Las retiradas ya no están en la lista.
+export const NOMBRES = {"aeris": "Aeris", "aullo": "Aullo", "brinco": "Brinco", "burbu": "Burbu", "celeste": "Celeste", "chispita": "Chispita", "croac": "Croac", "draco": "Draco", "flamas": "Flamas", "gordis": "Gordis", "ignis": "Ignis", "jabato": "Jabato", "keta": "Keta", "kipo": "Kipo", "krok": "Krok", "mono": "Mono", "nebulo": "Nebulo", "nutro": "Nutro", "peco": "Peco", "pelusi": "Pelusi", "pintas": "Pintas", "pip": "Pip", "pipin": "Pipín", "plumas": "Plumas", "pompon": "Pompón", "ruge": "Ruge", "ruko": "Ruko", "rulito": "Rulito", "siseo": "Siseo", "trompo": "Trompo", "zarpon": "Zarpón", "zen": "Zen", "zig": "Zig", "zumbis": "Zumbis"};
+// Solo las especies que existen hoy (34 desde la v28.0). Las retiradas ya no están en la lista.
 export const ESPECIES = Object.keys(NOMBRES);
 
 // ---------------------------------------------------------------- utilidades

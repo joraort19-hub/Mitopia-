@@ -117,7 +117,9 @@ class YaCerrada(ConLosPasos):
 
     def test_el_mapa_del_sitio_sigue_completo_y_la_version_es_la_nueva(self):
         self.assertEqual(self.sitio.lee(mapa_del_sitio.PAGINA).count('<a href="heraldo-2026-12.html">'), 1)
-        self.assertIn('"version": "%s"' % dato('version')['version'], self.sitio.lee('version.json'))
+        # Sobre un sitio de una versión posterior, cerrar esta no baja su número.
+        queda = cierre_de_todas.la_mas_alta(self.sitio, dato('version')['version'])
+        self.assertIn('"version": "%s"' % queda, self.sitio.lee('version.json'))
 
 
 if __name__ == '__main__':

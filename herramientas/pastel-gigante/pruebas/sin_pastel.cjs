@@ -11,7 +11,7 @@ const deAntes = {
   dato: LO_QUE_LE_DIO,
 };
 const TIENDAS = [
-  { ruta: 'pastel.html', clave: 'pastel', nombre: 'Panadería de Pelusa Hada', enLaTira: 'Panadería' },
+  { ruta: 'pastel.html', clave: 'pastel', nombre: 'Panadería de Pompón Dulce', enLaTira: 'Panadería' },
   { ruta: 'pastel.html?en=dulce-villa-dulce', clave: 'dulce-villa-dulce', nombre: 'Pastelería de Villa Dulce', enLaTira: 'Pastelería de Villa Dulce' },
 ];
 
@@ -65,7 +65,7 @@ corre('sin pastel gigante', async (navegador, pantalla) => {
 
     con('buscar.html?q=pastel', async (pagina) => {
       const resultados = pagina.locator('#buscar-dyn');
-      await resultados.getByText('Panadería de Pelusa Hada').first().waitFor();
+      await resultados.getByText('Panadería de Pompón Dulce').first().waitFor();
     }),
 
     ...TIENDAS.map(({ ruta, clave, nombre, enLaTira }) => con(ruta, async (pagina) => {

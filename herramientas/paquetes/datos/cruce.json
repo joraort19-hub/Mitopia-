@@ -253,7 +253,7 @@
   "nombre": "Cáliz de Rocío Lunar",
   "bloque": "Objetos premium · Reliquias del misterio del Gran Árbol",
   "detalle": "Premium 39 · Legendario",
-  "desc": "Forma: Copa de tallo alto torcido como enredadera; cáliz de flor de cinco pétalos; gotas suspendidas. | Paleta: plata #b8c4d6, brillo #ffffff, rocío #b9f0ff, flor #e9dcff, luna #fff1a8 | Material: Plata pulida; cristal líquido. | Luz y efecto: Reflejo de una luna dentro del líquido. Halo: #b9f0ff | Animación: Las gotas suspendidas flotan; en luna llena el líquido sube. | Dónde se ve: Casa, vitrina · Panadería de Pelusa"
+  "desc": "Forma: Copa de tallo alto torcido como enredadera; cáliz de flor de cinco pétalos; gotas suspendidas. | Paleta: plata #b8c4d6, brillo #ffffff, rocío #b9f0ff, flor #e9dcff, luna #fff1a8 | Material: Plata pulida; cristal líquido. | Luz y efecto: Reflejo de una luna dentro del líquido. Halo: #b9f0ff | Animación: Las gotas suspendidas flotan; en luna llena el líquido sube. | Dónde se ve: Casa, vitrina · Panadería de Pompón Dulce"
  },
  "corazon-ambar": {
   "paq": 2,
@@ -365,7 +365,7 @@
   "nombre": "Taller de juguetes",
   "bloque": "Interiores · Aldea Aurora",
   "detalle": "Aldea Aurora · Edificio con tendero · tanda 3 «Talleres y dulzuras de invierno»",
-  "desc": "Qué se ve: Taller de juguetes de madera: bancos de carpintero, trenes, soldaditos, muñecos de nieve de peluche. Estantes llenos de juguetes terminados. | Debe tener: Banco de carpintero con herramientas; Tren de juguete sobre una vía en el piso; Estantes de juguetes; Caballito de madera; Botes de pintura | De fuera hacia adentro: Por fuera es una casa con torre de reloj y rueda de molino de agua: la rueda mueve los engranes del taller por dentro. | Efecto: El tren de juguete da vueltas; virutas de madera. | Abre en el juego: Salón de juegos | Tendero: Maese Viruta · especie sugerida: Brotín (osito con jardín de musgo) · frase: «¡Cada juguete lleva un poquito de magia!»"
+  "desc": "Qué se ve: Taller de juguetes de madera: bancos de carpintero, trenes, soldaditos, muñecos de nieve de peluche. Estantes llenos de juguetes terminados. | Debe tener: Banco de carpintero con herramientas; Tren de juguete sobre una vía en el piso; Estantes de juguetes; Caballito de madera; Botes de pintura | De fuera hacia adentro: Por fuera es una casa con torre de reloj y rueda de molino de agua: la rueda mueve los engranes del taller por dentro. | Efecto: El tren de juguete da vueltas; virutas de madera. | Abre en el juego: Salón de juegos | Tendero: Maese Viruta · especie sugerida: Rulito (erizo) · frase: «¡Cada juguete lleva un poquito de magia!»"
  },
  "int-aurora-chocolateria-alpina": {
   "paq": 2,
@@ -453,7 +453,7 @@
   "nombre": "Villa Dulce · pastel gigante",
   "bloque": "Interiores · Villa Dulce",
   "detalle": "Villa Dulce · Edificio con tendero · tanda 5 «Obradores de azúcar»",
-  "desc": "Qué se ve: Pastelería fina con el pastel gigante de varios pisos al centro y un pastelero subiendo una escalera para decorarlo. | Debe tener: Pastel gigante de pisos; Escalera con mangas de betún; Vitrinas de pastelitos; Platos y tenedores apilados; Cortinas de crema | De fuera hacia adentro: El pastel gigante del mapa, visto por dentro de la pastelería. | Efecto: Velitas que titilan; chispitas de azúcar. | Abre en el juego: Pastel gigante (rebanada diaria) | Tendero: Chef Merengue · especie sugerida: Pelusa (conejo) · frase: «Una rebanada al día, ¡recién hecha!»"
+  "desc": "Qué se ve: Pastelería fina con el pastel gigante de varios pisos al centro y un pastelero subiendo una escalera para decorarlo. | Debe tener: Pastel gigante de pisos; Escalera con mangas de betún; Vitrinas de pastelitos; Platos y tenedores apilados; Cortinas de crema | De fuera hacia adentro: El pastel gigante del mapa, visto por dentro de la pastelería. | Efecto: Velitas que titilan; chispitas de azúcar. | Abre en el juego: Pastel gigante (rebanada diaria) | Tendero: Chef Merengue · especie sugerida: Pompón (perrito pomerania) · frase: «Una rebanada al día, ¡recién hecha!»"
  },
  "int-dulce-castillo-de-azucar": {
   "paq": 2,
@@ -629,7 +629,7 @@
   "nombre": "Casa del Consejo",
   "bloque": "Interiores · Caldera de Engranes",
   "detalle": "Caldera de Engranes · Edificio con tendero · tanda 11 «Faroles y vapor»",
-  "desc": "Qué se ve: Sala del consejo con mesa redonda de engranes, imprenta de vapor que saca periódicos y tubos neumáticos. | Debe tener: Mesa redonda de engranes; Imprenta de vapor; Tubos neumáticos con cápsulas; Tablero de avisos; Sillas altas remachadas | De fuera hacia adentro: Por fuera es una casa de techo de cobre con un gran balancín de bomba: el balancín se ve moverse por una ventana. | Efecto: Periódicos que salen de la imprenta; vapor. | Abre en el juego: El Heraldo | Tendero: Consejera Remache · especie sugerida: Rino (rinoceronte) · frase: «¡Últimas noticias de vapor!»"
+  "desc": "Qué se ve: Sala del consejo con mesa redonda de engranes, imprenta de vapor que saca periódicos y tubos neumáticos. | Debe tener: Mesa redonda de engranes; Imprenta de vapor; Tubos neumáticos con cápsulas; Tablero de avisos; Sillas altas remachadas | De fuera hacia adentro: Por fuera es una casa de techo de cobre con un gran balancín de bomba: el balancín se ve moverse por una ventana. | Efecto: Periódicos que salen de la imprenta; vapor. | Abre en el juego: El Heraldo | Tendero: Consejera Remache · especie sugerida: Jabato (jabalí) · frase: «¡Últimas noticias de vapor!»"
  },
  "int-caldera-taller-del-hojalatero": {
   "paq": 3,
@@ -1325,7 +1325,7 @@
   "nombre": "Casa de Muñecas Torre Dona",
   "bloque": "Objetos premium · Autómatas y juguetes de colección",
   "detalle": "Premium 27 · Legendario",
-  "desc": "Forma: 4 donas apiladas de mayor a menor con ventanitas; escalera de caramelo en espiral; cereza en la cima. | Paleta: pan #f6d3a8, glaseado rosa #ff9ec7, glaseado lila #c9a7ff, glaseado cielo #7fd3ff, glaseado amarillo #fff1a8, cereza #e8344a | Material: Pan horneado; glaseado brillante; caramelo transparente; chispas multicolor. | Luz y efecto: Ventanas encendidas en tono cálido. Halo: #ffe9a8 | Animación: Figuritas que cambian de cuarto según la hora; ventanas que se encienden de noche. | Dónde se ve: Casa, mesa · Panadería de Pelusa"
+  "desc": "Forma: 4 donas apiladas de mayor a menor con ventanitas; escalera de caramelo en espiral; cereza en la cima. | Paleta: pan #f6d3a8, glaseado rosa #ff9ec7, glaseado lila #c9a7ff, glaseado cielo #7fd3ff, glaseado amarillo #fff1a8, cereza #e8344a | Material: Pan horneado; glaseado brillante; caramelo transparente; chispas multicolor. | Luz y efecto: Ventanas encendidas en tono cálido. Halo: #ffe9a8 | Animación: Figuritas que cambian de cuarto según la hora; ventanas que se encienden de noche. | Dónde se ve: Casa, mesa · Panadería de Pompón Dulce"
  },
  "peluche-nube": {
   "paq": 6,
@@ -1357,7 +1357,7 @@
   "nombre": "Pastel Catedral de Siete Pisos",
   "bloque": "Objetos premium · Alta cocina de colección",
   "detalle": "Premium 41 · Ultra legendario",
-  "desc": "Forma: Siete pisos escalonados; ventanas de arco con caramelo; encaje y perlas; torrecita con estrella en la cima. | Paleta: fondant #fff4fb, encaje #ffd1e6, vitral rosa #ff9ec7, vitral cielo #7fd3ff, vitral amarillo #ffcf3f, perlas #f2f0ff, estrella #ffd76a | Material: Fondant mate; caramelo transparente; perlas de azúcar brillantes. | Luz y efecto: Luz que atraviesa los vitrales de caramelo y destellos de azúcar. Halo: #ffd1e6 | Animación: La estrella de la cima gira despacio; los vitrales titilan. | Dónde se ve: Comida de exhibición · Panadería de Pelusa"
+  "desc": "Forma: Siete pisos escalonados; ventanas de arco con caramelo; encaje y perlas; torrecita con estrella en la cima. | Paleta: fondant #fff4fb, encaje #ffd1e6, vitral rosa #ff9ec7, vitral cielo #7fd3ff, vitral amarillo #ffcf3f, perlas #f2f0ff, estrella #ffd76a | Material: Fondant mate; caramelo transparente; perlas de azúcar brillantes. | Luz y efecto: Luz que atraviesa los vitrales de caramelo y destellos de azúcar. Halo: #ffd1e6 | Animación: La estrella de la cima gira despacio; los vitrales titilan. | Dónde se ve: Comida de exhibición · Panadería de Pompón Dulce"
  },
  "te-dragon-jade": {
   "paq": 6,
@@ -1405,7 +1405,7 @@
   "nombre": "Fuente de Chocolate Cascada",
   "bloque": "Objetos premium · Alta cocina de colección",
   "detalle": "Premium 47 · Legendario",
-  "desc": "Forma: Tres platos de oro escalonados; chocolate en cortinas; base con brochetas de fresas y bombones. | Paleta: chocolate #6b3a22, brillo #b06a3c, oro #ffcf3f, fresas #e8344a, bombones #fff4fb | Material: Chocolate líquido brillante; oro pulido. | Luz y efecto: Reflejos largos en el chocolate. Halo: #b06a3c | Animación: Las cortinas de chocolate caen en bucle. | Dónde se ve: Cocina, mesa · Panadería de Pelusa"
+  "desc": "Forma: Tres platos de oro escalonados; chocolate en cortinas; base con brochetas de fresas y bombones. | Paleta: chocolate #6b3a22, brillo #b06a3c, oro #ffcf3f, fresas #e8344a, bombones #fff4fb | Material: Chocolate líquido brillante; oro pulido. | Luz y efecto: Reflejos largos en el chocolate. Halo: #b06a3c | Animación: Las cortinas de chocolate caen en bucle. | Dónde se ve: Cocina, mesa · Panadería de Pompón Dulce"
  },
  "gelatina-acuario": {
   "paq": 6,
@@ -1421,7 +1421,7 @@
   "nombre": "Croissant Media Luna en Campana",
   "bloque": "Objetos premium · Alta cocina de colección",
   "detalle": "Premium 49 · Mágico",
-  "desc": "Forma: Croissant curvo de luna creciente sobre base de mármol; campana de vidrio con asa de estrella. | Paleta: croissant #e8a85a, dorado #ffcf3f, hoja de oro #ffd76a, mármol #ffffff, mármol lila #e6dcff, campana #e6f4ff | Material: Hojaldre con capas visibles; hoja de oro comestible; cristal. | Luz y efecto: Vapor dentro de la campana y destellos de oro. Halo: #ffd76a | Animación: La campana se levanta y sale el vapor. | Dónde se ve: Comida · Panadería de Pelusa"
+  "desc": "Forma: Croissant curvo de luna creciente sobre base de mármol; campana de vidrio con asa de estrella. | Paleta: croissant #e8a85a, dorado #ffcf3f, hoja de oro #ffd76a, mármol #ffffff, mármol lila #e6dcff, campana #e6f4ff | Material: Hojaldre con capas visibles; hoja de oro comestible; cristal. | Luz y efecto: Vapor dentro de la campana y destellos de oro. Halo: #ffd76a | Animación: La campana se levanta y sale el vapor. | Dónde se ve: Comida · Panadería de Pompón Dulce"
  },
  "boveda-bombones": {
   "paq": 6,

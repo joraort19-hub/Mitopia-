@@ -564,7 +564,7 @@
  "pastel": {
   "lugar": "la Panadería",
   "escena": "panaderia",
-  "leyenda": "El horno de la Panadería no se ha apagado desde la primera hornada. Pelusa Hada lo alimenta cada madrugada con una ramita seca del Gran Árbol, y por eso el pan de aquí huele a bosque. Entre sus ladrillos hay uno que no es de barro.",
+  "leyenda": "El horno de la Panadería no se ha apagado desde la primera hornada. Pompón Dulce lo alimenta cada madrugada con una ramita seca del Gran Árbol, y por eso el pan de aquí huele a bosque. Entre sus ladrillos hay uno que no es de barro.",
   "acertijo": [
    "Tengo boca y lengua roja,",
    "como masa y doy bolillos;",
@@ -577,7 +577,7 @@
    "y": 38,
    "r": 6.5,
    "recuerdo": "El horno que nunca se apaga",
-   "relato": "Uno de los ladrillos es más claro que los demás: es un pan. El primer bolillo que salió de aquí quedó tan duro que Pelusa lo puso en la pared, «para que el horno recuerde por dónde empezó». A ti te da uno suavecito, recién hecho."
+   "relato": "Uno de los ladrillos es más claro que los demás: es un pan. El primer bolillo que salió de aquí quedó tan duro que Pompón lo puso en la pared, «para que el horno recuerde por dónde empezó». A ti te da uno suavecito, recién hecho."
   },
   "obsequio": {
    "comida": "panhorno",

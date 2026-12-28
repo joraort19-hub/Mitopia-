@@ -27,7 +27,7 @@
       saluda: 'Mis cartas huelen a flores recién cortadas. ¿Jugamos?', gana: '¡Florecí! Vuelve cuando quieras, te espero entre las macetas.', pierde: 'Qué bonito juegas. Llévate esto, te lo ganaste.',
     },
     {
-      clave: 'panaderia', nombre: 'Pelusa Hada', local: 'la Panadería', liga: 1, astucia: 1, tierra: 'dulce', familias: ['alas', 'mochilas'],
+      clave: 'panaderia', nombre: 'Pompón Dulce', local: 'la Panadería', liga: 1, astucia: 1, tierra: 'dulce', familias: ['alas', 'mochilas'],
       niveles: [1, 2, 2, 3, 3, 4],
       saluda: 'Entre hornada y hornada me da tiempo para un duelo.', gana: '¡Salió doradito! Otra partida y te invito un pan.', pierde: 'Me ganaste con harina y todo. ¡Bien jugado!',
     },
