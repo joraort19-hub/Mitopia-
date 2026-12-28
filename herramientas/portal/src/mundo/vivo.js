@@ -26,6 +26,7 @@ import { pintaLaPagina } from '../nucleo/registro.js';
 import { claveDelDia, MESES, mesYDia, mesYDiaEnFrase } from '../nucleo/tiempo.js';
 import { comidaODePremio, da, nombreDeComida } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
+import DE_LOS_ANILLOS from '../tablas/anillos.js';
 import { personajeDeHoy, personajesDeHoy } from '../viajeros/personajes.js';
 
 export function mundoVivo() {
@@ -78,15 +79,20 @@ export function viajerosDeHoy() {
 }
 
 const CERCA = { x: 13, y: 24 }; /* en puntos del mapa: más cerca, dos figuras se enciman */
-const PASOS_AL_LADO = [0, 1, -1, 2, -2, 3, -3, 4, -4];
+const ORILLAS = [8, 92];
+const HOLGURA = 0.5;
 
-/** Corre a un viajero hacia un lado, lo menos posible, si caería encima del personaje de hoy o del agua de la tierra. */
+/** Corre a un viajero hacia un lado, lo menos posible, si caería encima del personaje de hoy, del agua de la tierra o del corrillo. */
 export function enUnLugarLibre(mapa, { x, y }) {
-  const ocupados = [personajeDeHoy(mapa), AGUAS[mapa]].filter(suyo => suyo && Math.abs(suyo.y - y) < CERCA.y);
-  const libre = PASOS_AL_LADO.map(paso => x + paso * CERCA.x).find(
-    lado => lado >= 8 && lado <= 92 && ocupados.every(suyo => Math.abs(suyo.x - lado) >= CERCA.x),
+  const ocupados = [personajeDeHoy(mapa), AGUAS[mapa], DE_LOS_ANILLOS.corrillos[mapa]].filter(
+    suyo => suyo && Math.abs(suyo.y - y) < CERCA.y,
   );
-  return { x: libre === undefined ? x : libre, y };
+  const juntoAUno = CERCA.x + HOLGURA;
+  const libres = [x, ...ocupados.flatMap(suyo => [suyo.x - juntoAUno, suyo.x + juntoAUno])].filter(
+    lado => lado >= ORILLAS[0] && lado <= ORILLAS[1] && ocupados.every(suyo => Math.abs(suyo.x - lado) >= CERCA.x),
+  );
+  const masCerca = libres.reduce((uno, otro) => (Math.abs(otro - x) < Math.abs(uno - x) ? otro : uno), libres[0] ?? x);
+  return { x: masCerca, y };
 }
 
 function pintaAlViajero() {

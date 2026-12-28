@@ -45,6 +45,9 @@ class DeUnGuion(unittest.TestCase):
         guion = '''if (pagina === "criatura") { abre("criatura.html?ver=criatura"); di("Tu criatura duerme"); busca(".criatura .nombre"); }'''
         self.assertEqual(leidos(de_guion(guion)), ['Tu criatura duerme'])
 
+    def test_los_datos_comprimidos_no_dicen_nada(self):
+        self.assertEqual(leidos(de_guion('MDAT.cat="H4sIAAAC/6S9/HM/8Dt+mZ5pm/Criatura7am+Qk==";di("Tu Mitpet duerme")')), ['Tu Mitpet duerme'])
+
     def test_un_pedazo_de_pagina_partido_en_una_suma(self):
         guion = '''x = '<a class="criatura" title="Ver a ' + nombre + ' de cerca" href="criatura.html">Mira a ' + b(nombre) + "</a>";'''
         self.assertEqual(leidos(de_guion(guion)), ['Ver a ', ' de cerca', 'Mira a '])

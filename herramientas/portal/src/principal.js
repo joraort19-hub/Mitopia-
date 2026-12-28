@@ -13,6 +13,7 @@ import { recuerdaLaAlturaAlActuar, recuerdaLaPosicion } from './marco/posicion.j
 import { temas } from './marco/temas.js';
 import { regresaPasoAPaso } from './marco/volver.js';
 import { borraElAlmacenDeAntes } from './mitpet/almacen-de-retratos.js';
+import { anillos } from './mundo/anillos.js';
 import { acercaElMapaAlTocar } from './mundo/isla.js';
 import { arranca, recargaAlVolverConElBoton, sirveSinConexion } from './nucleo/arranque.js';
 import { avisoDeAccion } from './nucleo/avisos.js';
@@ -89,6 +90,7 @@ alCargar(async () => {
   tesorosAvisaQueYaPintaron();
 });
 enCuantoCargue(() => secretos().empieza());
+enCuantoCargue(() => anillos().empieza());
 enCuantoCargue(() => {
   elPaisaje.empieza();
   discos(elPaisaje).empieza();

@@ -1,0 +1,604 @@
+[
+ {
+  "id": "c1",
+  "titulo": "La hoja que sube",
+  "gancho": "En el río del Centro de Mitopía hay una hoja dorada que no cae: sube.",
+  "intro": [
+   "Llevo contando historias desde que me salieron las púas y nunca me había tocado una que todavía no tuviera final.",
+   "Empezó hace unos días, en el agua del Centro de Mitopía. Una hoja dorada salió del río, seca, y se fue subiendo despacito, como si el cielo la jalara. Las hojas caen. Lo sabe todo el mundo. Esta no.",
+   "Hay cuatro lugares donde alguien vio algo. Tú buscas y yo escribo."
+  ],
+  "pistas": [
+   {
+    "id": "agua",
+    "lugar": "isla-fuente-del-reloj",
+    "x": 47,
+    "y": 83,
+    "acertijo": "Donde el reloj tiene un sol en lugar de números, mira lo que hay debajo del agua.",
+    "titulo": "El árbol de cabeza",
+    "texto": "En el agua quieta, el Gran Árbol se ve de cabeza. Allá abajo cae una hoja en [[el reflejo]]. Toca el agua por dentro y, en ese mismo instante, sale una hoja por este lado, hacia arriba. Revisas el árbol de verdad: en [[la rama]] no falta ninguna."
+   },
+   {
+    "id": "cielo",
+    "lugar": "isla-globo-del-cielo",
+    "x": 54,
+    "y": 48,
+    "acertijo": "Alguien que vino de muy lejos sabe cómo se ven las estrellas por detrás. Pregúntale al telescopio.",
+    "titulo": "La nota de Cosmo",
+    "texto": "El telescopio apunta al río. En el ocular hay una nota de Cosmo: «Ustedes ven [[el cielo]] desde aquí. Yo lo vi desde [[el otro lado]] cuando venía llegando. Allá también hay un árbol y también hay gente. Les queda todo al revés: lo que allá se cae, aquí se levanta»."
+   },
+   {
+    "id": "hoja",
+    "lugar": "jardin",
+    "x": 66,
+    "y": 81,
+    "acertijo": "Quien les pone nombre a todas las plantas encontró una hoja que no es de ninguna.",
+    "titulo": "Vieja y nueva a la vez",
+    "texto": "Pétalo la comparó con todas las hojas de su libreta. El Gran Árbol daba hojas de este tamaño [[hace cien años]], cuando era más joven. Pero esta la acaban de cortar: el tallo sigue húmedo. «No puede ser vieja y nueva a la vez», dice. La puso en un vaso, por si acaso. La hoja se fue al techo."
+   },
+   {
+    "id": "correo",
+    "lugar": "jugadores",
+    "x": 14,
+    "y": 60,
+    "acertijo": "Donde jamás se ha perdido una carta hay algo que nadie se animó a sellar.",
+    "titulo": "Sin sello y sin dirección",
+    "texto": "Pipo la pesó, la olió y no supo qué sello ponerle. «No trae dirección, pero es correo. Mira el reverso». Hay marcas hechas con una ramita, en fila, como letras. Es [[un recado]]. A Pipo se le manchó el dedo: quien lo escribió lo hizo [[hace un momento]]."
+   }
+  ],
+  "inscripcion": {
+   "texto": "SIGUES AHI",
+   "dice": "¿Sigues ahí?",
+   "donde": "En el reverso de la hoja"
+  },
+  "frase": {
+   "partes": [
+    "La hoja no se cayó del Gran Árbol: salió de ",
+    ". Trae escrito ",
+    ". Alguien lo mandó desde ",
+    " y lo escribió ",
+    "."
+   ],
+   "respuestas": [
+    "el reflejo",
+    "un recado",
+    "el otro lado",
+    "hace un momento"
+   ],
+   "de_mas": [
+    "un hechizo"
+   ]
+  },
+  "solucion": [
+   "Así que hay otro lado. Allá hay un árbol como el nuestro y, debajo, alguien que corta una hoja, escribe con una ramita y la suelta. Cuando la hoja cae allá, sube aquí.",
+   "Lo que no me deja dormir es lo que escribió. No dice «hola». No dice «auxilio». Dice «¿Sigues ahí?», como se le pregunta a quien estaba contigo hace un ratito.",
+   "¿A quién le pregunta? En Mitopía nadie levantó la mano. Bueno, casi nadie. Don Sabio leyó la hoja, limpió sus lentes y dijo que se le hacía tarde para una junta. Era domingo."
+  ],
+  "cabo": "Si allá la hoja se cortó hace un momento, ¿por qué es del tamaño de hace cien años?",
+  "comida": "te"
+ },
+ {
+  "id": "c2",
+  "titulo": "El zapato mojado",
+  "gancho": "A lo lejos hay una ciudad que se borra cuando te acercas. Un mercader dice que antes no se borraba.",
+  "intro": [
+   "¿Te acuerdas de la ciudad que se ve desde el Oasis Espejismo, la que se borra cuando te acercas? Siempre creí que era así, coqueta.",
+   "Pero un mercader me dijo algo que me quitó el hambre, y eso es difícil: «Antes no se borraba». Si antes se quedaba quieta, algo la detenía. Y si algo la detenía, alguien se lo llevó.",
+   "Ve al Oasis. Y fíjate en los pies."
+  ],
+  "pistas": [
+   {
+    "id": "zapato",
+    "lugar": "oasis-manantial-espejismo",
+    "x": 85,
+    "y": 60,
+    "acertijo": "Hay quien cuida los zapatos de todo el mundo, y uno que no es de nadie.",
+    "titulo": "El par que falta",
+    "texto": "Cocolín acomoda los zapatos por parejas. Al final de la banca queda [[un zapato]] solo, de una talla que ya no se hace. «Estaba bajo el arco de roca, atravesado en la mera entrada. Todo mojado, pobrecito. Me lo traje para cuidarlo». ¿Hace cuánto? «Los cocos no llevamos la cuenta». Lo tocas. Sigue mojado."
+   },
+   {
+    "id": "faroles",
+    "lugar": "oasis-puente-de-las-palmeras",
+    "x": 61,
+    "y": 43,
+    "acertijo": "Desde un puente con cuatro faroles, mira la otra orilla sin parpadear.",
+    "titulo": "Aparece y se borra",
+    "texto": "La ciudad aparece. Las torres se ponen firmes, casi se oye la calle, y se borra. Aparece, y se borra. No es [[un sueño]]: eso ya lo has visto. Así se mueve [[la puerta]] de una casa cuando hay viento y nada la detiene."
+   },
+   {
+    "id": "datil",
+    "lugar": "oasis-bazar-del-oasis",
+    "x": 27,
+    "y": 61,
+    "acertijo": "Quien sirve un vaso de más se acuerda de cuando no hacía falta esperar.",
+    "titulo": "Lo que contaba su abuelo",
+    "texto": "El abuelo del Mercader Dátil iba a esa ciudad a vender telas y regresaba a cenar. «Hasta que un día ya no se pudo. Nadie la cerró por [[coraje]]», dice Dátil. «Fue el día que [[Cocolín]] dejó tan limpio el Manantial. Todo lo que hace lo hace por [[cariño]], ya lo conoces»."
+   },
+   {
+    "id": "huellas",
+    "lugar": "oasis-caravana-errante",
+    "x": 57,
+    "y": 87,
+    "acertijo": "Un camello mira siempre hacia el mismo lado. Tú mira el suelo.",
+    "titulo": "Dos pares de huellas",
+    "texto": "En la arena hay huellas tan viejas que ya son piedra. Vienen dos personas juntas desde el camino del Centro. Una sigue hacia el arco del Manantial, corriendo. La otra se para en la orilla. Las de la orilla no se van a ningún lado: están hondas, muy hondas, como de quien se quedó mucho rato de pie. [[El camello]] también las mira."
+   }
+  ],
+  "inscripcion": {
+   "texto": "NO CIERREN AHORITA VUELVO",
+   "dice": "No cierren. Ahorita vuelvo.",
+   "donde": "En la plantilla del zapato"
+  },
+  "frase": {
+   "partes": [
+    "Quien cruzó el arco dejó ",
+    " para detener ",
+    ". ",
+    " lo recogió por ",
+    ", y desde entonces la ciudad aparece y se borra."
+   ],
+   "respuestas": [
+    "un zapato",
+    "la puerta",
+    "Cocolín",
+    "cariño"
+   ],
+   "de_mas": [
+    "un farol"
+   ]
+  },
+  "solucion": [
+   "Nadie le ha dicho nada a Cocolín. Ni se te ocurra. Lo hizo de corazón, y a un corazón no se le regaña.",
+   "Pero ya sabemos tres cosas. Una: alguien se fue por el arco y pensaba regresar pronto, porque nadie deja un zapato si va a tardar. Dos: lo avisó por escrito. Tres: sin el zapato, la puerta se azota. Y una puerta que se azota separa dos lugares hasta en la hora.",
+   "Le pregunté a Cocolín si podíamos ponerlo otra vez en su sitio. Lo abrazó. «Cuando vengan por él», dijo. Tiene razón. Un zapato no se le devuelve a una puerta. Se le devuelve a un pie. Falta saber de quién."
+  ],
+  "cabo": "¿Quién se quedó de pie en la orilla, y cuánto esperó?",
+  "comida": "coco"
+ },
+ {
+  "id": "c3",
+  "titulo": "La primera página",
+  "gancho": "El libro de duelos más viejo de Mitopía empieza en la página dos.",
+  "intro": [
+   "Colmillo les lee a las sardinas todos los jueves. Esta semana quiso leerles el libro de duelos más viejo que hay, el de dos vecinos que se jugaban sus tesoros bajo el Gran Árbol. Empieza en la página dos.",
+   "La uno no la arrancaron con rabia. El corte está derechito, como de quien pide permiso.",
+   "¿Quién se lleva nada más la primera página de un libro? Y sobre todo: ¿dónde la puso?"
+  ],
+  "pistas": [
+   {
+    "id": "libro",
+    "lugar": "coralina-biblioteca-coralina",
+    "x": 60,
+    "y": 77,
+    "acertijo": "Un tiburón lee cuentos en voz baja, y a su libro le falta el principio.",
+    "titulo": "La página dos",
+    "texto": "La página dos dice: «Vamos tres a tres. Falta la buena». Y más abajo, con otra tinta: «Se levantó de la mesa y se llevó la hoja uno en [[prenda]]». Colmillo pregunta qué es una prenda. Las sardinas votan por [[un suéter]]."
+   },
+   {
+    "id": "mesa",
+    "lugar": "cempasuchil-casa-chueca",
+    "x": 36,
+    "y": 66,
+    "acertijo": "En una mesa que nadie enderezó, le toca tirar a una silla vacía.",
+    "titulo": "Las reglas de levantarse",
+    "texto": "Remiendo te enseña cómo se deja una partida a medias. Quien se levanta porque [[se rinde]] recoge sus fichas. Quien se levanta porque [[iba a volver]] se lleva algo de la mesa: eso que se lleva es su palabra. Mientras no regrese, nadie puede mover ni una canica."
+   },
+   {
+    "id": "cometa",
+    "lugar": "oasis-manantial-espejismo",
+    "x": 22.5,
+    "y": 23,
+    "acertijo": "Asómate por el arco que nadie construyó. Del otro lado hay alguien jugando.",
+    "titulo": "La cola de papelitos",
+    "texto": "Esperas a que la ciudad aparezca. Pasa un niño corriendo con [[una cometa]]. La cola es de papelitos amarrados y el último tiene letras. Alcanzas a leer un marcador, tres a tres, y un nombre: [[Vaivén]]. El otro nombre quedó debajo del nudo. El niño jala el hilo, la cometa da la vuelta y la ciudad se borra."
+   },
+   {
+    "id": "ficha",
+    "lugar": "biblioteca",
+    "x": 63,
+    "y": 60,
+    "acertijo": "Donde un vitral escribe en el piso, pregunta por alguien que devolvía todo tarde.",
+    "titulo": "La ficha más vieja",
+    "texto": "Aeris saca la ficha de préstamos más vieja de la Librería. El mismo nombre en todos los renglones y la misma nota al margen: «Tarde, pero lo trajo». El último libro se llama «Cómo perder sin que se note». Ese no ha vuelto. Aeris no le ha puesto multa. «Le falta un renglón», dice, y guarda la ficha con mucho cuidado."
+   }
+  ],
+  "inscripcion": {
+   "texto": "VA EMPATADO NO LE MUEVAN",
+   "dice": "Va empatado. No le muevan.",
+   "donde": "En el reverso de la primera página"
+  },
+  "frase": {
+   "partes": [
+    "La primera página se la llevó ",
+    ". La tomó en ",
+    ", y eso solo lo hace quien ",
+    ". Hoy vuela en la cola de ",
+    "."
+   ],
+   "respuestas": [
+    "Vaivén",
+    "prenda",
+    "iba a volver",
+    "una cometa"
+   ],
+   "de_mas": [
+    "Colmillo",
+    "un barco"
+   ]
+  },
+  "solucion": [
+   "Vaivén. Por fin, un nombre.",
+   "Se fue a media partida, tres a tres, con la buena por jugarse. Se llevó la hoja del marcador para que nadie le moviera, y del otro lado se la prestó a un niño que necesitaba cola para su cometa. ¿Ves lo que eso quiere decir? La partida no se acabó. Está en pausa.",
+   "Y hay algo más, algo chiquito. El marcador de esa hoja no lo escribió la misma mano que la firmó. Es otra letra, redonda y muy lenta. Lo anoté aparte. Luego me acuerdo."
+  ],
+  "cabo": "Es un libro de hace cien años y el niño de la cometa no ha crecido ni un dedo. ¿Por qué?",
+  "comida": "galletasletras"
+ },
+ {
+  "id": "c4",
+  "titulo": "La tarde que no se acaba",
+  "gancho": "Un zapato que no se seca, una tinta que no se borra y un niño que no crece.",
+  "intro": [
+   "Hay algo que no me cuadra. El duelo fue hace cien años: lo dicen las huellas, lo dice el libro y lo dice el tamaño de la hoja. Pero el zapato sigue mojado, la tinta está fresca y el niño de la cometa no ha crecido ni un dedo.",
+   "O todos mienten, o allá el tiempo camina con otros zapatos.",
+   "Esta vez hay que juntar números y hacer una cuenta. Con calma. Yo la hice con las púas y me salió."
+  ],
+  "pistas": [
+   {
+    "id": "barco",
+    "lugar": "heroes-faro-del-puerto",
+    "x": 34,
+    "y": 40,
+    "acertijo": "Una guardiana saluda todos los días a un barco que nunca se acerca ni se aleja.",
+    "titulo": "Un saludo muy largo",
+    "texto": "«Llevo [[diez años]] saludando a ese barco», dice la Guardiana Bruma, «y hoy me contestaron. El marinero por fin terminó de levantar la mano. Cuando empecé, apenas estaba soltando la cubeta». Haces la prueba: soltar una cubeta y saludar te toma [[veinte segundos]]."
+   },
+   {
+    "id": "grabado",
+    "lugar": "isla-museo",
+    "x": 38,
+    "y": 70,
+    "acertijo": "En el Museo hay una vista que nadie ha sabido fechar. O mejor dicho: que todos fechan igual.",
+    "titulo": "El grabado del arco",
+    "texto": "Es la Ciudad del Espejismo vista desde el arco, dibujada hace [[cien años]]. El niño de la cometa está en el mismo escalón. La sombra de la torre toca la misma puerta. Por el largo de la sombra, Doña Vitrina calculó la hora: [[las cinco de la tarde]]. Hoy volvió a mirar. Siguen siendo las cinco."
+   },
+   {
+    "id": "nuez",
+    "lugar": "banco",
+    "x": 16,
+    "y": 62,
+    "acertijo": "Alguien guardó una nuez donde se guardan Mitopuntos y dejó dicho cuándo volvía por ella.",
+    "titulo": "El recibo de la nuez",
+    "texto": "Don Oro lleva [[treinta años]] en la ventanilla y desayuna siempre un huevo de [[tres minutos]]. En el cajón de Avellana hay una nuez que no es de ella, con recibo: «A nombre de Vaivén. Vuelvo por ella en [[cinco minutos]]». «Cien años tarde», suspira Don Oro. Avellana no está tan segura: «Depende de quién cuente»."
+   },
+   {
+    "id": "regla",
+    "lugar": "isla-fuente-del-reloj",
+    "x": 30,
+    "y": 80,
+    "acertijo": "Un relojero que odiaba las prisas dejó una regla escrita en el borde de su fuente.",
+    "titulo": "La regla del relojero",
+    "texto": "En la piedra, bajo el musgo: «Por si hace falta: [[un minuto]] son tres veces veinte segundos. Parece una tontería, hasta que la necesitas». Y debajo, con letra más chica: «Y [[una hora]] es lo que dura un rato bueno, dure lo que dure»."
+   }
+  ],
+  "inscripcion": {
+   "texto": "YA TIRASTE",
+   "dice": "¿Ya tiraste?",
+   "donde": "En otra hoja, que acaba de subir por el río"
+  },
+  "frase": {
+   "partes": [
+    "Del otro lado siempre son ",
+    ". Por cada ",
+    " de aquí, allá pasa ",
+    ". Así que Vaivén se fue hace unos ",
+    "."
+   ],
+   "respuestas": [
+    "las cinco de la tarde",
+    "treinta años",
+    "un minuto",
+    "tres minutos"
+   ],
+   "de_mas": [
+    "mediodía"
+   ]
+  },
+  "ayuda": "En diez años, el marinero gastó veinte segundos. ¿Cuántos años le tomará gastar sesenta?",
+  "solucion": [
+   "Diez años son veinte segundos. Treinta años, un minuto. Cien años, tres minutos y pico. Y el recibo decía cinco.",
+   "¿Ya viste? Vaivén no viene tarde. Todavía le sobra tiempo. Del otro lado no ha pasado nada: alguien cruzó corriendo, dejó un zapato en la puerta, le prestó un papel a un niño y anda buscando un tesoro que valga la pena, con la lengua de fuera. Escribe «¿Ya tiraste?» porque cree que aquí alguien está pensando su jugada.",
+   "Me dio risa. Luego me acordé de que de este lado los cien años sí pasaron. Enteros. Y de que alguien los esperó, uno por uno."
+  ],
+  "cabo": "Quien se quedó esperando tendría hoy más de cien años. ¿Lo conoces?",
+  "comida": "tartalavanda"
+ },
+ {
+  "id": "c5",
+  "titulo": "Quien se quedó",
+  "gancho": "Un duelo es de dos. Ya sabemos quién se fue.",
+  "intro": [
+   "Un duelo es de dos. Ya tenemos a quien se fue. Falta quien se quedó.",
+   "Tendría más de cien años. Sabría de la ciudad desde antes de que hubiera mapas. Y no lo andaría contando. A mí me salieron cinco nombres, y uno es el mío, así que no me creas todo.",
+   "Ve con cuidado. No vamos a atrapar a nadie. Vamos a encontrarlo."
+  ],
+  "pistas": [
+   {
+    "id": "mapa",
+    "lugar": "noticias",
+    "x": 65,
+    "y": 30,
+    "acertijo": "El primer mapa de Mitopía tiene un hueco. Piensa qué queda ahí, si caminas más allá del Oasis.",
+    "titulo": "El rincón borrado",
+    "texto": "Pones el papel a contraluz. Hay [[un rincón del mapa]] que parece vacío, pero no: está borrado. Queda la marca del lápiz, unas torres, un arco, una puertita. Quien lo dibujó conocía la Ciudad del Espejismo y la quitó, para que nadie fuera a buscarla y se perdiera también. El mapa está firmado. La firma la tapa el marco."
+   },
+   {
+    "id": "llave",
+    "lugar": "criaturas",
+    "x": 78,
+    "y": 71,
+    "acertijo": "Hay un cuarto que no está en el registro y siempre tiene la luz prendida. Alguien paga esa luz.",
+    "titulo": "La cuenta del cuarto sin número",
+    "texto": "Aullo te enseña el libro del Hotel. Cada primero de mes alguien paga por adelantado la luz del cuarto sin número, con monedas de las de antes. Firma con una hojita de cabeza. «Le ofrezco el sillón y [[nunca se sienta]]. Dice que sentado se le hace más larga la espera». ¿Y cómo es? «Trae los lentes empañados»."
+   },
+   {
+    "id": "cerca",
+    "lugar": "isla-casitas-de-los-vecinos",
+    "x": 40,
+    "y": 79,
+    "acertijo": "Eran vecinos. Busca dos casitas que compartan la misma cerca.",
+    "titulo": "Dos rayitas en la cerca",
+    "texto": "Una casita está vacía y no tiene ni una telaraña: alguien la barre cada mañana. En la ventana de junto se ven unos lentes de repuesto, un atril y [[papeles del Ayuntamiento]] hasta el techo. En la cerca hay dos rayitas de cuando se medían de niños, una al lado de la otra. Una se quedó ahí. La otra siguió subiendo sola."
+   },
+   {
+    "id": "asiento",
+    "lugar": "estadio",
+    "ancla": "undecimo-asiento",
+    "acertijo": "Diez combatientes, once asientos.",
+    "titulo": "Madera de otro año",
+    "texto": "Cuentas los lugares: [[el undécimo asiento]] no es como los demás. La madera es más vieja y la talló alguien que no era carpintero, con muchísimo cuidado. A la placa le raspó el principio, donde iba un nombre. Quien juzga los duelos pasa lista cada mañana. Diez nombres. Al llegar al último asiento no dice ninguno. Dice: «Todavía no»."
+   }
+  ],
+  "inscripcion": {
+   "texto": "AQUI TE ESPERO",
+   "dice": "Aquí te espero.",
+   "donde": "Debajo del undécimo asiento"
+  },
+  "frase": {
+   "partes": [
+    "Quien se quedó es ",
+    ". Talló ",
+    " para cuando Vaivén volviera, dejó en blanco ",
+    " para que nadie más se perdiera, y desde aquella tarde ",
+    "."
+   ],
+   "respuestas": [
+    "Don Sabio",
+    "el undécimo asiento",
+    "un rincón del mapa",
+    "nunca se sienta"
+   ],
+   "de_mas": [
+    "Don Oro",
+    "Don Lunario",
+    "Aullo",
+    "Rulito",
+    "Don Sabio"
+   ]
+  },
+  "solucion": [
+   "Fui a verlo. No le pregunté nada. Le enseñé la hoja, la de «¿Sigues ahí?», y se quitó los lentes. Estuvo un rato viendo hacia el río.",
+   "«Éramos vecinos», dijo. «Íbamos tres a tres. Me dijo: ahorita vuelvo. Y yo le creí». Pensé que ahí se acababa la frase. Se volvió a poner los lentes. «Todavía le creo».",
+   "Y entonces hizo algo que no había hecho en cien años. Me pidió una hoja para contestar."
+  ],
+  "cabo": "¿Qué se le contesta a alguien que se fue hace cien años y cree que fueron tres minutos?",
+  "comida": "chocolate"
+ },
+ {
+  "id": "c6",
+  "titulo": "Nueve luces",
+  "gancho": "En cada tierra hay una luz que no se ha apagado nunca. Nadie sabe que son la misma.",
+  "intro": [
+   "Don Sabio ya tiene su hoja y no sabe cómo mandarla. Las de allá suben porque allá caen. Para que una de aquí llegue, tiene que caer justo cuando la puerta esté abierta. Y la puerta se azota.",
+   "Cosmo dio la idea: «De aquel lado, Mitopía es una estrella. Si guiña, alguien va a voltear».",
+   "En cada tierra hay una luz que no se ha apagado nunca. Ve a las nueve. Tápalas con la mano un segundo. Uno nada más."
+  ],
+  "pistas": [
+   {
+    "id": "isla",
+    "lugar": "bazar",
+    "x": 7,
+    "y": 50,
+    "acertijo": "En el Centro de Mitopía, el farol naranja que se prendió para que nadie tropezara.",
+    "titulo": "El farol del Bazar",
+    "texto": "Kiko lo prendió la primera noche, para que nadie tropezara. Lo tapas. Adentro, la luciérnaga refunfuña: «Primero viene un señor de lentes a pedirme que no me apague nunca, ¿y ahora quieren que guiñe?»."
+   },
+   {
+    "id": "aurora",
+    "lugar": "aurora-calendario-de-adviento",
+    "x": 40,
+    "y": 37,
+    "acertijo": "En Aldea Aurora, la velita que alumbró un invierno entero detrás de un corazón.",
+    "titulo": "La velita del corazón",
+    "texto": "La prendieron el invierno en que se apagó la aurora. La tapas y la aldea entera aguanta la respiración. La Abuela Copito sonríe: «Un señor muy amable nos pidió dejarla prendida, si no era molestia. No era molestia»."
+   },
+   {
+    "id": "dulce",
+    "lugar": "dulce-villa-dulce",
+    "x": 50,
+    "y": 19,
+    "acertijo": "En Villa Dulce, las velitas que se agachan cuando alguien pide un deseo para alguien más.",
+    "titulo": "Las velitas del candil",
+    "texto": "Se agachan solas en cuanto acercas la mano. El Chef Merengue las cuida desde que las heredó. «Venía en la receta: no apagar. Lo escribió uno que pidió dos rebanadas y se comió nada más la suya»."
+   },
+   {
+    "id": "heroes",
+    "lugar": "heroes-faro-del-puerto",
+    "x": 50,
+    "y": 40,
+    "acertijo": "En la Ciudad de los Héroes, la que siguió girando la noche de la tormenta.",
+    "titulo": "La luz del Faro",
+    "texto": "Un segundo sin Faro es larguísimo. Todos los barcos levantan la vista. Bruma te sostiene la mano para que no tiembles. «Está en el reglamento», dice. «Regla uno: no se apaga. La escribió alguien de fuera, con letra de hacer mapas»."
+   },
+   {
+    "id": "caldera",
+    "lugar": "caldera-faroles-de-chispa",
+    "x": 45,
+    "y": 25,
+    "acertijo": "En la Caldera de Engranes, un foco pelón que brilla sin cable.",
+    "titulo": "El foco sin cable",
+    "texto": "Chispa lo tapa contigo y cierra los ojos: en cien años no ha parpadeado. Cuando ella llegó al taller ya tenía colgada una nota: «Se prende con la Gran Máquina. Por favor, que no se apague. Si un día guiña, va a ser por algo bueno»."
+   },
+   {
+    "id": "coralina",
+    "lugar": "coralina-acuario-de-perlas",
+    "x": 84,
+    "y": 21,
+    "acertijo": "En Ciudad Coralina, una lámpara que cobra horas extra en plancton.",
+    "titulo": "La medusa de guardia",
+    "texto": "Trabaja de nueve a cinco y luego se queda, siempre se queda. Perlina busca el contrato de las horas extra. Está firmado con una hojita de cabeza. «Yo creí que era la firma de un pulpo», confiesa. La medusa guiña antes de que se lo pidas."
+   },
+   {
+    "id": "cempasuchil",
+    "lugar": "cempasuchil-panteon-de-las-ofrendas",
+    "x": 51,
+    "y": 62,
+    "acertijo": "En Pueblo Cempasúchil, la velita de la ofrenda más chiquita.",
+    "titulo": "La velita de Lucero",
+    "texto": "Lucero duerme junto a ella y despierta en cuanto acercas la mano. El pueblo la cambia cada noche antes de que se acabe. «Por si alguien viene de muy lejos», dicen. Ya nadie se acuerda de quién lo pidió. Lucero sí. La tapa contigo y no lo cuenta."
+   },
+   {
+    "id": "draco",
+    "lugar": "draco-forja-de-cristales",
+    "x": 36,
+    "y": 57,
+    "acertijo": "En Isla Draco, un fuego morado que nadie enciende.",
+    "titulo": "El fuego prestado",
+    "texto": "El fuego se agacha sin que lo toques. Entre las brasas, dos ojitos dorados: «¿Era guiñar? Yo sé guiñar». El Forjador Brillo se rasca la cabeza. «Antes de que alguien lo encendiera por mí, venía un señor a pasar las noches soplándole. Decía que no podía dormir»."
+   },
+   {
+    "id": "oasis",
+    "lugar": "oasis-puente-de-las-palmeras",
+    "x": 33,
+    "y": 55,
+    "acertijo": "En el Oasis Espejismo, el farol que se queda prendido con el sol encima.",
+    "titulo": "El farol del mediodía",
+    "texto": "Es el último. Lo tapas. Del otro lado del puente, en la orilla vacía, el farol gemelo se apaga también. Cuentas uno. Quitas la mano y se prenden los dos al mismo tiempo. Alguien volteó."
+   }
+  ],
+  "frase": {
+   "partes": [
+    "Cada tierra prendió su luz por ",
+    ", pero ninguna la apagó porque se lo pidió ",
+    ". Desde el otro lado, las nueve juntas se ven como ",
+    "."
+   ],
+   "respuestas": [
+    "su propia razón",
+    "Don Sabio",
+    "una estrella que guiña"
+   ],
+   "de_mas": [
+    "miedo a la noche",
+    "la Gran Máquina",
+    "un barco",
+    "su propia razón",
+    "Don Sabio",
+    "una estrella que guiña"
+   ]
+  },
+  "respuesta": {
+   "pregunta": "Don Sabio tiene la ramita en la mano y no se decide. ¿Qué le ayudas a escribir?",
+   "opciones": [
+    {
+     "dice": "Pasaron cien años. Aquí sigo.",
+     "despues": "Escribió la verdad, completa, con letra muy derechita."
+    },
+    {
+     "dice": "No tardes. Se enfría el té.",
+     "despues": "Se rio solito al escribirlo. «Va a entender», dijo."
+    },
+    {
+     "dice": "Tómate tu tiempo. No le moví nada.",
+     "despues": "Lo leyó en voz alta para ver cómo sonaba. Sonaba a él."
+    }
+   ]
+  },
+  "solucion": [
+   "Nueve luces guiñaron juntas. Del otro lado, una estrella que llevaba cien años quieta cerró un ojo. Y la puerta, por primera vez desde aquella tarde, dejó de azotarse.",
+   "Don Sabio soltó su hoja sobre el agua. No subió. Se hundió despacito, hacia el árbol de cabeza, y allá abajo la vimos caer.",
+   "Las encargó todas él, tierra por tierra, sin decir para qué. No quería que nadie esperara con él. Le daba pena. Ahora somos muchos. Ya no se ve tan largo."
+  ],
+  "cabo": "La puerta está quieta. ¿Quién va a cruzar primero?",
+  "comida": "florluna"
+ },
+ {
+  "id": "c7",
+  "titulo": "Ahorita vuelvo",
+  "gancho": "En el Estadio, alguien le pasó un trapo al undécimo asiento.",
+  "intro": [
+   "La puerta está quieta. Cocolín se plantó debajo del arco con el zapato en las manos, bien boleado, y no deja que nadie se lo cargue. Don Sabio lleva toda la mañana acomodándose la toga.",
+   "Faltan tres cosas para poner la mesa. Ve por ellas. Y camina despacio, que de esto te vas a acordar."
+  ],
+  "pistas": [
+   {
+    "id": "arco",
+    "lugar": "oasis-manantial-espejismo",
+    "x": 23,
+    "y": 25,
+    "acertijo": "Debajo del arco, donde alguien espera con un zapato en las manos.",
+    "titulo": "Primero un pie",
+    "texto": "Primero asoma un pie descalzo. Luego un pie con zapato. Luego una cara roja de tanto correr y un bulto tibio debajo del brazo. «¿Quién movió mi zapato?». Cocolín se lo enseña, seco por fin, brillando. «Estaba mojado», dice, y se le quiebra la voz. «Te lo cuidé». Vaivén mira a Cocolín, mira el zapato y levanta el pie, para que se lo ponga él."
+   },
+   {
+    "id": "recibo",
+    "lugar": "banco",
+    "x": 16,
+    "y": 62,
+    "acertijo": "Donde una nuez lleva cien años con recibo.",
+    "titulo": "A tiempo",
+    "texto": "Avellana trae la nuez en las dos manos. El recibo dice «cinco minutos». Don Oro saca su reloj, hace cuentas con los dedos, las vuelve a hacer y busca un sello que nunca había usado. Lo entinta. Lo sopla. Y lo pone, muy derechito: «A TIEMPO»."
+   },
+   {
+    "id": "atril",
+    "lugar": "noticias",
+    "x": 35,
+    "y": 60,
+    "acertijo": "Donde alguien lleva cien años dando discursos de pie.",
+    "titulo": "El atril vacío",
+    "texto": "No hay nadie en el atril. En el tablón de avisos, con la misma letra de los mapas, dice: «Hoy no hay junta. Me están esperando». Lo lees dos veces. En cien años, es la primera que lo escribe de ese lado."
+   }
+  ],
+  "orden": {
+   "pregunta": "Rulito tiene las hojas revueltas. Ponlas en orden, de lo primero que pasó a lo último.",
+   "pasos": [
+    "Dos vecinos van tres a tres bajo el Gran Árbol.",
+    "Vaivén deja un zapato en la puerta y cruza el arco.",
+    "Cocolín recoge el zapato y la puerta empieza a azotarse.",
+    "Don Sabio talla un asiento y borra un rincón del mapa.",
+    "Una hoja dorada sube por el río: «¿Sigues ahí?».",
+    "Nueve luces guiñan al mismo tiempo."
+   ]
+  },
+  "segun_la_respuesta": [
+   "«¿Cien años?», dijo Vaivén. «¿Y aquí sigues?». Don Sabio se encogió de hombros. «Dijiste ahorita».",
+   "«¿Todavía está caliente el té?», preguntó Vaivén. «Lo he recalentado treinta y seis mil veces», dijo Don Sabio.",
+   "«¿De veras no le moviste?», preguntó Vaivén. «Nada». «¿Ni tantito?». Don Sabio bajó la vista. «Le quité el polvo»."
+  ],
+  "solucion": [
+   "No hubo público. Fueron a la Mesa Raíz de madrugada, sin avisar, y yo solo sé esto porque quienes contamos cuentos tenemos el sueño ligero.",
+   "{respuesta}",
+   "Se sentaron. Los dos. Oí crujir la raíz, o a lo mejor fueron las rodillas. Faltaba la buena. Vaivén desenvolvió lo que había ido a buscar: una tarde entera, de las de allá, todavía tibia, con todo y cometa. «Te gané», dijo. Don Sabio puso la mano sobre la madera. «Un asiento», dijo. «Te guardó el lugar cien años». En la placa ya estaba otra vez el nombre.",
+   "Se quedaron viendo los dos tesoros mucho rato. Una tarde que no se acaba. Una espera que tampoco. Cada tesoro cuenta, y esos dos contaban lo mismo. «Empate», dijeron a la vez, y les dio tanta risa que despertaron a un pájaro.",
+   "Al final sacaron el libro para pegar la primera página. Encajó perfecto. Vaivén señaló el marcador: «Qué bonita letra tenías». Don Sabio se acomodó los lentes. «Esa no es mi letra. Yo siempre creí que era la tuya».",
+   "Se voltearon a ver. En aquella mesa eran dos. ¿Quién llevaba la cuenta? Allá arriba, el Gran Árbol hizo un ruido, como quien se aguanta la risa."
+  ],
+  "inscripcion": {
+   "texto": "TU TURNO",
+   "dice": "Tu turno.",
+   "donde": "En la Mesa Raíz dejaron una hoja. Por fuera dice tu nombre"
+  },
+  "cabo": "Una letra redonda y muy lenta. ¿A quién conoces que escriba así de despacio?",
+  "comida": "ambrosia"
+ }
+]

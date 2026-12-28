@@ -2,7 +2,7 @@
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
-import { pintaLaBarra } from '../marco/barra.js';
+import { ponLaBarraAlDia } from '../marco/barra.js';
 import { cualMitpet } from '../mitpet/fichas.js';
 import { avisoDeLaPagina } from '../nucleo/avisos.js';
 import { busca, escapa } from '../nucleo/dom.js';
@@ -74,12 +74,13 @@ export function secretos() {
       /* Suma Mitopuntos y pone al día la cabecera. */
       paga: function (mitopuntos) {
         partida.coins += mitopuntos;
-        pintaLaBarra();
+        ponLaBarraAlDia();
       },
-      /* Suma experiencia. Devuelve los avisos de subir de nivel. */
+      /* Suma experiencia y pone al día la cabecera: subir de nivel regala Mitopuntos. Devuelve los avisos de subir de nivel. */
       experiencia: function (puntos) {
         const avisos = [];
         daExperiencia(puntos, avisos);
+        ponLaBarraAlDia();
         return avisos;
       },
       diario: escribeEnElDiario,

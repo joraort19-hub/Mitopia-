@@ -6,7 +6,8 @@
     encuentra algo, la versión no se cierra y no se escribe nada.
  1. Noticia de la versión (recursos/noticia.html) en noticias.html y en la portada, que conserva las más nuevas. Desde la
     v27.5, además, El Heraldo queda ordenado (pasos/heraldo.py): la noticia entra a la página de su mes y a novedades.html.
-    El Mapa del sitio se vuelve a armar (pasos/mapa_del_sitio.py), con la página del mes si es nueva.
+    Al Gran Árbol le sale un anillo y se abre un tema nuevo (pasos/anillos.py). El Mapa del sitio se vuelve a armar
+    (pasos/mapa_del_sitio.py), con la página del mes si es nueva.
  2. El portal: se arma otra vez desde herramientas/portal/src, con la versión nueva en el pie y, si hay dibujos nuevos con
     los que se hacen los retratos, otra clave para los que cada navegador tiene guardados: los viejos ya no valen.
  3. sw.js: huella de cada archivo del manifiesto sin conexión, los archivos nuevos que entran a él
@@ -26,7 +27,7 @@ import sys
 
 from comun import datos, parches, portal
 from comun.sitio import Sitio
-from pasos import heraldo, mapa_del_sitio
+from pasos import anillos, heraldo, mapa_del_sitio
 
 _HERRAMIENTAS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # Cada uno es una orden que recibe la noticia por la entrada estándar y termina mal si encuentra algo. Van en su propio
@@ -141,6 +142,9 @@ def cierra(sitio: Sitio, de_la_version: dict, noticia: str, retratos_nuevos: boo
     if sitio.existe(heraldo.NOVEDADES):
         heraldo.al_dia(sitio)
         al_manifiesto += heraldo.AL_MANIFIESTO
+    if sitio.existe(anillos.PAGINA):
+        print(anillos.dilo(anillos.al_dia(sitio)))
+        al_manifiesto += anillos.AL_MANIFIESTO
     if sitio.existe(mapa_del_sitio.PAGINA):
         mapa_del_sitio.al_dia(sitio)
     portal.pon_la_version(del_sitio, retratos_nuevos)

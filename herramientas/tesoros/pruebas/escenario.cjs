@@ -171,4 +171,4 @@ async function corre(nombre, prueba) {
   process.exitCode = fallas ? 1 : 0;
 }
 
-module.exports = { COLECCION, abre, cambiaLaPartida, partida, idsDelCatalogo, cuantasPiezas, esperaLosTesoros, captura, sinDesborde, botonesAlDedo, aLaVista, cabeceraAlDia, corre };
+module.exports = { COLECCION, PANTALLAS, argumento, abre, cambiaLaPartida, partida, idsDelCatalogo, cuantasPiezas, esperaLosTesoros, captura, sinDesborde, botonesAlDedo, aLaVista, cabeceraAlDia, corre };

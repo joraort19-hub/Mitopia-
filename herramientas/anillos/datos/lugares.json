@@ -1,0 +1,5 @@
+{
+  "arbol": { "tierra": "isla", "nombre": "Dentro del Gran Árbol", "pagina": "arbol.html" },
+  "cielo": { "tierra": "isla", "nombre": "Cielo de constelaciones", "pagina": "cielo.html" },
+  "estadio": { "tierra": "isla", "nombre": "Estadio de la Raíz", "pagina": "estadio.html" }
+}

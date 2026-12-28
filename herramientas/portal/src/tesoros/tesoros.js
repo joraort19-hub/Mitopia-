@@ -7,7 +7,7 @@ import { cuentaId } from '../cuenta/sesion.js';
 import { porDoble } from '../economia/libro.js';
 import { medidorCuentas, topeDelDia } from '../economia/medidor.js';
 import { surtido } from '../economia/surtido.js';
-import { pintaLaBarra } from '../marco/barra.js';
+import { ponLaBarraAlDia } from '../marco/barra.js';
 import { VIAJES } from '../mitpet/expediciones.js';
 import { cualMitpet } from '../mitpet/fichas.js';
 import { imagenDe, pintaLosRetratos } from '../mitpet/retrato.js';
@@ -224,22 +224,6 @@ export function tesoros(elPaisaje) {
     return DATOS.acc && Object.keys(DATOS.acc).length ? Promise.resolve() : pideGuion(CON_HUELLA.catalogo);
   }
 
-  /* Pone al día los Mitopuntos y el nivel que se ven arriba. El portal vuelve a pintar su cabecera desde cero y
-     cuenta con que la página se recargue: aquí se le devuelven el retrato, el reloj que ya andaba y el título del
-     jugador, y se corrige la barra de hasta arriba, que el portal pinta una sola vez. */
-  function ponLaCabecera() {
-    const cabecera = busca('#jugador');
-    const titulo = busca('.titulo-j', cabecera);
-    const barra = busca('.enlaces a[href="banco.html"] b');
-    const seQuedan = ['.avatar', '#reloj'].map(cual => [cual, busca(cual, cabecera)]);
-    pintaLaBarra();
-    seQuedan.forEach(par => {
-      busca(par[0], cabecera).replaceWith(par[1]);
-    });
-    if (titulo) busca('.quien small', cabecera).prepend(titulo, ' · ');
-    if (barra) barra.textContent = `${miles(partida.coins)} MP`;
-  }
-
   /* La puerta: lo único del portal que ven los módulos de tesoros/. */
   function puerta() {
     return {
@@ -308,12 +292,12 @@ export function tesoros(elPaisaje) {
       /* Suma (o resta) Mitopuntos y pone al día la cabecera. */
       paga: function (mitopuntos) {
         partida.coins = Math.max(0, partida.coins + mitopuntos);
-        ponLaCabecera();
+        ponLaBarraAlDia();
       },
       /* Paga un premio de todos los días por el medidor de los juegos: devuelve lo que cupo. */
       cobraDelDia: function (juego, premio) {
         const pagado = tesorosCobraDelDia(juego, premio);
-        ponLaCabecera();
+        ponLaBarraAlDia();
         return pagado;
       },
       /* Empieza o termina una partida de un juego de los tesoros: se suma, sin decir de quién, a «Qué se juega de verdad». */
@@ -332,7 +316,7 @@ export function tesoros(elPaisaje) {
       experiencia: function (puntos) {
         const avisos = [];
         daExperiencia(puntos, avisos);
-        ponLaCabecera();
+        ponLaBarraAlDia();
         return avisos;
       },
       diario: escribeEnElDiario,

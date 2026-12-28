@@ -127,7 +127,8 @@ _COMPARA = frozenset(('==', '===', '!=', '!==', 'case'))
 _CODIGO = re.compile(
     r'''^\s*(?:use\ strict|[#.\[][\w-]+[^¡¿áéíóúñ]*|https?:\S*|[\w./?=&%-]+\.(?:html|js|css|png|webp|avif|jpg|svg|json|mp3)\b\S*|--?[\w-]+.*)$
       | \{[^{}]*[\w-]+\s*:[^{}]*;?\s*\} | \bvoid\ main\b | \bgl_\w+ | \bprecision\ \w+p\b | ^\s*(?:from|to|at)\ [\d.]+(?:px|%)
-      | ^[a-z-]+\([^¡¿áéíóúñ]*\)[\s,]*$ | ^\s*[\d.]+px\b | ^default-src\ ''', re.X)
+      | ^[a-z-]+\([^¡¿áéíóúñ]*\)[\s,]*$ | ^\s*[\d.]+px\b | ^default-src\ 
+      | ^H4sI[\w+/]+={0,2}$''', re.X)                             # la última: datos comprimidos (gzip en base 64)
 _DICE_ALGO = re.compile(r'[A-ZÁÉÍÓÚÑ¡¿áéíóúñü…«»]|[a-z]\s+[a-z]|\s[a-z]{2,}|[a-z]{2,}\s')
 _RESTO_DE_ETIQUETA = re.compile(r'''[^<>]*?(?:=\s*\\?["'][^<>]*|^\\?["'][^<>]*)>''')
 
