@@ -41,6 +41,10 @@ const TABLA = {
   tabla: [fila(1, 'Sol', 1160, 6), fila(2, 'Luna', 870, 5, true), fila(3, 'Mar <b>', 100, 1)],
 };
 
+/* Cada nombre es un botón que abre la tarjeta de viajero de esa persona. */
+const suNombre = nick =>
+  `<button type="button" class="nombre-v" data-viajero="${nick}" aria-label="Tarjeta de viajero de ${nick}">${nick}</button> `;
+
 test('en la página de otro juego no toca nada', async () => {
   const { caja, pedidas } = monta({ tablas: [TABLA] });
   escalada().pagina('trineo');
@@ -64,11 +68,12 @@ test('con cuenta pinta la tabla del día: fecha, jugadores, medallas y la fila p
   await unMomento();
   assert.deepEqual(pedidas, [['escalada_tabla', {}]]);
   assert.match(caja.innerHTML, /<b>Hoy, 26 de diciembre<\/b> · 3 jugadores han subido/);
-  assert.match(
-    caja.innerHTML,
-    /<tr><td class="c">🥇<\/td><td>Sol <small class="nota">nivel 3<\/small><\/td><td class="n">6<\/td><td class="n">1,160<\/td><\/tr>/,
+  assert.ok(
+    caja.innerHTML.includes(
+      `<tr><td class="c">🥇</td><td>${suNombre('Sol')}<small class="nota">nivel 3</small></td><td class="n">6</td><td class="n">1,160</td></tr>`,
+    ),
   );
-  assert.match(caja.innerHTML, /<tr class="yo"><td class="c">🥈<\/td><td>Luna /);
+  assert.ok(caja.innerHTML.includes(`<tr class="yo"><td class="c">🥈</td><td>${suNombre('Luna')}`));
   assert.equal(caja.innerHTML.match(/<tr/g).length, 4); // el encabezado y tres jugadores
   assert.doesNotMatch(caja.innerHTML, /Tú vas en el lugar|Todavía no subes hoy/);
 });
@@ -77,7 +82,7 @@ test('el nombre de un jugador se escribe como texto, no como HTML', async () => 
   const { caja } = monta({ tablas: [TABLA] });
   escalada().pagina('escalada');
   await unMomento();
-  assert.match(caja.innerHTML, /Mar &lt;b&gt; /);
+  assert.ok(caja.innerHTML.includes(suNombre('Mar &lt;b&gt;')));
   assert.doesNotMatch(caja.innerHTML, /Mar <b>/);
 });
 
@@ -143,7 +148,7 @@ test('cada escalada que el servidor anota vuelve a pintar la tabla; si no la val
   oyentes.record({ ok: true, puntos: 1500, pisos: 8 });
   await unMomento();
   assert.equal(pedidas.length, 2);
-  assert.match(caja.innerHTML, /<tr class="yo"><td class="c">🥇<\/td><td>Luna /);
+  assert.ok(caja.innerHTML.includes(`<tr class="yo"><td class="c">🥇</td><td>${suNombre('Luna')}`));
   assert.doesNotMatch(caja.innerHTML, /no entró a la tabla/);
 
   oyentes.record({ ok: false, motivo: 'imposible' });
