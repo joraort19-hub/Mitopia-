@@ -184,7 +184,10 @@ corre('duelo', async (navegador, pantalla) => {
   await pagina.waitForSelector('.ts-mesa[data-fase="elige"]');
   await zona.locator('.ts-sale').click();
   assert.equal(await zona.locator('.ts-liga').count(), 4, 'dejar el duelo regresa a la sala');
-  await companera.waitFor({ state: 'visible', timeout: 5000 });      // de vuelta en la sala, tu criatura regresa (cuando la página se aquieta)
+  // De vuelta en la sala, tu criatura regresa cuando la página se aquieta. Desde arriba, como al llegar: más abajo puede
+  // tocarle quedar encima de un rival, y entonces se esconde a propósito.
+  await pagina.evaluate(() => window.scrollTo(0, 0));
+  await companera.waitFor({ state: 'visible', timeout: 5000 });
   assert.equal((await partida(pagina)).clasico.tesoros.duelo.jugados, 1, 'un duelo que se deja no cuenta');
   await cierra();
 
