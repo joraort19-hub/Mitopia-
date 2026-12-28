@@ -39,9 +39,17 @@ NUEVAS = [pagina['archivo'] for pagina in DE_LAS_PAGINAS['paginas']]
 
 
 def modulos_que_pide_el_portal() -> dict[str, list[str]]:
-    """Lo que dice ``DE_LA_PAGINA`` en la fuente del portal: { tipo de página: [módulos] }."""
-    tabla = re.search(r'const DE_LA_PAGINA = \{(.*?)\};', portal.lee_el_modulo('tesoros/tesoros.js'), re.S).group(1)
-    return {tipo: re.findall(r"'(\w+)'", lista) for tipo, lista in re.findall(r'(\w+): \[([^\]]*)\]', tabla)}
+    """Lo que dice ``DE_LA_PAGINA`` en la fuente del portal: { tipo de página: [módulos] }, con las listas que se comparten."""
+    fuente = portal.lee_el_modulo('tesoros/tesoros.js')
+    compartidas = dict(re.findall(r'const ([A-Z_]+) = \[([^\]]*)\];', fuente))
+
+    def modulos_de(lista: str) -> list[str]:
+        for nombre in re.findall(r'\.\.\.([A-Z_]+)', lista):
+            lista = lista.replace('...' + nombre, ', '.join("'%s'" % modulo for modulo in modulos_de(compartidas[nombre])))
+        return re.findall(r"'(\w+)'", lista)
+
+    tabla = re.search(r'const DE_LA_PAGINA = \{(.*?)\};', fuente, re.S).group(1)
+    return {tipo: modulos_de(lista) for tipo, lista in re.findall(r'(\w+): \[([^\]]*)\]', tabla)}
 
 
 def existe_en_el_sitio(archivo: str) -> bool:
@@ -69,7 +77,7 @@ class LosModulos(unittest.TestCase):
 
     def test_ningun_modulo_se_queda_sin_que_alguien_lo_pida(self):
         pedidos = {nombre + '.js' for nombres in self.pedidos.values() for nombre in nombres}
-        self.assertEqual(self.archivos - pedidos, {'base.js', 'tesoros.css'})
+        self.assertEqual(self.archivos - pedidos, {'base.js', 'tesoros.css', 'duelo.css'})
 
 
 class LasPaginasNuevas(unittest.TestCase):
@@ -176,8 +184,8 @@ class LasEntradas(unittest.TestCase):
                     self.assertTrue(existe_en_el_sitio(enlace), '%s lleva a %s, que no existe' % (de_recurso, enlace))
 
     def test_la_entrada_del_salon_dice_de_cuantas_cartas_es_el_mazo(self):
-        """El texto se escribe a mano: si el mazo cambia de tamaño en duelo.js, tiene que cambiar con él."""
-        mazo = int(re.search(r'const MAZO = (\d+)', modulos._los_modulos()['duelo.js']).group(1))
+        """El texto se escribe a mano: si el mazo cambia de tamaño en cartas.js, tiene que cambiar con él."""
+        mazo = int(re.search(r'const MAZO = (\d+)', modulos._los_modulos()['cartas.js']).group(1))
         self.assertEqual(mazo, 6)
         self.assertIn('Arma un mazo de seis', cambios.recurso('entrada-juegos.html'))
         self.assertIn('Arma un mazo de seis', cambios.recurso('noticia.html'))

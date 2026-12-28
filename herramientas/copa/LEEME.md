@@ -46,6 +46,8 @@ python3 -I herramientas/copa/aplica.py paginas
 python3 -I herramientas/copa/aplica.py estilos
 python3 -I herramientas/copa/aplica.py letrero      # el mapa de Isla Draco
 python3 -I herramientas/surtido/aplica.py codice
+python3 -I herramientas/copa/aplica.py buscador      # después de cambiar el nombre de un objeto o de una página
+python3 -I herramientas/surtido/aplica.py reparto     # las tiendas acomodan por nombre
 python3 -I herramientas/copa/aplica.py anuncios
 python3 -I herramientas/copa/aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM
 ```

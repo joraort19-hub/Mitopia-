@@ -1,5 +1,6 @@
 {
  "molde": "expediciones.html",
+ "sin_buscador": ["biblia.html"],
  "paginas": [
   {"archivo": "estadio.html", "tipo": "estadio", "busca": "estadio copa gran arbol duelo torneo deporte aficion fronda tabla mesa raiz once asientos leyenda", "titulo": "Estadio de la Raíz", "descripcion": "La casa del Duelo de tesoros y de la Copa del Gran Árbol", "vuelve": ["isla.html", "Centro de Mitopía"]},
   {"archivo": "copa.html", "tipo": "copa", "busca": "copa gran arbol torneo llave premios trofeo corona raiz rama estrella campeones exclusivo", "titulo": "Copa del Gran Árbol", "descripcion": "Tres copas en tres días, contra Los Diez. Los premios de la primera edición no se repiten", "vuelve": ["estadio.html", "Estadio de la Raíz"]},
