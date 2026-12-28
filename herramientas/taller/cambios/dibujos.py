@@ -5,7 +5,7 @@ Qué deja este paso en el sitio:
  2. En la política de seguridad de cada página, permiso para mostrar imágenes de la nube de Mitopía y de ninguna otra parte
     (la dirección sale de ``social-config.js``).
 
-La lista de aprobados llega con ``mundo_vigente`` (``supabase/v28.4-taller.sql``).
+La lista de aprobados llega con ``mundo_vigente`` (``supabase/v28.4.2-taller.sql``).
 """
 import re
 
