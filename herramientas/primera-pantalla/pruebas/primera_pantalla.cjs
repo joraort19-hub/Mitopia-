@@ -4,8 +4,8 @@
 //   · moverse: tiras cortas, las tierras empiezan con su Aventura y su puesto, y los lugares están en el Mapa del sitio;
 //   · portada: con cuenta, tu Mitpet y las tres tarjetas de hoy arriba del Heraldo; de visita, la portada de siempre;
 //     el aviso de la app solo se ofrece donde el aparato puede darlo y deja escrito lo pendiente;
-//   · mudanza: escena en su lugar, tira en las demás páginas, festejo con su premio, final con regalo (mueble o
-//     mochila, según haya «tesoros») y la mudanza guardada para después;
+//   · mudanza: escena en su lugar, tira en las demás páginas, festejo con su premio, final con regalo (en la
+//     mochila) y la mudanza guardada para después;
 //   · instante: el marco de la página anterior se pone antes de que el portal pinte, el retrato no parpadea, la
 //     página siguiente se pide al tocar el enlace (nunca una acción) y el enlace tocado queda hundido.
 //
