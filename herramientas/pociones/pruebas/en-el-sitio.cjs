@@ -97,6 +97,10 @@ corre('las pociones en el sitio', async (navegador, pantalla) => {
   await en('diarias.html', async (pagina) => mira(pagina, 'main a[href="consulta.html"]', 'diarias'));
   await en('mochila.html', async (pagina) => {
     assert.equal(await pagina.locator('a.tarjeta[href^="botiquin.html?ver="]').count(), 3);
+    const tapados = await pagina.locator('a.tarjeta[href^="botiquin.html?ver="]').evaluateAll((tarjetas) => tarjetas
+      .filter((una) => una.querySelector('.de-pocion').getBoundingClientRect().bottom > una.querySelector('b').getBoundingClientRect().top + 1)
+      .map((una) => una.textContent));
+    assert.deepEqual(tapados, [], 'el frasco no tapa su nombre');
     await mira(pagina, 'a.tarjeta[href^="botiquin.html?ver="]', 'mochila');
   });
   await en('logros.html', async (pagina) => mira(pagina, 'img[src="img/ui/log-pociones.webp"]', 'logros'));
