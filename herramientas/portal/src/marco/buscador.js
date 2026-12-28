@@ -1,11 +1,11 @@
 /* La página Buscar y el catálogo completo de objetos que se descarga para ella. */
 import { surtido } from '../economia/surtido.js';
 import { guardaRetrato, leeRetrato } from '../mitpet/almacen-de-retratos.js';
-import { vacio } from '../mitpet/fichas.js';
 import { mascotaDePapel } from '../mitpet/retrato.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { consulta, cuerpo, DATOS, nombreDeRango } from '../nucleo/pagina.js';
+import { vacioDibujado } from '../nucleo/vacios.js';
 import { icono, nivelPorNombre, pedazoDe, RAREZAS } from '../partida/objetos.js';
 
 export function catalogoCompleto() {

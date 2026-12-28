@@ -4,6 +4,7 @@ import { cualMitpet, eligeMitpet } from '../mitpet/fichas.js';
 import { gustosDelMitpet } from '../mitpet/vinculo.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { DATOS, nombreDeRango } from '../nucleo/pagina.js';
+import { vacioDibujado } from '../nucleo/vacios.js';
 import { icono } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
 

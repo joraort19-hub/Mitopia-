@@ -21,7 +21,8 @@ PASOS = {
     'avatares': 'la galería de autor y los retratos de bolsillo, en img/avatares/, con la página Avatares',
     'objetos': 'los objetos de las tierras y los instrumentos: piezas para el Cuarto y accesorios, con su historia en la Biblia',
     'completos': 'los objetos de la espalda que se veían cortados por abajo, ya completos',
-    'dibujos': 'lo que viste el mundo: partículas, cielos, sorpresas, puestos, fiestas, pantallas, papel de carta y fondos del Cuarto',
+    'dibujos': 'lo que viste el mundo: partículas, cielos, sorpresas, puestos, fiestas, pantallas, papel de carta y estudios del Modo foto',
+    'jardin': 'la escena del jardín: sus estilos (los dibujos los hace completa/jardin.py)',
 }
 
 

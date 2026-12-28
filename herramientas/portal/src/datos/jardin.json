@@ -1,0 +1,165 @@
+[
+  {
+    "id": "n282_pajarera",
+    "nombre": "Pajarera",
+    "x": 66.3,
+    "y": 21.5,
+    "alto": 18.5,
+    "sirve": "pajaros",
+    "hace": "El pajarito te trae algo de comer una vez al día.",
+    "boton": "Saludar"
+  },
+  {
+    "id": "n282_cerca_del_huerto",
+    "nombre": "Cerca del huerto",
+    "x": 38.1,
+    "y": 43.5,
+    "alto": 15.6,
+    "sirve": "maceta",
+    "hace": "Le hace lugar a una maceta más."
+  },
+  {
+    "id": "n282_arco_de_rosas",
+    "nombre": "Arco de rosas trepadoras",
+    "x": 50.3,
+    "y": 39.7,
+    "alto": 34.0,
+    "sirve": "maceta",
+    "hace": "Detrás cabe una maceta más."
+  },
+  {
+    "id": "n282_fuente_de_piedra",
+    "nombre": "Fuente de piedra",
+    "x": 63.3,
+    "y": 55.8,
+    "alto": 25.8,
+    "sirve": "agua",
+    "hace": "Regar rinde el doble."
+  },
+  {
+    "id": "n282_columpio_de_flores",
+    "nombre": "Columpio de flores",
+    "x": 71.2,
+    "y": 46.5,
+    "alto": 29.5,
+    "sirve": "columpio",
+    "hace": "Tu Mitpet se columpia una vez al día: 20 puntos más de felicidad.",
+    "boton": "Columpiar"
+  },
+  {
+    "id": "n282_manzano_en_maceta",
+    "nombre": "Manzano en maceta",
+    "x": 28.7,
+    "y": 54.7,
+    "alto": 26.7,
+    "sirve": "arbol",
+    "fruto": "manzana",
+    "hace": "Da tres manzanas cada cuatro días.",
+    "boton": "Recoger"
+  },
+  {
+    "id": "n282_fuente_de_pajaritos",
+    "nombre": "Fuente de pajaritos",
+    "x": 47.9,
+    "y": 58.2,
+    "alto": 22.1,
+    "sirve": "semilla",
+    "hace": "La primera semilla del día sale gratis."
+  },
+  {
+    "id": "n282_camino_de_roca",
+    "nombre": "Camino de roca",
+    "x": 54,
+    "y": 57,
+    "alto": 12.9,
+    "sirve": "camino",
+    "hace": "Siembras o cosechas todas tus macetas de una vez."
+  },
+  {
+    "id": "n282_farol_de_vela",
+    "nombre": "Farol de jardín con vela",
+    "x": 69.6,
+    "y": 61,
+    "alto": 14.7,
+    "sirve": "luz",
+    "hace": "Tus plantas tardan 6 horas menos."
+  },
+  {
+    "id": "n282_banca_de_jardin",
+    "nombre": "Banca de jardín",
+    "x": 70.9,
+    "y": 73.3,
+    "alto": 16.6,
+    "sirve": "banca",
+    "hace": "Tu Mitpet descansa una vez al día: 20 puntos más de energía.",
+    "boton": "Descansar"
+  },
+  {
+    "id": "n282_ciruelo_en_maceta",
+    "nombre": "Ciruelo en maceta",
+    "x": 36.9,
+    "y": 69.0,
+    "alto": 27.6,
+    "sirve": "arbol",
+    "fruto": "ponche",
+    "hace": "Da tres ponches de frutas cada cuatro días.",
+    "boton": "Recoger"
+  },
+  {
+    "id": "n282_maceta_de_flores",
+    "nombre": "Maceta de flores",
+    "x": 43.3,
+    "y": 66.1,
+    "alto": 12.9,
+    "sirve": "maceta",
+    "hace": "Suma una maceta más."
+  },
+  {
+    "id": "n282_lampara_zen",
+    "nombre": "Lámpara zen",
+    "x": 71.9,
+    "y": 89.4,
+    "alto": 20.2,
+    "sirve": "luz",
+    "hace": "Tus plantas tardan 6 horas menos."
+  },
+  {
+    "id": "n282_naranjo_en_maceta",
+    "nombre": "Naranjo en maceta",
+    "x": 29.1,
+    "y": 81.9,
+    "alto": 28.5,
+    "sirve": "arbol",
+    "fruto": "nectarflor",
+    "hace": "Da tres néctares de flores cada cuatro días.",
+    "boton": "Recoger"
+  },
+  {
+    "id": "n282_gnomo_de_piedra",
+    "nombre": "Gnomo de piedra",
+    "x": 65.8,
+    "y": 94.3,
+    "alto": 16.6,
+    "sirve": "ahorro",
+    "hace": "La semilla te cuesta 2,000 MP en vez de 2,500 MP."
+  },
+  {
+    "id": "n282_muneco_espantapajaros",
+    "nombre": "Muñeco espantapájaros",
+    "x": 44.1,
+    "y": 98.5,
+    "alto": 14.7,
+    "sirve": "cuidado",
+    "hace": "Cada planta da una comida más."
+  },
+  {
+    "id": "n282_regadera_de_cobre",
+    "nombre": "Regadera de cobre",
+    "x": 60.4,
+    "y": 97.8,
+    "alto": 10.1,
+    "sirve": "riego",
+    "hace": "Riega una vez al día: tus plantas adelantan 6 horas.",
+    "boton": "Regar"
+  }
+]

@@ -71,6 +71,7 @@ import {
   tomaDelArbol,
   tomaUnPedazo,
 } from './paginas/diarias.js';
+import { usaLaPieza } from './paginas/jardin-piezas.js';
 import { cosecha, siembra } from './paginas/jardin.js';
 import {
   mandaAviso,
@@ -215,6 +216,9 @@ export const ACCIONES = {
   cosechar: {
     hace: cosecha,
     siSaleBien: [daAlgoDeMas],
+  },
+  jardin_usa: {
+    hace: usaLaPieza,
   },
   cocinar: {
     hace: cocina,

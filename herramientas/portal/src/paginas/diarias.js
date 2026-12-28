@@ -28,6 +28,7 @@ import {
   todoLoQueTiene,
 } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
+import { loQueTarda } from './jardin-piezas.js';
 import { sonido } from '../sonido/efectos.js';
 
 export function pedazosDeHoy() {
@@ -656,7 +657,7 @@ export function pintaCalendario() {
       if (cuentaId) {
         (avance.jardin || []).forEach(cada => {
           if (cada) {
-            const fecha = new Date(cada.t + 172800000);
+            const fecha = new Date(cada.t + loQueTarda());
             if (
               fecha.getMonth() === esteDia.getMonth() &&
               fecha.getDate() === dia &&

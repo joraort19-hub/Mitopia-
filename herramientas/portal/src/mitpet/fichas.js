@@ -13,6 +13,7 @@ import { acota, azarDe } from '../nucleo/numeros.js';
 import { consulta, DATOS, PAGINA, QUIETO } from '../nucleo/pagina.js';
 import { tieneLaClave } from '../nucleo/tablas.js';
 import { claveDelDia, DIA, HOY } from '../nucleo/tiempo.js';
+import { vacioDibujado } from '../nucleo/vacios.js';
 import { confeti } from '../nucleo/ventanas.js';
 import { icono, quita } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';

@@ -4,9 +4,10 @@ import { escudo } from '../mundo/tierras.js';
 import { almacen } from '../nucleo/almacen.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
-import { consulta, DATOS, PAGINA, TIERRAS } from '../nucleo/pagina.js';
+import { consulta, DATOS, dibujoDeTierra, PAGINA, TIERRAS } from '../nucleo/pagina.js';
 import { tieneLaClave } from '../nucleo/tablas.js';
 import { claveDelDia, claveDeTurno } from '../nucleo/tiempo.js';
+import { vacioDibujado } from '../nucleo/vacios.js';
 import { fraseDelObjeto } from '../nucleo/ventanas.js';
 import { mueblesDeHoy } from '../paginas/cuarto.js';
 import MUEBLES from '../datos/muebles.json' with { type: 'json' };
@@ -18,6 +19,9 @@ import { libro, origenDe } from './libro.js';
 import { tarjetaDeObjeto } from './tarjetas.js';
 
 export const MAXIMO_DE_MITPETS = 5;
+
+/* Los puestos de tierra que ya pintó JROV: clave de la tienda y su dibujo en img/puestos. */
+const PUESTOS_DIBUJADOS = { 'puesto-isla': 'isla' };
 
 export function ajustesDelSitio() {
   const cfgClasico = almacen.get('mitopia_cfg_clasico', {}) || {};

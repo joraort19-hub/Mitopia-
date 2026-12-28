@@ -8,7 +8,8 @@ import { claveDelDia } from '../nucleo/tiempo.js';
 /* En cielos.json, cada cielo es [dibujo, qué pasa, qué se nota, a dónde invita, qué dice su botón]. */
 export function cieloDeHoy(tierra) {
   const cielos = CIELOS[tierra];
-  const [dibujo, titulo, nota, va, boton] = cielos[Math.floor(azarDe(`cielo${tierra}${claveDelDia()}`)() * cielos.length)];
+  const [dibujo, titulo, nota, va, boton] =
+    cielos[Math.floor(azarDe(`cielo${tierra}${claveDelDia()}`)() * cielos.length)];
   return { dibujo, titulo, nota, va, boton };
 }
 

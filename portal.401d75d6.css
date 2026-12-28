@@ -677,9 +677,6 @@ img.t-saludar{animation:t-saludar .9s}img.t-girar{animation:t-girar .8s ease-in-
 /* --- 69 · noticias con maqueta de periódico --- */
 @media (min-width:760px){.noticia-cuerpo{columns:2;column-gap:28px;column-rule:1px solid var(--borde2)}.noticia-cuerpo>*{break-inside:avoid}.noticia-cuerpo>div:first-child,.noticia-cuerpo>.verde{column-span:all}}
 html.noche .hoja-album{background:#231f44;border-color:#4a4580}
-html.noche .jardin{background:linear-gradient(#1c1a4a 0 52%,#3e6b3a 52% 58%,#3b2416 58%)}
-@keyframes mece{50%{transform:rotate(3deg)}}html:not(.quieto) .e2 .planta,html:not(.quieto) .e3 .planta{animation:mece 3.2s ease-in-out infinite;transform-origin:50% 100%}
-@media (max-width:520px){.jardin{gap:4px;padding:16px 4px 12px}.planta{width:72px}}
 html.noche .fogon{background:#2c2850}html.noche .recetario li span{color:#cfc8f0}
 .mapa .ya-vi{position:absolute;z-index:3;width:22px;height:22px;transform:translate(-50%,-50%);border-radius:50%;background:#2f9e44;border:2px solid #fff;box-shadow:1px 2px 0 #0005;pointer-events:none}
 .mapa .ya-vi:after{content:"";position:absolute;left:5px;top:5px;width:9px;height:5px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg)}

@@ -4,7 +4,7 @@ import { pideDibujo } from '../mitpet/dibujante.js';
 import { sinMitpets } from '../mitpet/fichas.js';
 import { retrato } from '../mitpet/retrato.js';
 import { avisoDeLaPagina } from '../nucleo/avisos.js';
-import { busca, escapa, signo, todos } from '../nucleo/dom.js';
+import { busca, escapa, signo } from '../nucleo/dom.js';
 import { consulta, cuerpo, DATOS, dibujoDeTierra, TIERRAS } from '../nucleo/pagina.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
 import { ADORNOS, dibujoDeAdorno, MARCOS, tomaLaFoto, traeImagen } from './foto-toma.js';
