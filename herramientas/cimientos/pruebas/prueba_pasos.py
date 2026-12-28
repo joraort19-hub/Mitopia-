@@ -3,7 +3,7 @@ import os
 import re
 import unittest
 
-from comun import parches
+from comun import catalogo, parches
 from comun.sitio import Sitio
 
 from cambios import CARPETA, carta, dato, recurso
@@ -36,17 +36,17 @@ class LaCarta(unittest.TestCase):
                     self.assertRegex(SITIO.lee(pagina), r'\bid="?%s\b' % ancla)
 
     def test_se_llega_desde_el_pie_el_mapa_y_el_buscador(self):
-        for archivo in (SITIO.unico('marco.*.js'), 'sitio.html', SITIO.unico('catalogo.*.js')):
+        for archivo in (SITIO.unico('marco.*.js'), 'sitio.html'):
             with self.subTest(archivo=archivo):
-                self.assertIn(carta.PAGINA, SITIO.lee(archivo))
+                self.assertTrue(carta.PAGINA in SITIO.lee(archivo))
+        self.assertIn([carta.PAGINA, carta.TITULO], catalogo.lee(SITIO.lee(SITIO.unico('catalogo.*.js')))['pags'])
 
 
 class LosEstilos(unittest.TestCase):
-    def test_cada_hoja_lleva_el_bloque_al_dia(self):
-        for hoja, bloque, fuente in ((carta.HOJA, 'carta', 'carta.css'), ('pieles.css', 'noche legible', 'noche.pieles.css')):
-            with self.subTest(hoja=hoja):
-                publicada = SITIO.lee(hoja)
-                self.assertEqual(parches.pon_bloque(publicada, bloque, recurso(fuente)), publicada)
+    def test_las_hojas_estan_al_dia(self):
+        self.assertEqual(SITIO.lee(carta.HOJA), recurso(carta.HOJA))
+        pieles = SITIO.lee('pieles.css')
+        self.assertEqual(parches.pon_bloque(pieles, 'noche legible', recurso('noche.pieles.css')), pieles)
 
 
 if __name__ == '__main__':
