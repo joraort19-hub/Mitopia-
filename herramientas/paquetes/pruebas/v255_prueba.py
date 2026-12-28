@@ -38,7 +38,7 @@ ANCHOS = (1280, 390)
 MOTORES = ('motor/arte-w.js', 'motor/arte.html', 'motor/juegos.html', 'motor/motor.html')
 TAMANOS_DE_PORTADA = {'': 320, '-2x': 640, '-3x': 960, '-4x': 1280, '-6x': 1920}
 # Tienen portada y página de juego, pero no son de los 27 del Salón: se llega a ellos por un recuadro aparte (v26.0).
-MODOS_APARTE = ('escalada',)
+MODOS_APARTE = ('escalada', 'tablero')          # con portada, pero fuera de las tarjetas de juegos
 LUGAR_NUEVO = ('records.html', 'heroes-palacio-de-los-heroes', 'Palacio de los Héroes', 'ciudad-heroes.html')
 
 bien, mal = [], []
