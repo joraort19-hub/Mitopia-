@@ -34,7 +34,10 @@
  {
   "regla": "De tú, nunca de usted",
   "patron": "\\b[Uu]sted\\b|\\b(?:[Ss]iénte|[Pp]áse|[Ll]léve|[Pp]ruébe|[Vv]éa|[Mm]íre|[Ee]scója)(?:se|le|lo|la)\\b",
-  "en_vez": "el tú: «siéntate», «pásale», «llévatelo»"
+  "en_vez": "el tú: «siéntate», «pásale», «llévatelo»",
+  "permitido": [
+   {"texto": "Pásele, [Mm]archante", "porque": "es el pregón de los mercados y el nombre de una poción"}
+  ]
  },
  {
   "regla": "Los Mitopuntos se escriben MP",

@@ -36,6 +36,7 @@ const PERMITIDAS = [
   { donde: /av-tierra-mapa/, porque: 'el guardián se asoma por la esquina del mapa de su tierra' },
   { donde: /\.mir-(tierra|vista|baranda)/, porque: 'son las capas del Mirador: el barandal va delante y es transparente donde no hay madera' },
   { donde: /span\.juntas/, porque: 'los dos Mitpets que se llevan bien van muy juntos' },
+  { donde: /svg\.olla-/, porque: 'el caldero de la Botica son dos capas: por en medio caen los ingredientes y se mueve el cucharón' },
 ];
 
 /** Los lugares que se abren con `?en=`, leídos de `lugares.js`. */
