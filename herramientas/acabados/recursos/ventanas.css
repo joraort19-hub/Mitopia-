@@ -1,0 +1,51 @@
+/* Las ventanas que enseñan algo: el objeto en grande y sin marco, con la luz de su rareza detrás.
+   Fuente: herramientas/acabados/recursos/ventanas.css */
+
+/* Un objeto: --lado manda en todo lo de adentro, también en la casilla de la hoja de dibujos (partida/objetos.js). */
+.pieza{--lado:200px;--rz:#c9c2d6;position:relative;isolation:isolate;display:grid;place-items:center;width:var(--lado);height:var(--lado);max-width:100%;margin:8px auto 12px}
+.pieza[data-rz="1"]{--rz:#5fd38a}
+.pieza[data-rz="2"]{--rz:#5aa8ff}
+.pieza[data-rz="3"]{--rz:#b77bff}
+.pieza[data-rz="4"]{--rz:#ffcf3f}
+.pieza-luz,.pieza-luz:before{position:absolute;border-radius:50%}
+.pieza-luz{inset:-6%;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--rz) 42%,transparent),color-mix(in srgb,var(--rz) 20%,transparent) 45%,transparent 70%)}
+/* De noche la luz va más clara en el centro: hay objetos de tinta oscura que se perdían en el fondo. */
+html.noche .pieza-luz{background:radial-gradient(circle,color-mix(in srgb,var(--rz) 45%,#fff) -20%,color-mix(in srgb,var(--rz) 55%,transparent) 30%,color-mix(in srgb,var(--rz) 18%,transparent) 52%,transparent 70%)}
+/* Desde «Raro», además, rayos que dan vueltas despacio. */
+.pieza:is([data-rz="2"],[data-rz="3"],[data-rz="4"]) .pieza-luz:before{content:"";inset:0;background:repeating-conic-gradient(color-mix(in srgb,var(--rz) 34%,transparent) 0 11deg,transparent 11deg 24deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 69%);mask:radial-gradient(circle,#000 25%,transparent 69%);animation:pieza-rayos 26s linear infinite}
+@keyframes pieza-rayos{to{transform:rotate(360deg)}}
+.pieza>:last-child{filter:drop-shadow(0 6px 5px #3b241638);animation:pieza-llega .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pieza-llega{from{transform:translateY(18px) scale(.7);opacity:0}}
+/* Lo comprado, camino a la mochila. */
+.vuela{position:fixed;z-index:200;margin:0;pointer-events:none}
+
+/* Lo que no es un objeto: el Mitpet que escribe una carta, los Mitopuntos de la rueda. */
+.dlg-dibujo{display:grid;place-items:center;margin:4px auto 10px}
+.dlg-dibujo img{display:block;width:auto;height:160px;max-width:100%}
+.dlg-dibujo :is(.mpm245,.nada245){width:132px;height:132px}
+.dlg-dibujo .mpm245 .moneda{width:128px;height:128px}
+.dlg-dibujo .nada245 .ic{width:104px;height:104px}
+
+.dlg-nombre{display:block;font:600 var(--t4) var(--red)}
+.dlg-precio{font:700 var(--t3) var(--red);color:#7a5b00}
+html.noche .dlg-precio{color:#ffd97a}
+
+/* Un celular acostado no tiene altura para tanto. */
+@media (max-height:520px){.pieza{--lado:120px;margin:0 auto 6px}.dlg-dibujo img{height:104px}.dlg-dibujo :is(.mpm245,.nada245),.dlg-dibujo .mpm245 .moneda{width:96px;height:96px}}
+@media (max-height:520px){
+ .lupa-mesa{flex-basis:176px}
+ .lupa-vidrio{width:88px;height:88px}
+ .tv-postal{width:min(280px,100%);box-sizing:border-box;margin:0 auto}
+ .pj-escena{width:min(330px,100%);margin:0 auto}
+ .pj-saludo{max-width:420px;margin:-36px auto 8px}
+ .pj-saludo img{width:92px;height:auto}
+}
+html.quieto .pieza *,html.quieto .pieza-luz:before{animation:none!important}
+@media (prefers-reduced-motion:reduce){.pieza>:last-child,.pieza-luz:before{animation:none!important}}
+
+/* El listón cubre la orilla de arriba de la caja (se asomaba un arquito) y la X se lee: el icono de bastones no se distinguía sobre el rojo. */
+.dlg-caja .dlg-cab{margin-top:-3px;border-radius:12px 12px 0 0}
+.dlg-cab button{display:grid;place-items:center;top:50%;width:32px;height:32px;min-height:0;transform:translateY(-50%);font-size:0}
+.dlg-cab button>*{display:none}
+.dlg-cab button:before,.dlg-cab button:after{content:"";grid-area:1/1;width:16px;height:4px;border-radius:2px;background:#fff;transform:rotate(45deg)}
+.dlg-cab button:after{transform:rotate(-45deg)}

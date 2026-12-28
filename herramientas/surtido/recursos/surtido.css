@@ -37,5 +37,3 @@ html.noche .surt-vitrina>h2,html.noche .surt-vitrina>p{color:#ffe9a0}
 /* La lupa va en la esquina de arriba: abajo tapaba el precio. Si está el listón «Tuyo», va debajo de él. */
 #surtido-dyn .tarjeta .ver{top:4px;bottom:auto}
 #surtido-dyn .tarjeta .sello~.ver{top:38px}
-/* En el celular el marco de un producto mide 70 px y su dibujo 76: se centra y se ajusta para que no salga cortado. */
-@media (max-width:820px){:is(#surtido-dyn,.bib-tarjetas) .tarjeta .marco-obj{place-content:center}:is(#surtido-dyn,.bib-tarjetas) .tarjeta .marco-obj>.ico{transform:scale(.84)}}

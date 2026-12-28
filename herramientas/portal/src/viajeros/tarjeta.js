@@ -149,7 +149,6 @@ export function abreLaTarjeta(quien) {
   if (quien.vecino && !deAqui) return;
   const recuadro = ventana({
     titulo: 'Tarjeta de viajero',
-    asoma: false,
     html: '<div class="tv-hueco"></div>',
     botones: [{ txt: 'Cerrar', cls: 'gris' }],
   });

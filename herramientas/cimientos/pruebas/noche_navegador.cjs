@@ -31,14 +31,21 @@ function loQueNoSeLee(minimo) {
     return 0.2126 * r + 0.7152 * v + 0.0722 * a;
   };
   const encima = (capa, fondo) => [0, 1, 2].map((canal) => capa[canal] * capa[3] + fondo[canal] * (1 - capa[3])).concat(1);
+  /** Las capas de fondo de un estilo, sin las franjas de adorno: un toldo de 13 px arriba de la tarjeta no está detrás del texto. */
+  const capasDeFondo = (estilo) => {
+    const medidas = estilo.backgroundSize.split(', '), repite = estilo.backgroundRepeat.split(', ');
+    return estilo.backgroundImage.split(/,\s*(?=(?:repeating-)?(?:linear|radial|conic)-gradient\(|url\()/)
+      .filter((_, lugar) => repite[lugar % repite.length] !== 'no-repeat' || !/ \d+(\.\d+)?px$/.test(medidas[lugar % medidas.length])).join(', ');
+  };
   // El fondo que se ve detrás de un texto: las capas de sus padres hasta la primera que tapa. Un degradado cuenta por su
   // color medio; con un dibujo detrás no hay forma de saberlo y ese texto no se juzga.
   const fondoDe = (elemento) => {
     const capas = [];
     for (let padre = elemento; padre; padre = padre.parentElement) {
       const estilo = getComputedStyle(padre);
-      const colores = (estilo.backgroundImage.match(/rgba?\([^)]*\)|color\(srgb[^)]*\)/g) || []).map(canales).filter(Boolean);
-      if (estilo.backgroundImage.includes('url(') && !colores.length) return null;
+      const imagen = capasDeFondo(estilo);
+      const colores = (imagen.match(/rgba?\([^)]*\)|color\(srgb[^)]*\)/g) || []).map(canales).filter(Boolean);
+      if (imagen.includes('url(') && !colores.length) return null;
       if (colores.length) capas.push([0, 1, 2, 3].map((canal) => colores.reduce((suma, color) => suma + color[canal], 0) / colores.length));
       const liso = canales(estilo.backgroundColor);
       if (liso && liso[3]) capas.push(liso);

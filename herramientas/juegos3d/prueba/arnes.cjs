@@ -262,6 +262,15 @@ const JUEGA_SIN_DIBUJAR = async ({ reaccion, limite }) => {
  */
 const juegaSinDibujar = (pagina, { reaccion = 0.3, limite = 150 } = {}) => pagina.evaluate(JUEGA_SIN_DIBUJAR, { reaccion, limite });
 
+/** Un guion para `antes`: pone el reloj de la página en ese momento (AAAA-MM-DDTHH:MM:SS) y lo deja correr. */
+const enElDia = (momento) => `(() => {
+  const DeVerdad = Date, corre = new DeVerdad('${momento}').getTime() - DeVerdad.now();
+  window.Date = class extends DeVerdad {
+    constructor(...partes) { if (partes.length) super(...partes); else super(DeVerdad.now() + corre); }
+    static now() { return DeVerdad.now() + corre; }
+  };
+})()`;
+
 /** Los 27 juegos, tal como los conoce el motor. El Gran Tablero se prueba aparte (tablero.cjs). */
 const JUEGOS = [
   'vuelohada', 'memoplaza', 'rebotecoco', 'trineo', 'patinaje', 'juguetes', 'lava', 'vagoneta', 'meteoritos', 'nado', 'coro', 'rebotelago',
@@ -270,6 +279,6 @@ const JUEGOS = [
 ];
 
 module.exports = {
-  ORIGEN, SITIO, JUEGOS, SIN_BOT, abreNavegador, abrePagina, abreJuego, esperaElJuego, soloGuardaLaPrueba, juegaElBot, cuentaDePrueba, apartaLosAvisos,
+  ORIGEN, SITIO, JUEGOS, SIN_BOT, abreNavegador, abrePagina, abreJuego, esperaElJuego, soloGuardaLaPrueba, juegaElBot, cuentaDePrueba, apartaLosAvisos, enElDia,
   ponElOido, escucha, juegaSinDibujar,
 };

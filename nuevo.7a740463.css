@@ -58,9 +58,8 @@
 .cal-s{display:grid;grid-template-columns:repeat(7,1fr);background:#3b2416;color:#fff;text-align:center;font:700 .82rem/2 var(--red)}
 .cal-d{display:grid;grid-template-columns:repeat(7,1fr)}
 .cal-c{min-height:74px;padding:4px 4px;border:1px solid #3b24161f;font-size:.72rem;line-height:1.25;overflow:hidden;color:#3b2416}
-.cal-c.hoy{background:#fff3b0;box-shadow:inset 0 0 0 3px #3b2416}
-.cal-c.con-fiesta{background:#ffe9f1}
-.cal-c.hoy.con-fiesta{background:linear-gradient(135deg,#fff3b0 50%,#ffe9f1 50%)}
+.cal-c.cal-hoy{background:#fff3b0;box-shadow:inset 0 0 0 3px #3b2416}
+.cal-c.con-fiesta:not(.cal-hoy){background:#ffe9f1}
 .cal-c>b{display:block;font:700 .95rem/1.3 var(--red)}
 .cal-e{display:block;border-radius:5px;padding:0 4px;margin:1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#e9ecef;color:#3b2416}
 .cal-e.e-fiesta{background:#ffb3cf;font-weight:700}

@@ -110,7 +110,7 @@ export function enciclopedia() {
       }
     });
     if (cnt) {
-      cnt.textContent = cuenta === tot ? `${tot} Mitpets` : `${cuenta} de ${tot}`;
+      cnt.textContent = cuenta === tot ? '' : `Se ven ${cuenta} de ${tot}`;
     }
   }
   todos('.mp245-filtros button', raiz).forEach(elemento => {

@@ -196,6 +196,24 @@ export function pintaColorear() {
   }
 }
 
+/* El nombre va en su propio letrero: escrito sobre el mapa se encimaba con los rótulos de los edificios. */
+function ponElLetrero(pincel, nombre, centroX, centroY, letra) {
+  pincel.font = `700 ${Math.round(letra)}px Fredoka, system-ui, sans-serif`;
+  pincel.textAlign = 'center';
+  pincel.textBaseline = 'middle';
+  const ancho = pincel.measureText(nombre).width + letra * 1.6;
+  const alto = letra * 1.7;
+  pincel.beginPath();
+  pincel.roundRect(centroX - ancho / 2, centroY - alto / 2, ancho, alto, alto / 2);
+  pincel.fillStyle = '#fffaf0';
+  pincel.fill();
+  pincel.strokeStyle = '#3b2416';
+  pincel.lineWidth = letra * 0.12;
+  pincel.stroke();
+  pincel.fillStyle = '#3b2416';
+  pincel.fillText(nombre, centroX, centroY + letra * 0.06);
+}
+
 export function pintaFondos() {
   const fondosDyn = busca('#fondos-dyn');
   if (fondosDyn) {
@@ -246,15 +264,9 @@ export function pintaFondos() {
             if (vuelta === cuenta) {
               const entero = Math.round(Math.min(ancho, alto) * 0.5);
               const centroX = ancho / 2;
-              const lado = alto * (alto > ancho ? 0.66 : 0.64);
+              const lado = alto * (alto > ancho ? 0.7 : 0.64);
               function acaba() {
-                pincel.fillStyle = '#fff';
-                pincel.strokeStyle = '#3b2416';
-                pincel.lineWidth = Math.max(6, ancho / 180);
-                pincel.font = `700 ${Math.round(entero * 0.13)}px Fredoka, system-ui, sans-serif`;
-                pincel.textAlign = 'center';
-                pincel.strokeText(mitpet.name, centroX, lado + entero * 0.62);
-                pincel.fillText(mitpet.name, centroX, lado + entero * 0.62);
+                ponElLetrero(pincel, mitpet.name, centroX, lado + entero * 0.6, entero * 0.13);
                 fpC.dataset.listo = '1';
               }
               if (!texto) {

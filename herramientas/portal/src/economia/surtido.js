@@ -9,7 +9,7 @@ import { consulta, DATOS, dibujoDeTierra, PAGINA, TIERRAS } from '../nucleo/pagi
 import { tieneLaClave } from '../nucleo/tablas.js';
 import { claveDelDia, claveDeTurno } from '../nucleo/tiempo.js';
 import { vacioDibujado } from '../nucleo/vacios.js';
-import { icono, nivelPorNombre, pedazoDe, rarezaDe } from '../partida/objetos.js';
+import { icono, nivelPorNombre, pedazoDe, pieza, piezaEnGrande, rarezaDe } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
 import { libro, origenDe } from './libro.js';
 import { tarjetaDeObjeto } from './tarjetas.js';
@@ -565,6 +565,8 @@ export function pintaBiblia() {
     rareza: rarezaDe,
     escudo: escudo,
     dibujo: icono,
+    pieza: pieza,
+    piezaEnGrande: piezaEnGrande,
     frase: function (tipo, id) {
       return window.MITOPIA_HISTORIAS.de(tipo, id, DATOS[tipo][id][0]);
     },
