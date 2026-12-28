@@ -2,6 +2,7 @@
 import { frascosDe, FRASCOS_POR_TIERRA, lasAguas } from './aguas.js';
 import { OPCIONES } from './efectos.js';
 import { activaDe, cuaderno, cuantasDosis, laPocion, loGuardado, todasLasPociones, yaSeUsoHoy } from './estado.js';
+import { LOS_PERSONAJES } from '../viajeros/personajes.js';
 import { direccionDeLaPocion, eleccionesDe, impideLaPocion, laQueSePierde, porQueGuardarla } from './usa.js';
 
 export const puertaDeLasPociones = {
@@ -22,4 +23,6 @@ export const puertaDeLasPociones = {
   impide: impideLaPocion,
   laQueSePierde,
   direccion: direccionDeLaPocion,
+  /* quienes viven en Mitopía y pueden llegar a la consulta */
+  vecinos: LOS_PERSONAJES,
 };

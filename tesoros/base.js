@@ -363,7 +363,7 @@
     return {
       RAREZAS, RUEDA, FAMILIAS, SUCESOS, RENGLONES, DIA, HORA, MINUTO,
       familia: (clave) => POR_CLAVE[clave] || POR_CLAVE.joyas,
-      dibujo, ic, conLupa, su, tu, enFrase, cuantoFalta, fechaLarga, enSerie, conMayuscula, deDonde, ventana, numeroDe,
+      dibujo, ic, conLupa, su, tu, enFrase, cuantoFalta, fechaLarga, enSerie, conMayuscula, deDonde, paraBuscar, ventana, numeroDe,
       tono, rareza,
       dondeSeConsigue: (ficha) => dondeSeConsigueCon(portal.tiendasDe(ficha.id), ficha),
       pieza, vence, guardado, mias, tengo, quienLaLleva, quienLaTrae, fuera, descansaHasta, ocupada, elige, limpiaDescansos, tesoroDe, hoja, anota,

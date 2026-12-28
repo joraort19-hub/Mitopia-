@@ -14,7 +14,7 @@ import { avisaJunto, avisoDeLaPagina, muestraLosAvisos } from '../nucleo/avisos.
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { laPaginaFallo } from '../nucleo/errores.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
-import { consulta, CUAL, DATOS, lugarDeHoy, PAGINA, TIERRAS } from '../nucleo/pagina.js';
+import { consulta, CUAL, DATOS, lugarDeHoy, PAGINA, paginaDeTierra, sinMovimiento, TIERRAS } from '../nucleo/pagina.js';
 import { hayPagina, hazAccion, pintaLaPagina } from '../nucleo/registro.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { ventana } from '../nucleo/ventanas.js';
@@ -145,8 +145,10 @@ export function tesorosCobraDelDia(juego, premio) {
 export function tesoros(elPaisaje) {
   const CARPETA = 'tesoros/';
   const HOJA = `${CARPETA}tesoros.css`;
-  /* Los módulos de cada página (base.js va siempre). Los de una carpeta se publican con su nombre a secas: «caldero». Las que no están aquí solo piden algo si una pieza despierta
-     en ese lugar o si toca contar el sueño de hoy. */
+  /* Lo que usan las cuatro páginas de las pociones: sus datos, sus reglas, lo que se tiene y cómo se dibuja. */
+  const DE_LAS_POCIONES = ['papeles', 'pociones/libro', 'pociones/recetario', 'pociones/alacena', 'pociones/trazos'];
+  /* Los módulos de cada página (base.js va siempre). Los de una carpeta se publican con su nombre a secas: «caldero». Las
+     que no están aquí solo piden algo si una pieza despierta en ese lugar o si toca contar el sueño de hoy. */
   const DE_LA_PAGINA = {
     expediciones: ['maleta'],
     criatura: ['papeles', 'suenos', 'amuletos'],
@@ -171,16 +173,16 @@ export function tesoros(elPaisaje) {
     orquesta: ['papeles', 'orquesta'],
     flota: ['papeles', 'flota'],
     pociones: [
-      'papeles',
-      'pociones/recetario',
+      ...DE_LAS_POCIONES,
+      'pociones/lista',
+      'pociones/cuentos',
       'pociones/olla',
       'pociones/remover',
-      'pociones/cuentos',
       'pociones/caldero',
     ],
-    pocionario: ['papeles', 'pociones/recetario', 'pociones/cuentos', 'pociones/pocionario'],
-    botiquin: ['pociones/recetario', 'pociones/botiquin'],
-    consulta: ['pociones/recetario', 'rivales', 'pociones/consulta'],
+    pocionario: [...DE_LAS_POCIONES, 'pociones/cuentos', 'pociones/pocionario'],
+    botiquin: [...DE_LAS_POCIONES, 'pociones/lista', 'pociones/botiquin'],
+    consulta: [...DE_LAS_POCIONES, 'pociones/consulta'],
   };
   /* Donde no se interrumpe: los juegos llenan la pantalla y el Centro de mando es de trabajo. */
   const SIN_AVISOS = {
@@ -263,6 +265,9 @@ export function tesoros(elPaisaje) {
       vendenLaComida: function (id) {
         return surtido.enlaces('com', id);
       },
+      paginaDeTierra: paginaDeTierra,
+      /* ¿Pidió en su equipo que las cosas no se muevan? */
+      quieto: sinMovimiento,
       pociones: puertaDeLasPociones,
       sonido: sonido,
       /* Las tiendas que venden una pieza. Las legendarias no están siempre: llegan de una en una a la vitrina. */

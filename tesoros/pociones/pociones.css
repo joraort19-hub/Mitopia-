@@ -1,0 +1,189 @@
+/* Mitopía · pociones: el Caldero, el Pocionario, el Botiquín y la Consulta. Usa las medidas y los colores del portal (--t1…--t6,
+   --e1…--e5, --borde, --red…) y las piezas de tesoros.css. Lo que se ve en otras páginas (la tira de pociones, los frascos de
+   los mapas) está en recursos/en-todas.css. Fuente: herramientas/pociones/recursos/pociones/pociones.css */
+:root{--po-madera:#2b1812;--po-roble:#4b2a17;--po-pergamino:#f7e8c8;--po-orilla:#b98a56;--po-letra:#3b2416;--po-flor:#f28a1c;--po-crema:#fff3d9}
+
+/* ---------- piezas comunes ---------- */
+.po-signo{flex:none;color:var(--clase);vertical-align:-4px}
+.po-frasco{object-fit:contain;flex:none}
+.po-frasco.velado{filter:brightness(0) opacity(.3)}
+.po-agua{flex:none;vertical-align:middle}
+.po-prestado{display:inline-grid;place-items:center;flex:none;border-radius:50%;background:#ffe3b0;color:#8a4a08;border:2px solid var(--po-flor);box-sizing:border-box}
+.po-acertijo{font:600 var(--t3)/1.35 var(--comic);color:var(--po-letra);margin:0}
+.po-acertijo span{display:block;text-wrap:balance}
+.po-acertijo span+span{margin-top:var(--e2)}
+.po-ruda{display:flex;align-items:center;gap:var(--e3);max-width:640px;margin:0 auto var(--e3)}
+.po-ruda svg{flex:none}
+.po-ruda p{position:relative;margin:0;padding:var(--e2) var(--e3);background:#fff;border:2px solid var(--po-flor);border-radius:16px;font:var(--t3)/1.5 var(--sans);color:var(--texto)}
+.po-ruda p:before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;margin-top:-7px;background:#fff;border:solid var(--po-flor);border-width:0 0 2px 2px;transform:rotate(45deg)}
+.po-ruda b{display:block;font:600 var(--t2) var(--red);color:#8a4a08}
+.po-ruda button{display:block;min-height:40px;margin-top:var(--e2)}
+.po-premio{background:#e7f9ec;border-radius:12px;padding:var(--e2) var(--e3);color:#1d5a2a;font:600 var(--t2) var(--sans)}
+
+/* ---------- las ventanas para elegir ---------- */
+button.po-fila{display:grid;grid-template-columns:48px 1fr auto;gap:var(--e3);align-items:center;width:100%;min-height:64px;text-align:left;padding:var(--e1) var(--e2)}
+.po-fila>:first-child{justify-self:center}
+.po-fila .ts-nombre{display:block;font:600 var(--t3) var(--red);color:var(--titulo,#20286f)}
+.po-fila small{display:block;font:var(--t1)/1.4 var(--sans);color:#5b4a3c}
+.po-fila small.po-impide{color:#8a4a08;font-weight:700}
+.po-fila em{font:600 var(--t1) var(--red);padding:2px var(--e2);border-radius:10px;background:#f3ead6;color:#5b4a3c;white-space:nowrap}
+button.po-fila.si{border-color:#2a7a1c;background:#e7f9ec}
+.po-fila.si em{background:#2a7a1c;color:#fff}
+.po-ventana .ts-familias{flex-wrap:nowrap;overflow-x:auto;padding-bottom:var(--e2);scrollbar-width:thin}
+.po-donde{font:var(--t2) var(--sans);margin:0 0 var(--e2)}
+.po-mas{display:inline-block;width:26px;height:26px;background:linear-gradient(currentColor,currentColor) center/100% 4px no-repeat,linear-gradient(currentColor,currentColor) center/4px 100% no-repeat;opacity:.75}
+.po-cuento p{font:var(--t3)/1.7 var(--comic);color:var(--po-letra);margin:0}
+.po-ventana-cuento .ts-ventana-cuerpo{background:var(--po-pergamino)}
+.po-cuento-pie{text-align:center;margin:var(--e3) 0 0}
+.po-cuento-pie button{min-height:44px}
+
+/* ---------- cómo va la Botica ---------- */
+.po-estado ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 var(--e3);padding:var(--e2) 0;background:#ffffffe6;border:2px solid var(--borde2);border-radius:14px}
+.po-estado li{padding:var(--e1) var(--e3);font:var(--t2)/1.4 var(--sans);color:var(--texto);min-width:0}
+.po-estado li+li{border-left:2px dashed var(--borde2)}
+.po-estado b{display:block;font:600 var(--t3) var(--red);color:var(--titulo,#20286f)}
+.po-estado span,.po-estado small{display:block}
+.po-estado small{font-size:var(--t1);color:#5b4a3c;margin-top:2px}
+.po-estado li.po-viva{display:grid;grid-template-columns:auto 1fr;column-gap:var(--e2);align-content:start}
+.po-viva .po-agua{grid-row:1/span 2}
+
+/* ---------- la escena ---------- */
+.po-escena{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:var(--e3);align-items:center;padding:var(--e3);margin:0 0 var(--e4);background:var(--po-madera);border:3px solid var(--po-roble);border-radius:18px;overflow:hidden;color:var(--po-crema);isolation:isolate}
+/* Lo que cambia de alto no sostiene la página: si no, el caldero se va de la vista al crecer la respuesta. */
+.po-der,.po-cuadernos{overflow-anchor:none}
+/* La Botica de JROV, entera y a lo ancho: lo que falta de alto es el piso en penumbra. */
+.po-fondo{position:absolute;inset:0;z-index:-1;background:url(../../img/interiores/int-cempasuchil-botica-de-pociones-1280.webp) top/100% auto no-repeat;filter:blur(1.5px) brightness(.62) saturate(1.15);-webkit-mask:linear-gradient(#000 0,#000 60%,#0000 100%) top/100% 100%;mask:linear-gradient(#000 0,#000 60%,#0000 100%) top/100% 100%}
+.po-escena>*{scroll-margin-top:92px}
+.po-centro{position:relative;display:grid;place-items:center}
+.po-olla{width:min(100%,400px);-webkit-user-select:none;user-select:none}
+.olla{position:relative;aspect-ratio:400/470}
+.olla svg,.olla canvas{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+.olla svg{height:100%;overflow:visible}
+.olla canvas{height:59.574%}
+.olla-cucharon{opacity:0;transition:opacity .25s}
+.con-cucharon .olla-cucharon{opacity:1}
+.olla-fuego{transform-origin:200px 434px;animation:po-lumbre .9s ease-in-out infinite alternate}
+.olla-luz,.olla-reflejo{animation:po-resplandor 1.7s ease-in-out infinite alternate}
+.se-remueve{cursor:grab;touch-action:none}
+.se-remueve:active{cursor:grabbing}
+.salpica{animation:po-salpica .16s linear infinite}
+@keyframes po-lumbre{to{transform:scale(1.04,.9)}}
+@keyframes po-resplandor{to{opacity:.55}}
+@keyframes po-salpica{50%{transform:translate(2px,-2px)}}
+
+.po-pergamino{position:relative;display:grid;gap:var(--e2);justify-items:center;text-align:center;padding:var(--e4) var(--e3) var(--e3);background:var(--po-pergamino);color:var(--po-letra);border:2px solid var(--po-orilla);border-radius:6px 14px 8px 12px/12px 6px 14px 8px;box-shadow:0 6px 0 #0004}
+.po-pergamino>.po-signo:first-child{position:absolute;top:-18px;left:50%;transform:translateX(-50%);box-sizing:content-box;padding:8px;background:var(--po-pergamino);border:2px solid var(--po-orilla);border-radius:50%}
+.po-pergamino h2{margin:0;font:600 var(--t4) var(--red);color:var(--po-letra)}
+.po-pergamino p{margin:0;font:var(--t2)/1.5 var(--sans)}
+.po-pergamino .po-acertijo{font:600 var(--t4)/1.35 var(--comic)}
+.po-pergamino .po-porque{font-family:var(--comic);color:#6b4724}
+.po-pergamino button{min-height:40px}
+.po-pergamino button.po-suelta{background:none;border-color:#0000;box-shadow:none;text-decoration:underline;color:#6b3417}
+
+.po-huecos{list-style:none;margin:0 0 var(--e3);padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--e2)}
+.po-huecos>li{display:grid}
+.po-huecos.de-tres>:last-child{grid-column:1/-1}
+.po-hueco,button.po-hueco{position:relative;display:grid;justify-items:center;align-content:start;gap:2px;width:100%;box-sizing:border-box;min-height:128px;padding:var(--e2) var(--e1);background:#3a2016e6;border:2px dashed #d9a45e;border-radius:14px;color:var(--po-crema);text-align:center;box-shadow:inset 0 4px 10px #0007;text-shadow:none}
+button.po-hueco:hover{filter:none;transform:none;border-color:#ffd23f;background:#4b2a17}
+button.po-hueco:focus-visible,.po-escena button:focus-visible,.po-lomo:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.po-hueco.puesto{border-style:solid;background:radial-gradient(circle at 50% 34%,#a4693acc,#3a2016e6 62%)}
+.po-hueco-dibujo{display:grid;place-items:center;width:56px;height:56px}
+.po-hueco b{font:600 var(--t2) var(--red);color:#ffd98a}
+.po-hueco small{max-width:100%;font:var(--t1)/1.3 var(--sans);color:var(--po-crema);overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.po-hueco small a{color:#ffd98a}
+.po-hueco.si{border-color:#7fe08a}
+.po-hueco.no{border-color:#ff9a86}
+.po-hueco.si:after,.po-hueco.no:after{position:absolute;right:4px;top:4px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font:700 14px/1 var(--sans)}
+.po-hueco.si:after{content:"✓";background:#2a7a1c;color:#fff}
+.po-hueco.no:after{content:"✕";background:#b3362a;color:#fff}
+.po-echa,.po-otra,.po-gira{width:100%;min-height:52px;font-size:var(--t3)!important}
+.po-razon{min-height:2.6em;margin:var(--e2) 0 0;text-align:center;font:var(--t2)/1.3 var(--sans);color:var(--po-crema)}
+
+/* ---------- lo que contesta ---------- */
+.po-senales{list-style:none;margin:0 0 var(--e2);padding:0;display:grid;gap:var(--e2)}
+.po-senales li{padding:var(--e2) var(--e3) var(--e2) 44px;position:relative;border-radius:12px;font:600 var(--t2)/1.4 var(--sans);animation:po-llega .3s ease-out}
+.po-senales li:before{position:absolute;left:12px;top:50%;width:24px;height:24px;margin-top:-12px;display:grid;place-items:center;border-radius:50%;color:#fff;font:700 14px/1 var(--sans)}
+.po-senales .si{background:#e7f9ec;color:#1d5a2a}
+.po-senales .si:before{content:"✓";background:#2a7a1c}
+.po-senales .no{background:#f0e4d0;color:#6b3417}
+.po-senales .no:before{content:"✕";background:#9a4a3a}
+.po-fallo{font:var(--t2)/1.45 var(--sans);color:var(--po-crema);margin:0 0 var(--e3)}
+@keyframes po-llega{from{opacity:0;transform:translateY(8px)}}
+
+/* ---------- remover ---------- */
+.po-remover{display:grid;gap:var(--e2);text-align:center}
+.po-remover p{margin:0}
+.po-rumbo{display:flex;align-items:center;justify-content:center;gap:var(--e2);font:600 var(--t4) var(--red);color:#ffd98a}
+.po-flecha{width:44px;height:44px;animation:po-gira 2.4s linear infinite}
+.al-reves .po-flecha{animation-name:po-gira-al-reves;transform:scaleX(-1)}
+@keyframes po-gira{to{transform:rotate(360deg)}}
+@keyframes po-gira-al-reves{from{transform:scaleX(-1)}to{transform:rotate(-360deg) scaleX(-1)}}
+.po-dice{min-height:2.8em;font:var(--t3)/1.4 var(--comic);color:var(--po-crema)}
+.po-dice.po-corrige{color:#ffe08a;font-weight:700}
+.po-punto{position:relative;height:26px;background:#1a0f0b;border:2px solid #d9a45e;border-radius:14px;overflow:hidden}
+.po-punto i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#8a4a08,#f28a1c);border-radius:0 10px 10px 0}
+.po-punto span{position:absolute;top:0;bottom:0;background:#7fe08a66;border:solid #b8ffc0;border-width:0 3px;box-sizing:border-box}
+.po-punto.en-su-punto i{background:linear-gradient(90deg,#3faa2a,#8fe56f)}
+.po-gira{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.po-gira.presionado{filter:brightness(1.12);transform:translateY(2px)}
+.po-ayuda{font:var(--t1)/1.45 var(--sans);color:#f0dcbb}
+.po-asi .po-signo{padding:var(--e2);background:#fffbe9;border-radius:50%;box-shadow:0 0 0 3px var(--po-orilla)}
+
+/* ---------- la poción lista ---------- */
+.po-sale{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.po-sale:before{content:"";position:absolute;width:115%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#ffe9a855 0 9deg,#0000 9deg 24deg);-webkit-mask:radial-gradient(#000 20%,#0000 68%);mask:radial-gradient(#000 20%,#0000 68%);animation:po-gira 24s linear infinite}
+.po-sale:after{content:"";position:absolute;width:74%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--c),#0000 70%);opacity:.75;z-index:-1}
+.po-sale .po-frasco{position:relative;width:min(62%,230px);height:auto;aspect-ratio:1;filter:drop-shadow(0 8px 10px #0009);animation:po-sube .9s cubic-bezier(.2,1.3,.4,1)}
+@keyframes po-sube{from{transform:translateY(40%) scale(.25);opacity:0}}
+.po-hecha h2{margin:0;font:600 var(--t5) var(--red);color:#ffd98a}
+.po-total{margin:var(--e1) 0;font:600 var(--t4) var(--red)}
+.po-total b{font-size:var(--t6);color:#fff}
+.po-hecha ul{list-style:none;margin:0 0 var(--e2);padding:0;font:var(--t2)/1.6 var(--sans)}
+.po-hecha li b{display:inline-block;min-width:32px;color:#8fe56f}
+.po-hecha .po-premio{margin:var(--e2) 0}
+.po-botones{display:grid;gap:var(--e2)}
+.po-botones>*{min-height:44px;display:grid;place-items:center;box-sizing:border-box}
+.po-escena .po-botones>:not(.verde-b){background:var(--po-pergamino);border-color:var(--po-orilla);color:var(--po-letra);text-shadow:none}
+
+/* ---------- los cuadernos ---------- */
+.po-lomos{display:flex;gap:var(--e1);align-items:flex-end;padding:var(--e2) var(--e2) 0;margin:0 0 var(--e3);border-bottom:6px solid var(--po-roble);overflow-x:auto;scrollbar-width:thin}
+button.po-lomo{flex:1 1 0;display:grid;justify-items:center;align-content:center;gap:2px;min-width:96px;min-height:84px;padding:var(--e2) var(--e2) var(--e1);background:color-mix(in srgb,var(--clase) 82%,#1d1326);border:2px solid #0003;border-bottom:0;border-radius:10px 10px 0 0;color:#fff;text-shadow:none;box-shadow:inset 6px 0 0 #fff2;transform:none}
+button.po-lomo:hover{filter:brightness(1.08);transform:none}
+.po-lomo .po-signo{color:#fff}
+.po-lomo span{font:600 var(--t2)/1.2 var(--red)}
+.po-lomo small{font:var(--t1) var(--sans);color:#fff}
+button.po-lomo[aria-selected=true]{min-height:98px;box-shadow:inset 6px 0 0 #fff4,inset 0 4px 0 #ffd23f}
+button.po-lomo.cerrado{background:#6b6272}
+.po-hojas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:var(--e3)}
+.po-hoja{display:grid;grid-template-columns:72px 1fr;grid-template-rows:1fr auto;gap:var(--e2) var(--e3);align-items:start;padding:var(--e3);background:#fffaf0;border:2px solid #e3cfa6;border-radius:6px 14px 8px 12px/12px 6px 14px 8px}
+.po-hoja.elegida{border-color:var(--po-flor);box-shadow:inset 0 0 0 1px var(--po-flor)}
+.po-hoja p{margin:0 0 var(--e1);font:var(--t2)/1.45 var(--sans);color:#4a392c}
+.po-hoja .po-acertijo{font:600 var(--t3)/1.35 var(--comic);color:var(--po-letra)}
+.po-hoja .po-acertijo span+span{margin-top:var(--e1)}
+.po-hoja .ts-nombre{display:block;font:600 var(--t3) var(--red);color:var(--titulo,#20286f);margin-bottom:2px}
+.po-hoja .po-apuntes{margin-top:var(--e1);color:#1d6b2a;font-weight:700}
+.po-hoja .po-hay{color:#1d6b2a}
+.po-hoja .po-dosis{font-weight:700}
+.po-hoja button{grid-column:2;justify-self:start;min-height:40px}
+
+@media (max-width:900px){
+  .po-escena{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .po-izq{grid-column:1/-1}
+  .po-estado ul{grid-template-columns:1fr 1fr;row-gap:var(--e2)}
+  .po-estado li:nth-child(odd){border-left:0}
+}
+@media (max-width:700px){
+  .po-escena{grid-template-columns:minmax(0,1fr);gap:var(--e2);padding:var(--e4) var(--e2) var(--e3)}
+  .po-olla{width:min(78%,300px)}
+  .po-huecos.de-tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .po-huecos.de-tres>:last-child{grid-column:auto}
+  .po-hueco,button.po-hueco{min-height:116px}
+  [data-momento=respuesta] .po-izq,[data-momento=remover] .po-izq,[data-momento=lista] .po-izq{order:3;margin-top:var(--e3)}
+  .po-hojas{grid-template-columns:1fr}
+  .po-hoja button,.po-pergamino button{min-height:44px}
+  .po-estado li{padding:var(--e1) var(--e2)}
+  .po-ruda{align-items:flex-start;gap:var(--e2)}
+  button.po-fila{grid-template-columns:48px 1fr}
+  .po-fila em{grid-column:2;justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){.olla-fuego,.olla-luz,.olla-reflejo,.salpica,.po-flecha,.po-sale:before,.po-sale .po-frasco,.po-senales li{animation:none}}
