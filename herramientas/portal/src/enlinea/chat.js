@@ -3,6 +3,7 @@ import { enPalabras, laNube, llamaAlServidor } from './nube.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { horaEnFrase } from '../nucleo/tiempo.js';
 import { ventana } from '../nucleo/ventanas.js';
+import { conCalcomanias, ponLasCalcomanias } from '../viajeros/calcomanias.js';
 import { nombreQueSeToca } from '../viajeros/tarjeta.js';
 
 /* ---------- chat del club ---------- */
@@ -24,6 +25,7 @@ export function chatDelClub(box, ctx) {
   const chatForm = busca('.chat-form', box);
   const elemento = chatForm.elements.t;
   const chatCuenta = busca('.chat-cuenta', box);
+  ponLasCalcomanias(chatForm, elemento);
   function msg(texto, mal) {
     const chatMsg = busca('.chat-msg', box);
     chatMsg.textContent = texto || '';
@@ -50,7 +52,7 @@ export function chatDelClub(box, ctx) {
       const elemento = document.createElement('li');
       elemento.className = `chat-m${uno.mio ? ' mio' : ''}${uno.oculto ? ' oculto' : ''}`;
       elemento.dataset.id = uno.id;
-      elemento.innerHTML = `${nombreQueSeToca(uno.nick)} <time>${escapa(horaEnFrase(uno.creado))}</time>${uno.oculto ? ' <small class="nota">(en revisión: lo reportaron y solo tú lo ves)</small>' : ''}<p>${escapa(laNube().amable(uno.texto, 200))}</p><span class="chat-acc">${uno.mio ? '<button type="button" class="chat-borra" aria-label="Borrar mi mensaje">Borrar</button>' : `<button type="button" class="chat-rep" aria-label="Reportar el mensaje de ${escapa(uno.nick)}">Reportar</button>`}</span>`;
+      elemento.innerHTML = `${nombreQueSeToca(uno.nick)} <time>${escapa(horaEnFrase(uno.creado))}</time>${uno.oculto ? ' <small class="nota">(en revisión: lo reportaron y solo tú lo ves)</small>' : ''}<p>${conCalcomanias(laNube().amable(uno.texto, 200))}</p><span class="chat-acc">${uno.mio ? '<button type="button" class="chat-borra" aria-label="Borrar mi mensaje">Borrar</button>' : `<button type="button" class="chat-rep" aria-label="Reportar el mensaje de ${escapa(uno.nick)}">Reportar</button>`}</span>`;
       chatLista.appendChild(elemento);
     });
     if (!busca('.chat-m', chatLista)) {
@@ -109,7 +111,7 @@ export function chatDelClub(box, ctx) {
       msg('Escribe algo antes de enviar.', 1);
       return;
     }
-    const button = busca('button', chatForm);
+    const button = busca('.verde-b', chatForm);
     button.disabled = true;
     msg('Enviando…');
     llamaAlServidor(ctx, 'club_chat_enviar', {

@@ -142,7 +142,7 @@
   FRASES.forEach(function (f) { var b = el("button", "plz-chip", f); b.type = "button"; b.addEventListener("click", function () { di(f); }); chips.appendChild(b); });
   var form = el("form", "plz-form"); form.autocomplete = "off";
   var inp = el("input"); inp.type = "text"; inp.maxLength = MAX_TXT; inp.placeholder = "Escribe algo amable…"; inp.setAttribute("aria-label", "Tu mensaje"); inp.enterKeyHint = "send";
-  var btn = el("button", "btn", "Enviar"); btn.type = "submit"; form.appendChild(inp); form.appendChild(btn); cin.appendChild(form);
+  var btn = el("button", "btn", "Enviar"); btn.type = "submit"; form.appendChild(inp); form.appendChild(btn); cin.appendChild(form); window.MITOPIA_CLASICA.calcomanias.pon(form, inp);
   if (enLinea) {
     NUBE.respeta("silencio", chips, [chips, form], "Por ahora nadie puede escribir, pero sí mandar gestos y jugar.");
     NUBE.respeta("plaza", salas, [salas, cuerpo], "Mientras tanto, los juegos y las tierras siguen abiertos.");
@@ -156,7 +156,7 @@
     var abajo = log.scrollHeight - log.scrollTop - log.clientHeight < 60;
     var p = el("p", "plz-l " + cls);
     if (quien) { p.appendChild(id ? nombreConTarjeta(quien, id) : el("b", null, quien)); p.appendChild(document.createTextNode(" ")); }
-    p.appendChild(el("span", null, txt));
+    var dice = el("span"); dice.innerHTML = window.MITOPIA_CLASICA.calcomanias.enTexto(txt); p.appendChild(dice);
     p.appendChild(el("time", null, MITOPIA_VOZ.hora(new Date())));
     log.appendChild(p); while (log.children.length > 120) log.removeChild(log.firstChild);
     if (abajo || cls.indexOf("mio") >= 0) log.scrollTop = log.scrollHeight;
@@ -165,7 +165,7 @@
   function nombreConTarjeta(n, id) { var a = el("a", "plz-nom", n); a.href = "jugadores.html?j=" + id; a.title = "Ver quién es " + n; return a; }
   function burbuja(per, txt) {
     if (!per || !per.nodo) return;
-    per.burbuja.textContent = txt; per.burbuja.hidden = false; per.nodo.classList.add("habla");
+    per.burbuja.innerHTML = window.MITOPIA_CLASICA.calcomanias.enTexto(txt); per.burbuja.hidden = false; per.nodo.classList.add("habla");
     clearTimeout(per.tb); per.tb = setTimeout(function () { per.burbuja.hidden = true; per.nodo.classList.remove("habla"); }, 6000);
   }
   function tarjeta(id, d, soyYo) {

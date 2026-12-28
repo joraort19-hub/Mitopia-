@@ -10,6 +10,7 @@ import { avisoDeAccion, rincon } from './nucleo/avisos.js';
 import { escribePartidaDe, firmaDe, leePartidaDe } from './partida/almacen.js';
 import { icono } from './partida/objetos.js';
 import { vistaAlAbrir } from './partida/partida.js';
+import { conCalcomanias, ponLasCalcomanias } from './viajeros/calcomanias.js';
 import { loQueSeComparte } from './viajeros/tarjeta.js';
 
 export function publica() {
@@ -58,6 +59,7 @@ export function publica() {
     firma: firmaDe,
     tarjeta: loQueSeComparte,
     medallon: medallonDeAvatar,
+    calcomanias: { enTexto: conCalcomanias, pon: ponLasCalcomanias },
     lee: function (id) {
       return leePartidaDe(id);
     },

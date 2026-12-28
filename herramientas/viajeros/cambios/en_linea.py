@@ -1,4 +1,5 @@
-"""El Mundo en línea: la tarjeta de viajero viaja con el perfil, su avatar sale en él y los nombres de la Plaza la abren."""
+"""El Mundo en línea: la tarjeta de viajero viaja con el perfil, su avatar sale en él, los nombres de la Plaza la abren y las
+calcomanías se ven y se mandan en la Plaza, los muros y las notas de los regalos."""
 from comun import parches
 from comun.sitio import Sitio
 
@@ -20,6 +21,18 @@ EN_LOS_JUGADORES: tuple[parches.Cambio, ...] = (
      '      dd.appendChild(el("h3", null, p.nick)); dd.appendChild(el("p", null, "Nivel "',
      '      var nom = el("h3", null, p.nick), tj = p.tarjeta || {}; nom.insertAdjacentHTML("afterbegin", window.MITOPIA_CLASICA.medallon(tj.avatar, 56, tj.marco));\n'
      '      dd.appendChild(nom); dd.appendChild(el("p", null, "Nivel "'),
+    ('las calcomanías del muro se ven',
+     'tx.appendChild(el("p", null, N.amable(x.texto, 160))); li.appendChild(tx);',
+     'var dice = el("p"); dice.innerHTML = window.MITOPIA_CLASICA.calcomanias.enTexto(N.amable(x.texto, 160)); tx.appendChild(dice); li.appendChild(tx);'),
+    ('y se ponen',
+     'f.appendChild(i); f.appendChild(b); m.appendChild(f);\n',
+     'f.appendChild(i); f.appendChild(b); m.appendChild(f); window.MITOPIA_CLASICA.calcomanias.pon(f, i);\n'),
+    ('las de la nota de un regalo se ven',
+     'li.appendChild(el("span", null, g.cantidad + " × " + nombreObjeto(g.objeto) + " de " + ((g.perfiles || {}).nick || "alguien") + (g.nota ? ": «" + N.amable(g.nota, 80) + "»" : "")));',
+     'var de = el("span", null, g.cantidad + " × " + nombreObjeto(g.objeto) + " de " + ((g.perfiles || {}).nick || "alguien")); if (g.nota) de.insertAdjacentHTML("beforeend", ": «" + window.MITOPIA_CLASICA.calcomanias.enTexto(N.amable(g.nota, 80)) + "»"); li.appendChild(de);'),
+    ('y se ponen en la nota',
+     '[s, cn, nt, b].forEach(function (x) { f.appendChild(x); }); g.appendChild(f);\n',
+     '[s, cn, nt, b].forEach(function (x) { f.appendChild(x); }); g.appendChild(f); window.MITOPIA_CLASICA.calcomanias.pon(f, nt, { soloEscribe: true });\n'),
 )
 EN_LA_PLAZA: tuple[parches.Cambio, ...] = (
     ('un renglón de la charla sabe de quién es',
@@ -39,6 +52,15 @@ EN_LA_PLAZA: tuple[parches.Cambio, ...] = (
     ('lo que dice alguien',
      'linea(m.viejo ? "antes" : "", p.n, x);',
      'linea(m.viejo ? "antes" : "", p.n, x, p.id);'),
+    ('las calcomanías se ven en la charla',
+     '    p.appendChild(el("span", null, txt));\n',
+     '    var dice = el("span"); dice.innerHTML = window.MITOPIA_CLASICA.calcomanias.enTexto(txt); p.appendChild(dice);\n'),
+    ('y en el globo de quien habla',
+     '    per.burbuja.textContent = txt; per.burbuja.hidden = false;',
+     '    per.burbuja.innerHTML = window.MITOPIA_CLASICA.calcomanias.enTexto(txt); per.burbuja.hidden = false;'),
+    ('y se ponen',
+     'form.appendChild(inp); form.appendChild(btn); cin.appendChild(form);\n',
+     'form.appendChild(inp); form.appendChild(btn); cin.appendChild(form); window.MITOPIA_CLASICA.calcomanias.pon(form, inp);\n'),
 )
 
 

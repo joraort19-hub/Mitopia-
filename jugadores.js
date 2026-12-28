@@ -100,7 +100,7 @@
       var rs = r.data || []; cont.innerHTML = "";
       if (!rs.length) { cont.appendChild(el("p", "plz-nota", "No tienes regalos pendientes. Los regalos que te envíen aparecerán aquí.")); return; }
       var ul = el("ul", "jug-regalos");
-      rs.forEach(function (g) { var li = el("li"); var ic = el("span"); ic.innerHTML = ico(g.objeto, 36); li.appendChild(ic); li.appendChild(el("span", null, g.cantidad + " × " + nombreObjeto(g.objeto) + " de " + ((g.perfiles || {}).nick || "alguien") + (g.nota ? ": «" + N.amable(g.nota, 80) + "»" : ""))); ul.appendChild(li); });
+      rs.forEach(function (g) { var li = el("li"); var ic = el("span"); ic.innerHTML = ico(g.objeto, 36); li.appendChild(ic); var de = el("span", null, g.cantidad + " × " + nombreObjeto(g.objeto) + " de " + ((g.perfiles || {}).nick || "alguien")); if (g.nota) de.insertAdjacentHTML("beforeend", ": «" + window.MITOPIA_CLASICA.calcomanias.enTexto(N.amable(g.nota, 80)) + "»"); li.appendChild(de); ul.appendChild(li); });
       cont.appendChild(ul);
       var b = el("button", "btn", "Recibir " + (rs.length === 1 ? "el regalo" : "los " + rs.length + " regalos")); b.type = "button"; cont.appendChild(b);
       b.addEventListener("click", function () {
@@ -148,7 +148,7 @@
     var m = caja(soy ? "Tu muro" : "Muro de " + p.nick), lista = el("ul", "jug-muro");
     if (!soy || true) {
       var f = el("form", "plz-form"), i = el("input"); i.maxLength = 160; i.placeholder = soy ? "Escribe algo en tu muro" : "Déjale un mensaje amable a " + p.nick; i.setAttribute("aria-label", "Mensaje");
-      var b = el("button", "btn", "Publicar"); b.type = "submit"; f.appendChild(i); f.appendChild(b); m.appendChild(f);
+      var b = el("button", "btn", "Publicar"); b.type = "submit"; f.appendChild(i); f.appendChild(b); m.appendChild(f); window.MITOPIA_CLASICA.calcomanias.pon(f, i);
       N.respeta("silencio", f, [f], "Por ahora nadie puede escribir, pero puedes seguir jugando.");
       f.addEventListener("submit", function (e) { e.preventDefault(); var t = N.amable(i.value, 160); if (!t) return; b.disabled = true; C.from("muro").insert({ para: p.id, texto: t }).then(function (x) { b.disabled = false; if (x.error) aviso(x.error.message, true); else { i.value = ""; carga(); } }); });
     }
@@ -158,7 +158,7 @@
         lista.innerHTML = "";
         (r.data || []).forEach(function (x) {
           var li = el("li"), im = el("img"); im.alt = ""; im.width = 40; im.height = 40; N.retrato((x.perfiles || {}).criatura, im); li.appendChild(im);
-          var tx = el("div"), a = el("a", null, (x.perfiles || {}).nick || "Jugador"); a.href = "jugadores.html?j=" + x.de; tx.appendChild(a); tx.appendChild(el("time", null, " · " + hace(x.creado))); tx.appendChild(el("p", null, N.amable(x.texto, 160))); li.appendChild(tx);
+          var tx = el("div"), a = el("a", null, (x.perfiles || {}).nick || "Jugador"); a.href = "jugadores.html?j=" + x.de; tx.appendChild(a); tx.appendChild(el("time", null, " · " + hace(x.creado))); var dice = el("p"); dice.innerHTML = window.MITOPIA_CLASICA.calcomanias.enTexto(N.amable(x.texto, 160)); tx.appendChild(dice); li.appendChild(tx);
           if (soy || x.de === YO.id) { var bo = el("button", "jug-borrar", "Borrar"); bo.type = "button"; bo.addEventListener("click", function () { C.from("muro").delete().eq("id", x.id).then(carga); }); li.appendChild(bo); }
           lista.appendChild(li);
         });
@@ -182,7 +182,7 @@
     var cn = el("select"); cn.setAttribute("aria-label", "Cantidad"); [1, 2, 3, 4, 5].forEach(function (n) { var o = el("option", null, "× " + n); o.value = n; cn.appendChild(o); });
     var nt = el("input"); nt.maxLength = 80; nt.placeholder = "Nota (opcional)"; nt.setAttribute("aria-label", "Nota");
     var b = el("button", "btn", "Enviar regalo 🎁"); b.type = "submit";
-    [s, cn, nt, b].forEach(function (x) { f.appendChild(x); }); g.appendChild(f);
+    [s, cn, nt, b].forEach(function (x) { f.appendChild(x); }); g.appendChild(f); window.MITOPIA_CLASICA.calcomanias.pon(f, nt, { soloEscribe: true });
     N.respeta("silencio", f, [nt], "Los regalos sí se pueden mandar, sin nota.");
     N.respeta("regalos", f, [f], "Los que ya te mandaron siguen en tu buzón.");
     N.respeta("congelado", f, [f], "");

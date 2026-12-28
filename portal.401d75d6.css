@@ -3141,6 +3141,7 @@ html.noche .lupa-mesa,html.noche .lupa-dentro{background:radial-gradient(circle 
 .tv-tierra small{display:block;font-size:.9rem}
 .tv-nada{margin:2px 0 12px!important;font-size:.95rem;opacity:.85}
 html.noche .tv-ahora{color:#8ee0a4}
+html.noche .perfil241{color:#3b2b1a}html.noche .perfil241 a{color:#7a3d00} /* el renglón de honores del perfil es claro también de noche */
 @media(max-width:480px){
 .tv-datos{grid-template-columns:minmax(0,118px) minmax(0,1fr);gap:12px}
 .tv-medallas .med247{--m247:46px}
@@ -3202,3 +3203,30 @@ html.noche .pj-album .falta img{filter:brightness(0) invert(1);opacity:.3}
 @media(prefers-reduced-motion:reduce){.pj-mapa:after{content:"";position:absolute;inset:-4px -10px} /* al dedo le toca un poco más que la figura */
 .mapa .pj-mapa img{animation:none}}
 /* fin personajes */
+/* calcomanias */
+/* Las calcomanías: el botón junto al campo, la hoja para elegir y cómo se ven en un mensaje y en una carta.
+   Fuente: herramientas/viajeros/recursos/calcomanias.css */
+.calco{display:inline-block;width:30px;height:30px;vertical-align:-9px;object-fit:contain;filter:drop-shadow(0 1px 1px #0000004d)}
+.calcos{display:inline-flex;flex-wrap:wrap;gap:4px;font-size:0}
+.calcos .calco{width:96px;height:96px;filter:drop-shadow(0 3px 3px #0000004d);animation:calco-pega .32s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes calco-pega{from{transform:scale(1.5) rotate(-12deg);opacity:0}}
+.plz-bur .calcos .calco{width:72px;height:72px}
+.calco-abre{flex:none;display:grid;place-items:center;width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;border:2px solid #b9add9;border-radius:50%;background:#fff;box-shadow:none;color:#4a3a78;font-size:22px}
+.calco-abre:hover,.calco-abre:focus-visible,.calco-abre[aria-expanded="true"]{background:#fff3c9;border-color:#b98a1c;transform:none;filter:none}
+.calco-hoja{margin:8px 0;padding:8px;background:#fffdf6;color:#3b2b1a;border:2px solid #d9c9a5;border-radius:14px}
+.calco-hoja ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:4px;max-height:236px;margin:0;padding:0;overflow-y:auto;overscroll-behavior:contain}
+.calco-hoja li{margin:0;padding:0;border:0}
+.calco-hoja button{display:grid;place-items:center;width:100%;min-height:72px;margin:0;padding:3px;border:0;border-radius:10px;background:none;box-shadow:none}
+.calco-hoja button:hover,.calco-hoja button:focus-visible{background:#ffeec0;transform:none;filter:none}
+.calco-hoja button .calco{width:64px;height:64px;vertical-align:0;transition:transform .15s}
+.calco-hoja button:hover .calco{transform:scale(1.08) rotate(-4deg)}
+.calco-hoja p{margin:6px 6px 2px;font-size:.92rem}
+.calco-hoja p a,html.noche .calco-hoja p a{color:#7a3d00}
+.cartas237 .carta-calco{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.carta-calco .calco{flex:none;width:72px;height:72px;transform:rotate(-6deg);filter:drop-shadow(0 2px 2px #0000004d)}
+/* De noche, el chat del club quedaba con letra clara sobre papel claro. */
+html.noche .chat-reglas,html.noche .chat-m{color:#2b2340}
+html.noche .chat-reglas a{color:#4a2fb0}
+@media(max-width:600px){.calcos .calco{width:84px;height:84px}}
+@media(prefers-reduced-motion:reduce){.calcos .calco{animation:none}}
+/* fin calcomanias */
