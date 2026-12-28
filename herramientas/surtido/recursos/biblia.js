@@ -233,7 +233,7 @@
     const boton = (enlace, texto, clase = '') => `<a class="btn chico ${clase}" href="${escapa(enlace)}">${escapa(texto)}</a>`;
     const parrafos = (textos) => textos.map((texto) => `<p>${escapa(texto)}</p>`).join('');
     const escena = (ruta, resto = '') => `<img src="${ruta}" width="640" height="360" alt="" decoding="async"${resto}>`;
-    const mapaDe = (tierra) => (tierra === 'isla' ? 'img/isla-480.webp' : `img/ciudad-${tierra}-480.webp`);
+    const mapaDe = (tierra) => (tierra === 'isla' ? 'img/isla-3x2-480.webp' : `img/ciudad-${tierra}-480.webp`);
     const esTienda = (clave) => tiene(tabla.tiendas, clave);
     const seVende = (tipo, id) => surtido.donde(tipo, id).length > 0;
     const nombreDe = (tipo, id) => todosLosNombres()[`${tipo}:${id}`];

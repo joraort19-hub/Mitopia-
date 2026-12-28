@@ -12,7 +12,7 @@ const DEL_NAVEGADOR = [
 // medir lo que suena, las piezas del audio del navegador.
 const DE_LAS_PRUEBAS = [
   'AnalyserNode', 'AudioDestinationNode', 'AudioNode', 'KeyboardEvent', 'MessageChannel', 'Node', 'PointerEvent', 'URL', '__dirname', 'console', 'dispatchEvent',
-  'document', 'getComputedStyle', 'performance', 'process', 'requestAnimationFrame', 'setTimeout', 'window',
+  'Storage', 'document', 'getComputedStyle', 'performance', 'process', 'requestAnimationFrame', 'setTimeout', 'window',
 ];
 
 const soloLectura = (nombres) => Object.fromEntries(nombres.map((nombre) => [nombre, 'readonly']));

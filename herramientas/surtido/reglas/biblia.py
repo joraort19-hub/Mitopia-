@@ -174,4 +174,4 @@ def mapa_de(tierra: str) -> str:
 
 
 def imagen_de(tierra: str) -> str:
-    return 'img/isla-480.webp' if tierra == CENTRO else 'img/ciudad-%s-480.webp' % tierra
+    return 'img/isla-3x2-480.webp' if tierra == CENTRO else 'img/ciudad-%s-480.webp' % tierra

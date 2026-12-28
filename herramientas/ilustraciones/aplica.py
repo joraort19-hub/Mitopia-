@@ -22,7 +22,9 @@ PASOS = {
     'objetos': 'los objetos de las tierras y los instrumentos, con su historia en la Biblia',
     'completos': 'los objetos de la espalda que se veían cortados por abajo, ya completos',
     'dibujos': 'lo que viste el mundo: partículas, cielos, sorpresas, puestos, fiestas, pantallas, papel de carta y estudios del Modo foto',
+    'acomodo': 'que cada ilustración se vea completa: retrato, interiores, portadas, mapas, tarjetas y mirador',
     'jardin': 'la escena del jardín: sus estilos (los dibujos los hace completa/jardin.py)',
+    'cierre': 'noticia, versión en el pie y copia sin conexión; siempre al final',
 }
 
 

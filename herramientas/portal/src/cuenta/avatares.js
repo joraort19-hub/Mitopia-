@@ -213,8 +213,8 @@ function retratosDe(tierra) {
     .map(retratoDeBolsillo)
     .join('')}</ul>`;
   return tierra === 'bienvenida'
-    ? `<section class="av-tierra av-bienvenida"><h3>De bienvenida</h3>${lista}</section>`
-    : `<section class="av-tierra t-${tierra}"><h3>${escudo(tierra, 36)}<a href="${paginaDeTierra(tierra)}">${escapa(TIERRAS[tierra])}</a></h3>${lista}</section>`;
+    ? `<section class="av-racimo av-bienvenida"><h3>Para empezar</h3>${lista}</section>`
+    : `<section class="av-racimo t-${tierra}"><h3>${escudo(tierra, 36)}<a href="${paginaDeTierra(tierra)}">${escapa(TIERRAS[tierra])}</a></h3>${lista}</section>`;
 }
 
 function avatarDeLogro(avatar) {

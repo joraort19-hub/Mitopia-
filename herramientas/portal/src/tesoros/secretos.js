@@ -109,6 +109,8 @@ export function secretos() {
     empieza: function () {
       const clave = lugar();
       if (!cuentaId || !partida || (!clave && !OTRAS_PAGINAS[PAGINA])) return;
+      /* El pie donde irá la invitación se aparta desde ahora, para que nada se mueva cuando llegue. */
+      if (clave) document.documentElement.classList.add('con-secreto');
       Promise.all([import('./secretos/entrada.js'), pideHoja()])
         .then(listos => listos[0].empieza(puerta(), clave))
         .catch(error => {

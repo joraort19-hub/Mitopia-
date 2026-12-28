@@ -6,7 +6,7 @@ por coherencia y por lógica tendría que vender ese producto». Después aprob�
 
 | Qué | Dónde se ve | De dónde sale |
 |---|---|---|
-| El reparto: 799 productos en 44 tiendas | cada tienda y su letrero del mapa | `reglas/reparto.py` y las tablas de `datos/` |
+| El reparto: 863 productos en 44 tiendas | cada tienda y su letrero del mapa | `reglas/reparto.py` y las tablas de `datos/` |
 | La Biblia: una ficha de cada cosa y cada lugar | `biblia.html` | `reglas/biblia.py`, `datos/biblia.json`, `recursos/biblia.js` |
 | El Revisor | al cerrar cualquier versión, o a mano | `reglas/coherencia.py`, `cambios/revisa.py` |
 
@@ -107,7 +107,7 @@ sellos contaban como joyas. Mirando sus vecinas apareció media ala borrada en �
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"      # las reglas, las tablas, los pasos y el revisor
 node --test pruebas/biblia.test.mjs                                # lo que responde la Biblia
 NODE_PATH=/opt/node-tools/node_modules node pruebas/tiendas.cjs    # las 44 tiendas, en computadora y celular
-NODE_PATH=/opt/node-tools/node_modules node pruebas/biblia.cjs     # las 928 fichas, una por una
+NODE_PATH=/opt/node-tools/node_modules node pruebas/biblia.cjs     # las 992 fichas, una por una
 ```
 
 Las de navegador aceptan `--pantalla computadora|celular` (para correr las dos a la vez) y `--capturas <carpeta>`.
