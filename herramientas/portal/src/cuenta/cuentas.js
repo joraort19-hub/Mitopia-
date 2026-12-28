@@ -5,6 +5,7 @@ import { derivaLaClave } from './sha256.js';
 import { almacen } from '../nucleo/almacen.js';
 import { marcaElAviso } from '../nucleo/direccion.js';
 import { escapa, signo } from '../nucleo/dom.js';
+import TEXTOS_LEGALES from '../tablas/textos-legales.js';
 
 export const ADMIN = 'JROV';
 export const huellaDeLaClave = (clave, sal, pimienta) => derivaLaClave(clave, sal, pimienta, 20000);
@@ -118,9 +119,6 @@ export function esNombreReservado(apodo) {
     ) || ['mitopia', 'sistema', 'oficial', 'mod', 'mods', 'donsabio', 'elgranarbol'].indexOf(texto) >= 0
   );
 }
-
-/* Qué versión de los Términos y del Aviso de privacidad está vigente. */
-export const TEXTOS_LEGALES = '2026-12-28';
 
 /* Qué versión de los textos aceptó quien juega y lo que hace falta para borrar su cuenta de este dispositivo. Lo usan
    «Crear cuenta», la portada y borrar-cuenta.js. */

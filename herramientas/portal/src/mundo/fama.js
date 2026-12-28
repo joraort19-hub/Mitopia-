@@ -1,8 +1,8 @@
 /* La fama en cada tierra y la hora dorada, cuando sube más rápido. */
+import TIERRA_DE_JUEGO from '../datos/tierra-de-juego.json' with { type: 'json' };
 import { regala } from '../economia/libro.js';
 import { hallazgoEnElServidor, mundoActivo } from '../enlinea/mundo.js';
 import { hayFiestaEn } from './fiestas.js';
-import { TIERRA_DE_JUEGO } from './mapas.js';
 import { mundoVivo } from './vivo.js';
 import { avisaJunto, muestraLosAvisos } from '../nucleo/avisos.js';
 import { signo } from '../nucleo/dom.js';

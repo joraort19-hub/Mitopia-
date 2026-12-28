@@ -5,9 +5,7 @@
 //   · no haya errores.
 //
 //   node sonido.cjs [juego,juego…] [--compilado <carpeta>]
-const fs = require('fs');
-const path = require('path');
-const { SITIO, JUEGOS, SIN_BOT, abreNavegador, abreJuego, juegaElBot, ponElOido, escucha } = require('./arnes.cjs');
+const { JUEGOS, SIN_BOT, abreNavegador, abreJuego, juegaElBot, ponElOido, escucha } = require('./arnes.cjs');
 
 const SIN_TEMA = ['coco', 'coro', 'ritmo'];
 const CON_SONIDO = 'demo&rapido&gl';
@@ -24,12 +22,8 @@ function opcion(nombre, porOmision) {
   return i > 0 ? process.argv[i + 1] : porOmision;
 }
 
-/** La tierra de cada juego según el portal: la tabla con la que pinta la página del juego. */
-function tierrasSegunElPortal() {
-  const tabla = fs.readFileSync(path.join(SITIO, 'portal.js'), 'utf8').match(/var JT=(\{[^}]*\})/);
-  if (!tabla) throw new Error('portal.js ya no trae la tabla de la tierra de cada juego (JT)');
-  return new Function('return ' + tabla[1])();
-}
+/* La tierra de cada juego: la tabla con la que el portal pinta la página del juego. */
+const TIERRAS = require('../../portal/src/datos/tierra-de-juego.json');
 
 const SUENA = () => window.__mj.J.m.son.sonando;
 
@@ -85,11 +79,11 @@ async function prueba(navegador, juego, tierra, compilado) {
 
 (async () => {
   const pedidos = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2].split(',') : JUEGOS;
-  const tierras = tierrasSegunElPortal(), compilado = opcion('compilado', null);
+  const compilado = opcion('compilado', null);
   const navegador = await abreNavegador();
   let mal = 0;
   for (const juego of pedidos) {
-    const resultado = await prueba(navegador, juego, tierras[juego], compilado);
+    const resultado = await prueba(navegador, juego, TIERRAS[juego], compilado);
     if (!resultado.bien) mal++;
     console.log((resultado.bien ? 'OK  ' : 'MAL ') + JSON.stringify(resultado));
   }

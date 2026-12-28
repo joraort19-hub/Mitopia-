@@ -2,6 +2,7 @@
    para que todo se pinte igual que sin conexión. */
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
+import TIERRA_DE_JUEGO from '../datos/tierra-de-juego.json' with { type: 'json' };
 import { estatuaDelPerfil, estatuasDeLaPlaza } from './estatuas.js';
 import {
   aplicaLoDelServidor,
@@ -13,7 +14,6 @@ import {
 } from './nube.js';
 import { esHoraDorada, nivelDeFama, NIVELES_DE_FAMA } from '../mundo/fama.js';
 import { fiestaDeHoy, FIESTAS } from '../mundo/fiestas.js';
-import { TIERRA_DE_JUEGO } from '../mundo/mapas.js';
 import { CAPITULOS } from '../mundo/misterio.js';
 import { DESEOS } from '../mundo/noches.js';
 import { mundoVivo, repintaElMundo, VIAJEROS } from '../mundo/vivo.js';

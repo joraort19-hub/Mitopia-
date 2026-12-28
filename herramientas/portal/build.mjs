@@ -3,10 +3,12 @@
      npm run arma      escribe portal.js en la raíz del sitio
      npm run coincide  no escribe nada: falla si portal.js no es lo que sale de src/ (lo usan el cierre y las pruebas) */
 import { readFile, writeFile } from 'node:fs/promises';
+import { relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 
-const ENTRADA = fileURLToPath(new URL('./src/principal.js', import.meta.url));
+const FUENTE = fileURLToPath(new URL('./src/', import.meta.url));
+const ENTRADA = `${FUENTE}principal.js`;
 const PORTAL = fileURLToPath(new URL('../../portal.js', import.meta.url));
 const AVISO = '/* Se arma solo desde herramientas/portal/src. No se edita a mano: ver herramientas/portal/LEEME.md */';
 
@@ -32,7 +34,27 @@ const lasTablasLleganHechas = {
   },
 };
 
-export async function arma() {
+/* Para las pruebas que necesitan un portal distinto, por ejemplo uno con una página que falla al dibujarse. */
+const conModulosRetocados = retoques => ({
+  name: 'modulos-retocados',
+  setup(armado) {
+    armado.onLoad({ filter: /[\\/]src[\\/].+\.js$/ }, async ({ path }) => {
+      const modulo = relative(FUENTE, path).replaceAll('\\', '/');
+      if (!retoques[modulo]) {
+        return null;
+      }
+      const codigo = await readFile(path, 'utf8');
+      const retocado = retoques[modulo](codigo);
+      if (retocado === codigo) {
+        throw new Error(`El retoque de ${modulo} no cambió nada: el módulo ya no dice lo que la prueba busca.`);
+      }
+      return { contents: retocado, loader: 'js' };
+    });
+  },
+});
+
+/** El portal armado. `retoques`, solo para pruebas: { 'paginas/jardin.js': codigo => codigo } cambia un módulo al armarlo. */
+export async function arma(retoques = {}) {
   const { outputFiles } = await build({
     entryPoints: [ENTRADA],
     bundle: true,
@@ -42,7 +64,7 @@ export async function arma() {
     charset: 'utf8',
     legalComments: 'none',
     banner: { js: AVISO },
-    plugins: [lasDescargasSonDelSitio, lasTablasLleganHechas],
+    plugins: [conModulosRetocados(retoques), lasDescargasSonDelSitio, lasTablasLleganHechas],
     write: false,
   });
   return outputFiles[0].text;

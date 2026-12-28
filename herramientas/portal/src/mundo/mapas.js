@@ -1,6 +1,7 @@
 /* Los mapas: sus zonas que se tocan, los letreros, el ambiente de cada tierra y el acercamiento al entrar. */
 import { clasico } from '../cuenta/diario.js';
 import { cuentaId } from '../cuenta/sesion.js';
+import TIERRA_DE_JUEGO from '../datos/tierra-de-juego.json' with { type: 'json' };
 import { busca, todos } from '../nucleo/dom.js';
 import { azarDe } from '../nucleo/numeros.js';
 import { CUAL, cuerpo, PAGINA, paginaDeTierra, QUIETO, sinMovimiento, TIERRA } from '../nucleo/pagina.js';
@@ -312,36 +313,6 @@ const AMBIENTE_DE_TIERRA = {
     c: '#5b7fd6',
     amb: 'nubes',
   },
-};
-
-export const TIERRA_DE_JUEGO = {
-  vuelohada: 'isla',
-  memoplaza: 'isla',
-  rebotecoco: 'isla',
-  trineo: 'aurora',
-  patinaje: 'aurora',
-  juguetes: 'aurora',
-  lava: 'caldera',
-  vagoneta: 'caldera',
-  meteoritos: 'caldera',
-  nado: 'coralina',
-  coro: 'coralina',
-  rebotelago: 'coralina',
-  calaveritas: 'cempasuchil',
-  fantasmas: 'cempasuchil',
-  espiritus: 'cempasuchil',
-  guardianes: 'draco',
-  ascenso: 'draco',
-  luciernagas: 'draco',
-  petalos: 'dulce',
-  ritmo: 'dulce',
-  torre: 'dulce',
-  pelota: 'heroes',
-  saltos: 'heroes',
-  coco: 'heroes',
-  memorama: 'oasis',
-  asteroides: 'oasis',
-  dunas: 'oasis',
 };
 
 function tierraDeLaPagina() {

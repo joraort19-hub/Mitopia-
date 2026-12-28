@@ -59,6 +59,11 @@ def dato(nombre: str):
     return json.loads((PAQUETES / 'datos' / (nombre + '.json')).read_text(encoding='utf-8'))
 
 
+def del_portal(nombre: str):
+    """Una tabla de datos con la que se arma portal.js."""
+    return json.loads(lee('herramientas/portal/src/datos/%s.json' % nombre))
+
+
 def medida(relativa: str) -> tuple[int, int]:
     with Image.open(SITIO / relativa) as imagen:
         return imagen.size
@@ -105,8 +110,6 @@ def revisa_escudos() -> None:
     sin_escudo = [info['pagina'] for tierra, info in tierras.items()
                   if 'class="escudo" src="img/escudos/esc-%s-64.webp"' % tierra not in lee(info['pagina'])]
     revisa('escudos: cada mapa lleva su escudo en el encabezado', not sin_escudo, sin_escudo)
-    portal = lee('portal.js')
-    revisa('escudos: portal.js define $escudo una sola vez', portal.count('function $escudo(') == 1 and portal.count('/* escudos */') == 1)
 
 
 def proporcion(relativa: str) -> float:
@@ -115,24 +118,19 @@ def proporcion(relativa: str) -> float:
 
 
 def revisa_muebles() -> None:
-    portal = lee('portal.js')
-    filas = {fila[0]: fila for fila in parches.lee_tabla(portal, 'MB243=')}
-    halos = parches.lee_tabla(portal, 'var FX244=')
-    de_v246 = parches.lee_tabla(portal, 'var ASP=')              # proporción que v24.6 pone encima de la de MB243
+    filas = {fila[0]: fila for fila in del_portal('muebles')}
+    halos = del_portal('resplandores')
     muebles = [info['objeto'] for info in dato('premium').values() if info['objeto'].startswith('m24_')]
     malos = []
     for mueble in muebles:
         dibujo, halo = 'img/objetos/arte/%s.webp' % mueble, 'img/objetos/fx/%s.webp' % mueble
         if not (SITIO / dibujo).is_file() or not (SITIO / halo).is_file():
             malos.append(mueble + ': falta un archivo')
-        elif (abs(proporcion(dibujo) - filas[mueble][7]) > 0.01 or mueble in de_v246 or mueble not in halos
-              or max(medida(dibujo)) > 560):
+        elif mueble not in halos or max(medida(dibujo)) > 560:
             malos.append(mueble)
-    revisa('muebles: los que estrenan dibujo lo tienen, con su resplandor, su proporción en MB243 y su caja en FX244',
-           muebles and not malos, malos[:5])
-    desfasados = [mueble for mueble, aspecto in de_v246.items()
-                  if abs(proporcion('img/objetos/arte/%s.webp' % mueble) - aspecto) > 0.01]
-    revisa('muebles: los de v24.6 que conservan su dibujo conservan también su proporción', not desfasados, desfasados[:5])
+    revisa('muebles: los que estrenan dibujo lo tienen, con su resplandor y su caja', muebles and not malos, malos[:5])
+    desfasados = [mueble for mueble, fila in filas.items() if abs(proporcion('img/objetos/arte/%s.webp' % mueble) - fila[7]) > 0.01]
+    revisa('muebles: el Cuarto conoce la proporción de cada dibujo', filas and not desfasados, desfasados[:5])
     revisa('muebles: la Lámpara medusa, que conserva su dibujo, sigue siendo de techo', filas[LAMPARA][3] == 'techo', filas[LAMPARA])
 
 
@@ -169,10 +167,10 @@ def revisa_el_cierre() -> None:
     portada = lee('index.html')
     revisa('cierre: la noticia sigue en su mes y la portada conserva las 3 más nuevas',
            noticia in lee('heraldo-2026-12.html') and len(re.findall(r'<article class="noticia', portada)) == 3)
-    claves_de_retratos = [int(clave) for clave in re.findall(r'"a(\d+)",a\.species', lee('portal.js'))]
+    clave_de_los_retratos = re.search(r"CLAVE_DE_LOS_RETRATOS = 'a(\d+)'", lee('herramientas/portal/src/version.js'))
     revisa('cierre: el pie dice la versión publicada y la clave de retratos es la de v%s o una posterior' % VERSION,
-           '"v%s"' % version['version'] in lee('portal.js')
-           and max(claves_de_retratos, default=0) >= int(VERSION.replace('.', '')), claves_de_retratos)
+           '"%s"' % version['version'] in lee('portal.js')
+           and clave_de_los_retratos and int(clave_de_los_retratos[1]) >= int(VERSION.replace('.', '')), clave_de_los_retratos)
 
 
 # ---------------------------------------------------------------- navegador
@@ -289,7 +287,7 @@ async def revisa_las_paginas(navegador: Navegador, ancho: int, juego: str) -> No
 
 
 async def revisa_el_cuarto(navegador: Navegador, ancho: int) -> None:
-    zonas = [lugar[3] for lugar in parches.lee_tabla(lee('portal.js'), 'LUG=')]
+    zonas = [lugar[3] for lugar in del_portal('lugares-del-cuarto')]
     en = ' a %d px' % ancho
 
     def con_tres_piezas(partida: dict) -> None:                  # en la partida, un lugar se guarda como su número + 1

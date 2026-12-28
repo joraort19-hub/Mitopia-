@@ -8,13 +8,13 @@ import {
   esNombreValido,
   huellaDeLaClave,
   LLAVE_DE_CUENTAS,
-  TEXTOS_LEGALES,
 } from './cuentas.js';
 import { cuentaId, esperaALaNube, nombreDeCuenta } from './sesion.js';
 import { almacen, almacenDePestana } from '../nucleo/almacen.js';
 import { marcaElAviso } from '../nucleo/direccion.js';
 import { busca, escapa, llena, todos } from '../nucleo/dom.js';
 import { consulta } from '../nucleo/pagina.js';
+import TEXTOS_LEGALES from '../tablas/textos-legales.js';
 
 export function pintaEntrar() {
   let volver = consulta.get('volver') || 'index.html';

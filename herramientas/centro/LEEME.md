@@ -54,7 +54,10 @@ activa un dispositivo y se quedan en el Vault de Supabase.
   mantenimiento, palancas, premio doble, destacados, encuesta. Avisa con el evento `mitopia-mundo`.
 - **`$palanca(nombre, de fábrica)` y `$porDoble(qué)`** (`../portal/src/economia/libro.js`) son el único lugar de donde el portal saca un
   número que JROV puede mover. Los de fábrica están en `datos/palancas.json`.
-- **`MITOPIA_CONTEOS.cuenta(clave)`** (`conteos.js`) es el único que cuenta usos. Las claves válidas las decide el servidor.
+- **`MITOPIA_CONTEOS`** (`conteos.js`) es el único que cuenta usos: `cuenta(clave)`, y `empieza(juego)` y `termina(juego)` para los
+  juegos que no viven en su marco. Las claves válidas las decide el servidor (`mitopia_es_conteo`). Quien juega ve lo que sumó hoy y
+  lo apaga en Ajustes o en el Aviso de privacidad (`../portal/src/cuenta/tus-conteos.js`, la preferencia `conteos`). Lo nuevo de la
+  v28.1 (qué se cuenta, por qué y su SQL) está en `../cimientos/LEEME.md`.
 - **Cada pestaña del Centro vive en su archivo** (`mando-<nombre>.js`) y se apunta en `window.MITOPIA_PANELES`.
 
 ## Tres arreglos de paso
@@ -100,7 +103,7 @@ Heraldo
 
 Salud y conteos
 - Se cuentan dispositivos, no personas, sin nombre, cuenta ni número que los distinga. Si el navegador pide que no lo
-  rastreen, no se cuenta nada. Lo dice Acerca de, en Privacidad.
+  rastreen, o quien juega lo apaga, no se cuenta nada. Lo dice el Aviso de privacidad, sección 3.
 
 Avisos en el celular
 - Grave es acoso o datos personales; máximo 6 avisos por hora. El resumen llega a las 8:00, hora de México.
