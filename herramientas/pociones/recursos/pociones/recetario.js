@@ -145,14 +145,15 @@
 
   /**
    * Quién viene hoy: [{ quien, receta: id, opciones: [ids] }]. Se quejan de algo que se cura con una receta que ya se conocía
-   * ayer, para que la fila no cambie a media jornada. Las opciones que no son traen también las que más se le parecen.
+   * ayer, para que la fila no cambie a media jornada. Las demás opciones también son de las que ya se saben (si no, el mostrador
+   * enseñaría las que faltan por descubrir), con las que más se le parecen.
    */
   function pacientesDe(azar, vecinos, recetas, conocidas) {
     const sabe = recetas.filter((receta) => receta.queja && conocidas.includes(receta.id));
     if (sabe.length < PARA_CONSULTAR) return [];
     const quejas = baraja(azar, sabe).slice(0, PACIENTES);
     return baraja(azar, vecinos).slice(0, PACIENTES).map((quien, turno) => {
-      const receta = quejas[turno], otras = baraja(azar, recetas.filter((una) => una.queja && una.id !== receta.id));
+      const receta = quejas[turno], otras = baraja(azar, sabe.filter((una) => una.id !== receta.id));
       const parecidas = otras.filter((una) => una.clase === receta.clase).slice(0, 2);
       const resto = otras.filter((una) => !parecidas.includes(una)).slice(0, OPCIONES - 1 - parecidas.length);
       return { quien, receta: receta.id, opciones: baraja(azar, [receta, ...parecidas, ...resto]).map(({ id }) => id) };
@@ -162,7 +163,7 @@
   const VECES_PARA_LA_GALA = 3;              // las veces que hay que hacer una poción para que estrene su frasco de gala
 
   const reglas = {
-    CLASES, claseDe, RANGOS, REPUTACION, rangoDe, cuantosCalderos, loQueSeEnfria, pistaGratis, cuadernoAbierto,
+    CLASES, claseDe, RANGOS, ALQUIMISTA, REPUTACION, rangoDe, cuantosCalderos, loQueSeEnfria, pistaGratis, cuadernoAbierto,
     compara, aciertos, recetaQueBusca, DOSIS_A_LO_MAS, dosisDe,
     RITMOS, HORARIO, AL_REVES, TOLERANCIA, YA_ES, SE_PASO, loQueToca, remueve, alSoltar,
     PRECIO_DE_PISTA, PISTAS, PACIENTES, OPCIONES, INTENTOS, PARA_CONSULTAR, PAGA, pacientesDe, VECES_PARA_LA_GALA,

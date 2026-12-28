@@ -39,6 +39,8 @@
     const rango = () => recetario.rangoDe(lee().rep | 0);
     const abierto = (clase) => recetario.cuadernoAbierto(clase, conocidas().length, rango());
     const sirven = () => comunes.filter(({ clase }) => abierto(clase));
+    /** ¿Dura unas horas o unos días? A las de un momento no les sirve medirlas bien. */
+    const seMide = (id) => typeof pociones.ficha(id).dura === 'number';
     const vecesHecha = (id) => (lee().hechas || {})[id] | 0;
 
     /** Donde se apunta lo que no va con ninguna de las pociones de un agua. */
@@ -189,7 +191,7 @@
       const avisos = portal.experiencia(nueva ? EXPERIENCIA.nueva : EXPERIENCIA.otra);
       portal.guarda();
       return {
-        receta, partes, total, dura: mejora.dura, nueva, gala: vecesHecha(receta.id) === recetario.VECES_PARA_LA_GALA,
+        receta, partes, total, dura: seMide(receta.id) ? mejora.dura : 0, nueva, gala: vecesHecha(receta.id) === recetario.VECES_PARA_LA_GALA,
         cuento: nueva && puedeOir(receta.tierra) ? receta.tierra : '', rango: ahora > antes ? recetario.RANGOS[ahora] : null, avisos,
       };
     }
@@ -248,7 +250,7 @@
 
     return {
       EPILOGO, PRESTADO, recetas, comunes, receta: (id) => porId.get(id),
-      laConoce, conocidas, rango, abierto, sirven, vecesHecha, delAgua, nota, confirmado,
+      laConoce, conocidas, rango, abierto, sirven, seMide, vecesHecha, delAgua, nota, confirmado,
       nombreDelFruto, cuantosFrutos, frutos, prestado, impideElTesoro, tesoro, losTesoros, utensilios, conUtensilio, elMejorPara, loQueFalta, aguaViva,
       calderos, hayCaldero, prueba, pendiente, embotella,
       loQueSigue, laPistaEsGratis, pidePista, deLaTierra, completa, yaLoOyo, puedeOir, oye, esNuevo, recibe,

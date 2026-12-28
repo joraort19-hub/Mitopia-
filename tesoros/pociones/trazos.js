@@ -1,5 +1,5 @@
 // Mitopía · pociones: lo que las cuatro páginas dibujan igual: el frasco de una poción, el signo de su clase, el frasquito de
-// agua, los tres renglones de un acertijo y el globo donde habla Doña Ruda.
+// agua, los tres renglones de un acertijo, lo que ya se sabe de él y el globo donde habla Doña Ruda.
 (function (tesoros) {
   'use strict';
 
@@ -28,9 +28,21 @@
 
     const acertijo = ({ acertijo: versos }) => `<p class="po-acertijo">${versos.map((verso) => `<span>${escapa(verso)}</span>`).join('')}</p>`;
 
+    /** Lo que ya se sabe de un acertijo, en una línea; '' si nada. */
+    function apuntes(id) {
+      const tierra = alacena.confirmado(id, 'agua'), fruto = alacena.confirmado(id, 'fruto'), familia = alacena.confirmado(id, 'tesoro');
+      const sabe = [tierra && aguas[tierra].nombre, fruto && alacena.nombreDelFruto(fruto), familia && base.familia(familia).nombre].filter(Boolean);
+      return sabe.length ? `<p class="po-apuntes">Ya sabes: ${escapa(base.enSerie(sabe))}.</p>` : '';
+    }
+
+    /** Qué falta para que se abra un cuaderno. */
+    const cerrado = (clase) => (clase === 'elixir' ?
+      `Se abre cuando seas ${recetario.RANGOS[recetario.ALQUIMISTA].nombre}. Te falta reputación: se gana descubriendo pociones y atendiendo en la <a href="consulta.html">Consulta</a>.` :
+      `Doña Ruda lo abre cuando sepas hacer ${recetario.claseDe(clase).abre} pociones. Ya sabes ${alacena.conocidas().length}.`);
+
     /** Doña Ruda, que habla. `dice` es HTML. */
     const ruda = (dice) => `<div class="po-ruda"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><g fill="#f28a1c" stroke="#9a4a08" stroke-width="1.6"><g id="po-petalo"><circle cx="24" cy="9" r="7"/><circle cx="39" cy="24" r="7"/><circle cx="24" cy="39" r="7"/><circle cx="9" cy="24" r="7"/></g><use href="#po-petalo" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="12" fill="#ffb12e"/><circle cx="24" cy="24" r="6" fill="#ffd45e"/></g></svg><p><b>Doña Ruda</b>${dice}</p></div>`;
 
-    return { signo, frasco, conGala, agua, tesoro, acertijo, ruda };
+    return { signo, frasco, conGala, agua, tesoro, acertijo, apuntes, cerrado, ruda };
   };
 })(window.MITOPIA_TESOROS = window.MITOPIA_TESOROS || {});

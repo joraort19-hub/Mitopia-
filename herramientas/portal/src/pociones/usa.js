@@ -130,5 +130,5 @@ export function usaLaPocion(datos) {
   if (suyo.usos.d !== claveDelDia()) suyo.usos = { d: claveDelDia(), l: [] };
   suyo.usos.l.push(id);
   suyo.usadas = (suyo.usadas | 0) + 1;
-  return [`${nombre}: ${cuenta}`, 0, null, { sorbo: id }];
+  return [`${nombre}. ${cuenta}`, 0, null, { sorbo: id }];
 }

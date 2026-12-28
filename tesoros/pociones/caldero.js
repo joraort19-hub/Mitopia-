@@ -194,12 +194,6 @@
 
     // ------------------------------------------------------------ los cuadernos
 
-    /** Lo que ya se sabe de un acertijo, en una línea. */
-    function apuntes(id) {
-      const agua = alacena.confirmado(id, 'agua'), fruto = alacena.confirmado(id, 'fruto'), familia = alacena.confirmado(id, 'tesoro');
-      const sabe = [agua && aguas[agua].nombre, fruto && alacena.nombreDelFruto(fruto), familia && base.familia(familia).nombre].filter(Boolean);
-      return sabe.length ? `<p class="po-apuntes">Ya sabes: ${escapa(base.enSerie(sabe))}.</p>` : '';
-    }
     /** Lo que falta para volver a hacer una que ya se sabe, con dónde se consigue. */
     function leFalta(receta) {
       const falta = alacena.loQueFalta(receta), donde = {
@@ -213,18 +207,16 @@
         const listo = !alacena.loQueFalta(receta).length;
         return `<li class="po-hoja${elegida ? ' elegida' : ''}">${trazos.frasco(id, 72, { velado: !sabe })}<div><b class="ts-nombre">${escapa(receta.nombre)}</b><p>${escapa(receta.hace)}</p>${listo ? '<p class="po-hay">Tienes todo para hacerlo.</p>' : ''}</div><button type="button" class="chico po-busca" data-id="${id}"${elegida ? ' disabled' : ''}>${elegida ? 'En la mesa' : 'Ver qué pide'}</button></li>`;
       }
-      return `<li class="po-hoja${elegida ? ' elegida' : ''}">${trazos.frasco(id, 72, { velado: !sabe, gala: trazos.conGala(id) })}<div>${sabe ? `<b class="ts-nombre">${escapa(receta.nombre)}</b><p>${escapa(receta.hace)}</p>${dosis ? `<p class="po-dosis">Tienes ${dosis === 1 ? 'una dosis' : `${dosis} dosis`}.</p>` : ''}${leFalta(receta)}` : trazos.acertijo(receta) + apuntes(id)}</div>` +
+      return `<li class="po-hoja${elegida ? ' elegida' : ''}">${trazos.frasco(id, 72, { velado: !sabe, gala: trazos.conGala(id) })}<div>${sabe ? `<b class="ts-nombre">${escapa(receta.nombre)}</b><p>${escapa(receta.hace)}</p>${dosis ? `<p class="po-dosis">Tienes ${dosis === 1 ? 'una dosis' : `${dosis} dosis`}.</p>` : ''}${leFalta(receta)}` : trazos.acertijo(receta) + trazos.apuntes(id)}</div>` +
         `<button type="button" class="chico po-busca" data-id="${id}"${elegida ? ' disabled' : ''}>${elegida ? 'En la mesa' : sabe ? 'Hacer otra' : 'Buscarla'}</button></li>`;
     }
     function pintaCuadernos() {
-      const sabe = alacena.conocidas().length, clase = claseDe(cuaderno), abierto = alacena.abierto(cuaderno);
+      const clase = claseDe(cuaderno), abierto = alacena.abierto(cuaderno);
       const suyas = alacena.recetas.filter((receta) => receta.clase === cuaderno), cuantas = (clave) => alacena.conocidas().filter((receta) => receta.clase === clave).length;
-      const cerrado = cuaderno === 'elixir' ? `Se abre cuando seas ${recetario.RANGOS[2].nombre}. Te falta reputación: se gana descubriendo pociones y atendiendo en la <a href="consulta.html">Consulta</a>.` :
-        `Doña Ruda lo abre cuando sepas hacer ${clase.abre} pociones. Ya sabes ${sabe}.`;
       enCuadernos.innerHTML = `<div class="caja"><h2>Los cuadernos de Doña Ruda</h2><div class="in"><div class="po-lomos" role="tablist" aria-label="Cuadernos">${CLASES.map(({ clave, plural }) => {
         const esta = clave === cuaderno, suya = alacena.abierto(clave);
         return `<button type="button" role="tab" class="po-lomo${suya ? '' : ' cerrado'}" id="po-lomo-${clave}" aria-controls="po-hojas" aria-selected="${esta}" tabindex="${esta ? 0 : -1}" data-clase="${clave}" style="--clase:${claseDe(clave).color}">${trazos.signo(clave, 22)}<span>${plural}</span><small>${suya ? `${cuantas(clave)} de ${alacena.recetas.filter((receta) => receta.clase === clave).length}` : 'Cerrado'}</small></button>`;
-      }).join('')}</div><div id="po-hojas" role="tabpanel" aria-labelledby="po-lomo-${cuaderno}"><p class="ts-nota">${clase.plural}: ${clase.para}.</p>${abierto ? `<ul class="po-hojas">${suyas.map(hoja).join('')}</ul>` : `<p class="ts-vacio">${cerrado}</p>`}</div></div></div>`;
+      }).join('')}</div><div id="po-hojas" role="tabpanel" aria-labelledby="po-lomo-${cuaderno}"><p class="ts-nota">${clase.plural}: ${clase.para}.</p>${abierto ? `<ul class="po-hojas">${suyas.map(hoja).join('')}</ul>` : `<p class="ts-vacio">${trazos.cerrado(cuaderno)}</p>`}</div></div></div>`;
     }
 
     // ------------------------------------------------------------ el caldero contesta

@@ -187,3 +187,120 @@ button.po-lomo.cerrado{background:#6b6272}
   .po-fila em{grid-column:2;justify-self:start}
 }
 @media (prefers-reduced-motion:reduce){.olla-fuego,.olla-luz,.olla-reflejo,.salpica,.po-flecha,.po-sale:before,.po-sale .po-frasco,.po-senales li{animation:none}}
+
+/* ---------- el Pocionario: el mueble de la Botica ---------- */
+.po-cuentas{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--e1) var(--e4);margin:0 0 var(--e3);padding:0;font:var(--t2) var(--sans);color:var(--texto)}
+.po-cuentas b{font:600 var(--t4) var(--red);color:var(--titulo,#20286f)}
+.po-mueble{display:grid;grid-template-columns:1fr 1fr;gap:var(--e4) var(--e3);padding:var(--e3);margin:0 0 var(--e4);background:repeating-linear-gradient(90deg,#0000 0 118px,#0003 118px 120px),linear-gradient(#5b3520,#3a2016);border:8px solid var(--po-madera);border-radius:18px 18px 8px 8px;box-shadow:inset 0 0 0 2px #8a5a34,inset 0 10px 30px #0009}
+.po-repisa{display:grid;grid-template-rows:auto 1fr auto;min-width:0;color:var(--po-crema)}
+.po-repisa.de-elixires,.po-repisa:last-child{grid-column:1/-1}
+.po-repisa header{display:flex;align-items:center;gap:var(--e2);min-height:38px}
+.po-repisa h2{flex:1;margin:0;font:600 var(--t3) var(--red);color:#ffd98a}
+.po-repisa header .po-signo{color:#ffd98a}
+.po-repisa header small{font:600 var(--t2) var(--sans);color:var(--po-crema)}
+.po-repisa ul{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:var(--e2) 0 0;background:linear-gradient(#1d100b,#2f1a11);border-radius:8px 8px 4px 4px;box-shadow:inset 0 8px 16px #000a;overflow:hidden}
+.po-repisa li{display:grid}
+button.po-lugar{display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:end;min-width:0;padding:0;background:none;border:0;border-radius:0;color:var(--po-crema);text-align:center}
+button.po-lugar:hover{background:#ffffff14;color:#fff}
+button.po-lugar:focus-visible{outline:3px solid #ffd23f;outline-offset:-1px}
+.po-lugar .po-frasco{width:100%;max-width:84px;height:auto;aspect-ratio:1;filter:drop-shadow(0 4px 3px #000a)}
+.de-elixires .po-lugar .po-frasco{max-width:110px}
+.po-lugar .po-frasco.velado{filter:brightness(0) invert(.72) sepia(.5) opacity(.42)}
+/* El frasco se para en la tabla, y abajo va su etiqueta. */
+.po-lugar span{box-sizing:border-box;width:100%;min-height:calc(3.6em + 22px);padding:var(--e1) 3px;border-top:11px solid #a06a39;background:#2b1812;box-shadow:inset 0 3px 0 #6d4123;font:600 var(--t1)/1.2 var(--sans);overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.de-elixires .po-lugar span{min-height:calc(2.4em + 22px)}
+.po-lugar.falta span{color:#cdb497;font-weight:400}
+.po-bajo{display:grid;align-content:start;min-height:44px;padding:var(--e2) 0 0;font:var(--t2)/1.4 var(--sans)}
+.po-bajo p{margin:0;color:#e9d3b0}
+.po-bajo button{justify-self:start;min-height:40px}
+.po-frascos{display:flex;align-items:end;justify-content:center;gap:var(--e3)}
+.po-cual{display:flex;align-items:center;justify-content:center;gap:var(--e1);margin:var(--e2) 0;font:600 var(--t2) var(--red);color:var(--clase)}
+.po-hace{font:var(--t3)/1.5 var(--sans);text-align:center;text-wrap:pretty;margin:0 0 var(--e3)}
+.po-porque{font:var(--t3)/1.5 var(--comic);color:#6b4724;text-align:center;margin:0 0 var(--e3)}
+.po-lleva{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--e2);margin:0 0 var(--e3);padding:0}
+.po-lleva li{flex:1 1 0;display:grid;justify-items:center;align-content:start;gap:var(--e1);min-width:96px;padding:var(--e2);background:#fff6e3;border-radius:12px;text-align:center;font:var(--t2)/1.3 var(--sans);color:var(--po-letra)}
+.po-familia{width:44px;height:44px}
+.po-pie{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--e2);margin:0}
+.po-pie>*{min-height:44px;display:inline-grid;place-items:center;box-sizing:border-box}
+.po-ventana-ficha .po-acertijo{text-align:center;font-size:var(--t4);margin-bottom:var(--e2)}
+.po-ventana-ficha .po-apuntes{text-align:center;color:#1d6b2a;font-weight:700}
+.po-ventana-ficha .ts-nota{text-align:center}
+
+/* ---------- el Botiquín ---------- */
+.po-activas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:var(--e3)}
+.po-activa{position:relative;display:grid;grid-template-columns:72px 1fr;gap:var(--e3);align-items:center;padding:var(--e2) var(--e3);background:linear-gradient(120deg,#fff4d6,#fdeef6);border:2px solid var(--po-flor);border-radius:16px}
+.po-activa .po-de{position:absolute;left:-4px;bottom:-4px;z-index:1;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--po-flor);overflow:hidden}
+.po-de img{width:100%;height:100%;object-fit:contain}
+.po-activa p{margin:2px 0 var(--e1);font:var(--t2)/1.4 var(--sans)}
+.po-activa small{font:600 var(--t1) var(--sans);color:#7a3f05}
+.po-queda{display:block;height:10px;margin-bottom:2px;background:#fff;border:2px solid #e0b98a;border-radius:6px;overflow:hidden}
+.po-queda i{display:block;height:100%;background:linear-gradient(90deg,#f28a1c,#ffd23f)}
+.po-kiko ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--e2)}
+.po-kiko li{display:grid;justify-items:center;align-content:start;gap:2px;text-align:center;font:var(--t1)/1.3 var(--sans)}
+.po-kiko small{color:#5b4a3c}
+.po-dosis-listas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:var(--e3)}
+.po-dosis-lista{display:grid;grid-template-columns:96px 1fr;gap:var(--e3);align-items:start;padding:var(--e3) var(--e3) var(--e3) var(--e2);background:#fffaf0;border:2px solid #e3cfa6;border-radius:16px;scroll-margin:92px}
+.po-dosis-lista.pedida{border-color:var(--po-flor);box-shadow:0 0 0 3px #ffd98a}
+.po-dosis-lista>div,.po-activa>div{display:grid;justify-items:start;min-width:0}
+.po-activa>div{justify-items:stretch}
+.po-dosis-lista .ts-nombre,.po-activa .ts-nombre{font:600 var(--t3) var(--red);color:var(--titulo,#20286f)}
+.po-dosis-lista small{font:var(--t1)/1.4 var(--sans);color:#5b4a3c}
+.po-dosis-lista p{margin:var(--e1) 0 var(--e2);font:var(--t2)/1.45 var(--sans)}
+.po-dosis-lista .po-espera{margin:0;color:#8a4a08;font-weight:600}
+.po-usa{min-height:44px;min-width:112px}
+
+/* ---------- la Consulta ---------- */
+.po-espera-turno{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e2);margin:0 0 var(--e3);padding:0}
+.po-espera-turno li{display:grid;grid-template-columns:48px 1fr;gap:var(--e2);align-items:center;padding:var(--e1) var(--e2);background:#fff;border:2px solid var(--borde2);border-radius:14px;font:600 var(--t2) var(--red);color:var(--titulo,#20286f)}
+.po-espera-turno img{width:48px;height:48px;object-fit:contain}
+.po-espera-turno small{display:block;font:var(--t1) var(--sans);color:#5b4a3c}
+.po-espera-turno .toca{border-color:var(--po-flor);background:#fff4d6}
+.po-espera-turno .curado{border-color:#8fd3a0;background:#e7f9ec}
+.po-escena.po-mostrador{display:block;padding:0}
+.po-paciente{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:end;gap:var(--e3);padding:var(--e4) var(--e4) 0}
+.po-vecino{display:block;width:100%;height:260px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 8px 10px #000a)}
+.po-vecino.brinca{animation:po-brinca .5s cubic-bezier(.3,1.6,.5,1) 2}
+.po-vecino.niega{animation:po-niega .28s ease-in-out 3}
+@keyframes po-brinca{40%{transform:translateY(-26px) scale(1.04)}}
+@keyframes po-niega{25%{transform:translateX(-9px) rotate(-2deg)}75%{transform:translateX(9px) rotate(2deg)}}
+.po-dice-vecino{position:relative;align-self:center;padding:var(--e3);background:#fff;border:3px solid var(--po-roble);border-radius:20px;color:var(--texto)}
+.po-dice-vecino:before{content:"";position:absolute;left:-13px;bottom:34px;width:20px;height:20px;background:#fff;border:solid var(--po-roble);border-width:0 0 3px 3px;transform:rotate(45deg)}
+.po-dice-vecino b{font:600 var(--t2) var(--red);color:#8a4a08}
+.po-dice-vecino p{margin:var(--e1) 0 0;font:var(--t4)/1.45 var(--comic);text-wrap:pretty}
+/* El mostrador de madera, donde esperan los frascos. */
+.po-mesa{padding:var(--e3);background:linear-gradient(#a86f3d 0 10px,#6d4123 10px 14px,#83532f 14px);border-top:3px solid #d9a45e;text-align:center}
+.po-mesa .po-pregunta{margin:var(--e1) 0 var(--e2);font:600 var(--t3)/1.45 var(--sans);color:#fff}
+.po-mesa .po-pregunta b{display:block;font:600 var(--t4) var(--red);color:#ffe2a6}
+.po-mesa ul{list-style:none;display:flex;justify-content:center;gap:var(--e2);margin:0 0 var(--e2);padding:0}
+.po-mesa li{flex:0 1 132px;display:grid;min-width:0}
+button.po-frasco-mesa{display:grid;justify-items:center;align-content:start;gap:var(--e1);min-width:0;padding:var(--e2) var(--e1);background:#fff6e3;border:3px solid #d9a45e;border-radius:14px;color:var(--po-letra);text-shadow:none;box-shadow:0 5px 0 #0004}
+button.po-frasco-mesa:hover{background:#fffdf6;border-color:#ffd23f;filter:none;color:var(--po-letra)}
+button.po-frasco-mesa:disabled{opacity:1;filter:none;background:#e6d3b1;color:#5b4a3c;box-shadow:none}
+.po-frasco-mesa span{font:600 var(--t2)/1.2 var(--red);overflow-wrap:break-word}
+.po-frasco-mesa .po-frasco{width:84px;max-width:100%;height:auto;aspect-ratio:1}
+.po-frasco-mesa.no .po-frasco{opacity:.4}
+button.po-frasco-mesa.si,button.po-frasco-mesa.si:disabled{background:#e7f9ec;border-color:#7fe08a;color:#1d5a2a}
+.po-gano{max-width:640px;margin:var(--e2) auto;padding:var(--e2) var(--e3);background:#e7f9ec;border-radius:12px;color:#1d5a2a;font:600 var(--t2)/1.5 var(--sans)}
+.po-gano.po-otra-vez{background:#f0e4d0;color:#6b3417}
+.po-pasa{min-height:48px;min-width:220px}
+
+@media (max-width:900px){
+  .po-mueble{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .po-mueble{padding:var(--e2);border-width:5px;gap:var(--e4)}
+  .po-bajo button,.po-pie>*{min-height:44px}
+  .po-activas,.po-dosis-listas{grid-template-columns:1fr}
+  .po-dosis-lista{grid-template-columns:80px 1fr;gap:var(--e2)}
+  .po-dosis-lista>.po-frasco{width:80px;height:80px}
+  .po-espera-turno li{grid-template-columns:1fr;justify-items:center;text-align:center;padding:var(--e1)}
+  .po-paciente{grid-template-columns:1fr;padding:var(--e3) var(--e2) 0;gap:var(--e3)}
+  .po-dice-vecino{order:-1}
+  .po-dice-vecino:before{left:50%;bottom:-12px;margin-left:-10px;border-width:0 3px 3px 0}
+  .po-dice-vecino p{font-size:var(--t3)}
+  .po-vecino{height:190px}
+  .po-mesa{padding:var(--e3) var(--e2)}
+  .po-mesa ul{flex-wrap:wrap}
+  .po-mesa li{flex:0 0 calc(33.33% - var(--e2))}
+}
+@media (prefers-reduced-motion:reduce){.po-vecino{animation:none!important}}

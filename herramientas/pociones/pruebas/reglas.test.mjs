@@ -122,18 +122,21 @@ test('los cuadernos se abren descubriendo, y siempre alcanza para abrir el sigui
   igual([0, 7, 8, 30, 90, 500].map(R.rangoDe), [0, 0, 1, 2, 3, 4]);
 });
 
-test('la consulta: hasta tres pacientes con quejas distintas, y la buena siempre está entre las cinco', () => {
-  const vecinos = Array.from({ length: 41 }, (_, lugar) => `r-${lugar}`), conocidas = ['raiz', 'carta', 'bolsillo', 'bano'];
-  for (let dia = 1; dia < 200; dia++) {
-    const fila = R.pacientesDe(azarFijo(dia), vecinos, RECETAS, conocidas);
-    assert.equal(fila.length, 3);
-    assert.equal(new Set(fila.map(({ quien }) => quien)).size, 3);
-    assert.equal(new Set(fila.map(({ receta }) => receta)).size, 3);
-    for (const { receta, opciones } of fila) {
-      assert.ok(conocidas.includes(receta) && opciones.includes(receta));
-      assert.equal(new Set(opciones).size, R.OPCIONES);
+test('la consulta: hasta tres pacientes con quejas distintas, y solo se ofrecen pociones que ya se saben hacer', () => {
+  const vecinos = Array.from({ length: 41 }, (_, lugar) => `r-${lugar}`), deTodas = RECETAS.filter(({ queja }) => queja).map(({ id }) => id);
+  for (const conocidas of [['raiz', 'carta', 'bolsillo'], ['raiz', 'carta', 'bolsillo', 'bano'], deTodas]) {
+    for (let dia = 1; dia < 200; dia++) {
+      const fila = R.pacientesDe(azarFijo(dia), vecinos, RECETAS, conocidas);
+      assert.equal(fila.length, 3);
+      assert.equal(new Set(fila.map(({ quien }) => quien)).size, 3);
+      assert.equal(new Set(fila.map(({ receta }) => receta)).size, 3);
+      for (const { receta, opciones } of fila) {
+        assert.ok(opciones.includes(receta) && opciones.every((id) => conocidas.includes(id)));
+        assert.equal(new Set(opciones).size, Math.min(R.OPCIONES, conocidas.length));
+      }
     }
   }
+  const conocidas = ['raiz', 'carta', 'bolsillo', 'bano'];
   igual(R.pacientesDe(azarFijo(1), vecinos, RECETAS, ['raiz', 'carta']), []);
   igual(R.pacientesDe(azarFijo(5), vecinos, RECETAS, conocidas), R.pacientesDe(azarFijo(5), vecinos, RECETAS, conocidas));
 });
