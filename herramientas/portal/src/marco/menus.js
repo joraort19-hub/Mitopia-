@@ -20,7 +20,6 @@ export function ponLasMigas() {
         'isla.html': 'Centro de Mitopía',
         'boutique.html': 'Tienda de Magia',
         'juegos.html': 'Juegos',
-        'regiones.html': 'Tierras',
         'comedor.html': 'Comedor',
       }[atributo] || '';
     busca('.titulo-pag').insertAdjacentHTML(
@@ -128,7 +127,7 @@ export function centraIrA(tira) {
 
 /* Las pestañas de la barra de abajo, en orden: a dónde lleva, su icono, su nombre y los tipos de página donde queda
    encendida. La última abre el menú completo. */
-function pestanasDeAbajo(hayCuenta) {
+export function pestanasDeAbajo(hayCuenta) {
   const inicio = {
     va: 'index.html',
     icono: 'isla',

@@ -57,7 +57,6 @@ export const PAGINAS_SIN_CUENTA = {
   reabastecimiento: 1,
   calculadora: 1,
   buscar: 1,
-  regiones: 1,
   mapa: 1,
   tiendas: 1,
   puesto: 1,

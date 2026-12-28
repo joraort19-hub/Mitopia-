@@ -41,7 +41,7 @@ export function hayBazar() {
    tierra, tendero, pagina, forma, vende: { giro: "id id id" }, juego } } }. Tipos: com, acc, pin y pz (piezas del cuarto).
    De los accesorios, los de fuente «t:…» rotan cada día y los de fuente «z» son legendarios; los demás están siempre.
    `mundo`: { tabla, catalogo(), pieza(id), tierra(id), azar(semilla), dia(), turno(), bazarAbierto(), comprado(tienda, id) }. */
-function surtidoDe(mundo) {
+export function surtidoDe(mundo) {
   const PIEZAS = {
     com: 12,
     pin: 3,

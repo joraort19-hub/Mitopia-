@@ -25,7 +25,7 @@ import { MUDANZA } from './guion-de-la-mudanza.js';
    { que: "final" } · { que: "festejo", paso, sigue } · { que: "paso", paso, enSuLugar }.
    `guia` es clasico.m236.guia, `pagina` el tipo de página (data-pagina) y `festejados` hasta qué paso ya se
    festejó (loMirado(partida).festejo). */
-function mudanzaQueToca(guia, pagina, festejados) {
+export function mudanzaQueToca(guia, pagina, festejados) {
   if (!guia || guia.vet || MUDANZA.SIN_TARJETA.indexOf(pagina) >= 0) return null;
   if (guia.fin)
     return guia.mud && !guia.cierre
@@ -71,7 +71,7 @@ function mudanzaHayTesoros() {
 }
 
 /* Entrega el regalo del final en la partida y dice cuál fue: "mochila", "mueble" o "" si ya lo tenía. */
-function mudanzaRegala(partida, hayTesoros) {
+export function mudanzaRegala(partida, hayTesoros) {
   const regalos = MUDANZA.REGALOS;
   if (hayTesoros) return da(partida, regalos.mochila.objeto) ? 'mochila' : '';
   const cuarto = (partida.clasico.cuarto ||= {});

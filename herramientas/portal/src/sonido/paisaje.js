@@ -19,7 +19,7 @@ import { consulta, CUAL, PAGINA, TIERRA, TIERRAS } from '../nucleo/pagina.js';
 import { sonido } from './efectos.js';
 
 /* El ambiente de cada mapa, por su tierra. */
-const AMBIENTE_DEL_MAPA = {
+export const AMBIENTE_DEL_MAPA = {
   central: 'mar',
   isla: 'bosque',
   aurora: 'nevada',
@@ -33,7 +33,7 @@ const AMBIENTE_DEL_MAPA = {
 };
 
 /* El ambiente de cada edificio, por el tipo de su página. Los platillos gigantes comparten tipo: van con su nombre. */
-const AMBIENTE_DE_LA_PAGINA = {
+export const AMBIENTE_DE_LA_PAGINA = {
   bosque: 'arbol donaciones jardin mirador',
   agua: 'diarias fuente regalo',
   horno: 'pastel platillo:pan',
@@ -54,7 +54,7 @@ const AMBIENTE_DE_LA_PAGINA = {
 };
 
 /* Los lugares de las tierras que no suenan como su página: el salón de juegos de las Grutas de hielo es una cueva. */
-const AMBIENTE_DEL_LUGAR = {
+export const AMBIENTE_DEL_LUGAR = {
   agua: 'isla-orilla-del-rio isla-rio oasis-puente-de-las-palmeras',
   cocina: 'caldera-fonda-del-fogon cempasuchil-botica-de-pociones',
   costura: 'aurora-ropa-de-invierno caldera-sastreria-de-tuercas',
@@ -76,7 +76,7 @@ const AMBIENTE_DEL_LUGAR = {
    por la que pasó el jugador.
    Devuelve { tierra, sitio, ambiente }, con el ambiente vacío si la página no es un lugar, o null si el sonido de esa
    página lo lleva el juego. */
-function paisajeDe(pagina, muestra, deLaPagina, lugar, tierras, recordada) {
+export function paisajeDe(pagina, muestra, deLaPagina, lugar, tierras, recordada) {
   const LO_LLEVA_EL_JUEGO = {
     juego: 1,
     aventura: 1,

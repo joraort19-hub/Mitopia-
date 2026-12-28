@@ -13,7 +13,7 @@ import { busca, escapa, todos } from '../nucleo/dom.js';
 import { DATOS, TIERRAS } from '../nucleo/pagina.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
 
-const DISCOS = {
+export const DISCOS = {
   isla: 'Hojas del Gran Árbol',
   aurora: 'Campanas sobre la nieve',
   caldera: 'La máquina no duerme',
@@ -28,7 +28,7 @@ const DISCOS = {
 
 /* Los juegos de cada disco y los que al jugador le faltan, sin página: se prueba suelto.
    juegos: los del sitio ({ trineo: ["Trineo veloz", "aurora"] }). marcas: los récords del jugador ({ trineo: … }). */
-function discosDe(juegos, marcas) {
+export function discosDe(juegos, marcas) {
   const DEL_MUNDO = 'tablero';
   const DE_TODAS = 'escalada'; // el Gran Tablero recorre el mundo y la Escalada mezcla todos los juegos
   const deCual = juego => (juego === DEL_MUNDO ? 'central' : juego === DE_TODAS ? '' : juegos[juego][1]);

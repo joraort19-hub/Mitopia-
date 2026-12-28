@@ -63,7 +63,7 @@ export function avisaYa(icono, titulo, texto) {
    Mientras hay una ventana abierta (una carta, un premio, el menú) o un duelo a la mitad, nada sale y ningún reloj corre. */
 
 /* Cuánto dura a la vista un texto para que dé tiempo de leerlo, en milisegundos. */
-function tiempoDeLectura(texto) {
+export function tiempoDeLectura(texto) {
   const MINIMO = 6500;
   const MAXIMO = 14000;
   const SALUDO = 4000;
@@ -422,7 +422,7 @@ export function rincon() {
 
 /* Los premios y las noticias de tu partida que todavía no has leído. Pasan de una página a otra: si te vas antes de que
    salgan (había una carta abierta, o tocaste otro enlace), salen en la siguiente. */
-function porLeer() {
+export function porLeer() {
   if (porLeer.unico) return porLeer.unico;
   const LLAVE = 'mitopia_por_leer';
   let lista = [];
@@ -469,7 +469,7 @@ function porLeer() {
 
 /* Cómo se reparten en tarjetas. Lo que solo se dice una vez (`sola`: un encargo terminado, una especie nueva) sale
    siempre completo; los premios del día, que después se ven en los logros, salen los primeros y el resto en un renglón. */
-function repartePremios(lista, cuantas) {
+export function repartePremios(lista, cuantas) {
   const solas = lista.filter(uno => uno.sola);
   const premios = lista.filter(uno => !uno.sola);
   const caben = premios.length > cuantas + 1 ? cuantas : premios.length;

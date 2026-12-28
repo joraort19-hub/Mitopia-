@@ -31,7 +31,7 @@ export function pintaAventura() {
    niveles: [{ pide }], en orden; `pide` son las estrellas de la tierra que abren ese nivel.
    premios: { porEstrella, porGuardian }, en Mitopuntos.
    `ganadas` es siempre la lista de las mejores estrellas de cada nivel, en orden. */
-function aventuraAvance(niveles, premios) {
+export function aventuraAvance(niveles, premios) {
   const ESTRELLAS_POR_NIVEL = 3;
   function numeros() {
     return niveles.map((nivel, indice) => indice + 1);

@@ -99,10 +99,8 @@ export function tesorosHistoria(id) {
   };
 }
 
-/* El valor de una pieza con lo que ha vivido. El portal lo usa en tu tienda: el precio que propone y qué tan pronto
-   se vende. Solo cambia el de los accesorios con marcas; todo lo demás vale lo de siempre. Las marcas son de un solo
-   ejemplar: mientras tengas dos iguales no se sabe cuál es cuál, y los dos valen lo de catálogo. */
-/* Las marcas de una pieza (añejada, bitácora, descanso) son de ese ejemplar: se van con él cuando sale de tus manos. */
+/* Las marcas de una pieza (añejada, bitácora, descanso) son de ese ejemplar: se van con él cuando sale de tus manos.
+   Se limpia al leer la partida, que es cuando tu tienda vende: antes de que una compra traiga otro ejemplar. */
 export function tesorosLimpia() {
   const mio = partida && partida.clasico && partida.clasico.tesoros;
   if (!mio) return;
@@ -111,7 +109,6 @@ export function tesorosLimpia() {
   });
 }
 
-/* Se limpia al leer la partida, que es cuando tu tienda vende: antes de que una compra traiga otro ejemplar. */
 /* Lo que la maleta le dejó al Mitpet para cuando vuelva (lo llama el regreso de las expediciones): `animo` trae
    cuánto sube cada necesidad, por ejemplo { f: 20, e: 30 }. */
 export function tesorosAlVolver(criatura, expedicion) {
@@ -126,7 +123,7 @@ export function tesorosAlVolver(criatura, expedicion) {
 /* Cobra un premio que se puede ganar todos los días en un juego de los tesoros (hoy, las victorias repetidas del
    Duelo). Son Mitopuntos de juego, así que entran al medidor del día como los de cualquier partida: se paga lo que
    quepa, y en un día de premio doble, el doble. Devuelve cuánto se pagó. El medidor no reparte aquí experiencia: cada juego de los tesoros da la suya. */
-function tesorosCobraDelDia(juego, premio) {
+export function tesorosCobraDelDia(juego, premio) {
   const cuentas = medidorCuentas({
     tope: topeDelDia(),
     experienciaPorPartida: 0,

@@ -94,12 +94,12 @@ const MARCO = {
 };
 
 /* La clave de un retrato del marco: de quién es, con qué cara y de qué tamaño. */
-function marcoClave(criatura, gesto, lado) {
+export function marcoClave(criatura, gesto, lado) {
   return `${criatura}|${gesto || ''}|${lado}`;
 }
 
 /* Lo que distingue a una criatura de otra a la vista: todo menos sus necesidades, que cambian a cada rato. */
-function marcoFirma(criatura) {
+export function marcoFirma(criatura) {
   return criatura ? JSON.stringify(criatura, (campo, valor) => (campo === 'needs' ? undefined : valor)) : '';
 }
 
@@ -283,7 +283,7 @@ export function marcoFijo() {
 
 /* De una dirección, la página que hay que preparar: su dirección sin consulta ni ancla, o "" si no es una página de
    esta misma carpeta, si pide una acción o si es la página donde ya estás. `aqui` es la dirección actual. */
-function paginaPorPreparar(direccion, aqui) {
+export function paginaPorPreparar(direccion, aqui) {
   let destino;
   let actual;
   try {
@@ -300,7 +300,7 @@ function paginaPorPreparar(direccion, aqui) {
 }
 
 /* ¿Tocar este enlace lleva a otra página de Mitopía en esta misma pestaña? `aqui` es la dirección actual. */
-function enlaceQueLleva(enlace, aqui) {
+export function enlaceQueLleva(enlace, aqui) {
   let destino;
   let actual;
   if (enlace.target === '_blank' || enlace.hasAttribute('download')) return false;

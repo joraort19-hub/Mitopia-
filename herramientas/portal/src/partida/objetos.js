@@ -26,6 +26,8 @@ export function nombreDe(cosa) {
   }
 }
 
+/* Lo que vale una cosa, en Mitopuntos. Un accesorio con marcas (añejado, con bitácora) vale más por lo que ha vivido. Las
+   marcas son de un solo ejemplar: con dos iguales no se sabe cuál es cuál, y los dos valen lo de catálogo. */
 export function valorDe(clave) {
   const cosa = queEs(clave);
   const valor = cosa.r ? Math.max(1000, cosa.t === 'acc' ? cosa.r[2] : cosa.t === 'com' ? cosa.r[5] : cosa.r[1]) : 1000;

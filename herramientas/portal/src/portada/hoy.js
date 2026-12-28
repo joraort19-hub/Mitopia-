@@ -34,7 +34,7 @@ function hoyMiles(numero) {
 }
 
 /* «35 min», «2 h 10 min», «1 día y 3 h»: cuánto falta, dicho corto. */
-function hoyFalta(milisegundos) {
+export function hoyFalta(milisegundos) {
   const minutos = Math.max(1, Math.ceil(milisegundos / TARJETAS_DE_HOY.UN_MINUTO));
   const horas = Math.floor(minutos / 60);
   const dias = Math.floor(horas / 24);
@@ -44,7 +44,7 @@ function hoyFalta(milisegundos) {
 }
 
 /* «de Aldea Aurora», «del Centro de Mitopía». */
-function hoyDe(nombre) {
+export function hoyDe(nombre) {
   return MITOPIA_VOZ.lugar('de', nombre);
 }
 
@@ -67,7 +67,7 @@ function hoyEnLista(cosas) {
      tierras      { tierra: nombre }
      companera    el nombre de tu Mitpet, o ""
    Devuelve { volvio, espera, sigue }; cada una es { que, icono, rotulo, titulo, detalle, pagina }. */
-function hoyTarjetas(partida, ahora) {
+export function hoyTarjetas(partida, ahora) {
   function tarjeta(que, icono, rotulo, titulo, detalle, pagina) {
     return {
       que: que,
@@ -257,7 +257,7 @@ function hoyTarjetas(partida, ahora) {
 }
 
 /* Cómo saluda tu Mitpet según su ánimo: { titulo, dice, boton, pagina }. `falta` es lo que le hace falta, en palabras. */
-function hoySaludo(nombre, animo, falta, deViaje) {
+export function hoySaludo(nombre, animo, falta, deViaje) {
   if (deViaje) {
     return {
       titulo: `${nombre} anda de expedición`,
@@ -451,7 +451,7 @@ const AVISOS_DE_LA_APP = {
 
 /* Lo que va a estar listo y cuándo, sin página: [{ cuando, titulo, texto, pagina }], lo más próximo primero.
    `partida` es la misma que usa hoyTarjetas. Lo que ya está listo no entra: eso lo dice la portada. */
-function avisosPendientes(partida, ahora) {
+export function avisosPendientes(partida, ahora) {
   const pendientes = [];
   partida.viajes.forEach(viaje => {
     if (viaje.vuelve <= ahora) return;
