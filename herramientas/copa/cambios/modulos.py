@@ -7,7 +7,6 @@
  4. Deja al día ``portal/src/datos/copa.json``: lo que de la Copa hace falta en todas las páginas (fechas, torneos, premios y
     el programa de los duelos en vivo). Si cambió, hay que volver a armar el portal.
 """
-import json
 import os
 
 from comun import parches
@@ -40,7 +39,7 @@ def los_diez() -> str:
 
 def la_tabla_del_portal() -> str:
     tabla = {**dato('copa'), 'programa': dato('programa'), 'diez': [{parte: uno[parte] for parte in DE_CADA_QUIEN_EN_EL_PORTAL} for uno in dato('combatientes')]}
-    return json.dumps(tabla, ensure_ascii=False, indent=2) + '\n'
+    return parches.json_legible(tabla)
 
 
 def ejecuta(opciones) -> None:

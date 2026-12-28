@@ -86,7 +86,12 @@ function loQueSeAnuncia() {
   }
   if (fase === 'despues') {
     const dice = 'Los nombres de quienes ganaron ya están en la raíz.';
-    return { titulo: 'La primera Copa ya es historia', dice, pagina: 'campeones.html', boton: 'Ver el Muro de Campeones' };
+    return {
+      titulo: 'La primera Copa ya es historia',
+      dice,
+      pagina: 'campeones.html',
+      boton: 'Ver el Muro de Campeones',
+    };
   }
   if (vivo) {
     const dice = `Se juega ${losQueJuegan(vivo)} en la Mesa Raíz.`;
@@ -190,4 +195,3 @@ export function laCampana() {
     if (pon === ponEnLaPortada || busca('.copa-liston')) pon();
   });
 }
-

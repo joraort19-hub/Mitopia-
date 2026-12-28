@@ -108,6 +108,7 @@ button.ts-elige-campo.elegida,button.ts-elige-campo.elegida:hover{border-color:#
 .ts-monton i{width:20px;height:28px;margin-left:-8px;border:1px solid #fff6dc;border-radius:4px;background:url(../img/duelo/reverso.svg) center/100% 100%;box-shadow:0 1px 2px #0005}
 .ts-monton i:first-child{margin-left:0}
 .ts-puntos{display:flex;align-items:center;gap:2px;padding:2px 10px 2px 6px;background:#ffe58a;border:2px solid #b87410;border-radius:20px;color:#3d2a00}
+.ts-puntos img{flex:none}
 .ts-puntos b{min-width:.7em;font:700 var(--t5)/1 var(--red)}
 .ts-lado button{min-height:40px}
 

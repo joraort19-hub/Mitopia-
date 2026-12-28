@@ -5,6 +5,7 @@ se aplica como un cambio exacto. Estas funciones garantizan dos cosas: que el ca
 (si el texto de partida no está, fallan en vez de adivinar) y que se pueda volver a correr sin duplicar nada.
 """
 import json
+import re
 from typing import Callable
 
 _decodificador = json.JSONDecoder()
@@ -17,6 +18,12 @@ class ParcheNoAplica(Exception):
 def json_compacto(objeto) -> str:
     """JSON sin espacios y con acentos tal cual, como va dentro de los archivos del sitio."""
     return json.dumps(objeto, ensure_ascii=False, separators=(',', ':'))
+
+
+def json_legible(valor) -> str:
+    """Un renglón por dato y las listas sencillas en uno solo, como lo deja Prettier en el portal."""
+    texto = json.dumps(valor, ensure_ascii=False, indent=2)
+    return re.sub(r'\[\s+([^\[\]{}]+?)\s+\]', lambda lista: '[%s]' % re.sub(r'\s+', ' ', lista.group(1)), texto) + '\n'
 
 
 def reemplaza(texto: str, viejo: str, nuevo: str, veces: int = 1) -> str:
