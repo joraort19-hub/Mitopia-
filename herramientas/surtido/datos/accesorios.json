@@ -4,20 +4,20 @@
  "premios": ["p", "g:arbol"],
  "reglas": [
   ["botica", "Mortero|Hoz de hierbas|Mochila de herborista|Poción|Frasco|Elixir"],
-  ["magia", "Varita|Libro de hechizos|Bola de cristal|Orbe|Esfera|Halo|Escoba|Sombrero de mago|Sombrero de copa|Atrapasueños|Amuleto|Talismán|Cetro|Cristal flotante|Cubo de runas|Cráneo|Espejo de almas|Lámpara mágica|Llave"],
+  ["magia", "Varita|Libro de hechizos|Bola de cristal|Orbe|Esfera|Halo|Escoba|Sombrero de mago|Sombrero de copa|Atrapasueños|Amuleto|Talismán|Cetro|Cristal flotante|Cubo de runas|Cráneo|Espejo de almas|Lámpara mágica|Llave|Saquito"],
   ["jardineria", "Regadera|Pala de jardín|Red de mariposas|Guantes de trabajo|Sombrero de paja|Peineta floral|Abanico de pétalos|Corona de flores|Cesta de picnic"],
-  ["arte", "Paleta de pintor|Bote de pintura|Abanico pintado"],
+  ["arte", "Paleta de pintor|Bote de pintura|Abanico pintado|Bata"],
   ["papeleria", "Tintero|Pergamino|Mapa|Porta-pergaminos|Sello|Pluma y sello"],
   ["costura", "Alfiletero|Tijeras|Ovillo"],
-  ["juguetes", "Peluche|Globos|Trompo|Rehilete|Canicas|Balón|Bola de nieve|Dados|Pipa de burbujas|Máscara|Cometa de papel"],
-  ["musica", "Laúd|Arpa|Flauta|Tambor|Maracas|Caja de música|Campanilla|Caracola|Silbato|Cuerno"],
+  ["juguetes", "Peluche|Globos|Trompo|Rehilete|Canicas|Balón|Bola de nieve|Dados|Pipa de burbujas|Máscara|Antifaz|Cuernitos|Cometa de papel"],
+  ["musica", "Laúd|Arpa|Flauta|Tambor|Maracas|Caja de música|Campanilla|Caracola|Silbato|Cuerno|Pandero|Guitarrón"],
   ["luces", "Farol|Linterna|Lámpara|Candelabro|Faro"],
-  ["armas", "Escudo|Espada|Daga|Funda con|Guantelete|Arco y carcaj|Aljaba|Navaja|Hoz de luz|Martillo"],
-  ["ropa", "Capa|Bufanda|Botas|Guantes|Paraguas|Abanico|Sombrero"],
-  ["alas", "Alas|Jetpack"],
+  ["armas", "Escudo|Espada|Daga|Funda con|Guantelete|Arco y carcaj|Aljaba|Navaja|Hoz de luz|Martillo|Yelmo|Tenazas"],
+  ["ropa", "Capa|Bufanda|Botas|Guantes|Paraguas|Abanico|Sombrero|Turbante|Velo|Sandalias"],
+  ["alas", "Alas|Jetpack|Hoja planeadora|Hélice"],
   ["mochilas", "Mochila|Cantimplora|Cantarito|Monedero|Baúl|Cofre|Regalo"],
-  ["exploracion", "Brújula|Catalejo|Binoculares|Astrolabio|Lupa|Gafas|Monóculo|Reloj|Caña de pescar"],
-  ["joyas", "Anillo|Corona|Collar|Diadema|Medallón|Candado|Herradura|Trofeo|Huevo|Cáliz|Copa|Rosa|Espejo de mano|Corazón|Relicario|Pluma del fénix"],
-  ["artesania", "Caparazón|Concha|Estandarte|Tetera|Fragmento"]
+  ["exploracion", "Brújula|Catalejo|Binoculares|Astrolabio|Lupa|Gafas|Lentes|Anteojos|Monóculo|Reloj|Caña de pescar"],
+  ["joyas", "Anillo|Aretes|Broche|Colgante|Corona|Collar|Diadema|Medallón|Candado|Herradura|Trofeo|Huevo|Cáliz|Copa|Rosa|Espejo de mano|Corazón|Relicario|Pluma del fénix"],
+  ["artesania", "Caparazón|Concha|Estandarte|Banderín|Cucharón|Tetera|Fragmento"]
  ]
 }

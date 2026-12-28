@@ -9,6 +9,12 @@
   "Instrumentos que suenan": "cuarto"
  },
  "piezas": {
+  "n25_dirigible_de_cuerda": ["draco-jugueteria-del-dragon", "Es un juguete de cuerda, y en Isla Draco los juguetes son cosa de la Juguetería del Dragón."],
+  "n25_orbe_de_la_forja": ["draco-forja-de-cristales", "Es el cristal más puro de la Forja, y ahí mismo se talla."],
+  "n25_puf_macaron": ["dulce-heladeria-nube", "Es el asiento de la Heladería Nube: quien se sienta en uno quiere llevárselo."],
+  "n25_taza_latte_de_misha": ["cocina", "Es la taza de Misha, y se vende donde Misha sirve el café."],
+  "n25_sello_saltarin": ["biblioteca", "Es un sello de correo, y se compra donde se compran el papel y los sobres."],
+  "n25_bestiario_de_dragones": ["biblioteca", "Es un libro, y los libros se buscan en la Librería."],
   "n246_carta_grulla_de_san_valentin": ["biblioteca", "Es una carta de papel doblado, y el papel se compra en la Librería."],
   "n246_carroza_de_petalos_de_primaver": ["jardin", "Está hecha de pétalos, y las flores se compran en la Floristería."],
   "n246_pastel_del_aniversario_de_mito": ["dulce-villa-dulce", "Es un pastel de Villa Dulce, y en esa tienda se hornean los de su tierra."],

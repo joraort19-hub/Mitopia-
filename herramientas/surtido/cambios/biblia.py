@@ -26,7 +26,8 @@ from reglas import biblia
 PAGINA, GUION, HOJA, DATOS = 'biblia.html', 'biblia.js', 'biblia.css', 'biblia.datos.js'
 MOLDE = 'farmacia.html'
 # Las reglas de para qué sirve cada objeto (maleta y duelo) son de herramientas/tesoros: aquí solo se leen.
-GUIONES = ('tesoros/base.js', 'tesoros/maleta.js', 'tesoros/duelo.js', DATOS, GUION)
+# «historias.js» es de herramientas/ilustraciones: por qué existe cada objeto de las tierras.
+GUIONES = ('tesoros/base.js', 'tesoros/maleta.js', 'tesoros/duelo.js', DATOS, GUION, 'historias.js')
 TABLA = 'window.MITOPIA_BIBLIA_DATOS='                # dónde quedan los datos, en biblia.datos.js
 GUION_DEL_PORTAL = '<script src="portal.js"></script>'
 _DE_LA_TIERRA = re.compile(r'<a class="tierra" href="(?:isla|ciudad-([a-z]+))\.html".*?<small[^>]*>([^<]*)</small>', re.S)
