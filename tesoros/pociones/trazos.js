@@ -14,8 +14,9 @@
 
     /** El dibujo de una poción; desde que se hace tres veces, puede llevar su frasco de gala. `velado`: solo la silueta. */
     function frasco(id, lado, { velado = false, gala = false } = {}) {
-      const receta = alacena.receta(id), cual = gala && receta.gala ? `${id}-gala` : id;
-      return `<img class="po-frasco${velado ? ' velado' : ''}" src="img/pociones/${cual}.webp" width="${lado}" height="${lado}" alt="${velado ? 'Una poción por descubrir' : escapa(receta.nombre)}" loading="lazy" decoding="async">`;
+      const receta = alacena.receta(id), archivo = `img/pociones/${gala && receta.gala ? `${id}-gala` : id}.webp`;
+      const tapado = velado && !portal.pociones.esLaMuestra(archivo);
+      return `<img class="po-frasco${tapado ? ' velado' : ''}" src="${archivo}" width="${lado}" height="${lado}" alt="${tapado ? 'Una poción por descubrir' : escapa(receta.nombre)}" loading="lazy" decoding="async">`;
     }
     const conGala = (id) => alacena.vecesHecha(id) >= recetario.VECES_PARA_LA_GALA;
 

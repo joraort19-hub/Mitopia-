@@ -2,6 +2,7 @@
 import { frascosDe, FRASCOS_POR_TIERRA, lasAguas } from './aguas.js';
 import { OPCIONES } from './efectos.js';
 import { activaDe, cuaderno, cuantasDosis, laPocion, loGuardado, todasLasPociones, yaSeUsoHoy } from './estado.js';
+import { esLaMuestra } from '../nucleo/dibujos.js';
 import { LOS_PERSONAJES } from '../viajeros/personajes.js';
 import { direccionDeLaPocion, eleccionesDe, impideLaPocion, laQueSePierde, porQueGuardarla } from './usa.js';
 
@@ -23,6 +24,8 @@ export const puertaDeLasPociones = {
   impide: impideLaPocion,
   laQueSePierde,
   direccion: direccionDeLaPocion,
+  /* ¿se está mirando un frasco nuevo desde el Centro de mando? Entonces se enseña sin velo */
+  esLaMuestra,
   /* quienes viven en Mitopía y pueden llegar a la consulta */
   vecinos: LOS_PERSONAJES,
 };
