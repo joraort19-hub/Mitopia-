@@ -1,0 +1,15 @@
+{
+ "ancho": 800,
+ "alto": 500,
+ "recortes": {
+  "globos": {"mapa": "isla", "izquierda": 0.165, "arriba": 0.0, "ancho": 0.135},
+  "islotes": {"mapa": "ciudad-draco", "izquierda": 0.045, "arriba": 0.775, "ancho": 0.165},
+  "mesa": {"mapa": "ciudad-oasis", "izquierda": 0.26, "arriba": 0.78, "ancho": 0.24},
+  "templo": {"mapa": "ciudad-heroes", "izquierda": 0.532, "arriba": 0.045, "ancho": 0.196},
+  "palacio": {"mapa": "ciudad-coralina", "izquierda": 0.463, "arriba": 0.0, "ancho": 0.184},
+  "molino": {"mapa": "ciudad-aurora", "izquierda": 0.0, "arriba": 0.43, "ancho": 0.105},
+  "ositos": {"mapa": "ciudad-dulce", "izquierda": 0.85, "arriba": 0.165, "ancho": 0.148},
+  "hongos": {"mapa": "ciudad-cempasuchil", "izquierda": 0.0, "arriba": 0.835, "ancho": 0.17},
+  "puente": {"mapa": "ciudad-caldera", "izquierda": 0.517, "arriba": 0.86, "ancho": 0.132}
+ }
+}

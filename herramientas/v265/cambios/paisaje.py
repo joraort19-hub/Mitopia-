@@ -1,10 +1,10 @@
-"""El paisaje sonoro en el portal: la música de cada tierra, el ambiente de cada lugar y los discos del Cuarto.
+"""El paisaje sonoro en el portal: la música de cada tierra, el ambiente de cada lugar y los discos.
 
  1. Compila ``herramientas/paisaje-sonoro`` y deja ``paisaje-sonoro.js`` en la raíz del sitio. El portal lo pide
     solo cuando la música o el ambiente están encendidos.
  2. Pone en la hoja de estilos los botones y los discos (``portal/paisaje.css``) y quita los del ambiente de antes.
 
-Qué suena en cada página, los botones y los discos del Cuarto son del portal: ``herramientas/portal/src/sonido``.
+Qué suena en cada página, los botones y los discos son del portal: ``herramientas/portal/src/sonido``.
 
 Los juegos tocan la misma partitura; eso llega con el paso ``juegos``, que los compila.
 Se puede volver a correr: no duplica nada.

@@ -78,7 +78,7 @@ corre('maleta', async (navegador, pantalla) => {
   await pagina.waitForSelector('.av236, .aviso236, [class*="avs"], .tarjeta-aviso', { timeout: 5000 }).catch(() => {});
   const alVolver = await partida(pagina);
   assert.equal(alVolver.pets[0].exp, undefined, 'la criatura ya volvió');
-  assert.match(await pagina.locator('body').textContent(), /Con sus alas de hada cruzó por el aire y volvió antes\./);
+  assert.match(await pagina.locator('body').textContent(), /Con sus alas de hada tomó la ruta más corta y volvió antes\./);
   await captura(pagina, `maleta-5-regreso-${pantalla}`, { completa: false });
   await apartaLosAvisos(pagina);
   await pagina.locator('.exp237 .ts-abre').first().click();

@@ -9,7 +9,7 @@
 // `anejo[id]` ({ a: año en que salió, d: días que pasó enterrada }).
 //
 // Usa de `portal`: partida, guarda, pon, quita, valor, anejo, diario, dialogo, avisa, icono, escapa, numero y uno.
-// De `base`: pieza, mias, guardado, quienLaLleva, anota, familia, ventana y los textos.
+// De `base`: pieza, mias, guardado, fuera, elige, anota, familia, ventana y los textos.
 (function (tesoros) {
   'use strict';
 
@@ -47,8 +47,8 @@
 
     /** Por qué esa pieza no se puede enterrar ahora; '' si se puede. */
     function noSePuede(ficha) {
-      const viajera = base.quienLaLleva(ficha.id);
-      if (viajera) return `está de viaje con ${viajera.name}`;
+      const fuera = base.fuera(ficha.id);
+      if (fuera) return fuera;
       if (capsulas().some((capsula) => capsula.id === ficha.id)) return 'ya tienes una igual bajo tierra';
       const marca = base.guardado().anejo[ficha.id];
       return marca && marca.d >= PLAZOS[PLAZOS.length - 1][0] ? 'ya es añeja de un año: no puede valer más' : '';
@@ -93,18 +93,11 @@
           '<div class="ts-pie"><span></span><a class="btn verde-b" href="boutique.html">Ir a la Tienda de Magia</a></div>');
         return;
       }
-      const filas = fichas.map((ficha) => {
-        const impide = noSePuede(ficha);
-        return `<li><button type="button" class="ts-plano ts-pieza" data-id="${escapa(ficha.id)}"${impide ? ' disabled' : ''}>${portal.icono(ficha.id, 48)}` +
-          `<span><b class="ts-nombre">${escapa(ficha.nombre)}</b><small>${escapa(ficha.rareza)} · vale ${portal.numero(portal.valor(ficha.id))} MP</small>` +
-          `${impide ? `<small class="ts-efecto">No se puede: ${escapa(impide)}.</small>` : ''}</span></button></li>`;
-      }).join('');
-      const marco = base.ventana('Enterrar un objeto', `<p class="ts-nota">Elige qué vas a enterrar. Después eliges por cuánto tiempo.</p><ul class="ts-lista">${filas}</ul>`, 'ts-ventana-capsula');
-      marco.addEventListener('click', (toque) => {
-        const boton = toque.target.closest('.ts-pieza');
-        if (!boton || boton.disabled) return;
-        marco.close();
-        eligePlazo(base.pieza(boton.dataset.id));
+      base.elige({
+        titulo: 'Enterrar un objeto', clase: 'ts-ventana-capsula', fichas, impide: noSePuede,
+        nota: 'Elige qué vas a enterrar. Después eliges por cuánto tiempo.',
+        detalle: (ficha) => `Vale ${portal.numero(portal.valor(ficha.id))} MP`,
+        alElegir: eligePlazo,
       });
     }
 

@@ -1,11 +1,11 @@
-"""Los productos de Mitopía (comidas, accesorios, pinceles y piezas del cuarto), leídos de los datos que usan el sitio y el portal."""
+"""Los productos de Mitopía (comidas, accesorios y pinceles), leídos de los datos que usa el sitio."""
 import json
 from dataclasses import dataclass
 
-from comun import catalogo, parches, portal
+from comun import catalogo, parches
 from comun.sitio import Sitio
 
-COMIDA, ACCESORIO, PINCEL, PIEZA = 'com', 'acc', 'pin', 'pz'      # como los llama el portal; la pieza va en el Cuarto
+COMIDA, ACCESORIO, PINCEL = 'com', 'acc', 'pin'       # como los llama el portal
 Clave = tuple[str, str]                               # (tipo, id)
 
 _POR_CIEN = 100                                       # en los datos, el precio de un accesorio va en cientos
@@ -19,8 +19,7 @@ class Producto:
     nombre: str
     precio: int
     tierras: tuple[str, ...]
-    fuente: str                                       # de dónde sale: «b:…», «t:<tierra>», «z», «p», «g:…», «mb» o «au»
-    familia: str = ''                                 # solo las piezas del cuarto: «Neón Aurora»
+    fuente: str                                       # de dónde sale: «b:…», «t:<tierra>», «z», «p», o «g:…»
     rareza: str = ''
 
     @property
@@ -36,11 +35,6 @@ def _datos(sitio: Sitio) -> dict:
     return json.JSONDecoder().raw_decode(texto, desde + len('window.MDAT='))[0]
 
 
-def _piezas() -> list[Producto]:
-    return [Producto(PIEZA, clave, nombre, precio, (fuente[2:],) if fuente.startswith('t:') else (), fuente, familia)
-            for clave, nombre, precio, _lugar, _escala, fuente, familia, *_resto in portal.lee_los_datos('muebles')]
-
-
 def lee(sitio: Sitio) -> list[Producto]:
     """Todos los productos del sitio, en el orden de sus datos."""
     datos = _datos(sitio)
@@ -50,4 +44,4 @@ def lee(sitio: Sitio) -> list[Producto]:
         for clave, nombre, precio, rareza, tierras, _premio, fuente, *_dibujo in filas:
             productos.append(Producto(ACCESORIO, clave, nombre, precio * _POR_CIEN, tuple(tierras or ()), str(fuente),
                                       rareza=datos['rz'][rareza]))
-    return productos + _piezas()
+    return productos

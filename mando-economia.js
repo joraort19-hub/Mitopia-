@@ -6,7 +6,7 @@
   (window.MITOPIA_PANELES = window.MITOPIA_PANELES || []).push({ id: "economia", icono: "🪙", titulo: "Economía", carga: carga });
 
   var dias = 14;
-  var DE_DONDE = { juegos: "Los juegos", ruedas: "Las ruedas", banco: "El banco (intereses)", tiendas: "Las tiendas", regalos: "Regalos y diarias", comunidad: "Clubes, retos y torneo", cuarto: "El Cuarto y la casa", premios: "Premios de JROV", otros: "Lo demás" };
+  var DE_DONDE = { juegos: "Los juegos", ruedas: "Las ruedas", banco: "El banco (intereses)", tiendas: "Las tiendas", regalos: "Regalos y diarias", comunidad: "Clubes, retos y torneo", cuarto: "La casa y el jardín", premios: "Premios de JROV", otros: "Lo demás" };
 
   function carga(u, panel) {
     panel.innerHTML = "";

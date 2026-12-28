@@ -1,4 +1,4 @@
-"""Revisión de v25.5 (paquetes 4, 5 y 6): lugares nuevos, portadas, escudos, muebles y accesorios premium, cierre.
+"""Revisión de v25.5 (paquetes 4, 5 y 6): lugares nuevos, portadas, escudos, piezas y accesorios premium, cierre.
 
 Primero revisa los archivos del sitio y después lo abre en Chrome, en escritorio (1280) y en móvil (390).
 Sigue sirviendo en versiones posteriores: lo que cambia con cada versión (su número, la noticia que va primero en la
@@ -38,9 +38,7 @@ ANCHOS = (1280, 390)
 MOTORES = ('motor/arte-w.js', 'motor/arte.html', 'motor/juegos.html', 'motor/motor.html')
 TAMANOS_DE_PORTADA = {'': 320, '-2x': 640, '-3x': 960, '-4x': 1280, '-6x': 1920}
 # Tienen portada y página de juego, pero no son de los 27 del Salón: se llega a ellos por un recuadro aparte (v26.0).
-MODOS_APARTE = ('escalada',)
-CHIMENEA, TAPETE = 'm24_chimenea_dragon_dormido', 'm24_tapete_constelacion_viva'     # estrenan dibujo
-LAMPARA = 'm24_lampara_medusa_de_cristal'                                            # conserva el que ya tenía
+MODOS_APARTE = ('escalada', 'tablero')          # con portada, pero fuera de las tarjetas de juegos
 LUGAR_NUEVO = ('records.html', 'heroes-palacio-de-los-heroes', 'Palacio de los Héroes', 'ciudad-heroes.html')
 
 bien, mal = [], []
@@ -112,26 +110,18 @@ def revisa_escudos() -> None:
     revisa('escudos: cada mapa lleva su escudo en el encabezado', not sin_escudo, sin_escudo)
 
 
-def proporcion(relativa: str) -> float:
-    ancho, alto = medida(relativa)
-    return ancho / alto
-
-
-def revisa_muebles() -> None:
-    filas = {fila[0]: fila for fila in del_portal('muebles')}
-    halos = del_portal('resplandores')
-    muebles = [info['objeto'] for info in dato('premium').values() if info['objeto'].startswith('m24_')]
-    malos = []
-    for mueble in muebles:
-        dibujo, halo = 'img/objetos/arte/%s.webp' % mueble, 'img/objetos/fx/%s.webp' % mueble
+def revisa_piezas() -> None:
+    """Las que decoraban el Cuarto: desde la v28.3 son objetos de colección, con el mismo dibujo y el mismo resplandor."""
+    halos, con_dibujo = del_portal('resplandores'), del_portal('dibujo-propio')
+    piezas = [info['objeto'] for info in dato('premium').values() if info['objeto'].startswith('m24_')]
+    malas = []
+    for pieza in piezas:
+        dibujo, halo = 'img/objetos/arte/%s.webp' % pieza, 'img/objetos/fx/%s.webp' % pieza
         if not (SITIO / dibujo).is_file() or not (SITIO / halo).is_file():
-            malos.append(mueble + ': falta un archivo')
-        elif mueble not in halos or max(medida(dibujo)) > 560:
-            malos.append(mueble)
-    revisa('muebles: los que estrenan dibujo lo tienen, con su resplandor y su caja', muebles and not malos, malos[:5])
-    desfasados = [mueble for mueble, fila in filas.items() if abs(proporcion('img/objetos/arte/%s.webp' % mueble) - fila[7]) > 0.01]
-    revisa('muebles: el Cuarto conoce la proporción de cada dibujo', filas and not desfasados, desfasados[:5])
-    revisa('muebles: la Lámpara medusa, que conserva su dibujo, sigue siendo de techo', filas[LAMPARA][3] == 'techo', filas[LAMPARA])
+            malas.append(pieza + ': falta un archivo')
+        elif pieza not in halos or pieza not in con_dibujo or max(medida(dibujo)) > 560:
+            malas.append(pieza)
+    revisa('piezas: las que estrenan dibujo lo tienen, con su resplandor y su caja', piezas and not malas, malas[:5])
 
 
 def revisa_accesorios() -> None:
@@ -199,13 +189,6 @@ IMAGENES = '''async (selector) => {
 
 DESBORDE = 'document.documentElement.scrollWidth - document.documentElement.clientWidth'
 
-EL_CUARTO = '''(ids) => { const cuarto = document.querySelector('.cuarto243'), alto = cuarto.getBoundingClientRect();
-  const pieza = id => { const a = cuarto.querySelector('a.mb24[href$="id=' + id + '"]'); if (!a) return null;
-    const caja = a.getBoundingClientRect(), halo = a.querySelector('img.fx244');
-    return { zona: [...a.classList].find(c => c.startsWith('t-')).slice(2), base: (alto.bottom - caja.bottom) / alto.height,
-             techo: (caja.top - alto.top) / alto.height, halo: !!halo && halo.naturalWidth > 0 }; };
-  return Object.fromEntries(ids.map(id => [id, pieza(id)])); }'''
-
 
 class Navegador:
     """Chrome con el sitio servido desde disco, sin salir a la red; anota errores de JavaScript y archivos pedidos."""
@@ -213,16 +196,6 @@ class Navegador:
     def __init__(self, chrome, estado_base: dict):
         self.chrome, self.estado_base = chrome, estado_base
         self.errores, self.pedidos = [], []
-
-    def estado_con(self, cambio) -> dict:
-        """Copia del estado de prueba (una cuenta con criaturas) con ``cambio(partida)`` aplicado."""
-        estado = json.loads(json.dumps(self.estado_base))
-        for guardado in estado['origins'][0]['localStorage']:
-            if re.fullmatch(r'mitopia_v1:[^:]+', guardado['name']):
-                partida = json.loads(guardado['value'])
-                cambio(partida)
-                guardado['value'] = json.dumps(partida)
-        return estado
 
     async def pagina(self, ancho: int, estado: dict | None = None):
         contexto = await self.chrome.new_context(viewport={'width': ancho, 'height': 850}, service_workers='block',
@@ -286,28 +259,6 @@ async def revisa_las_paginas(navegador: Navegador, ancho: int, juego: str) -> No
     await contexto.close()
 
 
-async def revisa_el_cuarto(navegador: Navegador, ancho: int) -> None:
-    zonas = [lugar[3] for lugar in del_portal('lugares-del-cuarto')]
-    en = ' a %d px' % ancho
-
-    def con_tres_piezas(partida: dict) -> None:                  # en la partida, un lugar se guarda como su número + 1
-        partida.setdefault('clasico', {})['cuarto'] = {
-            CHIMENEA: zonas.index('piso') + 1, TAPETE: zonas.index('tapete') + 1, LAMPARA: zonas.index('techo') + 1}
-
-    contexto, pagina = await navegador.pagina(ancho, navegador.estado_con(con_tres_piezas))
-    await abre(pagina, 'cuarto.html', 1200)
-    cuarto = await pagina.evaluate(EL_CUARTO, [CHIMENEA, TAPETE, LAMPARA])
-    chimenea, tapete, lampara = cuarto[CHIMENEA], cuarto[TAPETE], cuarto[LAMPARA]
-    revisa('cuarto%s: la chimenea, con dibujo nuevo, se ve en el piso con su resplandor' % en,
-           bool(chimenea) and chimenea['zona'] == 'piso' and chimenea['halo'], chimenea)
-    revisa('cuarto%s: el tapete queda acostado en el piso (no sube de la mitad del cuarto)' % en,
-           bool(tapete) and tapete['techo'] > 0.5 and 0 <= tapete['base'] < 0.1, tapete)
-    revisa('cuarto%s: la lámpara, que conserva su dibujo, sigue colgada del techo' % en,
-           bool(lampara) and lampara['zona'] == 'techo', lampara)
-    revisa('cuarto%s: sin desbordar a lo ancho' % en, await pagina.evaluate(DESBORDE) <= 1)
-    await contexto.close()
-
-
 async def revisa_el_motor(navegador: Navegador) -> None:
     contexto, pagina = await navegador.pagina(1280)
     await abre(pagina, '404.html', 200)
@@ -328,7 +279,7 @@ async def main() -> None:
     revisa_lugares()
     juegos = revisa_portadas()
     revisa_escudos()
-    revisa_muebles()
+    revisa_piezas()
     revisa_accesorios()
     revisa_el_cierre()
 
@@ -338,7 +289,6 @@ async def main() -> None:
         navegador = Navegador(chrome, estado)
         for ancho in ANCHOS:
             await revisa_las_paginas(navegador, ancho, juegos[0])
-            await revisa_el_cuarto(navegador, ancho)
         await revisa_el_motor(navegador)
         await chrome.close()
     no_estan = sorted({archivo for archivo in navegador.pedidos if archivo and not archivo.endswith('/') and not (SITIO / archivo).is_file()})

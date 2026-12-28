@@ -63,11 +63,6 @@ def giros(reparto: Reparto) -> dict[str, str]:
     return {giro: dato['una'] for clase in reparto.tablas.giros.values() if isinstance(clase, dict) for giro, dato in clase.items()}
 
 
-def piezas(reparto: Reparto) -> dict[str, str]:
-    """``{pieza: por qué}``: las piezas del cuarto que tienen su propia tienda."""
-    return {pieza: por_que for pieza, (_tienda, por_que) in reparto.tablas.muebles['piezas'].items()}
-
-
 def _oracion(texto: str) -> str:
     return texto[0].upper() + texto[1:].rstrip('.') + '.'
 

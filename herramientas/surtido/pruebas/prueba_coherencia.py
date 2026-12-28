@@ -62,8 +62,9 @@ class Usos(unittest.TestCase):
     def test_un_pincel_pinta_de_un_color(self):
         self.assertEqual(cosas(coherencia.pinceles_sin_uso({'Pincel Nieve': '#fff', 'Pincel Nada': ''})), ['Pincel Nada'])
 
-    def test_una_pieza_tiene_su_sitio_en_el_cuarto(self):
-        self.assertEqual(cosas(coherencia.piezas_sin_uso({'Trono': 'piso', 'Nube': 'cielo'}, {'piso', 'techo'})), ['Nube'])
+    def test_la_familia_escrita_en_el_catalogo_no_se_compara_con_el_giro(self):
+        reloj = Objeto('Reloj de papel', 'papeleria', 'joyas', escrita=True)
+        self.assertEqual(coherencia.objetos_sin_uso([reloj], {'papeleria': ['guias']}, {'la maleta': {'joyas'}}), [])
 
 
 class EnSuTienda(unittest.TestCase):
@@ -158,7 +159,7 @@ class Paginas(unittest.TestCase):
 
     def test_la_pagina_de_una_tienda_ensena_su_surtido(self):
         tiendas = {'a': {'nombre': 'Mercado', 'pagina': 'mercado.html', 'forma': 'tienda'}, 'b': {'nombre': 'Forja', 'pagina': 'forja.html', 'forma': 'tienda'},
-                   'c': {'nombre': 'Nada', 'pagina': 'no-existe.html', 'forma': 'tienda'}, 'd': {'nombre': 'Mueblería', 'pagina': 'forja.html', 'forma': 'propia'}}
+                   'c': {'nombre': 'Nada', 'pagina': 'no-existe.html', 'forma': 'tienda'}}
         self.assertEqual(cosas(coherencia.paginas_sin_mostrador(tiendas, self.PAGINAS.get)), ['Forja', 'Nada'])
 
 
@@ -225,7 +226,11 @@ class LasTablasDelRevisor(unittest.TestCase):
         giros = {giro for clase in dato('giros').values() if isinstance(clase, dict) for giro in clase}
         tabla = dato('coherencia')
         self.assertLessEqual({giro for prometidos in tabla['letreros'].values() for giro in prometidos}, giros)
-        self.assertEqual(set(tabla['familias']), set(dato('giros')['accesorio']))
+        self.assertEqual(set(tabla['familias']), {giro for giro, _nombres in dato('accesorios')['reglas']})
+
+    def test_cada_giro_de_accesorio_sale_de_un_nombre_o_de_un_id(self):
+        tabla = dato('accesorios')
+        self.assertEqual({giro for giro, _nombres in tabla['reglas']} | set(tabla['por_id']), set(dato('giros')['accesorio']))
 
 
 if __name__ == '__main__':

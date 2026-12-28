@@ -1,20 +1,12 @@
 // Pruebas de unidad de los tesoros, con Node:  node --test herramientas/tesoros/pruebas/*.test.mjs
 //   las reglas de cada módulo de recursos/tesoros/ (familias, maleta, sueños, rincones, cápsulas, duelo y
-//   botellas), contra el catálogo de objetos que el sitio tiene hoy
+//   botellas), contra el catálogo de objetos que el sitio tiene hoy; los usos de la 28.3
+//   (orquesta, préstamos, flota, subastas, ayudantes, amuletos y utensilios) están en usos.test.mjs
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { HOY, MDAT, SITIO, TESOROS, azarFijo, baseCon } from './sitio_de_mentira.mjs';
-
-/**
- * Compara por contenido. Lo que devuelven los módulos nace en la página de mentira, con sus propias clases Array y
- * Object, y `deepEqual` las tomaría por distintas de las de aquí: primero se traen los dos lados a este.
- */
-function igual(real, esperado, mensaje) {
-  const deAqui = (valor) => (valor === undefined ? valor : JSON.parse(JSON.stringify(valor)));
-  assert.deepEqual(deAqui(real), deAqui(esperado), mensaje);
-}
+import { HOY, MDAT, SITIO, TESOROS, azarFijo, baseCon, igual } from './sitio_de_mentira.mjs';
 
 const BASE = baseCon();
 const FICHAS = Object.keys(MDAT.acc).map((id) => BASE.pieza(id));
@@ -24,7 +16,7 @@ const TIERRAS = Object.keys(MDAT.tierras);
 // ------------------------------------------------------------ la base: familias, rareza y rueda
 
 test('cada pieza del catálogo tiene familia, nivel y lo demás que usan los módulos', () => {
-  assert.equal(FICHAS.length, 510);
+  assert.ok(FICHAS.length >= 700, `${FICHAS.length} piezas`);
   const claves = BASE.FAMILIAS.map((familia) => familia.clave);
   for (const ficha of FICHAS) {
     assert.ok(claves.includes(ficha.familia), `${ficha.id}: familia ${ficha.familia}`);
@@ -142,7 +134,7 @@ test('la maleta: de cada familia cuenta la mejor pieza, y el viaje cambia según
   const piso = 1000 + 4000 * efectos.get('defensas').valor / 100;
   assert.equal(viaje.mp, Math.round(piso * (100 + efectos.get('mochilas').valor) / 10000) * 100, 'el escudo pone un piso y la mochila suma encima');
   const cuento = relato(efectos, {}, BASE.su, BASE.enFrase);
-  assert.match(cuento, /Con sus alas de hada cruzó por el aire/);
+  assert.match(cuento, /Con sus alas de hada tomó la ruta más corta/);
   assert.doesNotMatch(cuento, /\{|undefined/);
 });
 

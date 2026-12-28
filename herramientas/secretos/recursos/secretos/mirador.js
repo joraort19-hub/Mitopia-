@@ -113,7 +113,7 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
   /** `ganado` trae lo que se acaba de ganar; sin él, es una visita a un secreto ya encontrado. */
   function hojaHallada(ganado = null) {
     const { comida, porque } = historia.obsequio;
-    const regalos = ganado ? `<ul class="sc-regalos"><li>${elMedallon(clave, 44)}<span><b>Un recuerdo que solo existe aquí</b>Quedó en tu álbum y lo puedes colgar en el Cuarto.</span></li>` +
+    const regalos = ganado ? `<ul class="sc-regalos"><li>${elMedallon(clave, 44)}<span><b>Un recuerdo que solo existe aquí</b>Quedó en tu Álbum de secretos.</span></li>` +
       `<li>${portal.iconoDeComida(comida, 44)}<span><b>${escapa(portal.nombreDeComida(comida))}</b>${escapa(porque)}</span></li>` +
       `<li><i class="sc-moneda" aria-hidden="true"></i><span><b>+${portal.numero(PREMIO.lugar)} MP</b>Por tener buen ojo.</span></li></ul>` +
       (ganado.avisos.length ? `<p class="nota">${escapa(ganado.avisos.join(' '))}</p>` : '') : '';
@@ -132,10 +132,10 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
     const { final, tesoro, titulo } = tierra;
     texto.innerHTML =
       `<div class="sc-hallado">${elTesoro(lugar.tierra, 168)}<h3 tabindex="-1">${escapa(final.titulo)}</h3><p>${escapa(final.relato)}</p></div>` +
-      `<ul class="sc-regalos"><li>${elTesoro(lugar.tierra, 44)}<span><b>${escapa(tesoro.nombre)}</b>${escapa(tesoro.descripcion)} Está en la repisa del Cuarto.</span></li>` +
+      `<ul class="sc-regalos"><li>${elTesoro(lugar.tierra, 44)}<span><b>${escapa(tesoro.nombre)}</b>${escapa(tesoro.descripcion)} Una vez al día le hace un bien a tu Mitpet.</span></li>` +
       `<li>${ic('trofeo')}<span><b>Título: ${escapa(titulo)}</b>Póntelo en <a href="mundo.html">Mundo vivo</a>.</span></li>` +
       `<li><i class="sc-moneda" aria-hidden="true"></i><span><b>+${portal.numero(PREMIO.tierra)} MP</b>De parte de toda la tierra.</span></li></ul>` +
-      `<p class="sc-botones">${mio.fin ? '<button type="button" class="sc-epilogo verde-b">Leer el último secreto</button>' : ''}<a class="btn azul" href="cuarto.html#secretos">Ir al Cuarto</a></p>`;
+      `<p class="sc-botones">${mio.fin ? '<button type="button" class="sc-epilogo verde-b">Leer el último secreto</button>' : ''}${portal.pagina === 'secretos' ? '' : '<a class="btn azul" href="secretos.html#tesoros">Ver mis tesoros</a>'}</p>`;
     hoja.scrollTop = 0;
     uno('.sc-hallado h3').focus({ preventScroll: true });
   }

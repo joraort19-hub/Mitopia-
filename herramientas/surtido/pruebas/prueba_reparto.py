@@ -10,7 +10,7 @@ TIENDAS = [
      'tierra': 'isla', 'propios': ['fresco'], 'comunes': ['fresco']},
     {'clave': 'magia', **LETRERO, 'tierra': 'isla', 'propios': ['magia', 'ropa'], 'comunes': ['magia']},
     {'clave': 'puesto-isla', **LETRERO, 'tierra': 'isla', 'propios': [], 'comunes': [], 'puesto': True},
-    {'clave': 'forja', **LETRERO, 'tierra': 'draco', 'propios': ['armas'], 'comunes': [], 'tambien': ['acc:varita', 'pz:trono']},
+    {'clave': 'forja', **LETRERO, 'tierra': 'draco', 'propios': ['armas'], 'comunes': [], 'tambien': ['acc:varita']},
     {'clave': 'frutas-de-draco', **LETRERO, 'tierra': 'draco', 'propios': ['fresco', 'joyas'], 'comunes': ['fresco'], 'puesto': True},
     {'clave': 'caravana', **LETRERO, 'tierra': 'isla', 'propios': [], 'comunes': [], 'caravana': True},
 ]
@@ -25,10 +25,9 @@ GIROS = {
         'artesania': {'nombre': 'Artesanías', 'casa': ['puesto']},
     },
     'pincel': {'pincel': {'nombre': 'Pinceles', 'casa': ['magia']}},
-    'pieza': {'cuarto': {'nombre': 'Para el cuarto', 'casa': ['puesto']}},
 }
 ACCESORIOS = {
-    'de_leyenda': ['z'], 'premios': ['p'],
+    'de_leyenda': ['z'], 'premios': ['p'], 'por_id': {'joyas': ['trompo_de_reina otra_joya', 'espada_de_mentira']},
     'reglas': [['magia', 'Varita|Libro de hechizos'], ['juguetes', 'Trompo'], ['armas', 'Escudo|Espada'], ['ropa', 'Capa|Bufanda'], ['joyas', 'Anillo'],
                ['artesania', 'Caparazón|Concha']],
 }
@@ -44,11 +43,8 @@ def comida(clave, precio=10):
     return Producto(tipo='com', id=clave, nombre=clave, precio=precio, tierras=(), fuente='')
 
 
-MUEBLES = {'familias': {'Espejos': 'magia'}, 'piezas': {'trono': ['puesto-isla', 'Es un trono de madera del Gran Árbol.']}}
-
-
 def reparto(*productos):
-    return Reparto(list(productos), Tablas(TIENDAS, GIROS, ACCESORIOS, COMIDAS, {'tierra': {}}, MUEBLES))
+    return Reparto(list(productos), Tablas(TIENDAS, GIROS, ACCESORIOS, COMIDAS, {'tierra': {}}))
 
 
 class DondeSeVende(unittest.TestCase):
@@ -121,27 +117,11 @@ class PorQueSeVendeAhi(unittest.TestCase):
     def test_la_tienda_lo_lleva_aunque_no_sea_de_su_giro(self):
         self.assertEqual(self.motivos(accesorio('Varita', 'isla')), {'magia': 'tierra', 'forja': 'tambien'})
 
-    def test_es_una_pieza_del_cuarto_de_la_familia_de_la_tienda(self):
-        pieza = Producto(tipo='pz', id='espejo', nombre='Espejo', precio=500, tierras=('draco',), fuente='t:draco', familia='Espejos')
-        self.assertEqual(self.motivos(pieza), {'magia': 'familia'})
 
-    def test_es_una_pieza_que_tiene_su_propia_tienda(self):
-        pieza = Producto(tipo='pz', id='trono', nombre='Trono', precio=500, tierras=('draco',), fuente='t:draco', familia='Espejos')
-        self.assertEqual(self.motivos(pieza), {'puesto-isla': 'pieza', 'forja': 'tambien'})
-
-
-class PiezasDelCuarto(unittest.TestCase):
-    def pieza(self, clave, familia, tierra='draco'):
-        return Producto(tipo='pz', id=clave, nombre=clave, precio=500, tierras=(tierra,), fuente='t:' + tierra, familia=familia)
-
-    def test_una_pieza_se_vende_en_la_tienda_de_su_familia(self):
-        self.assertEqual(reparto(self.pieza('espejo', 'Espejos')).tiendas_de(('pz', 'espejo')), ['magia'])
-
-    def test_sin_tienda_para_su_familia_se_queda_en_el_puesto_de_su_tierra(self):
-        self.assertEqual(reparto(self.pieza('silla', 'Sillas')).tiendas_de(('pz', 'silla')), ['frutas-de-draco'])
-
-    def test_una_pieza_puede_tener_su_propia_tienda_y_estar_tambien_en_otra(self):
-        self.assertEqual(reparto(self.pieza('trono', 'Espejos')).tiendas_de(('pz', 'trono')), ['puesto-isla', 'forja'])
+class GiroPorSuId(unittest.TestCase):
+    def test_lo_escrito_manda_sobre_el_nombre(self):
+        self.assertEqual(reparto(accesorio('Trompo de reina', 'draco')).giro_de(('acc', 'trompo_de_reina')), 'joyas')
+        self.assertEqual(reparto(accesorio('Espada de mentira', 'isla')).giro_de(('acc', 'espada_de_mentira')), 'joyas')
 
 
 class GiroPorNombre(unittest.TestCase):

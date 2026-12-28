@@ -76,8 +76,8 @@ class LasPaginasNuevas(unittest.TestCase):
     def arma(self, de_la_pagina: dict) -> str:
         return paginas.arma_la_pagina(MOLDE, cambios.recurso('pagina.html'), de_la_pagina, DE_LAS_PAGINAS['ir_a'], CATALOGO)
 
-    def test_son_cuatro_y_cada_una_tiene_quien_la_pinte(self):
-        self.assertEqual(NUEVAS, ['tesoros.html', 'resonancias.html', 'duelo.html', 'botellas.html'])
+    def test_son_ocho_y_cada_una_tiene_quien_la_pinte(self):
+        self.assertEqual(NUEVAS, ['tesoros.html', 'resonancias.html', 'duelo.html', 'botellas.html', 'subastas.html', 'prestamos.html', 'orquesta.html', 'flota.html'])
         pedidos = modulos_que_pide_el_portal()
         for pagina in DE_LAS_PAGINAS['paginas']:
             self.assertIn(pagina['tipo'], pedidos, 'ningún módulo pinta «%s»' % pagina['archivo'])

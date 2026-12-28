@@ -1,4 +1,4 @@
-/* Mitopía · estilos de páginas concretas (pasaporte, álbum, jardín, cocina, cuarto, foto, piñata, cielo, enciclopedia, guía, criatura, récords, banco) */
+/* Mitopía · estilos de páginas concretas (pasaporte, álbum, jardín, cocina, foto, piñata, cielo, enciclopedia, guía, criatura, récords, banco) */
 
 .casita{max-width:520px;margin:0 auto 16px;padding:0 16px 16px;background:#c0392b;border:4px solid #7a1f14;border-top:0;position:relative;margin-top:96px}
 .casita:before{content:"";position:absolute;left:-28px;right:-28px;top:-92px;height:92px;background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 3px 0 #a9d8ff)}
@@ -48,21 +48,7 @@ a.sello small{font:600 .72rem var(--sans);display:block;margin-top:4px;color:#5a
 .recetario{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 .recetario li{display:grid;grid-template-columns:44px 1fr;gap:0 8px;align-items:center;border-bottom:1px dashed var(--borde2);padding-bottom:4px}.recetario li .ico{grid-row:1/3}.recetario li span{font-size:.72rem;color:#6a5a50}
 
-/* --- sexta capa: cuarto, foto, piñata, avisos con dibujo, guía, enciclopedia en cartas, bazar, Gran Árbol --- */
-.cuarto{position:relative;height:340px;margin:0 0 16px;border:4px solid #7a4a1e;border-radius:16px;overflow:hidden;background:linear-gradient(#0000 0 66%,#d9a066 66%),repeating-linear-gradient(90deg,#ffe8f0 0 36px,#ffdbe8 36px 72px);box-shadow:var(--sombra-b)}
-.cuarto .hab{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:5}.cuarto .hab img{display:block;width:150px;height:auto}
-.mb{position:absolute;display:block;z-index:2}.mb.mini{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:scale(.42);transform-origin:50% 50%;margin:-32px}
-.mb.p1{left:5%}.mb.p2{left:38%}.mb.p3{left:auto;right:5%}
-.mb-cama{bottom:22px;width:150px;height:70px;background:#ff9ec4;border:3px solid #3b2416;border-radius:14px 14px 6px 6px;box-shadow:inset 0 22px 0 #fff,inset 0 26px 0 #3b241633,-3px 0 0 0 #3b2416,0 -26px 0 -8px #c2255c}
-.mb-alfombra{bottom:4px;width:190px;height:26px;border-radius:50%;background:repeating-radial-gradient(ellipse,#4dabf7 0 8px,#fff 8px 12px,#ffd43b 12px 20px);border:3px solid #3b2416;z-index:1}
-.mb-lampara{bottom:28px;width:16px;height:120px;background:linear-gradient(#0000 0 44px,#3b2416 44px);border-radius:2px}.mb-lampara:before{content:"";position:absolute;left:-24px;top:0;width:64px;height:46px;background:#ffe066;border:3px solid #3b2416;border-radius:50% 50% 8px 8px;box-shadow:0 0 30px 8px #ffe06666}.mb-lampara:after{content:"";position:absolute;left:-14px;bottom:0;width:44px;height:8px;background:#3b2416;border-radius:4px}
-.mb-planta{bottom:26px;width:48px;height:44px;background:#c0672e;border:3px solid #3b2416;border-radius:4px 4px 14px 14px}.mb-planta:before{content:"";position:absolute;left:-10px;bottom:38px;width:68px;height:60px;background:#51cf66;border:3px solid #2b8a3e;border-radius:60% 40% 55% 45%;clip-path:polygon(50% 100%,0 60%,12% 10%,36% 34%,50% 0,64% 34%,88% 10%,100% 60%)}
-.mb-cuadro{top:34px;width:84px;height:64px;border:7px solid #b8860b;background:linear-gradient(#a5d8ff 0 55%,#69db7c 55%);box-shadow:var(--sombra-b)}.mb-cuadro:before{content:"";position:absolute;left:12px;top:8px;width:18px;height:18px;border-radius:50%;background:#ffd43b}
-.mb-estante{top:120px;width:120px;height:10px;background:#8a5528;border:3px solid #3b2416;border-radius:3px}.mb-estante:before{content:"";position:absolute;left:10px;bottom:10px;width:16px;height:30px;background:#ff6b6b;border:2px solid #3b2416;box-shadow:20px 4px 0 -2px #4dabf7,40px 0 0 0 #ffd43b,70px 10px 0 -4px #9775fa}
-.mb-baul{bottom:22px;width:86px;height:54px;background:#b0713a;border:3px solid #3b2416;border-radius:16px 16px 4px 4px;box-shadow:inset 0 -30px 0 #8a5528}.mb-baul:before{content:"";position:absolute;left:36px;top:18px;width:12px;height:14px;background:#ffd43b;border:2px solid #3b2416;border-radius:2px}
-.mb-ventana{top:22px;width:104px;height:92px;border:6px solid #8a5528;border-radius:48px 48px 4px 4px;background:linear-gradient(90deg,#ff8fab 0 22%,#cfeeff 22% 78%,#ff8fab 78%)}
-.mb-cuadro.p2,.mb-ventana.p2,.mb-estante.p2{left:22%}
-a.mb:hover,a.mb:focus-visible{filter:brightness(1.08);outline:3px dashed #fff;outline-offset:3px}
+/* --- sexta capa: foto, piñata, avisos con dibujo, guía, enciclopedia en cartas, bazar, Gran Árbol --- */
 .foto-lienzo{display:block;width:100%;max-width:860px;height:auto;margin:12px auto;border:8px solid #fff;outline:3px solid #3b2416;box-shadow:var(--sombra-b);background:#cfeeff}
 #foto-dyn label{font:600 .82rem var(--red)}
 .pinata-zona{text-align:center;padding:16px;border-radius:16px;background:repeating-linear-gradient(90deg,#ff6b6b22 0 24px,#ffd43b22 24px 48px,#69db7c22 48px 72px,#4dabf722 72px 96px);border:3px dashed var(--borde)}

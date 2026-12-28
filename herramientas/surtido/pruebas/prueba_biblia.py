@@ -37,9 +37,6 @@ class PorQueDeCadaProducto(unittest.TestCase):
     def test_los_premios_no_tienen_motivo(self):
         self.assertEqual(biblia.productos(reparto(accesorio('Corona', 'draco', fuente='p'))), {})
 
-    def test_las_piezas_con_tienda_propia_llevan_escrito_por_que(self):
-        self.assertEqual(biblia.piezas(reparto()), {'trono': 'Es un trono de madera del Gran Árbol.'})
-
 
 class LaDelSitio(unittest.TestCase):
     @classmethod

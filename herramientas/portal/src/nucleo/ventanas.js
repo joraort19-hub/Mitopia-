@@ -6,7 +6,7 @@ import { intenta } from './intenta.js';
 import { azarDe, miles } from './numeros.js';
 import { cuerpo, DATOS, nombreDeRango, QUIETO, sinMovimiento } from './pagina.js';
 import CON_DIBUJO_PROPIO from '../datos/dibujo-propio.json' with { type: 'json' };
-import { icono, nivelPorNombre, pedazoDe, RAREZAS } from '../partida/objetos.js';
+import { dibujoDeCerca, icono, nivelPorNombre, pedazoDe, RAREZAS } from '../partida/objetos.js';
 import { sonido } from '../sonido/efectos.js';
 
 export function ventanaDePedazo(id) {
@@ -270,7 +270,7 @@ export function ventanaDeCerca(tipo, id) {
     ventana({
       titulo: objeto[0],
       asoma: false,
-      html: `<div class="cerca" data-rz="${tier}">${icono(tipo, id, 224)}</div>`,
+      html: `<div class="cerca" data-rz="${tier}">${tipo === 'acc' ? dibujoDeCerca(id, 224) : icono(tipo, id, 224)}</div>`,
       texto: '',
       pie: `<p><span class="rz rz${tier}">${tipo === 'acc' ? escapa(objeto[3]) : RAREZAS[tier] || 'Normal'}</span>${tipo === 'acc' ? ` · ${escapa(nombreDeRango(objeto[1]))}` : ''}</p><p class="ficha">«${escapa(fraseDelObjeto(tipo, id, objeto))}»</p>`,
       botones: [

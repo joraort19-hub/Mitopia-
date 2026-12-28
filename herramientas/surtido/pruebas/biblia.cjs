@@ -35,7 +35,7 @@ corre('biblia', async (navegador, pantalla) => {
   await con('biblia.html', async (pagina) => {
     const { malas, cuantas } = await pagina.evaluate(() => {
       const puerta = window.puertaDeLaBiblia, datos = window.MITOPIA_BIBLIA_DATOS, reglas = puerta.tiendas, hueco = document.querySelector('#biblia-dyn');
-      const productos = ['com', 'acc', 'pin'].flatMap((tipo) => Object.keys(puerta.datos[tipo]).map((id) => [tipo, id])).concat(Object.keys(puerta.piezas).map((id) => ['pz', id]));
+      const productos = ['com', 'acc', 'pin'].flatMap((tipo) => Object.keys(puerta.datos[tipo]).map((id) => [tipo, id]));
       const claves = [...productos, ...Object.keys(datos.lugares).map((clave) => ['lugar', clave]), ...Object.keys(puerta.datos.tierras).map((tierra) => ['tierra', tierra])];
       const mal = [];
       for (const [clase, id] of claves) {
@@ -67,7 +67,7 @@ corre('biblia', async (navegador, pantalla) => {
 
   // La portada: los capítulos dicen cuántas fichas tienen y abren.
   await con('biblia.html', async (pagina) => {
-    assert.equal(await pagina.locator('#bib-capitulos .bib-capitulo').count(), 6);
+    assert.equal(await pagina.locator('#bib-capitulos .bib-capitulo').count(), 5);
     await sinDesborde(pagina, 'portada');
     await captura(pagina, `biblia-portada-${pantalla}`);
     // El buscador responde al escribir, sin acentos; la dirección recuerda lo que se buscó y «atrás» regresa a ello.
@@ -94,7 +94,7 @@ corre('biblia', async (navegador, pantalla) => {
   const enArchivo = (clave) => `biblia-${clave.replace(/\W/g, '-')}-${pantalla}`;
 
   // Los capítulos.
-  const CAPITULOS = [['com', 1], ['acc', 5], ['acc&giro=armas', 5], ['pin', 31], ['pz', 5], ['tiendas', 44], ['lugares', 20], ['lugares&tierra=draco', 6]];
+  const CAPITULOS = [['com', 1], ['acc', 5], ['acc&giro=armas', 5], ['pin', 31], ['tiendas', 44], ['lugares', 20], ['lugares&tierra=draco', 6]];
   await cadaUna(CAPITULOS.map(([capitulo, minimo]) => [`biblia.html?ver=${capitulo}`, async (pagina) => {
     assert.ok(await pagina.locator('.bib-tarjetas .tarjeta, .bib-lugar').count() >= minimo, 'faltan fichas');
     assert.ok(await pagina.locator('.bib-opciones [aria-current]').count() <= 1);
@@ -104,7 +104,7 @@ corre('biblia', async (navegador, pantalla) => {
   }]));
 
   // Unas fichas a la vista: cada clase de producto (con sus apartados), un premio, dos tiendas, dos lugares y dos tierras.
-  const PRODUCTOS = { 'com:manzana': 4, 'com:ambrosia': 4, 'com:pz_omelette_oro': 3, 'acc:o24_trompo_de_madera': 4, 'acc:o24_corona_de_coral_abisal': 4, 'acc:flores': 3, 'pin:nieve': 4, 'pz:n246_carta_grulla_de_san_valentin': 4 };
+  const PRODUCTOS = { 'com:manzana': 4, 'com:ambrosia': 4, 'com:pz_omelette_oro': 3, 'acc:o24_trompo_de_madera': 4, 'acc:o24_corona_de_coral_abisal': 4, 'acc:flores': 3, 'pin:nieve': 4, 'acc:n246_carta_grulla_de_san_valentin': 4 };
   const LUGARES = ['lugar:draco-jugueteria-del-dragon', 'lugar:mercado', 'lugar:pan', 'lugar:isla-fuente-de-los-deseos', 'tierra:isla', 'tierra:draco'];
   await cadaUna([...Object.keys(PRODUCTOS), ...LUGARES].map((clave) => [`biblia.html?ver=${clave}`, async (pagina) => {
     if (clave in PRODUCTOS) assert.deepEqual(await titulos(pagina), NOMBRES_DE_LOS_APARTADOS.slice(0, PRODUCTOS[clave]));

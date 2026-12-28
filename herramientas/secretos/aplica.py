@@ -1,5 +1,5 @@
-"""Los secretos de los interiores: aplica al sitio las historias de cada lugar, el mirador, el álbum y la repisa del
-Cuarto. Un paso por tema; ver LEEME.md.
+"""Los secretos de los interiores: aplica al sitio las historias de cada lugar, el mirador, el álbum y la repisa de
+los tesoros. Un paso por tema; ver LEEME.md.
 
 Uso:  python3 aplica.py <paso> [--sitio <raíz del sitio>] [opciones del paso]
       python3 aplica.py --help          lista los pasos

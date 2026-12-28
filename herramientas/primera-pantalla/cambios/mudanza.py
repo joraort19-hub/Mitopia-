@@ -2,8 +2,7 @@
 
 1. El portal, bloque ``$mudanza`` (portal/src/portada/mudanza.js): las tarjetas de la historia. En el lugar de cada
    paso, la escena con lo que el Mitpet pide; en las demás páginas, una tira; al cumplirlo, el festejo; al final, su
-   primer objeto con función y la invitación a su primera foto. El objeto es una mochila para la maleta de
-   expedición si el sitio ya les da uso a los accesorios (``window.MITOPIA_TESOROS``); si no, un mueble del Cuarto.
+   primer objeto con función, una mochila para la maleta de expedición, y la invitación a su primera foto.
 2. El portal, módulo de progreso (v23.6): los pasos toman sus textos de la mudanza, sus tarjetitas de premio hablan
    de ella y la tarjeta de Don Sabio deja su lugar. Cuándo se cumple cada paso y lo que premia no cambia, así que
    quien iba a medias sigue donde iba.

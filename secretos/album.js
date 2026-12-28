@@ -1,9 +1,10 @@
 // Mitopía · secretos de los interiores: el álbum (secretos.html).
 //
-// Una sección por tierra con el hilo de su historia, los recuerdos de cada lugar (los que faltan, en blanco y con el
+// Arriba, la repisa de los tesoros (repisa.js). Después, una sección por tierra con el hilo de su historia, los recuerdos de cada lugar (los que faltan, en blanco y con el
 // camino para ir a buscarlos) y su tesoro. Los recuerdos se tocan para volver a leer su secreto.
 import { avanceDe, guardadoDe } from './reglas.js';
 import { elEscudo, elMedallon, elTesoro, ic } from './piezas.js';
+import { laRepisa } from './repisa.js';
 import { EPILOGO, LUGARES, TIERRAS } from './tablas.js';
 
 export async function pintaElAlbum(portal) {
@@ -39,10 +40,11 @@ export async function pintaElAlbum(portal) {
       `<div class="sc-barra" role="meter" aria-valuemin="0" aria-valuemax="${lugares.length}" aria-valuenow="${cuantos}" aria-label="Secretos encontrados"><i style="width:${(100 * cuantos / lugares.length).toFixed(1)}%"></i></div>` +
       (mio.fin ? `<div class="caja sc-tierra sc-fin"><h2>${ic('trofeo')} ${escapa(EPILOGO.titulo)}</h2><div class="in"><p>${escapa(EPILOGO.relato)}</p></div></div>` : '') +
       Object.keys(TIERRAS).map(seccion).join('');
+    zona.querySelector('.sc-tierra').before(laRepisa(portal, mio));
   }
 
   zona.addEventListener('click', async (toque) => {
-    const casillaTocada = toque.target.closest('.sc-llena');
+    const casillaTocada = toque.target.closest('[data-lugar]');
     if (!casillaTocada) return;
     try {
       const { abreElMirador } = await import('./mirador.js');
@@ -53,4 +55,7 @@ export async function pintaElAlbum(portal) {
     }
   });
   pinta();
+  // Quien llega a una parte del álbum (#tesoros, #secretos-aurora) la encuentra ya pintada.
+  const aDonde = location.hash && document.getElementById(location.hash.slice(1));
+  if (aDonde) aDonde.scrollIntoView();
 }

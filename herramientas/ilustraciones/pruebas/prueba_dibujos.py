@@ -40,11 +40,11 @@ class CadaDibujoEstaEnElSitio(unittest.TestCase):
             with self.subTest(id_):
                 self.assertTrue(SITIO.existe('img/objetos/arte/%s.webp' % id_))
 
-    def test_las_piezas_estan_en_las_tablas_del_portal(self):
-        muebles, resplandores = json.dumps(del_portal('muebles')), del_portal('resplandores')
+    def test_las_piezas_son_objetos_de_coleccion_con_su_resplandor(self):
+        coleccion, resplandores = SITIO.lee(SITIO.unico('datos-obj.*.js')), del_portal('resplandores')
         for id_ in OBJETOS['piezas']:
             with self.subTest(id_):
-                self.assertIn('"%s"' % id_, muebles)
+                self.assertIn('"%s"' % id_, coleccion)
                 self.assertIn(id_, resplandores)
                 self.assertTrue(SITIO.existe('img/objetos/fx/%s.webp' % id_))
 

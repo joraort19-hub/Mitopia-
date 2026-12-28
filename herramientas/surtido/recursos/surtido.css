@@ -34,10 +34,6 @@ html.noche .surt-vitrina{background:linear-gradient(160deg,#3a3210,#2b2510);bord
 html.noche .surt-vitrina>h2,html.noche .surt-vitrina>p{color:#ffe9a0}
 @media (max-width:600px){.surt-juego{grid-template-columns:minmax(0,120px) 1fr}.surt-fila>.tarjetas{grid-auto-columns:118px;gap:8px}.surt-vitrina{padding:12px 12px 0}}
 @media (prefers-reduced-motion:reduce){.surt-mostrador>summary::after{transition:none}}
-/* En la fila, el dibujo de una pieza del cuarto mide como los demás: si no, estira todas las tarjetas. */
-.surt-fila .pz244 .marco-obj{min-height:0;height:84px}
-.surt-fila .pz244 .fxw244>img:last-child{max-height:76px}
-@media (max-width:820px){.surt-fila .pz244 .marco-obj{height:70px}.surt-fila .pz244 .fxw244>img:last-child{max-height:62px}}
 /* La lupa va en la esquina de arriba: abajo tapaba el precio. Si está el listón «Tuyo», va debajo de él. */
 #surtido-dyn .tarjeta .ver{top:4px;bottom:auto}
 #surtido-dyn .tarjeta .sello~.ver{top:38px}

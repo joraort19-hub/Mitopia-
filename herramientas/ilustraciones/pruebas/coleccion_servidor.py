@@ -1,4 +1,4 @@
-"""Revisión del servidor · la Gran Colección cuenta los 29 accesorios nuevos: son los mismos 510 del sitio.
+"""Revisión del servidor · la Gran Colección cuenta los 29 accesorios nuevos: 510, y todos están en el sitio.
 
 Corre las reglas SQL del repositorio (``supabase/``) en un Postgres local. Necesita psycopg2 y un Postgres donde dice
 ``../../prueba-nube/servidor.py`` (ver LEEME.md de v256). La base de pruebas se crea de nuevo en cada corrida.
@@ -61,10 +61,10 @@ class LaGranColeccion(unittest.TestCase):
         (valor,), = self.servidor.raiz('select mitopia_coleccion_pc(%s)', luna)
         return float(valor)
 
-    def test_son_510_y_son_los_del_sitio(self):
-        accesorios = self.accesorios()
+    def test_son_510_y_todos_estan_en_el_sitio(self):
+        accesorios = self.accesorios()             # la v28.3 suma los que faltan: ../../sin-cuarto/pruebas/coleccion_servidor.py
         self.assertEqual(len(accesorios), 510)
-        self.assertEqual(set(accesorios), _del_sitio())
+        self.assertLessEqual(set(accesorios), _del_sitio())
 
     def test_tenerlos_todos_da_la_parte_completa(self):
         self.assertEqual(self.nota(self.accesorios()), UN_SEPTIMO)

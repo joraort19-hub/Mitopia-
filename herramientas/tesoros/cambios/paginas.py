@@ -1,13 +1,16 @@
 """Las páginas de los tesoros y las entradas a ellas.
 
- 1. Crea las páginas nuevas (``datos/paginas.json``) a partir de una que ya existe, que hace de molde: «Tus tesoros»,
-    «Libro de resonancias», «Duelo de tesoros» y «Botellas al mar». Cada una trae la hoja de estilos de los tesoros
-    y el catálogo de objetos; su contenido lo pinta su módulo de la carpeta ``tesoros/``.
+ 1. Crea las páginas nuevas (``datos/paginas.json``) a partir de una que ya existe, que hace de molde. Cada una trae la
+    hoja de estilos de los tesoros y el catálogo de objetos; su contenido lo pinta su módulo de la carpeta ``tesoros/``.
+    ``antes`` es un recurso que va arriba de ese contenido (la escena de una tienda) y ``ademas``, los huecos que
+    llena el portal (el mostrador de la Casa de Subastas, el estante de discos de la Orquesta).
  2. Pone esa hoja y el catálogo en las páginas que ya existían y ahora los usan (Expediciones, la criatura, el Jardín).
  3. Pone las entradas: en el Salón de juegos (el duelo), en Ciudad Coralina (las botellas), en la Ayuda (para qué
     sirven los objetos), en «Ir a» de Expediciones y en el mapa del sitio. La de la mochila la pone el paso
     ``modulos``, porque la pinta el portal.
- 4. Pone al día lo que la Ayuda dice del medidor de hoy (v26.8): las victorias repetidas del Duelo también lo llenan.
+ 4. Las Tiendas de jugadores le devuelven a la Casa de Subastas su sala, que ahora está en ``subastas.html``: se quedan con
+    Barnaby, que atiende las dos, y con el enlace.
+ 5. Pone al día lo que la Ayuda dice del medidor de hoy (v26.8): las victorias repetidas del Duelo también lo llenan.
 
 El menú principal no se toca: vive en marco.*.js y lo lleva otro trabajo.
 Se puede volver a correr: no duplica nada, y lo que ya estaba queda con el texto de hoy.
@@ -60,6 +63,11 @@ EN_LA_AYUDA_DEL_MEDIDOR: tuple[parches.Cambio, ...] = (
      'Duelo de tesoros se premian aparte: no lo llenan.'),
 )
 
+# La sala de la Casa de Subastas, en la página de las Tiendas de jugadores (la dirección que abría antes su letrero).
+TIENDAS_DE_JUGADORES = 'tiendas.html'
+ABRE_LA_SALA, CIERRA_LA_SALA = '<figure class="escena22">', '</figure>'
+SU_LETRERO: parches.Cambio = ('el letrero de arriba lleva a la Casa de Subastas', '</i>Casa de Subastas · ', '</i><a href="subastas.html">Casa de Subastas</a> · ')
+
 
 def configura(argumentos) -> None:
     """Este paso no tiene opciones propias."""
@@ -92,6 +100,11 @@ def con_entrada(pagina: str, donde: str, ancla: str, entrada: str, abre: str, ci
     return _pon_junto(parches.quita_entre(pagina, abre, cierra), donde, ancla, entrada)
 
 
+def sin_la_sala(pagina: str) -> str:
+    """Las Tiendas de jugadores sin la ilustración de la Casa de Subastas, y con el enlace a ella."""
+    return parches.aplica_cambios(parches.quita_entre(pagina, ABRE_LA_SALA, CIERRA_LA_SALA), (SU_LETRERO,))
+
+
 def _ir_a(enlaces: list, la_actual: str) -> str:
     return ''.join('<a href="%s"%s>%s</a>' % (archivo, ' aria-current="page"' if archivo == la_actual else '', html.escape(nombre))
                    for archivo, nombre in enlaces)
@@ -103,7 +116,9 @@ def arma_la_pagina(molde: str, plantilla: str, de_la_pagina: dict, ir_a: list, c
     contenido = plantilla.format(
         titulo=html.escape(de_la_pagina['titulo']), descripcion=html.escape(de_la_pagina['descripcion']),
         vuelve=vuelve, vuelve_nombre=html.escape(vuelve_nombre), tipo=de_la_pagina['tipo'],
-        ir_a=_ir_a(ir_a, de_la_pagina['archivo']))
+        ir_a=_ir_a(ir_a, de_la_pagina['archivo']),
+        antes=recurso(de_la_pagina['antes']).strip('\n') if 'antes' in de_la_pagina else '',
+        ademas=''.join('<div id="%s"></div>' % hueco for hueco in de_la_pagina.get('ademas', ())))
     pagina = paginas.con_titulo(molde, de_la_pagina['titulo'], de_la_pagina['descripcion'])
     pagina = paginas.con_contenido(paginas.con_identidad(pagina, de_la_pagina['tipo'], ''), contenido)
     return con_catalogo(con_hoja(pagina), catalogo)
@@ -123,6 +138,7 @@ def ejecuta(opciones) -> None:
                                          for archivo, _, donde, ancla, de_recurso, abre, cierra in ENTRADAS)]
     cambios += [(archivo, sitio.cambia(archivo, lambda pagina, d=donde, a=ancla, n=nuevo: _pon_junto(pagina, d, a, n)))
                 for archivo, _, donde, ancla, nuevo in ENLACES]
+    cambios.append((TIENDAS_DE_JUGADORES, sitio.cambia(TIENDAS_DE_JUGADORES, sin_la_sala)))
     cambios.append((PAGINA_DE_AYUDA, sitio.cambia(PAGINA_DE_AYUDA, lambda pagina: parches.aplica_cambios(pagina, EN_LA_AYUDA_DEL_MEDIDOR))))
     cambios.append((mapa_del_sitio.PAGINA, mapa_del_sitio.al_dia(sitio)))
     cambiados = sorted({archivo for archivo, cambio in cambios if cambio})

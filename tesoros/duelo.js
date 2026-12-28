@@ -15,7 +15,7 @@
 //
 // Usa de `portal`: partida, guarda, paga, cobraDelDia, experiencia, diario, avisa, icono, escapa, numero, uno, hoy, azar,
 // termina y tierras.
-// De `base`: pieza, mias, quienLaLleva, tesoroDe, guardado, anota, vence, familia, RUEDA, ventana y los textos.
+// De `base`: pieza, mias, fuera, tesoroDe, guardado, anota, vence, familia, RUEDA, ventana y los textos.
 (function (tesoros) {
   'use strict';
 
@@ -284,7 +284,7 @@
     const abierta = (liga) => liga.clave === LIGAS[0].clave || vencidosEn(LIGAS[LIGAS.indexOf(liga) - 1]) >= PASAN;
 
     /** Tus piezas que pueden jugar ahora, como cartas. */
-    const misCartas = () => base.mias().filter((ficha) => !base.quienLaLleva(ficha.id)).map((ficha) => cartaDe(ficha, !!base.tesoroDe(ficha.id)));
+    const misCartas = () => base.mias().filter((ficha) => !base.fuera(ficha.id)).map((ficha) => cartaDe(ficha, !!base.tesoroDe(ficha.id)));
 
     /** Tu mazo para una liga: el que armaste (sin las piezas que ya no tienes) o, si no has armado, el mejor que cabe. */
     function miMazo(liga) {
@@ -324,7 +324,6 @@
 
     const retrato = (rival, lado) => `<img class="ts-retrato" src="img/tenderos22/${rival.clave}-retrato.webp" width="${lado}" height="${lado}" alt="${escapa(rival.nombre)}" loading="lazy">`;
     /** «De la Floristería», «Del Banco». */
-    const deDonde = (local) => escapa(local.startsWith('el ') ? `Del ${local.slice(3)}` : `De ${local}`);
     const estrellas = (cuantas, de) => `<span class="ts-nivel" role="img" aria-label="${cuantas} de ${de}">${'★'.repeat(cuantas)}${'☆'.repeat(de - cuantas)}</span>`;
 
     // --- la sala
@@ -332,7 +331,7 @@
     function tarjetaDelRival(rival, liga, sePuede) {
       const vencido = marcador().vencidos[rival.clave];
       return `<li class="ts-rival${vencido ? ' vencido' : ''}">${retrato(rival, 96)}<div><b class="ts-nombre">${escapa(rival.nombre)}</b>` +
-        `<small>${deDonde(rival.local)} · ${escudo(rival.tierra)} ${escapa(tierras[rival.tierra])} · astucia ${estrellas(rival.astucia, 3)}</small>` +
+        `<small>${escapa(base.conMayuscula(base.deDonde(rival.local)))} · ${escudo(rival.tierra)} ${escapa(tierras[rival.tierra])} · astucia ${estrellas(rival.astucia, 3)}</small>` +
         `<p class="ts-dicho">«${escapa(rival.saluda)}»</p>` +
         `<p class="ts-rival-pie">${vencido ? `<span class="ts-vencido">Vencido el ${base.fechaLarga(vencido)}</span>` : `<span class="ts-premio">Premio: ${portal.numero(liga.premio)} MP</span>`}` +
         `<button type="button" class="chico gris ts-ve-mazo" data-rival="${rival.clave}">Ver su mazo</button>` +
@@ -448,7 +447,7 @@
     /** Lo que se cuenta al terminar una ronda: quién ganó y lo que cada carta dejó para después. */
     function cronica(fallo) {
       const { rival } = mesa, renglones = [];
-      if (fallo.como === 'vuelo') renglones.push(fallo.gana === 'yo' ? 'Empataron en fuerza, y tus alas ganan los empates.' : `Empataron en fuerza, y las alas de ${escapa(rival.nombre)} ganan los empates.`);
+      if (fallo.como === 'vuelo') renglones.push(fallo.gana === 'yo' ? 'Empataron en fuerza, y tu carta con «Vuelo» gana los empates.' : `Empataron en fuerza, y la carta con «Vuelo» de ${escapa(rival.nombre)} gana los empates.`);
       if (fallo.como === 'aguante') renglones.push('Faltó muy poco: el abrigo aguantó y la ronda queda en empate.');
       if (!fallo.gana && !terminado(mesa.duelo)) renglones.push(`El punto se queda en la mesa: la siguiente ronda vale ${mesa.duelo.enJuego}.`);
       for (const [quien, deQuien, laCarta] of [['yo', 'Tu', fallo.mia], ['el', 'Su', fallo.suya]]) {

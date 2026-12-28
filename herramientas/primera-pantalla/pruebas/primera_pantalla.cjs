@@ -4,8 +4,8 @@
 //   · moverse: tiras cortas, las tierras empiezan con su Aventura y su puesto, y los lugares están en el Mapa del sitio;
 //   · portada: con cuenta, tu Mitpet y las tres tarjetas de hoy arriba del Heraldo; de visita, la portada de siempre;
 //     el aviso de la app solo se ofrece donde el aparato puede darlo y deja escrito lo pendiente;
-//   · mudanza: escena en su lugar, tira en las demás páginas, festejo con su premio, final con regalo (mueble o
-//     mochila, según haya «tesoros») y la mudanza guardada para después;
+//   · mudanza: escena en su lugar, tira en las demás páginas, festejo con su premio, final con regalo (en la
+//     mochila) y la mudanza guardada para después;
 //   · instante: el marco de la página anterior se pone antes de que el portal pinte, el retrato no parpadea, la
 //     página siguiente se pide al tocar el enlace (nunca una acción) y el enlace tocado queda hundido.
 //
@@ -25,7 +25,7 @@ const PESTANAS = { conCuenta: ['Inicio', 'Mitpet', 'Mochila', 'Mapa', 'Menú'], 
 const SECCIONES_DEL_MENU = 8;
 const TIERRAS = 9;
 const PREMIO_DE_UN_PASO = 2000, PREMIO_DEL_FINAL = 10000;
-const MOCHILA_DE_REGALO = 'e24_hoja_menta', MUEBLE_DE_REGALO = 'm24_baul_de_viaje';
+const MOCHILA_DE_REGALO = 'e24_hoja_menta';
 const UNA_HORA = 36e5;
 
 const argumentos = process.argv.slice(2);
@@ -76,7 +76,7 @@ const DE_VETERANO = 'c.clasico.tour=1;c.clasico.m236=c.clasico.m236||{};c.clasic
 
 /** La misma cuenta recién llegada: `dato` es su guía (en qué paso de la mudanza va), con lo cumplido ya festejado. */
 const RECIEN_LLEGADA = 'c.level=1;c.xp=0;c.clasico.visitas=2;c.clasico.tour=undefined;c.stats.comidas=0;c.stats.games=0;c.clasico.visTie={};c.clasico.visTieD={};' +
-  'c.clasico.m236=c.clasico.m236||{};c.clasico.m236.ruedasTot=0;c.clasico.m236.misTot=0;c.clasico.m236.rs=99;c.clasico.cuarto={};c.clasico.m236.guia=dato;c.clasico.mirado={festejo:dato.p};';
+  'c.clasico.m236=c.clasico.m236||{};c.clasico.m236.ruedasTot=0;c.clasico.m236.misTot=0;c.clasico.m236.rs=99;c.clasico.m236.guia=dato;c.clasico.mirado={festejo:dato.p};';
 
 /** Abre el sitio con la cuenta de prueba y deja la partida como diga `cambio`. */
 async function abreConCuenta(navegador, medidas, cambio, dato = null, opciones = {}) {
@@ -458,13 +458,7 @@ const LEE_LA_MUDANZA = () => {
   };
 };
 
-const laGuia = (pagina) => leeLaPartida(pagina, 'return {guia:c.clasico.m236.guia,monedas:c.coins,cuarto:c.clasico.cuarto,mochila:c.owned.indexOf("e24_hoja_menta")>=0}');
-
-/** portal.js como si el sitio todavía no les diera uso a los accesorios: sin la señal que la mudanza consulta. */
-async function sinLosTesoros() {
-  const { arma } = await import('../../portal/build.mjs');
-  return arma({ 'portada/mudanza.js': (codigo) => codigo.replace('return !!window.MITOPIA_TESOROS;', 'return false;') });
-}
+const laGuia = (pagina) => leeLaPartida(pagina, 'return {guia:c.clasico.m236.guia,monedas:c.coins,mochila:c.owned.indexOf("e24_hoja_menta")>=0}');
 
 async function revisaLaMudanza(navegador) {
   // paso 2 pendiente: darle de comer
@@ -537,30 +531,24 @@ async function revisaLaMudanza(navegador) {
   revisa(conNoticias.errores.length === 0, 'mudanza en el Heraldo sin errores: ' + conNoticias.errores.join(' | '));
   await conNoticias.cierra();
 
-  // el final: con el sitio como está (los accesorios ya tienen uso) el regalo es una mochila para la maleta de
-  // expedición; servido sin esa parte, un mueble
-  for (const [conTesoros, regalo, destino] of [[true, 'mochila', 'expediciones.html'], [false, 'mueble', 'cuarto.html']]) {
-    const alFinal = await abreConCuenta(navegador, CELULAR, RECIEN_LLEGADA + 'c.stats.comidas=1;c.stats.games=1;c.clasico.visTie={isla:1};c.clasico.m236.ruedasTot=1;c.clasico.m236.misTot=1;c.owned=c.owned.filter(function(o){return o!=="e24_hoja_menta"});',
-      { ini: 1, p: 5 }, { retoca: conTesoros ? {} : { 'portal.js': sinLosTesoros } });
-    const alEmpezar = await laGuia(alFinal.pagina);
-    await va(alFinal.pagina, 'misiones.html', { conAvisos: true });
-    const final = await laMudanza(alFinal.pagina), alTerminar = await laGuia(alFinal.pagina), como = conTesoros ? 'con los tesoros en el sitio' : 'sin los tesoros';
-    revisa(final && final.clase === 'mud-escena mud-final' && /terminada$/.test(final.encabezado) && /ya vive en Mitopía/.test(final.titulo), `${como}: al cumplir el sexto paso sale el final de la mudanza: ${JSON.stringify(final)}`);
-    revisa(alTerminar.guia.fin === 1 && alTerminar.guia.mud === 1 && alTerminar.guia.regalo === regalo, `${como}: queda anotada y el regalo es ${regalo}: ${JSON.stringify(alTerminar.guia)}`);
-    revisa(conTesoros ? alTerminar.mochila && !(MUEBLE_DE_REGALO in alTerminar.cuarto) : alTerminar.cuarto[MUEBLE_DE_REGALO] === 0 && !alTerminar.mochila,
-      `${como}: llega ${conTesoros ? 'la mochila ' + MOCHILA_DE_REGALO + ' y ningún mueble' : 'el mueble ' + MUEBLE_DE_REGALO + ' guardado y ninguna mochila'}: ${JSON.stringify([alTerminar.cuarto, alTerminar.mochila])}`);
-    revisa(alTerminar.monedas - alEmpezar.monedas === PREMIO_DE_UN_PASO + PREMIO_DEL_FINAL, `${como}: el final da los Mitopuntos de siempre (${PREMIO_DE_UN_PASO} + ${PREMIO_DEL_FINAL}): ${alTerminar.monedas - alEmpezar.monedas}`);
-    revisa(final && iguales(final.botones.map((boton) => boton[0]), [destino, 'foto.html']), `${como}: invita a usar el regalo y a tomar la primera foto: ${JSON.stringify(final && final.botones)}`);
-    await captura(alFinal.pagina, 'mudanza-final-' + regalo);
-    await va(alFinal.pagina, 'foto.html', { conAvisos: true });
-    const enLaFoto = await laMudanza(alFinal.pagina);
-    revisa(enLaFoto && enLaFoto.clase === 'mud-escena mud-final' && !enLaFoto.botones.some((boton) => boton[0] === 'foto.html'), `${como}: en el Modo foto el final sigue ahí y dice cómo tomarla: ${JSON.stringify(enLaFoto)}`);
-    await alFinal.pagina.tap('.mudanza .mud-cierra');
-    await va(alFinal.pagina, 'criatura.html', { conAvisos: true });
-    revisa(!(await alFinal.pagina.$('aside.mudanza')) && (await laGuia(alFinal.pagina)).guia.cierre === 1, `${como}: «Listo» la despide para siempre`);
-    revisa(alFinal.errores.length === 0, `final de la mudanza ${como} sin errores: ` + alFinal.errores.join(' | '));
-    await alFinal.cierra();
-  }
+  // el final: el regalo es una mochila para la maleta de expedición
+  const alFinal = await abreConCuenta(navegador, CELULAR, RECIEN_LLEGADA + 'c.stats.comidas=1;c.stats.games=1;c.clasico.visTie={isla:1};c.clasico.m236.ruedasTot=1;c.clasico.m236.misTot=1;c.owned=c.owned.filter(function(o){return o!=="e24_hoja_menta"});', { ini: 1, p: 5 });
+  const alEmpezar = await laGuia(alFinal.pagina);
+  await va(alFinal.pagina, 'misiones.html', { conAvisos: true });
+  const final = await laMudanza(alFinal.pagina), alTerminar = await laGuia(alFinal.pagina);
+  revisa(final && final.clase === 'mud-escena mud-final' && /terminada$/.test(final.encabezado) && /ya vive en Mitopía/.test(final.titulo), `al cumplir el sexto paso sale el final de la mudanza: ${JSON.stringify(final)}`);
+  revisa(alTerminar.guia.fin === 1 && alTerminar.guia.mud === 1 && alTerminar.guia.regalo === 'mochila' && alTerminar.mochila, `queda anotada y llega la mochila ${MOCHILA_DE_REGALO}: ${JSON.stringify(alTerminar)}`);
+  revisa(alTerminar.monedas - alEmpezar.monedas === PREMIO_DE_UN_PASO + PREMIO_DEL_FINAL, `el final da los Mitopuntos de siempre (${PREMIO_DE_UN_PASO} + ${PREMIO_DEL_FINAL}): ${alTerminar.monedas - alEmpezar.monedas}`);
+  revisa(final && iguales(final.botones.map((boton) => boton[0]), ['expediciones.html', 'foto.html']), `invita a usar el regalo y a tomar la primera foto: ${JSON.stringify(final && final.botones)}`);
+  await captura(alFinal.pagina, 'mudanza-final');
+  await va(alFinal.pagina, 'foto.html', { conAvisos: true });
+  const enLaFoto = await laMudanza(alFinal.pagina);
+  revisa(enLaFoto && enLaFoto.clase === 'mud-escena mud-final' && !enLaFoto.botones.some((boton) => boton[0] === 'foto.html'), `en el Modo foto el final sigue ahí y dice cómo tomarla: ${JSON.stringify(enLaFoto)}`);
+  await alFinal.pagina.tap('.mudanza .mud-cierra');
+  await va(alFinal.pagina, 'criatura.html', { conAvisos: true });
+  revisa(!(await alFinal.pagina.$('aside.mudanza')) && (await laGuia(alFinal.pagina)).guia.cierre === 1, '«Listo» la despide para siempre');
+  revisa(alFinal.errores.length === 0, 'final de la mudanza sin errores: ' + alFinal.errores.join(' | '));
+  await alFinal.cierra();
 
   // sin Mitpet todavía (paso 1), de veterano, de visita y en computadora
   const sinMitpet = await abreConCuenta(navegador, CELULAR, RECIEN_LLEGADA + 'c.pets=[];c.active=0;', { ini: 1, p: 0 });

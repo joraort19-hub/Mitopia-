@@ -11,8 +11,8 @@ JROV, 26 de diciembre de 2026; JROV eligió música generada por código en luga
   otra página, o un juego, el tema entra en la corchea que toca.
 - **Cada lugar tiene su ambiente** (v26.5): el horno y la campanita en la panadería, monedas en el Banco, burbujas en
   Coralina. Son 27, y a cada lugar se le cuela algo de su tierra.
-- **La música se gana en discos** (v26.5): el tema completo de cada tierra se pone en el Cuarto. El disco se gana
-  jugando los tres juegos de la tierra; el del mapa del mundo, jugando el Gran Tablero.
+- **La música se gana en discos** (v26.5): el tema completo de cada tierra se pone en la Orquesta (hasta la v28.2, en el
+  Cuarto). El disco se gana jugando los tres juegos de la tierra; el del mapa del mundo, jugando el Gran Tablero.
 - **Todo viene apagado en el portal.** La música y el ambiente se encienden cada uno con su botón, «♪ Música» y
   «≈ Ambiente», arriba en cada página, o en Ajustes (las preferencias `musica` y `ambiente`), y con el mismo botón se
   callan. Mientras están apagados, el portal ni siquiera descarga los sonidos.
@@ -70,7 +70,7 @@ Cada sonido de la partitura lleva su capa, y se oye toda capa menor que la profu
 | un lugar | 2 | además, la melodía con la voz de la tierra |
 | un juego | 3 | además, el ritmo: tambores, rasgueo y el bajo que camina |
 | un juego con racha | 4 a 6 | además, los adornos: la sonaja, el brillo una octava arriba y la tercera |
-| un disco en el Cuarto | 6 | todo, de principio a fin |
+| un disco en la Orquesta | 6 | todo, de principio a fin |
 
 ## Los ambientes
 

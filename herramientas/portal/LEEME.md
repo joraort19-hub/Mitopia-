@@ -32,7 +32,7 @@ src/mitpet/          el dibujo, los cuidados, el vínculo, los talentos y las ex
 src/economia/        tiendas, banco, ruedas, curiosidades, el medidor del día y el libro del día
 src/juegos/          el puente con los juegos 3D, la Escalada y las Aventuras
 src/mundo/           tierras, mapas, fiestas, hallazgos, viajeros, el misterio
-src/paginas/         las páginas que no son de ninguno de los anteriores (cuarto, jardín, mochila, insignias…)
+src/paginas/         las páginas que no son de ninguno de los anteriores (jardín, mochila, insignias…)
 src/tesoros/         la puerta a las carpetas tesoros/ y secretos/ del sitio
 src/sonido/          efectos, música de cada tierra, ambientes y discos
 src/enlinea/         lo que necesita el Mundo en línea

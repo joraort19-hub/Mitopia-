@@ -2,7 +2,7 @@
 
  dibujo   todo producto, tienda y lugar tiene su dibujo, y se ve
  uso      todo sirve para algo: una comida alimenta, un objeto trabaja en la maleta y en el duelo con la familia que le
-          toca, un pincel pinta y una pieza tiene su sitio en el cuarto
+          toca y un pincel pinta
  tienda   cada cosa se vende donde el reparto dice; ninguna tienda está vacía, y la que promete algo en su letrero lo vende
  nombre   todo tiene nombre y no hay dos cosas que se llamen igual
 
@@ -19,7 +19,6 @@ from reglas.tabla import tabla_del_sitio
 
 DIBUJO, USO, TIENDA, NOMBRE = 'dibujo', 'uso', 'tienda', 'nombre'
 SOLIDEZ_MINIMA = .01                                  # la parte de su cuadro que un dibujo pinta de verdad; lo más ligero de hoy pinta el doble
-CON_VITRINA_PROPIA = 'propia'                         # la forma de la Mueblería, que no usa el mostrador de las demás
 MOSTRADOR = 'id="surtido-dyn"'
 
 
@@ -46,6 +45,7 @@ class Objeto(NamedTuple):
     nombre: str
     giro: str                                         # '' si ninguna regla de datos/accesorios.json lo reconoce
     familia: str                                      # la de tesoros/base.js
+    escrita: bool = False                             # la trae escrita en el catálogo: no sale de su nombre
 
 
 # ---- dibujo ----
@@ -69,10 +69,10 @@ def comidas_sin_uso(alimentan: dict[str, bool]) -> list[Falla]:
 def objetos_sin_uso(objetos: Iterable[Objeto], familias: dict[str, list[str]], con_efecto: dict[str, set[str]]) -> list[Falla]:
     """``familias``: ``{giro: familias que le van}``; ``con_efecto``: ``{«maleta»: familias que ahí hacen algo, «duelo»: …}``."""
     fallas = []
-    for nombre, giro, familia in objetos:
+    for nombre, giro, familia, escrita in objetos:
         if not giro:
             fallas.append(Falla(USO, nombre, 'no se sabe qué clase de objeto es: anótalo en datos/accesorios.json'))
-        elif familia not in familias[giro]:
+        elif not escrita and familia not in familias[giro]:
             fallas.append(Falla(USO, nombre, 'es del giro «%s», pero en la maleta y en el duelo trabaja como «%s»: añade su palabra a la familia que le '
                                              'toca (FAMILIAS, en tesoros/base.js)' % (giro, familia)))
         fallas += [Falla(USO, nombre, 'su familia «%s» no hace nada en %s' % (familia, donde)) for donde, suyas in con_efecto.items() if familia not in suyas]
@@ -81,10 +81,6 @@ def objetos_sin_uso(objetos: Iterable[Objeto], familias: dict[str, list[str]], c
 
 def pinceles_sin_uso(colores: dict[str, str | None]) -> list[Falla]:
     return [Falla(USO, nombre, 'no tiene color con qué pintar («pinc», en datos.*.js)') for nombre, color in colores.items() if not color]
-
-
-def piezas_sin_uso(sitios: dict[str, str], del_cuarto: set[str]) -> list[Falla]:
-    return [Falla(USO, nombre, 'su sitio, «%s», no existe en el cuarto' % sitio) for nombre, sitio in sitios.items() if sitio not in del_cuarto]
 
 
 # ---- tienda ----
@@ -154,7 +150,7 @@ def letreros_que_llevan_a_otra_parte(letreros: Iterable[Letrero], tiendas: dict)
 def paginas_sin_mostrador(tiendas: dict, pagina: Callable[[str], str | None]) -> list[Falla]:
     """``pagina(nombre)`` da el HTML de una página, o None si no existe."""
     return [Falla(TIENDA, tienda['nombre'], 'su página, %s, no existe o no enseña lo que vende (%s)' % (tienda['pagina'], MOSTRADOR))
-            for tienda in tiendas.values() if tienda['forma'] != CON_VITRINA_PROPIA and MOSTRADOR not in (pagina(tienda['pagina']) or '')]
+            for tienda in tiendas.values() if MOSTRADOR not in (pagina(tienda['pagina']) or '')]
 
 
 # ---- nombre ----

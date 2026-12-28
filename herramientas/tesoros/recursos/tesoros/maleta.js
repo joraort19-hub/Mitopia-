@@ -1,6 +1,6 @@
 // Mitopía · tesoros: la maleta de expedición (página expediciones.html).
 //
-// Antes de salir, el Mitpet empaca hasta tres objetos de colección y cada familia cambia el viaje: las alas lo
+// Antes de salir, el Mitpet empaca hasta tres objetos de colección y cada familia cambia el viaje: las alas y los vehículos lo
 // traen antes, las mochilas traen más Mitopuntos, las guías encuentran cosas. Una pieza rinde más (nivel 1 a 3) si
 // es de la tierra a la que va, si es Súper rara o mejor, o si es el tesoro de ese Mitpet.
 //
@@ -20,7 +20,7 @@
 
   // Lo que hace cada familia, con su valor en los niveles 1, 2 y 3. `dice` es lo que lee quien la elige.
   const EFECTOS = {
-    alas: { lema: 'Ruta por el aire', valores: [15, 25, 35], dice: (valor) => `vuelve ${valor} % antes` },
+    alas: { lema: 'Ruta más corta', valores: [15, 25, 35], dice: (valor) => `vuelve ${valor} % antes` },
     relojes: { lema: 'Buen paso', valores: [10, 20, 30], dice: (valor) => `vuelve ${valor} % antes` },
     mochilas: { lema: 'Más equipaje', valores: [10, 20, 30], dice: (valor) => `trae ${valor} % más Mitopuntos` },
     defensas: {
@@ -39,7 +39,7 @@
 
   // El renglón que cada familia pone en el relato del regreso. {su} y {pieza} se llenan con la pieza que viajó.
   const RELATOS = {
-    alas: () => 'Con {su} {pieza} cruzó por el aire y volvió antes.',
+    alas: () => 'Con {su} {pieza} tomó la ruta más corta y volvió antes.',
     relojes: () => '{Su} {pieza} le marcó el paso y no perdió ni un minuto.',
     mochilas: () => 'En {su} {pieza} cupieron más Mitopuntos de los que esperaba.',
     defensas: () => 'Con {su} {pieza} nadie se atrevió a quitarle lo que juntó.',

@@ -14,7 +14,7 @@
 // otra }]), `dia` y `hoy` (cuántas lanzaste ese día) y `diario` (los últimos sucesos del muelle).
 //
 // Usa de `portal`: partida, guarda, pon, quita, ejemplares, nube, azar, hoy, diario, dialogo, avisa, icono, escapa,
-// numero, uno y datos. De `base`: pieza, mias, guardado, hoja, anota, tesoroDe, quienLaLleva y los textos.
+// numero, uno y datos. De `base`: pieza, mias, guardado, hoja, anota, tesoroDe, fuera, elige y los textos.
 // De lo publicado: los habitantes (rivales.js) y los rincones (ecos.js), para revisar lo que llega.
 (function (tesoros) {
   'use strict';
@@ -279,10 +279,8 @@
 
     /** Por qué esa pieza no se puede lanzar; '' si se puede. */
     function noSeLanza(ficha) {
-      const viajera = base.quienLaLleva(ficha.id);
-      if (viajera) return `está de viaje con ${viajera.name}`;
       const guardian = base.tesoroDe(ficha.id);
-      return guardian ? `es el tesoro de ${guardian.name} y no quiere soltarla` : '';
+      return base.fuera(ficha.id) || (guardian ? `es el tesoro de ${guardian.name} y no quiere soltarla` : '');
     }
 
     function eligePieza() {
@@ -292,18 +290,11 @@
           '<div class="ts-pie"><span></span><a class="btn verde-b" href="boutique.html">Ir a la Tienda de Magia</a></div>');
         return;
       }
-      const filas = fichas.map((ficha) => {
-        const impide = noSeLanza(ficha);
-        return `<li><button type="button" class="ts-plano ts-pieza" data-id="${escapa(ficha.id)}"${impide ? ' disabled' : ''}>${portal.icono(ficha.id, 48)}` +
-          `<span><b class="ts-nombre">${escapa(ficha.nombre)}</b><small>${escapa(ficha.rareza)} · vale ${numero(portal.valor(ficha.id))} MP</small>` +
-          `${impide ? `<small class="ts-efecto">No se puede: ${escapa(impide)}.</small>` : ''}</span></button></li>`;
-      }).join('');
-      const marco = base.ventana('Lanzar una botella', `<p class="ts-nota">Elige el objeto que va en la botella. Después eliges la nota.</p><ul class="ts-lista">${filas}</ul>`, 'ts-ventana-capsula');
-      marco.addEventListener('click', (toque) => {
-        const boton = toque.target.closest('.ts-pieza');
-        if (!boton || boton.disabled) return;
-        marco.close();
-        eligeNota(base.pieza(boton.dataset.id));
+      base.elige({
+        titulo: 'Lanzar una botella', clase: 'ts-ventana-capsula', fichas, impide: noSeLanza,
+        nota: 'Elige el objeto que va en la botella. Después eliges la nota.',
+        detalle: (ficha) => `Vale ${numero(portal.valor(ficha.id))} MP`,
+        alElegir: eligeNota,
       });
     }
 

@@ -16,7 +16,7 @@ export { PIEZAS };
 
 /* Una pieza se compra en la Floristería; aquí basta con tenerla. */
 export function tengoLaPieza({ id }) {
-  return (partida.clasico.cuarto || {})[id] !== undefined || (partida.owned || []).includes(id);
+  return (partida.owned || []).includes(id);
 }
 
 const cuantasPara = uso => PIEZAS.filter(pieza => pieza.sirve === uso && tengoLaPieza(pieza)).length;

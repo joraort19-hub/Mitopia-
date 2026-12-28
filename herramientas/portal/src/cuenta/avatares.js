@@ -29,10 +29,10 @@ const METAS = {
     lleva: avance => avance.cosechas | 0,
     pagina: 'jardin.html',
   },
-  muebles: {
-    dice: meta => `Reúne ${meta} muebles para tu cuarto`,
-    lleva: avance => cuantos(avance.cuarto),
-    pagina: 'cuarto.html',
+  prestamos: {
+    dice: meta => `Presta ${meta} objetos a los tenderos`,
+    lleva: avance => ((avance.tesoros || {}).prestamos || {}).n | 0,
+    pagina: 'prestamos.html',
   },
   aurora: {
     dice: meta => `Visita Aldea Aurora ${meta} días`,

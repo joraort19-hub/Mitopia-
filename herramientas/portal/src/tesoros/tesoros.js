@@ -14,11 +14,11 @@ import { avisaJunto, avisoDeLaPagina, muestraLosAvisos } from '../nucleo/avisos.
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { laPaginaFallo } from '../nucleo/errores.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
-import { consulta, CUAL, DATOS, PAGINA, TIERRAS } from '../nucleo/pagina.js';
+import { consulta, CUAL, DATOS, lugarDeHoy, PAGINA, TIERRAS } from '../nucleo/pagina.js';
 import { hayPagina, hazAccion, pintaLaPagina } from '../nucleo/registro.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { ventana } from '../nucleo/ventanas.js';
-import { da, icono, quita, valorDe } from '../partida/objetos.js';
+import { da, dibujoDeCerca, icono, quita, valorDe } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
 import CON_HUELLA from '../tablas/archivos-con-huella.js';
 
@@ -139,19 +139,34 @@ export function tesorosCobraDelDia(juego, premio) {
   return cuenta.pagado;
 }
 
-export function tesoros() {
+export function tesoros(elPaisaje) {
   const CARPETA = 'tesoros/';
   const HOJA = `${CARPETA}tesoros.css`;
   /* Los módulos de cada página (base.js va siempre). Las que no están aquí solo piden algo si una pieza despierta
      en ese lugar o si toca contar el sueño de hoy. */
   const DE_LA_PAGINA = {
     expediciones: ['maleta'],
-    criatura: ['suenos'],
-    jardin: ['capsulas'],
-    tesoros: ['maleta', 'rivales', 'duelo', 'ecos', 'resonancias', 'cofre'],
+    criatura: ['papeles', 'suenos', 'amuletos'],
+    jardin: ['papeles', 'capsulas', 'ayudantes'],
+    tesoros: [
+      'maleta',
+      'papeles',
+      'rivales',
+      'duelo',
+      'ecos',
+      'resonancias',
+      'orquesta',
+      'prestamos',
+      'flota',
+      'cofre',
+    ],
     resonancias: ['ecos', 'resonancias'],
     duelo: ['rivales', 'duelo'],
     botellas: ['rivales', 'ecos', 'botellas'],
+    subastas: ['papeles', 'rivales', 'subastas'],
+    prestamos: ['papeles', 'rivales', 'prestamos'],
+    orquesta: ['papeles', 'orquesta'],
+    flota: ['papeles', 'flota'],
   };
   /* Donde no se interrumpe: los juegos llenan la pantalla y el Centro de mando es de trabajo. */
   const SIN_AVISOS = {
@@ -162,10 +177,6 @@ export function tesoros() {
   };
   const pedidos = {};
 
-  /* El lugar que se está viendo: el que vistió lugares.js («?en=…») o, si no hay, el edificio de esta página. */
-  function lugar() {
-    return document.documentElement.getAttribute('data-lugar') || PAGINA;
-  }
   function pideGuion(direccion) {
     if (!pedidos[direccion]) {
       pedidos[direccion] = new Promise((listo, falla) => {
@@ -226,7 +237,7 @@ export function tesoros() {
       consulta: consulta,
       datos: DATOS,
       tierras: TIERRAS,
-      lugar: lugar,
+      lugar: lugarDeHoy,
       /* «de la Caldera de Engranes», «al Centro de Mitopía»: el nombre de una tierra dentro de una frase. */
       enFrase: function (preposicion, tierra) {
         return MITOPIA_VOZ.lugar(preposicion, TIERRAS[tierra]);
@@ -249,6 +260,7 @@ export function tesoros() {
       icono: function (id, lado) {
         return icono('acc', id, lado);
       },
+      deCerca: dibujoDeCerca,
       /* Las tiendas que venden una pieza. Las legendarias no están siempre: llegan de una en una a la vitrina. */
       tiendasDe: function (id) {
         return surtido.reglas.donde('acc', id).map(clave => {
@@ -339,6 +351,21 @@ export function tesoros() {
         pintaLaPagina(PAGINA);
         pintaLosRetratos();
       },
+      /* La música por instrumentos: la banda del jugador en lugar de la música de la página. */
+      orquesta: {
+        /* `timbres`: uno por silla, o ''. Devuelve una promesa que dice si empezó a sonar. */
+        toca: function (tierra, timbres) {
+          return elPaisaje.tocaLaBanda({ tierra: tierra, timbres: timbres });
+        },
+        calla: function () {
+          elPaisaje.tocaLaBanda(null);
+        },
+        /* Lo que dura un tiempo de lo que está sonando, en segundos. */
+        pulso: function () {
+          const estado = window.MitopiaPaisaje && window.MitopiaPaisaje.orquesta.estado();
+          return estado ? estado.pulso : 0.5;
+        },
+      },
       nube: function () {
         return window.MitopiaNube || null;
       },
@@ -354,7 +381,7 @@ export function tesoros() {
     const falta = nombre => deLaPagina.indexOf(nombre) < 0;
     if (SIN_AVISOS[PAGINA]) return grupos;
     const hayPiezaNueva = (mio.cuenta | 0) !== partida.owned.length;
-    const despiertaAqui = (mio.llamadas || []).indexOf(lugar()) >= 0;
+    const despiertaAqui = (mio.llamadas || []).indexOf(lugarDeHoy()) >= 0;
     if (falta('resonancias') && (hayPiezaNueva || despiertaAqui)) grupos.push(['ecos', 'resonancias']);
     if (falta('suenos') && partida.pets.length && mio.suenoContado !== claveDelDia()) grupos.push(['suenos']);
     return grupos;

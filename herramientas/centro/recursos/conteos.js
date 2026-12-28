@@ -15,7 +15,7 @@
   "use strict";
   if (window.MITOPIA_CONTEOS || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
   var NOTA = "mitopia_conteos", AL_ABRIR = window.MITOPIA_AL_ABRIR, PAGINA = document.body.dataset;
-  var TIENDAS = ["mercado", "boutique", "bazar", "pinceles", "farmacia", "curiosidades", "puesto", "tiendas"];
+  var TIENDAS = ["mercado", "boutique", "bazar", "pinceles", "farmacia", "curiosidades", "puesto", "subastas", "tiendas"];
 
   function hoy() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function diasDesde(dia) { return Math.round((new Date(hoy()) - new Date(dia)) / 864e5); }

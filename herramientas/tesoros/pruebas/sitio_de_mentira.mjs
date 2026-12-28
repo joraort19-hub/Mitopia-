@@ -1,12 +1,22 @@
 // Lo que comparten las pruebas de Node de los tesoros: una página de mentira con el catálogo de objetos que el sitio
 // tiene hoy y los módulos de recursos/tesoros/ cargados como en el navegador, y un azar que se repite.
+import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 
 export const SITIO = new URL('../../../', import.meta.url);
 export const RECURSOS = new URL('../recursos/', import.meta.url);
 export const HOY = '2026-12-27';
-const MODULOS = ['base', 'maleta', 'suenos', 'ecos', 'resonancias', 'capsulas', 'rivales', 'duelo', 'botellas'];
+const MODULOS = ['base', 'papeles', 'maleta', 'suenos', 'ecos', 'resonancias', 'capsulas', 'rivales', 'duelo', 'botellas', 'orquesta', 'prestamos', 'flota', 'subastas'];
+
+/**
+ * Compara por contenido. Lo que devuelven los módulos nace en la página de mentira, con sus propias clases Array y
+ * Object, y `deepEqual` las tomaría por distintas de las de aquí: primero se traen los dos lados a este.
+ */
+export function igual(real, esperado, mensaje) {
+  const deAqui = (valor) => (valor === undefined ? valor : JSON.parse(JSON.stringify(valor)));
+  assert.deepEqual(deAqui(real), deAqui(esperado), mensaje);
+}
 
 const delSitio = (patron) => {
   const [nombre] = readdirSync(SITIO).filter((archivo) => patron.test(archivo));

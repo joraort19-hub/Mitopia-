@@ -1,7 +1,7 @@
 """Las historias, los módulos de los secretos y su bloque en el portal.
 
- 1. Copia ``recursos/secretos/`` a la carpeta ``secretos/`` del sitio: las reglas, el mirador, el álbum, la repisa del
-    Cuarto y la hoja de estilos. Van tal cual, legibles; cada página pide solo los suyos.
+ 1. Copia ``recursos/secretos/`` a la carpeta ``secretos/`` del sitio: las reglas, el mirador, el álbum, la repisa de
+    los tesoros y la hoja de estilos. Van tal cual, legibles; cada página pide solo los suyos.
  2. Arma con los datos ``secretos/tablas.js`` (qué lugares hay, en qué página está cada uno, las tierras y el final de
     todo) y un ``secretos/historias/<tierra>.js`` por tierra, que se descarga al abrir un lugar de ella.
  3. Pone en el portal el bloque ``secretos`` (``portal/src/tesoros/secretos.js``) y suma los títulos de los secretos a la
@@ -24,6 +24,7 @@ from cambios import CARPETA, CARPETA_EN_EL_SITIO, dato, las_historias
 FUENTE_DE_LOS_MODULOS = os.path.join(CARPETA, 'recursos', CARPETA_EN_EL_SITIO)
 # El Río y la Orilla no tienen página: su ilustración sale en una postal al tocarlos en el mapa del Centro.
 POSTALES = {'isla-rio': 'isla.html?accion=manantial', 'isla-orilla-del-rio': 'isla.html?accion=playa'}
+EDIFICIOS = {'tiendas': 'subastas.html'}             # los edificios cuya página no se llama como su clave
 
 GENERADO = '// ARCHIVO GENERADO por herramientas/secretos (paso «modulos»): los textos se cambian en su carpeta datos/.\n'
 
@@ -45,9 +46,9 @@ def nombre_de(en_frase: str) -> str:
 
 
 def paginas_de_los_lugares(lugares_js: str) -> dict[str, str]:
-    """La dirección de cada lugar vestido con «?en=…», según la tabla de lugares.js."""
+    """La dirección de cada lugar que no es la página de su nombre: los vestidos con «?en=…» (lugares.js), las postales y los edificios."""
     lugares = parches.lee_tabla(lugares_js, '  var LUGARES = ')
-    return {clave: '%s?en=%s' % (fila[0], clave) for clave, fila in lugares.items()} | POSTALES
+    return {clave: '%s?en=%s' % (fila[0], clave) for clave, fila in lugares.items()} | POSTALES | EDIFICIOS
 
 
 def las_tablas(paginas: dict[str, str]) -> str:

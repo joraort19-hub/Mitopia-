@@ -20,7 +20,6 @@ PASOS = {
     'lugares': 'lugares.js, sus estilos y los letreros de los mapas',
     'portadas': 'portadas de los juegos',
     'escudos': 'escudos de las tierras',
-    'muebles': 'dibujos nuevos de los muebles premium del cuarto',
     'accesorios': 'dibujos nuevos de los accesorios premium',
     'cierre': 'noticia, versión y manifiesto sin conexión',
 }

@@ -1,15 +1,15 @@
 // Mitopía · tesoros: «Tus tesoros» (página tesoros.html) y la bitácora de las piezas legendarias.
 //
-// Es la página que explica y reúne todo lo que hacen los objetos de colección: cómo va cada uso (maleta, sueños,
-// rincones, duelo, cápsulas y botellas), la colección del jugador con la ficha de cada pieza, lo que sabe hacer cada
+// Es la página que explica y reúne todo lo que hacen los objetos de colección: cómo va cada uso (maleta, flota, sueños,
+// amuletos, ayudantes, préstamos, orquesta, subastas, rincones, duelo, cápsulas y botellas), la colección del jugador con la ficha de cada pieza, lo que sabe hacer cada
 // familia y la rueda de las tierras. La ficha de una pieza legendaria enseña su BITÁCORA: lo que ha vivido (viajes,
 // duelos ganados, su rincón, el sueño de un Mitpet, cápsulas, dueños), los puntos de historia que eso le da y el
 // grado que alcanzó, que la hace valer más. Los puntos y los grados los lleva el portal, que calcula el valor.
 //
-// Esta página no cambia la partida: solo la lee. Usa lo que publican maleta.js y duelo.js (sus reglas) y
-// resonancias.js (los rincones).
+// Esta página no cambia la partida: solo la lee. Usa lo que publican maleta.js, duelo.js, orquesta.js y flota.js (sus
+// reglas), papeles.js (para qué sirve cada pieza) y resonancias.js (los rincones).
 //
-// Usa de `portal`: partida, consulta, valor, historia, anejo, grados, puntosDeHistoria, icono, escapa, numero, uno,
+// Usa de `portal`: partida, consulta, valor, historia, anejo, grados, puntosDeHistoria, icono, deCerca, escapa, numero, uno,
 // datos y tierras. De `base`: casi todo.
 (function (tesoros) {
   'use strict';
@@ -21,6 +21,7 @@
     if (!zona) return null;
     const escapa = portal.escapa, tierras = portal.tierras, numero = portal.numero;
     const { EFECTOS, CABEN } = tesoros.maleta.reglas, { HABILIDADES, MAZO, VENTAJA, POR_TESORO } = tesoros.duelo.reglas;
+    const { DESTINOS } = tesoros.flota.reglas, { tierraDelDia } = tesoros.orquesta.reglas, papeles = publicado.papeles;
     const rincones = publicado.resonancias.reglas, rivales = publicado.rivales.RIVALES;
     const mio = base.guardado();
     let familiaVista = '';           // la familia que filtra la colección; '' las enseña todas
@@ -71,9 +72,51 @@
       return 'Lanza un objeto al mar para que alguien más lo pesque, y pesca el que la marea te traiga.';
     }
 
+    function deLaFlota() {
+      const viajera = criaturas().find((criatura) => criatura.exp && criatura.exp.vehiculo), ahora = Date.now();
+      if (viajera) return `${escapa(viajera.name)} va a ${escapa(base.enFrase(viajera.exp.destino))}.`;
+      const postales = DESTINOS.filter(({ clave }) => (mio.flota.sellos || {})[clave] <= ahora).length;
+      return postales ? `Tienes ${postales} de ${DESTINOS.length} postales.` : 'En globo, en velero o en trineo, tu Mitpet llega a donde no se llega a pie.';
+    }
+
+    function deLosAmuletos() {
+      const cuidada = criaturas().find(({ amuleto }) => amuleto && amuleto.hasta > Date.now() && base.tengo(amuleto.id));
+      return cuidada ? `${escapa(base.conMayuscula(base.enFrase(base.pieza(cuidada.amuleto.id).nombre)))} cuida a ${escapa(cuidada.name)}.` : 'Una joya a la semana cuida la energía o la felicidad de tu Mitpet.';
+    }
+
+    function deLosAyudantes() {
+      const { id, nombre, tarea, hasta } = mio.ayudante;
+      if (id && hasta > Date.now() && base.tengo(id)) return `${escapa(nombre)} ${tarea === 'riego' ? 'riega tu jardín' : 'da de comer'}. Le quedan ${base.cuantoFalta(hasta - Date.now())} de cuerda.`;
+      return 'Un autómata riega tu jardín o da de comer mientras no estás.';
+    }
+
+    function deLosPrestamos() {
+      const { fuera = [], dia, pedidos = [] } = mio.prestamos, listos = fuera.filter(({ vuelve }) => vuelve <= Date.now()).length;
+      if (listos) return `${plural(listos, 'objeto volvió', 'objetos volvieron')} con su pago: ve por ${listos === 1 ? 'él' : 'ellos'}.`;
+      if (fuera.length) return `${plural(fuera.length, 'objeto prestado', 'objetos prestados')} ahora mismo.`;
+      return dia === portal.hoy() && pedidos.every(({ listo }) => listo) ? 'Hoy ya le ayudaste a los tres. Mañana llegan otros.' : 'Hoy tres tenderos necesitan algo. A ver si lo tienes.';
+    }
+
+    function deLaOrquesta() {
+      const hoy = portal.hoy();
+      if (mio.orquesta.dia === hoy) return 'Ya diste el concierto de hoy. Mañana toca en otra tierra.';
+      return `Tus instrumentos forman una banda. Hoy el concierto es ${escapa(portal.enFrase('en', tierraDelDia(hoy, Object.keys(tierras))))}.`;
+    }
+
+    function deLasSubastas() {
+      const { dia, lotes = [], hechos = {} } = mio.subastas, quedan = dia === portal.hoy() ? lotes.filter((id) => !hechos[id]).length : 3;
+      return quedan ? `Hoy ${quedan === 1 ? 'queda una pieza' : `hay ${quedan} piezas`} por pujar. También puedes vender una tuya.` : 'Mañana salen otras tres piezas.';
+    }
+
     const USOS = [
       ['mochila', 'La maleta de expedición', 'expediciones.html', deLaMaleta],
+      ['mapa', 'La Flota', 'flota.html', deLaFlota],
       ['luna', 'Los sueños del Mitpet', 'criatura.html', deLosSuenos],
+      ['corazon', 'Amuleto de la semana', 'criatura.html#amuleto', deLosAmuletos],
+      ['engrane', 'Ayudantes de cuerda', 'jardin.html#ayudantes', deLosAyudantes],
+      ['personas', 'Se presta', 'prestamos.html', deLosPrestamos],
+      ['campana', 'La Orquesta', 'orquesta.html', deLaOrquesta],
+      ['tienda', 'Casa de Subastas', 'subastas.html', deLasSubastas],
       ['libro', 'Libro de resonancias', 'resonancias.html', deLosRincones],
       ['trofeo', 'Duelo de tesoros', 'duelo.html', delDuelo],
       ['calendario', 'Cápsulas del tiempo', 'jardin.html#capsulas', deLasCapsulas],
@@ -89,10 +132,10 @@
       const historia = portal.historia(ficha.id), marca = mio.anejo[ficha.id], guardian = base.tesoroDe(ficha.id), ocupada = base.ocupada(ficha.id);
       return [
         guardian ? `<span class="ts-sena tesoro">★ Tesoro de ${escapa(guardian.name)}</span>` : '',
-        historia.grado ? `<span class="ts-sena grado">${escapa(historia.grado.charAt(0).toUpperCase() + historia.grado.slice(1))}</span>` : '',
+        historia.grado ? `<span class="ts-sena grado">${escapa(base.conMayuscula(historia.grado))}</span>` : '',
         marca ? `<span class="ts-sena aneja">Añeja ${marca.a}</span>` : '',
         mio.ecos[ficha.id] ? '<span class="ts-sena eco">Despertó</span>' : '',
-        ocupada ? `<span class="ts-sena ocupada">${escapa(ocupada.charAt(0).toUpperCase() + ocupada.slice(1))}</span>` : '',
+        ocupada ? `<span class="ts-sena ocupada">${escapa(base.conMayuscula(ocupada))}</span>` : '',
       ].join('');
     }
 
@@ -125,6 +168,9 @@
       if (vale === deCatalogo) return `Vale <b>${numero(vale)} MP</b>. Tienes otra igual: mientras no te quedes con una sola, ninguna vale más por su historia.`;
       return `Vale <b>${numero(vale)} MP</b>: ${numero(deCatalogo)} de catálogo, más ${base.enSerie(porQue)}.`;
     }
+
+    /** Lo que esa pieza en particular puede hacer, además de lo de su familia (papeles.js). */
+    const susPapeles = (ficha) => papeles.usosDe(ficha).map(({ titulo, texto, enlace, ir }) => `<li><b>${titulo}:</b> ${escapa(texto)} <a href="${enlace}">${ir}</a></li>`).join('');
 
     function enLaMaleta(ficha) {
       const efecto = EFECTOS[ficha.familia], [primero, , tercero] = efecto.valores;
@@ -163,7 +209,7 @@
       const renglones = hoja && hoja.n.length ? `<ol class="ts-bitacora">${[...hoja.n].reverse().map(([dia, tipo, dato]) => `<li><time datetime="${escapa(dia)}">${base.fechaLarga(dia)}</time>` +
         `<span>${escapa(base.SUCESOS[tipo] ? portal.conArticulos(base.SUCESOS[tipo].cuenta(dato, tierras)) : '')}</span></li>`).join('')}</ol>` :
         '<p class="nota">Todavía no ha vivido nada contigo. Llévala de expedición, gana un duelo con ella o despiértala en su rincón.</p>';
-      return `${cuentas ? `<p class="ts-nota">${cuentas.charAt(0).toUpperCase() + cuentas.slice(1)}.</p>` : ''}${grado}${renglones}`;
+      return `${cuentas ? `<p class="ts-nota">${base.conMayuscula(cuentas)}.</p>` : ''}${grado}${renglones}`;
     }
 
     function abreLaFicha(id) {
@@ -171,9 +217,9 @@
       if (!ficha) return;
       const familia = base.familia(ficha.familia);
       base.ventana(escapa(ficha.nombre),
-        `<div class="ts-ficha-cab">${portal.icono(ficha.id, 96)}<div><p>${base.rareza(ficha)} ${base.dibujo(ficha.familia, 16)} ${escapa(familia.nombre)}` +
+        `<div class="ts-ficha-cab">${portal.deCerca(ficha.id, 112)}<div><p>${base.rareza(ficha)} ${base.dibujo(ficha.familia, 16)} ${escapa(familia.nombre)}` +
         `${ficha.tierra ? ` · ${escudo(ficha.tierra)} ${escapa(tierras[ficha.tierra])}` : ''}</p><p class="ts-valor">${loQueVale(ficha)}</p><p class="ts-senas">${senas(ficha)}</p></div></div>` +
-        `<h3>Lo que sabe hacer</h3><ul class="ts-sabe"><li>${enLaMaleta(ficha)}</li><li>${enElDuelo(ficha)}</li><li>${suRincon(ficha)}</li><li>${enCapsula(ficha)}</li></ul>` +
+        `<h3>Lo que sabe hacer</h3><ul class="ts-sabe">${susPapeles(ficha)}<li>${enLaMaleta(ficha)}</li><li>${enElDuelo(ficha)}</li><li>${suRincon(ficha)}</li><li>${enCapsula(ficha)}</li></ul>` +
         `<h3>Lo que ha vivido</h3>${bitacora(ficha)}`, 'ts-ventana-ficha');
     }
 
@@ -207,7 +253,7 @@
 
     function grados() {
       const puntos = portal.puntosDeHistoria;
-      const escalones = [...portal.grados].reverse().map(([pide, sube, nombre]) => `<li><b>${nombre.charAt(0).toUpperCase() + nombre.slice(1)}</b>: ${pide} puntos, vale ${sube} % más.</li>`).join('');
+      const escalones = [...portal.grados].reverse().map(([pide, sube, nombre]) => `<li><b>${base.conMayuscula(nombre)}</b>: ${pide} puntos, vale ${sube} % más.</li>`).join('');
       const legendarias = Object.keys(portal.datos.acc).map(base.pieza).filter((ficha) => ficha.conHistoria).length;
       return `<div class="caja" id="historia"><h2>${base.ic('pluma')} Objetos con historia</h2><div class="in">` +
         `<p class="ts-nota">Los ${legendarias} objetos legendarios del catálogo guardan una bitácora de lo que viven contigo, y valen más por lo vivido. Suman puntos de historia: ` +

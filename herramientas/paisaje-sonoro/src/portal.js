@@ -5,6 +5,7 @@
 
 import { Ambientador } from './ambientador.js';
 import { ambienteDe } from './ambientes.js';
+import { partituraDeLaBanda, pulsoDe } from './orquesta.js';
 import { PROFUNDIDAD, frecuenciaDe, partituraDe } from './partitura.js';
 import { Reproductor } from './reproductor.js';
 import { TEMAS, TEMA_DE_PASO } from './temas.js';
@@ -37,6 +38,15 @@ window.MitopiaPaisaje = {
   musica: aparato(Reproductor, (reproductor, tierra, sitio) => {
     reproductor.toca(partituraDe(tierra), PROFUNDIDAD[sitio] || PROFUNDIDAD.mapa);
     return () => ({ tierra, sitio, corcheas: reproductor.siguiente });
+  }),
+
+  /**
+   * orquesta.toca(contexto, tierra, melodia, acompana, bajo, ritmo, adornos): el tema de esa tierra tocado por una banda.
+   * Cada silla trae el timbre de quien la ocupa, o '' si está vacía (ver orquesta.js). El pulso son segundos por tiempo.
+   */
+  orquesta: aparato(Reproductor, (reproductor, tierra, melodia, acompana, bajo, ritmo, adornos) => {
+    reproductor.toca(partituraDeLaBanda(tierra, { melodia, acompana, bajo, ritmo, adornos }), PROFUNDIDAD.disco);
+    return () => ({ tierra, pulso: pulsoDe(tierra), corcheas: reproductor.siguiente });
   }),
 
   /** ambiente.toca(contexto, cual, tierra, sitio): cómo suena un 'mapa' o un 'lugar' de esa tierra (ver ambientes.js). */

@@ -12,14 +12,12 @@
 //   pistas    { lugar: nivel }    cuánto se ha ayudado ya con ese acertijo (1 a 3)
 //   tesoros   { tierra: día }     las historias completas
 //   gestos    { tierra: día }     la última vez que cada tesoro le hizo bien a un Mitpet
-//   pared     [lugar, …]          los recuerdos colgados en el Cuarto
 //   fin       día                 cuándo se completaron las nueve historias
 // La fuente es herramientas/secretos/recursos/secretos/ (ver su LEEME.md).
 
 export const PREMIO = { lugar: 1000, tierra: 5000, fin: 25000 };      // Mitopuntos, una sola vez cada uno
 export const EXPERIENCIA = { lugar: 2, tierra: 8, fin: 20 };
 export const PISTAS = 3;                     // con palabras, con la zona iluminada y con el lugar exacto
-export const RECUERDOS_EN_LA_PARED = 4;     // los huecos que dejan libres las lámparas y los muebles
 export const BIEN_DEL_TESORO = 15;           // cuánto le sube al Mitpet su necesidad, una vez al día por tesoro
 
 const ALTO_ENTRE_ANCHO = 9 / 16;             // todas las escenas son apaisadas de 16:9
@@ -43,7 +41,7 @@ export function guardadoDe(partida) {
   const guardado = esTabla(partida.clasico.secretos) ? partida.clasico.secretos : {}, mio = { ...guardado };
   for (const parte of ['hallados', 'vistas', 'pistas', 'tesoros', 'gestos']) if (!esTabla(mio[parte])) mio[parte] = {};
   for (const parte of ['hallados', 'vistas', 'pistas']) mio[parte] = conClavesDeHoy(mio[parte]);
-  mio.pared = Array.isArray(mio.pared) ? mio.pared.map(claveDeHoy) : [];
+  delete mio.pared;      // cuáles colgaban en el Cuarto, que se retiró en la v28.3; los recuerdos siguen en el álbum
   return mio;
 }
 
@@ -129,18 +127,6 @@ export function hallaElSecreto(portal, mio, clave, historia, lugares) {
   portal.diario(`Encontramos el secreto ${conDe(lugares[clave].enFrase)}.`);
   apunta(portal, mio);
   return { nuevo: true, tierraCompleta, todo, avisos };
-}
-
-/** Cuelga un recuerdo en la pared del Cuarto o lo descuelga. Devuelve 'colgado', 'descolgado' o 'sin-lugar'. */
-export function cuelga(mio, clave) {
-  const donde = mio.pared.indexOf(clave);
-  if (donde >= 0) {
-    mio.pared.splice(donde, 1);
-    return 'descolgado';
-  }
-  if (mio.pared.length >= RECUERDOS_EN_LA_PARED) return 'sin-lugar';
-  mio.pared.push(clave);
-  return 'colgado';
 }
 
 /** ¿El tesoro de esa tierra ya le hizo bien a un Mitpet hoy? */

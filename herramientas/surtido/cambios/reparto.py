@@ -5,7 +5,7 @@ Qué deja este paso en el sitio:
  2. El portal: el bloque «surtido» (``portal/src/economia/surtido.js`` y ``tiendas.js``): un solo pintor para todas
     las tiendas y una sola regla para comprar. Sustituye al surtido del Bazar, al de los puestos de las tierras, a los
     «Manjares de leyenda» y a las piezas de autor de cada puesto, que decidían cada uno por su cuenta.
- 3. Todo lo que manda a comprar algo (el buscador, los encargos de los tenderos, la receta del día, el Cuarto) dice la
+ 3. Todo lo que manda a comprar algo (el buscador, los encargos de los tenderos, la receta del día) dice la
     tienda donde se vende de verdad.
  4. El libro del día anota lo que se compra en un mostrador como compra en tienda, esté en la página que esté.
  5. La hoja de estilos lleva ``recursos/surtido.css``.

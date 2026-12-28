@@ -39,8 +39,7 @@ tienda dice de qué giros se ocupa. Con eso basta:
 2. Si ahí nadie lo lleva, va a la **casa** del giro: la tienda de Mitopía que se dedica a eso.
 3. Lo que es de todas las tierras se vende donde ese giro es de los `comunes` de la tienda.
 4. Lo legendario sale de uno en uno, en la vitrina de su tienda. Lo que solo cabría en un puesto lo trae Kiko.
-5. Las piezas del cuarto van con la tienda de su familia. Cuatro tienen la suya, con el porqué escrito.
-6. `tambien`: lo suelto que una tienda lleva por ser lo que es, con su `tambien_porque`.
+5. `tambien`: lo suelto que una tienda lleva por ser lo que es, con su `tambien_porque`.
 
 Nada se adivina: si las tablas no reconocen un producto, el reparto se detiene y dice cuál es.
 
@@ -48,7 +47,7 @@ Nada se adivina: si las tablas no reconocen un producto, el reparto se detiene y
 |---|---|
 | `tiendas.json` | las 44 tiendas: nombre, tierra, página, de qué se ocupan |
 | `giros.json` | los 34 giros, cómo se dice uno («un helado») y cuál es su casa |
-| `comidas.json`, `accesorios.json`, `pinceles.json`, `muebles.json` | cómo se reconoce cada clase de producto |
+| `comidas.json`, `accesorios.json`, `pinceles.json` | cómo se reconoce cada clase de producto |
 | `paginas.json` | qué páginas cambian y cuáles se mudaron |
 | `biblia.json` | qué es y para qué sirve cada lugar, cuando no está escrito en otra parte |
 | `coherencia.json` | qué tiene que vender un lugar por su nombre, y de qué familia puede ser cada clase de objeto |
@@ -57,7 +56,7 @@ Nada se adivina: si las tablas no reconocen un producto, el reparto se detiene y
 
 1. Anotarlo en el catálogo del sitio, con su dibujo.
 2. Si es una comida, ponerle giro y tierra en `comidas.json`. Un objeto se reconoce por cómo empieza su nombre: si es de
-   una clase nueva, añadir la palabra en `accesorios.json`. Una pieza del cuarto va por su familia, en `muebles.json`.
+   una clase nueva, añadir la palabra en `accesorios.json`. Si su nombre engaña, su giro se escribe ahí mismo, por su id (`por_id`).
 3. Correr la lista de arriba. Si falta algo, `reparto` o `revisa` dicen qué y en qué tabla se arregla.
 
 ### Para sumar una tienda
@@ -71,7 +70,7 @@ La página se arma en el navegador con lo que el sitio ya sabe (nombres, precios
 sirve cada familia). `biblia.datos.js` solo lleva lo que no está en otra parte: por qué cada tienda vende lo que vende
 y qué es cada lugar. Por eso una ficha nunca contradice a la tienda.
 
-Direcciones: `biblia.html?q=farol`, `?ver=com|acc|pin|pz` (con `&giro=`), `?ver=tiendas`, `?ver=lugares&tierra=`,
+Direcciones: `biblia.html?q=farol`, `?ver=com|acc|pin` (con `&giro=`), `?ver=tiendas`, `?ver=lugares&tierra=`,
 `?ver=<tipo>:<id>`, `?ver=lugar:<clave>`, `?ver=tierra:<tierra>`.
 
 **Para que otra parte de Mitopía cuente algo en las fichas** (las pociones, los secretos de los interiores), su guion se
@@ -81,7 +80,7 @@ carga después de `biblia.js` y antes de `portal.js`, y registra su apartado:
 MITOPIA_BIBLIA.apartado({ id: 'pociones', titulo: 'En el caldero', para: (ficha) => ficha.clase === 'com', pinta: (ficha) => '<p>…</p>' });
 ```
 
-`ficha` trae `clase` (`com`, `acc`, `pin`, `pz`, `lugar` o `tierra`), `id`, `nombre` y `tierras`. `pinta` devuelve HTML ya escapado.
+`ficha` trae `clase` (`com`, `acc`, `pin`, `lugar` o `tierra`), `id`, `nombre` y `tierras`. `pinta` devuelve HTML ya escapado.
 
 ## El Revisor
 
@@ -90,8 +89,8 @@ nada. Si encuentra una falla, la versión no se cierra y el error dice qué arre
 
 - **dibujo**: cada producto tenga el suyo y se vea (un dibujo borrado no cuenta), y que cada tienda y lugar tenga su
   escena y su retrato;
-- **uso**: cada comida alimente, cada objeto trabaje en la maleta y en el duelo con una familia que le va, cada pincel
-  pinte y cada pieza tenga su sitio en el cuarto; y que la Biblia publicada cuente lo de hoy;
+- **uso**: cada comida alimente, cada objeto trabaje en la maleta y en el duelo con una familia que le va y cada
+  pincel pinte; y que la Biblia publicada cuente lo de hoy;
 - **tienda**: cada producto se venda donde dice el reparto, ninguna tienda esté vacía, cada letrero del mapa abra su
   tienda, y un lugar llamado «Juguetería» o «Nevería» venda juguetes o helados;
 - **nombre**: todo tenga nombre y no haya dos iguales.

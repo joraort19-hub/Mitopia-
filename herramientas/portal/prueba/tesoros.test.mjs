@@ -165,8 +165,13 @@ const deLosTesoros = pedidos => pedidos.filter(pedido => /^tesoros\/.*\.js$/.tes
 
 test('la página se muestra cuando los tesoros de esa página ya pintaron lo suyo', async t => {
   const { ventana, pedidos, errores } = await abreUnaPagina(t, 'criatura.html', { partida: conUnMitpet });
-  assert.deepEqual(deLosTesoros(pedidos), ['tesoros/base.js', 'tesoros/suenos.js']);
-  assert.deepEqual([...ventana.MITOPIA_TESOROS.enMarcha], ['base', 'suenos']);
+  assert.deepEqual(deLosTesoros(pedidos), [
+    'tesoros/amuletos.js',
+    'tesoros/base.js',
+    'tesoros/papeles.js',
+    'tesoros/suenos.js',
+  ]);
+  assert.deepEqual([...ventana.MITOPIA_TESOROS.enMarcha], ['base', 'papeles', 'suenos', 'amuletos']);
   assert.deepEqual(errores, []);
 });
 

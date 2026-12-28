@@ -9,24 +9,23 @@ Cada producto tiene un giro (qué clase de cosa es) y, casi siempre, una tierra.
     como del Centro.
  4. Lo legendario sigue las mismas reglas (una espada de leyenda va a la forja), pero lo que solo cabría en un puesto de
     artesanías lo trae la caravana de Kiko.
- 5. Las piezas del cuarto van a la tienda de su familia y, si no tiene, al puesto de su tierra. Unas pocas tienen la suya.
- 6. Una tienda puede llevar «también» algo que no es de su giro (el Museo de gelatina, las gomitas).
+ 5. Una tienda puede llevar «también» algo que no es de su giro (el Museo de gelatina, las gomitas).
 
+El giro de un accesorio sale de su nombre, menos el de las piezas que lo traen escrito por su id («por_id»).
 Nada se adivina: un producto que las tablas no reconocen detiene el reparto.
 """
 import re
 from dataclasses import dataclass
 
-from comun.productos import ACCESORIO, COMIDA, PIEZA, PINCEL, Clave, Producto
+from comun.productos import ACCESORIO, COMIDA, PINCEL, Clave, Producto
 
 CENTRO = 'isla'
 EN_SU_PUESTO = 'puesto'                               # la casa de los giros que se quedan en su tierra
-GIRO_DE_PINCEL, GIRO_DE_PIEZA = 'pincel', 'cuarto'
+GIRO_DE_PINCEL = 'pincel'
 # Por qué una tienda vende un producto (ver las reglas de arriba, en el mismo orden).
-DE_SU_TIERRA, EN_LA_CASA, DEL_PUESTO, DE_TODAS, DE_LEYENDA, DE_SU_FAMILIA, POR_SER_ELLA, TAMBIEN = (
-    'tierra', 'casa', 'puesto', 'comun', 'leyenda', 'familia', 'pieza', 'tambien')
+DE_SU_TIERRA, EN_LA_CASA, DEL_PUESTO, DE_TODAS, DE_LEYENDA, TAMBIEN = 'tierra', 'casa', 'puesto', 'comun', 'leyenda', 'tambien'
 Motivos = dict[str, str]                              # {tienda: por qué lo vende}
-_CLASE_DE_GIROS = {COMIDA: 'comida', ACCESORIO: 'accesorio', PINCEL: 'pincel', PIEZA: 'pieza'}
+_CLASE_DE_GIROS = {COMIDA: 'comida', ACCESORIO: 'accesorio', PINCEL: 'pincel'}
 
 
 class SinLugar(Exception):
@@ -45,12 +44,11 @@ class Tablas:
     accesorios: dict
     comidas: dict
     pinceles: dict
-    muebles: dict
 
 
 def tablas_de(dato) -> Tablas:
     """Las tablas de una carpeta de datos. ``dato(nombre)`` lee ``datos/<nombre>.json``."""
-    return Tablas(dato('tiendas')['tiendas'], *(dato(nombre) for nombre in ('giros', 'accesorios', 'comidas', 'pinceles', 'muebles')))
+    return Tablas(dato('tiendas')['tiendas'], *(dato(nombre) for nombre in ('giros', 'accesorios', 'comidas', 'pinceles')))
 
 
 @dataclass(frozen=True)
@@ -69,6 +67,7 @@ class Reparto:
         self.premios: list[Clave] = []                # lo que se gana y no se vende
         self._fichas: dict[Clave, _Ficha] = {}
         self._motivos: dict[Clave, Motivos] = {}
+        self._por_id = {clave: giro for giro, filas in tablas.accesorios['por_id'].items() for fila in filas for clave in fila.split()}
         self._reglas = [(giro, re.compile(r'(?:%s)(?!\w)' % nombres)) for giro, nombres in tablas.accesorios['reglas']]
         self._caravana = [tienda['clave'] for tienda in tablas.tiendas if tienda.get('caravana')]
         sin_lugar = []
@@ -95,7 +94,7 @@ class Reparto:
         return list(self._motivos.get(clave, ()))
 
     def motivo_de(self, clave: Clave, tienda: str) -> str:
-        """Por qué esa tienda lo vende: ``tierra``, ``casa``, ``puesto``, ``comun``, ``leyenda``, ``familia``, ``pieza`` o ``tambien``."""
+        """Por qué esa tienda lo vende: ``tierra``, ``casa``, ``puesto``, ``comun``, ``leyenda`` o ``tambien``."""
         return self._motivos[clave][tienda]
 
     def giro_de(self, clave: Clave) -> str:
@@ -133,29 +132,17 @@ class Reparto:
         if producto.tipo == COMIDA:
             giro, tierra = self.tablas.comidas['se_venden'].get(producto.id, (None, ''))
             return _Ficha(giro, (tierra,) if tierra else ()) if giro else None
-        if producto.tipo == PIEZA:
-            return _Ficha(GIRO_DE_PIEZA, producto.tierras)
-        for giro, nombres in self._reglas:
-            if nombres.match(producto.nombre):
-                return _Ficha(giro, producto.tierras, producto.fuente in self.tablas.accesorios['de_leyenda'])
-        return None
+        giro = self._por_id.get(producto.id) or next((giro for giro, nombres in self._reglas if nombres.match(producto.nombre)), '')
+        return _Ficha(giro, producto.tierras, producto.fuente in self.tablas.accesorios['de_leyenda']) if giro else None
 
     def _tiendas_para(self, producto: Producto, ficha: _Ficha) -> Motivos:
         """Las tiendas del producto y su motivo, en el orden de la tabla, con las que lo llevan «también»."""
-        motivos = self._de_las_piezas(producto) if producto.tipo == PIEZA else self._reparte(producto.tipo, ficha)
+        motivos = self._reparte(producto.tipo, ficha)
         escrito = ':'.join(producto.clave)
         for tienda in self.tablas.tiendas:
             if escrito in tienda.get('tambien', ()):
                 motivos.setdefault(tienda['clave'], TAMBIEN)
         return {tienda['clave']: motivos[tienda['clave']] for tienda in self.tablas.tiendas if tienda['clave'] in motivos}
-
-    def _de_las_piezas(self, pieza: Producto) -> Motivos:
-        muebles = self.tablas.muebles
-        if pieza.id in muebles['piezas']:
-            return {muebles['piezas'][pieza.id][0]: POR_SER_ELLA}
-        if pieza.familia in muebles['familias']:
-            return {muebles['familias'][pieza.familia]: DE_SU_FAMILIA}
-        return {clave: DEL_PUESTO for tierra in pieza.tierras for clave in self._puesto_de(tierra)}
 
     def _reparte(self, tipo: str, ficha: _Ficha) -> Motivos:
         if ficha.tierras:

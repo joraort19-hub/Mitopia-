@@ -34,12 +34,11 @@
   "mochilas":    {"nombre": "Mochilas y bolsas", "una": "una mochila o bolsa", "casa": ["puesto"]},
   "joyas":       {"nombre": "Joyas", "una": "una joya", "casa": ["puesto"]},
   "exploracion": {"nombre": "Equipo de explorador", "una": "equipo de explorador", "casa": ["coralina-baul-de-las-mareas"]},
-  "artesania":   {"nombre": "Artesanías", "una": "una artesanía", "casa": ["puesto"]}
+  "artesania":   {"nombre": "Artesanías", "una": "una artesanía", "casa": ["puesto"]},
+  "coleccion":   {"nombre": "Antigüedades y obras de arte", "una": "una antigüedad", "casa": ["subastas"]},
+  "cocina":      {"nombre": "Repostería y utensilios de cocina", "una": "una pieza de cocina", "casa": ["cocina"]}
  },
  "pincel": {
   "pincel":      {"nombre": "Pinceles", "una": "un pincel", "casa": ["pinceles"]}
- },
- "pieza": {
-  "cuarto":      {"nombre": "Piezas para tu cuarto", "una": "una pieza para el cuarto", "casa": ["puesto"]}
  }
 }

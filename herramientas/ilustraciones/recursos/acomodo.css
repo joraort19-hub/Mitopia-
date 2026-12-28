@@ -41,9 +41,6 @@ html.con-secreto main .escena22{padding-bottom:64px;background:linear-gradient(#
 .av-cara{right:-12px;bottom:-12px;margin:0;width:36px;height:36px}
 @media (max-width:820px){.av-cara{right:-8px;bottom:-12px;margin:0;width:32px;height:32px}}
 
-/* Los muebles altos, dentro de su marco del celular */
-@media (max-width:820px){.mb24c .marco-obj img{max-height:62px}}
-
 /* Las estampas guardan la forma de los mapas */
 .estampa{aspect-ratio:3/2}
 

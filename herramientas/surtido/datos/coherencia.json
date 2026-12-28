@@ -1,5 +1,5 @@
 {
- "_": "Lo que el revisor (paso «revisa») necesita saber y no está en las otras tablas. letreros: un lugar cuyo nombre empieza así tiene que vender esos giros. familias: de qué familias (tesoros/base.js: para qué sirve en la maleta y en el duelo) puede ser un objeto de cada giro.",
+ "_": "Lo que el revisor (paso «revisa») necesita saber y no está en las otras tablas. letreros: un lugar cuyo nombre empieza así tiene que vender esos giros. familias: de qué familias (tesoros/base.js: para qué sirve en la maleta y en el duelo) puede ser un objeto de cada giro, cuando su nombre dice las dos cosas; los que traen su familia escrita en el catálogo no pasan por aquí.",
  "letreros": {
   "Juguetería|Taller de juguetes": ["juguetes"],
   "Panadería": ["pan"],
@@ -25,7 +25,7 @@
   "Centro de Arte": ["pincel", "arte"],
   "Mariachi": ["musica"],
   "Baúl": ["exploracion"],
-  "Mueblería": ["cuarto"]
+  "Casa de Subastas": ["coleccion"]
  },
  "familias": {
   "alas": ["alas"],

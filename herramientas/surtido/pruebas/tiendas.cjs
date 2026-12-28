@@ -62,8 +62,8 @@ corre('tiendas', async (navegador, pantalla) => {
     // En las otras tierras, el título es el de la tienda aunque la página también sirva para otra cosa (juegos, cocina…).
     if (tienda.tierra !== 'isla') assert.equal(await pagina.locator('h1').textContent(), tienda.nombre);
     if (tienda.forma === 'plegado') await pagina.locator('.surt-mostrador > summary').click();
-    const hay = await delMostrador(pagina), piezas = await pagina.locator('#surtido-dyn .pz244').count();
-    assert.ok(hay.length + piezas > 0, 'no vende nada');
+    const hay = await delMostrador(pagina);
+    assert.ok(hay.length > 0, 'no vende nada');
     for (const { clase, tienda: suya } of hay) {
       assert.equal(suya, clave);
       assert.ok(suyos.has(clase.split(':')[1]), `${clase} no es de esta tienda`);

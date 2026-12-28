@@ -13,6 +13,7 @@
   {"archivo": "curiosidades.html", "tipo": "curiosidades", "titulo": "Baúl de las mareas", "descripcion": "Cofres, postales de las tierras y equipo de explorador"}
  ],
  "mudadas": {
+  "cuarto.html": ["tesoros.html", "Tus tesoros"],
   "mercado-2.html": ["mercado.html", "Supermercado de Nutro"], "mercado-3.html": ["mercado.html", "Supermercado de Nutro"],
   "boutique-espalda-1.html": ["boutique.html", "Tienda de Magia"], "boutique-espalda-2.html": ["boutique.html", "Tienda de Magia"],
   "boutique-espalda-3.html": ["boutique.html", "Tienda de Magia"], "boutique-espalda-4.html": ["boutique.html", "Tienda de Magia"],

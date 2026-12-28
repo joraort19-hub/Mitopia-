@@ -37,6 +37,16 @@ class Sitio:
             archivo.write(texto)
         return True
 
+    def escribe_bytes(self, relativa: str, contenido: bytes) -> bool:
+        """Escribe un archivo que no es de texto (una imagen) solo si cambia. Devuelve si lo escribió."""
+        if self.existe(relativa):
+            with open(self.ruta(relativa), 'rb') as archivo:
+                if archivo.read() == contenido:
+                    return False
+        with open(self.ruta(relativa), 'wb') as archivo:
+            archivo.write(contenido)
+        return True
+
     def cambia(self, relativa: str, cambio: Callable[[str], str]) -> bool:
         """Aplica ``cambio(texto) → texto`` a un archivo. Devuelve si el archivo cambió."""
         return self.escribe(relativa, cambio(self.lee(relativa)))

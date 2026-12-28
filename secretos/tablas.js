@@ -262,7 +262,7 @@ export const LUGARES = {
   "tierra": "isla",
   "nombre": "Casa de Subastas",
   "enFrase": "la Casa de Subastas",
-  "pagina": "tiendas.html"
+  "pagina": "subastas.html"
  },
  "mercado": {
   "tierra": "isla",

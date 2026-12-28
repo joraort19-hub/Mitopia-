@@ -1,14 +1,16 @@
-# El ambiente de cada lugar y los discos del Cuarto (v26.5)
+# El ambiente de cada lugar y los discos (v26.5)
 
 Lo que faltaba de la propuesta 9 de JROV: «cada edificio tiene su ambiente, como el horno y la campanita en la
 Panadería, monedas en el Banco o burbujas en Coralina» y «las canciones se ganan como discos para ponerlas en el Cuarto».
 La música por capas llegó en la v26.3.
 
+Los discos estaban en el Cuarto, que se retiró en la v28.3: hoy están en la Orquesta (`orquesta.html`, ver `../tesoros`).
+
 Para el jugador:
 
 - cada mapa y cada edificio suena a lo que es, y a cada lugar se le cuela algo de su tierra;
 - arriba en cada lugar hay dos botones, «≈ Ambiente» y «♪ Música», cada uno por su lado y los dos apagados de inicio;
-- en el Cuarto hay un estante con diez discos: el de cada tierra se gana jugando sus tres juegos y el del mapa del
+- en la Orquesta hay un estante con diez discos: el de cada tierra se gana jugando sus tres juegos y el del mapa del
   mundo, jugando el Gran Tablero. Al ponerlo da vueltas, salen notas y suena el tema completo.
 
 Cómo está hecho (los sonidos, qué le toca a cada página, los discos) y cómo se le cambia algo está en el LEEME de
@@ -62,4 +64,3 @@ Lo que suena y lo que ve el jugador se prueba en `../paisaje-sonoro`: `node --te
 
 - Nadie ha oído los ambientes: se midieron y se revisó su espectro. `node muestra.cjs --ambientes` en
   `../paisaje-sonoro` los graba para oírlos sin abrir el sitio.
-- Los discos solo suenan en el Cuarto propio, no cuando otro jugador lo visita.

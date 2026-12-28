@@ -3,7 +3,7 @@ import { cuentaId } from '../cuenta/sesion.js';
 import { libro, origenDe } from '../economia/libro.js';
 import { vendeEnAusencia } from '../economia/tienda-propia.js';
 import { saludaConUnaCarta } from '../mitpet/cartas.js';
-import { llenaALosDeComidaEspecial } from '../mitpet/cuidados.js';
+import { COMIDAS_ESPECIALES, llenaALosDeComidaEspecial } from '../mitpet/cuidados.js';
 import { enUnRato } from '../nucleo/arranque.js';
 import { avisoDeLaPagina } from '../nucleo/avisos.js';
 import { intenta } from '../nucleo/intenta.js';
@@ -12,6 +12,8 @@ import { DATOS, PAGINA } from '../nucleo/pagina.js';
 import { claveDelDia, claveDeTurno } from '../nucleo/tiempo.js';
 import { progreso } from '../paginas/misiones.js';
 import { escribePartidaDe, leePartidaDe } from './almacen.js';
+import { pasaElCuartoALaMochila } from './lo-del-cuarto.js';
+import { pasaElTiempo, trabajaElAyudante } from './mientras-no-estabas.js';
 import { tesorosLimpia } from '../tesoros/tesoros.js';
 
 export let partida = null;
@@ -166,6 +168,7 @@ export function ponAlDia(suPartida) {
   ].forEach(clave => {
     avance[clave] = avance[clave] || {};
   });
+  pasaElCuartoALaMochila(suPartida);
   return suPartida;
 }
 
@@ -217,7 +220,9 @@ export function leeLaPartida() {
   }
   partida = ponAlDia(suPartida || partidaNueva());
   olvidaLoDeAyer(partida.clasico);
-  pasaElTiempo();
+  const ahora = Date.now();
+  pasaElTiempo(partida, ahora);
+  trabajaElAyudante(partida, ahora, DATOS.com, COMIDAS_ESPECIALES);
   if (partida.tienda) {
     vendeEnAusencia(partida);
   }
@@ -270,16 +275,5 @@ function olvidaLoDeAyer(suPartida) {
     if (compra.slice(0, 10) !== hoy && compra !== claveDeTurno()) {
       delete suPartida.compras[compra];
     }
-  }
-}
-
-function pasaElTiempo() {
-  const tope = Math.min(40, ((Date.now() - (partida.last || Date.now())) / 60000) * 0.5);
-  if (tope > 0) {
-    partida.pets.forEach(mitpet => {
-      for (const clave in mitpet.needs) {
-        mitpet.needs[clave] = acota(mitpet.needs[clave] - tope, 10, 100);
-      }
-    });
   }
 }

@@ -15,8 +15,11 @@ ANCHO_CON_RATON = 1000                                                # de aquí
 
 # Lo que tapa la página al llegar (cartas de bienvenida, tarjetitas de premio): se aparta para tocar lo de abajo.
 # El rincón de avisos (v27.4) se esconde entero: si solo se vaciara, sacaría los que están en la fila.
-APARTA_LOS_AVISOS = '''() => { document.querySelectorAll('.dlg').forEach(ventana => ventana.remove());
-  const rincon = document.querySelector('#rincon-avisos'); if (rincon) rincon.style.display = 'none'; }'''
+APARTA_LOS_AVISOS = '''() => { const ventanas = document.querySelectorAll('.dlg'); ventanas.forEach(ventana => ventana.remove());
+  const rincon = document.querySelector('#rincon-avisos'); if (rincon) rincon.style.display = 'none';
+  return ventanas.length; }'''
+# Al cerrarse una ventana puede salir la que esperaba su turno (los avatares nuevos y, después, una carta).
+VENTANAS_SEGUIDAS, LA_SIGUIENTE_MS = 4, 350
 # Mientras una página se funde en la siguiente (`@view-transition`), el navegador no le pasa los toques a ninguna de las dos.
 YA_SE_FUNDIO = "() => !document.getAnimations().some(({ effect }) => (effect.pseudoElement || '').startsWith('::view-transition'))"
 # La hora del día que ve la página, fija, para probar el día y la noche sin esperar a que anochezca.
@@ -66,7 +69,10 @@ class Aparato:
     async def se_asienta(self, espera_ms: int = 900) -> None:
         await self.pagina.wait_for_timeout(espera_ms)
         await self.pagina.wait_for_function(YA_SE_FUNDIO)
-        await self.pagina.evaluate(APARTA_LOS_AVISOS)
+        for _ in range(VENTANAS_SEGUIDAS):
+            if not await self.pagina.evaluate(APARTA_LOS_AVISOS):
+                break
+            await self.pagina.wait_for_timeout(LA_SIGUIENTE_MS)
 
     async def toca(self, selector: str, con_texto: str | None = None) -> None:
         """Toca (celular) o hace clic (computadora) en el primer elemento que cumpla."""

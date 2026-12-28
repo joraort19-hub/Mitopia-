@@ -9,7 +9,7 @@ from comun.sitio import Sitio
 
 from cambios import CARPETA, dato, las_historias
 from cambios.dibujos import INTERIORES, el_recorte
-from cambios.modulos import POSTALES, nombre_de
+from cambios.modulos import EDIFICIOS, POSTALES, nombre_de
 
 SITIO = Sitio(os.path.dirname(os.path.dirname(CARPETA)))
 TODAS = {lugar: historia for historias in las_historias().values() for lugar, historia in historias.items()}
@@ -40,8 +40,9 @@ class LosLugares(unittest.TestCase):
     def test_cada_edificio_del_centro_tiene_su_pagina(self):
         for lugar in TODAS:
             if '-' not in lugar:
-                pagina = SITIO.lee(lugar + '.html')
-                self.assertIn('data-pagina="%s"' % lugar, pagina)
+                archivo = EDIFICIOS.get(lugar, lugar + '.html')
+                pagina = SITIO.lee(archivo)
+                self.assertIn('data-pagina="%s"' % archivo.removesuffix('.html'), pagina)
                 self.assertIn('img/interiores/%s-' % TODAS[lugar]['escena'], pagina)
 
     def test_la_cuenta_que_dicen_los_textos_es_la_real(self):

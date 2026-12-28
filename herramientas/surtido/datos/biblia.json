@@ -9,7 +9,7 @@
   "banco.html": "Guardas tus Mitopuntos en la bóveda. Desde 10,000 pagan intereses cada día.",
   "biblioteca.html": "Lees los libros que consigues y el diario de tus días en Mitopía.",
   "caja-fuerte.html": "Guardas los objetos que no quieres vender ni regalar por error.",
-  "casa.html": "Visitas los cuartos de tus vecinos y les dejas un recado.",
+  "casa.html": "Visitas las casas de tus vecinos y les dejas un recado.",
   "cielo.html": "Miras las constelaciones. Hay una por especie, y se enciende cuando la adoptas o lees su ficha.",
   "cocina.html": "Juntas dos comidas de tu mochila y sale un platillo. Lo que descubres se apunta en tu recetario.",
   "colorear.html": "Imprimes el contorno de cualquier especie para colorearlo en papel.",
@@ -35,6 +35,7 @@
   "records.html": "Ves los mejores récords de cada juego.",
   "regalo.html": "Abres el regalo que deja Monedita, uno al día.",
   "rueda.html": "Giras la rueda tres veces gratis al día.",
+  "subastas.html": "Pujas contra los tenderos por las piezas del día y vendes una de las tuyas al mejor postor.",
   "sopa.html": "Tomas un pedazo al azar de la sopa gigante, uno al día. Hay seis distintos.",
   "tiendas.html": "Visitas las tiendas que ponen los jugadores.",
   "vecinos.html": "Ves a quienes juegan en este mismo dispositivo."
@@ -43,7 +44,7 @@
   "isla-rio": "Pescas una vez al día: sale una comida o Mitopuntos.",
   "isla-orilla-del-rio": "Juntas conchas una vez al día, y la marea deja Mitopuntos."
  },
- "edificios": ["donaciones.html", "tiendas.html", "banco.html", "adoptar.html", "fuente.html", "arbol.html", "noticias.html", "plaza.html", "jugadores.html", "criaturas.html"],
+ "edificios": ["donaciones.html", "banco.html", "adoptar.html", "fuente.html", "arbol.html", "noticias.html", "plaza.html", "jugadores.html", "criaturas.html"],
  "aldeas": {
   "gelatina.html": ["Reino de Gelatina", "Aldea con una gelatina gigante al centro, tan grande que tiembla toda."],
   "pan.html": ["Villa del Pan", "Aldea alrededor de un pan gigante, recién salido de un horno del tamaño de una casa."],
@@ -71,7 +72,6 @@
   "Cañón del Eco": "Paredes de roca roja que repiten todo lo que oyen."
  },
  "tiendas": {
-  "cuarto": "La tienda de muebles y piezas de autor. Abre dentro del cuarto de tu Mitpet, para que veas cómo queda cada cosa.",
   "draco-jugueteria-del-dragon": "Casita de piedra al borde de la isla, con un toldo rojo y cajas de juguetes en la puerta."
  }
 }

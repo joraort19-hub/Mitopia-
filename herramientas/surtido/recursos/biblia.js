@@ -1,26 +1,25 @@
 /* La Biblia de Mitopía: una ficha de cada objeto, comida, tienda y lugar que dice qué es, para qué sirve, quién lo vende
    y por qué. Direcciones:
      biblia.html                      la portada: buscador y capítulos        biblia.html?q=farol     lo que encuentra
-     ?ver=com|acc|pin|pz&giro=…       los productos, un giro a la vez         ?ver=tiendas            las tiendas, por tierra
+     ?ver=com|acc|pin&giro=…          los productos, un giro a la vez         ?ver=tiendas            las tiendas, por tierra
      ?ver=lugares&tierra=…            los lugares de una tierra               ?ver=tierra:<tierra>    la ficha de una tierra
      ?ver=<tipo>:<id>                 la ficha de un producto                 ?ver=lugar:<clave>      la de un lugar o tienda
    Lo que no sabe el sitio está en biblia.datos.js; lo demás se lo presta el portal (herramientas/portal/src/publico.js).
 
    Quien quiera contar algo más en una ficha registra su apartado antes de que cargue portal.js:
      MITOPIA_BIBLIA.apartado({ id: 'pociones', titulo: 'En el caldero', para: (ficha) => ficha.clase === 'com', pinta: (ficha) => '…' });
-   `ficha`: { clase: 'com'|'acc'|'pin'|'pz'|'lugar'|'tierra', id, nombre, tierras: [] }. `pinta` devuelve HTML ya escapado.
+   `ficha`: { clase: 'com'|'acc'|'pin'|'lugar'|'tierra', id, nombre, tierras: [] }. `pinta` devuelve HTML ya escapado.
    Fuente: herramientas/surtido/recursos/biblia.js */
 (function (biblia) {
   'use strict';
 
-  const PRODUCTOS = { com: 'Comidas', acc: 'Objetos', pin: 'Pinceles', pz: 'Piezas para tu cuarto' };
+  const PRODUCTOS = { com: 'Comidas', acc: 'Objetos', pin: 'Pinceles' };
   const PREMIOS = 'premio';
 
   const tiene = (tabla, clave) => Object.prototype.hasOwnProperty.call(tabla, clave);
   const conMinuscula = (texto) => texto.charAt(0).toLowerCase() + texto.slice(1);
   const conMayuscula = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1);
   const sinAcentos = (texto) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
-  const comoClave = (texto) => sinAcentos(texto).replace(/[^a-z0-9]+/g, '-');
   const enSerie = (partes) => (partes.length < 2 ? partes.join('') : `${partes.slice(0, -1).join(', ')} y ${partes[partes.length - 1]}`);
 
   /** Como `enSerie`, pero si algún nombre ya lleva «y» los separa con punto y coma: «escudos y espadas; joyas». */
@@ -34,7 +33,7 @@
   /**
    * Lo que la Biblia responde. `mundo` es lo que sabe el sitio:
    * { nombres(): { 'com:pan': 'Pan' }, tierras: { isla: 'Centro de Mitopía' }, enFrase('de', nombre): 'del Centro de Mitopía', tiendas, giros (MDAT.surtido), donde(tipo, id),
-   *   precio(tipo, id), hoy(tienda), estaHoy(tienda, tipo, id), piezas(tienda, tipo, id), familia(idDePieza), datos (biblia.datos.js) }.
+   *   precio(tipo, id), hoy(tienda), estaHoy(tienda, tipo, id), piezas(tienda, tipo, id), datos (biblia.datos.js) }.
    */
   biblia.reglasCon = function (mundo) {
     const { tierras, tiendas, giros, datos, enFrase } = mundo;
@@ -62,14 +61,13 @@
       return giroPorProducto.get(unir(tipo, id)) || '';
     }
 
-    /** Todo lo de un tipo por giro (las piezas del cuarto, por familia): [{ clave, nombre, ids }], del más barato al más caro. */
+    /** Todo lo de un tipo por giro: [{ clave, nombre, ids }], del más barato al más caro. */
     function grupos(tipo) {
       const nombres = mundo.nombres(), porClave = new Map();
       for (const clave of Object.keys(nombres)) {
         if (!clave.startsWith(`${tipo}:`)) continue;
         const id = clave.slice(tipo.length + 1), giro = giroDe(tipo, id);
-        const nombre = !giro ? 'Premios que se ganan' : tipo === 'pz' ? mundo.familia(id) : giros[giro][1];
-        const grupo = !giro ? PREMIOS : tipo === 'pz' ? comoClave(nombre) : giro;
+        const grupo = giro || PREMIOS, nombre = giro ? giros[giro][1] : 'Premios que se ganan';
         if (!porClave.has(grupo)) porClave.set(grupo, { clave: grupo, nombre, ids: [] });
         porClave.get(grupo).ids.push(id);
       }
@@ -100,8 +98,6 @@
       puesto: (tipo, id, venden, sinTienda) => `Es ${unoDe(tipo, id, sinTienda)}. Lo que la gente de cada tierra hace con sus manos se vende en su puesto.`,
       comun: (tipo, id, venden) => `Es ${unoDe(tipo, id)}. ${soloLaCaravana(tipo, id) ? 'De allá lo trae la caravana de Kiko' : `Está donde se vende eso: ${enSerie(venden.map(nombreDeTienda))}`}.`,
       leyenda: (tipo, id) => `Es ${unoDe(tipo, id)}, y de las legendarias. Las que no tienen tienda propia las trae la caravana de Kiko.`,
-      familia: (tipo, id, venden) => `Es de la familia «${mundo.familia(id)}», y de esas piezas se encarga ${enSerie(venden.map(nombreDeTienda))}.`,
-      pieza: (tipo, id) => datos.piezas[id],
       tambien: (tipo, id, venden) => datos.lugares[venden[0]].tambien,
     };
 
@@ -115,11 +111,10 @@
       return [...porMotivo].map(([motivo, suyas]) => MOTIVOS[motivo](tipo, id, suyas, sinTienda));
     }
 
-    /** Si una tienda lo tiene ahora: { hay, dice }. Las piezas del cuarto no se agotan. */
+    /** Si una tienda lo tiene ahora: { hay, dice }. */
     function hoyEn(tienda, tipo, id) {
       if (mundo.hoy(tienda).cerrado) return { hay: false, dice: 'La caravana no está hoy' };
       if (!mundo.estaHoy(tienda, tipo, id)) return { hay: false, dice: 'Hoy no llegó: el surtido cambia cada día' };
-      if (tipo === 'pz') return { hay: true, dice: 'Hay hoy' };
       const quedan = mundo.piezas(tienda, tipo, id);
       return quedan ? { hay: true, dice: quedan > 1 ? `Quedan ${quedan}` : 'Queda 1' } : { hay: false, dice: 'Agotado: llega más cada 6 horas' };
     }
@@ -133,23 +128,21 @@
       casa: (tienda, que) => `De las tierras donde ninguna tienda se dedica a eso: ${que}.`,
       puesto: (tienda, que) => `Lo que la gente ${enTierras([tiendas[tienda].tierra], true)} hace con sus manos: ${que}.`,
       leyenda: (tienda, que) => `Las piezas legendarias que no tienen tienda propia: ${que}.`,
-      familia: (tienda, que, familias) => `Para tu cuarto, las piezas de ${familias.length > 1 ? 'las familias' : 'la familia'} ${enSerie(familias.map((una) => `«${una}»`))}.`,
     };
 
     /** Por qué vende lo que vende una tienda: una frase por cada razón que hay en su surtido, en el orden de DE_DONDE. */
     function oficio(tienda) {
-      const nombres = mundo.nombres(), porMotivo = new Map(), sueltos = new Map(), familias = new Set();
+      const nombres = mundo.nombres(), porMotivo = new Map(), sueltos = new Map();
       const junta = (tabla, clave, valor) => tabla.set(clave, (tabla.get(clave) || new Set()).add(valor));
       for (const [clave, [motivos]] of Object.entries(datos.productos)) {
         const [tipo, id] = clave.split(':'), lugar = mundo.donde(tipo, id).indexOf(tienda);
         if (lugar < 0) continue;
         const motivo = motivos.split(' ')[lugar];
-        if (motivo === 'familia') familias.add(mundo.familia(id));
         if (tiene(DE_DONDE, motivo)) junta(porMotivo, motivo, conMinuscula(giros[giroDe(tipo, id)][1]));
         else junta(sueltos, MOTIVOS[motivo](tipo, id, [tienda]), nombres[clave]);
       }
       return [
-        ...Object.keys(DE_DONDE).filter((motivo) => porMotivo.has(motivo)).map((motivo) => DE_DONDE[motivo](tienda, enLista([...porMotivo.get(motivo)]), [...familias])),
+        ...Object.keys(DE_DONDE).filter((motivo) => porMotivo.has(motivo)).map((motivo) => DE_DONDE[motivo](tienda, enLista([...porMotivo.get(motivo)]))),
         ...[...sueltos].map(([porQueEsta, suyos]) => `${enSerie([...suyos])}: ${conMinuscula(porQueEsta)}`),
       ];
     }
@@ -195,18 +188,17 @@
   const LETRAS = 60;                     // las que caben en el buscador
   const DE_ENTRADA = 12;                 // lo que se ve de una tienda antes de «Ver los otros»
   const EFECTOS_DE_COMER = [['Hambre', 'comida'], ['Energía', 'rayo'], ['Felicidad', 'feliz'], ['Limpieza', 'jabon']];
-  const SITIO_EN_EL_CUARTO = { piso: 'Va en el piso', techo: 'Cuelga del techo', repisa: 'Va en la repisa', tapete: 'Se extiende en el piso, como tapete' };
 
   /**
    * Pinta la página en #biblia-dyn. `portal` es la puerta que arma el portal: { consulta, escapa, numero, uno, datos (MDAT),
-   * piezas: { id: fila }, tiendas (las reglas del surtido), estaHoy, dibujo(tipo, id, lado), rareza(tipo, id), frase(tipo, id),
-   * platillo(id), esEspecial(id), escudo(tierra, lado), tesoros: { base, maleta, duelo } }.
+   * tiendas (las reglas del surtido), dibujo(tipo, id, lado), rareza(tipo, id), frase(tipo, id),
+   * platillo(id), esEspecial(id), escudo(tierra, lado), tesoros: { base, maleta, duelo, papeles } }.
    */
   biblia.pinta = function (portal) {
     const hueco = portal.uno('#biblia-dyn'), datos = window.MITOPIA_BIBLIA_DATOS;
     if (!hueco || !datos) return;
-    const { escapa, numero, tiendas: surtido, piezas } = portal, { lugares } = datos;
-    const { base, maleta, duelo } = portal.tesoros;
+    const { escapa, numero, tiendas: surtido } = portal, { lugares } = datos;
+    const { base, maleta, duelo, papeles } = portal.tesoros;
     const tierras = portal.datos.tierras, tabla = portal.datos.surtido, deTodas = Object.keys(tierras);
 
     let nombres = null;
@@ -216,7 +208,6 @@
         for (const tipo of ['com', 'acc', 'pin']) {
           for (const [id, fila] of Object.entries(portal.datos[tipo] || {})) nombres[`${tipo}:${id}`] = fila[0];
         }
-        for (const [id, fila] of Object.entries(piezas)) nombres[`pz:${id}`] = fila[1];
       }
       return nombres;
     }
@@ -224,7 +215,7 @@
     const reglas = biblia.reglasCon({
       nombres: todosLosNombres, enFrase: window.MITOPIA_VOZ.lugar, tierras, tiendas: tabla.tiendas, giros: tabla.giros, datos,
       donde: surtido.donde, precio: surtido.precio, hoy: surtido.hoy, piezas: surtido.piezas,
-      estaHoy: portal.estaHoy, familia: (id) => piezas[id][6],
+      estaHoy: surtido.estaHoy,
     });
     const deTierra = (tierra) => escapa(reglas.enTierras([tierra], true));
 
@@ -340,6 +331,7 @@
           texto: 'Puedes mandarla al mar para cambiarla por otra, o enterrarla en una cápsula del tiempo.',
         },
       ];
+      usos.push(...papeles.usosDe(ficha).map((uso) => ({ ...uso, dibujo: ic(uso.ic) })));
       if (ficha.conHistoria) {
         usos.push({
           dibujo: ic('libro'), titulo: 'Lleva su bitácora', enlace: 'tesoros.html', ir: 'Mis tesoros',
@@ -354,12 +346,7 @@
       texto: 'En la Piscina Arcoíris cambia a tu Mitpet a este acabado. Se gasta al usarlo.', enlace: 'fuente.html', ir: 'Piscina Arcoíris',
     }];
 
-    const usosDeUnaPieza = (id) => [{
-      dibujo: ic('casa'), titulo: 'Para tu cuarto', enlace: 'cuarto.html', ir: 'Mi cuarto',
-      texto: `${SITIO_EN_EL_CUARTO[piezas[id][3]]}. La mueves y la guardas cuando quieras.`,
-    }];
-
-    const USOS = { com: usosDeUnaComida, acc: usosDeUnObjeto, pin: usosDeUnPincel, pz: usosDeUnaPieza };
+    const USOS = { com: usosDeUnaComida, acc: usosDeUnObjeto, pin: usosDeUnPincel };
 
     function paraQueSirve(tipo, id) {
       return `<ul class="bib-usos">${USOS[tipo](id).map(({ dibujo, titulo, texto, enlace, ir }) =>
@@ -370,7 +357,6 @@
 
     /** Qué es. Los premios no están en el reparto: se dicen por su familia o por el platillo del que salen. */
     function queEs(tipo, id) {
-      if (tipo === 'pz') return `Es una pieza para tu cuarto, de la familia «${piezas[id][6]}».`;
       if (seVende(tipo, id)) return reglas.queEs(tipo, id);
       const platillo = tipo === 'com' && portal.platillo(id);
       if (platillo) return `Es un pedazo de un platillo gigante: ${platillo.nombre}.`;
@@ -473,8 +459,8 @@
       const deTiendas = Object.keys(lugares).filter(esTienda).length;
       return [
         ['com', PRODUCTOS.com, cuantos('com'), lugares.mercado.imagen], ['acc', PRODUCTOS.acc, cuantos('acc'), lugares.boutique.imagen],
-        ['pin', PRODUCTOS.pin, cuantos('pin'), lugares.pinceles.imagen], ['pz', PRODUCTOS.pz, cuantos('pz'), lugares.jardin.imagen],
-        ['tiendas', 'Tiendas', deTiendas, lugares.tiendas.imagen], ['lugares', 'Lugares', Object.keys(lugares).length - deTiendas, mapaDe('isla')],
+        ['pin', PRODUCTOS.pin, cuantos('pin'), lugares.pinceles.imagen],
+        ['tiendas', 'Tiendas', deTiendas, lugares.subastas.imagen], ['lugares', 'Lugares', Object.keys(lugares).length - deTiendas, mapaDe('isla')],
       ].map(([ver, titulo, cuenta, imagen]) =>
         `<a class="bib-lugar bib-capitulo" href="${TODA}?ver=${ver}">${escena(imagen)}<b>${escapa(titulo)}</b><small>${numero(cuenta)} fichas</small></a>`).join('');
     }
@@ -519,7 +505,8 @@
     // ---- qué se pidió
 
     const FICHAS = { lugar: fichaDeLugar, tierra: fichaDeTierra }, CAPITULOS = { tiendas: capituloDeTiendas, lugares: capituloDeLugares };
-    const pedido = portal.consulta.get('ver') || '', cual = reglas.lee(pedido);
+    // Las piezas del Cuarto (hasta la v28.2) tenían su ficha como «pz:<id>»; hoy son objetos con el mismo id.
+    const pedido = (portal.consulta.get('ver') || '').replace(/^pz(?=:|$)/, 'acc'), cual = reglas.lee(pedido);
     if (cual) hueco.innerHTML = tiene(FICHAS, cual.clase) ? FICHAS[cual.clase](cual.id) : fichaDeProducto(cual.clase, cual.id);
     else if (tiene(PRODUCTOS, pedido)) hueco.innerHTML = capituloDeProductos(pedido);
     else if (tiene(CAPITULOS, pedido)) hueco.innerHTML = CAPITULOS[pedido]();

@@ -266,36 +266,22 @@ test('el final sale al terminar la mudanza y deja de salir cuando lo cierras', (
   );
 });
 
-test('sin los tesoros en el sitio, el regalo es un mueble guardado en el Cuarto, una sola vez', () => {
+test('el regalo es la mochila para la maleta de expedición, una sola vez', () => {
   const laPartida = estrena();
-  assert.equal(mudanzaRegala(laPartida, false), 'mueble');
-  assert.deepEqual(laPartida.clasico.cuarto, { m24_baul_de_viaje: 0 });
-  assert.equal(mudanzaRegala(laPartida, false), '');
-  assert.deepEqual(laPartida.owned, []);
-});
-
-test('con los tesoros en el sitio, el regalo es la mochila para la maleta de expedición', () => {
-  const laPartida = estrena();
-  assert.equal(mudanzaRegala(laPartida, true), 'mochila');
+  assert.equal(mudanzaRegala(laPartida), 'mochila');
   assert.deepEqual(laPartida.owned, ['e24_hoja_menta']);
-  assert.equal(mudanzaRegala(laPartida, true), '');
-  assert.equal(laPartida.clasico.cuarto, undefined);
+  assert.equal(mudanzaRegala(laPartida), '');
 });
 
-test('terminar la mudanza la deja anotada, entrega el regalo que toca y lo dice en la tarjetita', () => {
-  for (const [tesoros, regalo, dice] of [
-    [false, 'mueble', /su primer mueble/],
-    [true, 'mochila', /su primera mochila de viaje/],
-  ]) {
-    estrena({ tesoros });
-    const guia = { ini: 1, p: 6, fin: 1 };
-    const tarjetita = mudanzaTermina(guia, '+10,000 MP');
-    assert.equal(guia.mud, 1);
-    assert.equal(guia.regalo, regalo);
-    assert.equal(tarjetita[1], '¡Mudanza terminada!');
-    assert.match(tarjetita[2], dice);
-    assert.equal(tarjetita[3], '+10,000 MP');
-  }
+test('terminar la mudanza la deja anotada, entrega el regalo y lo dice en la tarjetita', () => {
+  estrena();
+  const guia = { ini: 1, p: 6, fin: 1 };
+  const tarjetita = mudanzaTermina(guia, '+10,000 MP');
+  assert.equal(guia.mud, 1);
+  assert.equal(guia.regalo, 'mochila');
+  assert.equal(tarjetita[1], '¡Mudanza terminada!');
+  assert.match(tarjetita[2], /su primera mochila de viaje/);
+  assert.equal(tarjetita[3], '+10,000 MP');
 });
 
 test('la tarjetita de premio de un paso dice cuál fue y va primero', () => {

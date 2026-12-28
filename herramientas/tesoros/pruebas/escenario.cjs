@@ -31,6 +31,15 @@ function cambiaLaPartida(pagina, cambia, dato) {
   }, [cambia.toString(), dato]);
 }
 
+/** Las claves de todos los objetos de colección que hay en el catálogo del sitio. */
+function idsDelCatalogo() {
+  const raiz = path.resolve(__dirname, '../../..'), guion = fs.readdirSync(raiz).find((nombre) => /^datos-obj\.\w+\.js$/.test(nombre));
+  const ids = [];
+  new Function('MDAT', fs.readFileSync(path.join(raiz, guion), 'utf8'))({ mete: (_, filas) => { ids.push(...filas.map(([id]) => id)); } });
+  return ids;
+}
+const cuantasPiezas = () => idsDelCatalogo().length;
+
 /** La partida guardada, tal como quedó. */
 const partida = (pagina) => pagina.evaluate(() => window.MITOPIA_CLASICA.lee(localStorage.getItem('mitopia_sesion')));
 
@@ -162,4 +171,4 @@ async function corre(nombre, prueba) {
   process.exitCode = fallas ? 1 : 0;
 }
 
-module.exports = { COLECCION, abre, cambiaLaPartida, partida, esperaLosTesoros, captura, sinDesborde, botonesAlDedo, aLaVista, cabeceraAlDia, corre };
+module.exports = { COLECCION, abre, cambiaLaPartida, partida, idsDelCatalogo, cuantasPiezas, esperaLosTesoros, captura, sinDesborde, botonesAlDedo, aLaVista, cabeceraAlDia, corre };

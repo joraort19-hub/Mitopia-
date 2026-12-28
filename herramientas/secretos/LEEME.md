@@ -14,7 +14,7 @@ ahí. Con todos los de una tierra se cuenta el final de su historia y se gana su
 | Cada interior, y las postales del Río y la Orilla | «Aquí hay un secreto» sobre la ilustración | `entrada.js` |
 | El mirador, a pantalla completa | historia, acertijo, pistas, curiosidades y hallazgo | `mirador.js` |
 | `secretos.html`, el Álbum de secretos | los recuerdos por tierra, los que faltan y los finales | `album.js` |
-| El Cuarto | la repisa de los tesoros y los recuerdos en la pared | `repisa.js` |
+| El principio del álbum (`secretos.html#tesoros`) | la repisa de los tesoros | `repisa.js` |
 | Mundo vivo | diez títulos nuevos para elegir | el bloque del portal |
 
 ## Cómo está ordenado
@@ -90,13 +90,12 @@ nuevo para los 89.
 por las nueve. Suman 159,000 MP en total, lo que la v26.8 deja ganar en los juegos en poco más de un día. Quedan fuera
 de ese medidor porque no se repiten.
 
-**Los tesoros no se compran ni se venden.** Una vez al día cada uno le sube 15 de una necesidad al Mitpet que vive en
-el Cuarto; el gesto sale de su historia (la Escama tibia lo seca, el Pastelito le da una rebanada).
-
-**En la pared caben cuatro recuerdos**: son los huecos que dejan libres las lámparas y los muebles del Cuarto.
+**Los tesoros no se compran ni se venden.** Una vez al día cada uno le sube 15 de una necesidad al Mitpet
+activo; el gesto sale de su historia (la Escama tibia lo seca, el Pastelito le da una rebanada). La repisa estaba en el
+Cuarto, que se retiró en la v28.3, y desde entonces está arriba del álbum. Los recuerdos ya no se cuelgan en la pared.
 
 **Mirar no cuenta como avance.** La nube compara lo que hay en `clasico`; por eso `guardadoDe` no toca la partida y
-solo `apunta` escribe, cuando de verdad se encontró, se leyó o se colgó algo.
+solo `apunta` escribe, cuando de verdad se encontró, se leyó o se usó algo.
 
 **Convive con los rincones de la v26.9 y el ambiente de la v26.5**: la invitación va dentro de la ilustración y el
 aviso de «algo vibra» sigue fuera de ella. El mirador no toca el sonido del lugar.
@@ -112,7 +111,7 @@ node --test pruebas/*.test.mjs                                      # las reglas
 node /opt/node-tools/node_modules/eslint/bin/eslint.js .
 export NODE_PATH=<donde esté playwright>
 node pruebas/mirador.cjs [--capturas <carpeta>]                     # en computadora y en celular
-node pruebas/album_y_cuarto.cjs [--capturas <carpeta>]
+node pruebas/album.cjs [--capturas <carpeta>]
 node pruebas/los_lugares.cjs [--parte 1/4] [--pantalla computadora] [--tierra isla]
 ```
 

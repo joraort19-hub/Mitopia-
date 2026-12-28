@@ -27,7 +27,8 @@ rompe, la versión no se cierra.
 
 **Si una versión trae objetos nuevos**, hay que correr `inventario`: los suma a `datos/vendidos.json`, la lista de todo lo que se ha
 vendido. De ahí no se quita nada. **Si un objeto se retira**, su precio va en `../portal/src/datos/objetos-retirados.json`; hoy el portal
-solo sabe devolver accesorios, y para retirar una comida, un pincel o un mueble hay que enseñarle primero (`partida/retirados.js`).
+solo sabe devolver accesorios, y para retirar una comida o un pincel hay que enseñarle primero (`partida/retirados.js`). Si una cosa
+cambia de clase sin desaparecer, como las piezas del Cuarto en la v28.3, se anota en `CAMBIARON_DE_CLASE` (`cambios/revisa.py`).
 
 Quien siente que una promesa no se cumplió lo dice en el Buzón, con el tema «La Carta de Mitopía», y JROV lo ve en la pestaña Heraldo
 del Centro de mando.

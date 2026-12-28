@@ -1,8 +1,8 @@
 /* La primera hora como historia (mejora 4): los seis pasos de Don Sabio son ahora «la mudanza de tu Mitpet».
    Cada paso ocurre en su lugar (el Refugio, la mochila, el mapa…): ahí la tarjeta se abre como una escena y el
    Mitpet dice lo que quiere; al cumplirlo, festeja. En las demás páginas la mudanza es una tira de un renglón, y en
-   la portada es la tercera tarjeta de «Hoy en Mitopía». Al terminar llega su primer mueble y la invitación a su
-   primera foto.
+   la portada es la tercera tarjeta de «Hoy en Mitopía». Al terminar llega su primera mochila de viaje y la
+   invitación a su primera foto.
 
    Lo que se guarda no cambia: el avance sigue en clasico.m236.guia (p: pasos cumplidos; fin; oculta; vet: quien
    ya conocía Mitopía y no lleva guía). La mudanza suma ahí: mud (terminó como mudanza), regalo (el objeto que
@@ -65,25 +65,15 @@ export function mudanzaPremio(indice, premio) {
   ];
 }
 
-/* ¿El sitio ya da uso a los accesorios? Lo dice el módulo de los tesoros con su nombre público. */
-function mudanzaHayTesoros() {
-  return !!window.MITOPIA_TESOROS;
-}
-
-/* Entrega el regalo del final en la partida y dice cuál fue: "mochila", "mueble" o "" si ya lo tenía. */
-export function mudanzaRegala(partida, hayTesoros) {
-  const regalos = MUDANZA.REGALOS;
-  if (hayTesoros) return da(partida, regalos.mochila.objeto) ? 'mochila' : '';
-  const cuarto = (partida.clasico.cuarto ||= {});
-  if (cuarto[regalos.mueble.objeto] !== undefined) return '';
-  cuarto[regalos.mueble.objeto] = 0; /* 0: guardado; se saca y se acomoda en el Cuarto */
-  return 'mueble';
+/* Entrega el regalo del final en la partida y dice cuál fue: "mochila" o "" si ya lo tenía. */
+export function mudanzaRegala(partida) {
+  return da(partida, MUDANZA.REGALOS.mochila.objeto) ? 'mochila' : '';
 }
 
 /* Termina la mudanza: queda anotada, llega el regalo y devuelve su tarjetita de premio. */
 export function mudanzaTermina(guia, premio) {
   guia.mud = 1;
-  guia.regalo = mudanzaRegala(partida, mudanzaHayTesoros());
+  guia.regalo = mudanzaRegala(partida);
   return [
     mudanzaCara('love', 44),
     '¡Mudanza terminada!',

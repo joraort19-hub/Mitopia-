@@ -4,7 +4,7 @@
   prueba_pasos.py       de unidad: los pasos de la herramienta sobre textos de muestra, sin un navegador
   reglas.test.mjs       de unidad, con Node: las reglas (qué hay donde se toca, qué se gana, qué se guarda) y el bloque del portal
   mirador.cjs           explorar, pedir pistas, encontrar un secreto y completar una tierra, en computadora y celular
-  album_y_cuarto.cjs    el álbum, la repisa y la pared del Cuarto, las postales y el título en Mundo vivo
+  album.cjs             el álbum, la repisa de los tesoros, las postales y el título en Mundo vivo
   los_lugares.cjs       los lugares, uno por uno: la invitación sale y su secreto se encuentra donde dice
 
 Correr las de unidad (desde herramientas/secretos):
