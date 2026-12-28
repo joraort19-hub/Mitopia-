@@ -2,6 +2,7 @@
    mochila y los títulos que da su rango. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { claveDelDia, DIA } from '../nucleo/tiempo.js';
+import { piezaCon } from '../partida/objetos.js';
 import { cuantasDosis, laPocion, loGuardado, todasLasPociones } from './estado.js';
 
 /* Lo mismo que dicen las reglas de la Botica (herramientas/pociones/recursos/pociones/recetario.js); una prueba lo vigila. */
@@ -70,7 +71,8 @@ export function frascosEnLaMochila() {
         : 'Todavía no llevas pociones. Se preparan con tu comida y tus accesorios en la <a href="pociones.html">Botica de Doña Ruda</a>.'
     }</p>`;
   }
+  const frasco = id => `<img class="de-pocion" src="img/pociones/${id}.webp" alt="" loading="lazy" decoding="async">`;
   const tarjeta = id =>
-    `<a class="tarjeta" href="botiquin.html?ver=${id}"><div class="marco-obj"><img src="img/pociones/${id}.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></div><b>${laPocion(id).nombre}</b><small>× ${cuantasDosis(id)}</small></a>`;
+    `<a class="tarjeta de-objeto" href="botiquin.html?ver=${id}">${piezaCon(frasco(id))}<b>${laPocion(id).nombre}</b><small>× ${cuantasDosis(id)}</small></a>`;
   return `<div class="tarjetas">${llenos.map(tarjeta).join('')}</div><p class="fila"><a class="btn verde-b" href="botiquin.html">Abrir el Botiquín</a><a class="btn" href="pociones.html">Preparar otra</a></p>`;
 }
