@@ -38,7 +38,7 @@ button.po-fila.si{border-color:#2a7a1c;background:#e7f9ec}
 .po-cuento-pie button{min-height:44px}
 
 /* ---------- cómo va la Botica ---------- */
-.po-estado ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 var(--e3);padding:var(--e2) 0;background:#ffffffe6;border:2px solid var(--borde2);border-radius:14px}
+.po-estado ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 var(--e3);padding:var(--e2) 0;background:#fffffff0;border:2px solid var(--borde2);border-radius:14px}
 .po-estado li{padding:var(--e1) var(--e3);font:var(--t2)/1.4 var(--sans);color:var(--texto);min-width:0}
 .po-estado li+li{border-left:2px dashed var(--borde2)}
 .po-estado b{display:block;font:600 var(--t3) var(--red);color:var(--titulo,#20286f)}
@@ -310,3 +310,8 @@ button.po-frasco-mesa.si,button.po-frasco-mesa.si:disabled{background:#e7f9ec;bo
 html.noche :is(.po-ruda p,.po-estado ul,.po-fila,.po-hoja,.po-activa,.po-dosis-lista,.po-espera-turno li,.po-dice-vecino){--titulo:#20286f;--texto:#2b2b2b}
 html.noche :is(.po-activa p,.po-dosis-lista p){color:var(--texto)}
 html.noche :is(.po-estado a,.po-falta a){color:#2f3da3}
+/* Con «Alto contraste» el portal pinta parejas las letras chicas y los enlaces: aquí vuelven a la tinta de su papel o de su madera. */
+html.contraste :is(.po-hueco,.po-repisa,.po-lomo) small{color:#fff}
+html.contraste :is(.po-hueco,.po-ayuda) a{color:#ffd98a}
+html.contraste.noche :is(.po-estado,.po-fila,.po-hoja,.po-activa,.po-dosis-lista,.po-espera-turno) small{color:#222}
+html.contraste.noche :is(.po-estado,.po-hoja,.po-dosis-lista) a:not(.btn){color:#0b3d91}
