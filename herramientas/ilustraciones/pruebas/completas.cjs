@@ -27,6 +27,7 @@ const PERMITIDAS = [
   { donde: /logo-svg/, porque: 'el letrero viejo va escondido detrás de la cabecera pintada; queda para los lectores de pantalla' },
   { donde: /div\.lienzo>img/, porque: 'encima va el mismo mapa, con profundidad (mapa-vivo)' },
   { donde: /av-sendero/, porque: 'el camino y sus paradas van dibujados sobre el mapa' },
+  { donde: /an-sube/, porque: 'son hojas que cruzan el tronco de abajo arriba: entran y salen por sus orillas' },
   { donde: /hojas-pp/, porque: 'las hojas asoman por las esquinas del mapa, como un marco' },
   { donde: /puesto282-tierra/, porque: 'el mapa desenfocado es el fondo del puesto, que va encima y entero' },
   { donde: /fx244|capa247|img\.luz/, porque: 'son capas de un mismo dibujo: su brillo o su placa, y encima la pieza' },
