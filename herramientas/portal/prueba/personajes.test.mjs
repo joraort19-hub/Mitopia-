@@ -3,10 +3,10 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { JSDOM } from 'jsdom';
 import AVATARES from '../src/datos/avatares.json' with { type: 'json' };
 import FIGURAS from '../src/datos/figuras.json' with { type: 'json' };
 import PERSONAJES from '../src/datos/personajes.json' with { type: 'json' };
+import { cajaDelPersonaje, loQueSeToca, loQueTapa } from './en-el-mapa.mjs';
 import { abreUnaPagina } from './navegador.mjs';
 
 const SITIO = new URL('../../../', import.meta.url);
@@ -68,41 +68,13 @@ test('el lugar al que mandan está en el mapa de su tierra', () => {
   );
 });
 
-/* Lo que se toca en un mapa, en medidas de su dibujo: el letrero de cada edificio o, si no tiene, el edificio. */
-function loQueSeToca(pagina) {
-  const { document } = new JSDOM(readFileSync(new URL(pagina, SITIO), 'utf8')).window;
-  const dibujo = document.querySelector('.mapa img[usemap]');
-  return {
-    ancho: Number(dibujo.getAttribute('width')),
-    alto: Number(dibujo.getAttribute('height')),
-    zonas: [...document.querySelectorAll('.mapa area[shape=rect]')].map(({ dataset, coords, alt }) => {
-      const [x, y, ancho, alto] = (dataset.etq || '').split('|').map(Number);
-      const letrero = !!dataset.etq;
-      return { alt, letrero, caja: letrero ? [x, y, x + ancho, y + alto] : coords.split(',').map(Number) };
-    }),
-  };
-}
-
-/* Qué parte de una zona queda debajo de la figura, con lo que se le suma para el dedo (personajes.css: 12 % del mapa). */
-function loQueTapa({ id, x, y }, { ancho, alto }, [izquierda, arriba, derecha, abajo]) {
-  const [suAncho, suAlto] = FIGURAS[id];
-  const figura = (0.12 * ancho * suAncho) / 256;
-  const altura = (figura * suAlto) / suAncho;
-  const [centro, pies] = [(x / 100) * ancho, (y / 100) * alto];
-  const encima = (desde, hasta, inicio, fin) => Math.max(0, Math.min(hasta, fin) - Math.max(desde, inicio));
-  const area =
-    encima(izquierda, derecha, centro - figura * 0.6, centro + figura * 0.6) *
-    encima(arriba, abajo, pies - altura * 1.04, pies + altura * 0.04);
-  return area / ((derecha - izquierda) * (abajo - arriba));
-}
-
 test('ninguno tapa el letrero de un edificio ni casi todo un edificio sin letrero', () => {
   Object.entries(PERSONAJES).forEach(([mapa, lista]) => {
     const { zonas, ...medidas } = loQueSeToca(MAPAS[mapa]);
     assert.ok(zonas.length > 5, mapa);
     lista.forEach(personaje =>
       zonas.forEach(({ alt, letrero, caja }) => {
-        const tapa = loQueTapa(personaje, medidas, caja);
+        const tapa = loQueTapa(cajaDelPersonaje(personaje, medidas), caja);
         assert.ok(tapa <= (letrero ? 0.01 : 0.2), `${personaje.id} tapa ${Math.round(tapa * 100)} % de ${alt}`);
       }),
     );

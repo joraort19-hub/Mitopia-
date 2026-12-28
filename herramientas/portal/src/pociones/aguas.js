@@ -4,7 +4,6 @@ import { cuentaId } from '../cuenta/sesion.js';
 import { busca } from '../nucleo/dom.js';
 import { archivoDeLaPagina, conLugar, TIERRA } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
-import { sinTaparAlPersonaje } from '../viajeros/personajes.js';
 import { cuaderno, loGuardado } from './estado.js';
 
 export const FRASCOS_POR_TIERRA = 5;
@@ -43,8 +42,7 @@ const FRASQUITO = `<svg viewBox="0 0 48 66" aria-hidden="true"><ellipse class="a
 export function ponElAguaEnElMapa() {
   const mapa = busca('.mapa');
   if (!mapa || !cuentaId || !AGUAS[TIERRA] || porQueNoSeLlena(TIERRA)) return;
-  const { nombre, color, ...lugar } = AGUAS[TIERRA];
-  const { x, y } = sinTaparAlPersonaje(TIERRA, lugar);
+  const { nombre, color, x, y } = AGUAS[TIERRA];
   mapa.insertAdjacentHTML(
     'beforeend',
     `<a class="agua-mapa" href="${archivoDeLaPagina()}?accion=agua" style="left:${x}%;top:${y}%;--agua:${color}" aria-label="Llenar un frasco de ${nombre}" title="${nombre}">${FRASQUITO}</a>`,

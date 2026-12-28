@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import AGUAS from '../src/datos/aguas.json' with { type: 'json' };
+import PERSONAJES from '../src/datos/personajes.json' with { type: 'json' };
 import POCIONES from '../src/datos/pociones.json' with { type: 'json' };
 import { PARTES } from '../src/partida/almacen.js';
+import { cajaDelFrasco, cajaDelPersonaje, loQueSeToca, loQueTapa } from './en-el-mapa.mjs';
 import { abreUnaPagina } from './navegador.mjs';
 
 const HORA = 3600000;
@@ -270,9 +272,23 @@ test('una dosis de cada una al día y, si otra de su clase hace efecto, pide con
   assert.match(sinDosis.dice, /No te queda/);
 });
 
+const mapaDe = tierra => (tierra === 'isla' ? 'isla.html' : `ciudad-${tierra}.html`);
+
+test('el agua brota donde no tapa un letrero, ni casi todo un edificio, ni a un personaje', () => {
+  Object.entries(AGUAS).forEach(([tierra, lugar]) => {
+    const { zonas, ...medidas } = loQueSeToca(mapaDe(tierra));
+    const frasco = cajaDelFrasco(lugar, medidas);
+    const personajes = PERSONAJES[tierra].map(quien => ({ alt: quien.id, caja: cajaDelPersonaje(quien, medidas) }));
+    [...zonas, ...personajes].forEach(({ alt, letrero, caja }) => {
+      const tapa = loQueTapa(frasco, caja);
+      assert.ok(tapa <= (letrero === false ? 0.2 : 0), `${tierra}: tapa ${Math.round(tapa * 100)} % de ${alt}`);
+    });
+  });
+});
+
 test('cada tierra da un frasco de agua al día, hasta cinco', async t => {
   for (const tierra in AGUAS) {
-    const pagina = tierra === 'isla' ? 'isla.html' : `ciudad-${tierra}.html`;
+    const pagina = mapaDe(tierra);
     const antes = await abre(t, pagina);
     assert.equal(antes.ventana.document.querySelectorAll('.agua-mapa').length, 1, tierra);
     const { partida, ventana } = await abre(t, `${pagina}?accion=agua`);

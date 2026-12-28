@@ -1,0 +1,49 @@
+/* El frasquito de agua que brota al día en cada mapa. */
+.agua-mapa{position:absolute;z-index:4;display:block;width:44px;height:58px;margin:-46px 0 0 -22px;filter:drop-shadow(0 0 5px #fffbe0) drop-shadow(0 2px 2px #0006);animation:agua-flota 3.2s ease-in-out infinite}
+.agua-mapa svg{display:block;width:100%;height:100%;overflow:visible}
+.agua-mapa:hover,.agua-mapa:focus-visible{animation-play-state:paused;transform:scale(1.18)}
+.agua-mapa:focus-visible{outline:3px solid #ffd23f;outline-offset:2px;border-radius:12px}
+.agua-sombra{fill:#0003}
+.agua-vidrio{fill:#ffffffc9;stroke:#3b2416;stroke-width:3;stroke-linejoin:round}
+.agua-liquido{fill:var(--agua)}
+.agua-brillo{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+.agua-burbuja{fill:#ffffffd0;animation:agua-burbuja 2.4s ease-in infinite}
+.agua-burbuja+.agua-burbuja{animation-delay:-1.1s}
+.agua-corcho{fill:#c98f4e;stroke:#3b2416;stroke-width:2.5;stroke-linejoin:round}
+.agua-hilo{fill:none;stroke:#c0392b;stroke-width:3;stroke-linecap:round}
+@keyframes agua-flota{50%{transform:translateY(-5px)}}
+@keyframes agua-burbuja{0%{transform:translateY(5px);opacity:0}40%{opacity:1}100%{transform:translateY(-9px);opacity:0}}
+
+/* La tira: las pociones que sirven en esa página y las que siguen haciendo efecto. */
+.poc-tira{margin:0 0 var(--e3)}
+.poc-tira ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--e2);margin:0;padding:0}
+.poc-ficha{position:relative;display:grid;grid-template-columns:44px auto;align-items:center;gap:var(--e2);min-height:52px;padding:2px var(--e3) 2px var(--e2);background:#fffaf0;border:2px solid #d9a45e;border-radius:26px;color:#3b2416;text-decoration:none}
+.poc-ficha:hover{background:#fff;border-color:#f28a1c}
+.poc-ficha:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+.poc-ficha img{width:44px;height:44px;object-fit:contain}
+.poc-ficha b{display:block;font:600 var(--t2)/1.2 var(--red);color:#20286f}
+.poc-ficha small{display:block;font:var(--t1)/1.3 var(--sans);color:#5b4a3c}
+.poc-ficha i{position:absolute;left:34px;top:-4px;min-width:20px;padding:0 4px;box-sizing:border-box;background:#b3362a;border:2px solid #fff;border-radius:11px;color:#fff;font:700 12px/17px var(--sans);text-align:center}
+.poc-ficha.activa{background:linear-gradient(100deg,#fff0c9,#fdeef6);border-color:#f28a1c}
+.poc-ficha.activa small{color:#7a3f05;font-weight:700}
+.poc-ficha.mas{grid-template-columns:auto;padding:2px var(--e3)}
+
+/* Al tomar una poción: el frasco se inclina y deja caer sus gotas. No estorba: se quita solo. */
+.poc-sorbo{position:fixed;inset:0;z-index:900;display:grid;place-items:center;pointer-events:none;animation:poc-se-va 1.9s linear forwards}
+.poc-sorbo img{width:180px;height:180px;object-fit:contain;filter:drop-shadow(0 10px 14px #0007);transform-origin:50% 40%;animation:poc-sorbo 1.7s cubic-bezier(.3,1.2,.5,1) forwards}
+.poc-sorbo i{position:absolute;left:calc(50% + var(--x) - 5px);top:50%;width:11px;height:15px;background:var(--c);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;box-shadow:inset 2px 2px 0 #fff9;opacity:0;animation:poc-gota .8s ease-in calc(.55s + var(--n)*45ms)}
+@keyframes poc-sorbo{0%{transform:translateY(50px) scale(.4);opacity:0}22%{transform:none;opacity:1}40%,68%{transform:rotate(-112deg) translateY(-14px)}85%{transform:none;opacity:1}100%{transform:scale(1.15);opacity:0}}
+@keyframes poc-gota{0%{transform:translateY(-30px) scale(.4);opacity:1}100%{transform:translateY(150px);opacity:0}}
+@keyframes poc-se-va{0%,99%{visibility:visible}100%{visibility:hidden}}
+
+/* Con «Antifaz de Ánima», los brillos escondidos de los mapas se ven de lejos. */
+.mapa.con-antifaz .brillo237{opacity:1;width:52px;height:52px;margin:-26px 0 0 -26px;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #c77dff) drop-shadow(0 0 22px #9d4edd)}
+.mapa.con-antifaz .brillo237:before,.mapa.con-antifaz .brillo237:after{height:46px;margin-top:-23px}
+
+@media (max-width:700px){
+  .agua-mapa{width:32px;height:44px;margin:-36px 0 0 -16px}
+  .agua-mapa:after{content:"";position:absolute;inset:-6px}
+  .poc-tira ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:4px 0;scrollbar-width:none}
+  .poc-tira li{flex:none}
+}
+@media (prefers-reduced-motion:reduce){.agua-mapa,.agua-burbuja{animation:none}}

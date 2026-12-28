@@ -19,7 +19,6 @@ const LADO_DEL_RETRATO = 256; /* las figuras salen de un cuadro de este lado: as
 const REGALO = 2000;
 const POR_LOS_DE_UN_MAPA = 10000;
 const MAPAS = Object.keys(PERSONAJES);
-const CERCA = { x: 13, y: 24 }; /* en puntos del mapa: más cerca, dos figuras se enciman */
 
 /** Todos los personajes, cada uno con su nombre y el mapa donde vive. */
 export const LOS_PERSONAJES = MAPAS.flatMap(mapa =>
@@ -55,13 +54,6 @@ export const personajesDeHoy = fecha => MAPAS.map(mapa => personajeDeHoy(mapa, f
 function faltanDias({ mapa, turno }) {
   const cuantos = PERSONAJES[mapa].length;
   return (turno - turnoDe(mapa, diaDeHoy()) + cuantos) % cuantos;
-}
-
-/** Corre un punto del mapa hacia el lado libre cuando caería encima del personaje de hoy. */
-export function sinTaparAlPersonaje(mapa, { x, y }) {
-  const suyo = personajeDeHoy(mapa);
-  if (!suyo || Math.abs(suyo.x - x) >= CERCA.x || Math.abs(suyo.y - y) >= CERCA.y) return { x, y };
-  return { x: suyo.x > 50 ? suyo.x - CERCA.x : suyo.x + CERCA.x, y };
 }
 
 /* ------------------------------------------------------------ a quién ya conoces */
