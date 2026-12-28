@@ -75,7 +75,9 @@ corre('tiendas', async (navegador, pantalla) => {
     await pagina.waitForSelector('#surtido-dyn .tarjeta');
     const despues = await partida(pagina);
     assert.equal(despues.inv[id] | 0, (antes.inv[id] | 0) + 1);
-    assert.ok(despues.coins < antes.coins);
+    // La cuenta de la tienda, y no lo que queda en el monedero: comprar puede cumplir una misión del día, que paga más.
+    const gastado = ({ libro }) => (((libro.dias || {})[MARTES.slice(0, 10)] || {}).tiendas || [])[1] | 0;
+    assert.ok(gastado(despues) > gastado(antes));
     assert.match(await pagina.locator('h1').textContent(), /Nevería Copo Dulce/);
   });
 
