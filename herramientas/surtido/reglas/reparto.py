@@ -17,7 +17,7 @@ Nada se adivina: un producto que las tablas no reconocen detiene el reparto.
 import re
 from dataclasses import dataclass
 
-from reglas.catalogo import ACCESORIO, COMIDA, PIEZA, PINCEL, Clave, Producto
+from comun.productos import ACCESORIO, COMIDA, PIEZA, PINCEL, Clave, Producto
 
 CENTRO = 'isla'
 EN_SU_PUESTO = 'puesto'                               # la casa de los giros que se quedan en su tierra

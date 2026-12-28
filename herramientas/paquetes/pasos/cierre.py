@@ -1,8 +1,9 @@
 """Cierre de una versión: lo último que se corre, cuando el sitio ya tiene todo lo demás.
 
  0. Los revisores: el de coherencia (herramientas/surtido, paso «revisa»), que no haya nada sin dibujo, sin uso o en una
-    tienda que no le corresponde, y el de la voz (herramientas/voz, paso «revisa»), que los textos y la noticia nueva sigan
-    la guía de cómo habla Mitopía. Si alguno encuentra algo, la versión no se cierra y no se escribe nada.
+    tienda que no le corresponde; el de la voz (herramientas/voz, paso «revisa»), que los textos y la noticia nueva sigan la
+    guía de cómo habla Mitopía, y el de la Carta (herramientas/cimientos, paso «revisa»), que se cumplan sus promesas. Si alguno
+    encuentra algo, la versión no se cierra y no se escribe nada.
  1. Noticia de la versión (recursos/noticia.html) en noticias.html y en la portada, que conserva las más nuevas. Desde la
     v27.5, además, El Heraldo queda ordenado (pasos/heraldo.py): la noticia entra a la página de su mes y a novedades.html.
     El Mapa del sitio se vuelve a armar (pasos/mapa_del_sitio.py), con la página del mes si es nueva.
@@ -33,6 +34,7 @@ _HERRAMIENTAS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(
 REVISORES = (
     (os.path.join(_HERRAMIENTAS, 'surtido', 'aplica.py'), 'revisa'),
     (os.path.join(_HERRAMIENTAS, 'voz', 'aplica.py'), 'revisa', '--con-noticia'),
+    (os.path.join(_HERRAMIENTAS, 'cimientos', 'aplica.py'), 'revisa'),
 )
 
 _ARTICULO = re.compile(r'<article class="noticia[^>]*\bid="(n[\d-]+)".*?</article>', re.S)

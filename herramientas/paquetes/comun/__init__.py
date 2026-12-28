@@ -9,6 +9,7 @@ Cada módulo hace una sola cosa y no depende de los pasos:
 - ``parches``   cambiar archivos del sitio de forma segura y repetible.
 - ``sitio``     leer y escribir archivos del sitio, y encontrar los que llevan huella en el nombre.
 - ``fechas``    decir una fecha y una hora como se dicen en todo el sitio.
+- ``productos`` lo que se vende en Mitopía, leído de los datos que usan el sitio y el portal.
 - ``lugares``   el nombre de una tierra con la preposición y el artículo que le tocan.
 - ``datos``     leer los datos (``datos/``) y los recursos (``recursos/``) de la integración.
 """

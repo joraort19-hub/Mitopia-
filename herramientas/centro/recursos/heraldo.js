@@ -55,7 +55,7 @@
      `llama` hace la consulta con la cuenta de quien juega. Sin ella: `null` es que no tiene cuenta y `undefined`, que
      todavía se está conectando (se pinta lo mismo, con el botón apagado). */
   var RECADOS = [["gusta", "💛 Me gusta"], ["mejora", "🛠️ Se puede mejorar"], ["falla", "🐞 Algo falla"]];
-  var TEMAS = [["juegos", "Los juegos"], ["tierras", "Las tierras"], ["mitpets", "Los Mitpets"], ["plaza", "La Plaza"], ["tiendas", "Las tiendas"], ["clubes", "Los clubes"], ["mapa", "El mapa"], ["celular", "Cómo se ve en el celular"]];
+  var TEMAS = [["juegos", "Los juegos"], ["tierras", "Las tierras"], ["mitpets", "Los Mitpets"], ["plaza", "La Plaza"], ["tiendas", "Las tiendas"], ["clubes", "Los clubes"], ["mapa", "El mapa"], ["celular", "Cómo se ve en el celular"], ["carta", "La Carta de Mitopía"]];
   function pideCuenta(dentro, para) {
     var p = crea("p", null, "Entra con tu cuenta " + para + ". "), a = crea("a", null, "Entrar"); a.href = "entrar.html"; p.appendChild(a); dentro.appendChild(p);
   }

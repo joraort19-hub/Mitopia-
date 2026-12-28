@@ -19,12 +19,12 @@ import html
 import re
 
 from comun import catalogo, parches
+from comun.productos import ACCESORIO
 from comun.sitio import Sitio
 from comun.texto import sin_acentos
 from pasos import mapa_del_sitio, paginas
 
 from cambios import dato, recurso, reparto_de_hoy
-from reglas.catalogo import ACCESORIO
 from reglas.tabla import tabla_del_sitio
 
 HUECO = '<div id="surtido-dyn"></div>'

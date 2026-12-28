@@ -120,7 +120,7 @@ export function esNombreReservado(apodo) {
 }
 
 /* Qué versión de los Términos y del Aviso de privacidad está vigente. */
-export const TEXTOS_LEGALES = '2026-12-27';
+export const TEXTOS_LEGALES = '2026-12-28';
 
 /* Qué versión de los textos aceptó quien juega y lo que hace falta para borrar su cuenta de este dispositivo. Lo usan
    «Crear cuenta», la portada y borrar-cuenta.js. */

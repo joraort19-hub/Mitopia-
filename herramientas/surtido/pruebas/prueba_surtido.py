@@ -2,10 +2,10 @@
 import os
 import unittest
 
+from comun import productos
 from comun.sitio import Sitio
 from comun.version import CarpetaDeVersion
 
-from reglas import catalogo
 from reglas.reparto import Reparto, tablas_de
 
 AQUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,7 +16,7 @@ class SurtidoDeMitopia(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.sitio = Sitio(RAIZ)
-        cls.reparto = Reparto(catalogo.lee(cls.sitio), tablas_de(CarpetaDeVersion(AQUI).dato))
+        cls.reparto = Reparto(productos.lee(cls.sitio), tablas_de(CarpetaDeVersion(AQUI).dato))
 
     def tiendas(self, tipo, clave):
         return self.reparto.tiendas_de((tipo, clave))

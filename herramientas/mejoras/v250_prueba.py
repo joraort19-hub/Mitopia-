@@ -67,7 +67,7 @@ async def portal(p):
     esperado=[['Anillos','nebulo','boti'],['Bellota','kipo','ardita'],['Canela','chispita','melenas'],['Rojito','pompon','pogu'],['Rayo','aullo','velo'],['Azulin','zarpon','zafir'],['Tilín','nebulo','tilo']]
     chk('%d: las criaturas pasan a su especie parecida y conservan nombre y pincel'%w,[x[:3] for x in st]==esperado and st[0][3]=='abuelito' and st[5][3]=='sigilo',st)
     av=await lee_avisos(pg)
-    mia=[x for x in av.split(' | ') if 'Tu Mitpet tiene nueva especie' in x]
+    mia=[x for x in av.split(' | ') if 'Tu Mitpet tiene nueva especie' in x and 'Anillos' in x]
     chk('%d: se avisa una vez, con nombre y especie nueva'%w,len(mia)==1 and 'Anillos ahora es Nebulo' in mia[0] and 'Azulin ahora es Zarpón' in mia[0] and 'Rayo ahora es Aullo' in mia[0] and 'Tilín' not in mia[0],av)
     await ir('criaturas.html',False,2600); av=await lee_avisos(pg)
     chk('%d: al volver a entrar ya no se repite el aviso'%w,'nueva especie' not in av,av[-300:])

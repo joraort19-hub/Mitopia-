@@ -14,6 +14,7 @@ from PIL import Image
 
 from comun import catalogo as catalogo_del_sitio
 from comun import parches, portal
+from comun.productos import ACCESORIO, COMIDA, PIEZA, PINCEL
 from comun.sitio import Sitio
 
 from cambios import biblia as paso_biblia
@@ -21,7 +22,6 @@ from cambios import dato, reparto_de_hoy
 from cambios import reparto as paso_reparto
 from reglas import coherencia
 from reglas.biblia import SinTexto, mapa_de, zonas
-from reglas.catalogo import ACCESORIO, COMIDA, PIEZA, PINCEL
 from reglas.coherencia import Dibujo, Falla, Letrero, Objeto
 from reglas.reparto import CENTRO, Reparto, SinLugar
 

@@ -2,10 +2,10 @@
 ``configura(argumentos)`` y ``ejecuta(opciones)``."""
 import os
 
+from comun import productos
 from comun.sitio import Sitio
 from comun.version import CarpetaDeVersion
 
-from reglas import catalogo
 from reglas.reparto import Reparto, tablas_de
 
 CARPETA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))    # herramientas/surtido
@@ -17,4 +17,4 @@ dato = _SURTIDO.dato            # contenido de datos/<nombre>.json
 
 def reparto_de_hoy(sitio: Sitio) -> Reparto:
     """El reparto de hoy: las tablas de ``datos/`` sobre el catálogo que publica el sitio."""
-    return Reparto(catalogo.lee(sitio), tablas_de(dato))
+    return Reparto(productos.lee(sitio), tablas_de(dato))

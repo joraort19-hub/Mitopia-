@@ -13,8 +13,8 @@
 // abajo, la sala, el armado del mazo y la mesa. Se guarda en `clasico.tesoros`: `mazos` ({ liga: [ids] }) y `duelo`
 // ({ vencidos: { rival: día }, dia, pagados, jugados, ganados, anotadas: { id: día } }).
 //
-// Usa de `portal`: partida, guarda, paga, cobraDelDia, experiencia, diario, avisa, icono, escapa, numero, uno, hoy, azar
-// y tierras.
+// Usa de `portal`: partida, guarda, paga, cobraDelDia, experiencia, diario, avisa, icono, escapa, numero, uno, hoy, azar,
+// termina y tierras.
 // De `base`: pieza, mias, quienLaLleva, tesoroDe, guardado, anota, vence, familia, RUEDA, ventana y los textos.
 (function (tesoros) {
   'use strict';
@@ -535,6 +535,7 @@
     function termina(resultado) {
       const { rival, liga, duelo } = mesa, elMarcador = marcador(), yaVencido = !!elMarcador.vencidos[rival.clave];
       elMarcador.jugados = (elMarcador.jugados | 0) + 1;
+      portal.termina('duelo');
       let loGanado = 'No hay premio esta vez, pero la revancha es gratis.';
       if (resultado === 'yo') {
         loGanado = cobraLaVictoria(liga, yaVencido, elMarcador);

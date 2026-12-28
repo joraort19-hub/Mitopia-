@@ -44,6 +44,7 @@ export const PAGINAS_SIN_CUENTA = {
   ayuda: 1,
   reglamento: 1,
   privacidad: 1,
+  carta: 1,
   terminos: 1,
   familias: 1,
   sitio: 1,

@@ -9,6 +9,7 @@ import {
   ponAjustesDeSonido,
   ponAjustesDeVista,
 } from './cuenta/preferencias.js';
+import { ponTusConteos } from './cuenta/tus-conteos.js';
 import { llenaLaPila, pintaBanco, ponLaGraficaDelBanco } from './economia/banco.js';
 import { pintaCuriosidades, ponRecuerdosEnElPasaporte } from './economia/curiosidades.js';
 import { pintaRueda, ponLosSignosDeLaRueda } from './economia/ruedas.js';
@@ -137,7 +138,9 @@ export const PAGINAS = {
     ponAjustesDeVista,
     ponAjusteParaDaltonismo,
     ponAjustesDeComodidad,
+    ponTusConteos,
   ],
+  privacidad: [ponTusConteos],
   vecinos: [pintaVecinos],
   entrar: [pintaEntrar],
   mando: [pintaMando, pintaElResumenDelMando, pintaLasVitales, pintaLaRespuestaAlToque],

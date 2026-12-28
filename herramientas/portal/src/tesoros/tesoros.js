@@ -276,9 +276,12 @@ export function tesoros() {
         ponLaCabecera();
         return pagado;
       },
-      /* Empieza una partida de un juego de los tesoros: se suma, sin decir de quién, a «Qué se usa de verdad». */
+      /* Empieza o termina una partida de un juego de los tesoros: se suma, sin decir de quién, a «Qué se juega de verdad». */
       empieza: function (juego) {
-        if (window.MITOPIA_CONTEOS) window.MITOPIA_CONTEOS.cuenta(`juego:${juego}`);
+        if (window.MITOPIA_CONTEOS) window.MITOPIA_CONTEOS.empieza(juego);
+      },
+      termina: function (juego) {
+        if (window.MITOPIA_CONTEOS) window.MITOPIA_CONTEOS.termina(juego);
       },
       avisa: avisoDeLaPagina,
       dialogo: ventana,

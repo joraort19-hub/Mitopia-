@@ -1,5 +1,5 @@
 """El reparto como viaja al sitio (``MDAT.surtido``, en datos.*.js): lo lee el bloque «surtido» de portal.js."""
-from reglas.catalogo import ACCESORIO, COMIDA, PIEZA, PINCEL
+from comun.productos import ACCESORIO, COMIDA, PIEZA, PINCEL
 from reglas.reparto import Reparto
 
 _TIPO_DE_LA_CLASE = {'comida': COMIDA, 'accesorio': ACCESORIO, 'pincel': PINCEL, 'pieza': PIEZA}
