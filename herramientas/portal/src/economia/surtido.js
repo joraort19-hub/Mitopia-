@@ -9,8 +9,7 @@ import { consulta, DATOS, dibujoDeTierra, PAGINA, TIERRAS } from '../nucleo/pagi
 import { tieneLaClave } from '../nucleo/tablas.js';
 import { claveDelDia, claveDeTurno } from '../nucleo/tiempo.js';
 import { vacioDibujado } from '../nucleo/vacios.js';
-import { fraseDelObjeto } from '../nucleo/ventanas.js';
-import { icono, nivelPorNombre, pedazoDe, RAREZAS } from '../partida/objetos.js';
+import { icono, nivelPorNombre, pedazoDe, rarezaDe } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
 import { libro, origenDe } from './libro.js';
 import { tarjetaDeObjeto } from './tarjetas.js';
@@ -556,21 +555,6 @@ export function pintaBiblia() {
   const tesoros = window.MITOPIA_TESOROS;
   const reglas = surtido.reglas;
   if (!ficheros || !tesoros.maleta || !tesoros.duelo || !tesoros.papeles) return;
-  function rareza(tipo, id) {
-    const pedazo = tipo === 'com' ? pedazoDe(id) : null;
-    if (pedazo)
-      return {
-        nombre: RAREZAS[pedazo.tier],
-        clase: `rz${pedazo.tier}`,
-      };
-    const nombre = tipo === 'acc' ? DATOS.acc[id][3] : COMIDAS_ESPECIALES[id] ? 'Ultra legendario' : '';
-    return nombre
-      ? {
-          nombre: nombre,
-          clase: `rz${nivelPorNombre(nombre)}`,
-        }
-      : null;
-  }
   ficheros.pinta({
     consulta: consulta,
     escapa: escapa,
@@ -578,11 +562,11 @@ export function pintaBiblia() {
     uno: busca,
     datos: DATOS,
     tiendas: reglas,
-    rareza: rareza,
+    rareza: rarezaDe,
     escudo: escudo,
     dibujo: icono,
     frase: function (tipo, id) {
-      return fraseDelObjeto(tipo, id, DATOS[tipo][id]);
+      return window.MITOPIA_HISTORIAS.de(tipo, id, DATOS[tipo][id][0]);
     },
     platillo: function (id) {
       const pedazo = pedazoDe(id);

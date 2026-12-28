@@ -17,7 +17,10 @@ button.ts-plano{background:#fffdf6;background-image:none;border:2px solid #e8d9b
 button.ts-plano:hover{transform:none;box-shadow:none;filter:none;border-color:var(--borde,#3c4ac3);color:var(--texto,#2b2b2b)}
 button.ts-plano:active{transform:none;box-shadow:none;background-color:#f3ead6}
 button.ts-plano:disabled{opacity:.6;cursor:not-allowed;border-color:#ddd}
-button.ts-plano:focus-visible,.ts-ventana button:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+button.ts-lupa{position:relative;display:block;padding:0;border:0;background:none;box-shadow:none;transform:none;cursor:zoom-in}
+button.ts-lupa:hover{transform:none;filter:none}
+.ts-lupa .ic{position:absolute;right:-4px;top:-4px;box-sizing:border-box;width:28px;height:28px;border:2px solid var(--borde2,#c9b98f);border-radius:50%;background-color:#fff;background-origin:content-box;padding:4px}
+button.ts-lupa:focus-visible,button.ts-plano:focus-visible,.ts-ventana button:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
 
 /* ---------- la ventana ---------- */
 dialog.ts-ventana{border:0;padding:0;background:none;width:min(560px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 16px);overflow:visible;color:var(--texto,#2b2b2b)}

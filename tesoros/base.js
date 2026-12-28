@@ -305,6 +305,12 @@
       if (tipo === 'sueno') laHoja.s = 1;
     }
 
+    /** El dibujo grande de una pieza que, al tocarlo, abre la lupa de coleccionista (portal/src/economia/lupa.js). */
+    function conLupa(ficha, lado) {
+      return `<button type="button" class="ts-lupa" data-lupa="acc:${portal.escapa(ficha.id)}" aria-label="Ver de cerca ${portal.escapa(ficha.nombre)}">` +
+        `${portal.deCerca(ficha.id, lado)}${ic('lupa')}</button>`;
+    }
+
     // ------------------------------------------------------------ elegir una pieza
 
     /**
@@ -357,7 +363,7 @@
     return {
       RAREZAS, RUEDA, FAMILIAS, SUCESOS, RENGLONES, DIA, HORA, MINUTO,
       familia: (clave) => POR_CLAVE[clave] || POR_CLAVE.joyas,
-      dibujo, ic, su, tu, enFrase, cuantoFalta, fechaLarga, enSerie, conMayuscula, deDonde, ventana, numeroDe,
+      dibujo, ic, conLupa, su, tu, enFrase, cuantoFalta, fechaLarga, enSerie, conMayuscula, deDonde, ventana, numeroDe,
       tono, rareza,
       dondeSeConsigue: (ficha) => dondeSeConsigueCon(portal.tiendasDe(ficha.id), ficha),
       pieza, vence, guardado, mias, tengo, quienLaLleva, quienLaTrae, fuera, descansaHasta, ocupada, elige, limpiaDescansos, tesoroDe, hoja, anota,

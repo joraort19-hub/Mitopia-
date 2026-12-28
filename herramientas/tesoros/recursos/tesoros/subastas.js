@@ -121,7 +121,7 @@
       const quien = mio.hechos[ficha.id];
       const pie = quien === 'mia' ? '<small class="ts-vencido">Te la llevaste.</small>' : quien ? `<small>Se la llevó ${escapa(elDe(quien).nombre)}.</small>` : base.tengo(ficha.id) ? '<small>Ya tienes una igual.</small>' :
         `<button type="button" class="verde-b ts-entra-lote" data-id="${escapa(ficha.id)}">Entrar a la subasta</button>`;
-      return `<li class="ts-lote${quien ? ' cerrado' : ''}"><span class="ts-pedestal">${portal.deCerca(ficha.id, 112)}</span><b class="ts-nombre">${escapa(ficha.nombre)}</b><small>${base.rareza(ficha)}${ficha.tierra ? ` · ${escapa(portal.tierras[ficha.tierra])}` : ''}</small>` +
+      return `<li class="ts-lote${quien ? ' cerrado' : ''}"><span class="ts-pedestal">${base.conLupa(ficha, 112)}</span><b class="ts-nombre">${escapa(ficha.nombre)}</b><small>${base.rareza(ficha)}${ficha.tierra ? ` · ${escapa(portal.tierras[ficha.tierra])}` : ''}</small>` +
         `<small>Vale ${numero(portal.valor(ficha.id))} MP. Empieza en <b>${numero(aCientos(portal.valor(ficha.id) * SALIDA / 100))}</b>.</small>${pie}</li>`;
     }
 

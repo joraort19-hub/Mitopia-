@@ -1,4 +1,5 @@
 /* Comidas, pinceles y accesorios: qué son, cuánto valen, darlos y quitarlos. */
+import { COMIDAS_ESPECIALES } from '../mitpet/cuidados.js';
 import { escapa } from '../nucleo/dom.js';
 import { DATOS } from '../nucleo/pagina.js';
 import { partida } from './partida.js';
@@ -52,7 +53,7 @@ export function icono(tipo, id, ancho) {
   const suHoja = objeto[cuantos - 3];
   const columna = objeto[cuantos - 2];
   const fila = objeto[cuantos - 1];
-  return `<span class="ico" role="img" aria-label="${escapa(objeto[0])}" style="width:${ancho}px;height:${ancho}px;background-image:url(img/objetos/${hoja.pre}-${suHoja}.webp);background-size:${hoja.cols * ancho}px auto;background-position:-${columna * ancho}px -${fila * ancho}px"></span>`;
+  return `<span class="ico" role="img" aria-label="${escapa(objeto[0])}" data-de="${tipo}:${escapa(id)}" style="width:${ancho}px;height:${ancho}px;background-image:url(img/objetos/${hoja.pre}-${suHoja}.webp);background-size:${hoja.cols * ancho}px auto;background-position:-${columna * ancho}px -${fila * ancho}px"></span>`;
 }
 
 /* Un objeto de colección mirado de cerca: su dibujo grande y, detrás, la luz que lo rodea si la tiene. */
@@ -158,6 +159,16 @@ export function pedazoDe(clave) {
     }
   }
   return null;
+}
+
+/* { nombre, nivel (0 a 4), clase } de lo que tiene rareza: todos los accesorios, los pedazos de platillo gigante y los
+   manjares de leyenda. Las demás comidas y los pinceles no tienen: null. */
+export function rarezaDe(tipo, id) {
+  const pedazo = tipo === 'com' ? pedazoDe(id) : null;
+  const nombre = tipo === 'acc' ? DATOS.acc[id][3] : COMIDAS_ESPECIALES[id] ? 'Ultra legendario' : '';
+  if (!pedazo && !nombre) return null;
+  const nivel = pedazo ? pedazo.tier : nivelPorNombre(nombre);
+  return { nombre: pedazo ? RAREZAS[nivel] : nombre, nivel, clase: `rz${nivel}` };
 }
 
 export function nivelPorNombre(nombre) {

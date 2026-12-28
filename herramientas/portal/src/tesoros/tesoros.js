@@ -18,6 +18,7 @@ import { consulta, CUAL, DATOS, lugarDeHoy, PAGINA, TIERRAS } from '../nucleo/pa
 import { hayPagina, hazAccion, pintaLaPagina } from '../nucleo/registro.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { ventana } from '../nucleo/ventanas.js';
+import { pideGuion } from '../nucleo/guiones.js';
 import { da, dibujoDeCerca, icono, quita, valorDe } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
 import CON_HUELLA from '../tablas/archivos-con-huella.js';
@@ -175,25 +176,6 @@ export function tesoros(elPaisaje) {
     mando: 1,
     entrar: 1,
   };
-  const pedidos = {};
-
-  function pideGuion(direccion) {
-    if (!pedidos[direccion]) {
-      pedidos[direccion] = new Promise((listo, falla) => {
-        const guion = document.createElement('script');
-        guion.src = direccion;
-        guion.onload = () => {
-          listo();
-        };
-        guion.onerror = () => {
-          delete pedidos[direccion];
-          falla(new Error(`No se pudo cargar ${direccion}`));
-        };
-        document.head.appendChild(guion);
-      });
-    }
-    return pedidos[direccion];
-  }
 
   /* La hoja de estilos: las páginas de los tesoros ya la traen; en las demás se pide antes de pintar nada. */
   function pideHoja() {

@@ -1,12 +1,9 @@
 /* Las ventanas del portal: confirmar, premio, compra y carta de objeto nuevo. */
-import { surtido } from '../economia/surtido.js';
-import { pideDibujo } from '../mitpet/dibujante.js';
 import { busca, escapa, signo, todos } from './dom.js';
 import { intenta } from './intenta.js';
 import { azarDe, miles } from './numeros.js';
-import { cuerpo, DATOS, nombreDeRango, QUIETO, sinMovimiento } from './pagina.js';
-import CON_DIBUJO_PROPIO from '../datos/dibujo-propio.json' with { type: 'json' };
-import { dibujoDeCerca, icono, nivelPorNombre, pedazoDe, RAREZAS } from '../partida/objetos.js';
+import { cuerpo, DATOS, QUIETO, sinMovimiento } from './pagina.js';
+import { icono, pedazoDe, RAREZAS } from '../partida/objetos.js';
 import { sonido } from '../sonido/efectos.js';
 
 export function ventanaDePedazo(id) {
@@ -210,87 +207,6 @@ export function ventanaDeCompra(tipo, id) {
   });
 }
 
-export function fraseDelObjeto(tipo, id, objeto) {
-  const azar = azarDe(`ficha${id}`);
-  function escoge(frases) {
-    return frases[Math.floor(azar() * frases.length)];
-  }
-  const nombre = objeto[0];
-  if (tipo === 'com') {
-    return escoge([
-      `Dicen que ${nombre} sabe mejor si se comparte.`,
-      `La receta de ${nombre} pasó de abuelas a nietas por generaciones.`,
-      `Con ${nombre} en la mochila, ningún viaje se hace largo.`,
-      `Quien prueba ${nombre} siempre vuelve por más.`,
-    ]);
-  }
-  if (tipo === 'pin') {
-    return escoge([
-      `Un solo trazo del ${nombre} y la Piscina Arcoíris hace el resto.`,
-      'Pincelito tardó una estación entera en mezclar este color.',
-      `Dicen que el ${nombre} guarda un poquito de arcoíris en las cerdas.`,
-    ]);
-  }
-  const html = objeto[4] && DATOS.reg[objeto[4][0]] ? DATOS.reg[objeto[4][0]][0] : '';
-  const nivel = nivelPorNombre(objeto[3]);
-  return (
-    (html
-      ? `${escoge([`Hecho a mano por artesanos de ${html}.`, `En ${html} lo usan en los días de fiesta.`, `Un recuerdo de ${html} que no se consigue en ningún otro lugar.`])} `
-      : '') +
-    escoge(
-      nivel >= 4
-        ? [
-            'Cuentan que solo existen unos cuantos en todo Mitopía.',
-            'Quien lo consigue entra en las leyendas del Gran Árbol.',
-          ]
-        : nivel >= 3
-          ? ['Kiko lo encontró al final de un arcoíris nocturno.', 'Brilla un poquito cuando nadie lo ve.']
-          : nivel >= 2
-            ? ['No es fácil de encontrar: cuídalo bien.', 'A los coleccionistas les encanta.']
-            : [
-                'Sencillo y con mucho encanto.',
-                'Un clásico que nunca pasa de moda.',
-                'Perfecto para empezar una colección.',
-              ],
-    )
-  );
-}
-
-export function ventanaDeCerca(tipo, id) {
-  const objeto = (tipo === 'acc' ? DATOS.acc || {} : tipo === 'com' ? DATOS.com : DATOS.pin)[id];
-  if (objeto) {
-    const tier =
-      tipo === 'acc'
-        ? nivelPorNombre(objeto[3])
-        : (
-            pedazoDe(id) || {
-              tier: 0,
-            }
-          ).tier;
-    ventana({
-      titulo: objeto[0],
-      asoma: false,
-      html: `<div class="cerca" data-rz="${tier}">${tipo === 'acc' ? dibujoDeCerca(id, 224) : icono(tipo, id, 224)}</div>`,
-      texto: '',
-      pie: `<p><span class="rz rz${tier}">${tipo === 'acc' ? escapa(objeto[3]) : RAREZAS[tier] || 'Normal'}</span>${tipo === 'acc' ? ` · ${escapa(nombreDeRango(objeto[1]))}` : ''}</p><p class="ficha">«${escapa(fraseDelObjeto(tipo, id, objeto))}»</p>`,
-      botones: [
-        {
-          txt: 'Para qué sirve',
-          cls: 'azul',
-          href: surtido.ficha(tipo, id),
-        },
-        {
-          txt: 'Cerrar',
-          cls: 'gris',
-        },
-      ],
-    });
-  }
-  if (tipo !== 'pin' && tipo !== 'com' && (tipo !== 'acc' || !CON_DIBUJO_PROPIO[id])) {
-    agrandaElDibujo(tipo, id, todos('.dlg .dlg-cuerpo').pop());
-  }
-}
-
 export function vuelaALaMochila() {
   const dlgCuerpoComprado = busca('.dlg-cuerpo.comprado');
   const ico = dlgCuerpoComprado && busca('.marco-obj .ico', dlgCuerpoComprado);
@@ -413,48 +329,6 @@ function brillaPorRareza(clave, nombre) {
       }
     }
   } catch (error) {}
-}
-
-function agrandaElDibujo(tipo, id, donde) {
-  if (!donde) {
-    return;
-  }
-  pideDibujo({
-    tipo: 'objeto',
-    t: tipo,
-    k: id,
-  }).then(respuesta => {
-    if (!respuesta || !donde.isConnected) {
-      return;
-    }
-    const recuadro = document.createElement('div');
-    recuadro.className = 'cerca-v';
-    recuadro.innerHTML = respuesta;
-    const svg = busca('svg', recuadro);
-    if (!svg) {
-      return;
-    }
-    donde.insertBefore(recuadro, donde.firstChild);
-    try {
-      const elemento = svg.querySelector('g') || svg;
-      const caja = elemento.getBBox();
-      if (caja.width > 2 && caja.height > 2) {
-        const margen = Math.max(caja.width, caja.height) * 0.12;
-        svg.setAttribute(
-          'viewBox',
-          `${caja.x - margen} ${caja.y - margen} ${caja.width + margen * 2} ${caja.height + margen * 2}`,
-        );
-      }
-    } catch (error) {}
-    svg.setAttribute('width', '256');
-    svg.setAttribute('height', '256');
-    svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', 'Dibujo ampliado');
-    const marcoObj = busca('.marco-obj', donde);
-    if (marcoObj) {
-      marcoObj.hidden = true;
-    }
-  });
 }
 
 function despideAlComprador(tipo, id) {
