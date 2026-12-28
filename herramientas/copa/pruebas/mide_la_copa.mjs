@@ -3,20 +3,22 @@
 //
 // Quien juega tiene cada vez una colección distinta sacada al azar del catálogo y lleva el mazo que arma el botón
 // «Armarlo solo». Se mide jugando siempre la carta más fuerte y pensando cada ronda como el rival más listo. Con esto se
-// ajustan `ajuste` y `astucia` de cada quien (datos/combatientes.json) y la fuerza de cada ronda de la llave.
+// ajustan `pesa` y `astucia` de cada quien (datos/combatientes.json): cuánto pesa su mazo en cada ronda de la llave. El campo de
+// cada duelo se sortea entre las nueve tierras y el Estadio, como en la llave.
 import { azarFijo, BASE, MDAT, PUBLICADO, TESOROS } from './copa_de_mentira.mjs';
 
 const DUELOS = +process.argv[2] || 300, OBJETOS = +process.argv[3] || 30;
-const R = TESOROS.cartas.reglas, { DIEZ, mazo } = PUBLICADO.combatientes, { EN_LA_LLAVE } = TESOROS.combatientes.reglas;
+const R = TESOROS.cartas.reglas, { DIEZ, mazo } = PUBLICADO.combatientes, { RONDAS } = TESOROS.combatientes.reglas;
 const FICHAS = Object.keys(MDAT.acc).map(BASE.pieza), azar = azarFijo(11);
-const PESOS = [18, 33, 48], MANERAS = [['fuerte', 2], ['pensando', 3]];
+const PESOS = [18, 33, 48], CAMPOS = [...Object.keys(MDAT.tierras), ''], MANERAS = [['fuerte', 2], ['pensando', 3]];
 
 const elige = (duelo, astucia, vista) => R.eligeRival(duelo, astucia, BASE.vence, azar, vista);
 const alReves = (duelo) => ({ ...duelo, yo: duelo.el, el: duelo.yo });
 
 /** Un duelo entero. `yo` y `el`: { mazo, astucia, firma }. */
-function juega(yo, el, mas = null) {
-  const duelo = R.empieza(yo.mazo, el.mazo, azar, { yo: { firma: yo.firma, mas }, el: { firma: el.firma } });
+function juega(yo, el) {
+  const campo = CAMPOS[Math.floor(azar() * CAMPOS.length)];
+  const duelo = R.empieza(yo.mazo, el.mazo, azar, { yo: { firma: yo.firma }, el: { firma: el.firma }, campo });
   while (!R.terminado(duelo)) {
     let mia = -1, suya = -1;
     if (!duelo.el.ve) suya = elige(duelo, el.astucia, null);
@@ -31,11 +33,11 @@ const cien = (parte) => `${Math.round(100 * parte)}`.padStart(4);
 const coleccion = () => R.baraja(FICHAS, azar).slice(0, OBJETOS).map((ficha) => R.cartaDe(ficha));
 
 console.log(`Por ciento de duelos ganados a cada quien (${DUELOS} por casilla), jugando la más fuerte | pensando\n`);
-console.log(`${''.padEnd(12)}${PESOS.map((peso) => Object.keys(EN_LA_LLAVE).map((ronda) => `${peso} ${ronda}`.padEnd(15)).join('')).join('')}`);
+console.log(`${''.padEnd(12)}${PESOS.map((peso) => RONDAS.map((ronda) => `${peso} ${ronda}`.padEnd(15)).join('')).join('')}`);
 const suma = {};
 for (const quien of DIEZ) {
-  const casillas = PESOS.flatMap((peso) => Object.entries(EN_LA_LLAVE).map(([ronda, parte]) => {
-    const suyo = { mazo: mazo(quien.clave, peso, parte), astucia: quien.astucia, firma: quien.firma };
+  const casillas = PESOS.flatMap((peso) => RONDAS.map((ronda) => {
+    const suyo = { mazo: mazo(quien.clave, peso, ronda), astucia: quien.astucia, firma: quien.firma };
     const ganados = MANERAS.map(() => 0);
     for (let duelo = 0; duelo < DUELOS; duelo++) {
       const mio = R.armaSolo(coleccion(), peso);
@@ -48,12 +50,12 @@ for (const quien of DIEZ) {
 }
 console.log('Promedio'.padEnd(12) + Object.values(suma).map((par) => par.map(cien).join('|').padEnd(15)).join(''));
 for (const peso of PESOS) {
-  const [, piensa] = [0, 1].map((cual) => Object.keys(EN_LA_LLAVE).reduce((todo, ronda) => todo * suma[`${peso} ${ronda}`][cual], 1));
+  const [, piensa] = [0, 1].map((cual) => RONDAS.reduce((todo, ronda) => todo * suma[`${peso} ${ronda}`][cual], 1));
   console.log(`Copa de ${peso}: ${cien(piensa)} % de los intentos, pensando y sin porra`);
 }
 
-console.log('\nEntre ellos, a 33 de peso: por ciento de duelos que gana cada quien contra los otros nueve');
-const suyos = DIEZ.map((quien) => ({ quien, mazo: mazo(quien.clave, 33), astucia: quien.astucia, firma: quien.firma }));
+console.log('\nEntre ellos, en los duelos en vivo: por ciento de duelos que gana cada quien contra los otros nueve');
+const suyos = DIEZ.map((quien) => ({ quien, mazo: mazo(quien.clave, 'vivo'), astucia: quien.astucia, firma: quien.firma }));
 for (const uno of suyos) {
   let ganados = 0, jugados = 0;
   for (const otro of suyos) {

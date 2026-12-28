@@ -103,7 +103,7 @@ const FALLAS = [
   { nombre: 'secretos', que: 'no llega el Álbum de secretos', ruta: 'secretos.html', ...corta('**/secretos/entrada.js'), estado: 'falla' },
   { nombre: 'codice', que: 'no llega el código del Códice', ruta: 'codice.html', ...corta('**/codice.js'), estado: 'falla', despues: '#codice-dyn input' },
   { nombre: 'codice-datos', que: 'no llega lo que el Códice cuenta', ruta: 'codice.html?ver=tiendas', ...corta('**/codice.datos.js'), estado: 'falla', despues: '#codice-dyn .caja' },
-  { nombre: 'codice-tesoros', que: 'no llega para qué sirve cada objeto', ruta: 'codice.html?ver=com', ...corta('**/tesoros/duelo.js'), estado: 'falla', despues: '#codice-dyn .caja' },
+  { nombre: 'codice-tesoros', que: 'no llega para qué sirve cada objeto', ruta: 'codice.html?ver=com', ...corta('**/tesoros/cartas.js'), estado: 'falla', despues: '#codice-dyn .caja' },
   { nombre: 'farmacia', que: 'una tienda falla al dibujarse', ruta: 'farmacia.html', ...noDibuja('economia/surtido.js', 'pintaLaTienda'), estado: 'falla' },
   { nombre: 'colorear', que: 'no llega el dibujo para colorear', ruta: 'colorear.html', ...noExiste('**/img/colorear/*.svg'), estado: 'falla', chica: true, despues: '.col-caja svg' },
   { nombre: 'perdida', que: 'la página no existe', ruta: '404.html', estado: '404' },
