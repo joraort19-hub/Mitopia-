@@ -233,6 +233,21 @@
       return premio;
     }
 
+    // ------------------------------------------------------------ la consulta
+
+    /** Quién viene hoy: se cura con lo que ya se sabía ayer (recetario.js, pacientesDe). */
+    function pacientes() {
+      const hoy = portal.hoy(), deAntes = conocidas().filter(({ id }) => lee().recetas[id] !== hoy).map(({ id }) => id);
+      return recetario.pacientesDe(portal.azar(`consulta${hoy}`), pociones.vecinos, recetas, deAntes);
+    }
+    /** Cómo va la fila de hoy, un renglón por quien ya pasó. */
+    const comoVaLaFila = () => ((lee().consulta || {}).d === portal.hoy() ? lee().consulta.l : []);
+    /** A quién le toca: el primero al que no se ha terminado de atender. */
+    function turnoEnLaFila() {
+      const va = comoVaLaFila(), abierto = va.findIndex(({ ok }) => ok === undefined);
+      return abierto < 0 ? va.length : abierto;
+    }
+
     // ------------------------------------------------------------ la bienvenida
 
     const esNuevo = () => !lee().bienvenida && !conocidas().length;
@@ -253,7 +268,7 @@
       laConoce, conocidas, rango, abierto, sirven, seMide, vecesHecha, delAgua, nota, confirmado,
       nombreDelFruto, cuantosFrutos, frutos, prestado, impideElTesoro, tesoro, losTesoros, utensilios, conUtensilio, elMejorPara, loQueFalta, aguaViva,
       calderos, hayCaldero, prueba, pendiente, embotella,
-      loQueSigue, laPistaEsGratis, pidePista, deLaTierra, completa, yaLoOyo, puedeOir, oye, esNuevo, recibe,
+      loQueSigue, laPistaEsGratis, pidePista, deLaTierra, completa, yaLoOyo, puedeOir, oye, pacientes, comoVaLaFila, turnoEnLaFila, esNuevo, recibe,
     };
   };
 })(window.MITOPIA_TESOROS = window.MITOPIA_TESOROS || {});

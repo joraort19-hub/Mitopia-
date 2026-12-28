@@ -2,12 +2,16 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 import AGUAS from '../src/datos/aguas.json' with { type: 'json' };
 import PERSONAJES from '../src/datos/personajes.json' with { type: 'json' };
 import POCIONES from '../src/datos/pociones.json' with { type: 'json' };
 import { PARTES } from '../src/partida/almacen.js';
 import { cajaDelFrasco, cajaDelPersonaje, loQueSeToca, loQueTapa } from './en-el-mapa.mjs';
-import { abreUnaPagina } from './navegador.mjs';
+import { abreUnaPagina, ponLaPagina } from './navegador.mjs';
+
+ponLaPagina();
+const BOTICA = await import('../src/pociones/en-el-mundo.js');
 
 const HORA = 3600000;
 const DE_LA_HERRAMIENTA = JSON.parse(
@@ -407,4 +411,71 @@ test('el Reflejo abre el cofre de hoy otra vez, con todo su premio', async t => 
   const { partida, dice } = await hace(t, 'reflejo', { clasico });
   assert.ok(partida.coins >= 110000, dice);
   assert.ok(Object.keys(partida.inv).length > 0);
+});
+
+test('lo que el portal repite de la Botica es lo mismo que dicen sus reglas', () => {
+  const ventana = {};
+  runInNewContext(readFileSync(new URL('../../pociones/recursos/pociones/recetario.js', import.meta.url), 'utf8'), {
+    window: ventana,
+  });
+  const { PARA_CONSULTAR, PACIENTES, RANGOS, ALQUIMISTA } = ventana.MITOPIA_TESOROS.recetario();
+  assert.equal(BOTICA.PARA_CONSULTAR, PARA_CONSULTAR);
+  assert.equal(BOTICA.PACIENTES_AL_DIA, PACIENTES);
+  const conTitulo = RANGOS.slice(ALQUIMISTA);
+  assert.deepEqual(
+    BOTICA.TITULOS_DE_LA_BOTICA.map(([desde]) => desde),
+    Array.from(conTitulo, ({ desde }) => desde),
+  );
+  BOTICA.TITULOS_DE_LA_BOTICA.forEach(([, titulo], lugar) => assert.ok(titulo.startsWith(conTitulo[lugar].nombre)));
+});
+
+const AYER = dia(new Date(Date.now() - 24 * HORA));
+const TRES = { raiz: AYER, cuerda: AYER, bano: AYER };
+const cuentaDe = ({ document }) =>
+  +/(\d+) de/.exec(document.querySelector('.titulo-pag p, .medidor')?.textContent)?.[1];
+
+test('las Diarias piden descubrir una poción y, con tres recetas de ayer, atender la consulta', async t => {
+  const renglon = ({ document }, cual) =>
+    [...document.querySelectorAll(`a[href="${cual}"]`)].map(enlace => enlace.closest('li, tr, .fila, div').textContent);
+  const nueva = await abre(t, 'diarias.html', { clasico: { pociones: { recetas: { raiz: AYER } } } });
+  assert.match(renglon(nueva.ventana, 'pociones.html').join(), /Descubrir una poción.*sabes hacer 1; con 3/s);
+  const abierta = { recetas: TRES, consulta: { d: HOY, l: [{ f: 'a', p: [], ok: 1 }] } };
+  const conFila = await abre(t, 'diarias.html', { clasico: { pociones: abierta } });
+  assert.match(renglon(conFila.ventana, 'consulta.html').join(), /Consulta de Doña Ruda.*1\/3 vecinos atendidos/s);
+  assert.equal(cuentaDe(nueva.ventana), cuentaDe(conFila.ventana));
+});
+
+test('la mochila enseña los frascos que se llevan encima, y sin ninguno dice dónde se hacen', async t => {
+  const { ventana } = await abre(t, 'mochila.html', { dosis: { raiz: [0, 0], cuerda: [20] } });
+  const frascos = [...ventana.document.querySelectorAll('a.tarjeta[href^="botiquin.html?ver="]')];
+  assert.deepEqual(
+    frascos.map(frasco => frasco.textContent.replace(/\s+/g, ' ').trim()),
+    ['Raíz Fuerte× 2', 'Cuerda Nueva× 1'],
+  );
+  const vacia = await abre(t, 'mochila.html');
+  assert.match(vacia.ventana.document.body.textContent, /Todavía no llevas pociones/);
+});
+
+test('la portada avisa el día en que se enfría el caldero, y ya no al siguiente', async t => {
+  const avisa = async hasta => {
+    const { ventana } = await abre(t, 'index.html', { clasico: { pociones: { recetas: TRES, ollas: [hasta] } } });
+    return ventana.document.body.textContent.includes('Tu caldero ya se enfrió');
+  };
+  const ahora = Date.now();
+  assert.equal(await avisa(ahora - HORA), true);
+  assert.equal(await avisa(ahora + HORA), false);
+  assert.equal(await avisa(ahora - 25 * HORA), false);
+});
+
+test('el logro y los títulos de la Botica salen de lo que se sabe hacer y de la reputación', async t => {
+  const pociones = { recetas: { ...TRES, sabor: AYER, brazo: AYER }, rep: 95 };
+  const logros = await abre(t, 'logros.html', { clasico: { pociones } });
+  assert.ok(logros.ventana.document.body.textContent.includes('Mano de botica'));
+  assert.ok(logros.ventana.document.querySelector('img[src="img/ui/log-pociones.webp"]'));
+  const perfil = await abre(t, 'mundo.html', { clasico: { pociones } });
+  const titulos = [...perfil.ventana.document.querySelectorAll('a[href*="accion=titulo240&t="]')];
+  assert.deepEqual(
+    titulos.map(titulo => titulo.textContent),
+    ['Alquimista de la Botica', 'Gran alquimista de la Botica'],
+  );
 });

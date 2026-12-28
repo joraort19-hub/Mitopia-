@@ -184,6 +184,8 @@ export function tesoros(elPaisaje) {
     botiquin: [...DE_LAS_POCIONES, 'pociones/lista', 'pociones/botiquin'],
     consulta: [...DE_LAS_POCIONES, 'pociones/consulta'],
   };
+  /* Los de un lugar que comparte su página con otros: su clave de lugares.js. */
+  const DEL_LUGAR = { 'cempasuchil-botica-de-pociones': [...DE_LAS_POCIONES, 'pociones/trastienda'] };
   /* Donde no se interrumpe: los juegos llenan la pantalla y el Centro de mando es de trabajo. */
   const SIN_AVISOS = {
     juego: 1,
@@ -385,7 +387,7 @@ export function tesoros(elPaisaje) {
   /* Lo que esta página pide, por grupos: cada grupo se descarga por su cuenta, para que si uno falla sigan los demás. */
   function quePide() {
     const mio = tesorosGuardado();
-    const deLaPagina = DE_LA_PAGINA[PAGINA] || [];
+    const deLaPagina = DE_LA_PAGINA[PAGINA] || DEL_LUGAR[lugarDeHoy()] || [];
     const grupos = deLaPagina.length ? [deLaPagina] : [];
     const falta = nombre => deLaPagina.indexOf(nombre) < 0;
     if (SIN_AVISOS[PAGINA]) return grupos;

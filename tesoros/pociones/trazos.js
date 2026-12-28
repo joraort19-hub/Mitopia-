@@ -41,7 +41,7 @@
       `Doña Ruda lo abre cuando sepas hacer ${recetario.claseDe(clase).abre} pociones. Ya sabes ${alacena.conocidas().length}.`);
 
     /** Doña Ruda, que habla. `dice` es HTML. */
-    const ruda = (dice) => `<div class="po-ruda"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><g fill="#f28a1c" stroke="#9a4a08" stroke-width="1.6"><g id="po-petalo"><circle cx="24" cy="9" r="7"/><circle cx="39" cy="24" r="7"/><circle cx="24" cy="39" r="7"/><circle cx="9" cy="24" r="7"/></g><use href="#po-petalo" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="12" fill="#ffb12e"/><circle cx="24" cy="24" r="6" fill="#ffd45e"/></g></svg><p><b>Doña Ruda</b>${dice}</p></div>`;
+    const ruda = (dice) => `<div class="po-ruda"><img src="img/especies/ruko.svg" width="58" height="58" alt=""><p><b>Doña Ruda</b>${dice}</p></div>`;
 
     return { signo, frasco, conGala, agua, tesoro, acertijo, apuntes, cerrado, ruda };
   };

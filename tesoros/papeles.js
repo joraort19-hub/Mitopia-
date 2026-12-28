@@ -6,8 +6,7 @@
 //   · Se presta (prestamos.js): lo que cada pieza sabe hacer (SIRVE), para acertar qué necesita un tendero;
 //   · la Orquesta (orquesta.js): con qué timbre suena cada instrumento y en qué silla luce;
 //   · los Ayudantes de cuerda (ayudantes.js), la Flota (flota.js) y los Amuletos (amuletos.js): qué piezas lo son;
-//   · los Utensilios de pociones: cuánto mejoran una poción. Las 50 pociones todavía no entran al juego, así que nada de
-//     eso se enseña; sus reglas ya se prueban para que funcionen el día que entren.
+//   · los Utensilios de pociones: cuánto mejoran una poción (los usa el caldero de la Botica, pociones/alacena.js).
 //
 // Este archivo no pinta nada ni guarda nada: son datos y reglas. `ficha` es siempre la que da base.js (`base.pieza(id)`).
 (function (tesoros) {
@@ -485,6 +484,11 @@
   const DESDE_MEGA_RARO = 6;
 
   const utensilioDe = (ficha) => (Object.hasOwn(UTENSILIOS, ficha.id) ? UTENSILIOS[ficha.id] : '');
+  const loQueMejora = {
+    caldero: (fino) => `Es un caldero: cada poción que hagas en él da ${fino ? 'dos dosis' : 'una dosis'} más.`,
+    medida: (fino) => `Sirve para medir bien: el efecto de una poción dura un ${fino ? 35 : 20} % más.`,
+    vidrio: () => 'Guarda el tesoro que le prestas al caldero: ese día no necesita descansar.',
+  };
 
   /** Una poción ({ dosis, dura: milisegundos, descansa: ¿descansa el tesoro prestado? }) hecha con esos utensilios. */
   function mejoraLaPocion(pocion, fichas) {
@@ -517,6 +521,7 @@
     if (caminos.length) usos.push({ ic: 'mapa', titulo: 'En la Flota', texto: `Lleva a tu Mitpet ${enSerie(caminos.map((camino) => CAMINOS[camino]))} a lugares a los que no se llega a pie.`, enlace: 'flota.html', ir: 'Ir a la Flota' });
     if (esAmuleto(ficha)) usos.push({ ic: 'corazon', titulo: 'Amuleto de la semana', texto: `Durante siete días, tu Mitpet no pierde ${ficha.nivel >= CUIDAN_LAS_DOS ? 'energía ni felicidad' : 'energía o felicidad, lo que elijas'}.`, enlace: 'criatura.html#amuleto', ir: 'Ponerlo a cuidar' });
     if (loQueHaceEnElJardin(ficha)) usos.push({ ic: 'hoja', titulo: 'En tu jardín', texto: loQueHaceEnElJardin(ficha), enlace: 'jardin.html', ir: 'Ir al jardín' });
+    if (utensilioDe(ficha)) usos.push({ ic: 'gota', titulo: 'Utensilio de pociones', texto: loQueMejora[utensilioDe(ficha)](ficha.nivel >= DESDE_MEGA_RARO), enlace: 'pociones.html', ir: 'Ir al caldero' });
     usos.push({ ic: 'regalo', titulo: 'Se presta', texto: `Un tendero te la puede pedir. Sirve para ${enSerie(sirvePara(ficha).map((saber) => SABERES[saber]))}.`, enlace: 'prestamos.html', ir: 'Ver quién necesita algo' });
     return usos;
   }

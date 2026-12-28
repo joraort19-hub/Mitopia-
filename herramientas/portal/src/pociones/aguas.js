@@ -32,7 +32,7 @@ export function llenaUnFrasco() {
   const n = frascosDe(TIERRA).n + 1;
   cuaderno().aguas[TIERRA] = { n, d: claveDelDia() };
   return [
-    `Llenaste un frasco de ${AGUAS[TIERRA].nombre}. Llevas ${n} de ${FRASCOS_POR_TIERRA}. Sirve para el caldero de la Botica de Pociones.`,
+    `Llenaste un frasco de ${AGUAS[TIERRA].nombre}. Llevas ${n} de ${FRASCOS_POR_TIERRA}. Sirve para el caldero de la Botica de pociones.`,
   ];
 }
 

@@ -24,9 +24,10 @@ export function gradoPorVinculo(nivel) {
 
 /**
  * El talento de una criatura dentro de un juego.
- * @param {{juego: string, especie: string, vinculo: number, sinTalento?: boolean}} quien
- *   `vinculo` es el nivel de vínculo, de 1 a 6 · `sinTalento`: el jugador pidió entrar sin talento (para la
- *   tabla sin talento y los retos); el talento queda dormido aunque convenga
+ * @param {{juego: string, especie: string, vinculo: number, talento?: string, sinTalento?: boolean}} quien
+ *   `vinculo` es el nivel de vínculo, de 1 a 6 · `talento`: el que trae hoy, si no es el de su especie (se lo presta la
+ *   poción Genio Prestado) · `sinTalento`: el jugador pidió entrar sin talento (para la tabla sin talento y los retos);
+ *   el talento queda dormido aunque convenga
  * @returns {{
  *   id: ?string, delJuego: ?string, conviene: boolean, grado: number, brilla: boolean, ficha: ?object,
  *   de: (talento: string) => number, segun: (talento: string, valores: Array) => *, loQueHace: () => string,
@@ -36,17 +37,17 @@ export function gradoPorVinculo(nivel) {
  *   segun(talento, [sin talento, activo, mejorado]): el valor que toca
  *   loQueHace(): frase para la portada del juego
  */
-export function creaTalento({ juego, especie, vinculo, sinTalento = false }) {
-  const id = talentoDeEspecie(especie), delJuego = talentoDeJuego(juego);
+export function creaTalento({ juego, especie, vinculo, talento, sinTalento = false }) {
+  const id = TALENTOS[talento] ? talento : talentoDeEspecie(especie), delJuego = talentoDeJuego(juego);
   const conviene = id !== null && id === delJuego;
   const nivel = Number.isFinite(vinculo) ? vinculo : 1;
   const grado = conviene && !sinTalento ? gradoPorVinculo(nivel) : GRADO.dormido;
-  const de = (talento) => (talento === id ? grado : GRADO.dormido);
+  const de = (cual) => (cual === id ? grado : GRADO.dormido);
   return {
     id, delJuego, conviene, grado, de,
     brilla: grado > GRADO.dormido && nivel >= NIVELES.brilla,
     ficha: id ? TALENTOS[id] : null,
-    segun: (talento, valores) => valores[de(talento)],
+    segun: (cual, valores) => valores[de(cual)],
     loQueHace() {
       if (!delJuego) return '';
       const nombre = TALENTOS[delJuego].nombre, textos = TABLA.juegos[juego];

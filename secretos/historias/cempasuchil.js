@@ -27,13 +27,21 @@ export default {
     "x": 45.5,
     "y": 63,
     "r": 5.5,
-    "texto": "El caldero echa humo lila. Doña Ruda dice que es la poción «para que rinda la tarde». Ya casi queda."
+    "texto": "El caldero echa humo lila. Doña Ruda te guiña un ojo: «Está libre. Si traes algo de comer y algo que valga, te enseño».",
+    "enlace": [
+     "pociones.html",
+     "Ir al caldero"
+    ]
    },
    {
     "x": 32,
     "y": 78,
     "r": 6,
-    "texto": "El recetario está abierto en «Té para el corazón apachurrado»: manzanilla, miel y alguien que te escuche."
+    "texto": "El recetario no trae recetas: trae acertijos. Cada uno es una poción, y la que resuelves queda en tu Pocionario.",
+    "enlace": [
+     "pocionario.html",
+     "Ver el Pocionario"
+    ]
    }
   ]
  },

@@ -13,7 +13,7 @@
 .po-acertijo span{display:block;text-wrap:balance}
 .po-acertijo span+span{margin-top:var(--e2)}
 .po-ruda{display:flex;align-items:center;gap:var(--e3);max-width:640px;margin:0 auto var(--e3)}
-.po-ruda svg{flex:none}
+.po-ruda img{flex:none;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff,#ffe3b0);border:2px solid var(--po-flor);object-fit:contain}
 .po-ruda p{position:relative;margin:0;padding:var(--e2) var(--e3);background:#fff;border:2px solid var(--po-flor);border-radius:16px;font:var(--t3)/1.5 var(--sans);color:var(--texto)}
 .po-ruda p:before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;margin-top:-7px;background:#fff;border:solid var(--po-flor);border-width:0 0 2px 2px;transform:rotate(45deg)}
 .po-ruda b{display:block;font:600 var(--t2) var(--red);color:#8a4a08}

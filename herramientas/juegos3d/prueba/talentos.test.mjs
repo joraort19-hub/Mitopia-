@@ -79,6 +79,17 @@ test('quien pide entrar sin talento juega con el talento dormido, aunque conveng
   assert.equal(creaTalento({ juego: 'trineo', especie: 'pelusi', vinculo: 6, sinTalento: true }).loQueHace(), 'Aquí conviene el talento Alas.');
 });
 
+test('un talento prestado vale en lugar del de su especie, y uno que no existe no cambia nada', () => {
+  const especie = ESPECIES.find((cual) => talentoDeEspecie(cual) !== 'alas'), juego = JUEGOS.find((cual) => talentoDeJuego(cual) === 'alas');
+  const prestado = creaTalento({ juego, especie, vinculo: 4, talento: 'alas' });
+  assert.deepEqual([prestado.id, prestado.grado, prestado.de('alas'), prestado.ficha], ['alas', GRADO.mejorado, GRADO.mejorado, TALENTOS.alas]);
+  assert.equal(creaTalento({ juego, especie, vinculo: 4, talento: 'alas', sinTalento: true }).grado, GRADO.dormido);
+  for (const talento of [undefined, null, '', 'ninguno']) {
+    const suyo = creaTalento({ juego, especie, vinculo: 4, talento });
+    assert.deepEqual([suyo.id, suyo.grado], [talentoDeEspecie(especie), GRADO.dormido]);
+  }
+});
+
 test('la portada dice lo que hace el talento, según el caso', () => {
   const frase = (especie, vinculo, juego = 'trineo') => creaTalento({ juego, especie, vinculo }).loQueHace();
   assert.equal(frase('aeris', 2), 'Alas · ' + TABLA.juegos.trineo.efecto);

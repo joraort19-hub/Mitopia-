@@ -7,6 +7,7 @@ import { DATOS, nombreDeRango } from '../nucleo/pagina.js';
 import { vacioDibujado } from '../nucleo/vacios.js';
 import { icono } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
+import { frascosEnLaMochila } from '../pociones/en-el-mundo.js';
 
 function filaDeComida(cual, id, cuantas) {
   const comida = DATOS.com[id];
@@ -77,9 +78,10 @@ export function pintaMochila() {
       );
     }
     html += '</div></div>';
+    html += `<div class="caja"><h2>Tu Botiquín</h2><div class="in">${frascosEnLaMochila()}</div></div>`;
     const pinceles = Object.keys(partida.brushes).filter(clave => DATOS.pin[clave] && partida.brushes[clave] > 0);
     html += `<div class="caja"><h2>Pinceles mágicos</h2><div class="in">${pinceles.length ? `<div class="tarjetas">${pinceles.map(clave => `<a class="tarjeta" href="fuente.html"><div class="marco-obj">${icono('pin', clave, 64)}</div><b>${escapa(DATOS.pin[clave][0])}</b><small>× ${partida.brushes[clave]}</small></a>`).join('')}</div>` : '<p>No tienes pinceles. Mira la <a href="pinceles.html">tienda del Centro de Arte</a>.</p>'}</div></div>`;
-    html += `<div class="caja"><h2>Accesorios (${partida.owned.length})</h2><div class="in"><p class="nota">Son piezas de colección: van en la maleta de las expediciones, pelean en el Duelo de tesoros y despiertan en su rincón de Mitopía. También puedes venderlas en tu tienda o cambiarlas en un trueque. <a href="tesoros.html">Ver tus tesoros</a></p><div class="tarjetas">${partida.owned
+    html += `<div class="caja"><h2>Accesorios (${partida.owned.length})</h2><div class="in"><p class="nota">Son piezas de colección: van en la maleta de las expediciones, pelean en el Duelo de tesoros, despiertan en su rincón de Mitopía y se le prestan al caldero de Doña Ruda. También puedes venderlas en tu tienda o cambiarlas en un trueque. <a href="tesoros.html">Ver tus tesoros</a></p><div class="tarjetas">${partida.owned
       .map(accesorio => {
         const suAccesorio = (DATOS.acc || {})[accesorio];
         if (suAccesorio) {

@@ -80,3 +80,6 @@ export function gasta(id) {
   const { clase } = POCIONES[id];
   if (activas[clase] && activas[clase].p === id) delete activas[clase];
 }
+
+/* Si esa receta ya está en su recetario. */
+export const sabeHacer = id => !!(loGuardado().recetas || {})[id];

@@ -28,6 +28,21 @@
 .poc-ficha.activa small{color:#7a3f05;font-weight:700}
 .poc-ficha.mas{grid-template-columns:auto;padding:2px var(--e3)}
 
+/* La trastienda de la Botica: una repisa de madera con lo que hay detrás del mostrador. Cada cosa lleva a su página. */
+.trastienda{margin:0 0 var(--e4);padding:var(--e2) var(--e3) var(--e3);background:linear-gradient(#5b3420,#3d2114);border:3px solid #2b1812;border-radius:18px;box-shadow:inset 0 0 0 2px #8a5a34,inset 0 14px 26px #0006}
+.trastienda h2{margin:0 0 var(--e1);font:600 var(--t4)/1.3 var(--red);color:#ffe7b8;text-align:center;background:none;border:0;padding:0}
+.trastienda ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0}
+.trastienda a{display:grid;grid-template-rows:104px auto auto;justify-items:center;height:100%;box-sizing:border-box;padding:0 var(--e1);text-align:center;text-decoration:none;color:#fff3d9;border-radius:12px}
+.tr-dibujo{display:grid;align-items:end;justify-items:center;width:100%;padding-bottom:9px;box-sizing:border-box;border-bottom:9px solid #a86f3d;box-shadow:0 5px 0 #6d4222,0 14px 8px -6px #0009;margin-bottom:var(--e3)}
+.tr-dibujo>*{transition:transform .25s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%;filter:drop-shadow(0 6px 4px #0007)}
+.tr-dibujo img{max-height:84px;width:auto;object-fit:contain}
+.tr-dibujo .velado{filter:brightness(0) opacity(.45)}
+.trastienda a:hover .tr-dibujo>*{transform:scale(1.09)}
+.trastienda a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.trastienda b{font:600 var(--t3)/1.25 var(--red);color:#fff}
+.trastienda small{font:var(--t2)/1.35 var(--sans);color:#f3d9ae}
+.trastienda .listo small{color:#ffd34d;font-weight:700}
+
 /* Al tomar una poción: el frasco se inclina y deja caer sus gotas. No estorba: se quita solo. */
 .poc-sorbo{position:fixed;inset:0;z-index:900;display:grid;place-items:center;pointer-events:none;animation:poc-se-va 1.9s linear forwards}
 .poc-sorbo img{width:180px;height:180px;object-fit:contain;filter:drop-shadow(0 10px 14px #0007);transform-origin:50% 40%;animation:poc-sorbo 1.7s cubic-bezier(.3,1.2,.5,1) forwards}
@@ -45,5 +60,6 @@
   .agua-mapa:after{content:"";position:absolute;inset:-6px}
   .poc-tira ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:4px 0;scrollbar-width:none}
   .poc-tira li{flex:none}
+  .trastienda ul{grid-template-columns:repeat(2,1fr);row-gap:var(--e3)}
 }
-@media (prefers-reduced-motion:reduce){.agua-mapa,.agua-burbuja{animation:none}}
+@media (prefers-reduced-motion:reduce){.agua-mapa,.agua-burbuja{animation:none}.tr-dibujo>*{transition:none}}

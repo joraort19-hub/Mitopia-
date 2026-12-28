@@ -255,6 +255,10 @@ function mandaElTonico(ctx) {
       aplicaLoDelServidor(ctx, respuesta);
       tonico.anotado = 1;
       guardaLaPartida();
+    })
+    .catch(error => {
+      /* Sin el tónico, la visita de hoy cuenta igual. */
+      console.warn('Mitopía mundo:', enPalabras(error));
     });
 }
 
@@ -346,7 +350,7 @@ function hazLoPendiente(ctx, clave) {
   }
   const arg = consulta.get('m241a') || '';
   const msgs = [];
-  return (accion[0] === 'titulo' || accion[0] === 'estatua' ? Promise.resolve() : subeLaPartida(ctx))
+  return (accion[0] === 'estatua' ? Promise.resolve() : subeLaPartida(ctx))
     .then(() =>
       llamaAlServidor(ctx, 'mundo_accion', {
         p_accion: accion[0],

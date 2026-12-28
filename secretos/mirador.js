@@ -58,9 +58,11 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
     ventana.scrollTo({ left: punto.x / 100 * escena.offsetWidth - ventana.clientWidth / 2, behavior: suave && !sinAnimaciones() ? 'smooth' : 'auto' });
   }
 
-  function contesta(frase, tono = '') {
+  /** Lo que se dice de lo que se tocó. `enlace`: [dirección, letrero], si desde ese detalle se va a otra página. */
+  function contesta(frase, tono = '', enlace = null) {
     dice.className = `sc-dice ${tono}`.trim();
     dice.textContent = frase;
+    if (enlace) dice.innerHTML = `<span>${escapa(frase)}</span><a class="btn chico verde-b" href="${escapa(enlace[0])}">${escapa(enlace[1])}</a>`;
   }
 
   /** La onda que queda donde se tocó. */
@@ -184,7 +186,7 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
     if (hay.tipo === 'secreto') { marca(secreto, 'sc-oro'); contesta(`${secreto.recuerdo}: ya es tuyo.`, 'sc-oro'); return; }
     if (hay.tipo === 'curiosidad') {
       marca(punto, 'sc-curiosa');
-      contesta(curiosidades[hay.cual].texto, 'sc-curiosa');
+      contesta(curiosidades[hay.cual].texto, 'sc-curiosa', curiosidades[hay.cual].enlace);
       if (!((mio.vistas[clave] | 0) & (1 << hay.cual))) {
         anotaLaCuriosidad(mio, clave, hay.cual);
         apunta(portal, mio);

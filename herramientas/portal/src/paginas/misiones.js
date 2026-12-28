@@ -13,6 +13,7 @@ import { comidaAlAzar, guardaEnLaMochila, icono } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
 import { MUDANZA } from '../portada/guion-de-la-mudanza.js';
 import { mudanzaPremio, mudanzaTermina } from '../portada/mudanza.js';
+import { hayConsulta, pocionesDescubiertas, pocionesPreparadas, vecinosCurados } from '../pociones/en-el-mundo.js';
 import { pedazosDeHoy } from './diarias.js';
 
 export function progreso() {
@@ -98,6 +99,8 @@ function puntoDePartida() {
     cuid: partida.clasico.totalCuid | 0,
     sab: cuantosSabores(),
     est: cuantasEstampas(),
+    poc: pocionesPreparadas(),
+    cur: vecinosCurados(),
   };
 }
 
@@ -211,6 +214,27 @@ const MISIONES = [
     function () {
       return cuantasEstampas() < Object.keys(TIERRAS).length * 4;
     },
+  ],
+  [
+    'pocion',
+    'Prepara una poción en el caldero de Doña Ruda',
+    'gota',
+    'pociones.html',
+    [1],
+    function (base) {
+      return pocionesPreparadas() - base.poc;
+    },
+  ],
+  [
+    'curar',
+    'Cura a un vecino en la Consulta de Doña Ruda',
+    'corazon',
+    'consulta.html',
+    [1],
+    function (base) {
+      return vecinosCurados() - base.cur;
+    },
+    hayConsulta,
   ],
 ];
 
@@ -379,6 +403,7 @@ export const LOGROS_POR_NIVEL = [
     },
     [10, 100, 500],
   ],
+  ['pociones', 'Mano de botica', 'Pociones que sabes preparar', 'gota', pocionesDescubiertas, [5, 20, 50]],
 ];
 
 export const NIVELES = ['Bronce', 'Plata', 'Oro'];

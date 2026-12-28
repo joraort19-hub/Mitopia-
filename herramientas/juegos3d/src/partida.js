@@ -42,7 +42,8 @@ export function creaPartida(c) {
   const pendientes = [];   // temporizadores: { falta, hacer }
   const animaciones = [];  // movimientos en curso: { transcurrido, dura, paso, alTerminar }
   const talento = creaTalento({
-    juego: c.id, especie: (c.datos.pet || {}).species, vinculo: c.datos.vinculo, sinTalento: c.datos.sinTalento === true,
+    juego: c.id, especie: (c.datos.pet || {}).species, vinculo: c.datos.vinculo, talento: c.datos.talento,
+    sinTalento: c.datos.sinTalento === true,
   });
   const chispaDeEstela = talento.brilla ? { color: [talento.ficha.color, '#ffffff'], n: 1, vel: 0.7, gravedad: -0.6, vida: 0.7, tam: 0.16, forma: 'estrella' } : null;
   const duracion = c.duracion ?? meta.tiempo ?? null;

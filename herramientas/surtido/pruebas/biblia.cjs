@@ -15,6 +15,7 @@ const GUARDA_LA_PUERTA = `(() => {
 
 const A_LA_VEZ = 3;
 const NOMBRES_DE_LOS_APARTADOS = ['Qué es', 'Para qué sirve', 'Quién lo vende', 'Por qué se vende ahí'];
+const DE_LAS_POCIONES = 'En el caldero';          // el apartado que suma herramientas/pociones a las comidas y los objetos
 
 corre('biblia', async (navegador, pantalla) => {
   const errores = [];
@@ -107,7 +108,7 @@ corre('biblia', async (navegador, pantalla) => {
   const PRODUCTOS = { 'com:manzana': 4, 'com:ambrosia': 4, 'com:pz_omelette_oro': 3, 'acc:o24_trompo_de_madera': 4, 'acc:o24_corona_de_coral_abisal': 4, 'acc:flores': 3, 'pin:nieve': 4, 'acc:n246_carta_grulla_de_san_valentin': 4 };
   const LUGARES = ['lugar:draco-jugueteria-del-dragon', 'lugar:mercado', 'lugar:pan', 'lugar:isla-fuente-de-los-deseos', 'tierra:isla', 'tierra:draco'];
   await cadaUna([...Object.keys(PRODUCTOS), ...LUGARES].map((clave) => [`biblia.html?ver=${clave}`, async (pagina) => {
-    if (clave in PRODUCTOS) assert.deepEqual(await titulos(pagina), NOMBRES_DE_LOS_APARTADOS.slice(0, PRODUCTOS[clave]));
+    if (clave in PRODUCTOS) assert.deepEqual(await titulos(pagina), [...NOMBRES_DE_LOS_APARTADOS.slice(0, PRODUCTOS[clave]), ...(clave.startsWith('pin:') ? [] : [DE_LAS_POCIONES])]);
     await sinDesborde(pagina, clave);
     if (pantalla === 'celular') await botonesAlDedo(pagina, '.bib-usos .btn, .bib-ventas .btn, .bib-mas .btn', clave);
     await captura(pagina, enArchivo(clave));
@@ -140,9 +141,9 @@ corre('biblia', async (navegador, pantalla) => {
 
   // Otra parte del sitio puede sumar su apartado a las fichas.
   await con('biblia.html?ver=com:manzana', async (pagina) => {
-    assert.equal((await titulos(pagina)).at(-1), 'En el caldero');
-    assert.equal(await pagina.locator('#bib-pociones').textContent(), 'En el calderocom manzana Manzana');
-  }, { antes: `document.addEventListener('DOMContentLoaded', () => window.MITOPIA_BIBLIA && window.MITOPIA_BIBLIA.apartado({ id: 'pociones', titulo: 'En el caldero', para: (ficha) => ficha.clase === 'com', pinta: (ficha) => ficha.clase + ' ' + ficha.id + ' ' + ficha.nombre }), { once: true, capture: true })` });
+    assert.equal((await titulos(pagina)).at(-1), 'De prueba');
+    assert.equal(await pagina.locator('#bib-de-prueba').textContent(), 'De pruebacom manzana Manzana');
+  }, { antes: `document.addEventListener('DOMContentLoaded', () => window.MITOPIA_BIBLIA && window.MITOPIA_BIBLIA.apartado({ id: 'de-prueba', titulo: 'De prueba', para: (ficha) => ficha.clase === 'com', pinta: (ficha) => ficha.clase + ' ' + ficha.id + ' ' + ficha.nombre }), { once: true, capture: true })` });
 
   return errores;
 });

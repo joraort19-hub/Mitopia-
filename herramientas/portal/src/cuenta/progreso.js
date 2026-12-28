@@ -13,6 +13,7 @@ import { claveDelDia } from '../nucleo/tiempo.js';
 import { pedazosDeHoy } from '../paginas/diarias.js';
 import { revisaElProgreso } from '../paginas/misiones.js';
 import { partida } from '../partida/partida.js';
+import { faltaLaConsulta } from '../pociones/en-el-mundo.js';
 
 export function experienciaQuePide() {
   return 40 + partida.level * 30;
@@ -263,6 +264,9 @@ export function cuantoFaltaHoy() {
   }
   const fecha = new Date();
   if (fecha.getMonth() === 11 && fecha.getDate() <= 24 && !avance.adviento[fecha.getDate()]) {
+    cuenta++;
+  }
+  if (faltaLaConsulta()) {
     cuenta++;
   }
   const misiones = avance.m236 && avance.m236.mis ? avance.m236.mis.l : [];

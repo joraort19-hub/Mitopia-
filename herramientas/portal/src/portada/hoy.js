@@ -11,6 +11,7 @@ import { CUAL, PAGINA, TIERRAS } from '../nucleo/pagina.js';
 import { loQueTarda } from '../paginas/jardin-piezas.js';
 import { misionesDeHoy } from '../paginas/misiones.js';
 import { guardaLaPartida, mitpetActivo, partida } from '../partida/partida.js';
+import { yaSeEnfrioElCaldero } from '../pociones/en-el-mundo.js';
 
 /* Portada «Hoy en Mitopía» (mejora 3): al entrar con tu cuenta, lo primero es tu Mitpet en grande y tres cosas
    para hoy: lo que volvió (expedición, cosecha, ventas de tu tienda), lo que te espera (misión, diarias, fiesta) y
@@ -59,6 +60,7 @@ function hoyEnLista(cosas) {
      regresos     [{ quien, tierra, cuando, trajo }]     las que ya volvieron, la más nueva primero
      macetas      [cuándo madura | null, …]              las macetas del jardín
      caja         Mitopuntos en la caja de tu tienda
+     caldero      ¿se acaba de enfriar tu caldero en la Botica?
      misiones     [{ texto, icono, pagina, va, meta, premio, hecha }]
      diarias      cuántas diarias faltan hoy
      fiestas      [nombre de cada fiesta de hoy]
@@ -119,6 +121,16 @@ export function hoyTarjetas(partida, ahora) {
         'Tu tienda vendió',
         `${hoyMiles(partida.caja)} Mitopuntos te esperan en la caja.`,
         'tienda-caja.html',
+      );
+    }
+    if (partida.caldero) {
+      return tarjeta(
+        'volvio',
+        'gota',
+        'En la Botica',
+        'Tu caldero ya se enfrió',
+        'Doña Ruda lo dejó limpio para tu siguiente poción.',
+        'pociones.html',
       );
     }
     if (viaje) {
@@ -351,6 +363,7 @@ export function hoyEnMitopia() {
       })),
       macetas: (partida.clasico.jardin || []).map(maceta => (maceta ? maceta.t + loQueTarda() : null)),
       caja: partida.tienda ? partida.tienda.caja | 0 : 0,
+      caldero: yaSeEnfrioElCaldero(ahora),
       misiones: misiones,
       diarias: Math.max(0, cuantoFaltaHoy() - misiones.filter(una => !una.hecha).length),
       fiestas: fiestasDeLaFecha().map(fiesta => fiesta[1]),

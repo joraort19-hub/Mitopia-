@@ -21,20 +21,14 @@
     if (!zona) return true;
     const { escapa, pociones } = portal, hoy = portal.hoy(), quieto = portal.quieto();
 
-    const deAntes = () => alacena.conocidas().filter(({ id }) => pociones.lee().recetas[id] !== hoy).map(({ id }) => id);
-    const pacientes = recetario.pacientesDe(portal.azar(`consulta${hoy}`), pociones.vecinos, alacena.recetas, deAntes());
-    /** Cómo va la fila de hoy, para escribir. */
+    const pacientes = alacena.pacientes(), comoVa = alacena.comoVaLaFila;
+    /** La fila de hoy, para escribir. */
     function laFila() {
       const suyo = pociones.cuaderno();
       if (suyo.consulta.d !== hoy) suyo.consulta = { d: hoy, l: [] };
       return suyo.consulta.l;
     }
-    const comoVa = () => (pociones.lee().consulta || {}).d === hoy ? pociones.lee().consulta.l : [];
-    const elTurno = () => {
-      const va = comoVa(), abierto = va.findIndex(({ ok }) => ok === undefined);
-      return abierto < 0 ? va.length : abierto;
-    };
-    let turno = elTurno();                     // a quién se está viendo: al terminar con alguien no cambia hasta que pase el siguiente
+    let turno = alacena.turnoEnLaFila();                    // a quién se está viendo: al terminar con alguien no cambia hasta que pase el siguiente
 
     const figura = ({ id, nombre }) => `<img class="po-vecino" src="img/personajes/${id}.webp" alt="${escapa(nombre)}" decoding="async">`;
     const laPaga = (clase, fallos) => Math.round(recetario.PAGA[clase] / (fallos ? 2 : 1));
@@ -104,7 +98,7 @@
     }
 
     function da(id) {
-      const { quien, receta: cual } = pacientes[turno], receta = alacena.receta(cual), fila = laFila();
+      const { receta: cual } = pacientes[turno], receta = alacena.receta(cual), fila = laFila();
       const renglon = fila[turno] || (fila[turno] = { f: 0, p: [] }), azar = portal.azar(`gracias${hoy}${turno}`);
       if (id !== cual) {
         renglon.f++;

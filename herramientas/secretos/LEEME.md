@@ -62,7 +62,7 @@ si otra versión muda un interior de página, basta volver a correrlo.
   "pista": "…",                        la primera ayuda, con palabras
   "secreto": { "x": 0, "y": 0, "r": 0, "recuerdo": "…", "relato": "…" },
   "obsequio": { "comida": "…", "porque": "…" },
-  "curiosidades": [{ "x": 0, "y": 0, "r": 0, "texto": "…" }, …]
+  "curiosidades": [{ "x": 0, "y": 0, "r": 0, "texto": "…" }, …]    con "enlace": ["pagina.html", "letrero"] enseña un enlace
 }
 ```
 

@@ -14,7 +14,7 @@ export default [
     files: ['recursos/**/*.js'],
     languageOptions: {
       ecmaVersion: 'latest', sourceType: 'script',
-      globals: soloLectura(['Image', 'Path2D', 'ResizeObserver', 'URL', 'URLSearchParams', 'cancelAnimationFrame', 'clearTimeout', 'console', 'devicePixelRatio', 'document', 'history', 'innerHeight', 'location', 'matchMedia', 'performance', 'requestAnimationFrame', 'setTimeout', 'window']),
+      globals: soloLectura(['Image', 'IntersectionObserver', 'Path2D', 'ResizeObserver', 'URL', 'URLSearchParams', 'cancelAnimationFrame', 'clearTimeout', 'console', 'devicePixelRatio', 'document', 'history', 'innerHeight', 'location', 'matchMedia', 'performance', 'requestAnimationFrame', 'setTimeout', 'window']),
     },
     rules: REGLAS,
   },

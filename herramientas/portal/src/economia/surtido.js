@@ -11,7 +11,8 @@ import { claveDelDia, claveDeTurno } from '../nucleo/tiempo.js';
 import { vacioDibujado } from '../nucleo/vacios.js';
 import { icono, nivelPorNombre, pedazoDe, rarezaDe } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
-import { vigente } from '../pociones/estado.js';
+import { lasAguas } from '../pociones/aguas.js';
+import { sabeHacer, vigente } from '../pociones/estado.js';
 import { libro, origenDe } from './libro.js';
 import { tarjetaDeObjeto } from './tarjetas.js';
 
@@ -634,5 +635,6 @@ export function pintaBiblia() {
       duelo: tesoros.duelo.reglas,
       papeles: tesoros.papeles.reglas,
     },
+    pociones: { sabe: sabeHacer, aguas: lasAguas },
   });
 }
