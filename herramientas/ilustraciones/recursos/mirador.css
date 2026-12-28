@@ -1,5 +1,0 @@
-/* El Mirador: las tierras visitadas con su mapa entero, y las que faltan, detrás de una nube de JROV. */
-.mir-isla img{aspect-ratio:3/2;border-radius:14px;object-fit:cover}
-.mir-isla.lejos i{aspect-ratio:3/2;border-radius:0;filter:none;background:url(img/particulas/nube-1.webp) center/contain no-repeat}
-.mir-isla.lejos.f1 i{background-image:url(img/particulas/nube-2.webp)}
-.mir-isla.lejos.f2 i{background-image:url(img/particulas/nube-3.webp)}

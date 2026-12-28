@@ -20,9 +20,10 @@
   }
 
   var MUNDO = window.MITOPIA_MUNDO = {
-    guarda: function (m) { try { localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), m: m })); } catch (e) { /* sin espacio: se vuelve a preguntar */ } },
+    /* `nube`: la dirección del servidor que lo mandó; de ahí salen también los dibujos aprobados (MITOPIA_DIBUJOS) */
+    guarda: function (m, nube) { m.nube = nube; try { localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), m: m })); } catch (e) { /* sin espacio: se vuelve a preguntar */ } },
     edad: function () { return edad(nota()); },
-    lee: function (que) { return lee(que); },
+    lee: function (que, tope) { return lee(que, tope); },
     cerrado: function (que) { var a = lee("apagados"); return Array.isArray(a) && a.indexOf(que) >= 0; },
     /* el mantenimiento que le toca a esta página, o null */
     mantenimiento: function () {

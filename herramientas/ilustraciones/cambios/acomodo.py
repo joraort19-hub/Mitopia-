@@ -116,5 +116,4 @@ def ejecuta(opciones) -> None:
     sitio.cambia('comedor.html', _comedor)
     sitio.cambia('arbol.html', lambda texto: parches.aplica_cambios(texto, ARBOL))
     sitio.cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(hoja, 'acomodo', recurso('acomodo.css')))
-    sitio.cambia(sitio.unico('nuevo.*.css'), lambda hoja: parches.pon_bloque(hoja, 'mirador', recurso('mirador.css')))
     print('acomodo: mapas, retratos, portadas y marcos al día')

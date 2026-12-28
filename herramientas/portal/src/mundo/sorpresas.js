@@ -1,4 +1,5 @@
 /* La sorpresa escondida de cada tierra: su dibujo, en el mapa donde se busca y en la vitrina del pasaporte. */
+import { dibujoNuevo } from '../nucleo/dibujos.js';
 import { escapa } from '../nucleo/dom.js';
 import { TIERRAS } from '../nucleo/pagina.js';
 
@@ -8,9 +9,10 @@ const DIBUJADAS = ['cempasuchil', 'draco', 'dulce', 'heroes', 'oasis'];
 const HUEVO = '<i class="huevo282"></i>';
 
 export function dibujoDeSorpresa(tierra) {
-  return DIBUJADAS.indexOf(tierra) < 0
-    ? HUEVO
-    : `<img src="img/sorpresas/${tierra}.webp" width="120" height="120" alt="" decoding="async">`;
+  const dibujo = `img/sorpresas/${tierra}.webp`;
+  return DIBUJADAS.indexOf(tierra) >= 0 || dibujoNuevo(dibujo)
+    ? `<img src="${dibujo}" width="120" height="120" alt="" decoding="async">`
+    : HUEVO;
 }
 
 export function vitrinaDeSorpresas(halladas) {
