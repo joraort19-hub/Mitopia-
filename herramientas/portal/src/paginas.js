@@ -103,6 +103,8 @@ import { pintaCalculadora, pintaElSalon, pintaLosRetratosDelSalon, pintaRecords 
 import { pintaLasReliquias } from './paginas/reliquias.js';
 import { pintaCasa, pintaVecinos, pintaVisitas } from './paginas/vecinos.js';
 import { pintaPortada } from './portada/portada.js';
+import { ponElAguaEnElMapa } from './pociones/aguas.js';
+import { animaElSorbo, ponLaTiraDePociones } from './pociones/tira.js';
 import { pintaAlPersonaje } from './viajeros/personajes.js';
 import { ponElRetratoDeFamilia } from './viajeros/retrato-de-familia.js';
 
@@ -205,5 +207,8 @@ export const EN_TODAS = [
   atiendeALaFamilia,
   pintaElMundoVivo,
   pintaAlPersonaje,
+  ponElAguaEnElMapa,
+  ponLaTiraDePociones,
+  animaElSorbo,
   conectaElMundo,
 ];

@@ -7,6 +7,7 @@ import { DATOS } from '../nucleo/pagina.js';
 import { DIA, HORA } from '../nucleo/tiempo.js';
 import { comidaAlAzar, guardaEnLaMochila } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
+import { cuaderno, loGuardado } from '../pociones/estado.js';
 import {
   comidasPorPlanta,
   cuantasMacetas,
@@ -14,6 +15,7 @@ import {
   gastaLaSemillaGratis,
   hayCamino,
   loQueTarda,
+  loQueYaLleva,
   PIEZAS,
   precioDeLaSemilla,
   tengoLaPieza,
@@ -65,12 +67,12 @@ export function siembra(datos) {
     if (partida.coins < precio) break;
     if (!precio) gastaLaSemillaGratis();
     partida.coins -= precio;
-    jardin[lugar] = { t: Date.now(), s: Math.floor(Math.random() * 1000000) };
+    jardin[lugar] = { t: Date.now() - loQueYaLleva(), s: Math.floor(Math.random() * 1000000) };
     sembradas++;
   }
   if (!sembradas) return [`La semilla cuesta ${miles(precioDeLaSemilla())} Mitopuntos.`, 1];
   escribeEnElDiario(sembradas > 1 ? `Sembramos ${sembradas} semillas.` : 'Sembramos una semilla.');
-  const horas = loQueTarda() / HORA;
+  const horas = (loQueTarda() - loQueYaLleva()) / HORA;
   return [
     sembradas > 1
       ? `Sembraste ${sembradas} semillas. En ${horas} horas darán fruto.`
@@ -93,6 +95,36 @@ export function cosecha(datos) {
   escribeEnElDiario('Cosechamos en el jardín.');
   const loQueDieron = enLista(comidas.map(comida => DATOS.com[comida][0]));
   return [`¡Cosecha! ${lugares.length > 1 ? 'Tus plantas dieron' : 'Tu planta dio'} ${loQueDieron}.`];
+}
+
+/* ---------- lo que hacen las pociones y los posos del caldero ---------- */
+const creciendo = () => (partida.clasico.jardin || []).filter(planta => planta && etapaDe(planta) < 3);
+
+export const hayAlgoCreciendo = () => creciendo().length > 0;
+
+/* Les suma tiempo a las plantas que todavía no maduran. Sin decir cuánto, maduran todas en este momento. */
+export function adelantaElJardin(tiempo = loQueTarda()) {
+  creciendo().forEach(planta => {
+    planta.t -= tiempo;
+  });
+}
+
+/* Lo que queda en el caldero cuando una poción no sale: es buen abono. */
+const POR_CADA_POSO = 2 * HORA;
+
+export function abonaConPosos() {
+  if (!loGuardado().posos) return ['No tienes posos del caldero.', 1];
+  if (!hayAlgoCreciendo()) return ['No hay nada creciendo en tu Jardín. Guarda los posos para cuando siembres.', 1];
+  cuaderno().posos--;
+  adelantaElJardin(POR_CADA_POSO);
+  return ['Echaste posos del caldero en la tierra: tus plantas se adelantaron 2 horas.'];
+}
+
+function fichaDePosos() {
+  const { posos } = loGuardado();
+  return posos
+    ? `<p class="fila centro">${boton('jardin_posos', `Abonar con posos del caldero (tienes ${posos})`, 'verde-b')}</p>`
+    : '';
 }
 
 /* ---------- la página ---------- */
@@ -156,8 +188,8 @@ export function pintaJardin() {
   const faltan = PIEZAS.length - mias.length;
   lugar.innerHTML = `<div class="caja azul jardin282"><h2><i class="ic ic-hoja" aria-hidden="true"></i> Tu jardín</h2><div class="in">
 <div class="claro282" role="group" aria-label="Tu jardín, al pie del Gran Árbol">${mias.map(piezaEnElClaro).join('')}${plantas.map(macetaEnElClaro).join('')}</div>
-<ul class="fichas282">${plantas.map(fichaDeMaceta).join('')}</ul>${deUnTiron(plantas)}
-<p class="nota centro">Cada semilla da fruto en ${loQueTarda() / HORA} horas y regala ${comidasPorPlanta()} comidas. Cosechas hasta hoy: ${miles(partida.clasico.cosechas | 0)}.</p>
+<ul class="fichas282">${plantas.map(fichaDeMaceta).join('')}</ul>${deUnTiron(plantas)}${hayAlgoCreciendo() ? fichaDePosos() : ''}
+<p class="nota centro">Cada semilla da fruto en ${(loQueTarda() - loQueYaLleva()) / HORA} horas y regala ${comidasPorPlanta()} comidas. Cosechas hasta hoy: ${miles(partida.clasico.cosechas | 0)}.</p>
 ${mias.length ? `<h3>Las piezas que ya trabajan aquí</h3><ul class="fichas282 piezas282">${mias.map(fichaDePieza).join('')}</ul>` : ''}
 ${faltan ? `<p class="nota centro">${mias.length ? `Te faltan ${faltan} de ${PIEZAS.length} piezas.` : `Hay ${PIEZAS.length} piezas para tu jardín y cada una hace algo distinto.`} Las vende Pétalo, aquí en la Floristería.</p>` : ''}
 </div></div>`;

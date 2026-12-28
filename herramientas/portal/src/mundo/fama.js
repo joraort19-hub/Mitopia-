@@ -10,6 +10,7 @@ import { huellaFnv, masMitopuntos } from '../nucleo/numeros.js';
 import { conLugar, CUAL, PAGINA, TIERRA, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { guardaLaPartida } from '../partida/partida.js';
+import { vigente } from '../pociones/estado.js';
 
 /* ---------- fama en cada tierra y hora dorada ---------- */
 export const NIVELES_DE_FAMA = [
@@ -37,7 +38,7 @@ export function sumaFama(tierra, puntos, msgs) {
     return;
   }
   const mundo = mundoVivo();
-  puntos *= hayFiestaEn(tierra) ? 2 : 1;
+  puntos *= (hayFiestaEn(tierra) ? 2 : 1) * (vigente('capa') ? 2 : 1);
   mundo.fama[tierra] = (mundo.fama[tierra] | 0) + puntos;
   const clave = nivelDeFama(mundo.fama[tierra]);
   if (clave > (mundo.famaN[tierra] | 0)) {
@@ -68,7 +69,8 @@ export function deHoraAHora(desde) {
 }
 
 export function esHoraDorada(tierra) {
-  return new Date().getHours() === horaDorada(tierra);
+  const eclipse = vigente('eclipse');
+  return new Date().getHours() === horaDorada(tierra) || (!!eclipse && eclipse.t === tierra);
 }
 
 /* al entrar a una tierra (una vez al día) y al abrir uno de sus juegos (una vez al día por juego) */

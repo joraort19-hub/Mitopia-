@@ -1,0 +1,452 @@
+{
+  "raiz": {
+    "nombre": "Raíz Fuerte",
+    "clase": "remedio",
+    "dura": 0,
+    "pide": "mitpet",
+    "aqui": "criatura",
+    "hace": "Las cuatro barras de un Mitpet (hambre, energía, felicidad y limpieza) suben a 80.",
+    "colores": ["#f08a2c", "#3fae5a", "#7a4a24"]
+  },
+  "carta": {
+    "nombre": "Carta al Viento",
+    "clase": "filtro",
+    "dura": 0,
+    "pide": "",
+    "aqui": "criatura",
+    "hace": "Uno de tus Mitpets te escribe una carta en ese momento, con su regalo.",
+    "colores": ["#f6e7c4", "#4b6fb5", "#3fae5a"]
+  },
+  "bolsillo": {
+    "nombre": "Bolsillo sin Fondo",
+    "clase": "tonico",
+    "dura": "uso",
+    "pide": "",
+    "aqui": "expediciones",
+    "hace": "La próxima expedición trae el doble de comida.",
+    "colores": ["#2f7d4f", "#b98a52", "#a6d96a"]
+  },
+  "pagina": {
+    "nombre": "Página Perdida",
+    "clase": "brebaje",
+    "dura": 0,
+    "pide": "",
+    "aqui": "cocina",
+    "hace": "Te revela una receta de la Cocina que todavía no descubres.",
+    "colores": ["#e6b64c", "#8a5a34", "#fff3b0"]
+  },
+  "savia": {
+    "nombre": "Savia Dorada",
+    "clase": "esencia",
+    "dura": 0,
+    "pide": "",
+    "aqui": "isla",
+    "hace": "El Gran Árbol suelta un segundo fruto hoy.",
+    "colores": ["#ffc93c", "#c9851b", "#3fae5a"]
+  },
+  "abrigo": {
+    "nombre": "Abrigo de Cacao",
+    "clase": "remedio",
+    "dura": 12,
+    "pide": "mitpet",
+    "aqui": "criatura",
+    "hace": "La energía de un Mitpet sube a 100 y no baja durante 12 horas.",
+    "colores": ["#6b3f26", "#4aa8e0", "#fff4e0"]
+  },
+  "norte": {
+    "nombre": "Norte del Corazón",
+    "clase": "filtro",
+    "dura": 0,
+    "pide": "mitpet",
+    "aqui": "criatura",
+    "hace": "Descubre uno de los gustos secretos de un Mitpet: su comida, su tierra o lo que más le gusta.",
+    "colores": ["#2b4f8f", "#ff7fb0", "#7ff0c8"]
+  },
+  "vuelta": {
+    "nombre": "Otra Vuelta",
+    "clase": "tonico",
+    "dura": 0,
+    "pide": "",
+    "aqui": "expediciones",
+    "hace": "Hoy puedes mandar una expedición más: cuatro en vez de tres.",
+    "colores": ["#8fd8f5", "#ffffff", "#e8504f"]
+  },
+  "reparto": {
+    "nombre": "Reparto Nocturno",
+    "clase": "brebaje",
+    "dura": 0,
+    "pide": "tienda",
+    "aqui": "tienda",
+    "hace": "Eliges una tienda y se surte en ese momento, sin esperar las seis horas.",
+    "colores": ["#1f2f66", "#e8504f", "#ffffff"]
+  },
+  "mono": {
+    "nombre": "Segundo Moño",
+    "clase": "esencia",
+    "dura": 0,
+    "pide": "",
+    "aqui": "regalo",
+    "hace": "Abres otro regalo diario hoy.",
+    "colores": ["#d8344b", "#ffd45e", "#4aa8e0"]
+  },
+  "cuerda": {
+    "nombre": "Cuerda Nueva",
+    "clase": "remedio",
+    "dura": 24,
+    "pide": "mitpet",
+    "aqui": "criatura",
+    "hace": "Durante un día, cada cuidado que le des a un Mitpet rinde el doble.",
+    "colores": ["#e08a2e", "#b5651d", "#ffe29a"]
+  },
+  "chispa": {
+    "nombre": "Chispa de Talento",
+    "clase": "filtro",
+    "dura": 24,
+    "pide": "mitpet",
+    "aqui": "juegos",
+    "hace": "Despierta el talento de un Mitpet durante un día, aunque su vínculo todavía sea bajo.",
+    "colores": ["#ffe03a", "#e0703a", "#7a3d1d"]
+  },
+  "vapor": {
+    "nombre": "A Todo Vapor",
+    "clase": "tonico",
+    "dura": 0,
+    "pide": "viajero",
+    "aqui": "expediciones",
+    "hace": "La expedición que elijas regresa en ese momento, con todo su premio.",
+    "colores": ["#f26a2a", "#b87333", "#f4f1ea"]
+  },
+  "kiko": {
+    "nombre": "Ojo de Kiko",
+    "clase": "brebaje",
+    "dura": 0,
+    "pide": "",
+    "aqui": "bazar",
+    "hace": "Te enseña los tesoros que traerá el Bazar de Kiko en su próxima visita.",
+    "colores": ["#9b6bd6", "#d9a441", "#5b3a7a"]
+  },
+  "ficha": {
+    "nombre": "Ficha Extra",
+    "clase": "esencia",
+    "dura": "dia",
+    "pide": "",
+    "aqui": "juegos",
+    "hace": "Tus tres próximas partidas de hoy pagan el doble, sin pasarte de tu tope diario.",
+    "colores": ["#ff4fa3", "#28d7e8", "#3a2350"]
+  },
+  "bano": {
+    "nombre": "Baño de Burbujas",
+    "clase": "remedio",
+    "dura": 24,
+    "pide": "mitpet",
+    "aqui": "criatura",
+    "hace": "La limpieza de un Mitpet sube a 100 y no baja durante 24 horas.",
+    "colores": ["#35c6d6", "#ffffff", "#ff9bc2"]
+  },
+  "perla": {
+    "nombre": "Perla Compartida",
+    "clase": "filtro",
+    "dura": 0,
+    "pide": "pareja",
+    "aqui": "criatura",
+    "hace": "Dos Mitpets que elijas ganan 10 puntos de vínculo contigo cada uno.",
+    "colores": ["#ffc2d6", "#a8e6ef", "#fff8f0"]
+  },
+  "caracola": {
+    "nombre": "Canto de Caracola",
+    "clase": "tonico",
+    "dura": 0,
+    "pide": "tierra",
+    "aqui": "ciudad",
+    "hace": "Un viajero llega a saludarte a la tierra donde estás, aunque ese día no tocara visita.",
+    "colores": ["#1f8fb3", "#ffe0c2", "#ff8f6b"]
+  },
+  "trueque": {
+    "nombre": "Trueque de Marea",
+    "clase": "brebaje",
+    "dura": "dia",
+    "pide": "",
+    "aqui": "tienda",
+    "hace": "El encargo de hoy de un tendero se puede pagar con cualquier comida que tengas.",
+    "colores": ["#22a9c0", "#0f5f7a", "#c98f4e"]
+  },
+  "anzuelo": {
+    "nombre": "Anzuelo de Plata",
+    "clase": "esencia",
+    "dura": "uso",
+    "pide": "",
+    "aqui": "isla",
+    "hace": "Tu próxima pesca en el manantial trae seguro un objeto de colección que no se vende.",
+    "colores": ["#b8d4e3", "#22a9c0", "#e8eef2"]
+  },
+  "ofrenda": {
+    "nombre": "Mesa de Ofrenda",
+    "clase": "remedio",
+    "dura": 0,
+    "pide": "",
+    "aqui": "criaturas",
+    "hace": "Todos tus Mitpets comen a la vez: su hambre sube a 80.",
+    "colores": ["#f28a1c", "#ffd76a", "#2f5fb3"]
+  },
+  "serenata": {
+    "nombre": "Serenata",
+    "clase": "filtro",
+    "dura": 1,
+    "pide": "mitpet",
+    "aqui": "criatura",
+    "hace": "Durante una hora, el vínculo que ganes con un Mitpet cuenta doble.",
+    "colores": ["#c8372d", "#ffc24a", "#2f5fb3"]
+  },
+  "petalos": {
+    "nombre": "Camino de Pétalos",
+    "clase": "tonico",
+    "dura": "uso",
+    "pide": "",
+    "aqui": "expediciones",
+    "hace": "La próxima expedición trae seguro una estampa que te falte, si aún hay alguna en esa tierra.",
+    "colores": ["#ffb52e", "#e0561b", "#2b2b2b"]
+  },
+  "marchante": {
+    "nombre": "Pásele, Marchante",
+    "clase": "brebaje",
+    "dura": "uso",
+    "pide": "",
+    "aqui": "tienda",
+    "hace": "Tu siguiente compra de comida cuesta la mitad, con una rebaja de hasta 10,000 MP.",
+    "colores": ["#a85a24", "#f28a1c", "#ffd76a"]
+  },
+  "antifaz": {
+    "nombre": "Antifaz de Ánima",
+    "clase": "esencia",
+    "dura": 0.1667,
+    "pide": "",
+    "aqui": "ciudad",
+    "hace": "Durante 10 minutos, los brillos escondidos de los mapas se ven a simple vista.",
+    "colores": ["#f7f2ff", "#9a6be0", "#f28a1c"]
+  },
+  "escama": {
+    "nombre": "Escama Guardiana",
+    "clase": "remedio",
+    "dura": 24,
+    "pide": "mitpet",
+    "aqui": "criatura",
+    "hace": "Durante 24 horas, ninguna barra de un Mitpet baja de 50.",
+    "colores": ["#4f8f5a", "#7b5cd6", "#c9b8ff"]
+  },
+  "sueno": {
+    "nombre": "Sueño de Luna",
+    "clase": "filtro",
+    "dura": 0,
+    "pide": "mitpet",
+    "aqui": "criatura",
+    "hace": "Un Mitpet se echa una siesta y sueña con un objeto que ya tienes, para que puedas cumplirle el sueño.",
+    "colores": ["#b79bea", "#2f2a5e", "#fff1b8"]
+  },
+  "eclipse": {
+    "nombre": "Eclipse Dorado",
+    "clase": "tonico",
+    "dura": 1,
+    "pide": "tierra",
+    "aqui": "ciudad",
+    "hace": "La tierra que elijas entra en su hora dorada durante una hora.",
+    "colores": ["#241a45", "#ffcf4a", "#7b5cd6"]
+  },
+  "nido": {
+    "nombre": "Nido de Monedas",
+    "clase": "brebaje",
+    "dura": 0,
+    "pide": "",
+    "aqui": "banco",
+    "hace": "Hoy cobras dos veces los intereses del banco, con hasta 10,000 MP más.",
+    "colores": ["#e8a64a", "#7b5cd6", "#ffe6b8"]
+  },
+  "vuelo": {
+    "nombre": "Página al Vuelo",
+    "clase": "esencia",
+    "dura": 0,
+    "pide": "mision",
+    "aqui": "misiones",
+    "hace": "Cambias una de tus tres misiones del día por otra.",
+    "colores": ["#cdbdf5", "#7b5cd6", "#f2e7cf"]
+  },
+  "risa": {
+    "nombre": "Risa de Algodón",
+    "clase": "remedio",
+    "dura": 12,
+    "pide": "mitpet",
+    "aqui": "criatura",
+    "hace": "La felicidad de un Mitpet sube a 100 y no baja durante 12 horas.",
+    "colores": ["#ff9fc9", "#9fdcff", "#ffffff"]
+  },
+  "sabor": {
+    "nombre": "Sabor Favorito",
+    "clase": "filtro",
+    "dura": 24,
+    "pide": "mitpet",
+    "aqui": "criatura",
+    "hace": "Durante un día, cualquier comida le sabe a un Mitpet como su favorita y su vínculo crece igual.",
+    "colores": ["#ff8fb8", "#fff0d6", "#d8344b"]
+  },
+  "siesta": {
+    "nombre": "Siesta de Malvavisco",
+    "clase": "tonico",
+    "dura": 0,
+    "pide": "",
+    "aqui": "tesoros",
+    "hace": "Todos tus objetos que están descansando de un viaje o del caldero quedan listos otra vez.",
+    "colores": ["#ffe6ee", "#ff9fc9", "#c98f5a"]
+  },
+  "rebanada": {
+    "nombre": "Segunda Rebanada",
+    "clase": "brebaje",
+    "dura": 0,
+    "pide": "platillo",
+    "aqui": "platillo",
+    "hace": "Hoy puedes tomar un pedazo más de un platillo gigante.",
+    "colores": ["#ff6f8f", "#fff4e0", "#c8372d"]
+  },
+  "palo": {
+    "nombre": "Palo de Piñata",
+    "clase": "esencia",
+    "dura": 0,
+    "pide": "",
+    "aqui": "pinata",
+    "hace": "Rompes una segunda piñata hoy.",
+    "colores": ["#ff6fa5", "#ffd23f", "#3ecf8e"]
+  },
+  "copa": {
+    "nombre": "Copa del Banquete",
+    "clase": "remedio",
+    "dura": 12,
+    "pide": "mitpet",
+    "aqui": "criatura",
+    "hace": "El hambre de un Mitpet sube a 100 y no baja durante 12 horas.",
+    "colores": ["#6a3f86", "#ffffff", "#e3b23c"]
+  },
+  "brazo": {
+    "nombre": "Brazo de Héroe",
+    "clase": "filtro",
+    "dura": 24,
+    "pide": "mitpet",
+    "aqui": "juegos",
+    "hace": "El talento de un Mitpet sube un grado durante un día.",
+    "colores": ["#3a6fd8", "#ffd45e", "#ffffff"]
+  },
+  "capa": {
+    "nombre": "Capa al Viento",
+    "clase": "tonico",
+    "dura": 24,
+    "pide": "",
+    "aqui": "ciudad",
+    "hace": "Durante un día, la fama que ganes en las tierras cuenta doble.",
+    "colores": ["#3a6fd8", "#d8344b", "#ffd45e"]
+  },
+  "huerto": {
+    "nombre": "Huerto Valiente",
+    "clase": "brebaje",
+    "dura": 0,
+    "pide": "",
+    "aqui": "jardin",
+    "hace": "Todo lo que tengas sembrado en tu Jardín madura en ese momento.",
+    "colores": ["#8a9a3b", "#ffffff", "#c9a227"]
+  },
+  "fanfarria": {
+    "nombre": "Fanfarria",
+    "clase": "esencia",
+    "dura": 0,
+    "pide": "",
+    "aqui": "duelo",
+    "hace": "Hoy cobras una victoria más en el Duelo de tesoros, sin pasarte de tu tope diario.",
+    "colores": ["#ffcf4a", "#3a6fd8", "#ffffff"]
+  },
+  "arena": {
+    "nombre": "Arena Quieta",
+    "clase": "remedio",
+    "dura": 24,
+    "pide": "mitpet",
+    "aqui": "criatura",
+    "hace": "El tiempo se detiene para un Mitpet: ninguna de sus barras baja durante 24 horas.",
+    "colores": ["#5fd0c5", "#e8c069", "#b5742a"]
+  },
+  "genio": {
+    "nombre": "Genio Prestado",
+    "clase": "filtro",
+    "dura": 24,
+    "pide": "talento",
+    "aqui": "juegos",
+    "hace": "Por un día, un Mitpet toma prestado otro talento: eliges uno de los seis.",
+    "colores": ["#8a63d8", "#3cc9bd", "#e3b23c"]
+  },
+  "rumbo": {
+    "nombre": "Rumbo Cierto",
+    "clase": "tonico",
+    "dura": "uso",
+    "pide": "",
+    "aqui": "expediciones",
+    "hace": "La próxima expedición trae seguro un objeto de colección que no se vende.",
+    "colores": ["#e0a030", "#3cc9bd", "#fff1b8"]
+  },
+  "caravana": {
+    "nombre": "Caravana de Clientes",
+    "clase": "brebaje",
+    "dura": 0,
+    "pide": "",
+    "aqui": "mi-tienda",
+    "hace": "Los habitantes visitan tu tienda en ese momento y se llevan hasta cinco cosas con precio justo.",
+    "colores": ["#b5742a", "#e8504f", "#ffe6b8"]
+  },
+  "reflejo": {
+    "nombre": "Reflejo del Cofre",
+    "clase": "esencia",
+    "dura": 0,
+    "pide": "",
+    "aqui": "misiones",
+    "hace": "El cofre del día se abre otra vez.",
+    "colores": ["#ff8fb8", "#ffd23f", "#5fd0c5"]
+  },
+  "semilla": {
+    "nombre": "Elixir de la Semilla Dorada",
+    "clase": "elixir",
+    "dura": 168,
+    "pide": "",
+    "aqui": "jardin",
+    "hace": "Durante 7 días, cada planta de tu Jardín madura en un día en vez de dos y da una comida más.",
+    "colores": ["#ffd45e", "#3fae5a", "#8a5a24"]
+  },
+  "estrella": {
+    "nombre": "Elixir de la Estrella Guía",
+    "clase": "elixir",
+    "dura": 72,
+    "pide": "",
+    "aqui": "expediciones",
+    "hace": "Durante 3 días, cada expedición trae seguro una estampa que te falte; si ya las tienes, un objeto de colección que no se vende.",
+    "colores": ["#6ff0c0", "#5a7be8", "#ff8fd0"]
+  },
+  "corazon": {
+    "nombre": "Elixir del Corazón de Ámbar",
+    "clase": "elixir",
+    "dura": 0,
+    "pide": "mitpet",
+    "aqui": "criatura",
+    "hace": "El vínculo de un Mitpet sube al siguiente nivel. Una sola vez por Mitpet.",
+    "colores": ["#f0a030", "#b5561a", "#ffe6b8"]
+  },
+  "estandarte": {
+    "nombre": "Elixir del Estandarte Unido",
+    "clase": "elixir",
+    "dura": 24,
+    "pide": "",
+    "aqui": "juegos",
+    "hace": "Durante un día, todos tus Mitpets tienen su talento despierto y en su grado más alto.",
+    "colores": ["#3a6fd8", "#d8344b", "#ffd45e"]
+  },
+  "reloj": {
+    "nombre": "Elixir del Reloj sin Prisa",
+    "clase": "elixir",
+    "dura": 168,
+    "pide": "",
+    "aqui": "criaturas",
+    "hace": "Durante 7 días, ninguna barra de tus Mitpets baja de 70. Para cuando te vas de viaje.",
+    "colores": ["#e8c069", "#4f8f5a", "#5fd0c5"]
+  }
+}

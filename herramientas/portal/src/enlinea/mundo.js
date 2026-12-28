@@ -25,6 +25,7 @@ import { conLugar, consulta, CUAL, cuerpo, PAGINA, TIERRA, TIERRAS } from '../nu
 import { claveDelDia, zonaHoraria } from '../nucleo/tiempo.js';
 import { nombreDeComida } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
+import { vigente } from '../pociones/estado.js';
 
 export function elMundo() {
   return mundoVivo();
@@ -183,7 +184,7 @@ function arrancaElMundo() {
           if (pend) {
             return hazLoPendiente(ctx, pend);
           }
-          return famaEnElServidor(ctx);
+          return mandaElTonico(ctx).then(() => famaEnElServidor(ctx));
         });
     })
     .catch(error => {
@@ -236,6 +237,25 @@ function traePremio(accion) {
     return cruzaNivel(accion[1].split('-')[0], 15);
   }
   return true;
+}
+
+/* «Capa al Viento» y «Eclipse Dorado» cambian la fama, y la fama la lleva el servidor: se le avisa una vez de cada una. */
+function mandaElTonico(ctx) {
+  const tonico = vigente('capa') || vigente('eclipse');
+  if (!tonico || tonico.anotado) return Promise.resolve();
+  return subeLaPartida(ctx)
+    .then(() =>
+      llamaAlServidor(ctx, 'mundo_accion', {
+        p_accion: 'pocion',
+        p_arg: tonico.t ? `${tonico.p}:${tonico.t}` : tonico.p,
+        p_tz: zonaHoraria(),
+      }),
+    )
+    .then(respuesta => {
+      aplicaLoDelServidor(ctx, respuesta);
+      tonico.anotado = 1;
+      guardaLaPartida();
+    });
 }
 
 function famaEnElServidor(ctx) {

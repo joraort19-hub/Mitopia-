@@ -72,7 +72,7 @@ import {
   tomaUnPedazo,
 } from './paginas/diarias.js';
 import { usaLaPieza } from './paginas/jardin-piezas.js';
-import { cosecha, siembra } from './paginas/jardin.js';
+import { abonaConPosos, cosecha, siembra } from './paginas/jardin.js';
 import {
   mandaAviso,
   mandaBazar,
@@ -84,11 +84,19 @@ import {
   mandaRegalo,
 } from './paginas/mando.js';
 import { anotaElSabor, anotaLoCocinado, anotaLoComprado } from './paginas/misiones.js';
+import { llenaUnFrasco } from './pociones/aguas.js';
+import { usaLaPocion } from './pociones/usa.js';
 import { daMeGusta, firma, guardaLosRecados, visitaAUnVecino } from './paginas/vecinos.js';
 
 export const ACCIONES = {
   salir: {
     hace: saleDeLaCuenta,
+  },
+  pocion: {
+    hace: usaLaPocion,
+  },
+  agua: {
+    hace: llenaUnFrasco,
   },
   adoptar: {
     hace: adopta,
@@ -222,6 +230,9 @@ export const ACCIONES = {
   },
   jardin_usa: {
     hace: usaLaPieza,
+  },
+  jardin_posos: {
+    hace: abonaConPosos,
   },
   cocinar: {
     hace: cocina,

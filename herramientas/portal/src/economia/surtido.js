@@ -11,6 +11,7 @@ import { claveDelDia, claveDeTurno } from '../nucleo/tiempo.js';
 import { vacioDibujado } from '../nucleo/vacios.js';
 import { icono, nivelPorNombre, pedazoDe, rarezaDe } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
+import { vigente } from '../pociones/estado.js';
 import { libro, origenDe } from './libro.js';
 import { tarjetaDeObjeto } from './tarjetas.js';
 
@@ -34,6 +35,45 @@ export function piezasEnVenta(tienda, id, tipo) {
   return surtido.reglas.piezas(tienda, tipo, id);
 }
 
+/* «Reparto Nocturno»: esa tienda se surte en este momento. Vale hasta el próximo reabastecimiento, y lo que ya se le
+   había comprado no cuenta. */
+const SURTIDA = 'surtida';
+
+function seSurtioDeNuevo(tienda) {
+  const hoy = partida && partida.clasico.compras[claveDeTurno()];
+  return !!hoy && !!hoy[`${tienda}|${SURTIDA}`];
+}
+
+export function surteDeNuevo(tienda) {
+  const compras = partida.clasico.compras;
+  const turno = (compras[claveDeTurno()] = compras[claveDeTurno()] || {});
+  Object.keys(turno)
+    .filter(clave => clave.startsWith(`${tienda}|`))
+    .forEach(clave => delete turno[clave]);
+  turno[`${tienda}|${SURTIDA}`] = 1;
+}
+
+/* «Pásele, Marchante»: la próxima compra de comida, a mitad de precio, con una rebaja de hasta esto. */
+const REBAJA_A_LO_MAS = 10000;
+
+export function precioDeHoy(tipo, id) {
+  const precio = surtido.reglas.precio(tipo, id);
+  return tipo === 'com' && vigente('marchante') ? precio - Math.min(REBAJA_A_LO_MAS, Math.floor(precio / 2)) : precio;
+}
+
+/* «Ojo de Kiko»: [el día de la próxima visita de la caravana, los tesoros que trae]. Null si no hay días de Bazar. */
+export function loQueTraeraKiko() {
+  const [clave] = surtido.reglas.claves().filter(cual => surtido.reglas.tienda(cual).caravana);
+  const { bazarDias } = ajustesDelSitio();
+  const dia = new Date();
+  for (let faltan = 1; faltan <= 7; faltan++) {
+    dia.setDate(dia.getDate() + 1);
+    if (bazarDias.includes(dia.getDay()))
+      return [new Date(dia), surtido.reglas.delDia(clave, claveDelDia(dia)).leyenda];
+  }
+  return null;
+}
+
 export function hayBazar() {
   return ajustesDelSitio().bazarDias.indexOf(new Date().getDay()) >= 0;
 }
@@ -42,7 +82,7 @@ export function hayBazar() {
    La tabla (MDAT.surtido) la arma herramientas/surtido: { giros: { giro: [tipo, nombre] }, tiendas: { clave: { nombre,
    tierra, tendero, pagina, forma, vende: { giro: "id id id" }, juego } } }. Tipos: com, acc y pin.
    De los accesorios, los de fuente «t:…» rotan cada día y los de fuente «z» son legendarios; los demás están siempre.
-   `mundo`: { tabla, catalogo(), tierra(id), azar(semilla), dia(), turno(), bazarAbierto(), comprado(tienda, id) }. */
+   `mundo`: { tabla, catalogo(), tierra(id), azar(semilla), dia(), turno(tienda), bazarAbierto(), comprado(tienda, id) }. */
 export function surtidoDe(mundo) {
   const PIEZAS = {
     com: 12,
@@ -122,18 +162,22 @@ export function surtidoDe(mundo) {
     return ids.filter(id => salen[id]);
   }
 
-  /* Lo que hay hoy: { cerrado, giros: [{ giro, nombre, tipo, ids }], leyenda: [ids], otroDia: [ids que hoy no llegaron] }.
-     Se calcula una vez por tienda y día. */
+  /* Lo que hay hoy: { cerrado, giros: [{ giro, nombre, tipo, ids }], leyenda: [ids], otroDia: [ids que hoy no llegaron] }. */
   function hoy(clave) {
-    const esLaCaravana = !!tiendas[clave].caravana;
-    const llave = `${clave}|${mundo.dia()}`;
-    if (esLaCaravana && !mundo.bazarAbierto())
+    if (tiendas[clave].caravana && !mundo.bazarAbierto())
       return {
         cerrado: true,
         giros: [],
         leyenda: [],
         otroDia: [],
       };
+    return delDiaQueSea(clave, mundo.dia());
+  }
+
+  /* Lo que una tienda abierta tiene ese día. Se calcula una vez por tienda y día. */
+  function delDiaQueSea(clave, dia) {
+    const esLaCaravana = !!tiendas[clave].caravana;
+    const llave = `${clave}|${dia}`;
     if (delDia[llave]) return delDia[llave];
     const rotan = [];
     const leyendas = [];
@@ -189,7 +233,7 @@ export function surtidoDe(mundo) {
   /* Piezas que le quedan a la tienda hasta el próximo reabastecimiento. La legendaria del día nunca amanece agotada. */
   function piezas(clave, tipo, id) {
     if (!fila(tipo, id)) return 0;
-    const semilla = `${clave}|${id}|${mundo.turno()}`;
+    const semilla = `${clave}|${id}|${mundo.turno(clave)}`;
     const como = venta(tipo, id);
     const tope = PIEZAS[tipo] || PIEZAS[como];
     const llegan =
@@ -233,6 +277,7 @@ export function surtidoDe(mundo) {
     direccion: direccion,
     conTierra: conTierra,
     hoy: hoy,
+    delDia: delDiaQueSea,
     estaHoy: estaHoy,
     piezas: piezas,
     impide: impide,
@@ -285,8 +330,8 @@ export const surtido = (function () {
     dia: function () {
       return claveDelDia();
     },
-    turno: function () {
-      return claveDeTurno();
+    turno: function (tienda) {
+      return claveDeTurno() + (seSurtioDeNuevo(tienda) ? 'otra vez' : '');
     },
     bazarAbierto: hayBazar,
     comprado: function (tienda, id) {
@@ -349,7 +394,7 @@ export const surtido = (function () {
       tipo,
       id,
       clave,
-      reglas.precio(tipo, id),
+      precioDeHoy(tipo, id),
       null,
       tipo === 'acc' ? DATOS.acc[id][3] : nota || '',
     );

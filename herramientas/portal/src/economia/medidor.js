@@ -18,6 +18,7 @@ import { busca, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { partida } from '../partida/partida.js';
+import { gasta, vigente } from '../pociones/estado.js';
 import REGLAS_DEL_MEDIDOR from '../../../v268/datos/medidor.json' with { type: 'json' };
 
 /* El tope del día: los Mitopuntos que los juegos pagan en un día. Es el único lugar que lo dice: el cobro, la tira y
@@ -93,6 +94,19 @@ export function medidorCuentas(reglas) {
   };
 }
 
+/* Con «Ficha Extra», las próximas partidas del día pagan el doble. El tope no cambia: lo que no cabe, no se paga. */
+const porLaFicha = () => (vigente('ficha') ? 2 : 1);
+
+function gastaUnaFicha() {
+  const ficha = vigente('ficha');
+  if (!ficha) return '';
+  ficha.quedan--;
+  if (ficha.quedan > 0)
+    return ` Tu Ficha Extra la pagó al doble: te ${ficha.quedan > 1 ? `quedan ${ficha.quedan}` : 'queda una'}.`;
+  gasta('ficha');
+  return ' Tu Ficha Extra la pagó al doble. Era la última.';
+}
+
 /* El medidor en las páginas: lo cobra al terminar una partida y lo pinta en el Salón, en cada juego y en las diarias.
    El premio de toda partida pasa por `cobra`, y por ningún otro lugar, antes de medirse con el tope.
    Todo lo que lee lo lee al momento: el portal vuelve a cargar la partida antes de anotar cada juego, y el tope se
@@ -158,7 +172,7 @@ export function medidor() {
   function paraElJuego() {
     return {
       queda: ahora().queda,
-      por: porDoble('juegos'),
+      por: porDoble('juegos') * porLaFicha(),
     };
   }
   return {
@@ -184,10 +198,10 @@ export function medidor() {
        lo que pasó. */
     cobra: function (juego, puntos, premio, avisos) {
       const medidor = ahora();
-      const cuenta = medidor.cuentas.cobra(medidor.hoy, juego, premio * porDoble('juegos'));
+      const cuenta = medidor.cuentas.cobra(medidor.hoy, juego, premio * porDoble('juegos') * porLaFicha());
       partida.clasico.medidor = cuenta.hoy;
       partida.coins += cuenta.pagado;
-      avisos.push(loQuePaso(puntos, cuenta));
+      avisos.push(loQuePaso(puntos, cuenta) + (cuenta.pagado ? gastaUnaFicha() : ''));
       if (cuenta.experiencia) daExperiencia(cuenta.experiencia, avisos);
     },
     /* Página de un juego: la tira bajo el juego y la casilla «Hoy» de «Tus premios». */

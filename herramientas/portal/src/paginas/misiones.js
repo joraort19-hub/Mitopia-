@@ -6,7 +6,7 @@ import { RUEDAS, vueltasDeHoy } from '../economia/ruedas.js';
 import { surtido } from '../economia/surtido.js';
 import { apuntaElAviso } from '../nucleo/avisos.js';
 import { barraDeAvance, busca, escapa, pideCuenta, signo, todos } from '../nucleo/dom.js';
-import { azarDe, masMitopuntos, miles } from '../nucleo/numeros.js';
+import { azarDe, masMitopuntos, miles, unoDe } from '../nucleo/numeros.js';
 import { cuantasTierras, DATOS, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { comidaAlAzar, guardaEnLaMochila, icono } from '../partida/objetos.js';
@@ -417,6 +417,51 @@ function medalla(nivel, icono, tam) {
   return `<span class="medalla236 t${nivel}"${tam ? ` style="--m:${tam}px"` : ''}>${signo(icono)}</span>`;
 }
 
+const DEL_COFRE = 10000;
+
+/* Entrega lo que trae el cofre del día y dice qué comida venía. */
+function abreElCofre(comida) {
+  const trae = DATOS.com[comida] ? comida : comidaAlAzar();
+  regala(DEL_COFRE);
+  guardaEnLaMochila(trae);
+  return trae;
+}
+
+/* ---------- lo que hacen las pociones ---------- */
+export const elCofreYaSeAbrio = () => !!progreso().mis.cofre;
+
+/* «Reflejo del Cofre»: el cofre de hoy, otra vez. Dice qué traía. */
+export function abreOtraVezElCofre() {
+  const comida = abreElCofre(comidaAlAzar());
+  return `${miles(DEL_COFRE)} Mitopuntos y ${DATOS.com[comida][0]}`;
+}
+
+/* Las misiones de hoy que todavía no se cumplen: [[su lugar, lo que pide]]. */
+export function misionesPendientes() {
+  return progreso()
+    .mis.l.map(([id, meta, , hecha], lugar) => (hecha ? null : [lugar, textoDeMision(misionPorClave(id), meta)]))
+    .filter(Boolean);
+}
+
+/* Las misiones que hoy no tocaron y que todavía no están cumplidas, cada una con su meta más larga: [[misión, meta]]. */
+function otrasMisiones() {
+  const avance = progreso();
+  const { l, b } = avance.mis;
+  return MISIONES.filter(mision => !l.some(([id]) => id === mision[0]) && (!mision[6] || mision[6]()))
+    .map(mision => [mision, Math.max(...mision[4])])
+    .filter(([mision, meta]) => mision[5](b, avance) < meta);
+}
+
+export const hayOtraMision = () => otrasMisiones().length > 0;
+
+/* «Página al Vuelo»: cambia una misión por otra que hoy no estaba. Dice lo que pide la nueva. */
+export function cambiaUnaMision(lugar) {
+  const { mis } = progreso();
+  const [mision, meta] = unoDe(otrasMisiones());
+  mis.l[lugar] = [mision[0], meta, mis.l[lugar][2], 0];
+  return textoDeMision(mision, meta);
+}
+
 export function revisaElProgreso() {
   const avance = progreso();
   const hoy = claveDelDia();
@@ -465,16 +510,13 @@ export function revisaElProgreso() {
   });
   if (!mis.cofre && mis.l.length && mis.l.every(cada => cada[3])) {
     mis.cofre = 1;
-    regala(10000);
-    const comidas = mis.com && DATOS.com[mis.com] ? mis.com : comidaAlAzar();
-    guardaEnLaMochila(comidas);
-    mis.com = comidas;
+    mis.com = abreElCofre(mis.com);
     daExperiencia(10, msg);
     apuntaElAviso(
       '<span class="cofre236 abierto" aria-hidden="true"></span>',
       '¡Abriste el cofre del día!',
-      `Cumpliste las tres misiones. Dentro había ${DATOS.com[comidas][0]} (ya está en tu mochila).`,
-      masMitopuntos(10000),
+      `Cumpliste las tres misiones. Dentro había ${DATOS.com[mis.com][0]} (ya está en tu mochila).`,
+      masMitopuntos(DEL_COFRE),
     );
   }
   /* logros por niveles: bronce, plata y oro */

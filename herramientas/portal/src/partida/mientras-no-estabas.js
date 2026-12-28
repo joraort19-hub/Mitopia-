@@ -1,8 +1,9 @@
-/* Lo que pasa mientras nadie mira: las necesidades de los Mitpets bajan, el amuleto de la semana cuida las suyas y el
-   ayudante de cuerda trabaja. Se calcula al leer la partida, desde lo último guardado: si la página no llega a guardar, la
+/* Lo que pasa mientras nadie mira: las necesidades de los Mitpets bajan, el amuleto de la semana y las pociones cuidan las
+   suyas y el ayudante de cuerda trabaja. Se calcula al leer la partida, desde lo último guardado: si la página no llega a guardar, la
    próxima vez sale lo mismo. */
 import { acota } from '../nucleo/numeros.js';
 import { MINUTO } from '../nucleo/tiempo.js';
+import { loQueLoCuida } from '../pociones/proteccion.js';
 
 const BAJA_POR_MINUTO = 0.5;
 const BAJA_A_LO_MAS = 40; // por ausencia
@@ -20,19 +21,38 @@ function minutosJuntos(desde, hasta, ini, fin) {
   return Math.max(0, Math.min(hasta, fin) - Math.max(desde, ini)) / MINUTO;
 }
 
-/* Baja las necesidades de cada Mitpet. Mientras tuvo un amuleto, las que este cuida no bajaron. */
+/* Los minutos de una ausencia que cubren varios cuidados. Los que se enciman cuentan una sola vez. */
+function minutosCubiertos(desde, hasta, cuidados) {
+  let visto = desde;
+  let cuenta = 0;
+  cuidados
+    .sort((uno, otro) => uno.desde - otro.desde)
+    .forEach(cuidado => {
+      cuenta += minutosJuntos(visto, hasta, cuidado.desde, cuidado.hasta);
+      visto = Math.max(visto, cuidado.hasta);
+    });
+  return cuenta;
+}
+
+const loQueBaja = minutos => Math.min(BAJA_A_LO_MAS, Math.max(0, minutos) * BAJA_POR_MINUTO);
+
+/* Baja las necesidades de cada Mitpet. Mientras tuvo un amuleto o un remedio, las que cuidan no bajaron; y con una poción
+   que pone piso, ninguna pasó de ahí mientras duró. */
 export function pasaElTiempo(suPartida, ahora) {
   const desde = suPartida.last || ahora;
   const minutos = (ahora - desde) / MINUTO;
   if (minutos <= 0) return;
   suPartida.pets.forEach(mitpet => {
-    const amuleto = mitpet.amuleto;
-    const cuidados =
-      amuleto && suPartida.owned.includes(amuleto.id) ? minutosJuntos(desde, ahora, amuleto.desde, amuleto.hasta) : 0;
+    const { quietas, pisos } = loQueLoCuida(mitpet, suPartida);
+    const amuleto = mitpet.amuleto && suPartida.owned.includes(mitpet.amuleto.id) ? mitpet.amuleto : null;
     for (const clave in mitpet.needs) {
-      const sinCuidar = cuidados && amuleto.cuida.includes(clave) ? minutos - cuidados : minutos;
-      const baja = Math.min(BAJA_A_LO_MAS, sinCuidar * BAJA_POR_MINUTO);
-      if (baja > 0) mitpet.needs[clave] = acota(mitpet.needs[clave] - baja, NUNCA_BAJA_DE, 100);
+      const cuidados = [amuleto, quietas].filter(uno => uno && uno.cuida.includes(clave));
+      const baja = loQueBaja(minutos - minutosCubiertos(desde, ahora, cuidados));
+      const piso = Math.max(
+        NUNCA_BAJA_DE,
+        ...pisos.filter(uno => uno.hasta > desde).map(uno => uno.piso - loQueBaja((ahora - uno.hasta) / MINUTO)),
+      );
+      if (baja > 0) mitpet.needs[clave] = acota(mitpet.needs[clave] - baja, piso, 100);
     }
   });
 }

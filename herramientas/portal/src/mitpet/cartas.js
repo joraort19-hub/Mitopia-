@@ -40,12 +40,13 @@ const FRASES_DE_CARTA = {
   ],
 };
 
-function escribeUnaCarta(guardado, gap) {
+/* `vuelta` cambia lo que dice: la usa una segunda carta del mismo día (la de la poción «Carta al Viento»). */
+export function escribeUnaCarta(guardado, gap, vuelta = '') {
   const vivos = partida.pets.filter(mitpet => !estaDeViaje(mitpet));
   if (!vivos.length) {
     return;
   }
-  const azar = azarDe(`carta237${claveDelDia()}${cuentaId || ''}`);
+  const azar = azarDe(`carta237${claveDelDia()}${cuentaId || ''}${vuelta}`);
   const vivo = vivos[Math.floor(azar() * vivos.length)];
   const gustos = gustosDe(vivo);
   const tie = azar() < 0.6 ? gustos.tie : Object.keys(TIERRAS)[Math.floor(azar() * 9)];
