@@ -1,0 +1,87 @@
+/* Qué página es esta y de qué tierra, los datos del sitio (MDAT) y los nombres de los lugares. */
+export const cuerpo = document.body;
+export const PAGINA = cuerpo.dataset.pagina || '';
+export const CUAL = cuerpo.dataset.id || '';
+export let consulta = new URLSearchParams(location.search);
+
+export function cambiaLaConsulta(valor) {
+  consulta = valor;
+}
+
+export const DATOS = window.MDAT || {};
+export const TIERRAS = DATOS.tierras || {};
+export const TIERRA = PAGINA === 'isla' ? 'isla' : PAGINA === 'ciudad' && (DATOS.tierras || {})[CUAL] ? CUAL : '';
+export let estampaNueva = 0;
+
+export function anotaLaEstampaNueva(valor) {
+  estampaNueva = valor;
+}
+
+export function paginaDeTierra(tierra) {
+  if (tierra === 'isla') {
+    return 'isla.html';
+  } else {
+    return `ciudad-${tierra}.html`;
+  }
+}
+
+export function dibujoDeTierra(tierra) {
+  if (tierra === 'isla') {
+    return 'img/isla-480.webp';
+  } else {
+    return `img/ciudad-${tierra}-480.webp`;
+  }
+}
+
+export function cuantasTierras(visitas) {
+  return Object.keys(TIERRAS).filter(clave => visitas && visitas[clave]).length;
+}
+
+export function nombresDeTierras() {
+  const lista = [];
+  for (const clave in DATOS.reg) {
+    lista.push(DATOS.reg[clave][1]);
+  }
+  if (lista.length) {
+    return lista;
+  } else {
+    return ['Una visita'];
+  }
+}
+
+export function nombreDeRango(clave) {
+  const rango = (DATOS.ran || []).filter(cada => cada[0] === clave)[0];
+  if (rango) {
+    return rango[1];
+  } else {
+    return clave;
+  }
+}
+
+export const raiz = document.documentElement;
+export const QUIETO = raiz.classList.contains('quieto');
+export const DE_NOCHE = raiz.classList.contains('noche');
+
+export function sinMovimiento() {
+  return QUIETO || matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+export function archivoDeLaPagina() {
+  return location.pathname.split('/').pop() || 'index.html';
+}
+
+export function clavesDeTierras() {
+  return Object.keys(TIERRAS);
+}
+
+/* El nombre de una tierra (o del mapa del mundo, «central») dentro de una frase, por su clave:
+     conLugar("Fama en", "caldera")   «Fama en la Caldera de Engranes»
+     conLugar("de", "isla")           «del Centro de Mitopía» */
+export function conLugar(frase, tierra) {
+  return MITOPIA_VOZ.lugar(frase, tierra === 'central' ? 'Mapa del mundo' : TIERRAS[tierra] || tierra || 'Mitopía');
+}
+
+/* «el mapa del mundo», «el mapa de la Caldera de Engranes» */
+export function elMapaDe(tierra) {
+  return `el mapa ${tierra === 'central' ? 'del mundo' : conLugar('de', tierra)}`;
+}

@@ -4,7 +4,7 @@
      ?ver=com|acc|pin|pz&giro=…       los productos, un giro a la vez         ?ver=tiendas            las tiendas, por tierra
      ?ver=lugares&tierra=…            los lugares de una tierra               ?ver=tierra:<tierra>    la ficha de una tierra
      ?ver=<tipo>:<id>                 la ficha de un producto                 ?ver=lugar:<clave>      la de un lugar o tienda
-   Lo que no sabe el sitio está en biblia.datos.js; lo demás se lo presta el portal (biblia.portal.js).
+   Lo que no sabe el sitio está en biblia.datos.js; lo demás se lo presta el portal (herramientas/portal/src/publico.js).
 
    Quien quiera contar algo más en una ficha registra su apartado antes de que cargue portal.js:
      MITOPIA_BIBLIA.apartado({ id: 'pociones', titulo: 'En el caldero', para: (ficha) => ficha.clase === 'com', pinta: (ficha) => '…' });
@@ -198,7 +198,7 @@
   const SITIO_EN_EL_CUARTO = { piso: 'Va en el piso', techo: 'Cuelga del techo', repisa: 'Va en la repisa', tapete: 'Se extiende en el piso, como tapete' };
 
   /**
-   * Pinta la página en #biblia-dyn. `portal` es la puerta que arma biblia.portal.js: { consulta, escapa, numero, uno, datos (MDAT),
+   * Pinta la página en #biblia-dyn. `portal` es la puerta que arma el portal: { consulta, escapa, numero, uno, datos (MDAT),
    * piezas: { id: fila }, tiendas (las reglas del surtido), estaHoy, dibujo(tipo, id, lado), rareza(tipo, id), frase(tipo, id),
    * platillo(id), esEspecial(id), escudo(tierra, lado), tesoros: { base, maleta, duelo } }.
    */

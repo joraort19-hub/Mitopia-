@@ -94,7 +94,7 @@ partidas perfectas y que no pase de la décima parte de lo de antes.
 
 ```
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"   # 39: los cambios del paso, la noticia y la versión
-node --test pruebas/*.test.mjs                                   # 17: las cuentas del medidor
+node --test ../portal/prueba/medidor.test.mjs                    # las cuentas del medidor
 cd ../juegos3d && npm run prueba                                 # la tarjeta final del juego (medidor.test.mjs) y lo demás
 cd ../juegos3d && NODE_PATH=/opt/node-tools/node_modules node ../v268/pruebas/medidor.cjs
 ```

@@ -12,14 +12,16 @@ Qué deja este paso en el sitio:
  3. El recuadro del reto del día en el Salón de juegos (``juegos.html``), después del Gran Tablero.
  4. La Escalada en la lista de juegos del sitio (``datos.*.js``): con eso tiene rótulo en su página y sale en el
     Salón de la fama de este dispositivo, en el mundial y en el Centro de mando.
- 5. ``$escalada`` (recursos/escalada.portal.js) en portal.js: la tabla del día. Además, el Gran Tablero y la
+ 5. ``$escalada`` (herramientas/portal/src/juegos/escalada.js) en el portal: la tabla del día. Además, el Gran Tablero y la
     Escalada dejan de contar como juegos del Salón en el logro «Juega los 27 juegos» y en el resumen de la partida.
  6. ``en-linea.js``: al terminar, la escalada se manda al servidor con su registro de pisos, no con sus puntos.
 
 Las reglas del servidor están en ``supabase/v26.0-escalada.sql``. Van primero: hasta que estén aplicadas, las
 escaladas no se anotan y la tabla del día no carga (el juego sí se puede jugar).
 
-Este paso va después del de la v25.9: sus cambios a portal.js parten de los de esa versión.
+Este paso va después del de la v25.9: sus cambios al portal parten de los de esa versión.
+
+Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demás del sitio.
 """
 import html
 
@@ -58,27 +60,6 @@ EN_LA_LISTA_DE_JUEGOS: parches.Cambio = (
     'la Escalada entra a la lista de juegos, en el Centro de Mitopía',
     '"tablero":["El Gran Tablero","isla"]},"tierras":',
     '"tablero":["El Gran Tablero","isla"],"%s":[%s,"isla"]},"tierras":' % (JUEGO, parches.json_compacto(TITULO)))
-
-# ---------- portal.js ----------
-
-# El bloque con $escalada va al nivel principal de portal.js, justo antes de esta línea (igual que $talentos).
-ANCLA_EN_EL_PORTAL = 'window.MITOPIA_CLASICA={retrato:be,'
-
-CAMBIOS_EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
-    ('página de un juego: la tabla del día de la Escalada, con cuenta o de visita',
-     'if(a){if(!x){$visita().juego(a,e);return}$talentos().juego(e);',
-     'if(a){$escalada().pagina(e);if(!x){$visita().juego(a,e);return}$talentos().juego(e);'),
-    # Cada juego da 3 partidas con premio al día: eran 27 juegos (81) y con la Escalada son 28 (84).
-    ('diarias: la Escalada también da partidas con premio',
-     'o>=81,o+"/81 partidas con premio"',
-     'o>=84,o+"/84 partidas con premio"'),
-    ('logros: el Gran Tablero y la Escalada no cuentan como juegos del Salón',
-     'n=Object.keys(a.records||{}).length;return[["Primer hogar"',
-     'n=$juegosDelSalonCon(a.records);return[["Primer hogar"'),
-    ('resumen de la partida: «récord en N de 27 juegos» cuenta solo los del Salón',
-     'var i=Object.keys(e.records||{}).length;i&&r.push("Llevas récord en <b>"',
-     'var i=$juegosDelSalonCon(e.records);i&&r.push("Llevas récord en <b>"'),
-)
 
 # ---------- en-linea.js ----------
 
@@ -127,13 +108,6 @@ def pon_el_recuadro_del_salon(salon: str, recuadro: str) -> str:
     return parches.reemplaza(salon, DESPUES_DEL_RECUADRO, recuadro.strip('\n') + DESPUES_DEL_RECUADRO)
 
 
-# ---------- portal.js ----------
-
-def cambia_el_portal(portal: str) -> str:
-    portal = parches.pon_bloque_antes(portal, ANCLA_EN_EL_PORTAL, 'escalada260', recurso('escalada.portal.js'))
-    return parches.aplica_cambios(portal, CAMBIOS_EN_EL_PORTAL)
-
-
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
     cambiados: list[str] = []
@@ -147,7 +121,6 @@ def ejecuta(opciones) -> None:
         cambiados.append(PAGINA)
     cambia('juegos.html', lambda salon: pon_el_recuadro_del_salon(salon, recurso('salon.html')))
     cambia(sitio.unico('datos.[0-9a-f]*.js'), lambda datos: parches.aplica_cambios(datos, (EN_LA_LISTA_DE_JUEGOS,)))
-    cambia('portal.js', cambia_el_portal)
     cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(hoja, 'escalada260', recurso('escalada.css')))
     cambia('en-linea.js', lambda guion: parches.aplica_cambios(guion, CAMBIOS_EN_LINEA))
 

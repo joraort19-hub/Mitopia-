@@ -3,7 +3,7 @@
 Qué deja este paso en el sitio:
  1. ``privacidad.html``, ``terminos.html`` y ``familias.html``: salen de acerca.html, que hace de molde, con el
     contenido de ``recursos/`` y los datos de ``datos/responsable.json``. Comparten la hoja ``confianza.css``.
- 2. portal.js: las tres se leen sin cuenta.
+ 2. El portal: las tres se leen sin cuenta.
  3. marco.*.js: los enlaces del pie y del menú Ayuda, y el renglón de derechos, que decía que todo se guarda «solo en
     este dispositivo».
  4. Los textos que contaban otra cosa: Acerca de, Entrar, Ayuda y el retoque que en-linea.js les hacía al vuelo.
@@ -11,6 +11,8 @@ Qué deja este paso en el sitio:
  6. pieles.css: con «Alto contraste», los botones de color y los textos de noche se leen, también en estas páginas.
 
 No hay dibujos nuevos: los iconos y la cara de Don Sabio ya estaban en el sitio.
+
+Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demás del sitio.
 """
 from typing import NamedTuple
 
@@ -46,10 +48,6 @@ PAGINAS = (
            'mitopia para familias mamas papas padres madres tutores seguridad edad anuncios cuidado'),
 )
 
-EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
-    ('páginas que se ven sin cuenta', 'Ca={portada:1,entrar:1,ayuda:1,reglamento:1,',
-     'Ca={portada:1,entrar:1,ayuda:1,reglamento:1,privacidad:1,terminos:1,familias:1,'),
-)
 EN_EL_MARCO: tuple[parches.Cambio, ...] = (
     ('el menú Ayuda', r'<i class=\"ic ic-arbol\" aria-hidden=\"true\"></i>Reglamento</a></section>',
      r'<i class=\"ic ic-arbol\" aria-hidden=\"true\"></i>Reglamento</a>'
@@ -140,7 +138,6 @@ def ejecuta(opciones) -> None:
         sitio.cambia(sitio.unico('catalogo.*.js'),
                      lambda guion, pagina=pagina: catalogo.con_pagina(guion, pagina.archivo, pagina.titulo, pagina.palabras))
     mapa_del_sitio.al_dia(sitio)
-    sitio.cambia('portal.js', lambda texto: parches.aplica_cambios(texto, EN_EL_PORTAL))
     sitio.cambia(sitio.unico('marco.*.js'), lambda texto: parches.aplica_cambios(texto, EN_EL_MARCO))
     sitio.cambia('en-linea.js', sin_el_retoque)
     sitio.cambia('entrar.html', en_entrar)

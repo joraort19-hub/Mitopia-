@@ -5,9 +5,11 @@ Qué deja este paso en el sitio:
     ``novedades.html``. Las tres las arma ``pasos/heraldo.py`` (herramientas/paquetes), que también corre el cierre de
     cada versión: de aquí en adelante se ordenan solas.
  2. ``heraldo.css`` y ``heraldo-archivo.js``, que lleva los enlaces viejos (noticias.html#n26-5) a su mes.
- 3. portal.js: las páginas nuevas se leen sin cuenta. marco.*.js: el menú Comunidad y el «Historia» del pie, que llevaba a
+ 3. El portal: las páginas nuevas se leen sin cuenta. marco.*.js: el menú Comunidad y el «Historia» del pie, que llevaba a
     las noticias.
  4. El Mapa del sitio, el buscador y la portada.
+
+Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demás del sitio.
 """
 from comun import catalogo, parches
 from comun.sitio import Sitio
@@ -26,9 +28,6 @@ _ABRE_EL_ARCHIVO, _CIERRA_EL_ARCHIVO = '<div class="caja"><h2>Archivo de version
 _TIRA = ('<a href="noticias.html" aria-current="page">El Heraldo</a>%s<a href="jugadores.html">Mundo en línea</a>'
          '<a href="plaza.html">Plaza en vivo</a>')
 
-EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
-    ('páginas que se ven sin cuenta', 'especies:1,noticias:1,', 'especies:1,noticias:1,heraldo:1,novedades:1,'),
-)
 EN_EL_MARCO: tuple[parches.Cambio, ...] = (
     ('el pie', r'<a href=\"noticias.html\">Historia</a><br>', r'<a href=\"novedades.html\">Qué hay de nuevo</a><br>'),
     ('el menú Comunidad', r'El Heraldo</a><a href=\"visitas.html\">',
@@ -73,7 +72,6 @@ def ejecuta(opciones) -> None:
     sitio.cambia(heraldo.NOTICIAS, en_las_noticias)
     cuantas = heraldo.al_dia(sitio)
     sitio.cambia('index.html', lambda texto: parches.aplica_cambios(texto, EN_LA_PORTADA))
-    sitio.cambia('portal.js', lambda texto: parches.aplica_cambios(texto, EN_EL_PORTAL))
     sitio.cambia(sitio.unico('marco.*.js'), lambda texto: parches.aplica_cambios(texto, EN_EL_MARCO))
     sitio.cambia(sitio.unico('catalogo.*.js'), lambda guion: catalogo.con_pagina(guion, heraldo.NOVEDADES, TITULO, PALABRAS))
     sitio.cambia(sitio.unico('datos.[0-9a-f]*.js'),

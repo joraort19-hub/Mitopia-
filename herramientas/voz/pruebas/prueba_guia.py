@@ -10,7 +10,8 @@ from comun.sitio import Sitio
 
 import cambios
 from cambios import dato, revisa
-from cambios.textos import APARTE, DEL_SITIO
+from cambios.revisa import APARTE
+from cambios.textos import DEL_SITIO
 from reglas import guia
 from reglas.textos import CLAVE, de_guion, de_html, del_archivo
 

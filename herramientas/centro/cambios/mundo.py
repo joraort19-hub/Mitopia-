@@ -54,19 +54,6 @@ EN_LOS_PERFILES: tuple[parches.Cambio, ...] = (
      '    N.respeta("regalos", f, [f], "Los que ya te mandaron siguen en tu buzón.");\n'
      '    N.respeta("congelado", f, [f], "");\n'),
 )
-EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
-    ('el chat de los clubes respeta el silencio',
-     'o.className="chat-msg"+(mal?" mal":"")};\n  var pinta=function(ms){',
-     'o.className="chat-msg"+(mal?" mal":"")};\n'
-     '  NB().respeta("silencio",F,[F],"Por ahora nadie puede escribir, pero puedes leer y seguir jugando.");\n'
-     '  var pinta=function(ms){'),
-    ('los trueques: su nota respeta el silencio y se pueden poner en pausa',
-     '      var tf=p(".tq-form",e);tf&&tf.addEventListener("submit",',
-     '      var tf=p(".tq-form",e),tn=tf&&p(".tq-nota",tf).closest("p");\n'
-     '      if(tf){ctx.n.respeta("silencio",tn,[tn],"Los trueques sí se pueden proponer, sin nota.");'
-     'ctx.n.respeta("trueques",tf,[tf],"Los que ya están esperando no se pierden.");ctx.n.respeta("congelado",tf,[tf],"")}\n'
-     '      tf&&tf.addEventListener("submit",'),
-)
 
 
 def configura(argumentos) -> None:
@@ -92,6 +79,6 @@ def ejecuta(opciones) -> None:
     sitio.escribe('mundo.js', recurso('mundo.js'))
     sitio.cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(hoja, BLOQUE, recurso('mundo.portal.css')))
     sitio.cambia(sitio.unico('datos.[0-9a-f]*.js'), con_las_tiendas)
-    for guion, cambios in (('plaza.js', EN_LA_PLAZA), ('jugadores.js', EN_LOS_PERFILES), ('portal.js', EN_EL_PORTAL)):
+    for guion, cambios in (('plaza.js', EN_LA_PLAZA), ('jugadores.js', EN_LOS_PERFILES)):
         sitio.cambia(guion, lambda texto, cambios=cambios: parches.aplica_cambios(texto, cambios))
     print('mundo: avisos, premio doble, destacados, cierres y mantenimiento')

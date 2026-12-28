@@ -106,7 +106,7 @@ sellos contaban como joyas. Mirando sus vecinas apareciÃ³ media ala borrada en Â
 
 ```
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"      # las reglas, las tablas, los pasos y el revisor
-node --test pruebas/biblia.test.mjs pruebas/reglas.test.mjs        # lo que responde la Biblia y lo que hay hoy en cada tienda
+node --test pruebas/biblia.test.mjs                                # lo que responde la Biblia
 NODE_PATH=/opt/node-tools/node_modules node pruebas/tiendas.cjs    # las 44 tiendas, en computadora y celular
 NODE_PATH=/opt/node-tools/node_modules node pruebas/biblia.cjs     # las 928 fichas, una por una
 ```

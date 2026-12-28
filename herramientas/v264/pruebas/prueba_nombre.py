@@ -3,6 +3,7 @@ import argparse
 import collections
 import glob
 import os
+import shutil
 import tempfile
 import unittest
 
@@ -84,6 +85,7 @@ def sitio_de_muestra(carpeta: str) -> Sitio:
     textos['mapa.html'] += '<a href="ciudad-draco.html">Isla Draco</a>\n'
     textos['portal.%s.css' % HUELLA_DE_MUESTRA] = '.titulo-pag{display:grid}\n'
     sitio = Sitio(carpeta)
+    shutil.copy(SITIO.ruta('portal.js'), carpeta)                  # el portal llega ya compilado: el paso solo lo revisa
     for archivo, texto in textos.items():
         sitio.escribe(archivo, texto)
     sitio.carpeta('img')

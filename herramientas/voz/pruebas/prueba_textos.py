@@ -10,7 +10,8 @@ import unittest
 from comun.sitio import Sitio
 
 import cambios
-from cambios.textos import APARTE, DEL_SITIO
+from cambios.revisa import APARTE
+from cambios.textos import DEL_SITIO
 from reglas.textos import ATRIBUTOS, CLAVE, LETRERO, de_guion, de_html
 
 RAIZ_DEL_SITIO = os.path.dirname(os.path.dirname(cambios.CARPETA))

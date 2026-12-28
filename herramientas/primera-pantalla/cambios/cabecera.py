@@ -8,7 +8,7 @@ Qué se cambia, solo en pantallas angostas (hasta 820 px):
  1. Fuera de la portada el estandarte es una franja delgada: la misma ilustración que cada tema ya trae para
     pantallas anchas. La portada conserva su estandarte grande.
  2. Los ocho menús, el buscador y la cuenta pasan al botón «Menú» de la barra de abajo, que ahora abre una hoja con
-    las secciones plegadas (``$menuCompleto``, recursos/cabecera.portal.js).
+    las secciones plegadas (``$menuCompleto``, herramientas/portal/src/marco/menus.js).
  3. La barra de abajo sale también de visita y deja encendida la pestaña de donde estás (``$barraDeAbajo``).
 
 En pantallas anchas no cambia nada: el listón de menús sigue arriba.
@@ -16,24 +16,9 @@ En pantallas anchas no cambia nada: el listón de menús sigue arriba.
 from comun import parches
 from comun.sitio import Sitio
 
-from cambios import ANCLA_EN_EL_PORTAL, recurso
+from cambios import recurso
 
 BLOQUE = 'cabecera'
-
-CAMBIOS_EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
-    ('la barra de abajo y su menú pasan a $barraDeAbajo',
-     'function Ar(){if(!(!x||p("#abajo")||/juego-/.test(location.pathname)||_==="entrar")){var a=[["index.html","isla",'
-     '"Inicio"],["criatura.html","huella","Criatura"],["mochila.html","mochila","Mochila"],["mapa.html","mapa","Mapa"],'
-     '["#menu","engrane","Menú"]];U.insertAdjacentHTML("beforeend",\'<nav id="abajo" aria-label="Accesos rápidos">\'+'
-     'a.map(function(e){return\'<a href="\'+e[0]+\'"\'+(e[0]==="#menu"?\' id="abre-menu" role="button"\':"")+">"+N(e[1],"g")+'
-     '"<span>"+e[2]+"</span></a>"}).join("")+"</nav>"),p("#abre-menu").addEventListener("click",function(e){'
-     'e.preventDefault();var t=p("#menu-total");if(t){t.remove();return}var n=p("#tira");t=z.createElement("div"),'
-     't.id="menu-total",t.setAttribute("role","dialog"),t.setAttribute("aria-label","Menú"),t.innerHTML=\'<button '
-     'type="button" class="chico gris" id="cierra-menu">Cerrar</button>\'+O(".mega",n).map(function(r,o){return'
-     '"<section><h3>"+b(O(":scope > div > button",n)[o].textContent)+"</h3>"+r.innerHTML+"</section>"}).join(""),'
-     'U.appendChild(t),p("#cierra-menu").addEventListener("click",function(){t.remove()}),p("#cierra-menu").focus()})}}',
-     'function Ar(){$barraDeAbajo()}'),
-)
 
 # La hoja del menú completo de antes: una lista larga con todas las secciones abiertas.
 ESTILOS_DE_ANTES = (
@@ -50,11 +35,6 @@ def configura(argumentos) -> None:
     """Este paso no tiene opciones propias."""
 
 
-def cambia_el_portal(portal: str) -> str:
-    portal = parches.pon_bloque_antes(portal, ANCLA_EN_EL_PORTAL, BLOQUE, recurso('cabecera.portal.js'))
-    return parches.aplica_cambios(portal, CAMBIOS_EN_EL_PORTAL)
-
-
 def cambia_la_hoja(hoja: str) -> str:
     for regla in ESTILOS_DE_ANTES:
         hoja = parches.quita(hoja, regla)
@@ -63,7 +43,6 @@ def cambia_la_hoja(hoja: str) -> str:
 
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
-    sitio.cambia('portal.js', cambia_el_portal)
     sitio.cambia(sitio.unico('portal.*.css'), cambia_la_hoja)
     sitio.cambia('pieles.css', lambda hoja: parches.pon_bloque(hoja, BLOQUE, recurso('cabecera.pieles.css')))
     print('cabecera: listo')

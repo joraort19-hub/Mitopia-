@@ -19,12 +19,12 @@ import html
 import re
 
 from comun import catalogo, parches
+from comun.productos import ACCESORIO
 from comun.sitio import Sitio
 from comun.texto import sin_acentos
 from pasos import mapa_del_sitio, paginas
 
 from cambios import dato, recurso, reparto_de_hoy
-from reglas.catalogo import ACCESORIO
 from reglas.tabla import tabla_del_sitio
 
 HUECO = '<div id="surtido-dyn"></div>'
@@ -70,7 +70,7 @@ def configura(argumentos) -> None:
 # ---------------------------------------------------------------- las direcciones de las tiendas
 
 class Direcciones:
-    """A dónde lleva cada tienda y qué dice su letrero. Es lo mismo que ``direccion`` en recursos/surtido.reglas.js."""
+    """A dónde lleva cada tienda y qué dice su letrero. Es lo mismo que ``direccion`` en portal/src/economia/surtido.js."""
 
     def __init__(self, tiendas: dict):
         self.tiendas = tiendas

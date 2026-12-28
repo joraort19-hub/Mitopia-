@@ -21,7 +21,6 @@ pruebas/          prueba_*.py (de unidad), v256_prueba.py (con Chrome) y v256_nu
 
 ```
 python3 -I aplica.py menus       # desplegables: un toque abre y se queda; otro toque elige; tocar fuera cierra
-python3 -I aplica.py mochila     # Tu comida, Tu mochila, Pinceles mágicos, Accesorios
 python3 -I aplica.py lugares     # sin clima ni noche en mapas y lugares
 python3 -I aplica.py celular     # acomodo en pantallas angostas
 python3 -I aplica.py nube        # la partida de la nube se baja sola
@@ -36,7 +35,7 @@ Partiendo de la v25.5, correrlos en ese orden da exactamente los archivos de la 
 
 | Pedido | Qué pasaba | Qué se hizo |
 |---|---|---|
-| Menús desplegables | La hoja de estilo abría el panel con `:hover` y `:focus-within`. En una pantalla táctil eso ocurre a medio toque: el panel aparecía bajo el dedo y el mismo toque elegía una opción | Los menús se abren y cierran solo con toque o clic (`$menus`, recursos/menus.portal.js). En el celular las ocho secciones se ven en dos filas, el panel cuelga del listón sobre un telón y cada opción lleva su insignia «NUEVO» debajo del texto. Con ratón y pantalla ancha siguen asomándose al pasar por encima |
+| Menús desplegables | La hoja de estilo abría el panel con `:hover` y `:focus-within`. En una pantalla táctil eso ocurre a medio toque: el panel aparecía bajo el dedo y el mismo toque elegía una opción | Los menús se abren y cierran solo con toque o clic (`$menus`, herramientas/portal/src/marco/menus.js). En el celular las ocho secciones se ven en dos filas, el panel cuelga del listón sobre un telón y cada opción lleva su insignia «NUEVO» debajo del texto. Con ratón y pantalla ancha siguen asomándose al pasar por encima |
 | Mochila | «Tu mochila» se ponía antes que la comida | Va después; el recuadro de la comida se llama «Tu comida» |
 | Clima y noche | De noche los mapas se oscurecían con un filtro, la Isla cambiaba a su dibujo nocturno y caían lluvia o niebla según el «clima del día» | Las ilustraciones se ven igual a cualquier hora. Se quitó el clima del día entero. Quedan las estaciones del año y el tema oscuro de la interfaz, que ya no toca los dibujos |
 | Revisión en celular | La barra del jugador medía dos renglones y era transparente con un tema puesto; abajo se encimaban la criatura, el aviso «en línea» y el botón «Ambiente»; «Ir a» ocupaba hasta siete filas | Barra de un renglón y opaca, criatura a la derecha, aviso «en línea» recogido en un botón, «Ambiente» bajo el mapa, «Ir a» en un renglón que se desliza, botones más altos para el dedo |

@@ -68,7 +68,7 @@ Correr un paso dos veces deja lo mismo que correrlo una. **El servidor no cambia
 
 ```
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"     # de unidad (desde esta carpeta)
-node --test pruebas/*.test.mjs                                     # las reglas de lo que guarda el portal
+node --test ../portal/prueba/aventura.test.mjs                     # las reglas de lo que guarda el portal
 node pruebas/aventura.cjs [tierra…]                                # las páginas en Chromium
 node ../juegos3d/prueba/aventura.cjs [tierra…]                     # los niveles en el motor
 ```

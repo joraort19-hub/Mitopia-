@@ -35,7 +35,7 @@ async def main():
       chk('%d: «Foto guardada» flota a la vista y nada se mueve'%w,r['rincon'] and r['vis'] and r['y']==y[0] and abs(r['t']-y[1])<=2,(y,r))
       await pg.wait_for_timeout(7200);chk('%d: el aviso se va solo'%w,await ev('document.getElementById("aviso").hidden'))
       # acción que vuelve a la misma página: te deja donde estabas
-      await ev('(()=>{var c=MITOPIA_V244.estado();c.inv.manzana=(c.inv.manzana|0)+4;MITOPIA_V236.guarda()})()')
+      await ev('(()=>{var c=MITOPIA_PRUEBAS.partida();c.inv.manzana=(c.inv.manzana|0)+4;MITOPIA_PRUEBAS.guarda()})()')
       await ir('cocina.html')
       t0=await ev('(()=>{var b=[...document.querySelectorAll("button")].find(x=>/A la olla/.test(x.innerText));var s=b.form;s.querySelector("[name=a]").value="manzana";s.querySelector("[name=b]").value="manzana";scrollTo(0,0);var r=b.getBoundingClientRect();scrollBy(0,r.top-innerHeight*0.6);return Math.round(b.getBoundingClientRect().top)})()')
       await pg.wait_for_timeout(300)

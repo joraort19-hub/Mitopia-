@@ -409,12 +409,12 @@ class HeraldoYEncuestas(ConServidor):
         self.assertEqual(self.manda('adm_encuestas')[0]['votos'], [1, 1])
 
     def test_el_buzon_solo_recibe_opciones_fijas(self):
-        for tipo, tema in (('gusta', 'juegos'), ('falla', 'juegos'), ('mejora', 'mapa'), ('gusta', 'mapa'), ('gusta', 'plaza')):
+        for tipo, tema in (('gusta', 'juegos'), ('falla', 'juegos'), ('mejora', 'mapa'), ('gusta', 'mapa'), ('falla', 'carta')):
             self.servidor.como(self.luna, 'select buzon_enviar(%s, %s)', tipo, tema)
         self.no_deja('5 recados', self.servidor.como, self.luna, "select buzon_enviar('gusta', 'mapa')")
         self.no_deja('buzon_tema_check', self.servidor.como, self.sol, "select buzon_enviar('gusta', 'hola a todos')")
         cuentas = {fila['tema']: (fila['gusta'], fila['mejora'], fila['falla']) for fila in self.manda('adm_buzon', 30)}
-        self.assertEqual(cuentas, {'juegos': (1, 0, 1), 'mapa': (1, 1, 0), 'plaza': (1, 0, 0)})
+        self.assertEqual(cuentas, {'juegos': (1, 0, 1), 'mapa': (1, 1, 0), 'carta': (0, 0, 1)})
 
 
 class Salud(ConServidor):
@@ -439,13 +439,27 @@ class Salud(ConServidor):
         self.cuenta(['embudo:llega'], ayer)
         self.cuenta(['embudo:llega'])
         self.cuenta(['embudo:cuenta', 'embudo:adopta'], ayer)
-        self.assertEqual({p['paso']: p['n'] for p in self.manda('adm_embudo', 30)}, {'llega': 2, 'cuenta': 1, 'adopta': 1, 'juega': 0, 'regresa': 0})
-        self.assertEqual({p['paso']: p['n'] for p in self.manda('adm_embudo', 1)}, {'llega': 1, 'cuenta': 0, 'adopta': 0, 'juega': 0, 'regresa': 0})
+        self.cuenta(['embudo:mudanza1', 'embudo:mudanza7'], ayer)
+        en_un_mes, hoy = ({p['paso']: p['n'] for p in self.manda('adm_embudo', dias)} for dias in (30, 1))
+        self.assertEqual(list(en_un_mes), ['llega', 'cuenta', 'adopta', 'juega', 'regresa', 'semana', *('mudanza%d' % paso for paso in range(1, 7))])
+        self.assertEqual({paso: n for paso, n in en_un_mes.items() if n}, {'llega': 2, 'cuenta': 1, 'adopta': 1, 'mudanza1': 1})
+        self.assertEqual({paso: n for paso, n in hoy.items() if n}, {'llega': 1})
 
     def test_el_uso(self):
         self.cuenta(['juego:nado', 'lugar:mapa', 'juego:nado', 'nombre:luna', 'juego:<b>'])
         self.cuenta(['juego:nado'])
-        self.assertEqual(self.manda('adm_uso', 7), {'juego': {'nado': 2}, 'lugar': {'mapa': 1}})
+        self.cuenta(['termina:nado', 'repite:nado', 'pagina:juego-nado', 'pagina:../mando', 'pagina:'])
+        self.assertEqual(self.manda('adm_uso', 7), {'juego': {'nado': 2}, 'lugar': {'mapa': 1}, 'termina': {'nado': 1}, 'repite': {'nado': 1}, 'pagina': {'juego-nado': 1}})
+
+    def test_los_inventos_no_llenan_la_tabla(self):
+        self.servidor.raiz("insert into conteos(dia, clave, n) select mitopia_hoy(), 'pagina:inventada-' || g, 1 from generate_series(1, 900) g")
+        self.cuenta(['pagina:una-mas', 'pagina:inventada-1'])
+        self.assertEqual(self.servidor.raiz("select count(*), max(n) from conteos"), [(900, 2)])
+
+    def test_los_conteos_se_borran_a_los_400_dias(self):
+        self.servidor.raiz("insert into conteos(dia, clave, n) values (mitopia_hoy() - 401, 'juego:viejo', 5), (mitopia_hoy() - 400, 'juego:nado', 5)")
+        self.cuenta(['juego:nado'])
+        self.assertEqual(self.servidor.raiz('select clave, n from conteos order by dia'), [('juego:nado', 5), ('juego:nado', 1)])
 
     def test_las_tablas_de_conteos_no_guardan_quien(self):
         columnas = self.servidor.raiz("select table_name, string_agg(column_name, ',' order by ordinal_position) from information_schema.columns "

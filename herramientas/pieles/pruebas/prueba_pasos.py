@@ -13,18 +13,11 @@ CLAVES = re.findall(r'^    \["([a-z]+)", "', recurso('temas.pref.js'), re.M)
 PRINCIPAL = re.search(r'var PRINCIPAL = "([a-z]+)";', recurso('temas.pref.js')).group(1)
 
 
-def lo_de_antes(cambios: tuple[parches.Cambio, ...]) -> str:
-    """El texto que cada cambio exacto espera encontrar, uno por renglón."""
-    return '\n'.join(viejo for _, viejo, _ in cambios)
-
-
 class Pasos(unittest.TestCase):
     PREF = '/* antes */\n/* v23.0 · tema del portal antes de dibujar */\n(function(){try{x}catch(e){y}})();\n/* lugares */\nz\n'
-    PORTAL = ('var PIELES=[["principal","Principal","x"]];\nvar HT=1;\n'
-              + lo_de_antes(temas.CAMBIOS_EN_EL_PORTAL))
 
     def test_cada_cambio_se_puede_correr_dos_veces(self):
-        for archivo, cambia, texto in (('pref.js', temas.cambia_pref, self.PREF), ('portal.js', temas.cambia_portal, self.PORTAL),
+        for archivo, cambia, texto in (('pref.js', temas.cambia_pref, self.PREF),
                                        ('pieles.css', temas.cambia_pieles, 'a{}\nhtml[data-piel=principal]{--p-r:7;\n --p-b1:#fff}\nb{}\n')):
             with self.subTest(archivo):
                 una_vez = cambia(texto)
@@ -42,9 +35,8 @@ class Pasos(unittest.TestCase):
         self.assertEqual(temas.cambia_pieles('a{}\nhtml[data-piel=principal]{--p-r:7}\nb{}\n'), 'a{}\nb{}\n')
 
     def test_si_falta_el_texto_de_partida_dice_que_cambio_fue(self):
-        for cambios in (temas.CAMBIOS_EN_EL_PORTAL, temas.CAMBIOS_EN_EL_MANDO):
-            with self.assertRaisesRegex(parches.ParcheNoAplica, re.escape(cambios[0][0])):
-                parches.aplica_cambios('otra cosa', cambios)
+        with self.assertRaisesRegex(parches.ParcheNoAplica, re.escape(temas.CAMBIOS_EN_EL_MANDO[0][0])):
+            parches.aplica_cambios('otra cosa', temas.CAMBIOS_EN_EL_MANDO)
 
 
 class EnElSitio(unittest.TestCase):

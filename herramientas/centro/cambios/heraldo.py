@@ -23,6 +23,8 @@ def configura(argumentos) -> None:
 
 
 def con_su_guion(pagina: str) -> str:
+    if GUION_DEL_HERALDO in pagina:
+        return pagina
     return parches.reemplaza(pagina, GUION_DEL_PORTAL, GUION_DEL_PORTAL + GUION_DEL_HERALDO)
 
 

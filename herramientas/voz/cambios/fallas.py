@@ -22,13 +22,6 @@ from cambios import CARPETA, recurso
 BALDOSA, CARPETA_DE_LA_BALDOSA = 'baldosa-fiestas.webp', 'img/web'          # la hace dibujos.py
 SOBRA = 'qrcode-*.whl'
 
-EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
-    ('el saludo de una tienda nueva', 'b(e.saludo||"¡Bienvenida a mi tienda! Pásale a ver.")', 'b(e.saludo||"¡Hola! Qué gusto verte en mi tienda. Pásale a ver.")'),
-    ('el color de lo Muy raro', '/Súper|Mega|Ultra|Mágico/.test(a)?3:/Raro|Muy raro/.test(a)?2:', '/Muy raro|Súper|Mega|Ultra|Mágico/.test(a)?3:/Raro/.test(a)?2:'),
-    ('el nombre de la rareza llega a la tarjeta', 'function brilla(n){', 'function brilla(n,nombre){'),
-    ('y es el que se lee', """'">'+RZN[n]+"</span>");""", """'">'+(nombre||RZN[n])+"</span>");"""),
-    ('el de un accesorio', 'try{brilla(rareza(t,id))}catch(e){}};\nvar wn0', 'try{brilla(rareza(t,id),t==="acc"?h.acc[id][3]:"")}catch(e){}};\nvar wn0'),
-)
 NOMBRE_DE_LA_PORTADA = 'Mitopía · Mundo virtual de criaturas míticas kawaii'
 _ADVIENTO = ('href="adviento.html" style="background-image:url(img/web/baldosa-adviento.webp)">'
              '<span>Calendario de adviento<small>hasta el 24 dic</small></span></a>')
@@ -62,7 +55,6 @@ def configura(argumentos) -> None:
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
     shutil.copyfile(os.path.join(CARPETA, 'recursos', 'dibujos', BALDOSA), os.path.join(sitio.carpeta(CARPETA_DE_LA_BALDOSA), BALDOSA))
-    sitio.cambia('portal.js', lambda portal: parches.aplica_cambios(portal, EN_EL_PORTAL))
     sitio.cambia('index.html', lambda portada: parches.aplica_cambios(portada, EN_LA_PORTADA))
     sitio.cambia('especies.html', con_la_cuenta_de_fichas)
     sitio.cambia('pref.js', lambda pref: parches.pon_bloque_antes(pref, '/* lugares */', 'temporada', recurso('temporada.pref.js')))

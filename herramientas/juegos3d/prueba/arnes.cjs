@@ -36,17 +36,17 @@ const DEL_NAVEGADOR = /^AbortError: Transition was skipped/;
 
 /**
  * Contesta cada petición con el archivo del sitio; `compilado` reemplaza la carpeta juegos3d/ (para probar sin publicar)
- * y `retoca` cambia el texto de un archivo antes de servirlo.
+ * y `retoca` cambia el texto de un archivo antes de servirlo (puede devolver una promesa).
  */
 function sirve(compilado, retoca) {
-  return (ruta) => {
+  return async (ruta) => {
     const relativa = decodeURIComponent(ruta.request().url().split('?')[0].slice(ORIGEN.length + 1));
     const enCompilado = compilado && relativa.startsWith('juegos3d/');
     const archivo = enCompilado ? path.join(compilado, relativa.slice('juegos3d/'.length)) : path.join(SITIO, relativa);
     if (!archivo.startsWith(enCompilado ? compilado : SITIO) || !fs.existsSync(archivo) || !fs.statSync(archivo).isFile()) {
       return ruta.fulfill({ status: 404, body: '' });
     }
-    const cuerpo = retoca[relativa] ? retoca[relativa](fs.readFileSync(archivo, 'utf8')) : fs.readFileSync(archivo);
+    const cuerpo = retoca[relativa] ? await retoca[relativa](fs.readFileSync(archivo, 'utf8')) : fs.readFileSync(archivo);
     return ruta.fulfill({ status: 200, body: cuerpo, headers: { 'content-type': TIPOS[path.extname(archivo)] || 'application/octet-stream' } });
   };
 }

@@ -1,7 +1,7 @@
 """Las reglas del reparto, con un mundo chico: dos tierras, cinco tiendas y unos cuantos productos."""
 import unittest
 
-from reglas.catalogo import Producto
+from comun.productos import Producto
 from reglas.reparto import Reparto, SinLugar, Tablas
 
 LETRERO = {'nombre': '', 'tendero': '', 'lema': '', 'escena': '', 'pagina': 'puesto.html', 'forma': 'tienda'}      # lo que el reparto no mira

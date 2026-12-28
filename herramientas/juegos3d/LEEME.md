@@ -325,7 +325,7 @@ o el retrato de Monedita, en un medallón que vuela.
 
 **Lo que no decide el juego.** El juego dice cuántas estrellas dio la partida y nada más: no sabe cuáles tenía el
 jugador. Guardar las mejores, abrir los niveles y dar los Mitopuntos por cada estrella nueva es del portal
-(`../v266/recursos/aventura.portal.js`), que es quien tiene la partida guardada.
+(`herramientas/portal/src/juegos/aventura.js`), que es quien tiene la partida guardada.
 
 Para ver un nivel suelto: `juegos3d/juego.html?j=<juego>&demo&nivel=<tierra>-<número>`, por ejemplo
 `?j=vuelohada&demo&nivel=isla-1`. Para afinar las estrellas de un nivel se corre

@@ -7,7 +7,7 @@ a correr este paso basta: en el sitio el número lo dice un solo lugar, ``$topeD
 lo traen escrito.
 
 Qué deja este paso en el sitio:
- 1. portal.js: ``$topeDelDia``, ``$medidor`` y sus cuentas (recursos/medidor.portal.js); la página de un juego cobra
+ 1. El portal: ``$topeDelDia``, ``$medidor`` y sus cuentas (portal/src/economia/medidor.js); la página de un juego cobra
     el premio con él, le dice al juego cuánto queda y lo pinta; el Salón y las diarias lo muestran.
  2. La tira del medidor (recursos/tira.html) en el Salón de juegos y bajo el recuadro de cada juego que lo llena. El
     Gran Tablero no la lleva: su premio es el Cofre del día.
@@ -18,6 +18,8 @@ Qué deja este paso en el sitio:
 El servidor no cambia: el medidor va en la partida guardada, como los Mitopuntos.
 
 Va después de los pasos de la v26.0 y la v26.6: sus cambios parten del portal y de las páginas que dejaron.
+
+Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demás del sitio.
 """
 import re
 
@@ -25,48 +27,6 @@ from comun import parches
 from comun.sitio import Sitio
 
 from cambios import dato, recurso
-
-# ---------- portal.js ----------
-
-# El bloque con $medidor va al nivel principal de portal.js, justo antes de esta línea (igual que $escalada).
-ANCLA_EN_EL_PORTAL = 'window.MITOPIA_CLASICA={retrato:be,'
-HUECO_DE_LAS_REGLAS = '/*REGLAS_DEL_MEDIDOR*/null'
-
-CAMBIOS_EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
-    ('página de un juego: «Hoy» y la tira muestran el medidor, no las partidas con premio',
-     'var t=3,n=function(){return oe("premios")[e]|0},r=function(){wt("#premios-hoy",e==="tablero"?Tt():n()<t?'
-     '"Te quedan <b>"+(t-n())+"</b> partidas con premio.":"Ya ganaste los premios de hoy. ¡Sigue jugando por diversión!");'
-     'wt("#record",$talentos().recordDe(e))};r();',
-     'var t=$medidor(),r=function(){e==="tablero"?wt("#premios-hoy",Tt()):t.juego();wt("#record",$talentos().recordDe(e))};r();'),
-    ('el mensaje «jugar» dice cuánto le queda al medidor',
-     'musica:c.music!==!1},$talentos().alJugar(i))),s.focus()}',
-     'musica:c.music!==!1},$talentos().alJugar(i),t.alJugar())),s.focus()}'),
-    # La Poción de la fortuna se retiró en la v24.4 con el Baúl de las Curiosidades: su doble premio ya no podía pasar.
-    ('al terminar: ya no se cuentan las partidas con premio ni se busca la Poción de la fortuna',
-     'kt();var f=n(),g=Math.max(0,Math.floor(+l.puntos||0)),m=l.mitopuntos!=null?de(Math.floor(+l.mitopuntos||0),0,6e4):'
-     'de(Math.floor(+l.monedas||0)*100,0,6e4),y=[];(+(c.clasico.efectos||{}).doble||0)>Date.now()&&(m*=2,'
-     'y.push("Poción de la fortuna: Mitopuntos dobles.")),c.stats.games=(c.stats.games|0)+1;',
-     'kt();var g=Math.max(0,Math.floor(+l.puntos||0)),m=l.mitopuntos!=null?de(Math.floor(+l.mitopuntos||0),0,6e4):'
-     'de(Math.floor(+l.monedas||0)*100,0,6e4),y=[];c.stats.games=(c.stats.games|0)+1;'),
-    ('al terminar: el premio lo cobra el medidor',
-     'L&&(j[e]={p:g,t:Date.now()}),f<t&&m>0?(oe("premios")[e]=f+1,c.coins+=m,fe(6,y),y.unshift("¡Bien jugado! Hiciste "+q(g)+'
-     '" puntos y ganaste "+q(m)+" Mitopuntos.")):y.unshift(m>0?"Hiciste "+q(g)+" puntos. Hoy ya no hay premio en este juego.":'
-     '"Hiciste "+q(g)+" puntos. Esta vez no hubo premio, pero tus partidas con premio de hoy siguen completas."),L&&g>0&&',
-     'L&&(j[e]={p:g,t:Date.now()}),t.cobra(e,g,m,y),L&&g>0&&'),
-    ('al terminar: el juego recibe lo que le queda al medidor',
-     'Le(),se(y.join(" ")),r(),qe(),Wa(),ke()}}}',
-     'Le(),se(y.join(" ")),r(),t.avisa(s.contentWindow),qe(),Wa(),ke()}}}'),
-    ('Salón de juegos: el medidor y lo que cada juego pagó hoy',
-     '$talentos().salon();var a=c?c.clasico.premios[D()]||{}:{};O(".premio-juego").forEach(function(e){var t=a[e.dataset.j]|0;'
-     'e.textContent=x?t>=3?"✔ premios de hoy":3-t+" premios hoy":""})},',
-     '$talentos().salon();$medidor().salon()},'),
-    ('diarias: ya no se cuentan las partidas con premio',
-     'r=e.premios[t]||{},o=0,i=Object.keys(e.explora[t]||{}).length;for(var s in r)o+=r[s];var u=[[',
-     'i=Object.keys(e.explora[t]||{}).length,u=[['),
-    ('diarias: el renglón de los juegos es el medidor',
-     '["juegos.html","Juegos con premio","control",o>=84,o+"/84 partidas con premio"]',
-     '$medidor().diaria()'),
-)
 
 # ---------- la tira ----------
 
@@ -156,14 +116,6 @@ def pon_la_tira_bajo_el_juego(pagina: str, tira: str) -> str:
     return _FIN_DEL_RECUADRO_DEL_JUEGO.sub(lambda recuadro: recuadro.group(0) + tira, pagina)
 
 
-# ---------- portal.js ----------
-
-def cambia_el_portal(portal: str, reglas: dict) -> str:
-    modulo = parches.reemplaza(recurso('medidor.portal.js'), HUECO_DE_LAS_REGLAS, parches.json_compacto(reglas))
-    portal = parches.pon_bloque_antes(portal, ANCLA_EN_EL_PORTAL, 'medidor268', modulo)
-    return parches.aplica_cambios(portal, CAMBIOS_EN_EL_PORTAL)
-
-
 def paginas_con_medidor(sitio: Sitio) -> list[str]:
     """Las páginas de los juegos que llenan el medidor: los 27 del Salón y la Escalada."""
     return [pagina for pagina in sitio.archivos(PAGINAS_DE_JUEGO) if pagina not in SIN_MEDIDOR]
@@ -178,7 +130,6 @@ def ejecuta(opciones) -> None:
         if sitio.cambia(archivo, cambio) and archivo not in cambiados:
             cambiados.append(archivo)
 
-    cambia('portal.js', lambda portal: cambia_el_portal(portal, reglas))
     cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(hoja, 'medidor268', recurso('medidor.css')))
 
     cambia(SALON, lambda salon: pon_la_tira_en_el_salon(pon_la_frase(salon, FRASE_DEL_SALON), tira))

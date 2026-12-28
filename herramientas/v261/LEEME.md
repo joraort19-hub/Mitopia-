@@ -65,7 +65,7 @@ Quién decide qué, para que ninguna regla esté escrita dos veces:
 - **La tabla de niveles** dice cuántas estrellas pide cada nivel para abrirse y cuánto vale cada premio.
 - **El paso `aventura`** copia de esa tabla a la página lo que el portal necesita: cada parada del sendero lleva
   escrito su juego, su meta y lo que pide; el recuadro lleva los premios.
-- **El portal** (`../v266/recursos/aventura.portal.js`) guarda las mejores estrellas, abre los niveles y paga. Antes de
+- **El portal** (`herramientas/portal/src/juegos/aventura.js`) guarda las mejores estrellas, abre los niveles y paga. Antes de
   anotar una partida vuelve a leer la partida guardada, así una estrella ganada en otra pestaña no se paga dos veces.
 
 Decisiones que conviene conocer:
@@ -86,7 +86,7 @@ Decisiones que conviene conocer:
 - **El sendero va en su propia página** y no encima del mapa del Centro de Mitopía, que tiene sus edificios para tocar y su
   movimiento. El mapa de la Aventura es la misma ilustración, un poco apagada para que el camino se lea.
 - **Con una estrella por nivel no se llega al duelo:** hay que volver por más. Con dos por nivel se llega sin
-  repetir. Lo vigila `../v266/pruebas/aventura_portal.test.mjs`.
+  repetir. Lo vigila `../portal/prueba/aventura.test.mjs`.
 - **Las estrellas no van al servidor:** viajan con la partida guardada, como los récords de este dispositivo.
 
 ## Pruebas

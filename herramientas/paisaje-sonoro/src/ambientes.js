@@ -8,7 +8,7 @@
 //   fuerza      cuánto se le sube para que todos se oigan parejo, un poco abajo de la música. No sale del oído de nadie:
 //               se mide con «node muestra.cjs --ambientes», que dice qué tan fuerte se oye cada uno.
 //
-// Aquí se dice cómo suena un horno o una biblioteca. Qué página es un horno lo decide el portal (portal/paisaje.portal.js).
+// Aquí se dice cómo suena un horno o una biblioteca. Qué página es un horno lo decide el portal (herramientas/portal/src/sonido/paisaje.js).
 // Y a cada lugar se le cuela algo de su tierra (DE_LA_TIERRA): la misma biblioteca tiene burbujas en Coralina y viento en
 // Draco.
 

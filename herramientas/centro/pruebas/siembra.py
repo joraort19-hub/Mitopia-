@@ -31,8 +31,10 @@ def dos_semanas(e: Escenario, jugadores: list[str]) -> None:
         for jugador in jugadores:
             for origen, nace, gasta in (('juegos', 60_000, 0), ('ruedas', 20_000, 0), ('regalos', 9_000, 0), ('banco', 4_000, 0), ('tiendas', 5_000, 38_000), ('cuarto', 0, 12_000)):
                 renglones.append("(mitopia_hoy() - %d, '%s', '%s', %d, %d)" % (dia, jugador, origen, nace * azar.uniform(.3, 1.3), gasta * azar.uniform(.2, 1.4)))
-        for clave, n in (('embudo:llega', 20), ('embudo:cuenta', 11), ('embudo:adopta', 10), ('embudo:juega', 6), ('embudo:regresa', 3),
-                         ('juego:trineo', 14), ('juego:lava', 9), ('juego:torre', 4), ('lugar:isla', 12), ('lugar:aurora', 3), ('tienda:mercado', 8), ('tienda:bazar', 2)):
+        for clave, n in (('embudo:llega', 20), ('embudo:cuenta', 11), ('embudo:adopta', 10), ('embudo:juega', 6), ('embudo:regresa', 3), ('embudo:semana', 1),
+                         ('embudo:mudanza1', 10), ('embudo:mudanza2', 9), ('embudo:mudanza3', 4), ('embudo:mudanza4', 4), ('embudo:mudanza5', 3), ('embudo:mudanza6', 2),
+                         ('juego:trineo', 14), ('juego:lava', 9), ('juego:torre', 4), ('termina:trineo', 11), ('termina:lava', 2), ('repite:trineo', 7), ('repite:torre', 1),
+                         ('pagina:index', 30), ('pagina:juego-trineo', 14), ('pagina:mercado', 8), ('pagina:carta', 2), ('lugar:isla', 12), ('lugar:aurora', 3), ('tienda:mercado', 8), ('tienda:bazar', 2)):
             conteos.append("(mitopia_hoy() - %d, '%s', %d)" % (dia, clave, n))
     e.nube.sql('insert into economia_dia(dia, jugador, origen, nace, gasta) values %s; insert into conteos(dia, clave, n) values %s on conflict (dia, clave) do update set n = conteos.n + excluded.n; select 1' % (', '.join(renglones), ', '.join(conteos)))
     for _ in range(7):

@@ -15,7 +15,7 @@ Qué deja este paso en el sitio, por cada tierra con Aventura (``datos/senderos.
 
 Y una sola vez:
  3. El recuadro del Salón de juegos (``recursos/salon.html``), con una tarjeta por tierra (``recursos/salon-tierra.html``).
- 4. ``$aventura`` (recursos/aventura.portal.js) en portal.js, y la página de Aventura entre las que se ven sin
+ 4. ``$aventura`` (herramientas/portal/src/juegos/aventura.js) en el portal, y la página de Aventura entre las que se ven sin
     cuenta. ``$visita`` presta su criatura de muestra y su invitación a crear la cuenta.
  5. La hoja de estilo: recursos/aventura.css.
 
@@ -24,7 +24,9 @@ de su ilustración (paso ``guardianes``, que va antes que este). El servidor no 
 guardada, como los récords de este dispositivo.
 
 Nació en la v26.1 para una sola tierra y se mudó aquí al llegar a las nueve; por eso sus marcas en el sitio dicen 261.
-Va después del paso de la v26.0: sus cambios a portal.js y al Salón de juegos parten de los de esa versión.
+Va después del paso de la v26.0: sus cambios al portal y al Salón de juegos parten de los de esa versión.
+
+Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demás del sitio.
 """
 import html
 import json
@@ -54,26 +56,6 @@ ABRE_LA_ENTRADA_DEL_MAPA = '<p class="av-entrada">'
 ANTES_EN_EL_MAPA = '<p class="puesto243">'                 # el botón del puesto de la tierra, arriba del mapa
 ABRE_EL_RECUADRO_DEL_SALON = '<div class="caja destacado-aventura"'
 ANTES_EN_EL_SALON = '<p class="centro nota tal-leyenda">'   # la leyenda de los talentos, que sigue a la Escalada
-
-# ---------- portal.js ----------
-
-# El bloque con $aventura va al nivel principal de portal.js, justo antes de esta línea (igual que $escalada).
-ANCLA_EN_EL_PORTAL = 'window.MITOPIA_CLASICA={retrato:be,'
-
-CAMBIOS_EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
-    ('la página de una Aventura la atiende $aventura',
-     'M.juego=function(){var a=p("#applet"),e=A;',
-     'M.aventura=function(){$aventura().pagina(A)},M.juego=function(){var a=p("#applet"),e=A;'),
-    ('páginas que se ven sin cuenta: la Aventura',
-     'records:1,juegos:1,juego:1};function ee(){',
-     'records:1,juegos:1,juego:1,aventura:1};function ee(){'),
-    ('de visita: la criatura de muestra y la invitación sirven también en la Aventura',
-     '  return {\n    /* Página de un juego. `marco` es el recuadro donde se abre. */\n    juego: function (marco, juego) {',
-     '  return {\n    /* Para las otras páginas que se abren de visita (la Aventura, en $aventura). */\n'
-     '    invita: invita,\n    mitpet: mitpetDeMuestra,\n\n'
-     '    /* Página de un juego. `marco` es el recuadro donde se abre. */\n    juego: function (marco, juego) {'),
-)
-
 
 def configura(argumentos) -> None:
     """Este paso no tiene opciones propias."""
@@ -258,13 +240,6 @@ def pon_el_recuadro_del_salon(salon: str, recuadro: str) -> str:
     return parches.reemplaza(salon, ANTES_EN_EL_SALON, recuadro.strip('\n') + ANTES_EN_EL_SALON)
 
 
-# ---------- portal.js ----------
-
-def cambia_el_portal(portal: str) -> str:
-    portal = parches.pon_bloque_antes(portal, ANCLA_EN_EL_PORTAL, 'aventura261', recurso('aventura.portal.js'))
-    return parches.aplica_cambios(portal, CAMBIOS_EN_EL_PORTAL)
-
-
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
     aventuras, senderos = lee_las_aventuras(), dato('senderos')
@@ -290,7 +265,6 @@ def ejecuta(opciones) -> None:
 
     recuadro = llena(recurso('salon.html'), {'tarjetas': ''.join(tarjetas)})
     cambia('juegos.html', lambda salon: pon_el_recuadro_del_salon(salon, recuadro))
-    cambia('portal.js', cambia_el_portal)
     cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(hoja, 'aventura261', recurso('aventura.css')))
 
     print('aventura: %d %s; %d archivos cambiados%s'

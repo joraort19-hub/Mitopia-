@@ -26,7 +26,7 @@ paso exacto y repetible.
 ```
 aplica.py         único punto de entrada: python3 -I aplica.py <paso> [--sitio <raíz>] [opciones]
 cambios/          un módulo por paso; cada uno explica arriba qué cambia
-recursos/         talentos.portal.js y talentos.css (lo que entra al portal), los 6 iconos y la noticia
+recursos/         talentos.css, los 6 iconos y la noticia
 datos/            la versión que se cierra y lo que entra a la copia sin conexión
 pruebas/          de unidad, de navegador, del servidor y del camino en línea (ver abajo)
 ```
@@ -38,7 +38,7 @@ pruebas/          de unidad, de navegador, del servidor y del camino en línea (
 
 ```
 python3 -I aplica.py juegos      # compila ../juegos3d y reemplaza juegos3d/ del sitio (antes: npm install ahí)
-python3 -I aplica.py talentos    # iconos, recuadro de cada juego, etiquetas, $talentos en portal.js y tablas en línea
+python3 -I aplica.py talentos    # iconos, recuadro de cada juego, etiquetas y tablas en línea
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
 

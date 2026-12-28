@@ -334,7 +334,7 @@ async function revisaLaPortada(navegador) {
       arribaDelHeraldo: caja.compareDocumentPosition(document.querySelector('#heraldo-tuyo')) & Node.DOCUMENT_POSITION_FOLLOWING,
       destacados: (() => { const hueco = document.querySelector('#destacados-hoy'); return hueco && [hueco.hidden, hueco.previousElementSibling && hueco.previousElementSibling.id]; })(),
       sonido: !!caja.querySelector('.hoy-cab .sonidos'),
-      mision: window.MITOPIA_V236.misiones().filter((una) => !una.hecha)[0] || null,
+      mision: window.MITOPIA_PRUEBAS.misiones().filter((una) => !una.hecha)[0] || null,
       nombre: window.MITOPIA_CLASICA.lee(localStorage.getItem('mitopia_sesion')).pets[0].name,
     };
   });
@@ -461,10 +461,9 @@ const LEE_LA_MUDANZA = () => {
 const laGuia = (pagina) => leeLaPartida(pagina, 'return {guia:c.clasico.m236.guia,monedas:c.coins,cuarto:c.clasico.cuarto,mochila:c.owned.indexOf("e24_hoja_menta")>=0}');
 
 /** portal.js como si el sitio todavía no les diera uso a los accesorios: sin la señal que la mudanza consulta. */
-function sinLosTesoros(portal) {
-  const SENAL = 'return !!window.MITOPIA_TESOROS;';
-  if (!portal.includes(SENAL)) throw new Error('portal.js ya no consulta la señal de los tesoros como la prueba espera');
-  return portal.replace(SENAL, 'return false;');
+async function sinLosTesoros() {
+  const { arma } = await import('../../portal/build.mjs');
+  return arma({ 'portada/mudanza.js': (codigo) => codigo.replace('return !!window.MITOPIA_TESOROS;', 'return false;') });
 }
 
 async function revisaLaMudanza(navegador) {

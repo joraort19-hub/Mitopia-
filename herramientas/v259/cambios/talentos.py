@@ -8,7 +8,7 @@ Qué deja este paso en el sitio:
  2. Lo que es igual para todos queda escrito en las páginas, para que no brinque al cargar: el recuadro «Talento
     que conviene» en la página de cada juego, y la etiqueta del talento en cada tarjeta del Salón de juegos
     (``juegos.html``), del Refugio (``adoptar.html``) y de la Enciclopedia (``especies.html``).
- 3. ``$talentos`` (recursos/talentos.portal.js) en portal.js, con la tabla adentro, para lo que depende de quién
+ 3. ``$talentos`` (portal/src/mitpet/talentos.js) en el portal, con la tabla adentro, para lo que depende de quién
     juega: quién entra al juego, entrar con otra criatura o sin talento, dónde cuenta el talento de la criatura que
     acompaña, la ficha de la criatura y los récords del dispositivo, que se guardan aparte con y sin talento.
  4. El mensaje «jugar» lleva el nivel de vínculo y si se pidió entrar sin talento; al terminar, la marca se manda
@@ -18,6 +18,8 @@ Qué deja este paso en el sitio:
 
 Las reglas del servidor que guardan las dos categorías están en ``supabase/v25.9-talentos.sql``. Van primero:
 hasta que estén aplicadas, el sitio de este paso no puede registrar marcas en línea.
+
+Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demás del sitio.
 """
 import html
 import json
@@ -34,7 +36,7 @@ TABLA_DE_TALENTOS = os.path.join(_HERRAMIENTAS, 'juegos3d', 'src', 'datos', 'tal
 
 # ---------- lo que queda escrito en las páginas ----------
 
-# La etiqueta de un talento. `etiqueta` de recursos/talentos.portal.js escribe lo mismo desde el navegador.
+# La etiqueta de un talento. `etiqueta` de herramientas/portal/src/mitpet/talentos.js escribe lo mismo desde el navegador.
 ETIQUETA = ('<span class="tal-chip" style="--tal:{color}"><img class="tal-ico" src="{icono}" width="18" height="18" alt="">'
             '{nombre}</span>')
 RENGLON_DE_TARJETA = re.compile(r'<small class="tal-linea"[^>]*>.*?</small>')
@@ -68,76 +70,6 @@ LEYENDA_DEL_REFUGIO = (
     'a los 2 días son jóvenes y al sexto día, adultas.</p>',
     'a los 2 días son jóvenes y al sexto día, adultas.</p><p class="centro nota tal-leyenda">Cada especie nace con un '
     '<b>talento</b> que le da ventaja en algunos juegos. Despierta al cuidarla.</p>')
-
-# ---------- portal.js ----------
-
-# El bloque con $talentos va al nivel principal de portal.js, justo antes de esta línea (igual que $visita).
-ANCLA_EN_EL_PORTAL = 'window.MITOPIA_CLASICA={retrato:be,'
-HUECO_DE_LA_TABLA = '/*TABLA_DE_TALENTOS*/null'
-
-CAMBIOS_EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
-    ('el vínculo de una criatura se puede consultar desde fuera de su módulo',
-     'gustos:function(i){return c&&c.pets[i]&&gustos(c.pets[i])}};',
-     'gustos:function(i){return c&&c.pets[i]&&gustos(c.pets[i])},nivelDeVinculo:function(t){return nivelVin(t.vin|0)+1}};'),
-    ('página de un juego: quién entra y con qué talento',
-     'if(a){if(!x){$visita().juego(a,e);return}var t=3,',
-     'if(a){if(!x){$visita().juego(a,e);return}$talentos().juego(e);var t=3,'),
-    ('página de un juego: «Tu récord» muestra las dos categorías',
-     'var i=c.clasico.records[e];wt("#record",i?q(i.p)+" puntos":"aún no tienes récord")',
-     'wt("#record",$talentos().recordDe(e))'),
-    ('el mensaje «jugar» lleva el vínculo y si se entra sin talento',
-     'Jm(s.contentWindow,i,{tipo:"jugar",juego:e,pet:JSON.parse(JSON.stringify(i)),sonido:c.sound!==!1,musica:c.music!==!1})',
-     'Jm(s.contentWindow,i,Object.assign({tipo:"jugar",juego:e,pet:JSON.parse(JSON.stringify(i)),sonido:c.sound!==!1,'
-     'musica:c.music!==!1},$talentos().alJugar(i)))'),
-    ('al terminar, el récord se guarda en la categoría de la partida',
-     'var j=c.clasico.records,L=!j[e]||g>j[e].p;L&&(j[e]={p:g,t:Date.now()})',
-     'var j=$talentos().marcasDeLaPartida(l.talento),L=!j[e]||g>j[e].p;L&&(j[e]={p:g,t:Date.now()})'),
-    ('el aviso de récord dice si fue con talento',
-     'L&&g>0&&y.push("¡Nuevo récord personal!")',
-     'L&&g>0&&y.push(l.talento?"¡Nuevo récord personal con talento!":"¡Nuevo récord personal!")'),
-    ('Salón de juegos: dónde cuenta el talento de la criatura que acompaña',
-     'M.juegos=function(){x||$visita().salon();var a=',
-     'M.juegos=function(){x||$visita().salon();$talentos().salon();var a='),
-    ('ficha de la criatura: su talento',
-     '"colores originales")+"</p>"+pr(t)',
-     '"colores originales")+"</p>"+$talentos().deCriatura(t)+pr(t)'),
-    ('Salón de la fama del dispositivo: lee la categoría que se está viendo',
-     's=i&&i.clasico&&i.clasico.records&&i.clasico.records[n];',
-     's=i&&i.clasico&&$talentos().marcasDelSalon(i.clasico)[n];'),
-    ('Salón de la fama del dispositivo: el podio cuenta los récords de esa categoría',
-     'w=E&&E.clasico&&E.clasico.records&&E.clasico.records[m];',
-     'w=E&&E.clasico&&$talentos().marcasDelSalon(E.clasico)[m];'),
-    # El podio se pone al principio de la página; las pestañas van después para quedar arriba de él.
-    ('Salón de la fama del dispositivo: pestañas «Sin talento» y «Con talento»',
-     'Re("mono",4,"El podio está vacío. ¡Juega y sube al primer lugar!"))}};',
-     'Re("mono",4,"El podio está vacío. ¡Juega y sube al primer lugar!")),v.insertAdjacentHTML("afterbegin",$talentos().pestanasDelSalon())}};'),
-    ('torneo: explica cómo se mide cada categoría',
-     "según qué tan cerca estés de la mejor marca de la semana.</p>'",
-     'según qué tan cerca estés de la mejor marca de la semana. Con talento te mides contra la mejor de todas; '
-     "sin talento, contra la mejor sin talento.</p>'"),
-    ('tablas de la semana: se elige la categoría',
-     '</select></label></p><div class="ts239"></div>',
-     '</select></label> <label>Tabla: <select class="cat259"><option value="">Sin talento</option>'
-     '<option value="1">Con talento</option></select></label></p><div class="ts239"></div>'),
-    ('tablas de la semana: la categoría elegida',
-     'var sel=p(".sel239",e),out=p(".ts239",e),pinta=function(){',
-     'var sel=p(".sel239",e),cat=p(".cat259",e),out=p(".ts239",e),pinta=function(){'),
-    ('tablas de la semana: se pide la tabla de esa categoría',
-     'llama("tabla_semanal",{p_juego:sel.value})',
-     'llama("tabla_semanal",{p_juego:sel.value,p_con_talento:cat.value==="1"})'),
-    ('tablas de la semana: la tabla vacía dice de qué categoría es',
-     '\'<p class="vacio">Nadie ha jugado \'+b(NOMJ[sel.value])+\' esta semana.',
-     '\'<p class="vacio">Nadie ha jugado \'+b(NOMJ[sel.value])+(cat.value?" con talento":" sin talento")+\' esta semana.'),
-    ('tablas de la semana: cambiar de categoría vuelve a pintar',
-     'sel.addEventListener("change",pinta);pinta();',
-     'sel.addEventListener("change",pinta);cat.addEventListener("change",pinta);pinta();'),
-    ('retos: se explican sin talento',
-     'es invitar a alguien a superar tu marca en un juego:',
-     'es invitar a alguien a superar tu marca sin talento en un juego:'),
-    ('retos: la meta es la marca sin talento',
-     'La meta es tu mejor marca (de la semana o de siempre). Hasta 5 retos al día.',
-     'La meta es tu mejor marca sin talento (de la semana o de siempre) y se supera jugando sin talento. Hasta 5 retos al día.'),
-)
 
 # ---------- los otros guiones del sitio ----------
 
@@ -260,19 +192,6 @@ def etiqueta_la_enciclopedia(enciclopedia: str, tabla: dict) -> str:
     return TARJETA_DE_LA_ENCICLOPEDIA.sub(con_etiqueta, RENGLON_DE_TARJETA.sub('', enciclopedia))
 
 
-# ---------- portal.js ----------
-
-def tabla_para_el_portal(tabla: dict) -> dict:
-    """Lo que el portal necesita de la tabla: de cada juego, solo su talento (los textos ya van en su página)."""
-    return {**tabla, 'juegos': {juego: {'talento': del_juego['talento']} for juego, del_juego in tabla['juegos'].items()}}
-
-
-def cambia_el_portal(portal: str, tabla: dict) -> str:
-    modulo = parches.reemplaza(recurso('talentos.portal.js'), HUECO_DE_LA_TABLA, parches.json_compacto(tabla_para_el_portal(tabla)))
-    portal = parches.pon_bloque_antes(portal, ANCLA_EN_EL_PORTAL, 'talentos259', modulo)
-    return parches.aplica_cambios(portal, CAMBIOS_EN_EL_PORTAL)
-
-
 def ejecuta(opciones) -> None:
     sitio, tabla = Sitio(opciones.sitio), lee_la_tabla()
     cambiados: list[str] = []
@@ -293,7 +212,6 @@ def ejecuta(opciones) -> None:
     cambia('adoptar.html', lambda refugio: etiqueta_el_refugio(refugio, tabla))
     cambia('especies.html', lambda enciclopedia: etiqueta_la_enciclopedia(enciclopedia, tabla))
 
-    cambia('portal.js', lambda portal: cambia_el_portal(portal, tabla))
     cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(hoja, 'talentos259', recurso('talentos.css')))
     cambia('en-linea.js', lambda guion: parches.aplica_cambios(guion, CAMBIOS_EN_LINEA))
     cambia('jugadores.js', lambda guion: parches.aplica_cambios(guion, CAMBIOS_EN_JUGADORES))

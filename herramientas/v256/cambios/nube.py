@@ -24,7 +24,6 @@ FIN_DE_LA_SECCION = '  /* entrar desde otro dispositivo:'
 
 AVISO_VIEJO = 'Primero hay que poner al día tu partida en la nube. Revisa el aviso de arriba e intenta otra vez.'
 AVISO_NUEVO = 'No se pudo poner al día tu partida con la nube. Intenta otra vez en un momento.'
-VECES_EN_EL_PORTAL = 3   # ruedas, mundo vivo y mundo en el servidor traen cada uno su copia del mensaje
 MOTIVO_AL_RECIBIR = 'tu partida se está poniendo al día con la nube, intenta otra vez en un momento'   # va tras «No se pudieron recibir: »
 
 CAMBIOS_EN_EN_LINEA: tuple[Cambio, ...] = (
@@ -44,16 +43,6 @@ CAMBIOS_EN_EN_LINEA: tuple[Cambio, ...] = (
     ('sincronizar a pedido de otra parte del sitio',
      'return L && yo ? sincroniza(L, true) : Promise.resolve(false);',
      'return L && yo ? sincroniza(L) : Promise.resolve(false);'),
-)
-
-CAMBIOS_EN_EL_PORTAL: tuple[Cambio, ...] = (
-    ('anota la hora del último guardado tal como estaba al abrir la página',
-     'function kt(){var a=_e(x);a&&a.__alt&&(',
-     '/* v25.6: hora del último guardado al abrir la página, antes de lo que anota la visita (la usa en-linea.js) */'
-     'var alAbrir256=-1;function kt(){var a=_e(x);alAbrir256<0&&(alAbrir256=a&&+a.last||0);a&&a.__alt&&('),
-    ('la hora queda a la mano de en-linea.js',
-     'llave:function(){try{return llave22()}catch(e){return!1}}}})();',
-     'llave:function(){try{return llave22()}catch(e){return!1}},alAbrir:function(){return Math.max(0,alAbrir256)}}})();'),
 )
 
 CAMBIOS_EN_JUGADORES: tuple[Cambio, ...] = (
@@ -81,15 +70,9 @@ def cambia_en_linea(codigo: str) -> str:
     return aplica(codigo, CAMBIOS_EN_EN_LINEA)
 
 
-def cambia_el_portal(portal: str) -> str:
-    portal = parches.reemplaza(portal, AVISO_VIEJO, AVISO_NUEVO, VECES_EN_EL_PORTAL)
-    return aplica(portal, CAMBIOS_EN_EL_PORTAL)
-
-
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
     sitio.cambia('en-linea.js', cambia_en_linea)
-    sitio.cambia('portal.js', cambia_el_portal)
     sitio.cambia('jugadores.js', lambda codigo: aplica(codigo, CAMBIOS_EN_JUGADORES))
     sitio.cambia('en-linea.css', lambda hoja: aplica(hoja, CAMBIOS_EN_LA_HOJA))
     print('nube: listo')

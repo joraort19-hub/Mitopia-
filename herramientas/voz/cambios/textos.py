@@ -21,10 +21,10 @@ DE_LAS_HERRAMIENTAS = tuple(
     'herramientas/%s/%s' % (herramienta, archivos)
     for herramienta in ('avisos-y-errores', 'centro', 'confianza', 'paquetes', 'pieles', 'primera-pantalla', 'secretos', 'surtido', 'tesoros', 'v265',
                         'v256', 'v257', 'v259', 'v260', 'v266', 'v268', 'pastel-gigante', 'paisaje-sonoro', 'juegos3d')
-    for archivos in ('recursos/**/*.js', 'recursos/**/*.html', 'datos/**/*.json', 'src/**/*.js'))
-# novedades.html se arma con las noticias y los datos de herramientas/paquetes; cruce.json dice qué dibujo es cada archivo
-# que entregó JROV, con el nombre que traía.
-APARTE = ('sw.js', 'novedades.html', 'herramientas/paquetes/datos/cruce.json')
+    for archivos in ('recursos/**/*.js', 'recursos/**/*.html', 'datos/**/*.json', 'src/**/*.js')) + ('portal/src/**/*.js', 'portal/src/**/*.json')
+# portal.js se compila de herramientas/portal/src, que sí se corrige; novedades.html se arma con las noticias y los datos de
+# herramientas/paquetes; cruce.json dice qué dibujo es cada archivo que entregó JROV, con el nombre que traía.
+APARTE = ('sw.js', 'portal.js', 'novedades.html', 'herramientas/paquetes/datos/cruce.json')
 # Lo que cuenta la historia del sitio, y hasta qué versión: conserva los nombres de entonces.
 HISTORIA = {'herramientas/paquetes/datos/versiones-anteriores.json': (22, 1)}
 

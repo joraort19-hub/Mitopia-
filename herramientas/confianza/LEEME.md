@@ -43,7 +43,8 @@ diciembre JROV contestó «ninguno por el momento» sobre el domicilio, y no ha 
 Para sumarlos: escribirlos en ese archivo, correr `paginas` y `cierre`. Son datos personales: solo se escriben ahí cuando
 JROV diga que quiere hacerlos públicos.
 
-Si cambia lo que dicen los textos, se cambia también la fecha de `datos/textos.json`: la portada vuelve a avisar.
+Si cambia lo que dicen los textos, se cambian también, en `datos/textos.json`, la fecha y `que_cambio`, una o dos frases: la portada
+vuelve a avisar y lo dice.
 
 ## Antes de publicar el sitio: Supabase
 

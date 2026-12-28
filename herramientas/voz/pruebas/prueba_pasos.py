@@ -11,7 +11,8 @@ from comun import parches
 from pasos import cierre as cierre_de_todas, heraldo, mapa_del_sitio
 
 from cambios import cierre, dato, fallas, letrero, sitio as paso_sitio
-from cambios.textos import APARTE, DEL_SITIO
+from cambios.revisa import APARTE
+from cambios.textos import DEL_SITIO
 
 from pruebas.copia_del_sitio import ConLosPasos
 
@@ -78,9 +79,9 @@ class LasFallas(ConLosPasos):
         self.assertNotIn('<span title=', pagina)
 
     def test_cada_rareza_se_llama_igual_en_la_tarjeta_y_en_la_mochila(self):
-        portal = self.sitio.lee('portal.js')
-        self.assertNotIn('"Común"', portal)
-        self.assertEqual(len(re.findall(r'\["Normal","Poco común","Raro","Muy raro","Legendario"\]', portal)), 3)
+        del_portal = self.sitio.lee('portal.js')
+        self.assertNotIn('"Común"', del_portal)
+        self.assertIn('["Normal","Poco común","Raro","Muy raro","Legendario"]', del_portal)
 
 
 class ElLetrero(unittest.TestCase):

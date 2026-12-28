@@ -29,14 +29,13 @@ datos/
 recursos/
   secretos/          los módulos y su hoja de estilos: se copian tal cual a la carpeta secretos/ del sitio
   tesoros/           los nueve tesoros (dibujos provisionales por código, mientras JROV los ilustra)
-  arranque.portal.js el bloque que va dentro de portal.js
   pagina.html, entrada-ayuda.html, noticia.html
 pruebas/
 eslint.config.mjs
 ```
 
-Los módulos van al sitio **legibles y sin compilar**, como módulos de JavaScript. En portal.js queda solo lo que hace
-falta en todas las páginas: qué edificios tienen historia, los títulos y la puerta por la que los módulos usan el portal
+Los módulos van al sitio **legibles y sin compilar**, como módulos de JavaScript. El portal lleva solo lo que hace
+falta en todas las páginas (`../portal/src/tesoros/secretos.js`): qué edificios tienen historia, los títulos y la puerta por la que los módulos usan el portal
 (`puerta()`). Al entrar a un interior se descargan `entrada.js`, `reglas.js`, `piezas.js` y la hoja de estilos; el
 mirador y las historias de esa tierra, hasta que alguien toca la invitación.
 
@@ -44,7 +43,7 @@ mirador y las historias de esa tierra, hasta que alguien toca la invitación.
 
 ```
 python3 -I aplica.py dibujos     # los medallones (recortes de las ilustraciones) y los tesoros, a img/secretos/
-python3 -I aplica.py modulos     # la carpeta secretos/ del sitio y el bloque «secretos» de portal.js
+python3 -I aplica.py modulos     # la carpeta secretos/ del sitio
 python3 -I aplica.py paginas     # el Álbum, las entradas a él, la Ayuda, el Mapa del sitio y el buscador
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
@@ -109,7 +108,7 @@ ella. No hay nada nuevo en Supabase.
 
 ```
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"      # 26, de unidad (desde esta carpeta)
-node --test pruebas/*.test.mjs                                      # 12, las reglas y los títulos
+node --test pruebas/*.test.mjs                                      # las reglas
 node /opt/node-tools/node_modules/eslint/bin/eslint.js .
 export NODE_PATH=<donde esté playwright>
 node pruebas/mirador.cjs [--capturas <carpeta>]                     # en computadora y en celular

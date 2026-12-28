@@ -29,7 +29,6 @@ pruebas/          prueba_*.py (de unidad) y portal.cjs (el sitio en Chromium, de
 
 ```
 python3 -I aplica.py juegos      # compila ../juegos3d y reemplaza juegos3d/ del sitio (antes: npm install ahí)
-python3 -I aplica.py visita      # el Salón de juegos y los juegos se pueden probar sin cuenta
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
 
@@ -46,7 +45,7 @@ Correr un paso dos veces deja lo mismo que correrlo una.
 | El Mitpet en el juego | Era su ilustración pegada en un plano rígido | La misma ilustración sobre una malla flexible: respira, se inclina, se encoge y se estira, parpadea, celebra y se entristece (`motor/titere.js`, con las medidas de cada especie en `datos/anclas.json`) |
 | Cámara | Cada juego movía la única cámara que había | El juego mueve un «trípode» y otra cámara, la que se dibuja, lo sigue y agrega velocidad, sacudidas, cámara lenta y el encuadre del final (`motor/cine.js`) |
 | Portada y final | Un letrero con el título al empezar y otro con los puntos al terminar | La portada se muestra sobre la escena viva, hay botón de pausa con ajustes y la partida termina con un acercamiento al Mitpet y una foto para guardar |
-| Visitantes | `juegos.html` y cada `juego-*.html` mandaban a `entrar.html` | De visita se puede jugar con un Mitpet de muestra; la página y la tarjeta final invitan a crear la cuenta (`recursos/visita.portal.js`) |
+| Visitantes | `juegos.html` y cada `juego-*.html` mandaban a `entrar.html` | De visita se puede jugar con un Mitpet de muestra; la página y la tarjeta final invitan a crear la cuenta (`herramientas/portal/src/cuenta/visita.js`) |
 
 Decisiones que conviene conocer:
 

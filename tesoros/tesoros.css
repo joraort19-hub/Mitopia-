@@ -351,3 +351,11 @@ button.ts-ficha{display:grid;justify-items:center;align-content:start;gap:3px;wi
   .ts-turno button{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){.ts-ola,.ts-flota{animation:none}}
+
+/* ---------- de noche ---------- */
+/* Las fichas y las ventanas son de papel claro también de noche: adentro sigue la tinta de día. */
+html.noche :is(dialog.ts-ventana,.ts-plano,.ts-familia,.ts-pieza,.ts-uso,.ts-fam,.ts-hoja,.ts-hoyo,.ts-plazo,.ts-rival,.ts-lado,.ts-final,.ts-cuenta,.ts-turno,.ts-llamada,.ts-sueno-hoy,.ts-eco-premio,.ts-nota-botella,.ts-va,.ts-carga){--titulo:#20286f;--texto:#2b2b2b}
+html.noche :is(dialog.ts-ventana,.ts-uso,.ts-fam,.ts-hoja,.ts-hoyo,.ts-rival,.ts-lado,.ts-final,.ts-cuenta,.ts-turno,.ts-llamada,.ts-sueno-hoy,.ts-eco-premio){color:var(--texto)}
+/* Lo que se escribe directo sobre la página, en cambio, se aclara con ella. */
+html.noche :is(.ts-nota,.ts-vacio,.ts-lanzar span){color:var(--texto)}
+html.noche .ts-novedad a{color:#7a4a00}

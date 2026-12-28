@@ -52,11 +52,11 @@ async def main():
     # 4) Bazar y Supermercado
     await pg.goto(O+'/mercado-3.html'); await pg.wait_for_timeout(500)
     ok(await pg.locator('[data-id=ambrosia],[data-id=nectar]').count()==0,'el Supermercado ya no vende Ambrosía ni Néctar')
-    await pg.goto(O+'/mercado-3.html?accion=comprar&t=com&id=ambrosia&tienda=mercado'); await pg.wait_for_timeout(400)
+    await pg.goto(O+'/mercado.html?accion=comprar&t=com&id=ambrosia&tienda=mercado'); await pg.wait_for_timeout(400)
     ok('Bazar' in await pg.inner_text('#aviso'),'comprarla en el mercado lo impide y manda al Bazar')
-    await pg.goto(O+'/bazar.html'); await pg.wait_for_timeout(600)
-    n=await pg.locator('.manjar245 .tarjeta[data-t=com]').count(); ok(n==2,'el Bazar muestra los 2 manjares de leyenda (%d)'%n)
-    pr=await pg.locator('.manjar245 .tarjeta[data-id=ambrosia]').get_attribute('data-p'); ok(pr=='400000','precio 400,000 MP')
+    await pg.goto(O+'/bazar.html'); await pg.wait_for_selector('#surtido-dyn .tarjeta')
+    n=await pg.locator('#surtido-dyn .tarjeta[data-t=com]').count(); ok(n==2,'el Bazar muestra los 2 manjares de leyenda (%d)'%n)
+    pr=await pg.locator('#surtido-dyn .tarjeta[data-id=ambrosia]').get_attribute('data-p'); ok(pr=='400000','precio 400,000 MP')
     inv0=(await lee(pg,uid,':inv'))['inv'].get('nectar',0)
     await pg.goto(O+'/bazar.html?accion=comprar&t=com&id=nectar&tienda=bazar'); await pg.wait_for_timeout(500)
     inv1=(await lee(pg,uid,':inv'))['inv'].get('nectar',0); av=await pg.inner_text('#aviso')
@@ -65,7 +65,7 @@ async def main():
     def cinco(st): st['pets']['pets']=(st['pets']['pets']*3)[:5]
     c,uid=await ctx_(b,cinco); pg=await c.new_page(); mira(pg); await pg.goto(O+'/adoptar.html?accion=adoptar&especie=aeris&nombre=Nueva'); await pg.wait_for_timeout(500)
     av=await pg.inner_text('#aviso'); await pg.goto(O+'/criatura.html'); await pg.wait_for_timeout(500); n=await pg.locator('#selc option').count()
-    ok('5 criaturas' in av and n==5,'con 5 ya no se puede adoptar otra (%s, %d)'%(av[:50],n))
+    ok('5 Mitpets' in av and n==5,'con 5 ya no se puede adoptar otra (%s, %d)'%(av[:50],n))
     # 6) ruedas sin recargar
     c,uid=await ctx_(b); pg=await c.new_page(); mira(pg); await pg.set_viewport_size({'width':1280,'height':600}); await pg.goto(O+'/rueda.html'); await pg.wait_for_timeout(600)
     await pg.evaluate("document.querySelectorAll('.dlg').forEach(e=>e.remove())"); await pg.evaluate("scrollTo(0,250)"); y0=await pg.evaluate("scrollY"); u0=pg.url; nav=[]
@@ -76,12 +76,12 @@ async def main():
     ok('2 de 3' in await pg.inner_text('#rueda-dyn'),'el contador baja a 2 de 3')
     # 7) Enciclopedia de Mitpets
     await pg.goto(O+'/especies.html'); await pg.wait_for_timeout(600); await pg.evaluate("document.querySelectorAll('.dlg').forEach(e=>e.remove())")
-    ok(await pg.locator('a.mp245').count()==37,'37 tarjetas de Mitpets'); ok('Mitpets' in await pg.inner_text('h1'),'título Enciclopedia de Mitpets')
+    ok(await pg.locator('a.mp245').count()==34,'34 tarjetas de Mitpets'); ok('Mitpets' in await pg.inner_text('h1'),'título Enciclopedia de Mitpets')
     await pg.click('a.mp245#nebulo'); await pg.wait_for_timeout(300)
     ok(await pg.locator('.mpv245:not([hidden]) h2').inner_text()=='Nebulo','vista completa abre la ficha')
     await pg.keyboard.press('ArrowRight'); await pg.wait_for_timeout(200); h2=await pg.locator('.mpv245 h2').inner_text(); ok(h2!='Nebulo','flecha pasa a la siguiente ('+h2+')')
     await pg.keyboard.press('Escape'); ok(await pg.locator('.mpv245[hidden]').count()==1,'Esc cierra')
-    await pg.fill('.mp245-busca','dragon'); await pg.wait_for_timeout(200); vis=await pg.locator('a.mp245:not([hidden])').count(); ok(0<vis<37,'buscar filtra (%d)'%vis)
+    await pg.fill('.mp245-busca','dragon'); await pg.wait_for_timeout(200); vis=await pg.locator('a.mp245:not([hidden])').count(); ok(0<vis<34,'buscar filtra (%d)'%vis)
     await pg.goto(O+'/especies.html#draco'); await pg.wait_for_timeout(600); ok(await pg.locator('.mpv245:not([hidden])').count()==1,'enlace directo #draco abre su ficha')
     ok(not er,'sin errores de JavaScript '+str(er[:3]))
     print('FALLAS',F); sys.exit(1 if F else 0)

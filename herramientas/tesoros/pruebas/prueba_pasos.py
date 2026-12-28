@@ -1,11 +1,11 @@
-"""Los pasos de la herramienta de los tesoros sobre textos de muestra: el bloque del portal, las páginas, las entradas
+"""Los pasos de la herramienta de los tesoros sobre textos de muestra: los módulos, las páginas, las entradas
 y el cierre. Lo que debe coincidir entre archivos (qué módulos pide cada página, qué páginas existen, qué versión se
 cierra) se revisa aquí contra los archivos de verdad."""
 import os
 import re
 import unittest
 
-from comun import parches
+from comun import parches, portal
 from pasos import cierre
 
 import cambios
@@ -14,16 +14,6 @@ from cambios import modulos, paginas
 RAIZ_DEL_SITIO = os.path.dirname(os.path.dirname(cambios.CARPETA))
 CATALOGO = 'datos-obj.b6dae286.js'
 
-# Lo que portal.js trae en los lugares que toca el paso «modulos», con lo justo alrededor.
-PORTAL = (
-    'function vuelve(t,e,d,msg){t.needs&&(t.needs.f=de((t.needs.f|0)+20,0,100));sumaVin(t,d[6],msg);fe(4,msg);'
-    'Te({titulo:"¡Volvió!",texto:"Trajo: "+out.join(", ")+".","")});}'
-    'window.MITOPIA_V237={gustos:gustos,nivelDeVinculo:function(t){return nivelVin(t.vin|0)+1}};'
-    'M.mochila=function(){a.innerHTML="<p>Son piezas de colección para comerciar: ponlas a la venta en tu tienda o cámbialas en un trueque.</p>"};\n'
-    'var listo=function(){var esp=[];h.__cat&&typeof h.__cat.then==="function"&&'
-    'esp.push(h.__cat.then(function(){return new Promise(function(r){setTimeout(r,0)})}));Promise.all(esp).then(quieto,quieto)};\n'
-    '(function(a){z.readyState==="loading"?z.addEventListener("DOMContentLoaded",a):a()})(function(){try{var paisaje=$paisaje();'
-    'paisaje.empieza()}catch(e){}});\n')
 
 # Una página como las del sitio: de ella las páginas nuevas toman el marco y los archivos con huella.
 MOLDE = (
@@ -48,10 +38,10 @@ DE_LAS_PAGINAS = cambios.dato('paginas')
 NUEVAS = [pagina['archivo'] for pagina in DE_LAS_PAGINAS['paginas']]
 
 
-def modulos_que_pide_el_bloque() -> dict[str, list[str]]:
-    """Lo que dice ``DE_LA_PAGINA`` en el bloque del portal: { tipo de página: [módulos] }."""
-    tabla = re.search(r'var DE_LA_PAGINA = \{(.*?)\};', cambios.recurso('arranque.portal.js'), re.S).group(1)
-    return {tipo: re.findall(r'"(\w+)"', lista) for tipo, lista in re.findall(r'(\w+): \[([^\]]*)\]', tabla)}
+def modulos_que_pide_el_portal() -> dict[str, list[str]]:
+    """Lo que dice ``DE_LA_PAGINA`` en la fuente del portal: { tipo de página: [módulos] }."""
+    tabla = re.search(r'const DE_LA_PAGINA = \{(.*?)\};', portal.lee_el_modulo('tesoros/tesoros.js'), re.S).group(1)
+    return {tipo: re.findall(r"'(\w+)'", lista) for tipo, lista in re.findall(r'(\w+): \[([^\]]*)\]', tabla)}
 
 
 def existe_en_el_sitio(archivo: str) -> bool:
@@ -63,61 +53,10 @@ def enlaces_de(texto: str) -> set[str]:
     return {enlace.split('#')[0] for enlace in re.findall(r'href="([^"#][^"]*)"', texto)}
 
 
-class ElBloqueDelPortal(unittest.TestCase):
-    def setUp(self):
-        self.portal = modulos.cambia_el_portal(PORTAL, CATALOGO)
-
-    def test_el_bloque_queda_antes_de_que_arranque_el_paisaje_sonoro(self):
-        self.assertLess(self.portal.index('/* tesoros */'), self.portal.index('function $tesoros()'))
-        self.assertLess(self.portal.index('/* fin tesoros */'), self.portal.index('var paisaje=$paisaje();'))
-
-    def test_el_bloque_sabe_como_se_llama_hoy_el_catalogo_de_objetos(self):
-        self.assertIn('var CATALOGO = "%s";' % CATALOGO, self.portal)
-        self.assertNotIn(modulos.CATALOGO_EN_EL_BLOQUE, self.portal)
-
-    def test_al_volver_de_una_expedicion_se_entrega_lo_que_dejo_la_maleta(self):
-        self.assertIn('$tesorosAlVolver(t,e);sumaVin(t,d[6]+(e.vin|0),msg);', self.portal)
-        self.assertIn('"Trajo: "+out.join(", ")+"."+(e.relato?" "+e.relato:""),"")', self.portal)
-
-    def test_el_portal_publica_el_vinculo_y_las_duraciones_de_los_viajes(self):
-        self.assertIn('sumaVinculo:sumaVin,duraciones:DUR};', self.portal)
-
-    def test_la_mochila_dice_para_que_sirven_los_accesorios(self):
-        self.assertIn('<a href="tesoros.html">Ver tus tesoros</a>', self.portal)
-        self.assertNotIn('para comerciar: ponlas a la venta', self.portal)
-
-    def test_la_pagina_espera_a_los_tesoros_para_mostrarse(self):
-        """La espera va fuera de la condición del catálogo: cuenta también en las páginas que no lo piden."""
-        self.assertIn('setTimeout(r,0)})}));esp.push($tesorosYaPintaron);Promise.all(esp).then(quieto,quieto)', self.portal)
-        self.assertIn('var $tesorosYaPintaron = new Promise(', self.portal)
-
-    def test_volver_a_correr_el_paso_no_cambia_nada(self):
-        self.assertEqual(modulos.cambia_el_portal(self.portal, CATALOGO), self.portal)
-
-    def test_si_el_catalogo_cambia_de_nombre_el_bloque_se_renueva_donde_esta(self):
-        renovado = modulos.cambia_el_portal(self.portal, 'datos-obj.0a1b2c3d.js')
-        self.assertEqual(renovado.count('function $tesoros()'), 1)
-        self.assertIn('var CATALOGO = "datos-obj.0a1b2c3d.js";', renovado)
-        self.assertNotIn(CATALOGO, renovado)
-
-    def test_si_el_portal_no_trae_lo_esperado_el_paso_dice_cual_cambio_fallo(self):
-        with self.assertRaisesRegex(parches.ParcheNoAplica, 'la mochila dice para qué sirven'):
-            modulos.cambia_el_portal(PORTAL.replace('piezas de colección para comerciar', 'otra cosa'), CATALOGO)
-
-    def test_el_bloque_usa_el_medidor_del_dia_con_los_nombres_que_tiene_en_la_v268(self):
-        """El premio diario del Duelo entra al medidor de la v26.8: si allá cambian de nombre, aquí se sabe."""
-        medidor = os.path.join(os.path.dirname(cambios.CARPETA), 'v268', 'recursos', 'medidor.portal.js')
-        with open(medidor, encoding='utf-8') as fuente:
-            del_medidor = fuente.read()
-        for nombre in ('function $medidorCuentas(reglas)', 'function $topeDelDia()'):
-            self.assertIn(nombre, del_medidor)
-            self.assertIn(nombre.split(' ')[1].split('(')[0] + '(', modulos.el_bloque(CATALOGO))
-
-
 class LosModulos(unittest.TestCase):
     def setUp(self):
         self.archivos = set(modulos._los_modulos())
-        self.pedidos = modulos_que_pide_el_bloque()
+        self.pedidos = modulos_que_pide_el_portal()
 
     def test_van_la_base_y_la_hoja_de_estilos(self):
         self.assertLessEqual({'base.js', 'tesoros.css'}, self.archivos)
@@ -139,7 +78,7 @@ class LasPaginasNuevas(unittest.TestCase):
 
     def test_son_cuatro_y_cada_una_tiene_quien_la_pinte(self):
         self.assertEqual(NUEVAS, ['tesoros.html', 'resonancias.html', 'duelo.html', 'botellas.html'])
-        pedidos = modulos_que_pide_el_bloque()
+        pedidos = modulos_que_pide_el_portal()
         for pagina in DE_LAS_PAGINAS['paginas']:
             self.assertIn(pagina['tipo'], pedidos, 'ningún módulo pinta «%s»' % pagina['archivo'])
             self.assertEqual(pagina['archivo'], pagina['tipo'] + '.html')

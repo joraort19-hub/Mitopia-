@@ -25,7 +25,7 @@ y repetible.
 ```
 aplica.py         único punto de entrada: python3 -I aplica.py <paso> [--sitio <raíz>] [opciones]
 cambios/          un módulo por paso; cada uno explica arriba qué cambia
-recursos/         pagina.html y salon.html (lo que se escribe en las páginas), escalada.portal.js y escalada.css
+recursos/         pagina.html y salon.html (lo que se escribe en las páginas) y escalada.css
                   (lo que entra al portal) y la noticia
 datos/            la versión que se cierra y lo que entra a la copia sin conexión
 pruebas/          de unidad, del servidor y del camino en línea (ver abajo)
@@ -38,7 +38,7 @@ pruebas/          de unidad, del servidor y del camino en línea (ver abajo)
 
 ```
 python3 -I aplica.py juegos      # compila ../juegos3d y reemplaza juegos3d/ del sitio (antes: npm install ahí)
-python3 -I aplica.py escalada    # página del juego, portada, recuadro del Salón, $escalada en portal.js y registro en línea
+python3 -I aplica.py escalada    # página del juego, portada, recuadro del Salón y registro en línea
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
 
@@ -88,7 +88,7 @@ Decisiones que conviene conocer:
 
 ```
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"     # de unidad (desde esta carpeta)
-node --test pruebas/*.test.mjs                                     # el módulo del portal y que los textos digan las reglas
+node --test pruebas/*.test.mjs                                     # que los textos digan las reglas
 python3 pruebas/v260_servidor.py                                   # las reglas SQL en un Postgres local
 python3 pruebas/v260_nube.py                                       # dos cuentas y una visita contra un Supabase de mentira
 npm run prueba                (en ../juegos3d)                     # reglas de la escalada, retos y la escalada del día
@@ -96,7 +96,7 @@ node ../juegos3d/prueba/escalada.cjs                               # una escalad
 node ../juegos3d/prueba/escalada.cjs --pisos                       # los 27 pisos de verdad, jugados por el bot de cada juego
 ```
 
-`pruebas/escalada_portal.test.mjs` compara los textos de la página, del Salón y de la noticia con `reglas.js` y con
+`pruebas/reglas.test.mjs` compara los textos de la página, del Salón y de la noticia con `reglas.js` y con
 `escalada.json`: si una regla cambia y un texto se queda atrás, falla. `v260_servidor.py` hace lo mismo con el SQL:
 manda al servidor escaladas al azar (`pruebas/escaladas_al_azar.mjs` las juega con las reglas del juego) y exige los
 mismos puntos.

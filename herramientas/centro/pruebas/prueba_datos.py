@@ -50,8 +50,15 @@ class LasListas(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(RAIZ_DEL_SITIO, clave + '.html')), clave)
 
     def test_los_pasos_del_embudo_son_los_del_servidor(self):
-        del_servidor = re.findall(r"'embudo:(\w+)'", re.search(r'mitopia_es_conteo\(p text\).*?\$\$;', reglas('centro'), re.S).group(0))
-        self.assertEqual(re.findall(r'(\w+): "', re.search(r'var PASOS = \{(.*?)\}', cambios.recurso('mando-salud.js')).group(1)), del_servidor)
+        del_servidor = re.findall(r"'(\w+)'", re.search(r'mitopia_pasos_de_quien_llega\(\).*?\$\$;', reglas('cimientos'), re.S).group(0))
+        self.assertEqual(re.findall(r'(\w+): "', re.search(r'var PASOS = \{(.*?)\}', cambios.recurso('mando-salud.js'), re.S).group(1)), del_servidor)
+
+    def test_el_buzon_recibe_los_temas_que_ofrece_el_sitio(self):
+        del_servidor = re.search(r"buzon_tema_check\s+check \(tema in \((.*?)\)\)", reglas('cimientos')).group(1)
+        for guion, tema in (('heraldo.js', r'\["(\w+)", "'), ('mando-heraldo.js', r'(\w+): "')):
+            with self.subTest(guion=guion):
+                del_sitio = re.search(r'var TEMAS = (.*);', cambios.recurso(guion)).group(1)
+                self.assertEqual(re.findall(tema, del_sitio), re.findall(r"'(\w+)'", del_servidor))
 
 
 class LosAvisosAlCelular(unittest.TestCase):

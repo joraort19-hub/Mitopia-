@@ -13,7 +13,7 @@ import re
 from collections.abc import Callable, Iterable
 from typing import NamedTuple
 
-from reglas.catalogo import Clave
+from comun.productos import Clave
 from reglas.reparto import EN_SU_PUESTO, Reparto, Tablas
 from reglas.tabla import tabla_del_sitio
 

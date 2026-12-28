@@ -94,7 +94,7 @@
   }
 
   /* ---------- buzón ---------- */
-  var TEMAS = { juegos: "Los juegos", tierras: "Las tierras", mitpets: "Los Mitpets", plaza: "La Plaza", tiendas: "Las tiendas", clubes: "Los clubes", mapa: "El mapa", celular: "Cómo se ve en el celular" };
+  var TEMAS = { juegos: "Los juegos", tierras: "Las tierras", mitpets: "Los Mitpets", plaza: "La Plaza", tiendas: "Las tiendas", clubes: "Los clubes", mapa: "El mapa", celular: "Cómo se ve en el celular", carta: "La Carta de Mitopía" };
   function buzon(u) {
     var h = u.h, c = u.caja("Buzón de recados"), tabla = h("div");
     var dias = h("select", { "aria-label": "De cuándo", onchange: pide }, [[7, "Últimos 7 días"], [30, "Últimos 30 días"], [90, "Últimos 3 meses"]].map(function (x) { return h("option", { value: x[0], text: x[1], selected: x[0] === 30 }); }));

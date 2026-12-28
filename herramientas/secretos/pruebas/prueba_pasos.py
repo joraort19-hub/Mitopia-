@@ -1,4 +1,4 @@
-"""Los pasos de la herramienta de los secretos: el bloque del portal, las tablas, el álbum y las entradas. Lo que debe
+"""Los pasos de la herramienta de los secretos: las tablas, el álbum y las entradas. Lo que debe
 coincidir entre archivos se revisa contra los archivos de verdad."""
 import os
 import re
@@ -11,36 +11,6 @@ import cambios
 from cambios import modulos, paginas
 
 SITIO = Sitio(os.path.dirname(os.path.dirname(cambios.CARPETA)))
-
-# Lo que portal.js trae en los lugares que toca el paso «modulos», con lo justo alrededor.
-PORTAL = (
-    'function titulos(){m.mis.fin&&L.push("Guardián del Gran Árbol");CT.forEach(function(t,i){});return L}'
-    'var ti="Gana títulos siendo «Leyenda» en una tierra, resolviendo el misterio del Gran Árbol o completando niveles de la Gran Colección.";\n'
-    '(function(a){z.readyState==="loading"?z.addEventListener("DOMContentLoaded",a):a()})(function(){try{var paisaje=$paisaje();'
-    'paisaje.empieza()}catch(e){}});\n')
-
-
-class ElPortal(unittest.TestCase):
-    def test_se_puede_volver_a_correr(self):
-        una = modulos.cambia_el_portal(PORTAL)
-        self.assertEqual(modulos.cambia_el_portal(una), una)
-        self.assertEqual(una.count('/* secretos */'), 1)
-
-    def test_el_bloque_va_antes_del_paisaje_sonoro_y_suma_los_titulos(self):
-        portal = modulos.cambia_el_portal(PORTAL)
-        self.assertLess(portal.index('/* fin secretos */'), portal.index('$paisaje()'))
-        self.assertIn('L=L.concat($titulosDeSecretos());CT.forEach', portal)
-
-    def test_el_bloque_lleva_los_veinte_edificios_y_los_diez_titulos(self):
-        bloque = modulos.el_bloque()
-        edificios = parches.lee_tabla(bloque, 'var $SECRETOS_EDIFICIOS = ')
-        titulos = parches.lee_tabla(bloque, 'var $SECRETOS_TITULOS = ')
-        self.assertEqual(len(edificios), 20)
-        self.assertEqual(list(titulos), [*cambios.dato('tierras'), 'fin'])
-
-    def test_si_el_portal_cambio_el_paso_avisa_y_no_adivina(self):
-        with self.assertRaises(parches.ParcheNoAplica):
-            modulos.cambia_el_portal(PORTAL.replace('CT.forEach', 'OTRA.forEach'))
 
 
 class LasTablas(unittest.TestCase):
@@ -100,8 +70,6 @@ class ElSitio(unittest.TestCase):
         for nombre, contenido in modulos._los_archivos(SITIO).items():
             with self.subTest(nombre):
                 self.assertEqual(SITIO.lee('%s/%s' % (cambios.CARPETA_EN_EL_SITIO, nombre)), contenido)
-        portal = SITIO.lee('portal.js')
-        self.assertEqual(modulos.cambia_el_portal(portal), portal)
 
     def test_la_copia_sin_conexion_trae_los_modulos(self):
         manifiesto = parches.lee_tabla(SITIO.lee('sw.js'), 'const MAN=')

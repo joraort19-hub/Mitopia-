@@ -3,11 +3,13 @@
 1. img/escudos/esc-<tierra>-64, -128 y -256.webp: el escudo recortado a su dibujo, en lienzo cuadrado.
 2. Páginas: encabezado de cada tierra y del mapa del mundo, tarjetas «Todas las tierras» del mapa y
    títulos por tierra del Salón de juegos.
-3. portal.js: la función $escudo (recursos/escudos.portal.js) y sus usos: sellos del pasaporte, fama por
+3. El portal: la función $escudo (herramientas/portal/src/mundo/tierras.js) y sus usos: sellos del pasaporte, fama por
    tierra, torneo de la semana y el letrero «Hoy en…».
 4. Hoja de estilo: recursos/escudos.css.
 
 lugares.js pinta el escudo en la pastilla de cada lugar por su cuenta (se carga antes que portal.js).
+
+Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demás del sitio.
 """
 import os
 import re
@@ -23,30 +25,6 @@ CALIDAD = 90
 LADO_EN_ENCABEZADO = 48
 LADO_EN_TARJETA = 44
 LADO_EN_TITULO = 30
-
-# portal.js: (qué es, texto de antes, texto nuevo)
-CAMBIOS_EN_EL_PORTAL = (
-    ('sello de una tierra visitada',
-     ''')"><b>\'+b($tt[u])+"</b><small>"+b(n[u]||"")''',
-     ''')">\'+$escudo(u,56)+"<b>"+b($tt[u])+"</b><small>"+b(n[u]||"")'''),
-    ('sello de una tierra sin visitar',
-     '''\'<span class="sello vacio-s"><b>?</b>''',
-     '''\'<span class="sello vacio-s">\'+$escudo(u,56)+\'<b>?</b>'''),
-    ('torneo de la semana',
-     '''caja("Torneo de la semana · "+b(t.nombre),"trofeo","tor-cab")''',
-     '''caja($escudo(t.id,30)+"Torneo de la semana · "+b(t.nombre),"trofeo","tor-cab")'''),
-    ('tabla de fama por tierra',
-     '''return\'<tr><td><a href="\'+$tp(k)+\'">\'+b($tt[k])+"</a></td><td"+(ya?''',
-     '''return\'<tr><td><a href="\'+$tp(k)+\'">\'+$escudo(k,28)+b($tt[k])+"</a></td><td"+(ya?'''),
-    ('tu fama en la tierra que visitas',
-     '''<div class="caja tierra240"><div class="in"><p><b>Tu fama en \'+b($tt[k])+": "''',
-     '''<div class="caja tierra240"><div class="in"><p>\'+$escudo(k,28)+"<b>Tu fama en "+b($tt[k])+": "'''),
-    ('letrero «Hoy en…»',
-     '''ch.innerHTML=\'<i class="ic ic-\'+(esNoche()?''',
-     '''ch.innerHTML=$escudo(k,28)+\'<i class="ic ic-\'+(esNoche()?'''),
-)
-# El bloque con $escudo va al nivel principal de portal.js, justo antes de esta línea, para que lo vean todos los módulos.
-ANCLA_EN_EL_PORTAL = 'window.MITOPIA_CLASICA={retrato:be,'
 
 _HUECO_DEL_ENCABEZADO = re.compile(
     r'(<div class="titulo-pag"><a class="volver"[^>]*>.*?</a><div>.*?</div>)<span>(?:<img class="escudo"[^>]*>)?</span></div>')
@@ -115,18 +93,7 @@ def pon_los_titulos_del_salon(sitio: Sitio, tierra_de_la_pagina: dict[str, str])
     sitio.cambia('juegos.html', lambda html: titulo.sub(con_escudo, html))
 
 
-# ---------------------------------------------------------------- 3 y 4. portal.js y estilos
-
-def cambia_el_portal(sitio: Sitio, tierras: list[str]) -> None:
-    funcion = parches.reemplaza(datos.recurso('escudos.portal.js'), '/*TIERRAS*/', parches.json_compacto(tierras))
-
-    def cambio(portal: str) -> str:
-        portal = parches.pon_bloque_antes(portal, ANCLA_EN_EL_PORTAL, 'escudos', funcion)
-        for _que_es, viejo, nuevo in CAMBIOS_EN_EL_PORTAL:
-            portal = parches.reemplaza(portal, viejo, nuevo)
-        return portal
-    sitio.cambia('portal.js', cambio)
-
+# ---------------------------------------------------------------- 3. estilos
 
 def pon_los_estilos(sitio: Sitio) -> None:
     sitio.cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(hoja, 'escudos', datos.recurso('escudos.css')))
@@ -149,6 +116,5 @@ def ejecuta(opciones) -> None:
         pon_el_encabezado(sitio, tierra, pagina)
     pon_las_tarjetas_del_mapa(sitio, tierra_de_la_pagina)
     pon_los_titulos_del_salon(sitio, tierra_de_la_pagina)
-    cambia_el_portal(sitio, sorted(tierras))
     pon_los_estilos(sitio)
     print('escudos: %d tierras' % len(tierras))

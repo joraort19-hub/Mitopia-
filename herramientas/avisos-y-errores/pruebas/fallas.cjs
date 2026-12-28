@@ -13,6 +13,7 @@ const SEGUNDOS = 1000;
 const SIN_INTERNET = 'TypeError: Failed to fetch';         // como lo dice el navegador
 const DEL_SERVIDOR = 'El torneo está descansando. Vuelve en un momento.';
 const CON_NUBE = { gente: ['Luna', 'Beto'] };
+const PORTAL = import('../../portal/build.mjs');
 
 // ---------- maneras de fallar: cada una prepara el contexto y dice cómo se arregla ----------
 
@@ -28,7 +29,11 @@ const tarda = (patron, cuanto) => ({
   prepara: (contexto) => contexto.route(patron, async (ruta) => { await new Promise((sigue) => setTimeout(sigue, cuanto)); await ruta.fallback().catch(() => {}); }),
   arregla: () => {},
 });
-const noDibuja = (pintor) => ({ retoca: { 'portal.js': (codigo) => codigo.replace(`${pintor}=function(){`, `${pintor}=function(){throw new Error("prueba");`) } });
+/** El portal con un renglón puesto al empezar una de sus funciones; se arma otra vez porque portal.js ya va compactado. */
+const conElPortal = (modulo, funcion, renglon) => ({
+  retoca: { 'portal.js': async () => (await PORTAL).arma({ [modulo]: (codigo) => codigo.replace(`function ${funcion}() {`, `$&${renglon}`) }) },
+});
+const noDibuja = (modulo, funcion) => conElPortal(modulo, funcion, 'throw new Error("prueba");');
 const sinInternet = () => contesta({ '*': SIN_INTERNET });
 const contesta = (fallan) => ({ nube: { ...CON_NUBE, fallan }, arregla: (pagina) => pagina.evaluate(() => { window.__fallan = {}; }) });
 const noContesta = (...cuelgan) => ({ nube: { ...CON_NUBE, cuelgan } });
@@ -75,7 +80,7 @@ const vaYVuelve = async (pagina) => {
   return males;
 };
 const centroDeMando = (fallan) => ({
-  ruta: 'mando.html', retoca: { 'portal.js': (codigo) => codigo.replace('function llave22(){', 'function llave22(){return true;') },
+  ruta: 'mando.html', ...conElPortal('cuenta/sesion.js', 'tieneLlaveDeMando', 'return true;'),
   nube: { ...CON_NUBE, contestan: { es_admin: true }, fallan }, arregla: (pagina) => pagina.evaluate(() => { window.__fallan = {}; }),
 });
 const SE_ABRE_EL_JUEGO = '#applet iframe[style*="visible"]';
@@ -92,14 +97,14 @@ const FALLAS = [
   { nombre: 'pagina-hoja', que: 'la hoja de estilo no llega', ruta: 'diarias.html', ...corta('**/portal.*.css'), estado: 'falla', sinHoja: true, despues: '#jugador b' },
   { nombre: 'pagina-lenta', que: 'portal.js tarda 7 s: espera, y luego se quita sola', ruta: 'mochila.html', ...tarda('**/portal.js', 7 * SEGUNDOS), alVuelo: true, espera: 4 * SEGUNDOS, estado: 'espera', luegoSeQuita: 9 * SEGUNDOS },
   { nombre: 'pagina-muy-lenta', que: 'portal.js tarda 14 s: la espera enseña la salida', ruta: 'jardin.html', ...tarda('**/portal.js', 14 * SEGUNDOS), alVuelo: true, espera: 12 * SEGUNDOS, estado: 'espera', tarda: true },
-  { nombre: 'pintor', que: 'una página falla al dibujarse', ruta: 'jardin.html', ...noDibuja('M.jardin'), estado: 'falla' },
+  { nombre: 'pintor', que: 'una página falla al dibujarse', ruta: 'jardin.html', ...noDibuja('paginas/jardin.js', 'pintaJardin'), estado: 'falla' },
   { nombre: 'mapa', que: 'el mapa falla: «Volver al mapa» no serviría', ruta: 'mapa.html', ...corta('**/portal.js'), estado: 'falla', salida: 'Ir al inicio' },
   { nombre: 'tesoros', que: 'no llega el código de un juego de objetos', ruta: 'duelo.html', ...corta('**/tesoros/duelo.js'), estado: 'falla', despues: '#duelo-dyn .caja' },
   { nombre: 'secretos', que: 'no llega el Álbum de secretos', ruta: 'secretos.html', ...corta('**/secretos/entrada.js'), estado: 'falla' },
   { nombre: 'biblia', que: 'no llega el código de la Biblia', ruta: 'biblia.html', ...corta('**/biblia.js'), estado: 'falla', despues: '#biblia-dyn input' },
   { nombre: 'biblia-datos', que: 'no llega lo que la Biblia cuenta', ruta: 'biblia.html?ver=tiendas', ...corta('**/biblia.datos.js'), estado: 'falla', despues: '#biblia-dyn .caja' },
   { nombre: 'biblia-tesoros', que: 'no llega para qué sirve cada objeto', ruta: 'biblia.html?ver=com', ...corta('**/tesoros/duelo.js'), estado: 'falla', despues: '#biblia-dyn .caja' },
-  { nombre: 'farmacia', que: 'una tienda falla al dibujarse', ruta: 'farmacia.html', retoca: { 'portal.js': (codigo) => codigo.replace('var hueco = p("#surtido-dyn")', '$&, falla = (() => { throw new Error("prueba"); })()') }, estado: 'falla' },
+  { nombre: 'farmacia', que: 'una tienda falla al dibujarse', ruta: 'farmacia.html', ...noDibuja('economia/surtido.js', 'pintaLaTienda'), estado: 'falla' },
   { nombre: 'colorear', que: 'no llega el dibujo para colorear', ruta: 'colorear.html', ...noExiste('**/img/colorear/*.svg'), estado: 'falla', chica: true, despues: '.col-caja svg' },
   { nombre: 'perdida', que: 'la página no existe', ruta: '404.html', estado: '404' },
   { nombre: 'sin-conexion', que: 'la página «Sin conexión»', ruta: 'sin-conexion.html', estado: 'sin-senal' },
