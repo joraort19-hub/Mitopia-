@@ -19,15 +19,7 @@
         "dibujo": "img/duelo/copa-raiz.svg"
       },
       "dice": "Mazos ligeros, de hasta 18 de peso. Aquí mandan las piezas comunes y la maña.",
-      "llave": [
-        "avellana",
-        "bombon",
-        "brasita",
-        "colmillo",
-        "mechas",
-        "remiendo",
-        "torito"
-      ]
+      "llave": ["avellana", "bombon", "brasita", "colmillo", "mechas", "remiendo", "torito"]
     },
     {
       "clave": "rama",
@@ -45,15 +37,7 @@
         "dibujo": "img/duelo/copa-rama.svg"
       },
       "dice": "Mazos medianos, de hasta 33 de peso. Se cruzan las tierras y cuenta el orden en que juegas.",
-      "llave": [
-        "avellana",
-        "brasita",
-        "cosmo",
-        "leoncio",
-        "mechas",
-        "remiendo",
-        "ventisca"
-      ]
+      "llave": ["avellana", "brasita", "cosmo", "leoncio", "mechas", "remiendo", "ventisca"]
     },
     {
       "clave": "estrella",
@@ -71,15 +55,7 @@
         "dibujo": "img/duelo/copa-estrella.svg"
       },
       "dice": "Mazos pesados, de hasta 48 de peso. Las legendarias salen a la mesa.",
-      "llave": [
-        "bombon",
-        "colmillo",
-        "cosmo",
-        "leoncio",
-        "torito",
-        "ventisca",
-        "mechas"
-      ]
+      "llave": ["bombon", "colmillo", "cosmo", "leoncio", "torito", "ventisca", "mechas"]
     }
   ],
   "corona": {
@@ -429,10 +405,7 @@
       "nombre": "Avellana",
       "apodo": "La Guardanueces",
       "tierra": "isla",
-      "colores": [
-        "#d99a1f",
-        "#7a4a12"
-      ],
+      "colores": ["#d99a1f", "#7a4a12"],
       "porra": "¡Una nuez, dos nueces, Avellana gana a veces… y otra vez!"
     },
     {
@@ -440,10 +413,7 @@
       "nombre": "Mechas",
       "apodo": "La Avalancha",
       "tierra": "aurora",
-      "colores": [
-        "#a98be0",
-        "#5a3f96"
-      ],
+      "colores": ["#a98be0", "#5a3f96"],
       "porra": "¡Que se oiga, que retumbe, Mechas baja de la cumbre!"
     },
     {
@@ -451,10 +421,7 @@
       "nombre": "Brasita",
       "apodo": "Llama Viva",
       "tierra": "caldera",
-      "colores": [
-        "#e8501f",
-        "#8a1f10"
-      ],
+      "colores": ["#e8501f", "#8a1f10"],
       "porra": "¡Brasa, brasa, brasita, que nadie te la quita!"
     },
     {
@@ -462,10 +429,7 @@
       "nombre": "Colmillo",
       "apodo": "El Bibliotecario",
       "tierra": "coralina",
-      "colores": [
-        "#2f86c4",
-        "#123e63"
-      ],
+      "colores": ["#2f86c4", "#123e63"],
       "porra": "¡Página una, página dos, Colmillo te leyó!"
     },
     {
@@ -473,10 +437,7 @@
       "nombre": "Remiendo",
       "apodo": "El Último Hilo",
       "tierra": "cempasuchil",
-      "colores": [
-        "#e0709a",
-        "#6d3a7a"
-      ],
+      "colores": ["#e0709a", "#6d3a7a"],
       "porra": "¡Hilo, aguja y dedal, Remiendo cierra al final!"
     },
     {
@@ -484,10 +445,7 @@
       "nombre": "Ventisca",
       "apodo": "Aliento de Escarcha",
       "tierra": "draco",
-      "colores": [
-        "#3f9fd6",
-        "#1d4f7d"
-      ],
+      "colores": ["#3f9fd6", "#1d4f7d"],
       "porra": "¡Sopla, sopla, Ventisca, que la mesa se cristaliza!"
     },
     {
@@ -495,10 +453,7 @@
       "nombre": "Bombón",
       "apodo": "El Pegajoso",
       "tierra": "dulce",
-      "colores": [
-        "#9a5a34",
-        "#4d2614"
-      ],
+      "colores": ["#9a5a34", "#4d2614"],
       "porra": "¡Chocolate con cereza, Bombón pone la mesa!"
     },
     {
@@ -506,10 +461,7 @@
       "nombre": "Torito",
       "apodo": "El Jardinero Valiente",
       "tierra": "heroes",
-      "colores": [
-        "#8a9a3a",
-        "#4a3a1c"
-      ],
+      "colores": ["#8a9a3a", "#4a3a1c"],
       "porra": "¡Olé, olé, regadera, Torito nunca se queda!"
     },
     {
@@ -517,10 +469,7 @@
       "nombre": "Leoncio",
       "apodo": "El Rey Despeinado",
       "tierra": "oasis",
-      "colores": [
-        "#e0a020",
-        "#7d4a0c"
-      ],
+      "colores": ["#e0a020", "#7d4a0c"],
       "porra": "¡Ruge, ruge, melena, Leoncio llena la arena!"
     },
     {
@@ -528,10 +477,7 @@
       "nombre": "Cosmo",
       "apodo": "El Retador de las Estrellas",
       "tierra": "",
-      "colores": [
-        "#4a5fd0",
-        "#1f1f6b"
-      ],
+      "colores": ["#4a5fd0", "#1f1f6b"],
       "porra": "¡De este lado y del revés, Cosmo cuenta hasta tres!"
     }
   ]

@@ -19,7 +19,12 @@ export function enQueVa(ahora = Date.now()) {
   if (ahora < ABRE) return { fase: 'antes', torneo: null, abiertos: [], cambia: ABRE };
   if (ahora >= CIERRA) return { fase: 'despues', torneo: null, abiertos: [], cambia: Infinity };
   const dia = Math.floor((ahora - ABRE) / UN_DIA);
-  return { fase: 'abierta', torneo: COPA.torneos[dia], abiertos: COPA.torneos.slice(0, dia + 1), cambia: ABRE + (dia + 1) * UN_DIA };
+  return {
+    fase: 'abierta',
+    torneo: COPA.torneos[dia],
+    abiertos: COPA.torneos.slice(0, dia + 1),
+    cambia: ABRE + (dia + 1) * UN_DIA,
+  };
 }
 
 /* Cuándo abre un torneo. */

@@ -10,7 +10,15 @@
 import { cuentaId } from '../cuenta/sesion.js';
 import { partida } from '../partida/partida.js';
 
-const EN_BLANCO = () => ({ aficion: '', torneos: {}, corona: 0, estampas: {}, pronosticos: {}, cobrados: {}, visto: {} });
+const EN_BLANCO = () => ({
+  aficion: '',
+  torneos: {},
+  corona: 0,
+  estampas: {},
+  pronosticos: {},
+  cobrados: {},
+  visto: {},
+});
 
 /* Para leer: lo guardado o, sin cuenta o antes de jugar, una hoja en blanco que no se escribe. */
 export function miCopa() {
