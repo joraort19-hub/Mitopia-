@@ -17,9 +17,9 @@ Lo que hacen el ayudante y el amuleto mientras la página está cerrada lo calcu
 
 ## A dónde fue cada cosa del Cuarto
 
-- **Las 220 piezas** son objetos de colección, con el mismo id, precio y dibujo. Quien tenía una la encuentra en la Mochila; lo pasa
-  `../portal/src/partida/lo-del-cuarto.js` al leer la partida, una sola vez, y se le avisa. Los ocho muebles sencillos de antes ya no
-  existían como dibujo: se devuelve lo que costaron.
+- **Las 245 piezas** (las 220 del Cuarto y las 25 que JROV dibujó después, casi todas del Jardín) son objetos de colección, con el
+  mismo id, precio y dibujo. Quien tenía una la encuentra en la Mochila; lo pasa `../portal/src/partida/lo-del-cuarto.js` al leer
+  la partida, una sola vez, y se le avisa. Los ocho muebles sencillos de antes ya no existían como dibujo: se devuelve lo que costaron.
 - **La Mueblería** cerró y cada pieza se vende en la tienda que le toca (`../surtido/datos/giros.json`).
 - **Los discos** están en la Orquesta; **los tesoros de los secretos**, arriba del Álbum de secretos (`../secretos`). Los recuerdos ya
   no se cuelgan en la pared: siguen en el álbum.
@@ -35,7 +35,7 @@ una sola versión, y `../cimientos` sabe que las piezas cambiaron de clase (`pz`
 ```
 aplica.py    único punto de entrada: python3 -I aplica.py <paso> [--sitio <raíz>] [opciones]
 cambios/     un módulo por paso; estilos.py quita de una hoja de estilo las reglas del Cuarto y deja lo demás tal cual
-datos/       objetos.json: las 220 piezas con su familia; familias.json: cómo se llama cada una; version.json
+datos/       objetos.json: las 245 piezas con su familia; familias.json: cómo se llama cada una; version.json
 recursos/    la calle de los vecinos, los estilos nuevos y la noticia
 pruebas/     de unidad (prueba_*.py), de navegador (navegador.cjs) y del servidor (coleccion_servidor.py)
 ```
@@ -61,7 +61,7 @@ sin-cuarto/aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM
 
 `paginas` se repite al final porque otros pasos vuelven a poner sus bloques en la hoja de estilo. Correr todo dos veces deja lo mismo.
 
-En el servidor, después de `v28.2-coleccion.sql` va `supabase/v28.3-coleccion.sql`: la Gran Colección pasa de 510 a 730 accesorios.
+En el servidor, después de `v28.2-coleccion.sql` va `supabase/v28.3-coleccion.sql`: la Gran Colección pasa de 510 a 755 accesorios.
 **Se aplica solo con el visto bueno de JROV.**
 
 ## Cómo se prueba

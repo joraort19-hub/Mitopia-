@@ -17,7 +17,7 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 
 # En el orden en que se corren.
 PASOS = {
-    'objetos': 'las 220 piezas del Cuarto pasan a la colección: iconos, catálogo y nombre de cada familia',
+    'objetos': 'las piezas del Cuarto pasan a la colección: iconos, catálogo y nombre de cada familia',
     'paginas': 'el Cuarto sale de las páginas, los enlaces y la hoja de estilos',
     'cierre': 'noticia, versión y copia sin conexión (siempre al final)',
 }

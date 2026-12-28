@@ -14,7 +14,7 @@ Ahora cada pieza sirve por lo que ya trae escrito: su **familia** (qué clase de
 | O8 Cápsulas del tiempo | el Jardín | `capsulas.js` |
 | O9 Objetos con historia | «Tus tesoros» (`tesoros.html`) | `cofre.js` y el bloque del portal |
 
-La v28.3 retiró el Cuarto (`../sin-cuarto`) y sus 220 piezas llegaron con seis usos más. Para qué sirve cada pieza está escrito, una
+La v28.3 retiró el Cuarto (`../sin-cuarto`) y sus piezas llegaron con seis usos más. Para qué sirve cada pieza está escrito, una
 por una, en `papeles.js`:
 
 | Uso | Dónde se juega | Módulo |

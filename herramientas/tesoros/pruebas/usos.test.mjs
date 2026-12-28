@@ -25,6 +25,13 @@ test('cada objeto del catálogo sirve para algo, y con palabras que la página s
   }
 });
 
+test('las piezas del Jardín dicen en su ficha lo mismo que en su página', () => {
+  const enSuPagina = JSON.parse(readFileSync(new URL('../../portal/src/datos/jardin.json', import.meta.url), 'utf8'));
+  igual(PAPELES.DEL_JARDIN, Object.fromEntries(enSuPagina.map(({ id, hace }) => [id, hace])));
+  assert.ok(PAPELES.usosDe(pieza('n282_pajarera')).some(({ titulo }) => titulo === 'En tu jardín'));
+  assert.ok(!PAPELES.usosDe(pieza('n282_cacao')).some(({ titulo }) => titulo === 'En tu jardín'));
+});
+
 test('las listas de papeles.js solo nombran piezas que existen', () => {
   for (const lista of ['SIRVE', 'AYUDANTES', 'VEHICULOS', 'UTENSILIOS']) {
     igual(Object.keys(PAPELES[lista]).filter((id) => !MDAT.acc[id]), [], lista);

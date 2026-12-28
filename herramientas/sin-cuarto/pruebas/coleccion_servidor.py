@@ -1,4 +1,4 @@
-"""Revisión del servidor · la Gran Colección cuenta los 730 accesorios, con las 220 piezas que decoraban el Cuarto.
+"""Revisión del servidor · la Gran Colección cuenta todos los accesorios, con las piezas que se hicieron para el Cuarto.
 
 Corre las reglas SQL del repositorio (``supabase/``) en un Postgres local. Necesita psycopg2 y un Postgres donde dice
 ``../../prueba-nube/servidor.py`` (ver LEEME.md de v256). La base de pruebas se crea de nuevo en cada corrida.
@@ -22,6 +22,7 @@ from servidor_de_pruebas import Servidor  # noqa: E402
 ESTAS_REGLAS = 'v28.3-coleccion.sql'
 _LISTA = re.compile(r'(?<=accs text\[\] := array\[)[^\]]*')
 DEL_CUARTO = {id_ for familia, piezas in json.loads((AQUI.parent / 'datos' / 'objetos.json').read_text(encoding='utf-8')).items() if familia != '_' for id_ in piezas}
+LOS_DE_ANTES = 510                          # los accesorios de la v28.2
 UN_SEPTIMO = 14.29                          # los accesorios son una de las siete partes de la Gran Colección
 
 
@@ -53,9 +54,9 @@ class LaGranColeccion(unittest.TestCase):
         (valor,), = self.servidor.raiz('select mitopia_coleccion_pc(%s)', luna)
         return float(valor)
 
-    def test_son_730_sin_repetir_y_estan_las_del_cuarto(self):
-        accesorios = self.accesorios()
-        self.assertEqual((len(accesorios), len(set(accesorios))), (730, 730))
+    def test_no_se_repiten_y_estan_las_del_cuarto(self):
+        accesorios, cuantos = self.accesorios(), LOS_DE_ANTES + len(DEL_CUARTO)
+        self.assertEqual((len(accesorios), len(set(accesorios))), (cuantos, cuantos))
         self.assertLessEqual(DEL_CUARTO, set(accesorios))
 
     def test_son_los_mismos_que_cuenta_el_sitio(self):

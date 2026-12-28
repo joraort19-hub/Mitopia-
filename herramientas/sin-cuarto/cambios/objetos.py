@@ -1,4 +1,4 @@
-"""Las 220 piezas que decoraban el Cuarto pasan a la colección, con sus precios y sus dibujos de siempre.
+"""Las piezas que se hicieron para el Cuarto pasan a la colección, con sus precios y sus dibujos de siempre.
 
 ``datos/objetos.json`` dice de cada una su familia, su nombre, su precio, su rareza y su tierra. Este paso deja:
 
