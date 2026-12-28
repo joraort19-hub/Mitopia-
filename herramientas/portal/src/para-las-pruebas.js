@@ -8,6 +8,7 @@ import { horaDorada } from './mundo/fama.js';
 import { fiestaDeHoy } from './mundo/fiestas.js';
 import { nocheDe } from './mundo/noches.js';
 import { viajerosDeHoy } from './mundo/vivo.js';
+import { nivelDeRareza } from './nucleo/ventanas.js';
 import { misionesDeHoy } from './paginas/misiones.js';
 import { guardaLaPartida, partida } from './partida/partida.js';
 
@@ -25,6 +26,7 @@ export function seDejaProbar() {
     fiesta: fiestaDeHoy,
     horaDorada,
     premiosDeLaRueda: premiosDe,
+    rareza: nivelDeRareza,
     relojDeFamilia: relojDeHoy,
   };
 }

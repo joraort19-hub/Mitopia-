@@ -6,7 +6,7 @@ espera y dónde te quedaste. El Heraldo queda un escalón abajo.
 1. index.html: el hueco ``<section id="hoy" hidden>`` arriba de «Tu Heraldo de hoy», y debajo el de los destacados
    que se eligen desde el Centro de mando (``#destacados-hoy``; lo llena otro módulo, aquí solo se le da lugar y estilo).
 2. El portal: los bloques ``$hoyEnMitopia`` y ``$avisosDeHoy`` (herramientas/portal/src/portada/hoy.js),
-   y las misiones del día a la mano de la portada (``MITOPIA_V236.misiones``). La última Aventura abierta se anota
+   y las misiones del día a la mano de la portada (``misionesDeHoy``). La última Aventura abierta se anota
    con lo mirado (ver ``cambios/mirado.py``): no cuenta como avance para la nube.
 3. Hoja de estilo: recursos/portada.css.
 4. sw.js: el bloque que revisa lo pendiente y avisa (recursos/avisos.sw.js). Solo actúa si la persona encendió los

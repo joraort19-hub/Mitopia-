@@ -57,10 +57,10 @@ async def main():
         check('segunda visita del día: igual', mundo(LU)['fama']['caldera'] == f1)
         await a.goto(S.ORI + '/juego-lava.html'); await a.wait_for_timeout(6000)
         check('abrir un juego de la Caldera: +6 en el servidor', mundo(LU)['fama']['caldera'] == f1 + 6, mundo(LU)['fama'])
-        hd = await a.evaluate("MITOPIA_V240.horaDorada('caldera')")
+        hd = await a.evaluate("MITOPIA_PRUEBAS.horaDorada('caldera')")
         check('misma hora dorada que el servidor', hd == sql("select mitopia_hora_dorada(%s,'caldera')", (hoy,))[0][0], hd)
         print('3) Viajero del día')
-        vs = await a.evaluate("MITOPIA_V240.visitantes().map(o=>[o.k,MITOPIA_V240.VIS.indexOf(o.v)])")
+        vs = await a.evaluate("MITOPIA_PRUEBAS.viajeros().map(o=>[o.k,o.v[0]])")
         sv = [[x['k'], x['v']] for x in sql("select mitopia_viajeros(%s)", (hoy,))[0][0]]
         check('los mismos viajeros que el servidor', vs == sv, (vs, sv))
         lug = vs[0][0]; pag = 'mapa.html' if lug == 'central' else ('isla.html' if lug == 'isla' else 'ciudad-%s.html' % lug)

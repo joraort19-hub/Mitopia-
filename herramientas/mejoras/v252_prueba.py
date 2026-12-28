@@ -4,7 +4,7 @@ sp=importlib.util.spec_from_file_location('sitio','/root/w/tools/site.py');S=imp
 import pathlib
 if os.environ.get('SITIO'): S.ROOT=pathlib.Path(os.environ['SITIO'])
 from playwright.async_api import async_playwright
-D=json.load(open('/root/w/mejoras/v249_datos.json')); SPS=sorted(D['N25'])
+D=json.load(open('/root/w/mejoras/v249_datos.json')); RETIRADAS=json.load(open('/root/w/tools/especies-retiradas/datos/especies.json')); SPS=sorted(set(D['N25'])-set(RETIRADAS))
 N26=json.load(open('/root/w/atu2/N26.json'))
 ok=[];mal=[]
 def chk(n,c,info=''):
@@ -45,7 +45,7 @@ async def motor(p):
     if s=='pipin': continue
     v=L['c-'+s]; g=grupos(v,'cabeza'); j=cuerpo(v)
     if len(g)!=2 or j<0 or not (g[0]<j<g[1]): mal_orden.append((s,len(g),j))
-  chk('motor: en las 36 especies la capa «detrás» queda detrás del cuerpo y la de «delante» encima',not mal_orden,mal_orden[:4])
+  chk('motor: en las 33 especies la capa «detrás» queda detrás del cuerpo y la de «delante» encima',not mal_orden,mal_orden[:4])
   sinc=[s for s in SPS if not grupos(R['c-'+s],'cara')]
   chk('motor: el monóculo se dibuja en las %d especies'%len(SPS),not sinc,sinc)
   der=[s for s in SPS if D['N25'][s].get('f',0)>0 and s!='pipin']; izq=[s for s in SPS if D['N25'][s].get('f',0)<=0 and s!='pipin']

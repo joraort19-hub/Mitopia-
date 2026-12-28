@@ -14,9 +14,9 @@ async def main():
     err=[];pg.on('pageerror',lambda e:err.append(str(e)[:200]));pg.on('console',lambda m:m.type=='error' and 'ERR_TUNNEL' not in m.text and err.append('console: '+m.text[:200]))
     async def ir(u,t=900):
       await pg.goto(O+'/'+u);await pg.wait_for_timeout(t)
-    async def M(): return await pg.evaluate('JSON.parse(JSON.stringify(MITOPIA_V236.m()))')
+    async def M(): return await pg.evaluate('JSON.parse(JSON.stringify(MITOPIA_PRUEBAS.partida().clasico.m236))')
     async def txt(sel): return await pg.evaluate('(document.querySelector(%s)||{}).innerText||""'%json.dumps(sel))
-    async def monedas(): return await pg.evaluate('MITOPIA_V236.mp()')
+    async def monedas(): return await pg.evaluate('MITOPIA_PRUEBAS.partida().coins')
     await ir('index.html')
     chk('portada: ya no salen la tarjeta de Don Sabio ni el recorrido de bienvenida',not await pg.evaluate('!!document.querySelector(".sabio236, #recorrido")'))
     chk('portada: el paso recién cumplido se festeja',await pg.evaluate('!!document.querySelector("aside.mudanza.mud-festejo")'))
@@ -81,7 +81,7 @@ async def main():
     await pg.screenshot(path='/tmp/v236-logros.png',full_page=True)
     # completar las misiones de hoy (meta 0) y abrir el cofre
     c0=await monedas()
-    await pg.evaluate('(()=>{var m=MITOPIA_V236.m();m.mis.l.forEach(l=>{l[1]=0;l[3]=0});m.mis.cofre=0;MITOPIA_V236.guarda()})()')
+    await pg.evaluate('(()=>{var m=MITOPIA_PRUEBAS.partida().clasico.m236;m.mis.l.forEach(l=>{l[1]=0;l[3]=0});m.mis.cofre=0;MITOPIA_PRUEBAS.guarda()})()')
     await ir('misiones.html',1200)
     av=await lee_avisos(pg)
     chk('3 misiones cumplidas avisadas',av.count('Misión cumplida')>=3 or ('premios más' in av),av)
@@ -92,14 +92,14 @@ async def main():
     chk('monedas suben (misiones + cofre)',c1-c0>=1e4+9e3,(c0,c1))
     t=await txt('#misiones-dyn')
     chk('página: cofre abierto','Cofre del día abierto' in t,t)
-    inv=await pg.evaluate('MITOPIA_V236.m().mis.com')
+    inv=await pg.evaluate('MITOPIA_PRUEBAS.partida().clasico.m236.mis.com')
     chk('comida del cofre en la mochila',bool(inv))
     await pg.screenshot(path='/tmp/v236-misiones-hechas.png',full_page=True)
     await ir('diarias.html')
     t=await txt('#diarias-dyn')
     chk('diarias: fila de misiones hecha','Misiones del día' in t and '3 de 3 cumplidas' in t,t[:400])
     # día nuevo
-    await pg.evaluate('(()=>{var m=MITOPIA_V236.m();m.mis.d="2000-01-01";m.dia="2000-01-01";m.evd="2000-01-01";m.dias=6;MITOPIA_V236.guarda()})()')
+    await pg.evaluate('(()=>{var m=MITOPIA_PRUEBAS.partida().clasico.m236;m.mis.d="2000-01-01";m.dia="2000-01-01";m.evd="2000-01-01";m.dias=6;MITOPIA_PRUEBAS.guarda()})()')
     await ir('misiones.html',1200)
     m=await M()
     chk('día nuevo: misiones nuevas sin cumplir',not any(l[3] for l in m['mis']['l']) and m['mis']['cofre']==0,m['mis'])
@@ -120,7 +120,7 @@ async def main():
     else: chk('tarjeta de guía en isla',False)
     await ir('avatares.html')
     t=await txt('#avatares-dyn')
-    chk('avatares nuevos listados','Corazón fiel' in t and 'Gourmet' in t and 'Misionero' in t and 'Medallista' in t,t[-400:])
+    chk('avatares nuevos listados','Corazón fiel' in t and 'Gourmet' in t and 'Misión cumplida' in t and 'Medallista' in t,t[-400:])
     # celular y noche
     c2=await ctx_(b,False,390,844,device_scale_factor=1);p2=await c2.new_page();p2.on('pageerror',lambda e:err.append('cel: '+str(e)[:200]))
     for u in ['misiones','logros','sabores']:

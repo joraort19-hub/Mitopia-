@@ -334,7 +334,7 @@ async function revisaLaPortada(navegador) {
       arribaDelHeraldo: caja.compareDocumentPosition(document.querySelector('#heraldo-tuyo')) & Node.DOCUMENT_POSITION_FOLLOWING,
       destacados: (() => { const hueco = document.querySelector('#destacados-hoy'); return hueco && [hueco.hidden, hueco.previousElementSibling && hueco.previousElementSibling.id]; })(),
       sonido: !!caja.querySelector('.hoy-cab .sonidos'),
-      mision: window.MITOPIA_V236.misiones().filter((una) => !una.hecha)[0] || null,
+      mision: window.MITOPIA_PRUEBAS.misiones().filter((una) => !una.hecha)[0] || null,
       nombre: window.MITOPIA_CLASICA.lee(localStorage.getItem('mitopia_sesion')).pets[0].name,
     };
   });

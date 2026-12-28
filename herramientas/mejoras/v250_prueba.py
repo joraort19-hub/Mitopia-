@@ -8,10 +8,10 @@ R=pathlib.Path('/root/w/web/mitopia-web')
 FUERA={'boti':'nebulo','ardita':'kipo','melenas':'chispita','pogu':'pompon','velo':'aullo','zafir':'zarpon'}
 ok=[];mal=[]
 def chk(n,c,info=''):
-  (ok if c else mal).append(n); print(('OK  ' if c else 'MAL ')+n+(' · '+str(info)[:300] if info and not c else ''))
+  (ok if c else mal).append(n); print(('OK  ' if c else 'MAL ')+n+(' · '+str(info)[:1500] if info and not c else ''))
 def estatico():
   d=next(R.glob('datos.*.js')).read_text(); esp=re.findall(r'"([a-z]+)":\["[^"]+","[^"]+","[^"]+","#[0-9a-f]{6}"',d)
-  chk('datos: quedan 37 especies y ninguna de las seis',len(esp)==37 and not set(esp)&set(FUERA),(len(esp),set(esp)&set(FUERA)))
+  chk('datos: quedan 34 especies y ninguna de las seis',len(esp)==34 and not set(esp)&set(FUERA),(len(esp),set(esp)&set(FUERA)))
   m=json.loads(re.search(r'MDAT\.n22m=m;.*?\}\)\((\{.*?\})\)',d).group(1))
   chk('datos: las seis apuntan a su especie parecida',all(m.get(k)==v for k,v in FUERA.items()),m)
   chk('datos: ningún mapa viejo apunta a una especie retirada',not [k for k,v in m.items() if v in FUERA or v not in esp],[k for k,v in m.items() if v in FUERA or v not in esp])
@@ -24,7 +24,7 @@ def estatico():
   for f in ['motor/arte-w.js','motor/arte.html','motor/juegos.html','motor/motor.html']:
     t=(R/f).read_text(); mal_=[sp for sp in FUERA if '"%s":{'%sp in t or '"%s|'%sp in t]
     chk('motor %s: sin tablas de las seis'%f,not mal_,mal_)
-  ad=(R/'adoptar.html').read_text(); n=len(re.findall(r'class="tarjeta cuna"',ad)); chk('adoptar: 37 tarjetas',n==37,n)
+  ad=(R/'adoptar.html').read_text(); n=len(re.findall(r'class="tarjeta cuna"',ad)); chk('adoptar: 34 tarjetas',n==34,n)
   for f in R.glob('*.html'):
     t=f.read_text()
     for sp in FUERA:
@@ -63,25 +63,25 @@ async def portal(p):
       await pg.goto(S.ORI+'/'+u,wait_until='load'); await pg.wait_for_timeout(t)
       if quita: await pg.evaluate('document.querySelectorAll(".dlg,.avisos236").forEach(function(e){e.remove()})')
     await ir('criaturas.html',False,2600)
-    st=await pg.evaluate('window.MITOPIA_V244.estado().pets.map(function(p){return [p.name,p.species,p.antes||"",p.paint||""]})')
+    st=await pg.evaluate('MITOPIA_PRUEBAS.partida().pets.map(function(p){return [p.name,p.species,p.antes||"",p.paint||""]})')
     esperado=[['Anillos','nebulo','boti'],['Bellota','kipo','ardita'],['Canela','chispita','melenas'],['Rojito','pompon','pogu'],['Rayo','aullo','velo'],['Azulin','zarpon','zafir'],['Tilín','nebulo','tilo']]
     chk('%d: las criaturas pasan a su especie parecida y conservan nombre y pincel'%w,[x[:3] for x in st]==esperado and st[0][3]=='abuelito' and st[5][3]=='sigilo',st)
     av=await lee_avisos(pg)
     mia=[x for x in av.split(' | ') if 'Tu Mitpet tiene nueva especie' in x]
-    chk('%d: se avisa una vez, con nombre y especie nueva'%w,len(mia)==1 and 'Anillos ahora es Nebulo' in mia[0] and 'Azulin ahora es Zarpón' in mia[0] and 'Rayo ahora es Aullo' in mia[0] and 'Tilín' not in mia[0],av[-400:])
+    chk('%d: se avisa una vez, con nombre y especie nueva'%w,len(mia)==1 and 'Anillos ahora es Nebulo' in mia[0] and 'Azulin ahora es Zarpón' in mia[0] and 'Rayo ahora es Aullo' in mia[0] and 'Tilín' not in mia[0],av)
     await ir('criaturas.html',False,2600); av=await lee_avisos(pg)
     chk('%d: al volver a entrar ya no se repite el aviso'%w,'nueva especie' not in av,av[-300:])
     r=await pg.evaluate('({n:document.querySelectorAll("#contenido img").length,rotas:[...document.images].filter(function(i){return i.complete&&!i.naturalWidth}).map(function(i){return i.src.slice(-50)})})')
     chk('%d: Mis criaturas dibuja a las 7 sin imágenes rotas'%w,r['n']>=7 and not r['rotas'],r)
     for i in (0,3,5):
       await ir('criatura.html?i=%d'%i); r=await pg.evaluate('[...document.images].filter(function(i){return i.complete&&!i.naturalWidth}).map(function(i){return i.src.slice(-50)})'); chk('%d: ficha de la criatura %d sin imágenes rotas'%(w,i),not r,r)
-    await ir('adoptar.html'); n=await pg.evaluate('document.querySelectorAll("a.tarjeta.cuna").length'); chk('%d: adoptar muestra 37 especies (o el aviso de máximo)'%w,n in (0,37),n)
+    await ir('adoptar.html'); n=await pg.evaluate('document.querySelectorAll("a.tarjeta.cuna").length'); chk('%d: adoptar muestra 34 especies (o el aviso de máximo)'%w,n in (0,34),n)
     await ir('especies.html'); r=await pg.evaluate('({n:document.querySelectorAll("a.mp245").length,t:(document.querySelector(".mp245-cuenta")||{}).textContent,x:["boti","ardita","melenas","pogu","velo","zafir"].filter(function(k){return document.getElementById(k)})})')
-    chk('%d: la Enciclopedia tiene 37 Mitpets y ninguna de las seis'%w,r['n']==37 and '37' in (r['t'] or '') and not r['x'],r)
+    chk('%d: la Enciclopedia tiene 34 Mitpets y ninguna de las seis'%w,r['n']==34 and '34' in (r['t'] or '') and not r['x'],r)
     await ir('especies.html#boti'); r=await pg.evaluate('document.querySelectorAll(".mpv245:not([hidden])").length'); chk('%d: un enlace viejo a #boti no abre ficha ni rompe'%w,r==0,r)
-    await ir('colorear.html'); r=await pg.evaluate('[...document.querySelectorAll("#col-e option")].map(function(o){return o.value})'); chk('%d: Colorear ofrece 37 especies'%w,len(r)==37 and not set(r)&set(FUERA),len(r))
+    await ir('colorear.html'); r=await pg.evaluate('[...document.querySelectorAll("#col-e option")].map(function(o){return o.value})'); chk('%d: Colorear ofrece 34 especies'%w,len(r)==34 and not set(r)&set(FUERA),len(r))
     await ir('colorear.html?e=velo'); r=await pg.evaluate('document.querySelector("#col-e").value'); chk('%d: Colorear con una especie retirada cae en una vigente'%w,r not in FUERA and bool(r),r)
-    await ir('cielo.html'); t=await pg.evaluate('document.querySelector("#cielo-dyn").innerText.slice(0,80)'); chk('%d: el cielo cuenta 37 constelaciones'%w,'de 37' in t,t)
+    await ir('cielo.html'); t=await pg.evaluate('document.querySelector("#cielo-dyn").innerText.slice(0,80)'); chk('%d: el cielo cuenta 34 constelaciones'%w,'de 34' in t,t)
     await ir('index.html'); v=await pg.evaluate('document.body.innerText.match(/v2\\d\\.\\d/g)'); chk('%d: el pie dice v25.0 o posterior'%w,bool(v) and any(x>='v25.0' for x in v),v)
     await ir('heraldo-2026-12.html'); chk('%d: noticia de v25.0'%w,await pg.evaluate('!!document.getElementById("n25-0")'))
     for u in ('mapa.html','logros.html','mochila.html','isla.html','plaza.html','tablon.html'):
@@ -94,7 +94,7 @@ async def portal(p):
   ctx=await b.new_context(viewport={'width':1280,'height':850},service_workers='block',storage_state=json.load(open('/root/w/mejoras/v249_estado.json'))); await ctx.route(S.ORI+'/**',S.serve); pg=await ctx.new_page(); f404=[]; pg.on('response',lambda r:r.status==404 and f404.append(r.url))
   await pg.goto(S.ORI+'/adoptar.html?especie=boti#adoptar-form'); await pg.wait_for_timeout(2000)
   r=await pg.evaluate('({n:document.querySelectorAll("a.tarjeta.cuna").length,e:(document.querySelector("#ad-especie")||{}).value,img:(document.querySelector("#ad-img")||{}).src||""})')
-  chk('adoptar: 37 tarjetas y un enlace viejo de adopción lleva a la especie vigente',r['n']==37 and r['e'] in ('nebulo','',None) and 'boti' not in r['img'] and not [u for u in f404 if 'img/' in u],(r,f404[:3]))
+  chk('adoptar: 34 tarjetas y un enlace viejo de adopción lleva a la especie vigente',r['n']==34 and r['e'] in ('nebulo','',None) and 'boti' not in r['img'] and not [u for u in f404 if 'img/' in u],(r,f404[:3]))
   await pg.goto(S.ORI+'/adoptar.html?especie=toString#adoptar-form'); await pg.wait_for_timeout(1500)
   r=await pg.evaluate('(document.querySelector("#adoptar-form")||{}).hidden'); chk('adoptar: una especie inventada no abre el formulario',r is True or r is None,r)
   await ctx.close(); await b.close()

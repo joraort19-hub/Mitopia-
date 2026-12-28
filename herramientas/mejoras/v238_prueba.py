@@ -54,7 +54,7 @@ async def main():
     await ir('boutique.html');await limpia()
     await pg.wait_for_function('Object.keys(MDAT.acc||{}).length>100',timeout=15000)
     acc=await pg.evaluate('(()=>{var A=MDAT.acc,best=null;for(var k in A){var r=A[k];if(/Legend/.test(r[3])&&String(r[6])==="z"&&r[2]>0){best=k;break}}return best})()')
-    r=await pg.evaluate('MITOPIA_V238.rareza("acc",%s)'%json.dumps(acc)) if acc else -1
+    r=await pg.evaluate('MITOPIA_PRUEBAS.rareza("acc",%s)'%json.dumps(acc)) if acc else -1
     chk('rareza legendaria detectada',r==4,(acc,r))
     await pg.evaluate('MDAT.acc[%s]&&0'%json.dumps(acc)) if acc else None
     await ir('boutique.html?dlg=ok&t=com&id=ambrosia',1200)

@@ -4,7 +4,7 @@ sp=importlib.util.spec_from_file_location('sitio','/root/w/tools/site.py');S=imp
 import pathlib
 if os.environ.get('SITIO'): S.ROOT=pathlib.Path(os.environ['SITIO'])
 from playwright.async_api import async_playwright
-D=json.load(open('/root/w/mejoras/v249_datos.json')); SPS=sorted(D['N25'])
+D=json.load(open('/root/w/mejoras/v249_datos.json')); RETIRADAS=json.load(open('/root/w/tools/especies-retiradas/datos/especies.json')); SPS=sorted(set(D['N25'])-set(RETIRADAS))
 N26=json.load(open('/root/w/atu2/N26.json'))
 ok=[];mal=[]
 def chk(n,c,info=''):

@@ -330,7 +330,7 @@ const MULETILLAS = ['¡Ay, corazón!', 'Mira nomás,', '¡Órale!', 'Fíjate que
 
 /* ---------- carta de objeto nuevo con brillo por rareza ---------- */
 
-function nivelDeRareza(tipo, id) {
+export function nivelDeRareza(tipo, id) {
   if (tipo === 'acc') {
     const accesorio = (DATOS.acc || {})[id];
     if (!accesorio) {

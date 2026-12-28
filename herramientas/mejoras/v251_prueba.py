@@ -39,7 +39,7 @@ def estatico():
     chk('nube: la presencia no difunde los parámetros de la página','+ location.search, 60)' not in s and 'conocidos251' in s)
     chk('nube: «volver» no acepta acciones','/[?&](accion|aviso|mal|volver)=/i.test(v)' in s)
     s=(R/'portal.js').read_text(encoding='utf8')
-    chk('Centro de mando: sin el servidor de copias antiguo','Servidor de copias (dominio propio)' not in s and 'copia:String(h.copia||"")' in s)
+    chk('Centro de mando: sin el servidor de copias antiguo','Servidor de copias' not in s)
     s=(R/'sw.js').read_text(encoding='utf8')
     chk('trabajador sin conexión: solo atiende lo de Mitopía',"origin!==location.origin)return" in s)
     fuera=[]
