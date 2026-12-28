@@ -18,7 +18,7 @@ import { consulta, CUAL, DATOS, PAGINA, TIERRAS } from '../nucleo/pagina.js';
 import { hayPagina, hazAccion, pintaLaPagina } from '../nucleo/registro.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { ventana } from '../nucleo/ventanas.js';
-import { da, icono, quita, valorDe } from '../partida/objetos.js';
+import { da, dibujoDeCerca, icono, quita, valorDe } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
 import CON_HUELLA from '../tablas/archivos-con-huella.js';
 

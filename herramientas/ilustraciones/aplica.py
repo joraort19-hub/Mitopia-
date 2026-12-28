@@ -1,4 +1,4 @@
-"""Las ilustraciones de JROV en el sitio (v28.2): avatares, objetos de las tierras, el cuarto, el mundo y las pantallas
+"""Las ilustraciones de JROV en el sitio (v28.2): avatares, objetos de las tierras, el mundo y las pantallas
 especiales. Un paso por tema; ver LEEME.md.
 
 Uso:  python3 aplica.py <paso> [--sitio <raíz del sitio>] [--arte <carpeta con los dibujos>] [opciones del paso]
@@ -19,7 +19,7 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 # En el orden en que se corren.
 PASOS = {
     'avatares': 'la galería de autor y los retratos de bolsillo, en img/avatares/, con la página Avatares',
-    'objetos': 'los objetos de las tierras y los instrumentos: piezas para el Cuarto y accesorios, con su historia en la Biblia',
+    'objetos': 'los objetos de las tierras y los instrumentos, con su historia en la Biblia',
 }
 
 
