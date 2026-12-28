@@ -16,7 +16,7 @@ PAGINA = 'anillos.html'
 MOLDE = 'hallazgos.html'
 TITULO = 'Los Anillos del Gran Árbol'
 DESCRIPCION = 'Misterios, leyendas y rumores que se renuevan con cada actualización de Mitopía'
-PALABRAS_DEL_BUSCADOR = ('anillos del gran arbol misterios leyendas rumores historias undecimo asiento oyentes '
+PALABRAS_DEL_BUSCADOR = ('los anillos del gran arbol misterios leyendas rumores historias undecimo asiento oyentes '
                          'escritura de ramas rulito vaiven que pasa ahora')
 
 HOJA_DEL_PORTAL = '<link rel="stylesheet" href="pieles.css">'
@@ -26,10 +26,10 @@ _AYUDA_ABRE, _AYUDA_CIERRA = '<div class="caja" id="los-anillos-del-gran-arbol">
 _DONDE_VA_EN_LA_AYUDA = '<div class="caja"><h2>¿Por qué la página se recarga en cada clic?</h2>'
 
 EN_EL_MARCO: tuple[parches.Cambio, ...] = (
-    ('el menú Ayuda, antes del Álbum de secretos',
-     r'<a href=\"secretos.html\"><i class=\"ic ic-estrella\" aria-hidden=\"true\"></i>Álbum de secretos<span class=etiq>NUEVO</span></a>',
-     r'<a href=\"anillos.html\"><i class=\"ic ic-hoja\" aria-hidden=\"true\"></i>Los Anillos del Gran Árbol<span class=etiq>NUEVO</span></a>'
-     r'<a href=\"secretos.html\"><i class=\"ic ic-estrella\" aria-hidden=\"true\"></i>Álbum de secretos</a>'),
+    ('el menú Ayuda, después del Álbum de secretos',
+     r'Álbum de secretos<span class=etiq>NUEVO</span></a>',
+     r'Álbum de secretos<span class=etiq>NUEVO</span></a>'
+     r'<a href=\"anillos.html\"><i class=\"ic ic-hoja\" aria-hidden=\"true\"></i>Los Anillos del Gran Árbol<span class=etiq>NUEVO</span></a>'),
 )
 # Dónde entra «Los Anillos» en el «Ir a» de cada página vecina: justo antes de este enlace.
 _ENLACE = '<a href="anillos.html">Los Anillos</a>'

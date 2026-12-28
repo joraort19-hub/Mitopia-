@@ -109,6 +109,8 @@ python3 -I aplica.py revisa
 python3 -I aplica.py modulos
 python3 -I aplica.py paginas
 (cd ../portal && npm run arma)
+python3 -I ../surtido/aplica.py reparto       # el buscador y su clave quedan como los deja el último paso que los toca
+python3 -I ../sin-cuarto/aplica.py objetos
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM
 ```
 
