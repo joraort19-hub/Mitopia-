@@ -163,15 +163,15 @@ class Paginas(unittest.TestCase):
         self.assertEqual(cosas(coherencia.paginas_sin_mostrador(tiendas, self.PAGINAS.get)), ['Forja', 'Nada'])
 
 
-class LaBiblia(unittest.TestCase):
+class LaCodice(unittest.TestCase):
     HOY = {'productos': {'com:pan': ('tierra', 'isla')}, 'tierras': {'isla': 'Un árbol.'}}
 
     def test_la_publicada_es_la_de_hoy(self):
-        self.assertEqual(coherencia.biblia_atrasada(self.HOY, {'productos': {'com:pan': ['tierra', 'isla']}, 'tierras': {'isla': 'Un árbol.'}}), [])
+        self.assertEqual(coherencia.codice_atrasado(self.HOY, {'productos': {'com:pan': ['tierra', 'isla']}, 'tierras': {'isla': 'Un árbol.'}}), [])
 
     def test_si_algo_cambio_y_no_se_volvio_a_escribir_se_dice_que(self):
-        falla, = coherencia.biblia_atrasada(self.HOY, {'productos': {}, 'tierras': {'isla': 'Un árbol.'}})
-        self.assertEqual((falla.regla, falla.cosa), (coherencia.USO, 'La Biblia de Mitopía'))
+        falla, = coherencia.codice_atrasado(self.HOY, {'productos': {}, 'tierras': {'isla': 'Un árbol.'}})
+        self.assertEqual((falla.regla, falla.cosa), (coherencia.USO, 'El Códice de Mitopía'))
         self.assertIn('productos', falla.que)
         self.assertNotIn('tierras', falla.que)
 

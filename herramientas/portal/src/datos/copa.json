@@ -1,0 +1,484 @@
+{
+  "edicion": "Primera edición",
+  "abre": "2026-12-29T06:00:00Z",
+  "cierra": "2027-01-01T06:00:00Z",
+  "torneos": [
+    {
+      "clave": "raiz",
+      "nombre": "Copa de la Raíz",
+      "dia": "martes 29",
+      "peso": 18,
+      "mazo": 1,
+      "premio": 25000,
+      "trofeo": {
+        "id": "copa-raiz",
+        "nombre": "Copa de la Raíz",
+        "nivel": 4,
+        "tierra": "isla",
+        "familia": "trofeos",
+        "dibujo": "img/duelo/copa-raiz.svg"
+      },
+      "dice": "Mazos ligeros, de hasta 18 de peso. Aquí mandan las piezas comunes y la maña.",
+      "llave": ["avellana", "bombon", "brasita", "colmillo", "mechas", "remiendo", "torito"]
+    },
+    {
+      "clave": "rama",
+      "nombre": "Copa de la Rama",
+      "dia": "miércoles 30",
+      "peso": 33,
+      "mazo": 2,
+      "premio": 35000,
+      "trofeo": {
+        "id": "copa-rama",
+        "nombre": "Copa de la Rama",
+        "nivel": 6,
+        "tierra": "isla",
+        "familia": "trofeos",
+        "dibujo": "img/duelo/copa-rama.svg"
+      },
+      "dice": "Mazos medianos, de hasta 33 de peso. Se cruzan las tierras y cuenta el orden en que juegas.",
+      "llave": ["avellana", "brasita", "cosmo", "leoncio", "mechas", "remiendo", "ventisca"]
+    },
+    {
+      "clave": "estrella",
+      "nombre": "Copa de la Estrella",
+      "dia": "jueves 31",
+      "peso": 48,
+      "mazo": 3,
+      "premio": 50000,
+      "trofeo": {
+        "id": "copa-estrella",
+        "nombre": "Copa de la Estrella",
+        "nivel": 9,
+        "tierra": "isla",
+        "familia": "trofeos",
+        "dibujo": "img/duelo/copa-estrella.svg"
+      },
+      "dice": "Mazos pesados, de hasta 48 de peso. Las legendarias salen a la mesa.",
+      "llave": ["bombon", "colmillo", "cosmo", "leoncio", "torito", "ventisca", "mechas"]
+    }
+  ],
+  "corona": {
+    "premio": 100000,
+    "trofeo": {
+      "id": "corona-del-arbol",
+      "nombre": "Corona del Gran Árbol",
+      "nivel": 11,
+      "tierra": "isla",
+      "familia": "trofeos",
+      "dibujo": "img/duelo/corona.svg"
+    }
+  },
+  "titulos": {
+    "copa": "Orgullo de la Primera Copa",
+    "corona": "Leyenda de la Primera Copa"
+  },
+  "pronostico": 500,
+  "porra_a_lo_mas": 3,
+  "en_vivo_dura": 300,
+  "programa": [
+    {
+      "yo": "bombon",
+      "el": "torito",
+      "campo": "coralina",
+      "semilla": 1005,
+      "cuando": "2026-12-29T13:00:00.000Z"
+    },
+    {
+      "yo": "brasita",
+      "el": "leoncio",
+      "campo": "dulce",
+      "semilla": 1010,
+      "cuando": "2026-12-29T14:00:00.000Z"
+    },
+    {
+      "yo": "torito",
+      "el": "remiendo",
+      "campo": "coralina",
+      "semilla": 1017,
+      "cuando": "2026-12-29T15:00:00.000Z"
+    },
+    {
+      "yo": "colmillo",
+      "el": "mechas",
+      "campo": "cempasuchil",
+      "semilla": 1025,
+      "cuando": "2026-12-29T16:00:00.000Z"
+    },
+    {
+      "yo": "leoncio",
+      "el": "avellana",
+      "campo": "aurora",
+      "semilla": 1032,
+      "cuando": "2026-12-29T17:00:00.000Z"
+    },
+    {
+      "yo": "mechas",
+      "el": "ventisca",
+      "campo": "cempasuchil",
+      "semilla": 1045,
+      "cuando": "2026-12-29T18:00:00.000Z"
+    },
+    {
+      "yo": "cosmo",
+      "el": "brasita",
+      "campo": "aurora",
+      "semilla": 1048,
+      "cuando": "2026-12-29T19:00:00.000Z"
+    },
+    {
+      "yo": "colmillo",
+      "el": "torito",
+      "campo": "dulce",
+      "semilla": 1056,
+      "cuando": "2026-12-29T20:00:00.000Z"
+    },
+    {
+      "yo": "brasita",
+      "el": "ventisca",
+      "campo": "cempasuchil",
+      "semilla": 1064,
+      "cuando": "2026-12-29T21:00:00.000Z"
+    },
+    {
+      "yo": "mechas",
+      "el": "avellana",
+      "campo": "heroes",
+      "semilla": 1072,
+      "cuando": "2026-12-29T22:00:00.000Z"
+    },
+    {
+      "yo": "bombon",
+      "el": "leoncio",
+      "campo": "draco",
+      "semilla": 1080,
+      "cuando": "2026-12-29T23:00:00.000Z"
+    },
+    {
+      "yo": "brasita",
+      "el": "torito",
+      "campo": "isla",
+      "semilla": 1089,
+      "cuando": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "yo": "leoncio",
+      "el": "ventisca",
+      "campo": "caldera",
+      "semilla": 1096,
+      "cuando": "2026-12-30T01:00:00.000Z"
+    },
+    {
+      "yo": "avellana",
+      "el": "bombon",
+      "campo": "coralina",
+      "semilla": 1111,
+      "cuando": "2026-12-30T02:00:00.000Z"
+    },
+    {
+      "yo": "cosmo",
+      "el": "torito",
+      "campo": "oasis",
+      "semilla": 1112,
+      "cuando": "2026-12-30T03:00:00.000Z"
+    },
+    {
+      "yo": "bombon",
+      "el": "brasita",
+      "campo": "coralina",
+      "semilla": 1120,
+      "cuando": "2026-12-30T04:00:00.000Z"
+    },
+    {
+      "yo": "avellana",
+      "el": "cosmo",
+      "campo": "aurora",
+      "semilla": 1129,
+      "cuando": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "yo": "mechas",
+      "el": "remiendo",
+      "campo": "cempasuchil",
+      "semilla": 1137,
+      "cuando": "2026-12-30T14:00:00.000Z"
+    },
+    {
+      "yo": "colmillo",
+      "el": "leoncio",
+      "campo": "caldera",
+      "semilla": 1144,
+      "cuando": "2026-12-30T15:00:00.000Z"
+    },
+    {
+      "yo": "mechas",
+      "el": "bombon",
+      "campo": "heroes",
+      "semilla": 1153,
+      "cuando": "2026-12-30T16:00:00.000Z"
+    },
+    {
+      "yo": "ventisca",
+      "el": "cosmo",
+      "campo": "dulce",
+      "semilla": 1161,
+      "cuando": "2026-12-30T17:00:00.000Z"
+    },
+    {
+      "yo": "remiendo",
+      "el": "leoncio",
+      "campo": "oasis",
+      "semilla": 1170,
+      "cuando": "2026-12-30T18:00:00.000Z"
+    },
+    {
+      "yo": "bombon",
+      "el": "colmillo",
+      "campo": "cempasuchil",
+      "semilla": 1176,
+      "cuando": "2026-12-30T19:00:00.000Z"
+    },
+    {
+      "yo": "brasita",
+      "el": "mechas",
+      "campo": "draco",
+      "semilla": 1184,
+      "cuando": "2026-12-30T20:00:00.000Z"
+    },
+    {
+      "yo": "avellana",
+      "el": "torito",
+      "campo": "aurora",
+      "semilla": 1192,
+      "cuando": "2026-12-30T21:00:00.000Z"
+    },
+    {
+      "yo": "remiendo",
+      "el": "ventisca",
+      "campo": "isla",
+      "semilla": 1203,
+      "cuando": "2026-12-30T22:00:00.000Z"
+    },
+    {
+      "yo": "mechas",
+      "el": "cosmo",
+      "campo": "cempasuchil",
+      "semilla": 1214,
+      "cuando": "2026-12-30T23:00:00.000Z"
+    },
+    {
+      "yo": "leoncio",
+      "el": "torito",
+      "campo": "oasis",
+      "semilla": 1216,
+      "cuando": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "yo": "bombon",
+      "el": "cosmo",
+      "campo": "caldera",
+      "semilla": 1231,
+      "cuando": "2026-12-31T01:00:00.000Z"
+    },
+    {
+      "yo": "colmillo",
+      "el": "avellana",
+      "campo": "coralina",
+      "semilla": 1233,
+      "cuando": "2026-12-31T02:00:00.000Z"
+    },
+    {
+      "yo": "remiendo",
+      "el": "cosmo",
+      "campo": "heroes",
+      "semilla": 1244,
+      "cuando": "2026-12-31T03:00:00.000Z"
+    },
+    {
+      "yo": "torito",
+      "el": "ventisca",
+      "campo": "draco",
+      "semilla": 1253,
+      "cuando": "2026-12-31T04:00:00.000Z"
+    },
+    {
+      "yo": "mechas",
+      "el": "leoncio",
+      "campo": "draco",
+      "semilla": 1258,
+      "cuando": "2026-12-31T05:00:00.000Z"
+    },
+    {
+      "yo": "colmillo",
+      "el": "ventisca",
+      "campo": "isla",
+      "semilla": 1265,
+      "cuando": "2026-12-31T14:00:00.000Z"
+    },
+    {
+      "yo": "brasita",
+      "el": "remiendo",
+      "campo": "aurora",
+      "semilla": 1272,
+      "cuando": "2026-12-31T15:00:00.000Z"
+    },
+    {
+      "yo": "cosmo",
+      "el": "leoncio",
+      "campo": "heroes",
+      "semilla": 1283,
+      "cuando": "2026-12-31T16:00:00.000Z"
+    },
+    {
+      "yo": "remiendo",
+      "el": "colmillo",
+      "campo": "cempasuchil",
+      "semilla": 1293,
+      "cuando": "2026-12-31T17:00:00.000Z"
+    },
+    {
+      "yo": "avellana",
+      "el": "brasita",
+      "campo": "isla",
+      "semilla": 1296,
+      "cuando": "2026-12-31T18:00:00.000Z"
+    },
+    {
+      "yo": "bombon",
+      "el": "ventisca",
+      "campo": "aurora",
+      "semilla": 1307,
+      "cuando": "2026-12-31T19:00:00.000Z"
+    },
+    {
+      "yo": "avellana",
+      "el": "remiendo",
+      "campo": "draco",
+      "semilla": 1313,
+      "cuando": "2026-12-31T20:00:00.000Z"
+    },
+    {
+      "yo": "mechas",
+      "el": "torito",
+      "campo": "aurora",
+      "semilla": 1320,
+      "cuando": "2026-12-31T21:00:00.000Z"
+    },
+    {
+      "yo": "brasita",
+      "el": "colmillo",
+      "campo": "isla",
+      "semilla": 1329,
+      "cuando": "2026-12-31T22:00:00.000Z"
+    },
+    {
+      "yo": "ventisca",
+      "el": "avellana",
+      "campo": "oasis",
+      "semilla": 1336,
+      "cuando": "2026-12-31T23:00:00.000Z"
+    },
+    {
+      "yo": "colmillo",
+      "el": "cosmo",
+      "campo": "aurora",
+      "semilla": 1347,
+      "cuando": "2027-01-01T00:00:00.000Z"
+    },
+    {
+      "yo": "remiendo",
+      "el": "bombon",
+      "campo": "aurora",
+      "semilla": 1358,
+      "cuando": "2027-01-01T01:00:00.000Z"
+    },
+    {
+      "final": 1,
+      "campo": "isla",
+      "semilla": 2026,
+      "cuando": "2027-01-01T02:00:00.000Z"
+    }
+  ],
+  "diez": [
+    {
+      "clave": "avellana",
+      "nombre": "Avellana",
+      "apodo": "La Guardanueces",
+      "tierra": "isla",
+      "colores": ["#d99a1f", "#7a4a12"],
+      "porra": "¡Una nuez, dos nueces, Avellana gana a veces… y otra vez!"
+    },
+    {
+      "clave": "mechas",
+      "nombre": "Mechas",
+      "apodo": "La Avalancha",
+      "tierra": "aurora",
+      "colores": ["#a98be0", "#5a3f96"],
+      "porra": "¡Que se oiga, que retumbe, Mechas baja de la cumbre!"
+    },
+    {
+      "clave": "brasita",
+      "nombre": "Brasita",
+      "apodo": "Llama Viva",
+      "tierra": "caldera",
+      "colores": ["#e8501f", "#8a1f10"],
+      "porra": "¡Brasa, brasa, brasita, que nadie te la quita!"
+    },
+    {
+      "clave": "colmillo",
+      "nombre": "Colmillo",
+      "apodo": "El Bibliotecario",
+      "tierra": "coralina",
+      "colores": ["#2f86c4", "#123e63"],
+      "porra": "¡Página una, página dos, Colmillo te leyó!"
+    },
+    {
+      "clave": "remiendo",
+      "nombre": "Remiendo",
+      "apodo": "El Último Hilo",
+      "tierra": "cempasuchil",
+      "colores": ["#e0709a", "#6d3a7a"],
+      "porra": "¡Hilo, aguja y dedal, Remiendo cierra al final!"
+    },
+    {
+      "clave": "ventisca",
+      "nombre": "Ventisca",
+      "apodo": "Aliento de Escarcha",
+      "tierra": "draco",
+      "colores": ["#3f9fd6", "#1d4f7d"],
+      "porra": "¡Sopla, sopla, Ventisca, que la mesa se cristaliza!"
+    },
+    {
+      "clave": "bombon",
+      "nombre": "Bombón",
+      "apodo": "El Pegajoso",
+      "tierra": "dulce",
+      "colores": ["#9a5a34", "#4d2614"],
+      "porra": "¡Chocolate con cereza, Bombón pone la mesa!"
+    },
+    {
+      "clave": "torito",
+      "nombre": "Torito",
+      "apodo": "El Jardinero Valiente",
+      "tierra": "heroes",
+      "colores": ["#8a9a3a", "#4a3a1c"],
+      "porra": "¡Olé, olé, regadera, Torito nunca se queda!"
+    },
+    {
+      "clave": "leoncio",
+      "nombre": "Leoncio",
+      "apodo": "El Rey Despeinado",
+      "tierra": "oasis",
+      "colores": ["#e0a020", "#7d4a0c"],
+      "porra": "¡Ruge, ruge, melena, Leoncio llena la arena!"
+    },
+    {
+      "clave": "cosmo",
+      "nombre": "Cosmo",
+      "apodo": "El Retador de las Estrellas",
+      "tierra": "",
+      "colores": ["#4a5fd0", "#1f1f6b"],
+      "porra": "¡De este lado y del revés, Cosmo cuenta hasta tres!"
+    }
+  ]
+}

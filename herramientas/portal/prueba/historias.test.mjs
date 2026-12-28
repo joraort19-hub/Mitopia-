@@ -1,4 +1,4 @@
-/* Cada producto de Mitopía tiene su historia: la cuentan la lupa y la Biblia. Los textos son de herramientas/viajeros. */
+/* Cada producto de Mitopía tiene su historia: la cuentan la lupa y el Códice. Los textos son de herramientas/viajeros. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';

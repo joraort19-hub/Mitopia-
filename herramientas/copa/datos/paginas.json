@@ -1,0 +1,20 @@
+{
+ "molde": "expediciones.html",
+ "sin_buscador": ["biblia.html"],
+ "paginas": [
+  {"archivo": "estadio.html", "tipo": "estadio", "busca": "estadio copa gran arbol duelo torneo deporte aficion fronda tabla mesa raiz once asientos leyenda", "titulo": "Estadio de la Raíz", "descripcion": "La casa del Duelo de tesoros y de la Copa del Gran Árbol", "vuelve": ["isla.html", "Centro de Mitopía"]},
+  {"archivo": "copa.html", "tipo": "copa", "busca": "copa gran arbol torneo llave premios trofeo corona raiz rama estrella campeones exclusivo", "titulo": "Copa del Gran Árbol", "descripcion": "Tres copas en tres días, contra Los Diez. Los premios de la primera edición no se repiten", "vuelve": ["estadio.html", "Estadio de la Raíz"]},
+  {"archivo": "estelar.html", "tipo": "estelar", "busca": "duelo en vivo estelar pronostico repeticion gran final azulin rayitas retumbo", "titulo": "Duelos en vivo", "descripcion": "Los Diez frente a frente, uno cada hora, con narración desde la grada", "vuelve": ["estadio.html", "Estadio de la Raíz"]},
+  {"archivo": "los-diez.html", "tipo": "los-diez", "busca": "combatientes rivales estampas album avellana mechas brasita colmillo remiendo ventisca bombon torito leoncio cosmo", "titulo": "Los Diez", "descripcion": "Quiénes compiten por la Copa, qué jugada traen y cómo ganarles", "vuelve": ["estadio.html", "Estadio de la Raíz"]},
+  {"archivo": "campeones.html", "tipo": "campeones", "busca": "muro campeones placas vitrina trofeos heraldo deportivo cronicas ganadores", "titulo": "Muro de Campeones", "descripcion": "Las placas de quienes ganaron, tu vitrina y las crónicas del Heraldo Deportivo", "vuelve": ["estadio.html", "Estadio de la Raíz"]}
+ ],
+ "ir_a": [
+  ["estadio.html", "Estadio"],
+  ["copa.html", "La Copa"],
+  ["estelar.html", "Duelos en vivo"],
+  ["los-diez.html", "Los Diez"],
+  ["campeones.html", "Muro de Campeones"],
+  ["duelo.html", "Duelo de tesoros"],
+  ["tesoros.html", "Tus tesoros"]
+ ]
+}

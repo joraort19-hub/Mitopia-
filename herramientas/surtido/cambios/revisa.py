@@ -4,8 +4,8 @@ No cambia nada. Junta lo que hay en el sitio, le pasa las reglas de ``reglas/coh
 arregla; si algo falla termina con error. El cierre de cualquier versión (``paquetes/pasos/cierre.py``) pasa por aquí
 antes de escribir nada, así que ninguna se cierra con una falla.
 
-Mira también que la tabla de las tiendas y la Biblia publicadas sean las de hoy: si alguien suma un producto al catálogo
-y no vuelve a correr «reparto» y «biblia», lo dice.
+Mira también que la tabla de las tiendas y el Códice publicados sean los de hoy: si alguien suma un producto al catálogo
+y no vuelve a correr «reparto» y «codice», lo dice.
 """
 import os
 import re
@@ -17,17 +17,17 @@ from comun import parches
 from comun.productos import ACCESORIO, COMIDA, PINCEL
 from comun.sitio import Sitio
 
-from cambios import biblia as paso_biblia
+from cambios import codice as paso_codice
 from cambios import dato, reparto_de_hoy
 from cambios import reparto as paso_reparto
 from reglas import coherencia
-from reglas.biblia import SinTexto, mapa_de, zonas
+from reglas.codice import SinTexto, mapa_de, zonas
 from reglas.coherencia import Dibujo, Falla, Letrero, Objeto
 from reglas.reparto import CENTRO, Reparto, SinLugar
 
 OPACO = 200                                           # desde esta opacidad (de 255), un punto del dibujo se ve
 HOJA_DE_DIBUJOS, RETRATO = 'img/objetos/%s-%s.webp', 'img/tenderos22/%s-retrato.webp'
-FAMILIAS, EN_LA_MALETA, EN_EL_DUELO = 'tesoros/base.js', 'tesoros/maleta.js', 'tesoros/duelo.js'
+FAMILIAS, EN_LA_MALETA, EN_EL_DUELO = 'tesoros/base.js', 'tesoros/maleta.js', 'tesoros/cartas.js'
 _FAMILIA = re.compile(r"\{ clave: '(\w+)', .*?, empieza: '([^']*)' \}")
 
 
@@ -125,15 +125,15 @@ class Evidencia:
 
 
 def fallas_de(sitio: Sitio) -> list[Falla]:
-    """Todo lo que está mal en el sitio, regla por regla. Sin reparto o sin Biblia no hay contra qué comparar: se dice eso y nada más."""
+    """Todo lo que está mal en el sitio, regla por regla. Sin reparto o sin Códice no hay contra qué comparar: se dice eso y nada más."""
     try:
         reparto = reparto_de_hoy(sitio)
-        de_la_biblia = paso_biblia.datos_de_la_biblia(sitio)
+        del_codice = paso_codice.datos_del_codice(sitio)
     except SinLugar as falta:
         return [Falla(coherencia.TIENDA, cosa, 'ninguna tienda sabe venderlo: anótalo en la tabla de su clase (datos/)') for cosa in falta.cosas]
     except SinTexto as falta:
-        return [Falla(coherencia.USO, cosa, 'nadie ha escrito qué es o para qué sirve: anótalo en datos/biblia.json') for cosa in falta.cosas]
-    hay, tabla, lugares = Evidencia(sitio, reparto), dato('coherencia'), de_la_biblia['lugares']
+        return [Falla(coherencia.USO, cosa, 'nadie ha escrito qué es o para qué sirve: anótalo en datos/codice.json') for cosa in falta.cosas]
+    hay, tabla, lugares = Evidencia(sitio, reparto), dato('coherencia'), del_codice['lugares']
     return [
         *coherencia.sin_dibujo(hay.dibujos(lugares)),
         *coherencia.comidas_sin_uso(hay.comidas()),
@@ -147,7 +147,7 @@ def fallas_de(sitio: Sitio) -> list[Falla]:
         *coherencia.letreros_que_llevan_a_otra_parte(hay.letreros(), hay.publicada['tiendas']),
         *coherencia.paginas_sin_mostrador(hay.publicada['tiendas'], hay.pagina),
         *coherencia.nombres_que_fallan(hay.nombres()),
-        *coherencia.biblia_atrasada(de_la_biblia, parches.lee_tabla(sitio.lee(paso_biblia.DATOS), paso_biblia.TABLA)),
+        *coherencia.codice_atrasado(del_codice, parches.lee_tabla(sitio.lee(paso_codice.DATOS), paso_codice.TABLA)),
     ]
 
 

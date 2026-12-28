@@ -19,7 +19,7 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 # En el orden en que se corren.
 PASOS = {
     'avatares': 'la galería de autor y los retratos de bolsillo, en img/avatares/, con la página Avatares',
-    'objetos': 'los objetos de las tierras y los instrumentos, con su historia en la Biblia',
+    'objetos': 'los objetos de las tierras y los instrumentos, con su historia en el Códice',
     'completos': 'los objetos de la espalda que se veían cortados por abajo, ya completos',
     'dibujos': 'lo que viste el mundo: partículas, cielos, sorpresas, puestos, fiestas, pantallas, papel de carta y estudios del Modo foto',
     'acomodo': 'que cada ilustración se vea completa: retratos, interiores, portadas, mapas, tarjetas y mirador',

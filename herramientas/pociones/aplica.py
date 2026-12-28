@@ -22,7 +22,7 @@ PASOS = {
     'modulos': 'el recetario, el caldero y las demás páginas, en tesoros/pociones',
     'paginas': 'las cuatro páginas nuevas y su lugar en el mapa del sitio',
     'estilos': 'la hoja de las pociones y lo que se ve en las demás páginas',
-    'botica': 'la entrada en la Botica, la Ayuda y la Biblia',
+    'botica': 'la entrada en la Botica, la Ayuda y el Códice',
     'cierre': 'noticia, versión y copia sin conexión (siempre al final)',
 }
 

@@ -1,13 +1,13 @@
-# Qué vende cada tienda, la Biblia y el Revisor (v27.2)
+# Qué vende cada tienda, el Códice y el Revisor (v27.2)
 
 JROV pidió el 27 de diciembre de 2026 más coherencia: «el objeto, comida o producto se debe de vender en la tienda que
 por coherencia y por lógica tendría que vender ese producto». Después aprobó dos propuestas que se apoyan en lo mismo:
-**P6, la Biblia de Mitopía**, y **P7, el Revisor de coherencia**. Las tres viven aquí porque salen de las mismas tablas.
+**P6, el Códice de Mitopía**, y **P7, el Revisor de coherencia**. Las tres viven aquí porque salen de las mismas tablas.
 
 | Qué | Dónde se ve | De dónde sale |
 |---|---|---|
 | El reparto: 863 productos en 44 tiendas | cada tienda y su letrero del mapa | `reglas/reparto.py` y las tablas de `datos/` |
-| La Biblia: una ficha de cada cosa y cada lugar | `biblia.html` | `reglas/biblia.py`, `datos/biblia.json`, `recursos/biblia.js` |
+| El Códice: una ficha de cada cosa y cada lugar | `codice.html` | `reglas/codice.py`, `datos/codice.json`, `recursos/codice.js` |
 | El Revisor | al cerrar cualquier versión, o a mano | `reglas/coherencia.py`, `cambios/revisa.py` |
 
 ## Los pasos, en el orden en que se corren
@@ -16,7 +16,7 @@ por coherencia y por lógica tendría que vender ese producto». Después aprob�
 python3 -I aplica.py reparto                          # la tabla en datos.*.js y lo que el portal hace con ella
 python3 -I aplica.py paginas                          # las páginas de las tiendas, los letreros de los mapas y los enlaces
 (cd ../paquetes && python3 -I integra.py lugares)     # las escenas de cada lugar: lee los mapas
-python3 -I aplica.py biblia                           # la Biblia: lee los mapas y lugares.js
+python3 -I aplica.py codice                           # el Códice: lee los mapas y lugares.js
 python3 -I aplica.py dibujos                          # los dibujos que se veían borrados
 (cd ../primera-pantalla && python3 -I aplica.py moverse)
 (cd ../centro && python3 -I aplica.py mundo && python3 -I aplica.py economia && python3 -I aplica.py conteos)
@@ -49,7 +49,7 @@ Nada se adivina: si las tablas no reconocen un producto, el reparto se detiene y
 | `giros.json` | los 34 giros, cómo se dice uno («un helado») y cuál es su casa |
 | `comidas.json`, `accesorios.json`, `pinceles.json` | cómo se reconoce cada clase de producto |
 | `paginas.json` | qué páginas cambian y cuáles se mudaron |
-| `biblia.json` | qué es y para qué sirve cada lugar, cuando no está escrito en otra parte |
+| `codice.json` | qué es y para qué sirve cada lugar, cuando no está escrito en otra parte |
 | `coherencia.json` | qué tiene que vender un lugar por su nombre, y de qué familia puede ser cada clase de objeto |
 
 ### Para sumar un producto
@@ -61,27 +61,27 @@ Nada se adivina: si las tablas no reconocen un producto, el reparto se detiene y
 
 ### Para sumar una tienda
 
-Un renglón en `tiendas.json`. Si no tiene letrero en un mapa ni escena dibujada, decir cómo es en `biblia.json`
+Un renglón en `tiendas.json`. Si no tiene letrero en un mapa ni escena dibujada, decir cómo es en `codice.json`
 (`tiendas`). `forma` es `tienda` si ocupa su página, `mostrador` o `plegado` si la página tiene otro quehacer.
 
-## La Biblia
+## El Códice
 
 La página se arma en el navegador con lo que el sitio ya sabe (nombres, precios, qué hay hoy en cada tienda, para qué
-sirve cada familia). `biblia.datos.js` solo lleva lo que no está en otra parte: por qué cada tienda vende lo que vende
+sirve cada familia). `codice.datos.js` solo lleva lo que no está en otra parte: por qué cada tienda vende lo que vende
 y qué es cada lugar. Por eso una ficha nunca contradice a la tienda.
 
-Direcciones: `biblia.html?q=farol`, `?ver=com|acc|pin` (con `&giro=`), `?ver=tiendas`, `?ver=lugares&tierra=`,
+Direcciones: `codice.html?q=farol`, `?ver=com|acc|pin` (con `&giro=`), `?ver=tiendas`, `?ver=lugares&tierra=`,
 `?ver=<tipo>:<id>`, `?ver=lugar:<clave>`, `?ver=tierra:<tierra>`.
 
 **Para que otra parte de Mitopía cuente algo en las fichas** (las pociones, los secretos de los interiores), su guion se
-carga después de `biblia.js` y antes de `portal.js`, y registra su apartado:
+carga después de `codice.js` y antes de `portal.js`, y registra su apartado:
 
 ```js
-MITOPIA_BIBLIA.apartado({ id: 'pociones', titulo: 'En el caldero', para: (ficha) => ficha.clase === 'com', pinta: (ficha, portal) => '<p>…</p>' });
+MITOPIA_CODICE.apartado({ id: 'pociones', titulo: 'En el caldero', para: (ficha) => ficha.clase === 'com', pinta: (ficha, portal) => '<p>…</p>' });
 ```
 
 `ficha` trae `clase` (`com`, `acc`, `pin`, `lugar` o `tierra`), `id`, `nombre` y `tierras`. `portal` es la puerta que recibe
-`biblia.pinta`. `pinta` devuelve HTML ya escapado. Las pociones lo usan en `herramientas/pociones/recursos/pociones/en-la-biblia.js`.
+`codice.pinta`. `pinta` devuelve HTML ya escapado. Las pociones lo usan en `herramientas/pociones/recursos/pociones/en-el-codice.js`.
 
 ## El Revisor
 
@@ -91,7 +91,7 @@ nada. Si encuentra una falla, la versión no se cierra y el error dice qué arre
 - **dibujo**: cada producto tenga el suyo y se vea (un dibujo borrado no cuenta), y que cada tienda y lugar tenga su
   escena y su retrato;
 - **uso**: cada comida alimente, cada objeto trabaje en la maleta y en el duelo con una familia que le va y cada
-  pincel pinte; y que la Biblia publicada cuente lo de hoy;
+  pincel pinte; y que el Códice publicado cuente lo de hoy;
 - **tienda**: cada producto se venda donde dice el reparto, ninguna tienda esté vacía, cada letrero del mapa abra su
   tienda, y un lugar llamado «Juguetería» o «Nevería» venda juguetes o helados;
 - **nombre**: todo tenga nombre y no haya dos iguales.
@@ -106,9 +106,9 @@ sellos contaban como joyas. Mirando sus vecinas apareció media ala borrada en �
 
 ```
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"      # las reglas, las tablas, los pasos y el revisor
-node --test pruebas/biblia.test.mjs                                # lo que responde la Biblia
+node --test pruebas/codice.test.mjs                                # lo que responde el Códice
 NODE_PATH=/opt/node-tools/node_modules node pruebas/tiendas.cjs    # las 44 tiendas, en computadora y celular
-NODE_PATH=/opt/node-tools/node_modules node pruebas/biblia.cjs     # las 992 fichas, una por una
+NODE_PATH=/opt/node-tools/node_modules node pruebas/codice.cjs     # las 992 fichas, una por una
 ```
 
 Las de navegador aceptan `--pantalla computadora|celular` (para correr las dos a la vez) y `--capturas <carpeta>`.

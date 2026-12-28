@@ -4,6 +4,7 @@
 import AVATARES from '../datos/avatares.json' with { type: 'json' };
 import FIGURAS from '../datos/figuras.json' with { type: 'json' };
 import PERSONAJES from '../datos/personajes.json' with { type: 'json' };
+import { COPA, esDiaDeLaCopa } from '../copa/calendario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { pintaLaBarra } from '../marco/barra.js';
@@ -38,8 +39,15 @@ export const personajePorId = id => LOS_PERSONAJES.find(personaje => personaje.i
 const diaDeHoy = (fecha = new Date()) =>
   Math.floor(Date.UTC(fecha.getFullYear(), fecha.getMonth(), fecha.getDate()) / DIA);
 
-/* Cada mapa empieza su ronda en otro lugar: así no salen el mismo día todos los primeros. */
-const turnoDe = (mapa, dia) => (dia + MAPAS.indexOf(mapa)) % PERSONAJES[mapa].length;
+/* Quienes compiten en la Copa del Gran Árbol: hay uno en cada mapa. */
+const DE_LOS_DIEZ = COPA.diez.map(({ clave }) => `r-${clave}`);
+
+/* Cada mapa empieza su ronda en otro lugar: así no salen el mismo día todos los primeros. Los días de la Copa sale en cada
+   mapa quien compite por esa tierra. */
+function turnoDe(mapa, dia) {
+  const compite = esDiaDeLaCopa(dia) ? PERSONAJES[mapa].findIndex(({ id }) => DE_LOS_DIEZ.includes(id)) : -1;
+  return compite < 0 ? (dia + MAPAS.indexOf(mapa)) % PERSONAJES[mapa].length : compite;
+}
 
 /** El personaje que hoy anda por un mapa («central» es el del mundo). */
 export function personajeDeHoy(mapa, fecha) {
@@ -52,8 +60,9 @@ export const personajesDeHoy = fecha => MAPAS.map(mapa => personajeDeHoy(mapa, f
 
 /* Días que faltan para que vuelva a salir: 0 si anda hoy. */
 function faltanDias({ mapa, turno }) {
-  const cuantos = PERSONAJES[mapa].length;
-  return (turno - turnoDe(mapa, diaDeHoy()) + cuantos) % cuantos;
+  let faltan = 0;
+  while (turnoDe(mapa, diaDeHoy() + faltan) !== turno) faltan++;
+  return faltan;
 }
 
 /* ------------------------------------------------------------ a quién ya conoces */
@@ -105,11 +114,15 @@ function suEscena({ escena }) {
 /** Abre la historia de un personaje. Si es la primera vez, lo conoces. */
 export function cuentaSuHistoria(personaje) {
   const regalo = seConocen(personaje);
+  const compite = DE_LOS_DIEZ.includes(personaje.id);
   const recuadro = ventana({
     titulo: personaje.nombre,
     html: `<div class="pj"><div class="pj-escena">${suEscena(personaje)}</div><div class="pj-saludo">${laFigura(personaje, 256)}<p class="pj-dice">${escapa(personaje.dice)}</p></div><p class="pj-donde">${escapa(`Vive en ${personaje.lugar}`)}</p><p class="pj-historia">${escapa(personaje.historia)}</p>${regalo ? `<p class="pj-regalo"><img src="img/personajes/${personaje.id}-c.webp" width="64" height="64" alt="">${escapa(regalo)}</p>` : ''}${cuentaId ? '' : '<p class="pj-regalo">Con una cuenta, su calcomanía se queda contigo.</p>'}</div>`,
     botones: [
       { txt: `Ir ${alLugar(personaje.lugar)}`, cls: 'azul', href: personaje.pagina },
+      ...(compite
+        ? [{ txt: 'Su ficha en la Copa', cls: 'verde-b', href: `los-diez.html#${personaje.id.slice(2)}` }]
+        : []),
       cuentaId
         ? { txt: 'Cerrar', cls: 'gris' }
         : { txt: 'Crear cuenta', cls: 'verde-b', href: 'entrar.html#form-crear' },

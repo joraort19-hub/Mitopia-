@@ -50,7 +50,7 @@ sin-cuarto/aplica.py objetos
 sin-cuarto/aplica.py paginas
 surtido/aplica.py reparto            surtido/aplica.py paginas            paquetes/integra.py lugares
 tesoros/aplica.py modulos            tesoros/aplica.py postales           tesoros/aplica.py paginas
-surtido/aplica.py biblia             surtido/aplica.py dibujos
+surtido/aplica.py codice             surtido/aplica.py dibujos
 primera-pantalla/aplica.py moverse   primera-pantalla/aplica.py mudanza
 centro/aplica.py mundo               centro/aplica.py economia            centro/aplica.py conteos      centro/aplica.py mando
 secretos/aplica.py modulos           secretos/aplica.py paginas           confianza/aplica.py paginas

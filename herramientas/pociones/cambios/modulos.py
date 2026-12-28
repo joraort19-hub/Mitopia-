@@ -6,9 +6,7 @@
  3. Deja al día ``portal/src/datos/pociones.json``: lo que de cada poción hace falta en todas las páginas. Si cambió, hay que
     volver a armar el portal.
 """
-import json
 import os
-import re
 
 from comun import parches
 from comun.sitio import Sitio
@@ -43,8 +41,7 @@ def el_libro() -> str:
 
 def la_tabla_del_portal() -> str:
     tabla = {pocion['id']: {parte: pocion[parte] for parte in EN_TODAS_PARTES} for pocion in dato('pociones')}
-    texto = json.dumps(tabla, ensure_ascii=False, indent=2)
-    return re.sub(r'\[\s+([^\]]+?)\s+\]', lambda lista: '[%s]' % re.sub(r'\s+', ' ', lista.group(1)), texto) + '\n'
+    return parches.json_legible(tabla)
 
 
 def ejecuta(opciones) -> None:

@@ -95,11 +95,16 @@ async function revisaElMedidor(navegador, pantalla) {
 corre('duelo', async (navegador, pantalla) => {
   const { pagina, errores, cierra } = await abre(navegador, 'duelo.html', pantalla, { modulo: 'duelo' });
   const zona = pagina.locator('#duelo-dyn');
-  assert.equal(await zona.locator('.ts-liga').count(), 3);
-  assert.equal(await zona.locator('.ts-liga.cerrada').count(), 2, 'al empezar solo está abierta la primera liga');
-  assert.equal(await zona.locator('.ts-rival').count(), 12);
-  assert.equal(await zona.locator('.ts-reta').count(), 4, 'solo se puede retar a los de la liga abierta');
-  assert.equal(await zona.locator('.ts-retrato').evaluateAll((retratos) => retratos.filter((retrato) => !retrato.complete || !retrato.naturalWidth).length), 0, 'todos los retratos cargan');
+  assert.equal(await zona.locator('.ts-liga').count(), 4);
+  assert.equal(await zona.locator('.ts-liga.cerrada').count(), 2, 'al empezar están abiertas la primera liga y la Nacional');
+  assert.equal(await zona.locator('.ts-rival').count(), 22, 'doce tenderos y Los Diez');
+  assert.equal(await zona.locator('.ts-reta').count(), 14, 'solo se puede retar a los de las ligas abiertas');
+  // Los de abajo no cargan hasta que se acercan a la vista: aquí se piden todos.
+  assert.deepEqual(await zona.locator('.ts-retrato').evaluateAll((retratos) => Promise.all(retratos.map((retrato) => {
+    retrato.loading = 'eager';
+    return retrato.decode().then(() => '', () => retrato.src);
+  })).then((fallas) => fallas.filter(Boolean))), [], 'todos los retratos cargan');
+  assert.equal(await zona.locator('.ts-elige-campo').count(), 11, 'la casa del rival, los nueve campos y el cielo');
   await sinDesborde(pagina, 'la sala del duelo');
   if (pantalla === 'celular') await botonesAlDedo(pagina, '#duelo-dyn button', 'la sala');
   await captura(pagina, `duelo-1-sala-${pantalla}`);
@@ -133,6 +138,11 @@ corre('duelo', async (navegador, pantalla) => {
   await ventana.locator('.ts-listo').click();
   assert.equal((await partida(pagina)).clasico.tesoros.mazos['1'].length, 6, 'el mazo queda guardado');
 
+  // El campo que se elige queda guardado y es el de la mesa.
+  await zona.locator('.ts-elige-campo[data-campo="aurora"]').click();
+  assert.equal(await zona.locator('.ts-elige-campo.elegida').getAttribute('data-campo'), 'aurora');
+  assert.equal((await partida(pagina)).clasico.tesoros.duelo.campo, 'aurora');
+
   // Un duelo completo.
   const antes = await partida(pagina);
   // Desde la v27.4, en el celular va en la barra de abajo, en su pestaña; en computadora, en el rincón.
@@ -141,6 +151,8 @@ corre('duelo', async (navegador, pantalla) => {
   await zona.locator('.ts-reta[data-rival="floristeria"]').click();
   await pagina.waitForSelector('.ts-mesa[data-fase="elige"]');
   assert.equal(await zona.locator('.ts-mano .ts-naipe').count(), 3);
+  assert.equal(await zona.locator('.ts-tablero').getAttribute('data-campo'), 'aurora');
+  assert.equal(await zona.locator('.ts-casillas > li').count(), 6, 'la Mesa Raíz tiene un lugar por ronda');
   assert.ok(await pagina.locator('#comp').isHidden(), 'en la mesa no pasea tu criatura: taparía las cartas de tu mano');
   await sinDesborde(pagina, 'la mesa');
   if (pantalla === 'celular') await botonesAlDedo(pagina, '#duelo-dyn button', 'la mesa');
@@ -171,7 +183,7 @@ corre('duelo', async (navegador, pantalla) => {
   await final.locator('.ts-reta').click();
   await pagina.waitForSelector('.ts-mesa[data-fase="elige"]');
   await zona.locator('.ts-sale').click();
-  assert.equal(await zona.locator('.ts-liga').count(), 3, 'dejar el duelo regresa a la sala');
+  assert.equal(await zona.locator('.ts-liga').count(), 4, 'dejar el duelo regresa a la sala');
   await companera.waitFor({ state: 'visible', timeout: 5000 });      // de vuelta en la sala, tu criatura regresa (cuando la página se aquieta)
   assert.equal((await partida(pagina)).clasico.tesoros.duelo.jugados, 1, 'un duelo que se deja no cuenta');
   await cierra();
@@ -181,7 +193,7 @@ corre('duelo', async (navegador, pantalla) => {
     laPartida.clasico.tesoros = { duelo: { vencidos: { floristeria: '2026-12-01', panaderia: '2026-12-02', supermercado: '2026-12-03' }, dia: '', pagados: 0, jugados: 3, ganados: 3 } };
   } });
   assert.equal(await segunda.pagina.locator('.ts-liga.cerrada').count(), 1);
-  assert.equal(await segunda.pagina.locator('.ts-reta').count(), 8);
+  assert.equal(await segunda.pagina.locator('.ts-reta').count(), 18);
   assert.equal(await segunda.pagina.locator('.ts-rival.vencido').count(), 3);
   assert.match(await segunda.pagina.locator('#duelo-dyn').textContent(), /hoy te quedan 3/);
   await captura(segunda.pagina, `duelo-7-segunda-liga-${pantalla}`);

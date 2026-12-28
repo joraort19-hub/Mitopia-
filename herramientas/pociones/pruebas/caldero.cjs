@@ -9,6 +9,17 @@ const elige = async (pagina, parte, valor) => {
   await pagina.locator(`.ts-ventana .po-fila[data-valor="${valor}"]`).click();
 };
 
+/** Espera a que la página deje de moverse: doce cuadros seguidos en el mismo lugar. */
+const seDetiene = (pagina) => pagina.evaluate(() => new Promise((listo) => {
+  let antes = -1, iguales = 0;
+  const mira = () => {
+    iguales = window.scrollY === antes ? iguales + 1 : 0;
+    antes = window.scrollY;
+    if (iguales < 12) requestAnimationFrame(mira); else listo();
+  };
+  mira();
+}));
+
 /** La espuma (lo de abajo del lienzo; arriba solo hay vapor) y esas partes se ven a la vez, sin mover la página. */
 const seVeTodo = async (pagina, cuando, ...partes) => {
   const cabecera = await pagina.$eval('#jugador', (tira) => tira.getBoundingClientRect().bottom);
@@ -63,7 +74,8 @@ corre('el caldero', async (navegador, pantalla) => {
   assert.equal(suya.clasico.pociones.mezcla.id, 'ofrenda');
   assert.equal(suya.inv.pan, undefined);
   assert.equal(suya.clasico.pociones.aguas.cempasuchil.n, 0);
-  await pagina.waitForTimeout(700);                        // la página baja sola hasta el caldero
+  await pagina.waitForTimeout(700);
+  await seDetiene(pagina);                                 // la página baja sola hasta el caldero, y con la máquina ocupada tarda más
   await pagina.reload();
   await momento(pagina, 'remover');
 

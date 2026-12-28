@@ -47,9 +47,9 @@ SECCION_DE_LA_BOUTIQUE = ('<section><h4><i class=\\"ic ic-percha g\\" aria-hidde
 TITULO_DE_LAS_TIERRAS = '<h4><i class=\\"ic ic-mapa g\\" aria-hidden=\\"true\\"></i>Por las tierras</h4>'
 SECCION_DE_LAS_TIERRAS = (
     '<section>' + TITULO_DE_LAS_TIERRAS +
-    '<a href=\\"biblia.html?ver=tiendas\\"><i class=\\"ic ic-tienda\\" aria-hidden=\\"true\\"></i>Todas las tiendas</a>'
+    '<a href=\\"codice.html?ver=tiendas\\"><i class=\\"ic ic-tienda\\" aria-hidden=\\"true\\"></i>Todas las tiendas</a>'
     '<a href=\\"farmacia.html\\"><i class=\\"ic ic-gota\\" aria-hidden=\\"true\\"></i>Farmacia</a>'
-    '<a href=\\"biblia.html\\"><i class=\\"ic ic-libro\\" aria-hidden=\\"true\\"></i>Biblia de Mitopía</a></section>')
+    '<a href=\\"codice.html\\"><i class=\\"ic ic-libro\\" aria-hidden=\\"true\\"></i>Códice de Mitopía</a></section>')
 
 EN_EL_MENU: tuple[parches.Cambio, ...] = (
     ('el Supermercado con su nombre', 'aria-hidden=\\"true\\"></i>Mercado</a>', 'aria-hidden=\\"true\\"></i>Supermercado</a>'),
@@ -60,7 +60,7 @@ EN_EL_MENU: tuple[parches.Cambio, ...] = (
 EN_PRIMEROS_PASOS: tuple[parches.Cambio, ...] = (
     ('dónde se compra la comida', 'Compra comida en el <a href="mercado.html">Mercado</a> y dásela desde tu',
      'Compra comida: la fruta está en el <a href="mercado.html">Supermercado</a>, el pan en la <a href="pastel.html">Panadería</a> '
-     'y lo demás en <a href="biblia.html?ver=tiendas">la tienda que lo prepara</a>. Dásela desde tu'),
+     'y lo demás en <a href="codice.html?ver=tiendas">la tienda que lo prepara</a>. Dásela desde tu'),
 )
 
 
@@ -136,8 +136,9 @@ def pagina_nueva(sitio: Sitio, de_la_pagina: dict, molde: str) -> str:
     return paginas.con_contenido(paginas.con_identidad(pagina, de_la_pagina['tipo'], ''), recurso(de_la_pagina['archivo']))
 
 
-def pagina_mudada(destino: str, nombre: str) -> str:
-    return recurso('mudada.html').format(destino=destino, nombre=html.escape(nombre))
+def pagina_mudada(destino: str, nombre: str, tal_cual: bool = False) -> str:
+    """La página que lleva de la dirección de antes a la de hoy; ``tal_cual``: conserva lo que la dirección pedía (``?ver=…``)."""
+    return recurso('mudada.html').format(destino=destino, nombre=html.escape(nombre), tal_cual=' data-tal-cual' if tal_cual else '')
 
 
 def sin_mudadas(pagina: str, mudadas: dict) -> str:

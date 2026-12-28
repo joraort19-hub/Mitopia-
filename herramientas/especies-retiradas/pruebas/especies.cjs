@@ -45,7 +45,7 @@ const PAGINAS = [
   } },
   { ruta: 'pastel.html?en=dulce-villa-dulce', nombre: 'villa-dulce' },
   { ruta: 'comedor.html' }, { ruta: 'logros.html' }, { ruta: 'cielo.html' }, { ruta: 'criaturas.html' }, { ruta: 'pinceles.html' },
-  { ruta: 'calendario.html' }, { ruta: 'biblia.html?q=panaderia', nombre: 'biblia' }, { ruta: 'juego-pelota.html' }, { ruta: 'juego-dunas.html' },
+  { ruta: 'calendario.html' }, { ruta: 'codice.html?q=panaderia', nombre: 'codice' }, { ruta: 'juego-pelota.html' }, { ruta: 'juego-dunas.html' },
   { ruta: 'juego-petalos.html' }, { ruta: 'noticias.html' }, { ruta: 'heraldo-2026-12.html' }, { ruta: 'guia.html' }, { ruta: 'index.html', nombre: 'portada' },
   { ruta: 'colorear.html' }, { ruta: 'coleccion.html' }, { ruta: 'duelo.html' }, { ruta: 'secretos.html' }, { ruta: 'mapa.html' },
 ];

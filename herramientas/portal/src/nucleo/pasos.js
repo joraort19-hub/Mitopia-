@@ -60,7 +60,7 @@ export function animaLaPagina() {
 export function ambientaLaPagina() {
   raiz.classList.add(`est-${estacion()}`);
   const small = busca('#jugador .quien small');
-  if (small && cuentaId) {
+  if (small && cuentaId && partida) {
     small.insertAdjacentHTML('afterbegin', `<span class="titulo-j">${escapa(tituloDeNivel())}</span> · `);
   }
   if (DE_NOCHE) {

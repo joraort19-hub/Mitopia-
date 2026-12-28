@@ -167,10 +167,10 @@ def nombres_que_fallan(nombres: dict[str, str]) -> list[Falla]:
     return fallas
 
 
-# ---- la Biblia ----
+# ---- el Códice ----
 
-def biblia_atrasada(de_hoy: dict, publicada: dict) -> list[Falla]:
-    """La Biblia dice para qué sirve cada cosa y por qué se vende donde se vende: tiene que contar lo de hoy."""
+def codice_atrasado(de_hoy: dict, publicada: dict) -> list[Falla]:
+    """El Códice dice para qué sirve cada cosa y por qué se vende donde se vende: tiene que contar lo de hoy."""
     de_hoy = json.loads(json.dumps(de_hoy))           # como queda al publicarse: las tuplas son listas
     atrasados = [apartado for apartado in de_hoy if de_hoy[apartado] != publicada.get(apartado)]
-    return [Falla(USO, 'La Biblia de Mitopía', 'no cuenta lo de hoy en %s: corre «aplica.py biblia»' % ', '.join(atrasados))] if atrasados else []
+    return [Falla(USO, 'El Códice de Mitopía', 'no cuenta lo de hoy en %s: corre «aplica.py codice»' % ', '.join(atrasados))] if atrasados else []

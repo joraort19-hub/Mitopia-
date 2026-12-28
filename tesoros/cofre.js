@@ -20,9 +20,9 @@
     const zona = portal.uno('#tesoros-dyn');
     if (!zona) return null;
     const escapa = portal.escapa, tierras = portal.tierras, numero = portal.numero;
-    const { EFECTOS, CABEN } = tesoros.maleta.reglas, { HABILIDADES, MAZO, VENTAJA, POR_TESORO } = tesoros.duelo.reglas;
+    const { EFECTOS, CABEN } = tesoros.maleta.reglas, { HABILIDADES, MAZO, VENTAJA, POR_TESORO } = tesoros.cartas.reglas;
     const { DESTINOS } = tesoros.flota.reglas, { tierraDelDia } = tesoros.orquesta.reglas, papeles = publicado.papeles;
-    const rincones = publicado.resonancias.reglas, rivales = publicado.rivales.RIVALES;
+    const rincones = publicado.resonancias.reglas;
     const mio = base.guardado();
     let familiaVista = '';           // la familia que filtra la colección; '' las enseña todas
 
@@ -54,8 +54,8 @@
     }
 
     function delDuelo() {
-      const vencidos = rivales.filter((rival) => (mio.duelo.vencidos || {})[rival.clave]).length;
-      return vencidos ? `Has vencido a ${vencidos} de ${rivales.length} rivales.` : `Arma un mazo de ${MAZO} cartas y reta a los tenderos.`;
+      const vencidos = Object.keys(mio.duelo.vencidos || {}).length;
+      return vencidos ? `Has vencido a ${plural(vencidos, 'rival', 'rivales')}.` : `Arma un mazo de ${MAZO} cartas y reta a los tenderos y a Los Diez de la Copa.`;
     }
 
     function deLasCapsulas() {

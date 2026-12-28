@@ -28,7 +28,7 @@ F={
 'ruge':('Animalito','Tiranosaurio','Tiranosaurio rojo de cresta de plumas y cola con un mazo de picos. Ruge fuerte, pero se asusta con las mariposas.'),
 'rulito':('Animalito','Erizo','Erizo café de púas suaves y cara de antifaz. Se hace bolita cuando le da pena.'),
 'siseo':('Mitología mesoamericana','Serpiente + Alas de hoja','Serpiente emplumada verde con alas de hoja y cola de brote. Se enrosca para dormir la siesta.'),
-'trompo':('Criatura de Mitopía','Elefante + Alas y cuernos','Elefantito azul cielo con alitas de ángel y dos cuernos. Rocía agua con la trompa para jugar.'),
+'trompo':('Criatura de Mitopía','Elefante + Alas y cuernos','Elefantito azul cielo con alitas de plumas y dos cuernos. Rocía agua con la trompa para jugar.'),
 'velo':('Animalito','Perro','Perrito canela de orejas altas y cola esponjosa. Corre más rápido que el viento.'),
 'zafir':('Criatura de Mitopía','Lince + Canguro','Criatura azul de manchas de leopardo, orejas de lince y patas de canguro. Salta de alegría.'),
 'zarpon':('Animalito','Lince atigrado','Lince naranja de rayas oscuras y orejas con pincel. Juguetón y de risa contagiosa.'),

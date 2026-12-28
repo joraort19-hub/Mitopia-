@@ -6,6 +6,7 @@
 
 const DEL_NAVEGADOR = [
   'Blob',
+  'CustomEvent',
   'DOMParser',
   'DecompressionStream',
   'Event',
