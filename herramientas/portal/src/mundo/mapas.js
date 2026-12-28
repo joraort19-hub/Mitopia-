@@ -6,6 +6,7 @@ import { busca, todos } from '../nucleo/dom.js';
 import { azarDe } from '../nucleo/numeros.js';
 import { CUAL, cuerpo, PAGINA, paginaDeTierra, QUIETO, sinMovimiento, TIERRA } from '../nucleo/pagina.js';
 import { partida } from '../partida/partida.js';
+import { dibujoDeSorpresa } from './sorpresas.js';
 
 export function preparaLosMapas() {
   todos('img[usemap]').forEach(elemento => {
@@ -201,7 +202,7 @@ export function preparaLosMapas() {
         const azar = azarDe(`huevo${TIERRA}${cuentaId}`);
         padre.insertAdjacentHTML(
           'beforeend',
-          `<a class="huevo" href="${paginaDeTierra(TIERRA)}?accion=huevo" style="left:${(6 + azar() * 86).toFixed(1)}%;top:${(58 + azar() * 30).toFixed(1)}%" aria-label="Sorpresa escondida" title="¿Qué es esto?"></a>`,
+          `<a class="huevo" href="${paginaDeTierra(TIERRA)}?accion=huevo" style="left:${(6 + azar() * 86).toFixed(1)}%;top:${(58 + azar() * 30).toFixed(1)}%" aria-label="Sorpresa escondida" title="¿Qué es esto?">${dibujoDeSorpresa(TIERRA)}</a>`,
         );
       }
     }
@@ -342,6 +343,9 @@ const PARTICULAS = {
   arena: ['grano', 22, 'lado'],
   nubes: ['brillo', 8, 'flota'],
 };
+const CONFETIS = 4;
+/* Bajo el agua y dentro de la montaña no pasan nubes. */
+const SIN_NUBES = ['coralina', 'caldera'];
 
 function daVida(elemento, clave) {
   if (elemento.querySelector('.vida238')) {
@@ -354,17 +358,18 @@ function daVida(elemento, clave) {
   capa.className = `vida238 a-${ambiente.amb}`;
   capa.setAttribute('aria-hidden', 'true');
   let html = '<b class="marco238"></b>';
-  /* sombras de nubes */
-  if (clave !== 'coralina' && clave !== 'caldera') {
-    for (let vuelta = 0; vuelta < 3; vuelta++) {
-      html += `<b class="nube238" style="top:${(4 + azar() * 30).toFixed(1)}%;--d:${(70 + azar() * 60).toFixed(0)}s;--r:-${(azar() * 90).toFixed(0)}s;--s:${(0.7 + azar() * 0.8).toFixed(2)}"></b>`;
+  /* nubes: chicas y altas, para no tapar los letreros */
+  if (SIN_NUBES.indexOf(clave) < 0) {
+    for (let vuelta = 1; vuelta <= 3; vuelta++) {
+      html += `<b class="nube238 n${vuelta}" style="top:${(0.5 + azar() * 2).toFixed(1)}%;--d:${(90 + azar() * 60).toFixed(0)}s;--r:-${(azar() * 90).toFixed(0)}s;--s:${(0.75 + azar() * 0.5).toFixed(2)}"></b>`;
     }
   }
   /* partículas del ambiente de la tierra */
   const particula = PARTICULAS[ambiente.amb];
   const tope = quieto ? Math.min(6, particula[1]) : particula[1];
   for (let otra = 0; otra < tope; otra++) {
-    html += `<i class="p238 ${particula[0]} m-${particula[2]}" style="left:${(azar() * 100).toFixed(1)}%;top:${particula[2] === 'flota' || particula[2] === 'lado' ? `${(azar() * 90).toFixed(1)}%` : ''};--d:${(4 + azar() * 7).toFixed(1)}s;--r:-${(azar() * 10).toFixed(1)}s;--x:${Math.round(azar() * 80 - 40)}px;--e:${(0.6 + azar() * 0.8).toFixed(2)}"></i>`;
+    const dibujo = particula[0] === 'confeti' ? `confeti-${(otra % CONFETIS) + 1}` : particula[0];
+    html += `<i class="p238 d-${dibujo} m-${particula[2]}" style="left:${(azar() * 100).toFixed(1)}%;top:${particula[2] === 'flota' || particula[2] === 'lado' ? `${(azar() * 90).toFixed(1)}%` : ''};--d:${(4 + azar() * 7).toFixed(1)}s;--r:-${(azar() * 10).toFixed(1)}s;--x:${Math.round(azar() * 80 - 40)}px;--e:${(0.6 + azar() * 0.8).toFixed(2)}"></i>`;
   }
   /* rayos de luz bajo el agua */
   if (clave === 'coralina') {

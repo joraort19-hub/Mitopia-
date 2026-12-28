@@ -1,5 +1,5 @@
 {
- "_": "Las 220 piezas que decoraban el Cuarto, ya como objetos de colección: su familia (tesoros/base.js: lo que hacen en la maleta y en el duelo), y de cada una su nombre, su precio de siempre en Mitopuntos, su rareza y su tierra. El orden dentro de cada familia es el de su hoja de iconos: lo nuevo va al final.",
+ "_": "Las piezas que se hicieron para el Cuarto (220 que lo decoraban o iban a decorarlo y las 25 que llegaron después), ya como objetos de colección: su familia (tesoros/base.js: lo que hacen en la maleta y en el duelo), y de cada una su nombre, su precio de siempre en Mitopuntos, su rareza y su tierra. El orden dentro de cada familia es el de su hoja de iconos: lo nuevo va al final.",
  "relojes": {
   "n24_reloj_de_pared_aurora_estelar": {"nombre": "Reloj de pared aurora estelar", "precio": 65000, "rareza": "Mágico", "tierra": "aurora"},
   "n24_reloj_de_bolsillo_del_tiempo_a": {"nombre": "Reloj de bolsillo del tiempo astral", "precio": 40000, "rareza": "Mega raro", "tierra": "caldera"},
@@ -40,7 +40,8 @@
   "m24_baul_de_viaje": {"nombre": "Baúl de viaje", "precio": 19000, "rareza": "Muy raro", "tierra": "isla"},
   "n25_joyero_castillo_de_azucar": {"nombre": "Joyero castillo de azúcar", "precio": 24500, "rareza": "Súper raro", "tierra": "dulce"},
   "n25_cofre_del_mercader": {"nombre": "Cofre del mercader errante", "precio": 65000, "rareza": "Mágico", "tierra": "oasis"},
-  "n25_armario_escudo": {"nombre": "Armario escudo del castillo", "precio": 40000, "rareza": "Mega raro", "tierra": "draco"}
+  "n25_armario_escudo": {"nombre": "Armario escudo del castillo", "precio": 40000, "rareza": "Mega raro", "tierra": "draco"},
+  "n282_pajarera": {"nombre": "Pajarera", "precio": 15000, "rareza": "Muy raro", "tierra": "isla"}
  },
  "luces": {
   "n24_farol_de_neon_gato_lunar": {"nombre": "Farol de neón gato lunar", "precio": 65000, "rareza": "Mágico", "tierra": "aurora"},
@@ -65,7 +66,9 @@
   "n25_lampara_casa_chueca": {"nombre": "Lámpara Casa Chueca", "precio": 65000, "rareza": "Mágico", "tierra": "cempasuchil"},
   "n25_farol_de_espiritus": {"nombre": "Farol de espíritus de colores", "precio": 65000, "rareza": "Mágico", "tierra": "cempasuchil"},
   "n25_gran_ofrenda": {"nombre": "Gran ofrenda de cempasúchil", "precio": 400000, "rareza": "Ultra legendario", "tierra": "cempasuchil"},
-  "n25_farol_de_mosaico": {"nombre": "Farol de mosaico del Caravasar", "precio": 10000, "rareza": "Raro", "tierra": "oasis"}
+  "n25_farol_de_mosaico": {"nombre": "Farol de mosaico del Caravasar", "precio": 10000, "rareza": "Raro", "tierra": "oasis"},
+  "n282_farol_de_vela": {"nombre": "Farol de jardín con vela", "precio": 15000, "rareza": "Muy raro", "tierra": "isla"},
+  "n282_lampara_zen": {"nombre": "Lámpara zen", "precio": 24500, "rareza": "Súper raro", "tierra": "draco"}
  },
  "guias": {
   "n24_proyector_de_constelaciones_os": {"nombre": "Proyector de constelaciones oso", "precio": 40000, "rareza": "Mega raro", "tierra": "aurora"},
@@ -84,7 +87,9 @@
   "n246_planetario_de_bolsillo": {"nombre": "Planetario de bolsillo", "precio": 400000, "rareza": "Ultra legendario", "tierra": "draco"},
   "m24_abaco_de_madera": {"nombre": "Ábaco de madera", "precio": 27000, "rareza": "Súper raro", "tierra": "isla"},
   "m24_timon_de_barco": {"nombre": "Timón de barco", "precio": 26000, "rareza": "Súper raro", "tierra": "isla"},
-  "n25_esfera_de_meteoritos": {"nombre": "Esfera de meteoritos del astrónomo", "precio": 200000, "rareza": "Ultra raro", "tierra": "oasis"}
+  "n25_esfera_de_meteoritos": {"nombre": "Esfera de meteoritos del astrónomo", "precio": 200000, "rareza": "Ultra raro", "tierra": "oasis"},
+  "n282_camino_de_roca": {"nombre": "Camino de roca", "precio": 10000, "rareza": "Raro", "tierra": "isla"},
+  "n282_viento_mensajero": {"nombre": "El viento mensajero", "precio": 15000, "rareza": "Muy raro", "tierra": "aurora"}
  },
  "instrumentos": {
   "n246_campana_de_resonancia_natural": {"nombre": "Campana de resonancia natural", "precio": 120000, "rareza": "Legendario", "tierra": "isla"},
@@ -131,7 +136,9 @@
   "n246_estatua_de_marmol_viva": {"nombre": "Estatua de mármol viva", "precio": 400000, "rareza": "Ultra legendario", "tierra": "draco"},
   "n246_biombo_de_laca_de_las_nueve_ti": {"nombre": "Biombo de laca de las nueve tierras", "precio": 400000, "rareza": "Ultra legendario", "tierra": "draco"},
   "m24_ancla_marina": {"nombre": "Ancla marina", "precio": 15000, "rareza": "Muy raro", "tierra": "isla"},
-  "n25_gargola_guardiana": {"nombre": "Gárgola guardiana de repisa", "precio": 24500, "rareza": "Súper raro", "tierra": "draco"}
+  "n25_gargola_guardiana": {"nombre": "Gárgola guardiana de repisa", "precio": 24500, "rareza": "Súper raro", "tierra": "draco"},
+  "n282_cerca_del_huerto": {"nombre": "Cerca del huerto", "precio": 10000, "rareza": "Raro", "tierra": "isla"},
+  "n282_muneco_espantapajaros": {"nombre": "Muñeco espantapájaros", "precio": 15000, "rareza": "Muy raro", "tierra": "isla"}
  },
  "juguetes": {
   "n246_gabinete_arcade_neon_mitopia": {"nombre": "Gabinete arcade neón Mitopía", "precio": 120000, "rareza": "Legendario", "tierra": "aurora"},
@@ -151,7 +158,8 @@
   "m24_gran_automata_mago_de_las_estr": {"nombre": "Gran autómata mago de las estrellas", "precio": 700000, "rareza": "Ultra legendario", "tierra": "isla"},
   "n25_dirigible_de_cuerda": {"nombre": "Dirigible de juguete de cuerda", "precio": 15000, "rareza": "Muy raro", "tierra": "draco"},
   "n25_caravana_mecanica": {"nombre": "Caravana mecánica de música", "precio": 400000, "rareza": "Ultra legendario", "tierra": "oasis"},
-  "n25_camellito_de_caravana": {"nombre": "Camellito de caravana", "precio": 15000, "rareza": "Muy raro", "tierra": "oasis"}
+  "n25_camellito_de_caravana": {"nombre": "Camellito de caravana", "precio": 15000, "rareza": "Muy raro", "tierra": "oasis"},
+  "n282_columpio_de_flores": {"nombre": "Columpio de flores", "precio": 24500, "rareza": "Súper raro", "tierra": "isla"}
  },
  "abrigos": {
   "n246_hamaca_hoja_de_platano": {"nombre": "Hamaca hoja de plátano", "precio": 65000, "rareza": "Mágico", "tierra": "oasis"},
@@ -166,7 +174,8 @@
   "m24_trono_gran_arbol_en_miniatura": {"nombre": "Trono Gran Árbol en miniatura", "precio": 900000, "rareza": "Ultra legendario", "tierra": "isla"},
   "n25_puf_macaron": {"nombre": "Puf macarón", "precio": 15000, "rareza": "Muy raro", "tierra": "dulce"},
   "n25_nido_de_dragoncito": {"nombre": "Nido cama de dragoncito", "precio": 65000, "rareza": "Mágico", "tierra": "draco"},
-  "n25_sillon_de_gargola": {"nombre": "Sillón de alas de gárgola", "precio": 120000, "rareza": "Legendario", "tierra": "draco"}
+  "n25_sillon_de_gargola": {"nombre": "Sillón de alas de gárgola", "precio": 120000, "rareza": "Legendario", "tierra": "draco"},
+  "n282_banca_de_jardin": {"nombre": "Banca de jardín", "precio": 15000, "rareza": "Muy raro", "tierra": "isla"}
  },
  "oficios": {
   "n24_set_de_pociones_cristal_aurora": {"nombre": "Set de pociones cristal aurora", "precio": 24500, "rareza": "Súper raro", "tierra": "aurora"},
@@ -209,7 +218,18 @@
   "n25_taza_gargola": {"nombre": "Taza gárgola dormilona", "precio": 6500, "rareza": "Poco común", "tierra": "draco"},
   "n25_sello_saltarin": {"nombre": "Sello postal saltarín de Pipo", "precio": 10000, "rareza": "Raro", "tierra": "isla"},
   "n25_taza_latte_de_misha": {"nombre": "Taza latte de Misha con corazón", "precio": 6500, "rareza": "Poco común", "tierra": "isla"},
-  "n25_servicio_de_te": {"nombre": "Servicio de té del Puente de las Palmeras", "precio": 24500, "rareza": "Súper raro", "tierra": "oasis"}
+  "n25_servicio_de_te": {"nombre": "Servicio de té del Puente de las Palmeras", "precio": 24500, "rareza": "Súper raro", "tierra": "oasis"},
+  "n282_regadera_de_cobre": {"nombre": "Regadera de cobre", "precio": 15000, "rareza": "Muy raro", "tierra": "isla"},
+  "n282_manzano_en_maceta": {"nombre": "Manzano en maceta", "precio": 24500, "rareza": "Súper raro", "tierra": "isla"},
+  "n282_ciruelo_en_maceta": {"nombre": "Ciruelo en maceta", "precio": 24500, "rareza": "Súper raro", "tierra": "isla"},
+  "n282_naranjo_en_maceta": {"nombre": "Naranjo en maceta", "precio": 24500, "rareza": "Súper raro", "tierra": "isla"},
+  "n282_miel_de_azahar": {"nombre": "Miel de azahar", "precio": 6500, "rareza": "Poco común", "tierra": "isla"},
+  "n282_te_de_hierbas": {"nombre": "Té de hierbas", "precio": 6500, "rareza": "Poco común", "tierra": "isla"},
+  "n282_receta_de_nutro": {"nombre": "La receta de Nutro", "precio": 10000, "rareza": "Raro", "tierra": "isla"},
+  "n282_cacao": {"nombre": "Cacao", "precio": 6500, "rareza": "Poco común", "tierra": "dulce"},
+  "n282_pocion_de_brillo": {"nombre": "Poción de brillo", "precio": 10000, "rareza": "Raro", "tierra": "cempasuchil"},
+  "n282_pocion_de_la_buena_pesca": {"nombre": "Poción de la buena pesca", "precio": 15000, "rareza": "Muy raro", "tierra": "cempasuchil"},
+  "n282_pocion_de_la_fortuna": {"nombre": "Poción de la fortuna", "precio": 24500, "rareza": "Súper raro", "tierra": "cempasuchil"}
  },
  "joyas": {
   "n24_fuente_de_agua_fluorescente": {"nombre": "Fuente de agua fluorescente", "precio": 200000, "rareza": "Ultra raro", "tierra": "aurora"},
@@ -240,6 +260,11 @@
   "n25_arbol_de_la_vida": {"nombre": "Árbol de la vida de barro", "precio": 200000, "rareza": "Ultra raro", "tierra": "cempasuchil"},
   "n25_cuadro_de_arena": {"nombre": "Cuadro de arena de colores", "precio": 15000, "rareza": "Muy raro", "tierra": "oasis"},
   "n25_fuente_de_mosaico": {"nombre": "Fuente de mosaico del Oasis", "precio": 120000, "rareza": "Legendario", "tierra": "oasis"},
-  "n25_botella_de_arena": {"nombre": "Botella de arena mágica", "precio": 120000, "rareza": "Legendario", "tierra": "oasis"}
+  "n25_botella_de_arena": {"nombre": "Botella de arena mágica", "precio": 120000, "rareza": "Legendario", "tierra": "oasis"},
+  "n282_maceta_de_flores": {"nombre": "Maceta de flores", "precio": 6500, "rareza": "Poco común", "tierra": "isla"},
+  "n282_gnomo_de_piedra": {"nombre": "Gnomo de piedra", "precio": 24500, "rareza": "Súper raro", "tierra": "isla"},
+  "n282_arco_de_rosas": {"nombre": "Arco de rosas trepadoras", "precio": 40000, "rareza": "Mega raro", "tierra": "isla"},
+  "n282_fuente_de_piedra": {"nombre": "Fuente de piedra", "precio": 65000, "rareza": "Mágico", "tierra": "isla"},
+  "n282_fuente_de_pajaritos": {"nombre": "Fuente de pajaritos", "precio": 40000, "rareza": "Mega raro", "tierra": "isla"}
  }
 }

@@ -27,7 +27,7 @@
     abre: 'abrir cerraduras', suerte: 'atraer la suerte',
   };
 
-  // Las 220 piezas que venían del Cuarto, una por una: su nombre no siempre dice para qué sirven.
+  // Las piezas que venían del Cuarto, una por una: su nombre no siempre dice para qué sirven.
   const SIRVE = {
     n24_farol_de_neon_gato_lunar: 'luz',
     n24_set_de_pociones_cristal_aurora: 'magia',
@@ -249,6 +249,31 @@
     n25_flauta_de_rocio: 'musica',
     n25_caja_de_la_estrella_fugaz: 'musica suave dormir solo',
     n25_violin_de_ambar: 'musica',
+    n282_regadera_de_cobre: 'riega jardin agua',
+    n282_maceta_de_flores: 'planta jardin',
+    n282_cerca_del_huerto: 'protege jardin',
+    n282_muneco_espantapajaros: 'protege jardin',
+    n282_gnomo_de_piedra: 'jardin pesado suerte',
+    n282_arco_de_rosas: 'planta sombra jardin',
+    n282_camino_de_roca: 'rumbo jardin pesado',
+    n282_banca_de_jardin: 'asiento dormir jardin',
+    n282_columpio_de_flores: 'juega asiento planta',
+    n282_farol_de_vela: 'luz fuego jardin',
+    n282_fuente_de_piedra: 'agua jardin',
+    n282_fuente_de_pajaritos: 'agua aves jardin',
+    n282_lampara_zen: 'luz suave',
+    n282_pajarera: 'aves jardin',
+    n282_manzano_en_maceta: 'planta postre',
+    n282_ciruelo_en_maceta: 'planta postre',
+    n282_naranjo_en_maceta: 'planta postre',
+    n282_miel_de_azahar: 'postre cocina',
+    n282_te_de_hierbas: 'calor sirve suave',
+    n282_receta_de_nutro: 'lee cocina',
+    n282_viento_mensajero: 'lee cuento viento',
+    n282_cacao: 'postre cocina',
+    n282_pocion_de_brillo: 'magia brilla',
+    n282_pocion_de_la_buena_pesca: 'magia pesca mar',
+    n282_pocion_de_la_fortuna: 'magia suerte',
   };
 
   // Las demás piezas del catálogo se reconocen por cómo empieza su nombre. El orden importa: gana la primera que encaja.
@@ -417,6 +442,31 @@
   /** Las necesidades que ese amuleto cuida si su dueño elige `cual` ('e' energía, 'f' felicidad). */
   const loQueCuida = (ficha, cual) => (ficha.nivel >= CUIDAN_LAS_DOS ? ['e', 'f'] : [cual === 'f' ? 'f' : 'e']);
 
+  // ------------------------------------------------------------ las piezas del Jardín
+
+  // Las que tienen su lugar en la escena del Jardín y lo que hacen ahí, con las palabras de su página
+  // (herramientas/portal/src/datos/jardin.json; una prueba cuida que digan lo mismo).
+  const DEL_JARDIN = {
+    n282_pajarera: 'El pajarito te trae algo de comer una vez al día.',
+    n282_cerca_del_huerto: 'Le hace lugar a una maceta más.',
+    n282_arco_de_rosas: 'Detrás cabe una maceta más.',
+    n282_fuente_de_piedra: 'Regar rinde el doble.',
+    n282_columpio_de_flores: 'Tu Mitpet se columpia una vez al día: 20 puntos más de felicidad.',
+    n282_manzano_en_maceta: 'Da tres manzanas cada cuatro días.',
+    n282_fuente_de_pajaritos: 'La primera semilla del día sale gratis.',
+    n282_camino_de_roca: 'Siembras o cosechas todas tus macetas de una vez.',
+    n282_farol_de_vela: 'Tus plantas tardan 6 horas menos.',
+    n282_banca_de_jardin: 'Tu Mitpet descansa una vez al día: 20 puntos más de energía.',
+    n282_ciruelo_en_maceta: 'Da tres ponches de frutas cada cuatro días.',
+    n282_maceta_de_flores: 'Suma una maceta más.',
+    n282_lampara_zen: 'Tus plantas tardan 6 horas menos.',
+    n282_naranjo_en_maceta: 'Da tres néctares de flores cada cuatro días.',
+    n282_gnomo_de_piedra: 'La semilla te cuesta 2,000 MP en vez de 2,500 MP.',
+    n282_muneco_espantapajaros: 'Cada planta da una comida más.',
+    n282_regadera_de_cobre: 'Riega una vez al día: tus plantas adelantan 6 horas.',
+  };
+  const loQueHaceEnElJardin = (ficha) => (Object.hasOwn(DEL_JARDIN, ficha.id) ? DEL_JARDIN[ficha.id] : '');
+
   // ------------------------------------------------------------ los Utensilios de pociones
 
   // Lo que cada utensilio le hace a una poción, según su clase. Va uno de cada clase; de dos iguales trabaja el más raro.
@@ -466,13 +516,14 @@
     if (esAyudante(ficha)) usos.push({ ic: 'engrane', titulo: 'Ayudante de cuerda', texto: `Con una vuelta de cuerda trabaja ${cuerdaDe(ficha)} horas: riega tu jardín o le da de comer a tus Mitpets.`, enlace: 'jardin.html#ayudantes', ir: 'Darle cuerda' });
     if (caminos.length) usos.push({ ic: 'mapa', titulo: 'En la Flota', texto: `Lleva a tu Mitpet ${enSerie(caminos.map((camino) => CAMINOS[camino]))} a lugares a los que no se llega a pie.`, enlace: 'flota.html', ir: 'Ir a la Flota' });
     if (esAmuleto(ficha)) usos.push({ ic: 'corazon', titulo: 'Amuleto de la semana', texto: `Durante siete días, tu Mitpet no pierde ${ficha.nivel >= CUIDAN_LAS_DOS ? 'energía ni felicidad' : 'energía o felicidad, lo que elijas'}.`, enlace: 'criatura.html#amuleto', ir: 'Ponerlo a cuidar' });
+    if (loQueHaceEnElJardin(ficha)) usos.push({ ic: 'hoja', titulo: 'En tu jardín', texto: loQueHaceEnElJardin(ficha), enlace: 'jardin.html', ir: 'Ir al jardín' });
     usos.push({ ic: 'regalo', titulo: 'Se presta', texto: `Un tendero te la puede pedir. Sirve para ${enSerie(sirvePara(ficha).map((saber) => SABERES[saber]))}.`, enlace: 'prestamos.html', ir: 'Ver quién necesita algo' });
     return usos;
   }
 
   const reglas = {
     SABERES, SIRVE, sirvePara, TIMBRES, timbreDe, SILLAS, cabe, luce, AYUDANTES, HORAS_DE_CUERDA, esAyudante, cuerdaDe,
-    VEHICULOS, CAMINOS, caminosDe, esAmuleto, loQueCuida, UTENSILIOS, utensilioDe, mejoraLaPocion, usosDe,
+    VEHICULOS, CAMINOS, caminosDe, esAmuleto, loQueCuida, DEL_JARDIN, loQueHaceEnElJardin, UTENSILIOS, utensilioDe, mejoraLaPocion, usosDe,
   };
   tesoros.papeles = () => reglas;
   tesoros.papeles.reglas = reglas;

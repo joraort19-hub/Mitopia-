@@ -4,7 +4,7 @@
  "premios": ["p", "g:arbol"],
  "por_id": {
   "botica": [
-   "n24_set_de_pociones_cristal_aurora n246_caldero_de_calabaza_burbujeant m24_caldero_magico"
+   "n24_set_de_pociones_cristal_aurora n246_caldero_de_calabaza_burbujeant m24_caldero_magico n282_te_de_hierbas"
   ],
   "magia": [
    "n24_cetro_del_oraculo_de_la_aurora n24_cetro_de_cristal_de_los_deseos n24_amuleto_de_la_rosa_eterna_de_o n24_oraculo_estelar_de_cartas_de_o",
@@ -15,11 +15,14 @@
    "n24_arbol_bonsai_de_neon_cosmico n24_invernadero_de_cristal_miniatu n24_carretilla_floreada_del_huerto n24_regadera_de_hada_y_brotes",
    "n24_colmena_de_abejas_de_porcelana n24_nido_de_pajaro_en_caja_de_made n24_espantapajaros_de_paja_feliz n24_mesa_de_trasplante_de_botanica",
    "n24_canasta_de_cosecha_de_bayas n24_veleta_de_viento_gallo_dorado n246_invernadero_huevo_de_cristal n246_regadera_elefantito_de_cobre",
-   "n246_casita_para_pajaros_castillo n246_carroza_de_petalos_de_primaver m24_carretilla_rustica m24_maceta_con_cactus"
+   "n246_casita_para_pajaros_castillo n246_carroza_de_petalos_de_primaver m24_carretilla_rustica m24_maceta_con_cactus",
+   "n282_maceta_de_flores n282_cerca_del_huerto n282_muneco_espantapajaros n282_gnomo_de_piedra n282_arco_de_rosas n282_camino_de_roca",
+   "n282_banca_de_jardin n282_columpio_de_flores n282_farol_de_vela n282_fuente_de_piedra n282_fuente_de_pajaritos n282_lampara_zen n282_pajarera",
+   "n282_manzano_en_maceta n282_ciruelo_en_maceta n282_naranjo_en_maceta n282_miel_de_azahar"
   ],
   "papeleria": [
    "n24_buzon_postal_mensajero_de_luz n246_libro_de_secretos_de_la_savia n246_carta_grulla_de_san_valentin m24_buzon_de_cartas m24_abaco_de_madera",
-   "m24_biblioteca_arbol_de_paginas n25_bestiario_de_dragones n25_sello_saltarin"
+   "m24_biblioteca_arbol_de_paginas n25_bestiario_de_dragones n25_sello_saltarin n282_receta_de_nutro n282_viento_mensajero"
   ],
   "juguetes": [
    "n246_gabinete_arcade_neon_mitopia n246_patineta_flotante_cometa n246_mayordomo_esfera_bip n246_scooter_burbuja n246_globo_de_nieve_aldea_de_cabana",
@@ -83,7 +86,7 @@
    "n246_juego_de_tazas_de_te_flotantes n246_carro_de_postres_de_cristal n246_pastel_del_aniversario_de_mito m24_pastel_catedral_de_siete_pisos",
    "m24_servicio_de_te_dragon_de_jade m24_bento_jardin_zen m24_helado_nebulosa_en_copa_de_cri m24_caja_de_macarons_gemas_del_tes m24_ramen_luna_llena",
    "m24_fuente_de_chocolate_cascada m24_gelatina_acuario m24_croissant_media_luna_en_campan m24_boveda_de_bombones_de_don_oro n25_taza_gargola",
-   "n25_taza_latte_de_misha n25_servicio_de_te"
+   "n25_taza_latte_de_misha n25_servicio_de_te n282_cacao"
   ]
  },
  "reglas": [

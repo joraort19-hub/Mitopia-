@@ -2,13 +2,14 @@
 import { cuentas } from '../cuenta/cuentas.js';
 import { cuentaId, nombreDeCuenta } from '../cuenta/sesion.js';
 import { tarjetaDeObjeto } from './tarjetas.js';
-import { opcionesDeMitpets, vacio } from '../mitpet/fichas.js';
+import { opcionesDeMitpets } from '../mitpet/fichas.js';
 import { imagenDe } from '../mitpet/retrato.js';
 import { almacen } from '../nucleo/almacen.js';
 import { avisoDeLaPagina } from '../nucleo/avisos.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { acota, miles, unoDe } from '../nucleo/numeros.js';
 import { consulta, cuerpo, DATOS, nombresDeTierras } from '../nucleo/pagina.js';
+import { vacioDibujado } from '../nucleo/vacios.js';
 import {
   dibujoDelDiseno,
   disenoVigente,
@@ -436,7 +437,7 @@ export function pintaTiendaAlmacen() {
             .join(
               '',
             )}</table><p class="centro"><button class="verde-b">Mover objetos</button></p><p class="nota centro">Se mueve una pieza por fila.</p></form>`
-        : '<p class="centro">Tu mochila está vacía.</p>');
+        : vacioDibujado('mochila', 'Tu mochila está vacía.'));
   }
 }
 
@@ -464,9 +465,8 @@ export function pintaGaleria() {
 }
 
 function sinTienda() {
-  return vacio(
-    'jabato',
-    2,
+  return vacioDibujado(
+    'cerrada',
     'Tu local todavía está cerrado y con las luces apagadas.',
     '<a class="btn verde-b" href="tienda-editar.html">Abrir mi tienda</a>',
   );

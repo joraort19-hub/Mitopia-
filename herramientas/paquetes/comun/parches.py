@@ -76,6 +76,11 @@ def quita_entre(texto: str, inicio: str, fin: str) -> str:
     return texto[:desde] + texto[hasta + len(fin):]
 
 
+def sin_lineas(texto: str, comienzos: tuple[str, ...]) -> str:
+    """El texto sin las líneas que empiezan así. Sirve para jubilar estilos: en las hojas del sitio, una regla por línea."""
+    return ''.join(linea for linea in texto.splitlines(keepends=True) if not linea.startswith(comienzos))
+
+
 def _marcas_de_bloque(nombre: str) -> tuple[str, str]:
     return '/* %s */\n' % nombre, '/* fin %s */\n' % nombre
 

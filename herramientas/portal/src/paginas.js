@@ -55,6 +55,7 @@ import { pintaColeccion } from './mundo/coleccion.js';
 import { pintaEncargos } from './mundo/encargos.js';
 import { pintaHallazgos } from './mundo/hallazgos.js';
 import { pintaArbol, pintaElDiaEnElCentro, pintaMirador } from './mundo/isla.js';
+import { ponElCieloDeHoy } from './mundo/cielo-de-hoy.js';
 import { ambientaLaTierra } from './mundo/mapas.js';
 import { pintaMisterio } from './mundo/misterio.js';
 import { ponLaMarcaDelTesoro } from './mundo/tesoro-enterrado.js';
@@ -196,6 +197,7 @@ export const EN_TODAS = [
   muestraLosAvisosPendientes,
   ponBrillosYCartas,
   ambientaLaTierra,
+  ponElCieloDeHoy,
   atiendeALaFamilia,
   pintaElMundoVivo,
   conectaElMundo,

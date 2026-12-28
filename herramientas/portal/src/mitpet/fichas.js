@@ -13,6 +13,7 @@ import { acota, azarDe } from '../nucleo/numeros.js';
 import { consulta, DATOS, PAGINA, QUIETO } from '../nucleo/pagina.js';
 import { tieneLaClave } from '../nucleo/tablas.js';
 import { claveDelDia, DIA, HOY } from '../nucleo/tiempo.js';
+import { vacioDibujado } from '../nucleo/vacios.js';
 import { confeti } from '../nucleo/ventanas.js';
 import { icono, quita } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
@@ -333,9 +334,8 @@ export function vacio(especie, talla, texto, abajo) {
 }
 
 export function sinMitpets() {
-  return vacio(
-    'pompon',
-    1,
+  return vacioDibujado(
+    'nido',
     'Todavía no cuidas a ningún Mitpet. En el Refugio hay muchos esperando un hogar.',
     '<a class="btn verde-b" href="adoptar.html">Ir al Refugio</a>',
   );

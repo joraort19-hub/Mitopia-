@@ -1,11 +1,11 @@
 /* La página Buscar y el catálogo completo de objetos que se descarga para ella. */
 import { surtido } from '../economia/surtido.js';
 import { guardaRetrato, leeRetrato } from '../mitpet/almacen-de-retratos.js';
-import { vacio } from '../mitpet/fichas.js';
 import { mascotaDePapel } from '../mitpet/retrato.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { consulta, cuerpo, DATOS, nombreDeRango } from '../nucleo/pagina.js';
+import { vacioDibujado } from '../nucleo/vacios.js';
 import { icono, nivelPorNombre, pedazoDe, RAREZAS } from '../partida/objetos.js';
 
 export function catalogoCompleto() {
@@ -121,7 +121,7 @@ export function pintaBuscar() {
           const pagina = DATOS.pags[clave];
           return `<tr><td colspan="4"><a href="${pagina[0]}">${escapa(pagina[1])}</a></td></tr>`;
         });
-        buscarDyn.innerHTML = `<p class="centro" id="buscar-res">${miles(numero)} resultado${numero === 1 ? '' : 's'}${texto ? ` para «<b>${escapa(texto)}</b>»` : ''} <span class="nota">(${Math.round(performance.now() - ahora)} ms)</span></p>${html || vacio('pip', 4, 'No encontramos nada. Prueba con otra palabra.')}`;
+        buscarDyn.innerHTML = `<p class="centro" id="buscar-res">${miles(numero)} resultado${numero === 1 ? '' : 's'}${texto ? ` para «<b>${escapa(texto)}</b>»` : ''} <span class="nota">(${Math.round(performance.now() - ahora)} ms)</span></p>${html || vacioDibujado('nada', 'No encontramos nada. Prueba con otra palabra.')}`;
         todos('.mas-res', buscarDyn).forEach(elemento => {
           elemento.addEventListener('click', () => {
             const resultado = resultados[+elemento.dataset.k];

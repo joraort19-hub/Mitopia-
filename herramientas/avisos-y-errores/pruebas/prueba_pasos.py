@@ -15,7 +15,8 @@ from cambios import CARPETA, avisos, dato, errores_mundo, errores_paginas, recur
 
 RAIZ = os.path.dirname(os.path.dirname(CARPETA))
 SITIO = Sitio(RAIZ)
-ESTADOS = ('cuenta', 'espera', 'falla', 'perdida', 'sin-senal')
+ESTADOS = ('cerrada', 'cuenta', 'espera', 'falla', 'mochila', 'nada', 'nido', 'perdida', 'sin-senal')
+DE_AQUI = ('cuenta', 'falla')        # los demás los pintó JROV y los pone herramientas/ilustraciones
 
 
 def lo_de_antes(cambios: tuple[parches.Cambio, ...]) -> str:
@@ -97,7 +98,7 @@ class ElSitioYaCambiado(unittest.TestCase):
 
     def test_cada_estado_tiene_su_dibujo_y_su_original(self):
         self.assertEqual(tuple(SITIO.archivos('img/estados/*')), tuple('img/estados/%s.webp' % estado for estado in ESTADOS))
-        for estado in ESTADOS:
+        for estado in DE_AQUI:
             self.assertTrue(os.path.exists(os.path.join(CARPETA, 'dibujos', estado + '.svg')), estado)
 
     def test_los_dibujos_y_los_juegos_entran_a_la_copia_sin_conexion(self):
