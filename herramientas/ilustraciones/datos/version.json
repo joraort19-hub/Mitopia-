@@ -1,5 +1,5 @@
 {
  "version": "28.2",
  "noticias_en_la_portada": 3,
- "al_manifiesto": ["historias.js"]
+ "al_manifiesto": ["historias.js", "img/estados/*.webp", "img/particulas/*.webp", "img/clima/*.webp", "img/isla-3x2-480.webp"]
 }

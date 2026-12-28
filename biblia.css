@@ -14,7 +14,7 @@
 .bib-lugar b{display:block;margin:8px 12px 2px;font:600 1rem/1.2 var(--red);color:var(--titulo)}
 .bib-lugar small{display:-webkit-box;overflow:hidden;margin:0 12px;font-size:.78rem;font-weight:normal;line-height:1.35;-webkit-box-orient:vertical;-webkit-line-clamp:3}
 .bib-capitulo b{font-size:1.15rem}
-.bib-capitulo img{aspect-ratio:3/2}
+.bib-capitulo img{object-fit:contain}
 #bib-capitulos{margin:0 0 20px}
 #bib-capitulos[hidden]{display:none}
 

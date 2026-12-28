@@ -47,6 +47,16 @@ class Quita(unittest.TestCase):
             parches.quita('b{}a{}b{}', 'b{}')
 
 
+class SinLineas(unittest.TestCase):
+    def test_quita_las_reglas_que_empiezan_asi_y_deja_las_demas(self):
+        hoja = '.puerta{color:red}\n.puerta b{color:blue}\n.casa .puerta{color:green}\n'
+        self.assertEqual(parches.sin_lineas(hoja, ('.puerta{', '.puerta b{')), '.casa .puerta{color:green}\n')
+
+    def test_correr_dos_veces_da_lo_mismo(self):
+        una = parches.sin_lineas('.a{}\n.b{}\n', ('.a{',))
+        self.assertEqual(parches.sin_lineas(una, ('.a{',)), una)
+
+
 class SustituyeEntre(unittest.TestCase):
     def test_cambia_solo_lo_que_hay_entre_las_dos_marcas(self):
         self.assertEqual(parches.sustituye_entre('a;/*x*/viejo();/*y*/b;', '/*x*/', '/*y*/', 'nuevo();'), 'a;/*x*/nuevo();/*y*/b;')
