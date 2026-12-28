@@ -1,7 +1,7 @@
 /* El álbum de estampas de las tierras. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { busca, escapa } from '../nucleo/dom.js';
-import { conLugar, dibujoDeTierra, paginaDeTierra, TIERRAS } from '../nucleo/pagina.js';
+import { conLugar, paginaDeTierra, TIERRAS, vistaDeTierra } from '../nucleo/pagina.js';
 import { partida } from '../partida/partida.js';
 
 export function pintaAlbum() {
@@ -25,7 +25,7 @@ export function pintaAlbum() {
         ]
           .map(cada => {
             if (estampa.indexOf(cada) >= 0) {
-              return `<span class="estampa" style="background-image:url(${dibujoDeTierra(clave)});background-position:${((cada - 1) % 2) * 100}% ${cada > 2 ? 100 : 0}%" role="img" aria-label="Estampa ${cada} ${escapa(conLugar('de', clave))}"><i>${cada}</i></span>`;
+              return `<span class="estampa" style="background-image:url(${vistaDeTierra(clave)});background-position:${((cada - 1) % 2) * 100}% ${cada > 2 ? 100 : 0}%" role="img" aria-label="Estampa ${cada} ${escapa(conLugar('de', clave))}"><i>${cada}</i></span>`;
             } else {
               return `<span class="estampa falta" aria-label="Estampa ${cada} sin encontrar">${cada}</span>`;
             }

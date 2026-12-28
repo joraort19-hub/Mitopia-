@@ -1,0 +1,50 @@
+/* Cada ilustración se ve completa: nada se recorta por abajo ni queda debajo de un botón. */
+
+/* El retrato junto a tu nombre: el Mitpet entero dentro de su círculo. Los avatares de autor (.lleno) lo llenan. */
+.avatar{width:56px;height:56px}
+.avatar img,.avatar .mo{object-fit:contain;transform:scale(.84)}
+.avatar img.lleno{object-fit:cover;transform:none}
+
+/* Un interior con secreto: la invitación va en el pie del marco y no sobre el dibujo (el portal aparta ese lugar). */
+html.con-secreto main .escena22{padding-bottom:64px;background:linear-gradient(#f7ead0,#e6d2a4)}
+
+/* La portada de un juego se ve entera, con su botón debajo. */
+.portada-juego p{position:static;padding:14px 12px 16px;background:radial-gradient(120% 160% at 50% 0,color-mix(in srgb,var(--borde) 55%,#1a1233),#150e2b)}
+
+/* Las tarjetas de juego: la portada entera y su nombre debajo */
+.tarjeta.maquina .marco-obj:before{content:none}
+.tarjeta.maquina>b{margin-top:0;min-height:0;padding:6px 8px 4px;text-shadow:none}
+/* …y su icono a color, sin las líneas del icono viejo encima */
+.tarjeta.maquina .picto{background:var(--ic247) center/84% no-repeat #fff!important}
+.tarjeta.maquina .picto:after{content:none}
+.ic.ic-jtablero{--ic247:url(img/ic/jtablero.webp);background:var(--ic247) center/contain no-repeat;-webkit-mask:none;mask:none}
+
+/* Los diseños de tienda: su mapa (3:2) o su aldea (16:9) y sus tres Mitpets */
+.diseno282{cursor:pointer}
+.diseno282 .marco-obj{display:grid;place-items:center;width:100%;height:auto;aspect-ratio:3/2;background:#fff6df;overflow:hidden}
+.diseno282 .marco-obj img{display:block;width:100%;height:auto;max-width:none;max-height:none}
+.diseno282 small{display:flex;justify-content:center;gap:4px}
+.diseno282 small img{flex:0 1 34px;min-width:0;width:34px;height:34px;object-fit:contain}
+
+/* Los cuatro platillos gigantes: enteros, del mismo alto y sobre la misma línea */
+.platos282{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tarjeta[data-plato] .marco-obj{position:relative;overflow:visible}
+.tarjeta[data-plato] .marco-obj:before{content:none}
+.tarjeta[data-plato] .marco-obj img{position:absolute;inset:0 0 0 6px;width:calc(100% - 6px);height:100%;max-width:none;max-height:none;object-fit:contain;object-position:50% 100%}
+@media (max-width:820px){.platos282{grid-template-columns:1fr 1fr}}
+
+/* La mesa de los gigantes: las escaleras se apoyan en la mesa y no sobre el platillo; en el celular nadie se sale */
+.escalera{height:27%}
+@media (max-width:820px){.mesa-gigante{height:176px}.mesa-gigante .mini{width:44px;height:44px}}
+
+/* La cara del guardián, en la esquina del mapa de su tierra */
+.av-cara{right:-12px;bottom:-12px;margin:0;width:36px;height:36px}
+@media (max-width:820px){.av-cara{right:-8px;bottom:-12px;margin:0;width:32px;height:32px}}
+
+/* Los muebles altos, dentro de su marco del celular */
+@media (max-width:820px){.mb24c .marco-obj img{max-height:62px}}
+
+/* Las estampas guardan la forma de los mapas */
+.estampa{aspect-ratio:3/2}
+
+@media (max-width:820px){.jugador .avatar{width:46px;height:46px}}

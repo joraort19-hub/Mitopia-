@@ -13,7 +13,7 @@ PERDIDA = (
     '<div id="perdida-dyn"></div><div class="vacio"><span class="mo" style="--hoja:url(img/criaturas/m-nebulo.webp);--k:4;width:200px" role="img" aria-label="Mapachito"></span>'
     '<p>No encontramos la página que buscas. Quizá cambió de lugar o el enlace tiene un error.</p><p class="fila" style="justify-content:center">'
     '<a class="btn verde-b" href="index.html">Volver al inicio</a><a class="btn azul" href="mapa.html">Ver el mapa</a><a class="btn" href="sitio.html">Mapa del sitio</a></p></div>',
-    '<div class="tarjeta-estado"><img class="te-dibujo" src="img/estados/perdida.webp" width="320" height="240" alt="Una criatura con un farol mira un poste lleno de flechas que apuntan a todos lados">'
+    '<div class="tarjeta-estado"><img class="te-dibujo" src="img/estados/perdida.webp" width="320" height="240" alt="Un Mitpet con un farol mira un poste lleno de flechas que apuntan a todos lados">'
     '<div class="te-dice"><p class="te-titulo">Este camino no llega a ningún lado</p><p class="te-texto">Quizá la página cambió de lugar o el enlace tiene un error.</p>'
     '<p class="te-salidas"><a class="btn verde-b" href="mapa.html">Volver al mapa</a><a class="btn azul" href="index.html">Ir al inicio</a><a class="btn" href="buscar.html">Buscar en Mitopía</a></p></div></div>',
 )

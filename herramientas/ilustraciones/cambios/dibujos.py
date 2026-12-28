@@ -45,7 +45,7 @@ PUESTOS = (('isla.html', 'puesto.html?en=puesto-isla', 'isla', 195), ('ciudad-oa
 
 # La página perdida, con el dibujo nuevo: lo que decía de él y lo que dice ahora.
 PERDIDA = ('<img class="te-dibujo" src="img/estados/perdida.webp" width="240" height="180" alt="Nebulo busca en un mapa que se acaba antes de llegar">',
-           '<img class="te-dibujo" src="img/estados/perdida.webp" width="320" height="240" alt="Una criatura con un farol mira un poste lleno de flechas que apuntan a todos lados">')
+           '<img class="te-dibujo" src="img/estados/perdida.webp" width="320" height="240" alt="Un Mitpet con un farol mira un poste lleno de flechas que apuntan a todos lados">')
 
 
 def configura(argumentos) -> None:

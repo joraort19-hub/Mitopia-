@@ -39,7 +39,7 @@ _ENCARGO = re.compile(r'<div class="encargo" id="encargo">.*?</p></div>', re.S)
 _LETRERO = re.compile(r'<area\b[^>]*>')
 _DIRECCION = re.compile(r'href="([^"]*)"')
 _NOMBRE = re.compile(r'alt="([^"·]*?)(?: · [^"]*)?"')      # el texto de un letrero es «Nombre · qué hay ahí»
-_BOTON_DEL_PUESTO = re.compile(r'(<p class="puesto243"><a class="btn verde-b" href=")[^"]*("><span><i class="ic ic-tienda" aria-hidden="true"></i> )[^<]*(</span><small>)[^<]*(</small></a></p>)')
+_BOTON_DEL_PUESTO = re.compile(r'(<p class="puesto243"><a class="btn verde-b" href=")[^"]*(">(?:<img[^>]*>)?<span><i class="ic ic-tienda" aria-hidden="true"></i> )[^<]*(</span><small>)[^<]*(</small></a></p>)')
 _ENLACE_A_UN_PUESTO = re.compile(r'puesto\.html\?t=([a-z]+)')
 _ENLACE_A_UN_LUGAR = re.compile(r'[a-z0-9-]+\.html\?en=([a-z]+-[a-z0-9-]+)')
 

@@ -356,11 +356,11 @@ export function pintaTiendaEditar() {
     const elegido = disenoVigente(tienda.diseno);
     const texto = todosLosDisenos()
       .map(diseno => {
-        return `<label class="tarjeta" style="cursor:pointer"><div class="marco-obj" style="width:100%;height:auto;aspect-ratio:16/9"><img src="${dibujoDelDiseno(diseno)}" alt="" loading="lazy" style="width:100%;height:100%;max-width:100%;max-height:none;object-fit:cover"></div><input type="radio" name="diseno" value="${diseno}"${diseno === elegido ? ' checked' : ''}> <b>${escapa(nombreDelDiseno(diseno))}</b><small>${DATOS.temas[
+        return `<label class="tarjeta diseno282"><div class="marco-obj"><img src="${dibujoDelDiseno(diseno)}" alt="" loading="lazy"></div><input type="radio" name="diseno" value="${diseno}"${diseno === elegido ? ' checked' : ''}> <b>${escapa(nombreDelDiseno(diseno))}</b><small>${DATOS.temas[
           `d-${diseno}`
         ].cr
           .slice(0, 3)
-          .map(cada => `<img src="img/especies/${cada}.svg" width="28" height="28" alt="">`)
+          .map(cada => `<img src="img/especies/${cada}.webp" width="34" height="34" alt="" loading="lazy">`)
           .join('')}</small></label>`;
       })
       .join('');

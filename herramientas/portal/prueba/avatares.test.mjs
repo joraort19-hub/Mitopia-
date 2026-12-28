@@ -58,6 +58,6 @@ test('se usa un avatar ganado o de bienvenida, y nunca uno que falta', async t =
 test('de visita se ve la galería completa, sin botones para usarla', async t => {
   const { ventana, errores } = await abreUnaPagina(t, 'avatares.html');
   assert.deepEqual(errores, []);
-  assert.equal(ventana.document.querySelectorAll('.av-tierra li').length, RETRATOS.length);
+  assert.equal(ventana.document.querySelectorAll('.av-racimo li').length, RETRATOS.length);
   assert.equal(ventana.document.querySelectorAll('[href*="accion=avatar"]').length, 0);
 });

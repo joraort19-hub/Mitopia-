@@ -23,7 +23,19 @@ const { abreNavegador, abrePagina, cuentaDePrueba, soloGuardaLaPrueba, apartaLos
 const TOLERANCIA = 0.03;
 
 /** Dibujos que sí van cortados a propósito, con su porqué. */
-const PERMITIDAS = [];
+const PERMITIDAS = [
+  { donde: /logo-svg/, porque: 'el letrero viejo va escondido detrás de la cabecera pintada; queda para los lectores de pantalla' },
+  { donde: /div\.lienzo>img/, porque: 'encima va el mismo mapa, con profundidad (mapa-vivo)' },
+  { donde: /av-sendero/, porque: 'el camino y sus paradas van dibujados sobre el mapa' },
+  { donde: /hojas-pp/, porque: 'las hojas asoman por las esquinas del mapa, como un marco' },
+  { donde: /puesto282-tierra/, porque: 'el mapa desenfocado es el fondo del puesto, que va encima y entero' },
+  { donde: /fx244|capa247/, porque: 'son capas de un mismo dibujo: su brillo o su placa, y encima la pieza' },
+  { donde: /img\.patio/, porque: 'la piñata cuelga delante del patio' },
+  { donde: /img\.cerrada/, porque: 'cada puerta lleva pintado su número' },
+  { donde: /pj282\.maceta282/, porque: 'las macetas se acomodan en hileras y la de adelante roza a la de atrás' },
+  { donde: /av-tierra-mapa/, porque: 'el guardián se asoma por la esquina del mapa de su tierra' },
+  { donde: /span\.juntas/, porque: 'los dos Mitpets que se llevan bien van muy juntos' },
+];
 
 /** Los lugares que se abren con `?en=`, leídos de `lugares.js`. */
 function lugares(raiz) {
@@ -44,6 +56,8 @@ function direcciones() {
 /** Corre dentro de la página. Devuelve lo que le falta a cada dibujo visible, como fracción de su tamaño. */
 async function mide() {
   const espera = ms => new Promise(listo => setTimeout(listo, ms));
+  /* En reposo: un dibujo que se mece no se cuenta como deforme, y lo que no recibe toques también puede tapar. */
+  document.head.insertAdjacentHTML('beforeend', '<style>*,*::before,*::after{animation:none!important;transition:none!important;pointer-events:auto!important}</style>');
   document.querySelectorAll('img[loading=lazy]').forEach(img => (img.loading = 'eager'));
   await espera(350);
   await Promise.race([Promise.all([...document.images].map(img => img.decode().catch(() => {}))), espera(1500)]);
