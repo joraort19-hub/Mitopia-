@@ -1,32 +1,9 @@
-// Pruebas de unidad de lo que se decide sin dibujar nada, con Node:  node --test pruebas/*.test.mjs
-//   · cuánto dura a la vista un aviso
-//   · cómo se dice un error a quien juega
+// Pruebas de unidad de cómo se dice un error a quien juega, con Node:  node --test pruebas/*.test.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const recurso = (nombre) => readFileSync(new URL('../recursos/' + nombre, import.meta.url), 'utf8');
-
-// ------------------------------------------------------------ cuánto dura un aviso
-
-const elRincon = recurso('avisos.portal.js');
-const funcion = elRincon.slice(elRincon.indexOf('function $tiempoDeLectura('), elRincon.indexOf('/* El rincón es uno por página'));
-const $tiempoDeLectura = new Function(funcion + '\nreturn $tiempoDeLectura;')();
-
-test('un aviso corto se queda lo suficiente para verlo', () => {
-  assert.equal($tiempoDeLectura('Listo.'), 6500);
-  assert.equal($tiempoDeLectura(''), 6500);
-  assert.equal($tiempoDeLectura(undefined), 6500);
-});
-
-test('uno más largo dura más, sin quedarse para siempre', () => {
-  const largo = 'Guardaste la manzana en tu mochila. Te quedan 12 lugares y mañana cambia el puesto.';
-  assert.ok($tiempoDeLectura(largo) > 6500);
-  assert.ok($tiempoDeLectura(largo) < 14000);
-  assert.equal($tiempoDeLectura('a'.repeat(900)), 14000);
-});
-
-// ------------------------------------------------------------ cómo se dice un error
 
 /** Arma pref.js con lo mínimo de un navegador; `senal` dice si hay internet. */
 function estados(senal = true) {

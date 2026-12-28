@@ -117,7 +117,7 @@ rincón. `lee_avisos(pagina)`, en `coherencia/prueba.py`, cierra las ventanas y 
 
 ```
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"      los pasos: idempotentes, sin restos de lo viejo
-node --test pruebas/*.test.mjs                                    cada error, en palabras; cómo se juntan los premios
+node --test pruebas/*.test.mjs                                    cada error, en palabras
 node pruebas/premios.cjs                                          lo que no se leyó sale en la página siguiente
 node pruebas/fallas.cjs [--parte 1/3] [--solo …] [--capturas …]   52 fallas provocadas, en laptop y en celular
 node pruebas/cuarenta.cjs [--solo …] [--capturas …] [--informe …]  las 40 revisiones que pidió JROV

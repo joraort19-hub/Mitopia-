@@ -18,7 +18,6 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 # En el orden en que se corren.
 PASOS = {
     'menus': 'menús desplegables: se abren con un toque y no eligen solos',
-    'mochila': 'orden de los recuadros de la mochila',
     'lugares': 'mapas y lugares sin estados del tiempo ni modo nocturno',
     'celular': 'acomodo de la barra del jugador y de lo que flota en pantallas chicas',
     'nube': 'la partida de la nube se baja sola, sin preguntar',

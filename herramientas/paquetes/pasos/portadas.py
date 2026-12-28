@@ -4,10 +4,12 @@
 2. Tarjetas de juego (juegos.html, isla.html y ciudad-*.html): marco 16:9 que la portada llena; las tarjetas
    de juego van más anchas que las de objetos (recursos/portadas.css).
 3. Pantalla de inicio de cada juego con portada (juego-<juego>.html): la portada a todo lo ancho y «¡Jugar!» encima.
-4. portal.js: miniatura de la portada en el Salón de la fama y miniaturas nítidas en el torneo.
+4. El portal: miniatura de la portada en el Salón de la fama y miniaturas nítidas en el torneo.
 5. Hoja de estilo: recursos/portadas.css.
 
 El Gran Tablero no tiene portada: su tarjeta conserva su imagen y el marco la recorta a 16:9.
+
+Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demás del sitio.
 """
 import os
 import re
@@ -28,17 +30,6 @@ _MARCO_DE_TARJETA = re.compile(r'<div class="marco-obj[^"]*"[^>]*><img src="img/
 _INICIO_DE_JUEGO = re.compile(
     r'<div class="(?:centro|portada-juego)"[^>]*><img src="img/juegos/[^"]*"[^>]*alt="(?:Vista del juego|Portada de) ([^"]*)"[^>]*>'
     r'(<p><button id="jugar"[^>]*>.*?</button></p>)</div>')
-
-# portal.js: (qué es, texto de antes, texto nuevo)
-CAMBIOS_EN_EL_PORTAL = (
-    ('miniatura en el Salón de la fama',
-     '''\'<a href="juego-\'+u[0]+\'.html">\'+b(h.juegos[u[0]][0])+"</a></td><td>"''',
-     '''\'<a href="juego-\'+u[0]+\'.html"><img class="mini-portada" src="img/juegos/\'+u[0]+\'.webp" srcset="img/juegos/\'+u[0]+\'-2x.webp 2x" width="64" height="36" alt="" loading="lazy">\'+b(h.juegos[u[0]][0])+"</a></td><td>"'''),
-    ('miniaturas nítidas en el torneo',
-     '''<img src="img/juegos/\'+b(j)+\'.webp" alt="" loading="lazy" width="160" height="90">''',
-     '''<img src="img/juegos/\'+b(j)+\'.webp" srcset="img/juegos/\'+b(j)+\'-2x.webp 2x" alt="" loading="lazy" width="160" height="90">'''),
-)
-
 
 def configura(argumentos) -> None:
     """Este paso no tiene opciones propias."""
@@ -95,15 +86,7 @@ def pon_los_inicios(sitio: Sitio, juegos_con_portada: set[str]) -> int:
     return cambiados
 
 
-# ---------------------------------------------------------------- 4 y 5. portal.js y estilos
-
-def cambia_el_portal(sitio: Sitio) -> None:
-    def cambio(portal: str) -> str:
-        for _que_es, viejo, nuevo in CAMBIOS_EN_EL_PORTAL:
-            portal = parches.reemplaza(portal, viejo, nuevo)
-        return portal
-    sitio.cambia('portal.js', cambio)
-
+# ---------------------------------------------------------------- 4. estilos
 
 def pon_los_estilos(sitio: Sitio) -> None:
     sitio.cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(hoja, 'portadas', datos.recurso('portadas.css')))
@@ -121,6 +104,5 @@ def ejecuta(opciones) -> None:
         exporta_portadas(sitio, opciones.arte, portadas)
     tarjetas = pon_las_tarjetas(sitio, set(portadas))
     inicios = pon_los_inicios(sitio, set(portadas))
-    cambia_el_portal(sitio)
     pon_los_estilos(sitio)
     print('portadas: %d juegos · %d páginas con tarjetas y %d pantallas de inicio cambiaron' % (len(portadas), tarjetas, inicios))

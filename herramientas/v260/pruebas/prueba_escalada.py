@@ -7,15 +7,6 @@ from comun import parches
 import cambios
 from cambios import escalada
 
-# Lo que portal.js trae en los lugares que toca el paso, con lo justo alrededor.
-PORTAL = (
-    'M.juego=function(){var a=p("#applet"),e=A;if(a){if(!x){$visita().juego(a,e);return}$talentos().juego(e);var t=3;}},'
-    'M.diarias=function(){u=[["juegos.html","Juegos con premio","control",o>=81,o+"/81 partidas con premio"]]};'
-    'function $a(){var a=G(),n=Object.keys(a.records||{}).length;return[["Primer hogar","Adopta a tu primera criatura"],'
-    '["Salón de la fama","Juega los 27 juegos",n>=27,"trofeo"]]}'
-    'function resumen(e){var i=Object.keys(e.records||{}).length;i&&r.push("Llevas récord en <b>"+i+"</b> de 27 juegos.")}'
-    'window.MITOPIA_CLASICA={retrato:be,ico:K};'
-)
 
 EN_LINEA = (
     '        s0.then(function (id) { if (!id) return; return cliente.rpc("registrar_record", { p_sesion: id, p_puntos: pts, '
@@ -41,35 +32,6 @@ MOLDE = (
 SALON = ('<div class="caja destacado-tablero"><h2>★ El Gran Tablero de Mitopía</h2><p><a class="btn verde-b" href="juego-tablero.html">'
          '🎲 Jugar al Gran Tablero</a></p></div><p class="centro nota tal-leyenda">Cada juego dice qué <b>talento</b> le conviene.</p>'
          '<div class="caja"><h2>Centro de Mitopía</h2></div>')
-
-
-class LaEscaladaEnElPortal(unittest.TestCase):
-    def setUp(self):
-        self.portal = escalada.cambia_el_portal(PORTAL)
-
-    def test_el_modulo_queda_definido_antes_de_la_interfaz_publica(self):
-        self.assertLess(self.portal.index('function $escalada()'), self.portal.index('window.MITOPIA_CLASICA='))
-        self.assertLess(self.portal.index('function $juegosDelSalonCon('), self.portal.index('window.MITOPIA_CLASICA='))
-
-    def test_la_pagina_de_un_juego_pinta_la_tabla_antes_de_separar_visitas_y_cuentas(self):
-        """La tabla del día tiene algo que decir en los dos casos, así que va antes de la bifurcación."""
-        self.assertIn('if(a){$escalada().pagina(e);if(!x){$visita().juego(a,e);return}$talentos().juego(e);', self.portal)
-
-    def test_las_diarias_cuentan_las_partidas_con_premio_de_la_escalada(self):
-        self.assertIn('o>=84,o+"/84 partidas con premio"', self.portal)
-        self.assertNotIn('/81 ', self.portal)
-
-    def test_los_dos_conteos_de_juegos_con_record_dejan_fuera_los_modos_aparte(self):
-        self.assertEqual(self.portal.count('$juegosDelSalonCon('), 3)          # la función y sus dos usos
-        self.assertNotIn('Object.keys(a.records||{}).length', self.portal)
-        self.assertNotIn('Object.keys(e.records||{}).length', self.portal)
-
-    def test_volver_a_correr_el_paso_no_cambia_nada(self):
-        self.assertEqual(escalada.cambia_el_portal(self.portal), self.portal)
-
-    def test_si_el_portal_no_trae_lo_esperado_el_paso_dice_cual_cambio_fallo(self):
-        with self.assertRaisesRegex(parches.ParcheNoAplica, 'diarias'):
-            escalada.cambia_el_portal(PORTAL.replace('/81 partidas', '/90 partidas'))
 
 
 class LaPaginaDeLaEscalada(unittest.TestCase):

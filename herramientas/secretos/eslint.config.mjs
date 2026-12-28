@@ -10,21 +10,11 @@ const REGLAS = {
   'no-unused-vars': ['error', { args: 'none', caughtErrors: 'none' }],
 };
 
-// Lo que el bloque toma de portal.js, donde va metido: sus variables y funciones, con sus nombres cortos.
-const DEL_PORTAL = ['c', 'x', 'h', '_', 'z', 'p', 'b', 'q', 'D', 'K', 'xe', 'fe', 'je', 'W', 'se', 'qe', 'Le', '$laPaginaFallo'];
-
 export default [
   {
     files: ['recursos/secretos/*.js'],
     languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: soloLectura(['MutationObserver', 'console', 'document', 'location', 'setTimeout', 'window']) },
     rules: REGLAS,
-  },
-  {
-    // Está escrito en ES5, como portal.js, salvo por `import()`, que es lo que pide los módulos (ES2020). Sus funciones
-    // «$…» las llama el resto del portal: por eso no cuenta como descuido definirlas y no usarlas aquí.
-    files: ['recursos/arranque.portal.js'],
-    languageOptions: { ecmaVersion: 2020, sourceType: 'script', globals: soloLectura([...DEL_PORTAL, 'Promise', 'console', 'window']) },
-    rules: { ...REGLAS, 'no-unused-vars': ['error', { args: 'none', caughtErrors: 'none', varsIgnorePattern: '^\\$' }] },
   },
   {
     files: ['pruebas/*.cjs'],

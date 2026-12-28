@@ -5,7 +5,7 @@ portal se lo cuenta una sola vez. Es el mismo trato que tuvieron las seis especi
 
 1. datos.*.js: la lista de especies, sus cumpleaños, las que adornan cada tema y la equivalencia de especies viejas.
 2. motor/ (las 4 copias): las medidas con las que el motor coloca cada dibujo.
-3. portal.js: logros, avisos vacíos, viñetas, un viajero, los talentos y el aviso del cambio.
+3. El portal: logros, avisos vacíos, viñetas, un viajero, los talentos y el aviso del cambio.
 4. Las páginas: el Refugio, la Enciclopedia, la frase de talentos de los juegos, el pie y las noticias.
 5. img/: sus dibujos.
 
@@ -13,6 +13,8 @@ De ellas solo queda su id en la tabla de equivalencias, que nadie ve: sin ella, 
 no sabría en qué especie se convierte. Lo que sale de las tablas de otras herramientas (el reparto de talentos de los
 juegos, los anfitriones de las tiendas, los secretos) ya se corrigió ahí: después de este paso se corren las que dice
 LEEME.md. Se puede volver a correr: no cambia nada más.
+
+Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demás del sitio.
 """
 import os
 import re
@@ -67,35 +69,6 @@ def cambia_motor(motor: str) -> str:
     for tabla in MEDIDAS_DEL_MOTOR:
         motor = parches.cambia_tabla(motor, tabla, sin_retiradas)
     return parches.cambia_tabla(motor, EQUIVALENCIAS_DEL_MOTOR, equivalencias)
-
-
-# ------------------------------------------------------------------------------------------------ portal.js
-CAMBIOS_EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
-    ('logro de donar', '"Corazón generoso (donar)","pelusa"', '"Corazón generoso (donar)","zumbis"'),
-    ('logro de comer', '"Buen apetito (50 comidas)","rino"', '"Buen apetito (50 comidas)","gordis"'),
-    ('logro de El Heraldo', '"Fan de El Heraldo (3 me gusta)","brotin"', '"Fan de El Heraldo (3 me gusta)","rulito"'),
-    ('logro del vínculo', '"Alma gemela (vínculo máximo)","pelusa"', '"Alma gemela (vínculo máximo)","nutro"'),
-    ('libro de visitas vacío', 'Re("brotin",2,"Las páginas están en blanco.', 'Re("rulito",2,"Las páginas están en blanco.'),
-    ('viñetas de Primeros pasos', '["nebulo","pelusi","brotin","chispita","pelusa","pip"]',
-     '["nebulo","pelusi","rulito","chispita","pompon","pip"]'),
-    ('viajero de los mapas', '["brotin","Brotín","el cuentacuentos",', '["rulito","Rulito","el cuentacuentos",'),
-    ('talento de Zancada', '"chispita":"zancada","pelusa":"zancada",', '"chispita":"zancada",'),
-    ('talento de Fuerza', '"pintas":"fuerza","rino":"fuerza",', '"pintas":"fuerza",'),
-    ('talento de Suerte', '"brotin":"suerte","kipo":"suerte",', '"kipo":"suerte",'),
-    ('de dónde viene el aviso',
-     '/* Mitopía v25.0 · seis especies se despiden: Boti, Ardita, Melenas, Pogu, Velo y Zafir (tierras.py, paso 26).\n',
-     '/* Especies que se despidieron (v25.0, herramientas/mejoras/v250.py; v28.0, herramientas/especies-retiradas).\n'),
-    ('a quién se le avisa', 'velo:"aullo",zafir:"zarpon"};\n',
-     'velo:"aullo",zafir:"zarpon",%s};\n' % ','.join('%s:"%s"' % par for par in SUCESORA.items())),
-    ('el texto del aviso',
-     'ya.join(" · ")+". Boti, Ardita, Melenas, Pogu, Velo y Zafir se despidieron de Mitopía; su nombre, sus accesorios '
-     'y su historia siguen iguales."',
-     'ya.join(" · ")+". Su especie se despidió de Mitopía; su nombre, sus accesorios y su historia siguen iguales."'),
-)
-
-
-def cambia_portal(portal: str) -> str:
-    return parches.aplica_cambios(portal, CAMBIOS_EN_EL_PORTAL)
 
 
 # ------------------------------------------------------------------------------------------------ las páginas
@@ -165,7 +138,6 @@ def ejecuta(opciones) -> None:
     sitio.cambia(sitio.unico('datos.[0-9a-f]*.js'), cambia_datos)
     for motor in MOTORES:
         sitio.cambia(motor, cambia_motor)
-    sitio.cambia('portal.js', cambia_portal)
     sitio.cambia(sitio.unico('marco.*.js'), cambia_las_menciones)
     sitio.cambia('adoptar.html', cambia_el_refugio)
     sitio.cambia('especies.html', cambia_la_enciclopedia)

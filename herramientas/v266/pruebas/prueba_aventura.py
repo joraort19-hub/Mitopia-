@@ -3,7 +3,7 @@ import os
 import re
 import unittest
 
-from comun import parches
+from comun import parches, portal
 from comun.sitio import Sitio
 
 import cambios
@@ -14,15 +14,6 @@ SITIO = Sitio(os.path.dirname(cambios.HERRAMIENTAS))
 AVENTURAS = aventura.lee_las_aventuras()
 SENDEROS = {tierra: sendero for tierra, sendero in cambios.dato('senderos').items() if tierra != 'nota'}
 
-# Lo que portal.js trae en los lugares que toca el paso, con lo justo alrededor.
-PORTAL = (
-    'Ca={portada:1,mapa:1,tiendas:1,records:1,juegos:1,juego:1};function ee(){}'
-    'M.juegos=function(){x||$visita().salon()},M.juego=function(){var a=p("#applet"),e=A;if(a){$escalada().pagina(e)}},'
-    '/* visita257 */\nfunction $visita() {\n  function invita(texto, volverA) {}\n  function mitpetDeMuestra() {}\n\n'
-    '  return {\n    /* Página de un juego. `marco` es el recuadro donde se abre. */\n    juego: function (marco, juego) {},\n'
-    '    salon: function () {}\n  };\n}\n/* fin visita257 */\n'
-    'window.MITOPIA_CLASICA={retrato:be,ico:K};'
-)
 
 # Una página de juego como las del sitio: de ella la Aventura toma el marco y los archivos con huella.
 MOLDE = (
@@ -60,10 +51,10 @@ DE_CADA_NIVEL = [{'nombre': 'Vuelo de hadas', 'portada': 'img/juegos/vuelohada-2
 
 _PARADA = re.compile(r'<button type="button" class="(av-parada[^"]*)" style="left:([\d.]+)%;top:([\d.]+)%"((?: data-[a-z]+="[^"]*")+)>(.*?)</button>')
 _DATO = re.compile(r' data-([a-z]+)="([^"]*)"')
-# Cómo busca el módulo del portal por identificador: p("#av-barra i"), ponTexto("#av-meta", …) o p("#jugar", caja).
-MODULO_DEL_PORTAL = cambios.recurso('aventura.portal.js')
-_BUSCA_POR_ID = re.compile(r'\b(?:p|ponTexto)\("#([a-z-]+)')
-_BUSCA_EN_LA_CAJA = re.compile(r'\bp\("#([a-z-]+)[^"]*", caja\)')
+# Cómo busca el módulo del portal por identificador: busca('#av-barra i'), ponTexto('#av-meta', …) o busca('#jugar', caja).
+MODULO_DEL_PORTAL = portal.lee_el_modulo('juegos/aventura.js')
+_BUSCA_POR_ID = re.compile(r"\b(?:busca|ponTexto)\('#([a-z-]+)")
+_BUSCA_EN_LA_CAJA = re.compile(r"\bbusca\('#([a-z-]+)[^']*', caja\)")
 _LETRERO = re.compile(r'data-etq="([\d.|]+)"')
 _DIV = re.compile(r'<(/?)div\b')
 
@@ -288,34 +279,6 @@ class LasEntradas(unittest.TestCase):
         self.assertIn('id="aventuras"', self.recuadro)
         for recurso in ('pagina.html', 'noticia.html'):
             self.assertIn('href="juegos.html#aventuras"', cambios.recurso(recurso), recurso)
-
-
-class LaAventuraEnElPortal(unittest.TestCase):
-    def setUp(self):
-        self.portal = aventura.cambia_el_portal(PORTAL)
-
-    def test_el_modulo_queda_definido_antes_de_la_interfaz_publica(self):
-        for funcion in ('function $aventuraAvance(', 'function $aventura()'):
-            self.assertLess(self.portal.index(funcion), self.portal.index('window.MITOPIA_CLASICA='))
-
-    def test_la_pagina_de_una_aventura_tiene_quien_la_atienda(self):
-        self.assertIn('M.aventura=function(){$aventura().pagina(A)},M.juego=function(){', self.portal)
-
-    def test_la_aventura_se_ve_sin_cuenta(self):
-        self.assertIn('juegos:1,juego:1,aventura:1};function ee(){', self.portal)
-
-    def test_la_visita_presta_su_criatura_de_muestra_y_su_invitacion(self):
-        self.assertIn('    invita: invita,\n    mitpet: mitpetDeMuestra,\n', self.portal)
-        modulo = cambios.recurso('aventura.portal.js')
-        self.assertIn('$visita().mitpet()', modulo)
-        self.assertIn('$visita().invita(', modulo)
-
-    def test_volver_a_correr_el_paso_no_cambia_nada(self):
-        self.assertEqual(aventura.cambia_el_portal(self.portal), self.portal)
-
-    def test_si_el_portal_no_trae_lo_esperado_el_paso_dice_cual_cambio_fallo(self):
-        with self.assertRaisesRegex(parches.ParcheNoAplica, 'sin cuenta'):
-            aventura.cambia_el_portal(PORTAL.replace('juegos:1,juego:1}', 'juegos:1}'))
 
 
 class LosSenderosDelSitio(unittest.TestCase):

@@ -5,14 +5,15 @@ trae solo los que estrenan dibujo (los que se quedaron con el que ya tenían no 
   objeto   id de la pieza en el juego
   halo     color del resplandor que pide la ficha
 
-Escribe img/objetos/arte/<id>.webp y su resplandor img/objetos/fx/<id>.webp; en portal.js, la proporción de cada
-pieza (MB243) y la caja de su resplandor (FX244); en la hoja de estilos, recursos/muebles.css.
+Escribe img/objetos/arte/<id>.webp y su resplandor img/objetos/fx/<id>.webp; en los datos del
+portal, la proporción de cada pieza (muebles.json) y la caja de su resplandor (resplandores.json); en la hoja de estilos,
+recursos/muebles.css.
 """
 import os
 
 from PIL import Image, ImageFilter
 
-from comun import datos, imagenes, parches
+from comun import datos, imagenes, parches, portal
 from comun.sitio import Sitio
 
 LADO = 560
@@ -26,7 +27,6 @@ HALO_OPACIDAD = 150
 HALO_REDUCCION = 4               # se calcula a un cuarto del tamaño: es difuso y así cuesta dieciséis veces menos
 
 
-
 def configura(argumentos) -> None:
     """Este paso no tiene opciones propias."""
 
@@ -35,7 +35,7 @@ def resplandor(dibujo: Image.Image, color: str) -> tuple[Image.Image, list[float
     """Halo del color de la ficha alrededor de la silueta del dibujo.
 
     Devuelve la imagen del halo y su caja ``[izquierda, arriba, ancho, alto]`` en % del dibujo, que es como
-    portal.js coloca la capa de efecto detrás de cada pieza (tabla FX244).
+    el portal coloca la capa de efecto detrás de cada pieza (resplandores.json).
     """
     margen = round(max(dibujo.size) * HALO_MARGEN)
     silueta = Image.new('L', (dibujo.width + 2 * margen, dibujo.height + 2 * margen), 0)
@@ -63,22 +63,11 @@ def exporta(sitio: Sitio, carpeta_arte: str, muebles: dict, cruce: dict) -> dict
     return medidas
 
 
-def pon_las_medidas(portal: str, medidas: dict) -> str:
-    """Lleva a las tablas de portal.js la proporción y la caja del resplandor de cada mueble con dibujo nuevo."""
-    def proporciones(tabla: list) -> None:   # MB243: [id, nombre, precio, zona, escala, tienda, familia, ancho ÷ alto]
-        for fila in tabla:
-            if fila[0] in medidas:
-                fila[7] = medidas[fila[0]]['aspecto']
-
-    def sin_las_nuevas(tabla: dict) -> None:
-        for objeto in medidas:
-            tabla.pop(objeto, None)
-
-    portal = parches.cambia_tabla(portal, 'MB243=', proporciones)
-    portal = parches.cambia_tabla(portal, 'var FX244=', lambda tabla: tabla.update({objeto: medida['halo'] for objeto, medida in medidas.items()}))
-    # v24.6 corrige aparte (tabla ASP) la proporción de sus 20 piezas por capas y esa corrección se aplica después
-    # de MB243: la pieza que estrena dibujo sale de ASP para que valga su proporción nueva.
-    return parches.cambia_tabla(portal, 'var ASP=', sin_las_nuevas)
+def con_su_proporcion(muebles: list, medidas: dict) -> None:
+    """Pone la proporción de cada mueble con dibujo nuevo: [id, nombre, precio, zona, escala, tienda, familia, ancho ÷ alto]."""
+    for fila in muebles:
+        if fila[0] in medidas:
+            fila[7] = medidas[fila[0]]['aspecto']
 
 
 def ejecuta(opciones) -> None:
@@ -86,6 +75,7 @@ def ejecuta(opciones) -> None:
     muebles = {ficha: dato for ficha, dato in datos.lee('premium').items() if dato['objeto'].startswith('m24_')}
     if opciones.arte:
         medidas = exporta(sitio, opciones.arte, muebles, datos.lee('cruce'))
-        sitio.cambia('portal.js', lambda portal: pon_las_medidas(portal, medidas))
+        portal.cambia_los_datos('muebles', lambda tabla: con_su_proporcion(tabla, medidas))
+        portal.cambia_los_datos('resplandores', lambda cajas: cajas.update({objeto: medida['halo'] for objeto, medida in medidas.items()}))
     sitio.cambia(sitio.unico('portal.*.css'), lambda estilos: parches.pon_bloque(estilos, 'muebles', datos.recurso('muebles.css')))
     print('muebles: %d%s' % (len(muebles), '' if opciones.arte else ' (sin --arte: solo los estilos)'))

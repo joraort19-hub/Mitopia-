@@ -16,21 +16,13 @@ OTROS_GIGANTES = ('omelette.html', 'gelatina.html', 'sopa.html', 'pan.html')
 HISTORIA = re.compile(r'^(heraldo-|noticias|novedades|index)')
 
 
-def lo_de_antes(cambios: tuple[parches.Cambio, ...]) -> str:
-    """El texto que cada cambio exacto espera encontrar, uno por renglón."""
-    return '\n'.join(viejo for _, viejo, _ in cambios)
-
-
 class Quita(unittest.TestCase):
-    PORTAL = '\n'.join(['a;', *('%s…%s' % tramo for tramo in quita.TRAMOS_DEL_PORTAL), quita.EN_LA_CUENTA_DE_PENDIENTES,
-                        lo_de_antes(quita.CAMBIOS_EN_EL_PORTAL), 'z;'])
     PANADERIA = ('<h1>Pastel gigante</h1><p>Una rebanada gratis al día</p><nav><a aria-current="page">Pastel gigante</a></nav>'
                  '<span class="frase">%s</span>%s<div id="surtido-dyn"></div>' % (quita.FRASE_DE_LA_REBANADA, quita.RECUADRO_DE_LA_REBANADA))
     COMEDOR = '<a href="pan.html">Pan</a>%s…%s<a href="sopa.html">Sopa</a>' % quita.TARJETA_DEL_COMEDOR
 
     def test_cada_cambio_se_puede_correr_dos_veces(self):
-        for archivo, cambia, texto in (('portal.js', quita.cambia_portal, self.PORTAL),
-                                       ('pastel.html', quita.cambia_la_panaderia, self.PANADERIA),
+        for archivo, cambia, texto in (('pastel.html', quita.cambia_la_panaderia, self.PANADERIA),
                                        ('comedor.html', quita.cambia_el_comedor, self.COMEDOR),
                                        ('marco.js', quita.cambia_el_menu, quita.EN_DIARIAS + quita.SUPERMERCADO)):
             with self.subTest(archivo):
@@ -49,10 +41,6 @@ class Quita(unittest.TestCase):
 
     def test_en_el_menu_la_panaderia_queda_junto_al_supermercado(self):
         self.assertEqual(quita.cambia_el_menu(quita.EN_DIARIAS + quita.SUPERMERCADO), quita.SUPERMERCADO + quita.EN_TIENDAS)
-
-    def test_si_falta_el_texto_de_partida_dice_que_cambio_fue(self):
-        with self.assertRaisesRegex(parches.ParcheNoAplica, re.escape(quita.CAMBIOS_EN_EL_PORTAL[0][0])):
-            quita.cambia_portal('otra cosa')
 
 
 class EnElSitio(unittest.TestCase):

@@ -1,34 +1,13 @@
 import re
 import unittest
 
-from comun import parches
+from comun import parches, portal
 
 import cambios
 from cambios import talentos
 
 TABLA = talentos.lee_la_tabla()
 
-# Lo que portal.js trae en los lugares que toca el paso, con lo justo alrededor.
-PORTAL = (
-    'M.juegos=function(){x||$visita().salon();var a=c?c.clasico.premios[D()]||{}:{};},'
-    'M.juego=function(){var a=p("#applet"),e=A;if(a){if(!x){$visita().juego(a,e);return}var t=3,'
-    'r=function(){var i=c.clasico.records[e];wt("#record",i?q(i.p)+" puntos":"aún no tienes récord")};'
-    'Jm(s.contentWindow,i,{tipo:"jugar",juego:e,pet:JSON.parse(JSON.stringify(i)),sonido:c.sound!==!1,musica:c.music!==!1});'
-    'var j=c.clasico.records,L=!j[e]||g>j[e].p;L&&(j[e]={p:g,t:Date.now()});L&&g>0&&y.push("¡Nuevo récord personal!")}};'
-    'M.criatura=function(){l=(t.paint?"x":"colores originales")+"</p>"+pr(t)};'
-    'M.records=function(){s=i&&i.clasico&&i.clasico.records&&i.clasico.records[n];};'
-    'var r=M.records;M.records=function(){r();w=E&&E.clasico&&E.clasico.records&&E.clasico.records[m];'
-    'v.insertAdjacentHTML("afterbegin",k.length?"":Re("mono",4,"El podio está vacío. ¡Juega y sube al primer lugar!"))}};'
-    'window.MITOPIA_V237={gustos:function(i){return c&&c.pets[i]&&gustos(c.pets[i])}};'
-    "h1='<p>según qué tan cerca estés de la mejor marca de la semana.</p>';"
-    'ts=\'<select class="sel239"></select></label></p><div class="ts239"></div>\';'
-    'var sel=p(".sel239",e),out=p(".ts239",e),pinta=function(){llama("tabla_semanal",{p_juego:sel.value}).then(function(d){'
-    'out.innerHTML=\'<p class="vacio">Nadie ha jugado \'+b(NOMJ[sel.value])+\' esta semana.</p>\'})};'
-    'sel.addEventListener("change",pinta);pinta();'
-    'H="Un <b>reto</b> es invitar a alguien a superar tu marca en un juego: si lo logra gana.";'
-    'F="La meta es tu mejor marca (de la semana o de siempre). Hasta 5 retos al día.";'
-    'window.MITOPIA_CLASICA={retrato:be,ico:K};'
-)
 
 PAGINA_DE_UN_JUEGO = ('<div class="applet"><div id="applet"></div></div>'
                       '<div class="dos"><div class="caja"><h2>Cómo se juega</h2><div class="in"></div></div></div>')
@@ -42,49 +21,6 @@ ENCICLOPEDIA = ('<a class="mp245" id="aeris" href="#aeris" data-busca="Aeris"><s
                 '<small>Dragoncito + Alas de pluma</small><span class="mp245-dia">Su día: 1 de enero</span></span>'
                 '<span class="mp245-ver" aria-hidden="true">Ver ficha</span></a>')
 NOMBRES = {especie: especie.capitalize() for especie in TABLA['especies']}
-
-
-class TalentosEnElPortal(unittest.TestCase):
-    def setUp(self):
-        self.portal = talentos.cambia_el_portal(PORTAL, TABLA)
-
-    def test_el_modulo_queda_definido_antes_de_la_interfaz_publica(self):
-        self.assertLess(self.portal.index('function $talentos()'), self.portal.index('window.MITOPIA_CLASICA='))
-
-    def test_el_modulo_lleva_la_tabla_y_no_el_hueco(self):
-        self.assertNotIn(talentos.HUECO_DE_LA_TABLA, self.portal)
-        self.assertIn('"aeris":"alas"', self.portal)
-        self.assertIn('"trineo":{"talento":"alas"}', self.portal)
-
-    def test_al_portal_no_viajan_los_textos_de_cada_juego(self):
-        """Ya van escritos en la página de cada juego: repetirlos solo engordaría portal.js."""
-        self.assertNotIn(TABLA['juegos']['trineo']['efecto'], self.portal)
-
-    def test_el_mensaje_jugar_lleva_el_vinculo_y_si_se_entra_sin_talento(self):
-        self.assertIn('musica:c.music!==!1},$talentos().alJugar(i)))', self.portal)
-
-    def test_el_record_se_guarda_y_se_muestra_por_categoria(self):
-        self.assertIn('var j=$talentos().marcasDeLaPartida(l.talento),', self.portal)
-        self.assertIn('wt("#record",$talentos().recordDe(e))', self.portal)
-
-    def test_el_salon_de_la_fama_lee_la_categoria_en_la_tabla_y_en_el_podio(self):
-        self.assertEqual(self.portal.count('$talentos().marcasDelSalon('), 2)
-        self.assertNotIn('clasico.records[n]', self.portal)
-        self.assertNotIn('clasico.records[m]', self.portal)
-
-    def test_las_tablas_de_la_semana_piden_la_categoria_elegida(self):
-        self.assertIn('llama("tabla_semanal",{p_juego:sel.value,p_con_talento:cat.value==="1"})', self.portal)
-        self.assertIn('cat.addEventListener("change",pinta)', self.portal)
-
-    def test_el_vinculo_se_puede_consultar_desde_fuera_de_su_modulo(self):
-        self.assertIn('nivelDeVinculo:function(t){return nivelVin(t.vin|0)+1}', self.portal)
-
-    def test_correr_dos_veces_deja_lo_mismo(self):
-        self.assertEqual(talentos.cambia_el_portal(self.portal, TABLA), self.portal)
-
-    def test_si_el_portal_cambio_de_forma_el_error_dice_que_cambio_no_entro(self):
-        with self.assertRaisesRegex(parches.ParcheNoAplica, 'ficha de la criatura: su talento'):
-            talentos.cambia_el_portal(PORTAL.replace('"colores originales")+"</p>"+pr(t)', '"colores originales")+pr(t)'), TABLA)
 
 
 class LoQueQuedaEscritoEnLasPaginas(unittest.TestCase):
@@ -128,8 +64,8 @@ class LoQueQuedaEscritoEnLasPaginas(unittest.TestCase):
         self.assertEqual(talentos.etiqueta_la_enciclopedia(enciclopedia, TABLA), enciclopedia)
 
     def test_la_etiqueta_es_la_misma_que_escribe_el_portal(self):
-        """`etiqueta` de recursos/talentos.portal.js arma lo mismo: si una cambia, cambia la otra."""
-        modulo = cambios.recurso('talentos.portal.js')
+        """`etiqueta` de herramientas/portal/src/mitpet/talentos.js arma lo mismo: si una cambia, cambia la otra."""
+        modulo = portal.lee_el_modulo('mitpet/talentos.js')
         for trozo in ('<span class="tal-chip" style="--tal:', '<img class="tal-ico" src="', '" width="18" height="18" alt="">'):
             self.assertIn(trozo, modulo)
             self.assertIn(trozo, talentos.ETIQUETA)
@@ -138,7 +74,7 @@ class LoQueQuedaEscritoEnLasPaginas(unittest.TestCase):
 class LosOtrosGuiones(unittest.TestCase):
     def test_los_cambios_se_pueden_volver_a_correr(self):
         """Cada cambio, aplicado sobre su propio resultado, lo deja igual."""
-        for cambios_del_guion in (talentos.CAMBIOS_EN_EL_PORTAL, talentos.CAMBIOS_EN_LINEA, talentos.CAMBIOS_EN_JUGADORES, talentos.CAMBIOS_EN_EL_MANDO):
+        for cambios_del_guion in (talentos.CAMBIOS_EN_LINEA, talentos.CAMBIOS_EN_JUGADORES, talentos.CAMBIOS_EN_EL_MANDO):
             for que_es, viejo, nuevo in cambios_del_guion:
                 self.assertEqual(parches.reemplaza(nuevo, viejo, nuevo), nuevo, que_es)
 
@@ -164,14 +100,6 @@ class DatosYRecursos(unittest.TestCase):
         for talento, ficha in TABLA['talentos'].items():
             self.assertEqual(ficha['icono'], 'img/talentos/%s.svg' % talento)
             self.assertIn('<svg', cambios.recurso('talentos/%s.svg' % talento))
-
-    def test_el_codigo_de_los_talentos_es_una_sola_funcion(self):
-        """Va al nivel principal de portal.js: fuera de ``$talentos`` no puede quedar nada suelto."""
-        codigo = cambios.recurso('talentos.portal.js')
-        renglones = codigo[codigo.index('*/') + 2:].strip().splitlines()
-        self.assertEqual(renglones[0], 'function $talentos() {')
-        self.assertEqual(renglones[-1], '}')
-        self.assertEqual([renglon for renglon in renglones[1:-1] if renglon.strip() and not renglon.startswith('  ')], [])
 
 
 if __name__ == '__main__':

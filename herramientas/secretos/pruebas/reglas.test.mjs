@@ -1,10 +1,8 @@
 // Pruebas de unidad de los secretos, con Node:  node --test herramientas/secretos/pruebas/*.test.mjs
-//   · las reglas (recursos/secretos/reglas.js) sobre las historias de verdad
-//   · lo que el bloque del portal (recursos/arranque.portal.js) dice de los títulos ganados
+//   las reglas (recursos/secretos/reglas.js) sobre las historias de verdad
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
-import vm from 'node:vm';
 
 import * as reglas from '../recursos/secretos/reglas.js';
 
@@ -124,18 +122,4 @@ test('una partida con datos rotos no detiene nada', () => {
 test('el nombre de un lugar se une bien a la frase', () => {
   assert.deepEqual(['el Banco', 'la Plaza', 'los Raspados del Polo', 'El Heraldo', 'Aldea Aurora'].map(reglas.conDe),
     ['del Banco', 'de la Plaza', 'de los Raspados del Polo', 'de El Heraldo', 'de Aldea Aurora']);
-});
-
-test('el portal suma los títulos de las tierras completas y el de las nueve', () => {
-  const bloque = readFileSync(new URL('../recursos/arranque.portal.js', import.meta.url), 'utf8')
-    .replace(/var \$SECRETOS_TITULOS = \{\};/, 'var $SECRETOS_TITULOS = {"aurora":"Amistad de la Aurora","fin":"Cronista de Mitopía"};');
-  const titulos = (secretos) => {
-    const pagina = vm.createContext({ c: { clasico: { secretos } }, x: null, z: { readyState: 'complete', documentElement: { getAttribute: () => null } }, _: 'mundo', console });
-    pagina.window = pagina;
-    vm.runInContext(bloque, pagina);
-    return [...vm.runInContext('$titulosDeSecretos()', pagina)];
-  };
-  assert.deepEqual(titulos(undefined), []);
-  assert.deepEqual(titulos({ tesoros: { aurora: '2026-12-27' } }), ['Amistad de la Aurora']);
-  assert.deepEqual(titulos({ tesoros: { aurora: '2026-12-27' }, fin: '2026-12-27' }), ['Amistad de la Aurora', 'Cronista de Mitopía']);
 });

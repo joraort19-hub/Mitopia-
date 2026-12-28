@@ -1,14 +1,16 @@
-"""Las historias, los módulos de los secretos y su bloque en portal.js.
+"""Las historias, los módulos de los secretos y su bloque en el portal.
 
  1. Copia ``recursos/secretos/`` a la carpeta ``secretos/`` del sitio: las reglas, el mirador, el álbum, la repisa del
     Cuarto y la hoja de estilos. Van tal cual, legibles; cada página pide solo los suyos.
  2. Arma con los datos ``secretos/tablas.js`` (qué lugares hay, en qué página está cada uno, las tierras y el final de
     todo) y un ``secretos/historias/<tierra>.js`` por tierra, que se descarga al abrir un lugar de ella.
- 3. Pone en portal.js el bloque ``secretos`` (``recursos/arranque.portal.js``) y suma los títulos de los secretos a la
+ 3. Pone en el portal el bloque ``secretos`` (``portal/src/tesoros/secretos.js``) y suma los títulos de los secretos a la
     lista de títulos del jugador.
 
 La página de cada lugar se lee de ``lugares.js``: si un lugar se muda de página, basta volver a correr este paso.
 Se puede volver a correr: no duplica nada.
+
+Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demás del sitio.
 """
 import json
 import os
@@ -17,31 +19,14 @@ import re
 from comun import parches
 from comun.sitio import Sitio
 
-from cambios import CARPETA, CARPETA_EN_EL_SITIO, dato, las_historias, recurso
+from cambios import CARPETA, CARPETA_EN_EL_SITIO, dato, las_historias
 
 FUENTE_DE_LOS_MODULOS = os.path.join(CARPETA, 'recursos', CARPETA_EN_EL_SITIO)
-CENTRO = 'isla'
 # El Río y la Orilla no tienen página: su ilustración sale en una postal al tocarlos en el mapa del Centro.
 POSTALES = {'isla-rio': 'isla.html?accion=manantial', 'isla-orilla-del-rio': 'isla.html?accion=playa'}
 
 GENERADO = '// ARCHIVO GENERADO por herramientas/secretos (paso «modulos»): los textos se cambian en su carpeta datos/.\n'
 
-BLOQUE = 'secretos'
-# El bloque va al nivel principal de portal.js, antes de la línea que pone en marcha el paisaje sonoro: así empieza
-# después de que el portal pintó la página.
-ANCLA_EN_EL_PORTAL = '(function(a){z.readyState==="loading"?z.addEventListener("DOMContentLoaded",a):a()})(function(){try{var paisaje=$paisaje();'
-EDIFICIOS_EN_EL_BLOQUE = 'var $SECRETOS_EDIFICIOS = {};                  // el paso «modulos» escribe aquí la tabla'
-TITULOS_EN_EL_BLOQUE = 'var $SECRETOS_TITULOS = {};                    // el paso «modulos» escribe aquí la tabla'
-
-CAMBIOS_EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
-    ('los títulos que se ganan con los secretos, en la lista de títulos',
-     'm.mis.fin&&L.push("Guardián del Gran Árbol");CT.forEach',
-     'm.mis.fin&&L.push("Guardián del Gran Árbol");L=L.concat($titulosDeSecretos());CT.forEach'),
-    ('y Mundo vivo dice que también se ganan así',
-     'resolviendo el misterio del Gran Árbol o completando niveles de la Gran Colección.',
-     'resolviendo el misterio del Gran Árbol, completando la historia de una tierra en el Álbum de secretos o completando '
-     'niveles de la Gran Colección.'),
-)
 _ARTICULO = re.compile(r'^(el|la|los|las) ')
 
 
@@ -82,20 +67,6 @@ def la_historia(historias: dict[str, dict]) -> str:
     return '%sexport default %s;\n' % (GENERADO, _escrito(historias))
 
 
-def el_bloque() -> str:
-    """El bloque del portal con sus dos tablas: los edificios del Centro con ilustración y los títulos."""
-    edificios = {clave: 1 for clave in las_historias()[CENTRO] if not clave.startswith(CENTRO + '-')}
-    titulos = {tierra: datos['titulo'] for tierra, datos in dato('tierras').items()} | {'fin': dato('epilogo')['tituloDelJugador']}
-    bloque = recurso('arranque.portal.js')
-    bloque = parches.reemplaza(bloque, EDIFICIOS_EN_EL_BLOQUE, 'var $SECRETOS_EDIFICIOS = %s;' % parches.json_compacto(edificios))
-    return parches.reemplaza(bloque, TITULOS_EN_EL_BLOQUE, 'var $SECRETOS_TITULOS = %s;' % parches.json_compacto(titulos))
-
-
-def cambia_el_portal(portal: str) -> str:
-    portal = parches.pon_bloque_antes(portal, ANCLA_EN_EL_PORTAL, BLOQUE, el_bloque())
-    return parches.aplica_cambios(portal, CAMBIOS_EN_EL_PORTAL)
-
-
 def _los_archivos(sitio: Sitio) -> dict[str, str]:
     """Lo que va en la carpeta del sitio: { nombre del archivo: contenido }."""
     archivos = {}
@@ -114,6 +85,5 @@ def ejecuta(opciones) -> None:
     cambiados = [archivo for archivo, cambio in (
         *((CARPETA_EN_EL_SITIO + '/' + nombre, sitio.escribe(CARPETA_EN_EL_SITIO + '/' + nombre, contenido))
           for nombre, contenido in _los_archivos(sitio).items()),
-        ('portal.js', sitio.cambia('portal.js', cambia_el_portal)),
     ) if cambio]
     print('modulos: %d archivos cambiados%s' % (len(cambiados), ': ' + ', '.join(cambiados) if cambiados else ' (todo estaba al día)'))

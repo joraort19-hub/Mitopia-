@@ -5,7 +5,7 @@ import unicodedata
 import unittest
 from unittest import mock
 
-from comun import catalogo, parches
+from comun import catalogo, parches, portal
 from comun.sitio import Sitio
 from pasos import cierre as cierre_de_todas, heraldo, mapa_del_sitio
 
@@ -53,9 +53,9 @@ class LosPasos(ConLosPasos):
                          len(LAS_NUEVAS))
 
     def test_se_leen_sin_cuenta(self):
-        sin_cuenta = re.search(r'Ca=\{(portada:1[^}]*)\}', self.sitio.lee('portal.js')).group(1).split(',')
+        sin_cuenta = re.search(r'const PAGINAS_SIN_CUENTA = \{(.*?)\};', portal.lee_el_modulo('nucleo/registro.js'), re.S).group(1)
         for tipo in ('privacidad', 'terminos', 'familias', 'heraldo', 'novedades'):
-            self.assertIn(tipo + ':1', sin_cuenta)
+            self.assertRegex(sin_cuenta, r'\b%s: 1' % tipo)
 
     def test_el_buscador_y_el_mapa_del_sitio_las_tienen(self):
         busca = catalogo.lee(self.sitio.lee(self.sitio.unico('catalogo.*.js')))

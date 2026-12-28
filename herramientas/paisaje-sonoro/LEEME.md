@@ -44,11 +44,8 @@ src/ambientes.js    de qué está hecho cada ambiente, y qué se cuela de cada t
 src/ambientador.js  toca un ambiente: sus fondos sin parar y sus ruiditos de vez en cuando
 src/portal.js       la entrada del portal: se compila a paisaje-sonoro.js
 src/muestra.js      graba un tema o un ambiente a un archivo de sonido (lo usa muestra.cjs)
-portal/             lo que va dentro de portal.js y de la hoja de estilos:
-  paisaje.portal.js   qué tema y qué ambiente le toca a cada página, las preferencias y los botones
-  discos.portal.js    los discos del Cuarto: cuáles tiene el jugador, el estante y el aviso
-  paisaje.css         los botones y los discos
-arma.py             compila paisaje-sonoro.js
+portal/paisaje.css  los estilos de los botones y los discos
+arma.py             compila paisaje-sonoro.js (qué suena en cada página, los botones y los discos: ../portal/src/sonido)
 muestra.cjs         deja un MP3 por tema o por ambiente, para oírlos sin abrir el sitio
 pruebas/            de unidad, con Node, y de navegador
 ```
@@ -86,7 +83,7 @@ escala de la tierra, así que no desafinan con la música.
 - **Puertas adentro**, por lo que se hace ahí: `horno`, `cocina`, `fonda`, `monedas`, `mercado`, `biblioteca`, `museo`,
   `estrellas`, `cueva`, `agua`, `forja`, `taller`, `costura`, `pintura`, `feria`, `refugio` y `hogar`.
 
-Qué página tiene cuál se decide en tres tablas al principio de `portal/paisaje.portal.js`: por mapa, por tipo de página
+Qué página tiene cuál se decide en tres tablas al principio de `../portal/src/sonido/paisaje.js`: por mapa, por tipo de página
 y, para los lugares que no suenan como su página (las Grutas de hielo son un salón de juegos, pero suenan a cueva), por
 la clave del lugar. Una página que no es un lugar (Ajustes, la Mochila) no tiene ambiente ni botón.
 
@@ -101,7 +98,7 @@ Hoy van de −57 a −55, y la música dentro de un lugar anda en −54.
 
 Qué discos tiene un jugador se calcula de sus récords, con talento o sin él: no se compran, no se reclaman, y quien ya
 había jugado los encuentra ganados. En su partida solo se guarda cuáles ya se le anunciaron y cuál dejó puesto
-(`clasico.discos`). Los títulos están en `$DISCOS`, en `portal/discos.portal.js`; la portada de cada disco es el escudo de
+(`clasico.discos`). Los títulos están en `$DISCOS`, en `../portal/src/sonido/discos.js`; la portada de cada disco es el escudo de
 su tierra, dibujado por JROV.
 
 ## Escribir o cambiar un tema
@@ -124,7 +121,7 @@ cuenta las tierras.
 ## Probar
 
 ```
-node --test pruebas/*.test.mjs                              41 pruebas, sin navegador
+node --test pruebas/*.test.mjs                              la partitura, los ambientes y el reproductor, sin navegador
 node ../juegos3d/node_modules/eslint/bin/eslint.js .        revisión del código
 NODE_PATH=<donde esté playwright> node pruebas/paisaje.cjs  el portal en un navegador, midiendo lo que sale a las bocinas
 NODE_PATH=<donde esté playwright> node muestra.cjs          graba los diez temas (pide ffmpeg para dejar MP3)

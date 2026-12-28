@@ -57,7 +57,7 @@ Correr un paso dos veces deja lo mismo que correrlo una. **El servidor no cambia
 ## Quién decide qué
 
 - **El portal** decide qué tema le toca a cada página y qué tan adentro está (`$paisajeDe`, en
-  `../paisaje-sonoro/portal/paisaje.portal.js`), guarda la preferencia y pone el botón.
+  `herramientas/portal/src/sonido/paisaje.js`), guarda la preferencia y pone el botón.
 - **`paisaje-sonoro.js`** (compilado de `../paisaje-sonoro`) toca. El portal lo pide solo si la música está
   encendida: quien nunca la enciende no lo descarga.
 - **Los juegos** tocan ellos mismos, con la misma partitura, compilada dentro de cada juego.

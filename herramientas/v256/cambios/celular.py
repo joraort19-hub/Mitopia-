@@ -10,23 +10,17 @@ Qué pasaba en pantallas angostas:
 
 Qué se cambia:
  1. Hojas de estilo del portal y de los temas: bloques «celular256» (recursos/celular.css y celular.pieles.css).
- 2. portal.js: la barra del jugador avisa si es de visitante (clase «visita») y la barra «Ir a» se acomoda
-    sola para mostrar la página actual (recursos/celular.portal.js).
+ 2. El portal: la barra del jugador avisa si es de visitante (clase «visita») y la barra «Ir a» se acomoda
+    sola para mostrar la página actual (herramientas/portal/src/marco/menus.js).
  3. Aviso «en línea» (en-linea.js y en-linea.css): en el celular se recoge a un botón redondo con el punto de
     estado y la cuenta de jugadores; al tocarlo se abre como siempre.
+
+Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demás del sitio.
 """
 from comun import parches
 from comun.sitio import Sitio
 
 from cambios import Cambio, aplica, recurso
-
-ANCLA_EN_EL_PORTAL = 'window.MITOPIA_CLASICA={retrato:be,'
-
-CAMBIOS_EN_EL_PORTAL: tuple[Cambio, ...] = (
-    ('la barra del jugador dice si es de visitante',
-     'function qe(){var a=p("#jugador");if(a){if(!x){a.innerHTML=',
-     'function qe(){var a=p("#jugador");if(a){a.classList.toggle("visita",!x);if(!x){a.innerHTML='),
-)
 
 CAMBIOS_EN_EL_AVISO_EN_LINEA: tuple[Cambio, ...] = (
     ('la cuenta de jugadores va aparte de su texto, para poder recoger el aviso',
@@ -48,14 +42,8 @@ def configura(argumentos) -> None:
     """Este paso no tiene opciones propias."""
 
 
-def cambia_el_portal(portal: str) -> str:
-    portal = parches.pon_bloque_antes(portal, ANCLA_EN_EL_PORTAL, 'celular256', recurso('celular.portal.js'))
-    return aplica(portal, CAMBIOS_EN_EL_PORTAL)
-
-
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
-    sitio.cambia('portal.js', cambia_el_portal)
     sitio.cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(hoja, 'celular256', recurso('celular.css')))
     sitio.cambia('pieles.css', lambda hoja: parches.pon_bloque(hoja, 'celular256', recurso('celular.pieles.css')))
     sitio.cambia('en-linea.js', lambda codigo: aplica(codigo, CAMBIOS_EN_EL_AVISO_EN_LINEA))

@@ -4,7 +4,7 @@ Qué deja este paso en el sitio:
  1. ``reglamento.html``: sale de arbol.html, que hace de molde (el Reglamento está tallado en el tronco del Gran
     Árbol), con el contenido de ``recursos/reglamento.html``. Lleva su hoja (``reglamento.css``) y su guion
     (``reglamento.js``), que llena «Tus reportes».
- 2. portal.js: el Reglamento se puede leer sin cuenta.
+ 2. El portal: el Reglamento se puede leer sin cuenta.
  3. Los enlaces: el pie y el menú Ayuda de cada página, el Gran Árbol, Ayuda, el Mapa del sitio, el buscador, la casilla
     de la cuenta nueva y las reglas de la Plaza y del chat de los clubes.
  4. pieles.css: el pie, donde queda el enlace, se lee con cualquier tema.
@@ -12,6 +12,8 @@ Qué deja este paso en el sitio:
 
 El orden de las reglas y los porqués están en LEEME.md. No hay dibujos nuevos: la cara de Don Sabio y los iconos de cada
 regla ya estaban en el sitio.
+
+Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demás del sitio.
 """
 import re
 
@@ -31,12 +33,6 @@ _HOJA_DEL_PORTAL = re.compile(r'<link rel="stylesheet" href="pieles\.css">')
 _GUION_DEL_PORTAL = '<script src="portal.js"></script>\n'
 GUIONES_DE_LA_PAGINA = '<script src="social-config.js"></script>\n<script src="en-linea.js"></script>\n<script src="reglamento.js"></script>\n'
 
-EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
-    ('páginas que se ven sin cuenta: el Reglamento', 'Ca={portada:1,entrar:1,ayuda:1,', 'Ca={portada:1,entrar:1,ayuda:1,reglamento:1,'),
-    ('las reglas del chat de los clubes llevan al Reglamento',
-     'Si algo te incomoda, repórtalo y cuéntale a un adulto.</div>',
-     'Si algo te incomoda, repórtalo y cuéntale a un adulto. <a href="reglamento.html">Leer el Reglamento</a></div>'),
-)
 EN_EL_MARCO: tuple[parches.Cambio, ...] = (
     ('el menú Ayuda',
      r'<a href=\"ayuda.html\"><i class=\"ic ic-ayuda\" aria-hidden=\"true\"></i>Preguntas frecuentes</a>',
@@ -93,7 +89,6 @@ def ejecuta(opciones) -> None:
     sitio.escribe(PAGINA, la_pagina(sitio.lee(MOLDE)))
     sitio.escribe('reglamento.css', recurso('reglamento.css'))
     sitio.escribe('reglamento.js', recurso('reglamento.js'))
-    sitio.cambia('portal.js', lambda texto: parches.aplica_cambios(texto, EN_EL_PORTAL))
     sitio.cambia(sitio.unico('marco.*.js'), lambda texto: parches.aplica_cambios(texto, EN_EL_MARCO))
     sitio.cambia('pieles.css', lambda hoja: parches.pon_bloque(hoja, 'pie', recurso('pie.pieles.css')))
     sitio.cambia('pieles.css', lambda hoja: parches.pon_bloque(hoja, 'noticias', recurso('noticias.pieles.css')))

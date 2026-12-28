@@ -11,8 +11,9 @@ from cambios import CARPETA, RETIRADAS, SUCESORA, dato, quita
 SITIO = Sitio(os.path.dirname(os.path.dirname(CARPETA)))
 NOMBRES = '|'.join([*RETIRADAS, *(datos['nombre'] for datos in RETIRADAS.values())])
 RASTRO = re.compile(r'(?<![^\W_])(?:%s)(?![^\W_])' % NOMBRES, re.I)
-# Lo único que queda: la tabla que dice en qué especie se convierte un Mitpet guardado (con comillas en los JSON o sin ellas).
-EQUIVALENCIA = re.compile(r'"?(?:%s)"?:"(?:%s)"' % ('|'.join(SUCESORA), '|'.join(SUCESORA.values())))
+# Lo único que queda: la tabla que dice en qué especie se convierte un Mitpet guardado (con comillas en los JSON o sin ellas)
+# y la lista con la que el portal reconoce a quién contarle ese cambio.
+EQUIVALENCIA = re.compile(r'"?(?:%s)"?:"(?:%s)"|"zafir",%s\]' % ('|'.join(SUCESORA), '|'.join(SUCESORA.values()), ','.join('"%s"' % vieja for vieja in SUCESORA)))
 TEXTOS = ('*.html', '*.js', '*.css', '*.json', '*.txt', '*.md', 'juegos3d/**/*.*', 'motor/**/*.*', 'secretos/**/*.*', 'tesoros/**/*.*',
           'lib/**/*.*', 'img/**/*.svg')
 
@@ -37,13 +38,7 @@ class LasTablas(unittest.TestCase):
 
 
 class LosTextos(unittest.TestCase):
-    PORTAL = '\n'.join(viejo for _, viejo, _ in quita.CAMBIOS_EN_EL_PORTAL)
     ENLACE = '<a href="especies.html#%s">%s</a>'
-
-    def test_el_portal_se_puede_cambiar_dos_veces(self):
-        una_vez = quita.cambia_portal(self.PORTAL)
-        self.assertEqual(quita.cambia_portal(una_vez), una_vez)
-        self.assertNotRegex(EQUIVALENCIA.sub('', una_vez), RASTRO)
 
     def test_la_frase_de_talentos_se_vuelve_a_armar(self):
         kipo, peco, rino, ruge = (self.ENLACE % par for par in (('kipo', 'Kipo'), ('peco', 'Peco'), ('rino', 'Rino'), ('ruge', 'Ruge')))

@@ -10,26 +10,11 @@ const REGLAS = {
   'no-unused-vars': ['error', { args: 'none', caughtErrors: 'none' }],
 };
 
-// Lo que el bloque toma de portal.js, donde va metido: las variables y funciones del portal (con sus nombres
-// cortos) y las del medidor del día de la v26.8. `ft` y `kt` se envuelven, así que el bloque las vuelve a asignar.
-const DEL_PORTAL = ['$porDoble', 'c', 'x', 'h', '$tt', '_', 'A', 'R', 'z', 'p', 'O', 'b', 'q', 'D', 'X', 'K', 'ne', 'ke', 'xe', 'qe', 'se', 'Te', 'fe', 'W',
-  'je', 'fa', 'Le', 'S', 'M', '$medidorCuentas', '$topeDelDia'];
-const QUE_EL_BLOQUE_ENVUELVE = { ft: 'writable', kt: 'writable' };
-
 export default [
   {
     files: ['recursos/tesoros/*.js'],
     languageOptions: { ecmaVersion: 'latest', sourceType: 'script', globals: soloLectura(['clearTimeout', 'console', 'document', 'location', 'setInterval', 'setTimeout', 'window']) },
     rules: REGLAS,
-  },
-  {
-    // Sus funciones «$…» las llama el resto de portal.js: por eso no cuenta como descuido definirlas y no usarlas aquí.
-    files: ['recursos/arranque.portal.js'],
-    languageOptions: {
-      ecmaVersion: 5, sourceType: 'script',
-      globals: { ...soloLectura([...DEL_PORTAL, 'Promise', 'URLSearchParams', 'console', 'window']), ...QUE_EL_BLOQUE_ENVUELVE },
-    },
-    rules: { ...REGLAS, 'no-unused-vars': ['error', { args: 'none', caughtErrors: 'none', varsIgnorePattern: '^\\$' }] },
   },
   {
     files: ['pruebas/*.cjs'],

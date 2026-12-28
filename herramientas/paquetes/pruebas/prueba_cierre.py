@@ -1,8 +1,8 @@
-import re
+import os
 import tempfile
 import unittest
 
-from comun import parches
+from comun import portal
 from comun.sitio import Sitio
 from pasos import cierre
 
@@ -38,58 +38,27 @@ class Noticia(unittest.TestCase):
 
 
 class Version(unittest.TestCase):
-    PORTAL = (r'function aa(a,e){return De(["a191",a.species])}x.replace(/v2(?:4\.[0-9]|5\.[0123])/,"v25.4");'
-              r'aa=function(a,e){var t=a.needs||{};return De(["a254",a.species,a.c1])}')
+    FUENTE = "export const VERSION = '28.0';\nexport const CLAVE_DE_LOS_RETRATOS = 'a255';\n"
 
-    @staticmethod
-    def con_version_y_retratos(portal: str, version: str) -> str:
-        return cierre.pon_la_clave_de_los_retratos(cierre.pon_la_version_en_el_pie(portal, version), version)
+    def test_el_pie_y_la_clave_de_los_retratos_pasan_a_la_version_nueva(self):
+        self.assertEqual(portal.con_la_version(self.FUENTE, '28.1', True),
+                         "export const VERSION = '28.1';\nexport const CLAVE_DE_LOS_RETRATOS = 'a281';\n")
 
-    def test_el_pie_y_la_clave_de_retratos_pasan_a_la_version_nueva(self):
-        portal = self.con_version_y_retratos(self.PORTAL, '25.5')
-        self.assertIn(r'5\.[01234])/,"v25.5")', portal)
-        self.assertIn('return De(["a255",a.species,a.c1])', portal)
-        self.assertIn('return De(["a191",a.species])', portal)          # la función antigua no se toca
-        self.assertEqual(self.con_version_y_retratos(portal, '25.5'), portal)
+    def test_una_version_sin_dibujos_nuevos_conserva_los_retratos_guardados(self):
+        self.assertEqual(portal.con_la_version(self.FUENTE, '28.1', False), self.FUENTE.replace('28.0', '28.1'))
 
-    def test_una_version_sin_dibujos_nuevos_cambia_el_pie_y_conserva_los_retratos_guardados(self):
-        portal = cierre.pon_la_version_en_el_pie(self.PORTAL, '25.5')
-        self.assertIn(r'5\.[01234])/,"v25.5")', portal)
-        self.assertIn('return De(["a254",a.species,a.c1])', portal)
-        self.assertEqual(cierre.pon_la_version_en_el_pie(portal, '25.5'), portal)
+    def test_falla_si_la_fuente_no_trae_la_version(self):
+        with self.assertRaises(ValueError):
+            portal.con_la_version('nada', '28.1', False)
+
+    def test_la_fuente_de_verdad_la_trae(self):
+        with open(os.path.join(portal.CARPETA, 'src', 'version.js'), encoding='utf-8') as archivo:
+            self.assertIn("'99.9'", portal.con_la_version(archivo.read(), '99.9', True))
 
     def test_la_noticia_lleva_el_identificador_de_su_version(self):
         plantilla = '\n<article id="{id}"><time data-fecha="{fecha}">{fecha}</time> a las {hora}</article>\n'
         self.assertEqual(cierre.llena_la_noticia(plantilla, '25.6', '2026-12-25', '15:00'),
                          '<article id="n25-6"><time data-fecha="2026-12-25">2026-12-25</time> a las 15:00</article>')
-
-    def test_al_pasar_a_la_26_el_pie_sigue_reconociendo_todas_las_25(self):
-        portal = cierre.pon_la_version_en_el_pie(self.PORTAL, '26.0')
-        self.assertIn(r'x.replace(/v2(?:4\.[0-9]|5\.[0123456789])/,"v26.0");', portal)
-        self.assertEqual(cierre.pon_la_version_en_el_pie(portal, '26.0'), portal)
-
-    def test_cada_version_reconoce_a_las_anteriores_de_su_decena_y_de_las_pasadas(self):
-        portal = cierre.pon_la_version_en_el_pie(cierre.pon_la_version_en_el_pie(self.PORTAL, '26.0'), '26.1')
-        self.assertIn(r'x.replace(/v2(?:4\.[0-9]|5\.[0123456789]|6\.[0])/,"v26.1");', portal)
-        portal = cierre.pon_la_version_en_el_pie(portal, '27.3')
-        self.assertIn(r'x.replace(/v2(?:4\.[0-9]|5\.[0123456789]|6\.[0123456789]|7\.[012])/,"v27.3");', portal)
-        self.assertEqual(cierre.pon_la_version_en_el_pie(portal, '27.3'), portal)
-
-    def test_el_patron_que_queda_en_el_portal_reconoce_las_versiones_anteriores_y_no_la_nueva(self):
-        portal = cierre.pon_la_version_en_el_pie(self.PORTAL, '26.1')
-        del_portal = re.compile(re.search(r'x\.replace\(/(.+?)/,', portal).group(1))
-        for anterior in ('v24.7', 'v25.0', 'v25.9', 'v26.0'):
-            self.assertTrue(del_portal.fullmatch(anterior), anterior)
-        self.assertIsNone(del_portal.fullmatch('v26.1'))
-
-    def test_una_version_que_el_pie_no_reconoce_es_un_error(self):
-        for fuera_del_pie in ('24.9', '25.0', '30.0', '26.10'):
-            with self.assertRaises(ValueError, msg=fuera_del_pie):
-                cierre.pon_la_version_en_el_pie(self.PORTAL, fuera_del_pie)
-
-    def test_falla_si_el_portal_no_trae_el_pie(self):
-        with self.assertRaises(parches.ParcheNoAplica):
-            cierre.pon_la_version_en_el_pie('nada', '25.5')
 
 
 class LaMasAlta(unittest.TestCase):

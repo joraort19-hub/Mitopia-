@@ -40,12 +40,6 @@ EN_LOS_PERFILES: tuple[parches.Cambio, ...] = (
      '      if (!x.error) { f.reset(); d.open = false; }\n'
      '    }); });\n' % GRACIAS_POR_AVISAR),
 )
-EN_EL_PORTAL: tuple[parches.Cambio, ...] = (
-    ('un club sin mensajes lo dice, en vez de quedarse en «Cargando mensajes…»',
-     '    if(!L.children.length)L.innerHTML=', '    if(!p(".chat-m",L))L.innerHTML='),
-    ('al reportar en un club se dice que habrá respuesta',
-     '"Gracias por avisar. Lo vamos a revisar."', '"%s"' % GRACIAS_POR_AVISAR),
-)
 
 
 def configura(argumentos) -> None:
@@ -61,6 +55,5 @@ def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
     sitio.cambia('en-linea.js', en_linea)
     sitio.cambia('en-linea.css', lambda hoja: parches.pon_bloque(hoja, BLOQUE, recurso('moderacion.en-linea.css')))
-    for guion, cambios in (('jugadores.js', EN_LOS_PERFILES), ('portal.js', EN_EL_PORTAL)):
-        sitio.cambia(guion, lambda texto, cambios=cambios: parches.aplica_cambios(texto, cambios))
+    sitio.cambia('jugadores.js', lambda texto: parches.aplica_cambios(texto, EN_LOS_PERFILES))
     print('respuesta: quien reporta recibe contestación')

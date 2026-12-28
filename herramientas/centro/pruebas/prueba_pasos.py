@@ -34,8 +34,7 @@ class LosPasos(ConLosPasos):
     def test_ningun_paso_se_lleva_un_bloque_de_otra_version(self):
         """Dos bloques con el mismo nombre en un archivo son uno solo: el segundo borraría al primero sin avisar."""
         ajenos = {self.sitio.unico('portal.*.css'): ('v256/recursos/menus.css', 'primera-pantalla/recursos/cabecera.css'),
-                  'pieles.css': ('primera-pantalla/recursos/cabecera.pieles.css',),
-                  'portal.js': ('v256/recursos/menus.portal.js', 'primera-pantalla/recursos/cabecera.portal.js')}
+                  'pieles.css': ('primera-pantalla/recursos/cabecera.pieles.css',)}
         for nombre, recursos in ajenos.items():
             texto = self.sitio.lee(nombre)
             for recurso in recursos:

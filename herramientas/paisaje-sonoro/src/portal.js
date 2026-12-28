@@ -1,7 +1,7 @@
 // Mitopía · paisaje sonoro: la entrada del portal (se compila a paisaje-sonoro.js, en la raíz del sitio).
 //
 // El portal pide este archivo solo cuando la música o el ambiente están encendidos, y le dice qué tocar. Qué página es
-// de qué tierra, y qué lugar es, lo decide el portal (portal/paisaje.portal.js); aquí solo se toca.
+// de qué tierra, y qué lugar es, lo decide el portal (herramientas/portal/src/sonido/paisaje.js); aquí solo se toca.
 
 import { Ambientador } from './ambientador.js';
 import { ambienteDe } from './ambientes.js';

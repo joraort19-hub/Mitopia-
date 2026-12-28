@@ -6,8 +6,8 @@
  1. Noticia de la versión (recursos/noticia.html) en noticias.html y en la portada, que conserva las más nuevas. Desde la
     v27.5, además, El Heraldo queda ordenado (pasos/heraldo.py): la noticia entra a la página de su mes y a novedades.html.
     El Mapa del sitio se vuelve a armar (pasos/mapa_del_sitio.py), con la página del mes si es nueva.
- 2. portal.js: el pie dice la versión nueva y cambia la clave de los retratos guardados (hay dibujos nuevos
-    de accesorios, así que los retratos viejos ya no valen).
+ 2. El portal: se arma otra vez desde herramientas/portal/src, con la versión nueva en el pie y, si hay dibujos nuevos con
+    los que se hacen los retratos, otra clave para los que cada navegador tiene guardados: los viejos ya no valen.
  3. sw.js: huella de cada archivo del manifiesto sin conexión, los archivos nuevos que entran a él
     (datos/version.json) y nombre nuevo de la copia; version.json y LEEME.txt.
 
@@ -23,7 +23,7 @@ import re
 import subprocess
 import sys
 
-from comun import datos, parches
+from comun import datos, parches, portal
 from comun.sitio import Sitio
 from pasos import heraldo, mapa_del_sitio
 
@@ -36,16 +36,6 @@ REVISORES = (
 )
 
 _ARTICULO = re.compile(r'<article class="noticia[^>]*\bid="(n[\d-]+)".*?</article>', re.S)
-# El final del patrón con el que el portal reconoce las versiones anteriores, y la que pone en su lugar:
-#   …|5\.[0123])/,"v25.4")      …|5\.[0123456789]|6\.[0])/,"v26.1")
-_PIE = re.compile(r'5\\\.\[\d+\](?:\|\d\\\.\[\d+\])*\)/,"v2\d\.\d+"\)')
-# El patrón del portal empieza en «v2» y trae fijas las versiones hasta la 24.9: el cierre lleva la cuenta de la 25.0
-# en adelante, y la primera que puede cerrar es la 25.1.
-_PRIMERA_MAYOR_DEL_PIE = 25
-_ULTIMA_MAYOR_DEL_PIE = 29
-_CIFRAS = '0123456789'
-# La función vigente que arma la clave de un retrato guardado (más arriba queda otra, antigua, que esta sustituye).
-_CLAVE_DE_RETRATOS = re.compile(r'(?<=aa=function\(a,e\)\{var t=a\.needs\|\|\{\};return De\(\[)"a\d{3}"')
 _COPIA_SIN_CONEXION = re.compile(r"CACHE='mitopia-clasica-[0-9a-f]+'")
 _VERSION_EN_EL_LEEME = re.compile(r'\(v\d+\.\d+\)')
 
@@ -81,29 +71,6 @@ def pon_la_noticia(html: str, noticia: str, cuantas: int | None = None) -> str:
         for sobrante in reversed(list(_ARTICULO.finditer(html))[cuantas:]):
             html = html[:sobrante.start()] + html[sobrante.end():]
     return html
-
-
-def _anteriores_en_el_pie(mayor: int, menor: int) -> str:
-    """Las versiones de la 25.0 a la anterior a ``mayor.menor``, como las alternativas del patrón del pie."""
-    por_mayor = [(completa, _CIFRAS) for completa in range(_PRIMERA_MAYOR_DEL_PIE, mayor)]
-    if menor:
-        por_mayor.append((mayor, _CIFRAS[:menor]))
-    return '|'.join('%d\\.[%s]' % (cada_mayor % 10, menores) for cada_mayor, menores in por_mayor)
-
-
-def pon_la_version_en_el_pie(portal: str, version: str) -> str:
-    """El pie de cada página dice la versión nueva (portal.js reescribe ahí cualquiera de las anteriores)."""
-    mayor, menor = (int(parte) for parte in version.split('.'))
-    en_el_patron = _PRIMERA_MAYOR_DEL_PIE <= mayor <= _ULTIMA_MAYOR_DEL_PIE and 0 <= menor <= 9
-    if not en_el_patron or (mayor, menor) == (_PRIMERA_MAYOR_DEL_PIE, 0):
-        raise ValueError('el pie del portal reconoce las versiones 25.1 a %d.9; para otra hay que ampliar su patrón'
-                         % _ULTIMA_MAYOR_DEL_PIE)
-    return _uno(_PIE, '%s)/,"v%s")' % (_anteriores_en_el_pie(mayor, menor), version), portal, 'versión del pie')
-
-
-def pon_la_clave_de_los_retratos(portal: str, version: str) -> str:
-    """Clave nueva para los retratos guardados en cada navegador: los de versiones anteriores se vuelven a dibujar."""
-    return _uno(_CLAVE_DE_RETRATOS, '"a%s"' % version.replace('.', ''), portal, 'clave de los retratos')
 
 
 def pon_el_manifiesto(sitio: Sitio, entran: list[str]) -> str:
@@ -174,9 +141,8 @@ def cierra(sitio: Sitio, de_la_version: dict, noticia: str, retratos_nuevos: boo
         al_manifiesto += heraldo.AL_MANIFIESTO
     if sitio.existe(mapa_del_sitio.PAGINA):
         mapa_del_sitio.al_dia(sitio)
-    sitio.cambia('portal.js', lambda portal: pon_la_version_en_el_pie(portal, del_sitio))
-    if retratos_nuevos:
-        sitio.cambia('portal.js', lambda portal: pon_la_clave_de_los_retratos(portal, de_la_version['version']))
+    portal.pon_la_version(del_sitio, retratos_nuevos)
+    portal.arma(sitio)
     sitio.cambia('LEEME.txt', lambda leeme: _VERSION_EN_EL_LEEME.sub('(v%s)' % del_sitio, leeme, count=1))
     huella = pon_el_manifiesto(sitio, al_manifiesto)
     sitio.escribe('version.json', json.dumps({'version': del_sitio, 'huella': huella}))

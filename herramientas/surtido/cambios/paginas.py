@@ -70,7 +70,7 @@ def configura(argumentos) -> None:
 # ---------------------------------------------------------------- las direcciones de las tiendas
 
 class Direcciones:
-    """A dónde lleva cada tienda y qué dice su letrero. Es lo mismo que ``direccion`` en recursos/surtido.reglas.js."""
+    """A dónde lleva cada tienda y qué dice su letrero. Es lo mismo que ``direccion`` en portal/src/economia/surtido.js."""
 
     def __init__(self, tiendas: dict):
         self.tiendas = tiendas

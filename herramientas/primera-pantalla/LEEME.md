@@ -27,7 +27,7 @@ En computadora (más de 820 px de ancho) el listón de menús sigue arriba y no 
 ```
 aplica.py      único punto de entrada: python3 -I aplica.py <paso> [--sitio <raíz>] [opciones]
 cambios/       un módulo por paso, y mirado.py, que usan dos de ellos; cada uno explica arriba qué cambia y por qué
-recursos/      el código legible de cada bloque: <paso>.portal.js, <paso>.css, instante.pref.js, avisos.sw.js, noticia.html
+recursos/      lo que se pone en el sitio: <paso>.css, instante.pref.js, avisos.sw.js, noticia.html
 datos/         tiras.json: la tira corta de cada lugar; version.json: la versión que se cierra
 pruebas/       de unidad (Python y Node), de navegador y de la nube
 ```
@@ -48,9 +48,8 @@ python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versi�
 Correr un paso dos veces deja lo mismo que correrlo una. Si un paso no encuentra en el sitio el texto que esperaba,
 falla diciendo cuál (`ParcheNoAplica`) en vez de adivinar.
 
-Los bloques de código van en portal.js antes de `window.MITOPIA_CLASICA={retrato:be,`, entre marcas
-`/* nombre */ … /* fin nombre */`: `cabecera`, `lo-mirado`, `portada`, `mudanza`, `instante`. En pref.js va el bloque
-`instante` y en sw.js el bloque `avisos-de-hoy`.
+Lo del portal está en `../portal/src`: `marco/menus.js`, `marco/instante.js`, `portada/hoy.js` y `portada/mudanza.js`. Los
+bloques de aquí van entre marcas `/* nombre */ … /* fin nombre */`: `instante` en pref.js y `avisos-de-hoy` en sw.js.
 
 ## Decisiones que conviene conocer
 
@@ -142,7 +141,7 @@ Los bloques de código van en portal.js antes de `window.MITOPIA_CLASICA={retrat
 
 ```
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"      # 65, de unidad (desde esta carpeta)
-node --test pruebas/*.test.mjs                                      # 39, lo que cada bloque del portal y el trabajador deciden
+node --test pruebas/*.test.mjs                                      # lo que avisa el trabajador con Mitopía cerrada
 NODE_PATH=<donde esté playwright> node pruebas/primera_pantalla.cjs [--solo <mejora>] [carpeta de capturas]
 python3 pruebas/nube_al_mirar.py                                    # 10, pide el Postgres local (ver v256/LEEME.md)
 ```

@@ -118,24 +118,12 @@ CAMBIOS_A_MANO = (
      'Toca un edificio en el mapa de la isla y asómate', 'Toca un edificio en el mapa del Centro de Mitopía y asómate', 1),
     ('nuevo.*.css', 'el adjetivo sigue al nombre',
      'el Centro de Mitopía viva,', 'el Centro de Mitopía vivo,', 1),
-    ('portal.js', 'la miga de las páginas que vuelven a isla.html',
-     '"isla.html":"Isla"', '"isla.html":"Centro de Mitopía"', 1),
-    ('portal.js', 'el saludo de la tarde',
-     '¿Damos una vuelta por la isla?', '¿Damos una vuelta por el Centro de Mitopía?', 1),
-    ('portal.js', 'la ventana de las tiendas',
-     'aria-label="Ventana hacia la isla"', 'aria-label="Ventana hacia el Centro de Mitopía"', 1),
-    ('portal.js', 'el botón del mirador',
-     '>Salir a la isla</a>', '>Salir al Centro de Mitopía</a>', 1),
-    ('portal.js', 'el diario, al descubrir un rincón',
-     'Descubrimos un rincón secreto de la isla.', 'Descubrimos un rincón secreto del Centro de Mitopía.', 1),
-    ('portal.js', 'los farolitos de tu rama',
-     'Se ven colgados en la isla.', 'Se ven colgados en el Centro de Mitopía.', 1),
 )
 
 # Los textos del sitio: las páginas, los guiones y las hojas de estilo de la raíz, y sus dos archivos de lectura.
 TEXTOS = ('*.html', '*.js', '*.css', '*.md', '*.txt')
-# paisaje-sonoro.js no se cambia a mano: se compila de su fuente (herramientas/paisaje-sonoro).
-COMPILADOS = (arma.GUION,)
+# Estos dos no se cambian a mano: se compilan de su fuente (herramientas/paisaje-sonoro y herramientas/portal).
+COMPILADOS = (arma.GUION, 'portal.js')
 
 MAPA_ROTULADO = ('mapa-central.webp', 'mapa-central-2x.webp', 'mapa-central-480.webp')
 

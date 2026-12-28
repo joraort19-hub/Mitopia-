@@ -11,7 +11,7 @@ import unittest
 from comun import parches
 from comun.sitio import Sitio
 
-from cambios import ANCLA_EN_EL_PORTAL, CARPETA, avisos, dato, errores_mundo, errores_paginas, errores_portal, recurso
+from cambios import CARPETA, avisos, dato, errores_mundo, errores_paginas, recurso
 
 RAIZ = os.path.dirname(os.path.dirname(CARPETA))
 SITIO = Sitio(RAIZ)
@@ -76,19 +76,12 @@ class Paginas(unittest.TestCase):
         self.assertEqual(una_vez.count('window.MITOPIA_ESTADO = '), 1)
         self.assertEqual(errores_paginas.cambia_pref(una_vez), una_vez)
 
-    def test_si_aparecen_mas_paginas_que_piden_cuenta_se_avisa(self):
-        una = 'e.innerHTML=\'<p><a href="entrar.html">Entra</a> para volar.</p>\';return}'
-        portal = errores_portal.PIDE_ENTRAR * 3 + una + ANCLA_EN_EL_PORTAL
-        with self.assertRaises(parches.ParcheNoAplica):
-            errores_portal.cambia_el_portal(portal)
-
 
 class ElSitioYaCambiado(unittest.TestCase):
     """Lo que otra versión podría deshacer sin darse cuenta. Se lee el sitio de este repositorio."""
 
     def test_correr_los_pasos_otra_vez_no_cambia_nada(self):
         for archivo, paso in {
-            'portal.js': lambda texto: errores_portal.cambia_el_portal(avisos.cambia_el_portal(texto)),
             'en-linea.js': lambda texto: parches.aplica_cambios(avisos.cambia_en_linea(texto), errores_mundo.CAMBIOS_EN_LA_CONEXION),
             'en-linea.css': avisos.cambia_la_hoja_en_linea,
             'pref.js': errores_paginas.cambia_pref,

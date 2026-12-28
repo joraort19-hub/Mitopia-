@@ -6,30 +6,17 @@ y tapaba el listón, aparecía bajo el dedo antes de que el navegador despachara
 que quedaba ahí. Además, ya abierto, la barra del jugador se pintaba encima de las opciones.
 
 Qué se cambia:
- 1. portal.js: los menús pasan a ``$menus`` (recursos/menus.portal.js): se abren y se cierran solo con toque o clic.
+ 1. El portal: los menús pasan a ``$menus`` (portal/src/marco/menus.js): se abren y se cierran solo con toque o clic.
  2. Hoja de estilo: el panel se muestra con la clase «abierto» (al pasar por encima, solo con ratón y pantalla
     ancha); en el celular las ocho secciones se ven en dos filas y el panel cuelga del listón, sobre un telón.
  3. marco.*.js: el menú Tiendas ofrecía seis secciones de la Boutique que no existen; quedan las tres que hay.
+
+Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demás del sitio.
 """
 from comun import parches
 from comun.sitio import Sitio
 
 from cambios import Cambio, aplica, recurso
-
-# El bloque con $menus va al nivel principal de portal.js, justo antes de esta línea (igual que $escudo).
-ANCLA_EN_EL_PORTAL = 'window.MITOPIA_CLASICA={retrato:be,'
-
-CAMBIOS_EN_EL_PORTAL: tuple[Cambio, ...] = (
-    ('arranque de los menús',
-     'function Zn(){O(".tira>div>button").forEach(function(a){a.setAttribute("aria-expanded","false"),'
-     'a.addEventListener("click",function(e){var t=a.parentNode,n=!t.classList.contains("abierto");'
-     'O(".tira>div.abierto").forEach(function(r){r.classList.remove("abierto"),'
-     'p("button",r).setAttribute("aria-expanded","false")}),n&&(t.classList.add("abierto"),'
-     'a.setAttribute("aria-expanded","true")),e.stopPropagation()})}),z.addEventListener("click",function(a){'
-     '(!a.target.closest||!a.target.closest(".tira"))&&O(".tira>div.abierto").forEach(function(e){'
-     'e.classList.remove("abierto")})})}',
-     'function Zn(){$menus(p("#tira"))}'),
-)
 
 CAMBIOS_EN_LA_HOJA: tuple[Cambio, ...] = (
     ('el panel se muestra solo con la clase «abierto»',
@@ -68,11 +55,6 @@ def configura(argumentos) -> None:
     """Este paso no tiene opciones propias."""
 
 
-def cambia_el_portal(portal: str) -> str:
-    portal = parches.pon_bloque_antes(portal, ANCLA_EN_EL_PORTAL, 'menus', recurso('menus.portal.js'))
-    return aplica(portal, CAMBIOS_EN_EL_PORTAL)
-
-
 def cambia_la_hoja(hoja: str) -> str:
     return parches.pon_bloque(aplica(hoja, CAMBIOS_EN_LA_HOJA), 'menus', recurso('menus.css'))
 
@@ -82,7 +64,6 @@ def ejecuta(opciones) -> None:
     faltan = [pagina for pagina, _ in SECCIONES_QUE_EXISTEN if not sitio.existe('boutique-%s-1.html' % pagina)]
     if faltan:
         raise FileNotFoundError('el menú Tiendas apuntaría a secciones de la Boutique que no existen: ' + ', '.join(faltan))
-    sitio.cambia('portal.js', cambia_el_portal)
     sitio.cambia(sitio.unico('portal.*.css'), cambia_la_hoja)
     sitio.cambia(sitio.unico('marco.*.js'), lambda marco: aplica(marco, CAMBIOS_EN_EL_MARCO))
     print('menus: listo')

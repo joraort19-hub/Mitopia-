@@ -52,7 +52,7 @@ activa un dispositivo y se quedan en el Vault de Supabase.
 
 - **`MITOPIA_MUNDO` (`mundo.pref.js`) es el único que lee lo que manda el servidor** (`mundo_vigente`): silencio, cierres,
   mantenimiento, palancas, premio doble, destacados, encuesta. Avisa con el evento `mitopia-mundo`.
-- **`$palanca(nombre, de fábrica)` y `$porDoble(qué)`** (`economia.portal.js`) son el único lugar de donde el portal saca un
+- **`$palanca(nombre, de fábrica)` y `$porDoble(qué)`** (`../portal/src/economia/libro.js`) son el único lugar de donde el portal saca un
   número que JROV puede mover. Los de fábrica están en `datos/palancas.json`.
 - **`MITOPIA_CONTEOS.cuenta(clave)`** (`conteos.js`) es el único que cuenta usos. Las claves válidas las decide el servidor.
 - **Cada pestaña del Centro vive en su archivo** (`mando-<nombre>.js`) y se apunta en `window.MITOPIA_PANELES`.

@@ -3,6 +3,12 @@ import glob
 import os
 from typing import Callable
 
+SE_COMPILAN = {'portal.js': 'herramientas/portal/src'}    # lo que se arma desde su fuente: aquí no se escribe
+
+
+class SeCompila(Exception):
+    """Un paso quiso escribir a mano un archivo que se arma desde su fuente."""
+
 
 class Sitio:
     """Raíz del sitio publicado (la carpeta que tiene index.html, portal.js, img/…)."""
@@ -23,6 +29,8 @@ class Sitio:
 
     def escribe(self, relativa: str, texto: str) -> bool:
         """Escribe el archivo solo si su contenido cambia. Devuelve si lo escribió."""
+        if relativa in SE_COMPILAN:
+            raise SeCompila('%s no se cambia a mano: cambia su fuente en %s y ármalo' % (relativa, SE_COMPILAN[relativa]))
         if self.existe(relativa) and self.lee(relativa) == texto:
             return False
         with open(self.ruta(relativa), 'w', encoding='utf-8') as archivo:

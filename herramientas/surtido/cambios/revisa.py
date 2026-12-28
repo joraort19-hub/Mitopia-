@@ -7,14 +7,13 @@ antes de escribir nada, así que ninguna se cierra con una falla.
 Mira también que la tabla de las tiendas y la Biblia publicadas sean las de hoy: si alguien suma un producto al catálogo
 y no vuelve a correr «reparto» y «biblia», lo dice.
 """
-import json
 import os
 import re
 
 from PIL import Image
 
 from comun import catalogo as catalogo_del_sitio
-from comun import parches
+from comun import parches, portal
 from comun.sitio import Sitio
 
 from cambios import biblia as paso_biblia
@@ -29,7 +28,6 @@ from reglas.reparto import CENTRO, Reparto, SinLugar
 OPACO = 200                                           # desde esta opacidad (de 255), un punto del dibujo se ve
 ARTE_DE_UNA_PIEZA, HOJA_DE_DIBUJOS, RETRATO = 'img/objetos/arte/%s.webp', 'img/objetos/%s-%s.webp', 'img/tenderos22/%s-retrato.webp'
 FAMILIAS, EN_LA_MALETA, EN_EL_DUELO = 'tesoros/base.js', 'tesoros/maleta.js', 'tesoros/duelo.js'
-LISTA_DE_PIEZAS, SITIOS_DEL_CUARTO = 'var MB243=', re.compile(r'\[[\d.,]+,"(\w+)",\d+\]')
 _FAMILIA = re.compile(r"\{ clave: '(\w+)', .*?, empieza: '([^']*)' \}")
 
 
@@ -46,7 +44,6 @@ class Evidencia:
         self.datos = parches.lee_tabla(guion, 'window.MDAT=')
         self.publicada = parches.lee_tabla(guion, paso_reparto.TABLA)
         self.accesorios = {fila[0]: (parte, fila) for parte, filas in catalogo_del_sitio.lee(sitio.lee(sitio.unico('catalogo.*.js')))['acc'].items() for fila in filas}
-        self.portal = sitio.lee('portal.js')
         self._hojas: dict[str, Image.Image | None] = {}
 
     def nombres(self) -> dict[str, str]:
@@ -99,12 +96,10 @@ class Evidencia:
         return {producto.nombre: self.datos['pinc'].get(id_) for id_, producto in self._de(PINCEL)}
 
     def piezas(self) -> dict[str, str]:
-        filas = json.JSONDecoder().raw_decode(self.portal, self.portal.index(LISTA_DE_PIEZAS) + len(LISTA_DE_PIEZAS))[0]
-        return {fila[1]: fila[3] for fila in filas}
+        return {nombre: lugar for _id, nombre, _precio, lugar, *_resto in portal.lee_los_datos('muebles')}
 
     def sitios_del_cuarto(self) -> set[str]:
-        desde = self.portal.index('LUG=[[')
-        return set(SITIOS_DEL_CUARTO.findall(self.portal[desde:self.portal.index(';', desde)]))
+        return {lugar for _x, _y, _ancho, lugar, _capa in portal.lee_los_datos('lugares-del-cuarto')}
 
     def objetos(self) -> list[Objeto]:
         familias = [(clave, re.compile(r'(?:%s)(?![a-záéíóúñ])' % empieza if empieza else '', re.I)) for clave, empieza in _FAMILIA.findall(self.sitio.lee(FAMILIAS))]

@@ -18,7 +18,6 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 # En el orden en que se corren.
 PASOS = {
     'juegos': 'compila el motor nuevo de los juegos 3D y reemplaza la carpeta juegos3d/ del sitio',
-    'visita': 'el Salón de juegos y los juegos se pueden probar sin cuenta',
     'cierre': 'noticia, versión y manifiesto sin conexión',
 }
 

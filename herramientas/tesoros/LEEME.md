@@ -23,7 +23,6 @@ aplica.py         único punto de entrada: python3 -I aplica.py <paso> [--sitio 
 cambios/          un módulo por paso; cada uno explica arriba qué cambia
 recursos/
   tesoros/        los módulos y su hoja de estilos: se copian tal cual a la carpeta tesoros/ del sitio
-  arranque.portal.js   el bloque que va dentro de portal.js
   pagina.html, entrada-*.html, noticia.html
 datos/            paginas.json: las páginas nuevas; version.json: la versión que se cierra
 pruebas/          de unidad (Python y Node), de navegador y de servidor
@@ -31,14 +30,14 @@ eslint.config.mjs
 ```
 
 Los módulos de `recursos/tesoros/` van al sitio **legibles y sin compilar**, a diferencia de portal.js. Cada página
-descarga solo los suyos (la tabla `DE_LA_PAGINA` del bloque dice cuáles); `base.js` va siempre. Dentro de portal.js
-queda únicamente lo que hace falta en todas las páginas: cuánto más vale una pieza por su historia, la limpieza de
+descarga solo los suyos (la tabla `DE_LA_PAGINA` de `../portal/src/tesoros/tesoros.js` dice cuáles); `base.js` va siempre. El
+portal lleva únicamente lo que hace falta en todas las páginas: cuánto más vale una pieza por su historia, la limpieza de
 las marcas de las piezas que ya no son del jugador y quién pide qué.
 
 ## Los pasos, en el orden en que se corren
 
 ```
-python3 -I aplica.py modulos     # la carpeta tesoros/ del sitio y el bloque «tesoros» de portal.js
+python3 -I aplica.py modulos     # la carpeta tesoros/ del sitio
 python3 -I aplica.py paginas     # las cuatro páginas nuevas, las entradas a ellas y la Ayuda
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
@@ -173,7 +172,7 @@ De unidad, desde esta carpeta:
 
 ```
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"     # los pasos (41)
-node --test pruebas/*.test.mjs                                    # las reglas contra los 481 objetos y el bloque del portal (42)
+node --test pruebas/*.test.mjs                                    # las reglas contra los 481 objetos
 node /opt/node-tools/node_modules/eslint/bin/eslint.js .          # revisión del código
 ```
 
