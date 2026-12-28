@@ -142,7 +142,7 @@
   FRASES.forEach(function (f) { var b = el("button", "plz-chip", f); b.type = "button"; b.addEventListener("click", function () { di(f); }); chips.appendChild(b); });
   var form = el("form", "plz-form"); form.autocomplete = "off";
   var inp = el("input"); inp.type = "text"; inp.maxLength = MAX_TXT; inp.placeholder = "Escribe algo amable…"; inp.setAttribute("aria-label", "Tu mensaje"); inp.enterKeyHint = "send";
-  var btn = el("button", "btn", "Enviar"); btn.type = "submit"; form.appendChild(inp); form.appendChild(btn); cin.appendChild(form);
+  var btn = el("button", "btn", "Enviar"); btn.type = "submit"; form.appendChild(inp); form.appendChild(btn); cin.appendChild(form); window.MITOPIA_CLASICA.calcomanias.pon(form, inp);
   if (enLinea) {
     NUBE.respeta("silencio", chips, [chips, form], "Por ahora nadie puede escribir, pero sí mandar gestos y jugar.");
     NUBE.respeta("plaza", salas, [salas, cuerpo], "Mientras tanto, los juegos y las tierras siguen abiertos.");
@@ -152,25 +152,27 @@
 
   if (!enLinea) { var lis = reglas.querySelectorAll("li"); lis[2].textContent = "En modo de prueba los mensajes no se guardan: solo los ven las pestañas abiertas en este dispositivo."; lis[3].textContent = "En modo de prueba los nombres no se verifican. Nadie del equipo de Mitopía te pedirá tu contraseña."; }
   var personas = {};   // id -> {n,l,p,visto,nodo,burbuja,cuenta[]}
-  function linea(cls, quien, txt) {
+  function linea(cls, quien, txt, id) {
     var abajo = log.scrollHeight - log.scrollTop - log.clientHeight < 60;
     var p = el("p", "plz-l " + cls);
-    if (quien) { p.appendChild(el("b", null, quien)); p.appendChild(document.createTextNode(" ")); }
-    p.appendChild(el("span", null, txt));
+    if (quien) { p.appendChild(id ? nombreConTarjeta(quien, id) : el("b", null, quien)); p.appendChild(document.createTextNode(" ")); }
+    var dice = el("span"); dice.innerHTML = window.MITOPIA_CLASICA.calcomanias.enTexto(txt); p.appendChild(dice);
     p.appendChild(el("time", null, MITOPIA_VOZ.hora(new Date())));
     log.appendChild(p); while (log.children.length > 120) log.removeChild(log.firstChild);
     if (abajo || cls.indexOf("mio") >= 0) log.scrollTop = log.scrollHeight;
   }
+  /* el portal enseña la tarjeta de viajero al tocarlo */
+  function nombreConTarjeta(n, id) { var a = el("a", "plz-nom", n); a.href = "jugadores.html?j=" + id; a.title = "Ver quién es " + n; return a; }
   function burbuja(per, txt) {
     if (!per || !per.nodo) return;
-    per.burbuja.textContent = txt; per.burbuja.hidden = false; per.nodo.classList.add("habla");
+    per.burbuja.innerHTML = window.MITOPIA_CLASICA.calcomanias.enTexto(txt); per.burbuja.hidden = false; per.nodo.classList.add("habla");
     clearTimeout(per.tb); per.tb = setTimeout(function () { per.burbuja.hidden = true; per.nodo.classList.remove("habla"); }, 6000);
   }
   function tarjeta(id, d, soyYo) {
     var t = el("div", "plz-per" + (soyYo ? " yo" : "")); t.dataset.id = id;
     var bu = el("div", "plz-bur"); bu.hidden = true; t.appendChild(bu);
     var im = el("img"); im.alt = ""; im.width = 96; im.height = 96; im.src = HUEVO; t.appendChild(im);
-    if (d.id && !soyYo) { var pa = el("a", "plz-nom", d.n); pa.href = "jugadores.html?j=" + d.id; pa.title = "Ver el perfil de " + d.n; t.appendChild(pa); } else t.appendChild(el("b", null, d.n));
+    t.appendChild(d.id && !soyYo ? nombreConTarjeta(d.n, d.id) : el("b", null, d.n));
     t.appendChild(el("small", null, (d.p ? d.p.name + " · " : "") + "Nivel " + d.l));
     if (soyYo) t.appendChild(el("span", "etiq", "tú"));
     else {
@@ -226,7 +228,7 @@
     var ah = Date.now(); p.rafaga = p.rafaga.filter(function (x) { return ah - x < 10000; }); p.rafaga.push(ah);
     if (!m.viejo && p.rafaga.length > 6) { if (!p.sil) { p.sil = true; p.nodo.classList.add("sil"); linea("sis", null, p.n + " escribía demasiado rápido y quedó en silencio."); } return; }
     if (p.sil) return;
-    if (m.t === "msg") { var x = limpiaTexto(m.x); if (x) { linea(m.viejo ? "antes" : "", p.n, x); if (!m.viejo) burbuja(p, x); } }
+    if (m.t === "msg") { var x = limpiaTexto(m.x); if (x) { linea(m.viejo ? "antes" : "", p.n, x, p.id); if (!m.viejo) burbuja(p, x); } }
     else if (m.t === "gesto" && Object.prototype.hasOwnProperty.call(GESTOS, m.g)) {
       var a = m.a === YO ? "ti" : (personas[m.a] || {}).n; if (!a) return;
       linea("ges" + (m.a === YO ? " ami" : ""), null, GESTOS[m.g][0] + " " + p.n + " " + (m.a === YO ? GESTOS[m.g][4] : GESTOS[m.g][2] + " " + a) + "."); burbuja(p, GESTOS[m.g][0]);

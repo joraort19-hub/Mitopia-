@@ -54,9 +54,11 @@ import { pintaElVinculo } from './mitpet/vinculo.js';
 import { pintaColeccion } from './mundo/coleccion.js';
 import { pintaEncargos } from './mundo/encargos.js';
 import { pintaHallazgos } from './mundo/hallazgos.js';
-import { pintaArbol, pintaElDiaEnElCentro, pintaMirador } from './mundo/isla.js';
+import { acomodaElArbolNuevo } from './mundo/arbol-por-dentro.js';
+import { pintaArbol, pintaElDiaEnElCentro } from './mundo/isla.js';
 import { ponElCieloDeHoy } from './mundo/cielo-de-hoy.js';
 import { ambientaLaTierra } from './mundo/mapas.js';
+import { pintaMirador } from './mundo/mirador.js';
 import { pintaMisterio } from './mundo/misterio.js';
 import { ponLaMarcaDelTesoro } from './mundo/tesoro-enterrado.js';
 import { ponElSecretoDelDia } from './mundo/tierras.js';
@@ -101,10 +103,12 @@ import { pintaCalculadora, pintaElSalon, pintaLosRetratosDelSalon, pintaRecords 
 import { pintaLasReliquias } from './paginas/reliquias.js';
 import { pintaCasa, pintaVecinos, pintaVisitas } from './paginas/vecinos.js';
 import { pintaPortada } from './portada/portada.js';
+import { pintaAlPersonaje } from './viajeros/personajes.js';
+import { ponElRetratoDeFamilia } from './viajeros/retrato-de-familia.js';
 
 export const PAGINAS = {
   portada: [pintaPortada],
-  criaturas: [pintaCriaturas],
+  criaturas: [pintaCriaturas, ponElRetratoDeFamilia],
   adoptar: [pintaAdoptar],
   mochila: [pintaMochila, pintaLaMochilaConFiltros],
   fuente: [pintaPiscina, pintaElAguaDeLaPiscina],
@@ -158,7 +162,7 @@ export const PAGINAS = {
   foto: [pintaFoto, ponLaPoseSentada, ponLasVistas],
   pinata: [pintaPinata],
   casa: [pintaCasa],
-  arbol: [pintaArbol],
+  arbol: [acomodaElArbolNuevo, pintaArbol],
   mirador: [pintaMirador],
   curiosidades: [pintaCuriosidades],
   biblioteca: [pintaBiblioteca],
@@ -200,5 +204,6 @@ export const EN_TODAS = [
   ponElCieloDeHoy,
   atiendeALaFamilia,
   pintaElMundoVivo,
+  pintaAlPersonaje,
   conectaElMundo,
 ];

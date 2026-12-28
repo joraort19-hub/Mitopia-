@@ -100,7 +100,7 @@
       var rs = r.data || []; cont.innerHTML = "";
       if (!rs.length) { cont.appendChild(el("p", "plz-nota", "No tienes regalos pendientes. Los regalos que te envíen aparecerán aquí.")); return; }
       var ul = el("ul", "jug-regalos");
-      rs.forEach(function (g) { var li = el("li"); var ic = el("span"); ic.innerHTML = ico(g.objeto, 36); li.appendChild(ic); li.appendChild(el("span", null, g.cantidad + " × " + nombreObjeto(g.objeto) + " de " + ((g.perfiles || {}).nick || "alguien") + (g.nota ? ": «" + N.amable(g.nota, 80) + "»" : ""))); ul.appendChild(li); });
+      rs.forEach(function (g) { var li = el("li"); var ic = el("span"); ic.innerHTML = ico(g.objeto, 36); li.appendChild(ic); var de = el("span", null, g.cantidad + " × " + nombreObjeto(g.objeto) + " de " + ((g.perfiles || {}).nick || "alguien")); if (g.nota) de.insertAdjacentHTML("beforeend", ": «" + window.MITOPIA_CLASICA.calcomanias.enTexto(N.amable(g.nota, 80)) + "»"); li.appendChild(de); ul.appendChild(li); });
       cont.appendChild(ul);
       var b = el("button", "btn", "Recibir " + (rs.length === 1 ? "el regalo" : "los " + rs.length + " regalos")); b.type = "button"; cont.appendChild(b);
       b.addEventListener("click", function () {
@@ -121,7 +121,7 @@
   /* ---------- perfil de otro jugador ---------- */
   function perfil(C, YO, id) {
     if (!/^[0-9a-f-]{36}$/i.test(id)) { raiz.appendChild(el("p", null, "Ese jugador no existe.")); return; }
-    C.from("perfiles").select("id,nick,nivel,criatura,criaturas,lema,visto,creado").eq("id", id).maybeSingle().then(oFalla(raiz, empieza)).then(function (r) {
+    C.from("perfiles").select("id,nick,nivel,criatura,criaturas,lema,visto,creado,tarjeta").eq("id", id).maybeSingle().then(oFalla(raiz, empieza)).then(function (r) {
       var p = r.data; if (!p) { caja("No encontré a ese jugador").appendChild(el("p", null, "Puede que haya cerrado su cuenta.")); return; }
       var soy = p.id === YO.id, enl = N.gente()[p.id];
       document.title = p.nick + " · Mitopía";
@@ -129,7 +129,8 @@
       var cab = caja(soy ? "Así te ven los demás" : "Perfil de " + p.nick), fila = el("div", "jug-perfil"); cab.appendChild(fila);
       var im = el("img"); im.alt = (p.criatura && p.criatura.name) || ""; im.width = 200; im.height = 200; N.retrato(p.criatura, im); fila.appendChild(im);
       var dd = el("div"); fila.appendChild(dd);
-      dd.appendChild(el("h3", null, p.nick)); dd.appendChild(el("p", null, "Nivel " + p.nivel + " · " + p.criaturas + (p.criaturas === 1 ? " Mitpet" : " Mitpets") + (p.criatura ? " · con " + p.criatura.name : "")));
+      var nom = el("h3", null, p.nick), tj = p.tarjeta || {}; nom.insertAdjacentHTML("afterbegin", window.MITOPIA_CLASICA.medallon(tj.avatar, 56, tj.marco));
+      dd.appendChild(nom); dd.appendChild(el("p", null, "Nivel " + p.nivel + " · " + p.criaturas + (p.criaturas === 1 ? " Mitpet" : " Mitpets") + (p.criatura ? " · con " + p.criatura.name : "")));
       dd.appendChild(el("p", "plz-nota", enl ? "🟢 En línea ahora: " + (enl.t || enl.p) : "Visto " + hace(p.visto) + " · en Mitopía desde el " + MITOPIA_VOZ.dia(p.creado)));
       if (p.lema) dd.appendChild(el("p", "jug-lema", "«" + N.amable(p.lema, 80) + "»"));
       if (soy) {
@@ -149,6 +150,7 @@
       var f = el("form", "plz-form"), i = el("input"); i.maxLength = 160; i.placeholder = soy ? "Escribe algo en tu muro" : "Déjale un mensaje amable a " + p.nick; i.setAttribute("aria-label", "Mensaje");
       var b = el("button", "btn", "Publicar"); b.type = "submit"; f.appendChild(i); f.appendChild(b); m.appendChild(f);
       N.respeta("silencio", f, [f], "Por ahora nadie puede escribir, pero puedes seguir jugando.");
+      window.MITOPIA_CLASICA.calcomanias.pon(f, i);
       f.addEventListener("submit", function (e) { e.preventDefault(); var t = N.amable(i.value, 160); if (!t) return; b.disabled = true; C.from("muro").insert({ para: p.id, texto: t }).then(function (x) { b.disabled = false; if (x.error) aviso(x.error.message, true); else { i.value = ""; carga(); } }); });
     }
     m.appendChild(lista);
@@ -157,7 +159,7 @@
         lista.innerHTML = "";
         (r.data || []).forEach(function (x) {
           var li = el("li"), im = el("img"); im.alt = ""; im.width = 40; im.height = 40; N.retrato((x.perfiles || {}).criatura, im); li.appendChild(im);
-          var tx = el("div"), a = el("a", null, (x.perfiles || {}).nick || "Jugador"); a.href = "jugadores.html?j=" + x.de; tx.appendChild(a); tx.appendChild(el("time", null, " · " + hace(x.creado))); tx.appendChild(el("p", null, N.amable(x.texto, 160))); li.appendChild(tx);
+          var tx = el("div"), a = el("a", null, (x.perfiles || {}).nick || "Jugador"); a.href = "jugadores.html?j=" + x.de; tx.appendChild(a); tx.appendChild(el("time", null, " · " + hace(x.creado))); var dice = el("p"); dice.innerHTML = window.MITOPIA_CLASICA.calcomanias.enTexto(N.amable(x.texto, 160)); tx.appendChild(dice); li.appendChild(tx);
           if (soy || x.de === YO.id) { var bo = el("button", "jug-borrar", "Borrar"); bo.type = "button"; bo.addEventListener("click", function () { C.from("muro").delete().eq("id", x.id).then(carga); }); li.appendChild(bo); }
           lista.appendChild(li);
         });
@@ -185,6 +187,7 @@
     N.respeta("silencio", f, [nt], "Los regalos sí se pueden mandar, sin nota.");
     N.respeta("regalos", f, [f], "Los que ya te mandaron siguen en tu buzón.");
     N.respeta("congelado", f, [f], "");
+    window.MITOPIA_CLASICA.calcomanias.pon(f, nt, { soloEscribe: true });
     g.appendChild(el("p", "plz-nota", "El objeto sale de tu partida guardada en la nube (el servidor revisa que lo tengas) y le llega a " + p.nick + " a su buzón. Máximo 15 regalos al día."));
     f.addEventListener("submit", function (e) {
       e.preventDefault(); var k = s.value, n = Math.max(1, Math.min(5, +cn.value || 1)), d2 = window.MITOPIA_CLASICA.lee(L.uid);

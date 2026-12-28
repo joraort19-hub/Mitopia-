@@ -1,4 +1,6 @@
 /* Comidas, pinceles y accesorios: qué son, cuánto valen, darlos y quitarlos. */
+import { COMIDAS_ESPECIALES } from '../mitpet/cuidados.js';
+import { dibujoNuevo } from '../nucleo/dibujos.js';
 import { escapa } from '../nucleo/dom.js';
 import { DATOS } from '../nucleo/pagina.js';
 import { partida } from './partida.js';
@@ -41,6 +43,10 @@ export function valorDe(clave) {
   return mas && tesorosEjemplares(id) === 1 ? Math.round((valor * (100 + mas)) / 10000) * 100 : valor;
 }
 
+/* El dibujo grande de un objeto de colección. */
+const archivoDe = id => `img/objetos/arte/${id}.webp`;
+
+/* Un objeto en chico: su casilla en la hoja de dibujos o, si JROV aprobó uno nuevo, ese. */
 export function icono(tipo, id, ancho) {
   const hoja = DATOS.hojas && DATOS.hojas[tipo];
   const objeto = (tipo === 'acc' ? DATOS.acc || {} : DATOS[tipo] || {})[id];
@@ -48,23 +54,30 @@ export function icono(tipo, id, ancho) {
     return `<span class="ico" style="width:${ancho || 48}px;height:${ancho || 48}px"></span>`;
   }
   ancho = ancho || 48;
+  const caja = `<span class="ico" role="img" aria-label="${escapa(objeto[0])}" data-de="${tipo}:${escapa(id)}" style="width:${ancho}px;height:${ancho}px;`;
+  const nuevo = tipo === 'acc' && dibujoNuevo(archivoDe(id));
+  if (nuevo) {
+    return `${caja}background:url(${nuevo}) center/contain no-repeat"></span>`;
+  }
   const cuantos = objeto.length;
   const suHoja = objeto[cuantos - 3];
   const columna = objeto[cuantos - 2];
   const fila = objeto[cuantos - 1];
-  return `<span class="ico" role="img" aria-label="${escapa(objeto[0])}" style="width:${ancho}px;height:${ancho}px;background-image:url(img/objetos/${hoja.pre}-${suHoja}.webp);background-size:${hoja.cols * ancho}px auto;background-position:-${columna * ancho}px -${fila * ancho}px"></span>`;
+  return `${caja}background-image:url(img/objetos/${hoja.pre}-${suHoja}.webp);background-size:${hoja.cols * ancho}px auto;background-position:-${columna * ancho}px -${fila * ancho}px"></span>`;
 }
 
 /* Un objeto de colección mirado de cerca: su dibujo grande y, detrás, la luz que lo rodea si la tiene. */
 export function dibujoDeCerca(id, lado) {
-  if (!CON_DIBUJO_PROPIO[id]) {
+  const nuevo = dibujoNuevo(archivoDe(id));
+  if (!CON_DIBUJO_PROPIO[id] && !nuevo) {
     return icono('acc', id, lado);
   }
-  const [izquierda, arriba, ancho, alto] = RESPLANDORES[id] || [];
+  /* la luz se pintó con la silueta del dibujo de antes: con uno nuevo no coincide */
+  const [izquierda, arriba, ancho, alto] = (!nuevo && RESPLANDORES[id]) || [];
   const luz = ancho
     ? `<img class="luz" src="img/objetos/fx/${id}.webp" alt="" style="left:${izquierda}%;top:${arriba}%;width:${ancho}%;height:${alto}%">`
     : '';
-  return `<span class="de-cerca${luz ? ' con-luz' : ''}" style="--lado:${lado}px"><span>${luz}<img src="img/objetos/arte/${id}.webp" alt="${escapa(DATOS.acc[id][0])}"></span></span>`;
+  return `<span class="de-cerca${luz ? ' con-luz' : ''}" style="--lado:${lado}px"><span>${luz}<img src="${archivoDe(id)}" alt="${escapa(DATOS.acc[id][0])}"></span></span>`;
 }
 
 export function iconoDe(cosa, ancho) {
@@ -158,6 +171,16 @@ export function pedazoDe(clave) {
     }
   }
   return null;
+}
+
+/* { nombre, nivel (0 a 4), clase } de lo que tiene rareza: todos los accesorios, los pedazos de platillo gigante y los
+   manjares de leyenda. Las demás comidas y los pinceles no tienen: null. */
+export function rarezaDe(tipo, id) {
+  const pedazo = tipo === 'com' ? pedazoDe(id) : null;
+  const nombre = tipo === 'acc' ? DATOS.acc[id][3] : COMIDAS_ESPECIALES[id] ? 'Ultra legendario' : '';
+  if (!pedazo && !nombre) return null;
+  const nivel = pedazo ? pedazo.tier : nivelPorNombre(nombre);
+  return { nombre: pedazo ? RAREZAS[nivel] : nombre, nivel, clase: `rz${nivel}` };
 }
 
 export function nivelPorNombre(nombre) {

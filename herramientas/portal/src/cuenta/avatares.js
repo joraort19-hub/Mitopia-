@@ -1,4 +1,5 @@
 /* Los avatares: cuáles hay, cómo se gana cada uno, cuál lleva la cuenta y dónde se ve. */
+import { conMarco, laSeccionDeMarcos } from './marcos.js';
 import { LOGROS, logrosNuevos } from './progreso.js';
 import { cuentaId } from './sesion.js';
 import AVATARES from '../datos/avatares.json' with { type: 'json' };
@@ -9,6 +10,7 @@ import { DATOS, paginaDeTierra, TIERRAS } from '../nucleo/pagina.js';
 import { ventana } from '../nucleo/ventanas.js';
 import { cuantasEstampas } from '../paginas/misiones.js';
 import { partida } from '../partida/partida.js';
+import { atiendeElAlbumDePersonajes, laSeccionDePersonajes } from '../viajeros/personajes.js';
 
 const cuantos = tabla => Object.keys(tabla || {}).length;
 
@@ -131,12 +133,23 @@ export function avatarElegido() {
   return cuentaId ? avatarPorId(partida.clasico.avatar) : undefined;
 }
 
-/** El círculo con un avatar, para ponerlo junto a un nombre. */
-export function medallonDeAvatar(id, lado) {
+/** El círculo con un avatar y su marco (si trae), para ponerlo junto a un nombre. */
+export function medallonDeAvatar(id, lado, marco = '') {
   const avatar = avatarPorId(id);
   return avatar
-    ? `<span class="avatar" style="width:${lado}px;height:${lado}px">${dibujoDeAvatar(avatar, lado)}</span>`
+    ? conMarco(
+        `<span class="avatar" style="width:${lado}px;height:${lado}px">${dibujoDeAvatar(avatar, lado)}</span>`,
+        marco,
+      )
     : '';
+}
+
+/* El retrato de quien juega, elija avatar o no: el del Mitpet se toma de la barra de arriba, que ya lo pintó. */
+function miRetrato(lado) {
+  const elegido = avatarElegido();
+  if (elegido) return medallonDeAvatar(elegido.id, lado);
+  const deLaBarra = busca('#jugador .avatar');
+  return `<span class="avatar" style="width:${lado}px;height:${lado}px">${deLaBarra ? deLaBarra.innerHTML : ''}</span>`;
 }
 
 export function cambiaElAvatar(datos) {
@@ -186,7 +199,7 @@ function cabeceraDeAvatares() {
   const elegido = avatarElegido();
   const { length: total } = todosLosAvatares();
   const tengo = todosLosAvatares().filter(loTiene).length;
-  return `<section class="av-mio" aria-label="Tu avatar"><span class="av-aro">${elegido ? medallonDeAvatar(elegido.id, 132) : `<span class="avatar" style="width:132px;height:132px">${busca('#jugador .avatar') ? busca('#jugador .avatar').innerHTML : ''}</span>`}</span><div><h2>${elegido ? escapa(elegido.nombre) : 'El retrato de tu Mitpet'}</h2><p>Tienes <b>${tengo}</b> de ${total} avatares.</p>${barraDeAvance(tengo, total)}${elegido ? `<p><a class="btn gris chico" href="${direccionPara('')}">Usar el retrato de mi Mitpet</a></p>` : ''}</div></section>`;
+  return `<section class="av-mio" aria-label="Tu avatar"><span class="av-aro">${conMarco(miRetrato(132), partida.clasico.marco)}</span><div><h2>${elegido ? escapa(elegido.nombre) : 'El retrato de tu Mitpet'}</h2><p>Tienes <b>${tengo}</b> de ${total} avatares.</p>${barraDeAvance(tengo, total)}${elegido ? `<p><a class="btn gris chico" href="${direccionPara('')}">Usar el retrato de mi Mitpet</a></p>` : ''}</div></section>`;
 }
 
 function cuadroDeLaGaleria(obra) {
@@ -244,7 +257,7 @@ function ensenaLaObra(id) {
 export function pintaAvatares() {
   const zona = busca('#avatares-dyn');
   if (!zona) return;
-  zona.innerHTML = `${cabeceraDeAvatares()}<section class="av-galeria"><h2>Galería de autor</h2><p>Doce obras originales, cada una hecha con otra técnica. Toca un cuadro para verlo de cerca.</p><ul>${todosLosAvatares()
+  zona.innerHTML = `${cabeceraDeAvatares()}${laSeccionDeMarcos(miRetrato(76))}<section class="av-galeria"><h2>Galería de autor</h2><p>Doce obras originales, cada una hecha con otra técnica. Toca un cuadro para verlo de cerca.</p><ul>${todosLosAvatares()
     .filter(avatar => avatar.clase === 'obra')
     .map(cuadroDeLaGaleria)
     .join(
@@ -254,11 +267,14 @@ export function pintaAvatares() {
   )
     .filter(tierra => tierra === 'bienvenida' || (DATOS.tierras || {})[tierra])
     .map(retratosDe)
-    .join('')}</div></section><section class="av-logros"><h2>Por tus logros</h2><ul>${todosLosAvatares()
+    .join(
+      '',
+    )}</div></section>${laSeccionDePersonajes()}<section class="av-logros"><h2>Por tus logros</h2><ul>${todosLosAvatares()
     .filter(avatar => avatar.clase === 'logro')
     .map(avatarDeLogro)
     .join('')}</ul></section>`;
   todos('.av-marco', zona).forEach(marco => {
     marco.addEventListener('click', () => ensenaLaObra(marco.dataset.obra));
   });
+  atiendeElAlbumDePersonajes(zona);
 }

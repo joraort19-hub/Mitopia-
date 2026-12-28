@@ -1,11 +1,12 @@
 /* Cómo se ven los objetos en tiendas y estantes: su tarjeta, su rareza, su insignia y su etiqueta. */
+import { atiendeLasLupas, ponLasLupas } from './lupa.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { piezasEnVenta, surtido } from './surtido.js';
-import { busca, escapa, signo, todos } from '../nucleo/dom.js';
+import { busca, escapa, todos } from '../nucleo/dom.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
 import { CUAL, DATOS, nombreDeRango, PAGINA } from '../nucleo/pagina.js';
 import { claveDelDia, enHorasYMinutos, faltaParaElTurno } from '../nucleo/tiempo.js';
-import { ventana, ventanaDeCerca } from '../nucleo/ventanas.js';
+import { ventana } from '../nucleo/ventanas.js';
 import { icono, nivelPorNombre } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
 
@@ -13,7 +14,7 @@ export function preparaLasTarjetas() {
   todos('.tarjeta.comprable').forEach(preparaLaTarjeta);
   atiendeLosClicsDeLasTarjetas();
   diCuandoSeReabastece();
-  todos('.tarjeta[data-t][data-id]').forEach(ponLaLupa);
+  ponLasLupas();
   llenaElEstante();
 }
 
@@ -131,9 +132,10 @@ function iconoDeTarjeta(tarjeta, ancho) {
 }
 
 function atiendeLosClicsDeLasTarjetas() {
+  atiendeLasLupas();
   document.addEventListener('click', evento => {
     const cercano = evento.target.closest && evento.target.closest('.tarjeta.comprable');
-    if (cercano && cercano.__go) {
+    if (cercano && cercano.__go && !evento.target.closest('[data-lupa]')) {
       cercano.__go();
     }
   });
@@ -248,22 +250,6 @@ function diCuandoSeReabastece() {
   }
   actualiza();
   setInterval(actualiza, 30000);
-}
-
-function ponLaLupa(elemento) {
-  const boton = document.createElement('button');
-  boton.type = 'button';
-  boton.className = 'ver';
-  boton.setAttribute('aria-label', `Ver de cerca ${elemento.dataset.n || ''}`);
-  boton.innerHTML = signo('lupa');
-  boton.addEventListener('click', evento => {
-    evento.stopPropagation();
-    ventanaDeCerca(elemento.dataset.t, elemento.dataset.id);
-  });
-  boton.addEventListener('keydown', evento => {
-    evento.stopPropagation();
-  });
-  elemento.appendChild(boton);
 }
 
 function llenaElEstante() {

@@ -1,0 +1,35 @@
+/* La lupa de coleccionista. La mesa enseña el dibujo entero; el vidrio repite la mesa, más grande, y se mueve con el dedo.
+   Fuente: herramientas/viajeros/recursos/lupa.css */
+.lupa .dlg-caja{width:min(760px,100%)}
+.lupa .dlg-cuerpo{padding:14px 16px;text-align:left}
+.lupa .dlg-cuerpo>p:empty{display:none}
+.lupa-hueco{display:grid;gap:14px}
+.lupa-vista{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.lupa-mesa{position:relative;flex:0 1 332px;aspect-ratio:1;min-width:0;border-radius:18px;border:3px solid #3b2416;overflow:hidden;touch-action:none;cursor:none;user-select:none;-webkit-user-select:none;--luz:#fff6d4}
+.lupa-mesa,.lupa-dentro{background:radial-gradient(circle at 50% 44%,#fff 0 22%,var(--luz) 70%),#fff}
+.lupa-mesa[data-rz="1"]{--luz:#d8f3dc}
+.lupa-mesa[data-rz="2"]{--luz:#d6e8ff}
+.lupa-mesa[data-rz="3"]{--luz:#ecdcff}
+.lupa-mesa[data-rz="4"]{--luz:#ffe3a3}
+.lupa-mesa:focus-visible{outline:3px solid #ffb703;outline-offset:3px}
+.lupa-pieza{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.lupa-pieza svg{display:block;width:92%;height:92%}
+.lupa-pieza .ico{filter:drop-shadow(3px 5px 0 #3b24161f)}
+.lupa-vidrio{position:absolute;left:0;top:0;width:128px;height:128px;border-radius:50%;pointer-events:none;will-change:transform}
+.lupa-vidrio:before{content:"";position:absolute;left:87%;top:80%;width:62px;height:17px;border-radius:9px;background:linear-gradient(#b9743a,#7a4420);border:2px solid #3b2416;transform:rotate(45deg);transform-origin:0 50%}
+.lupa-vidrio:after{content:"";position:absolute;inset:0;border-radius:50%;border:7px solid #e8b04b;box-shadow:0 0 0 2px #3b2416,inset 0 0 0 2px #3b2416,inset 5px 6px 9px #fff6,0 7px 12px #0004}
+.lupa-dentro{position:absolute;left:0;top:0;transform-origin:0 0}
+.lupa-lente{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.lupa-ir{flex:none;width:40px;height:44px;padding:0 0 4px;border-radius:12px;font:700 1.7rem/1 var(--red)}
+.lupa-ficha h3{margin:0 0 4px;font:600 1.02rem var(--red);color:var(--borde)}
+.lupa-historia{min-height:3em;margin:0 0 12px;font:1.02rem/1.5 var(--comic)}
+.lupa-ficha dl{margin:0;display:grid;gap:0;font-size:.93rem}
+.lupa-ficha dl>div{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--borde2)}
+.lupa-ficha dt{font-weight:700;opacity:.75}
+.lupa-ficha dd{margin:0;overflow-wrap:anywhere}
+.lupa-color{display:inline-block;width:44px;height:16px;border-radius:8px;border:2px solid #3b2416;vertical-align:-3px}
+/* El botón va arriba, como en las tiendas: abajo tapaba el texto de la tarjeta. */
+.tarjeta>.ver[data-lupa]{top:4px;bottom:auto}
+@media(min-width:660px){.lupa-hueco{grid-template-columns:minmax(0,424px) minmax(0,1fr);align-items:start;gap:20px}}
+@media(max-width:659px){.lupa-mesa{flex-basis:300px}.lupa-ir{width:34px}}
+html.noche .lupa-mesa,html.noche .lupa-dentro{background:radial-gradient(circle at 50% 44%,#fff 0 22%,var(--luz) 70%),#fff}

@@ -277,10 +277,10 @@ export const TITULOS_POR_NIVEL = [
   [16, 'Leyenda de Mitopía'],
 ];
 
-export function tituloDeNivel() {
+export function tituloDeNivel(nivel = partida.level) {
   let texto = 'Aprendiz';
   TITULOS_POR_NIVEL.forEach(titulo => {
-    if (partida.level >= titulo[0]) {
+    if (nivel >= titulo[0]) {
       texto = titulo[1];
     }
   });

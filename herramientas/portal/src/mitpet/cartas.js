@@ -1,7 +1,8 @@
 /* Las cartas que el Mitpet te escribe cuando tardas en volver. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { ponLosBrillos } from '../mundo/hallazgos.js';
-import { busca, escapa, signo } from '../nucleo/dom.js';
+import { muestraLosAvisos } from '../nucleo/avisos.js';
+import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { azarDe } from '../nucleo/numeros.js';
 import { conLugar, consulta, DATOS, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia, HORA } from '../nucleo/tiempo.js';
@@ -9,8 +10,10 @@ import { ventana } from '../nucleo/ventanas.js';
 import { guardaEnLaMochila } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
 import { especieDeHoy } from '../partida/retirados.js';
+import { hojaDeCalcomanias, laCalcomania } from '../viajeros/calcomanias.js';
+import { personajePorId } from '../viajeros/personajes.js';
 import { estaDeViaje } from './expediciones.js';
-import { gustosDe, vida } from './vinculo.js';
+import { gustosDe, sumaVinculo, vida } from './vinculo.js';
 
 /* ---------- cartas ---------- */
 const FRASES_DE_CARTA = {
@@ -80,12 +83,41 @@ function regaloDeLaCarta(carta) {
   }
 }
 
+const VINCULO_POR_RESPONDER = 3;
+
+/* La calcomanía que le respondiste, pegada en la hoja, y lo que hizo tu Mitpet con ella. */
+function tuRespuesta(carta, indice) {
+  const de = personajePorId(carta.calco);
+  return de
+    ? `<p class="carta-calco">${laCalcomania(de.id, 72)}<span>${escapa(carta.de)} guardó tu calcomanía de ${escapa(de.nombre)} y la enseña a todo el mundo.</span></p>`
+    : `<p class="carta-calco"><button type="button" class="btn chico azul" data-responde="${indice}">Responder con una calcomanía</button></p>`;
+}
+
+/** Pone a trabajar los botones de responder de la caja de cartas. */
+export function atiendeLasCartas() {
+  todos('.cartas237 [data-responde]').forEach(boton => {
+    boton.addEventListener('click', () => {
+      const carta = vida().cartas[boton.dataset.responde];
+      const hoja = hojaDeCalcomanias(({ id }) => {
+        const mitpet = partida.pets.find(({ name }) => name === carta.de);
+        const avisos = [];
+        carta.calco = id;
+        if (mitpet) sumaVinculo(mitpet, VINCULO_POR_RESPONDER, avisos);
+        guardaLaPartida();
+        hoja.outerHTML = tuRespuesta(carta);
+        muestraLosAvisos();
+      });
+      boton.parentNode.replaceWith(hoja);
+    });
+  });
+}
+
 export function cajaDeCartas() {
   const suVida = vida();
   if (!suVida.cartas.length) {
     return `<div class="caja cartas237"><h2>${signo('pluma')} Cartas de tus Mitpets</h2><div class="in"><p class="nota">Cuando vuelvas después de un día o más, uno de tus Mitpets te dejará una carta.</p></div></div>`;
   }
-  return `<div class="caja cartas237"><h2>${signo('pluma')} Cartas de tus Mitpets</h2><div class="in">${suVida.cartas.map((carta, indice) => `<details${indice ? '' : ' open'}><summary><b>${escapa(carta.de)}</b> · ${MITOPIA_VOZ.dia(carta.d)}</summary><p class="carta237${carta.per === 'juguetona' ? ' carta282' : ''}">${escapa(carta.txt)}<br><small>Regalo: ${escapa(regaloDeLaCarta(carta))}</small></p></details>`).join('')}</div></div>`;
+  return `<div class="caja cartas237"><h2>${signo('pluma')} Cartas de tus Mitpets</h2><div class="in">${suVida.cartas.map((carta, indice) => `<details${indice ? '' : ' open'}><summary><b>${escapa(carta.de)}</b> · ${MITOPIA_VOZ.dia(carta.d)}</summary><p class="carta237${carta.per === 'juguetona' ? ' carta282' : ''}">${escapa(carta.txt)}<br><small>Regalo: ${escapa(regaloDeLaCarta(carta))}</small></p>${tuRespuesta(carta, indice)}</details>`).join('')}</div></div>`;
 }
 
 function ensenaLaCarta() {
@@ -107,7 +139,7 @@ function ensenaLaCarta() {
     texto: `${carta.txt} Regalo: ${regaloDeLaCarta(carta)}.`,
     botones: [
       {
-        txt: 'Ver mis cartas',
+        txt: 'Responderle',
         cls: 'azul',
         href: 'criatura.html',
       },

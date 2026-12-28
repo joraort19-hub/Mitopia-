@@ -1,0 +1,5 @@
+{
+ "version": "28.4",
+ "noticias_en_la_portada": 3,
+ "al_manifiesto": ["historias.js", "img/marcos/*.svg", "img/personajes/*.webp", "img/foto/familia-*.svg", "img/mirador/*.svg"]
+}

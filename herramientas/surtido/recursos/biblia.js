@@ -384,7 +384,7 @@
       const tierra = tipo === 'acc' ? base.pieza(id).tierra : reglas.tierrasDe(`${tipo}:${id}`)[0];
       const grupo = reglas.grupos(tipo).find(({ ids }) => ids.includes(id)), delGrupo = deLosProductos(tipo, grupo.clave);
       ponElTitulo(nombre, PRODUCTOS[tipo], [[grupo.nombre, delGrupo]]);
-      return `<article class="caja bib-ficha"><div class="bib-dibujo">${portal.dibujo(tipo, id, 144)}</div><div><h2>Qué es</h2><p>${escapa(queEs(tipo, id))}</p>
+      return `<article class="caja bib-ficha"><div class="bib-dibujo">${portal.dibujo(tipo, id, 144)}<button type="button" class="btn chico" data-lupa="${tipo}:${escapa(id)}">${ic('lupa')} Verlo de cerca</button></div><div><h2>Qué es</h2><p>${escapa(queEs(tipo, id))}</p>
         <p class="bib-datos">${rareza ? `<span class="rz ${rareza.clase}">${escapa(rareza.nombre)}</span>` : ''}${tierra ? linkDeTierra(tierra) : ''}</p>
         ${frase ? `<p class="bib-frase">«${escapa(frase)}»</p>` : ''}</div></article>` +
         caja('Para qué sirve', paraQueSirve(tipo, id)) + caja('Quién lo vende', quienLoVende(tipo, id)) +

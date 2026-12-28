@@ -12,7 +12,7 @@
     if (!activo || !MUNDO) return Promise.resolve();
     if (!fresco && MUNDO.edad() < CADA_MINUTO) { ponElMundo(); return Promise.resolve(); }
     if (!preguntando) {
-      preguntando = consulta("mundo_vigente").then(MUNDO.guarda).catch(function () { /* sin conexión vale lo último que llegó */ })
+      preguntando = consulta("mundo_vigente").then(function (m) { MUNDO.guarda(m, URL_); }).catch(function () { /* sin conexión vale lo último que llegó */ })
         .then(function () { preguntando = null; ponElMundo(); });
     }
     return preguntando;

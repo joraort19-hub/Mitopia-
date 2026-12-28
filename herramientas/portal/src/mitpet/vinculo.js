@@ -2,7 +2,7 @@
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { regala } from '../economia/libro.js';
-import { cajaDeCartas } from './cartas.js';
+import { atiendeLasCartas, cajaDeCartas } from './cartas.js';
 import { VIAJES } from './expediciones.js';
 import { cualMitpet } from './fichas.js';
 import { avisaJunto } from '../nucleo/avisos.js';
@@ -190,6 +190,7 @@ export function pintaElVinculo() {
     criaturaDyn.insertAdjacentHTML('beforeend', html + cajaDelVinculo(mitpet));
   }
   criaturaDyn.insertAdjacentHTML('beforeend', cajaDeCartas());
+  atiendeLasCartas();
 }
 
 export function gustosDelMitpet(clave) {

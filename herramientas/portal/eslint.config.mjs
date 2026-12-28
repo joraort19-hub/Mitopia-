@@ -9,6 +9,7 @@ const DEL_NAVEGADOR = [
   'DOMParser',
   'DecompressionStream',
   'Event',
+  'File',
   'FileReader',
   'HTMLElement',
   'Image',

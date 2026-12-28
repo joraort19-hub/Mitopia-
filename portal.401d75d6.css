@@ -503,7 +503,7 @@ html.noche .migas a,html.noche .migas span{background:#2c2850;border-color:#4a45
  /* 79 · tablas que se vuelven fichas */
  table.fichas,table.fichas tbody,table.fichas tr{display:block;width:auto}
  table.fichas tr{display:grid;grid-template-columns:48px 1fr auto;gap:2px 8px;align-items:center;padding:8px;border-bottom:1px dashed var(--borde2)}
- table.fichas td{display:block;border:0;padding:0}table.fichas td:nth-child(4){grid-column:2/4;font-size:.82rem}
+ table.fichas td{display:block;border:0;padding:0;background:none!important}html.noche table.tabla.fichas{background:var(--papel)}table.fichas td:nth-child(4){grid-column:2/4;font-size:.82rem}
 }
 /* --- 68 · tabletas: dos columnas reales --- */
 @media (min-width:700px) and (max-width:1023px){.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.dos>.caja{margin:0 0 16px}}
@@ -1419,7 +1419,7 @@ body:not([data-pagina=juego]) :is(.btn,button,.pl-b):active{transform:translateY
 .mas240 .ic{font-size:28px}
 .mas240 span{font-size:.86em;opacity:.8}
 .fama240 td{vertical-align:middle}
-.dorada240{background:#fff3c4;font-weight:700}
+.dorada240{background:#fff3c4;font-weight:700}html.noche .dorada240{background:#4a3a12}
 .cal240{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
 .cal240 li{border:2px solid rgba(60,40,120,.15);border-radius:12px;padding:8px 10px;background:#fffdf9}
 .cal240 li.ahora{border-color:#e85d9b;background:#fff1f7}
@@ -3036,3 +3036,229 @@ html.con-secreto main .escena22{padding-bottom:64px;background:linear-gradient(#
 
 @media (max-width:820px){.jugador .avatar{width:46px;height:46px}}
 /* fin acomodo */
+/* lupa */
+/* La lupa de coleccionista. La mesa enseña el dibujo entero; el vidrio repite la mesa, más grande, y se mueve con el dedo.
+   Fuente: herramientas/viajeros/recursos/lupa.css */
+.lupa .dlg-caja{width:min(760px,100%)}
+.lupa .dlg-cuerpo{padding:14px 16px;text-align:left}
+.lupa .dlg-cuerpo>p:empty{display:none}
+.lupa-hueco{display:grid;gap:14px}
+.lupa-vista{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.lupa-mesa{position:relative;flex:0 1 332px;aspect-ratio:1;min-width:0;border-radius:18px;border:3px solid #3b2416;overflow:hidden;touch-action:none;cursor:none;user-select:none;-webkit-user-select:none;--luz:#fff6d4}
+.lupa-mesa,.lupa-dentro{background:radial-gradient(circle at 50% 44%,#fff 0 22%,var(--luz) 70%),#fff}
+.lupa-mesa[data-rz="1"]{--luz:#d8f3dc}
+.lupa-mesa[data-rz="2"]{--luz:#d6e8ff}
+.lupa-mesa[data-rz="3"]{--luz:#ecdcff}
+.lupa-mesa[data-rz="4"]{--luz:#ffe3a3}
+.lupa-mesa:focus-visible{outline:3px solid #ffb703;outline-offset:3px}
+.lupa-pieza{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.lupa-pieza svg{display:block;width:92%;height:92%}
+.lupa-pieza .ico{filter:drop-shadow(3px 5px 0 #3b24161f)}
+.lupa-vidrio{position:absolute;left:0;top:0;width:128px;height:128px;border-radius:50%;pointer-events:none;will-change:transform}
+.lupa-vidrio:before{content:"";position:absolute;left:87%;top:80%;width:62px;height:17px;border-radius:9px;background:linear-gradient(#b9743a,#7a4420);border:2px solid #3b2416;transform:rotate(45deg);transform-origin:0 50%}
+.lupa-vidrio:after{content:"";position:absolute;inset:0;border-radius:50%;border:7px solid #e8b04b;box-shadow:0 0 0 2px #3b2416,inset 0 0 0 2px #3b2416,inset 5px 6px 9px #fff6,0 7px 12px #0004}
+.lupa-dentro{position:absolute;left:0;top:0;transform-origin:0 0}
+.lupa-lente{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.lupa-ir{flex:none;width:40px;height:44px;padding:0 0 4px;border-radius:12px;font:700 1.7rem/1 var(--red)}
+.lupa-ficha h3{margin:0 0 4px;font:600 1.02rem var(--red);color:var(--borde)}
+.lupa-historia{min-height:3em;margin:0 0 12px;font:1.02rem/1.5 var(--comic)}
+.lupa-ficha dl{margin:0;display:grid;gap:0;font-size:.93rem}
+.lupa-ficha dl>div{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--borde2)}
+.lupa-ficha dt{font-weight:700;opacity:.75}
+.lupa-ficha dd{margin:0;overflow-wrap:anywhere}
+.lupa-color{display:inline-block;width:44px;height:16px;border-radius:8px;border:2px solid #3b2416;vertical-align:-3px}
+/* El botón va arriba, como en las tiendas: abajo tapaba el texto de la tarjeta. */
+.tarjeta>.ver[data-lupa]{top:4px;bottom:auto}
+@media(min-width:660px){.lupa-hueco{grid-template-columns:minmax(0,424px) minmax(0,1fr);align-items:start;gap:20px}}
+@media(max-width:659px){.lupa-mesa{flex-basis:300px}.lupa-ir{width:34px}}
+html.noche .lupa-mesa,html.noche .lupa-dentro{background:radial-gradient(circle at 50% 44%,#fff 0 22%,var(--luz) 70%),#fff}
+/* fin lupa */
+/* marcos */
+/* Los marcos de avatar. El SVG mide 1.528 veces el retrato y queda centrado encima; no recibe toques.
+   Fuente: herramientas/viajeros/recursos/marcos.css */
+.con-marco{position:relative;display:inline-block;flex:none;vertical-align:middle;line-height:0}
+.con-marco .avatar{border-color:#fff;box-shadow:none}
+.con-marco>.marco{position:absolute;left:50%;top:50%;width:152.8%;height:152.8%;max-width:none;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 1px 1px #0003)}
+.jugador .con-marco{margin:7px 9px}
+.jugador .con-marco .avatar{width:44px;height:44px}
+.pas-cab .con-marco{margin:12px 14px}
+.tabla .con-marco{margin:7px 10px 7px 8px}
+.av-aro:has(.con-marco){padding:0;background:none;box-shadow:none}
+.av-aro .con-marco{margin:34px}
+.av-marcos{margin:0 0 28px;scroll-margin-top:90px}
+.av-marcos h2{margin:0 0 6px;padding:0;border:0;background:none;text-align:center;font:700 var(--t5)/1.2 var(--red)}
+.av-marcos ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.av-marcos li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px;border-radius:16px;border:2px solid color-mix(in srgb,var(--borde2) 60%,transparent);background:color-mix(in srgb,var(--borde2) 14%,var(--papel));color:var(--texto);text-align:center}
+.av-marcos li.usado{border-color:#ffb703;background:color-mix(in srgb,#ffd23f 26%,var(--papel))}
+.av-marcos .con-marco{margin:20px 20px 22px}
+.av-marcos .con-marco .avatar{width:76px;height:76px}
+.av-marcos .por-ganar .con-marco .avatar{filter:grayscale(1) opacity(.35)}
+.av-marcos li b{font:600 1rem/1.2 var(--red)}
+.av-marcos li small{font-size:.86rem;line-height:1.3}
+.av-marcos li small a{color:inherit;font:inherit}
+.av-marcos .barra236{width:100%;margin-top:2px}
+.libro-abierto .con-marco{margin:12px 14px 12px 12px}
+@media(max-width:700px){
+.jugador .con-marco{margin:5px 7px}
+.jugador .con-marco .avatar{width:36px;height:36px}
+.av-aro .con-marco{margin:22px}
+.av-mio:has(.con-marco){gap:4px}
+.av-marcos ul{grid-template-columns:repeat(2,1fr);gap:10px}
+}
+/* fin marcos */
+/* tarjeta */
+/* La tarjeta de viajero: una postal de su tierra favorita con quien viaja, su Mitpet y sus medallas.
+   Fuente: herramientas/viajeros/recursos/tarjeta.css */
+.nombre-v{display:inline;min-height:0;margin:0;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;color:inherit;font:inherit;font-weight:700;text-align:inherit;text-shadow:none;text-decoration:underline dotted 1.5px;text-underline-offset:3px;cursor:pointer}
+.nombre-v:hover,.nombre-v:focus-visible{background:none;text-decoration-style:solid;transform:none;filter:none}
+.jugador .nombre-v{max-width:100%;overflow:hidden;text-overflow:ellipsis;text-decoration:none;vertical-align:bottom}
+.viajero .dlg-caja{width:min(460px,100%)}
+.viajero .dlg-cuerpo{padding:12px 14px 6px;text-align:left}
+.viajero .dlg-cuerpo>p:empty{display:none}
+.tv h3,.tv h4,.tv p{margin:0}
+.tv-postal{position:relative;padding:7px;background:#fffdf6;border-radius:6px;box-shadow:0 0 0 1px #d9c9a5,0 5px 14px #0003}
+.tv-postal>img{display:block;width:100%;height:auto;border-radius:3px}
+.tv-sello{position:absolute;right:14px;top:14px;display:grid;padding:5px;background:#fffdf6;outline:2px dotted #c9b68c;outline-offset:-2px;box-shadow:0 2px 5px #0004;transform:rotate(4deg)}
+.tv-sello .escudo{display:block}
+.tv-quien{position:relative;display:flex;align-items:flex-end;gap:14px;margin:-34px 0 12px 12px}
+.tv-quien .avatar{flex:none;border:4px solid #fff;box-shadow:0 3px 8px #0003;background:#fff}
+.tv-quien .con-marco{margin:0 18px 18px 14px}
+.tv-quien .con-marco .avatar{border-width:2px}
+.tv-quien>div{min-width:0;padding:40px 0 4px} /* el nombre va debajo de la postal; solo el retrato la pisa */
+.tv-quien h3{font:700 1.45rem/1.1 var(--red);color:var(--titulo);overflow-wrap:anywhere}
+.tv-ahora{font-size:.88rem;font-weight:700;color:#1d7a3a}
+.tv-ahora:before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:#3fbf5f}
+.tv-lema{margin:0 0 12px!important;font:1.05rem/1.4 var(--comic);text-align:center}
+.tv-datos{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:start}
+.tv h4{font:600 .95rem var(--red);color:var(--borde)}
+.tv-mitpet{text-align:center}
+.tv-mitpet img{display:block;margin:2px auto;max-width:100%;height:auto;object-fit:contain}
+.tv-mitpet small{display:block;opacity:.8}
+.tv-medallas ul{list-style:none;margin:4px 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.tv-medallas li{line-height:0}
+.tv-medallas .med247{--m247:54px}
+.tv-medallas .tv-mas{font-size:.9rem;line-height:1.2}
+.tv-tierra small{display:block;font-size:.9rem}
+.tv-nada{margin:2px 0 12px!important;font-size:.95rem;opacity:.85}
+html.noche .tv-ahora{color:#8ee0a4}
+html.noche .perfil241{color:#3b2b1a}html.noche .perfil241 a{color:#7a3d00} /* el renglón de honores del perfil es claro también de noche */
+@media(max-width:480px){
+.tv-datos{grid-template-columns:minmax(0,118px) minmax(0,1fr);gap:12px}
+.tv-medallas .med247{--m247:46px}
+.tv-quien .con-marco{margin:0 14px 18px 10px}
+}
+/* fin tarjeta */
+/* personajes */
+/* Los personajes de los retratos: su figura en el mapa, su historia y el álbum de la página Avatares.
+   Fuente: herramientas/viajeros/recursos/personajes.css */
+.pj-mapa{position:absolute;z-index:7;width:calc(min(12%,110px)*var(--ancho,1));min-height:0;margin:0;padding:0;border:0;border-radius:12px;background:none;box-shadow:none;line-height:0;cursor:pointer;transform:translate(-50%,-100%)}
+.pj-mapa:before{content:"";position:absolute;left:18%;right:18%;bottom:-3%;height:12%;border-radius:50%;background:radial-gradient(closest-side,#1a12307a,#1a123000)}
+.pj-mapa:after{content:"";position:absolute;inset:-4% -10%} /* al dedo le toca un poco más que la figura, sin llegar a los letreros */
+.mapa .pj-mapa img{position:relative;width:100%;height:auto;transform-origin:50% 100%;animation:pj-respira 3.6s ease-in-out infinite;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}
+.pj-mapa span{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:1px 9px 2px;background:#fffdf6;color:#4a2f16;border:2px solid #4a2f16;border-radius:12px;font:600 13px/1.35 var(--red,system-ui);white-space:nowrap;pointer-events:none}
+.pj-mapa b{font-weight:inherit}
+.pj-mapa span:after{content:"";position:absolute;left:50%;top:100%;width:8px;height:8px;margin:-4px 0 0 -5px;background:inherit;border:solid #4a2f16;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pj-mapa.ya span{opacity:0;transition:opacity .15s}
+.pj-mapa:hover,.pj-mapa:active{background:none;transform:translate(-50%,-100%);filter:none}
+.pj-mapa:hover img,.pj-mapa:focus-visible img{animation-play-state:paused;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 8px #ffd84a)}
+.pj-mapa.ya:hover span,.pj-mapa.ya:focus-visible span{opacity:1}
+@media(max-width:700px){ /* en un mapa chico, el globo con su nombre taparía los letreros: basta una señal en su hombro */
+.pj-mapa span{left:88%;bottom:74%;width:16px;padding:0;border-width:1.5px;border-radius:50%;background:#ffd84a}
+.pj-mapa span:before{content:"!";font:700 12px/13px var(--red,system-ui)}
+.pj-mapa b,.pj-mapa span:after,.pj-mapa.ya span{display:none}
+}
+@keyframes pj-respira{50%{transform:scale(1.03,.97)}}
+
+.personaje .dlg-caja{width:min(640px,100%)}
+.personaje .dlg-cuerpo{padding:12px 16px 8px;text-align:left}
+.personaje .dlg-cuerpo>p:empty{display:none}
+.pj p{margin:0}
+.pj-escena{border-radius:8px;overflow:hidden;line-height:0;box-shadow:0 0 0 2px #0002}
+.pj-escena img{display:block;width:100%;height:auto}
+.pj-saludo{position:relative;display:flex;align-items:flex-end;gap:16px;margin:-84px 0 10px 6px;pointer-events:none}
+.pj-saludo img{flex:none;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 5px 6px #1a123059)}
+.pj .pj-dice{position:relative;margin:0 0 6px;padding:10px 16px;background:#fffdf6;color:#4a2f16;border:2px solid #4a2f16;border-radius:18px;font:600 1.12rem/1.35 var(--red)}
+.pj-dice:before{content:"";position:absolute;left:-8px;bottom:18px;width:12px;height:12px;background:inherit;border:solid #4a2f16;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.pj .pj-donde{font-weight:700;color:var(--borde)}
+.pj .pj-historia{margin:4px 0 10px;font-size:1.06rem;line-height:1.6;text-wrap:pretty}
+.pj .pj-regalo{display:flex;align-items:center;gap:12px;padding:8px 14px;background:#fff3c9;color:#4a3505;border-radius:12px;font-weight:600}
+.pj-regalo img{flex:none;filter:drop-shadow(0 2px 2px #0004)}
+
+.pj-album ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.pj-album li>*{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;min-height:0;margin:0;padding:10px 6px;border:2px solid #0000;border-radius:14px;background:#ffffff8c;box-shadow:none;color:inherit;font:inherit;line-height:1.25;text-align:center;text-shadow:none}
+.pj-album li>button{cursor:pointer}
+.pj-album li>button:hover,.pj-album li>button:focus-visible{background:#fff;border-color:var(--borde);transform:none;filter:none}
+.pj-album img{max-width:96px;height:88px;object-fit:contain}
+.pj-album b{margin-top:6px;font:600 1rem/1.2 var(--red)}
+.pj-album small{font-size:.88rem}
+.pj-album .falta>*{background:none;border:2px dashed #0000002e}
+.pj-album .falta img{filter:brightness(0);opacity:.22}
+.pj-album .falta b{font-weight:500;font-size:.92rem}
+html.noche .pj-album li>*{background:#ffffff14}
+html.noche .pj-album li>button:hover,html.noche .pj-album li>button:focus-visible{background:#ffffff29}
+html.noche .pj-album .falta>*{background:none;border-color:#ffffff40}
+html.noche .pj-album .falta img{filter:brightness(0) invert(1);opacity:.3}
+@media(max-width:600px){
+.pj-mapa span{font-size:11px;padding:0 7px 1px}
+.pj-saludo{margin:-46px 0 8px -4px;gap:12px}
+.pj-saludo img{width:auto;max-width:136px;max-height:128px}
+.pj .pj-dice{padding:8px 12px;font-size:1rem}
+.pj-album ul{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.pj-album img{max-width:80px;height:72px}
+}
+@media(prefers-reduced-motion:reduce){.mapa .pj-mapa img{animation:none}}
+/* fin personajes */
+/* calcomanias */
+/* Las calcomanías: el botón junto al campo, la hoja para elegir y cómo se ven en un mensaje y en una carta.
+   Fuente: herramientas/viajeros/recursos/calcomanias.css */
+.calco{display:inline-block;width:30px;height:30px;vertical-align:-9px;object-fit:contain;filter:drop-shadow(0 1px 1px #0000004d)}
+.calcos{display:inline-flex;flex-wrap:wrap;gap:4px;font-size:0}
+.calcos .calco{width:96px;height:96px;filter:drop-shadow(0 3px 3px #0000004d);animation:calco-pega .32s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes calco-pega{from{transform:scale(1.5) rotate(-12deg);opacity:0}}
+.plz-bur .calcos .calco{width:72px;height:72px}
+.calco-abre{flex:none;display:grid;place-items:center;width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;border:2px solid #b9add9;border-radius:50%;background:#fff;box-shadow:none;color:#4a3a78;font-size:22px}
+.calco-abre:hover,.calco-abre:focus-visible,.calco-abre[aria-expanded="true"]{background:#fff3c9;border-color:#b98a1c;transform:none;filter:none}
+.calco-hoja{margin:8px 0;padding:8px;background:#fffdf6;color:#3b2b1a;border:2px solid #d9c9a5;border-radius:14px}
+.calco-hoja ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:4px;max-height:236px;margin:0;padding:0;overflow-y:auto;overscroll-behavior:contain}
+.calco-hoja li{margin:0;padding:0;border:0}
+.calco-hoja button{display:grid;place-items:center;width:100%;min-height:72px;margin:0;padding:3px;border:0;border-radius:10px;background:none;box-shadow:none}
+.calco-hoja button:hover,.calco-hoja button:focus-visible{background:#ffeec0;transform:none;filter:none}
+.calco-hoja button .calco{width:64px;height:64px;vertical-align:0;transition:transform .15s}
+.calco-hoja button:hover .calco{transform:scale(1.08) rotate(-4deg)}
+.calco-hoja p{margin:6px 6px 2px;font-size:.92rem}
+.calco-hoja p a,html.noche .calco-hoja p a{color:#7a3d00}
+.cartas237 .carta-calco{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.carta-calco .calco{flex:none;width:72px;height:72px;transform:rotate(-6deg);filter:drop-shadow(0 2px 2px #0000004d)}
+/* De noche, el chat del club quedaba con letra clara sobre papel claro. */
+html.noche .chat-reglas,html.noche .chat-m{color:#2b2340}
+html.noche .chat-reglas a{color:#4a2fb0}
+@media(max-width:600px){.calcos .calco{width:84px;height:84px}}
+@media(prefers-reduced-motion:reduce){.calcos .calco{animation:none}}
+/* fin calcomanias */
+/* familia */
+/* El retrato de familia, en Mis Mitpets y en el Modo foto. Fuente: herramientas/viajeros/recursos/familia.css */
+.rf{margin:26px 0 6px;text-align:center;scroll-margin-top:90px}
+.rf h2,.rf p{text-align:center}
+.rf>.rf-invita{position:relative;display:block;width:min(420px,100%);min-height:0;margin:12px auto 0;padding:0;border:0;border-radius:18px;background:none;box-shadow:none;cursor:pointer}
+.rf-invita:before{content:"";position:absolute;left:6.25%;top:9.1%;width:87.5%;height:72.7%;background:url(img/foto/estudio-bosque.webp) 50%/cover}
+.rf-invita img{position:relative;display:block;width:100%;height:auto;transition:transform .2s}
+.rf-invita .btn{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);white-space:nowrap}
+.rf>.rf-invita:hover{background:none;filter:none;transform:none}
+.rf-invita:hover .btn{filter:brightness(1.06)}
+.rf-estudio canvas{display:block;width:min(960px,100%);height:auto;margin:14px auto;border-radius:12px;box-shadow:var(--sombra-b);transition:opacity .2s}
+.rf.revela canvas{opacity:.45}
+.rf-form{justify-content:center}
+.rf .rf-marcos{background:none;box-shadow:none;flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;padding:6px 8px 10px;border:0}
+.rf-marcos legend{width:100%;padding:0;text-align:center;font:600 1rem var(--red)}
+.rf-marcos label{position:relative;cursor:pointer}
+.rf-marcos input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.rf-marcos span{display:block;padding:6px;border:3px solid #0000;border-radius:14px;line-height:0;transition:border-color .15s}
+.rf-marcos img{width:104px;height:auto}
+.rf-marcos label:hover span{border-color:#0002}
+.rf-marcos input:checked+span{border-color:var(--borde);background:#fff8}
+.rf-marcos input:focus-visible+span{outline:3px solid #1c7ed6;outline-offset:2px}
+html.noche .rf-marcos input:checked+span{background:#ffffff1f}
+.rf-botones{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+@media(max-width:600px){.rf-marcos{gap:4px}.rf-marcos img{width:84px}}
+@media(prefers-reduced-motion:reduce){.rf-invita img,.rf-estudio canvas{transition:none}}
+/* fin familia */

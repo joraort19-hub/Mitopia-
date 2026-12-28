@@ -34,6 +34,7 @@ const PERMITIDAS = [
   { donde: /img\.cerrada/, porque: 'cada puerta lleva pintado su número' },
   { donde: /pj282\.maceta282/, porque: 'las macetas se acomodan en hileras y la de adelante roza a la de atrás' },
   { donde: /av-tierra-mapa/, porque: 'el guardián se asoma por la esquina del mapa de su tierra' },
+  { donde: /\.mir-(tierra|vista|baranda)/, porque: 'son las capas del Mirador: el barandal va delante y es transparente donde no hay madera' },
   { donde: /span\.juntas/, porque: 'los dos Mitpets que se llevan bien van muy juntos' },
 ];
 

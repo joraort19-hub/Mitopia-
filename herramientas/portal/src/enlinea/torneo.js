@@ -7,6 +7,7 @@ import { busca, escapa } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { pintaLaPagina } from '../nucleo/registro.js';
 import { fechaConDias } from '../nucleo/tiempo.js';
+import { nombreQueSeToca } from '../viajeros/tarjeta.js';
 
 export const NOMBRES_DE_JUEGOS = {
   ascenso: 'Torre del castillo',
@@ -71,7 +72,7 @@ export function pintaTorneo() {
         const tierra = torneo.tierra;
         const miLugar = torneo.yo;
         const html = `<div class="torneo239" style="--t239:var(--t-${escapa(tierra.id)},#8a5cd6)">${cajaAbierta(`${escudo(tierra.id, 30)}Torneo de la semana · ${escapa(tierra.nombre)}`, 'trofeo', 'tor-cab')}<p>Del lunes ${escapa(fechaConDias(torneo.semana))} al domingo ${escapa(fechaConDias(torneo.semana, 6))}. Juega los tres juegos de ${escapa(tierra.nombre)} con tu cuenta: en cada uno ganas hasta <b>1,000 puntos</b> según qué tan cerca estés de la mejor marca de la semana. Con talento te mides contra la mejor de todas; sin talento, contra la mejor sin talento.</p><div class="tor-juegos">${tierra.juegos.map(juego => `<a class="tor-j" href="juego-${escapa(juego)}.html"><img src="img/juegos/${escapa(juego)}.webp" srcset="img/juegos/${escapa(juego)}-2x.webp 2x" alt="" loading="lazy" width="160" height="90"><b>${escapa(NOMBRES_DE_JUEGOS[juego] || juego)}</b><span>Jugar</span></a>`).join('')}</div><p class="tor-yo">${miLugar ? `Vas en el lugar <b>${miLugar.lugar}</b> de ${torneo.jugadores} con <b>${miles(miLugar.puntos)}</b> puntos (${miLugar.juegos} de 3 juegos).` : 'Todavía no juegas esta semana. ¡Cualquier partida cuenta!'}</p><details class="tor-premios"><summary>Premios (se cobran solos el lunes)</summary><ul><li>Todos los que jueguen: <b>5,000 MP</b></li><li>Lugares 4 a 10: <b>+15,000 MP</b></li><li>3.er lugar: <b>+40,000 MP</b> · 2.º: <b>+60,000 MP</b> · 1.º: <b>+100,000 MP</b></li></ul><p class="mini">La siguiente semana le toca a <b>${escapa(torneo.siguiente.nombre)}</b>.</p></details></div></div>`;
-        const trozo = `${cajaAbierta('Clasificación', 'estrella') + (torneo.tabla.length ? `<table class="tabla239"><thead><tr><th>#</th><th>Jugador</th><th>Nivel</th><th>Juegos</th><th>Puntos</th></tr></thead><tbody>${torneo.tabla.map(cada => `<tr${cada.yo ? ' class="yo"' : ''}><td>${cada.lugar <= 3 ? ['🥇', '🥈', '🥉'][cada.lugar - 1] : cada.lugar}</td><td>${escapa(cada.nick)}</td><td>${cada.nivel}</td><td>${cada.juegos}/3</td><td>${miles(cada.puntos)}</td></tr>`).join('')}</tbody></table>` : '<p class="vacio">Nadie ha jugado todavía. ¡Estrena la tabla!</p>')}</div></div>`;
+        const trozo = `${cajaAbierta('Clasificación', 'estrella') + (torneo.tabla.length ? `<table class="tabla239"><thead><tr><th>#</th><th>Jugador</th><th>Nivel</th><th>Juegos</th><th>Puntos</th></tr></thead><tbody>${torneo.tabla.map(cada => `<tr${cada.yo ? ' class="yo"' : ''}><td>${cada.lugar <= 3 ? ['🥇', '🥈', '🥉'][cada.lugar - 1] : cada.lugar}</td><td>${nombreQueSeToca(cada.nick)}</td><td>${cada.nivel}</td><td>${cada.juegos}/3</td><td>${miles(cada.puntos)}</td></tr>`).join('')}</tbody></table>` : '<p class="vacio">Nadie ha jugado todavía. ¡Estrena la tabla!</p>')}</div></div>`;
         const tope = marcas.meta > 0 ? Math.min(100, Math.round((marcas.avance * 100) / marcas.meta)) : 0;
         const cumple = marcas.avance >= marcas.meta;
         const meta = METAS_DE_LA_COMUNIDAD[marcas.tipo] || [marcas.tipo, ''];
@@ -99,7 +100,7 @@ export function pintaTorneo() {
           }).then(
             respuesta => {
               out.innerHTML = respuesta.tabla.length
-                ? `<table class="tabla239"><tbody>${respuesta.tabla.map(cada => `<tr${cada.yo ? ' class="yo"' : ''}><td>${cada.lugar}</td><td>${escapa(cada.nick)}</td><td>${miles(cada.puntos)}</td></tr>`).join('')}</tbody></table>${respuesta.yo && respuesta.yo.lugar > 20 ? `<p class="mini">Tú: lugar ${respuesta.yo.lugar} con ${miles(respuesta.yo.puntos)}</p>` : ''}`
+                ? `<table class="tabla239"><tbody>${respuesta.tabla.map(cada => `<tr${cada.yo ? ' class="yo"' : ''}><td>${cada.lugar}</td><td>${nombreQueSeToca(cada.nick)}</td><td>${miles(cada.puntos)}</td></tr>`).join('')}</tbody></table>${respuesta.yo && respuesta.yo.lugar > 20 ? `<p class="mini">Tú: lugar ${respuesta.yo.lugar} con ${miles(respuesta.yo.puntos)}</p>` : ''}`
                 : `<p class="vacio">Nadie ha jugado ${escapa(NOMBRES_DE_JUEGOS[sel.value])}${cat.value ? ' con talento' : ' sin talento'} esta semana. <a href="juego-${escapa(sel.value)}.html">¡Estrena la tabla!</a></p>`;
             },
             respuesta => {

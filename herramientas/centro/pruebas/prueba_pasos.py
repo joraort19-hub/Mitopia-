@@ -49,7 +49,7 @@ class LosPasos(ConLosPasos):
 
     def test_el_centro_carga_sus_pestanas_antes_de_armarse(self):
         guiones = re.findall(r'<script src="(mando-[\w-]+\.js)"></script>', self.sitio.lee('mando.html'))
-        self.assertEqual(guiones, ['mando-mundo.js', 'mando-heraldo.js', 'mando-economia.js', 'mando-celular.js', 'mando-salud.js', 'mando-nube.js'])
+        self.assertEqual(guiones, ['mando-arte-mesa.js', 'mando-arte.js', 'mando-mundo.js', 'mando-heraldo.js', 'mando-economia.js', 'mando-celular.js', 'mando-salud.js', 'mando-nube.js'])
 
     def test_los_guiones_que_piden_las_paginas_existen(self):
         for pagina in (nombre for nombre in self.archivos() if nombre.endswith('.html')):

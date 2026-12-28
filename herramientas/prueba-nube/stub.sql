@@ -25,3 +25,11 @@ create table if not exists vault.secrets (id uuid primary key default gen_random
 create or replace view vault.decrypted_secrets as select id, name, secret as decrypted_secret from vault.secrets;
 create or replace function vault.create_secret(new_secret text, new_name text default null, new_description text default '', new_key_id uuid default null)
 returns uuid language sql as $$ insert into vault.secrets(name, secret, description) values (new_name, new_secret, new_description) returning id $$;
+
+-- Los almacenes de archivos de Supabase (v28.4.2-taller.sql): la lista de lo guardado, con sus permisos por renglón.
+create schema if not exists storage;
+create table if not exists storage.buckets (id text primary key, name text not null unique, public boolean default false, file_size_limit bigint, allowed_mime_types text[]);
+create table if not exists storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text references storage.buckets(id), name text, created_at timestamptz default now(), unique (bucket_id, name));
+alter table storage.objects enable row level security;
+grant usage on schema storage to anon, authenticated;
+grant select, insert, update, delete on storage.objects to anon, authenticated;

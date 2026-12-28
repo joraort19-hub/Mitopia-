@@ -8,7 +8,7 @@ Con eso este paso deja:
  1. Los dibujos en ``img/objetos/arte/``, el resplandor de cada pieza en ``img/objetos/fx/`` y el icono de cada accesorio
     en la hoja 3 de su ranura (``accesorios-<ranura>-3.webp``): las hojas que ya había no se tocan.
  2. Los accesorios en las tres copias del catálogo: ``catalogo``, ``datos-obj`` y ``obj-<ranura>``.
- 3. ``historias.js``: la Biblia de Mitopía cuenta en la ficha de cada objeto por qué existe.
+ 3. La historia de cada objeto se queda en ``datos/objetos.json``: de ahí la toma ``../viajeros`` (paso «historias»).
 
 Las piezas llegaron para el Cuarto; desde la v28.3 son objetos de colección y a su familia las pasa
 ``herramientas/sin-cuarto`` (paso «objetos»), que se corre después. Qué tienda vende cada uno lo dicen las tablas de
@@ -27,7 +27,6 @@ from pasos.accesorios import LADO_DEL_DIBUJO
 from cambios import dato, recurso
 
 HOJA = 3                                              # la hoja de iconos que estrena este paso, en cada ranura
-HISTORIAS = 'historias.js'
 
 
 def configura(argumentos) -> None:
@@ -68,12 +67,6 @@ def exporta(sitio: Sitio, carpeta_arte: str, piezas: dict, accesorios: dict, por
 
 # ---- las tablas
 
-def las_historias(objetos: dict) -> str:
-    """El contenido de historias.js: ``{'acc:<id>': 'por qué existe'}`` y el apartado que lo cuenta en la Biblia."""
-    textos = {'acc:' + id_: ficha['historia'] for tabla in (objetos['piezas'], objetos['accesorios']) for id_, ficha in tabla.items()}
-    return recurso(HISTORIAS).replace('/*HISTORIAS*/', parches.json_compacto(textos))
-
-
 def ejecuta(opciones) -> None:
     sitio, objetos = Sitio(opciones.sitio), dato('objetos')
     piezas, accesorios, precios = objetos['piezas'], objetos['accesorios'], objetos['precios']
@@ -96,5 +89,4 @@ def ejecuta(opciones) -> None:
         if ranura in filas:
             sitio.cambia(archivo, lambda guion, suya={ranura: filas[ranura]}: coleccion.a_la_vista(guion, suya))
     sitio.cambia(guion_de_los_datos, lambda guion: catalogo.con_la_clave_de_la_copia(guion, dato('version')['version']))
-    sitio.escribe(HISTORIAS, las_historias(objetos))
     print('objetos: %d piezas y %d accesorios%s' % (len(piezas), len(accesorios), '' if opciones.arte else ' (sin --arte: solo las tablas)'))

@@ -1,0 +1,40 @@
+/* La tarjeta de viajero: una postal de su tierra favorita con quien viaja, su Mitpet y sus medallas.
+   Fuente: herramientas/viajeros/recursos/tarjeta.css */
+.nombre-v{display:inline;min-height:0;margin:0;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;color:inherit;font:inherit;font-weight:700;text-align:inherit;text-shadow:none;text-decoration:underline dotted 1.5px;text-underline-offset:3px;cursor:pointer}
+.nombre-v:hover,.nombre-v:focus-visible{background:none;text-decoration-style:solid;transform:none;filter:none}
+.jugador .nombre-v{max-width:100%;overflow:hidden;text-overflow:ellipsis;text-decoration:none;vertical-align:bottom}
+.viajero .dlg-caja{width:min(460px,100%)}
+.viajero .dlg-cuerpo{padding:12px 14px 6px;text-align:left}
+.viajero .dlg-cuerpo>p:empty{display:none}
+.tv h3,.tv h4,.tv p{margin:0}
+.tv-postal{position:relative;padding:7px;background:#fffdf6;border-radius:6px;box-shadow:0 0 0 1px #d9c9a5,0 5px 14px #0003}
+.tv-postal>img{display:block;width:100%;height:auto;border-radius:3px}
+.tv-sello{position:absolute;right:14px;top:14px;display:grid;padding:5px;background:#fffdf6;outline:2px dotted #c9b68c;outline-offset:-2px;box-shadow:0 2px 5px #0004;transform:rotate(4deg)}
+.tv-sello .escudo{display:block}
+.tv-quien{position:relative;display:flex;align-items:flex-end;gap:14px;margin:-34px 0 12px 12px}
+.tv-quien .avatar{flex:none;border:4px solid #fff;box-shadow:0 3px 8px #0003;background:#fff}
+.tv-quien .con-marco{margin:0 18px 18px 14px}
+.tv-quien .con-marco .avatar{border-width:2px}
+.tv-quien>div{min-width:0;padding:40px 0 4px} /* el nombre va debajo de la postal; solo el retrato la pisa */
+.tv-quien h3{font:700 1.45rem/1.1 var(--red);color:var(--titulo);overflow-wrap:anywhere}
+.tv-ahora{font-size:.88rem;font-weight:700;color:#1d7a3a}
+.tv-ahora:before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:#3fbf5f}
+.tv-lema{margin:0 0 12px!important;font:1.05rem/1.4 var(--comic);text-align:center}
+.tv-datos{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:start}
+.tv h4{font:600 .95rem var(--red);color:var(--borde)}
+.tv-mitpet{text-align:center}
+.tv-mitpet img{display:block;margin:2px auto;max-width:100%;height:auto;object-fit:contain}
+.tv-mitpet small{display:block;opacity:.8}
+.tv-medallas ul{list-style:none;margin:4px 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.tv-medallas li{line-height:0}
+.tv-medallas .med247{--m247:54px}
+.tv-medallas .tv-mas{font-size:.9rem;line-height:1.2}
+.tv-tierra small{display:block;font-size:.9rem}
+.tv-nada{margin:2px 0 12px!important;font-size:.95rem;opacity:.85}
+html.noche .tv-ahora{color:#8ee0a4}
+html.noche .perfil241{color:#3b2b1a}html.noche .perfil241 a{color:#7a3d00} /* el renglón de honores del perfil es claro también de noche */
+@media(max-width:480px){
+.tv-datos{grid-template-columns:minmax(0,118px) minmax(0,1fr);gap:12px}
+.tv-medallas .med247{--m247:46px}
+.tv-quien .con-marco{margin:0 14px 18px 10px}
+}

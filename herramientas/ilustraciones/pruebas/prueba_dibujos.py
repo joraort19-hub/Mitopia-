@@ -20,7 +20,6 @@ OBJETOS = dato('objetos')
 ESTILOS = {
     'portal.*.css': {'avatares': 'avatares.css', 'dibujos del mundo': 'mundo.css', 'acomodo': 'acomodo.css'},
     'extras.*.css': {'jardin': 'jardin.css', 'fiestas y foto': 'fiestas.css'},
-    'nuevo.*.css': {'mirador': 'mirador.css'},
 }
 
 

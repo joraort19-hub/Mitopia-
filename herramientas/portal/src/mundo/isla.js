@@ -6,7 +6,7 @@ import { hayBazar } from '../economia/surtido.js';
 import { imagenDe, pintaLosRetratos } from '../mitpet/retrato.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
-import { cuantasTierras, DATOS, PAGINA, paginaDeTierra, QUIETO, TIERRAS, vistaDeTierra } from '../nucleo/pagina.js';
+import { cuantasTierras, DATOS, PAGINA, QUIETO } from '../nucleo/pagina.js';
 import { claveDelDia, estacion, HOY } from '../nucleo/tiempo.js';
 import { ganaUnaComida } from '../partida/objetos.js';
 import { guardaLaPartida, mitpetActivo, partida } from '../partida/partida.js';
@@ -548,27 +548,6 @@ export function pintaArbol() {
     }
     html += `<p class="fila"><a class="btn" href="regalo.html">${signo('regalo')} Regalo diario</a><a class="btn azul" href="mirador.html">${signo('mapa')} Subir al mirador</a><a class="btn gris" href="isla.html">Salir al Centro de Mitopía</a></p>`;
     arbolDyn.innerHTML = html;
-  }
-}
-
-export function pintaMirador() {
-  const miradorDyn = busca('#mirador-dyn');
-  if (miradorDyn) {
-    const visTie = (clasico() || {}).visTie || {};
-    const claves = Object.keys(TIERRAS);
-    let cuenta = 0;
-    let html = '<div class="mirador"><i class="mir-sol"></i><div class="mir-mar"></div><div class="mir-islas">';
-    claves.forEach((clave, indice) => {
-      const si = !!visTie[clave];
-      if (si) {
-        cuenta++;
-      }
-      html += si
-        ? `<a class="mir-isla f${indice % 3}" href="${paginaDeTierra(clave)}"><img src="${vistaDeTierra(clave)}" width="96" height="64" loading="lazy" alt=""><b>${escapa(TIERRAS[clave])}</b></a>`
-        : `<span class="mir-isla f${indice % 3} lejos" title="Una tierra que aún no visitas"><i></i><b>¿?</b></span>`;
-    });
-    html += `</div><i class="mir-baranda"></i></div><p class="centro">Desde aquí distingues <b>${cuenta}</b> de ${claves.length} tierras. Las que aún no visitas se pierden en la bruma: viaja a ellas desde el <a href="mapa.html">mapa del mundo</a>.</p><p class="fila"><a class="btn" href="cielo.html">${signo('estrella')} Mirar el cielo</a><a class="btn gris" href="arbol.html">Bajar</a></p>`;
-    miradorDyn.innerHTML = html;
   }
 }
 

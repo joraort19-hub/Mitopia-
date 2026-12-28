@@ -2,6 +2,7 @@
    y lo que sigue si salió bien. Una acción que no está en estas tablas no existe. */
 import { apuntaElCuidado, apuntaEnElDiario } from './cuenta/diario.js';
 import { cambiaElAvatar } from './cuenta/avatares.js';
+import { cambiaElMarco } from './cuenta/marcos.js';
 import { guardaElEmblema } from './cuenta/pasaporte.js';
 import { guardaLasPreferencias } from './cuenta/preferencias.js';
 import { saleDeLaCuenta } from './cuenta/sesion.js';
@@ -168,6 +169,9 @@ export const ACCIONES = {
   },
   avatar: {
     hace: cambiaElAvatar,
+  },
+  marco: {
+    hace: cambiaElMarco,
   },
   tienda_guardar: {
     hace: guardaLaTienda,

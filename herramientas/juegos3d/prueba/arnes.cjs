@@ -88,7 +88,7 @@ async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto
  * rincón de avisos (v27.4) las tarjetas hacen fila y esperan a que no haya cartas, así que se quitan hasta que no salga otra.
  */
 async function apartaLosAvisos(pagina) {
-  const LA_SIGUIENTE = 320, VUELTAS = 8;      // milisegundos que tarda en salir la que sigue
+  const LA_SIGUIENTE = 760, VUELTAS = 8;      // milisegundos: la carta de un Mitpet espera 700 a que se cierre la de antes
   const quita = () => pagina.evaluate(() => {
     const cartas = document.querySelectorAll('.dlg'), tarjetas = document.querySelectorAll('.avisos236 > *');
     cartas.forEach((carta) => carta.remove());
