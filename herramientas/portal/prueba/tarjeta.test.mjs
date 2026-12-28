@@ -10,6 +10,8 @@ const CLASICO = {
   m240: { fama: { oasis: 200 } },
   m236: { log: { comidas0: 1, comidas1: 1, comidas2: 1, sabores0: 1, partidas0: 1, partidas1: 1 } },
 };
+/* Una cifra por logro. Uno nuevo va al final de LOGROS_POR_NIVEL: las tarjetas ya compartidas se leen por su lugar. */
+const CUANTOS_LOGROS = 15;
 const YO = { partida: { pets: [{ species: 'pompon', name: 'Copo', vin: 0 }], active: 0, level: 7, clasico: CLASICO } };
 const toca = (ventana, donde) =>
   ventana.document
@@ -22,9 +24,9 @@ test('se comparten claves y cifras, nunca texto libre', async t => {
   assert.equal(tarjeta.tierra, 'oasis', 'pesa más la fama que las visitas');
   assert.equal(tarjeta.fama, 2);
   assert.match(tarjeta.medallas, /^312?[0-3]*$/);
-  assert.equal(tarjeta.medallas.length, 14);
+  assert.equal(tarjeta.medallas.length, CUANTOS_LOGROS);
   assert.deepEqual(Object.keys(tarjeta).sort(), ['avatar', 'fama', 'marco', 'medallas', 'tierra']);
-  assert.equal(ventana.MITOPIA_CLASICA.tarjeta({}).medallas, '0'.repeat(14));
+  assert.equal(ventana.MITOPIA_CLASICA.tarjeta({}).medallas, '0'.repeat(CUANTOS_LOGROS));
 });
 
 test('tu nombre en la barra de arriba abre tu tarjeta', async t => {
