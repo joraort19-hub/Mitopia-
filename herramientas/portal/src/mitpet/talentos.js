@@ -15,6 +15,7 @@ import { busca, escapa, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { consulta, DATOS } from '../nucleo/pagina.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
+import { laPocion, vigente } from '../pociones/estado.js';
 import TABLA from '../tablas/talentos.js';
 
 export function talentos() {
@@ -28,15 +29,29 @@ export function talentos() {
   const SALON_CON_TALENTO = 'talento'; /* records.html?talento=1 muestra las marcas con talento */
 
   function talentoDe(criatura) {
-    return TABLA.especies[criatura.species] || null;
+    const prestado = vigente('genio', criatura);
+    return prestado ? prestado.t : TABLA.especies[criatura.species] || null;
   }
   function talentoDelJuego(juego) {
     return (TABLA.juegos[juego] || {}).talento || null;
   }
 
-  /* Nivel de vínculo de una criatura, de 1 a 6. */
+  /* Lo que cuenta del vínculo de una criatura para su talento, de 1 a 6. Hay pociones que lo despiertan o lo suben de
+     grado por un día: el vínculo que se guarda no cambia. */
   function vinculo(criatura) {
-    return nivelDelVinculo(criatura);
+    const nivel = nivelDelVinculo(criatura);
+    if (vigente('estandarte')) return NIVELES.brilla;
+    if (vigente('chispa', criatura)) return Math.max(nivel, NIVELES.activa);
+    if (vigente('brazo', criatura)) return Math.min(NIVELES.brilla, nivel + NIVELES.mejora - NIVELES.activa);
+    return nivel;
+  }
+
+  /* « gracias a Chispa Dormida», si hoy su talento cuenta por una poción. */
+  function graciasA(criatura) {
+    const id = vigente('estandarte')
+      ? 'estandarte'
+      : ['chispa', 'brazo', 'genio'].find(cual => vigente(cual, criatura));
+    return id ? ` gracias a ${laPocion(id).nombre}` : '';
   }
 
   /* Cuánto cuenta el talento de una criatura en un juego: dormido, activo o mejorado. */
@@ -57,9 +72,12 @@ export function talentos() {
   function comoLeVa(criatura, juego) {
     const nivel = vinculo(criatura);
     const cuenta = grado(criatura, juego);
+    const porSuPocion = graciasA(criatura);
     if (talentoDe(criatura) !== talentoDelJuego(juego)) return 'su talento no cuenta en este juego';
     if (cuenta === GRADO.dormido)
       return `su talento despierta con el vínculo en nivel ${NIVELES.activa} (va en el ${nivel})`;
+    if (porSuPocion)
+      return `su talento cuenta${cuenta === GRADO.mejorado ? ', ya mejorado,' : ''}${porSuPocion}${nivel >= NIVELES.brilla ? ' y deja su estela' : ''}`;
     if (cuenta === GRADO.activo) return `su talento cuenta (vínculo nivel ${nivel}; mejora en el ${NIVELES.mejora})`;
     return `su talento cuenta, ya mejorado (vínculo nivel ${nivel})${nivel >= NIVELES.brilla ? ' y deja su estela' : ''}`;
   }
@@ -103,6 +121,7 @@ export function talentos() {
       if (casilla) casilla.disabled = true;
       return {
         vinculo: vinculo(criatura),
+        talento: talentoDe(criatura),
         sinTalento: !!(casilla && casilla.checked),
       };
     },
@@ -134,7 +153,7 @@ export function talentos() {
           : nivel >= NIVELES.activa
             ? `activo; mejora con el vínculo en nivel ${NIVELES.mejora}`
             : `dormido; despierta con el vínculo en nivel ${NIVELES.activa}`;
-      return `<p class="tal-ficha"><b>Talento:</b> ${etiqueta(talento)} ${escapa(TABLA.talentos[talento].lema)} <span class="nota">(${estado})</span><br><b>Le conviene:</b> ${juegos.map(juego => `<a href="juego-${escapa(juego)}.html">${escapa((DATOS.juegos[juego] || [juego])[0])}</a>`).join(', ')}.</p>`;
+      return `<p class="tal-ficha"><b>Talento:</b> ${etiqueta(talento)} ${escapa(TABLA.talentos[talento].lema)} <span class="nota">(${estado}${graciasA(criatura)})</span><br><b>Le conviene:</b> ${juegos.map(juego => `<a href="juego-${escapa(juego)}.html">${escapa((DATOS.juegos[juego] || [juego])[0])}</a>`).join(', ')}.</p>`;
     },
     /* Los récords del jugador en la categoría de la partida que acaba de terminar (`talento` es '' si no contó). */
     marcasDeLaPartida: function (talento) {

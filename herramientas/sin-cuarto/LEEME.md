@@ -11,7 +11,7 @@ siete. Aquí está lo que salió y a dónde fue cada cosa; los usos nuevos viven
 | 16 Ayudantes de cuerda | el Jardín | `ayudantes.js` |
 | 17 La Flota | `flota.html` | `flota.js` |
 | 18 Amuletos | la página de cada Mitpet | `amuletos.js` |
-| 20 Utensilios de pociones | todavía en ningún lado | las reglas, en `papeles.js` |
+| 20 Utensilios de pociones | el Caldero de la Botica (v29.0) | las reglas, en `papeles.js`; el caldero, en `../pociones` |
 
 Lo que hacen el ayudante y el amuleto mientras la página está cerrada lo calcula `../portal/src/partida/mientras-no-estabas.js`.
 
@@ -76,7 +76,5 @@ Las reglas de los siete usos se prueban en `../tesoros/pruebas/usos.test.mjs`.
 
 ## Lo que queda por hacer
 
-- **Utensilios de pociones.** Las reglas están y se prueban (un caldero da más dosis, una medida alarga la poción y un frasco hace
-  que el tesoro no descanse), pero no se enseñan: entran con las 50 pociones, que esperan sus dibujos.
 - La clave `cuarto` sigue en el libro de cuentas del Centro de mando, con el nombre «La casa y el jardín»: el servidor la reconoce y
   los días ya anotados la llevan.

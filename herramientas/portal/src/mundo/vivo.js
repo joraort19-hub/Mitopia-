@@ -1,4 +1,5 @@
 /* El mundo vivo: los viajeros que pasan por los mapas y la página que lo reúne todo. */
+import AGUAS from '../datos/aguas.json' with { type: 'json' };
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { pintaLosPremios } from '../economia/ruedas.js';
@@ -25,7 +26,7 @@ import { pintaLaPagina } from '../nucleo/registro.js';
 import { claveDelDia, MESES, mesYDia, mesYDiaEnFrase } from '../nucleo/tiempo.js';
 import { comidaODePremio, da, nombreDeComida } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
-import { personajeDeHoy, personajesDeHoy, sinTaparAlPersonaje } from '../viajeros/personajes.js';
+import { personajeDeHoy, personajesDeHoy } from '../viajeros/personajes.js';
 
 export function mundoVivo() {
   const avance = partida.clasico;
@@ -76,6 +77,18 @@ export function viajerosDeHoy() {
   return out;
 }
 
+const CERCA = { x: 13, y: 24 }; /* en puntos del mapa: más cerca, dos figuras se enciman */
+const PASOS_AL_LADO = [0, 1, -1, 2, -2, 3, -3, 4, -4];
+
+/** Corre a un viajero hacia un lado, lo menos posible, si caería encima del personaje de hoy o del agua de la tierra. */
+export function enUnLugarLibre(mapa, { x, y }) {
+  const ocupados = [personajeDeHoy(mapa), AGUAS[mapa]].filter(suyo => suyo && Math.abs(suyo.y - y) < CERCA.y);
+  const libre = PASOS_AL_LADO.map(paso => x + paso * CERCA.x).find(
+    lado => lado >= 8 && lado <= 92 && ocupados.every(suyo => Math.abs(suyo.x - lado) >= CERCA.x),
+  );
+  return { x: libre === undefined ? x : libre, y };
+}
+
 function pintaAlViajero() {
   const lug = mapaDeAqui();
   const mapa = busca('.mapa');
@@ -90,7 +103,7 @@ function pintaAlViajero() {
     const enlace = document.createElement('a');
     enlace.className = 'vis240';
     enlace.href = `${archivoDeLaPagina()}?accion=visita240&k=${lug}`;
-    const { x, y } = sinTaparAlPersonaje(lug, viajero);
+    const { x, y } = enUnLugarLibre(lug, viajero);
     enlace.style.left = `${x.toFixed(1)}%`;
     enlace.style.top = `${y.toFixed(1)}%`;
     enlace.setAttribute('aria-label', `${viajero.v[1]}, ${viajero.v[2]}, está de visita. Tócalo para saludar.`);
@@ -157,7 +170,7 @@ export function pintaMundo() {
     const ahora = estaDentro(dia, fiesta);
     return `<li class="${ahora ? 'ahora' : ''}"><b>${escapa(fiesta[1])}</b> · ${escapa(mesYDiaEnFrase(fiesta[2]))}${fiesta[2] === fiesta[3] ? '' : ` al ${escapa(mesYDiaEnFrase(fiesta[3]))}`}${ahora ? ' <span class="ok240">¡Hoy!</span>' : ''}<br><small class="nota">${escapa(fiesta[6])} Regalo: 2 × ${escapa(nombreDeComida(comidaODePremio(fiesta[4])))} y 5,000 MP.</small></li>`;
   }).join('')}</ul></div></div>`;
-  const html = `${caja('Tus títulos', 'trofeo') + (tit.length ? `<p>Tu título se muestra en tu estatua de la Plaza.</p><div class="tit240">${tit.map(cada => `<a class="btn${mundo.tit === cada ? ' verde-b' : ''}" href="mundo.html?accion=titulo240&t=${encodeURIComponent(cada)}">${escapa(MITOPIA_VOZ.conArticulos(cada))}</a>`).join('')}${mundo.tit ? '<a class="btn" href="mundo.html?accion=titulo240&t=">Sin título</a>' : ''}</div>` : '<p class="nota">Gana títulos siendo «Leyenda» en una tierra, resolviendo el misterio del Gran Árbol, completando la historia de una tierra en el Álbum de secretos o completando niveles de la Gran Colección.</p>')}</div></div>`;
+  const html = `${caja('Tus títulos', 'trofeo') + (tit.length ? `<p>Tu título se muestra en tu estatua de la Plaza.</p><div class="tit240">${tit.map(cada => `<a class="btn${mundo.tit === cada ? ' verde-b' : ''}" href="mundo.html?accion=titulo240&t=${encodeURIComponent(cada)}">${escapa(MITOPIA_VOZ.conArticulos(cada))}</a>`).join('')}${mundo.tit ? '<a class="btn" href="mundo.html?accion=titulo240&t=">Sin título</a>' : ''}</div>` : '<p class="nota">Gana títulos siendo «Leyenda» en una tierra, resolviendo el misterio del Gran Árbol, completando la historia de una tierra en el Álbum de secretos, llegando a Alquimista en la Botica o completando niveles de la Gran Colección.</p>')}</div></div>`;
   const mas = `<div class="mas240"><a href="misterio.html">${signo('arbol')}<b>El misterio del Gran Árbol</b><span>${capitulosResueltos()} de 4 capítulos</span></a><a href="coleccion.html">${signo('trofeo')}<b>Gran Colección</b><span>${porCientoDe(albumesDeLaColeccion())} %</span></a><a href="clubes.html">${signo('personas')}<b>Clubes del barrio</b><span>en línea</span></a><a href="instalar.html">${signo('isla')}<b>Instalar Mitopía</b><span>en tu celular</span></a></div>`;
   mundoDyn.innerHTML = hoy + mas + fam + cal + html;
 }

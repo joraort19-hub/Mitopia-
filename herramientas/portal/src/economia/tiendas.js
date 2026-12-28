@@ -2,15 +2,17 @@
 import { cuentas } from '../cuenta/cuentas.js';
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { cuentaId } from '../cuenta/sesion.js';
+import { COMIDAS_ESPECIALES } from '../mitpet/cuidados.js';
 import { almacen } from '../nucleo/almacen.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
 import { DATOS, PAGINA } from '../nucleo/pagina.js';
 import { claveDelDia, claveDeTurno, enHorasYMinutos, faltaParaElTurno } from '../nucleo/tiempo.js';
-import { comidaAlAzar, da, guardaEnLaMochila, icono, regalaObjetoDeColeccion } from '../partida/objetos.js';
+import { comidaAlAzar, da, guardaEnLaMochila, icono, quita, regalaObjetoDeColeccion } from '../partida/objetos.js';
 import { llaveDePartida, partida } from '../partida/partida.js';
 import { nombreDelDiseno } from './disenos-de-tienda.js';
-import { compraEnTienda, piezasEnVenta, surtido } from './surtido.js';
+import { compraEnTienda, piezasEnVenta, precioDeHoy, surtido } from './surtido.js';
+import { gasta, vigente } from '../pociones/estado.js';
 
 export function compra(datos) {
   const tipo = datos.get('t');
@@ -21,7 +23,7 @@ export function compra(datos) {
   if (impedimento) {
     return [impedimento, 1];
   }
-  const monto = surtido.reglas.precio(tipo, id);
+  const monto = precioDeHoy(tipo, id);
   if (tipo === 'acc' && partida.owned.indexOf(id) >= 0) {
     return [`Ya tienes ${objeto[0]}.`, 1];
   }
@@ -38,8 +40,10 @@ export function compra(datos) {
   compras[clave] = compras[clave] || {};
   compras[clave][`${tienda}|${id}`] = (compras[clave][`${tienda}|${id}`] | 0) + 1;
   partida.stats.compras = (partida.stats.compras | 0) + 1;
+  const rebaja = surtido.reglas.precio(tipo, id) - monto;
+  if (rebaja) gasta('marchante');
   return [
-    `Compraste ${objeto[0]} por ${miles(monto)} Mitopuntos.`,
+    `Compraste ${objeto[0]} por ${miles(monto)} Mitopuntos.${rebaja ? ` Pásele, Marchante te ahorró ${miles(rebaja)}.` : ''}`,
     0,
     null,
     {
@@ -115,10 +119,12 @@ export function entregaElEncargo(datos) {
   if (avance.encargos[encargo.k]) {
     return ['Ya entregaste el encargo de hoy.', 1];
   }
-  if (!(partida.inv[encargo.id] > 0)) {
+  const entrega = loQueSeEntrega(encargo.id);
+  if (!entrega) {
     return [`No tienes ${DATOS.com[encargo.id][0]} en tu mochila.`, 1];
   }
-  partida.inv[encargo.id]--;
+  quita(partida, `com:${entrega}`);
+  if (entrega !== encargo.id) gasta('trueque');
   avance.encargos[encargo.k] = 1;
   const regalo = regalaObjetoDeColeccion();
   if (regalo) {
@@ -146,6 +152,17 @@ export function compraAlVendedor(datos) {
     avance.ambu = oferta.v;
     return [`Compraste ${DATOS.com[oferta.id][0]} por ${miles(oferta.p)} Mitopuntos, a mitad de precio.`];
   }
+}
+
+/* Con qué se paga un encargo: con lo que pidió el tendero o, con «Trueque de Marea», con la comida más barata que
+   tengas. Las especiales y los pedazos de los platillos gigantes no se tocan. */
+function loQueSeEntrega(pide) {
+  if (partida.inv[pide] > 0) return pide;
+  if (!vigente('trueque')) return '';
+  const [barata] = Object.keys(partida.inv)
+    .filter(id => partida.inv[id] > 0 && DATOS.com[id] && !COMIDAS_ESPECIALES[id] && !id.startsWith('pz_'))
+    .sort((una, otra) => DATOS.com[una][5] - DATOS.com[otra][5]);
+  return barata || '';
 }
 
 function encargoDeHoy(clave) {
@@ -191,8 +208,9 @@ export function pintaElEncargo() {
     const avance = partida.clasico;
     const entregado = (avance.encargos || {})[suEncargo.k];
     const elemento = busca('.interior .dice b');
-    const cumple = partida.inv[suEncargo.id] > 0;
-    encargo.outerHTML = `<div class="encargo${entregado ? ' hecho' : ''}" id="encargo">${icono('com', suEncargo.id, 40)}<p><b>Encargo de ${escapa(elemento ? elemento.textContent : 'la tienda')}:</b> ${entregado ? '¡Gracias por traérmelo! Mañana te pido otra cosa.' : `«¿Me consigues <b>${escapa(DATOS.com[suEncargo.id][0])}</b>? Te lo cambio por algo que no se vende.»<br><small>Se vende en ${surtido.enlaces('com', suEncargo.id)}.</small>`}</p>${entregado ? '' : cumple ? `<a class="btn chico verde-b" href="${location.pathname.split('/').pop()}?accion=encargo&t=${PAGINA}">Entregar</a>` : `<a class="btn chico gris" href="${surtido.reglas.direccion(surtido.reglas.donde('com', suEncargo.id)[0])}">Buscarlo</a>`}</div>`;
+    const entrega = loQueSeEntrega(suEncargo.id);
+    const cumple = !!entrega;
+    encargo.outerHTML = `<div class="encargo${entregado ? ' hecho' : ''}" id="encargo">${icono('com', suEncargo.id, 40)}<p><b>Encargo de ${escapa(elemento ? elemento.textContent : 'la tienda')}:</b> ${entregado ? '¡Gracias por traérmelo! Mañana te pido otra cosa.' : `«¿Me consigues <b>${escapa(DATOS.com[suEncargo.id][0])}</b>? Te lo cambio por algo que no se vende.»<br><small>Se vende en ${surtido.enlaces('com', suEncargo.id)}.</small>${cumple && entrega !== suEncargo.id ? `<br><small>Con Trueque de Marea te lo acepta por <b>${escapa(DATOS.com[entrega][0])}</b>.</small>` : ''}`}</p>${entregado ? '' : cumple ? `<a class="btn chico verde-b" href="${location.pathname.split('/').pop()}?accion=encargo&t=${PAGINA}">Entregar</a>` : `<a class="btn chico gris" href="${surtido.reglas.direccion(surtido.reglas.donde('com', suEncargo.id)[0])}">Buscarlo</a>`}</div>`;
   }
 }
 

@@ -52,6 +52,18 @@ export function cobraLosIntereses() {
   return [`Don Oro te pagó ${miles(monto)} Mitopuntos de intereses.`];
 }
 
+const DEL_NIDO = 10000; // lo más que paga la segunda vuelta de intereses
+
+/* «Nido de Monedas»: los intereses de hoy, otra vez. Dice cuánto pagó; 0 si hoy no pagan nada. */
+export const segundosIntereses = () => Math.min(DEL_NIDO, interesDe(partida.banco.boveda));
+
+export function cobraOtraVezLosIntereses() {
+  const monto = segundosIntereses();
+  partida.banco.boveda += monto;
+  anotaEnElLibro('interes', monto);
+  return monto;
+}
+
 export function pintaBanco() {
   const bancoDyn = busca('#banco-dyn');
   if (bancoDyn) {

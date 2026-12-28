@@ -5,7 +5,7 @@
   menus      los ocho desplegables: un toque abre y se queda, otro elige, tocar fuera cierra; cada opción lleva
              a su página, y abrir o cerrar un menú no hace nada más
   hoja       los mismos ocho menús en el celular: las secciones de la hoja «Menú» de la barra de abajo (v27.0)
-  mochila    Tu comida, Tu mochila, Pinceles mágicos y Accesorios, de arriba a abajo
+  mochila    Tu comida, Tu mochila, Tu Botiquín, Pinceles mágicos y Accesorios, de arriba a abajo
   lugares    mapas y lugares se ven igual a las 10 de la noche que a mediodía, y sin clima
   celular    todas las páginas a 360 y 390 px: sin desbordar, sin errores y sin enlaces rotos; las ventanas caben;
              en una tableta, tampoco se desborda ninguna
@@ -48,7 +48,7 @@ VERSION = dato('version')['version']
 CELULARES, COMPUTADORA = (390, 360), 1280
 TABLETAS = (834, 912)                              # con el dedo y con el listón de menús, que en el celular ya no va (v27.0)
 MENUS = ('Ayuda', 'Eventos', 'Lugares', 'Mitpets', 'Juegos', 'Tiendas', 'Comunidad', 'Mi cuenta')
-RECUADROS_DE_LA_MOCHILA = ['Tu comida', 'Tu mochila', 'Pinceles mágicos', 'Accesorios']
+RECUADROS_DE_LA_MOCHILA = ['Tu comida', 'Tu mochila', 'Tu Botiquín', 'Pinceles mágicos', 'Accesorios']      # el Botiquín, desde la v29.0
 PAGINA_SIN_MENU_PROPIO = 'acerca.html'            # desde aquí se elige una opción que lleva a la página en que ya se está
 PAGINAS_SIN_JUGADOR = ('mando.html', 'sin-conexion.html', '404.html')
 LUGARES_DE_MUESTRA = ('isla.html', 'ciudad-aurora.html', 'mapa.html', 'mercado.html?en=isla-mercado-de-la-isla')
@@ -357,7 +357,7 @@ async def revisa_la_mochila(taller: Chrome, ancho: int) -> None:
     recuadros = await aparato.pagina.evaluate('''() => [...document.querySelectorAll('main .caja > h2')].map(titulo =>
         [titulo.textContent.trim().replace(/ \\(\\d+\\)$/, ''), Math.round(titulo.getBoundingClientRect().top + scrollY)])''')
     alturas = [altura for _, altura in recuadros]
-    revisa('mochila a %d px: Tu comida, Tu mochila, Pinceles mágicos y Accesorios, de arriba a abajo' % ancho,
+    revisa('mochila a %d px: Tu comida, Tu mochila, Tu Botiquín, Pinceles mágicos y Accesorios, de arriba a abajo' % ancho,
            [titulo for titulo, _ in recuadros] == RECUADROS_DE_LA_MOCHILA and alturas == sorted(alturas), recuadros)
     await aparato.cierra()
 

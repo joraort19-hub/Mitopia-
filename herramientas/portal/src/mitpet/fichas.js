@@ -16,6 +16,8 @@ import { vacioDibujado } from '../nucleo/vacios.js';
 import { confeti } from '../nucleo/ventanas.js';
 import { pieza, quita } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
+import { vigente } from '../pociones/estado.js';
+import { barrasDe } from '../pociones/proteccion.js';
 import { especieDeHoy } from '../partida/retirados.js';
 import { crecimiento, etapa, expresion, imagenDe, mascotaDePapel, pintaLosRetratos, quejas } from './retrato.js';
 import { talentos } from './talentos.js';
@@ -116,6 +118,12 @@ export function renombra(datos) {
   return [`${nombre} ahora se llama ${parte}.`];
 }
 
+/* El remedio que tomó no deja bajar esa barra. */
+function laCuidaSuRemedio(mitpet, barra) {
+  const { remedio } = mitpet.pocion || {};
+  return !!remedio && barrasDe(remedio.p).includes(barra) && !!vigente(remedio.p, mitpet);
+}
+
 export function cuida(datos, mensajes) {
   const cual = +datos.get('i');
   const mitpet = partida.pets[cual];
@@ -135,8 +143,9 @@ export function cuida(datos, mensajes) {
     if (tipo === 'jugar' && necesidades.e < 20) {
       return [`${mitpet.name} tiene mucho sueño para jugar. Un descanso le caerá bien.`, 1];
     } else {
-      necesidades[cuidados[0]] = acota(necesidades[cuidados[0]] + cuidados[1], 0, 100);
-      if (tipo === 'jugar') {
+      const rinde = vigente('cuerda', mitpet) ? 2 : 1;
+      necesidades[cuidados[0]] = acota(necesidades[cuidados[0]] + cuidados[1] * rinde, 0, 100);
+      if (tipo === 'jugar' && !laCuidaSuRemedio(mitpet, 'e')) {
         necesidades.e = acota(necesidades.e - 8, 0, 100);
       }
       if (cuidados[3]) {
@@ -146,7 +155,7 @@ export function cuida(datos, mensajes) {
       if (marcas.n <= 15) {
         daExperiencia(2, mensajes);
       }
-      return [cuidados[2]];
+      return [rinde > 1 ? `${cuidados[2]} Con Cuerda Nueva, el cuidado rindió el doble.` : cuidados[2]];
     }
   } else {
     return ['Ese cuidado no existe.', 1];

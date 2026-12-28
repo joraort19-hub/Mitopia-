@@ -2,8 +2,8 @@
 //
 // La página vive dentro del portal (o suelta, con ?demo). Protocolo con quien la aloja:
 //   juego → «listo»  cada vez que una partida está por empezar (el portal contesta «jugar» la primera vez)
-//   portal → «jugar» con la criatura (`pet`), su retrato (`img`), su nivel de vínculo (`vinculo`, de 1 a 6), si
-//            el jugador pidió entrar sin talento (`sinTalento`) y cuánto le queda a su medidor del día
+//   portal → «jugar» con la criatura (`pet`), su retrato (`img`), su nivel de vínculo (`vinculo`, de 1 a 6), su
+//            talento de hoy (`talento`), si el jugador pidió entrar sin él (`sinTalento`) y cuánto le queda a su medidor del día
 //            y si hoy el premio es doble (`medidor`: { queda, por }, en Mitopuntos; ver medidor.js)
 //   juego → «fin»    al terminar, con puntos, Mitopuntos y el talento que contó en la partida ('' si ninguno)
 //            La Escalada agrega `escalada`: { dia, pisos, registro }, lo que el servidor repite para validarla.

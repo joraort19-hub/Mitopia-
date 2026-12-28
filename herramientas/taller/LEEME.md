@@ -21,7 +21,7 @@ antes que el sitio.** Los dos se pueden correr varias veces y el sitio anterior 
 
 `datos/pendientes.json` es la lista de lo que falta por ilustrar, en el orden en que conviene hacerlo: 13 grupos, cada uno con su
 porqué, la guía en PDF que le toca y sus piezas. Cada pieza dice su lienzo, si lleva fondo, dónde se ve y qué archivos del sitio
-cambia (`archivos`: ruta y ancho). Las que no tienen `archivos` esperan una versión que les dé su lugar, como las 50 pociones.
+cambia (`archivos`: ruta y ancho). Las que no tienen `archivos` esperan una versión que les dé su lugar.
 
 - Cuando un dibujo ya quedó integrado en el sitio, su pieza sale de `pendientes.json` y se corre el paso `mando`.
 - No están los puestos de la Caldera ni de Cempasúchil: el Taller del Hojalatero y el Tianguis de la Ofrenda ya llevan

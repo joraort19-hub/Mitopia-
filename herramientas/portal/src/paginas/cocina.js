@@ -5,7 +5,7 @@ import { vacio } from '../mitpet/fichas.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { azarDe } from '../nucleo/numeros.js';
 import { consulta, DATOS } from '../nucleo/pagina.js';
-import { guardaEnLaMochila, icono } from '../partida/objetos.js';
+import { comidasDeTienda, guardaEnLaMochila, icono } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
 
 function resultadoDe(clave, conCual) {
@@ -70,6 +70,22 @@ export function cocina(datos) {
   return [
     `${(si ? '¡Receta nueva! ' : '') + DATOS.com[clave][0]} + ${DATOS.com[conCual][0]} = ${DATOS.com[resultado[1]][0]}. Ya está en tu mochila${si ? ' y en tu recetario.' : '.'}`,
   ];
+}
+
+/* Una receta que todavía no está en el recetario: la descubre la poción «Página Perdida». Devuelve
+   [las dos comidas, lo que sale de ellas], o null si ya las conoces todas. */
+export function recetaPorDescubrir(azar) {
+  const conocidas = partida.clasico.recetas || {};
+  const comidas = comidasDeTienda();
+  const parejas = comidas.flatMap((una, lugar) => comidas.slice(lugar + 1).map(otra => [una, otra]));
+  const faltan = parejas.filter(pareja => !conocidas[[...pareja].sort().join('+')]);
+  if (!faltan.length) return null;
+  const [una, otra] = faltan[Math.floor(azar() * faltan.length)];
+  return [[una, otra], resultadoDe(una, otra)];
+}
+
+export function apuntaLaReceta([, [clave, plato]]) {
+  (partida.clasico.recetas ||= {})[clave] = plato;
 }
 
 export function pintaCocina() {

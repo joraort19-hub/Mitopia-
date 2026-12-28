@@ -11,6 +11,7 @@ import { conLugar, DATOS, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia, cuantoFalta, HORA, MINUTO } from '../nucleo/tiempo.js';
 import { comidasDeTienda, guardaEnLaMochila, regalaObjetoDeColeccion } from '../partida/objetos.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
+import { gasta, vigente } from '../pociones/estado.js';
 import { tesorosAlVolver } from '../tesoros/tesoros.js';
 import { sinMitpets } from './fichas.js';
 import { imagenDe } from './retrato.js';
@@ -140,6 +141,35 @@ export function alVolver() {
   });
 }
 
+/* ---------- lo que hacen las pociones ---------- */
+export function expedicionesQueQuedan() {
+  return Math.max(0, EXPEDICIONES_AL_DIA - expedicionesDeHoy(vida()));
+}
+
+/* «Otra Vuelta»: hoy cabe una expedición más. */
+export function cabeOtraExpedicion() {
+  const suVida = vida();
+  suVida.expD = { d: claveDelDia(), n: expedicionesDeHoy(suVida) - 1 };
+}
+
+const faltanEstampas = tierra => ((partida.clasico.estampas || {})[tierra] || []).length < 4;
+
+/* Lo que la poción que está activa le asegura a una expedición que sale. Las de un solo viaje se gastan aquí. */
+function conSuPocion(exp) {
+  if (vigente('bolsillo')) {
+    exp.com = exp.com.concat(exp.com);
+    gasta('bolsillo');
+  } else if (vigente('petalos') && faltanEstampas(exp.tie)) {
+    exp.est = true;
+    gasta('petalos');
+  } else if (vigente('rumbo')) {
+    exp.acc = true;
+    gasta('rumbo');
+  }
+  if (vigente('estrella')) exp[faltanEstampas(exp.tie) ? 'est' : 'acc'] = true;
+  return exp;
+}
+
 /* ---------- acciones ---------- */
 export function saleDeExpedicion(datos) {
   const suVida = vida();
@@ -170,7 +200,7 @@ export function saleDeExpedicion(datos) {
   for (let cuenta = 0; cuenta < suma; cuenta++) {
     com.push(comidas[Math.floor(azar() * comidas.length)]);
   }
-  mitpet.exp = {
+  mitpet.exp = conSuPocion({
     tie: tie,
     dur: datos.get('dur'),
     ini: Date.now(),
@@ -179,7 +209,7 @@ export function saleDeExpedicion(datos) {
     com: com,
     est: azar() < viaje[4],
     acc: azar() < viaje[5],
-  };
+  });
   suVida.expD = {
     d: claveDelDia(),
     n: expedicionesDeHoy(suVida) + 1,

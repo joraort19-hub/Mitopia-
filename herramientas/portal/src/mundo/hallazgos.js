@@ -8,6 +8,7 @@ import { azarDe } from '../nucleo/numeros.js';
 import { conLugar, elMapaDe, PAGINA, paginaDeTierra, TIERRA, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { partida } from '../partida/partida.js';
+import { vigente } from '../pociones/estado.js';
 import HALLAZGOS from '../datos/hallazgos.json' with { type: 'json' };
 
 const HZN = {
@@ -110,6 +111,8 @@ export function pintaHallazgos() {
   hallazgosDyn.innerHTML = `<p class="centro">En cada mapa hay tres brillos escondidos. Tócalos para descubrir los secretos de Mitopía. Llevas <b>${cuantos}</b> de ${meta}.</p>${barraDeAvance(cuantos, meta)}<div class="hzs237">${texto}</div>`;
 }
 
+export const faltanBrillos = () => Object.keys(vida().hz).length < cuantosHallazgos();
+
 export function ponLosBrillos() {
   const lug = mapaDeAqui();
   if (!lug || !HALLAZGOS[lug]) {
@@ -120,6 +123,7 @@ export function ponLosBrillos() {
     return;
   }
   const suVida = vida();
+  mapa.classList.toggle('con-antifaz', !!vigente('antifaz'));
   const texto = location.pathname.split('/').pop() || 'index.html';
   HALLAZGOS[lug].forEach((cada, indice) => {
     const cual = `${lug}-${indice}`;

@@ -14,13 +14,15 @@ import { avisaJunto, avisoDeLaPagina, muestraLosAvisos } from '../nucleo/avisos.
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { laPaginaFallo } from '../nucleo/errores.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
-import { consulta, CUAL, DATOS, lugarDeHoy, PAGINA, TIERRAS } from '../nucleo/pagina.js';
+import { consulta, CUAL, DATOS, lugarDeHoy, PAGINA, paginaDeTierra, sinMovimiento, TIERRAS } from '../nucleo/pagina.js';
 import { hayPagina, hazAccion, pintaLaPagina } from '../nucleo/registro.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { ventana } from '../nucleo/ventanas.js';
 import { pideGuion } from '../nucleo/guiones.js';
 import { da, dibujoDeCerca, icono, quita, valorDe } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
+import { puertaDeLasPociones } from '../pociones/puerta.js';
+import { sonido } from '../sonido/efectos.js';
 import CON_HUELLA from '../tablas/archivos-con-huella.js';
 
 /* Lo que el portal espera antes de mostrar la página (junto con las letras y el catálogo): que los módulos de los
@@ -143,8 +145,10 @@ export function tesorosCobraDelDia(juego, premio) {
 export function tesoros(elPaisaje) {
   const CARPETA = 'tesoros/';
   const HOJA = `${CARPETA}tesoros.css`;
-  /* Los módulos de cada página (base.js va siempre). Las que no están aquí solo piden algo si una pieza despierta
-     en ese lugar o si toca contar el sueño de hoy. */
+  /* Lo que usan las cuatro páginas de las pociones: sus datos, sus reglas, lo que se tiene y cómo se dibuja. */
+  const DE_LAS_POCIONES = ['papeles', 'pociones/libro', 'pociones/recetario', 'pociones/alacena', 'pociones/trazos'];
+  /* Los módulos de cada página (base.js va siempre). Los de una carpeta se publican con su nombre a secas: «caldero». Las
+     que no están aquí solo piden algo si una pieza despierta en ese lugar o si toca contar el sueño de hoy. */
   const DE_LA_PAGINA = {
     expediciones: ['maleta'],
     criatura: ['papeles', 'suenos', 'amuletos'],
@@ -168,7 +172,20 @@ export function tesoros(elPaisaje) {
     prestamos: ['papeles', 'rivales', 'prestamos'],
     orquesta: ['papeles', 'orquesta'],
     flota: ['papeles', 'flota'],
+    pociones: [
+      ...DE_LAS_POCIONES,
+      'pociones/lista',
+      'pociones/cuentos',
+      'pociones/olla',
+      'pociones/remover',
+      'pociones/caldero',
+    ],
+    pocionario: [...DE_LAS_POCIONES, 'pociones/cuentos', 'pociones/pocionario'],
+    botiquin: [...DE_LAS_POCIONES, 'pociones/lista', 'pociones/botiquin'],
+    consulta: [...DE_LAS_POCIONES, 'pociones/consulta'],
   };
+  /* Los de un lugar que comparte su página con otros: su clave de lugares.js. */
+  const DEL_LUGAR = { 'cempasuchil-botica-de-pociones': [...DE_LAS_POCIONES, 'pociones/trastienda'] };
   /* Donde no se interrumpe: los juegos llenan la pantalla y el Centro de mando es de trabajo. */
   const SIN_AVISOS = {
     juego: 1,
@@ -243,6 +260,18 @@ export function tesoros(elPaisaje) {
         return icono('acc', id, lado);
       },
       deCerca: dibujoDeCerca,
+      /* Una comida: su dibujo y las tiendas que la venden. */
+      comida: function (id, lado) {
+        return icono('com', id, lado);
+      },
+      vendenLaComida: function (id) {
+        return surtido.enlaces('com', id);
+      },
+      paginaDeTierra: paginaDeTierra,
+      /* ¿Pidió en su equipo que las cosas no se muevan? */
+      quieto: sinMovimiento,
+      pociones: puertaDeLasPociones,
+      sonido: sonido,
       /* Las tiendas que venden una pieza. Las legendarias no están siempre: llegan de una en una a la vitrina. */
       tiendasDe: function (id) {
         return surtido.reglas.donde('acc', id).map(clave => {
@@ -358,7 +387,7 @@ export function tesoros(elPaisaje) {
   /* Lo que esta página pide, por grupos: cada grupo se descarga por su cuenta, para que si uno falla sigan los demás. */
   function quePide() {
     const mio = tesorosGuardado();
-    const deLaPagina = DE_LA_PAGINA[PAGINA] || [];
+    const deLaPagina = DE_LA_PAGINA[PAGINA] || DEL_LUGAR[lugarDeHoy()] || [];
     const grupos = deLaPagina.length ? [deLaPagina] : [];
     const falta = nombre => deLaPagina.indexOf(nombre) < 0;
     if (SIN_AVISOS[PAGINA]) return grupos;
@@ -372,10 +401,11 @@ export function tesoros(elPaisaje) {
   /* Descarga y pone en marcha los módulos pedidos, una vez cada uno. Devuelve una promesa con lo que publican. */
   let enMarcha = null;
   const publicado = {};
-  function pideModulos(nombres) {
-    const nuevos = nombres.filter(nombre => !(nombre in publicado));
+  const suNombre = modulo => modulo.split('/').pop();
+  function pideModulos(modulos) {
+    const nuevos = modulos.filter(modulo => !(suNombre(modulo) in publicado));
     const descargas = [pideHoja(), pideCatalogo(), pideGuion(`${CARPETA}base.js`)].concat(
-      nuevos.map(nombre => pideGuion(`${CARPETA + nombre}.js`)),
+      nuevos.map(modulo => pideGuion(`${CARPETA + modulo}.js`)),
     );
     const anterior = enMarcha
       ? enMarcha.catch(() => {
@@ -386,7 +416,7 @@ export function tesoros(elPaisaje) {
       const tesoros = window.MITOPIA_TESOROS;
       const entrada = puerta();
       publicado.base = publicado.base || tesoros.base(entrada);
-      nuevos.forEach(nombre => {
+      nuevos.map(suNombre).forEach(nombre => {
         if (!(nombre in publicado)) publicado[nombre] = tesoros[nombre](entrada, publicado.base, publicado) || true;
       });
       tesoros.enMarcha = Object.keys(publicado);

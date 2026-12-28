@@ -29,6 +29,7 @@ import {
   todoLoQueTiene,
 } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
+import { diariaDeLaBotica } from '../pociones/en-el-mundo.js';
 import { loQueTarda } from './jardin-piezas.js';
 import { sonido } from '../sonido/efectos.js';
 
@@ -276,6 +277,7 @@ export function pintaDiarias() {
         `${(avance.donTomadas[hoy] || {}).n | 0}/5 tomados`,
       ],
       medidor().diaria(),
+      diariaDeLaBotica(),
       ['mapa.html', 'Visitar las tierras', 'mapa', false, `${cuantos} lugares revisados hoy`],
       ['bazar.html', 'Bazar de Kiko', 'carpa', !hayBazar(), hayBazar() ? '¡abierto hoy!' : 'cerrado hoy'],
       [

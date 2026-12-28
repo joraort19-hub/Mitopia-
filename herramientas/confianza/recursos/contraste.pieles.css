@@ -2,7 +2,7 @@
    letra blanca quedaba sobre blanco; y de noche dejaba la letra negra sobre el fondo oscuro.
    Fuente: herramientas/confianza/recursos/contraste.pieles.css */
 html.contraste :is(.btn,button):is(.azul,.verde-b,.naranja,.rosa){background:#0b3d91;color:#fff;text-shadow:none}
-html.contraste :is(.noticia-cab :is(small,b,time),.baldosa small){color:#fff}
+html.contraste .noticia-cab :is(small,b,time){color:#fff}
 html.contraste.noche body{color:#fff}
 html.contraste.noche :is(.nota,small){color:#eee}
 html.contraste.noche :is(.btn,button){border-color:#fff}

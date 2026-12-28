@@ -7,6 +7,7 @@ import { DATOS } from '../nucleo/pagina.js';
 import { claveDelDia, DIA, HORA } from '../nucleo/tiempo.js';
 import { ganaUnaComida, guardaEnLaMochila } from '../partida/objetos.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
+import { vigente } from '../pociones/estado.js';
 
 const MACETAS = 3; // con las que empieza todo jardín
 const ADELANTO = 6 * HORA; // lo que adelanta un riego, y lo que ahorra cada luz
@@ -31,8 +32,11 @@ export function loQueTarda() {
   return 2 * DIA - ADELANTO * cuantasPara('luz');
 }
 
+/* Con el Elixir de la Semilla Dorada, lo que se siembra ya lleva un día y cada planta da una comida más. */
+export const loQueYaLleva = () => (vigente('semilla') ? DIA : 0);
+
 export function comidasPorPlanta() {
-  return 2 + cuantasPara('cuidado');
+  return 2 + cuantasPara('cuidado') + (vigente('semilla') ? 1 : 0);
 }
 
 export function hayCamino() {

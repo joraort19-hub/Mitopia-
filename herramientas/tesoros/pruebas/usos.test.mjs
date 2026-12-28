@@ -48,10 +48,15 @@ test('la Biblia cuenta los usos de cada pieza, con enlaces a páginas que existe
   }
 });
 
-test('los utensilios de pociones no se anuncian: las pociones todavía no están', () => {
+test('cada utensilio de pociones dice en su ficha lo que de verdad hace, y las demás piezas no lo dicen', () => {
+  const pocion = { dosis: 1, dura: 100, descansa: true }, suUso = (ficha) => PAPELES.usosDe(ficha).find(({ titulo }) => titulo === 'Utensilio de pociones');
   for (const id of Object.keys(PAPELES.UTENSILIOS)) {
-    for (const { titulo, texto } of PAPELES.usosDe(pieza(id))) assert.doesNotMatch(titulo + texto, /poci[oó]n/i, id);
+    const { dosis, dura, descansa } = PAPELES.mejoraLaPocion(pocion, [pieza(id)]), { texto } = suUso(pieza(id));
+    if (dosis > 1) assert.match(texto, dosis > 2 ? /dos dosis más/ : /una dosis más/, id);
+    if (dura > 100) assert.match(texto, new RegExp(` ${dura - 100} % más`), id);
+    if (!descansa) assert.match(texto, /no necesita descansar/, id);
   }
+  assert.ok(!FICHAS.some((ficha) => !(ficha.id in PAPELES.UTENSILIOS) && suUso(ficha)));
 });
 
 // ------------------------------------------------------------ los utensilios de pociones

@@ -8,8 +8,9 @@ import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
 import { cuantasTierras, DATOS, PAGINA, QUIETO } from '../nucleo/pagina.js';
 import { claveDelDia, estacion, HOY } from '../nucleo/tiempo.js';
-import { ganaUnaComida } from '../partida/objetos.js';
+import { ganaUnaComida, regalaObjetoDeColeccion } from '../partida/objetos.js';
 import { guardaLaPartida, mitpetActivo, partida } from '../partida/partida.js';
+import { gasta, vigente } from '../pociones/estado.js';
 import { ANIMALITOS, DIBUJO_DE_LA_RAMA, DIBUJO_DEL_PUESTO } from './dibujos-del-mapa.js';
 import { fiestasDeLaFecha } from './fiestas.js';
 import { enElLienzo, leeLosDatosDeLaIsla } from './mapas.js';
@@ -184,6 +185,16 @@ export function pideAlManantial() {
   const avance = partida.clasico;
   const azar = Math.random();
   avance.pescas = (avance.pescas | 0) + 1;
+  if (vigente('anzuelo')) {
+    gasta('anzuelo');
+    const tesoro = regalaObjetoDeColeccion();
+    if (tesoro) {
+      escribeEnElDiario('El Anzuelo de Plata pescó un tesoro.');
+      return [`¡El Anzuelo de Plata picó hondo! Del manantial salió ${tesoro}, que no se vende en ninguna tienda.`];
+    }
+    partida.coins += 15000;
+    return ['El Anzuelo de Plata pescó 15,000 Mitopuntos: ya tienes todos los objetos que no se venden.'];
+  }
   if (azar < 0.55) {
     const comida = ganaUnaComida();
     escribeEnElDiario('Pescamos en el manantial de las raíces.');

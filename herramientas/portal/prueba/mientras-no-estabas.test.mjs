@@ -128,3 +128,20 @@ test('sin ayudante no pasa nada', () => {
   trabajaElAyudante(suya, AHORA, COMIDAS, ESPECIALES);
   assert.deepEqual(suya, antes);
 });
+
+test('un remedio cuida su barra, y su piso, mientras hace efecto', () => {
+  const remedio = (p, hasta = AHORA + HORA) => ({ pocion: { remedio: { p, desde: AHORA - 2 * HORA, hasta } } });
+  const quedan = (resto, partida = {}) => {
+    const suya = partidaCon({ pets: [mitpet('Luna', 80, resto)], ...partida });
+    pasaElTiempo(suya, AHORA);
+    return suya.pets[0].needs;
+  };
+  assert.deepEqual(quedan(remedio('copa')), { h: 80, e: 50, f: 50, l: 50 });
+  assert.deepEqual(quedan(remedio('arena')), { h: 80, e: 80, f: 80, l: 80 });
+  assert.deepEqual(quedan(remedio('copa', AHORA - 30 * MINUTO)), { h: 65, e: 50, f: 50, l: 50 });
+  assert.deepEqual(quedan(remedio('escama'), { last: AHORA - 100 * MINUTO }), { h: 50, e: 50, f: 50, l: 50 });
+  const reloj = {
+    clasico: { pociones: { activas: { elixir: { p: 'reloj', desde: AHORA - 2 * HORA, hasta: AHORA + HORA } } } },
+  };
+  assert.deepEqual(quedan({}, reloj), { h: 70, e: 70, f: 70, l: 70 });
+});

@@ -73,6 +73,30 @@ export function vendeEnAusencia(suPartida) {
   }
 }
 
+/* «Caravana del Desierto»: los habitantes pasan en este momento y se llevan una pieza de cada cosa con precio justo, hasta
+   cinco. Devuelve lo que vendieron: [[la clave de cada cosa, su precio]]. */
+const PRECIO_JUSTO = 1.3;
+const CABEN_EN_LA_CARAVANA = 5;
+
+export function loQueCompraLaCaravana() {
+  const { stock = {} } = partida.tienda || {};
+  return Object.keys(stock)
+    .filter(clave => stock[clave].n > 0 && stock[clave].p > 0 && stock[clave].p <= valorDe(clave) * PRECIO_JUSTO)
+    .slice(0, CABEN_EN_LA_CARAVANA)
+    .map(clave => [clave, stock[clave].p]);
+}
+
+export function pasaLaCaravana() {
+  const { tienda } = partida;
+  const compra = loQueCompraLaCaravana();
+  compra.forEach(([clave, precio]) => {
+    if (!--tienda.stock[clave].n) delete tienda.stock[clave];
+    tienda.caja = (tienda.caja | 0) + precio;
+    tienda.ventas.unshift({ t: Date.now(), k: clave, p: precio, c: unoDe(nombresDeTierras()) });
+  });
+  return compra;
+}
+
 function espaciosDeTienda(tienda) {
   return 10 + (tienda.ampliaciones | 0) * 5;
 }

@@ -9,6 +9,7 @@ import { clavesDeTierras, DATOS, PAGINA, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { comidasDePremio } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
+import { titulosDeLaBotica } from '../pociones/en-el-mundo.js';
 import { titulosDeSecretos } from '../tesoros/secretos.js';
 
 /* ---------- Gran Colección ---------- */
@@ -178,7 +179,7 @@ export function titulosGanados() {
   if (mundo.mis.fin) {
     lista.push('Guardián del Gran Árbol');
   }
-  lista = lista.concat(titulosDeSecretos());
+  lista = lista.concat(titulosDeSecretos(), titulosDeLaBotica());
   NIVELES_DE_COLECCION.forEach((nivele, indice) => {
     if (mundo.col[indice]) {
       lista.push(`Coleccionista de ${nivele[1]}`);

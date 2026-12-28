@@ -77,10 +77,11 @@ Direcciones: `biblia.html?q=farol`, `?ver=com|acc|pin` (con `&giro=`), `?ver=tie
 carga después de `biblia.js` y antes de `portal.js`, y registra su apartado:
 
 ```js
-MITOPIA_BIBLIA.apartado({ id: 'pociones', titulo: 'En el caldero', para: (ficha) => ficha.clase === 'com', pinta: (ficha) => '<p>…</p>' });
+MITOPIA_BIBLIA.apartado({ id: 'pociones', titulo: 'En el caldero', para: (ficha) => ficha.clase === 'com', pinta: (ficha, portal) => '<p>…</p>' });
 ```
 
-`ficha` trae `clase` (`com`, `acc`, `pin`, `lugar` o `tierra`), `id`, `nombre` y `tierras`. `pinta` devuelve HTML ya escapado.
+`ficha` trae `clase` (`com`, `acc`, `pin`, `lugar` o `tierra`), `id`, `nombre` y `tierras`. `portal` es la puerta que recibe
+`biblia.pinta`. `pinta` devuelve HTML ya escapado. Las pociones lo usan en `herramientas/pociones/recursos/pociones/en-la-biblia.js`.
 
 ## El Revisor
 

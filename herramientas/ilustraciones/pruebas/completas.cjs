@@ -38,6 +38,7 @@ const PERMITIDAS = [
   { donde: /span\.const-figura/, porque: 'las estrellas de cada constelación van dibujadas sobre la figura de su Mitpet' },
   { donde: /div\.modelo>img/, pagina: /^estilo/, porque: 'en celular, las otras cinco poses van en el renglón de abajo' },
   { donde: /span\.juntas/, porque: 'los dos Mitpets que se llevan bien van muy juntos' },
+  { donde: /svg\.olla-/, porque: 'el caldero de la Botica son dos capas: por en medio caen los ingredientes y se mueve el cucharón' },
 ];
 
 /** Los lugares que se abren con `?en=`, leídos de `lugares.js`. */

@@ -9,6 +9,7 @@
   {"titulo": "Comida gigante", "paginas": ["comedor.html", "omelette.html", "gelatina.html", "sopa.html", "pan.html"]},
   {"titulo": "Mochila y colecciones", "paginas": ["mochila.html", "coleccion.html", "album.html", "galeria.html", "avatares.html", "logros.html", "pasaporte.html", "sabores.html", "hallazgos.html", "secretos.html"]},
   {"titulo": "Expediciones y tesoros", "paginas": ["expediciones.html", "flota.html", "tesoros.html", "prestamos.html", "orquesta.html", "resonancias.html", "duelo.html", "botellas.html"]},
+  {"titulo": "Pociones", "paginas": ["pociones.html", "pocionario.html", "botiquin.html", "consulta.html"]},
   {"titulo": "Mitopuntos y tiendas", "paginas": ["banco.html", "calculadora.html", "reabastecimiento.html", "mercado.html", "pastel.html", "boutique.html", "farmacia.html", "curiosidades.html", "pinceles.html", "bazar.html", "puesto.html"]},
   {"titulo": "Casa de Subastas y tu tienda", "paginas": ["subastas.html", "tienda.html", "tienda-editar.html", "tienda-existencias.html", "tienda-almacen.html", "tienda-caja.html", "tienda-ventas.html", "caja-fuerte.html", "tiendas.html"]},
   {"titulo": "Rincones para visitar", "paginas": ["arbol.html", "misterio.html", "mirador.html", "cielo.html", "mundo.html", "biblioteca.html", "cocina.html", "jardin.html", "donaciones.html"]},

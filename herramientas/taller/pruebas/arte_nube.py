@@ -32,13 +32,13 @@ def dibujos(carpeta: pathlib.Path) -> dict[str, str]:
     ImageDraw.Draw(arbol).rectangle((700, 500, 1348, 2732), fill=(120, 80, 50))
     arbol.save(carpeta / 'El Gran Árbol por dentro.jpg', quality=90)
     Image.new('RGB', (2048, 2048), (150, 205, 160)).save(carpeta / 'cuadrado.png')
-    Image.new('RGB', (2048, 2048), (255, 255, 255)).save(carpeta / 'Raíz Fuerte (1).png')
+    Image.new('RGB', (2048, 2048), (255, 255, 255)).save(carpeta / 'Dragón Nube Gigante (1).png')
     (carpeta / 'roto.png').write_bytes(b'esto no es una imagen')
     return {
         'arbol': str(carpeta / 'El Gran Árbol por dentro.jpg'),
         'arbol cuadrado': str(carpeta / 'cuadrado.png'),
-        'pocion sin quitar el fondo': str(carpeta / 'Raíz Fuerte (1).png'),
-        'pocion': con_fondo_vacio('raiz-fuerte.png', 2048, (300, 200, 1700, 1900)),
+        'objeto sin quitar el fondo': str(carpeta / 'Dragón Nube Gigante (1).png'),
+        'objeto': con_fondo_vacio('dragon-nube-gigante.png', 2048, (300, 200, 1700, 1900)),
         'cortada': con_fondo_vacio('Capa de Nochebuena.png', 2048, (300, 600, 1700, 2600)),
         'sin nombre': con_fondo_vacio('Gemini_Generated_Image_1.png', 2048, (400, 400, 1600, 1600), NARANJA),
         'capa entera': con_fondo_vacio('Capa de Nochebuena (2).png', 1024, (100, 200, 900, 800), NARANJA),
@@ -71,15 +71,15 @@ async def lo_que_falta(jrov: Dispositivo) -> None:
     revisa('los grupos salen en su orden', await jrov.pagina.eval_on_selector_all('.ta-grupos .ta-grupo summary b', 'todos => todos.map(b => b.textContent)') == [grupo['nombre'] for grupo in PENDIENTES])
     revisa('sin dibujos en el taller no hay cajas vacías', await jrov.pagina.locator('.ta-espera:visible, .ta-listos:visible').count() == 0)
     await captura(jrov, 'arte-1-lista')
-    await jrov.pagina.fill('.ta-falta .mn-filtros input', 'raiz fue')
-    revisa('buscar sin acentos encuentra la pieza', await jrov.pagina.eval_on_selector_all('.ta-grupos li b', 'todos => todos.map(b => b.textContent)') == ['Raíz Fuerte'])
+    await jrov.pagina.fill('.ta-falta .mn-filtros input', 'dragon nub')
+    revisa('buscar sin acentos encuentra la pieza', await jrov.pagina.eval_on_selector_all('.ta-grupos li b', 'todos => todos.map(b => b.textContent)') == ['Dragón Nube Gigante'])
     await jrov.pagina.fill('.ta-falta .mn-filtros input', '')
 
 
 async def subir(jrov: Dispositivo, archivo: dict[str, str]) -> None:
-    await suelta(jrov, archivo['pocion sin quitar el fondo'], archivo['roto'], archivo['chica'])
+    await suelta(jrov, archivo['objeto sin quitar el fondo'], archivo['roto'], archivo['chica'])
     llegadas = await jrov.ve('.ta-llegadas li')
-    revisa('sin quitarle el fondo no se sube, y dice por qué', 'Raíz Fuerte no se subió.Le falta el fondo transparente' in llegadas, llegadas)
+    revisa('sin quitarle el fondo no se sube, y dice por qué', 'Dragón Nube Gigante no se subió.Le falta el fondo transparente' in llegadas, llegadas)
     revisa('uno muy chico tampoco', 'Sorpresa de Aldea Aurora no se subió.Es muy chico: mide 90 × 90' in llegadas, llegadas)
     revisa('de uno sin nombre conocido pregunta qué pieza es', 'roto.png: ¿qué pieza es?' in llegadas, llegadas)
     await jrov.pagina.locator('.ta-llegadas li.duda input').fill('vista celular')
@@ -89,9 +89,9 @@ async def subir(jrov: Dispositivo, archivo: dict[str, str]) -> None:
 
     await suelta(jrov, archivo['arbol'], archivo['cortada'], archivo['sin nombre'])
     revisa('por su nombre encuentra su lugar', await dice(jrov, '.ta-llegadas', 'El Gran Árbol por dentro ya está «Por aprobar».', 'Capa de Nochebuena ya está «Por aprobar».'), await jrov.ve('.ta-llegadas li'))
-    await jrov.pagina.locator('.ta-llegadas li.duda input').fill('raiz fuerte')
+    await jrov.pagina.locator('.ta-llegadas li.duda input').fill('dragon nube gigante')
     await jrov.pagina.click('.ta-llegadas li.duda .ta-halladas button')
-    await jrov.pagina.wait_for_selector('.ta-llegadas li.bien:has-text("Raíz Fuerte")', timeout=15_000)
+    await jrov.pagina.wait_for_selector('.ta-llegadas li.bien:has-text("Dragón Nube Gigante")', timeout=15_000)
     await jrov.pagina.wait_for_timeout(500)
     revisa('los tres esperan tu visto bueno', await dice(jrov, '.ta-espera h2', 'Por aprobar (3)'), await jrov.ve('.ta-espera'))
     revisa('todavía no cuentan como listos', await dice(jrov, '.ta-cuenta', '0 de %d' % CUANTAS))
@@ -157,10 +157,10 @@ async def un_objeto(jrov: Dispositivo, luna: Dispositivo, archivo: dict[str, str
 
 
 async def sin_lugar_todavia(jrov: Dispositivo) -> None:
-    await mira(jrov, 'Raíz Fuerte')
-    revisa('de una poción dice que su lugar no existe todavía', await dice(jrov, '.ta-mira', 'Su lugar todavía no existe en Mitopía'))
+    await mira(jrov, 'Dragón Nube Gigante')
+    revisa('de una pieza sin lugar dice que todavía no existe en Mitopía', await dice(jrov, '.ta-mira', 'Su lugar todavía no existe en Mitopía'))
     await aprueba(jrov)
-    revisa('queda para la próxima versión y cuenta como lista', await dice(jrov, '.ta-listos', 'Raíz Fuerte', 'Para la próxima versión') and await dice(jrov, '.ta-cuenta', '3 de %d' % CUANTAS), await jrov.ve('.ta-listos'))
+    revisa('queda para la próxima versión y cuenta como lista', await dice(jrov, '.ta-listos', 'Dragón Nube Gigante', 'Para la próxima versión') and await dice(jrov, '.ta-cuenta', '3 de %d' % CUANTAS), await jrov.ve('.ta-listos'))
     revisa('ya no hay nada por aprobar', await jrov.pagina.locator('.ta-espera:visible').count() == 0)
     await captura(jrov, 'arte-8-aprobados')
 

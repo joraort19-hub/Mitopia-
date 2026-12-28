@@ -7,8 +7,9 @@
    Lo que no sabe el sitio está en biblia.datos.js; lo demás se lo presta el portal (herramientas/portal/src/publico.js).
 
    Quien quiera contar algo más en una ficha registra su apartado antes de que cargue portal.js:
-     MITOPIA_BIBLIA.apartado({ id: 'pociones', titulo: 'En el caldero', para: (ficha) => ficha.clase === 'com', pinta: (ficha) => '…' });
-   `ficha`: { clase: 'com'|'acc'|'pin'|'lugar'|'tierra', id, nombre, tierras: [] }. `pinta` devuelve HTML ya escapado.
+     MITOPIA_BIBLIA.apartado({ id: 'pociones', titulo: 'En el caldero', para: (ficha) => ficha.clase === 'com', pinta: (ficha, portal) => '…' });
+   `ficha`: { clase: 'com'|'acc'|'pin'|'lugar'|'tierra', id, nombre, tierras: [] }; `portal`, la misma puerta de `biblia.pinta`. `pinta` devuelve
+   HTML ya escapado.
    Fuente: herramientas/surtido/recursos/biblia.js */
 (function (biblia) {
   'use strict';
@@ -192,7 +193,8 @@
   /**
    * Pinta la página en #biblia-dyn. `portal` es la puerta que arma el portal: { consulta, escapa, numero, uno, datos (MDAT),
    * tiendas (las reglas del surtido), dibujo(tipo, id, lado), pieza(tipo, id), piezaEnGrande(tipo, id), rareza(tipo, id), frase(tipo, id),
-   * platillo(id), esEspecial(id), escudo(tierra, lado), tesoros: { base, maleta, duelo, papeles } }.
+   * platillo(id), esEspecial(id), escudo(tierra, lado), tesoros: { base, maleta, duelo, papeles },
+   * pociones: { sabe(id), aguas() } }.
    */
   biblia.pinta = function (portal) {
     const hueco = portal.uno('#biblia-dyn'), datos = window.MITOPIA_BIBLIA_DATOS;
@@ -282,7 +284,7 @@
 
     const linkDeTierra = (tierra) => `<a href="${deLaFicha('tierra', tierra)}">${portal.escudo(tierra, 24)} ${escapa(tierras[tierra])}</a>`;
     const alPie = (enlace, texto) => `<p class="fila bib-mas">${boton(enlace, texto, 'azul')}${boton(TODA, 'Toda la Biblia')}</p>`;
-    const deOtros = (ficha) => apartados.filter(({ para }) => para(ficha)).map(({ id, titulo, pinta }) => caja(titulo, pinta(ficha), `bib-${id}`)).join('');
+    const deOtros = (ficha) => apartados.filter(({ para }) => para(ficha)).map(({ id, titulo, pinta }) => caja(titulo, pinta(ficha, portal), `bib-${id}`)).join('');
 
     // ---- para qué sirve un producto: [{ dibujo, titulo, texto (HTML ya escapado), enlace, ir }]
 
