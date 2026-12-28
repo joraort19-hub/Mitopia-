@@ -120,7 +120,7 @@ export function avataresNuevos() {
   return [...ganados, ...deLogros];
 }
 
-/** El dibujo de un avatar para un círculo. Los de logros son un Mitpet de cuerpo entero: la hoja de estilos los acerca. */
+/** El dibujo de un avatar para un círculo. Los de logros son un Mitpet de cuerpo entero. */
 export function dibujoDeAvatar(avatar, lado = 46) {
   return avatar.clase === 'logro'
     ? `<img src="img/especies/${avatar.especie}.svg" width="${lado}" height="${lado}" alt="">`

@@ -1,5 +1,7 @@
 """Los dibujos de las tablas están en el sitio, enteros y con la forma de su marco, y los estilos son los de recursos/."""
+import base64
 import glob
+import io
 import json
 import os
 import re
@@ -78,6 +80,26 @@ class CadaDibujoEstaEnElSitio(unittest.TestCase):
                 medio = pieza['alto'] * ancho / alto / 2 * 9 / 16       # la escena mide 16:9 y todo va en % de ella
                 self.assertGreaterEqual(pieza['x'] - medio, 0)
                 self.assertLessEqual(pieza['x'] + medio, 100)
+
+
+class LosRetratosChicos(unittest.TestCase):
+    """Los de img/especies/<especie>.svg, que salen en logros, Adoptar, anfitriones y noticias."""
+
+    def setUp(self):
+        self.retratos = glob.glob(SITIO.ruta('img/especies/*.svg'))
+
+    def test_hay_uno_por_especie(self):
+        datos = SITIO.lee(SITIO.unico('datos.*.js'))
+        especies, _ = json.JSONDecoder().raw_decode(datos, datos.index('"esp":') + len('"esp":'))
+        self.assertEqual({os.path.basename(ruta)[:-len('.svg')] for ruta in self.retratos}, set(especies))
+
+    def test_ninguno_llega_cortado_a_la_orilla(self):
+        for ruta in self.retratos:
+            with self.subTest(os.path.basename(ruta)), open(ruta, encoding='utf-8') as svg:
+                dibujo = re.search(r'base64,([^"]+)', svg.read()).group(1)
+                with Image.open(io.BytesIO(base64.b64decode(dibujo))) as retrato:
+                    izquierda, arriba, derecha, abajo = retrato.convert('RGBA').getchannel('A').point(lambda a: 255 * (a > 128)).getbbox()
+                    self.assertGreater(min(izquierda, arriba, retrato.width - derecha, retrato.height - abajo), 0)
 
 
 class CadaMarcoConSuForma(unittest.TestCase):

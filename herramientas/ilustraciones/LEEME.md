@@ -11,7 +11,7 @@ recortada: «se necesita acomodar, de manera estética y con un acomodo totalmen
 | Jardín | la escena del claro, la maceta, el brote, la flor y 17 piezas que hacen algo | `jardin.html` |
 | Mundo | partículas, cielo de hoy, puestos, sorpresas, adviento, piñata, Modo foto, cartas y pantallas vacías | mapas y páginas de cada cosa |
 | Completados | 207 objetos de la espalda y 5 Mitpets faraónicos | donde ya estaban |
-| Acomodo | el retrato, los interiores con secreto, portadas, mapas, tarjetas y Mirador | 224 páginas y lugares |
+| Acomodo | el retrato, los retratos chicos de los Mitpets (`img/especies/*.svg`, ya de cuerpo entero), los interiores con secreto, portadas, mapas, tarjetas y Mirador | 224 páginas y lugares |
 
 ## Los pasos, en el orden en que se corren
 
