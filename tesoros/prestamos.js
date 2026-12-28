@@ -138,7 +138,7 @@
 
     const corazones = (puntos) => {
       const nivel = nivelDeAmistad(puntos), siguiente = NIVELES[nivel + 1];
-      return `<span class="ts-amistad" title="${siguiente ? `Faltan ${siguiente.desde - puntos} puntos para «${siguiente.nombre.toLowerCase()}»` : 'Ya no hay más arriba'}"><span aria-hidden="true">${'♥'.repeat(nivel)}<i>${'♥'.repeat(NIVELES.length - 1 - nivel)}</i></span> ${NIVELES[nivel].nombre}</span>`;
+      return `<span class="ts-amistad" title="${siguiente ? `Faltan ${siguiente.desde - puntos} puntos para «${siguiente.nombre.toLowerCase()}»` : 'Ya no hay más arriba'}"><span aria-hidden="true">${'♥'.repeat(nivel)}<i>${'♡'.repeat(NIVELES.length - 1 - nivel)}</i></span> ${NIVELES[nivel].nombre}</span>`;
     };
 
     function tarjeta(pedido, lugar) {

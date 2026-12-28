@@ -82,7 +82,7 @@
       return fichas;
     }
     const laCalificacion = (donde) => califica(sentados(), donde, papeles, base.tono);
-    const lasEstrellas = (cuantas) => `<span class="ts-estrellas" role="img" aria-label="${cuantas} de ${ESTRELLAS.length} estrellas">${'★'.repeat(cuantas)}<i>${'★'.repeat(ESTRELLAS.length - cuantas)}</i></span>`;
+    const lasEstrellas = (cuantas) => `<span class="ts-estrellas" role="img" aria-label="${cuantas} de ${ESTRELLAS.length} estrellas">${'★'.repeat(cuantas)}<i>${'☆'.repeat(ESTRELLAS.length - cuantas)}</i></span>`;
 
     // ------------------------------------------------------------ lo que se ve
 

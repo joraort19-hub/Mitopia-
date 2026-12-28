@@ -389,7 +389,7 @@ button.ts-tarea small{align-self:start;font:var(--t1) var(--sans);color:#5b4a3c}
 .ts-pedido .ts-rival-pie{margin-top:var(--e2)}
 .ts-amistad{white-space:nowrap;color:#5b4a3c}
 .ts-amistad span{color:#e0356f;letter-spacing:1px}
-.ts-amistad i{font-style:normal;color:#e3d8c4}
+.ts-amistad i{font-style:normal;color:#9c8463}
 .ts-prestado{padding:var(--e2) var(--e3)}
 .ts-prestado.lista{border-color:#f0c419;background:#fffbe0}
 .ts-prestado button{min-height:44px}
@@ -438,8 +438,8 @@ button.ts-sienta .ts-elige-uno{margin-top:var(--e1);color:var(--borde,#3c4ac3);f
 .ts-aplauso{margin:var(--e3) 0}
 .ts-aplauso p{margin:var(--e1) 0 0;text-align:center;font:var(--t2)/1.5 var(--sans)}
 .ts-medidor{display:block;margin-bottom:0}
-.ts-estrellas{color:#f0b400;letter-spacing:2px;white-space:nowrap;font-size:1.15em}
-.ts-estrellas i{font-style:normal;color:#d9d0bd}
+.ts-estrellas{color:#d18b00;letter-spacing:2px;white-space:nowrap;font-size:1.15em}
+.ts-estrellas i{font-style:normal;color:#9c8463}
 .ts-mandos{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--e2)}
 .ts-mandos button{min-height:44px;min-width:120px}
 .ts-dicho-orquesta{min-height:1.5em;margin:var(--e2) 0 0;text-align:center;font:var(--t2) var(--comic)}
