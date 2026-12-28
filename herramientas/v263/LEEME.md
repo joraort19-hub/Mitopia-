@@ -30,7 +30,7 @@ La música misma (los temas, cómo se escribe uno y cómo suena cada nota) está
 Esta carpeta es la herramienta que llevó la versión al sitio.
 
 **El paso `paisaje` se mudó a `../v265`.** Ponía en el portal el botón «♪ Música» y lo que decide qué tema le toca a
-cada página. La v26.5 le sumó el ambiente de cada lugar y los discos del Cuarto, y su fuente quedó junto a la música,
+cada página. La v26.5 le sumó el ambiente de cada lugar y los discos, y su fuente quedó junto a la música,
 en `../paisaje-sonoro/portal`. Aquí quedan los pasos que no dependen de eso.
 
 ## Cómo está ordenado

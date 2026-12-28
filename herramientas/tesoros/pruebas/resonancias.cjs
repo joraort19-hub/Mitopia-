@@ -1,13 +1,13 @@
 // Cada objeto despierta en un lugar, en el navegador: el libro, la pista, el aviso en el lugar y el despertar.
 //   node herramientas/tesoros/pruebas/resonancias.cjs [--capturas <carpeta>]
 const assert = require('node:assert/strict');
-const { abre, partida, esperaLosTesoros, captura, sinDesborde, botonesAlDedo, cabeceraAlDia, corre } = require('./escenario.cjs');
+const { abre, cuantasPiezas, partida, esperaLosTesoros, captura, sinDesborde, botonesAlDedo, cabeceraAlDia, corre } = require('./escenario.cjs');
 const { apartaLosAvisos } = require('../../juegos3d/prueba/arnes.cjs');
 
 corre('resonancias', async (navegador, pantalla) => {
   const { pagina, errores, cierra } = await abre(navegador, 'resonancias.html', pantalla, { modulo: 'resonancias' });
   const libro = pagina.locator('#resonancias-dyn');
-  assert.match(await libro.textContent(), /Has despertado 0 de 481 piezas/);
+  assert.match(await libro.textContent(), new RegExp(`Has despertado 0 de ${cuantasPiezas()} piezas`));
   assert.equal(await libro.locator('.ts-libro-tierra').count(), 9, 'una sección por tierra');
   assert.equal(await libro.locator('.ts-hoja.dormida').count(), 13, 'las 13 piezas de la colección esperan su rincón');
   await sinDesborde(pagina, 'el Libro de resonancias');
@@ -70,7 +70,7 @@ corre('resonancias', async (navegador, pantalla) => {
   // De vuelta en el libro, las tres tienen su página.
   await pagina.goto(new URL('resonancias.html', pagina.url()).href);
   await esperaLosTesoros(pagina, 'resonancias');
-  assert.match(await pagina.locator('#resonancias-dyn').textContent(), /Has despertado 3 de 481 piezas/);
+  assert.match(await pagina.locator('#resonancias-dyn').textContent(), new RegExp(`Has despertado 3 de ${cuantasPiezas()} piezas`));
   assert.equal(await pagina.locator('.ts-hoja.despierta').count(), 3);
   await captura(pagina, `resonancias-4-libro-${pantalla}`);
   await cierra();

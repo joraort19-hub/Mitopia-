@@ -1,5 +1,8 @@
 # v24.3 · 210 objetos de JROV, puestos, cuarto de autor y reliquias
 
+> El Cuarto se retiró en la v28.3 y las piezas que lo decoraban son objetos de colección: ver `../sin-cuarto/LEEME.md`. Lo que
+> sigue cuenta cómo se hizo la v24.3.
+
 Hojas de origen (carpeta GRÁFICOS MITOPIA/OBJETOS/«OBJETOS RAROS Y UNICOS, VARIOS POR CAPAS MEJOR RESOLUCION»):
 ul = «50 OBJETOS ULTRA RAROS Y ÚNICOS», c1/c2 = las dos hojas de 50 de caricatura, f1–f6 = familias
 (casa de autor, alta costura, autómatas, reliquias del Gran Árbol, alta cocina, instrumentos).

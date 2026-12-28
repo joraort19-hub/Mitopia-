@@ -1,5 +1,5 @@
 {
  "version": "28.3",
  "noticias_en_la_portada": 3,
- "al_manifiesto": ["tesoros/*", "subastas.html", "prestamos.html", "orquesta.html", "flota.html"]
+ "al_manifiesto": ["tesoros/*", "subastas.html", "prestamos.html", "orquesta.html", "flota.html", "img/flota/*"]
 }

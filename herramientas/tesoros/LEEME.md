@@ -1,7 +1,7 @@
-# Los objetos de colección con uso (v26.9)
+# Los objetos de colección con uso (v26.9 y v28.3)
 
 Seis de los diez usos para objetos que JROV revisó el 27 de diciembre de 2026 (los que aprobó: 1, 2, 4, 6, 8 y 9). Desde
-el 25 de diciembre los Mitpets ya no se visten, así que los 481 accesorios del catálogo solo servían para comerciar.
+el 25 de diciembre los Mitpets ya no se visten, así que los accesorios del catálogo solo servían para comerciar.
 Ahora cada pieza sirve por lo que ya trae escrito: su **familia** (qué clase de cosa es), su **rareza** y su **tierra**.
 
 | Uso | Dónde se juega | Módulo |
@@ -13,6 +13,18 @@ Ahora cada pieza sirve por lo que ya trae escrito: su **familia** (qué clase de
 | O8 Botellas al mar | `botellas.html`, con entrada en Ciudad Coralina | `botellas.js` y `supabase/v26.9-botellas.sql` |
 | O8 Cápsulas del tiempo | el Jardín | `capsulas.js` |
 | O9 Objetos con historia | «Tus tesoros» (`tesoros.html`) | `cofre.js` y el bloque del portal |
+
+La v28.3 retiró el Cuarto (`../sin-cuarto`) y sus 220 piezas llegaron con seis usos más. Para qué sirve cada pieza está escrito, una
+por una, en `papeles.js`:
+
+| Uso | Dónde se juega | Módulo |
+|---|---|---|
+| Casa de Subastas | `subastas.html`, el letrero del Centro de Mitopía | `subastas.js` |
+| Se presta | `prestamos.html` | `prestamos.js` |
+| La Orquesta | `orquesta.html`, con los discos | `orquesta.js` y `../paisaje-sonoro/src/orquesta.js` |
+| La Flota | `flota.html`, con entrada en Expediciones | `flota.js` y `img/flota` |
+| Ayudantes de cuerda | el Jardín | `ayudantes.js` |
+| Amuleto de la semana | la página de cada Mitpet | `amuletos.js` |
 
 Ningún uso viste al Mitpet ni necesita dibujos nuevos.
 
@@ -38,7 +50,8 @@ las marcas de las piezas que ya no son del jugador y quién pide qué.
 
 ```
 python3 -I aplica.py modulos     # la carpeta tesoros/ del sitio
-python3 -I aplica.py paginas     # las cuatro páginas nuevas, las entradas a ellas y la Ayuda
+python3 -I aplica.py postales    # las postales de la Flota, recortadas de los mapas (img/flota)
+python3 -I aplica.py paginas     # las páginas nuevas, las entradas a ellas y la Ayuda
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
 
@@ -124,6 +137,23 @@ Con 5 puntos la pieza es «con historia» (+10 %), con 15 «célebre» (+20 %) y
 suma aparte. **Las marcas son de un solo ejemplar**: quien tiene dos iguales las ve valer lo de catálogo, para que
 una bitácora no suba el precio de una copia.
 
+**La Casa de Subastas.** Tres lotes al día, de piezas que no tienes; dos son legendarias. Cada tendero tiene un tope que
+no se dice: se le nota en la cara, y si es tu amigo te avisa cuando ya casi no va más. Se vende una pieza propia al día, entre
+tenderos. Debajo está el mostrador de precio fijo de Barnaby.
+
+**Se presta.** Tres pedidos al día de una lista de 52. No se dice qué pieza se busca: se cuenta para qué la necesitan y hay dos
+intentos. La pieza se queda cuatro horas y vuelve con Mitopuntos y amistad.
+
+**La Orquesta.** Cinco sillas: melodía, acompañamiento, bajo, ritmo y adornos. Ensayar es libre. El concierto del día es en una tierra
+distinta cada vez y da de una a tres estrellas; sus Mitopuntos entran al medidor del día. La primera vez con tres estrellas en una
+tierra se premia aparte.
+
+**La Flota.** Nueve destinos en tres caminos: aire, agua y ruedas. Son rincones sin letrero de los mapas de JROV, así que no hizo falta
+ningún dibujo nuevo. Cada viaje cuenta entre las tres expediciones del día y da 30 % más.
+
+**Los ayudantes y el amuleto** trabajan con la página cerrada: lo que hicieron se calcula al leer la partida
+(`../portal/src/partida/mientras-no-estabas.js`). Hay un ayudante a la vez y un amuleto por semana.
+
 ## El servidor: `supabase/v26.9-botellas.sql`
 
 Una tabla (`botellas`) y tres funciones (`botella_lanzar`, `botella_pescar`, `botellas_noticias`). No toca nada de
@@ -171,8 +201,8 @@ cifras son de un jugador automático: **con niños no se ha medido**.
 De unidad, desde esta carpeta:
 
 ```
-python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"     # los pasos (41)
-node --test pruebas/*.test.mjs                                    # las reglas contra los 481 objetos
+python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"     # los pasos
+node --test pruebas/*.test.mjs                                    # las reglas contra el catálogo
 node /opt/node-tools/node_modules/eslint/bin/eslint.js .          # revisión del código
 ```
 
@@ -204,7 +234,7 @@ CHROME=/opt/pw-browsers/chromium python3 pruebas/botellas_nube.py   # dos jugado
 ## Lo que quedó fuera
 
 - El menú principal no se tocó (vive en `marco.*.js` y lo lleva la v27.0). Se entra por la Mochila, el Salón de
-  juegos, Ciudad Coralina, Expediciones, la Ayuda y el mapa del sitio.
+  juegos, el Centro de Mitopía, Ciudad Coralina, Expediciones, la Ayuda y el mapa del sitio.
 - El duelo entre jugadores: hoy se juega contra los doce tenderos.
 - Dibujos: los iconos de las familias son los del sitio; la escena del mar y la botella están hechas por código y
   son provisionales.

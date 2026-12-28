@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { abre, captura, sinDesborde, botonesAlDedo, corre } = require('./escenario.cjs');
+const { abre, captura, cuantasPiezas, sinDesborde, botonesAlDedo, corre } = require('./escenario.cjs');
 
 const SITIO = path.resolve(__dirname, '../../..');
 
@@ -21,12 +21,12 @@ corre('tus tesoros', async (navegador, pantalla) => {
   };
   const { pagina, errores, cierra } = await abre(navegador, 'tesoros.html', pantalla, { modulo: 'cofre', prepara });
   const zona = pagina.locator('#tesoros-dyn');
-  assert.equal(await zona.locator('.ts-uso').count(), 6, 'los seis usos, cada uno con su enlace');
+  assert.equal(await zona.locator('.ts-uso').count(), 12, 'los doce usos, cada uno con su enlace');
   for (const enlace of await zona.locator('.ts-uso').evaluateAll((usos) => usos.map((uso) => uso.getAttribute('href').split('#')[0]))) {
     assert.ok(fs.existsSync(path.join(SITIO, enlace)), `${enlace} existe`);
   }
   assert.match(await zona.locator('.ts-usos').textContent(), /Grifito sueña con «Catalejo»/);
-  assert.match(await zona.locator('.ts-usos').textContent(), /Has despertado 1 de 481/);
+  assert.match(await zona.locator('.ts-usos').textContent(), new RegExp(`Has despertado 1 de ${cuantasPiezas()}`));
   assert.match(await zona.locator('.ts-usos').textContent(), /Has vencido a 1 de 12 rivales/);
   assert.match(await zona.locator('.ts-usos').textContent(), /1 cápsula lista para desenterrar/);
   assert.equal(await zona.locator('.ts-ficha').count(), 13);
