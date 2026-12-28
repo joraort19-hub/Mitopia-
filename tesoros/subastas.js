@@ -121,7 +121,7 @@
       const quien = mio.hechos[ficha.id];
       const pie = quien === 'mia' ? '<small class="ts-vencido">Te la llevaste.</small>' : quien ? `<small>Se la llevó ${escapa(elDe(quien).nombre)}.</small>` : base.tengo(ficha.id) ? '<small>Ya tienes una igual.</small>' :
         `<button type="button" class="verde-b ts-entra-lote" data-id="${escapa(ficha.id)}">Entrar a la subasta</button>`;
-      return `<li class="ts-lote${quien ? ' cerrado' : ''}"><span class="ts-pedestal">${portal.icono(ficha.id, 112)}</span><b class="ts-nombre">${escapa(ficha.nombre)}</b><small>${base.rareza(ficha)}${ficha.tierra ? ` · ${escapa(portal.tierras[ficha.tierra])}` : ''}</small>` +
+      return `<li class="ts-lote${quien ? ' cerrado' : ''}"><span class="ts-pedestal">${portal.deCerca(ficha.id, 112)}</span><b class="ts-nombre">${escapa(ficha.nombre)}</b><small>${base.rareza(ficha)}${ficha.tierra ? ` · ${escapa(portal.tierras[ficha.tierra])}` : ''}</small>` +
         `<small>Vale ${numero(portal.valor(ficha.id))} MP. Empieza en <b>${numero(aCientos(portal.valor(ficha.id) * SALIDA / 100))}</b>.</small>${pie}</li>`;
     }
 
@@ -132,7 +132,8 @@
         `<ul class="ts-lotes">${lotes().map(lote).join('')}</ul><p class="nota">Mañana hay otras tres. Cada pieza se subasta una sola vez.</p>` +
         `<label class="ts-sin-reloj"><input type="checkbox"${mio.sinReloj ? ' checked' : ''}> Subasta sin prisa: Barnaby me espera antes de seguir contando</label></div></div>` +
         `<div class="caja ts-vende"><h2>${base.ic('tienda')} Vende una de las tuyas</h2><div class="in"><p class="ts-nota">Una al día. Eliges en cuánto empieza y qué dice Barnaby de ella; los tenderos pujan entre ellos y te llevas lo que salga.</p>` +
-        `<p class="centro"><button type="button" class="azul ts-saca-pieza"${yaVendio ? ' disabled' : ''}>${yaVendio ? 'Mañana puedes vender otra' : 'Elegir qué vender'}</button></p></div></div>`;
+        `<p class="centro"><button type="button" class="azul ts-saca-pieza"${yaVendio ? ' disabled' : ''}>${yaVendio ? 'Mañana puedes vender otra' : 'Elegir qué vender'}</button></p>` +
+        '<p class="nota">¿Prefieres poner tú el precio? Véndela en <a href="tienda.html">tu tienda</a>, o mira qué hay en <a href="tiendas.html">las de otros jugadores</a>.</p></div></div>';
     }
 
     // ------------------------------------------------------------ la sala
@@ -155,7 +156,7 @@
       const mandos = fin ? '<button type="button" class="azul ts-sale-de-la-sala">Volver a las piezas de hoy</button>' : vende ? '<button type="button" class="azul ts-adelanta">Adelantar</button>' :
         `${va ? PASOS.map(boton).join('') : boton(PASOS[0])}<button type="button" class="gris ts-se-retira">${mio.sinReloj && va !== 'yo' ? 'Dejarla ir' : 'Retirarme'}</button>`;
       zona.innerHTML = `<div class="caja ts-sala"><h2>${base.ic('campana')} ${vende ? 'Tu pieza a subasta' : 'En subasta'}</h2><div class="in">` +
-        `<div class="ts-tarima">${barnaby(120)}<p class="ts-dicho ts-martillo" role="status" aria-live="polite">«${escapa(dicho)}»</p><span class="ts-pedestal">${portal.icono(ficha.id, 128)}</span></div>` +
+        `<div class="ts-tarima">${barnaby(120)}<p class="ts-dicho ts-martillo" role="status" aria-live="polite">«${escapa(dicho)}»</p><span class="ts-pedestal">${portal.deCerca(ficha.id, 128)}</span></div>` +
         `<p class="ts-lote-nombre"><b class="ts-nombre">${escapa(ficha.nombre)}</b> ${base.rareza(ficha)}<small>Vale ${numero(sala.valor)} MP</small></p>` +
         `<p class="ts-precio${va === 'yo' ? ' mio' : ''}"><b>${numero(precio)} MP</b><small>${quienVa}</small></p>` +
         `<ul class="ts-postores">${postores.map(postor).join('')}</ul><div class="ts-mandos">${mandos}</div>${vende || fin ? '' : `<p class="nota centro">Tienes ${numero(tengo)} MP.</p>`}</div></div>`;

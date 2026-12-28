@@ -9,11 +9,13 @@ import re
 # Las clases del Cuarto y de las tarjetas de sus piezas: ninguna página ni módulo del sitio las vuelve a poner.
 CLASES = re.compile(r'\.(?:cuarto(?:243)?|(?:saludo-)?hab|mb|mb-[a-z]+|mb24c?|fxw?244|pz244(?:caja)?|rz244(?:-[a-z]+)?|fam246|repisa243|sub243|puestos243|t-tapete|t-techo|'
                     r'disco-nota|con-disco)(?![\w-])')
-ANIMACIONES = {'brillo244', 'disco-sube'}
+ANIMACIONES = {'disco-sube'}                      # «brillo244» se queda: con ella respiran las insignias y los objetos de cerca
 COMENTARIOS = {
     'v24.3 · cuarto de autor, puestos de las tierras y reliquias': 'v24.3 · puestos de las tierras y reliquias',
     'v24.4 · piezas de autor de las tierras (capa de efecto que respira)': '', 'fin v24.4': '',
     'v24.6 · piezas de autor por familias': '',
+    'En la fila, el dibujo de una pieza del cuarto mide como los demás: si no, estira todas las tarjetas.': '',
+    'Mientras suena un disco, del cuarto salen notas.': '',
 }
 CON_REGLAS_ADENTRO = ('@media', '@supports')
 

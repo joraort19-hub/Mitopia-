@@ -132,7 +132,8 @@
         `<ul class="ts-lotes">${lotes().map(lote).join('')}</ul><p class="nota">Mañana hay otras tres. Cada pieza se subasta una sola vez.</p>` +
         `<label class="ts-sin-reloj"><input type="checkbox"${mio.sinReloj ? ' checked' : ''}> Subasta sin prisa: Barnaby me espera antes de seguir contando</label></div></div>` +
         `<div class="caja ts-vende"><h2>${base.ic('tienda')} Vende una de las tuyas</h2><div class="in"><p class="ts-nota">Una al día. Eliges en cuánto empieza y qué dice Barnaby de ella; los tenderos pujan entre ellos y te llevas lo que salga.</p>` +
-        `<p class="centro"><button type="button" class="azul ts-saca-pieza"${yaVendio ? ' disabled' : ''}>${yaVendio ? 'Mañana puedes vender otra' : 'Elegir qué vender'}</button></p></div></div>`;
+        `<p class="centro"><button type="button" class="azul ts-saca-pieza"${yaVendio ? ' disabled' : ''}>${yaVendio ? 'Mañana puedes vender otra' : 'Elegir qué vender'}</button></p>` +
+        '<p class="nota">¿Prefieres poner tú el precio? Véndela en <a href="tienda.html">tu tienda</a>, o mira qué hay en <a href="tiendas.html">las de otros jugadores</a>.</p></div></div>';
     }
 
     // ------------------------------------------------------------ la sala

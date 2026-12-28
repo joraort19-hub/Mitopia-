@@ -9,7 +9,7 @@
 // Esta página no cambia la partida: solo la lee. Usa lo que publican maleta.js, duelo.js, orquesta.js y flota.js (sus
 // reglas), papeles.js (para qué sirve cada pieza) y resonancias.js (los rincones).
 //
-// Usa de `portal`: partida, consulta, valor, historia, anejo, grados, puntosDeHistoria, icono, escapa, numero, uno,
+// Usa de `portal`: partida, consulta, valor, historia, anejo, grados, puntosDeHistoria, icono, deCerca, escapa, numero, uno,
 // datos y tierras. De `base`: casi todo.
 (function (tesoros) {
   'use strict';
@@ -217,7 +217,7 @@
       if (!ficha) return;
       const familia = base.familia(ficha.familia);
       base.ventana(escapa(ficha.nombre),
-        `<div class="ts-ficha-cab">${portal.icono(ficha.id, 96)}<div><p>${base.rareza(ficha)} ${base.dibujo(ficha.familia, 16)} ${escapa(familia.nombre)}` +
+        `<div class="ts-ficha-cab">${portal.deCerca(ficha.id, 112)}<div><p>${base.rareza(ficha)} ${base.dibujo(ficha.familia, 16)} ${escapa(familia.nombre)}` +
         `${ficha.tierra ? ` · ${escudo(ficha.tierra)} ${escapa(tierras[ficha.tierra])}` : ''}</p><p class="ts-valor">${loQueVale(ficha)}</p><p class="ts-senas">${senas(ficha)}</p></div></div>` +
         `<h3>Lo que sabe hacer</h3><ul class="ts-sabe">${susPapeles(ficha)}<li>${enLaMaleta(ficha)}</li><li>${enElDuelo(ficha)}</li><li>${suRincon(ficha)}</li><li>${enCapsula(ficha)}</li></ul>` +
         `<h3>Lo que ha vivido</h3>${bitacora(ficha)}`, 'ts-ventana-ficha');

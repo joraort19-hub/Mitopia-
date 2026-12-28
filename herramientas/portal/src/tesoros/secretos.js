@@ -8,7 +8,7 @@ import { avisoDeLaPagina } from '../nucleo/avisos.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { laPaginaFallo } from '../nucleo/errores.js';
 import { miles } from '../nucleo/numeros.js';
-import { DATOS, PAGINA } from '../nucleo/pagina.js';
+import { DATOS, lugarDeHoy, PAGINA } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { da, icono } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
@@ -34,11 +34,10 @@ export function secretos() {
     isla: 1,
   };
 
-  /* El lugar que se está viendo, si tiene historia: el que vistió lugares.js o el edificio de esta página. */
+  /* El lugar que se está viendo, si tiene historia. */
   function lugar() {
-    return (
-      document.documentElement.getAttribute('data-lugar') || (DE_LOS_SECRETOS.edificios.includes(PAGINA) ? PAGINA : '')
-    );
+    const aqui = lugarDeHoy();
+    return document.documentElement.hasAttribute('data-lugar') || DE_LOS_SECRETOS.edificios.includes(aqui) ? aqui : '';
   }
 
   /* La hoja de estilos se pide antes de pintar nada, para que nada se vea sin vestir. */

@@ -5,7 +5,7 @@ import { escribeEnElDiario } from '../cuenta/diario.js';
 import { marcasDeHoy } from '../cuenta/progreso.js';
 import { cuentaId, nombreDeCuenta, soyAdmin } from '../cuenta/sesion.js';
 import { vacio } from '../mitpet/fichas.js';
-import { mascotaDePapel, retrato } from '../mitpet/retrato.js';
+import { imagenDe, mascotaDePapel, retrato } from '../mitpet/retrato.js';
 import { almacen } from '../nucleo/almacen.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { consulta } from '../nucleo/pagina.js';
@@ -137,12 +137,34 @@ export function guardaLosRecados() {
   return ['Guardaste los recados.'];
 }
 
-/* La casa por fuera, con su Mitpet en la puerta si tiene uno. */
-function enSuPuerta(mitpet) {
-  const quienRecibe = mitpet
-    ? `<img id="casa-pet" alt="${escapa(mitpet.name)}" width="150" height="150" src="img/especies/${escapa(especieDeHoy(mitpet.species))}.svg">`
-    : '';
-  return `<div class="visita-puerta"><i class="fachada" aria-hidden="true"></i>${quienRecibe}</div>`;
+/* El Mitpet que acompaña hoy a quien vive en esa casa; nada si todavía no tiene. */
+function mitpetDe(clave) {
+  const suPartida = leePartidaDe(clave) || {};
+  const mitpet = (suPartida.pets || [])[suPartida.active | 0];
+  return mitpet && Object.assign({}, mitpet, { species: especieDeHoy(mitpet.species) });
+}
+
+/* Sale al camino de piedra de la calle de las Casitas, que ya está dibujada en la página. */
+function saleARecibirte(mitpet) {
+  const calle = busca('.calle-de-los-vecinos');
+  if (!calle) {
+    return;
+  }
+  calle.insertAdjacentHTML(
+    'beforeend',
+    `<span class="quien-recibe"><img alt="${escapa(mitpet.name)} te saluda desde el camino" width="240" height="240" src="img/especies/${escapa(mitpet.species)}.svg"></span>`,
+  );
+  retrato(mitpet, { expr: 'happy', pose: 'wave' }).then(dibujo => {
+    if (dibujo) {
+      busca('.quien-recibe img', calle).src = dibujo;
+    }
+  });
+}
+
+function tarjetaDeSuCasa(clave, nombre) {
+  const mitpet = mitpetDe(clave);
+  const quienVive = mitpet ? imagenDe(mitpet, 80, `Retrato de ${mitpet.name}`) : signo('casa');
+  return `<a class="tarjeta" href="casa.html?u=${encodeURIComponent(clave)}"><div class="marco-obj">${quienVive}</div><b>Casa de ${escapa(nombre)}</b><small>${mitpet ? escapa(mitpet.name) : 'sin Mitpet'}</small></a>`;
 }
 
 export function pintaCasa() {
@@ -157,13 +179,7 @@ export function pintaCasa() {
     const claves = Object.keys(lasCuentas).filter(clave => clave !== cuentaId);
     if (!dueno || !lasCuentas[dueno] || dueno === cuentaId) {
       casaDyn.innerHTML = claves.length
-        ? `<div class="tarjetas">${claves
-            .map(clave => {
-              const suPartida = leePartidaDe(clave) || {};
-              const mitpet = (suPartida.pets || [])[suPartida.active | 0];
-              return `<a class="tarjeta casita" href="casa.html?u=${encodeURIComponent(clave)}"><div class="marco-obj"><i class="fachada"></i></div><b>Casa de ${escapa(lasCuentas[clave].nick)}</b><small>${mitpet ? escapa(mitpet.name) : 'sin Mitpet'}</small></a>`;
-            })
-            .join('')}</div>`
+        ? `<div class="tarjetas">${claves.map(clave => tarjetaDeSuCasa(clave, lasCuentas[clave].nick)).join('')}</div>`
         : vacio(
             'pelusi',
             2,
@@ -171,20 +187,11 @@ export function pintaCasa() {
           );
       return;
     }
-    const suPartida = leePartidaDe(dueno) || {};
-    const mitpet = (suPartida.pets || [])[suPartida.active | 0];
+    const mitpet = mitpetDe(dueno);
     const marca = marcasDeHoy('premios')[`casa:${dueno}`];
-    casaDyn.innerHTML = `<h2 class="centro">Casa de ${escapa(lasCuentas[dueno].nick)}</h2>${enSuPuerta(mitpet)}${mitpet ? `<p class="centro"><b>${escapa(mitpet.name)}</b> te recibe en la puerta.</p>` : ''}${marca ? '<p class="centro nota">Ya le dejaste recado hoy.</p>' : `<form class="fila centro" action="casa.html" method="get"><input type="hidden" name="accion" value="visita"><input type="hidden" name="u" value="${escapa(dueno)}"><label>Recado <select name="m">${RECADOS.map((recado, indice) => `<option value="${indice}">${recado}</option>`).join('')}</select></label><button class="verde-b">Dejar recado y regalito</button></form>`}<p class="centro"><a href="casa.html">Ver otras casas</a></p>`;
+    casaDyn.innerHTML = `<h2 class="centro">Casa de ${escapa(lasCuentas[dueno].nick)}</h2>${mitpet ? `<p class="centro">Tocas a la puerta y <b>${escapa(mitpet.name)}</b> sale a recibirte.</p>` : ''}${marca ? '<p class="centro nota">Ya le dejaste recado hoy.</p>' : `<form class="fila centro" action="casa.html" method="get"><input type="hidden" name="accion" value="visita"><input type="hidden" name="u" value="${escapa(dueno)}"><label>Recado <select name="m">${RECADOS.map((recado, indice) => `<option value="${indice}">${recado}</option>`).join('')}</select></label><button class="verde-b">Dejar recado y regalito</button></form>`}<p class="centro"><a href="casa.html">Ver otras casas</a></p>`;
     if (mitpet) {
-      retrato(mitpet, {
-        expr: 'happy',
-        pose: 'wave',
-      }).then(respuesta => {
-        const casaPet = busca('#casa-pet');
-        if (casaPet && respuesta) {
-          casaPet.src = respuesta;
-        }
-      });
+      saleARecibirte(mitpet);
     }
   }
 }

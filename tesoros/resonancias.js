@@ -51,7 +51,7 @@
 
     const nombreDe = (clave) => LUGARES[clave][1];
     /** La dirección de un lugar: su página, vestida de ese lugar si es un interior («?en=…»). */
-    const direccionDe = (clave) => `${LUGARES[clave][0]}.html${clave === LUGARES[clave][0] ? '' : `?en=${clave}`}`;
+    const direccionDe = (clave) => `${LUGARES[clave][0]}.html${clave.includes('-') ? `?en=${clave}` : ''}`;
 
     return { tierraDe, rinconDe, historiaDe, nombreDe, direccionDe, lugares: Object.keys(LUGARES) };
   }

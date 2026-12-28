@@ -7,7 +7,7 @@ se cierra y aquí se ve cuál, dónde y cómo se arregla. Las reglas están en `
 se le suma con el paso ``inventario``, y el revisor avisa si falta sumarlo.
 """
 from comun import portal, productos
-from comun.productos import Clave
+from comun.productos import ACCESORIO, Clave
 from comun.sitio import Sitio
 
 from cambios import dato
@@ -16,6 +16,8 @@ from reglas import promesas
 DEL_SITIO = ('*.html', '*.js')
 DEL_SERVIDOR = ('supabase/*.sql', 'supabase/functions/*/*.js')
 CON_DEVOLUCION = 'objetos-retirados'                  # la tabla del portal con lo que se devuelve por cada accesorio que se fue
+# Las cosas que cambiaron de clase sin dejar de existir: las piezas del Cuarto son objetos de colección, con su mismo id (v28.3).
+CAMBIARON_DE_CLASE = {'pz': ACCESORIO}
 
 
 def configura(argumentos) -> None:
@@ -23,7 +25,7 @@ def configura(argumentos) -> None:
 
 
 def vendidos() -> set[Clave]:
-    return {(tipo, id_) for tipo, ids in dato('vendidos').items() for id_ in ids}
+    return {(CAMBIARON_DE_CLASE.get(tipo, tipo), id_) for tipo, ids in dato('vendidos').items() for id_ in ids}
 
 
 def en_el_catalogo(sitio: Sitio) -> set[Clave]:

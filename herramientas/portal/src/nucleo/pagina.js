@@ -8,6 +8,15 @@ export function cambiaLaConsulta(valor) {
   consulta = valor;
 }
 
+/* Los edificios cuya página lleva otro nombre. La Casa de Subastas abría en «tiendas», y con esa clave se guardaron su secreto
+   y los objetos que despiertan ahí; desde la v28.3 tiene página propia. */
+const EDIFICIO_DE_LA_PAGINA = { subastas: 'tiendas', tiendas: '' };
+
+/* El lugar que se está viendo: el que vistió lugares.js («?en=…») o, si no hay, el edificio de esta página. */
+export function lugarDeHoy() {
+  return document.documentElement.getAttribute('data-lugar') || (EDIFICIO_DE_LA_PAGINA[PAGINA] ?? PAGINA);
+}
+
 export const DATOS = window.MDAT || {};
 export const TIERRAS = DATOS.tierras || {};
 export const TIERRA = PAGINA === 'isla' ? 'isla' : PAGINA === 'ciudad' && (DATOS.tierras || {})[CUAL] ? CUAL : '';

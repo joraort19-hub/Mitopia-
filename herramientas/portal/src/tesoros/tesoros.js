@@ -14,7 +14,7 @@ import { avisaJunto, avisoDeLaPagina, muestraLosAvisos } from '../nucleo/avisos.
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { laPaginaFallo } from '../nucleo/errores.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
-import { consulta, CUAL, DATOS, PAGINA, TIERRAS } from '../nucleo/pagina.js';
+import { consulta, CUAL, DATOS, lugarDeHoy, PAGINA, TIERRAS } from '../nucleo/pagina.js';
 import { hayPagina, hazAccion, pintaLaPagina } from '../nucleo/registro.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { ventana } from '../nucleo/ventanas.js';
@@ -177,10 +177,6 @@ export function tesoros(elPaisaje) {
   };
   const pedidos = {};
 
-  /* El lugar que se está viendo: el que vistió lugares.js («?en=…») o, si no hay, el edificio de esta página. */
-  function lugar() {
-    return document.documentElement.getAttribute('data-lugar') || PAGINA;
-  }
   function pideGuion(direccion) {
     if (!pedidos[direccion]) {
       pedidos[direccion] = new Promise((listo, falla) => {
@@ -241,7 +237,7 @@ export function tesoros(elPaisaje) {
       consulta: consulta,
       datos: DATOS,
       tierras: TIERRAS,
-      lugar: lugar,
+      lugar: lugarDeHoy,
       /* «de la Caldera de Engranes», «al Centro de Mitopía»: el nombre de una tierra dentro de una frase. */
       enFrase: function (preposicion, tierra) {
         return MITOPIA_VOZ.lugar(preposicion, TIERRAS[tierra]);
@@ -385,7 +381,7 @@ export function tesoros(elPaisaje) {
     const falta = nombre => deLaPagina.indexOf(nombre) < 0;
     if (SIN_AVISOS[PAGINA]) return grupos;
     const hayPiezaNueva = (mio.cuenta | 0) !== partida.owned.length;
-    const despiertaAqui = (mio.llamadas || []).indexOf(lugar()) >= 0;
+    const despiertaAqui = (mio.llamadas || []).indexOf(lugarDeHoy()) >= 0;
     if (falta('resonancias') && (hayPiezaNueva || despiertaAqui)) grupos.push(['ecos', 'resonancias']);
     if (falta('suenos') && partida.pets.length && mio.suenoContado !== claveDelDia()) grupos.push(['suenos']);
     return grupos;
