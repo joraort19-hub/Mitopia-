@@ -119,7 +119,7 @@ corre('tiendas', async (navegador, pantalla) => {
     await captura(pagina, `bazar-abierto-${pantalla}`);
   });
   await con('bazar.html', async (pagina) => {
-    assert.match(await pagina.locator('#surtido-dyn .aviso').textContent(), /no está hoy\. Llega cada martes, jueves y sábado/);
+    assert.match(await pagina.locator('#surtido-dyn .vacio').textContent(), /no está hoy\. Llega cada martes, jueves y sábado/);
     assert.equal(await pagina.locator('#surtido-dyn .tarjeta').count(), 0);
   }, { antes: enElDia(LUNES) });
 
