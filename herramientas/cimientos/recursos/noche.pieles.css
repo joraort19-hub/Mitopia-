@@ -1,6 +1,7 @@
-/* De noche. Hay papeles que siguen claros (el calendario, los atajos de la colección, las entradas del mundo) y
+/* Lo que casi no se leía. De día, el sello que falta en el Pasaporte. De noche, hay papeles que siguen claros (el calendario, los atajos de la colección, las entradas del mundo) y
    conservan la tinta de día. Lo que no trae su propio color, como un botón sin clase, recupera el dorado de fábrica: con
    el brillo solo, dejaba letra oscura sobre la página oscura. Fuente: herramientas/cimientos/recursos/noche.pieles.css */
+html:not(.noche) .sello.vacio-s :is(b,small){color:#7a6843}
 :where(html.noche) button,:where(html.noche) .btn{background-color:#f6c21c}
 html.noche .cal-c.hoy{color:#2b2340}
 html.noche :is(a.col240-f,.mas240 a){color:#3b2a6b}

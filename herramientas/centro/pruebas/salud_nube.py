@@ -104,7 +104,7 @@ async def quien_lo_apaga(e: Escenario, luna: Dispositivo) -> None:
     await e.abre(luna, 'privacidad.html')
     revisa('la Privacidad explica qué se cuenta', await dice(luna, '#cuentas-sin-nombre', 'Nada de eso lleva tu nombre', 'no se cuenta nada'))
     await luna.pagina.click('#tus-conteos summary')
-    revisa('ahí se ve lo que este dispositivo sumó hoy, dicho con palabras', await dice(luna, '#tus-conteos details', 'Páginas que se abrieron:', 'portada', 'Juegos que se empezaron: Duelo de tesoros'), await luna.ve('#tus-conteos'))
+    revisa('ahí se ve lo que este dispositivo sumó hoy, dicho con palabras', await dice(luna, '#tus-conteos details', 'Páginas que se abrieron:', 'Portada', 'Juegos que se empezaron: Duelo de tesoros'), await luna.ve('#tus-conteos'))
     await captura(luna, 'privacidad')
     await luna.pagina.click(casilla)
     revisa('al apagarlo lo dice y olvida lo que tenía anotado', await dice(luna, '#tus-conteos', 'ya no suma nada', 'Todavía nada'), await luna.ve('#tus-conteos'))

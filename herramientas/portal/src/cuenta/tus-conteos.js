@@ -5,13 +5,14 @@ import { almacen } from '../nucleo/almacen.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { DATOS } from '../nucleo/pagina.js';
 import { preferencias } from './preferencias.js';
+import TITULOS from '../tablas/titulos-de-las-paginas.js';
 
 const NOTA = 'mitopia_conteos'; /* lo que conteos.js recuerda en este dispositivo */
 const NOTA_VACIA = { llegada: '', pasos: [], jugados: [] };
 
 /* Lo que se cuenta, como se le dice a quien juega. `nombre` recibe lo que va después de los dos puntos de la clave. */
 const RENGLONES = [
-  { clave: 'pagina', dice: 'Páginas que se abrieron', nombre: pagina => (pagina === 'index' ? 'portada' : pagina) },
+  { clave: 'pagina', dice: 'Páginas que se abrieron', nombre: pagina => TITULOS[pagina] },
   { clave: 'lugar', dice: 'Tierras que se visitaron', nombre: tierra => DATOS.tierras[tierra] },
   { clave: 'tienda', dice: 'Tiendas que se visitaron', nombre: tienda => (DATOS.tiendas[tienda] || [])[0] },
   { clave: 'juego', dice: 'Juegos que se empezaron', nombre: nombreDelJuego },
@@ -30,13 +31,20 @@ function loPideElNavegador() {
   return !!navigator.globalPrivacyControl || navigator.doNotTrack === '1';
 }
 
+/* Las páginas de una misma tienda se llaman igual: se dicen una vez. */
+function sinRepetir(nombres) {
+  return [...new Set(nombres)];
+}
+
 /* Lo contado, en renglones: [{ dice, cuales: [nombres] }]. */
 export function loContado(claves) {
   return RENGLONES.map(({ clave, dice, nombre }) => ({
     dice,
-    cuales: claves
-      .filter(una => una.indexOf(`${clave}:`) === 0)
-      .map(una => nombre(una.slice(clave.length + 1)) || una.slice(clave.length + 1)),
+    cuales: sinRepetir(
+      claves
+        .filter(una => una.indexOf(`${clave}:`) === 0)
+        .map(una => nombre(una.slice(clave.length + 1)) || una.slice(clave.length + 1)),
+    ),
   })).filter(renglon => renglon.cuales.length);
 }
 

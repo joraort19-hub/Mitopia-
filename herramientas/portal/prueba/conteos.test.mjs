@@ -13,6 +13,8 @@ test('lo contado se dice con los nombres que conoce quien juega', () => {
   const claves = [
     'pagina:index',
     'pagina:carta',
+    'pagina:boutique-mano-1',
+    'pagina:boutique-mano-2',
     'lugar:aurora',
     'tienda:mercado',
     'juego:trineo',
@@ -21,7 +23,7 @@ test('lo contado se dice con los nombres que conoce quien juega', () => {
     'repite:trineo',
   ];
   assert.deepEqual(loContado(claves), [
-    { dice: 'Páginas que se abrieron', cuales: ['portada', 'carta'] },
+    { dice: 'Páginas que se abrieron', cuales: ['Portada', 'La Carta de Mitopía', 'Tienda de Magia'] },
     { dice: 'Tierras que se visitaron', cuales: ['Aldea Aurora'] },
     { dice: 'Tiendas que se visitaron', cuales: ['Supermercado de Nutro'] },
     { dice: 'Juegos que se empezaron', cuales: ['Trineo veloz', 'Aventura de Villa Dulce'] },

@@ -1,4 +1,4 @@
-"""Lo que no se leía de noche, que con el tema Bosque dorado (el principal) es como lo ve cualquiera después de las ocho.
+"""Lo que no se leía, casi todo de noche. Con el tema Bosque dorado (el principal) es como lo ve cualquiera después de las ocho.
 
 Qué deja este paso en el sitio: el bloque «noche legible» de pieles.css (``recursos/noche.pieles.css``). Lo de los tesoros (el
 Duelo, la maleta, el Libro de resonancias, las botellas y el Jardín) va con sus demás estilos, en
