@@ -1,8 +1,4 @@
 [
-  {"id": "copa", "nombre": "La Copa del Gran Árbol", "porque": "Es lo que más se ve estos días. Ya tienen dibujo el Estadio, las copas, la corona, el emblema, las cartas y Avellana; esto es lo que sigue.", "guia": "Mitopia-fichas-Copa-del-Gran-Arbol.pdf", "fondo": "transparente", "acomodo": "cuadro", "piezas": [
-    {"id": "copa-edificio", "nombre": "El Estadio de la Raíz por fuera", "tierra": "isla", "acomodo": "ras", "lienzo": [2048, 2048], "donde": "El mapa del Centro de Mitopía", "pagina": "isla.html"},
-    {"id": "copa-vitrales", "nombre": "La Sala de los Vitrales", "tierra": "draco", "fondo": "lleno", "acomodo": "lleno", "lienzo": [2688, 1536], "donde": "Isla Draco: el Álbum de estampas y el Códice", "pagina": "album.html?en=draco-capilla-de-los-vitrales"}
-  ]},
   {"id": "redibujar", "nombre": "Doce objetos para volver a ilustrar", "porque": "Estaban cortados y los completé. Se pueden usar, pero merecen tu mano. Cada uno sale en cuanto lo apruebes.", "guia": "Mitopia-dibujos-para-volver-a-ilustrar.pdf", "lienzo": [2048, 2048], "fondo": "transparente", "donde": "Mochila, tiendas, Códice y Gran Colección", "piezas": [
     {"id": "obj-adv25", "nombre": "Capa de Nochebuena", "tierra": "aurora", "objeto": "adv25"},
     {"id": "obj-cal654", "nombre": "Alas de mariposa de rayos color menta", "tierra": "caldera", "objeto": "cal654"},

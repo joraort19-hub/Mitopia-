@@ -45,7 +45,7 @@ class EnElSitio(unittest.TestCase):
     def test_cada_escena_esta_en_todos_sus_anchos(self):
         for nombre, receta in ESCENAS.items():
             for ancho in receta['anchos']:
-                for tipo in ('webp', 'avif'):
+                for tipo in dibujos.formatos(ancho):
                     with self.subTest(nombre, ancho=ancho, tipo=tipo), Image.open(SITIO.ruta('%s-%d.%s' % (receta['va_a'], ancho, tipo))) as imagen:
                         self.assertEqual(imagen.width, ancho)
 
@@ -97,6 +97,19 @@ class LosPasos(unittest.TestCase):
                 self.assertAlmostEqual(arriba, 512 - abajo, delta=2, msg='centrado en su cuadro')
             self.assertEqual(sorted(os.listdir(os.path.join(raiz, 'img/duelo'))),
                              ['emblema.webp', *sorted('estadio-%d.%s' % (ancho, tipo) for ancho in (1280, 1920, 640) for tipo in ('avif', 'webp'))])
+
+    def test_el_ancho_de_las_pantallas_densas_sale_solo_en_avif(self):
+        with tempfile.TemporaryDirectory() as arte, tempfile.TemporaryDirectory() as raiz:
+            receta = DIBUJOS['vitrales']
+            Image.new('RGB', (2688, 1512), '#345').save(os.path.join(arte, receta['original']))
+            dibujos.ejecuta(argparse.Namespace(sitio=raiz, arte=arte, solo=['vitrales']))
+            hechos = os.listdir(os.path.dirname(os.path.join(raiz, receta['va_a'])))
+            self.assertEqual({nombre.rsplit('.')[-1] for nombre in hechos if '-2688' in nombre}, {'avif'})
+            self.assertEqual(len(hechos), 7)
+
+    def test_sin_el_dibujo_de_jrov_se_dice_que_falta(self):
+        with tempfile.TemporaryDirectory() as arte, self.assertRaisesRegex(SystemExit, 'sala-de-los-vitrales.png'):
+            pinta.pinta('vitrales', os.path.join(arte, 'x.png'))
 
 
 if __name__ == '__main__':

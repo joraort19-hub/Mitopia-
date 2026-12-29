@@ -25,4 +25,4 @@ export const ABRE = {
  "p6": "2027-01-18"
 };
 
-export const NUEVO = {"v": "29.5", "f": "2026-12-29", "t": "Los Diez ya posaron para la Copa"};
+export const NUEVO = {"v": "29.6", "f": "2026-12-29", "t": "La Maga Prisma abrió su taller"};

@@ -13,6 +13,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from collections.abc import Sequence
 from concurrent.futures import ProcessPoolExecutor
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -40,7 +41,7 @@ RECETAS = {
     'pocion-marchante': ('frascos_de_ofrenda', 'marchante', 1600),
 }
 # lugar: (modelo de «escenas/», ancho del original, muestras de luz); su pincel es «<modelo>_acabado»
-LUGARES = {'estadio': ('estadio', 2688, 26)}
+LUGARES = {'estadio': ('estadio', 2688, 26, None), 'edificio': ('edificio', 2048, 26, None), 'vitrales': ('vitrales', 2688, 26, 'sala-de-los-vitrales')}
 MUESTRAS_DE_BOCETO = 6
 # Los que se arman con personajes de JROV, que originales.py deja en grande en «<arte>/originales/»: (archivo, función, ancho, quiénes)
 EN_POSE = ('bombon', 'brasita', 'colmillo', 'cosmo', 'leoncio', 'mechas', 'remiendo', 'torito', 'ventisca')
@@ -52,21 +53,27 @@ CON_PERSONAJES = {
 CONSTELACION, ANCHO_DE_CONSTELACION = 'constelacion-', 1536
 
 
+def _originales(salida: str, claves: Sequence[str]) -> list[str]:
+    """Los dibujos de JROV de los que parte una receta: están en «<arte>/originales/»."""
+    originales = [os.path.join(os.path.dirname(salida), 'originales', clave + '.png') for clave in claves]
+    if faltan := [original for original in originales if not os.path.exists(original)]:
+        raise SystemExit('Falta %s: el LEEME dice de dónde sale' % ', '.join(faltan))
+    return originales
+
+
 def _lugar(nombre: str, salida: str, ancho: int | None) -> None:
-    modelo, grande, muestras = LUGARES[nombre]
+    modelo, grande, muestras, de_jrov = LUGARES[nombre]
+    encima = _originales(salida, [de_jrov]) if de_jrov else []
     with tempfile.TemporaryDirectory() as mesa:
         base = os.path.join(mesa, nombre)
-        for guion, *senas in ((modelo, base, ancho or grande, MUESTRAS_DE_BOCETO if ancho else muestras), (modelo + '_acabado', base, salida)):
+        for guion, *senas in ((modelo, base, ancho or grande, MUESTRAS_DE_BOCETO if ancho else muestras), (modelo + '_acabado', base, *encima, salida)):
             subprocess.run([sys.executable, os.path.join(AQUI, 'escenas', guion + '.py'), *map(str, senas)], check=True)
 
 
 def _con_personajes(dibujo: str, salida: str, ancho: int | None) -> None:
     archivo, funcion, grande, quienes = CON_PERSONAJES[dibujo]
-    originales = [os.path.join(os.path.dirname(salida), 'originales', clave + '.png') for clave in quienes]
-    if faltan := [original for original in originales if not os.path.exists(original)]:
-        raise SystemExit('Falta %s: lo saca originales.py' % ', '.join(faltan))
     figura = importlib.import_module('personaje').figura
-    getattr(importlib.import_module(archivo), funcion)(*map(figura, originales), ancho or grande).guarda(salida)
+    getattr(importlib.import_module(archivo), funcion)(*map(figura, _originales(salida, quienes)), ancho or grande).guarda(salida)
 
 
 def pinta(dibujo: str, salida: str, ancho: int | None = None) -> str:

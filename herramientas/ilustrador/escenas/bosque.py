@@ -167,8 +167,22 @@ HOJA_T = np.array([(0, 2, 1), (0, 3, 2), (1, 2, 5), (1, 5, 4), (2, 3, 6), (2, 6,
                    (8, 9, 10)])
 
 
+def hoja_fina(pliegue=.10, cae=.16, nervio=False, filas=12):
+    """Hoja de orilla curva para las que se ven de cerca; con ``nervio``, solo la raya de en medio, un poco encima."""
+    t = np.linspace(0, 1, filas + 1)
+    lados = np.array([-1, -.55, 0, .55, 1]) if not nervio else np.array([-1, 1])
+    medio = (t**.62 * (1 - t)**.78) / .3765 * .5 if not nervio else .022 * (1 - t) + .004
+    x = medio[:, None] * lados[None]
+    y = np.repeat(t[:, None], len(lados), 1) * (1 if not nervio else .90)
+    z = pliegue * (np.abs(lados)[None] * (medio * 2)[:, None] if not nervio else 0) - cae * y**2.4 + (.012 if nervio else 0)
+    i = (np.arange(filas)[:, None] * len(lados) + np.arange(len(lados) - 1)[None]).ravel()
+    a, b, c, d = i, i + 1, i + len(lados) + 1, i + len(lados)
+    return np.stack([x, y, z + 0 * x], -1).reshape(-1, 3), np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, d], 1)])
+
+
 def hojas(nombre, p, rumbo, arriba, largo, ancho, mat, tono=None, forma=None, **mas):
-    """Muchas hojas en una sola malla. ``p``: nacimiento; ``rumbo``: hacia dónde crecen; ``arriba``: su cara."""
+    """Muchas hojas en una sola malla. ``p``: nacimiento; ``rumbo``: hacia dónde crecen; ``arriba``: su cara.
+    ``forma``: los puntos de otra hoja o, si trae sus propias caras, (puntos, caras)."""
     p, rumbo, arriba = (np.asarray(x, float) for x in (p, rumbo, arriba))
     n = len(p)
     f = rumbo / (np.linalg.norm(rumbo, axis=1, keepdims=True) + 1e-9)
@@ -176,10 +190,10 @@ def hojas(nombre, p, rumbo, arriba, largo, ancho, mat, tono=None, forma=None, **
     s /= np.linalg.norm(s, axis=1, keepdims=True) + 1e-9
     u = np.cross(s, f)
     largo, ancho = np.broadcast_to(largo, n), np.broadcast_to(ancho, n)
-    HOJA = FORMA if forma is None else forma
+    HOJA, CARAS = forma if isinstance(forma, tuple) else (FORMA if forma is None else forma, HOJA_T)
     v = p[:, None] + s[:, None] * (HOJA[None, :, 0:1] * ancho[:, None, None]) + f[:, None] * (
         HOJA[None, :, 1:2] * largo[:, None, None]) + u[:, None] * (HOJA[None, :, 2:3] * largo[:, None, None])
-    c = (HOJA_T[None] + np.arange(n)[:, None, None] * len(HOJA)).reshape(-1, 3)
+    c = (CARAS[None] + np.arange(n)[:, None, None] * len(HOJA)).reshape(-1, 3)
     tono = np.random.default_rng(n).uniform(0, 1, n) if tono is None else tono
     return malla_np(nombre, v.reshape(-1, 3), c, mat, lados=3, puntos={'tono': np.repeat(tono, len(HOJA))}, **mas)
 

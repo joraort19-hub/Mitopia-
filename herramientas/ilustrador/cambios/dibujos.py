@@ -2,8 +2,9 @@
 
 ``datos/dibujos.json`` tiene un renglón por dibujo: de qué original sale y a dónde va. ``lado`` es lo más que mide el archivo
 del sitio, de alto o de ancho. Con ``cuadro`` queda centrado en un cuadrado, que es como lo piden las páginas: sin eso, el
-navegador lo estira. ``entero`` no lo recorta: es para los que ya traen su aire, como las constelaciones. ``anchos``, en vez de ``lado``, saca una escena en varios anchos, en webp y avif, para que cada pantalla
-baje la que le queda. Los originales los pinta ``pinta.py`` y no se guardan en el repositorio.
+navegador lo estira. ``entero`` no lo recorta: es para los que ya traen su aire, como las constelaciones. ``anchos``, en vez de ``lado``,
+saca una escena en varios anchos, en webp y avif, para que cada pantalla baje la que le queda; de ``SOLO_AVIF`` para arriba
+no hace webp, porque las pantallas tan densas leen avif. Los originales los pinta ``pinta.py`` y no se guardan en el repositorio.
 """
 import os
 
@@ -13,6 +14,9 @@ from comun import imagenes
 from comun.sitio import Sitio
 
 from cambios import dato
+
+SOLO_AVIF = 2688
+GUARDA = {'webp': imagenes.guarda_webp, 'avif': imagenes.guarda_avif}
 
 
 def configura(argumentos) -> None:
@@ -37,12 +41,17 @@ def _suelto(original: str, ruta: str, lado: int, calidad: int, cuadro: bool, ent
     imagenes.guarda_webp(imagenes.que_quepa(dibujo, lado), ruta, calidad)
 
 
+def formatos(ancho: int) -> tuple[str, ...]:
+    """En qué formatos sale una escena de ese ancho."""
+    return ('webp', 'avif') if ancho < SOLO_AVIF else ('avif', )
+
+
 def _escena(original: str, ruta: str, anchos: list[int]) -> None:
     escena = imagenes.abre(original, 'RGB')
     for ancho in anchos:
         chica = imagenes.a_lo_ancho(escena, ancho)
-        imagenes.guarda_webp(chica, '%s-%d.webp' % (ruta, ancho))
-        imagenes.guarda_avif(chica, '%s-%d.avif' % (ruta, ancho))
+        for tipo in formatos(ancho):
+            GUARDA[tipo](chica, '%s-%d.%s' % (ruta, ancho, tipo))
 
 
 def ejecuta(opciones) -> None:
