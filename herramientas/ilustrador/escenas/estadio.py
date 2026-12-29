@@ -7,6 +7,7 @@ import numpy as np
 from mathutils import Vector
 
 from modelo import Nodos, TAU, camara, foco, foto, foto_lineas, limpia, liso, luz_propia, malla, material, objeto, oro, rgb, suaviza, torno, tubo
+from enseres import banderines, cuerda, enredadera, farol, tela, vidrio_de_farol
 from bosque import corteza, flor, follaje, fronda, helecho, hojas, hongo, malla_np, ondas, pasto, piedra, roca, tronco
 
 ruta, ancho, muestras = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
@@ -37,18 +38,6 @@ SOMBRERO = material(
     'sombrero', lambda k: k.sale(
         k.principal(Base_Color=k.rampa(k.n('TexVoronoi', Vector=k.coord(), Scale=12.0), (.30, '#fbe6bd'), (.36, '#b9653a')), Roughness=.45)))
 PIE = liso('#f0dfc0', .6)
-
-
-def tela(color, hondo=None):
-
-    def hace(k):
-        c = k.coord()
-        trama = k.mat('MULTIPLY', k.mat('SINE', k.mat('MULTIPLY', k.n('SeparateXYZ', c), 260.0)),
-                      k.mat('SINE', k.mat('MULTIPLY', k.n('SeparateXYZ', c, _s=2), 260.0)))
-        base = k.mezcla(k.rampa(k.ruido(c, 4, 4), (.3, .35), (.7, 0.0)), color, hondo or '#2a1830')
-        k.sale(k.principal(Base_Color=base, Roughness=.85, Sheen_Weight=.5, Sheen_Roughness=.4, Normal=k.relieve(trama, .15, .01)))
-
-    return material('tela', hace)
 
 
 # ---------------------------------------------------------------- el suelo
@@ -485,24 +474,12 @@ pasto('pasto', np.concatenate(P), np.concatenate(A), PASTO, 2, .020)
 
 
 # enredaderas que cuelgan de las ramas
-def enredadera(a, b, cae, semilla):
-    r = np.random.default_rng(semilla)
-    a, b = np.array(a, float), np.array(b, float)
-    f = lambda t: a + (b - a) * t + np.array([.05 * math.sin(t * 9), 0, -cae * 4 * t * (1 - t)])
-    tubo('enredadera', [f(t) for t in np.linspace(0, 1, 14)], .022, TALLO, fino=2)
-    n = int(np.linalg.norm(b - a) * 9 + cae * 12)
-    p = np.array([f(t) for t in r.uniform(.02, .98, n)])
-    d = r.standard_normal((n, 3)) * [1, .5, .5] + [0, -.3, -.7]
-    hojas('hoja de enredadera', p, d,
-          np.tile([0, -1.0, .5], (n, 1)) + r.standard_normal((n, 3)) * .3, r.uniform(.10, .17, n), r.uniform(.09, .14, n), HOJAS_COPA)
-
-
 for q, (a, b, cae) in enumerate(
     (((-5.6, -.5, 4.7), (-3.4, .5, 5.1), .75), ((-3.6, .4, 5.25), (-1.5, .5, 5.75), .55), ((-6.0, -1.2, 3.3), (-5.5, -.6, 4.7), .1),
      ((5.7, -.4, 4.8), (3.5, .6, 5.2), .7), ((3.7, .5, 5.3), (1.7, .6, 5.85), .6), ((6.1, -1.1, 3.4), (5.6, -.5, 4.8), .1),
      ((-4.3, -.1, 5.2), (-4.25, 0, 3.9), 0), ((4.45, 0, 5.3), (4.4, .1, 4.1), 0), ((-2.7, .3, 5.6), (-2.72, .3, 4.75), 0), ((2.9, .4, 5.7),
                                                                                                                             (2.93, .4, 4.9), 0))):
-    enredadera(a, b, cae, 500 + q)
+    enredadera(a, b, cae, 500 + q, HOJAS_COPA, TALLO)
 
 # hojas doradas en el suelo y cayendo
 m = 260
@@ -517,76 +494,19 @@ hojas(
     az.standard_normal((m, 3)), .17, .11, PETALO)
 
 # ---------------------------------------------------------------- faroles, banderines, tambor
-VIDRIO_FAROL = material(
-    'farol', lambda k: k.sale(k.n('Emission', k.rampa(k.n('LayerWeight', .5, _s=1), (.0, '#ffd66e'), (.5, '#ffae35'), (1.0, '#c9600f')), 1.45)))
-CUERDA = liso('#6d5230', .8)
-
-
-def farol(x, y, z, r, techo):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=28, ring_count=16, radius=r * .93, location=(x, y, z))
-    o = bpy.context.object
-    o.name = 'farol'
-    o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons))
-    o.data.materials.append(VIDRIO_FAROL)
-    o.visible_shadow = False
-    for q in range(8):
-        a = q / 8 * TAU + .2
-        tubo('costilla',
-             [(x + r * math.cos(a) * math.cos(f), y + r * math.sin(a) * math.cos(f), z + r * math.sin(f)) for f in np.linspace(-1.35, 1.35, 9)],
-             r * .06,
-             ORO,
-             fino=2,
-             vueltas=4)
-    for f in (-.45, .45):
-        tubo('costilla', [(x + r * math.cos(f) * math.cos(a), y + r * math.cos(f) * math.sin(a), z + r * math.sin(f))
-                          for a in np.linspace(0, TAU, 16, endpoint=False)],
-             r * .05,
-             ORO,
-             cerrado=True,
-             fino=2,
-             vueltas=4)
-    torno('tapa', [(q * r, w * r) for q, w in ((.42, .86), (.44, .96), (.26, 1.08), (.12, 1.2), (.10, 1.34), (.0, 1.36))], ORO, 24, donde=(x, y, z))
-    torno('base', [(q * r, w * r) for q, w in ((.0, -1.34), (.08, -1.26), (.14, -1.12), (.38, -1.0), (.40, -.90))], ORO, 24, donde=(x, y, z))
-    tubo('cuerda', [(x, y, z + r * 1.3), (x + .01, y, (z + techo) / 2), (x, y, techo)], .012, CUERDA, fino=2)
-    d = bpy.data.lights.new('luz de farol', 'POINT')
-    d.energy, d.color, d.shadow_soft_size = 46 * (r / .24)**2, rgb('#ffb84d')[:3], r
-    objeto('luz de farol', d, donde=(x, y, z))
-
-
+VIDRIO_FAROL, CUERDA = vidrio_de_farol(), cuerda()
 for x, y, z, r in ((-5.05, -2.2, 3.55, .30), (5.1, -2.1, 3.7, .30), (-3.7, .5, 4.05, .25), (3.75, .6, 4.1, .25), (-2.0, 1.0, 4.65, .2),
                    (2.1, 1.1, 4.7, .2), (-4.7, 2.6, 3.1, .22), (4.75, 2.8, 3.2, .22), (-2.9, 6.2, 3.5, .22), (2.95, 6.3, 3.5, .22)):
-    farol(x, y, z, r, z + 2.6)
+    farol(x, y, z, r, z + 2.6, VIDRIO_FAROL, ORO, CUERDA)
 
 BANDERAS = [tela('#2f8a43', '#123d24'), tela('#f2bb35', '#8a4a10'), tela('#f6ead0', '#a88a5a')]
+BORDADOS = [PETALO, HOJAS_SOMBRA, PETALO]
 
 
-def banderines(a, b, cae, cuantos, tam):
-    a, b = np.array(a, float), np.array(b, float)
-    f = lambda t: a + (b - a) * t + np.array([0, 0, -cae * 4 * t * (1 - t)])
-    tubo('cuerda', [f(t) for t in np.linspace(0, 1, 16)], .014, CUERDA, fino=2)
-    for q in range(cuantos):
-        t0, t1 = (q + .5) / cuantos - tam / np.linalg.norm(b - a) / 2, (q + .5) / cuantos + tam / np.linalg.norm(b - a) / 2
-        p0, p1 = f(t0), f(t1)
-        nx, nz = 8, 12
-        v = []
-        for j in range(nz + 1):
-            for i in range(nx + 1):
-                u, w = i / nx, j / nz
-                largo = tam * 1.55 * (1 - .24 * (1 - abs(2 * u - 1)) * 1.0)
-                p = p0 + (p1 - p0) * u + np.array([0, 0, -largo * w])
-                p[1] += .06 * math.sin(u * 5 + q * 1.7) * w + .10 * w * math.sin(q * 2.1)
-                p[0] += .03 * math.sin(w * 4 + q) * w
-                v.append(p)
-        i = (np.arange(nz)[:, None] * (nx + 1) + np.arange(nx)[None]).ravel()
-        malla_np('bandera', np.array(v), np.stack([i, i + 1, i + nx + 2, i + nx + 1], 1), BANDERAS[q % 3])
-        m = (p0 + p1) / 2 + np.array([.03 * math.sin(2 + q) * .5, .06 * math.sin(2.5 + q * 1.7) * .55 + .05 * math.sin(q * 2.1) - .035, -tam * .98])
-        hojas('bordado', [m], [[0, 0, 1]], [[0, -1, 0]], tam * .55, tam * .34, PETALO if q % 3 != 1 else HOJAS_SOMBRA, np.array([.8]))
-
-
-banderines((-5.6, -.4, 4.0), (-1.2, 3.4, 4.15), .55, 9, .33)
-banderines((5.7, -.3, 4.1), (1.3, 3.5, 4.2), .55, 9, .33)
-banderines((-7.0, 6.0, 3.9), (-2.1, 11.6, 4.3), .6, 10, .40)
-banderines((7.0, 6.0, 3.9), (2.2, 11.6, 4.3), .6, 10, .40)
+banderines((-5.6, -.4, 4.0), (-1.2, 3.4, 4.15), .55, 9, .33, BANDERAS, BORDADOS, CUERDA)
+banderines((5.7, -.3, 4.1), (1.3, 3.5, 4.2), .55, 9, .33, BANDERAS, BORDADOS, CUERDA)
+banderines((-7.0, 6.0, 3.9), (-2.1, 11.6, 4.3), .6, 10, .40, BANDERAS, BORDADOS, CUERDA)
+banderines((7.0, 6.0, 3.9), (2.2, 11.6, 4.3), .6, 10, .40, BANDERAS, BORDADOS, CUERDA)
 
 # el tambor grande, a la izquierda, sobre su cuna de ramas
 tam_ = bpy.data.objects.new('tambor', None)

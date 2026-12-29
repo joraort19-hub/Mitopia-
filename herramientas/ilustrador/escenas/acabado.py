@@ -151,7 +151,7 @@ def tinta(normal, hondo, indice, grueso=2.2, pliegue=.55, salto=.05, calla=(), s
 
 def _alisa(m, radio=1.3):
     """Quita los escalones de una máscara sin adelgazarla."""
-    return np.clip((cv2.GaussianBlur(m.astype(np.float32), (0, 0), radio) - .5) * radio * 1.5 + .5, 0, 1)
+    return np.clip((cv2.GaussianBlur(m.astype(np.float32), (0, 0), radio) - .5) * max(1.0, radio * 1.5) + .5, 0, 1) # con menos de 1 quedaría un velo parejo
 
 
 def _engorda(m, grueso):

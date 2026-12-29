@@ -21,6 +21,8 @@
   "pose-torito": {"original": "Torito-en-pose.png", "va_a": "img/duelo/pose-torito.webp", "lado": 720},
   "pose-ventisca": {"original": "Ventisca-en-pose.png", "va_a": "img/duelo/pose-ventisca.webp", "lado": 720},
   "estadio": {"original": "Estadio-de-la-Raiz.png", "va_a": "img/duelo/estadio", "anchos": [640, 1280, 1920]},
+  "edificio": {"original": "Estadio-por-fuera.png", "va_a": "img/duelo/estadio-por-fuera.webp", "lado": 400},
+  "vitrales": {"original": "Sala-de-los-Vitrales.png", "va_a": "img/interiores/int-draco-capilla-de-los-vitrales", "anchos": [640, 1280, 1920, 2688]},
   "pocion-cuerda": {"original": "Pocion-Cuerda-Nueva.png", "va_a": "img/pociones/cuerda.webp", "lado": 480},
   "pocion-bano": {"original": "Pocion-Bano-de-Burbujas.png", "va_a": "img/pociones/bano.webp", "lado": 480},
   "pocion-trueque": {"original": "Pocion-Trueque-de-Marea.png", "va_a": "img/pociones/trueque.webp", "lado": 480},

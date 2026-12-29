@@ -5,7 +5,7 @@
      celular va debajo de «Hoy en Mitopía», que ocupa la primera pantalla y lleva arriba la señal de la Copa.
    - En las demás páginas, un listón delgado que dice qué está pasando; se puede quitar por el resto del día. En un
      celular no sale en los mapas, que tienen que caber enteros en la primera pantalla.
-   - En los mapas sale a pasear quien compite por esa tierra (viajeros/personajes.js) y, en el del Centro, el emblema.
+   - En los mapas sale a pasear quien compite por esa tierra (viajeros/personajes.js) y, en el del Centro, está el Estadio.
    - Quienes atienden las tiendas también hablan de la Copa. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { almacen } from '../nucleo/almacen.js';
@@ -181,15 +181,16 @@ function ponElListon() {
 
 /* ------------------------------------------------------------ en los mapas y en las tiendas */
 
-/* Dónde va el emblema en el mapa del Centro: en el camino junto al río, sin tapar edificios, letreros ni a quien pasea. */
-const EN_EL_CENTRO = 'left:57%;top:85%';
+/* Dónde se levanta el Estadio en el mapa del Centro: entre la Farmacia y el puente, sin tapar edificios, letreros ni a
+   quien pasea. La medida es el pie de su letrero. */
+const EN_EL_CENTRO = 'left:57%;top:99%';
 
-function ponElEmblema() {
+function ponElEstadio() {
   const mapa = busca('.mapa');
   if (!mapa || PAGINA !== 'isla' || busca('.copa-en-el-mapa', mapa)) return;
   mapa.insertAdjacentHTML(
     'beforeend',
-    `<a class="copa-en-el-mapa" href="estadio.html" style="${EN_EL_CENTRO}"><img src="img/duelo/emblema.webp" width="72" height="72" alt=""><b>Estadio<span> de la Raíz</span></b></a>`,
+    `<a class="copa-en-el-mapa" href="estadio.html" style="${EN_EL_CENTRO}"><img src="img/duelo/estadio-por-fuera.webp" width="400" height="361" alt=""><b>Estadio<span> de la Raíz</span></b></a>`,
   );
 }
 
@@ -225,7 +226,7 @@ function cualAnuncio() {
 export function laCampana() {
   daCuerda();
   if (!seAnuncia()) return;
-  ponElEmblema();
+  ponElEstadio();
   daDeQueHablar();
   const pon = cualAnuncio();
   if (!pon) return;

@@ -90,11 +90,11 @@ export default {
    "y": 81,
    "r": 6.5,
    "recuerdo": "El rascadero del dragón",
-   "relato": "Entre las tallas encuentras una escamita del tamaño de una lenteja, roja y tibia. La Maga Prisma la pone a contraluz y pinta el piso de rosa. «Viene a ver los colores —dice bajito—. Se sienta en la última banca y no hace ruido»."
+   "relato": "Entre las tallas encuentras una escamita del tamaño de una lenteja, roja y tibia. La Maga Prisma la pone a contraluz y pinta el piso de rosa. «Viene a ver los colores —dice bajito—. Se sienta en el último escalón y no hace ruido»."
   },
   "obsequio": {
    "comida": "galletaluna",
-   "porque": "La Maga Prisma la parte en dos y deja la mitad en la última banca."
+   "porque": "La Maga Prisma la parte en dos y deja la mitad en el último escalón."
   },
   "curiosidades": [
    {

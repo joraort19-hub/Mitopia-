@@ -43,12 +43,21 @@ suelo a la que la trae pintada. `pinta.py constelacion-<especie>`.
 **Un lugar se modela con volumen y sol** (`escenas/`, con Blender sin ventana) y después se pasa a pincel y tinta. Así salió el Estadio:
 JROV comparó las dos versiones y eligió esta, por su luz y su profundidad.
 
+**Un lugar que JROV ya dibujó se cambia solo en lo que la ficha pide** (`escenas/vitrales*.py`). La Sala de los Vitrales conserva sus
+vitrales, sus muros, su techo, el atril y las repisas; en vez de bancas y altar lleva el taller de la Maga Prisma. Los muebles se modelan
+con la misma cámara de su dibujo (`vitrales_planos.py`: el punto de fuga y la altura de los ojos se midieron en su piso), y el corte entre
+su piso y el nuevo sigue las juntas de las losas, así que no se ve. Los acertijos del lugar señalan cosas por su sitio: esas no se mueven.
+
 | Archivo | Para qué |
 |---|---|
 | `escenas/modelo.py` | Formas, materiales, luces y la foto con sus capas |
 | `escenas/bosque.py` | Troncos, corteza, musgo, follaje, helechos, flores, hongos y piedras |
 | `escenas/acabado.py` | Pincel con rumbo, cerdas, tinta sacada de la forma (nunca del color) y ajuste de color |
-| `escenas/estadio.py`, `estadio_acabado.py` | El lugar y su pintura final |
+| `escenas/enseres.py` | Lo que cuelga y adorna afuera: faroles, banderines, telas, cuerdas y enredaderas |
+| `escenas/muebles.py` | Tablas, libreros, libros, frascos, cristales, asientos y telescopio |
+| `escenas/estadio.py`, `estadio_acabado.py` | El Estadio por dentro y su pintura final |
+| `escenas/edificio.py`, `edificio_acabado.py` | El Estadio por fuera, recortado, para el mapa del Centro |
+| `escenas/vitrales_planos.py`, `vitrales.py`, `vitrales_acabado.py` | La Sala de los Vitrales: cámara, piso y vitrales; el taller; y todo junto con el dibujo de JROV |
 
 ## Cómo se usa
 
@@ -69,6 +78,9 @@ abre como zip y se apunta a su carpeta `models` (`realesrgan-x4plus-anime` y `re
 <ese python> -m pip download --no-deps realesrgan-ncnn-py -d <carpeta>
 <ese python> herramientas/ilustrador/originales.py --hoja <la hoja> --modelos <carpeta>/…/models --arte <carpeta> [torito]
 ```
+
+La Sala de los Vitrales pide el dibujo de JROV en `<carpeta>/originales/sala-de-los-vitrales.png`: es
+`img/interiores/int-draco-capilla-de-los-vitrales-2688.avif` como estaba en la v29.5, guardado como PNG.
 
 Los originales no se guardan en el repositorio: se vuelven a pintar iguales. `datos/dibujos.json` dice a dónde va cada uno y de qué tamaño.
 
