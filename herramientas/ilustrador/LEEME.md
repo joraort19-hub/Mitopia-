@@ -2,7 +2,7 @@
 
 Ilustraciones para Mitopía hechas con código, desde cero, con las de JROV como base: su luz, su contorno, sus colores y su manera
 de componer. Nació en la v29.3 con las piezas de la Copa del Gran Árbol, en la v29.4 dibujó las 18 constelaciones y los seis frascos de
-pociones que faltaban, y sirve para lo que sigue pendiente (`../taller/datos/pendientes.json`).
+pociones que faltaban, en la v29.5 puso en pose a Los Diez, les talló su mesa y pintó el cartel de la Copa, y sirve para lo que sigue pendiente (`../taller/datos/pendientes.json`).
 
 ## Cómo se pinta
 
@@ -24,8 +24,15 @@ Las piezas y las criaturas salen de `estudio/`, un taller de dibujo escrito para
 | `estudio/vidrio.py` | Frascos de cualquier silueta: pared gruesa, líquido, burbujas, bocas, tapones, cinchos, conchas, perlas y espuma |
 | `estudio/adornos.py` | Lo que visten los frascos: moños de cordel, red, dijes, cadenas, talavera, velitas y pan de muerto |
 | `estudio/flores.py` | Cempasúchil pétalo por pétalo y el pincel de muchas formas a la vez |
+| `estudio/ampliar.py` | De un dibujo chico de JROV a uno ocho veces más grande y sin fondo |
+| `estudio/personaje.py` | Un personaje en piezas que giran por sus coyunturas, y cómo pintar lo nuevo igual que él (`cel`, `tono`, `raya`, `bolas`) |
 
-**Una criatura que JROV ya dibujó se calca de su original** (`dibujos/avellana.py`): silueta, proporciones, sombras y pelo. De la pose
+**Un personaje que JROV ya dibujó se pone en pose con su propio dibujo.** Sus 41 personajes están juntos en una hoja
+(`PERSONAJES ALTERNOS` de su carpeta). `originales.py` saca de ahí al que toca, ocho veces más grande y recortado; su archivo en
+`dibujos/` (`torito.py`, `cosmo.py`…) lo separa en piezas, las gira por sus coyunturas y pinta lo que la ficha pide de más: una regadera,
+una avalancha, un libro. La cara, el pelo y las sombras siguen siendo las suyas.
+
+**Una criatura sin original grande se calca** (`dibujos/avellana.py`): silueta, proporciones, sombras y pelo. De la pose
 solo cambia lo que la ficha pide. Va con color plano y sombra de orilla limpia (`tinte`, `tono`), mechones afilados (`mechas`) y filo de
 luz (`orilla_viva`), sin inflar las partes.
 
@@ -55,6 +62,14 @@ unos 15 segundos y un lugar, varios minutos.
 python3 -I herramientas/ilustrador/aplica.py dibujos --arte <carpeta> [--solo corona]
 ```
 
+Antes de pintar una pose hay que sacar a su personaje de la hoja. Los modelos que amplían vienen dentro de otro paquete; se baja, se
+abre como zip y se apunta a su carpeta `models` (`realesrgan-x4plus-anime` y `realesr-animevideov3-x2`, licencia BSD-3):
+
+```
+<ese python> -m pip download --no-deps realesrgan-ncnn-py -d <carpeta>
+<ese python> herramientas/ilustrador/originales.py --hoja <la hoja> --modelos <carpeta>/…/models --arte <carpeta> [torito]
+```
+
 Los originales no se guardan en el repositorio: se vuelven a pintar iguales. `datos/dibujos.json` dice a dónde va cada uno y de qué tamaño.
 
 ## Para sumar un dibujo
@@ -64,7 +79,7 @@ Los originales no se guardan en el repositorio: se vuelven a pintar iguales. `da
 3. Míralo al 100 %, unión por unión, junto a los suyos. Si no llega a su nivel, no entra.
 4. Su receta va en `pinta.py`, su destino en `datos/dibujos.json`, y su pieza sale de `../taller/datos/pendientes.json`
    (después, el paso `mando` del taller).
-5. Una pose de Los Diez se enciende con `"pose": true` en `../copa/datos/combatientes.json` y se llama `img/duelo/pose-<clave>.webp`.
+5. La pose de cada uno de Los Diez se llama `img/duelo/pose-<clave>.webp`. Quien entre a la Copa necesita la suya.
 
 ## Los pasos, en el orden en que se corren
 
@@ -97,4 +112,10 @@ node ../ilustraciones/pruebas/completas.cjs          # que nada salga cortado, e
 - Los frascos de JROV llevan cordel con moño, no un nudo suelto (`lazada`), y su tapón se mete en la boca: lo de adentro lo tapa el labio.
 - Una línea del mismo grueso en una punta delgada la vuelve un borrón: la tinta se adelgaza con la forma.
 - Muy bien: objetos, frascos, trofeos, madera, metal, cristal, hojas, telas, muebles y lugares.
-- Bien, de una en una y calcadas: criaturas que JROV ya dibujó. Sin probar: alas, capas largas y comida.
+- Una pieza se corta mirando el dibujo con su cuadrícula encima, y nunca por la línea: por dentro queda sin orilla y por fuera arrastra
+  la del vecino. `entera` le quita las migajas. La unión se difumina solo donde los dos lados son del mismo color.
+- Al girar una cabeza, la boca y los ojos cambian de humor: una sonrisa cerrada de cabeza parece tristeza (Cosmo la lleva abierta).
+- La nieve, la espuma y el humo se pintan bulto por bulto, del más lejano al más cercano (`bolas`); transparentes parecen burbujas.
+- Un cartel sale sin letras: el listón va liso y el texto lo escribe la página encima, para que se lea a cualquier tamaño.
+- Lo que el sitio estira por partes (`border-image`) guarda lo redondo aparte: por eso el círculo de la mesa es otro dibujo.
+- Muy bien también: personajes de JROV en pose, con alas, melena y telas. Sin probar: comida y multitudes.

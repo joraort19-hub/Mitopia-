@@ -85,16 +85,16 @@ class YaCerrada(ConLosPasos):
     def setUpClass(cls):
         super().setUpClass()
         with mock.patch.object(cierre_de_todas, 'pasa_por_los_revisores'):    # la copia no trae los dibujos que miran
-            cierre.ejecuta(argparse.Namespace(sitio=cls.carpeta.name, fecha='2026-12-28', hora='10:00'))
+            cierre.ejecuta(argparse.Namespace(sitio=cls.carpeta.name, fecha='2099-12-28', hora='10:00'))        # la más nueva, pasen las que pasen
 
     def test_la_noticia_queda_en_la_portada_en_las_noticias_en_su_mes_y_en_las_novedades(self):
         numero = dato('version')['version']
         id_ = 'n' + numero.replace('.', '-')
-        for archivo in ('index.html', heraldo.NOTICIAS, 'heraldo-2026-12.html'):
+        for archivo in ('index.html', heraldo.NOTICIAS, 'heraldo-2099-12.html'):
             self.assertEqual(self.sitio.lee(archivo).count('id="%s"' % id_), 1, archivo)
         novedades = self.sitio.lee(heraldo.NOVEDADES)
         self.assertIn('<b class="version">%s</b>' % numero, novedades)            # la de arriba puede ser una versión posterior
-        self.assertIn('href="heraldo-2026-12.html#%s"' % id_, novedades)
+        self.assertIn('href="heraldo-2099-12.html#%s"' % id_, novedades)
 
     def test_todo_lo_nuevo_se_puede_leer_sin_conexion(self):
         copia = parches.lee_tabla(self.sitio.lee('sw.js'), 'const MAN=')

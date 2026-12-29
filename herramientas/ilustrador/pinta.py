@@ -29,6 +29,8 @@ RECETAS = {
     'banderin': ('duelo', 'banderin', 1600),
     'hoja': ('duelo', 'hoja_dorada', 1600),
     'reverso': ('duelo', 'reverso', 1500),
+    'mesa': ('mesa', 'mesa', 2400),
+    'mesa-circulo': ('mesa', 'circulo', 800),
     'pose-avellana': ('avellana', 'avellana', 1600),
     'pocion-cuerda': ('frascos_de_tesoro', 'cuerda', 1600),
     'pocion-nido': ('frascos_de_tesoro', 'nido', 1600),
@@ -40,6 +42,12 @@ RECETAS = {
 # lugar: (modelo de «escenas/», ancho del original, muestras de luz); su pincel es «<modelo>_acabado»
 LUGARES = {'estadio': ('estadio', 2688, 26)}
 MUESTRAS_DE_BOCETO = 6
+# Los que se arman con personajes de JROV, que originales.py deja en grande en «<arte>/originales/»: (archivo, función, ancho, quiénes)
+EN_POSE = ('bombon', 'brasita', 'colmillo', 'cosmo', 'leoncio', 'mechas', 'remiendo', 'torito', 'ventisca')
+CON_PERSONAJES = {
+    **{'pose-' + clave: (clave, clave, 1600, (clave,)) for clave in EN_POSE},
+    'cartel': ('cartel', 'cartel', 1536, ('mechas', 'leoncio', 'ventisca', 'cosmo', 'avellana')),
+}
 # «constelacion-<especie>»: todas salen de la misma receta, con las estrellas de datos/constelaciones.json
 CONSTELACION, ANCHO_DE_CONSTELACION = 'constelacion-', 1536
 
@@ -52,6 +60,15 @@ def _lugar(nombre: str, salida: str, ancho: int | None) -> None:
             subprocess.run([sys.executable, os.path.join(AQUI, 'escenas', guion + '.py'), *map(str, senas)], check=True)
 
 
+def _con_personajes(dibujo: str, salida: str, ancho: int | None) -> None:
+    archivo, funcion, grande, quienes = CON_PERSONAJES[dibujo]
+    originales = [os.path.join(os.path.dirname(salida), 'originales', clave + '.png') for clave in quienes]
+    if faltan := [original for original in originales if not os.path.exists(original)]:
+        raise SystemExit('Falta %s: lo saca originales.py' % ', '.join(faltan))
+    figura = importlib.import_module('personaje').figura
+    getattr(importlib.import_module(archivo), funcion)(*map(figura, originales), ancho or grande).guarda(salida)
+
+
 def pinta(dibujo: str, salida: str, ancho: int | None = None) -> str:
     if dibujo in LUGARES:
         _lugar(dibujo, salida, ancho)
@@ -61,6 +78,9 @@ def pinta(dibujo: str, salida: str, ancho: int | None = None) -> str:
         importlib.import_module('constelaciones').constelacion(dibujo.removeprefix(CONSTELACION), ancho or ANCHO_DE_CONSTELACION).guarda(salida)
         return dibujo
     importlib.import_module('cv2').setNumThreads(1)
+    if dibujo in CON_PERSONAJES:
+        _con_personajes(dibujo, salida, ancho)
+        return dibujo
     archivo, funcion, grande = RECETAS[dibujo]
     getattr(importlib.import_module(archivo), funcion)(ancho or grande).guarda(salida)
     return dibujo
