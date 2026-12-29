@@ -16,7 +16,7 @@
         "nivel": 4,
         "tierra": "isla",
         "familia": "trofeos",
-        "dibujo": "img/duelo/copa-raiz.svg"
+        "dibujo": "img/duelo/copa-raiz.webp"
       },
       "dice": "Mazos ligeros, de hasta 18 de peso. Aquí mandan las piezas comunes y la maña.",
       "llave": ["avellana", "bombon", "brasita", "colmillo", "mechas", "remiendo", "torito"]
@@ -34,7 +34,7 @@
         "nivel": 6,
         "tierra": "isla",
         "familia": "trofeos",
-        "dibujo": "img/duelo/copa-rama.svg"
+        "dibujo": "img/duelo/copa-rama.webp"
       },
       "dice": "Mazos medianos, de hasta 33 de peso. Se cruzan las tierras y cuenta el orden en que juegas.",
       "llave": ["avellana", "brasita", "cosmo", "leoncio", "mechas", "remiendo", "ventisca"]
@@ -52,7 +52,7 @@
         "nivel": 9,
         "tierra": "isla",
         "familia": "trofeos",
-        "dibujo": "img/duelo/copa-estrella.svg"
+        "dibujo": "img/duelo/copa-estrella.webp"
       },
       "dice": "Mazos pesados, de hasta 48 de peso. Las legendarias salen a la mesa.",
       "llave": ["bombon", "colmillo", "cosmo", "leoncio", "torito", "ventisca", "mechas"]
@@ -66,7 +66,7 @@
       "nivel": 11,
       "tierra": "isla",
       "familia": "trofeos",
-      "dibujo": "img/duelo/corona.svg"
+      "dibujo": "img/duelo/corona.webp"
     }
   },
   "titulos": {

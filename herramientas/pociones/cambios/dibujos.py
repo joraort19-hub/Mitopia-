@@ -1,7 +1,7 @@
 """Los frascos: ``img/pociones/<poción>.webp`` y, donde JROV hizo dos dibujos, también ``<poción>-gala.webp``.
 
-``datos/dibujos.json`` dice qué original le toca a cada poción («posiones (N).png» en la carpeta de JROV) y de dónde sale
-cada frasco provisional. Al llegar un dibujo que faltaba, su poción pasa de «provisionales» a «de_jrov» y se corre este paso.
+``datos/dibujos.json`` dice qué original le toca a cada poción (un número N es «posiones (N).png» en la carpeta de JROV; los
+demás van con su nombre) y de dónde sale cada frasco provisional. Al llegar un dibujo que faltaba, su poción pasa de «provisionales» a «de_jrov» y se corre este paso.
 """
 import os
 
@@ -21,13 +21,14 @@ def configura(argumentos) -> None:
 
 
 class Originales:
-    """Los PNG de JROV, por número."""
+    """Los PNG de JROV, por número o por nombre."""
 
     def __init__(self, carpeta: str):
         self.carpeta = carpeta
 
-    def abre(self, numero: int):
-        return imagenes.abre(os.path.join(self.carpeta, 'posiones (%d).png' % numero), 'RGBA')
+    def abre(self, cual: int | str):
+        archivo = 'posiones (%d).png' % cual if isinstance(cual, int) else cual
+        return imagenes.abre(os.path.join(self.carpeta, archivo), 'RGBA')
 
 
 def frasco_provisional(receta: dict, plan: dict, originales: Originales):
@@ -54,11 +55,11 @@ def ejecuta(opciones) -> None:
         return {pocion: receta for pocion, receta in plan[grupo].items() if not opciones.solo or pocion in opciones.solo}
 
     suyas, provisionales = pedidas('de_jrov'), pedidas('provisionales')
-    for pocion, numeros in suyas.items():
-        guarda(pocion, originales.abre(numeros['dibujo']))
-        if 'gala' in numeros:
-            guarda(pocion + '-gala', originales.abre(numeros['gala']))
+    for pocion, cuales in suyas.items():
+        guarda(pocion, originales.abre(cuales['dibujo']))
+        if 'gala' in cuales:
+            guarda(pocion + '-gala', originales.abre(cuales['gala']))
     for pocion, receta in provisionales.items():
         guarda(pocion, frasco_provisional(receta, plan, originales))
     print('dibujos: %d frascos de JROV, %d de gala y %d provisionales' % (
-        len(suyas), sum('gala' in numeros for numeros in suyas.values()), len(provisionales)))
+        len(suyas), sum('gala' in cuales for cuales in suyas.values()), len(provisionales)))

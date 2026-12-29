@@ -83,7 +83,7 @@
 
     function tuLugar() {
       const { jugados = 0, ganados = 0 } = marcador(), rango = rangoDe(ganados);
-      return `<div class="ts-tu-lugar"><img src="img/duelo/emblema.svg" width="120" height="120" alt="Emblema del Duelo de tesoros"><div><p class="ts-grito">Cada tesoro cuenta</p>` +
+      return `<div class="ts-tu-lugar"><img src="img/duelo/emblema.webp" width="120" height="120" alt="Emblema del Duelo de tesoros"><div><p class="ts-grito">Cada tesoro cuenta</p>` +
         `<p>En la Fronda eres <b>${rango.nombre}</b>. Duelos jugados: ${jugados} · ganados: ${ganados}.${rango.sigue ? ` Con ${rango.faltan} ${rango.faltan === 1 ? 'victoria' : 'victorias'} más llegas a ${rango.sigue}.` : ''}</p>` +
         `<ol class="ts-rangos" aria-label="Los rangos de la Fronda">${RANGOS.map(([pide, nombre], lugar) => `<li class="${lugar <= rango.lugar ? 'tuyo' : ''}"${lugar === rango.lugar ? ' aria-current="true"' : ''}><b>${nombre}</b><small>${pide}</small></li>`).join('')}</ol></div></div>`;
     }
@@ -101,7 +101,7 @@
       const { campo = '' } = marcador();
       const opcion = (clave, nombre, dibujo) => `<li><button type="button" class="ts-plano ts-elige-campo${clave === campo ? ' elegida' : ''}" data-campo="${clave}" aria-pressed="${clave === campo}">${dibujo}<b>${escapa(nombre)}</b></button></li>`;
       return `<div class="caja ts-campos"><h2>${base.ic('mapa')} El campo</h2><div class="in"><p class="ts-nota">En cada campo, la primera carta de su tierra que ponga cada quien suma ${EN_SU_CAMPO}.</p><ul>` +
-        opcion('', 'La casa del rival', '<img src="img/duelo/emblema.svg" width="80" height="80" alt="">') +
+        opcion('', 'La casa del rival', '<img src="img/duelo/emblema.webp" width="80" height="80" alt="">') +
         campos.CAMPOS.map((uno) => opcion(uno.clave || EN_EL_CIELO, uno.nombre, campos.escena(uno, '200px'))).join('') + '</ul></div></div>';
     }
 

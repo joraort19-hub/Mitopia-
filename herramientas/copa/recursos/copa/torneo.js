@@ -39,8 +39,8 @@
     }).join('')}</ul>`;
 
     const losPremios = (torneo) => `<ul class="co-premios"><li>${comun.trofeo(torneo.trofeo, 56)}<span><b>${escapa(torneo.trofeo.nombre)}</b>, que también es una carta de fuerza ${torneo.trofeo.nivel} para tus mazos</span></li>` +
-      `<li><i class="ts-puntos"><img src="img/duelo/hoja.svg" width="30" height="30" alt=""></i><span><b>${portal.numero(torneo.premio)} MP</b>, fuera de tu medidor del día</span></li>` +
-      `<li><img src="img/duelo/emblema.svg" width="56" height="56" alt=""><span>El título <b>${escapa(datos.titulos.copa)}</b>, un marco para tu retrato y tu placa en el <a href="campeones.html">Muro de Campeones</a></span></li></ul>`;
+      `<li><i class="ts-puntos"><img src="img/duelo/hoja.webp" width="30" height="30" alt=""></i><span><b>${portal.numero(torneo.premio)} MP</b>, fuera de tu medidor del día</span></li>` +
+      `<li><img src="img/duelo/emblema.webp" width="56" height="56" alt=""><span>El título <b>${escapa(datos.titulos.copa)}</b>, un marco para tu retrato y tu placa en el <a href="campeones.html">Muro de Campeones</a></span></li></ul>`;
 
     const laCorona = () => `<p class="co-corona">${comun.trofeo(datos.corona.trofeo, 64)}<span>Con las tres copas ganas la <b>${escapa(datos.corona.trofeo.nombre)}</b>: una carta de fuerza ${datos.corona.trofeo.nivel}, ${portal.numero(datos.corona.premio)} MP más, su marco y el título <b>${escapa(datos.titulos.corona)}</b>. ` +
       `${copa.lee().corona ? 'Ya la tienes.' : `Llevas ${copa.ganadas()} de ${datos.torneos.length}.`}</span></p>`;

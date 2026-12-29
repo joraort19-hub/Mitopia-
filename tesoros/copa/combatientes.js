@@ -44,7 +44,8 @@
     let fichas = null;             // el catálogo entero como fichas: se lee la primera vez que alguien pide un mazo
     const armados = {};            // los mazos que ya se pidieron: escoger cartas de todo el catálogo tarda
 
-    const DIEZ = publicado.diez.map((uno) => ({ ...uno, firma: FIRMAS[uno.firma], figura: `img/personajes/r-${uno.clave}.webp`, cara: `img/personajes/r-${uno.clave}-c.webp` }));
+    const suFigura = ({ clave, pose }) => (pose ? `img/duelo/pose-${clave}.webp` : `img/personajes/r-${clave}.webp`);
+    const DIEZ = publicado.diez.map((uno) => ({ ...uno, firma: FIRMAS[uno.firma], figura: suFigura(uno), cara: `img/personajes/r-${uno.clave}-c.webp` }));
     const porClave = Object.fromEntries(DIEZ.map((uno) => [uno.clave, uno]));
 
     /** Sus seis cartas para un tope de peso. Siempre salen las mismas. */

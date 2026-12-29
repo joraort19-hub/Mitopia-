@@ -1,0 +1,4 @@
+numba==0.68.1
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+skia-python==144.1

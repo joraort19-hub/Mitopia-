@@ -5,24 +5,24 @@
  "torneos": [
   {
    "clave": "raiz", "nombre": "Copa de la Raíz", "dia": "martes 29", "peso": 18, "mazo": 1, "premio": 25000,
-   "trofeo": {"id": "copa-raiz", "nombre": "Copa de la Raíz", "nivel": 4, "tierra": "isla", "familia": "trofeos", "dibujo": "img/duelo/copa-raiz.svg"},
+   "trofeo": {"id": "copa-raiz", "nombre": "Copa de la Raíz", "nivel": 4, "tierra": "isla", "familia": "trofeos", "dibujo": "img/duelo/copa-raiz.webp"},
    "dice": "Mazos ligeros, de hasta 18 de peso. Aquí mandan las piezas comunes y la maña.",
    "llave": ["avellana", "bombon", "brasita", "colmillo", "mechas", "remiendo", "torito"]
   },
   {
    "clave": "rama", "nombre": "Copa de la Rama", "dia": "miércoles 30", "peso": 33, "mazo": 2, "premio": 35000,
-   "trofeo": {"id": "copa-rama", "nombre": "Copa de la Rama", "nivel": 6, "tierra": "isla", "familia": "trofeos", "dibujo": "img/duelo/copa-rama.svg"},
+   "trofeo": {"id": "copa-rama", "nombre": "Copa de la Rama", "nivel": 6, "tierra": "isla", "familia": "trofeos", "dibujo": "img/duelo/copa-rama.webp"},
    "dice": "Mazos medianos, de hasta 33 de peso. Se cruzan las tierras y cuenta el orden en que juegas.",
    "llave": ["avellana", "brasita", "cosmo", "leoncio", "mechas", "remiendo", "ventisca"]
   },
   {
    "clave": "estrella", "nombre": "Copa de la Estrella", "dia": "jueves 31", "peso": 48, "mazo": 3, "premio": 50000,
-   "trofeo": {"id": "copa-estrella", "nombre": "Copa de la Estrella", "nivel": 9, "tierra": "isla", "familia": "trofeos", "dibujo": "img/duelo/copa-estrella.svg"},
+   "trofeo": {"id": "copa-estrella", "nombre": "Copa de la Estrella", "nivel": 9, "tierra": "isla", "familia": "trofeos", "dibujo": "img/duelo/copa-estrella.webp"},
    "dice": "Mazos pesados, de hasta 48 de peso. Las legendarias salen a la mesa.",
    "llave": ["bombon", "colmillo", "cosmo", "leoncio", "torito", "ventisca", "mechas"]
   }
  ],
- "corona": {"premio": 100000, "trofeo": {"id": "corona-del-arbol", "nombre": "Corona del Gran Árbol", "nivel": 11, "tierra": "isla", "familia": "trofeos", "dibujo": "img/duelo/corona.svg"}},
+ "corona": {"premio": 100000, "trofeo": {"id": "corona-del-arbol", "nombre": "Corona del Gran Árbol", "nivel": 11, "tierra": "isla", "familia": "trofeos", "dibujo": "img/duelo/corona.webp"}},
  "titulos": {"copa": "Orgullo de la Primera Copa", "corona": "Leyenda de la Primera Copa"},
  "pronostico": 500,
  "porra_a_lo_mas": 3,

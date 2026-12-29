@@ -2,7 +2,7 @@
 // da la copa, la corona y la placa; las estampas y los pronósticos de los duelos en vivo.
 //   node herramientas/copa/pruebas/copa.cjs [--capturas <carpeta>] [--pantalla computadora|celular]
 const assert = require('node:assert/strict');
-const { abre, cambiaLaPartida, partida, captura, sinDesborde, botonesAlDedo, corre } = require('../../tesoros/pruebas/escenario.cjs');
+const { abre, cambiaLaPartida, idsDelCatalogo, partida, captura, sinDesborde, botonesAlDedo, corre } = require('../../tesoros/pruebas/escenario.cjs');
 const { aLaHora, MOMENTOS } = require('./tiempo.cjs');
 const COPA = require('../datos/copa.json');
 
@@ -96,17 +96,18 @@ async function laLlave(navegador, pantalla, errores) {
 
 /** La final de la tercera copa, con las otras dos ganadas: da el trofeo, los premios, el título, los marcos y la corona. */
 async function laFinal(navegador, pantalla, errores) {
-  const ganada = Date.parse(MOMENTOS.primerDia);
-  const enLaFinal = (laPartida, cuando) => {
+  const dato = { cuando: Date.parse(MOMENTOS.primerDia), objetos: idsDelCatalogo() };
+  const enLaFinal = (laPartida, { cuando, objetos }) => {
+    laPartida.owned = objetos;          // con de dónde escoger: un mazo de principiante gana la final una de cada quince veces
     laPartida.clasico.copa = { torneos: { raiz: { intentos: 2, llave: null, ganada: cuando }, rama: { intentos: 1, llave: null, ganada: cuando }, estrella: { intentos: 4, ganada: 0, llave: { semilla: 7, ronda: 2, porra: 3 } } }, corona: 0, estampas: {} };
   };
-  const abierta = await enLaCopa(navegador, 'copa', pantalla, 'ultimoDia', { prepara: enLaFinal, dato: ganada }), { pagina } = abierta;
+  const abierta = await enLaCopa(navegador, 'copa', pantalla, 'ultimoDia', { prepara: enLaFinal, dato }), { pagina } = abierta;
   assert.equal(await lee(pagina, '.co-torneo h2').then((titulo) => titulo.trim().startsWith('Copa de la Estrella')), true, 'abre en la copa de hoy');
   const mitopuntos = (await partida(pagina)).coins;
   let titulo = '';
   for (let duelo = 1; duelo <= DUELOS_A_LO_MAS && !/^¡?Ganaste/.test(titulo); duelo++) {
     if (duelo > 1) {
-      await cambiaLaPartida(pagina, enLaFinal, ganada);
+      await cambiaLaPartida(pagina, enLaFinal, dato);
       await pagina.reload();
       await pagina.waitForSelector('.co-juega');
     }
