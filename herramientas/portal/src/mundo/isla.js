@@ -537,7 +537,7 @@ export function pintaArbol() {
     }
     html += `<div class="caja" id="susurro"><h2>El susurro de hoy</h2><div class="in"><p class="arbol-susurro">«${escapa(susurroDeHoy())}»</p><p class="mini">El corazón del árbol dice algo distinto cada día.</p></div></div>`;
     if (cuentaId) {
-      html += `<div class="caja" id="rama"><h2>Tu rama</h2><div class="in"><p>Tu rama tiene <b>${cuenta}</b> ${cuenta === 1 ? 'farolito' : 'farolitos'}: uno por cada medalla ganada y por cada deseo cumplido. Se ven colgados en el Centro de Mitopía.</p><p class="arbol-rama">${new Array(Math.min(cuenta, 24) + 1).join('<i class="farolito fijo"></i>')}${cuenta ? '' : '<span class="mini">Aún no hay farolitos. Gana tu primera medalla en el <a href="pasaporte.html">Pasaporte</a>.</span>'}</p><h3>Listones de deseos</h3>${
+      html += `<div class="caja" id="rama"><h2>Tu rama</h2><div class="in"><p>Tu rama tiene <b>${cuenta}</b> ${cuenta === 1 ? 'farolito' : 'farolitos'}: uno por cada medalla ganada y por cada deseo cumplido. Cuelgan ahí arriba y también se ven en el Centro de Mitopía.</p><p class="arbol-rama">${new Array(Math.min(cuenta, 24) + 1).join('<i class="farolito fijo"></i>')}${cuenta ? '' : '<span class="mini">Aún no hay farolitos. Gana tu primera medalla en el <a href="pasaporte.html">Pasaporte</a>.</span>'}</p><h3>Listones de deseos</h3>${
         listones.length
           ? `<ul class="arbol-listones">${listones
               .map((liston, indice) => {

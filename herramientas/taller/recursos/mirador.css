@@ -1,19 +1,21 @@
 /* El Mirador de la copa: la vista al fondo, las nueve tierras en su lugar del mapa del mundo y el barandal al frente.
-   --mira va de -1 a 1 y lo mueve el ratón (portal/src/mundo/mirador.js): lo lejano se mueve menos. */
-.mirador{--mira:0;position:relative;aspect-ratio:3/2;margin:0 0 14px;border:3px solid var(--borde);border-radius:16px;overflow:hidden;background:#43b3c7;container-type:inline-size}
-.mir-vista img{position:absolute;inset:0 -1.5%;width:103%;max-width:none;height:100%;object-fit:cover;transform:translateX(calc(var(--mira)*.4%));transition:transform .5s ease-out}
+   --mira va de -1 a 1 y lo mueve el ratón (portal/src/mundo/mirador.js): lo lejano se mueve menos. El marco tiene la forma
+   de la vista, para que se vea entera. */
+.mirador{--mira:0;position:relative;aspect-ratio:16/9;margin:0 0 14px;border:3px solid var(--borde);border-radius:16px;overflow:hidden;background:#43b3c7;container-type:inline-size}
+.mir-vista img{position:absolute;inset:0;width:100%;height:100%}
 .mir-tierra{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:translate(calc(-50% + var(--mira)*var(--lejos)*-1px),-50%);transition:transform .5s ease-out;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#3b2416}
-.mir-tierra.c1{--x:19%}.mir-tierra.c2{--x:50%}.mir-tierra.c3{--x:81%}
-.mir-tierra.f1{--y:27%;--w:11.5%;--lejos:2}.mir-tierra.f2{--y:44.6%;--w:13%;--lejos:5}.mir-tierra.f3{--y:65%;--w:14.5%;--lejos:9}
-.mir-tierra.f2.c1{--x:15%}.mir-tierra.f2.c3{--x:85%}
-.mir-tierra img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;display:block}
-a.mir-tierra img{border:3px solid #fff8e6;border-radius:18px;box-shadow:0 0 0 2px #3b2416,0 9px 0 -3px #0b566b55,0 14px 16px -6px #0b566b88}
-a.mir-tierra.isla-propia img{border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 6px 5px #0b566b66)}
-a.mir-tierra.f1 img{border-width:2px;border-radius:14px}
-.mir-tierra b{margin-top:5px;padding:1px 8px;border-radius:9px;background:#fff8e6;box-shadow:0 0 0 1.5px #3b2416;font:700 clamp(.66rem,1.7cqw,.84rem)/1.35 var(--red);text-align:center;white-space:nowrap}
+.mir-tierra.f1{--w:12%;--lejos:2}.mir-tierra.f2{--w:14.5%;--lejos:5}.mir-tierra.f3{--w:17%;--lejos:9}
+.mir-tierra.f1.c1{--x:15%;--y:32%}.mir-tierra.f1.c2{--x:40%;--y:32%}.mir-tierra.f1.c3{--x:67%;--y:35%}
+.mir-tierra.f2.c1{--x:28%;--y:42%}.mir-tierra.f2.c2{--x:54%;--y:45%}.mir-tierra.f2.c3{--x:89%;--y:43%}
+.mir-tierra.f3.c1{--x:14%;--y:53%}.mir-tierra.f3.c2{--x:41%;--y:56%}.mir-tierra.f3.c3{--x:73%;--y:55%}
+.mir-tierra img{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 5px #0b566b66);transition:transform .2s}
+.mir-tierra b{position:relative;margin-top:-6%;padding:1px 8px;border-radius:9px;background:#fff8e6;box-shadow:0 0 0 1.5px #3b2416;font:700 clamp(.66rem,1.5cqw,.84rem)/1.35 var(--red);color:#3b2416;text-align:center;white-space:nowrap}
 .mir-tierra.lejos b{background:#fff8e6cc;box-shadow:none}
 a.mir-tierra:hover img,a.mir-tierra:focus-visible img{transform:translateY(-4px)}
-a.mir-tierra img{transition:transform .2s}
-.mir-baranda{position:absolute;left:-2%;bottom:0;width:104%;max-width:none;height:auto;pointer-events:none;transform:translateX(calc(var(--mira)*-1.6%));transition:transform .4s ease-out}
-.mir-tierra.f3{z-index:0}
-@media (max-width:640px){.mirador{aspect-ratio:3/4}.mir-tierra.c1,.mir-tierra.f2.c1{--x:17%}.mir-tierra.c3,.mir-tierra.f2.c3{--x:83%}.mir-tierra.f1{--y:27.5%;--w:25%}.mir-tierra.f2{--y:48.5%;--w:26%}.mir-tierra.f3{--y:69.5%;--w:27%}.mir-tierra b{white-space:normal;font-size:.68rem;line-height:1.2;padding:2px 6px}}
+.mir-baranda img{position:absolute;left:1%;bottom:0;width:98%;height:auto;pointer-events:none;transform:translateX(calc(var(--mira)*-1%));transition:transform .4s ease-out}
+@media (max-width:640px){.mirador{aspect-ratio:3/4}
+.mir-tierra.f1{--w:24%}.mir-tierra.f2{--w:26%}.mir-tierra.f3{--w:28%}
+.mir-tierra.f1.c1{--x:16.5%;--y:28.5%}.mir-tierra.f1.c2{--x:50%;--y:32%}.mir-tierra.f1.c3{--x:83.5%;--y:28.5%}
+.mir-tierra.f2.c1{--x:16.5%;--y:43%}.mir-tierra.f2.c2{--x:50%;--y:47%}.mir-tierra.f2.c3{--x:83.5%;--y:43%}
+.mir-tierra.f3.c1{--x:16.5%;--y:58.5%}.mir-tierra.f3.c2{--x:50%;--y:62.5%}.mir-tierra.f3.c3{--x:83.5%;--y:58.5%}
+.mir-tierra b{font-size:.66rem;padding:1px 6px}}

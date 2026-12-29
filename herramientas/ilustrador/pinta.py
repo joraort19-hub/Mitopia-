@@ -33,6 +33,8 @@ RECETAS = {
 # lugar: (modelo de «escenas/», ancho del original, muestras de luz); su pincel es «<modelo>_acabado»
 LUGARES = {'estadio': ('estadio', 2688, 26)}
 MUESTRAS_DE_BOCETO = 6
+# «constelacion-<especie>»: todas salen de la misma receta, con las estrellas de datos/constelaciones.json
+CONSTELACION, ANCHO_DE_CONSTELACION = 'constelacion-', 1536
 
 
 def _lugar(nombre: str, salida: str, ancho: int | None) -> None:
@@ -48,19 +50,22 @@ def pinta(dibujo: str, salida: str, ancho: int | None = None) -> str:
         _lugar(dibujo, salida, ancho)
         return dibujo
     sys.path[:0] = [os.path.join(AQUI, 'estudio'), os.path.join(AQUI, 'dibujos')]
+    if dibujo.startswith(CONSTELACION):
+        importlib.import_module('constelaciones').constelacion(dibujo.removeprefix(CONSTELACION), ancho or ANCHO_DE_CONSTELACION).guarda(salida)
+        return dibujo
     archivo, funcion, grande = RECETAS[dibujo]
     getattr(importlib.import_module(archivo), funcion)(ancho or grande).guarda(salida)
     return dibujo
 
 
 def main() -> None:
+    with open(os.path.join(AQUI, 'datos', 'dibujos.json'), encoding='utf-8') as archivo:
+        originales = json.load(archivo)
     argumentos = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    argumentos.add_argument('dibujos', nargs='+', choices=[*RECETAS, *LUGARES], metavar='dibujo')
+    argumentos.add_argument('dibujos', nargs='+', choices=list(originales), metavar='dibujo')
     argumentos.add_argument('--arte', required=True, help='carpeta donde quedan los originales')
     argumentos.add_argument('--ancho', type=int, help='ancho en puntos (por omisión, el del original)')
     opciones = argumentos.parse_args()
-    with open(os.path.join(AQUI, 'datos', 'dibujos.json'), encoding='utf-8') as archivo:
-        originales = json.load(archivo)
     os.makedirs(opciones.arte, exist_ok=True)
     with ProcessPoolExecutor(min(A_LA_VEZ, len(opciones.dibujos))) as taller:
         pedidos = [

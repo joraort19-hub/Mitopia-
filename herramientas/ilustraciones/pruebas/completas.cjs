@@ -36,7 +36,6 @@ const PERMITIDAS = [
   { donde: /pj282\.maceta282/, porque: 'las macetas se acomodan en hileras y la de adelante roza a la de atrás' },
   { donde: /av-tierra-mapa/, porque: 'el guardián se asoma por la esquina del mapa de su tierra' },
   { donde: /\.mir-(tierra|vista|baranda)/, porque: 'son las capas del Mirador: el barandal va delante y es transparente donde no hay madera' },
-  { donde: /span\.const-figura/, porque: 'las estrellas de cada constelación van dibujadas sobre la figura de su Mitpet' },
   { donde: /div\.modelo>img/, pagina: /^estilo/, porque: 'en celular, las otras cinco poses van en el renglón de abajo' },
   { donde: /span\.juntas/, porque: 'los dos Mitpets que se llevan bien van muy juntos' },
   { donde: /svg\.olla-/, porque: 'el caldero de la Botica son dos capas: por en medio caen los ingredientes y se mueve el cucharón' },

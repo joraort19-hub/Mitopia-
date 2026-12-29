@@ -47,7 +47,7 @@ const calendarioDelMes = () => {
 
 const constelacionesConNombre = () => {
   const males = [];
-  if (!document.querySelector('.const-si .const img')) males.push('las que ya brillan no enseñan a su Mitpet');
+  if (!document.querySelector('.const-si .const img')) males.push('las que ya brillan no llevan su dibujo');
   if (document.querySelector('.const-no .const img')) males.push('las que faltan se dejan ver antes de tiempo');
   return males;
 };

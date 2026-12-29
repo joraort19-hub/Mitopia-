@@ -113,12 +113,16 @@ export function atiendeLasCartas() {
   });
 }
 
+/* Los Mitpets que tienen papel de carta propio. */
+const CON_PAPEL = ['juguetona', 'dormilona', 'glotona'];
+const papelDe = carta => (CON_PAPEL.includes(carta.per) ? ` en-papel papel-${carta.per}` : '');
+
 export function cajaDeCartas() {
   const suVida = vida();
   if (!suVida.cartas.length) {
-    return `<div class="caja cartas237"><h2>${signo('pluma')} Cartas de tus Mitpets</h2><div class="in"><p class="nota">Cuando vuelvas después de un día o más, uno de tus Mitpets te dejará una carta.</p></div></div>`;
+    return `<div class="caja cartas237"><h2>${signo('pluma')} Cartas de tus Mitpets</h2><div class="in sin-cartas"><img src="img/cartas/sobre.webp" width="120" height="92" alt="" loading="lazy" decoding="async"><p class="nota">Cuando vuelvas después de un día o más, uno de tus Mitpets te dejará una carta.</p></div></div>`;
   }
-  return `<div class="caja cartas237"><h2>${signo('pluma')} Cartas de tus Mitpets</h2><div class="in">${suVida.cartas.map((carta, indice) => `<details${indice ? '' : ' open'}><summary><b>${escapa(carta.de)}</b> · ${MITOPIA_VOZ.dia(carta.d)}</summary><p class="carta237${carta.per === 'juguetona' ? ' carta282' : ''}">${escapa(carta.txt)}<br><small>Regalo: ${escapa(regaloDeLaCarta(carta))}</small></p>${tuRespuesta(carta, indice)}</details>`).join('')}</div></div>`;
+  return `<div class="caja cartas237"><h2>${signo('pluma')} Cartas de tus Mitpets</h2><div class="in">${suVida.cartas.map((carta, indice) => `<details${indice ? '' : ' open'}><summary><span><b>${escapa(carta.de)}</b> · ${MITOPIA_VOZ.dia(carta.d)}</span></summary><p class="carta237${papelDe(carta)}">${escapa(carta.txt)}<br><small>Regalo: ${escapa(regaloDeLaCarta(carta))}</small></p>${tuRespuesta(carta, indice)}</details>`).join('')}</div></div>`;
 }
 
 function ensenaLaCarta() {
@@ -135,7 +139,7 @@ function ensenaLaCarta() {
   guardaLaPartida();
   ventana({
     titulo: '¡Tienes una carta!',
-    icono: `<img src="img/especies/${escapa(especieDeHoy(carta.sp))}.webp" width="145" height="160" alt="">`,
+    icono: `<span class="con-sobre"><img src="img/especies/${escapa(especieDeHoy(carta.sp))}.webp" width="145" height="160" alt=""><img class="su-sobre" src="img/cartas/sobre.webp" width="74" height="57" alt=""></span>`,
     nombre: `De ${carta.de}`,
     texto: `${carta.txt} Regalo: ${regaloDeLaCarta(carta)}.`,
     botones: [

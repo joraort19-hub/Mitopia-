@@ -55,7 +55,7 @@ import { pintaElVinculo } from './mitpet/vinculo.js';
 import { pintaColeccion } from './mundo/coleccion.js';
 import { pintaEncargos } from './mundo/encargos.js';
 import { pintaHallazgos } from './mundo/hallazgos.js';
-import { acomodaElArbolNuevo } from './mundo/arbol-por-dentro.js';
+import { cuelgaLoTuyo } from './mundo/arbol-por-dentro.js';
 import { pintaArbol, pintaElDiaEnElCentro } from './mundo/isla.js';
 import { ponElCieloDeHoy } from './mundo/cielo-de-hoy.js';
 import { ambientaLaTierra } from './mundo/mapas.js';
@@ -165,7 +165,7 @@ export const PAGINAS = {
   foto: [pintaFoto, ponLaPoseSentada, ponLasVistas],
   pinata: [pintaPinata],
   casa: [pintaCasa],
-  arbol: [acomodaElArbolNuevo, pintaArbol],
+  arbol: [cuelgaLoTuyo, pintaArbol],
   mirador: [pintaMirador],
   curiosidades: [pintaCuriosidades],
   biblioteca: [pintaBiblioteca],

@@ -79,20 +79,23 @@ html.noche table.tabla td{border-top-color:#ffffff1f}
 .cuna small{font-size:var(--t1);line-height:1.3}
 .cuna .tal-linea{margin-top:auto;padding-top:2px}
 
-/* El cielo: primero las constelaciones que ya brillan, con la figura de su Mitpet; las que faltan, juntas y en chico. */
+/* El cielo: primero las constelaciones que ya brillan, dibujadas; las que faltan, juntas y en chico. */
 .cielo-n{padding:18px 16px;border:3px solid #3b2416;border-radius:16px;background:radial-gradient(ellipse at 50% 0,#27306e,#0e1030 70%)}
 .cielo-n h2{margin:18px 0 8px;padding:0;border:0;background:none;text-align:center;font:600 var(--t3)/1.2 var(--red);color:#aab2e8}
-.const-si{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,220px));justify-content:center;gap:12px}
+.const-si{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));justify-items:center;gap:12px}
+.const-si .const{box-sizing:border-box;width:100%;max-width:240px}
+@media (max-width:600px){.cielo-n{padding:14px 10px}.const-si{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}}
 .const-no{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:4px 10px}
-.const{display:block;border-radius:14px;padding:6px;text-align:center;text-decoration:none;color:#fff6c9}
-.const svg{display:block;width:100%;height:auto}
-.const-figura{position:relative;display:block}
-.const-figura svg{position:relative}
-.const img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.34}
-.const b{font:600 var(--t3) var(--red)}
+.const{display:block;margin:0;border-radius:14px;padding:6px;text-align:center;text-decoration:none;color:#fff6c9}
+.const :is(svg,img),.mpv-const img{display:block;width:100%;height:auto}
+.const-nota{margin:0 0 10px;text-align:center;color:#cfd6ff}
+.const-si+.const-nota{margin:12px 0 0}
+.mpv-const img{width:150px;border-radius:12px;background:radial-gradient(ellipse at 50% 30%,#27306e,#0e1030)}
+.const b{font:600 var(--t3) var(--red);color:#fff6c9}
 .const-si .const{background:#ffffff0d}
 .const:is(:hover,:focus-visible){background:#ffffff1c}
-.const-si .const:is(:hover,:focus-visible) img{opacity:.6}
+.const-si>:nth-child(3n+2) img{animation-delay:-1.4s}
+.const-si>:nth-child(3n) img{animation-delay:-2.7s}
 
 /* El pie llega hasta el final de la página: debajo se asomaba una tira del fondo. */
 @media (max-width:1320px){html[data-piel]:not([data-piel=clasico]) :is(#sitio,#pie){margin-bottom:0;border-radius:0}}

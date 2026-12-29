@@ -87,3 +87,20 @@ html.noche .cielo282 small,html.noche .cielos282 small{color:#cfc8f0}
 .vacio282 img{display:block;width:min(320px,86%);height:auto;margin:0 auto 6px}
 .vacio282 p{max-width:34em;margin:0 auto 12px}
 @media (prefers-reduced-motion:reduce){.puerta.hoy{animation:none}.puerta.recien .cerrada{display:none}.puerta.recien .puerta-regalo{animation:none}}
+
+/* Los farolitos de tu rama y tus listones: en el mapa del Centro y, más grandes, dentro del Gran Árbol. */
+.farolito{position:absolute;width:.95%;min-width:8px;aspect-ratio:63/111;margin-left:-.48%;background:url(img/farolito.webp) center/contain no-repeat;filter:drop-shadow(0 0 4px #ffd23f);pointer-events:none;z-index:2}
+.farolito.fijo{position:static;display:inline-block;width:20px;margin:0 4px 4px;vertical-align:middle}
+.arbol-m .farolito{width:1.9%;min-width:0;margin-left:-.95%;transform-origin:50% 0;animation:isla-mece 3.6s ease-in-out infinite alternate}
+.arbol-m .farolito:nth-of-type(2n){animation-delay:-1.7s}
+.liston{--tela:#d9849a;position:absolute;width:.9%;min-width:6px;aspect-ratio:1/3;margin-left:-.45%;background:linear-gradient(90deg,#3b2416 0 7%,#3b241633 7%,#fff6 38%,#fff0 60%,#3b241640 93%,#3b2416 93%),var(--tela);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);pointer-events:none;z-index:2;transform-origin:50% 0;animation:isla-mece 3.4s ease-in-out infinite alternate}
+.liston.l1{--tela:#6fa8b8}
+.liston.l2{--tela:#e3b04f}
+.liston.l3{--tela:#a583bd}
+.liston.l4{--tela:#d57a5a}
+.liston.l5{--tela:#86a969}
+.liston:nth-of-type(2n){animation-delay:-1.3s}
+.liston.fijo{position:static;display:inline-block;width:11px;height:32px;aspect-ratio:auto;animation:none;margin:0 8px 0 0;vertical-align:middle}
+.arbol-m .liston{width:1%;min-width:0;margin-left:-.5%}
+.arbol-m .liston:nth-of-type(3n+1){aspect-ratio:10/27}
+@media (prefers-reduced-motion:reduce){.liston,.arbol-m .farolito{animation:none}}
