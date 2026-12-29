@@ -175,7 +175,8 @@
   "n25_puf_macaron": {"nombre": "Puf macarón", "precio": 15000, "rareza": "Muy raro", "tierra": "dulce"},
   "n25_nido_de_dragoncito": {"nombre": "Nido cama de dragoncito", "precio": 65000, "rareza": "Mágico", "tierra": "draco"},
   "n25_sillon_de_gargola": {"nombre": "Sillón de alas de gárgola", "precio": 120000, "rareza": "Legendario", "tierra": "draco"},
-  "n282_banca_de_jardin": {"nombre": "Banca de jardín", "precio": 15000, "rareza": "Muy raro", "tierra": "isla"}
+  "n282_banca_de_jardin": {"nombre": "Banca de jardín", "precio": 15000, "rareza": "Muy raro", "tierra": "isla"},
+  "n25_perchero_ancla": {"nombre": "Perchero ancla del Puerto Viejo", "precio": 24500, "rareza": "Súper raro", "tierra": "heroes"}
  },
  "oficios": {
   "n24_set_de_pociones_cristal_aurora": {"nombre": "Set de pociones cristal aurora", "precio": 24500, "rareza": "Súper raro", "tierra": "aurora"},
@@ -265,6 +266,8 @@
   "n282_gnomo_de_piedra": {"nombre": "Gnomo de piedra", "precio": 24500, "rareza": "Súper raro", "tierra": "isla"},
   "n282_arco_de_rosas": {"nombre": "Arco de rosas trepadoras", "precio": 40000, "rareza": "Mega raro", "tierra": "isla"},
   "n282_fuente_de_piedra": {"nombre": "Fuente de piedra", "precio": 65000, "rareza": "Mágico", "tierra": "isla"},
-  "n282_fuente_de_pajaritos": {"nombre": "Fuente de pajaritos", "precio": 40000, "rareza": "Mega raro", "tierra": "isla"}
+  "n282_fuente_de_pajaritos": {"nombre": "Fuente de pajaritos", "precio": 40000, "rareza": "Mega raro", "tierra": "isla"},
+  "n25_repisa_jonica": {"nombre": "Repisa de columnas jónicas", "precio": 40000, "rareza": "Mega raro", "tierra": "heroes"},
+  "n25_barco_en_botella": {"nombre": "Barco del Puerto Viejo en botella", "precio": 40000, "rareza": "Mega raro", "tierra": "heroes"}
  }
 }

@@ -5,7 +5,9 @@
  3. El papel de carta de un Mitpet juguetón, enderezado para escribir encima.
  4. Los marcos del Modo foto, con su ventana abierta para que la foto se vea detrás.
  5. La piñata suelta (``pinata.py``); su patio lo hace ``completa/patio.py``.
- 6. Los estudios del Modo foto, armados de frente con las paredes y los pisos que JROV pintó (``estudios.py``).
+ 6. El barandal del Mirador, sencillo y de dos tramos (``barandal.py``).
+ 7. El farolito de tu rama (``farolito.py``).
+ 8. Los estudios del Modo foto, armados de frente con las paredes y los pisos que JROV pintó (``estudios.py``).
 """
 import json
 import os
@@ -16,10 +18,11 @@ from PIL import Image, ImageChops, ImageDraw
 from comun import imagenes, parches
 from comun.sitio import Sitio
 
-from cambios import dato, estudios, pinata, recurso
+from cambios import barandal, dato, estudios, farolito, pinata, recurso
 from cambios.planos import endereza, inclina, solo_la_figura
 
 CALIDAD = 86
+FOTOS = ('.jpeg', '.jpg')      # lo que no es PNG lleva su extensión en datos/dibujos.json
 
 # Los marcos del Modo foto: la parte del dibujo que se usa, en %, y cuánto mide. Su ventana está en el portal.
 MARCOS_DE_FOTO = 'herramientas/portal/src/datos/marcos-de-foto.json'
@@ -38,7 +41,8 @@ ANCHO_DEL_PAPEL, ALTO_DEL_PAPEL = 720, 900
 
 # Los estilos de lo que antes se dibujaba con bordes y degradados.
 JUBILADOS_DEL_PORTAL = ('.nube238{', '.p238.hoja{', '.p238.copo{', '.p238.chispa{', '.p238.burbuja{', '.p238.petalo{', '.p238.brillo{',
-                        '.p238.confeti{', '.p238.grano{', '.mapa .huevo{', '@media (max-width:600px){.vitrina-s{', '.adviento', 'html.noche .adviento')
+                        '.p238.confeti{', '.p238.grano{', '.farolito{', '.farolito.fijo{', '.liston{', '.liston.l1{', '.liston.ok{', '.liston.fijo{',
+                        '.mapa .huevo{', '@media (max-width:600px){.vitrina-s{', '.adviento', 'html.noche .adviento')
 JUBILADOS_DE_EXTRAS = ('.casita .adviento', '.vitrina-s')
 # El dibujo del puesto, en el botón que lleva a él: página, dirección, dibujo y su alto (todos miden 190 de ancho).
 PUESTOS = (('isla.html', 'puesto.html?en=puesto-isla', 'isla', 195), ('ciudad-oasis.html', 'puesto.html?en=oasis-bazar-del-oasis', 'oasis', 170))
@@ -49,11 +53,12 @@ PERDIDA = ('<img class="te-dibujo" src="img/estados/perdida.webp" width="240" he
 
 
 def configura(argumentos) -> None:
-    """Este paso no tiene opciones propias."""
+    argumentos.add_argument('--solo', nargs='+', metavar='<destino>',
+                            help='solo los de datos/dibujos.json que empiecen así, p. ej. img/mirador/ (por omisión, todo el paso)')
 
 
 def _abre(carpeta_arte: str, archivo: str) -> Image.Image:
-    return imagenes.abre(os.path.join(carpeta_arte, archivo + '.png'), 'RGBA')
+    return imagenes.abre(os.path.join(carpeta_arte, archivo if os.path.splitext(archivo)[1] in FOTOS else archivo + '.png'), 'RGBA')
 
 
 def en_su_lienzo(dibujo: Image.Image, ancho: int, alto: int) -> Image.Image:
@@ -67,7 +72,8 @@ def en_su_lienzo(dibujo: Image.Image, ancho: int, alto: int) -> Image.Image:
 
 def exporta_uno(raiz: str, carpeta_arte: str, destino: str, ficha: dict) -> None:
     dibujo = _abre(carpeta_arte, ficha['archivo'])
-    dibujo = imagenes.sin_orilla_transparente(solo_la_figura(dibujo, ficha['semilla']) if 'semilla' in ficha else dibujo)
+    if not ficha.get('entero'):
+        dibujo = imagenes.sin_orilla_transparente(solo_la_figura(dibujo, ficha['semilla']) if 'semilla' in ficha else dibujo)
     lista = en_su_lienzo(dibujo, *ficha['cabe']) if 'cabe' in ficha else imagenes.que_quepa(dibujo, ficha['lado'])
     imagenes.guarda_webp(lista, Sitio(raiz).ruta(destino), CALIDAD)
 
@@ -142,6 +148,15 @@ def exporta_el_marco(raiz: str, carpeta_arte: str, clave: str, marco: dict) -> N
     imagenes.guarda_webp(dibujo, Sitio(raiz).ruta('img/foto/marco-%s.webp' % clave), CALIDAD)
 
 
+def dibuja_solo(sitio: Sitio, arte: str, comienzos: list[str]) -> int:
+    """Escribe los dibujos cuyo destino empieza como se pide y devuelve cuántos son."""
+    dibujos = {destino: ficha for destino, ficha in dato('dibujos').items() if destino.startswith(tuple(comienzos))}
+    with ProcessPoolExecutor() as varios:
+        for hecho in [varios.submit(exporta_uno, sitio.raiz, arte, destino, ficha) for destino, ficha in dibujos.items()]:
+            hecho.result()
+    return len(dibujos)
+
+
 def dibuja(sitio: Sitio, arte: str) -> int:
     """Escribe todos los dibujos y devuelve cuántos son."""
     dibujos = {destino: ficha for destino, ficha in dato('dibujos').items() if destino != '_'}
@@ -149,7 +164,7 @@ def dibuja(sitio: Sitio, arte: str) -> int:
     with ProcessPoolExecutor() as varios:
         hechos = [varios.submit(exporta_uno, sitio.raiz, arte, destino, ficha) for destino, ficha in dibujos.items()]
         hechos += [varios.submit(exporta_el_marco, sitio.raiz, arte, clave, marco) for clave, marco in marcos.items()]
-        hechos += [varios.submit(parte, sitio.raiz, arte) for parte in (exporta_la_puerta, exporta_el_papel, pinata.exporta)]
+        hechos += [varios.submit(parte, sitio.raiz, arte) for parte in (exporta_la_puerta, exporta_el_papel, pinata.exporta, barandal.exporta, farolito.exporta)]
         hechos += [varios.submit(estudios.exporta, sitio.raiz, arte, estilo) for estilo in estudios.ESTILOS]
         for hecho in hechos:
             hecho.result()
@@ -159,7 +174,7 @@ def dibuja(sitio: Sitio, arte: str) -> int:
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
     if opciones.arte:
-        print('dibujos: %d hechos' % dibuja(sitio, opciones.arte))
+        print('dibujos: %d hechos' % (dibuja_solo(sitio, opciones.arte, opciones.solo) if opciones.solo else dibuja(sitio, opciones.arte)))
     sitio.cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(parches.sin_lineas(hoja, JUBILADOS_DEL_PORTAL), 'dibujos del mundo', recurso('mundo.css')))
     sitio.cambia(sitio.unico('extras.*.css'), lambda hoja: parches.pon_bloque(parches.sin_lineas(hoja, JUBILADOS_DE_EXTRAS), 'fiestas y foto', recurso('fiestas.css')))
     for pagina, direccion, dibujo, alto in PUESTOS:

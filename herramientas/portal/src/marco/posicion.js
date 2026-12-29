@@ -128,6 +128,12 @@ let yaVolvio = 0;
 let meta = null;
 let yaToco = 0;
 
+/* Una página que se acomoda sola (el caldero, a medio remover, baja hasta la olla) ya no regresa a donde estaba. */
+export function seAcomodaSola() {
+  yaVolvio = 1;
+  yaToco = 1;
+}
+
 export function recuerdaLaPosicion() {
   try {
     history.scrollRestoration = 'manual';

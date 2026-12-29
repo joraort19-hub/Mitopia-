@@ -7,8 +7,10 @@ recortada: «se necesita acomodar, de manera estética y con un acomodo totalmen
 | Qué | Cuánto | Dónde se ve |
 |---|---|---|
 | Avatares | 12 obras de autor y 41 retratos de bolsillo | `avatares.html`, el retrato de arriba y el pasaporte |
-| Objetos | 74 piezas y 29 accesorios, más un órgano de burbujas redibujado | las tiendas de cada tierra y su ficha en el Códice |
+| Objetos | 77 piezas y 32 accesorios (seis llegaron con la v29.4), más un órgano de burbujas redibujado | las tiendas de cada tierra y su ficha en el Códice |
 | Jardín | la escena del claro, la maceta, el brote, la flor y 17 piezas que hacen algo | `jardin.html` |
+| Lugares | el Gran Árbol por dentro, con su farolito, y el Mirador con sus nueve tierras y su barandal (v29.4) | `arbol.html`, `mirador.html` |
+| Constelaciones | las 23 que dibujó JROV; las otras 18 son de `../ilustrador` (v29.4) | `cielo.html` y la Enciclopedia |
 | Mundo | partículas, cielo de hoy, puestos, sorpresas, adviento, piñata, Modo foto, cartas y pantallas vacías | mapas y páginas de cada cosa |
 | Completados | 207 objetos de la espalda y 5 Mitpets faraónicos | donde ya estaban |
 | Acomodo | el retrato, los retratos chicos de los Mitpets (`img/especies/*.svg`, ya de cuerpo entero), los interiores con secreto, portadas, mapas, tarjetas y Mirador | 224 páginas y lugares |
@@ -19,7 +21,7 @@ recortada: «se necesita acomodar, de manera estética y con un acomodo totalmen
 python3 -I aplica.py avatares  [--arte <carpeta>]
 python3 -I aplica.py objetos   [--arte <carpeta>]
 python3 -I aplica.py completos --arte <carpeta de completa.py>
-python3 -I aplica.py dibujos   [--arte <carpeta>]
+python3 -I aplica.py dibujos   [--arte <carpeta>] [--solo <destino>…]
 python3 -I aplica.py acomodo
 python3 -I aplica.py jardin
 (cd ../portal && npm run arma)
@@ -33,7 +35,8 @@ final, el cierre de aquí:
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM
 ```
 
-`supabase/v28.2-coleccion.sql` va antes que el sitio: suma los 29 accesorios nuevos a la Gran Colección del servidor.
+Cada vez que entran objetos hace falta un `supabase/v*-coleccion.sql` que los sume a la Gran Colección del servidor (v28.2, v28.3 y v29.4).
+`pruebas/coleccion_servidor.py` comprueba que cuente los mismos que el sitio.
 
 ## Los dibujos que estaban cortados
 

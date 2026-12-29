@@ -7,6 +7,7 @@ por ilustrar (I26) y subir un dibujo desde el Centro de mando (I27). Las otras s
 
 ```
 python3 -I aplica.py mirador
+python3 -I aplica.py arbol
 python3 -I aplica.py dibujos
 python3 -I aplica.py mando
 python3 -I aplica.py arreglos
@@ -19,7 +20,7 @@ antes que el sitio.** Los dos se pueden correr varias veces y el sitio anterior 
 
 ## El tablero de arte
 
-`datos/pendientes.json` es la lista de lo que falta por ilustrar, en el orden en que conviene hacerlo: 14 grupos, cada uno con su
+`datos/pendientes.json` es la lista de lo que falta por ilustrar, en el orden en que conviene hacerlo: 13 grupos, cada uno con su
 porqué, la guía en PDF que le toca y sus piezas. Cada pieza dice su lienzo, si lleva fondo, dónde se ve y qué archivos del sitio
 cambia (`archivos`: ruta y ancho). Las que no tienen `archivos` esperan una versión que les dé su lugar.
 
@@ -46,9 +47,15 @@ carpeta de ilustraciones de JROV.
 
 ## El Mirador y el Gran Árbol
 
-El Mirador son capas: la vista (`img/mirador/cielo-ancho.svg` y `cielo-alto.svg`), nueve islas y el barandal. Los dibujos de ahora son de
-código y tienen el nombre que pide la guía. El Gran Árbol por dentro acomoda sus puertas según el dibujo cuando llegue. Queda
-prometido colgar de la rama los farolitos que cada quien encendió: hace falta el dibujo de la rama.
+Los ilustró JROV el 28 de diciembre de 2026 y entraron en la v29.4 (los exporta `../ilustraciones`, paso `dibujos`).
+
+- **El Mirador** son capas: la vista (`img/mirador/cielo-ancho.webp` para computadora y `cielo-alto.webp` para celular), las nueve
+  tierras a lo lejos y el barandal. `recursos/mirador.css` dice dónde va cada tierra en cada pantalla; `../portal/src/mundo/mirador.js`
+  las enciende conforme se visitan. Al barandal se le quitó el telescopio de la izquierda para que no estorbe al Centro (`../ilustraciones/cambios/barandal.py`).
+- **El Gran Árbol por dentro**: `cambios/arbol.py` dice en qué parte del dibujo se toca cada lugar. De la rama cuelgan los
+  farolitos y los listones de cada quien (`../portal/src/mundo/arbol-por-dentro.js`); el farolito es uno de los faroles del mismo
+  dibujo (`../ilustraciones/cambios/farolito.py`). Si el dibujo cambia, hay que volver a medir las dos cosas y la franja de la portada
+  de La Escalada (`../v260/cambios/escalada.py`).
 
 ## Pruebas
 

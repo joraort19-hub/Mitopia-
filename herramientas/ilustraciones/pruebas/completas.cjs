@@ -36,7 +36,6 @@ const PERMITIDAS = [
   { donde: /pj282\.maceta282/, porque: 'las macetas se acomodan en hileras y la de adelante roza a la de atrás' },
   { donde: /av-tierra-mapa/, porque: 'el guardián se asoma por la esquina del mapa de su tierra' },
   { donde: /\.mir-(tierra|vista|baranda)/, porque: 'son las capas del Mirador: el barandal va delante y es transparente donde no hay madera' },
-  { donde: /span\.const-figura/, porque: 'las estrellas de cada constelación van dibujadas sobre la figura de su Mitpet' },
   { donde: /div\.modelo>img/, pagina: /^estilo/, porque: 'en celular, las otras cinco poses van en el renglón de abajo' },
   { donde: /span\.juntas/, porque: 'los dos Mitpets que se llevan bien van muy juntos' },
   { donde: /svg\.olla-/, porque: 'el caldero de la Botica son dos capas: por en medio caen los ingredientes y se mueve el cucharón' },
@@ -122,6 +121,7 @@ async function mide() {
   const anota = (nodo, dibujo, caja, fuente, deforma = 1) => {
     const estilo = getComputedStyle(nodo);
     if (caja.width < 18 || caja.height < 18 || estilo.visibility === 'hidden' || +estilo.opacity === 0) return;
+    if (!nodo.checkVisibility()) return;                   // lo guardado en un «Ver los anteriores» cerrado tiene caja, pero no se ve
     const hueco = ventana(nodo, caja);
     if (hueco.y1 - hueco.y0 < 4 || hueco.x1 - hueco.x0 < 4) return;
     const falta = {

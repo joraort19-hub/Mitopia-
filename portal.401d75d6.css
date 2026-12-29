@@ -626,7 +626,7 @@ html.noche .encargo,html.noche #ambulante,html.noche .rec-caja{background:#2c285
 #recorrido{margin:0 0 16px}.rec-caja{display:flex;gap:16px;align-items:center;background:#e7f5ff;border:3px solid #1c7ed6;border-radius:16px;padding:12px 16px;box-shadow:var(--sombra-b)}
 .rec-caja h3{margin:0 0 4px;font:700 1.15rem var(--red)}.rec-caja h3 .ic{width:20px;height:20px;vertical-align:-3px}.rec-caja p{margin:0 0 8px}
 .rec-pasos i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#a5d8ff;margin-right:8px}.rec-pasos i.aqui{background:#1c7ed6;transform:scale(1.3)}
-@media (max-width:600px){.rec-caja{flex-direction:column;text-align:center}.rec-caja .fila{justify-content:center}}@keyframes titila{50%{opacity:.6}}html:not(.quieto) .const-si circle:nth-child(odd){animation:titila 3s ease-in-out infinite}
+@media (max-width:600px){.rec-caja{flex-direction:column;text-align:center}.rec-caja .fila{justify-content:center}}@keyframes titila{50%{opacity:.8}}html:not(.quieto) .const-si img{animation:titila 4s ease-in-out infinite}
 .conviven .ic{width:16px;height:16px;vertical-align:-2px;background:#e64980}
 @keyframes t-saludar{20%,60%{transform:rotate(-10deg)}40%,80%{transform:rotate(10deg)}}@keyframes t-girar{to{transform:rotate(360deg)}}@keyframes t-bailar{25%{transform:translateX(-10px) rotate(-6deg)}50%{transform:translateY(-12px)}75%{transform:translateX(10px) rotate(6deg)}}
 img.t-saludar{animation:t-saludar .9s}img.t-girar{animation:t-girar .8s ease-in-out}img.t-bailar{animation:t-bailar .8s 2}
@@ -754,12 +754,6 @@ body[data-motivo=copos] #applet.tablero{border-image:repeating-conic-gradient(va
 input[type=file]{min-height:26px}
 .tarjeta .ver{width:26px;height:26px}
 .tabla-rueda{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:0 0 12px;border-radius:16px}.tabla-rueda table.tabla{margin:0}.tabla-rueda:focus-visible{outline:3px solid var(--borde);outline-offset:2px}
-.farolito{position:absolute;width:.85%;min-width:6px;aspect-ratio:3/4;margin-left:-.55%;border-radius:40% 40% 46% 46%;background:#ffd23f;border:1.5px solid #3b2416;box-shadow:0 0 8px 2px #ffd23f99;pointer-events:none;z-index:2}
-.farolito.fijo{position:static;display:inline-block;width:14px;margin:0 4px 4px;vertical-align:middle}
-.liston{position:absolute;width:.9%;min-width:6px;aspect-ratio:1/3;margin-left:-.45%;background:#ff6fa5;border:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);pointer-events:none;z-index:2;transform-origin:50% 0;animation:isla-mece 3.4s ease-in-out infinite alternate}
-.liston.l1{background:#4dabf7}.liston.l2{background:#ffd23f}.liston.l3{background:#c264d9}.liston.l4{background:#ff7a5c}.liston.l5{background:#22b8cf}
-.liston.ok{filter:brightness(1.15) saturate(1.3)}
-.liston.fijo{position:static;display:inline-block;width:10px;height:28px;aspect-ratio:auto;animation:none;margin:0 8px 0 0;vertical-align:middle}
 @keyframes isla-humo{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.75}100%{opacity:0;transform:translate(-60%,-320%) scale(1.9)}}
 @keyframes isla-mece{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 @keyframes isla-fruto{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(2px)}}
@@ -2896,6 +2890,23 @@ html.noche .cielo282 small,html.noche .cielos282 small{color:#cfc8f0}
 .vacio282 img{display:block;width:min(320px,86%);height:auto;margin:0 auto 6px}
 .vacio282 p{max-width:34em;margin:0 auto 12px}
 @media (prefers-reduced-motion:reduce){.puerta.hoy{animation:none}.puerta.recien .cerrada{display:none}.puerta.recien .puerta-regalo{animation:none}}
+
+/* Los farolitos de tu rama y tus listones: en el mapa del Centro y, más grandes, dentro del Gran Árbol. */
+.farolito{position:absolute;width:.95%;min-width:8px;aspect-ratio:63/111;margin-left:-.48%;background:url(img/farolito.webp) center/contain no-repeat;filter:drop-shadow(0 0 4px #ffd23f);pointer-events:none;z-index:2}
+.farolito.fijo{position:static;display:inline-block;width:20px;margin:0 4px 4px;vertical-align:middle}
+.arbol-m .farolito{width:1.9%;min-width:0;margin-left:-.95%;transform-origin:50% 0;animation:isla-mece 3.6s ease-in-out infinite alternate}
+.arbol-m .farolito:nth-of-type(2n){animation-delay:-1.7s}
+.liston{--tela:#d9849a;position:absolute;width:.9%;min-width:6px;aspect-ratio:1/3;margin-left:-.45%;background:linear-gradient(90deg,#3b2416 0 7%,#3b241633 7%,#fff6 38%,#fff0 60%,#3b241640 93%,#3b2416 93%),var(--tela);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);pointer-events:none;z-index:2;transform-origin:50% 0;animation:isla-mece 3.4s ease-in-out infinite alternate}
+.liston.l1{--tela:#6fa8b8}
+.liston.l2{--tela:#e3b04f}
+.liston.l3{--tela:#a583bd}
+.liston.l4{--tela:#d57a5a}
+.liston.l5{--tela:#86a969}
+.liston:nth-of-type(2n){animation-delay:-1.3s}
+.liston.fijo{position:static;display:inline-block;width:11px;height:32px;aspect-ratio:auto;animation:none;margin:0 8px 0 0;vertical-align:middle}
+.arbol-m .liston{width:1%;min-width:0;margin-left:-.5%}
+.arbol-m .liston:nth-of-type(3n+1){aspect-ratio:10/27}
+@media (prefers-reduced-motion:reduce){.liston,.arbol-m .farolito{animation:none}}
 /* fin dibujos del mundo */
 /* acomodo */
 /* Cada ilustración se ve completa: nada se recorta por abajo ni queda debajo de un botón. */
@@ -3365,20 +3376,23 @@ html.noche table.tabla td{border-top-color:#ffffff1f}
 .cuna small{font-size:var(--t1);line-height:1.3}
 .cuna .tal-linea{margin-top:auto;padding-top:2px}
 
-/* El cielo: primero las constelaciones que ya brillan, con la figura de su Mitpet; las que faltan, juntas y en chico. */
+/* El cielo: primero las constelaciones que ya brillan, dibujadas; las que faltan, juntas y en chico. */
 .cielo-n{padding:18px 16px;border:3px solid #3b2416;border-radius:16px;background:radial-gradient(ellipse at 50% 0,#27306e,#0e1030 70%)}
 .cielo-n h2{margin:18px 0 8px;padding:0;border:0;background:none;text-align:center;font:600 var(--t3)/1.2 var(--red);color:#aab2e8}
-.const-si{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,220px));justify-content:center;gap:12px}
+.const-si{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));justify-items:center;gap:12px}
+.const-si .const{box-sizing:border-box;width:100%;max-width:240px}
+@media (max-width:600px){.cielo-n{padding:14px 10px}.const-si{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}}
 .const-no{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:4px 10px}
-.const{display:block;border-radius:14px;padding:6px;text-align:center;text-decoration:none;color:#fff6c9}
-.const svg{display:block;width:100%;height:auto}
-.const-figura{position:relative;display:block}
-.const-figura svg{position:relative}
-.const img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.34}
-.const b{font:600 var(--t3) var(--red)}
+.const{display:block;margin:0;border-radius:14px;padding:6px;text-align:center;text-decoration:none;color:#fff6c9}
+.const :is(svg,img),.mpv-const img{display:block;width:100%;height:auto}
+.const-nota{margin:0 0 10px;text-align:center;color:#cfd6ff}
+.const-si+.const-nota{margin:12px 0 0}
+.mpv-const img{width:150px;border-radius:12px;background:radial-gradient(ellipse at 50% 30%,#27306e,#0e1030)}
+.const b{font:600 var(--t3) var(--red);color:#fff6c9}
 .const-si .const{background:#ffffff0d}
 .const:is(:hover,:focus-visible){background:#ffffff1c}
-.const-si .const:is(:hover,:focus-visible) img{opacity:.6}
+.const-si>:nth-child(3n+2) img{animation-delay:-1.4s}
+.const-si>:nth-child(3n) img{animation-delay:-2.7s}
 
 /* El pie llega hasta el final de la página: debajo se asomaba una tira del fondo. */
 @media (max-width:1320px){html[data-piel]:not([data-piel=clasico]) :is(#sitio,#pie){margin-bottom:0;border-radius:0}}

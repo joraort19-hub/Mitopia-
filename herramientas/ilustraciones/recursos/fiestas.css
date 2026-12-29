@@ -34,6 +34,21 @@ html.noche .foto-fichas input:checked+span{background:#4a3f86}
 @media (max-width:600px){.foto-fichas span{width:60px;height:60px}}
 @media (prefers-reduced-motion:reduce){.act-pinata .colgada{animation:none!important}}
 
-/* La carta de un Mitpet juguetón, en el papel que pintó JROV: cada renglón del texto cae en un renglón del papel. */
-.carta237.carta282{--a:min(420px,78vw);box-sizing:border-box;width:var(--a);height:calc(var(--a)*1.25);margin:10px auto 14px;padding:calc(var(--a)*.316) calc(var(--a)*.125) 0 calc(var(--a)*.155);border:0;border-radius:0;background:url(img/cartas/juguetona.webp) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 6px 6px #0003);color:#4a3322;font-size:calc(var(--a)*.0395);line-height:calc(var(--a)*.0807)}
-.carta237.carta282 small{font-size:.92em;color:#8a4a2a}
+/* Las cartas en los papeles que pintó JROV: cada renglón del texto cae en un renglón del papel. Medidas en anchos de hoja. */
+.carta237.en-papel{--a:min(420px,84vw);--alto:1.25;--arriba:.316;--izquierda:.155;--derecha:.125;--letra:.0395;--renglon:.0807;box-sizing:border-box;width:var(--a);height:calc(var(--a)*var(--alto));margin:10px auto 14px;padding:calc(var(--a)*var(--arriba)) calc(var(--a)*var(--derecha)) 0 calc(var(--a)*var(--izquierda));border:0;border-radius:0;background:url(img/cartas/juguetona.webp) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 6px 6px #0003);color:#4a3322;font-size:calc(var(--a)*var(--letra));line-height:calc(var(--a)*var(--renglon))}
+.carta237.en-papel small{font-size:.92em;color:#8a4a2a}
+.carta237.papel-dormilona{--alto:1.419;--arriba:.3;--izquierda:.142;--derecha:.138;--letra:.042;--renglon:.0519;background-image:url(img/cartas/dormilona.webp);color:#43306b}
+.carta237.papel-dormilona small{color:#6b4a9c}
+.carta237.papel-glotona{--alto:1.326;--arriba:.276;--izquierda:.168;--derecha:.165;--letra:.0425;--renglon:.0658;background-image:url(img/cartas/glotona.webp)}
+
+/* El sobre de cada carta: cerrado hasta que la abres. */
+.cartas237 summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer}
+.cartas237 summary::-webkit-details-marker{display:none}
+.cartas237 summary::before{content:"";flex:none;width:46px;height:44px;background:url(img/cartas/sobre.webp) center/contain no-repeat;transition:transform .2s}
+.cartas237 summary:hover::before{transform:translateY(-3px) rotate(-3deg)}
+.cartas237 details[open]>summary::before{background-image:url(img/cartas/sobre-abierto.webp)}
+.sin-cartas{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.sin-cartas .nota{flex:1 1 220px;max-width:46ch;margin:0}
+.con-sobre{position:relative;display:inline-block}
+.con-sobre .su-sobre{position:absolute;right:-34px;bottom:-4px;width:74px;height:auto;transform:rotate(8deg);filter:drop-shadow(0 3px 3px #0004)}
+@media (prefers-reduced-motion:reduce){.cartas237 summary::before{transition:none}}

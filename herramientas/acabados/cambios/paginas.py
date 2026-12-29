@@ -37,8 +37,8 @@ CAMBIOS = (
     ('las baldosas', 'html.noche .baldosa span,html.noche .pie-applet', 'html.noche .pie-applet'),
     ('el contorno de los letreros', '.noticia-cab,.baldosa span,.pie-applet,.tira .mega h4,button.verde-b',
      '.noticia-cab,.pie-applet,.tira .mega h4,button.verde-b'),
-    ('las estrellas que titilan', 'html:not(.quieto) .const.si circle:nth-child(odd)',
-     'html:not(.quieto) .const-si circle:nth-child(odd)'),
+    ('las constelaciones que titilan', '@keyframes titila{50%{opacity:.6}}html:not(.quieto) .const-si circle:nth-child(odd){animation:titila 3s',
+     '@keyframes titila{50%{opacity:.8}}html:not(.quieto) .const-si img{animation:titila 4s'),
     ('los botones apagados', 'button:disabled{cursor:not-allowed;opacity:.7}',
      'button:disabled:disabled{cursor:not-allowed;opacity:.75;text-shadow:none;color:#444}'),
 )

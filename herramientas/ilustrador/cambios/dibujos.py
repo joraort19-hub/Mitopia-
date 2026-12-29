@@ -2,7 +2,7 @@
 
 ``datos/dibujos.json`` tiene un renglón por dibujo: de qué original sale y a dónde va. ``lado`` es lo más que mide el archivo
 del sitio, de alto o de ancho. Con ``cuadro`` queda centrado en un cuadrado, que es como lo piden las páginas: sin eso, el
-navegador lo estira. ``anchos``, en vez de ``lado``, saca una escena en varios anchos, en webp y avif, para que cada pantalla
+navegador lo estira. ``entero`` no lo recorta: es para los que ya traen su aire, como las constelaciones. ``anchos``, en vez de ``lado``, saca una escena en varios anchos, en webp y avif, para que cada pantalla
 baje la que le queda. Los originales los pinta ``pinta.py`` y no se guardan en el repositorio.
 """
 import os
@@ -27,11 +27,11 @@ def _en_cuadro(dibujo: Image.Image) -> Image.Image:
     return cuadro
 
 
-def _suelto(original: str, ruta: str, lado: int, calidad: int, cuadro: bool) -> None:
+def _suelto(original: str, ruta: str, lado: int, calidad: int, cuadro: bool, entero: bool) -> None:
     dibujo = imagenes.abre(original, 'RGBA')
     if dibujo.getextrema()[3][0] == 255:          # lleno hasta la orilla
         dibujo = dibujo.convert('RGB')
-    else:
+    elif not entero:
         dibujo = imagenes.sin_orilla_transparente(dibujo)
         dibujo = _en_cuadro(dibujo) if cuadro else dibujo
     imagenes.guarda_webp(imagenes.que_quepa(dibujo, lado), ruta, calidad)
@@ -53,5 +53,5 @@ def ejecuta(opciones) -> None:
         if 'anchos' in receta:
             _escena(original, ruta, receta['anchos'])
         else:
-            _suelto(original, ruta, receta['lado'], receta.get('calidad', imagenes.CALIDAD_WEBP), receta.get('cuadro', False))
+            _suelto(original, ruta, receta['lado'], receta.get('calidad', imagenes.CALIDAD_WEBP), receta.get('cuadro', False), receta.get('entero', False))
     print('dibujos: %d en el sitio (%s)' % (len(pedidos), ', '.join(pedidos)))

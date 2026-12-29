@@ -1,7 +1,7 @@
 """El Reglamento, a la vista: una página dentro del mundo y enlaces desde los lugares donde hace falta.
 
 Qué deja este paso en el sitio:
- 1. ``reglamento.html``: sale de arbol.html, que hace de molde (el Reglamento está tallado en el tronco del Gran
+ 1. ``reglamento.html``: sale de arbol.html, que hace de molde (el Reglamento está tallado en una tablilla del Gran
     Árbol), con el contenido de ``recursos/reglamento.html``. Lleva su hoja (``reglamento.css``) y su guion
     (``reglamento.js``), que llena «Tus reportes».
  2. El portal: el Reglamento se puede leer sin cuenta.
@@ -44,7 +44,7 @@ EN_EL_MARCO: tuple[parches.Cambio, ...] = (
 EN_LAS_PAGINAS: dict[str, tuple[parches.Cambio, ...]] = {
     'arbol.html': (
         ('la tabla tallada en el tronco', '<div id="arbol-dyn"></div>',
-         '<div class="caja" id="reglamento"><h2>El Reglamento, tallado en el tronco</h2><div class="in"><p>Diez reglas para que '
+         '<div class="caja" id="reglamento"><h2>El Reglamento, tallado en su tablilla</h2><div class="in"><p>Diez reglas para que '
          'todos estemos a gusto, y qué hacer si alguien no las sigue.</p><p><a class="btn chico" href="reglamento.html">'
          '<i class="ic ic-arbol" aria-hidden="true"></i> Leer el Reglamento</a></p></div></div><div id="arbol-dyn"></div>'),
     ),

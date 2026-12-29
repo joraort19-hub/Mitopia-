@@ -50,16 +50,13 @@ python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM
 `dibujos` solo hace falta cuando llega arte. **`supabase/v29.0-pociones.sql` va antes que el sitio.** Se puede correr varias veces y
 el sitio anterior sigue funcionando con él.
 
-## Cuando llegue un frasco que faltaba
+## De quién es cada frasco
 
-`datos/dibujos.json` dice qué original de JROV le toca a cada poción. Seis usan un frasco **provisional**, hecho por
-`dibujos/provisional.py` con partes de los suyos.
+`datos/dibujos.json` dice qué original de JROV le toca a cada poción. Los seis que no están ahí (Cuerda Nueva, Baño de Burbujas,
+Trueque de Marea, Mesa de Ofrenda, «Pásele, Marchante» y Nido de Monedas) los pinta `../ilustrador` desde la v29.4.
 
-1. Su poción pasa de `provisionales` a `de_jrov`, con el número o el nombre de su archivo.
-2. `python3 -I aplica.py dibujos --arte … --solo <poción>`.
-3. Sale de `../taller/datos/pendientes.json` y se corre el paso `mando` del taller.
-
-También puede llegar por el Centro de mando: el dibujo aprobado toma su lugar sin publicar otra versión.
+Si JROV dibuja uno de esos: se anota en `datos/dibujos.json`, se corre `python3 -I aplica.py dibujos --arte … --solo <poción>` y su
+receta sale del Ilustrador. También puede llegar por el Centro de mando: el dibujo aprobado toma su lugar sin publicar otra versión.
 
 ## Para sumar o cambiar una poción
 

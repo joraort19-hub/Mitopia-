@@ -18,7 +18,7 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 
 # En el orden en que se corren.
 PASOS = {
-    'dibujos': 'los frascos ilustrados por JROV, los de gala y los provisionales (pide --arte)',
+    'dibujos': 'los frascos ilustrados por JROV y los de gala (pide --arte)',
     'modulos': 'el recetario, el caldero y las demás páginas, en tesoros/pociones',
     'paginas': 'las cuatro páginas nuevas y su lugar en el mapa del sitio',
     'estilos': 'la hoja de las pociones y lo que se ve en las demás páginas',

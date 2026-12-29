@@ -37,9 +37,9 @@ DESCRIPCION = 'El reto del día de Mitopía: sube el Gran Árbol piso por piso'
 
 # ---------- la portada ----------
 
-ILUSTRACION = 'img/arbol-dentro-2x.webp'       # el interior del Gran Árbol, 1280 × 1720
+ILUSTRACION = 'img/arbol-dentro-2x.webp'       # el interior del Gran Árbol, 1280 × 1707
 # La franja de la ilustración que se ve en la portada: los dos pisos de arriba, con la escalera entre ellos.
-FRANJA_DE_LA_PORTADA = (0, 300, 1280, 1020)    # izquierda, arriba, derecha y abajo, en px; mide 16:9
+FRANJA_DE_LA_PORTADA = (0, 330, 1280, 1050)    # izquierda, arriba, derecha y abajo, en px; mide 16:9
 
 # ---------- la página ----------
 

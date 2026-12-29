@@ -15,11 +15,18 @@
       "Ir a tu jardín"
     ],
     [
-      "viento",
+      "brisa",
       "Viento fresco entre las ramas",
       "Buen día para ver qué cayó del Gran Árbol.",
       "arbol.html",
       "Entrar al árbol"
+    ],
+    [
+      "arcoiris",
+      "Arcoíris sobre el Gran Árbol",
+      "Termina justo en la Piscina Arcoíris.",
+      "fuente.html",
+      "Ir a la piscina"
     ]
   ],
   "aurora": [
@@ -31,6 +38,13 @@
       "Dentro de la chocolatería se está mejor.",
       "cocina.html?en=aurora-chocolateria-alpina",
       "Entrar por un chocolate"
+    ],
+    [
+      "aurora",
+      "Aurora boreal sobre la montaña",
+      "Esta noche las constelaciones se ven más cerca.",
+      "cielo.html",
+      "Mirar el cielo"
     ]
   ],
   "caldera": [
@@ -107,7 +121,7 @@
   ],
   "dulce": [
     [
-      "nubes",
+      "algodon",
       "Nubes de algodón de azúcar",
       "La heladería las sirve en vaso o en cono.",
       "comedor.html?en=dulce-heladeria-nube",
@@ -119,6 +133,13 @@
       "La fábrica los guarda para sus caramelos.",
       "cocina.html?en=dulce-fabrica-de-caramelos",
       "Visitar la fábrica"
+    ],
+    [
+      "azucar",
+      "Nevada de azúcar glas",
+      "Los techos de galleta amanecieron blancos.",
+      "pastel.html?en=dulce-villa-dulce",
+      "Ir a Villa Dulce"
     ]
   ],
   "heroes": [
@@ -146,7 +167,7 @@
   ],
   "oasis": [
     [
-      "viento",
+      "arena",
       "El viento dibuja dunas nuevas",
       "Ninguna carrera repite el camino de ayer.",
       "juego-dunas.html",

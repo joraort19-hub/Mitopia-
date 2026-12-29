@@ -19,6 +19,7 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 # En el orden en que se corren.
 PASOS = {
     'mirador': 'el Mirador de la copa, por capas',
+    'arbol': 'el Gran Árbol por dentro, con cada lugar donde se dibujó',
     'dibujos': 'los dibujos aprobados en el Centro de mando toman su lugar en el sitio',
     'mando': 'la pestaña «Arte» del Centro de mando',
     'arreglos': 'lo que se halló al revisar y venía de antes',

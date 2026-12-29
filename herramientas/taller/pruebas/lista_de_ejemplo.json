@@ -1,0 +1,17 @@
+[
+  {"id": "arbol", "nombre": "El Gran Árbol y el Mirador", "porque": "Son los dos lugares que siguen con un dibujo provisional. Salen en cuanto los apruebes.", "guia": "Mitopia-guia-Gran-Arbol-y-Mirador.pdf", "acomodo": "ras", "fondo": "transparente", "piezas": [
+    {"id": "gran-arbol-dentro", "nombre": "El Gran Árbol por dentro", "tierra": "isla", "lienzo": [2048, 2732], "fondo": "lleno", "acomodo": "lleno", "donde": "Página «Dentro del Gran Árbol»", "pagina": "arbol.html", "archivos": {"img/arbol-dentro.webp": 640, "img/arbol-dentro-2x.webp": 1280}},
+    {"id": "mirador-cielo-ancho", "nombre": "La vista, para computadora", "tierra": "isla", "lienzo": [2400, 1600], "fondo": "lleno", "acomodo": "lleno", "donde": "Mirador de la copa en computadora", "pagina": "mirador.html", "archivos": {"img/mirador/cielo-ancho.webp": 1920}},
+    {"id": "mirador-cielo-alto", "nombre": "La vista, para celular", "tierra": "isla", "lienzo": [2048, 2732], "fondo": "lleno", "acomodo": "lleno", "donde": "Mirador de la copa en celular", "pagina": "mirador.html", "archivos": {"img/mirador/cielo-alto.webp": 1080}}
+  ]},
+  {"id": "colecciones", "nombre": "Lo que cierra tres colecciones", "porque": "Ya dibujaste cinco sorpresas y el Puesto del Centro. Con las cuatro sorpresas y los cinco puestos que faltan, las dos colecciones quedan completas; los dos objetos cierran las suyas.", "guia": "Paquetes 08, 16 y 18", "acomodo": "ras", "fondo": "transparente", "piezas": [
+    {"id": "sor-aurora", "nombre": "Sorpresa de Aldea Aurora", "tierra": "aurora", "lienzo": [1024, 1024], "donde": "Escondida en su mapa y en la vitrina del pasaporte", "pagina": "pasaporte.html", "archivos": {"img/sorpresas/aurora.webp": 320}},
+    {"id": "sor-isla", "nombre": "Sorpresa del Centro de Mitopía", "tierra": "isla", "lienzo": [1024, 1024], "donde": "Escondida en su mapa y en la vitrina del pasaporte", "pagina": "pasaporte.html", "archivos": {"img/sorpresas/isla.webp": 320}}
+  ]},
+  {"id": "redibujar", "nombre": "Doce objetos para volver a ilustrar", "porque": "Estaban cortados y los completé. Se pueden usar, pero merecen tu mano. Cada uno sale en cuanto lo apruebes.", "guia": "Mitopia-dibujos-para-volver-a-ilustrar.pdf", "lienzo": [2048, 2048], "fondo": "transparente", "donde": "Mochila, tiendas, Códice y Gran Colección", "piezas": [
+    {"id": "obj-adv25", "nombre": "Capa de Nochebuena", "tierra": "aurora", "objeto": "adv25"}
+  ]},
+  {"id": "objetos", "nombre": "Objetos nuevos de cada tierra", "porque": "Primero las tierras a las que les falta menos: así se completan antes.", "guia": "Paquetes 13 a 19", "lienzo": [1024, 1024], "fondo": "transparente", "donde": "Tiendas, mochila y Gran Colección", "piezas": [
+    {"id": "n25-dra-dragon-nube-gigante", "nombre": "Dragón Nube Gigante", "tierra": "draco"}
+  ]}
+]

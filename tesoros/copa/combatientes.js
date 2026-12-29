@@ -20,6 +20,8 @@
     picuda: [0.45, 0.6, 0.9, 1.15, 1.35, 1.55],
   };
   const RONDAS = ['cuartos', 'semifinal', 'final'];
+  // Los objetos que llegaron con la Copa ya empezada (v29.4) no entran a estos mazos: cambiarían duelos que ya se contaron.
+  const LLEGARON_DESPUES = new Set(['o25_carcaj_de_laurel', 'o25_casco_de_penacho', 'o25_mascaras_de_teatro', 'n25_perchero_ancla', 'n25_repisa_jonica', 'n25_barco_en_botella']);
 
   /** Los niveles de seis cartas que suman `total`, repartidos según esa forma. */
   function reparte(total, forma) {
@@ -41,7 +43,7 @@
 
   tesoros.combatientes = function (portal, base, publicado) {
     const { reglas } = publicado.cartas, FIRMAS = publicado.firmas;
-    let fichas = null;             // el catálogo entero como fichas: se lee la primera vez que alguien pide un mazo
+    let fichas = null;             // el catálogo como fichas: se lee la primera vez que alguien pide un mazo
     const armados = {};            // los mazos que ya se pidieron: escoger cartas de todo el catálogo tarda
 
     const suFigura = ({ clave, pose }) => (pose ? `img/duelo/pose-${clave}.webp` : `img/personajes/r-${clave}.webp`);
@@ -52,7 +54,7 @@
     function mazo(clave, tope, ronda) {
       const quien = porClave[clave], cual = `${clave}·${pesoDeSuMazo(quien, tope, ronda)}`;
       if (!armados[cual]) {
-        fichas = fichas || Object.keys(portal.datos.acc).map(base.pieza);
+        fichas = fichas || Object.keys(portal.datos.acc).filter((id) => !LLEGARON_DESPUES.has(id)).map(base.pieza);
         armados[cual] = reglas.mazoDe({ ...quien, niveles: reparte(pesoDeSuMazo(quien, tope, ronda), quien.forma) }, fichas, base.numeroDe);
       }
       return armados[cual];
