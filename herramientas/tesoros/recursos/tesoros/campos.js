@@ -23,11 +23,11 @@
   tesoros.campos = function () {
     const porClave = Object.fromEntries(CAMPOS.map((campo) => [campo.clave, campo]));
 
-    /** La ilustración de un campo, del tamaño que haga falta (`sizes`, como en cualquier <img>). */
-    function escena({ escena: archivo }, sizes, clase = '') {
-      const tamanos = (tipo, anchos) => anchos.map((ancho) => `img/interiores/${archivo}-${ancho}.${tipo} ${ancho}w`).join(',');
+    /** La ilustración de un campo, del tamaño que haga falta (`sizes`, como en cualquier <img>). `dice`: qué se ve, si no es solo adorno. */
+    function escena({ carpeta = 'img/interiores', escena: archivo, dice = '' }, sizes, clase = '') {
+      const tamanos = (tipo, anchos) => anchos.map((ancho) => `${carpeta}/${archivo}-${ancho}.${tipo} ${ancho}w`).join(',');
       return `<picture class="${clase}"><source type="image/avif" srcset="${tamanos('avif', ANCHOS)}" sizes="${sizes}">` +
-        `<img src="img/interiores/${archivo}-640.webp" srcset="${tamanos('webp', ANCHOS)}" sizes="${sizes}" alt="" decoding="async"></picture>`;
+        `<img src="${carpeta}/${archivo}-640.webp" srcset="${tamanos('webp', ANCHOS)}" sizes="${sizes}" alt="${dice}" decoding="async"></picture>`;
     }
 
     return { CAMPOS, por: (tierra) => porClave[tierra] || porClave[''], escena };

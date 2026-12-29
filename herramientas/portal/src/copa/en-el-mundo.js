@@ -132,7 +132,7 @@ export function anuncioDeLaCopa(donde) {
   if (!seAnuncia()) return '';
   const dicho = loQueSeAnuncia();
   /* La sala del Duelo ya trae el emblema en su cabecera: ahí va la copa que se juega. */
-  const dibujo = donde === 'portada' ? 'img/duelo/emblema.svg' : (enQueVa().torneo || COPA.torneos[0]).trofeo.dibujo;
+  const dibujo = donde === 'portada' ? 'img/duelo/emblema.webp' : (enQueVa().torneo || COPA.torneos[0]).trofeo.dibujo;
   return `<section class="copa-anuncio" data-donde="${donde}" aria-label="Copa del Gran Árbol"><img class="copa-emblema" src="${dibujo}" width="120" height="120" alt=""><div><p class="copa-rotulo">Copa del Gran Árbol · 29, 30 y 31 de diciembre</p><h2>${dicho.vivo ? '<i class="copa-punto" aria-hidden="true"></i>' : ''}${dicho.titulo}</h2>${dicho.hasta ? relojDeLaCopa(dicho.hasta) : ''}<p>${dicho.dice}</p><p class="copa-botones">${boton(dicho, '')}${dicho.pagina === 'estadio.html' ? '' : ' <a class="btn gris" href="estadio.html">El Estadio</a>'}</p></div>${donde === 'portada' ? `${losDiez()}${INVITACION}` : ''}</section>`;
 }
 
@@ -163,7 +163,7 @@ function ponElListon() {
   const liston = document.createElement('aside');
   liston.className = `copa-liston${dicho.vivo ? ' en-vivo' : ''}`;
   liston.setAttribute('aria-label', 'Copa del Gran Árbol');
-  liston.innerHTML = `<a class="copa-ir" href="${dicho.pagina}"><img src="img/duelo/emblema.svg" width="32" height="32" alt=""><span class="copa-dicho"><b>Copa del Gran Árbol</b> <span>${dicho.corto}</span></span>${dicho.hasta ? relojDeLaCopa(dicho.hasta) : ''}</a><button type="button" aria-label="Quitar este aviso por hoy">×</button>`;
+  liston.innerHTML = `<a class="copa-ir" href="${dicho.pagina}"><img src="img/duelo/emblema.webp" width="32" height="32" alt=""><span class="copa-dicho"><b>Copa del Gran Árbol</b> <span>${dicho.corto}</span></span>${dicho.hasta ? relojDeLaCopa(dicho.hasta) : ''}</a><button type="button" aria-label="Quitar este aviso por hoy">×</button>`;
   busca('button', liston).addEventListener('click', () => {
     almacen.set(QUITADO, claveDelDia());
     liston.remove();
@@ -182,7 +182,7 @@ function ponElEmblema() {
   if (!mapa || PAGINA !== 'isla' || busca('.copa-en-el-mapa', mapa)) return;
   mapa.insertAdjacentHTML(
     'beforeend',
-    `<a class="copa-en-el-mapa" href="estadio.html" style="${EN_EL_CENTRO}"><img src="img/duelo/emblema.svg" width="72" height="72" alt=""><b>Estadio<span> de la Raíz</span></b></a>`,
+    `<a class="copa-en-el-mapa" href="estadio.html" style="${EN_EL_CENTRO}"><img src="img/duelo/emblema.webp" width="72" height="72" alt=""><b>Estadio<span> de la Raíz</span></b></a>`,
   );
 }
 

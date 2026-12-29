@@ -40,7 +40,7 @@
       }).join('');
       const cuantas = Object.keys(estampas).length;
       return comun.caja('trofeo', 'Tu vitrina', `<ul class="co-vitrina">${lasCopas}${repisa(corona, trofeo(datos.corona.trofeo, 96), { nombre: datos.corona.trofeo.nombre, lograda: `Tuya desde el ${voz.dia(corona)}`, como: 'Las tres copas' })}` +
-        `${repisa(jugo, trofeo({ dibujo: 'img/duelo/banderin.svg', nombre: 'Banderín de la Primera Copa' }, 96), { nombre: 'Banderín', lograda: 'Estuviste en la primera edición', como: 'Entra a una llave' })}</ul>` +
+        `${repisa(jugo, trofeo({ dibujo: 'img/duelo/banderin.webp', nombre: 'Banderín de la Primera Copa' }, 96), { nombre: 'Banderín', lograda: 'Estuviste en la primera edición', como: 'Entra a una llave' })}</ul>` +
         `<p class="ts-nota">Llevas <a href="los-diez.html">${cuantas} de ${combatientes.DIEZ.length} estampas</a>.${copa.enQueVa().fase === 'despues' ? '' : ' Todo esto solo se gana en la primera edición.'}</p>`);
     }
 

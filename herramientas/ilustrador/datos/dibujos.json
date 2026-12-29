@@ -1,0 +1,13 @@
+{
+  "emblema": {"original": "Emblema-del-Duelo.png", "va_a": "img/duelo/emblema.webp", "lado": 512},
+  "copa-raiz": {"original": "Copa-de-la-Raiz.png", "va_a": "img/duelo/copa-raiz.webp", "lado": 512},
+  "copa-rama": {"original": "Copa-de-la-Rama.png", "va_a": "img/duelo/copa-rama.webp", "lado": 512},
+  "copa-estrella": {"original": "Copa-de-la-Estrella.png", "va_a": "img/duelo/copa-estrella.webp", "lado": 512},
+  "corona": {"original": "Corona-del-Gran-Arbol.png", "va_a": "img/duelo/corona.webp", "lado": 512},
+  "banderin": {"original": "Banderin-de-la-Primera-Copa.png", "va_a": "img/duelo/banderin.webp", "lado": 512},
+  "hoja": {"original": "Hoja-dorada.png", "va_a": "img/duelo/hoja.webp", "lado": 256},
+  "reverso": {"original": "Reverso-de-las-cartas.png", "va_a": "img/duelo/reverso.webp", "lado": 700},
+  "pose-avellana": {"original": "Avellana-en-pose.png", "va_a": "img/duelo/pose-avellana.webp", "lado": 720},
+  "eclipse": {"original": "Eclipse-Dorado.png", "va_a": "img/pociones/eclipse.webp", "lado": 480, "calidad": 84},
+  "estadio": {"original": "Estadio-de-la-Raiz.png", "va_a": "img/duelo/estadio", "anchos": [640, 1280, 1920]}
+}

@@ -50,7 +50,6 @@
     "anzuelo": {"base": 30},
     "ofrenda": {"base": 35, "sin_adornos": true, "cuelga": "corazon", "en": [1204, 942], "tinte": [{"de": [0, 50], "a": 28, "junta": 0.4, "color": 1.25, "luz": 1.35, "zona": "cristal"}]},
     "marchante": {"base": 36},
-    "eclipse": {"base": 1, "tinte": [{"de": [160, 215], "a": 262, "junta": 0.6, "luz": 0.86}]},
     "nido": {"base": 31, "cuelga": "moneda", "en": [1158, 945]}
   },
   "zonas": {

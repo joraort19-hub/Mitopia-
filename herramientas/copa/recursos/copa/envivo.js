@@ -117,7 +117,7 @@
       if (!lista.length) return '';
       const renglones = lista.map((duelo) => {
         // La Gran Final la juegan quienes queden arriba en la tabla: hasta que termine el último duelo no se sabe quiénes son.
-        if (duelo.final) return `<li class="co-duelo final"><img src="img/duelo/emblema.svg" width="56" height="56" alt=""><div><b>La Gran Final</b><small>${comun.cuando(duelo.empieza)} · la juegan los dos primeros lugares de la tabla</small></div></li>`;
+        if (duelo.final) return `<li class="co-duelo final"><img src="img/duelo/emblema.webp" width="56" height="56" alt=""><div><b>La Gran Final</b><small>${comun.cuando(duelo.empieza)} · la juegan los dos primeros lugares de la tabla</small></div></li>`;
         return `<li class="co-duelo"><span class="co-caras">${contra(duelo)}</span><div><b>${suNombre(duelo)}</b><small>${comun.cuando(duelo.empieza)} · ${escapa(campos.por(duelo.campo).nombre)}</small>${tuPronostico(duelo)}</div></li>`;
       }).join('');
       return comun.caja('calendario', 'Los próximos duelos', `<p class="ts-nota">Di a quién le vas antes de que empiece. Es gratis y, si le atinas, ganas ${portal.numero(datos.pronostico)} MP para tu medidor de hoy.</p><ul class="co-duelos">${renglones}</ul>`);

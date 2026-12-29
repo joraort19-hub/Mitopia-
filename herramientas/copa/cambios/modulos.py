@@ -3,7 +3,8 @@
  1. Copia ``recursos/copa/`` tal cual: un archivo por asunto y su hoja de estilos. Cada página pide solo los suyos (la lista
     está en ``portal/src/tesoros/tesoros.js``).
  2. Arma ``diez.js`` con quiénes son Los Diez (``datos/combatientes.json``).
- 3. Copia los dibujos de ``recursos/img/`` a ``img/duelo/``. Los hace ``dibujos/dibuja.py`` y ``dibujos/pinta.cjs``.
+ 3. Copia a ``img/duelo/`` la mesa y los paisajes de ``recursos/img/``. Los hacen ``dibujos/dibuja.py`` y ``dibujos/pinta.cjs``; el
+    resto de esa carpeta lo pone herramientas/ilustrador.
  4. Deja al día ``portal/src/datos/copa.json``: lo que de la Copa hace falta en todas las páginas (fechas, torneos, premios y
     el programa de los duelos en vivo). Si cambió, hay que volver a armar el portal.
 """

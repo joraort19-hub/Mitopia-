@@ -11,6 +11,7 @@
   'use strict';
 
   const EN_LA_TABLA = 10;
+  const EL_ESTADIO = { carpeta: 'img/duelo', escena: 'estadio', dice: 'El Estadio de la Raíz: la mesa al pie del Gran Árbol y los asientos tallados en sus raíces' };
 
   tesoros.estadio = function (portal, base, publicado) {
     const zona = portal.uno('#estadio-dyn');
@@ -28,7 +29,7 @@
         abierta: () => `<p>Hoy abrió la <b>${escapa(torneo.nombre)}</b></p>${copa.reloj(cambia)}<p>${cambia >= copa.cierra ? 'y se cierra la primera edición' : 'para la siguiente copa'}</p>`,
         despues: () => '<p>La primera edición ya es historia.</p><p>Los nombres se quedan en el Muro.</p>',
       }[fase]();
-      return `<div class="co-cartel"><img src="img/duelo/emblema.svg" width="132" height="132" alt="Emblema de la Copa del Gran Árbol"><div><h2>Copa del Gran Árbol</h2><p class="co-edicion">${escapa(datos.edicion)} · 29, 30 y 31 de diciembre de 2026</p>${dice}` +
+      return `<div class="co-cartel"><img src="img/duelo/emblema.webp" width="132" height="132" alt="Emblema de la Copa del Gran Árbol"><div><h2>Copa del Gran Árbol</h2><p class="co-edicion">${escapa(datos.edicion)} · 29, 30 y 31 de diciembre de 2026</p>${dice}` +
         `<p class="co-botones"><a class="btn verde-b" href="copa.html">${fase === 'abierta' ? 'Jugar la Copa' : 'Ver las tres copas'}</a> <a class="btn azul" href="estelar.html">Duelos en vivo</a></p></div></div>`;
     };
 
@@ -43,7 +44,7 @@
       const { vivo, vienen } = copa.duelos(), duelo = vivo || vienen[0];
       if (!duelo) return '';
       const completo = duelo.final && !vivo ? null : tabla.completo(duelo);
-      const caras = completo ? `<span class="co-caras">${combatientes.cara(combatientes.por(completo.yo), 64)}<b class="co-vs">contra</b>${combatientes.cara(combatientes.por(completo.el), 64)}</span>` : '<img src="img/duelo/emblema.svg" width="72" height="72" alt="">';
+      const caras = completo ? `<span class="co-caras">${combatientes.cara(combatientes.por(completo.yo), 64)}<b class="co-vs">contra</b>${combatientes.cara(combatientes.por(completo.el), 64)}</span>` : '<img src="img/duelo/emblema.webp" width="72" height="72" alt="">';
       const quienes = completo ? `${escapa(combatientes.por(completo.yo).nombre)} contra ${escapa(combatientes.por(completo.el).nombre)}` : 'La Gran Final';
       return comun.caja('campana', vivo ? 'Ahora, en la Mesa Raíz' : 'El siguiente duelo en vivo', `<div class="co-ahora">${caras}<div><h3>${vivo ? '<b class="co-vivo">En vivo</b> ' : ''}${quienes}</h3><p>${escapa(campos.por(duelo.campo).nombre)} · ${comun.cuando(duelo.empieza)}</p>` +
         `<p><a class="btn chico ${vivo ? 'verde-b' : 'azul'}" href="estelar.html">${vivo ? 'Entrar a verlo' : 'Decir a quién le vas'}</a></p></div></div>`);
@@ -116,20 +117,20 @@
       'La mesa sigue ahí. Desde entonces, en Mitopía los pleitos se arreglan jugando: se llega rival y se sale vecino.',
     ];
 
-    const laLeyenda = () => comun.caja('libro', 'La Mesa Raíz', `<div class="co-leyenda"><img src="img/duelo/emblema.svg" width="96" height="96" alt="" loading="lazy">${LEYENDA.map((parrafo) => `<p>${parrafo}</p>`).join('')}</div>` +
+    const laLeyenda = () => comun.caja('libro', 'La Mesa Raíz', `<div class="co-leyenda"><img src="img/duelo/emblema.webp" width="96" height="96" alt="" loading="lazy">${LEYENDA.map((parrafo) => `<p>${parrafo}</p>`).join('')}</div>` +
       '<div class="co-juez"><img src="img/tenderos22/centro-retrato.webp" width="72" height="72" alt="" loading="lazy"><p><b>Don Sabio</b> lleva el libro de los duelos y es el juez de la Copa. En su liga juega con quien se lo pida. En el Estadio nunca se sienta: si le ofreces un asiento, dice que está bien de pie.</p></div>');
 
     const LOS_CAMINOS = [
-      ['copa.html', 'img/duelo/copa-raiz.svg', 'La Copa', 'Tres torneos con premios de una sola edición'],
-      ['estelar.html', 'img/duelo/hoja.svg', 'Duelos en vivo', 'Uno cada hora, con narración y pronósticos gratis'],
+      ['copa.html', 'img/duelo/copa-raiz.webp', 'La Copa', 'Tres torneos con premios de una sola edición'],
+      ['estelar.html', 'img/duelo/hoja.webp', 'Duelos en vivo', 'Uno cada hora, con narración y pronósticos gratis'],
       ['los-diez.html', 'img/personajes/r-avellana-c.webp', 'Los Diez', 'Quién es quién, su jugada y tus estampas'],
-      ['campeones.html', 'img/duelo/corona.svg', 'Muro de Campeones', 'Los nombres que ya se quedaron en la raíz'],
-      ['duelo.html', 'img/duelo/banderin.svg', 'Duelo de tesoros', 'Arma tu mazo y practica con toda la liga'],
+      ['campeones.html', 'img/duelo/corona.webp', 'Muro de Campeones', 'Los nombres que ya se quedaron en la raíz'],
+      ['duelo.html', 'img/duelo/banderin.webp', 'Duelo de tesoros', 'Arma tu mazo y practica con toda la liga'],
     ];
     const losCaminos = () => `<ul class="co-caminos">${LOS_CAMINOS.map(([enlace, dibujo, nombre, dice]) => `<li><a href="${enlace}"><img src="${dibujo}" width="64" height="64" alt="" loading="lazy"><b>${nombre}</b><small>${dice}</small></a></li>`).join('')}</ul>`;
 
     function pinta() {
-      zona.innerHTML = `<div class="co-escena">${campos.escena(campos.por('isla'), '(max-width:700px) 100vw, 960px')}${elCartel()}</div>${losCaminos()}${elEnVivo()}${losAsientos()}${losRumores()}${laTabla()}<div class="co-la-fronda">${laFronda()}</div>${laLeyenda()}`;
+      zona.innerHTML = `<div class="co-escena">${campos.escena(EL_ESTADIO, '(max-width:700px) 100vw, 960px')}${elCartel()}</div>${losCaminos()}${elEnVivo()}${losAsientos()}${losRumores()}${laTabla()}<div class="co-la-fronda">${laFronda()}</div>${laLeyenda()}`;
     }
 
     zona.addEventListener('click', (toque) => {

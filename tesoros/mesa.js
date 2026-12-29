@@ -17,7 +17,7 @@
   'use strict';
 
   const VUELO = 420;               // milisegundos que tarda una carta en llegar a su casilla
-  const HOJA = 'img/duelo/hoja.svg';
+  const HOJA = 'img/duelo/hoja.webp';
 
   // Los sonidos de la mesa: [frecuencia, desde cuándo, cuánto dura, onda, volumen].
   const SONIDOS = {
@@ -115,7 +115,7 @@
     /** Lo que se ve un momento al sentarse: el campo entero y quién contra quién. */
     function presentacion({ rival, campo, rotulo }) {
       const lado = enCelular.matches ? 84 : 132, lugar = campos.por(campo);
-      return `<div class="ts-presenta" aria-hidden="true">${campos.escena(lugar, '(max-width:700px) 100vw, 960px', 'ts-campo')}<span class="ts-contra">${rival.cara(lado)}<img src="img/duelo/emblema.svg" width="${lado}" height="${lado}" alt="">${tuCara(lado)}</span>` +
+      return `<div class="ts-presenta" aria-hidden="true">${campos.escena(lugar, '(max-width:700px) 100vw, 960px', 'ts-campo')}<span class="ts-contra">${rival.cara(lado)}<img src="img/duelo/emblema.webp" width="${lado}" height="${lado}" alt="">${tuCara(lado)}</span>` +
         `<b>${rotulo ? `${escapa(rotulo)} · ` : ''}${escapa(lugar.nombre)}</b></div>`;
     }
 

@@ -45,8 +45,8 @@ No se dice «apuesta», «enemigo», «destruir» ni «atacar». Nadie pierde un
 
 ## Los dibujos
 
-El emblema son dos cartas cruzadas con una hoja dorada, abrazadas por la raíz. Las tres copas crecen: raíz, rama y estrella. Hoy son
-SVG hechos aquí (`img/duelo/`); las fichas para que JROV los ilustre están en `herramientas/taller/datos/pendientes.json`.
+El emblema son dos cartas cruzadas con una hoja dorada, abrazadas por la raíz. Las tres copas crecen: raíz, rama y estrella. Los
+pinta `herramientas/ilustrador` con las ilustraciones de JROV como base; los que faltan están en `herramientas/taller/datos/pendientes.json`.
 
 ## Lo que se guarda en secreto
 
