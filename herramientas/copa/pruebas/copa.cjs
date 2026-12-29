@@ -25,6 +25,7 @@ async function juegaElDuelo(pagina) {
     await pagina.locator('.ts-juega').click();
     await pagina.waitForSelector('.ts-mesa[data-fase="fallo"]');
     await pagina.locator('.ts-sigue').click();
+    await pagina.waitForSelector('.ts-mesa:not([data-fase="fallo"])'); // con la máquina cargada, el clic llega un poco después
   }
   return lee(pagina, '.ts-final h3');
 }

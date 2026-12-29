@@ -36,8 +36,8 @@ portada, el listón, el mapa del Centro, la tienda y el banco.
   salen, para que ninguna versión los cambie. `datos/combatientes.json`: Los Diez. `datos/paginas.json`: las cinco páginas.
 - `supabase/v29.1-copa.sql`: el Muro (`copa_gana`, `copa_muro`), la Fronda (`copa_apoya`) y los dos títulos. Va antes que el sitio. Sin
   él todo funciona, menos el Muro de los demás.
-- Los dibujos: `recursos/img/` tiene la mesa y los paisajes (`dibujos/`); el emblema, las copas, la corona, el banderín, la hoja, el
-  reverso, el Estadio y las poses de Los Diez los pinta `../ilustrador` y quedan directo en `img/duelo/`.
+- Los dibujos: `recursos/img/` tiene los paisajes de las cartas (`dibujos/pinta.cjs`); el emblema, las copas, la corona, el banderín, la
+  hoja, el reverso, la mesa, el Estadio y las poses de Los Diez los pinta `../ilustrador` y quedan directo en `img/duelo/`.
 
 ## Cómo se aplica
 

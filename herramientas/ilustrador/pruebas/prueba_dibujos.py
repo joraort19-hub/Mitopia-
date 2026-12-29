@@ -53,8 +53,7 @@ class EnElSitio(unittest.TestCase):
         todo = ''.join(SITIO.lee(archivo) for patron in FUENTES for archivo in SITIO.archivos(patron))
         for nombre, receta in SUELTOS.items():
             if receta['va_a'].startswith('img/duelo/pose-'):
-                clave = nombre.removeprefix('pose-')
-                self.assertRegex(todo, r'"clave":"%s","pose":true' % clave)
+                self.assertIn('"clave":"%s"' % nombre.removeprefix('pose-'), todo)
             elif receta['va_a'].startswith('img/duelo/'):
                 self.assertIn(receta['va_a'], todo, nombre)
 
@@ -79,7 +78,11 @@ class EnElSitio(unittest.TestCase):
 class LosPasos(unittest.TestCase):
     def test_cada_dibujo_tiene_como_pintarse(self):
         constelaciones = {pinta.CONSTELACION + especie for especie in dato('constelaciones') if especie != '_'}
-        self.assertEqual(set(DIBUJOS), {*pinta.RECETAS, *pinta.LUGARES, *constelaciones})
+        self.assertEqual(set(DIBUJOS), {*pinta.RECETAS, *pinta.LUGARES, *pinta.CON_PERSONAJES, *constelaciones})
+
+    def test_se_sabe_donde_esta_en_la_hoja_cada_personaje_que_se_usa(self):
+        usados = {clave for *_, quienes in pinta.CON_PERSONAJES.values() for clave in quienes}
+        self.assertEqual(usados, {clave for clave in dato('personajes') if clave != '_'})
 
     def test_del_original_salen_los_tamanos_del_sitio(self):
         with tempfile.TemporaryDirectory() as arte, tempfile.TemporaryDirectory() as raiz:

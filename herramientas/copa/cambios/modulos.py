@@ -3,7 +3,7 @@
  1. Copia ``recursos/copa/`` tal cual: un archivo por asunto y su hoja de estilos. Cada página pide solo los suyos (la lista
     está en ``portal/src/tesoros/tesoros.js``).
  2. Arma ``diez.js`` con quiénes son Los Diez (``datos/combatientes.json``).
- 3. Copia a ``img/duelo/`` la mesa y los paisajes de ``recursos/img/``. Los hacen ``dibujos/dibuja.py`` y ``dibujos/pinta.cjs``; el
+ 3. Copia a ``img/duelo/`` los paisajes de ``recursos/img/``, que recorta ``dibujos/pinta.cjs``; el
     resto de esa carpeta lo pone herramientas/ilustrador.
  4. Deja al día ``portal/src/datos/copa.json``: lo que de la Copa hace falta en todas las páginas (fechas, torneos, premios y
     el programa de los duelos en vivo). Si cambió, hay que volver a armar el portal.
@@ -20,7 +20,6 @@ configura = sin_opciones
 EN_EL_SITIO, LOS_DIBUJOS = 'tesoros/copa', 'img/duelo'
 FUENTE, FUENTE_DE_LOS_DIBUJOS = os.path.join(CARPETA, 'recursos', 'copa'), os.path.join(CARPETA, 'recursos', 'img')
 TABLA_DEL_PORTAL = 'herramientas/portal/src/datos/copa.json'
-SOLO_PARA_PINTAR = ('mesa.svg',)          # de ese SVG sale el webp: al sitio va el webp
 DE_CADA_QUIEN_EN_EL_PORTAL = ('clave', 'nombre', 'apodo', 'tierra', 'colores', 'porra')
 
 _LOS_DIEZ = '''// Mitopía · la Copa del Gran Árbol: quiénes son Los Diez.
@@ -53,8 +52,6 @@ def ejecuta(opciones) -> None:
             archivos['%s/%s' % (EN_EL_SITIO, nombre)] = fuente.read()
     cambiados = [archivo for archivo, contenido in archivos.items() if sitio.escribe(archivo, contenido)]
     for nombre in sorted(os.listdir(FUENTE_DE_LOS_DIBUJOS)):
-        if nombre in SOLO_PARA_PINTAR:
-            continue
         with open(os.path.join(FUENTE_DE_LOS_DIBUJOS, nombre), 'rb') as dibujo:
             if sitio.escribe_bytes('%s/%s' % (LOS_DIBUJOS, nombre), dibujo.read()):
                 cambiados.append('%s/%s' % (LOS_DIBUJOS, nombre))

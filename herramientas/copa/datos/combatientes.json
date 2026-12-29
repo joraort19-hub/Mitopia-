@@ -1,6 +1,6 @@
 [
  {
-  "clave": "avellana", "pose": true, "nombre": "Avellana", "apodo": "La Guardanueces", "tierra": "isla", "firma": "guardadito", "astucia": 3,
+  "clave": "avellana", "nombre": "Avellana", "apodo": "La Guardanueces", "tierra": "isla", "firma": "guardadito", "astucia": 3,
   "familias": ["abrigos", "mochilas"], "forma": "pareja", "pesa": {"18": [9, 11, 12], "33": [23, 25, 27], "48": [39, 41, 42], "vivo": 26}, "colores": ["#d99a1f", "#7a4a12"],
   "de_cerca": "Ahorra hasta en la mesa. Mientras todo el mundo pelea por un punto, Avellana lo empata, lo guarda y lo cobra después con intereses.",
   "consejo": "No le regales empates: cada uno se lo guarda para la siguiente carta.",

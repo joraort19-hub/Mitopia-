@@ -25,6 +25,7 @@ async function juegaHastaElFinal(pagina, alJugar = async () => {}) {
     await pagina.waitForSelector('.ts-mesa[data-fase="fallo"]');
     await alJugar(rondas);
     await pagina.locator('.ts-sigue').click();
+    await pagina.waitForSelector('.ts-mesa:not([data-fase="fallo"])'); // con la máquina cargada, el clic llega un poco después
   }
   return rondas;
 }

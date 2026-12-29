@@ -368,21 +368,23 @@ class Zona:
         self.x0, self.y0, self.m = x0, y0, m
         self.alto, self.ancho = m.shape
         self.vista = np.s_[y0:y0 + self.alto, x0:x0 + self.ancho]
-        self.e = lamina.e
+        self.e, self.o = lamina.e, lamina.o
         self._xy = None
 
     @property
     def xy(self):
         if self._xy is None:
-            x = (np.arange(self.ancho, dtype=np.float32) + self.x0 + .5) / self.e
-            y = (np.arange(self.alto, dtype=np.float32) + self.y0 + .5) / self.e
+            x = (np.arange(self.ancho, dtype=np.float32) + self.x0 + .5) / self.e + self.o[0]
+            y = (np.arange(self.alto, dtype=np.float32) + self.y0 + .5) / self.e + self.o[1]
             self._xy = np.meshgrid(x, y)
         return self._xy
 
 
 class Lamina:
 
-    def __init__(self, ancho, alto, px, ss=2, semilla=7):
+    def __init__(self, ancho, alto, px, ss=2, semilla=7, origen=(0, 0)):
+        """`origen` es el punto del dibujo que cae en la esquina: deja aire arriba y a la izquierda sin mover las medidas."""
+        self.o = np.array(origen, float)
         self.ancho, self.alto, self.px, self.ss = ancho, alto, px, ss
         self.e = px * ss / ancho
         self.W, self.H = round(ancho * self.e), round(alto * self.e)
@@ -405,7 +407,7 @@ class Lamina:
     # --- manchas ---
 
     def _marco(self, puntos, margen):
-        a, b = puntos.min(0) * self.e - margen, puntos.max(0) * self.e + margen
+        a, b = (puntos.min(0) - self.o) * self.e - margen, (puntos.max(0) - self.o) * self.e + margen
         x0, y0 = max(int(a[0]), 0), max(int(a[1]), 0)
         x1, y1 = min(int(b[0]) + 2, self.W), min(int(b[1]) + 2, self.H)
         return x0, y0, max(x1 - x0, 1), max(y1 - y0, 1)
@@ -416,6 +418,7 @@ class Lamina:
         lienzo = skia.Surface(hoja).getCanvas()
         lienzo.translate(-x0, -y0)
         lienzo.scale(self.e, self.e)
+        lienzo.translate(*map(float, -self.o))
         pinta(lienzo)
         return Zona(self, x0, y0, hoja[..., 3].astype(np.float32) / 255)
 
@@ -721,7 +724,7 @@ class Lamina:
             q = c[:, 0, :].astype(float)
             if len(q) >= 24:
                 q = np.stack([np.convolve(np.pad(q[:, i], 5, mode='wrap'), k / k.sum(), 'valid') for i in (0, 1)], 1)
-                salida.append((q + [z.x0 - .5, z.y0 - .5]) / self.e)
+                salida.append((q + [z.x0 - .5, z.y0 - .5]) / self.e + self.o)
         return salida
 
     # --- juntar capas ---
@@ -822,7 +825,7 @@ class Lamina:
 
         `fijo` es (escala, x, y): lo usan las piezas de una misma familia, para quedar del mismo tamaño."""
         if fijo:
-            k, cx, cy = fijo[0], fijo[1] * self.e, fijo[2] * self.e
+            k, cx, cy = fijo[0], (fijo[1] - self.o[0]) * self.e, (fijo[2] - self.o[1]) * self.e
             return self._mueve(k, cx, cy)
         a = self.c[..., 3] > .5
         ys, xs = np.nonzero(a.any(1))[0], np.nonzero(a.any(0))[0]

@@ -1,18 +1,7 @@
 [
   {"id": "copa", "nombre": "La Copa del Gran Árbol", "porque": "Es lo que más se ve estos días. Ya tienen dibujo el Estadio, las copas, la corona, el emblema, las cartas y Avellana; esto es lo que sigue.", "guia": "Mitopia-fichas-Copa-del-Gran-Arbol.pdf", "fondo": "transparente", "acomodo": "cuadro", "piezas": [
     {"id": "copa-edificio", "nombre": "El Estadio de la Raíz por fuera", "tierra": "isla", "acomodo": "ras", "lienzo": [2048, 2048], "donde": "El mapa del Centro de Mitopía", "pagina": "isla.html"},
-    {"id": "copa-mesa", "nombre": "La Mesa Raíz", "tierra": "isla", "fondo": "lleno", "acomodo": "lleno", "lienzo": [2400, 1350], "donde": "Debajo de las cartas en cada duelo", "pagina": "duelo.html"},
-    {"id": "copa-cartel", "nombre": "Cartel de la Copa", "tierra": "isla", "fondo": "lleno", "acomodo": "lleno", "lienzo": [1536, 2048], "donde": "La portada y las noticias", "pagina": "index.html"},
-    {"id": "copa-vitrales", "nombre": "La Sala de los Vitrales", "tierra": "draco", "fondo": "lleno", "acomodo": "lleno", "lienzo": [2688, 1536], "donde": "Isla Draco: el Álbum de estampas y el Códice", "pagina": "album.html?en=draco-capilla-de-los-vitrales"},
-    {"id": "copa-pose-mechas", "nombre": "Mechas, La Avalancha: en pose de duelo", "tierra": "aurora", "lienzo": [2048, 2048], "donde": "Su ficha y su estampa", "pagina": "los-diez.html#mechas"},
-    {"id": "copa-pose-brasita", "nombre": "Brasita, Llama Viva: en pose de duelo", "tierra": "caldera", "lienzo": [2048, 2048], "donde": "Su ficha y su estampa", "pagina": "los-diez.html#brasita"},
-    {"id": "copa-pose-colmillo", "nombre": "Colmillo, El Bibliotecario: en pose de duelo", "tierra": "coralina", "lienzo": [2048, 2048], "donde": "Su ficha y su estampa", "pagina": "los-diez.html#colmillo"},
-    {"id": "copa-pose-remiendo", "nombre": "Remiendo, El Último Hilo: en pose de duelo", "tierra": "cempasuchil", "lienzo": [2048, 2048], "donde": "Su ficha y su estampa", "pagina": "los-diez.html#remiendo"},
-    {"id": "copa-pose-ventisca", "nombre": "Ventisca, Aliento de Escarcha: en pose de duelo", "tierra": "draco", "lienzo": [2048, 2048], "donde": "Su ficha y su estampa", "pagina": "los-diez.html#ventisca"},
-    {"id": "copa-pose-bombon", "nombre": "Bombón, El Pegajoso: en pose de duelo", "tierra": "dulce", "lienzo": [2048, 2048], "donde": "Su ficha y su estampa", "pagina": "los-diez.html#bombon"},
-    {"id": "copa-pose-torito", "nombre": "Torito, El Jardinero Valiente: en pose de duelo", "tierra": "heroes", "lienzo": [2048, 2048], "donde": "Su ficha y su estampa", "pagina": "los-diez.html#torito"},
-    {"id": "copa-pose-leoncio", "nombre": "Leoncio, El Rey Despeinado: en pose de duelo", "tierra": "oasis", "lienzo": [2048, 2048], "donde": "Su ficha y su estampa", "pagina": "los-diez.html#leoncio"},
-    {"id": "copa-pose-cosmo", "nombre": "Cosmo, El Retador de las Estrellas: en pose de duelo", "lienzo": [2048, 2048], "donde": "Su ficha y su estampa", "pagina": "los-diez.html#cosmo"}
+    {"id": "copa-vitrales", "nombre": "La Sala de los Vitrales", "tierra": "draco", "fondo": "lleno", "acomodo": "lleno", "lienzo": [2688, 1536], "donde": "Isla Draco: el Álbum de estampas y el Códice", "pagina": "album.html?en=draco-capilla-de-los-vitrales"}
   ]},
   {"id": "redibujar", "nombre": "Doce objetos para volver a ilustrar", "porque": "Estaban cortados y los completé. Se pueden usar, pero merecen tu mano. Cada uno sale en cuanto lo apruebes.", "guia": "Mitopia-dibujos-para-volver-a-ilustrar.pdf", "lienzo": [2048, 2048], "fondo": "transparente", "donde": "Mochila, tiendas, Códice y Gran Colección", "piezas": [
     {"id": "obj-adv25", "nombre": "Capa de Nochebuena", "tierra": "aurora", "objeto": "adv25"},
