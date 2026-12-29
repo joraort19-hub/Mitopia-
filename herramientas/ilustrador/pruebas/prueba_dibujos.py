@@ -78,7 +78,7 @@ class EnElSitio(unittest.TestCase):
 
 class LosPasos(unittest.TestCase):
     def test_cada_dibujo_tiene_como_pintarse(self):
-        self.assertEqual(set(DIBUJOS), set(pinta.RECETAS))
+        self.assertEqual(set(DIBUJOS), {*pinta.RECETAS, *pinta.LUGARES})
 
     def test_del_original_salen_los_tamanos_del_sitio(self):
         with tempfile.TemporaryDirectory() as arte, tempfile.TemporaryDirectory() as raiz:

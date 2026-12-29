@@ -52,10 +52,10 @@ el sitio anterior sigue funcionando con él.
 
 ## Cuando llegue un frasco que faltaba
 
-`datos/dibujos.json` dice qué original de JROV le toca a cada poción. Doce usan un frasco **provisional**, hecho por
-`dibujos/provisional.py` con partes de los suyos. El de Eclipse Dorado (`eclipse`) lo pinta `../ilustrador`.
+`datos/dibujos.json` dice qué original de JROV le toca a cada poción. Seis usan un frasco **provisional**, hecho por
+`dibujos/provisional.py` con partes de los suyos.
 
-1. Su poción pasa de `provisionales` a `de_jrov`, con el número de su archivo.
+1. Su poción pasa de `provisionales` a `de_jrov`, con el número o el nombre de su archivo.
 2. `python3 -I aplica.py dibujos --arte … --solo <poción>`.
 3. Sale de `../taller/datos/pendientes.json` y se corre el paso `mando` del taller.
 

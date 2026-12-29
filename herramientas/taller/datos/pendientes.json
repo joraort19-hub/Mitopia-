@@ -29,16 +29,10 @@
     {"id": "lejos-heroes", "nombre": "Ciudad de los Héroes a lo lejos", "tierra": "heroes", "lienzo": [1536, 1024], "archivos": {"img/mirador/lejos-heroes.webp": 480}, "pagina": "mirador.html", "donde": "En la vista del Mirador, en su lugar del mapa"},
     {"id": "lejos-oasis", "nombre": "Oasis Espejismo a lo lejos", "tierra": "oasis", "lienzo": [1536, 1024], "archivos": {"img/mirador/lejos-oasis.webp": 480}, "pagina": "mirador.html", "donde": "En la vista del Mirador, en su lugar del mapa"}
   ]},
-  {"id": "pociones", "nombre": "Las 12 pociones que faltan", "porque": "Las otras 38 ya tienen su dibujo. Estas se ven con un frasco provisional, hecho con partes de los tuyos, y el nuevo entra solo en su lugar.", "guia": "Mitopia-pociones-paquete-1.pdf y paquete-2.pdf", "lienzo": [2048, 2048], "fondo": "transparente", "donde": "El Caldero, el Pocionario y tu Botiquín", "pagina": "pocionario.html", "piezas": [
-    {"id": "poc-reparto-nocturno", "nombre": "Reparto Nocturno", "tierra": "aurora", "archivos": {"img/pociones/reparto.webp": 480}},
-    {"id": "poc-segundo-mono", "nombre": "Segundo Moño", "tierra": "aurora", "archivos": {"img/pociones/mono.webp": 480}},
+  {"id": "pociones", "nombre": "Las 6 pociones que faltan", "porque": "Las otras 44 ya tienen su dibujo. Estas se ven con un frasco provisional, hecho con partes de los tuyos, y el nuevo entra solo en su lugar.", "guia": "Mitopia-pociones-paquete-1.pdf y paquete-2.pdf", "lienzo": [2048, 2048], "fondo": "transparente", "donde": "El Caldero, el Pocionario y tu Botiquín", "pagina": "pocionario.html", "piezas": [
     {"id": "poc-cuerda-nueva", "nombre": "Cuerda Nueva", "tierra": "caldera", "archivos": {"img/pociones/cuerda.webp": 480}},
-    {"id": "poc-ficha-extra", "nombre": "Ficha Extra", "tierra": "caldera", "archivos": {"img/pociones/ficha.webp": 480}},
     {"id": "poc-bano-de-burbujas", "nombre": "Baño de Burbujas", "tierra": "coralina", "archivos": {"img/pociones/bano.webp": 480}},
-    {"id": "poc-perla-compartida", "nombre": "Perla Compartida", "tierra": "coralina", "archivos": {"img/pociones/perla.webp": 480}},
-    {"id": "poc-canto-de-caracola", "nombre": "Canto de Caracola", "tierra": "coralina", "archivos": {"img/pociones/caracola.webp": 480}},
     {"id": "poc-trueque-de-marea", "nombre": "Trueque de Marea", "tierra": "coralina", "archivos": {"img/pociones/trueque.webp": 480}},
-    {"id": "poc-anzuelo-de-plata", "nombre": "Anzuelo de Plata", "tierra": "coralina", "archivos": {"img/pociones/anzuelo.webp": 480}},
     {"id": "poc-mesa-de-ofrenda", "nombre": "Mesa de Ofrenda", "tierra": "cempasuchil", "archivos": {"img/pociones/ofrenda.webp": 480}},
     {"id": "poc-pasele-marchante", "nombre": "Pásele, Marchante", "tierra": "cempasuchil", "archivos": {"img/pociones/marchante.webp": 480}},
     {"id": "poc-nido-de-monedas", "nombre": "Nido de Monedas", "tierra": "draco", "archivos": {"img/pociones/nido.webp": 480}}

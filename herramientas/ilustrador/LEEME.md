@@ -5,7 +5,7 @@ de componer. Nació en la v29.3 con las piezas de la Copa del Gran Árbol y sirv
 
 ## Cómo se pinta
 
-Todo sale de `estudio/`, un taller de dibujo escrito para esto. Cada forma sigue los mismos cinco pasos:
+Las piezas y las criaturas salen de `estudio/`, un taller de dibujo escrito para esto. Cada forma sigue los mismos cinco pasos:
 
 | Paso | Qué hace |
 |---|---|
@@ -20,14 +20,25 @@ Todo sale de `estudio/`, un taller de dibujo escrito para esto. Cada forma sigue
 | `estudio/lamina.py` | La mesa de dibujo: colores, curvas, materias y la clase `Lamina` |
 | `estudio/naturaleza.py` | Hojas, ramas, corteza, musgo, piedras y pasto |
 | `estudio/orfebre.py` | Piezas torneadas, gemas, grabado, filigrana, cordones y tubos que se cruzan de verdad |
-| `estudio/bosque.py` | Follaje hoja por hoja, helechos, flores, enredaderas y bruma |
-| `estudio/volumen.py` | Muebles y objetos en el espacio, vistos por una cámara: cada pieza tapa a la que tiene detrás |
 
-Una criatura que JROV ya dibujó se calca de su original (`dibujos/avellana.py`) y desde ahí se le cambia la pose.
+**Una criatura que JROV ya dibujó se calca de su original** (`dibujos/avellana.py`): silueta, proporciones, sombras y pelo. De la pose
+solo cambia lo que la ficha pide. Va con color plano y sombra de orilla limpia (`tinte`, `tono`), mechones afilados (`mechas`) y filo de
+luz (`orilla_viva`), sin inflar las partes.
+
+**Un lugar se modela con volumen y sol** (`escenas/`, con Blender sin ventana) y después se pasa a pincel y tinta. Así salió el Estadio:
+JROV comparó las dos versiones y eligió esta, por su luz y su profundidad.
+
+| Archivo | Para qué |
+|---|---|
+| `escenas/modelo.py` | Formas, materiales, luces y la foto con sus capas |
+| `escenas/bosque.py` | Troncos, corteza, musgo, follaje, helechos, flores, hongos y piedras |
+| `escenas/acabado.py` | Pincel con rumbo, cerdas, tinta sacada de la forma (nunca del color) y ajuste de color |
+| `escenas/estadio.py`, `estadio_acabado.py` | El lugar y su pintura final |
 
 ## Cómo se usa
 
-Necesita Python 3.13 con `estudio/requirements.txt`. Una pieza en grande tarda unos 15 segundos y el Estadio, cerca de un minuto.
+Necesita Python 3.13 con `estudio/requirements.txt` y, para los lugares, también `escenas/requirements.txt`. Una pieza en grande tarda
+unos 15 segundos y un lugar, varios minutos.
 
 ```
 <ese python> herramientas/ilustrador/pinta.py corona --arte <carpeta> --ancho 500     # boceto, para la composición
@@ -69,12 +80,11 @@ node ../ilustraciones/pruebas/completas.cjs          # que nada salga cortado, e
 ## Lo que ya sabemos
 
 - **Nada flota y nada atraviesa** (regla de JROV, 29 de diciembre): toda hoja sale de una rama, toda rama de otra más gruesa, y lo
-  que cuelga se amarra de algo. Un brazo y su mano son una sola forma (`miembro`), no dos encimadas.
+  que cuelga se amarra de algo. Un brazo y su mano son una sola forma, no dos encimadas, y mide
+  lo que en el dibujo original.
 - Lo que nace de otra cosa se pinta antes que ella, para que la de adelante tape el arranque. Si va encima, se funde con `nace`.
 - La rama se adelgaza hasta ser el rabo de su última hoja (`ramita`): sin escalón.
 - Las tres copas usan la misma escala y el mismo centro (`FAMILIA`).
-- Si un mueble se ve desde varios lados, va en `volumen.py`: las once sillas del Estadio son la misma, girada.
-- En una escena, la luz se pone en dos pasadas (`aire`): una sobre el piso, con las manchas de sol, y otra suave sobre todo.
 - Una línea del mismo grueso en una punta delgada la vuelve un borrón: la tinta se adelgaza con la forma.
 - Muy bien: objetos, frascos, trofeos, madera, metal, cristal, hojas, telas, muebles y lugares.
-- Bien, de una en una: criaturas que JROV ya dibujó. Sin probar: alas, capas largas y comida.
+- Bien, de una en una y calcadas: criaturas que JROV ya dibujó. Sin probar: alas, capas largas y comida.

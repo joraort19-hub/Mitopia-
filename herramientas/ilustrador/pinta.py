@@ -3,13 +3,16 @@
     <python con estudio/requirements.txt> herramientas/ilustrador/pinta.py <dibujo>… --arte <carpeta> [--ancho 600]
 
 Cada dibujo se hace con las piezas de ``estudio/``: contorno, luz por planos, sombra de una parte sobre otra y línea de peso
-variable. ``--ancho`` saca un boceto chico en segundos, para revisar la composición antes de pintar en grande.
+variable. Los lugares (``escenas/``) se modelan con volumen y sol, y después se pasan a pincel y tinta; esos piden además
+``escenas/requirements.txt``. ``--ancho`` saca un boceto chico en segundos, para revisar la composición antes de pintar en grande.
 """
 import argparse
 import importlib
 import json
 import os
+import subprocess
 import sys
+import tempfile
 from concurrent.futures import ProcessPoolExecutor
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -26,12 +29,24 @@ RECETAS = {
     'hoja': ('duelo', 'hoja_dorada', 1600),
     'reverso': ('duelo', 'reverso', 1500),
     'pose-avellana': ('avellana', 'avellana', 1600),
-    'eclipse': ('eclipse', 'eclipse', 1600),
-    'estadio': ('estadio', 'estadio', 2688),
 }
+# lugar: (modelo de «escenas/», ancho del original, muestras de luz); su pincel es «<modelo>_acabado»
+LUGARES = {'estadio': ('estadio', 2688, 26)}
+MUESTRAS_DE_BOCETO = 6
+
+
+def _lugar(nombre: str, salida: str, ancho: int | None) -> None:
+    modelo, grande, muestras = LUGARES[nombre]
+    with tempfile.TemporaryDirectory() as mesa:
+        base = os.path.join(mesa, nombre)
+        for guion, *senas in ((modelo, base, ancho or grande, MUESTRAS_DE_BOCETO if ancho else muestras), (modelo + '_acabado', base, salida)):
+            subprocess.run([sys.executable, os.path.join(AQUI, 'escenas', guion + '.py'), *map(str, senas)], check=True)
 
 
 def pinta(dibujo: str, salida: str, ancho: int | None = None) -> str:
+    if dibujo in LUGARES:
+        _lugar(dibujo, salida, ancho)
+        return dibujo
     sys.path[:0] = [os.path.join(AQUI, 'estudio'), os.path.join(AQUI, 'dibujos')]
     archivo, funcion, grande = RECETAS[dibujo]
     getattr(importlib.import_module(archivo), funcion)(ancho or grande).guarda(salida)
@@ -40,7 +55,7 @@ def pinta(dibujo: str, salida: str, ancho: int | None = None) -> str:
 
 def main() -> None:
     argumentos = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    argumentos.add_argument('dibujos', nargs='+', choices=RECETAS, metavar='dibujo')
+    argumentos.add_argument('dibujos', nargs='+', choices=[*RECETAS, *LUGARES], metavar='dibujo')
     argumentos.add_argument('--arte', required=True, help='carpeta donde quedan los originales')
     argumentos.add_argument('--ancho', type=int, help='ancho en puntos (por omisión, el del original)')
     opciones = argumentos.parse_args()
@@ -48,7 +63,9 @@ def main() -> None:
         originales = json.load(archivo)
     os.makedirs(opciones.arte, exist_ok=True)
     with ProcessPoolExecutor(min(A_LA_VEZ, len(opciones.dibujos))) as taller:
-        pedidos = [taller.submit(pinta, dibujo, os.path.join(opciones.arte, originales[dibujo]['original']), opciones.ancho) for dibujo in opciones.dibujos]
+        pedidos = [
+            taller.submit(pinta, dibujo, os.path.join(opciones.arte, originales[dibujo]['original']), opciones.ancho) for dibujo in opciones.dibujos
+        ]
         for pedido in pedidos:
             print('listo:', pedido.result(), flush=True)
 

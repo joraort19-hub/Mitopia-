@@ -82,6 +82,7 @@ corre('el caldero', async (navegador, pantalla) => {
   // Con el botón presionado, el cucharón gira solo; se suelta cuando la barra entra a su punto.
   const boton = pagina.locator('.po-gira');
   await pagina.waitForTimeout(300);
+  await seDetiene(pagina);
   await seVeTodo(pagina, 'al remover', '.po-punto', '.po-gira');
   const caja = await boton.boundingBox();
   await pagina.mouse.move(caja.x + caja.width / 2, caja.y + caja.height / 2);

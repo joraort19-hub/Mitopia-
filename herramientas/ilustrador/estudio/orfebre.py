@@ -90,15 +90,6 @@ class Torno:
         z.V, z.S, z.C, z.N = V, S, C, N
         return z
 
-    def banda(self, z, v0, v1):
-        """La parte de la zona entre dos alturas del perfil."""
-        g = np.maximum(np.hypot(np.gradient(z.V, axis=0), np.gradient(z.V, axis=1)), 1e-5)
-        m = np.clip((z.V - v0) / g + .5, 0, 1) * np.clip((v1 - z.V) / g + .5, 0, 1)
-        q = Zona.__new__(Zona)
-        q.__dict__.update(z.__dict__)
-        q.m = (z.m * m).astype(np.float32)
-        return q
-
 
 def torneado(L, torno, mat, tinta=3.4, sombra=(5, 9, 8, .45), filo=(6, .10, .12), aros=(), sube=0.0, contorno=True):
     """Pinta una pieza torneada entera con sus aros marcados."""

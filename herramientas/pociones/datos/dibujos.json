@@ -36,18 +36,19 @@
     "estrella": {"dibujo": 10},
     "corazon": {"dibujo": 67, "gala": 50},
     "estandarte": {"dibujo": 68, "gala": 22},
-    "reloj": {"dibujo": 69, "gala": 23}
+    "reloj": {"dibujo": 69, "gala": 23},
+    "reparto": {"dibujo": "Gemini_Generated_Image_1a17687ab0eb6aa1.png"},
+    "mono": {"dibujo": "Gemini_Generated_Image_1a17687ab0eb6aa1_1.png"},
+    "ficha": {"dibujo": "Gemini_Generated_Image_1a17687ab0eb6aa1_4.png"},
+    "perla": {"dibujo": "Gemini_Generated_Image_1a17687ab0eb6aa1_5.png"},
+    "caracola": {"dibujo": "Gemini_Generated_Image_1a17687ab0eb6aa1_6.png"},
+    "anzuelo": {"dibujo": "Gemini_Generated_Image_1a17687ab0eb6aa1_7.png"},
+    "eclipse": {"dibujo": "Gemini_Generated_Image_1a17687ab0eb6aa1_8.png"}
   },
   "provisionales": {
-    "reparto": {"base": 2, "cuelga": "moneda", "en": [1180, 872]},
-    "mono": {"base": 16},
     "cuerda": {"base": 34, "cuelga": "corazon", "en": [1108, 1000], "escala": 1.5},
-    "ficha": {"base": 32, "tinte": [{"de": [300, 70], "a": 300, "color": 1.7}]},
     "bano": {"base": 35, "sin_adornos": true, "cuelga": "corazon", "en": [1204, 942], "tinte": [{"de": [0, 50], "a": 187, "junta": 0.4, "luz": 1.5, "zona": "cristal"}]},
-    "perla": {"base": 32, "cuelga": "huella", "en": [1168, 1040], "escala": 1.15},
-    "caracola": {"base": 1},
     "trueque": {"base": 37, "cuelga": "moneda", "en": [1022, 850], "escala": 0.8},
-    "anzuelo": {"base": 30},
     "ofrenda": {"base": 35, "sin_adornos": true, "cuelga": "corazon", "en": [1204, 942], "tinte": [{"de": [0, 50], "a": 28, "junta": 0.4, "color": 1.25, "luz": 1.35, "zona": "cristal"}]},
     "marchante": {"base": 36},
     "nido": {"base": 31, "cuelga": "moneda", "en": [1158, 945]}
@@ -57,7 +58,6 @@
   },
   "colgantes": {
     "moneda": {"de": 36, "centro": [1143, 819], "radio": 170},
-    "corazon": {"de": 35, "centro": [1190, 930], "radio": 170},
-    "huella": {"de": 2, "centro": [1190, 890], "radio": 200}
+    "corazon": {"de": 35, "centro": [1190, 930], "radio": 170}
   }
 }
