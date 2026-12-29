@@ -1,7 +1,8 @@
 # El Ilustrador
 
 Ilustraciones para Mitopía hechas con código, desde cero, con las de JROV como base: su luz, su contorno, sus colores y su manera
-de componer. Nació en la v29.3 con las piezas de la Copa del Gran Árbol y sirve para las que faltan (`../taller/datos/pendientes.json`).
+de componer. Nació en la v29.3 con las piezas de la Copa del Gran Árbol, en la v29.4 dibujó las 18 constelaciones y los seis frascos de
+pociones que faltaban, y sirve para lo que sigue pendiente (`../taller/datos/pendientes.json`).
 
 ## Cómo se pinta
 
@@ -20,10 +21,17 @@ Las piezas y las criaturas salen de `estudio/`, un taller de dibujo escrito para
 | `estudio/lamina.py` | La mesa de dibujo: colores, curvas, materias y la clase `Lamina` |
 | `estudio/naturaleza.py` | Hojas, ramas, corteza, musgo, piedras y pasto |
 | `estudio/orfebre.py` | Piezas torneadas, gemas, grabado, filigrana, cordones y tubos que se cruzan de verdad |
+| `estudio/vidrio.py` | Frascos de cualquier silueta: pared gruesa, líquido, burbujas, bocas, tapones, cinchos, conchas, perlas y espuma |
+| `estudio/adornos.py` | Lo que visten los frascos: moños de cordel, red, dijes, cadenas, talavera, velitas y pan de muerto |
+| `estudio/flores.py` | Cempasúchil pétalo por pétalo y el pincel de muchas formas a la vez |
 
 **Una criatura que JROV ya dibujó se calca de su original** (`dibujos/avellana.py`): silueta, proporciones, sombras y pelo. De la pose
 solo cambia lo que la ficha pide. Va con color plano y sombra de orilla limpia (`tinte`, `tono`), mechones afilados (`mechas`) y filo de
 luz (`orilla_viva`), sin inflar las partes.
+
+**Una constelación también se calca** (`dibujos/constelaciones.py`): toma el dibujo de su especie, lo pinta de noche con los azules y
+violetas de las de JROV y pone encima las estrellas y las uniones de `datos/constelaciones.json`. `"piso": true` le quita la sombra del
+suelo a la que la trae pintada. `pinta.py constelacion-<especie>`.
 
 **Un lugar se modela con volumen y sol** (`escenas/`, con Blender sin ventana) y después se pasa a pincel y tinta. Así salió el Estadio:
 JROV comparó las dos versiones y eligió esta, por su luz y su profundidad.
@@ -85,6 +93,8 @@ node ../ilustraciones/pruebas/completas.cjs          # que nada salga cortado, e
 - Lo que nace de otra cosa se pinta antes que ella, para que la de adelante tape el arranque. Si va encima, se funde con `nace`.
 - La rama se adelgaza hasta ser el rabo de su última hoja (`ramita`): sin escalón.
 - Las tres copas usan la misma escala y el mismo centro (`FAMILIA`).
+- Una botella acostada se dibuja parada sobre la misma mesa puesta de canto (`acostada`): así la luz sigue llegando de arriba a la izquierda.
+- Los frascos de JROV llevan cordel con moño, no un nudo suelto (`lazada`), y su tapón se mete en la boca: lo de adentro lo tapa el labio.
 - Una línea del mismo grueso en una punta delgada la vuelve un borrón: la tinta se adelgaza con la forma.
 - Muy bien: objetos, frascos, trofeos, madera, metal, cristal, hojas, telas, muebles y lugares.
 - Bien, de una en una y calcadas: criaturas que JROV ya dibujó. Sin probar: alas, capas largas y comida.

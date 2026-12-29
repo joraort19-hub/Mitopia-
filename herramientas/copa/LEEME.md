@@ -59,7 +59,8 @@ Todos se pueden repetir.
 ## Cuidado con
 
 - **Los resultados.** Si cambian las reglas del Duelo, el catálogo de objetos o un mazo de Los Diez, cambian los duelos ya contados.
-  `partidos.test.mjs` avisa. Después del 29 de diciembre de 2026 no se vuelven a escribir.
+  `partidos.test.mjs` avisa. Después del 29 de diciembre de 2026 no se vuelven a escribir: si una versión suma objetos, sus ids van en
+  `LLEGARON_DESPUES` (`recursos/copa/combatientes.js`).
 - **Las fechas** están en `datos/copa.json` y en el SQL. Una prueba las compara.
 - **Otra edición** necesita su propia lista de premios: los de la primera no se repiten.
 

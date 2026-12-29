@@ -35,9 +35,9 @@ una sola versión, y `../cimientos` sabe que las piezas cambiaron de clase (`pz`
 ```
 aplica.py    único punto de entrada: python3 -I aplica.py <paso> [--sitio <raíz>] [opciones]
 cambios/     un módulo por paso; estilos.py quita de una hoja de estilo las reglas del Cuarto y deja lo demás tal cual
-datos/       objetos.json: las 245 piezas con su familia; familias.json: cómo se llama cada una; version.json
+datos/       objetos.json: las 248 piezas con su familia (245 del Cuarto y tres de la v29.4); familias.json: cómo se llama cada una; version.json
 recursos/    la calle de los vecinos, los estilos nuevos y la noticia
-pruebas/     de unidad (prueba_*.py), de navegador (navegador.cjs) y del servidor (coleccion_servidor.py)
+pruebas/     de unidad (prueba_*.py), de navegador (navegador.cjs)
 ```
 
 ## Los pasos, en el orden en que se corren
@@ -69,7 +69,7 @@ En el servidor, después de `v28.2-coleccion.sql` va `supabase/v28.3-coleccion.s
 ```
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"
 node pruebas/navegador.cjs [--capturas <carpeta>] [--pantalla computadora|celular]
-python3 pruebas/coleccion_servidor.py          # pide un Postgres local: ../v256/LEEME.md
+python3 ../ilustraciones/pruebas/coleccion_servidor.py     # la Gran Colección; pide un Postgres local: ../v256/LEEME.md
 ```
 
 Las reglas de los siete usos se prueban en `../tesoros/pruebas/usos.test.mjs`.

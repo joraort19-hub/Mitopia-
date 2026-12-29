@@ -6,7 +6,6 @@ listones de cada quien (``portal/src/mundo/arbol-por-dentro.js``).
 import html
 import re
 
-from comun import parches
 from comun.sitio import Sitio
 
 from cambios import sin_opciones
@@ -19,7 +18,7 @@ LUGARES = (
     ((168, 573, 232, 685), 'isla.html', 'Salir al Centro de Mitopía'),
     ((271, 636, 350, 715), 'regalo.html', 'La mesa del regalo diario'),
     ((329, 549, 405, 634), '#susurro', 'El corazón del árbol · su susurro de hoy'),
-    ((263, 584, 303, 642), 'reglamento.html', 'El Reglamento, colgado en la pared'),
+    ((263, 584, 303, 642), 'reglamento.html', 'El Reglamento, tallado en su tablilla'),
     ((154, 410, 376, 512), '#rama', 'Tu rama y tus listones'),
     ((370, 256, 427, 348), 'mirador.html', 'El catalejo · subir al mirador'),
     ((329, 230, 369, 311), 'cielo.html', 'La ventana del cielo · constelaciones'),
@@ -27,7 +26,6 @@ LUGARES = (
 DESCRIPCION = 'El Gran Árbol por dentro, en corte: abajo, la puerta, la mesa del regalo y el corazón del árbol; en medio, la sala de tu rama; arriba, el salón de la copa con su catalejo'
 
 _DIBUJO = re.compile(r'(<div class="mapa arbol-m"><div class="lienzo">)<img [^>]*><map name="m-arbol">.*?</map>', re.S)
-TALLADO = (('el reglamento', '<h2>El Reglamento, tallado en el tronco</h2>', '<h2>El Reglamento, colgado en la pared</h2>'),)
 
 
 def _dibujo() -> str:
@@ -41,7 +39,7 @@ def con_sus_lugares(pagina: str) -> str:
     pagina, cuantos = _DIBUJO.subn(lambda hallado: hallado.group(1) + _dibujo(), pagina)
     if cuantos != 1:
         raise ValueError('arbol.html ya no trae el dibujo del Gran Árbol como se esperaba')
-    return parches.aplica_cambios(pagina, TALLADO)
+    return pagina
 
 
 def ejecuta(opciones) -> None:

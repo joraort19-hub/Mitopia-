@@ -69,7 +69,7 @@
    "n246_huevo_del_ave_del_alba m24_joyero_tallado n25_joyero_castillo_de_azucar"
   ],
   "artesania": [
-   "n25_gargola_guardiana n25_marco_de_ofrenda n25_trajinera_florida n25_arbol_de_la_vida n25_gran_ofrenda n25_cuadro_de_arena"
+   "n25_gargola_guardiana n25_marco_de_ofrenda n25_trajinera_florida n25_arbol_de_la_vida n25_gran_ofrenda n25_cuadro_de_arena n25_repisa_jonica n25_barco_en_botella"
   ],
   "coleccion": [
    "n24_fuente_de_agua_fluorescente n24_acuario_de_medusas_de_luz n246_espejo_de_agua_del_gran_arbol n246_holo_acuario_de_peces_de_luz",
@@ -78,7 +78,7 @@
    "n246_biombo_de_laca_de_las_nueve_ti m24_cojin_bordado m24_reloj_cucu m24_jaula_ornamental m24_reloj_de_sol m24_sofa_nube_de_algodon_lunar",
    "m24_cama_concha_de_perla m24_reloj_cucu_de_las_estaciones m24_chimenea_dragon_dormido m24_tocador_espejo_de_luna_llena m24_tapete_constelacion_viva",
    "m24_banera_petalo_de_loto m24_trono_gran_arbol_en_miniatura n25_puf_macaron n25_armario_escudo n25_nido_de_dragoncito n25_sillon_de_gargola",
-   "n25_tocador_de_la_catrina n25_tapete_volador n25_fuente_de_mosaico"
+   "n25_tocador_de_la_catrina n25_tapete_volador n25_fuente_de_mosaico n25_perchero_ancla"
   ],
   "cocina": [
    "n246_tetera_de_porcelana_de_petalos n246_tostadora_mecanica_de_galletas n246_balanza_de_especias_de_laton n246_sopera_de_calabaza_dorada",
@@ -96,10 +96,10 @@
   ["arte", "Paleta de pintor|Bote de pintura|Abanico pintado|Bata"],
   ["papeleria", "Tintero|Pergamino|Mapa|Porta-pergaminos|Sello|Pluma y sello"],
   ["costura", "Alfiletero|Tijeras|Ovillo"],
-  ["juguetes", "Peluche|Globos|Trompo|Rehilete|Canicas|Balón|Bola de nieve|Dados|Pipa de burbujas|Máscara|Antifaz|Cuernitos|Cometa de papel"],
+  ["juguetes", "Peluche|Globos|Trompo|Rehilete|Canicas|Balón|Bola de nieve|Dados|Pipa de burbujas|Máscaras|Máscara|Antifaz|Cuernitos|Cometa de papel"],
   ["musica", "Laúd|Arpa|Flauta|Tambor|Maracas|Caja de música|Campanilla|Caracola|Silbato|Cuerno|Pandero|Guitarrón"],
   ["luces", "Farol|Linterna|Lámpara|Candelabro|Faro"],
-  ["armas", "Escudo|Espada|Daga|Funda con|Guantelete|Arco y carcaj|Aljaba|Navaja|Hoz de luz|Martillo|Yelmo|Tenazas"],
+  ["armas", "Escudo|Espada|Daga|Carcaj|Casco|Funda con|Guantelete|Arco y carcaj|Aljaba|Navaja|Hoz de luz|Martillo|Yelmo|Tenazas"],
   ["ropa", "Capa|Bufanda|Botas|Guantes|Paraguas|Abanico|Sombrero|Turbante|Velo|Sandalias"],
   ["alas", "Alas|Jetpack|Hoja planeadora|Hélice"],
   ["mochilas", "Mochila|Cantimplora|Cantarito|Monedero|Baúl|Cofre|Regalo"],

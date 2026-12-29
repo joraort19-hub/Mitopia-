@@ -10,7 +10,6 @@ const { abreNavegador, abrePagina, cuentaDePrueba } = require('../../juegos3d/pr
 
 const MODO = process.argv[2] || 'compu', CAPTURAS = process.argv[3];
 const [ANCHO, ALTO] = { compu: [1280, 800], celular: [390, 780] }[MODO];
-const DE_OTRA_PANTALLA = { compu: ['img/mirador/cielo-alto.svg', 'img/arbol-dentro-2x.webp'], celular: ['img/mirador/cielo-ancho.svg', 'img/arbol-dentro-2x.webp'] }[MODO];
 
 function porPagina() {
   const grupos = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'pendientes.json'), 'utf8')), paginas = {};
@@ -77,7 +76,7 @@ async function unoQueFalta(pagina) {
   let mal = 0;
   const revisa = (que, cumple, detalle = '') => { if (!cumple) mal++; console.log((cumple ? 'OK  ' : 'MAL ') + que + (cumple ? '' : ' · ' + detalle)); };
   for (const [ruta, archivos] of Object.entries(porPagina())) {
-    const suyos = [...new Set(archivos)].filter(archivo => !DE_OTRA_PANTALLA.includes(archivo));
+    const suyos = [...new Set(archivos)];
     const vistos = await pagina.evaluate(mira, [ruta, suyos, ANCHO, ALTO]);
     revisa(`${ruta}: ${suyos.length} ${suyos.length === 1 ? 'dibujo' : 'dibujos'} en su lugar`, vistos.length === suyos.length, 'no salieron ' + suyos.filter(archivo => !vistos.includes(archivo)).join(', '));
     if (CAPTURAS) { await pagina.waitForTimeout(300); await pagina.screenshot({ path: path.join(CAPTURAS, `muestra-${ruta.replace(/\W+/g, '-')}-${MODO}.png`) }); }

@@ -33,7 +33,7 @@ _LIBRO = '''// Mitopía · pociones: las recetas, los acertijos y los cuentos.
 
 
 def el_libro() -> str:
-    con_gala = {pocion for pocion, numeros in dato('dibujos')['de_jrov'].items() if 'gala' in numeros}
+    con_gala = {pocion for pocion, numeros in dato('dibujos').items() if 'gala' in numeros}
     recetas = [{**{parte: pocion[parte] for parte in SOLO_EN_EL_LIBRO if pocion.get(parte)}, **({'gala': 1} if pocion['id'] in con_gala else {})}
                for pocion in dato('pociones')]
     return _LIBRO % (parches.json_compacto(recetas), parches.json_compacto(dato('cuentos')))

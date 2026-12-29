@@ -17,6 +17,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 A_LA_VEZ = 3
+HILOS = ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'NUMBA_NUM_THREADS')
 
 # dibujo: (archivo de «dibujos/», función, ancho del original)
 RECETAS = {
@@ -29,6 +30,12 @@ RECETAS = {
     'hoja': ('duelo', 'hoja_dorada', 1600),
     'reverso': ('duelo', 'reverso', 1500),
     'pose-avellana': ('avellana', 'avellana', 1600),
+    'pocion-cuerda': ('frascos_de_tesoro', 'cuerda', 1600),
+    'pocion-nido': ('frascos_de_tesoro', 'nido', 1600),
+    'pocion-bano': ('frascos_de_mar', 'bano', 1600),
+    'pocion-trueque': ('frascos_de_mar', 'trueque', 1800),
+    'pocion-ofrenda': ('frascos_de_ofrenda', 'ofrenda', 1600),
+    'pocion-marchante': ('frascos_de_ofrenda', 'marchante', 1600),
 }
 # lugar: (modelo de «escenas/», ancho del original, muestras de luz); su pincel es «<modelo>_acabado»
 LUGARES = {'estadio': ('estadio', 2688, 26)}
@@ -53,6 +60,7 @@ def pinta(dibujo: str, salida: str, ancho: int | None = None) -> str:
     if dibujo.startswith(CONSTELACION):
         importlib.import_module('constelaciones').constelacion(dibujo.removeprefix(CONSTELACION), ancho or ANCHO_DE_CONSTELACION).guarda(salida)
         return dibujo
+    importlib.import_module('cv2').setNumThreads(1)
     archivo, funcion, grande = RECETAS[dibujo]
     getattr(importlib.import_module(archivo), funcion)(ancho or grande).guarda(salida)
     return dibujo
@@ -67,6 +75,7 @@ def main() -> None:
     argumentos.add_argument('--ancho', type=int, help='ancho en puntos (por omisión, el del original)')
     opciones = argumentos.parse_args()
     os.makedirs(opciones.arte, exist_ok=True)
+    os.environ.update(dict.fromkeys(HILOS, '1'))        # cada dibujo con su procesador: si se los pelean, tarda diez veces más
     with ProcessPoolExecutor(min(A_LA_VEZ, len(opciones.dibujos))) as taller:
         pedidos = [
             taller.submit(pinta, dibujo, os.path.join(opciones.arte, originales[dibujo]['original']), opciones.ancho) for dibujo in opciones.dibujos

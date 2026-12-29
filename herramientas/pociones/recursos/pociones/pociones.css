@@ -203,7 +203,8 @@ button.po-lomo.cerrado{background:#6b6272}
 button.po-lugar{display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:end;min-width:0;padding:0;background:none;border:0;border-radius:0;color:var(--po-crema);text-align:center}
 button.po-lugar:hover{background:#ffffff14;color:#fff}
 button.po-lugar:focus-visible{outline:3px solid #ffd23f;outline-offset:-1px}
-.po-lugar .po-frasco{width:100%;max-width:84px;height:auto;aspect-ratio:1;filter:drop-shadow(0 4px 3px #000a)}
+/* También la botella acostada se apoya en la tabla. */
+.po-lugar .po-frasco{width:100%;max-width:84px;height:auto;aspect-ratio:1;object-position:bottom;filter:drop-shadow(0 4px 3px #000a)}
 .de-elixires .po-lugar .po-frasco{max-width:110px}
 .po-lugar .po-frasco.velado{filter:brightness(0) invert(.72) sepia(.5) opacity(.42)}
 /* El frasco se para en la tabla, y abajo va su etiqueta. */

@@ -25,4 +25,4 @@ export const ABRE = {
  "p6": "2027-01-18"
 };
 
-export const NUEVO = {"v": "29.3", "f": "2026-12-29", "t": "La Copa estrena estadio, trofeos y cartas"};
+export const NUEVO = {"v": "29.4", "f": "2026-12-29", "t": "El cielo tiene dibujos nuevos, y el Gran Árbol también"};

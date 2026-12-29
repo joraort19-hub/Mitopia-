@@ -14,7 +14,9 @@ sys.path.insert(0, str(AQUI.parents[1] / 'centro' / 'pruebas'))
 
 from escenario import PASA_UN_MINUTO, Dispositivo, Escenario, captura, corre, dice, en_la_pestana, revisa  # noqa: E402  (va después de poner la ruta)
 
-PENDIENTES = json.loads((AQUI.parent / 'datos' / 'pendientes.json').read_text('utf8'))
+# Una lista propia: la de verdad cambia cada vez que un dibujo entra al sitio.
+LISTA = (AQUI / 'lista_de_ejemplo.json').read_text('utf8')
+PENDIENTES = json.loads(LISTA)
 CUANTAS = sum(len(grupo['piezas']) for grupo in PENDIENTES)
 VENTANA = '.ta-ventana'
 MORADO, NARANJA = (106, 70, 185, 255), (240, 140, 40, 255)
@@ -185,6 +187,7 @@ async def recorrido(e: Escenario) -> None:
     await e.nube.crea_la_cuenta(luna, 'Luna', 'pompon', 'Copo')
     jrov = await e.entra_jrov()
     jrov.escenario = e
+    await jrov.contexto.route('**/mando-arte.json*', lambda peticion: peticion.fulfill(body=LISTA, content_type='application/json'))
     await en_la_pestana(jrov, 'arte')
     with tempfile.TemporaryDirectory() as carpeta:
         archivo = dibujos(pathlib.Path(carpeta))

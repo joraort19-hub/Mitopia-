@@ -1,5 +1,5 @@
 {
- "version": "29.3",
+ "version": "29.4",
  "noticias_en_la_portada": 3,
- "al_manifiesto": ["img/duelo/*.webp"]
+ "al_manifiesto": ["img/duelo/*.webp", "img/mirador/*.webp", "img/cartas/*.webp", "img/clima/*.webp", "img/farolito.webp"]
 }
