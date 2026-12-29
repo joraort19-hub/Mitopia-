@@ -8,6 +8,7 @@ import { porDoble } from '../economia/libro.js';
 import { medidorCuentas, topeDelDia } from '../economia/medidor.js';
 import { surtido } from '../economia/surtido.js';
 import { ponLaBarraAlDia } from '../marco/barra.js';
+import { seAcomodaSola } from '../marco/posicion.js';
 import { VIAJES } from '../mitpet/expediciones.js';
 import { cualMitpet } from '../mitpet/fichas.js';
 import { imagenDe, pintaLosRetratos } from '../mitpet/retrato.js';
@@ -267,6 +268,7 @@ export function tesoros(elPaisaje) {
       paginaDeTierra: paginaDeTierra,
       /* ¿Pidió en su equipo que las cosas no se muevan? */
       quieto: sinMovimiento,
+      seAcomodaSola: seAcomodaSola,
       pociones: puertaDeLasPociones,
       copa: puertaDeLaCopa,
       /* las copas ganadas, que también son cartas del Duelo */

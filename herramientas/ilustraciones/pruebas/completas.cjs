@@ -121,6 +121,7 @@ async function mide() {
   const anota = (nodo, dibujo, caja, fuente, deforma = 1) => {
     const estilo = getComputedStyle(nodo);
     if (caja.width < 18 || caja.height < 18 || estilo.visibility === 'hidden' || +estilo.opacity === 0) return;
+    if (!nodo.checkVisibility()) return;                   // lo guardado en un «Ver los anteriores» cerrado tiene caja, pero no se ve
     const hueco = ventana(nodo, caja);
     if (hueco.y1 - hueco.y0 < 4 || hueco.x1 - hueco.x0 < 4) return;
     const falta = {

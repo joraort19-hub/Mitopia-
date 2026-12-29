@@ -378,6 +378,7 @@
     const pedida = portal.consulta.get('poc') || '';
     pintaEstado();
     if (alacena.pendiente()) {
+      portal.seAcomodaSola();                  // si no, al recargar el portal la regresaría a media bajada
       pintaCuadernos();
       remueve();
     } else if (alacena.receta(pedida) && (alacena.laConoce(pedida) || alacena.abierto(alacena.receta(pedida).clase))) {

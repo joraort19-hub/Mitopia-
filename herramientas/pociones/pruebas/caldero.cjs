@@ -76,7 +76,8 @@ corre('el caldero', async (navegador, pantalla) => {
   assert.equal(suya.clasico.pociones.aguas.cempasuchil.n, 0);
   await pagina.waitForTimeout(700);
   await seDetiene(pagina);                                 // la página baja sola hasta el caldero, y con la máquina ocupada tarda más
-  await pagina.reload();
+  await pagina.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await pagina.reload();                                   // aunque se haya quedado abajo, vuelve a la olla
   await momento(pagina, 'remover');
 
   // Con el botón presionado, el cucharón gira solo; se suelta cuando la barra entra a su punto.
