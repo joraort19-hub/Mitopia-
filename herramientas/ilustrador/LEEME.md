@@ -5,23 +5,34 @@ de componer. Nació en la v29.3 con las piezas de la Copa del Gran Árbol y sirv
 
 ## Cómo se pinta
 
-| Paso | Qué hace | Dónde |
-|---|---|---|
-| 1. Modelar | La pieza se construye con volumen: madera, metal, cristal, hojas y pasto, cada uno con su material | `dibujos/<pieza>.py`, con `estudio/comun.py` y `estudio/bosque.py` |
-| 2. Iluminar | Luz cálida arriba a la izquierda y rebote violeta por detrás, como en los dibujos de JROV | igual |
-| 3. Pasar el pincel | La foto se vuelve pintura: manchas con dirección, cerdas y sombras hacia el violeta | `estudio/acabado.py`, desde `dibujos/*_acabado.py` |
-| 4. Entintar | La línea sale de una segunda foto que solo guarda formas y profundidad: queda limpia aunque haya vidrio o pelo | `tinta` y `silueta`, en `acabado.py` |
+Todo sale de `estudio/`, un taller de dibujo escrito para esto. Cada forma sigue los mismos cinco pasos:
 
-Las criaturas van por otro camino (`estudio/personaje.py`): se calca el dibujo de JROV, cada parte se infla como un cojín para que la
-luz le dé vuelta y el pelo se pinta mechón por mechón siguiendo el cuerpo.
+| Paso | Qué hace |
+|---|---|
+| 1. Trazo | Una curva suave por unos cuantos puntos; hace esquina solo donde se le pide |
+| 2. Volumen | La forma sabe hacia dónde mira cada parte: inflada, plana con canto, tubo o torneada |
+| 3. Luz | Viene de arriba a la izquierda y cae en pocos valores limpios, de la sombra a la luz de su materia (`MATERIAS`) |
+| 4. Sombra propia | Cada parte oscurece un poco lo que tiene debajo: así se nota que se tocan |
+| 5. Tinta | Línea café, más gruesa del lado de la sombra y afilada en las puntas |
+
+| Archivo | Para qué |
+|---|---|
+| `estudio/lamina.py` | La mesa de dibujo: colores, curvas, materias y la clase `Lamina` |
+| `estudio/naturaleza.py` | Hojas, ramas, corteza, musgo, piedras y pasto |
+| `estudio/orfebre.py` | Piezas torneadas, gemas, grabado, filigrana, cordones y tubos que se cruzan de verdad |
+| `estudio/bosque.py` | Follaje hoja por hoja, helechos, flores, enredaderas y bruma |
+| `estudio/volumen.py` | Muebles y objetos en el espacio, vistos por una cámara: cada pieza tapa a la que tiene detrás |
+
+Una criatura que JROV ya dibujó se calca de su original (`dibujos/avellana.py`) y desde ahí se le cambia la pose.
 
 ## Cómo se usa
 
-Necesita Python 3.13 con `estudio/requirements.txt` (Blender va incluido, sin ventana). Pintar en grande tarda de uno a siete minutos por pieza.
+Necesita Python 3.13 con `estudio/requirements.txt`. Una pieza en grande tarda unos 15 segundos y el Estadio, cerca de un minuto.
 
 ```
-<ese python> herramientas/ilustrador/pinta.py corona --arte <carpeta> --boceto     # chico y en segundos, para la composición
-<ese python> herramientas/ilustrador/pinta.py corona --arte <carpeta>              # el original en grande
+<ese python> herramientas/ilustrador/pinta.py corona --arte <carpeta> --ancho 500     # boceto, para la composición
+<ese python> herramientas/ilustrador/pinta.py corona --arte <carpeta>                 # el original en grande
+<ese python> herramientas/ilustrador/mide.py --arte <carpeta>                         # margen, centro, piezas sueltas, luz, color y línea
 python3 -I herramientas/ilustrador/aplica.py dibujos --arte <carpeta> [--solo corona]
 ```
 
@@ -30,8 +41,8 @@ Los originales no se guardan en el repositorio: se vuelven a pintar iguales. `da
 ## Para sumar un dibujo
 
 1. Lee su ficha y mira tres dibujos de JROV de la misma familia. Lo que él ya dibujó se respeta: no se inventa otra versión.
-2. Modélalo en `dibujos/`, saca bocetos hasta que la silueta se entienda a 64 píxeles y pinta en grande.
-3. Míralo al 100 % junto a los suyos. Si no llega a su nivel, no entra.
+2. Dibújalo en `dibujos/`, saca bocetos hasta que la silueta se entienda a 64 píxeles y pinta en grande.
+3. Míralo al 100 %, unión por unión, junto a los suyos. Si no llega a su nivel, no entra.
 4. Su receta va en `pinta.py`, su destino en `datos/dibujos.json`, y su pieza sale de `../taller/datos/pendientes.json`
    (después, el paso `mando` del taller).
 5. Una pose de Los Diez se enciende con `"pose": true` en `../copa/datos/combatientes.json` y se llama `img/duelo/pose-<clave>.webp`.
@@ -40,6 +51,7 @@ Los originales no se guardan en el repositorio: se vuelven a pintar iguales. `da
 
 ```
 python3 -I aplica.py dibujos --arte <carpeta>
+python3 -I aplica.py nitidez
 python3 -I ../copa/aplica.py modulos
 python3 -I ../tesoros/aplica.py modulos
 (cd ../portal && npm run arma)
@@ -56,9 +68,13 @@ node ../ilustraciones/pruebas/completas.cjs          # que nada salga cortado, e
 
 ## Lo que ya sabemos
 
-- Muy bien: objetos, frascos, trofeos, madera, metal, cristal, hojas y telas.
-- Bien, de uno en uno: lugares (vigilar que las plantas no se vean de plástico) y criaturas que JROV ya dibujó.
-- Sin probar: alas, capas de tela larga y comida.
-- La línea nunca se saca del color: con vidrio o pelo sale sucia. Siempre de la segunda foto (`foto_lineas`).
-- El oro necesita `metal` entre .7 y .8. Con 1.0 refleja el fondo y sale café.
-- Las gemas, sin capa de barniz: con ella reflejan el estudio y pierden el color.
+- **Nada flota y nada atraviesa** (regla de JROV, 29 de diciembre): toda hoja sale de una rama, toda rama de otra más gruesa, y lo
+  que cuelga se amarra de algo. Un brazo y su mano son una sola forma (`miembro`), no dos encimadas.
+- Lo que nace de otra cosa se pinta antes que ella, para que la de adelante tape el arranque. Si va encima, se funde con `nace`.
+- La rama se adelgaza hasta ser el rabo de su última hoja (`ramita`): sin escalón.
+- Las tres copas usan la misma escala y el mismo centro (`FAMILIA`).
+- Si un mueble se ve desde varios lados, va en `volumen.py`: las once sillas del Estadio son la misma, girada.
+- En una escena, la luz se pone en dos pasadas (`aire`): una sobre el piso, con las manchas de sol, y otra suave sobre todo.
+- Una línea del mismo grueso en una punta delgada la vuelve un borrón: la tinta se adelgaza con la forma.
+- Muy bien: objetos, frascos, trofeos, madera, metal, cristal, hojas, telas, muebles y lugares.
+- Bien, de una en una: criaturas que JROV ya dibujó. Sin probar: alas, capas largas y comida.

@@ -1,255 +1,311 @@
-"""Avellana en pose: abraza su montón de avellanas y esconde una carta a la espalda."""
-import sys
+"""Avellana en pose de duelo: abraza su montón de avellanas y esconde una carta a la espalda.
 
-from personaje import *
+El trazo se calcó de su dibujo original (1400 puntos de ancho); aquí se corre 60 para dejar aire."""
+import cv2
+import numpy as np
 
-X, Y = 150, 128                         # el dibujo original se calca en sus propias coordenadas
-T = lambda d: trazo(d, X, Y)
-O = lambda cx, cy, rx, ry, g=0: ovalo(cx + X, cy + Y, rx, ry, g)
-G = lambda *g: [(x + X, y + Y, a) for x, y, a in g]
-MIEL = ((0, '#96551a'), (.22, '#c17f28'), (.45, '#e2a636'), (.74, '#f2bf47'), (1, '#fbdc78'))
-MIEL_HONDA = ((0, '#834616'), (.25, '#ac6b22'), (.55, '#d29433'), (1, '#efbd4a'))
-CREMA = ((0, '#b98f5a'), (.22, '#dcbc83'), (.45, '#f3dba0'), (.72, '#fbe8b4'), (1, '#fff5d4'))
-L = Lienzo(5)
+from lamina import Lamina, Materia, Zona, caja, curva, densa, elipse, gira, hexa, materia, normales, paso, plano, rampa
+from duelo import reverso
 
-# ---------------------------------------------------------------- cola
-COLA = 'M672 1000 C705 940 700 850 690 775 C668 700 640 620 632 530 C626 430 660 330 735 270 C775 238 825 222 884 218 L862 236 C930 222 1010 236 1088 290 L1052 288 C1118 340 1160 410 1156 490 C1152 550 1130 590 1098 618 L1100 580 C1070 612 1015 622 985 604 C950 592 940 560 946 545 C940 620 952 680 958 742 L988 712 C992 800 966 876 906 932 L934 912 C880 985 800 1030 700 1024 Z'
-m, t, _ = L.parte(T(COLA), MIEL, .9)
-FLUJO = G((690, 960, -110), (680, 800, -100), (660, 620, -98), (670, 460, -80), (740, 330, -55), (850, 260, -15), (980, 270, 20), (1090, 360, 60), (1130, 480, 95), (1090, 590, 130), (900, 900, -75), (930, 760, -90), (900, 640, -92), (880, 520, -75), (940, 430, -35), (1030, 420, 25))
-hondo = mancha(T('M640 1040 C640 900 660 760 700 660 C720 760 740 800 760 720 C780 820 800 830 830 740 C850 840 860 860 880 780 C870 900 800 1000 700 1040 Z'), 14)
-L.pinta(hondo * m, hexa('#b9742a'), .92)
-L.pelo(m, FLUJO, 930, 90, 10.1, '#fbe28a', 0.32)
-L.pelo(m, FLUJO, 682, 85, 9.0, '#c98a2e', 0.30)
-franja = mancha(T('M664 1040 C760 1000 850 900 870 770 C880 650 840 560 880 480 C920 400 1010 372 1080 420 C1130 455 1160 500 1160 560 L1100 640 L980 620 L940 560 L960 740 L1000 700 L980 860 L900 990 Z'), 5)
-L.pinta(franja * m, escala_color(t, *CREMA))
-L.pelo(m, FLUJO, 434, 73, 10.1, '#fff4cf', 0.44, franja)
-borde = np.clip(1 - np.abs(cv2.GaussianBlur(franja, (0, 0), 10) - .5) * 3, 0, 1)
-L.pelo(m, FLUJO, 322, 78, 14.6, '#f2c452', 0.68, borde * (1 - franja * .4))
-L.pelo(m, FLUJO, 260, 73, 13.4, '#fdeec0', 0.68, borde)
-tostado = mancha(T('M700 1040 C800 1010 890 920 905 780 C915 690 880 600 905 520 C935 450 1010 425 1065 465 C1110 500 1120 560 1095 640 L960 640 L940 560 L965 760 L1000 700 L980 880 L880 1000 Z'), 8)
-L.multiplica(tostado * m * .62, '#c9a06c')
-L.pelo(m, FLUJO, 260, 63, 9.0, '#a87a45', 0.28, tostado)
-L.aclara(mancha(T('M690 520 C690 420 740 330 830 290 C780 360 745 430 740 540 C725 560 700 560 690 520 Z'), 13) * m * .34, '#fff0a8')
-L.linea(T('M946 548 C948 505 985 470 1048 482'), 8.5)
-for d in ('M828 262 L800 300', 'M850 268 L835 292', 'M906 932 L880 950', 'M958 742 L962 770'):
-    L.linea(T(d), 6)
-
-# ---------------------------------------------------------------- la carta que esconde
-cx, cy, g = 846 + X, 668 + Y, np.radians(15)
-R = np.array([[np.cos(g), -np.sin(g)], [np.sin(g), np.cos(g)]])
-carta = lambda p: (np.asarray(p, float) @ R.T) + [cx, cy]
+D = np.array([62, 78])
+LINEA = 11.5
 
 
-def redondeada(w, h, r, n=8):
-    p = []
-    for sx, sy, a0 in ((1, -1, -90), (1, 1, 0), (-1, 1, 90), (-1, -1, 180)):
-        for a in np.radians(np.linspace(a0, a0 + 90, n)):
-            p.append((sx * (w - r) + r * np.cos(a), sy * (h - r) + r * np.sin(a)))
-    return p
+def c(p, cerrada=True, n=14, picos=()):
+    return curva(np.array(p, float) + D, cerrada, n, picos)
 
 
-mc = L.parte(carta(redondeada(82, 118, 16)), ((0, '#d9b45c'), (1, '#fff3c9')), .15, 9)[0]
-v = mancha(carta(redondeada(71, 107, 11)))
-yy, xx = np.mgrid[0:N, 0:N].astype(np.float32) / E
-u, w = (xx - cx) * np.cos(g) + (yy - cy) * np.sin(g), -(xx - cx) * np.sin(g) + (yy - cy) * np.cos(g)
-verde = escala_color(np.clip(.62 - w / 260 - u / 420 + .10 * np.cos((u + w) / 5.5) * np.cos((u - w) / 5.5), 0, 1), (0, '#0f3a30'), (.5, '#1f6b4a'), (1, '#4fae6c'))
-L.pinta(v, verde)
-ORO = '#f6c64a'
-def filete(p, grueso, color=ORO):
-    q = np.vstack([p, p[:1]])
-    c = np.zeros((N, N), np.float32)
-    cv2.polylines(c, [np.round(q * E * 16).astype(np.int32)], False, 1.0, max(1, int(grueso * E)), cv2.LINE_AA, 4)
-    L.pinta(c, hexa(color))
-filete(carta(redondeada(62, 98, 7)), 3.2)
-filete(carta(redondeada(56, 92, 5)), 1.3, '#d99a2c')
-for sx in (-1, 1):                          # roleos en las esquinas
-    for sy in (-1, 1):
-        filete(np.vstack([carta([(sx * (52 - 17 * (1 - np.cos(a))), sy * (88 - 17 * np.sin(a))) for a in np.linspace(0, 1.57, 14)])] * 1 + [carta([(sx * 52, sy * 88)])]), 2.2)
-for q in range(12):                         # corona de hojitas
-    a = q / 12 * TAU
-    c, s = np.cos(a), np.sin(a)
-    hojita = trazo('M0 -13 C9 -8 9 5 0 13 C-9 5 -9 -8 0 -13 Z') @ np.array([[np.cos(a + 1.2), np.sin(a + 1.2)], [-np.sin(a + 1.2), np.cos(a + 1.2)]])
-    L.pinta(mancha(carta(hojita + [40 * c, 54 * s])), hexa('#f0b83f'))
-hoja = trazo('M0 -34 C22 -20 26 8 0 34 C-26 8 -22 -20 0 -34 Z')
-L.pinta(mancha(carta(hoja)), escala_color(np.clip(.5 - u / 44, 0, 1), (0, '#e09a28'), (1, '#ffe58c')))
-filete(carta([(0, -28), (0, 40), (0, -28)]), 2.2, '#9a5f14')
-for q in (-12, 2, 16):
-    for s in (-1, 1):
-        filete(carta([(0, q + 6), (s * 13, q - 7), (0, q + 6)]), 1.6, '#9a5f14')
-L.aclara(mancha(carta([(-71, -60), (-71, -107), (30, -107), (-20, 107), (-71, 107)]), 3) * v * .13, '#ffffff')
-
-# ---------------------------------------------------------------- pies y cuerpo
-PIE_L = 'M250 1012 C160 1000 68 1036 66 1078 C66 1112 130 1112 176 1102 C240 1088 300 1078 350 1060 Z'
-m, t, _ = L.parte(T(PIE_L), MIEL_HONDA, 1.0)
-L.pelo(m, G((90, 1070, 185), (300, 1050, 175)), 81, 44, 6.7, '#f8d873', 0.32)
-for d in ('M132 1062 C112 1070 104 1086 106 1104', 'M168 1060 C150 1070 142 1086 144 1106'):
-    L.linea(T(d), 7)
-CUERPO = 'M170 560 C120 640 104 740 116 850 C88 900 92 960 126 990 C184 1044 310 1068 440 1064 C560 1072 662 1042 692 980 C716 900 704 820 670 750 C640 688 580 630 548 540 Z'
-m, t, n = L.parte(T(CUERPO), MIEL, .85)
-FC = G((560, 640, 60), (640, 760, 70), (690, 900, 95), (600, 1030, 140), (420, 700, 95), (300, 900, 95), (130, 900, 95), (150, 700, 100))
-L.pelo(m, FC, 434, 54, 7.8, '#fce48c', 0.34)
-L.pelo(m, FC, 372, 54, 7.8, '#c98b2f', 0.27)
-panza = mancha(T('M196 560 C166 680 160 800 170 880 C186 972 250 1036 340 1052 C400 1062 440 1052 446 1030 C414 960 420 880 452 830 C440 760 420 700 412 640 L420 560 Z'), 4)
-L.pinta(panza * m, escala_color(np.clip(t + .06, 0, 1), *CREMA))
-L.pelo(m, FC, 260, 49, 9.0, '#fff6d6', 0.48, panza)
-b = np.clip(1 - np.abs(cv2.GaussianBlur(panza, (0, 0), 8) - .5) * 3, 0, 1)
-L.pelo(m, FC, 161, 49, 11.2, '#fdeec0', 0.64, b)
-L.multiplica(mancha(T('M170 860 C190 960 260 1030 350 1046 C400 1056 440 1050 446 1030 C420 980 420 940 424 920 C400 1000 260 980 170 860 Z'), 10) * m * .55, '#d9b07a')
-L.multiplica(mancha(T('M150 560 L560 560 C560 640 470 672 360 676 C260 678 180 660 150 620 Z'), 14) * m * .55, '#a9692f')      # sombra de la cabeza
-
-# muslo y pie de cerca
-MUSLO = 'M524 798 C456 814 418 880 422 946 C426 1012 470 1058 548 1064 C640 1066 700 1010 700 912 C696 836 620 776 524 798 Z'
-m, t, _ = L.parte(T(MUSLO), MIEL, 1.0, contorno=T('M536 796 C456 806 418 880 422 946 C425 996 448 1034 488 1052'), junta=9, sombra=.30, tapa=False)
-FM = G((470, 860, -60), (440, 960, 100), (560, 820, 10), (660, 900, 80), (600, 1020, 150), (520, 1040, 150))
-L.pelo(m, FM, 260, 51, 7.8, '#fde790', 0.36)
-L.pelo(m, FM, 211, 51, 7.8, '#c98b2f', 0.26)
-L.aclara(mancha(T('M470 900 C480 850 520 824 566 826 C530 850 505 880 496 930 C486 940 470 930 470 900 Z'), 11) * m * .40, '#fff3b0')
-PIE_R = 'M478 1062 C424 1058 406 1096 414 1126 C424 1154 482 1162 524 1150 C576 1136 612 1104 634 1070 C606 1056 530 1054 478 1062 Z'
-m, t, _ = L.parte(T(PIE_R), MIEL, 1.1)
-L.pelo(m, G((430, 1110, 190), (600, 1080, 165)), 93, 41, 6.7, '#fde790', 0.36)
-for d in ('M470 1088 C452 1098 444 1116 448 1140', 'M506 1090 C490 1102 484 1122 488 1148'):
-    L.linea(T(d), 7)
-
-# ---------------------------------------------------------------- brazo que esconde la carta
-BRAZO_R = 'M462 700 C452 640 500 606 552 620 C620 640 676 694 722 742 C742 728 776 726 798 742 C822 760 822 800 798 818 C768 838 720 838 672 818 C600 796 486 796 462 700 Z'
-m, t, _ = L.parte(T(BRAZO_R), MIEL, 1.0, contorno=T('M540 618 C620 640 676 694 722 742 C742 728 776 726 798 742 C822 760 822 800 798 818 C768 838 720 838 672 818 C606 798 520 792 480 736'), junta=9, sombra=.40)
-FB = G((520, 660, 35), (640, 730, 42), (760, 780, 10), (560, 770, 25))
-L.pelo(m, FB, 223, 49, 7.8, '#fde790', 0.36)
-L.pelo(m, FB, 186, 49, 7.8, '#c98b2f', 0.27)
-for d in ('M806 756 C786 752 768 758 758 768', 'M816 782 C794 776 774 780 764 790', 'M804 810 C786 802 772 804 762 812'):
-    L.linea(T(d), 6.5)
-
-# ---------------------------------------------------------------- el montón de avellanas
-NUEZ = ((0, '#4a1f0c'), (.22, '#7d3a16'), (.48, '#b0602a'), (.75, '#d68a45'), (1, '#f2b873'))
-CASCO = ((0, '#8a6338'), (.3, '#c09a62'), (.65, '#e6c993'), (1, '#fbeac4'))
+def pelitos(L, z, lineas, color, grueso=9, opaco=.6):
+    """Mechones: pinceladas cortas y afiladas, del mismo rumbo que el pelo."""
+    for p in lineas:
+        q = L.linea(c(p, False), grueso, punta=(.5, .6), minimo=.05)
+        q.m = cv2.GaussianBlur(q.m, (0, 0), 1.1 * L.e)
+        L.pon(q, color, opaco, dentro=z)
 
 
-def avellana(x, y, r, giro):
-    """Una avellana: cuerpo con punta, vetas y su base clara."""
+def mancha_suave(L, z, puntos, color, opaco, suave, modo='normal', picos=()):
+    q = L.mancha(c(puntos, picos=picos), margen=suave * 3 * L.e + 4)
+    q.m = cv2.GaussianBlur(q.m, (0, 0), suave * L.e)
+    L.pon(q, hexa(color), opaco, dentro=z, modo=modo)
+
+
+def avellana_(L, x, y, r, giro, semilla=1):
+    """Una avellana: cáscara con punta, vetas y su base clara."""
+    p0 = np.array([x, y]) + D
+    f = lambda p: gira(np.array(p, float) * r, giro) + p0
+    cuerpo = f(
+        curva([(0, -1.16), (.20, -.98), (.66, -.72), (.98, -.18), (.90, .40), (.52, .86), (0, 1.0), (-.52, .86), (-.90, .40), (-.98, -.18),
+               (-.66, -.72), (-.20, -.98)],
+              True,
+              8,
+              picos=(0, )))
+    z = L.mancha(cuerpo)
+    L.sombra(z, 5, 9, 7, .55)
+    N = L.infla(z, 1.0)
+    L.pinta(z, N, 'nuez', filo=(7, .10, .10))
+    for k in (-.72, -.46, -.18, .12, .42, .70):
+        a = np.linspace(-1.25, .55, 16)
+        q = f(np.stack([k * np.cos(a * .95), a * .92], 1))
+        L.tinta(q, 3.4, '#5f2a10', punta=(.6, .3), dentro=z, opaco=.55)
+        L.tinta(q + [3, 1.5], 2.6, '#f2bd80', punta=(.6, .3), dentro=z, opaco=.45)
+    base = f(curva([(-1.05, .34), (-.5, .22), (0, .19), (.5, .22), (1.05, .34), (.8, 1.1), (-.8, 1.1)], True, 8))
+    zb = L.mancha(base)
+    zb.m = L.cruce(zb, z)
+    L.pinta(zb, L.recorta(z, N, zb), 'casco')
+    g = np.random.default_rng(semilla)
+    for _ in range(16):
+        q = f([(g.uniform(-.65, .65), g.uniform(.38, .84))])[0]
+        L.pon(L.mancha(elipse(*q, 2.4, 1.9, n=10)), '#a37a45', .65, dentro=zb)
+    L.tinta(f(curva([(-1.02, .35), (-.5, .23), (0, .20), (.5, .23), (1.02, .35)], n=8)), 5, materia('nuez').tinta, punta=(.1, .1), dentro=z)
+    L.tinta(cuerpo, LINEA * .78, materia('nuez').tinta, cerrada=True, vivo=.45)
+
+
+def miembro(L, eje, anchos, mano, mat, tinta=LINEA, sombra=(5, 11, 9, .5), filo=(12, .06, .10), nace=0.0):
+    """Brazo y mano de una sola pieza: un volumen y un contorno. Con `nace`, el hombro se funde con el cuerpo."""
+    eje = densa(eje, cada=3)
+    w = np.interp(np.linspace(0, 1, len(eje)), np.linspace(0, 1, len(anchos)), anchos) / 2
+    n = normales(eje)
+    brazo = np.concatenate([eje + n * w[:, None], (eje - n * w[:, None])[::-1]])
+    z = L.mancha(brazo, mano, elipse(*eje[0], w[0], n=40))
+    lineas, N = L.orilla(z), L.infla(z, .9)
+
+    def sale(q):
+        return paso(nace * .15, nace, L.tubo(q, eje, anchos)[1]) if nace else 1
+
+    z.m = z.m * sale(z)
+    L.sombra(z, *sombra)
+    L.pinta(z, N, mat, filo=filo)
+    for p in lineas:
+        q = L.linea(p, tinta, cerrada=True, vivo=.42)
+        q.m = q.m * sale(q)
+        L.pon(q, materia(mat).tinta)
+    return z
+
+
+def carta(L, x, y, ancho, giro):
+    """La carta lleva el reverso de verdad, el mismo que se ve en los duelos."""
+    r = reverso(700).imagen().astype(np.float32) / 255
+    alto = ancho * r.shape[0] / r.shape[1]
+    p0 = np.array([x, y]) + D
+    borde_ = gira(caja(-ancho / 2, -alto / 2, ancho, alto, ancho * .10), giro) + p0
+    z = L.mancha(borde_)
+    L.sombra(z, 8, 12, 10, .5)
+    k = ancho * L.e / r.shape[1]
     g = np.radians(giro)
-    M = np.array([[np.cos(g), -np.sin(g)], [np.sin(g), np.cos(g)]])
-    f = lambda p: np.asarray(p, float) * r @ M.T + [x + X, y + Y]
-    cuerpo = f(trazo('M0 -1.14 C.16 -1.0 .40 -.92 .62 -.72 C.98 -.40 1.02 .22 .78 .58 C.56 .90 .26 .98 0 .98 C-.26 .98 -.56 .90 -.78 .58 C-1.02 .22 -.98 -.40 -.62 -.72 C-.40 -.92 -.16 -1.0 0 -1.14 Z'))
-    m, t, _ = L.parte(cuerpo, NUEZ, 1.15, 8, sombra=.55, cae=(5, 9, 8))
-    vetas = np.zeros((N, N), np.float32)
-    for k in np.linspace(-.8, .8, 9):
-        p = f([(k * np.cos(a) * 1.02, -np.sin(a) * 1.02) for a in np.linspace(-1.1, 1.5, 22)])
-        cv2.polylines(vetas, [np.round(p * E * 16).astype(np.int32)], False, 1.0, int(2.2 * E), cv2.LINE_AA, 4)
-    L.multiplica(cv2.GaussianBlur(vetas, (0, 0), 1.2 * E) * m * .42, '#7a3512')
-    base = f(trazo('M-.80 .52 C-.50 .34 .50 .34 .80 .52 C.60 .92 .26 1.0 0 1.0 C-.26 1.0 -.60 .92 -.80 .52 Z'))
-    mb = mancha(base) * m
-    L.pinta(mb, escala_color(t, *CASCO))
-    az = np.random.default_rng(int(x))
-    for _ in range(26):
-        q = f([(az.uniform(-.62, .62), az.uniform(.52, .92))])[0]
-        L.multiplica(mancha(ovalo(*q, 2.6, 2.0)) * mb * .5, '#a5793f')
-    L.linea(f(trazo('M-.80 .52 C-.50 .34 .50 .34 .80 .52')), 5.5, dentro=m)
-    l = np.array([-.42, -.40]) * r
-    L.aclara(mancha(ovalo(x + X + l[0], y + Y + l[1], r * .24, r * .13, -48), 3) * .85, '#fff0d0')
-    L.aclara(mancha(ovalo(x + X + l[0] + r * .30, y + Y + l[1] - r * .20, r * .07, r * .05, -30), 1) * .8, '#fff6e0')
+    R = np.array([[np.cos(g), -np.sin(g)], [np.sin(g), np.cos(g)]]) * k
+    t = p0 * L.e - [z.x0, z.y0] - R @ [r.shape[1] / 2, r.shape[0] / 2]
+    chica = cv2.GaussianBlur(r, (0, 0), max(.42 / k, .1)) if k < .8 else r
+    q = cv2.warpAffine(chica[..., :3],
+                       np.float32(np.column_stack([R, t])), (z.ancho, z.alto),
+                       flags=cv2.INTER_LINEAR,
+                       borderMode=cv2.BORDER_REPLICATE)
+    L.pon(z, q)
+    u = (z.xy[0] - p0[0]) * np.cos(g) + (z.xy[1] - p0[1]) * np.sin(g)
+    L.pon(Zona(L, z.x0, z.y0, (z.m * paso(ancho * .05, -ancho * .5, u)).astype(np.float32)), hexa('#8d6f8f'), .75, modo='multiplica')
+    L.tinta(borde_, LINEA * .8, '#3a2014', cerrada=True, vivo=.4)
+    return z
 
 
-for p in ((62, 770, 58, -58), (392, 742, 58, 62), (120, 690, 60, -28), (330, 684, 60, 30), (226, 662, 64, 4), (52, 846, 52, -96), (400, 826, 56, 98), (166, 764, 66, -14), (290, 770, 66, 20), (228, 846, 66, 178), (120, 850, 58, -150), (340, 858, 58, 150)):
-    avellana(*p)
+def avellana(px=1000):
+    L = Lamina(1500, 1500, px, semilla=77)
+    T = materia('pelo-miel').tinta
+    miel, crema = materia('pelo-miel'), materia('pelo-crema')
 
-# ---------------------------------------------------------------- brazo que abraza
-BRAZO_L = 'M176 612 C120 622 76 676 52 748 C26 824 34 896 88 930 C150 966 262 962 338 944 C362 946 402 938 416 914 C430 886 410 856 380 850 C350 842 318 854 300 868 C240 880 170 876 140 846 C118 818 132 760 158 716 C180 680 196 650 176 612 Z'
-m, t, _ = L.parte(T(BRAZO_L), MIEL, 1.15, sombra=.55)
-FL = G((130, 660, 120), (70, 780, 100), (70, 880, 60), (150, 920, 10), (280, 910, -5), (380, 890, -10))
-L.pelo(m, FL, 260, 51, 7.8, '#fde790', 0.38)
-L.pelo(m, FL, 211, 51, 7.8, '#c98b2f', 0.27)
-L.aclara(mancha(T('M66 800 C76 740 106 690 144 664 C124 710 104 760 98 820 C92 850 66 850 66 800 Z'), 9) * m * .42, '#fff3b0')
-for d in ('M404 872 C384 868 366 872 354 882', 'M418 900 C396 892 374 896 362 906', 'M398 930 C380 920 364 922 352 928'):
-    L.linea(T(d), 6.5)
-for d in ('M44 836 L30 850', 'M56 890 L38 900'):
-    L.linea(T(d), 6, punta=.2)
+    # ---- cola: nace del lomo, por detrás del cuerpo
+    cola = c([(780, 1190), (835, 1010), (834, 890), (792, 760), (766, 650), (766, 540), (800, 432), (862, 350), (946, 290), (1056, 262), (1024, 284),
+              (1130, 274), (1222, 296), (1306, 346), (1268, 350), (1342, 420), (1386, 520), (1386, 620), (1352, 700), (1316, 744), (1322, 690),
+              (1280, 730), (1220, 746), (1164, 728), (1136, 690), (1140, 780), (1150, 890), (1188, 856), (1186, 950), (1160, 1030), (1104, 1108),
+              (1130, 1100), (1062, 1172), (980, 1216), (890, 1232), (800, 1216)],
+             picos=(9, 10, 13, 14, 19, 20, 24, 26, 27, 30, 31))
+    z = L.mancha(cola)
+    N = L.infla(z, .9)
+    L.pinta(z, N, miel, .02, filo=(16, .06, .10))
+    mancha_suave(L,
+                 z, [(800, 1230), (842, 1010), (836, 880), (850, 790), (872, 880), (890, 800), (915, 910), (940, 990), (985, 880), (1005, 800),
+                     (1030, 900), (1058, 930), (1075, 1010), (1040, 1090), (960, 1160), (860, 1190)],
+                 '#b8752a',
+                 .85,
+                 5,
+                 picos=(3, 4, 5, 7, 9, 11))
+    franja = [(820, 1240), (900, 1185), (985, 1140), (1050, 1070), (1078, 980), (1076, 880), (1050, 790), (1030, 700), (1030, 610), (1062, 530),
+              (1120, 480), (1200, 462), (1280, 480), (1336, 530), (1356, 600), (1352, 690), (1310, 780), (1130, 800), (1200, 850), (1200, 960),
+              (1110, 1130), (980, 1240)]
+    zf = L.mancha(c(franja), margen=8 * L.e)
+    zf.m = cv2.GaussianBlur(L.cruce(zf, z), (0, 0), 2.2 * L.e)
+    L.pinta(zf, L.recorta(z, N, zf), crema, .04, filo=None)
+    mancha_suave(L, z, [(850, 1250), (980, 1190), (1080, 1090), (1120, 960), (1112, 840), (1080, 740), (1076, 640), (1110, 560), (1190, 508),
+                        (1270, 520), (1320, 580), (1320, 670), (1310, 780), (1130, 800), (1200, 850), (1200, 960), (1110, 1130), (980, 1250)],
+                 '#c9a36b', .62, 7)
+    pelitos(L, z, [[(842, 560), (850, 480),
+                    (890, 410)], [(884, 540), (896, 470),
+                                  (930, 420)], [(980, 330), (930, 370),
+                                                (900, 420)], [(1060, 316), (990, 350),
+                                                              (950, 400)], [(1010, 440), (1040, 400),
+                                                                            (1090, 372)], [(1190, 330), (1130, 336), (1070, 372)]], '#fff0a4', 20,
+            .60)
+    pelitos(L, z, [[(1280, 400), (1322, 450), (1346, 510)], [(1236, 380), (1290, 410), (1326, 460)], [(806, 560), (806, 640),
+                                                                                                      (828, 720)], [(842, 640), (846, 710),
+                                                                                                                    (866, 770)]], '#d59a35', 20, .40)
+    L.tinta(cola, LINEA, T, cerrada=True, vivo=.38)
+    L.tinta(c([(1137, 700), (1144, 640), (1178, 592), (1222, 570), (1262, 580)], False), LINEA * .85, T, punta=(.05, .5))
+    for p in ([(1030, 282), (1000, 300), (984, 326)], [(1268, 350), (1290, 360), (1312, 380)], [(1150, 892), (1146, 912),
+                                                                                                (1144, 930)], [(1104, 1108), (1084, 1118),
+                                                                                                               (1062, 1120)]):
+        L.tinta(c(p, False), LINEA * .8, T, punta=(.05, .7))
 
-# ---------------------------------------------------------------- orejas
-OREJA_L = 'M96 290 C48 240 40 150 62 92 C82 36 124 2 166 8 C206 18 226 74 226 150 L200 260 Z'
-m, t, _ = L.parte(T(OREJA_L), MIEL, .8)
-L.pinta(mancha(T('M170 60 C206 90 214 150 200 220 L110 270 C100 230 150 200 150 140 C150 110 150 80 170 60 Z'), 7) * m, hexa('#cb8c33'), .75)
-FO = G((80, 200, -100), (90, 80, -65), (160, 30, -10), (200, 120, 80))
-L.pelo(m, FO, 161, 44, 6.7, '#fde790', 0.36)
-L.pelo(m, FO, 124, 44, 6.7, '#b9772a', 0.28)
-OREJA_R = 'M430 230 C436 120 474 48 540 30 C612 14 668 62 682 140 C694 232 652 314 584 328 C540 334 470 300 430 230 Z'
-m, t, _ = L.parte(T(OREJA_R), MIEL, .9)
-L.pelo(m, G((450, 160, -75), (520, 50, -35), (620, 40, 25), (676, 160, 95), (620, 300, 150)), 186, 41, 6.7, '#fde790', 0.36)
-DENTRO = 'M508 250 C500 164 536 92 598 72 C648 66 676 128 670 196 C662 262 626 312 566 314 C534 306 514 282 508 250 Z'
-mr, t, _ = L.parte(T(DENTRO), ((0, '#8f4a48'), (.3, '#c17470'), (.6, '#e79c93'), (1, '#f9c4b6')), .9, 7, sombra=0, luz=(.45, .35, .7))
-L.multiplica(mancha(T('M508 250 C500 164 536 92 598 72 C560 120 545 180 556 300 Z'), 9) * mr * .6, '#b36a68')
-L.pelo(mr, G((540, 200, -75), (640, 160, -80)), 56, 54, 5.6, '#ffd9cc', 0.28)
+    # ---- la carta, entre la espalda y la cola
+    carta(L, 912, 892, 196, 13)
 
-# ---------------------------------------------------------------- cabeza
-CABEZA = 'M96 246 C74 292 62 340 56 392 C46 416 28 432 6 442 L26 448 C16 462 10 478 8 494 L24 492 C16 520 26 548 48 566 C92 616 160 634 236 638 C330 644 430 638 494 610 C548 586 584 552 592 516 L604 520 C604 506 598 494 590 486 L606 464 C590 456 580 444 578 430 C584 380 578 340 558 304 C540 250 500 206 438 174 C404 152 366 146 330 132 C312 118 298 98 290 72 C276 90 280 112 300 130 C262 114 216 118 184 142 C204 142 226 148 240 158 C176 160 122 194 96 246 Z'
-m, t, n = L.parte(T(CABEZA), MIEL, .72, sombra=.45, cae=(6, 20, 16))
-FH = G((330, 200, -100), (200, 200, -120), (120, 300, 110), (60, 420, 120), (60, 540, 60), (230, 380, -92), (480, 260, -30), (540, 360, 60), (570, 470, 70), (500, 580, 160), (300, 600, 180), (420, 220, -60))
-L.pelo(m, FH, 620, 49, 7.8, '#fde790', 0.34)
-L.pelo(m, FH, 496, 49, 7.8, '#cf9434', 0.26)
-CARA = 'M52 420 C62 340 92 270 132 268 C164 276 168 322 166 372 C166 412 178 444 204 456 L216 456 C262 444 304 404 312 350 C318 300 350 264 396 264 C446 270 472 320 474 376 C472 408 468 424 462 440 C506 432 546 446 572 470 C600 500 590 560 500 606 C400 640 180 640 92 596 C40 560 10 500 20 450 Z'
-cara = mancha(T(CARA), 5)
-L.pinta(cara * m, escala_color(np.clip(t + .05, 0, 1), *CREMA))
-L.pelo(m, FH, 384, 41, 9.0, '#fff8dd', 0.48, cara)
-b = np.clip(1 - np.abs(cv2.GaussianBlur(cara, (0, 0), 8) - .5) * 3, 0, 1) * mancha(T('M0 240 L620 240 L620 640 L0 640 Z'))
-L.pelo(m, FH, 260, 41, 10.1, '#fdf0c6', 0.68, b)
-L.pelo(m, FH, 149, 37, 9.0, '#f0c152', 0.48, b * (1 - cara))
-# cachetes llenos: dos globos de luz y su sombra abajo
-for (cx_, cy_, rx, ry) in ((96, 508, 84, 72), (470, 510, 104, 80)):
-    c = mancha(O(cx_, cy_, rx, ry), 12) * m
-    nn, _ = infla(mancha(O(cx_, cy_, rx, ry)), .7)
-    d = np.clip(nn @ (np.array([-.5, -.62, .6]) / 1.0), 0, 1)
-    L.pinta(c * .60, escala_color(np.clip(d + .08, 0, 1), *CREMA))
-    L.pinta(mancha(O(cx_ + (10 if cx_ < 200 else -6), cy_ - 6, rx * .52, ry * .42), 16) * m, hexa('#f59a78'), .42)
-L.aclara(mancha(T('M200 170 C270 150 360 160 420 200 C350 190 270 196 214 222 C190 220 184 186 200 170 Z'), 12) * m * .36, '#fff3b0')
-L.linea(T('M196 186 C216 176 240 172 262 174'), 6)
-L.linea(T('M206 206 C222 196 238 192 252 192'), 5)
-L.linea(T('M404 494 C420 520 422 548 408 574'), 5.5, color='#b5834a')        # pliegue del cachete
-L.linea(T('M150 556 C138 546 132 530 134 516'), 5, color='#b5834a')
-for d in ('M556 214 C536 206 520 214 498 238', 'M556 214 C562 232 552 250 520 272', 'M520 272 C536 266 548 268 556 276'):
-    pass
-MECHON = 'M470 232 C500 236 520 204 548 204 C560 214 552 238 534 250 C546 252 556 262 552 276 C530 266 500 282 470 262 Z'
-m2, _, _ = L.parte(T(MECHON), MIEL, .9, contorno=T('M494 238 C512 224 528 202 548 204 C560 214 552 238 520 268 C536 260 550 264 552 278'), junta=5, sombra=.3, tapa=False, linea=7)
+    # ---- pie de atrás y pierna de atrás
+    pie = c([(330, 1236), (240, 1230), (166, 1238), (108, 1264), (84, 1296), (100, 1322), (152, 1330), (236, 1318), (330, 1298), (410, 1286)])
+    z = L.forma(pie, miel, tinta=LINEA, sombra=None, filo=(10, .04, .08), sube=-.04)
+    for p in ([(172, 1262), (138, 1272), (122, 1294), (126, 1318)], [(212, 1258), (180, 1270), (164, 1292), (166, 1320)]):
+        L.tinta(c(p, False), LINEA * .72, T, punta=(.5, .1))
+    pierna = c([(250, 960), (172, 990), (134, 1052), (128, 1124), (156, 1194), (208, 1234), (300, 1252), (360, 1150)])
+    L.forma(pierna, miel, tinta=LINEA, sombra=(4, 8, 8, .35), filo=(12, .04, .10), sube=-.03)
 
-# ---------------------------------------------------------------- ojos, nariz y boca
-def ojo(cx, cy, rx, ry, giro, parpado):
-    p = O(cx, cy, rx, ry, giro)
-    alto = cy + Y - ry + parpado * ry * 2
-    baja = (p[:, 0] - cx - X) / rx * 8 * (1 if cx > 200 else -1)          # párpado apenas inclinado: mirada pícara
-    p[:, 1] = np.maximum(p[:, 1], alto - baja * .8)
-    m = mancha(p)
-    L.t *= 1 - m
-    v = np.clip((yy - (cy + Y - ry)) / (2 * ry), 0, 1)
-    L.pinta(m, escala_color(v, (0, '#0c0609'), (.45, '#1d1116'), (.75, '#4a3530'), (1, '#8a6a56')))
-    iris = np.clip(1 - np.abs(np.hypot((xx - cx - X) / (rx * .74), (yy - cy - Y - ry * .22) / (ry * .72)) - .82) / .20, 0, 1) * np.clip((v - .48) * 2.4, 0, 1)
-    L.aclara(iris * m * .45, '#e0a566')
-    L.linea(p, 7.5, cerrada=True, color='#2c130b')
-    arriba = p[p[:, 1] < cy + Y - ry * .35]
-    arriba = arriba[np.argsort(arriba[:, 0])]
-    L.linea(arriba, 13, color='#2c130b')
-    for dx, dy, r, f in ((.10, -.34, .33, 1), (-.34, .42, .15, .85), (.36, .30, .08, .7)):
-        L.pinta(mancha(O(cx + dx * rx, cy + dy * ry, r * rx * 1.05, r * rx * 1.22, giro)) * m, (1, 1, 1), f)
+    # ---- pie de adelante: sale de debajo del cuerpo
+    pie = c([(612, 1282), (544, 1290), (500, 1328), (504, 1370), (560, 1390), (630, 1380), (700, 1350), (760, 1310), (800, 1262), (790, 1200),
+             (640, 1230)])
+    L.forma(pie, miel, tinta=LINEA, sombra=None, filo=(10, .05, .08))
+    for p in ([(572, 1314), (540, 1328), (528, 1352), (534, 1380)], [(612, 1312), (584, 1328), (572, 1352), (578, 1386)]):
+        L.tinta(c(p, False), LINEA * .72, T, punta=(.5, .1))
 
+    # ---- cuerpo
+    cuerpo = c([(230, 690), (196, 760), (176, 860), (178, 960), (192, 1060), (222, 1150), (282, 1226), (372, 1276), (470, 1290), (600, 1292),
+                (730, 1284), (806, 1232), (842, 1130), (842, 1030), (814, 932), (768, 846), (704, 758), (650, 676), (440, 640)])
+    z = L.mancha(cuerpo)
+    L.sombra(z, 2, 16, 10, .42)
+    N = L.infla(z, .85)
+    L.pinta(z, N, miel, filo=(18, .02, .10))
+    mancha_suave(L, z, [(700, 720), (790, 850), (850, 1000), (860, 1150), (800, 1290), (700, 1300), (786, 1180), (790, 1040), (750, 900)], '#c98a30',
+                 .55, 14)
+    panza = c([(196, 700), (180, 800), (178, 900), (196, 1040), (226, 1140), (286, 1222), (372, 1270), (470, 1284), (580, 1290), (548, 1220),
+               (520, 1130), (520, 1040), (560, 960), (520, 880), (500, 800), (500, 700)])
+    zp = L.mancha(panza, margen=11 * L.e)
+    zp.m = cv2.GaussianBlur(L.cruce(zp, z), (0, 0), 3 * L.e)
+    L.pinta(zp, L.recorta(z, N, zp), crema, .03, filo=None)
+    mancha_suave(L, z, [(196, 1040), (240, 1130), (320, 1194), (420, 1216), (520, 1200), (560, 1300), (420, 1300), (270, 1240)], '#cfa56b', .60, 9)
+    mancha_suave(L, z, [(170, 700), (640, 690), (610, 760), (480, 800), (330, 806), (210, 780)], '#a9682a', .50, 15)
 
-ojo(126, 384, 37, 61, 3, .07)
-ojo(380, 390, 60, 69, 4, .08)
-for d, w in (('M86 292 C100 268 128 262 154 276', 11), ('M322 258 C350 222 404 214 446 244', 13)):       # cejas: una sube más
-    L.linea(T(d), w, color='#6a3a16')
-NARIZ = 'M166 462 C176 446 236 444 248 462 C250 482 220 502 206 502 C190 500 164 480 166 462 Z'
-mn, _, _ = L.parte(T(NARIZ), ((0, '#7d3b38'), (.35, '#b8655c'), (.7, '#e09586'), (1, '#f7c0ae')), 1.2, 7.5, sombra=.2)
-L.aclara(mancha(O(194, 460, 14, 6, -6), 2) * mn * .9, '#ffffff')
-BOCA = T('M206 524 C226 556 292 560 330 508 C318 566 278 592 238 584 C216 578 206 556 206 524 Z')
-mb = mancha(BOCA)
-L.t *= 1 - mb
-L.pinta(mb, hexa('#6b2320'))
-L.pinta(mancha(O(262, 582, 40, 20, -14), 3) * mb, hexa('#e27a74'))
-DIENTE = T('M196 528 C212 540 232 544 250 540 C254 560 250 580 240 584 C226 590 206 586 198 572 C192 558 192 540 196 528 Z')
-L.linea(T('M206 524 C226 556 292 560 330 508'), 8, punta=.6)
-L.linea(T('M326 514 C318 566 278 592 238 584'), 7)
-md, _, _ = L.parte(DIENTE, ((0, '#c9bfae'), (.4, '#f3ecdc'), (1, '#ffffff')), .8, 6.5, sombra=.3)
-L.linea(T('M223 544 L222 584'), 3, dentro=md, color='#b59a80')
-L.linea(T('M206 500 C206 510 206 518 206 526'), 7, punta=.8)
-L.linea(T('M136 502 C146 544 192 546 206 524'), 8, punta=.4)
-L.linea(T('M318 496 C330 500 340 508 344 520'), 7.5, punta=.3)          # comisura que sube: sonrisa de lado
+    # ---- brazo que esconde la carta: hombro en el pecho, codo en la espalda y mano por detrás
+    mano = c([(800, 966), (806, 926), (846, 914), (884, 926), (904, 962), (902, 1000), (880, 1030), (846, 1038), (812, 1018)])
 
-img, a = L.cierra()
-img = color(img, 1.04, 1.05, sombra=(.02, .0, .03), luz=(.01, .005, -.01))
-guarda(sys.argv[1], img, a)
+    # ---- muslo y pie de adelante
+    muslo = c([(676, 940), (606, 958), (550, 1016), (518, 1100), (520, 1190), (552, 1254), (620, 1296), (720, 1300), (810, 1256), (862, 1160),
+               (860, 1050), (786, 966)])
+    zm = L.mancha(muslo)
+    L.sombra(zm, -7, 5, 12, .38, dentro=z)
+    N = L.infla(zm, .9)
+    zm.m = L.cruce(zm, z)
+    L.pinta(zm, N, miel, .02, filo=None)
+    mancha_suave(L, zm, [(548, 1230), (640, 1240), (736, 1200), (790, 1110), (800, 1010), (870, 1060), (850, 1220), (740, 1320), (590, 1310)],
+                 '#c98a30', .55, 10)
+    mancha_suave(L, zm, [(556, 1100), (580, 1030), (640, 990), (690, 1000), (640, 1040), (606, 1110), (596, 1170), (566, 1160)], '#fff0a8', .55, 12)
+    L.tinta(c([(800, 978), (752, 946), (690, 940), (606, 958), (550, 1016), (518, 1100), (520, 1190), (552, 1254), (606, 1286)], False),
+            LINEA * .92,
+            T,
+            punta=(.35, .06))
+    L.tinta(cuerpo, LINEA, T, cerrada=True, vivo=.38)
+
+    # brazo de atrás: una sola pieza, del hombro a la mano
+    eje = c([(486, 792), (580, 806), (684, 822), (776, 862), (836, 926), (858, 962)], False, 18)
+    miembro(L, eje, [128, 128, 118, 104, 90, 84], mano, miel, sombra=(4, 12, 11, .42), nace=.34)
+    for p in ([(852, 1034), (846, 1010), (852, 988)], [(886, 1020), (872, 1000), (872, 976)]):
+        L.tinta(c(p, False), LINEA * .72, T, punta=(.05, .5))
+
+    # ---- montón de avellanas, apoyado en la panza
+    for i, (x, y, r, g) in enumerate(((214, 846, 60, -42), (430, 838, 60, 40), (322, 812, 64, 6), (170, 918, 54, -80), (470, 922, 56, 74),
+                                      (262, 906, 62, -16), (380, 904, 62, 18), (322, 972, 58, 176), (226, 984, 54, -140), (420, 984, 54, 146))):
+        avellana_(L, x, y, r, g, i + 1)
+
+    # ---- brazo que abraza: hombro, codo y mano
+    mano = c([(366, 958), (396, 936), (424, 930), (454, 940), (478, 972), (472, 1014), (438, 1042), (392, 1048), (352, 1026)])
+    eje = c([(268, 706), (190, 780), (130, 868), (124, 950), (172, 1012), (252, 1036), (334, 1026), (390, 1000)], False, 18)
+    zb = miembro(L, eje, [100, 106, 108, 104, 100, 94, 90, 88], mano, miel)
+    mancha_suave(L, zb, [(112, 960), (164, 1040), (260, 1066), (380, 1040), (400, 1090), (200, 1110), (90, 1040)], '#c98a30', .55, 9)
+    for p in ([(474, 966), (446, 962), (428, 974)], [(478, 994), (448, 990), (428, 1000)], [(462, 1024), (440, 1016), (424, 1022)]):
+        L.tinta(c(p, False), LINEA * .72, T, punta=(.05, .5))
+
+    # ---- orejas
+    oreja = c([(112, 330), (72, 256), (64, 172), (84, 92), (130, 32), (186, 10), (236, 34), (264, 92), (274, 170), (240, 280)])
+    zo = L.forma(oreja, miel, tinta=LINEA, sombra=None, filo=(14, .05, .08))
+    mancha_suave(L, zo, [(236, 30), (196, 84), (170, 160), (120, 214), (92, 262), (120, 340), (260, 300), (300, 160)], '#c98a30', .62, 7)
+    L.tinta(oreja, LINEA, T, cerrada=True, vivo=.38)
+    oreja = c([(520, 230), (544, 152), (590, 82), (650, 40), (716, 34), (780, 78), (816, 160), (818, 262), (784, 342), (732, 386), (676, 394),
+               (600, 340)])
+    zo = L.forma(oreja, miel, tinta=LINEA, sombra=None, filo=(14, .06, .10))
+    hueco = c([(606, 290), (606, 206), (634, 132), (688, 86), (744, 90), (788, 138), (806, 210), (798, 284), (762, 338), (710, 362), (650, 350)])
+    zh = L.mancha(hueco)
+    L.pinta(zh, plano(zh, (.32, .16, 1)), 'rosa', -.04)
+    mancha_suave(L, zh, [(590, 300), (600, 190), (640, 110), (700, 70), (730, 88), (680, 140), (664, 220), (680, 300), (720, 370), (640, 370)],
+                 '#a8616b', .75, 9)
+    L.tinta(hueco, LINEA * .62, T, cerrada=True, vivo=-.3, opaco=.9)
+
+    # ---- cabeza
+    cabeza = c([(100, 306), (136, 244), (188, 200), (288, 190), (220, 172), (264, 150), (306, 140), (372, 158), (336, 92), (384, 112), (424, 148),
+                (520, 184), (596, 250), (650, 326), (682, 404), (694, 486), (722, 552), (698, 562), (706, 628), (676, 632), (640, 684), (566, 722),
+                (480, 742), (390, 752), (292, 748), (196, 726), (108, 682), (52, 624), (44, 608), (16, 604), (40, 566), (8, 548), (34, 518),
+                (66, 474), (78, 400)],
+               picos=(3, 4, 7, 8, 16, 17, 18, 19, 28, 29, 30, 31))
+    z = L.mancha(cabeza)
+    L.sombra(z, 2, 22, 16, .42)
+    N = L.infla(z, .72)
+    L.pinta(z, N, miel, .02, filo=(16, .05, .08))
+    cara = [(10, 560), (62, 498), (88, 420), (112, 350), (156, 318), (194, 346), (208, 420), (204, 490), (200, 552), (250, 578), (318, 552),
+            (340, 476), (368, 398), (420, 338), (484, 318), (544, 348), (578, 420), (580, 500), (570, 536), (630, 556), (650, 600), (640, 690),
+            (540, 740), (380, 770), (200, 740), (90, 690), (30, 630)]
+    zc = L.mancha(c(cara), margen=16 * L.e)
+    zc.m = cv2.GaussianBlur(L.cruce(zc, z), (0, 0), 4.5 * L.e)
+    L.pinta(zc, L.recorta(z, N, zc), crema, .05, filo=None)
+    mancha_suave(L, z, [(206, 746), (330, 716), (470, 704), (580, 660), (650, 590), (690, 500), (740, 560), (720, 660), (600, 760), (400, 790)],
+                 '#cf9f5c', .52, 13)
+    mancha_suave(L, z, [(600, 300), (650, 330), (700, 480), (720, 640), (670, 660), (660, 540), (640, 420)], '#c98a30', .55, 12)
+    for x, y, rx, ry in ((92, 566, 46, 28), (508, 612, 62, 32)):
+        L.brillo(elipse(x + D[0], y + D[1], rx * .7, ry * .7), 13, '#f79a78', .50)
+    pelitos(L, z, [[(300, 210), (352, 220), (400, 250)], [(330, 260), (300, 300), (290, 350)], [(420, 220), (470, 250), (500, 290)]], '#fff0a4', 24,
+            .42)
+    L.tinta(cabeza, LINEA, T, cerrada=True, vivo=.38)
+    # mechón de la oreja, que nace de la cabeza
+    mechon = c([(586, 300), (606, 268), (634, 246), (658, 246), (664, 272), (646, 300), (622, 318), (660, 322), (640, 348), (600, 340)], picos=(6, 7))
+    zt = L.mancha(mechon)
+    N = L.infla(zt, .8)
+    zt.m = (zt.m * paso(2, 28, (zt.xy[0] - D[0] - 595) * .65 - (zt.xy[1] - D[1] - 320) * .76)).astype(np.float32)
+    L.pinta(zt, N, miel, .04, filo=None)
+    L.tinta(c([(588, 296), (606, 268), (634, 246), (658, 246), (664, 272), (646, 300), (622, 318), (662, 322)], False, picos=(6, )),
+            LINEA * .8,
+            T,
+            punta=(.1, .1))
+    for p in ([(240, 238), (268, 218), (306, 210)], [(256, 262), (276, 246), (300, 238)], [(556, 716), (610, 700), (650, 668)]):
+        L.tinta(c(p, False), LINEA * .6, T, punta=(.4, .5), opaco=.9)
+
+    # ---- ojos: negros y brillantes, como los de su dibujo
+    for x, y, rx, ry, g in ((150, 460, 41, 70, 2), (456, 470, 69, 78, 8)):
+        p = elipse(x + D[0], y + D[1], rx, ry, g, n=90)
+        z = L.mancha(p)
+        X, Y = z.xy
+        v = np.clip((Y - y - D[1]) / ry, -1, 1)
+        tabla = rampa(['#120b0d', '#1c1316', '#38292a', '#6e5550', '#a98a78'])
+        t = np.clip(.02 + .74 * paso(.10, .95, v + .10 * np.sin((X - x) / rx * 5)) - .30 * paso(.45, 1, np.abs(X - x - D[0]) / rx), 0, 1)
+        L.pon(z, tabla[(t * 511).astype(int)])
+        L.tinta(p, LINEA * .55, '#1a0f10', cerrada=True, vivo=0)
+        arriba = p[(p[:, 1] < y + D[1] - ry * .30)]
+        arriba = arriba[np.argsort(arriba[:, 0])]
+        L.tinta(arriba, LINEA * .95, '#2a140c', punta=(.3, .3))
+        L.pon(L.mancha(elipse(x + D[0] + rx * .06, y + D[1] - ry * .30, rx * .33, ry * .30, 8)), '#ffffff')
+        L.pon(L.mancha(elipse(x + D[0] - rx * .34, y + D[1] + ry * .42, rx * .15, ry * .12)), '#ffffff', .85)
+    for p, w in (([(98, 356), (134, 340), (176, 350)], 9), ([(400, 326), (460, 290), (530, 304)], 11)):
+        L.tinta(c(p, False), w, '#7a4216', punta=(.35, .45))
+
+    # ---- nariz, boca y diente
+    nariz = c([(202, 562), (222, 546), (262, 543), (294, 560), (282, 586), (250, 602), (220, 588)])
+    L.forma(nariz, 'rosa', tinta=LINEA * .72, sombra=None, filo=(6, .08, .10), sube=-.04)
+    L.pon(L.mancha(elipse(240 + D[0], 558 + D[1], 14, 5.5, -6)), '#fff4ee', .9)
+    diente = c([(220, 644), (246, 640), (298, 656), (292, 684), (264, 698), (234, 690)])
+    L.forma(diente, Materia(['#cfc2ac', '#ece4d4', '#fbf8f0', '#ffffff'], tinta='#552a10'), tinta=LINEA * .62, sombra=None, filo=None, sube=.1)
+    L.tinta(c([(258, 662), (258, 694)], False), LINEA * .36, '#8a6a50', opaco=.7)
+    L.tinta(c([(248, 602), (246, 618), (246, 634)], False), LINEA * .62, T, punta=(.05, .05))
+    L.tinta(c([(166, 604), (182, 638), (214, 650), (246, 634)], False), LINEA * .72, T, punta=(.35, .05))
+    L.tinta(c([(246, 634), (276, 660), (330, 658), (380, 624), (404, 584)], False), LINEA * .78, T, punta=(.05, .35))
+    L.tinta(c([(388, 578), (408, 580), (424, 594)], False), LINEA * .62, T, punta=(.4, .4))
+    return L.encuadra()

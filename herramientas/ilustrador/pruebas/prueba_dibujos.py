@@ -56,6 +56,11 @@ class EnElSitio(unittest.TestCase):
             elif receta['va_a'].startswith('img/duelo/'):
                 self.assertIn(receta['va_a'], todo, nombre)
 
+    def test_ninguno_se_ve_cuadriculado(self):
+        reglas = re.findall(r'([^{}]*)\{[^{}]*image-rendering: ?pixelated', SITIO.lee(SITIO.unico('portal.[0-9a-f]*.css')))
+        for regla in reglas:
+            self.assertNotIn('img[src', regla)
+
     def test_nadie_pide_un_dibujo_que_ya_no_existe(self):
         for patron in FUENTES:
             for archivo in SITIO.archivos(patron):
@@ -71,7 +76,7 @@ class EnElSitio(unittest.TestCase):
 
 class LosPasos(unittest.TestCase):
     def test_cada_dibujo_tiene_como_pintarse(self):
-        self.assertEqual(set(DIBUJOS), {*pinta.RECETAS, *pinta.A_MANO})
+        self.assertEqual(set(DIBUJOS), set(pinta.RECETAS))
 
     def test_del_original_salen_los_tamanos_del_sitio(self):
         with tempfile.TemporaryDirectory() as arte, tempfile.TemporaryDirectory() as raiz:

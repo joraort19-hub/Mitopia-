@@ -1,67 +1,56 @@
 """Pinta un dibujo de principio a fin y deja su original en grande.
 
-    <python con estudio/requirements.txt> herramientas/ilustrador/pinta.py <dibujo>… --arte <carpeta> [--boceto]
+    <python con estudio/requirements.txt> herramientas/ilustrador/pinta.py <dibujo>… --arte <carpeta> [--ancho 600]
 
-Primero se modela con volumen y luz (Blender, sin ventana) y luego se le da el acabado: pincel, tinta y color. ``--boceto``
-sale en segundos, chico y con grano, para revisar la composición antes de pintar en grande.
+Cada dibujo se hace con las piezas de ``estudio/``: contorno, luz por planos, sombra de una parte sobre otra y línea de peso
+variable. ``--ancho`` saca un boceto chico en segundos, para revisar la composición antes de pintar en grande.
 """
 import argparse
+import importlib
 import json
 import os
-import subprocess
 import sys
-import tempfile
+from concurrent.futures import ProcessPoolExecutor
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-DORADO = 'brillo=#ffd873'
+A_LA_VEZ = 3
 
-# dibujo: (modelo y sus señas, ancho, muestras de luz, acabado y sus opciones)
+# dibujo: (archivo de «dibujos/», función, ancho del original)
 RECETAS = {
-    'emblema': (['copa', 'emblema'], 1200, 40, ['pieza_acabado']),
-    'copa-raiz': (['copa', 'copa_raiz'], 1200, 40, ['pieza_acabado']),
-    'copa-rama': (['copa', 'copa_rama'], 1200, 40, ['pieza_acabado']),
-    'copa-estrella': (['copa', 'copa_estrella'], 1200, 40, ['pieza_acabado', DORADO, 'chispas=.6,.13,46;.24,.29,26;.80,.35,30']),
-    'corona': (['copa', 'corona'], 1200, 40, ['pieza_acabado', DORADO, 'chispas=.41,.21,34;.53,.70,40;.865,.30,26']),
-    'banderin': (['copa', 'banderin'], 1200, 40, ['pieza_acabado']),
-    'hoja': (['copa', 'hoja'], 1200, 40, ['pieza_acabado', 'contorno=16']),
-    'reverso': (['copa', 'reverso'], 1200, 40, ['pieza_acabado']),
-    'eclipse': (['eclipse'], 1400, 64, ['eclipse_acabado']),
-    'estadio': (['estadio'], 2688, 26, ['estadio_acabado']),
+    'emblema': ('duelo', 'emblema', 1600),
+    'copa-raiz': ('copas', 'copa_raiz', 1600),
+    'copa-rama': ('copas', 'copa_rama', 1600),
+    'copa-estrella': ('copas', 'copa_estrella', 1600),
+    'corona': ('duelo', 'corona', 1600),
+    'banderin': ('duelo', 'banderin', 1600),
+    'hoja': ('duelo', 'hoja_dorada', 1600),
+    'reverso': ('duelo', 'reverso', 1500),
+    'pose-avellana': ('avellana', 'avellana', 1600),
+    'eclipse': ('eclipse', 'eclipse', 1600),
+    'estadio': ('estadio', 'estadio', 2688),
 }
-A_MANO = {'pose-avellana': 'avellana'}            # las criaturas se pintan directo, sin modelo
-BOCETO = (420, 6)
 
 
-def corre(guion: str, *senas) -> None:
-    camino = os.pathsep.join([os.path.join(AQUI, 'estudio'), os.environ.get('PYTHONPATH', '')])
-    subprocess.run([sys.executable, os.path.join(AQUI, 'dibujos', guion + '.py'), *map(str, senas)], check=True,
-                   env={**os.environ, 'PYTHONPATH': camino})
-
-
-def pinta(dibujo: str, salida: str, boceto: bool) -> None:
-    if dibujo in A_MANO:
-        corre(A_MANO[dibujo], salida)
-        return
-    (modelo, *senas), ancho, muestras, (acabado, *opciones) = RECETAS[dibujo]
-    if boceto:
-        ancho, muestras = BOCETO
-    with tempfile.TemporaryDirectory() as mesa:
-        base = os.path.join(mesa, dibujo)
-        corre(modelo, *senas, base, ancho, muestras)
-        corre(acabado, base, salida, *opciones)
+def pinta(dibujo: str, salida: str, ancho: int | None = None) -> str:
+    sys.path[:0] = [os.path.join(AQUI, 'estudio'), os.path.join(AQUI, 'dibujos')]
+    archivo, funcion, grande = RECETAS[dibujo]
+    getattr(importlib.import_module(archivo), funcion)(ancho or grande).guarda(salida)
+    return dibujo
 
 
 def main() -> None:
     argumentos = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    argumentos.add_argument('dibujos', nargs='+', choices=[*RECETAS, *A_MANO], metavar='dibujo')
+    argumentos.add_argument('dibujos', nargs='+', choices=RECETAS, metavar='dibujo')
     argumentos.add_argument('--arte', required=True, help='carpeta donde quedan los originales')
-    argumentos.add_argument('--boceto', action='store_true')
+    argumentos.add_argument('--ancho', type=int, help='ancho en puntos (por omisión, el del original)')
     opciones = argumentos.parse_args()
     with open(os.path.join(AQUI, 'datos', 'dibujos.json'), encoding='utf-8') as archivo:
         originales = json.load(archivo)
     os.makedirs(opciones.arte, exist_ok=True)
-    for dibujo in opciones.dibujos:
-        pinta(dibujo, os.path.join(opciones.arte, originales[dibujo]['original']), opciones.boceto)
+    with ProcessPoolExecutor(min(A_LA_VEZ, len(opciones.dibujos))) as taller:
+        pedidos = [taller.submit(pinta, dibujo, os.path.join(opciones.arte, originales[dibujo]['original']), opciones.ancho) for dibujo in opciones.dibujos]
+        for pedido in pedidos:
+            print('listo:', pedido.result(), flush=True)
 
 
 if __name__ == '__main__':

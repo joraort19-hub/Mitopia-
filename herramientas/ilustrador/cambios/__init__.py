@@ -8,3 +8,7 @@ _ILUSTRADOR = CarpetaDeVersion(CARPETA)
 
 recurso = _ILUSTRADOR.recurso   # texto de recursos/<nombre>
 dato = _ILUSTRADOR.dato         # contenido de datos/<nombre>.json
+
+
+def sin_opciones(argumentos) -> None:
+    """Para los pasos que no piden nada más que el sitio."""
