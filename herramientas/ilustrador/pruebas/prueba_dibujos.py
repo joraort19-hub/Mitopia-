@@ -26,6 +26,8 @@ class EnElSitio(unittest.TestCase):
         for nombre, receta in SUELTOS.items():
             with self.subTest(nombre), Image.open(SITIO.ruta(receta['va_a'])) as imagen:
                 self.assertEqual(max(imagen.size), receta['lado'])
+                if receta.get('cuadro'):
+                    self.assertEqual(imagen.width, imagen.height)
 
     def test_ningun_dibujo_de_fondo_transparente_toca_la_orilla_de_lleno(self):
         """Uno cortado tiene un lado entero pintado; uno completo solo lo roza con sus puntas."""
@@ -86,7 +88,9 @@ class LosPasos(unittest.TestCase):
             Image.new('RGB', (2688, 1536), '#345').save(os.path.join(arte, DIBUJOS['estadio']['original']))
             dibujos.ejecuta(argparse.Namespace(sitio=raiz, arte=arte, solo=['emblema', 'estadio']))
             with Image.open(os.path.join(raiz, DIBUJOS['emblema']['va_a'])) as imagen:
-                self.assertEqual(imagen.size, (512, 366))
+                self.assertEqual(imagen.size, (512, 512))
+                _, arriba, _, abajo = imagen.getbbox()
+                self.assertAlmostEqual(arriba, 512 - abajo, delta=2, msg='centrado en su cuadro')
             self.assertEqual(sorted(os.listdir(os.path.join(raiz, 'img/duelo'))),
                              ['emblema.webp', *sorted('estadio-%d.%s' % (ancho, tipo) for ancho in (1280, 1920, 640) for tipo in ('avif', 'webp'))])
 

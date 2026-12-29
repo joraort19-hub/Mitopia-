@@ -1,10 +1,13 @@
 """Los dibujos: de su original en grande a los tamaños que usa el sitio.
 
 ``datos/dibujos.json`` tiene un renglón por dibujo: de qué original sale y a dónde va. ``lado`` es lo más que mide el archivo
-del sitio, de alto o de ancho; ``anchos``, en vez de eso, saca una escena en varios anchos, en webp y avif, para que cada
-pantalla baje la que le queda. Los originales los pinta ``pinta.py`` y no se guardan en el repositorio.
+del sitio, de alto o de ancho. Con ``cuadro`` queda centrado en un cuadrado, que es como lo piden las páginas: sin eso, el
+navegador lo estira. ``anchos``, en vez de ``lado``, saca una escena en varios anchos, en webp y avif, para que cada pantalla
+baje la que le queda. Los originales los pinta ``pinta.py`` y no se guardan en el repositorio.
 """
 import os
+
+from PIL import Image
 
 from comun import imagenes
 from comun.sitio import Sitio
@@ -17,12 +20,20 @@ def configura(argumentos) -> None:
     argumentos.add_argument('--solo', nargs='*', help='dibujos por hacer (por omisión, todos)')
 
 
-def _suelto(original: str, ruta: str, lado: int, calidad: int) -> None:
+def _en_cuadro(dibujo: Image.Image) -> Image.Image:
+    lado = max(dibujo.size)
+    cuadro = Image.new('RGBA', (lado, lado), (0, 0, 0, 0))
+    cuadro.paste(dibujo, ((lado - dibujo.width) // 2, (lado - dibujo.height) // 2))
+    return cuadro
+
+
+def _suelto(original: str, ruta: str, lado: int, calidad: int, cuadro: bool) -> None:
     dibujo = imagenes.abre(original, 'RGBA')
     if dibujo.getextrema()[3][0] == 255:          # lleno hasta la orilla
         dibujo = dibujo.convert('RGB')
     else:
         dibujo = imagenes.sin_orilla_transparente(dibujo)
+        dibujo = _en_cuadro(dibujo) if cuadro else dibujo
     imagenes.guarda_webp(imagenes.que_quepa(dibujo, lado), ruta, calidad)
 
 
@@ -42,5 +53,5 @@ def ejecuta(opciones) -> None:
         if 'anchos' in receta:
             _escena(original, ruta, receta['anchos'])
         else:
-            _suelto(original, ruta, receta['lado'], receta.get('calidad', imagenes.CALIDAD_WEBP))
+            _suelto(original, ruta, receta['lado'], receta.get('calidad', imagenes.CALIDAD_WEBP), receta.get('cuadro', False))
     print('dibujos: %d en el sitio (%s)' % (len(pedidos), ', '.join(pedidos)))
