@@ -20,6 +20,7 @@ YA_VENCIO = """localStorage.setItem('mitopia_tema_global', JSON.stringify(
     {t: Date.now(), g: {piel: 'jengibre', modo: 'forzar', hasta: new Date(Date.now() - 1000).toISOString()}}))"""
 MARCADO = '[...document.querySelectorAll(".piel-modal [data-p][aria-pressed=true]")].map(b => b.dataset.p).join()'
 DIBUJOS_ROTOS = 's => Promise.all([...document.querySelectorAll(s + " img")].map(async i => { i.loading = "eager"; await i.decode().catch(() => {}); return i.naturalWidth ? "" : i.src; })).then(r => r.filter(Boolean))'
+CON_SUS_PIEZAS = 'getComputedStyle(document.querySelector("#contenido")).borderImageSource.includes("img/temas/cine/")'
 
 
 async def pintado(aparato: Dispositivo) -> str:
@@ -73,7 +74,7 @@ async def recorrido(e: Escenario) -> None:
     jrov = await e.entra_jrov()
     await en_la_pestana(jrov, 'avisos')
     ofrece = await jrov.pagina.evaluate('[...document.querySelectorAll(".mn-tema-caja [data-tema]")].map(b => b.dataset.tema)')
-    revisa('el Centro de mando ofrece los temas que hay', ofrece == ['bosque', 'aurora', 'real', 'nevada', 'nochebuena', 'jengibre', 'clasico', 'auto'], ofrece)
+    revisa('el Centro de mando ofrece los temas que hay', ofrece == ['bosque', 'aurora', 'real', 'nevada', 'nochebuena', 'jengibre', 'retazos', 'cine', 'maquinitas', 'globos', 'clasico', 'auto'], ofrece)
     revisa('cada uno con su vista', await jrov.pagina.evaluate(DIBUJOS_ROTOS, CAJA) == [])
     revisa('dice cuál se ve cuando no hay tema para todos', await dice(jrov, CAJA + ' .mn-tema-actual', 'no hay tema para todos', '(Bosque dorado)'), await jrov.ve(CAJA + ' .mn-tema-actual'))
     await captura(jrov, 'centro-de-mando')
@@ -90,6 +91,10 @@ async def recorrido(e: Escenario) -> None:
     revisa('Ajustes también avisa del evento', await dice(luna, '#pieles-dyn', 'JROV puso el tema', 'Nochebuena'), await luna.ve('#pieles-dyn'))
     await visita.pagina.evaluate(YA_VENCIO)
     revisa('un evento guardado que ya venció no se aplica', await visita.pagina.evaluate('MITOPIA_TEMAS.puesto()') == PRINCIPAL)
+
+    await pone(jrov, 'cine', 'forzar', '24')
+    await ven(e, 'un tema de piezas para todos', Luna=(luna, 'cine'), visita=(visita, 'cine'))
+    revisa('y llega con sus piezas', await visita.pagina.evaluate(CON_SUS_PIEZAS), await visita.pagina.evaluate(CON_SUS_PIEZAS))
 
     await pone(jrov, 'aurora', 'omision', '0')
     await ven(e, 'solo quien no ha elegido', Luna=(luna, 'aurora'), Sol=(sol, 'real'), visita=(visita, 'aurora'))
