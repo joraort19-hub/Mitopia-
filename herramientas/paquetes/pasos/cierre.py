@@ -5,7 +5,7 @@
     guía de cómo habla Mitopía, y el de la Carta (herramientas/cimientos, paso «revisa»), que se cumplan sus promesas. Si alguno
     encuentra algo, la versión no se cierra y no se escribe nada.
  1. Noticia de la versión (recursos/noticia.html) en noticias.html y en la portada, que conserva las más nuevas. Desde la
-    v27.5, además, El Heraldo queda ordenado (pasos/heraldo.py): la noticia entra a la página de su mes y a novedades.html.
+    v27.5, además, El Heraldo queda ordenado (pasos/heraldo.py): la noticia entra a la página de su mes y a «Qué hay de nuevo».
     Al Gran Árbol le sale un anillo y se abre un tema nuevo (pasos/anillos.py). El Mapa del sitio se vuelve a armar
     (pasos/mapa_del_sitio.py), con la página del mes si es nueva.
  2. El portal: se arma otra vez desde herramientas/portal/src, con la versión nueva en el pie y, si hay dibujos nuevos con
@@ -139,10 +139,10 @@ def cierra(sitio: Sitio, de_la_version: dict, noticia: str, retratos_nuevos: boo
     sitio.cambia('noticias.html', lambda html: pon_la_noticia(html, noticia))
     sitio.cambia('index.html', lambda html: pon_la_noticia(html, noticia, de_la_version['noticias_en_la_portada']))
     al_manifiesto = list(de_la_version['al_manifiesto'])
-    if sitio.existe(heraldo.NOVEDADES):
+    if heraldo.lo_tiene(sitio):
         heraldo.al_dia(sitio)
         al_manifiesto += heraldo.AL_MANIFIESTO
-    if sitio.existe(anillos.PAGINA):
+    if sitio.existe(anillos.ANILLOS):
         print(anillos.dilo(anillos.al_dia(sitio)))
         al_manifiesto += anillos.AL_MANIFIESTO
     if sitio.existe(mapa_del_sitio.PAGINA):

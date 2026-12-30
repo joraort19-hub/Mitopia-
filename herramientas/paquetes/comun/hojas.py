@@ -24,6 +24,7 @@ _ATRIBUTO = re.compile(r'([\w-]+)="([^"]*)"')
 _CUERPO = re.compile(r'<body ([^>]*)>')
 _TITULO = re.compile(r'<title>(.*?)</title>')
 _DE_MITOPIA = ' · Mitopía'
+PONE_LA_HOJA = '<script src="hojas.js"></script>'
 
 
 def tabla() -> dict:
@@ -112,6 +113,13 @@ def cambia_la_hoja(html: str, clave: str, cambio) -> str:
     if hechas != 1:
         raise parches.ParcheNoAplica('la hoja «%s» está %d veces y se esperaba 1' % (clave, hechas))
     return cambiado
+
+
+def sola(html: str, clave: str) -> str:
+    """La página como si solo tuviera esa hoja: sirve de molde para una página que no lleva pestañas."""
+    contenido = hojas_de(html)[clave]
+    html = MAIN.sub(lambda main: '%s\n%s\n%s' % (main.group(1), contenido, main.group(3)), sin_metas(html), count=1)
+    return parches.quita(html, PONE_LA_HOJA + '\n')
 
 
 def plantilla_de(clave: str, contenido: str) -> str:

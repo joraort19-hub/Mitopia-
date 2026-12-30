@@ -28,7 +28,7 @@ from comun.sitio import Sitio
 from pasos import heraldo
 
 CARPETA = 'anillos'
-PAGINA = 'anillos.html'
+PAGINA = 'cuaderno.html'                      # el Cuaderno de misterios, donde está su hoja
 ANILLOS, AGENDA, LUGARES = (CARPETA + '/' + nombre for nombre in ('anillos.js', 'agenda.js', 'lugares.js'))
 AL_MANIFIESTO = (PAGINA, CARPETA + '/*.js', CARPETA + '/*.css', CARPETA + '/misterios/*.js', CARPETA + '/rumores/*.js')
 

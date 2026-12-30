@@ -28,7 +28,6 @@ _GUION = re.compile(r'<script src="([^"]+)"></script>')
 _CUERPO = re.compile(r'<body [^>]*>')
 _TITULO = re.compile(r'<title>.*?</title>\n?')
 _SIN_PORTADA = re.compile(r'<meta name="sin-portada"[^>]*>\n?')
-_PONE_LA_HOJA = '<script src="hojas.js"></script>'
 
 
 def configura(argumentos) -> None:
@@ -130,8 +129,8 @@ def junta(sitio: Sitio, desde: Sitio, pagina: str, tabla: dict) -> int:
     cuerpo = '<body class="%s" data-pagina="%s" data-id="%s">' % (clase, primera_vista.pagina, primera_vista.cuerpo.get('data-id', '') if not tabla.get('sin_portada') else '')
     html = _CUERPO.sub(lambda _: cuerpo, html, count=1)
     html = hojas.MAIN.sub(lambda main: main.group(1) + '\n' + plantillas + main.group(3), html, count=1)
-    if _PONE_LA_HOJA not in html:
-        html = html.replace('</main>\n', '</main>\n%s\n' % _PONE_LA_HOJA, 1)
+    if hojas.PONE_LA_HOJA not in html:
+        html = html.replace('</main>\n', '</main>\n%s\n' % hojas.PONE_LA_HOJA, 1)
 
     estilos = _en_orden([_EXTRAS.findall(molde), *(suelta.estilos for suelta in sueltas.values())])
     guiones = [guion for guion in _en_orden([_GUION.findall(molde), *(suelta.guiones for suelta in sueltas.values())]) if guion not in ('pref.js', 'hojas.js')]
