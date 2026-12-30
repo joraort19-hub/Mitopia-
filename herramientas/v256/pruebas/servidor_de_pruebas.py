@@ -61,6 +61,14 @@ class Servidor:
         return dict(self.raiz('select talento, puntos from %s where jugador = %%s and juego = %%s' % tabla, jugador, juego))
 
     def vacia(self) -> None:
-        """Quita cuentas, marcas y retos: cada prueba arma su propio escenario."""
+        """Quita cuentas, marcas y retos: cada prueba arma su propio escenario, con lo social encendido."""
         self.raiz('truncate public.perfiles, public.admins cascade')
         self.raiz('delete from auth.users')
+        self.enciende_lo_social()
+
+    def enciende_lo_social(self) -> None:
+        """Clubes, trueques, retos y metas salen en pausa de fábrica (v32.0): aquí, como si JROV ya los hubiera encendido."""
+        (hay_centro,), = self.raiz("select to_regclass('public.centro_ajustes') is not null")
+        if hay_centro:                          # una base de antes de la v27.1.2 no tiene Centro de mando
+            self.raiz("""insert into centro_ajustes(clave, valor) values ('apagados', '[]')
+                         on conflict (clave) do update set valor = excluded.valor""")
