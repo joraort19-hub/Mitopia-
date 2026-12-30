@@ -122,3 +122,81 @@ def silueta(rgb, chica, escalas=np.arange(1.0, 1.32, .01), aire=12):
     g = np.zeros(forma, np.float32)
     g[y:y + a.shape[0], x:x + a.shape[1]] = a[..., 0]
     return cv2.resize(g[aire:-aire, aire:-aire], (rgb.shape[1], rgb.shape[0]), interpolation=cv2.INTER_CUBIC)
+
+
+def _donde(ficha, chica, paso=4):
+    """A qué tamaño y en qué esquina de la ficha cae el dibujo del sitio."""
+    poca = cv2.resize(chica, None, fx=1 / paso, fy=1 / paso, interpolation=cv2.INTER_AREA)
+    a = np.repeat(poca[..., 3:].astype(np.float32) / 255, 3, 2)
+    mejor = None
+    for k in np.arange(.5, 1.2, .005):
+        hoja = cv2.resize(ficha, None, fx=k / paso, fy=k / paso, interpolation=cv2.INTER_AREA).astype(np.float32)
+        if hoja.shape[0] < a.shape[0] or hoja.shape[1] < a.shape[1]:
+            continue
+        r = cv2.matchTemplate(hoja, poca[..., :3].astype(np.float32), cv2.TM_SQDIFF, mask=a)
+        valor, _, (x, y), _ = cv2.minMaxLoc(np.where(np.isfinite(r), r, 1e18))
+        if mejor is None or valor < mejor[0]:
+            mejor = valor, k, int(round(x * paso / k)), int(round(y * paso / k))
+    return mejor[1:]
+
+
+def recorta_ficha(ficha, chica, suelo=None, hoyos=()):
+    """RGBA de 8 bits de una criatura en su ficha, con todo su tamaño. El recorte del sitio dice qué es suyo; el filo se mide otra vez
+    contra el papel, para conservar bigotes, pelos y alas claras. `suelo` = (desde qué altura, qué tan clara es
+    su línea, puntos) quita la sombra pintada bajo sus patas; `hoyos` = (x, y, alcance), el papel encerrado entre dos partes."""
+    k, x, y = _donde(ficha, chica)
+    f = ficha.astype(np.float32)
+    alto, ancho = f.shape[:2]
+    alfa = cv2.resize(chica[..., 3].astype(np.float32) / 255, None, fx=1 / k, fy=1 / k, interpolation=cv2.INTER_CUBIC)[:alto - y, :ancho - x]
+    suyo = np.zeros((alto, ancho), np.uint8)
+    suyo[y:y + alfa.shape[0], x:x + alfa.shape[1]] = alfa > .5
+    lejos = [(cv2.dilate(suyo, _disco(12)) == 0).astype(np.float32)]
+    if suelo:
+        desde, tinta, semillas = suelo
+        claro = (cv2.GaussianBlur(_luz(f), (0, 0), 1) > tinta).astype(np.uint8)
+        claro[:desde] = 0
+        _, zonas = cv2.connectedComponents(claro, connectivity=4)
+        sombra = np.isin(zonas, [zonas[v, u] for u, v in semillas if zonas[v, u]]).astype(np.uint8)
+        suyo = cv2.morphologyEx(suyo & (1 - cv2.dilate(sombra, _disco(1))), cv2.MORPH_OPEN, _disco(4))
+        lejos.append((cv2.dilate(suyo, _disco(8)) == 0).astype(np.float32))
+    for u, v, r in hoyos:
+        claro = (_luz(f) > 150).astype(np.uint8) & cv2.circle(np.zeros_like(suyo), (u, v), r, 1, -1)
+        _, zonas = cv2.connectedComponents(claro, connectivity=4)
+        suyo = suyo & (1 - cv2.dilate((zonas == zonas[v, u]).astype(np.uint8), _disco(1)))
+    # el papel, sin la criatura, y qué tan lejos de su color está cada punto; bajo sus patas, el papel es la sombra
+    papeles = [cv2.GaussianBlur(f * q[..., None], (0, 0), s) / (cv2.GaussianBlur(q, (0, 0), s) + 1e-5)[..., None] for q, s in zip(lejos, (30, 9))]
+    papel = papeles[0]
+    if suelo:
+        papel[desde:] = np.where((cv2.dilate(sombra, _disco(12)) > 0)[desde:, :, None], papeles[1][desde:], papel[desde:])
+    en_lab = [cv2.cvtColor(np.clip(q / 255, 0, 1).astype(np.float32), cv2.COLOR_RGB2LAB) for q in (cv2.GaussianBlur(f, (0, 0), .8), papel)]
+    d = np.linalg.norm((en_lab[0] - en_lab[1]) * [1, 1.3, 1.3], axis=2).astype(np.float32)
+    fuerte = cv2.dilate(d * cv2.dilate(suyo, _disco(2)), _disco(5))
+    a = np.clip((d - 3) / np.maximum(fuerte * .9 - 3, 7), 0, 1)
+    a = np.where(cv2.erode(suyo, _disco(5)) > 0, 1, np.where(cv2.dilate(suyo, _disco(6)) == 0, 0, a)).astype(np.float32)
+    n, zonas, datos, _ = cv2.connectedComponentsWithStats((a > .35).astype(np.uint8), connectivity=8)
+    a *= cv2.dilate(np.isin(zonas, [i for i in range(1, n) if datos[i, cv2.CC_STAT_AREA] >= 400]).astype(np.uint8), _disco(2))
+    color = np.where(a[..., None] > .985, f, np.clip((f - papel * (1 - a[..., None])) / np.maximum(a[..., None], .02), 0, 255))
+    return (np.dstack([color, a * 255]) + .5).astype(np.uint8)
+
+
+def del_sitio(rgba, modelos, suelo):
+    """Una criatura sin ficha: su dibujo del sitio al doble, sin la sombra parda que tiene de la altura `suelo` para abajo."""
+    color, alfa = rgba[..., :3], rgba[..., 3]
+    lab = cv2.cvtColor(cv2.GaussianBlur(color, (0, 0), .7).astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
+    sombra = ((lab[..., 1] > -7) & (lab[..., 0] > 62) & (alfa > 60)).astype(np.uint8)
+    sombra[:suelo] = 0
+    alfa = np.where(cv2.dilate(cv2.morphologyEx(sombra, cv2.MORPH_OPEN, _disco(1)), _disco(1)) > 0, 0, alfa)
+    n, zonas, datos, _ = cv2.connectedComponentsWithStats((alfa > 90).astype(np.uint8), connectivity=8)
+    mayor = 1 + datos[1:, cv2.CC_STAT_AREA].argmax()
+    alfa = np.where(cv2.dilate((zonas == mayor).astype(np.uint8), _disco(1)) > 0, alfa, 0).astype(np.uint8)
+    lleno = alfa > 200
+    _, vecino = cv2.distanceTransformWithLabels((~lleno).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    de = np.zeros(vecino.max() + 1, np.int64)
+    de[vecino[lleno]] = np.flatnonzero(lleno)
+    corrido = np.where((alfa > 8)[..., None], color, color.reshape(-1, 3)[de[vecino]])
+    red = _red(modelos, 'realesr-animevideov3-x2')
+    grande, filo = _pasa(red, np.ascontiguousarray(corrido), 2, 400), _pasa(red, np.repeat(alfa[..., None], 3, 2), 2, 400).mean(-1).astype(np.uint8)
+    # la raya clara que su recorte trae por fuera de la tinta
+    clara = (cv2.dilate((filo < 128).astype(np.uint8), _disco(5)) > 0) & (_luz(grande.astype(np.float32)) > 172)
+    filo = np.where(cv2.morphologyEx(np.where(clara, 0, filo).astype(np.uint8), cv2.MORPH_OPEN, _disco(1)) > 0, filo, 0).astype(np.uint8)
+    return np.dstack([grande, cv2.GaussianBlur(np.where(clara, 0, filo).astype(np.uint8), (0, 0), .8)])

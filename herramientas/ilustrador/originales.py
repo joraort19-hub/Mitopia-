@@ -2,19 +2,22 @@
 
     <python con estudio/requirements.txt> herramientas/ilustrador/originales.py --hoja <la hoja> --modelos <carpeta> --arte <carpeta> [personaje…]
     <python con estudio/requirements.txt> herramientas/ilustrador/originales.py --objetos <carpeta> --modelos <carpeta> --arte <carpeta> [objeto…]
+    <python con estudio/requirements.txt> herramientas/ilustrador/originales.py --fichas <carpeta> --modelos <carpeta> --arte <carpeta> [especie…]
 
-Quedan en ``<arte>/originales/<clave>.png`` y de ahí los toma ``pinta.py``. ``datos/personajes.json`` dice dónde está cada uno en la hoja.
+Quedan en ``<arte>/originales/<clave>.png`` y de ahí los toma ``pinta.py``. ``datos/personajes.json`` dice dónde está cada uno en la hoja, y
+``datos/fichas.json`` qué quitar de cada ficha.
 """
 import argparse
 import json
 import os
 import sys
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RETRATOS = os.path.join(AQUI, '..', '..', 'img', 'personajes', 'r-%s.webp')
+ESPECIES = os.path.join(AQUI, '..', '..', 'img', 'especies', '%s.webp')
 IZQUIERDA, ARRIBA, ANCHO, ALTO = 112, 104, 224, 200      # el pedazo de la hoja que toca a cada quien, desde su centro
-A_LA_VEZ = 5
+A_LA_VEZ = 4
 
 
 def _objetos(opciones, carpeta) -> None:
@@ -27,6 +30,28 @@ def _objetos(opciones, carpeta) -> None:
         print('listo:', clave, flush=True)
 
 
+def _criatura(clave, senas, fichas, modelos, salida) -> None:
+    import cv2
+    from ampliar import del_sitio, recorta_ficha
+    cv2.setNumThreads(1)
+    dibujo = cv2.cvtColor(cv2.imread(ESPECIES % clave, cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA)
+    if 'sin_ficha' in senas:
+        suelto = del_sitio(dibujo, modelos, senas['sin_ficha'])
+    else:
+        suelto = recorta_ficha(cv2.cvtColor(cv2.imread(os.path.join(fichas, clave + '.jpeg')), cv2.COLOR_BGR2RGB), dibujo, **senas)
+    cv2.imwrite(salida, cv2.cvtColor(suelto, cv2.COLOR_RGBA2BGRA))
+    print('listo:', salida, flush=True)
+
+
+def _fichas(opciones, carpeta) -> None:
+    """Una criatura sale de su ficha con todo su tamaño: no hay que ampliarla."""
+    with open(os.path.join(AQUI, 'datos', 'fichas.json'), encoding='utf-8') as archivo:
+        fichas = {clave: senas for clave, senas in json.load(archivo).items() if clave != '_'}
+    with ProcessPoolExecutor(A_LA_VEZ) as taller:
+        pedidas = [(clave, fichas[clave], opciones.fichas, opciones.modelos, os.path.join(carpeta, clave + '.png')) for clave in opciones.claves or fichas]
+        list(taller.map(_criatura, *zip(*pedidas)))
+
+
 def main() -> None:
     with open(os.path.join(AQUI, 'datos', 'personajes.json'), encoding='utf-8') as archivo:
         personajes = {clave: senas for clave, senas in json.load(archivo).items() if clave != '_'}
@@ -35,6 +60,7 @@ def main() -> None:
     de = argumentos.add_mutually_exclusive_group(required=True)
     de.add_argument('--hoja', help='la hoja con los 41 personajes, de 2720 puntos de ancho')
     de.add_argument('--objetos', help='carpeta con los objetos sueltos, en webp sin fondo')
+    de.add_argument('--fichas', help='carpeta con las fichas de cada especie, en jpeg')
     argumentos.add_argument('--modelos', required=True, help='carpeta con los modelos de Real-ESRGAN para ncnn')
     argumentos.add_argument('--arte', required=True, help='la carpeta de los originales, la misma de pinta.py')
     opciones = argumentos.parse_args()
@@ -46,6 +72,8 @@ def main() -> None:
 
     carpeta = os.path.join(opciones.arte, 'originales')
     os.makedirs(carpeta, exist_ok=True)
+    if opciones.fichas:
+        return _fichas(opciones, carpeta)
     if opciones.objetos:
         return _objetos(opciones, carpeta)
     hoja = cv2.imread(opciones.hoja)
