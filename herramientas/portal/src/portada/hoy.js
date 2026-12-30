@@ -4,7 +4,7 @@ import { preferencias } from '../cuenta/preferencias.js';
 import { loMirado } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { expresion, imagenDe, pintaLosRetratos, quejas } from '../mitpet/retrato.js';
-import { fiestasDeLaFecha } from '../mundo/fiestas.js';
+import { fiestaDeHoy } from '../mundo/fiestas.js';
 import { lasCincoDeHoy } from '../mundo/tu-dia.js';
 import { almacen } from '../nucleo/almacen.js';
 import { enUnRato } from '../nucleo/arranque.js';
@@ -63,7 +63,7 @@ function hoyEnLista(cosas) {
      caja         Mitopuntos en la caja de tu tienda
      caldero      ¿se acaba de enfriar tu caldero en la Botica?
      cinco        las cinco de hoy: [{ que, texto, detalle, icono, pagina, hecha }] (mundo/tu-dia.js)
-     fiestas      [nombre de cada fiesta de hoy]
+     fiesta       el nombre de la fiesta de hoy, si hay
      aventuras    { tierra: [estrellas de cada nivel] }
      ultimaAventura   la tierra de la última Aventura que abriste, o ""
      tierras      { tierra: nombre }
@@ -179,14 +179,14 @@ export function hoyTarjetas(partida, ahora) {
         sigue.pagina,
       );
     }
-    if (partida.fiestas.length) {
+    if (partida.fiesta) {
       return tarjeta(
         'espera',
         'regalo',
         'Fiesta de hoy',
-        partida.fiestas[0],
-        'Mitopía está de fiesta: mira qué hay.',
-        'noticias.html#fiestas',
+        partida.fiesta,
+        'Mitopía está de fiesta: recibe tu regalo.',
+        'mundo.html',
       );
     }
     return tarjeta(
@@ -329,6 +329,8 @@ export function hoyEnMitopia() {
     return nombres;
   }
 
+  const nombreDeLaFiesta = () => fiestaDeHoy()?.nombre || '';
+
   /* Lo que la portada sabe de tu partida (ver hoyTarjetas). */
   function leeLaPartida(ahora) {
     const expediciones = partida.clasico.m237 || {};
@@ -350,7 +352,7 @@ export function hoyEnMitopia() {
       caja: partida.tienda ? partida.tienda.caja | 0 : 0,
       caldero: yaSeEnfrioElCaldero(ahora),
       cinco: lasCincoDeHoy(),
-      fiestas: fiestasDeLaFecha().map(fiesta => fiesta[1]),
+      fiesta: nombreDeLaFiesta(),
       aventuras: partida.clasico.aventuras || {},
       ultimaAventura: loMirado(partida).aventura || '',
       tierras: tierras(),
@@ -362,10 +364,10 @@ export function hoyEnMitopia() {
   }
 
   /* El encabezado del recuadro: «Hoy en Mitopía», la Copa mientras se anuncia, la fecha y, si hay, la fiesta del día. */
-  function escribeElEncabezado(fiestas) {
+  function escribeElEncabezado(fiesta) {
     const hoy = new Date();
     const fecha = `${DIAS[hoy.getDay()]} ${hoy.getDate()} de ${MESES[hoy.getMonth()]}`;
-    return `<div class="hoy-cab"><p class="hoy-rotulo"><b>Hoy en Mitopía</b>${senalDeLaCopa()}<span>${fecha}</span>${fiestas.length ? `<a href="noticias.html#fiestas">${escapa(fiestas[0])}</a>` : ''}</p></div>`;
+    return `<div class="hoy-cab"><p class="hoy-rotulo"><b>Hoy en Mitopía</b>${senalDeLaCopa()}<span>${fecha}</span>${fiesta ? `<a href="mundo.html">${escapa(fiesta)}</a>` : ''}</p></div>`;
   }
 
   /* Tu Mitpet en grande y cómo está. Si anda de expedición, su retrato sale desvanecido. */
@@ -397,11 +399,11 @@ export function hoyEnMitopia() {
     let laPartida;
     let tarjetas;
     if (!partida.pets.length) {
-      caja.innerHTML = escribeElEncabezado(fiestasDeLaFecha().map(fiesta => fiesta[1])) + escribeLaInvitacion();
+      caja.innerHTML = escribeElEncabezado(nombreDeLaFiesta()) + escribeLaInvitacion();
     } else {
       laPartida = leeLaPartida(ahora);
       tarjetas = hoyTarjetas(laPartida, ahora);
-      caja.innerHTML = `${escribeElEncabezado(laPartida.fiestas) + escribeLaEscena(laPartida, ahora)}<div class="hoy-tarjetas">${escribeLaTarjeta(tarjetas.volvio)}${escribeLaTarjeta(tarjetas.espera)}${escribeLaTarjeta(tarjetas.sigue)}</div>`;
+      caja.innerHTML = `${escribeElEncabezado(laPartida.fiesta) + escribeLaEscena(laPartida, ahora)}<div class="hoy-tarjetas">${escribeLaTarjeta(tarjetas.volvio)}${escribeLaTarjeta(tarjetas.espera)}${escribeLaTarjeta(tarjetas.sigue)}</div>`;
     }
     caja.setAttribute('aria-labelledby', 'hoy-titulo');
     caja.hidden = false;

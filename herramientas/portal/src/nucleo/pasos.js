@@ -21,7 +21,6 @@ import { preparaLaSiguiente } from '../marco/instante.js';
 import { ponBarraDeAbajo, ponLasMigas } from '../marco/menus.js';
 import { lomosDeEspecies } from '../mitpet/especies.js';
 import { parpadea, pintaLosRetratos, trucosAlTocar } from '../mitpet/retrato.js';
-import { adornaElEstandarte, luzDelDia } from '../mundo/fiestas.js';
 import { comprime, descomprime } from '../partida/compresion.js';
 import { partida } from '../partida/partida.js';
 import { heraldoTuyo } from '../portada/portada.js';
@@ -37,7 +36,6 @@ export function animaLaPagina() {
   enUnRato().then(() => {
     ponElContador(cuentaId && partida ? partida.clasico.visitas : 0);
   });
-  adornaElEstandarte();
   preparaLaSiguiente();
   if (/tema-(mercado|boutique|bazar|pinceles|banco)/.test(cuerpo.className) || PAGINA === 'tienda') {
     cuerpo.classList.add('cur-varita');
@@ -109,7 +107,6 @@ export function ponLuzYVitrinas() {
   try {
     window.MITOPIA_CLASICA.lz = [comprime, descomprime];
   } catch (error) {}
-  luzDelDia();
   trucosAlTocar();
   mideLaRespuesta();
   enUnRato().then(parpadea);

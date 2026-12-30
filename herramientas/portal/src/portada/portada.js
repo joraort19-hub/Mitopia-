@@ -5,11 +5,12 @@ import { cuentaId, nombreDeCuenta } from '../cuenta/sesion.js';
 import { juegosDelSalonCon } from '../juegos/puente.js';
 import { sinMitpets } from '../mitpet/fichas.js';
 import { etapa, expresion, quejas } from '../mitpet/retrato.js';
-import { diaEspecialDeHoy, FECHAS_DEL_ANO } from '../mundo/fiestas.js';
+import { especieDelDia } from '../mitpet/su-dia.js';
+import { fiestaDeHoy, proximaFiesta } from '../mundo/fiestas.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { cuantasTierras, DATOS, PAGINA, TIERRAS } from '../nucleo/pagina.js';
-import { claveDelDia, estacion, HOY, MES } from '../nucleo/tiempo.js';
+import { claveDelDia, estacion } from '../nucleo/tiempo.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
 
 function noticia(clave, especie, firma, titulo, texto) {
@@ -20,7 +21,7 @@ export function pintaPortada() {
   const noticiasHoy = busca('#noticias-hoy');
   if (noticiasHoy) {
     let html = '';
-    const clave = diaEspecialDeHoy();
+    const clave = especieDelDia();
     const fecha = new Date();
     if (clave) {
       html += noticia(
@@ -58,7 +59,6 @@ export function heraldoTuyo() {
       const avance = clasico();
       const mitpet = mitpetActivo();
       const lista = [];
-      const texto = `${`0${MES + 1}`.slice(-2)}-${`0${HOY.getDate()}`.slice(-2)}`;
       lista.push(
         `En Mitopía es <b>${
           {
@@ -91,15 +91,12 @@ export function heraldoTuyo() {
       lista.push(
         `Sorpresas encontradas: <b>${sorpresas}</b> de ${Object.keys(TIERRAS).length}. <a href="album.html?hoja=pasaporte">Ver tu pasaporte</a>.`,
       );
-      const fiestas = FECHAS_DEL_ANO.map(fecha => {
-        const cuando = new Date(HOY.getFullYear(), +fecha[0].slice(0, 2) - 1, +fecha[0].slice(3));
-        if (fecha[0] < texto) {
-          cuando.setFullYear(cuando.getFullYear() + 1);
-        }
-        return [Math.round((cuando - new Date(HOY.getFullYear(), MES, HOY.getDate())) / 86400000), fecha[1]];
-      }).sort((una, otra) => una[0] - otra[0])[0];
+      const hoyHay = fiestaDeHoy();
+      const sigue = proximaFiesta();
       lista.push(
-        fiestas[0] === 0 ? `¡Hoy es <b>${fiestas[1]}</b>!` : `Faltan <b>${fiestas[0]}</b> días para ${fiestas[1]}.`,
+        hoyHay
+          ? `¡Hoy es <b>${escapa(hoyHay.nombre)}</b>! <a href="mundo.html">Recibe tu regalo</a>.`
+          : `${sigue.dias === 1 ? 'Falta <b>1</b> día' : `Faltan <b>${sigue.dias}</b> días`} para la fiesta que sigue: <a href="mundo.html?hoja=calendario">${escapa(sigue.fiesta.nombre)}</a>.`,
       );
       deTuHeraldo.innerHTML = `<ul>${lista.map(uno => `<li>${uno}</li>`).join('')}</ul>`;
     }

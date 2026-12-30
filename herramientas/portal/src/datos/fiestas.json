@@ -1,0 +1,233 @@
+[
+  {
+    "id": "anio",
+    "nombre": "Año Nuevo y Reyes",
+    "desde": "12-31",
+    "hasta": "01-06",
+    "tierra": "dulce",
+    "comida": "rosca",
+    "objeto": {
+      "id": "n303_estrella_de_la_primera_vez",
+      "nombre": "Estrella de la primera vez"
+    },
+    "colores": ["#ffd23f", "#5c6bf2", "#ff6fa5"],
+    "resumen": "Villa Dulce hornea una rosca tan larga que alcanza para el año entero.",
+    "cuento": [
+      "El último día del año, la Pastelería de Villa Dulce mete al horno una rosca que no cabe. Sale por la puerta, da la vuelta a la plaza y regresa por la ventana. Nadie la mide: se dice «este año llegó hasta la fuente» y con eso basta.",
+      "Adentro esconden cosas que todavía no pasan. A Bombón le tocó una vez «aprender a chiflar» y se enojó, porque quería el muñequito. En marzo ya chiflaba.",
+      "Se come despacio, del 31 al Día de Reyes. Quien estrena algo en esos días, lo que sea, cuelga una Estrella de la primera vez en su puerta. En enero, de noche, el pueblo entero parece cielo."
+    ]
+  },
+  {
+    "id": "amistad",
+    "nombre": "Día de la Amistad",
+    "desde": "02-13",
+    "hasta": "02-14",
+    "tierra": "dulce",
+    "comida": "chocolate",
+    "objeto": {
+      "id": "n303_taza_de_chocolate",
+      "nombre": "Taza de chocolate con moño"
+    },
+    "colores": ["#ff6fa5", "#ffb3cf", "#e8458b"],
+    "resumen": "En Villa Dulce se sirve chocolate de más, por si llega alguien.",
+    "cuento": [
+      "La regla en Villa Dulce es poner una taza de más. Si no viene nadie, se la toma quien la sirvió y no pasa nada. Casi siempre viene alguien.",
+      "Dos vecinos que no se hablaban sacaron cada uno su taza de más el mismo día, a la misma hora. Se quedaron viendo. «Está muy caliente», dijo uno. «La mía también», dijo el otro. Ya iban dos frases más que en todo el año.",
+      "Desde entonces la fiesta dura dos días: uno para servir el chocolate y otro para devolver la taza lavada. El moño se lo amarra quien la regala."
+    ]
+  },
+  {
+    "id": "primavera",
+    "nombre": "Llegada de la primavera",
+    "desde": "03-20",
+    "hasta": "03-21",
+    "tierra": "isla",
+    "comida": "nectarflor",
+    "objeto": {
+      "id": "n282_maceta_de_flores",
+      "nombre": "Maceta de flores"
+    },
+    "colores": ["#8fd14f", "#ff6fa5", "#ffd23f"],
+    "resumen": "La primera maceta que abre decide cuándo empieza la primavera.",
+    "cuento": [
+      "En el Centro de Mitopía la primavera no empieza cuando dice el calendario, sino cuando abre la primera flor. Semillita, que sabe lo que es brotar tarde, se sienta a acompañar a las macetas con una libreta.",
+      "Un año no abría ninguna. Pasó la mañana, pasó la comida. Hojita se acercó y le dijo al oído a una maceta que no había prisa. Abrió de inmediato: solo quería que no la vieran tanto.",
+      "Por eso, en la fiesta, todo el mundo cierra los ojos y cuenta hasta tres. Cuando los abren ya hay flores, y nadie supo cuál fue primero. Semillita anota: «todas»."
+    ]
+  },
+  {
+    "id": "ninez",
+    "nombre": "Día de la Niñez",
+    "desde": "04-29",
+    "hasta": "04-30",
+    "tierra": "heroes",
+    "comida": "heladoarcoiris",
+    "objeto": {
+      "id": "n303_papalote_de_la_estrella",
+      "nombre": "Papalote de la estrella"
+    },
+    "colores": ["#4dabf7", "#ffd23f", "#ff7a5c"],
+    "resumen": "Por dos días, en la Ciudad de los Héroes mandan los más chicos.",
+    "cuento": [
+      "Dos días al año, la Ciudad de los Héroes le da las llaves a quien no alcanza la cerradura. El primer decreto siempre es el mismo: el postre va antes que la sopa.",
+      "El segundo decreto cambia. Una vez fue que las estatuas también jugaran, y hubo que ponerles papalotes en la mano. Con el viento se veían tan contentas que nadie se los quiso quitar hasta mayo.",
+      "Al final del desfile, los más chicos devuelven las llaves y los grandes devuelven algo que habían olvidado: a qué jugaban. Se dice en voz alta y se juega ahí mismo."
+    ]
+  },
+  {
+    "id": "huevos",
+    "nombre": "Búsqueda de los Huevos de Dragón",
+    "desde": "05-15",
+    "hasta": "05-16",
+    "tierra": "draco",
+    "comida": "huevo",
+    "objeto": {
+      "id": "o24_huevo_de_dragon",
+      "nombre": "Huevo de dragón"
+    },
+    "colores": ["#9b7bea", "#3ecf8e", "#ffd23f"],
+    "resumen": "En Isla Draco amanecen huevos pintados y nadie dice quién fue.",
+    "cuento": [
+      "Cada mayo, Isla Draco amanece con huevos pintados entre las piedras. Son chiquitos, preciosos, y están hechos con un pincel de tres pelos. Todos preguntan quién fue. Rugidito también pregunta, muy fuerte, con pintura en la nariz.",
+      "Casi todos son de chocolate. Casi. Por eso hay una regla: antes de morder, se le cuenta algo. Si es de chocolate, se queda callado. Si es de dragón, se acomoda para oír mejor.",
+      "Al que se acomoda no se le busca dueño: se le busca un lugar tibio y alguien que le cuente cómo estuvo el día. Hasta hoy, a ninguno le ha faltado."
+    ],
+    "emblema": "img/objetos/arte/o24_huevo_de_dragon.webp"
+  },
+  {
+    "id": "verano",
+    "nombre": "Fiesta del verano",
+    "desde": "06-20",
+    "hasta": "06-21",
+    "tierra": "coralina",
+    "comida": "aguacoco",
+    "objeto": {
+      "id": "n25_tocado_de_estrellas",
+      "nombre": "Tocado de estrellas de mar"
+    },
+    "colores": ["#22b8cf", "#ff9f1c", "#ffd23f"],
+    "resumen": "El día más largo del año, Ciudad Coralina no se quiere ir a dormir.",
+    "cuento": [
+      "El día más largo del año, el sol se detiene un rato sobre Ciudad Coralina a ver qué hacen. Lo que hacen es bañarse, comer coco y no recoger nada hasta el otro día.",
+      "Las estrellas de mar suben a la playa a peinar a quien se deje. Son muy buenas, pero platican mucho. Olita fue por un peinado sencillo y volvió con tres pisos, dos conchas y los chismes de todo el arrecife.",
+      "Cuando por fin baja el sol, las estrellas regresan a su roca en fila. La última voltea y apaga la tarde. Dicen que por eso el cielo se queda con ese color."
+    ]
+  },
+  {
+    "id": "inventos",
+    "nombre": "Feria de los Inventos",
+    "desde": "07-17",
+    "hasta": "07-18",
+    "tierra": "caldera",
+    "comida": "galletatuerca",
+    "objeto": {
+      "id": "n25_robotito_tetera",
+      "nombre": "Robotito tetera servidor"
+    },
+    "colores": ["#ff9f1c", "#8a5a3c", "#4dabf7"],
+    "resumen": "En la Caldera de Engranes se premia lo que no sirvió para nada.",
+    "cuento": [
+      "En la Feria de la Caldera de Engranes no gana el mejor invento. Gana el que salió mal de la manera más interesante. Hay listón para la escoba que ensucia parejito y para el despertador que se duerme.",
+      "Guijarro llevó una caja con piezas que ya no iban en ningún lado, con un letrero: «Todavía no». La dejó junto a la estufa y se fue a ver los demás puestos. Al volver, la caja le ofreció té.",
+      "Nadie lo armó. Se armó solo, porque tenía ganas. Desde entonces, en la feria siempre hay una caja de «Todavía no» abierta, por si a alguien más le dan ganas."
+    ],
+    "emblema": "img/objetos/arte/n25_robotito_tetera.webp"
+  },
+  {
+    "id": "estrellas",
+    "nombre": "Lluvia de Estrellas",
+    "desde": "08-12",
+    "hasta": "08-13",
+    "tierra": "oasis",
+    "comida": "dulcecometa",
+    "objeto": {
+      "id": "n301_nombres_para_las_estrellas",
+      "nombre": "Nombres para las estrellas"
+    },
+    "colores": ["#5c6bf2", "#ffd23f", "#9b7bea"],
+    "resumen": "En el Oasis Espejismo caen tantas estrellas que hay que ponerles nombre.",
+    "cuento": [
+      "Dos noches de agosto, el cielo del Oasis Espejismo se sacude como mantel. Caen tantas estrellas que la gente dejó de pedir deseos: no alcanza el tiempo. Mejor les ponen nombre.",
+      "Hay un libro para eso. En la primera página dice «Primera», porque agarró a todos desprevenidos. Luego vienen «Otra», «Esa», «Ay, qué bonita» y una que se llama «Leoncio», que él no quiso explicar.",
+      "El libro nunca se acaba. Cuando queda una sola hoja en blanco, amanece con dos. En el Oasis dicen que es un espejismo. Las estrellas dicen que es una invitación."
+    ],
+    "emblema": "img/objetos/arte/n301_nombres_para_las_estrellas.webp"
+  },
+  {
+    "id": "patria",
+    "nombre": "Noche mexicana",
+    "desde": "09-15",
+    "hasta": "09-16",
+    "tierra": "heroes",
+    "comida": "elote",
+    "objeto": {
+      "id": "n301_farolito_de_fiesta",
+      "nombre": "Farolito de fiesta"
+    },
+    "colores": ["#2f9e44", "#f3dfb0", "#e03131"],
+    "resumen": "Elotes, papel picado y un grito que cada quien termina a su manera.",
+    "cuento": [
+      "En la Ciudad de los Héroes la noche mexicana empieza con un olor: elote con chile. Después llegan los faroles, el papel picado y Torito, que riega dos veces las macetas de la plaza porque dice que esa noche las flores también van a gritar.",
+      "A medianoche alguien grita «¡Que viva!» y todos contestan lo que más quieren. Se oye «¡mi abuela!», «¡el maíz!», «¡los recreos!», todo al mismo tiempo. No se entiende nada y a nadie le hace falta.",
+      "Al día siguiente quedan los farolitos. Se guardan encendidos en una caja con hoyitos, para que la noche no se sienta sola el resto del año."
+    ]
+  },
+  {
+    "id": "otono",
+    "nombre": "Fiesta del otoño",
+    "desde": "10-10",
+    "hasta": "10-11",
+    "tierra": "isla",
+    "comida": "calabaza",
+    "objeto": {
+      "id": "n303_el_arbol_de_las_hojas_de_oro",
+      "nombre": "El árbol de las hojas de oro"
+    },
+    "colores": ["#e8590c", "#ffd23f", "#8a5a3c"],
+    "resumen": "El Gran Árbol suelta sus hojas de oro y cada una trae un recuerdo.",
+    "cuento": [
+      "En octubre el Gran Árbol se pone dorado y suelta las hojas despacio, de una en una, para que dé tiempo de cacharlas. Quien atrapa una se acuerda de algo que no sabía que había olvidado.",
+      "Otoño, el zorro de la Librería, las junta en un libro. No las ordena por fecha sino por tamaño, y no el de la hoja: el de la risa que dio al leerla.",
+      "La última página siempre está vacía. Un año quisieron llenarla con un dibujo muy bonito y al otro día amaneció en blanco, con una nota chiquita: «ese lugar está apartado». Es para el recuerdo de hoy."
+    ]
+  },
+  {
+    "id": "muertos",
+    "nombre": "Día de Muertos",
+    "desde": "10-31",
+    "hasta": "11-02",
+    "tierra": "cempasuchil",
+    "comida": "pandemuerto",
+    "objeto": {
+      "id": "n25_papel_picado_calaveritas",
+      "nombre": "Papel picado de calaveritas"
+    },
+    "colores": ["#ff9f1c", "#c2255c", "#7048e8"],
+    "resumen": "Pueblo Cempasúchil pone la mesa para quienes vienen de lejos.",
+    "cuento": [
+      "En Pueblo Cempasúchil ponen la mesa y dejan la puerta abierta tres días. Vienen quienes ya se fueron, y vienen con hambre, porque el camino es largo aunque huela a flores.",
+      "El papel picado va en la entrada para avisar. Si se mueve sin viento, ya llegó alguien. Las calaveritas se ríen bajito, y por la risa se sabe quién es: hay una que siempre termina en tos, y todos corren por agua.",
+      "La última noche nadie dice adiós. Se dice «salúdame a todos» y se empaca pan para el regreso. A la mañana siguiente las sillas están movidas. Nadie las acomoda hasta el otro año."
+    ]
+  },
+  {
+    "id": "navidad",
+    "nombre": "Posadas y Navidad",
+    "desde": "12-16",
+    "hasta": "12-25",
+    "tierra": "aurora",
+    "comida": "ponche",
+    "objeto": {
+      "id": "n301_estrella_de_pinata",
+      "nombre": "Estrella de piñata"
+    },
+    "colores": ["#e03131", "#2f9e44", "#ffd23f"],
+    "resumen": "Aldea Aurora pide posada, rompe piñatas y prende la noche más larga.",
+    "cuento": [
+      "En Aldea Aurora las noches de diciembre son tan largas que caben nueve fiestas, una cada día. Se va de puerta en puerta cantando que hace frío, y en cada puerta contestan que pasen, que ya está el ponche.",
+      "La piñata es una estrella de siete picos. Algodón, que pega muy quedito para no lastimarla, lleva cuatro inviernos sin romper ninguna. Le guardan el primer dulce de todas formas.",
+      "Cuando por fin se rompe, los picos se quedan brillando en la nieve. Hay quien junta los siete antes de dormir. Si los deja cerca de la ventana, amanece otra vez la estrella entera, como si dijera: ¿jugamos?"
+    ]
+  }
+]

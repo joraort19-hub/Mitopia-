@@ -19,7 +19,7 @@ html.piel-fondo[data-piel]:root::before{background:var(--p-fondo)!important}
 .barra-piel .busca input{width:200px}
 html[data-piel]:root .estandarte{height:auto;margin:14px 18px 6px;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
 html[data-piel]:root .estandarte:before{display:block!important;content:"";position:relative;inset:auto;aspect-ratio:var(--p-r);background:transparent image-set(var(--p-ban) 1x,var(--p-ban2) 2x) center/100% 100% no-repeat;border-radius:18px;filter:drop-shadow(0 4px 6px #0002);pointer-events:none}
-html[data-piel]:root .estandarte .capa,html[data-piel]:root .estandarte .cr,html[data-piel]:root .estandarte .banderin,html[data-piel]:root .estandarte .sup,html[data-piel]:root .estandarte .hoy,html[data-piel]:root .estandarte .fiesta-hoy,html[data-piel]:root .estandarte .guirnalda,html[data-piel]:root .estandarte:after{display:none}
+html[data-piel]:root .estandarte .capa,html[data-piel]:root .estandarte .cr,html[data-piel]:root .estandarte .banderin,html[data-piel]:root .estandarte .sup,html[data-piel]:root .estandarte .hoy,html[data-piel]:root .estandarte:after{display:none}
 html[data-piel]:root .estandarte .logo{position:absolute;left:30%;right:30%;top:0;bottom:48px;transform:none;width:auto;height:auto;opacity:0}
 html[data-piel]:root .estandarte .tira{position:relative!important;left:auto;right:auto;top:auto;bottom:auto;margin:10px 0 0;transform:none}
 html[data-piel]:root .jugador{margin-top:0;padding-top:8px;background:transparent;border-bottom:2px dashed var(--p-marco2)}

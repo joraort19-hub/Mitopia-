@@ -5,7 +5,7 @@ import { daExperiencia, marcasDeHoy } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { MAXIMO_DE_MITPETS } from '../economia/surtido.js';
 import { pintaLaBarra } from '../marco/barra.js';
-import { diaEspecialDeHoy } from '../mundo/fiestas.js';
+import { especieDelDia, esSuDia } from './su-dia.js';
 import { avisoDeLaPagina } from '../nucleo/avisos.js';
 import { estampa } from '../nucleo/dibujos.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
@@ -85,7 +85,7 @@ export function adopta(datos, mensajes) {
   partida.pets.push(mitpet);
   partida.active = partida.pets.length - 1;
   daExperiencia(10, mensajes);
-  if (DATOS.dias[especie] === `${new Date().getMonth() + 1}-${new Date().getDate()}`) {
+  if (esSuDia(especie)) {
     partida.coins += 10000;
     mensajes.push('¡Es el Día de su especie! Recibiste 10,000 Mitopuntos de regalo.');
   }
@@ -274,7 +274,7 @@ export function pintaCriaturas() {
 export function pintaAdoptar() {
   const adoptarDyn = busca('#adoptar-dyn');
   if (adoptarDyn) {
-    const dia = diaEspecialDeHoy();
+    const dia = especieDelDia();
     if (dia) {
       const elemento = busca(`[data-esp="${dia}"]`);
       if (elemento) {

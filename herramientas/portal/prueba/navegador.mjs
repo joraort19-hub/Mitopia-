@@ -66,9 +66,14 @@ export function ponLaPagina({ html = '<!doctype html><body data-pagina="portada"
 let elPortal;
 
 /** `partida` es lo que tiene guardado quien juega (sin ella, es una visita); `cuenta`, lo que dice su cuenta además del
-    nombre; `noLlegan`, qué archivos se pierden; `vieneDe`, la página donde se tocó el enlace.
+    nombre; `noLlegan`, qué archivos se pierden; `vieneDe`, la página donde se tocó el enlace; `fecha`, qué día es ahí
+    («2026-11-01», al mediodía; si no se dice, hoy).
     La página se cierra al acabar la prueba `t`, le haya ido como le haya ido. */
-export async function abreUnaPagina(t, archivo, { partida = null, cuenta = {}, noLlegan = () => false, vieneDe } = {}) {
+export async function abreUnaPagina(
+  t,
+  archivo,
+  { partida = null, cuenta = {}, noLlegan = () => false, vieneDe, fecha } = {},
+) {
   elPortal ||= arma();
   const portal = await elPortal;
   const pedidos = [];
@@ -99,6 +104,7 @@ export async function abreUnaPagina(t, archivo, { partida = null, cuenta = {}, n
     virtualConsole: consola,
     beforeParse(ventana) {
       completa(ventana);
+      if (fecha) ponLaFecha(ventana, fecha);
       if (!partida) return;
       ventana.localStorage.setItem('mitopia_cuentas', JSON.stringify({ [CUENTA]: { nick: 'Prueba', ...cuenta } }));
       ventana.localStorage.setItem('mitopia_sesion', CUENTA);
@@ -111,6 +117,20 @@ export async function abreUnaPagina(t, archivo, { partida = null, cuenta = {}, n
   t.after(() => ventana.close());
   await seMuestra(ventana.document);
   return { ventana, pedidos, errores };
+}
+
+/* El reloj de la página: camina igual, pero empieza al mediodía de ese día. */
+function ponLaFecha(ventana, fecha) {
+  const { Date: DeVerdad } = ventana;
+  const adelanto = new DeVerdad(`${fecha}T12:00:00`) - DeVerdad.now();
+  ventana.Date = class extends DeVerdad {
+    constructor(...cuando) {
+      super(...(cuando.length ? cuando : [DeVerdad.now() + adelanto]));
+    }
+    static now() {
+      return DeVerdad.now() + adelanto;
+    }
+  };
 }
 
 /** La partida como quedó guardada en esa página, con todas sus partes. */

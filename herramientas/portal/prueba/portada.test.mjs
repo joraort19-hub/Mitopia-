@@ -52,7 +52,7 @@ const partida = (cambios = {}) => ({
   macetas: [],
   caja: 0,
   cinco: [],
-  fiestas: [],
+  fiesta: '',
   aventuras: {},
   ultimaAventura: '',
   tierras: TIERRAS,
@@ -144,7 +144,7 @@ test('«lo que te espera»: la primera de las cinco de hoy que falta, y cuántas
 
 test('«lo que te espera»: con las cinco hechas, la fiesta; y sin fiesta, el día completo', () => {
   const cinco = [una({ hecha: true })];
-  assert.equal(hoyTarjetas(partida({ cinco, fiestas: ['Navidad'] }), AHORA).espera.titulo, 'Navidad');
+  assert.equal(hoyTarjetas(partida({ cinco, fiesta: 'Posadas y Navidad' }), AHORA).espera.titulo, 'Posadas y Navidad');
   assert.equal(hoyTarjetas(partida({ cinco }), AHORA).espera.titulo, '¡Día completo!');
 });
 

@@ -1,238 +1,89 @@
-/* El calendario de fiestas y lo que se celebra hoy. */
+/* Las doce fiestas del año, una por mes: cuándo son, qué tierra las celebra y qué regalan. Están en datos/fiestas.json, con su cuento.
+   La misma lista, con sus fechas y su comida, vive en el servidor: mitopia_fiesta(), en supabase/v32.0-fiestas.sql. */
 import { daExperiencia } from '../cuenta/progreso.js';
-import { mundoVivo } from './vivo.js';
-import { busca, escapa } from '../nucleo/dom.js';
-import { cuerpo, DATOS, QUIETO, raiz } from '../nucleo/pagina.js';
-import { claveDelDia, HOY, MES, mesYDia } from '../nucleo/tiempo.js';
-import { comidaODePremio, da, nombreDeComida } from '../partida/objetos.js';
+import LAS_DOCE from '../datos/fiestas.json' with { type: 'json' };
+import { escapa } from '../nucleo/dom.js';
+import { claveDelDia, mesYDia, mesYDiaEnFrase } from '../nucleo/tiempo.js';
+import { da, nombreDeComida } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
+import { mundoVivo } from './vivo.js';
 
-export function diaEspecialDeHoy() {
-  const fecha = new Date();
-  const texto = `${fecha.getMonth() + 1}-${fecha.getDate()}`;
-  for (const dia in DATOS.dias) {
-    if (DATOS.dias[dia] === texto) {
-      return dia;
-    }
-  }
-  return null;
+export const FIESTAS = LAS_DOCE;
+const COMIDAS_DE_REGALO = 2;
+const MP_DE_REGALO = 5000;
+
+/** Si un día («MM-DD») cae en la fiesta. La de Año Nuevo empieza en un año y acaba en el otro. */
+export function estaDentro(dia, { desde, hasta }) {
+  return desde <= hasta ? dia >= desde && dia <= hasta : dia >= desde || dia <= hasta;
 }
 
-export function fiestasDeLaFecha() {
-  const fecha = new Date();
-  const texto = `${`0${fecha.getMonth() + 1}`.slice(-2)}-${`0${fecha.getDate()}`.slice(-2)}`;
-  return (DATOS.fiestas || []).filter(fiesta => {
-    if (fiesta[2] <= fiesta[3]) {
-      return texto >= fiesta[2] && texto <= fiesta[3];
-    } else {
-      return texto >= fiesta[2] || texto <= fiesta[3];
-    }
-  });
-}
-
-function banderines(lista) {
-  let html = '';
-  lista.forEach((uno, indice) => {
-    html += `<path d='M${indice * 16} 4l8 18 8-18z' fill='${uno}' stroke='%233b2416' stroke-width='1.5' stroke-linejoin='round'/>`;
-  });
-  return `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${lista.length * 16} 28'><path d='M0 3h${lista.length * 16}' stroke='%233b2416' stroke-width='2'/>${html.replace(/#/g, '%23')}</svg>")`;
-}
-
-export function adornaElEstandarte() {
-  const fiestas = fiestasDeLaFecha();
-  const estandarte = busca('.estandarte');
-  if (!!fiestas.length && !!estandarte) {
-    let lista = [];
-    fiestas.slice(0, 2).forEach(cada => {
-      lista = lista.concat(cada[4]);
-    });
-    const tiras = banderines(lista);
-    raiz.style.setProperty('--g1', tiras);
-    estandarte.insertAdjacentHTML(
-      'beforeend',
-      `<div class="guirnalda" style="background-size:${lista.length * 16}px 28px"></div><a class="fiesta-hoy" href="noticias.html#fiestas">Hoy: ${fiestas
-        .slice(0, 2)
-        .map(cada => escapa(cada[1]))
-        .join(' · ')}</a>`,
-    );
-  }
-}
-
-export const FECHAS_DEL_ANO = [
-  ['01-06', 'la Rosca de Reyes'],
-  ['02-14', 'el Día del Cariño'],
-  ['03-21', 'la llegada de la primavera'],
-  ['06-21', 'la noche más corta'],
-  ['08-12', 'la lluvia de estrellas'],
-  ['09-16', 'las fiestas patrias'],
-  ['11-02', 'el Día de Muertos'],
-  ['12-24', 'la Nochebuena'],
-];
-
-export function luzDelDia() {
-  const texto = `${`0${MES + 1}`.slice(-2)}-${`0${HOY.getDate()}`.slice(-2)}`;
-  const fecha = FECHAS_DEL_ANO.filter(fecha => fecha[0] === texto)[0];
-  if (fecha) {
-    cuerpo.dataset.suceso = fecha[0];
-    const estandarte = busca('.estandarte');
-    if (estandarte && !QUIETO) {
-      estandarte.insertAdjacentHTML('beforeend', '<i class="suceso-luz" aria-hidden="true"></i>');
-    }
-  }
-}
-
-/* ---------- fiestas del año ---------- */
-export const FIESTAS = [
-  [
-    'anio',
-    'Año Nuevo',
-    '12-31',
-    '01-02',
-    'ambrosiauvas',
-    'isla',
-    'Doce uvas, doce deseos. Las nueve tierras celebran juntas el año que empieza.',
-  ],
-  [
-    'reyes',
-    'Día de Reyes',
-    '01-05',
-    '01-06',
-    'rosca',
-    'dulce',
-    '¿A quién le tocará el muñequito de la rosca? Villa Dulce hornea la más grande.',
-  ],
-  [
-    'amistad',
-    'Día de la Amistad',
-    '02-13',
-    '02-14',
-    'chocolate',
-    'dulce',
-    'Un día para regalar algo rico a quien te hace sonreír.',
-  ],
-  [
-    'primavera',
-    'Llegada de la primavera',
-    '03-20',
-    '03-21',
-    'nectarflor',
-    'isla',
-    'El Gran Árbol se llena de flores nuevas.',
-  ],
-  [
-    'ninez',
-    'Día de la Niñez',
-    '04-29',
-    '04-30',
-    'heladoarcoiris',
-    'heroes',
-    'La Ciudad de los Héroes organiza un desfile para las niñas y los niños de Mitopía.',
-  ],
-  [
-    'verano',
-    'Fiesta del verano',
-    '06-20',
-    '06-21',
-    'aguacoco',
-    'coralina',
-    'Ciudad Coralina abre sus playas y todo sabe a coco.',
-  ],
-  [
-    'patria',
-    'Noche mexicana',
-    '09-15',
-    '09-16',
-    'elote',
-    'heroes',
-    'Antojitos, papel picado y fuegos de colores en la plaza.',
-  ],
-  [
-    'otono',
-    'Llegada del otoño',
-    '09-22',
-    '09-23',
-    'calabaza',
-    'caldera',
-    'Las hojas cambian de color y la Caldera prende sus hornos.',
-  ],
-  [
-    'muertos',
-    'Día de Muertos',
-    '10-31',
-    '11-02',
-    'pandemuerto',
-    'cempasuchil',
-    'Pueblo Cempasúchil pone su ofrenda y recuerda con cariño.',
-  ],
-  ['posadas', 'Posadas', '12-16', '12-23', 'ponche', 'aurora', 'Velitas, piñatas y ponche calientito en Aldea Aurora.'],
-  ['navidad', 'Navidad', '12-24', '12-25', 'baston', 'aurora', 'Las nueve tierras se iluminan. ¡Feliz Navidad!'],
-];
-
-export function estaDentro(dia, fiesta) {
-  if (fiesta[2] <= fiesta[3]) {
-    return dia >= fiesta[2] && dia <= fiesta[3];
-  } else {
-    return dia >= fiesta[2] || dia <= fiesta[3];
-  }
+export function fiestaDelDia(dia) {
+  return FIESTAS.find(fiesta => estaDentro(dia, fiesta)) || null;
 }
 
 export function fiestaDeHoy() {
-  const dia = mesYDia();
-  return FIESTAS.filter(fiesta => estaDentro(dia, fiesta))[0] || null;
+  return fiestaDelDia(mesYDia());
 }
 
 export function hayFiestaEn(tierra) {
   const fiesta = fiestaDeHoy();
-  return fiesta && fiesta[5] === tierra;
+  return !!fiesta && fiesta.tierra === tierra;
 }
 
-/* Dos fiestas ya tenían su dibujo en otra parte del mundo. */
-const EMBLEMAS_DE_CASA = { reyes: 'premios/corona', posadas: 'fiestas/pinata' };
-
-/** El emblema de una fiesta con su nombre debajo. */
-export function letreroDeFiesta([id, nombre]) {
-  const emblema = EMBLEMAS_DE_CASA[id] || `fiestas/${id}`;
-  return `<p class="letrero-fiesta"><img src="img/${emblema}.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><b>${escapa(nombre)}</b></p>`;
-}
-
-export function claveDeFiesta(fiesta) {
-  const fecha = new Date();
-  return fiesta[0] + (fiesta[2] > fiesta[3] && mesYDia() <= fiesta[3] ? fecha.getFullYear() - 1 : fecha.getFullYear());
-}
-
+/** La que sigue: la fiesta, qué día empieza y cuántos días faltan. */
 export function proximaFiesta() {
   const fecha = new Date();
   fecha.setHours(12);
   for (let dias = 1; dias < 370; dias++) {
     fecha.setDate(fecha.getDate() + 1);
     const dia = mesYDia(fecha);
-    const fiesta = FIESTAS.filter(fiesta => fiesta[2] === dia)[0];
-    if (fiesta) {
-      return {
-        f: fiesta,
-        dias: dias,
-        d: new Date(fecha),
-      };
-    }
+    const fiesta = FIESTAS.find(({ desde }) => desde === dia);
+    if (fiesta) return { fiesta, dias, cuando: new Date(fecha) };
   }
   return null;
 }
 
+/** «del 15 al 16 de mayo», «del 31 de octubre al 2 de noviembre» */
+export function fechasDeFiesta({ desde, hasta }) {
+  const mismoMes = desde.slice(0, 2) === hasta.slice(0, 2);
+  return `del ${mismoMes ? +desde.slice(3) : mesYDiaEnFrase(desde)} al ${mesYDiaEnFrase(hasta)}`;
+}
+
+/** El emblema de una fiesta con su nombre debajo. */
+export function letreroDeFiesta({ id, nombre, emblema = `img/fiestas/${id}.webp` }) {
+  return `<p class="letrero-fiesta"><img src="${emblema}" width="480" height="480" alt="" loading="lazy" decoding="async"><b>${escapa(nombre)}</b></p>`;
+}
+
+/* ---------- el regalo ---------- */
+/** Con qué nombre se anota que ya se recibió: la fiesta y el año en que empezó. */
+export function claveDeFiesta({ id, desde, hasta }) {
+  const anio = new Date().getFullYear();
+  return id + (desde > hasta && mesYDia() <= hasta ? anio - 1 : anio);
+}
+
+export function yaTieneElRegalo(fiesta) {
+  return !!mundoVivo().fi[claveDeFiesta(fiesta)];
+}
+
+/** El objeto de la fiesta pasa a la colección, si todavía no estaba. Dice lo que se recibió, para el aviso. */
+export function daElObjetoDeLaFiesta(fiesta) {
+  const comida = `${COMIDAS_DE_REGALO} × ${nombreDeComida(fiesta.comida)} y 5,000 MP`;
+  return da(partida, `acc:${fiesta.objeto.id}`)
+    ? `¡Feliz ${fiesta.nombre}! Recibiste ${fiesta.objeto.nombre}, ${comida}.`
+    : `¡Feliz ${fiesta.nombre}! Recibiste ${comida}. ${fiesta.objeto.nombre} ya estaba en tu colección.`;
+}
+
 export function celebraLaFiesta(datos, mensajes) {
   const fiesta = fiestaDeHoy();
-  const mundo = mundoVivo();
   if (!fiesta) {
-    return ['Hoy no hay fiesta. Mira el calendario en «Mundo vivo».', 1];
+    return ['Hoy no hay fiesta. Mira cuál sigue en el Calendario.', 1];
   }
-  const clave = claveDeFiesta(fiesta);
-  if (mundo.fi[clave]) {
-    return [`Ya recibiste el regalo de ${fiesta[1]}. ¡Que la disfrutes!`, 1];
+  if (yaTieneElRegalo(fiesta)) {
+    return [`Ya recibiste el regalo de ${fiesta.nombre}. ¡Que lo disfrutes!`, 1];
   }
-  mundo.fi[clave] = claveDelDia();
-  const com = comidaODePremio(fiesta[4]);
-  da(partida, `com:${com}`);
-  da(partida, `com:${com}`);
-  partida.coins += 5000;
+  mundoVivo().fi[claveDeFiesta(fiesta)] = claveDelDia();
+  for (let cual = 0; cual < COMIDAS_DE_REGALO; cual++) da(partida, `com:${fiesta.comida}`);
+  partida.coins += MP_DE_REGALO;
   daExperiencia(3, mensajes);
-  return [`¡Feliz ${fiesta[1]}! Recibiste 2 × ${nombreDeComida(com)} y 5,000 MP.`];
+  return [daElObjetoDeLaFiesta(fiesta)];
 }

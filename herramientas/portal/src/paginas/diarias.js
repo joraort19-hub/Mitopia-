@@ -29,6 +29,8 @@ import {
   todoLoQueTiene,
 } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
+import { lasDoceFiestas } from '../mundo/fiesta-aqui.js';
+import { fiestaDelDia } from '../mundo/fiestas.js';
 import { lasCincoDeHoy, yaRompisteLaPinata } from '../mundo/tu-dia.js';
 import { diariaDeLaBotica } from '../pociones/en-el-mundo.js';
 import { loQueTarda } from './jardin-piezas.js';
@@ -620,7 +622,6 @@ export function pintaCalendario() {
       return `0${mes}`.slice(-2);
     }
     const suFiestas = fiestasDelMes(primerDia.getMonth() + 1);
-    const fiestas = DATOS.fiestas || [];
     const hoy = `${fecha.getFullYear()}-${fecha.getMonth()}-${fecha.getDate()}`;
     const nombreDelMes = primerDia.toLocaleDateString('es-MX', {
       month: 'long',
@@ -635,15 +636,8 @@ export function pintaCalendario() {
       const mesYDia = `${suFiestas}-${fiestasDelMes(dia)}`;
       const lista = [];
       const esteDia = new Date(primerDia.getFullYear(), primerDia.getMonth(), dia);
-      fiestas.forEach(fiesta => {
-        if (
-          fiesta[2] <= fiesta[3]
-            ? mesYDia >= fiesta[2] && mesYDia <= fiesta[3]
-            : mesYDia >= fiesta[2] || mesYDia <= fiesta[3]
-        ) {
-          lista.push(['fiesta', fiesta[1]]);
-        }
-      });
+      const fiesta = fiestaDelDia(mesYDia);
+      if (fiesta) lista.push(['fiesta', fiesta.nombre]);
       if (cuentaId) {
         (partida.pets || []).forEach(mitpet => {
           if (mitpet.born) {
@@ -678,6 +672,6 @@ export function pintaCalendario() {
       porDia.push({ dia, sucesos: lista });
       html += `<div class="cal-c${`${esteDia.getFullYear()}-${esteDia.getMonth()}-${dia}` === hoy ? ' cal-hoy' : ''}${lista.some(uno => uno[0] === 'fiesta') ? ' con-fiesta' : ''}" role="cell"><b>${dia}</b>${lista.map(uno => `<span class="cal-e e-${uno[0]}" title="${escapa(uno[1])}">${escapa(uno[1])}</span>`).join('')}</div>`;
     }
-    calendarioDyn.innerHTML = `${html}</div></div>${agendaDelMes(porDia)}<p class="cal-ley mini centro"><span class="cal-e e-fiesta">Fiesta</span> <span class="cal-e e-cumple">Cumpleaños</span> <span class="cal-e e-cosecha">Cosecha</span> <span class="cal-e e-puesto">Puestos de fin de semana</span></p>`;
+    calendarioDyn.innerHTML = `${html}</div></div>${agendaDelMes(porDia)}<p class="cal-ley mini centro"><span class="cal-e e-fiesta">Fiesta</span> <span class="cal-e e-cumple">Cumpleaños</span> <span class="cal-e e-cosecha">Cosecha</span> <span class="cal-e e-puesto">Puestos de fin de semana</span></p>${lasDoceFiestas()}`;
   }
 }

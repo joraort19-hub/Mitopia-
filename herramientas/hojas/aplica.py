@@ -22,6 +22,7 @@ PASOS = {
     'direcciones': 'las direcciones de hoy en todo el sitio, y la tabla de las de antes',
     'lugares': 'los lugares que ahora abren otra página, en su mapa y en todo enlace',
     'textos': 'los textos que nombraban algo que ya no está, con datos/textos.json',
+    'fiestas': 'la cinta de cada una de las doce fiestas y el recuadro del Heraldo',
     'menu': 'el menú de todas las páginas, con datos/menu.json',
     'marco': 'pref.js, hojas.js, 404.html, sw.js y los estilos de las pestañas',
     'cierre': 'noticia, versión y copia sin conexión (siempre al final)',

@@ -66,6 +66,7 @@ import { esperaLosSucesos } from './mundo/sucesos.js';
 import { ponElMapaDelTesoro } from './mundo/tesoro-enterrado.js';
 import { pintaLoDeHoyPorAqui } from './mundo/por-aqui.js';
 import { ponElSecretoDelDia } from './mundo/tierras.js';
+import { vistelaTierra } from './mundo/fiesta-aqui.js';
 import { pintaElMundoVivo, pintaMundo } from './mundo/vivo.js';
 import { pantallaDeArranque } from './marco/adornos.js';
 import { respondeALosGestos } from './marco/gestos.js';
@@ -205,6 +206,7 @@ export const EN_TODAS = [
   laCampana,
   pintaElMundoVivo,
   pintaLoDeHoyPorAqui,
+  vistelaTierra,
   ponLaTiraDePociones,
   animaElSorbo,
   conectaElMundo,

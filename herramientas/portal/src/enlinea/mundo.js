@@ -13,7 +13,7 @@ import {
   tieneSesion,
 } from './nube.js';
 import { esHoraDorada, nivelDeFama, NIVELES_DE_FAMA } from '../mundo/fama.js';
-import { fiestaDeHoy, FIESTAS } from '../mundo/fiestas.js';
+import { daElObjetoDeLaFiesta, FIESTAS, hayFiestaEn } from '../mundo/fiestas.js';
 import { CAPITULOS } from '../mundo/misterio.js';
 import { DESEOS } from '../mundo/noches.js';
 import { pintaLoDeHoyPorAqui } from '../mundo/por-aqui.js';
@@ -220,11 +220,10 @@ function mudaElMundo(ctx) {
 /* solo se sube la partida antes cuando el servidor va a poner un premio en ella (así no choca con otras cosas de la página) */
 function cruzaNivel(tierra, puntos) {
   const mundo = elMundo();
-  const fiesta = fiestaDeHoy();
   if (!TIERRAS[tierra]) {
     return false;
   }
-  puntos *= fiesta && fiesta[5] === tierra ? 2 : 1;
+  puntos *= hayFiestaEn(tierra) ? 2 : 1;
   return nivelDeFama((mundo.fama[tierra] | 0) + puntos) > (mundo.famaN[tierra] | 0);
 }
 
@@ -390,8 +389,8 @@ function mensajeDe(clave, arg, respuesta) {
     return `Pediste un deseo: «${DESEOS[Math.floor(Math.random() * DESEOS.length)]}». La estrella te dejó 3,000 MP.`;
   }
   if (clave === 'fiesta240') {
-    const fiesta = FIESTAS.filter(fiesta => fiesta[0] === respuesta.fiesta)[0];
-    return `¡Feliz ${fiesta ? fiesta[1] : 'fiesta'}! Recibiste 2 × ${com} y 5,000 MP.`;
+    const fiesta = FIESTAS.find(({ id }) => id === respuesta.fiesta);
+    return fiesta ? daElObjetoDeLaFiesta(fiesta) : `¡Feliz fiesta! Recibiste 2 × ${com} y 5,000 MP.`;
   }
   if (clave === 'misterio240') {
     const capitulo = CAPITULOS[respuesta.cap | 0];

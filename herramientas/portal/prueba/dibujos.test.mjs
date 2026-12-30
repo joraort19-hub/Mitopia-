@@ -67,9 +67,9 @@ const conDeTodo = () => ({
 
 test('cada fiesta, nivel de fama, copa, viajero y cielo tiene su dibujo en el sitio', () => {
   FIESTAS.forEach(fiesta => {
-    const letrero = letreroDeFiesta(fiesta, '100vw');
-    noFalta(letrero, fiesta[1]);
-    assert.ok(letrero.includes(`<b>${fiesta[1]}</b>`), 'el nombre va en su placa');
+    const letrero = letreroDeFiesta(fiesta);
+    noFalta(letrero, fiesta.nombre);
+    assert.ok(letrero.includes(`<b>${fiesta.nombre}</b>`), 'el nombre va en su placa');
   });
   NIVELES_DE_FAMA.forEach((nivel, clave) => noFalta(estampaDeFama(clave, 48), nivel[1]));
   [1, 2, 3, 4, 11].forEach(lugar => noFalta(copaDelLugar(lugar, 48), `lugar ${lugar}`));
