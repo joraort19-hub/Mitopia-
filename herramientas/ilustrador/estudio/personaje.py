@@ -65,6 +65,11 @@ class Pieza:
         """La misma pieza, volteada sobre la vertical `x`."""
         return Pieza(self.c[:, ::-1].copy(), round(2 * x - self.x0 - self.c.shape[1]), self.y0)
 
+    def encoge(self, cuanto):
+        """Se come la orilla: quita el filo claro que deja un recorte."""
+        d = cv2.distanceTransform((self.c[..., 3] > .5).astype(np.uint8), cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
+        return self._con(np.clip((d - cuanto) / 1.5, 0, 1).astype(np.float32))
+
     def tine(self, color, cuanto):
         """La mezcla con un color, por ejemplo para mandarla a la sombra."""
         c = self.c.copy()
@@ -199,13 +204,13 @@ def gajo(eje, anchos):
     return np.concatenate([p + n * w[:, None], punta, (p - n * w[:, None])[::-1], cola])
 
 
-def chispa(L, x, y, r):
+def chispa(L, x, y, r, claro='#fffbe0', oscuro='#ffd95a', tinta='#b8781f', halo='#ffe48a'):
     """Destello de cuatro puntas con su orilla, como las estrellas de sus dibujos."""
     a = np.arange(8) * np.pi / 4
     k = np.where(np.arange(8) % 2, .33, 1.0) * r
     p = curva(np.stack([x + k * np.sin(a) * .8, y - k * np.cos(a)], 1), True, 6, (0, 2, 4, 6))
-    L.brillo(p, r * .35, '#ffe48a', .55)
-    cel(L, p, '#fffbe0', '#ffd95a', '#b8781f', 5)
+    L.brillo(p, r * .35, halo, .55)
+    cel(L, p, claro, oscuro, tinta, 5)
 
 
 def bolas(L, circulos, claro, oscuro, tinta, sombra, linea=LINEA, cae=None):

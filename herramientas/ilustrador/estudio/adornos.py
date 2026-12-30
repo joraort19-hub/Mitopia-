@@ -2,7 +2,7 @@
 import cv2
 import numpy as np
 
-from lamina import MATERIAS, Materia, TAU, Zona, curva, densa, elipse, gira, materia, paso, rampa
+from lamina import MATERIAS, Materia, TAU, Zona, caja, curva, densa, elipse, gira, materia, paso, rampa
 from naturaleza import de_tabla
 from orfebre import Torno, borde, cordon, torneado, tubos
 from vidrio import VIDRIOS, perla_viva
@@ -351,3 +351,17 @@ def collar(cx, y, r, inclina=.15, largo=25, ancho=17, grueso=2.9):
                 np.array([cx, y, 0]) + fuera * r, sigue,
                 np.array([0, .95, .1]) + fuera * .25 if i % 2 == 0 else fuera + [0, .28, 0], largo, ancho, grueso))
     return lista
+
+
+def monyo(L, c, k=1.0, mat='rojo', giro=0, colas=1.0, tinta=3.4):
+    """Moño de listón: dos colas de punta en pico, dos lazos con su hueco y el nudo encima. Con `k` = 1 mide 176 de ancho."""
+    c = np.asarray(c, float)
+    f = lambda puntos: gira(c + np.array(puntos, float) * k, giro, c)
+    oscura = materia(mat).tinta
+    for s in (-1, 1):
+        L.forma(curva(f([(0, 0), (s * 24, 26 * colas), (s * 44, 78 * colas), (s * 26, 70 * colas), (s * 12, 84 * colas), (s * 2, 34 * colas)]), True, 9), mat, tinta=tinta * .88, sombra=(2, 5, 4, .45))
+    for s in (-1, 1):
+        z = L.forma(curva(f([(0, 0), (s * 34, -34), (s * 78, -36), (s * 88, 2), (s * 70, 32), (s * 30, 20)]), True, 12), mat, tinta=tinta, sombra=(2, 5, 4, .5))
+        L.forma(curva(f([(s * 34, 0), (s * 58, -16), (s * 74, 0), (s * 58, 14)]), True, 9), mat, tinta=tinta * .65, sombra=None, sube=-.26, dentro=z)
+        L.tinta(curva(f([(s * 8, -4), (s * 26, -12), (s * 42, -14)])), tinta * .6, oscura, dentro=z, opaco=.7)
+    L.forma(f(caja(-17, -19, 34, 38, 12)), mat, tinta=tinta * .94, sombra=(1, 4, 3, .5))

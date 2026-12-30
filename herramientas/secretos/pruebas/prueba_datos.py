@@ -100,7 +100,7 @@ class LasTierras(unittest.TestCase):
                 self.assertTrue(tierra['final']['titulo'] and tierra['final']['relato'] and tierra['hilo'] and tierra['enFrase'])
                 self.assertIn(tierra['tesoro']['necesidad'], 'hefl')
                 self.assertIn('{mitpet}', tierra['tesoro']['gesto'])
-                self.assertTrue(os.path.isfile(os.path.join(CARPETA, 'recursos', 'tesoros', 'tesoro-%s.svg' % clave)))
+                self.assertTrue(SITIO.existe('img/secretos/tesoro-%s.webp' % clave))
 
 
 class LosRecuerdos(unittest.TestCase):
@@ -113,5 +113,5 @@ class LosRecuerdos(unittest.TestCase):
 
     def test_cada_lugar_tiene_el_suyo_en_el_sitio(self):
         en_el_sitio = {os.path.basename(ruta)[:-len('.webp')] for ruta in SITIO.archivos('img/secretos/*.webp')}
-        self.assertEqual(en_el_sitio, set(TODAS))
+        self.assertEqual({nombre for nombre in en_el_sitio if not nombre.startswith('tesoro-')}, set(TODAS))
 

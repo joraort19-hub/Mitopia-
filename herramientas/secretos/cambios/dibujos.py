@@ -1,21 +1,18 @@
-"""Los dibujos de los secretos, en ``img/secretos/``.
+"""El recuerdo de cada lugar, en ``img/secretos/``: un medallón recortado de su propia ilustración, justo donde está el
+secreto. No es un dibujo nuevo: es un detalle del de JROV. La hoja de estilos lo hace redondo.
 
- 1. El recuerdo de cada lugar: un medallón recortado de su propia ilustración, justo donde está el secreto. No es un
-    dibujo nuevo: es un detalle del de JROV. La hoja de estilos lo hace redondo.
- 2. El tesoro de cada tierra (``recursos/tesoros/tesoro-<tierra>.svg``). Son provisionales, hechos por código, hasta
-    que JROV ilustre los definitivos.
+El tesoro de cada tierra (``tesoro-<tierra>.webp``) lo pone ahí ``herramientas/ilustrador``.
 
 Se puede volver a correr: solo escribe lo que cambió.
 """
 import io
 import os
-import shutil
 
 from PIL import Image
 
 from comun.sitio import Sitio
 
-from cambios import CARPETA, DIBUJOS_EN_EL_SITIO, dato, las_historias
+from cambios import DIBUJOS_EN_EL_SITIO, las_historias
 
 INTERIORES = 'img/interiores'
 LADO = 264                    # el recuerdo se ve hasta a 132 px: con esto se ve nítido en pantallas de doble densidad
@@ -67,7 +64,4 @@ def ejecuta(opciones) -> None:
         for lugar, historia in historias.items():
             recuerdo = _el_recuerdo(_la_ilustracion(sitio, historia['escena']), historia['secreto'])
             cambiados += _escribe(os.path.join(carpeta, lugar + '.webp'), recuerdo)
-    for tierra in dato('tierras'):
-        nombre = 'tesoro-%s.svg' % tierra
-        shutil.copyfile(os.path.join(CARPETA, 'recursos', 'tesoros', nombre), os.path.join(carpeta, nombre))
-    print('dibujos: %d recuerdos cambiados y %d tesoros al día' % (cambiados, len(dato('tierras'))))
+    print('dibujos: %d recuerdos cambiados' % cambiados)

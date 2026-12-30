@@ -2,7 +2,8 @@
 
 Ilustraciones para Mitopía hechas con código, desde cero, con las de JROV como base: su luz, su contorno, sus colores y su manera
 de componer. Nació en la v29.3 con las piezas de la Copa del Gran Árbol, en la v29.4 dibujó las 18 constelaciones y los seis frascos de
-pociones que faltaban, en la v29.5 puso en pose a Los Diez, les talló su mesa y pintó el cartel de la Copa, y sirve para lo que sigue pendiente (`../taller/datos/pendientes.json`).
+pociones que faltaban, en la v29.5 puso en pose a Los Diez, les talló su mesa y pintó el cartel de la Copa, en la v29.7 levantó cinco puestos de mercado, pintó cuatro sorpresas y los nueve tesoros
+de los interiores, y completó doce objetos que venían cortados, y sirve para lo que sigue pendiente (`../taller/datos/pendientes.json`).
 
 ## Cómo se pinta
 
@@ -25,6 +26,7 @@ Las piezas y las criaturas salen de `estudio/`, un taller de dibujo escrito para
 | `estudio/adornos.py` | Lo que visten los frascos: moños de cordel, red, dijes, cadenas, talavera, velitas y pan de muerto |
 | `estudio/flores.py` | Cempasúchil pétalo por pétalo y el pincel de muchas formas a la vez |
 | `estudio/ampliar.py` | De un dibujo chico de JROV a uno ocho veces más grande y sin fondo |
+| `estudio/pares.py` | Remates para los objetos de JROV: el lado que se refleja, colores que se funden, caños, ruedas y copos |
 | `estudio/personaje.py` | Un personaje en piezas que giran por sus coyunturas, y cómo pintar lo nuevo igual que él (`cel`, `tono`, `raya`, `bolas`) |
 
 **Un personaje que JROV ya dibujó se pone en pose con su propio dibujo.** Sus 41 personajes están juntos en una hoja
@@ -40,8 +42,16 @@ luz (`orilla_viva`), sin inflar las partes.
 violetas de las de JROV y pone encima las estrellas y las uniones de `datos/constelaciones.json`. `"piso": true` le quita la sombra del
 suelo a la que la trae pintada. `pinta.py constelacion-<especie>`.
 
+**Un objeto que venía cortado se completa** (`dibujos/espalda.py`, `alas*.py`, `mochilas.py`, `halo.py`): de lo que JROV pintó se conserva
+todo, ampliado con `originales.py --objetos`; lo que faltaba se pinta debajo con `cel`, siguiendo sus mismas plumas, nervios o tornillos. La
+unión va por una línea que ya estaba en su dibujo.
+
 **Un lugar se modela con volumen y sol** (`escenas/`, con Blender sin ventana) y después se pasa a pincel y tinta. Así salió el Estadio:
 JROV comparó las dos versiones y eligió esta, por su luz y su profundidad.
+
+**Los puestos de mercado son una familia** (`escenas/mercado.py` y `puesto_<tierra>.py`): la misma cámara, el mismo sol y el mismo tamaño de
+base que el Puesto del Centro y el Bazar del Oasis, que son de JROV. Cada uno pone lo suyo: de qué está hecho, qué lo cubre y qué vende. La
+mercancía va grande, porque en el mapa el puesto mide 190 píxeles. `pinta.py puesto-<tierra>`.
 
 **Un lugar que JROV ya dibujó se cambia solo en lo que la ficha pide** (`escenas/vitrales*.py`). La Sala de los Vitrales conserva sus
 vitrales, sus muros, su techo, el atril y las repisas; en vez de bancas y altar lleva el taller de la Maga Prisma. Los muebles se modelan
@@ -55,6 +65,8 @@ su piso y el nuevo sigue las juntas de las losas, así que no se ve. Los acertij
 | `escenas/acabado.py` | Pincel con rumbo, cerdas, tinta sacada de la forma (nunca del color) y ajuste de color |
 | `escenas/enseres.py` | Lo que cuelga y adorna afuera: faroles, banderines, telas, cuerdas y enredaderas |
 | `escenas/muebles.py` | Tablas, libreros, libros, frascos, cristales, asientos y telescopio |
+| `escenas/mercado.py` | Lo que comparten los puestos: suelo, mostrador, toldo, canastas, costales, barriles, faroles, montones de fruta, cámara y luz |
+| `escenas/puesto_<tierra>.py`, `puesto_acabado.py` | Los puestos de Villa Dulce, Aldea Aurora, Ciudad Coralina, Isla Draco y Ciudad de los Héroes, y la pintura final de los cinco |
 | `escenas/estadio.py`, `estadio_acabado.py` | El Estadio por dentro y su pintura final |
 | `escenas/edificio.py`, `edificio_acabado.py` | El Estadio por fuera, recortado, para el mapa del Centro |
 | `escenas/vitrales_planos.py`, `vitrales.py`, `vitrales_acabado.py` | La Sala de los Vitrales: cámara, piso y vitrales; el taller; y todo junto con el dibujo de JROV |
@@ -79,6 +91,8 @@ abre como zip y se apunta a su carpeta `models` (`realesrgan-x4plus-anime` y `re
 <ese python> herramientas/ilustrador/originales.py --hoja <la hoja> --modelos <carpeta>/…/models --arte <carpeta> [torito]
 ```
 
+Para los objetos que se completan, la misma orden con `--objetos <carpeta con sus dibujos cortados>`.
+
 La Sala de los Vitrales pide el dibujo de JROV en `<carpeta>/originales/sala-de-los-vitrales.png`: es
 `img/interiores/int-draco-capilla-de-los-vitrales-2688.avif` como estaba en la v29.5, guardado como PNG.
 
@@ -100,6 +114,8 @@ python3 -I aplica.py dibujos --arte <carpeta>
 python3 -I aplica.py nitidez
 python3 -I ../copa/aplica.py modulos
 python3 -I ../tesoros/aplica.py modulos
+python3 -I ../secretos/aplica.py modulos
+python3 -I ../ilustraciones/aplica.py dibujos
 (cd ../portal && npm run arma)
 python3 -I ../taller/aplica.py mando
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM
@@ -123,6 +139,9 @@ node ../ilustraciones/pruebas/completas.cjs          # que nada salga cortado, e
 - Una botella acostada se dibuja parada sobre la misma mesa puesta de canto (`acostada`): así la luz sigue llegando de arriba a la izquierda.
 - Los frascos de JROV llevan cordel con moño, no un nudo suelto (`lazada`), y su tapón se mete en la boca: lo de adentro lo tapa el labio.
 - Una línea del mismo grueso en una punta delgada la vuelve un borrón: la tinta se adelgaza con la forma.
+- Lo que se repite mucho y es delgado (red, estrías de una columna, pliegues de una cortina) va sin tinta por dentro: con ella se vuelve un
+  enredo. Su grupo se anota en `GRUPOS` de `mercado.py` y en `puesto_acabado.py`.
+- Un coral, o cualquier cosa que se ramifica, se funde en una sola piel (`funde`): tubo por tubo se le ven las costuras.
 - Muy bien: objetos, frascos, trofeos, madera, metal, cristal, hojas, telas, muebles y lugares.
 - Una pieza se corta mirando el dibujo con su cuadrícula encima, y nunca por la línea: por dentro queda sin orilla y por fuera arrastra
   la del vecino. `entera` le quita las migajas. La unión se difumina solo donde los dos lados son del mismo color.

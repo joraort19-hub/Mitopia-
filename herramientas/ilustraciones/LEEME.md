@@ -72,7 +72,7 @@ NODE_PATH=/opt/node-tools/node_modules node pruebas/completas.cjs [--modo celula
 - **Dibujos repetidos**: con la regla de JROV del 24 de diciembre (se reemplaza solo si se ve mejor) se quedaron el pandero, el abanico y la
   diadema de «Mitopía arte nuevo», y el cofre, la lámpara de cúpula y el reloj de agua de «Entorno de pruebas». No se usaron
   `cur-ins-ocarina` ni `gramofono-campanilla`: ya hay una ocarina y un gramófono.
-- **`n25-her-panoleta-marinero-puerto-viejo.png`** trae unas sandalias aladas y así entró. La pañoleta y el biombo de celosía siguen sin dibujo.
-- **Faltan** las sorpresas del Centro, Aurora, Caldera y Coralina, y los puestos de las siete tierras que no son el Centro ni el Oasis: esas usan
-  lo de antes.
+- **`n25-her-panoleta-marinero-puerto-viejo.png`** trae unas sandalias aladas y así entró. La pañoleta y el biombo de celosía son objetos nuevos: van con los demás
+  de `../taller/datos/pendientes.json`.
+- **Las sorpresas y los puestos** que JROV no dibujó (cuatro y cinco) los pintó el Ilustrador en la v29.7: `../ilustrador/LEEME.md`.
 - **Los cuatro fondos de cuarto** son estudios del Modo foto, porque JROV pidió quitar el Cuarto.

@@ -16,7 +16,7 @@ export function elMedallon(clave, lado, clase = '') {
 
 /** El tesoro de una tierra. Sin ganar se ve solo su silueta. */
 export function elTesoro(tierra, lado, ganado = true) {
-  return `<img class="sc-tesoro${ganado ? '' : ' sc-silueta'}" src="img/secretos/tesoro-${tierra}.svg" width="${lado}" height="${lado}" alt="" loading="lazy" decoding="async">`;
+  return `<img class="sc-tesoro${ganado ? '' : ' sc-silueta'}" src="img/secretos/tesoro-${tierra}.webp" width="${lado}" height="${lado}" alt="" loading="lazy" decoding="async">`;
 }
 
 /** El escudo de una tierra. */

@@ -126,5 +126,6 @@ export const ANILLOS = [
 {"v": "29.3", "f": "2026-12-29", "t": "La Copa estrena estadio, trofeos y cartas", "e": "heraldo-2026-12.html#n29-3", "c": "El árbol crujió a mediodía. Al contar los anillos sobraba uno, todavía tibio.", "p": "alguien", "g": 4, "k": 0},
 {"v": "29.4", "f": "2026-12-29", "t": "El cielo tiene dibujos nuevos, y el Gran Árbol también", "e": "heraldo-2026-12.html#n29-4", "c": "Otoño estaba leyendo y perdió el renglón. Cuando lo encontró, el libro tenía una página más.", "p": "viene", "g": 4, "k": 0},
 {"v": "29.5", "f": "2026-12-29", "t": "Los Diez ya posaron para la Copa", "e": "heraldo-2026-12.html#n29-5", "c": "El agua de la fuente hizo una onda sin que nadie echara una moneda. El árbol había dado un trago.", "p": "caminando.", "g": 4, "k": 0},
-{"v": "29.6", "f": "2026-12-29", "t": "La Maga Prisma abrió su taller", "e": "heraldo-2026-12.html#n29-6", "c": "Un gorrión tuvo que mudar su nido: la rama había engordado. Se quejó un poco. Luego vio que ahora cabían dos.", "p": "Lo", "g": 4, "k": 0}
+{"v": "29.6", "f": "2026-12-29", "t": "La Maga Prisma abrió su taller", "e": "heraldo-2026-12.html#n29-6", "c": "Un gorrión tuvo que mudar su nido: la rama había engordado. Se quejó un poco. Luego vio que ahora cabían dos.", "p": "Lo", "g": 4, "k": 0},
+{"v": "29.7", "f": "2026-12-29", "t": "Cinco puestos estrenan casa", "e": "heraldo-2026-12.html#n29-7", "c": "Nadie oyó nada. A la mañana siguiente, las hojas estaban un dedo más lejos del suelo.", "p": "oigo", "g": 4, "k": 0}
 ];

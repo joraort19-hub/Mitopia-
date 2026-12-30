@@ -28,7 +28,6 @@ datos/
   epilogo.json, version.json
 recursos/
   secretos/          los módulos y su hoja de estilos: se copian tal cual a la carpeta secretos/ del sitio
-  tesoros/           los nueve tesoros (dibujos provisionales por código, mientras JROV los ilustra)
   pagina.html, entrada-ayuda.html, noticia.html
 pruebas/
 eslint.config.mjs
@@ -42,7 +41,7 @@ mirador y las historias de esa tierra, hasta que alguien toca la invitación.
 ## Los pasos, en el orden en que se corren
 
 ```
-python3 -I aplica.py dibujos     # los medallones (recortes de las ilustraciones) y los tesoros, a img/secretos/
+python3 -I aplica.py dibujos     # los medallones (recortes de las ilustraciones), a img/secretos/
 python3 -I aplica.py modulos     # la carpeta secretos/ del sitio
 python3 -I aplica.py paginas     # el Álbum, las entradas a él, la Ayuda, el Mapa del sitio y el buscador
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
@@ -72,8 +71,8 @@ justo ahí, así que **si JROV cambia una ilustración hay que revisar los punto
 `secreto.gemelos` y también cuentan. `pruebas/prueba_datos.py` avisa si un interior nuevo se queda sin historia, si dos
 zonas se enciman o si una comida no existe.
 
-Para cambiar el dibujo de un tesoro: poner el de JROV en `recursos/tesoros/` con el nombre `tesoro-<tierra>`, ajustar la
-extensión en `elTesoro` (`recursos/secretos/piezas.js`) y en `cambios/dibujos.py`, y correr los cuatro pasos.
+El dibujo de cada tesoro (`img/secretos/tesoro-<tierra>.webp`) lo pinta `herramientas/ilustrador`: para cambiarlo, dejar el
+nuevo con el nombre de `original` que dice su `datos/dibujos.json` y correr `ilustrador/aplica.py dibujos --solo tesoro-<tierra>`.
 
 ## Decisiones que conviene conocer
 

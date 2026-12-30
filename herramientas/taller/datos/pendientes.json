@@ -1,42 +1,4 @@
 [
-  {"id": "redibujar", "nombre": "Doce objetos para volver a ilustrar", "porque": "Estaban cortados y los completé. Se pueden usar, pero merecen tu mano. Cada uno sale en cuanto lo apruebes.", "guia": "Mitopia-dibujos-para-volver-a-ilustrar.pdf", "lienzo": [2048, 2048], "fondo": "transparente", "donde": "Mochila, tiendas, Códice y Gran Colección", "piezas": [
-    {"id": "obj-adv25", "nombre": "Capa de Nochebuena", "tierra": "aurora", "objeto": "adv25"},
-    {"id": "obj-cal654", "nombre": "Alas de mariposa de rayos color menta", "tierra": "caldera", "objeto": "cal654"},
-    {"id": "obj-hada", "nombre": "Alas de hada", "tierra": "isla", "objeto": "hada"},
-    {"id": "obj-runico_bio", "nombre": "Halo trasero rúnico bioluminiscente", "tierra": "coralina", "objeto": "runico_bio"},
-    {"id": "obj-facetadas_pixel", "nombre": "Alas de cristal facetado pixeladas", "tierra": "caldera", "objeto": "facetadas_pixel"},
-    {"id": "obj-r_alasvapor_laca", "nombre": "Alas de vapor de laca", "tierra": "heroes", "objeto": "r_alasvapor_laca"},
-    {"id": "obj-r_alasvapor_farol", "nombre": "Alas de vapor de farol", "tierra": "cempasuchil", "objeto": "r_alasvapor_farol"},
-    {"id": "obj-r_caparazonhada_orbital", "nombre": "Caparazón de hada orbital", "tierra": "aurora", "objeto": "r_caparazonhada_orbital"},
-    {"id": "obj-r_caparazonhada_escarcha", "nombre": "Caparazón de hada de escarcha", "tierra": "aurora", "objeto": "r_caparazonhada_escarcha"},
-    {"id": "obj-r_alasnube_orbital", "nombre": "Alas de nube dorada orbitales", "tierra": "aurora", "objeto": "r_alasnube_orbital"},
-    {"id": "obj-r_alasnube_escarcha", "nombre": "Alas de nube dorada de escarcha", "tierra": "aurora", "objeto": "r_alasnube_escarcha"},
-    {"id": "obj-r_alasnube_cobre", "nombre": "Alas de nube dorada de cobre", "tierra": "caldera", "objeto": "r_alasnube_cobre"}
-  ]},
-  {"id": "colecciones", "nombre": "Lo que cierra tres colecciones", "porque": "Ya dibujaste cinco sorpresas y el Puesto del Centro. Con las cuatro sorpresas y los cinco puestos que faltan, las dos colecciones quedan completas; los dos objetos cierran las suyas.", "guia": "Paquetes 08, 16 y 18", "acomodo": "ras", "fondo": "transparente", "piezas": [
-    {"id": "sor-isla", "nombre": "Sorpresa del Centro de Mitopía", "tierra": "isla", "lienzo": [1024, 1024], "donde": "Escondida en su mapa y en la vitrina del pasaporte", "pagina": "pasaporte.html", "archivos": {"img/sorpresas/isla.webp": 320}},
-    {"id": "sor-aurora", "nombre": "Sorpresa de Aldea Aurora", "tierra": "aurora", "lienzo": [1024, 1024], "donde": "Escondida en su mapa y en la vitrina del pasaporte", "pagina": "pasaporte.html", "archivos": {"img/sorpresas/aurora.webp": 320}},
-    {"id": "sor-caldera", "nombre": "Sorpresa de la Caldera de Engranes", "tierra": "caldera", "lienzo": [1024, 1024], "donde": "Escondida en su mapa y en la vitrina del pasaporte", "pagina": "pasaporte.html", "archivos": {"img/sorpresas/caldera.webp": 320}},
-    {"id": "sor-coralina", "nombre": "Sorpresa de Ciudad Coralina", "tierra": "coralina", "lienzo": [1024, 1024], "donde": "Escondida en su mapa y en la vitrina del pasaporte", "pagina": "pasaporte.html", "archivos": {"img/sorpresas/coralina.webp": 320}},
-    {"id": "pue-aurora", "nombre": "Puesto de Aldea Aurora", "tierra": "aurora", "lienzo": [2048, 2048], "donde": "Su página y la entrada desde el mapa", "pagina": "puesto.html?t=aurora", "archivos": {"img/puestos/aurora.webp": 900}},
-    {"id": "pue-coralina", "nombre": "Puesto de Ciudad Coralina", "tierra": "coralina", "lienzo": [2048, 2048], "donde": "Su página y la entrada desde el mapa", "pagina": "puesto.html?t=coralina", "archivos": {"img/puestos/coralina.webp": 900}},
-    {"id": "pue-draco", "nombre": "Puesto de Isla Draco", "tierra": "draco", "lienzo": [2048, 2048], "donde": "Su página y la entrada desde el mapa", "pagina": "puesto.html?t=draco", "archivos": {"img/puestos/draco.webp": 900}},
-    {"id": "pue-dulce", "nombre": "Puesto de Villa Dulce", "tierra": "dulce", "lienzo": [2048, 2048], "donde": "Su página y la entrada desde el mapa", "pagina": "puesto.html?t=dulce", "archivos": {"img/puestos/dulce.webp": 900}},
-    {"id": "pue-heroes", "nombre": "Puesto de la Ciudad de los Héroes", "tierra": "heroes", "lienzo": [2048, 2048], "donde": "Su página y la entrada desde el mapa", "pagina": "puesto.html?t=heroes", "archivos": {"img/puestos/heroes.webp": 900}},
-    {"id": "n25-her-panoleta-marinero-puerto-viejo", "nombre": "Pañoleta de Marinero del Puerto Viejo", "tierra": "heroes", "lienzo": [1024, 1024], "donde": "Tiendas y mochila"},
-    {"id": "n25-oas-biombo-celosia-caravasar", "nombre": "Biombo de Celosía del Caravasar", "tierra": "oasis", "lienzo": [1024, 1024], "donde": "Tiendas y mochila"}
-  ]},
-  {"id": "tesoros", "nombre": "Los nueve tesoros exclusivos", "porque": "Son el premio más raro de cada tierra y hoy se ven con un dibujo provisional.", "guia": "Mitopia-ficha-nueve-tesoros.pdf", "lienzo": [2048, 2048], "fondo": "transparente", "acomodo": "cuadro", "donde": "Álbum de secretos", "pagina": "secretos.html", "piezas": [
-    {"id": "tesoro-isla", "nombre": "La Llave de la Casita", "tierra": "isla", "archivos": {"img/secretos/tesoro-isla.svg": 480}},
-    {"id": "tesoro-aurora", "nombre": "La Esfera de la Aurora", "tierra": "aurora", "archivos": {"img/secretos/tesoro-aurora.svg": 480}},
-    {"id": "tesoro-caldera", "nombre": "El Corazoncito de la Gran Máquina", "tierra": "caldera", "archivos": {"img/secretos/tesoro-caldera.svg": 480}},
-    {"id": "tesoro-coralina", "nombre": "La Caracola de la Abuela", "tierra": "coralina", "archivos": {"img/secretos/tesoro-coralina.svg": 480}},
-    {"id": "tesoro-cempasuchil", "nombre": "La Maceta del Visitante", "tierra": "cempasuchil", "archivos": {"img/secretos/tesoro-cempasuchil.svg": 480}},
-    {"id": "tesoro-draco", "nombre": "La Escama de Brasita", "tierra": "draco", "archivos": {"img/secretos/tesoro-draco.svg": 480}},
-    {"id": "tesoro-dulce", "nombre": "El Pastelito de la Bisabuela", "tierra": "dulce", "archivos": {"img/secretos/tesoro-dulce.svg": 480}},
-    {"id": "tesoro-heroes", "nombre": "La Medalla de Cualquiera", "tierra": "heroes", "archivos": {"img/secretos/tesoro-heroes.svg": 480}},
-    {"id": "tesoro-oasis", "nombre": "La Puertita del Espejismo", "tierra": "oasis", "archivos": {"img/secretos/tesoro-oasis.svg": 480}}
-  ]},
   {"id": "talentos", "nombre": "Seis iconos de talento", "porque": "Son pocos y salen en muchas partes: el Refugio, la Enciclopedia y la portada de cada juego.", "guia": "Mitopia-ficha-iconos-de-talento.pdf", "lienzo": [512, 512], "fondo": "transparente", "acomodo": "cuadro", "donde": "Refugio, Enciclopedia y Salón de juegos", "pagina": "especies.html", "piezas": [
     {"id": "talento-alas", "nombre": "Talento Alas", "alias": ["alas"], "archivos": {"img/talentos/alas.svg": 256}},
     {"id": "talento-aletas", "nombre": "Talento Aletas", "alias": ["aletas"], "archivos": {"img/talentos/aletas.svg": 256}},
@@ -60,6 +22,7 @@
     {"id": "trineo-cielo", "nombre": "Cielo con aurora (opcional)", "lienzo": [4096, 1536], "fondo": "lleno"}
   ]},
   {"id": "objetos", "nombre": "Objetos nuevos de cada tierra", "porque": "Primero las tierras a las que les falta menos: así se completan antes.", "guia": "Paquetes 13 a 19", "lienzo": [1024, 1024], "fondo": "transparente", "donde": "Tiendas, mochila y Gran Colección", "piezas": [
+    {"id": "n25-oas-biombo-celosia-caravasar", "nombre": "Biombo de Celosía del Caravasar", "tierra": "oasis"},
     {"id": "n25-dra-dragon-nube-gigante", "nombre": "Dragón Nube Gigante", "tierra": "draco"},
     {"id": "n25-dra-castillo-flotante-draco-miniatura", "nombre": "Castillo Flotante Draco en Miniatura", "tierra": "draco"},
     {"id": "n25-cem-tocado-cempasuchil", "nombre": "Tocado de Cempasúchil", "tierra": "cempasuchil"},
@@ -93,6 +56,7 @@
     {"id": "n25-dul-corona-gelatina-arcoiris", "nombre": "Corona de Gelatina Arcoíris", "tierra": "dulce"},
     {"id": "n25-dul-noria-cupcakes", "nombre": "Noria de Cupcakes", "tierra": "dulce"},
     {"id": "n25-dul-fabrica-dulces-magica", "nombre": "Fábrica de Dulces Mágica", "tierra": "dulce"},
+    {"id": "n25-her-panoleta-marinero-puerto-viejo", "nombre": "Pañoleta de Marinero del Puerto Viejo", "tierra": "heroes"},
     {"id": "n25-her-laurel-campeon", "nombre": "Laurel de Campeón", "tierra": "heroes"},
     {"id": "n25-her-anfora-huerto-olivos", "nombre": "Ánfora del Huerto de Olivos", "tierra": "heroes"},
     {"id": "n25-her-busto-marmol-tu-mitpet", "nombre": "Busto de Mármol de tu Mitpet", "tierra": "heroes"},
