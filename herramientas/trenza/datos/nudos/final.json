@@ -1,0 +1,13 @@
+[
+ {"id": "la-punta", "titulo": "La punta de la trenza", "tramo": 5, "cuando": "Ahorita", "ultimo": true,
+  "lugares": ["isla-museo"], "quienes": ["r-hojita"],
+  "gancho": "Hasta arriba, donde no llega ninguna escalera, el listón se acaba de romper.",
+  "raiz": ["Hojita", "Se siente en todas partes, muy leve. Un rosal que florece y no sabe para quién. Una semilla que crece, crece y no voltea. La Raíz sigue haciendo lo suyo, pero sola, como al principio. Estuve leyendo en ramitas lo que dice el árbol estos días. No se está quejando. Dice: «Ya casi se me olvida quién me peinó». Y luego dice tu nombre."],
+  "chispa": ["Pelusi", "Los hechizos me salen, pero con eco. Como si preguntaran «¿se puede?» y no hubiera nadie al otro lado para decir que sí. La Chispa necesita saber para quién. Y resulta que cada cosa que has guardado se acuerda de un para quién distinto: una cocinera, una niña que silba, una criatura con frío. Tú las juntaste. Yo creo que no fue casualidad."],
+  "engrane": ["Barnaby", "Lo medí. Tres hilos, un milímetro más flojos cada año. Hace cien años que nadie revisaba la punta porque todos creíamos que le tocaba a otra persona. Eso pasa mucho con lo que funciona. No se va a caer mañana. Pero ya hice la escalera más larga del Centro y no alcanza. Le faltan, exactamente, alguien como tú y alguien como tu Mitpet."],
+  "preguntas": [["¿Quién acompasa a los otros dos para que no se cansen?", "engrane"], ["¿Quién sostiene, aunque nadie la vea?", "raiz"], ["¿Quién pregunta para quién?", "chispa"]],
+  "manos": ["Tú y {mitpet}", "Subieron. {mitpet} iba adelante, y cuando la escalera se acabó te prestó el lomo. Arriba hacía viento y las tres puntas andaban sueltas, dándose de topes. Las agarraste. La de la izquierda al centro, la de la derecha al centro, y otra vez. Para amarrarla no traías listón. Traías una agujeta. Le hiciste un moño: dos orejitas de conejo, un cruce y listo. Se oyó en las nueve tierras. No fue un trueno. Fue como cuando alguien suspira porque por fin se acomodó."],
+  "ley": "Una trenza tiene tres hilos y dos manos. Durante cien años faltaron las manos. Eran las tuyas.",
+  "secreto": "Volviste a subir a la semana, a ver si aguantaba. Arriba de tu moño había otro, de otro color, hecho por alguien que no conoces. Y arriba, otro. Así se ha sostenido siempre. Nunca fue un solo listón.",
+  "cabo": ["tres-brotes", "Vuelve al principio. Ahora que sabes hacer el nudo, la primera historia se lee distinto."]}
+]

@@ -4,6 +4,7 @@ import { cuentaId } from '../cuenta/sesion.js';
 import { regala } from '../economia/libro.js';
 import { RUEDAS, vueltasDeHoy } from '../economia/ruedas.js';
 import { surtido } from '../economia/surtido.js';
+import { cabosDeHoy, cabosRecogidos, memoriasOidas, nudosApretados, quedanMemorias } from '../mundo/trenza.js';
 import { apuntaElAviso } from '../nucleo/avisos.js';
 import { barraDeAvance, busca, escapa, pideCuenta, signo, todos } from '../nucleo/dom.js';
 import { azarDe, masMitopuntos, miles, unoDe } from '../nucleo/numeros.js';
@@ -101,6 +102,7 @@ function puntoDePartida() {
     est: cuantasEstampas(),
     poc: pocionesPreparadas(),
     cur: vecinosCurados(),
+    mem: memoriasOidas(),
   };
 }
 
@@ -235,6 +237,20 @@ const MISIONES = [
       return vecinosCurados() - base.cur;
     },
     hayConsulta,
+  ],
+  ['cabos', 'Recoge {n} cabos sueltos de la Trenza', 'trenza', 'trenza.html#hoy', [2, 3], cabosDeHoy],
+  [
+    'memorias',
+    'Oye lo que recuerdan {n} de tus objetos',
+    'trenza',
+    'trenza.html#memorias',
+    [2, 3],
+    function (base) {
+      return memoriasOidas() - base.mem;
+    },
+    function () {
+      return quedanMemorias(3);
+    },
   ],
 ];
 
@@ -404,6 +420,9 @@ export const LOGROS_POR_NIVEL = [
     [10, 100, 500],
   ],
   ['pociones', 'Mano de botica', 'Pociones que sabes preparar', 'gota', pocionesDescubiertas, [5, 20, 50]],
+  ['nudos', 'Trenza firme', 'Nudos de la Trenza que apretaste', 'trenza', nudosApretados, [1, 9, 36]],
+  ['memorias', 'Buena memoria', 'Objetos que te contaron lo que recuerdan', 'trenza', memoriasOidas, [10, 100, 500]],
+  ['cabos', 'Cabo por cabo', 'Cabos sueltos que recogiste', 'trenza', cabosRecogidos, [3, 60, 300]],
 ];
 
 export const NIVELES = ['Bronce', 'Plata', 'Oro'];

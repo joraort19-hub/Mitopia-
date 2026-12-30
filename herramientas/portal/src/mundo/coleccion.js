@@ -13,6 +13,7 @@ import { comidasDePremio } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
 import { titulosDeLaBotica } from '../pociones/en-el-mundo.js';
 import { titulosDeSecretos } from '../tesoros/secretos.js';
+import { titulosDeLaTrenza } from './trenza.js';
 
 /* ---------- Gran Colección ---------- */
 export function albumesDeLaColeccion() {
@@ -195,7 +196,7 @@ export function titulosGanados() {
   if (mundo.mis.fin) {
     lista.push('Guardián del Gran Árbol');
   }
-  lista = lista.concat(titulosDeSecretos(), titulosDeLaBotica(), titulosDeLaCopa());
+  lista = lista.concat(titulosDeSecretos(), titulosDeLaBotica(), titulosDeLaCopa(), titulosDeLaTrenza());
   NIVELES_DE_COLECCION.forEach((nivele, indice) => {
     if (mundo.col[indice]) {
       lista.push(`Coleccionista de ${nivele[1]}`);

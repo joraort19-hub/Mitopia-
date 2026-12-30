@@ -25,7 +25,7 @@ import re
 import subprocess
 import sys
 
-from comun import datos, parches, portal
+from comun import catalogo, datos, parches, portal
 from comun.sitio import Sitio
 from pasos import anillos, heraldo, mapa_del_sitio
 
@@ -147,6 +147,8 @@ def cierra(sitio: Sitio, de_la_version: dict, noticia: str, retratos_nuevos: boo
         al_manifiesto += anillos.AL_MANIFIESTO
     if sitio.existe(mapa_del_sitio.PAGINA):
         mapa_del_sitio.al_dia(sitio)
+    # Una versión puede traer objetos o páginas nuevas: quien ya usó el buscador tiene que bajar el catálogo de hoy.
+    sitio.cambia(sitio.unico('datos.[0-9a-f]*.js'), lambda guion: catalogo.con_la_clave_de_la_copia(guion, del_sitio))
     portal.pon_la_version(del_sitio, retratos_nuevos)
     portal.arma(sitio)
     sitio.cambia('LEEME.txt', lambda leeme: _VERSION_EN_EL_LEEME.sub('(v%s)' % del_sitio, leeme, count=1))

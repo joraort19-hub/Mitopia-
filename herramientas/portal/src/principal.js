@@ -15,6 +15,7 @@ import { regresaPasoAPaso } from './marco/volver.js';
 import { borraElAlmacenDeAntes } from './mitpet/almacen-de-retratos.js';
 import { anillos } from './mundo/anillos.js';
 import { acercaElMapaAlTocar } from './mundo/isla.js';
+import { trenza } from './mundo/trenza.js';
 import { arranca, recargaAlVolverConElBoton, sirveSinConexion } from './nucleo/arranque.js';
 import { avisoDeAccion } from './nucleo/avisos.js';
 import { ponElPaseAlTocar } from './nucleo/direccion.js';
@@ -91,6 +92,7 @@ alCargar(async () => {
 });
 enCuantoCargue(() => secretos().empieza());
 enCuantoCargue(() => anillos().empieza());
+enCuantoCargue(trenza);
 enCuantoCargue(() => {
   elPaisaje.empieza();
   discos(elPaisaje).empieza();

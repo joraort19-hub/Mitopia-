@@ -1,0 +1,207 @@
+[
+ {
+  "id": "aguja-de-ursa",
+  "titulo": "La aguja de Ursa",
+  "tramo": 1,
+  "cuando": "Cuando la noche tenía agujeros",
+  "lugares": [
+   "aurora-mirador-de-auroras",
+   "aurora-ropa-de-invierno"
+  ],
+  "quienes": [
+   "r-lobezno",
+   "r-escarchin"
+  ],
+  "gancho": "Todo el mundo recuerda los hilos con que Ursa zurció la noche. Nadie pregunta por la aguja.",
+  "raiz": [
+   "Lobezno",
+   "El frío no se metía por malo. Se metía porque afuera hacía más frío todavía. Los lobos lo sabíamos y le hacíamos lugar en la madriguera: si te acuestas junto al frío, al rato ya nada más es aire. Cuando Ursa empezó a coser le aullamos para avisarle que del otro lado había alguien. Se quedó oyendo un buen rato."
+  ],
+  "chispa": [
+   "Mechas",
+   "Cobraba en hilos, pero no en cualquiera. Tenían que ser de algo que te sobrara y que aun así te costara soltar. Yo le habría dado el color de mis calcetines, que nunca veo. Un señor le dio el final de un cuento que se sabía de memoria. Desde esa noche no puede acabarlo, y dice que ahora es mejor cuento."
+  ],
+  "engrane": [
+   "Lanita",
+   "Yo sí pregunto por la aguja. Un hilo sin aguja es un enredo. Ursa la hizo de un cuerno que había tirado un reno y le abrió un ojo con una piedra, dándole vueltas cuatro noches. Es la primera cosa que alguien fabricó en esta tierra, y no fue para cazar ni para abrir nada. Fue para juntar."
+  ],
+  "preguntas": [
+   [
+    "¿Quién supo primero que había alguien del otro lado?",
+    "raiz"
+   ],
+   [
+    "¿Qué tardó cuatro noches en tener ojo?",
+    "engrane"
+   ],
+   [
+    "¿Quién pedía justo lo que cuesta soltar?",
+    "chispa"
+   ]
+  ],
+  "manos": [
+   "Ursa",
+   "Ya casi terminaba cuando oyó el aullido y se asomó por el último agujero. No contó qué vio. Contó que bajó, pidió un hilo más, el suyo esta vez, y dio una sola puntada floja para que pasara un poquito de luz. Luego clavó la aguja en la nieve, junto al Mirador, y se fue sin cobrar. La aguja echó raíces. Es el pino más derecho de la aldea."
+  ],
+  "ley": "La Chispa pone el hilo y el Engrane la aguja. La Raíz avisa de qué lado falta alguien.",
+  "secreto": "En el pino que fue aguja hay un hueco del tamaño de un ojo. Si te asomas en una noche despejada, cabe justo una estrella. Lanita ensarta ahí el primer estambre de cada bufanda. Dice que lo hace por costumbre. Lo hace para saludar.",
+  "cabo": [
+   "invierno-sin-aurora",
+   "Una puntada floja aguanta muchos años. Hasta que alguien la jala."
+  ]
+ },
+ {
+  "id": "trineo-solo",
+  "titulo": "El trineo que llegó solo",
+  "tramo": 2,
+  "cuando": "El primer invierno de la aldea",
+  "lugares": [
+   "aurora-carrito-de-la-suerte",
+   "aurora-pinata-del-dia"
+  ],
+  "quienes": [
+   "r-mechas"
+  ],
+  "gancho": "Una noche de nevada bajó un carrito por la loma, con la campana sonando y sin nadie que lo empujara.",
+  "raiz": [
+   "La Abuela Copito",
+   "Esa noche la nieve borró el camino, las cercas y hasta el perro. La nieve hace eso: pone todo en blanco, por si quieres empezar otra vez. Los renos se sentaron en círculo y no hubo quién los moviera. Un reno que no quiere caminar te está diciendo algo. Te está diciendo que el camino ya no está donde lo dejaste."
+  ],
+  "chispa": [
+   "Mechas",
+   "Yo la oí antes que nadie. Una campana suena de un modo cuando la mueve el viento y de otro cuando está buscando a alguien. Esta buscaba. Venía preguntando puerta por puerta, aunque todavía no llegaba a ninguna. Dije: «Ahí viene alguien». Me dijeron que no venía nadie. Y yo les dije que eso era justo lo que decía la campana."
+  ],
+  "engrane": [
+   "Maese Viruta",
+   "Revisé el carrito con una vela. El freno estaba puesto, así que nadie lo dejó ir por descuido. Tenía una cuerda rota de un tirón y las ruedas marcadas del lado izquierdo. Las cosas no hablan, pero apuntan todo lo que les pasa. Aquel carrito decía clarito: vengo de arriba, y alguien me soltó para que llegara primero."
+  ],
+  "preguntas": [
+   [
+    "¿Quién sabía que el camino ya no estaba en su lugar?",
+    "raiz"
+   ],
+   [
+    "¿Quién demostró que no fue un descuido?",
+    "engrane"
+   ],
+   [
+    "¿Quién venía preguntando antes de llegar?",
+    "chispa"
+   ]
+  ],
+  "manos": [
+   "Un muchacho que no sabía dar órdenes",
+   "Todos discutían de quién sería el carrito. Él agarró una lámpara y empezó a subir por la marca de las ruedas. No le dijo a nadie que lo siguiera. Lo siguieron. Arriba encontraron a once personas y a un vendedor que había soltado lo único que tenía para pedir ayuda. Bajaron todos. Para que los niños entraran en calor colgaron una olla y cortaron una rama. Esa fue la primera piñata."
+  ],
+  "ley": "La Chispa llama, el Engrane deja huella y la Raíz te dice cuándo no hay que seguir el camino viejo.",
+  "secreto": "El vendedor nunca se llevó su carrito. «Ya encontró lo que buscaba», dijo. Le pintó una rueda de la suerte y dejó una sola regla: aquí nadie pierde. A quien no le toca premio, se le da la campana para que la toque. Por si alguien anda allá afuera.",
+  "cabo": [
+   "merienda-de-nueve-mesas",
+   "Entre los once venía quien después puso las sillas de una merienda enorme."
+  ]
+ },
+ {
+  "id": "invierno-sin-aurora",
+  "titulo": "El invierno sin aurora",
+  "tramo": 4,
+  "cuando": "Hace unos veinticinco inviernos",
+  "lugares": [
+   "aurora-grutas-de-hielo",
+   "aurora-chocolateria-alpina",
+   "aurora-calendario-de-adviento",
+   "aurora-criaturas-del-frio",
+   "aurora-raspados-del-polo",
+   "aurora-neveria-copo-dulce"
+  ],
+  "quienes": [
+   "r-algodon"
+  ],
+  "gancho": "El cielo se apagó de golpe, como si alguien hubiera jalado un hilo. Y sí: alguien lo jaló.",
+  "raiz": [
+   "El Profe Escarcha",
+   "Encontré las huellas a la mañana siguiente. Venían del Mirador, y del otro lado de las huellas no había nada: empezaban en la mitad del aire. Era una criatura blanca, muy grande y muy asustada. No vino a llevarse la aurora. Había jalado una cobija que vio colgando, y resultó que la cobija era el cielo."
+  ],
+  "chispa": [
+   "Cacao",
+   "Perdimos la aurora y ese año descubrimos quién vivía en la casa de junto. Todo el mundo cupo aquí. Cada quien rayó la olla con su cuchara. En una puertita guardamos una vela y en las grutas quedó un cristal prendido, verde y rosa, porque la luz se encariña. Un pedazo de aurora no quiso irse. Eso nadie lo mandó."
+  ],
+  "engrane": [
+   "Polo",
+   "Alguien tenía que picar hielo todo el día y yo tengo la muñeca delicada. Así que trajimos la máquina en trineo. Vuelta y vuelta y vuelta. Con hielo de la gruta salía una nieve que alumbraba, y la repartimos en vasitos para que la gente encontrara su puerta. No arregló el cielo. Pero nadie volvió a perderse del comedor a su cama."
+  ],
+  "preguntas": [
+   [
+    "¿Quién jaló el hilo, y sin querer?",
+    "raiz"
+   ],
+   [
+    "¿Quién repartió la luz en vasitos?",
+    "engrane"
+   ],
+   [
+    "¿Quién se quedó en la gruta porque se había encariñado?",
+    "chispa"
+   ]
+  ],
+  "manos": [
+   "Lanita, de nueve años",
+   "Todos querían recuperar el cielo. Ella quiso saber si la criatura tenía frío. Pidió un estambre en cada casa, tejió una bufanda larguísima y pasó una punta por el agujero de la noche. Del otro lado algo la jaló, despacito, y soltó la cobija. Lanita no se lo contó a nadie. La aurora tardó unos días en asomarse, porque le daba pena. La convenció ver tantas luces prendidas allá abajo."
+  ],
+  "ley": "Si quieres que la Raíz suelte lo que agarró, no jales: averigua qué le hace falta. Para eso están la Chispa y el Engrane.",
+  "secreto": "La criatura regresa una noche al año, cuando nadie está mirando. Trae la bufanda. Baja, se echa en el nido de la repisa más alta y ronca un ratito. El Profe Escarcha se hace el dormido. A la mañana siguiente siempre hay una huella al pie de la casa de Lanita, y adentro de la huella, un copo que no se derrite.",
+  "cabo": [
+   "isla-que-se-solto",
+   "La criatura no fue la única que se quedó del lado equivocado. Pregunta en Isla Draco."
+  ]
+ },
+ {
+  "id": "maquina-que-extrana",
+  "titulo": "La máquina que aprendió a extrañar",
+  "tramo": 5,
+  "cuando": "Hace unos cuantos inviernos",
+  "lugares": [
+   "aurora-taller-de-juguetes",
+   "aurora-taller-de-regalos"
+  ],
+  "quienes": [
+   "r-escarchin"
+  ],
+  "gancho": "Bíp servía chocolate a las cuatro en punto. Un día sirvió dos tazas, y solo había una persona.",
+  "raiz": [
+   "Escarchín",
+   "Ximena venía al Taller todas las tardes, hasta que creció y se fue a estudiar a otra tierra. Los pájaros hacen eso cada año y nadie se asusta. Extrañar es como el hielo: parece que no se mueve y por abajo va corriendo agua. Se quita solo, si lo dejas. Pero hay que dejarlo. Y no se vale decirle a nadie que se apure."
+  ],
+  "chispa": [
+   "Moñito",
+   "¿Que si una máquina puede extrañar? Yo envuelvo regalos hace cuarenta años y te digo una cosa: el cariño se le pega a lo que tocas todos los días. Mira una cuchara de abuelita. Mira un sillón. Bíp le sirvió mil tazas a la misma niña. Algo tenía que pegársele. Ese «bip» de las cuatro ya no era un aviso. Era una pregunta."
+  ],
+  "engrane": [
+   "Maese Viruta",
+   "Lo abrí tres veces. Ni un cable suelto. En su cinta decía: cuatro en punto, dos tazas. Nadie le había dicho que ella se fue, y una máquina cumple lo último que le pediste. Eso no es tristeza, pensé: es una instrucción vieja. Luego vi que la taza de ella la servía llena hasta el borde, como le gustaba. Eso no estaba en la cinta."
+  ],
+  "preguntas": [
+   [
+    "¿Quién seguía cumpliendo algo porque nadie le avisó que había cambiado?",
+    "engrane"
+   ],
+   [
+    "¿Quién dice que esto se pasa, pero sin prisa?",
+    "raiz"
+   ],
+   [
+    "¿Qué se le pega a lo que tocas todos los días?",
+    "chispa"
+   ]
+  ],
+  "manos": [
+   "Una aprendiz de primer año",
+   "Le dijeron que borrara la cinta y le quedaba listo en un minuto. No pudo. Mejor escribió una carta: «Bíp te sigue sirviendo». Ximena llegó a la semana siguiente, ya alta, y se tomó la taza sin decir nada. Antes de irse grabó algo nuevo en la cinta: «Vengo en diciembre». Desde entonces Bíp sirve una taza. En diciembre, dos."
+  ],
+  "ley": "El Engrane repite, la Raíz cambia y la Chispa hace que te importe la diferencia.",
+  "secreto": "En el paquete sin etiqueta del Taller de regalos hay, entre las gracias para la aurora, un papelito que no es de la aldea. Dice «bip». Moñito lo encontró ahí adentro una Navidad, bien dobladito. Nadie le enseñó a Bíp a escribir. Tampoco a dar las gracias.",
+  "cabo": [
+   "voto-de-la-maquina",
+   "Si una máquina puede extrañar, ¿podrá también opinar? En la Caldera llevan cien años preguntándoselo."
+  ]
+ }
+]

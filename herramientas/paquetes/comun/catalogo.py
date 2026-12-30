@@ -68,7 +68,8 @@ def con_la_clave_de_la_copia(datos_js: str, version: str) -> str:
 
     La clave debe cambiar cada vez que cambia el catálogo, o quien ya usó el buscador se queda con el de antes. Por eso
     nunca baja: cuando una versión se monta sobre otra de número más alto que ya se publicó, se agrega detrás (la 27.2
-    sobre la 27.5 deja ``27.5.27.2``). Repetir un paso no la mueve.
+    sobre la 27.5 deja ``27.5.27.2``) y ahí se queda cuando sube la primera. Repetir un paso no la mueve. El cierre de cada
+    versión la sube siempre (pasos/cierre.py); los pasos que cambian el catálogo también, para verlo antes de cerrar.
     """
     halladas = _CLAVE_DE_LA_COPIA.findall(datos_js)
     if len(halladas) != 1:
@@ -76,7 +77,7 @@ def con_la_clave_de_la_copia(datos_js: str, version: str) -> str:
     partes, nueva = _numeros(halladas[0]), _numeros(version)
     base, encima = partes[:2], partes[2:]
     if nueva > base:
-        partes = nueva
+        partes = nueva + encima
     elif nueva < base:
         partes = base + max(encima, nueva)
     return _CLAVE_DE_LA_COPIA.sub('"ver":"%s"' % '.'.join(map(str, partes)), datos_js)

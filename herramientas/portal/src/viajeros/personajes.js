@@ -10,6 +10,7 @@ import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { ponLaBarraAlDia } from '../marco/barra.js';
 import { paginaDelMapa } from '../mundo/hallazgos.js';
+import { dondeEstuvo } from '../mundo/trenza.js';
 import { escena } from '../nucleo/dibujos.js';
 import { barraDeAvance, escapa, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
@@ -113,7 +114,7 @@ export function cuentaSuHistoria(personaje) {
   const compite = DE_LOS_DIEZ.includes(personaje.id);
   const recuadro = ventana({
     titulo: personaje.nombre,
-    html: `<div class="pj"><div class="pj-escena">${escena(`interiores/${personaje.escena}`, '(max-width:700px) 92vw, 640px')}</div><div class="pj-saludo">${laFigura(personaje, 256)}<p class="pj-dice">${escapa(personaje.dice)}</p></div><p class="pj-donde">${escapa(`Vive en ${personaje.lugar}`)}</p><p class="pj-historia">${escapa(personaje.historia)}</p>${regalo ? `<p class="pj-regalo"><img src="img/personajes/${personaje.id}-c.webp" width="64" height="64" alt="">${escapa(regalo)}</p>` : ''}${cuentaId ? '' : '<p class="pj-regalo">Con una cuenta, su calcomanía se queda contigo.</p>'}</div>`,
+    html: `<div class="pj"><div class="pj-escena">${escena(`interiores/${personaje.escena}`, '(max-width:700px) 92vw, 640px')}</div><div class="pj-saludo">${laFigura(personaje, 256)}<p class="pj-dice">${escapa(personaje.dice)}</p></div><p class="pj-donde">${escapa(`Vive en ${personaje.lugar}`)}</p><p class="pj-historia">${escapa(personaje.historia)}</p>${dondeEstuvo(personaje.id)}${regalo ? `<p class="pj-regalo"><img src="img/personajes/${personaje.id}-c.webp" width="64" height="64" alt="">${escapa(regalo)}</p>` : ''}${cuentaId ? '' : '<p class="pj-regalo">Con una cuenta, su calcomanía se queda contigo.</p>'}</div>`,
     botones: [
       { txt: `Ir ${alLugar(personaje.lugar)}`, cls: 'azul', href: personaje.pagina },
       ...(compite

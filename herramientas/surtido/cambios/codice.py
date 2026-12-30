@@ -28,9 +28,9 @@ PAGINA, GUION, HOJA, DATOS = 'codice.html', 'codice.js', 'codice.css', 'codice.d
 MOLDE = 'farmacia.html'
 LA_DE_ANTES = 'biblia.html'                            # hasta la v29.0 se llamó la Biblia de Mitopía: quien guardó esa dirección llega igual
 # Las reglas de para qué sirve cada objeto (la maleta, el duelo y los papeles que solo algunas piezas pueden tomar) son de herramientas/tesoros: aquí solo se leen.
-# «historias.js» es de herramientas/viajeros: la historia de cada producto. Los dos últimos, de herramientas/pociones: el apartado «En el caldero».
+# «historias.js» es de herramientas/viajeros: la historia de cada producto. Los que siguen ponen un apartado en cada ficha: «En el caldero» (herramientas/pociones) y «En la Trenza» (herramientas/trenza).
 GUIONES = ('tesoros/base.js', 'tesoros/maleta.js', 'tesoros/cartas.js', 'tesoros/papeles.js', DATOS, GUION, 'historias.js',
-           'tesoros/pociones/libro.js', 'tesoros/pociones/en-el-codice.js')
+           'tesoros/pociones/libro.js', 'tesoros/pociones/en-el-codice.js', 'trenza/en-el-codice.js')
 TABLA = 'window.MITOPIA_CODICE_DATOS='                # dónde quedan los datos, en codice.datos.js
 GUION_DEL_PORTAL = '<script src="portal.js"></script>'
 _DE_LA_TIERRA = re.compile(r'<a class="tierra" href="(?:isla|ciudad-([a-z]+))\.html".*?<small[^>]*>([^<]*)</small>', re.S)

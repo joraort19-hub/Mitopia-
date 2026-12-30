@@ -76,4 +76,5 @@ export const PAGINAS_SIN_CUENTA = {
   avatares: 1,
   calendario: 1,
   anillos: 1,
+  trenza: 1,
 };

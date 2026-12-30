@@ -11,7 +11,7 @@ const CLASICO = {
   m236: { log: { comidas0: 1, comidas1: 1, comidas2: 1, sabores0: 1, partidas0: 1, partidas1: 1 } },
 };
 /* Una cifra por logro. Uno nuevo va al final de LOGROS_POR_NIVEL: las tarjetas ya compartidas se leen por su lugar. */
-const CUANTOS_LOGROS = 15;
+const CUANTOS_LOGROS = 18;
 const YO = { partida: { pets: [{ species: 'pompon', name: 'Copo', vin: 0 }], active: 0, level: 7, clasico: CLASICO } };
 const toca = (ventana, donde) =>
   ventana.document

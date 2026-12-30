@@ -1,0 +1,16 @@
+{
+ "entrada": "El tronco del Gran Árbol no es uno: son tres hilos trenzados, y se está aflojando. A la gente se le olvidó cómo pasó cada cosa. A los objetos no. Júntalos, oye lo que recuerdan y vuelve a apretar cada nudo.",
+ "tierras": ["isla", "aurora", "caldera", "coralina", "cempasuchil", "draco", "dulce", "heroes", "oasis"],
+ "hilos": {
+  "raiz": {"nombre": "Raíz", "tema": "Naturaleza", "icono": "hoja", "lema": "Lo que crece a su tiempo"},
+  "chispa": {"nombre": "Chispa", "tema": "Magia", "icono": "estrella", "lema": "Lo que se desea de verdad"},
+  "engrane": {"nombre": "Engrane", "tema": "Tecnología", "icono": "engrane", "lema": "Lo que alguien inventó para ayudar"}
+ },
+ "tramos": [
+  {"titulo": "Los hilos sueltos", "dice": "La naturaleza, la magia y la tecnología todavía no se conocían."},
+  {"titulo": "El primer cruce", "dice": "La primera vez que un hilo necesitó a otro."},
+  {"titulo": "La trenza apretada", "dice": "Hace cien años. Los tres jalaban parejo."},
+  {"titulo": "El jalón", "dice": "Cuando un hilo quiso todo, o cuando faltó."},
+  {"titulo": "La punta", "dice": "Lo que pasó hace poco, y lo que está por pasar."}
+ ]
+}

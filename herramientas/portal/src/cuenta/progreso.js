@@ -6,6 +6,7 @@ import { RUEDAS, VUELTAS_AL_DIA, vueltasDeHoy } from '../economia/ruedas.js';
 import { ajustesDelSitio } from '../economia/surtido.js';
 import { juegosDelSalonCon } from '../juegos/puente.js';
 import { alVolver } from '../mitpet/expediciones.js';
+import { faltanCabos } from '../mundo/trenza.js';
 import { intenta } from '../nucleo/intenta.js';
 import { miles } from '../nucleo/numeros.js';
 import { cuantasTierras, DATOS } from '../nucleo/pagina.js';
@@ -267,6 +268,9 @@ export function cuantoFaltaHoy() {
     cuenta++;
   }
   if (faltaLaConsulta()) {
+    cuenta++;
+  }
+  if (faltanCabos()) {
     cuenta++;
   }
   const misiones = avance.m236 && avance.m236.mis ? avance.m236.mis.l : [];

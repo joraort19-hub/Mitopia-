@@ -46,7 +46,9 @@ class ClaveDeLaCopia(unittest.TestCase):
         self.assertEqual(catalogo.con_la_clave_de_la_copia(montada, '27.1'), montada, 'repetir un paso más viejo no la mueve')
         self.assertEqual(catalogo.con_la_clave_de_la_copia(montada, '27.5'), montada)
         self.assertIn('"27.5.27.4"', catalogo.con_la_clave_de_la_copia(montada, '27.4'))
-        self.assertIn('"27.10"', catalogo.con_la_clave_de_la_copia(montada, '27.10'))
+        subida = catalogo.con_la_clave_de_la_copia(montada, '27.10')
+        self.assertIn('"27.10.27.2"', subida)
+        self.assertEqual(catalogo.con_la_clave_de_la_copia(subida, '27.2'), subida, 'los pasos de antes no la mueven')
 
 
 if __name__ == '__main__':

@@ -16,6 +16,7 @@ const GUARDA_LA_PUERTA = `(() => {
 const A_LA_VEZ = 3;
 const NOMBRES_DE_LOS_APARTADOS = ['Qué es', 'Para qué sirve', 'Quién lo vende', 'Por qué se vende ahí'];
 const DE_LAS_POCIONES = 'En el caldero';          // el apartado que suma herramientas/pociones a las comidas y los objetos
+const DE_LA_TRENZA = 'En la Trenza de Mitopía';
 
 corre('codice', async (navegador, pantalla) => {
   const errores = [];
@@ -108,7 +109,7 @@ corre('codice', async (navegador, pantalla) => {
   const PRODUCTOS = { 'com:manzana': 4, 'com:ambrosia': 4, 'com:pz_omelette_oro': 3, 'acc:o24_trompo_de_madera': 4, 'acc:o24_corona_de_coral_abisal': 4, 'acc:flores': 3, 'pin:nieve': 4, 'acc:n246_carta_grulla_de_san_valentin': 4 };
   const LUGARES = ['lugar:draco-jugueteria-del-dragon', 'lugar:mercado', 'lugar:pan', 'lugar:isla-fuente-de-los-deseos', 'tierra:isla', 'tierra:draco'];
   await cadaUna([...Object.keys(PRODUCTOS), ...LUGARES].map((clave) => [`codice.html?ver=${clave}`, async (pagina) => {
-    if (clave in PRODUCTOS) assert.deepEqual(await titulos(pagina), [...NOMBRES_DE_LOS_APARTADOS.slice(0, PRODUCTOS[clave]), ...(clave.startsWith('pin:') ? [] : [DE_LAS_POCIONES])]);
+    if (clave in PRODUCTOS) assert.deepEqual(await titulos(pagina), [...NOMBRES_DE_LOS_APARTADOS.slice(0, PRODUCTOS[clave]), ...(clave.startsWith('pin:') ? [] : [DE_LAS_POCIONES]), ...(clave.startsWith('acc:') ? [DE_LA_TRENZA] : [])]);
     await sinDesborde(pagina, clave);
     if (pantalla === 'celular') await botonesAlDedo(pagina, '.bib-usos .btn, .bib-ventas .btn, .bib-mas .btn', clave);
     await captura(pagina, enArchivo(clave));

@@ -17,12 +17,14 @@ import { mapaDeAqui } from './hallazgos.js';
 import { tarjetaDelCapitan, tarjetaDelFruto } from './isla.js';
 import { tarjetaDeLaEstrella } from './noches.js';
 import { tarjetaDelTesoro } from './tesoro-enterrado.js';
+import { tarjetaDelNudo } from './trenza.js';
 import { tarjetaDelViajero } from './vivo.js';
 
 const TARJETAS = [
   tarjetaDeLaEstrella,
   tarjetaDelTesoro,
   tarjetaDelPersonaje,
+  tarjetaDelNudo,
   tarjetaDelViajero,
   tarjetaDelCorrillo,
   tarjetaDeExplorar,
