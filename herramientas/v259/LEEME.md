@@ -26,7 +26,7 @@ paso exacto y repetible.
 ```
 aplica.py         único punto de entrada: python3 -I aplica.py <paso> [--sitio <raíz>] [opciones]
 cambios/          un módulo por paso; cada uno explica arriba qué cambia
-recursos/         talentos.css, los 6 iconos y la noticia
+recursos/         talentos.css y la noticia
 datos/            la versión que se cierra y lo que entra a la copia sin conexión
 pruebas/          de unidad, de navegador, del servidor y del camino en línea (ver abajo)
 ```
@@ -38,7 +38,7 @@ pruebas/          de unidad, de navegador, del servidor y del camino en línea (
 
 ```
 python3 -I aplica.py juegos      # compila ../juegos3d y reemplaza juegos3d/ del sitio (antes: npm install ahí)
-python3 -I aplica.py talentos    # iconos, recuadro de cada juego, etiquetas y tablas en línea
+python3 -I aplica.py talentos    # recuadro de cada juego, etiquetas y tablas en línea
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
 
@@ -68,8 +68,8 @@ Decisiones que conviene conocer:
   programó, buscando que cada talento tenga 6 o 7 especies y 3 a 6 juegos. Cambiarlo es editar `talentos.json`.
 - **Un talento por juego.** Fuera del juego que le conviene, el talento no hace nada: así entrar con cualquier
   criatura nunca es peor que antes.
-- **Los iconos son provisionales.** Los 6 de `recursos/talentos/` están hechos por código. Los definitivos los
-  dibuja JROV con la ficha que se le entregó; al llegar se cambian esos archivos y se vuelve a correr `talentos`.
+- **Los iconos los pinta el Ilustrador** desde la v29.8 (`../ilustrador/dibujos/talentos.py`, con la ficha que se
+  escribió para ellos). Aquí solo se nombran.
 - **Lo que es igual para todos va escrito en la página** (recuadro del juego; etiquetas del Salón, del Refugio y
   de la Enciclopedia), y solo lo que depende de quién juega se arma en el navegador: así la página no brinca al
   cargar.

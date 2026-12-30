@@ -3,7 +3,7 @@ import cv2
 import numpy as np
 import skia
 
-from lamina import Materia, TAU, Zona, curva, elipse, gira, hexa
+from lamina import Materia, TAU, Zona, curva, elipse, gira, hexa, materia
 from naturaleza import Hoja, de_tabla, hoja
 
 
@@ -65,16 +65,17 @@ class Pincel:
 
 
 CEMPASUCHIL = Materia(['#8a330a', '#c9540c', '#ee7d14', '#fb9f26', '#ffc544', '#ffe78e'], tinta='#8a330a', escalones=.3, agua=0)
+CEMPASUCHIL_AMARILLO = Materia(['#a8600a', '#d98a10', '#f5b21c', '#ffcf3f', '#ffe272', '#fff6c0'], tinta='#94520a', escalones=.3, agua=0)
 VUELTAS = ((1.0, 13, .62, .50), (.84, 12, .56, .57), (.66, 10, .46, .66), (.47, 8, .36, .76), (.27, 5, .26, .88)) # radio, pétalos, largo y luz
 
 
-def cempasuchil(L, x, y, r, giro=0, semilla=1, hojas=((-152, 1.75), (-24, 1.6), (150, 1.6)), aplasta=.94, tinta=3.2):
+def cempasuchil(L, x, y, r, giro=0, semilla=1, hojas=((-152, 1.75), (-24, 1.6), (150, 1.6)), aplasta=.94, tinta=3.2, mat=CEMPASUCHIL):
     """Flor de cempasúchil con sus hojas (rumbo y largo de cada una), lista para prenderla a un cuello."""
     for a, l in hojas:
         u = np.array([np.cos(np.radians(a + giro)), np.sin(np.radians(a + giro))])
         hoja(L, Hoja(np.array([x, y]) + u * r * .4, np.array([x, y]) + u * r * l, r * .62, nervios=5), 'verde', tinta=2.8, sombra=(2, 6, 5, .4))
     L.sombra(L.mancha(elipse(x, y, r * .98, r * .92)), 3, 8, 6, .5)
-    L.pon(L.mancha(elipse(x, y, r * .86, r * .80)), '#c9540c')
+    L.pon(L.mancha(elipse(x, y, r * .86, r * .80 * aplasta / .94)), de_tabla(mat, .2))
     g = np.random.default_rng(semilla)
     lugar = lambda a, q: np.array([x + np.cos(a) * q, y + np.sin(a) * q * aplasta])
     P = Pincel(L, x - r * 1.4, y - r * 1.4, r * 2.8, r * 2.8)
@@ -89,6 +90,6 @@ def cempasuchil(L, x, y, r, giro=0, semilla=1, hojas=((-152, 1.75), (-24, 1.6), 
             w = r * q * 3.9 / n
             p = np.array([(0, 0), (.5 * l, w * .42), (.86 * l, w * .56), (l, w * .30), (.95 * l, 0), (l, -w * .30), (.86 * l, -w * .56),
                           (.5 * l, -w * .42)])
-            P.forma(curva(gira(p, np.degrees(f)) + base, True, 5), de_tabla(CEMPASUCHIL, np.clip(luz, 0, 1)), tinta * .55, CEMPASUCHIL.tinta)
-            P.raya([base * .6 + fin * .4, base * .15 + fin * .85], de_tabla(CEMPASUCHIL, np.clip(luz - .25, 0, 1)), tinta * .45, .7)
+            P.forma(curva(gira(p, np.degrees(f)) + base, True, 5), de_tabla(mat, np.clip(luz, 0, 1)), tinta * .55, materia(mat).tinta)
+            P.raya([base * .6 + fin * .4, base * .15 + fin * .85], de_tabla(mat, np.clip(luz - .25, 0, 1)), tinta * .45, .7)
     P.pon()

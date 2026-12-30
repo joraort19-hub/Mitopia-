@@ -9,8 +9,8 @@ import { cieloConAuroraViva, huella, nevada, nieveQueBrilla } from '../firmas/au
 
 export const meta = { titulo: 'Trineo veloz', ayuda: 'Baja la colina nevada: esquiva pinos y muñecos, salta los troncos y junta estrellas. Las rampas te lanzan por los aires: allá arriba nada te estorba.', tiempo: 70, vidas: 3, factor: 14, tope: 30000, musica: 'aurora' };
 
-const PIEZAS = ['cielo', 'sierra', 'nieve', 'pino-a', 'pino-b', 'farol', 'tronco', 'muneco-de-nieve', 'roca-nevada', 'estrella'];
-const PINOS = ['pino-a', 'pino-b'];
+const PIEZAS = ['cielo', 'sierra', 'bosque', 'nieve', 'pino-a', 'pino-b', 'pino-c', 'farol', 'tronco', 'muneco-de-nieve', 'roca-nevada', 'estrella'];
+const PINOS = ['pino-a', 'pino-b', 'pino-c'];
 /** La noche de la portada: la luz de la luna enfría un poco cada pieza. */
 const LUZ_DE_LUNA = '#e4ecff';
 // La bóveda sigue al telón del cielo donde este se desvanece, así que arriba lleva el azul con que acaba la pintura.
@@ -21,6 +21,7 @@ const NOCHE = {
 /** Telones: distancia, alto y altura a la que empiezan (bajo el suelo, para que no se les vea la base). */
 const TELON_DEL_CIELO = { radio: 172, alto: 86, base: -6 };
 const TELON_DE_LA_SIERRA = { radio: 150, alto: 30, base: -9.5 };
+const TELON_DEL_BOSQUE = { radio: 128, alto: 17, base: -5.5 };
 const GIRO_HACIA_LA_PISTA = 0.5;      // radianes que el decorado de los lados se vuelve hacia quien baja
 const BOSQUE_DE_ATRAS = 0.65;         // de cada 10 pinos del borde, cuántos llevan otro más lejos
 const HALO_DE_ESTRELLA = '#ffcf5c';
@@ -149,6 +150,7 @@ export async function paisaje(J) {
       J.escena.add(
         teatro.telon('cielo', { ...TELON_DEL_CIELO, material: cieloConAuroraViva(teatro.textura('cielo'), teatro.luz) }),
         teatro.telon('sierra', TELON_DE_LA_SIERRA),
+        teatro.telon('bosque', TELON_DEL_BOSQUE),
       );
     },
     colorBrillo: ['#ffffff', '#bfe6ff', '#ffd23f'],

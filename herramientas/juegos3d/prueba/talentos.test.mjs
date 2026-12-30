@@ -15,7 +15,7 @@ test('hay seis talentos, cada uno con nombre, lema, color e icono', () => {
   for (const ficha of Object.values(TALENTOS)) {
     assert.ok(ficha.nombre && ficha.lema);
     assert.match(ficha.color, /^#[0-9a-f]{6}$/);
-    assert.match(ficha.icono, /^img\/talentos\/[a-z]+\.(svg|webp)$/);
+    assert.match(ficha.icono, /^img\/talentos\/[a-z]+\.webp$/);
   }
 });
 

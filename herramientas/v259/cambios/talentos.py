@@ -3,17 +3,16 @@
 Cada especie tiene uno de seis talentos y a cada juego le conviene uno. El reparto es una sola tabla,
 ``herramientas/juegos3d/src/datos/talentos.json``: la leen los juegos al compilarse y este paso para el portal.
 
-Qué deja este paso en el sitio:
- 1. Los iconos de los talentos en ``img/talentos/`` (provisionales, hechos por código; ver LEEME.md).
- 2. Lo que es igual para todos queda escrito en las páginas, para que no brinque al cargar: el recuadro «Talento
+Los iconos (``img/talentos/``) los pinta el Ilustrador. Qué deja este paso en el sitio:
+ 1. Lo que es igual para todos queda escrito en las páginas, para que no brinque al cargar: el recuadro «Talento
     que conviene» en la página de cada juego, y la etiqueta del talento en cada tarjeta del Salón de juegos
     (``juegos.html``), del Refugio (``adoptar.html``) y de la Enciclopedia (``especies.html``).
- 3. ``$talentos`` (portal/src/mitpet/talentos.js) en el portal, con la tabla adentro, para lo que depende de quién
+ 2. ``$talentos`` (portal/src/mitpet/talentos.js) en el portal, con la tabla adentro, para lo que depende de quién
     juega: quién entra al juego, entrar con otra criatura o sin talento, dónde cuenta el talento de la criatura que
     acompaña, la ficha de la criatura y los récords del dispositivo, que se guardan aparte con y sin talento.
- 4. El mensaje «jugar» lleva el nivel de vínculo y si se pidió entrar sin talento; al terminar, la marca se manda
+ 3. El mensaje «jugar» lleva el nivel de vínculo y si se pidió entrar sin talento; al terminar, la marca se manda
     al servidor con el talento que contó (``en-linea.js``).
- 5. Las tablas en línea se ven por categoría: tablas de la semana (portal.js), Salón de la fama mundial
+ 4. Las tablas en línea se ven por categoría: tablas de la semana (portal.js), Salón de la fama mundial
     (``jugadores.js``) y la lista de récords del Centro de mando (``mando-nube.js``).
 
 Las reglas del servidor que guardan las dos categorías están en ``supabase/v25.9-talentos.sql``. Van primero:
@@ -37,7 +36,7 @@ TABLA_DE_TALENTOS = os.path.join(_HERRAMIENTAS, 'juegos3d', 'src', 'datos', 'tal
 # ---------- lo que queda escrito en las páginas ----------
 
 # La etiqueta de un talento. `etiqueta` de herramientas/portal/src/mitpet/talentos.js escribe lo mismo desde el navegador.
-ETIQUETA = ('<span class="tal-chip" style="--tal:{color}"><img class="tal-ico" src="{icono}" width="18" height="18" alt="">'
+ETIQUETA = ('<span class="tal-chip" style="--tal:{color}"><img class="tal-ico" src="{icono}" width="22" height="22" alt="">'
             '{nombre}</span>')
 RENGLON_DE_TARJETA = re.compile(r'<small class="tal-linea"[^>]*>.*?</small>')
 
@@ -47,7 +46,7 @@ CIERRA_EL_RECUADRO = '<!--/talento259-->'
 DESPUES_DEL_RECUADRO = '<div class="dos"><div class="caja"><h2>Cómo se juega</h2>'
 RECUADRO = (
     ABRE_EL_RECUADRO
-    + '<h2><img class="tal-ico" src="{icono}" width="26" height="26" alt="">Talento que conviene: {nombre}</h2><div class="in">'
+    + '<h2><img class="tal-ico" src="{icono}" width="32" height="32" alt="">Talento que conviene: {nombre}</h2><div class="in">'
     '<ul class="tal-grados"><li><b>Vínculo nivel {activa}</b> · {efecto}</li><li><b>Vínculo nivel {mejora_en}</b> · {mejora}</li>'
     '<li><b>Vínculo nivel {brilla}</b> · Deja una estela de su color.</li></ul>'
     '<p class="nota">Nacen con este talento: {especies}.</p>'
@@ -199,11 +198,6 @@ def ejecuta(opciones) -> None:
     def cambia(archivo: str, cambio) -> None:
         if sitio.cambia(archivo, cambio):
             cambiados.append(archivo)
-
-    sitio.carpeta('img/talentos')
-    for ficha in tabla['talentos'].values():
-        if sitio.escribe(ficha['icono'], recurso('talentos/' + os.path.basename(ficha['icono']))):
-            cambiados.append(ficha['icono'])
 
     nombres = nombres_de_las_especies(sitio.lee('adoptar.html'))
     for juego in tabla['juegos']:

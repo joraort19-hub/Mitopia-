@@ -102,16 +102,18 @@ class ElLetrero(unittest.TestCase):
 
 
 class YaCerrada(ConLosPasos):
+    FECHA = '2099-12-28'      # muy adelante: noticias.html solo guarda completas las seis más nuevas, y esta tiene que quedar entre ellas
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
         with mock.patch.object(cierre_de_todas, 'pasa_por_los_revisores') as revisores:     # la copia no trae los dibujos que miran
-            cierre.ejecuta(argparse.Namespace(sitio=cls.raiz, fecha='2026-12-28', hora='14:05'))
+            cierre.ejecuta(argparse.Namespace(sitio=cls.raiz, fecha=cls.FECHA, hora='14:05'))
         cls.noticia_revisada = revisores.call_args.args[1]
 
     def test_la_noticia_queda_con_su_fecha_dicha_en_todas_partes(self):
         id_ = 'n' + dato('version')['version'].replace('.', '-')
-        for archivo in ('index.html', heraldo.NOTICIAS, 'heraldo-2026-12.html'):
+        for archivo in ('index.html', heraldo.NOTICIAS, heraldo.archivo_del_mes(self.FECHA[:7])):
             self.assertEqual(self.sitio.lee(archivo).count('id="%s"' % id_), 1, archivo)
         self.assertIn('28 de diciembre, 2:05\u00a0p.\u00a0m.</time>', self.sitio.lee('index.html'))
         self.assertIn('id="%s"' % id_, self.noticia_revisada)

@@ -1,12 +1,12 @@
 {
   "niveles": { "activa": 2, "mejora": 4, "brilla": 6 },
   "talentos": {
-    "alas": { "nombre": "Alas", "lema": "Planea y da doble salto", "color": "#4dabf7", "icono": "img/talentos/alas.svg" },
-    "aletas": { "nombre": "Aletas", "lema": "Nada más rápido y aguanta las corrientes", "color": "#22c1b0", "icono": "img/talentos/aletas.svg" },
-    "zancada": { "nombre": "Zancada", "lema": "Arranca veloz", "color": "#ff9f43", "icono": "img/talentos/zancada.svg" },
-    "fuerza": { "nombre": "Fuerza", "lema": "Rompe un obstáculo por partida", "color": "#ff6b6b", "icono": "img/talentos/fuerza.svg" },
-    "suerte": { "nombre": "Suerte", "lema": "Atrae lo que brilla cerca", "color": "#f5b700", "icono": "img/talentos/suerte.svg" },
-    "memoria": { "nombre": "Memoria", "lema": "Segundos extra y una pista", "color": "#9775fa", "icono": "img/talentos/memoria.svg" }
+    "alas": { "nombre": "Alas", "lema": "Planea y da doble salto", "color": "#4dabf7", "icono": "img/talentos/alas.webp" },
+    "aletas": { "nombre": "Aletas", "lema": "Nada más rápido y aguanta las corrientes", "color": "#22c1b0", "icono": "img/talentos/aletas.webp" },
+    "zancada": { "nombre": "Zancada", "lema": "Arranca veloz", "color": "#ff9f43", "icono": "img/talentos/zancada.webp" },
+    "fuerza": { "nombre": "Fuerza", "lema": "Rompe un obstáculo por partida", "color": "#ff6b6b", "icono": "img/talentos/fuerza.webp" },
+    "suerte": { "nombre": "Suerte", "lema": "Atrae lo que brilla cerca", "color": "#f5b700", "icono": "img/talentos/suerte.webp" },
+    "memoria": { "nombre": "Memoria", "lema": "Segundos extra y una pista", "color": "#9775fa", "icono": "img/talentos/memoria.webp" }
   },
   "especies": {
     "aeris": "alas", "celeste": "alas", "flamas": "alas", "pip": "alas", "plumas": "alas", "siseo": "alas", "zumbis": "alas",

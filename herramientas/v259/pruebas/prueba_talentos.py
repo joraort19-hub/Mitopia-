@@ -1,3 +1,4 @@
+import pathlib
 import re
 import unittest
 
@@ -7,6 +8,7 @@ import cambios
 from cambios import talentos
 
 TABLA = talentos.lee_la_tabla()
+SITIO = pathlib.Path(__file__).resolve().parents[3]
 
 
 PAGINA_DE_UN_JUEGO = ('<div class="applet"><div id="applet"></div></div>'
@@ -66,7 +68,7 @@ class LoQueQuedaEscritoEnLasPaginas(unittest.TestCase):
     def test_la_etiqueta_es_la_misma_que_escribe_el_portal(self):
         """`etiqueta` de herramientas/portal/src/mitpet/talentos.js arma lo mismo: si una cambia, cambia la otra."""
         modulo = portal.lee_el_modulo('mitpet/talentos.js')
-        for trozo in ('<span class="tal-chip" style="--tal:', '<img class="tal-ico" src="', '" width="18" height="18" alt="">'):
+        for trozo in ('<span class="tal-chip" style="--tal:', '<img class="tal-ico" src="', '" width="22" height="22" alt="">'):
             self.assertIn(trozo, modulo)
             self.assertIn(trozo, talentos.ETIQUETA)
 
@@ -96,10 +98,10 @@ class DatosYRecursos(unittest.TestCase):
         for hueco in ('{id}', '{fecha}', '{hora}'):
             self.assertIn(hueco, noticia)
 
-    def test_cada_talento_tiene_su_icono_en_los_recursos(self):
+    def test_cada_talento_tiene_su_icono_en_el_sitio(self):
         for talento, ficha in TABLA['talentos'].items():
-            self.assertEqual(ficha['icono'], 'img/talentos/%s.svg' % talento)
-            self.assertIn('<svg', cambios.recurso('talentos/%s.svg' % talento))
+            self.assertEqual(ficha['icono'], 'img/talentos/%s.webp' % talento)
+            self.assertTrue((SITIO / ficha['icono']).is_file())
 
 
 if __name__ == '__main__':

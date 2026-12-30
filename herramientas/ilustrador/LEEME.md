@@ -3,7 +3,8 @@
 Ilustraciones para Mitopía hechas con código, desde cero, con las de JROV como base: su luz, su contorno, sus colores y su manera
 de componer. Nació en la v29.3 con las piezas de la Copa del Gran Árbol, en la v29.4 dibujó las 18 constelaciones y los seis frascos de
 pociones que faltaban, en la v29.5 puso en pose a Los Diez, les talló su mesa y pintó el cartel de la Copa, en la v29.7 levantó cinco puestos de mercado, pintó cuatro sorpresas y los nueve tesoros
-de los interiores, y completó doce objetos que venían cortados, y sirve para lo que sigue pendiente (`../taller/datos/pendientes.json`).
+de los interiores, y completó doce objetos que venían cortados, en la v29.8 pintó el paisaje de Trineo veloz y los seis iconos de talento, y
+sirve para lo que sigue pendiente (`../taller/datos/pendientes.json`).
 
 ## Cómo se pinta
 
@@ -25,6 +26,7 @@ Las piezas y las criaturas salen de `estudio/`, un taller de dibujo escrito para
 | `estudio/vidrio.py` | Frascos de cualquier silueta: pared gruesa, líquido, burbujas, bocas, tapones, cinchos, conchas, perlas y espuma |
 | `estudio/adornos.py` | Lo que visten los frascos: moños de cordel, red, dijes, cadenas, talavera, velitas y pan de muerto |
 | `estudio/flores.py` | Cempasúchil pétalo por pétalo y el pincel de muchas formas a la vez |
+| `estudio/materiales.py` | Materias que no son madera, hoja ni metal: telas, lana, papel, dulce, carbón y plumas |
 | `estudio/ampliar.py` | De un dibujo chico de JROV a uno ocho veces más grande y sin fondo |
 | `estudio/pares.py` | Remates para los objetos de JROV: el lado que se refleja, colores que se funden, caños, ruedas y copos |
 | `estudio/personaje.py` | Un personaje en piezas que giran por sus coyunturas, y cómo pintar lo nuevo igual que él (`cel`, `tono`, `raya`, `bolas`) |
@@ -48,6 +50,12 @@ unión va por una línea que ya estaba en su dibujo.
 
 **Un lugar se modela con volumen y sol** (`escenas/`, con Blender sin ventana) y después se pasa a pincel y tinta. Así salió el Estadio:
 JROV comparó las dos versiones y eligió esta, por su luz y su profundidad.
+
+**Las piezas de un juego de teatro de papel** (`dibujos/trineo*.py`) se pintan sueltas y de frente, cada una con su montoncito de nieve para
+que se paren en el suelo. Los telones (`sierra`, `bosque`) se repiten en espejo, así que sus dos orillas acaban igual; el suelo se repite
+por los cuatro lados. No van al sitio con `aplica.py`: la orilla de papel y la medida se las pone `../juegos3d/teatro/arma.py`.
+
+**Un icono** (`dibujos/talentos.py`) es un solo objeto con contorno grueso. Se mira primero a 18 píxeles, que es como más se usa.
 
 **Los puestos de mercado son una familia** (`escenas/mercado.py` y `puesto_<tierra>.py`): la misma cámara, el mismo sol y el mismo tamaño de
 base que el Puesto del Centro y el Bazar del Oasis, que son de JROV. Cada uno pone lo suyo: de qué está hecho, qué lo cubre y qué vende. La
@@ -112,6 +120,8 @@ Los originales no se guardan en el repositorio: se vuelven a pintar iguales. `da
 ```
 python3 -I aplica.py dibujos --arte <carpeta>
 python3 -I aplica.py nitidez
+python3 -I ../juegos3d/teatro/arma.py trineo --arte <carpeta>
+python3 ../juegos3d/build.py                                   # si cambió algo de los juegos
 python3 -I ../copa/aplica.py modulos
 python3 -I ../tesoros/aplica.py modulos
 python3 -I ../secretos/aplica.py modulos

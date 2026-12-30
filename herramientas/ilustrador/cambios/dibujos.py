@@ -4,7 +4,8 @@
 del sitio, de alto o de ancho. Con ``cuadro`` queda centrado en un cuadrado, que es como lo piden las páginas: sin eso, el
 navegador lo estira. ``entero`` no lo recorta: es para los que ya traen su aire, como las constelaciones. ``anchos``, en vez de ``lado``,
 saca una escena en varios anchos, en webp y avif, para que cada pantalla baje la que le queda; de ``SOLO_AVIF`` para arriba
-no hace webp, porque las pantallas tan densas leen avif. Los originales los pinta ``pinta.py`` y no se guardan en el repositorio.
+no hace webp, porque las pantallas tan densas leen avif. Sin ``va_a``, el dibujo solo se pinta: al sitio lo lleva otra herramienta
+(las piezas de Trineo veloz, ``juegos3d/teatro/arma.py``). Los originales los pinta ``pinta.py`` y no se guardan en el repositorio.
 """
 import os
 
@@ -56,7 +57,7 @@ def _escena(original: str, ruta: str, anchos: list[int]) -> None:
 
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
-    pedidos = {nombre: receta for nombre, receta in dato('dibujos').items() if not opciones.solo or nombre in opciones.solo}
+    pedidos = {nombre: receta for nombre, receta in dato('dibujos').items() if 'va_a' in receta and (not opciones.solo or nombre in opciones.solo)}
     for receta in pedidos.values():
         original, ruta = os.path.join(opciones.arte, receta['original']), sitio.ruta(receta['va_a'])
         if 'anchos' in receta:

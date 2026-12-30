@@ -430,7 +430,7 @@ def tubos(L, lista, mat='oro', tinta=3.0, sombra=(3, 6, 5, .45), sombra_propia=.
     I = np.zeros((L.H, L.W), np.int32)
     S, NX, NY, NZ = [np.zeros((L.H, L.W), np.float32) for _ in range(4)]
     for k, (p, r) in enumerate(lista):
-        p = np.asarray(p, float) * L.e
+        p = (np.asarray(p, float) - [*L.o, 0]) * L.e
         s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))])
         n = max(int(s[-1] / .8), 2)
         t = np.linspace(0, s[-1], n)
