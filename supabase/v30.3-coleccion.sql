@@ -10,7 +10,7 @@ declare
   lista text := substring(definicion from 'accs text\[\] := array\[[^\]]*\]');
   hay text[];
   nuevos text[] := array[
-    'n303_mortero_de_la_botica', 'n303_olla_de_miel_silvestre', 'n303_criaturas_del_cielo', 'n303_el_puente_del_sauce',
+    'n303_mortero_de_la_botica', 'n303_olla_de_miel_silvestre', 'n303_figuras_del_cielo', 'n303_el_puente_del_sauce',
     'n303_el_barco_y_la_luz', 'n303_el_arbol_de_las_hojas_de_oro', 'n303_escarapela_de_cempasuchil',
     'n303_farol_de_la_fortuna', 'n303_globos_de_la_gran_fiesta', 'n303_camioneta_de_los_postres',
     'n303_casita_de_jengibre', 'n303_taza_de_chocolate', 'n303_papalote_de_la_estrella',

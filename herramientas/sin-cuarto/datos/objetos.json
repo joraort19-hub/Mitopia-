@@ -146,7 +146,7 @@
   "n301_el_faro_que_no_dormia": {"nombre": "El faro que no dormía", "precio": 15000, "rareza": "Muy raro", "tierra": "coralina"},
   "n301_adonde_va_el_riachuelo": {"nombre": "Adónde va el riachuelo", "precio": 10000, "rareza": "Raro", "tierra": "isla"},
   "n301_nombres_para_las_estrellas": {"nombre": "Nombres para las estrellas", "precio": 15000, "rareza": "Muy raro", "tierra": "oasis"},
-  "n303_criaturas_del_cielo": {"nombre": "Criaturas del cielo", "precio": 15000, "rareza": "Muy raro", "tierra": "aurora"},
+  "n303_figuras_del_cielo": {"nombre": "Figuras del cielo", "precio": 15000, "rareza": "Muy raro", "tierra": "aurora"},
   "n303_el_puente_del_sauce": {"nombre": "El puente del sauce", "precio": 10000, "rareza": "Raro", "tierra": "draco"},
   "n303_el_barco_y_la_luz": {"nombre": "El barco y la luz", "precio": 15000, "rareza": "Muy raro", "tierra": "coralina"},
   "n303_el_arbol_de_las_hojas_de_oro": {"nombre": "El árbol de las hojas de oro", "precio": 24500, "rareza": "Súper raro", "tierra": "isla"}

@@ -51,7 +51,7 @@
     'n301_el_faro_que_no_dormia n301_adonde_va_el_riachuelo n301_nombres_para_las_estrellas n301_unguento_de_miel',
     'n301_cataplasma_de_hojas n301_vainilla n301_chile_seco n301_barquito_de_vela n301_globos_de_colores n301_patineta_voladora',
     'n301_cana_fina n301_farolito_de_fiesta n301_estrella_de_pinata n301_flor_de_papel n301_copo_de_fiesta',
-    'n303_mortero_de_la_botica n303_olla_de_miel_silvestre n303_criaturas_del_cielo n303_el_puente_del_sauce',
+    'n303_mortero_de_la_botica n303_olla_de_miel_silvestre n303_figuras_del_cielo n303_el_puente_del_sauce',
     'n303_el_barco_y_la_luz n303_el_arbol_de_las_hojas_de_oro n303_escarapela_de_cempasuchil n303_farol_de_la_fortuna',
     'n303_globos_de_la_gran_fiesta n303_camioneta_de_los_postres n303_casita_de_jengibre n303_taza_de_chocolate',
     'n303_papalote_de_la_estrella n303_maceta_de_cempasuchiles n303_brote_de_brasas n303_pastel_de_la_gran_merienda',

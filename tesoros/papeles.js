@@ -430,7 +430,7 @@
     n301_copo_de_fiesta: 'brilla fiesta frio',
     n303_mortero_de_la_botica: 'cocina planta',
     n303_olla_de_miel_silvestre: 'postre cocina guarda',
-    n303_criaturas_del_cielo: 'lee cuento cielo',
+    n303_figuras_del_cielo: 'lee cuento cielo',
     n303_el_puente_del_sauce: 'lee cuento agua',
     n303_el_barco_y_la_luz: 'lee cuento luz mar',
     n303_el_arbol_de_las_hojas_de_oro: 'lee cuento planta',
