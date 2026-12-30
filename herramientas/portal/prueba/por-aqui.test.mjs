@@ -134,8 +134,8 @@ test('a los viajeros de hoy se les saluda desde su tarjeta, una vez', async t =>
   assert.equal(saludados, 3);
 });
 
-test('de visita solo está quien pasea hoy: lo demás se guarda en una cuenta', async t => {
+test('de visita están quien pasea hoy y el nudo flojo de la tierra: lo demás se guarda en una cuenta', async t => {
   const { ventana } = await abreUnaPagina(t, 'ciudad-dulce.html', {});
   const cuales = [...ventana.document.querySelectorAll('.por-aqui [data-cual]')].map(({ dataset }) => dataset.cual);
-  assert.deepEqual(cuales, ['personaje']);
+  assert.deepEqual(cuales, ['personaje', 'nudo']);
 });

@@ -59,12 +59,10 @@
 html:has([aria-modal="true"]:not([hidden]),dialog[open],.manta-mundo,.ts-mesa:not([data-fase="final"])) #rincon-avisos{visibility:hidden}
 /* una ventana a la vez: la de abajo se ve cuando se cierra la de encima */
 body>:is(.dlg,.premio-jrov):has(~:is([aria-modal="true"]:not([hidden]),dialog[open])){visibility:hidden}
-/* una ventana más alta que la pantalla (celular acostado, letra enorme) desliza su texto: los botones siguen a la vista */
-@media (max-height:640px){
- .dlg-caja{display:flex;flex-direction:column;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
- .dlg-caja>:is(.dlg-cab,.dlg-pie){flex:none}
- .dlg-caja>.dlg-cuerpo{overflow-y:auto;overscroll-behavior:contain}
-}
+/* una ventana más alta que la pantalla (un celular, letra enorme) desliza su texto: los botones siguen a la vista */
+.dlg-caja{display:flex;flex-direction:column;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+.dlg-caja>:is(.dlg-cab,.dlg-pie){flex:none}
+.dlg-caja>.dlg-cuerpo{overflow:hidden auto;overscroll-behavior:contain}
 /* con letra enorme en una tableta o un celular acostado, los ocho menús del listón siguen cabiendo en su renglón */
 @media (min-width:821px) and (max-width:1000px){.tira>div>:is(a,button){font-size:min(1.15rem,2.1vw)}}
 /* mientras escribes, el rincón no tapa la caja */

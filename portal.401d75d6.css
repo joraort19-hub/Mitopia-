@@ -2488,12 +2488,10 @@ html.noche .surt-vitrina>h2,html.noche .surt-vitrina>p{color:#ffe9a0}
 html:has([aria-modal="true"]:not([hidden]),dialog[open],.manta-mundo,.ts-mesa:not([data-fase="final"])) #rincon-avisos{visibility:hidden}
 /* una ventana a la vez: la de abajo se ve cuando se cierra la de encima */
 body>:is(.dlg,.premio-jrov):has(~:is([aria-modal="true"]:not([hidden]),dialog[open])){visibility:hidden}
-/* una ventana más alta que la pantalla (celular acostado, letra enorme) desliza su texto: los botones siguen a la vista */
-@media (max-height:640px){
- .dlg-caja{display:flex;flex-direction:column;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
- .dlg-caja>:is(.dlg-cab,.dlg-pie){flex:none}
- .dlg-caja>.dlg-cuerpo{overflow-y:auto;overscroll-behavior:contain}
-}
+/* una ventana más alta que la pantalla (un celular, letra enorme) desliza su texto: los botones siguen a la vista */
+.dlg-caja{display:flex;flex-direction:column;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+.dlg-caja>:is(.dlg-cab,.dlg-pie){flex:none}
+.dlg-caja>.dlg-cuerpo{overflow:hidden auto;overscroll-behavior:contain}
 /* con letra enorme en una tableta o un celular acostado, los ocho menús del listón siguen cabiendo en su renglón */
 @media (min-width:821px) and (max-width:1000px){.tira>div>:is(a,button){font-size:min(1.15rem,2.1vw)}}
 /* mientras escribes, el rincón no tapa la caja */
@@ -3657,3 +3655,41 @@ html.noche .su-cinta{color:#ffd877}
 html.noche .su-regalo{background:#17402a;border-color:#3f8f62;color:#bff3d1}
 html.noche .su-listo{color:#8fe8b2}
 /* fin sucesos sorpresa */
+/* la Trenza */
+/* Lo que la Trenza pone en las demás páginas: debajo de un lugar, con un personaje, en la lupa y en el Códice. Su página usa las
+   mismas piezas y suma las suyas en trenza/trenza.css. */
+.ic.ic-trenza{background:url(img/ic/trenza.webp) center/contain no-repeat;-webkit-mask:none;mask:none}
+.tz-tres{flex:none;display:inline-flex;gap:3px}
+.tz-tres>span{display:grid;place-items:center;width:24px;height:24px;border:2px dashed #b7a685;border-radius:50%;background:#f3ead7}
+.tz-tres .ic{width:14px;height:14px;filter:grayscale(1) opacity(.45)}
+.tz-tres .tz-si{border:2px solid #7a5a24;background:#fff}
+.tz-tres .tz-si .ic{filter:none}
+.tz-nudos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px;margin:0;padding:0;list-style:none}
+.tz-nudos a{display:flex;align-items:center;gap:12px;height:100%;padding:8px 14px 8px 10px;border:2px solid #d9c79c;border-radius:14px;background:#fffaf0;color:#33261a;text-decoration:none}
+.tz-nudos a:hover{border-color:#7a5a24}
+.tz-nudos b{display:block;color:#33261a;font:600 var(--t3)/1.2 var(--red)}
+.tz-nudos small{display:block;margin-top:2px;color:#5a4a3a;font:var(--t2)/1.4 var(--sans);text-wrap:pretty}
+.tz-aqui{margin:0 0 var(--e3);padding:12px 16px 14px;border:2px solid var(--borde2);border-radius:16px;background:var(--tarjeta)}
+main .tz-aqui>h2{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:0;border:0;background:none;box-shadow:none;color:var(--titulo);font:600 var(--t4)/1.2 var(--red);text-align:left;text-shadow:none}
+.tz-aqui>h2 .ic{width:28px;height:28px}
+.tz-suelto{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:10px 0 0;padding:10px 14px;border:2px dashed #c2335a;border-radius:14px;background:#fff0f3;color:#5a1229}
+.tz-suelto p{margin:0}
+.tz-suelto button{min-height:44px;padding-inline:18px;font-size:var(--t3)}
+.tz-aqui .tz-suelto a{color:#8a1b3f;font-weight:700}
+.tz-aqui .tz-nota{margin:10px 0 0}
+.tz-nota{font:var(--t2)/1.45 var(--sans);opacity:.85}
+.tz-estuvo{display:flex;align-items:flex-start;gap:8px}
+.tz-estuvo .ic{width:26px;height:26px}
+.tz-hueco{min-height:84px}
+.tz-hueco>p{margin:0 0 8px}
+.tz-de-que-hilo{display:flex;align-items:flex-start;gap:8px}
+.tz-de-que-hilo .ic{width:24px;height:24px}
+p.tz-memoria,.tz-hueco .tz-memoria{padding:8px 14px;border-left:4px solid #e0b64a;border-radius:0 12px 12px 0;background:#fff6db;color:#3b2a10;text-wrap:pretty}
+.tz-ganado{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;margin:0 0 var(--e2);padding:6px 16px 6px 8px;border-radius:22px;background:#ffe9a3;color:#4a2f06;font:var(--t2)/1.35 var(--sans);animation:tz-llega .45s cubic-bezier(.2,.9,.3,1.3)}
+.tz-ganado b{font:600 var(--t3) var(--red)}
+.tz-moneda{flex:none;width:30px;height:30px;background:var(--mon) center/contain no-repeat}
+@media (max-width:760px){.tz-nudos a{flex-direction:column-reverse;align-items:flex-start;justify-content:flex-end;gap:8px}}
+@keyframes tz-llega{from{opacity:0;transform:scale(.86)}}
+@media (prefers-reduced-motion:reduce){.tz-ganado{animation:none}}
+html.quieto .tz-ganado{animation:none}
+/* fin la Trenza */

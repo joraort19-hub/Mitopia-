@@ -22,6 +22,9 @@ const LOGROS_CON_DIBUJO = [
   'ahorro',
   'suerte',
   'pociones',
+  'nudos',
+  'memorias',
+  'cabos',
 ];
 const SELLOS_CON_DIBUJO = [
   'primer-hogar',

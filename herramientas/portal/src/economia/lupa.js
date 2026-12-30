@@ -7,6 +7,7 @@ import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { pideGuion } from '../nucleo/guiones.js';
 import { miles } from '../nucleo/numeros.js';
 import { DATOS, nombreDeRango } from '../nucleo/pagina.js';
+import { ponElPapelDe } from '../mundo/trenza.js';
 import { ventana } from '../nucleo/ventanas.js';
 import CON_DIBUJO_PROPIO from '../datos/dibujo-propio.json' with { type: 'json' };
 import { dibujoDeCerca, icono, rarezaDe, tiene } from '../partida/objetos.js';
@@ -82,6 +83,7 @@ export function abreLaLupa(cosa, vecinas) {
     });
     preparaElVidrio(mesa);
     cuentaSuHistoria(tipo, id, busca('.lupa-historia', hueco));
+    if (tipo === 'acc') ponElPapelDe(id, busca('.tz-hueco', hueco));
     if (tipo === 'acc' && !CON_DIBUJO_PROPIO[id]) dibujaloEnGrande(tipo, id, mesa);
     todos('[data-hacia]', hueco).forEach(boton => {
       boton.addEventListener('click', () => {
@@ -114,7 +116,7 @@ function laFicha(tipo, id) {
   const datos = losDetalles(tipo, id)
     .map(([nombre, valor]) => `<div><dt>${nombre}</dt><dd>${valor}</dd></div>`)
     .join('');
-  return `<div class="lupa-ficha"><h3>Su historia</h3><p class="lupa-historia"></p><h3>Sus detalles</h3><dl>${datos}</dl></div>`;
+  return `<div class="lupa-ficha"><h3>Su historia</h3><p class="lupa-historia"></p>${tipo === 'acc' ? '<h3>En la Trenza de Mitopía</h3><div class="tz-hueco"></div>' : ''}<h3>Sus detalles</h3><dl>${datos}</dl></div>`;
 }
 
 /* [[nombre, valor ya escapado]] */

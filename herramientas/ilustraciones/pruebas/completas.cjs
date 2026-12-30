@@ -38,6 +38,7 @@ const PERMITIDAS = [
   { donde: /div\.modelo>img/, pagina: /^estilo/, porque: 'en celular, las otras cinco poses van en el renglón de abajo' },
   { donde: /span\.juntas/, porque: 'los dos Mitpets que se llevan bien van muy juntos' },
   { donde: /svg\.olla-/, porque: 'el caldero de la Botica son dos capas: por en medio caen los ingredientes y se mueve el cucharón' },
+  { donde: /span\.tz-cuerda/, porque: 'es la trenza que recorre toda la página: cada tramo sigue en el de abajo' },
 ];
 
 /** Los lugares que se abren con `?en=`, leídos de `lugares.js`. */
