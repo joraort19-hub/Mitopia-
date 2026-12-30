@@ -1,0 +1,11 @@
+{
+  "isla": ["interiores/int-isla-orilla-del-rio", 47, 94],
+  "aurora": ["interiores/int-aurora-carrito-de-la-suerte", 17, 95],
+  "caldera": ["interiores/int-caldera-estacion-de-vapor", 74, 92],
+  "coralina": ["expediciones/coralina", 50, 95],
+  "cempasuchil": ["interiores/int-cempasuchil-mariachi-del-mas-alla", 22, 97],
+  "draco": ["interiores/int-draco-barrio-de-las-gargolas", 58, 96],
+  "dulce": ["interiores/int-dulce-montana-de-gomitas", 44, 95],
+  "heroes": ["interiores/int-heroes-puerto-viejo", 24, 96],
+  "oasis": ["interiores/int-oasis-puente-de-las-palmeras", 15, 93]
+}

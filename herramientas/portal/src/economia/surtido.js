@@ -23,7 +23,8 @@ const PUESTOS_DIBUJADOS = {
   dulce: 'un carrito de toldo rayado con ruedas de menta, frascos de caramelos y una torre de helado',
   aurora: 'una cabaña de feria con el techo nevado, chocolate caliente, gorros y bufandas, y un muñeco de nieve',
   coralina: 'un mostrador de madera de mar bajo una gran concha rosa, con caracoles, perlas y corales',
-  draco: 'una tienda de campaña morada y roja con huevos de dragón, pociones y un cofre de monedas, al pie del castillo',
+  draco:
+    'una tienda de campaña morada y roja con huevos de dragón, pociones y un cofre de monedas, al pie del castillo',
   heroes: 'un templete de mármol con techo de teja, ánforas, laureles y un yelmo de bronce',
 };
 

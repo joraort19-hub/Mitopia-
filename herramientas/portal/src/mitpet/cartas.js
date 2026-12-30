@@ -113,8 +113,8 @@ export function atiendeLasCartas() {
   });
 }
 
-/* Los Mitpets que tienen papel de carta propio. */
-const CON_PAPEL = ['juguetona', 'dormilona', 'glotona'];
+/* Cada personalidad tiene su papel de carta. */
+const CON_PAPEL = ['juguetona', 'dormilona', 'glotona', 'valiente', 'timida', 'curiosa'];
 const papelDe = carta => (CON_PAPEL.includes(carta.per) ? ` en-papel papel-${carta.per}` : '');
 
 export function cajaDeCartas() {

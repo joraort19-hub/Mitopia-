@@ -37,8 +37,7 @@ export function cuelgaLoTuyo() {
   const listones = (clasico()?.listones || [])
     .slice(-LISTONES.length)
     .map(
-      (liston, indice) =>
-        `<i class="liston l${indice}${liston.ok ? ' ok' : ''}" style="${en(LISTONES[indice])}"></i>`,
+      (liston, indice) => `<i class="liston l${indice}${liston.ok ? ' ok' : ''}" style="${en(LISTONES[indice])}"></i>`,
     );
   lienzo.insertAdjacentHTML('beforeend', [...farolitos, ...listones].join(''));
 }

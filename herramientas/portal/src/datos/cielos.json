@@ -27,6 +27,13 @@
       "Termina justo en la Piscina Arcoíris.",
       "fuente.html",
       "Ir a la piscina"
+    ],
+    [
+      "lluvia",
+      "Lluvia tibia sobre el pueblo",
+      "Las casitas encendieron temprano sus faroles.",
+      "casa.html?en=isla-casitas-de-los-vecinos",
+      "Ir a las casitas"
     ]
   ],
   "aurora": [
@@ -45,6 +52,20 @@
       "Esta noche las constelaciones se ven más cerca.",
       "cielo.html",
       "Mirar el cielo"
+    ],
+    [
+      "despejado",
+      "Frío y despejado",
+      "Las criaturas del frío salieron a tomar el sol.",
+      "especies.html?en=aurora-criaturas-del-frio",
+      "Ir a verlas"
+    ],
+    [
+      "ventisca",
+      "Ventisca en la cumbre",
+      "A las Grutas de hielo no entra el viento.",
+      "juegos.html?en=aurora-grutas-de-hielo",
+      "Entrar a las grutas"
     ]
   ],
   "caldera": [
@@ -61,6 +82,27 @@
       "Las vagonetas van más rápido que ayer.",
       "juego-vagoneta.html",
       "Subir a una vagoneta"
+    ],
+    [
+      "calma",
+      "Calma en la mina",
+      "Las lámparas de las grutas casi no se mueven.",
+      "caja-fuerte.html?en=caldera-grutas-de-cuarzo",
+      "Bajar a las grutas"
+    ],
+    [
+      "chispas",
+      "Lluvia de chispas",
+      "En el puesto de faroles las guardan en frascos.",
+      "puesto.html?en=caldera-faroles-de-chispa",
+      "Ver los faroles"
+    ],
+    [
+      "vapor",
+      "Vapor tibio en la calle",
+      "Sale de las teteras del Café de Lava.",
+      "comedor.html?en=caldera-cafe-de-lava",
+      "Entrar al café"
     ]
   ],
   "coralina": [
@@ -71,7 +113,21 @@
       "curiosidades.html?en=coralina-baul-de-las-mareas",
       "Ver el Baúl de las mareas"
     ],
-    ["marea", "Marea de caracolas", "Hoy el eco de la torre se oye en toda la bahía.", "juego-coro.html", "Oír el coro"]
+    [
+      "marea",
+      "Marea de caracolas",
+      "Hoy el eco de la torre se oye en toda la bahía.",
+      "juego-coro.html",
+      "Oír el coro"
+    ],
+    ["claro", "Agua clara hasta el fondo", "Los peces se ven pasar desde la orilla.", "juego-nado.html", "Ir a nadar"],
+    [
+      "corriente",
+      "Corriente suave",
+      "Las conchas rebotan más lejos que ayer.",
+      "juego-rebotelago.html",
+      "Lanzar conchas"
+    ]
   ],
   "cempasuchil": [
     [
@@ -94,6 +150,20 @@
       "En la panadería acaban de sacar una charola.",
       "pan.html?en=cempasuchil-panaderia-calabaza",
       "Ir por pan"
+    ],
+    [
+      "fresco",
+      "Fresco de otoño",
+      "Los puestos del tianguis abrieron con bufanda.",
+      "puesto.html?en=cempasuchil-tianguis-de-la-ofrenda",
+      "Ir al tianguis"
+    ],
+    [
+      "velas",
+      "Luz de velas en las ventanas",
+      "En el observatorio ya esperan a la luna.",
+      "cielo.html?en=cempasuchil-observatorio-de-la-luna",
+      "Subir al observatorio"
     ]
   ],
   "draco": [
@@ -117,6 +187,13 @@
       "El Estudio del Pintor tiene la mejor vista.",
       "colorear.html?en=draco-estudio-del-pintor",
       "Entrar al estudio"
+    ],
+    [
+      "tormenta",
+      "Tormenta a lo lejos",
+      "Los rayos se ven, pero no se oyen. Buen día para leer.",
+      "biblioteca.html?en=draco-biblioteca-arcana",
+      "Entrar a la biblioteca"
     ]
   ],
   "dulce": [
@@ -140,6 +217,13 @@
       "Los techos de galleta amanecieron blancos.",
       "pastel.html?en=dulce-villa-dulce",
       "Ir a Villa Dulce"
+    ],
+    [
+      "sol",
+      "Sol de caramelo",
+      "La montaña amaneció blandita.",
+      "pinata.html?en=dulce-montana-de-gomitas",
+      "Ir a la montaña"
     ]
   ],
   "heroes": [
@@ -163,6 +247,13 @@
       "Los barcos descargaron temprano en el muelle.",
       "puesto.html?en=heroes-puerto-viejo",
       "Ver qué llegó"
+    ],
+    [
+      "fiesta",
+      "Día de desfile",
+      "Hay confeti desde el puerto hasta el palacio.",
+      "records.html?en=heroes-palacio-de-los-heroes",
+      "Ir al palacio"
     ]
   ],
   "oasis": [
@@ -179,6 +270,20 @@
       "Todos salieron a verla desde el puente.",
       "juegos.html?en=oasis-puente-de-las-palmeras",
       "Ir al puente"
+    ],
+    [
+      "calor",
+      "Calor de mediodía",
+      "El agua del manantial sigue fresca.",
+      "fuente.html?en=oasis-manantial-espejismo",
+      "Ir al manantial"
+    ],
+    [
+      "espejismo",
+      "Espejismos sobre las dunas",
+      "El bazar parece más cerca de lo que está.",
+      "puesto.html?en=oasis-bazar-del-oasis",
+      "Caminar al bazar"
     ]
   ]
 }

@@ -19,7 +19,7 @@
   {"archivo": "amistades", "ancho": 1024, "va_a": "img/fama/{}.webp", "lado": 256, "cuadro": true, "dibujos": {
     "fama-0": "fama_0", "fama-1": "fama_1", "fama-2": "fama_2", "fama-3": "fama_3", "fama-4": "fama_4"
   }},
-  {"archivo": "amistades", "ancho": 1024, "va_a": "img/etapas/{}.webp", "lado": 480, "dibujos": {
+  {"archivo": "amistades", "ancho": 1024, "va_a": "img/etapas/{}.webp", "lado": 200, "dibujos": {
     "etapa-bebe": "crece_bebe", "etapa-joven": "crece_joven", "etapa-mayor": "crece_adulta"
   }},
   {"archivo": "cielos", "ancho": 1024, "va_a": "img/clima/{}.webp", "lado": 200, "dibujos": {
@@ -34,7 +34,7 @@
   {"archivo": "cielos", "ancho": 1024, "va_a": "img/sorpresas/{}.webp", "lado": 256, "cuadro": true, "dibujos": {
     "sorpresa-destello": "destello_del_mapa"
   }},
-  {"archivo": "papeles", "ancho": 1200, "va_a": "img/cartas/{}.webp", "lado": 1080, "entero": true, "dibujos": {
+  {"archivo": "papeles", "ancho": 1200, "va_a": "img/cartas/{}.webp", "lado": 1080, "dibujos": {
     "carta-valiente": "carta_valiente", "carta-timida": "carta_timida", "carta-curiosa": "carta_curiosa"
   }},
   {"archivo": "papeles", "ancho": 1600, "va_a": "img/titulos/{}.webp", "lado": 900, "dibujos": {
@@ -65,11 +65,11 @@
     "hallazgo-dulce-2": "dulce_2", "hallazgo-dulce-3": "dulce_3", "hallazgo-heroes-1": "heroes_1", "hallazgo-heroes-2": "heroes_2",
     "hallazgo-heroes-3": "heroes_3", "hallazgo-oasis-1": "oasis_1", "hallazgo-oasis-2": "oasis_2", "hallazgo-oasis-3": "oasis_3"
   }},
-  {"archivo": "letreros", "ancho": 2400, "va_a": "img/fiestas/{}.webp", "lado": 1200, "entero": true, "dibujos": {
+  {"archivo": "letreros", "ancho": 2400, "va_a": "img/fiestas/{}.webp", "lado": 1200, "chicos": [480], "entero": true, "dibujos": {
     "fiesta-anio": "anio", "fiesta-reyes": "reyes", "fiesta-amistad": "amistad", "fiesta-primavera": "primavera",
     "fiesta-ninez": "ninez", "fiesta-verano": "verano"
   }},
-  {"archivo": "letreros_de_otono", "ancho": 2400, "va_a": "img/fiestas/{}.webp", "lado": 1200, "entero": true, "dibujos": {
+  {"archivo": "letreros_de_otono", "ancho": 2400, "va_a": "img/fiestas/{}.webp", "lado": 1200, "chicos": [480], "entero": true, "dibujos": {
     "fiesta-patria": "patria", "fiesta-otono": "otono", "fiesta-muertos": "muertos", "fiesta-posadas": "posadas",
     "fiesta-navidad": "navidad"
   }},
@@ -82,7 +82,7 @@
   {"archivo": "noches", "ancho": 1024, "va_a": "img/noches/{}.webp", "lado": 320, "cuadro": true, "dibujos": {
     "noche-deseo": "deseo"
   }},
-  {"archivo": "recuerdos", "ancho": 1500, "va_a": "img/recuerdos/{}.webp", "lado": 760, "entero": true, "dibujos": {
+  {"archivo": "recuerdos", "ancho": 1500, "va_a": "img/recuerdos/{}.webp", "lado": 560, "entero": true, "dibujos": {
     "recuerdo-isla": {"funcion": "isla", "de": ["mar-del-mirador", "tierra-isla"]},
     "recuerdo-aurora": {"funcion": "aurora", "de": ["mar-del-mirador", "tierra-aurora"]},
     "recuerdo-caldera": {"funcion": "caldera", "de": ["mar-del-mirador", "tierra-caldera"]},
@@ -93,13 +93,13 @@
     "recuerdo-heroes": {"funcion": "heroes", "de": ["mar-del-mirador", "tierra-heroes"]},
     "recuerdo-oasis": {"funcion": "oasis", "de": ["mar-del-mirador", "tierra-oasis"]}
   }},
-  {"archivo": "viajeros_de_mano", "ancho": 2048, "va_a": "img/viajeros/{}.webp", "lado": 480, "dibujos": {
+  {"archivo": "viajeros_de_mano", "ancho": 2048, "va_a": "img/viajeros/{}.webp", "lado": 320, "dibujos": {
     "viajero-kipo": {"funcion": "kipo", "de": ["kipo"]},
     "viajero-ruko": {"funcion": "ruko", "de": ["ruko"]},
     "viajero-rulito": {"funcion": "rulito", "de": ["rulito"]},
     "viajero-zumbis": {"funcion": "zumbis", "de": ["zumbis"]}
   }},
-  {"archivo": "viajeros_de_camino", "ancho": 2048, "va_a": "img/viajeros/{}.webp", "lado": 480, "dibujos": {
+  {"archivo": "viajeros_de_camino", "ancho": 2048, "va_a": "img/viajeros/{}.webp", "lado": 320, "dibujos": {
     "viajero-burbu": {"funcion": "burbu", "de": ["burbu"]},
     "viajero-mono": {"funcion": "mono", "de": ["mono"]},
     "viajero-nebulo": {"funcion": "nebulo", "de": ["nebulo"]},

@@ -5,8 +5,9 @@ import { diceElInteres, interesDe } from '../economia/libro.js';
 import { vacio } from '../mitpet/fichas.js';
 import { imagenDe, pintaLosRetratos } from '../mitpet/retrato.js';
 import { talentos } from '../mitpet/talentos.js';
+import { copaDelLugar } from '../mundo/copas.js';
 import { almacen } from '../nucleo/almacen.js';
-import { busca, escapa, signo } from '../nucleo/dom.js';
+import { busca, escapa } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { DATOS } from '../nucleo/pagina.js';
 import { llaveDePartida, partida } from '../partida/partida.js';
@@ -93,7 +94,7 @@ export function pintaElSalon() {
             .filter(clave => claves[clave])
             .map(
               clave =>
-                `<div class="p${clave + 1}">${signo('trofeo')}<br>${nombreQueSeToca(lasCuentas[claves[clave]].nick, claves[clave])}<br><small>${tabla[claves[clave]]} récord${tabla[claves[clave]] > 1 ? 's' : ''}</small><i>${clave + 1}</i></div>`,
+                `<div class="p${clave + 1}">${copaDelLugar(clave + 1, 88)}${nombreQueSeToca(lasCuentas[claves[clave]].nick, claves[clave])}<small>${tabla[claves[clave]]} récord${tabla[claves[clave]] > 1 ? 's' : ''}</small><i>${clave + 1}</i></div>`,
             )
             .join('')}</div>`
         : vacio('mono', 4, 'El podio está vacío. ¡Juega y sube al primer lugar!'),

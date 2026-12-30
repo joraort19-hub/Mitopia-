@@ -6,6 +6,7 @@ import { atiendeLasCartas, cajaDeCartas } from './cartas.js';
 import { VIAJES } from './expediciones.js';
 import { cualMitpet } from './fichas.js';
 import { avisaJunto } from '../nucleo/avisos.js';
+import { estampa } from '../nucleo/dibujos.js';
 import { barraDeAvance, busca, escapa, signo } from '../nucleo/dom.js';
 import { acota, azarDe, masMitopuntos } from '../nucleo/numeros.js';
 import { conLugar, DATOS, TIERRAS } from '../nucleo/pagina.js';
@@ -115,7 +116,7 @@ export function sumaVinculo(mitpet, puntos, msg) {
             ? ` Ya sabes lo que más le gusta: ${GUSTOS_DE_CUIDADO[gustos.act]}.`
             : '';
     avisaJunto(
-      signo('corazon'),
+      estampa(`vinculo/${clave}`, 48),
       `${mitpet.name} y tú: ${NIVELES_DE_VINCULO[clave][1]}`,
       `Su vínculo creció.${extra}`,
       masMitopuntos(monto),
@@ -208,7 +209,7 @@ function cajaDelVinculo(clave) {
   function fila(leGusta, etiqueta, val) {
     return `<li><b>${etiqueta}:</b> ${leGusta ? escapa(val) : '<span class="nota">??? <small>(se descubre con más vínculo)</small></span>'}</li>`;
   }
-  return `<div class="caja vinculo237"><h2>${signo('corazon')} Vínculo y gustos</h2><div class="in"><p><b>${escapa(mitpet.name)} y tú:</b> ${NIVELES_DE_VINCULO[nivel][1]}${sig ? ` · faltan ${sig[0] - vin} puntos para «${sig[1]}»` : ' · ¡el vínculo más fuerte que existe!'}</p>${barraDeAvance(sig ? vin - NIVELES_DE_VINCULO[nivel][0] : 1, sig ? sig[0] - NIVELES_DE_VINCULO[nivel][0] : 1)}<ol class="vin237">${NIVELES_DE_VINCULO.map((nivele, indice) => `<li class="${indice <= nivel ? 'ok' : ''}">${nivele[1]}</li>`).join('')}</ol><ul>${per ? `<li><b>Personalidad:</b> ${escapa(per)}</li>` : ''}${fila(seConocen.com, 'Comida favorita', DATOS.com[gustos.com][0])}${fila(seConocen.tie, 'Tierra favorita', TIERRAS[gustos.tie])}${fila(seConocen.act, 'Lo que más le gusta', GUSTOS_DE_CUIDADO[gustos.act])}</ul><small class="nota">El vínculo crece al darle de comer, darle cuidados, jugar partidas y salir de expedición. Con su comida favorita y lo que más le gusta crece más rápido.</small><p class="fila"><a class="btn chico" href="expediciones.html">${signo('mapa')} Expediciones</a><a class="btn chico" href="encargos.html">${signo('tienda')} Encargos de los tenderos</a></p></div></div>`;
+  return `<div class="caja vinculo237"><h2>${signo('corazon')} Vínculo y gustos</h2><div class="in"><p><b>${escapa(mitpet.name)} y tú:</b> ${NIVELES_DE_VINCULO[nivel][1]}${sig ? ` · faltan ${sig[0] - vin} puntos para «${sig[1]}»` : ' · ¡el vínculo más fuerte que existe!'}</p>${barraDeAvance(sig ? vin - NIVELES_DE_VINCULO[nivel][0] : 1, sig ? sig[0] - NIVELES_DE_VINCULO[nivel][0] : 1)}<ol class="vin237">${NIVELES_DE_VINCULO.map((nivele, indice) => `<li class="${indice <= nivel ? 'ok' : ''}">${estampa(`vinculo/${indice}`, 72)}<span>${nivele[1]}</span></li>`).join('')}</ol><ul>${per ? `<li><b>Personalidad:</b> ${escapa(per)}</li>` : ''}${fila(seConocen.com, 'Comida favorita', DATOS.com[gustos.com][0])}${fila(seConocen.tie, 'Tierra favorita', TIERRAS[gustos.tie])}${fila(seConocen.act, 'Lo que más le gusta', GUSTOS_DE_CUIDADO[gustos.act])}</ul><small class="nota">El vínculo crece al darle de comer, darle cuidados, jugar partidas y salir de expedición. Con su comida favorita y lo que más le gusta crece más rápido.</small><p class="fila"><a class="btn chico" href="expediciones.html">${signo('mapa')} Expediciones</a><a class="btn chico" href="encargos.html">${signo('tienda')} Encargos de los tenderos</a></p></div></div>`;
 }
 
 export function pintaElVinculo() {

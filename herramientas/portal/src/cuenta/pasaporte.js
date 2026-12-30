@@ -9,6 +9,7 @@ import { retrato } from '../mitpet/retrato.js';
 import { frutosDelArbol } from '../mundo/isla.js';
 import { vitrinaDeSorpresas } from '../mundo/sorpresas.js';
 import { escudo } from '../mundo/tierras.js';
+import { estampa } from '../nucleo/dibujos.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { cuantasTierras, paginaDeTierra, TIERRAS } from '../nucleo/pagina.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
@@ -27,7 +28,7 @@ export function pintaPasaporte() {
     const tierras = cuantasTierras(visTie);
     const sorpresas = cuantasTierras(avance.huevos);
     const lista = medallas();
-    pasaporteDyn.innerHTML = `<div class="pasaporte"><div class="pas-cab">${medallonDeAvatar(avance.avatar, 64, avance.marco) || signo('isla', 'g')}<div><b>${escapa((cuentas()[cuentaId] || {}).nick || '')}</b><br><small>${escapa(tituloDeNivel())} · nivel ${partida.level}</small></div></div><h2>Sellos de tierras <small>(${tierras} de ${claves.length})</small></h2><div class="sellos">${claves
+    pasaporteDyn.innerHTML = `<div class="pasaporte"><div class="pas-cab">${estampa('pasaporte/portada', 84, 132, 'pas-portada')}${medallonDeAvatar(avance.avatar, 64, avance.marco) || signo('isla', 'g')}<div><b>${escapa((cuentas()[cuentaId] || {}).nick || '')}</b><br><small>${escapa(tituloDeNivel())} · nivel ${partida.level}</small></div></div><h2>Sellos de tierras <small>(${tierras} de ${claves.length})</small></h2><div class="sellos">${claves
       .map((clave, indice) => {
         if (visTie[clave]) {
           return `<a class="sello" href="${paginaDeTierra(clave)}" style="--g:${((indice * 37) % 21) - 10}deg;--c:var(--p-${['rosa', 'cielo', 'menta', 'mandarina', 'uva', 'turquesa', 'coral'][indice % 7]})">${escudo(clave, 56)}<b>${escapa(TIERRAS[clave])}</b><small>${escapa(visTieF[clave] || '')} · ${visTie[clave]}${visTie[clave] > 1 ? ' visitas' : ' visita'}</small></a>`;

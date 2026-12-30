@@ -2,9 +2,11 @@
    recuerdos, una postal por cada tierra visitada que se coloca en la repisa del pasaporte. */
 import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
 import { cuentaId } from '../cuenta/sesion.js';
+import { elMapaDelTesoro } from '../mundo/tesoro-enterrado.js';
+import { estampa } from '../nucleo/dibujos.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { enteroAlAzar, miles } from '../nucleo/numeros.js';
-import { conLugar, consulta, DATOS, dibujoDeTierra, PAGINA, TIERRAS } from '../nucleo/pagina.js';
+import { conLugar, consulta, DATOS, PAGINA, TIERRAS } from '../nucleo/pagina.js';
 import { tieneLaClave } from '../nucleo/tablas.js';
 import { vacioDibujado } from '../nucleo/vacios.js';
 import { ganaUnaComida, piezaCon } from '../partida/objetos.js';
@@ -40,7 +42,7 @@ function recuerdo(tierra) {
     nombre: `Recuerdo ${conLugar('de', tierra)}`,
     precio: 8000,
     tierra,
-    dibujo: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="9" width="42" height="31" rx="3" fill="#fffaf0" stroke="#3b2416" stroke-width="2.4" transform="rotate(-4 24 24)"/><image href="${dibujoDeTierra(tierra)}" x="6.5" y="12" width="35" height="22" preserveAspectRatio="xMidYMid slice" transform="rotate(-4 24 24)"/></svg>`,
+    dibujo: estampa(`recuerdos/${tierra}`, 192, 128),
   };
 }
 
@@ -133,14 +135,13 @@ export function pintaCuriosidades() {
   const familia = tieneLaClave(FAMILIAS, consulta.get('ver')) ? consulta.get('ver') : 'rec';
   const { nombre, explica } = FAMILIAS[familia];
   const enVenta = familia === 'cof' ? COFRES : Object.keys(TIERRAS).filter(yaVisite).map(recuerdo);
-  const pedazos = clasico().mapa | 0;
   lugar.innerHTML = `${consulta.has('cofre') ? COFRE_ABIERTO : ''}<nav class="cur-fam" aria-label="Familias de objetos">${Object.keys(
     FAMILIAS,
   )
     .map(una => botonDeFamilia(una, familia))
     .join(
       '',
-    )}</nav><p class="centro"><b>${nombre}.</b> ${explica}${pedazos ? ` · Mapa del tesoro: ${pedazos} de 4 pedazos.` : ''}</p>${enVenta.length ? `<div class="tarjetas">${enVenta.map(cual => enLaTienda(cual, familia)).join('')}</div>` : SIN_VIAJES}<p class="centro mini">Las curiosidades se pagan con los Mitopuntos de tu bolsa. Tienes ${miles(partida.coins)}.</p>`;
+    )}</nav><p class="centro"><b>${nombre}.</b> ${explica}</p>${enVenta.length ? `<div class="tarjetas">${enVenta.map(cual => enLaTienda(cual, familia)).join('')}</div>` : SIN_VIAJES}${elMapaDelTesoro()}<p class="centro mini">Las curiosidades se pagan con los Mitopuntos de tu bolsa. Tienes ${miles(partida.coins)}.</p>`;
 }
 
 export function ponRecuerdosEnElPasaporte() {
@@ -156,6 +157,6 @@ export function ponRecuerdosEnElPasaporte() {
     '<span class="mini">Aquí van las postales de las tierras que visitas. Se consiguen con el Capitán Ancla, en el <a href="curiosidades.html?en=coralina-baul-de-las-mareas&ver=rec">Baúl de las mareas</a>.</span>';
   lugar.insertAdjacentHTML(
     'beforeend',
-    `<div class="caja"><h2>Repisa de viajes</h2><div class="in"><p class="repisa">${postales.join('') || vacia}</p><p class="mini">${postales.length} de ${tierras.length} recuerdos.</p></div></div>`,
+    `<div class="caja"><h2>Repisa de viajes</h2><div class="in"><div class="repisa">${postales.join('') || vacia}</div><p class="mini">${postales.length} de ${tierras.length} recuerdos.</p></div></div>`,
   );
 }

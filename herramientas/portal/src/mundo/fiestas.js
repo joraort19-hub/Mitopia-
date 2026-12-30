@@ -186,6 +186,12 @@ export function hayFiestaEn(tierra) {
   return fiesta && fiesta[5] === tierra;
 }
 
+/** El letrero de una fiesta, con su nombre escrito en la placa; ``sizes`` dice qué tan ancho se ve ahí. */
+export function letreroDeFiesta([id, nombre], sizes) {
+  const archivo = `img/fiestas/${id}`;
+  return `<p class="letrero-fiesta"><img src="${archivo}-480.webp" srcset="${archivo}-480.webp 480w,${archivo}.webp 1200w" sizes="${sizes}" width="480" height="180" alt="" loading="lazy" decoding="async"><b>${escapa(nombre)}</b></p>`;
+}
+
 export function claveDeFiesta(fiesta) {
   const fecha = new Date();
   return fiesta[0] + (fiesta[2] > fiesta[3] && mesYDia() <= fiesta[3] ? fecha.getFullYear() - 1 : fecha.getFullYear());

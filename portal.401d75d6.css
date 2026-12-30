@@ -381,9 +381,6 @@ img[data-criatura]:not([data-listo2]){background:radial-gradient(closest-side,#f
 .maquina{background:linear-gradient(var(--borde) 0 18px,#2a2440 18px);border:3px solid var(--titulo);border-radius:16px 16px 8px 8px;padding-top:24px;color:#fff}
 .maquina .marco-obj{border:4px solid #111;border-radius:12px;background:#000}.maquina b{color:#fff}.maquina small{color:#cfc8ff}
 .maquina:after{content:"";display:block;height:16px;margin:8px 16px 0;background:radial-gradient(circle at 20% 50%,#ff6fa5 0 5px,#0000 6px),radial-gradient(circle at 70% 50%,#ffd23f 0 4px,#0000 5px),radial-gradient(circle at 84% 50%,#3ecf8e 0 4px,#0000 5px)}
-.podio{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:0 0 24px}.podio div{width:120px;text-align:center;font:600 var(--t3) var(--red)}
-.podio i{display:block;background:var(--borde);color:#fff;font:700 var(--t5) var(--red);font-style:normal;border-radius:8px 8px 0 0;border:3px solid var(--titulo);border-bottom:0}.podio .p1 i{height:96px;background:#ffb300}.podio .p2 i{height:64px;background:#9aa7b5}.podio .p3 i{height:48px;background:#c9834a}
-.podio .ic{width:40px;height:40px;color:#ffb300}.podio .p2 .ic{color:#9aa7b5}.podio .p3 .ic{color:#c9834a}
 .libro-abierto{columns:2;column-gap:48px;column-rule:4px double #c9b79a;background:repeating-linear-gradient(#fffdf5 0 31px,#cfd9ea 31px 32px);border:8px solid #8a5a3c;border-radius:8px 16px 16px 8px;padding:16px 24px;box-shadow:0 8px 0 #0002;margin:0 0 16px}
 .libro-abierto article{break-inside:avoid;margin:0 0 16px;line-height:32px;font-family:var(--comic)}.libro-abierto article b{color:var(--borde)}
 .cabina{background:#1b1f3a;color:#d6e2ff;border:4px solid #4a5390;border-radius:24px 24px 8px 8px;padding:16px;margin:0 0 16px;box-shadow:inset 0 0 0 4px #0b0e22}
@@ -1133,9 +1130,6 @@ html.noche .titulo-pag p.lugar22{background:#2c2850;border-color:#8a7cff;box-sha
 .noche .sabor236{background:rgba(255,255,255,.08)}.noche .sabor236 b{color:#f1ecff}
 /* fin v23.6 */
 /* v23.7 · tu criatura */
-.vin237{list-style:none;display:flex;flex-wrap:wrap;gap:4px;padding:0;margin:8px 0}
-.vin237 li{font-size:12px;padding:2px 8px;border-radius:999px;border:2px solid #d9d1e6;opacity:.7}
-.vin237 li.ok{background:#ffe1ee;border-color:#ff8fb3;color:#8a1f4a;opacity:1;font-weight:700}
 .vinculo237 ul{margin:8px 0;padding-left:20px}
 .vinculo237 .nota,.cartas237 .nota,.cadena237 .nota,.exp237 .nota,.hz237 .nota,.hist237 .nota{color:inherit;opacity:.78}
 .viaje237{margin:10px 0;padding:8px 12px;border:3px dashed var(--borde,#3077b0);border-radius:14px}
@@ -1165,17 +1159,9 @@ html.noche .titulo-pag p.lugar22{background:#2c2850;border-color:#8a7cff;box-sha
 .pasos237 .btn{margin-left:6px;vertical-align:middle}
 .hzs237{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:12px}
 .hz237 ul{list-style:none;margin:0;padding:0}
-.hz237 li{margin:0 0 10px;line-height:1.35}
 .hz237 li.ok b{color:var(--acento,#ff6fa5)}
 .hz237 li.no{opacity:.75}
 .hz237 h2 small{font-size:.75em;opacity:.8}
-.brillo237{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;filter:drop-shadow(0 0 4px #fff6c4) drop-shadow(0 0 8px rgba(255,210,80,.8));z-index:3;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,rgba(255,240,170,.9) 26%,rgba(255,215,90,.35) 48%,transparent 70%);animation:b237 2.6s ease-in-out infinite;animation-delay:var(--d,0s);opacity:.7}
-.brillo237:before,.brillo237:after{content:"";position:absolute;left:50%;top:50%;width:2px;height:30px;margin:-15px 0 0 -1px;background:linear-gradient(transparent,#fff,transparent)}
-.brillo237:after{transform:rotate(90deg)}
-.brillo237:hover,.brillo237:focus-visible{opacity:1;transform:scale(1.35)}
-@keyframes b237{0%,100%{transform:scale(.8) rotate(0);opacity:.65}50%{transform:scale(1.2) rotate(45deg);opacity:1}}
-.quieto .brillo237{animation:none;opacity:.8}
-@media (prefers-reduced-motion:reduce){.brillo237{animation:none;opacity:.8}}
 @media (max-width:520px){.cadena237{flex-direction:column}.cadena237 .sabio-cara{width:64px;height:64px}.exp237{align-items:flex-start}.exp237 .exp-ret{flex-basis:64px}.exp237 .exp-ret>*{width:64px!important;height:64px!important}}
 .noche .carta237{background:#3a3150;color:#f7efe0;border-color:#6d5a8a}.noche .carta237 small{color:#e3d3b8}
 .noche .vin237 li.ok{background:#5a2a46;color:#ffd9ea}
@@ -1304,12 +1290,6 @@ body:not([data-pagina=juego]) :is(.btn,button,.pl-b):active{transform:translateY
 .vis240 span{position:absolute;left:62%;top:-16px;background:#fffdf6;color:#3b2a6b;border:2px solid #3b2a6b;border-radius:12px 12px 12px 2px;padding:1px 7px;font:700 12px/1.4 var(--red,system-ui);white-space:nowrap;box-shadow:2px 2px 0 rgba(0,0,0,.15)}
 .vis240:hover,.vis240:focus-visible{animation-play-state:paused;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 10px #ffd84a)}
 @keyframes v240-bota{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-108%)}}
-/* estrella fugaz de las noches especiales */
-.estrella240{position:absolute;z-index:7;left:8%;top:10%;width:64px;height:64px;display:block;animation:v240-fugaz 7s ease-in-out infinite}
-.estrella240 span{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff8c2;box-shadow:0 0 8px 3px #fff3a0,0 0 22px 8px rgba(255,228,120,.6)}
-.estrella240 span::after{content:"";position:absolute;right:10px;top:5px;width:70px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,rgba(255,246,190,.9));transform-origin:right center;transform:rotate(-24deg)}
-@keyframes v240-fugaz{0%{transform:translate(0,0);opacity:0}8%{opacity:1}55%{transform:translate(min(60vw,520px),120px);opacity:1}70%,100%{transform:translate(min(66vw,580px),140px);opacity:0}}
-.estrella240:hover,.estrella240:focus-visible{animation-play-state:paused}
 /* el Gran Árbol florece */
 .mapa.florece240{box-shadow:0 0 0 4px #ffd84a,0 0 26px 6px rgba(255,205,70,.55)}
 .florece240-txt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(90deg,#fff7d6,#fffdf3);border-color:#e6b93a}
@@ -1357,7 +1337,6 @@ body:not([data-pagina=juego]) :is(.btn,button,.pl-b):active{transform:translateY
 .estatua240{margin:10px auto;width:200px;text-align:center}
 .est-fig{position:relative;z-index:1;width:150px;margin:0 auto -14px;filter:grayscale(1) sepia(.35) brightness(1.08) contrast(1.05) drop-shadow(0 6px 4px rgba(0,0,0,.25))}
 .est-fig img{display:block;width:100%;height:auto}
-.est-base{height:44px;border-radius:10px 10px 6px 6px;background:linear-gradient(#e7e1d6,#c5bba9);border:3px solid #9c907c;box-shadow:inset 0 6px 0 rgba(255,255,255,.5)}
 .estatua240 figcaption{margin-top:6px;font-size:.95em}
 .estatua240.t-bronce .est-fig{filter:sepia(1) saturate(1.6) hue-rotate(-12deg) brightness(.92) drop-shadow(0 6px 4px rgba(0,0,0,.25))}
 .estatua240.t-plata .est-fig{filter:grayscale(1) brightness(1.18) contrast(1.1) drop-shadow(0 6px 4px rgba(0,0,0,.25))}
@@ -1405,7 +1384,6 @@ body:not([data-pagina=juego]) :is(.btn,button,.pl-b):active{transform:translateY
 .est241.yo{border-color:#e6b93a;background:linear-gradient(#fff7d6,#fffdf3)}
 .est241 .estatua240{width:auto;margin:0}
 .est241 .est-fig{width:104px}
-.est241 .est-base{height:30px}
 .est241 figcaption{line-height:1.3;overflow-wrap:anywhere}
 .perfil241{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:#fffbea;border:2px solid #f0d98a}
 /* chat del club */
@@ -3523,7 +3501,6 @@ form.fila.centro{margin-bottom:14px}
 
 /* Con «Antifaz de Ánima», los brillos escondidos de los mapas se ven de lejos. */
 .mapa.con-antifaz .brillo237{opacity:1;width:52px;height:52px;margin:-26px 0 0 -26px;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #c77dff) drop-shadow(0 0 22px #9d4edd)}
-.mapa.con-antifaz .brillo237:before,.mapa.con-antifaz .brillo237:after{height:46px;margin-top:-23px}
 
 @media (max-width:700px){
   .agua-mapa{width:32px;height:44px;margin:-36px 0 0 -16px}
@@ -3616,3 +3593,132 @@ html.noche .copa-liston .copa-ir{color:#fff6dc}
   .copa-diez img,.copa-cartel,.copa-en-el-mapa img{transition:none}
 }
 /* fin copa */
+/* detalles del mundo */
+/* El brillo de los secretos en los mapas, y el secreto que se asoma donde brillaba. */
+.brillo237{position:absolute;z-index:3;width:42px;height:42px;margin:-21px 0 0 -21px;background:url(img/sorpresas/destello.webp) center/contain no-repeat;filter:drop-shadow(0 1px 2px #6b3d0088);opacity:.8}
+.brillo237:hover,.brillo237:focus-visible{opacity:1;transform:scale(1.35)}
+html:not(.quieto) .brillo237{animation:brilla 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.secreto-hallado{position:absolute;z-index:6;width:clamp(72px,14%,112px);transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 4px 5px #0006)}
+.secreto-hallado img{display:block;width:100%;height:auto}
+html:not(.quieto) .secreto-hallado{animation:se-asoma .8s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes brilla{0%,100%{transform:scale(.78);opacity:.6}50%{transform:scale(1.12) rotate(12deg);opacity:1}}
+@keyframes se-asoma{from{transform:translate(-50%,-10%) scale(.2);opacity:0}}
+
+/* El libro de hallazgos: cada secreto con su dibujo; los que faltan, en silueta. */
+.hz237 li{display:flex;align-items:center;gap:12px;margin:0 0 10px;line-height:1.35}
+.hz237 li img{flex:none;width:72px;height:72px;object-fit:contain}
+.hz237 li.no img{filter:brightness(0);opacity:.17}
+html.noche .hz237 li.no img{filter:brightness(0) invert(1);opacity:.24}
+
+/* La estrella fugaz de las noches especiales sube dejando su estela, y el deseo se cumple a la vista. */
+.estrella240{position:absolute;z-index:7;left:60%;top:8%;width:clamp(60px,11%,96px)}
+.estrella240 img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 8px #fff3a0aa)}
+html:not(.quieto) .estrella240{left:6%;top:30%;animation:sube-la-estrella 7s ease-in-out infinite}
+html:not(.quieto) .estrella240:is(:hover,:focus-visible){animation-play-state:paused}
+.deseo-cumplido{position:absolute;z-index:7;left:50%;top:26%;width:clamp(96px,18%,160px);transform:translate(-50%,-50%);pointer-events:none}
+html:not(.quieto) .deseo-cumplido{animation:se-cumple 4s ease-out both}
+@keyframes sube-la-estrella{0%{translate:0 0;opacity:0}8%{opacity:1}58%{translate:min(58vw,520px) max(-14vw,-90px);opacity:1}72%,100%{translate:min(64vw,580px) max(-16vw,-104px);opacity:0}}
+@keyframes se-cumple{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}16%{transform:translate(-50%,-50%) scale(1.14);opacity:1}24%,82%{transform:translate(-50%,-50%);opacity:1}100%{transform:translate(-50%,-62%);opacity:0}}
+
+/* Los viajeros, con lo que traen para su oficio. */
+.vis240{width:clamp(56px,12%,104px)}
+.hoy240 .viajeros-hoy{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0 2px}
+.hoy240 .viajeros-hoy li{display:flex;align-items:center;gap:12px;padding:0;border:0}
+.viajeros-hoy img{flex:none;width:88px;height:88px;object-fit:contain;object-position:50% 100%}
+.viajeros-hoy div{display:grid;gap:2px;justify-items:start}
+
+/* Los letreros de las fiestas, con el nombre en su placa. */
+.letrero-fiesta{position:relative;container-type:inline-size;width:min(100%,520px);margin:0 auto 10px!important}
+.letrero-fiesta img{display:block;width:100%;height:auto}
+.letrero-fiesta b{position:absolute;inset:33.5% 31%;display:grid;place-items:center;font:700 5.2cqi/1.02 var(--red);color:#5a2d12;text-align:center;text-wrap:balance}
+.cal240 li{text-align:center}
+html.noche .hoy240 .fiesta240{background:linear-gradient(90deg,#4a2342,transparent)}
+
+/* Las noches especiales, con su escena. */
+.noche-especial{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.noche-especial picture{flex:0 1 320px}
+.noche-especial img{display:block;width:100%;height:auto;border-radius:14px}
+.noche-especial p{flex:1 1 220px;margin:0}
+
+/* La fama: una medalla por nivel. */
+.de-fama{vertical-align:middle;margin:-4px 8px -4px 0}
+
+/* El vínculo, paso a paso. */
+.vin237{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0;padding:0;list-style:none}
+.vin237 li{display:grid;justify-items:center;align-content:start;gap:4px;padding:8px 2px 6px;border-radius:14px;font:500 12px/1.2 var(--red);text-align:center}
+.vin237 li img{width:min(72px,100%);height:auto}
+.vin237 li:not(.ok) img{filter:grayscale(1);opacity:.4}
+.vin237 li.ok{background:#ffe1ee;color:#8a1f4a;font-weight:700}
+
+/* La etapa de la vida, con su medallón. */
+.etapas b{display:inline-flex;align-items:center;gap:6px;padding:2px 14px 2px 6px}
+.etapas b img{width:40px;height:40px;object-fit:contain}
+
+/* Las estatuas, en el pedestal de su nivel. */
+.est-base{width:160px;aspect-ratio:1;margin:0 auto;background:url(img/premios/pedestal-bronce.webp) center/contain no-repeat}
+.t-plata .est-base{background-image:url(img/premios/pedestal-plata.webp)}
+.t-oro .est-base{background-image:url(img/premios/pedestal-oro.webp)}
+.t-diamante .est-base{background-image:url(img/premios/pedestal-diamante.webp)}
+.est-fig{margin-bottom:-26px}
+.est241 .est-base{width:120px}
+.est241 .est-fig{margin-bottom:-20px}
+.ests241{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+
+/* Los títulos, escritos en su cinta. */
+.titulo-cinta{display:block;margin:4px 0;text-wrap:balance}
+.titulo-cinta[class*=" cinta-"]{width:fit-content;max-width:100%;box-sizing:border-box;margin:6px auto;padding:.5em 2.7em .85em;border:0 solid;border-image:url(img/titulos/leyenda.webp) 0 200 fill/0 2.8em;color:#173f22;font:700 var(--t2)/1.15 var(--red);text-align:center}
+.titulo-cinta.cinta-guardian{border-image-source:url(img/titulos/guardian.webp);color:#5a3a06}
+.titulo-cinta.cinta-coleccionista{border-image-source:url(img/titulos/coleccionista.webp);color:#35206b}
+
+/* El podio del Salón: cada quien en su escalón, con su copa. */
+.podio{container-type:inline-size;display:grid;grid-template-columns:repeat(3,1fr);align-items:end;width:min(100%,600px);margin:0 auto 24px;background:url(img/premios/podio.webp) bottom/100% auto no-repeat}
+.podio div{grid-row:1;position:relative;display:grid;width:auto;justify-items:center;gap:2px;min-width:0;padding:0 4px;font:600 var(--t3)/1.2 var(--red);text-align:center;overflow-wrap:anywhere}
+.podio .p1{grid-column:2;padding-bottom:42cqi}
+.podio .p2{grid-column:1;padding-bottom:28.5cqi}
+.podio .p3{grid-column:3;padding-bottom:21.5cqi}
+.podio img{order:3;width:min(15cqi,88px);height:auto}
+.podio i{position:absolute;inset:auto 0 9.6cqi;font:700 6cqi/1 var(--red);color:#5a2d12}
+.podio .p1 i{bottom:15.6cqi;font-size:8cqi}
+.podio .p3 i{bottom:6.8cqi;font-size:5cqi}
+
+/* El torneo: copas, listón y la corona de quien va ganando. */
+.con-copa{display:inline-flex;align-items:center;gap:4px}
+.tabla239 .la-corona{margin:-4px 0 -4px 6px;vertical-align:middle}
+.tor-premios ul{margin:8px 0;padding:0;list-style:none}
+.tor-premios li{display:flex;align-items:center;gap:8px}
+
+/* El pasaporte y sus postales. */
+.pas-portada{order:-1;flex:none;width:84px;height:auto;filter:drop-shadow(0 4px 5px #0004)}
+.repisa i:has(>img){width:clamp(120px,22%,168px);height:auto}
+.repisa img{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 3px #0004)}
+.cosa .pieza img{width:100%;height:auto}
+
+/* El mapa del tesoro: los pedazos caen cada uno en su sitio. */
+.mapa-tesoro{width:min(100%,320px);margin:14px auto;text-align:center}
+.mapa-tesoro div{display:grid}
+.mapa-tesoro img{grid-area:1/1;width:100%;height:auto;filter:drop-shadow(0 4px 5px #0003)}
+
+/* Las expediciones: qué tan lejos van y, mientras viajan, dónde andan. */
+.viajes-tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:640px;margin:14px auto;padding:0;list-style:none;text-align:center}
+.viajes-tipos li{display:grid;justify-items:center;align-content:start;gap:2px;font:600 var(--t3)/1.2 var(--red)}
+.viajes-tipos img{width:min(88px,100%);height:auto}
+.viajes-tipos small{font:500 var(--t2)/1.35 var(--sans)}
+.exp-lejos{position:relative;flex:0 0 280px}
+.exp-lejos picture img{display:block;width:100%;height:auto;border-radius:12px}
+.exp-lejos>span{position:absolute;width:31%;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 3px #0005)}
+.exp-lejos>span>*{display:block;width:100%!important;height:auto!important}
+.exp237 p img{vertical-align:middle;margin:-4px 8px -4px 0}
+
+@media (max-width:620px){
+  .vin237{grid-template-columns:repeat(3,1fr)}
+  .etapas b{padding-right:10px}
+  .etapas b img{width:30px;height:30px}
+  .pas-portada{width:60px}
+  .exp237.fuera{flex-direction:column;align-items:stretch}
+  .exp-lejos{flex:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html .brillo237,html .secreto-hallado,html .deseo-cumplido,html .estrella240{animation:none}
+  html:not(.quieto) .estrella240{left:60%;top:8%}
+}
+/* fin detalles del mundo */

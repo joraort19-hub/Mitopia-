@@ -4,6 +4,7 @@ import { cuentaId } from '../cuenta/sesion.js';
 import { titulosDeLaCopa } from '../copa/regalos.js';
 import { capitulosResueltos } from './misterio.js';
 import { mundoVivo } from './vivo.js';
+import { estampa } from '../nucleo/dibujos.js';
 import { barraDeAvance, busca, caja, escapa, pideCuenta, signo } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { clavesDeTierras, DATOS, PAGINA, TIERRAS } from '../nucleo/pagina.js';
@@ -109,7 +110,7 @@ function estatua(porCiento) {
     return '';
   }
   const mundo = mundoVivo();
-  return `<figure class="estatua240 t-${NIVELES_DE_COLECCION[clave][1]}"><div class="est-fig"><img src="img/especies/${escapa(mitpet.species)}.webp" alt="Estatua de ${escapa(mitpet.name)}" width="160" height="160" loading="lazy"></div><div class="est-base"></div><figcaption><b>${escapa(mitpet.name)}</b><br>${escapa(MITOPIA_VOZ.conArticulos(mundo.tit || '') || `Coleccionista de ${NIVELES_DE_COLECCION[clave][1]}`)}</figcaption></figure>`;
+  return `<figure class="estatua240 t-${NIVELES_DE_COLECCION[clave][1]}"><div class="est-fig"><img src="img/especies/${escapa(mitpet.species)}.webp" alt="Estatua de ${escapa(mitpet.name)}" width="160" height="160" loading="lazy"></div><div class="est-base"></div><figcaption><b>${escapa(mitpet.name)}</b>${enSuCinta(mundo.tit || `Coleccionista de ${NIVELES_DE_COLECCION[clave][1]}`)}</figcaption></figure>`;
 }
 
 export function pintaColeccion() {
@@ -138,7 +139,7 @@ export function pintaColeccion() {
       (nivele, indice) => {
         const cobrado = mundo.col[indice];
         const puede = porCiento >= nivele[0];
-        return `<li class="${cobrado ? 'ok' : puede ? 'listo' : ''}"><b>Nivel ${nivele[1]}</b> · ${nivele[0]} % · ${miles(nivele[2])} MP${indice === 0 ? ' y tu estatua en la Plaza' : ''} ${cobrado ? '<span class="ok240">Cobrado</span>' : puede ? `<a class="btn verde-b" href="coleccion.html?accion=coleccion240&n=${indice}">Cobrar</a>` : ''}</li>`;
+        return `<li class="${cobrado ? 'ok' : puede ? 'listo' : ''}">${estampa(`premios/pedestal-${nivele[1]}`, 56)}<b>Nivel ${nivele[1]}</b> · ${nivele[0]} % · ${miles(nivele[2])} MP${indice === 0 ? ' y tu estatua en la Plaza' : ''} ${cobrado ? '<span class="ok240">Cobrado</span>' : puede ? `<a class="btn verde-b" href="coleccion.html?accion=coleccion240&n=${indice}">Cobrar</a>` : ''}</li>`;
       },
     ).join(
       '',
@@ -169,6 +170,20 @@ export function estatuaEnLaPlaza() {
 }
 
 /* ---------- títulos ---------- */
+
+/* Los títulos que llevan cinta: cómo empiezan y cuál es la suya. */
+const CINTAS = [
+  ['Leyenda de ', 'leyenda'],
+  ['Guardián del Gran Árbol', 'guardian'],
+  ['Coleccionista de ', 'coleccionista'],
+];
+
+/** Un título escrito en su cinta; los que no tienen cinta van solos. */
+export function enSuCinta(titulo) {
+  const cinta = CINTAS.find(([empieza]) => titulo.startsWith(empieza));
+  return `<span class="titulo-cinta${cinta ? ` cinta-${cinta[1]}` : ''}">${escapa(MITOPIA_VOZ.conArticulos(titulo))}</span>`;
+}
+
 export function titulosGanados() {
   const mundo = mundoVivo();
   let lista = [];

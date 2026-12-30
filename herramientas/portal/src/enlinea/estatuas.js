@@ -2,7 +2,8 @@
 import { cuentaId } from '../cuenta/sesion.js';
 import { elMundo, mundoActivo } from './mundo.js';
 import { conectaConLaNube, laNube, llamaAlServidor, tieneSesion } from './nube.js';
-import { busca, caja, escapa, signo } from '../nucleo/dom.js';
+import { enSuCinta } from '../mundo/coleccion.js';
+import { busca, caja, escapa } from '../nucleo/dom.js';
 import { consulta, PAGINA } from '../nucleo/pagina.js';
 import { especieDeHoy } from '../partida/retirados.js';
 
@@ -18,7 +19,7 @@ function figuraDeEstatua(estatua, esMia) {
   const texto = /^[a-z0-9_-]{1,40}$/.test(pet.species || '') ? especieDeHoy(pet.species) : 'pelusi';
   const nom = laNube() ? laNube().texto(pet.name, 16) : String(pet.name || '').slice(0, 16);
   const tope = Math.max(0, Math.min(3, estatua.nivel_col | 0));
-  return `<a class="est241${esMia ? ' yo' : ''}" href="jugadores.html?j=${encodeURIComponent(estatua.id)}" aria-label="Estatua de ${escapa(nom || 'Mitpet')}, de ${escapa(estatua.nick)}. Abrir su perfil."><figure class="estatua240 t-${NIVELES_DE_ESTATUA[tope]}"><div class="est-fig"><img src="img/especies/${texto}.webp" alt="" width="120" height="120" loading="lazy" data-i="${escapa(estatua.id)}"></div><div class="est-base"></div><figcaption><b>${escapa(estatua.nick)}</b><br><small>${escapa(MITOPIA_VOZ.conArticulos(estatua.titulo || '') || `Coleccionista de ${NIVELES_DE_ESTATUA[tope]}`)}</small><br><small class="nota">${escapa(nom || '')}</small></figcaption></figure></a>`;
+  return `<a class="est241${esMia ? ' yo' : ''}" href="jugadores.html?j=${encodeURIComponent(estatua.id)}" aria-label="Estatua de ${escapa(nom || 'Mitpet')}, de ${escapa(estatua.nick)}. Abrir su perfil."><figure class="estatua240 t-${NIVELES_DE_ESTATUA[tope]}"><div class="est-fig"><img src="img/especies/${texto}.webp" alt="" width="120" height="120" loading="lazy" data-i="${escapa(estatua.id)}"></div><div class="est-base"></div><figcaption><b>${escapa(estatua.nick)}</b>${enSuCinta(estatua.titulo || `Coleccionista de ${NIVELES_DE_ESTATUA[tope]}`)}<small class="nota">${escapa(nom || '')}</small></figcaption></figure></a>`;
 }
 
 export function estatuasDeLaPlaza() {
@@ -89,9 +90,6 @@ export function estatuaDelPerfil() {
             return;
           }
           const lista = [];
-          if (respuesta.titulo) {
-            lista.push(`${signo('trofeo')} <b>«${escapa(MITOPIA_VOZ.conArticulos(respuesta.titulo))}»</b>`);
-          }
           if (respuesta.estatua) {
             lista.push(
               `<a href="plaza.html">Tiene estatua en la Plaza</a> (${NIVELES_DE_ESTATUA[respuesta.nivel_col | 0]})`,
@@ -104,7 +102,10 @@ export function estatuaDelPerfil() {
             lista.push('Guardián del Gran Árbol');
           }
           lista.push(`${respuesta.hallazgos | 0} de 30 secretos`);
-          jugPerfil.insertAdjacentHTML('afterend', `<p class="perfil241">${lista.join(' · ')}</p>`);
+          jugPerfil.insertAdjacentHTML(
+            'afterend',
+            `<p class="perfil241">${respuesta.titulo ? enSuCinta(respuesta.titulo) : ''}${lista.join(' · ')}</p>`,
+          );
         }
         mira();
       });
