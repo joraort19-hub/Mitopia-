@@ -40,7 +40,7 @@ def _escrito(valor) -> str:
 
 
 def nombre_de(en_frase: str) -> str:
-    """«las Casitas de los vecinos» → «Casitas de los vecinos»."""
+    """«las Casitas de los vecinos» → «Casitas de los vecinos». Si el artículo es parte del nombre, la historia trae su ``nombre``."""
     nombre = _ARTICULO.sub('', en_frase)
     return nombre[0].upper() + nombre[1:]
 
@@ -54,7 +54,7 @@ def paginas_de_los_lugares(lugares_js: str) -> dict[str, str]:
 def las_tablas(paginas: dict[str, str]) -> str:
     """El contenido de secretos/tablas.js."""
     lugares = {
-        clave: {'tierra': tierra, 'nombre': nombre_de(historia['lugar']), 'enFrase': historia['lugar'],
+        clave: {'tierra': tierra, 'nombre': historia.get('nombre') or nombre_de(historia['lugar']), 'enFrase': historia['lugar'],
                 'pagina': paginas.get(clave, clave + '.html')}
         for tierra, historias in las_historias().items() for clave, historia in historias.items()}
     return (GENERADO + '\n// Cada tierra: el hilo de su historia, cómo termina, el tesoro que deja y el título que se gana.\n'

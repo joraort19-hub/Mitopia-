@@ -45,6 +45,7 @@
  },
  "donaciones": {
   "lugar": "la Rama que Regala",
+  "nombre": "La Rama que Regala",
   "escena": "arbol",
   "leyenda": "La Rama que Regala no le da monedas a quien las pide: se las da a quien regala. Cada regalo que alguien hace aquí se vuelve una hoja dorada. Alguien las cuenta todas desde el primer día, pero casi nadie sube la escalera para saber quién.",
   "acertijo": [

@@ -8,7 +8,7 @@ para la tarjeta «Solo aquí» de cada mapa (mundo/solo-aqui.js). Cómo se llama
  2. En el mapa del mundo, «Todas las tierras» se ordena por hilo y cada tarjeta dice lo que solo hay ahí. Las cuatro aldeas de los platillos
     gigantes van aparte, porque no son tierras.
 
-«Solo aquí» quiere decir que ningún otro de los nueve mapas lleva a esa página. El paso «revisa» lo comprueba.
+«Solo aquí» quiere decir que la página de ninguna otra tierra lleva ahí. El paso «revisa» lo comprueba.
 """
 import json
 import re
@@ -43,8 +43,8 @@ def _signo(hilo: dict) -> str:
 
 def _con_su_hilo(html: str, clave: str, hilo: dict) -> str:
     """El encabezado de la tierra: su nombre y, antes de lo que dice de ella, su hilo."""
-    distintivo = '<span class="del-hilo %s">%s%s</span>' % (clave, _signo(hilo), hilo['nombre'])
-    html = re.sub(r'<span class="del-hilo [^>]*>.*?</span>', '', html, count=1)
+    distintivo = '<span class="del-hilo" data-hilo="%s">%s%s</span>' % (clave, _signo(hilo), hilo['nombre'])
+    html = re.sub(r'<span class="del-hilo[ "][^>]*>.*?</span>', '', html, count=1)
     cambiado, veces = re.subn(r'(</h1><p>)', lambda hallazgo: hallazgo.group(1) + distintivo, html, count=1)
     if not veces:
         raise parches.ParcheNoAplica('no se encontró el encabezado de la tierra')

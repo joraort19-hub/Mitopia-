@@ -1,4 +1,4 @@
-"""Tres lugares cambian de nombre, porque el de antes era el de otro sitio.
+"""Tres lugares estrenan nombre propio: el de antes se parecía a los de otros portales.
 
 «Piscina Arcoíris» pasa a «Poza de los Tintes», «Árbol del Dinero» a «La Rama que Regala» y la sala de los «Caracoles de colección»,
 a «Caracolario». La página de La Rama se llamaba además «Árbol de donaciones»: el lugar tenía dos nombres y ahora tiene uno.

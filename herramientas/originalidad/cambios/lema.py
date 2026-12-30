@@ -22,6 +22,11 @@ def configura(argumentos) -> None:
     """Este paso no tiene opciones propias."""
 
 
+def con_otro_lema(sitio: Sitio) -> list[str]:
+    """Lo que se publica y todavía dice uno de los lemas viejos."""
+    return [archivo for patron in _PUBLICADO for archivo in sitio.archivos(patron) if archivo != 'portal.js' and _VIEJOS.search(sitio.lee(archivo))]
+
+
 def ejecuta(opciones) -> None:
     sitio, lema = Sitio(opciones.sitio), dato('identidad')['lema']
     que_ofrece = '%s: nueve tierras, juegos e historias, gratis y sin anuncios.' % lema
@@ -46,8 +51,7 @@ def ejecuta(opciones) -> None:
                 cambiados += sitio.cambia(archivo, lambda texto: parches.reemplaza(texto, viejo, nuevo, veces))
             except parches.ParcheNoAplica as error:
                 raise parches.ParcheNoAplica('%s, %s: %s' % (archivo, que_es, error)) from None
-    quedan = [archivo for patron in _PUBLICADO for archivo in sitio.archivos(patron)
-              if archivo != 'portal.js' and _VIEJOS.search(sitio.lee(archivo))]
+    quedan = con_otro_lema(sitio)
     if quedan:
         raise parches.ParcheNoAplica('un lema viejo sigue en: ' + ', '.join(quedan))
     print('lema: %d cambios%s' % (cambiados, '' if cambiados else ' (todo estaba al día)'))
