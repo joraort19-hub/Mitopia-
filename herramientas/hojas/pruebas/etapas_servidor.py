@@ -66,7 +66,7 @@ class LoSocialPorEtapas(ConServidor):
         self.no_deja('Los retos ' + abren, self.servidor.como, self.luna, RETA, self.sol)
         self.no_deja('Los trueques ' + abren, self.propone)
         self.assertEqual(self.servidor.raiz('select (select count(*) from clubes), (select count(*) from retos), (select count(*) from trueques)'), [(0, 0, 0)])
-        ((partida,),) = self.servidor.raiz('select juego from partidas where id = %s', self.luna)
+        ((partida,),) = self.servidor.raiz('select datos from partidas where id = %s', self.luna)
         self.assertEqual(partida['inv'], {'manzana': 3, 'taco': 3})         # nada se descontó
 
     def test_encendido_todo_vuelve(self):
