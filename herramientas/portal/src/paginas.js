@@ -38,7 +38,7 @@ import { pintaTrueques } from './enlinea/trueques.js';
 import { pintaAventura } from './juegos/aventura.js';
 import { pintaJuego, pintaJuegos } from './juegos/puente.js';
 import { pintaBuscar, pintaLasRamasDelSitio } from './marco/buscador.js';
-import { ponBrillosYCartas } from './mitpet/cartas.js';
+import { ensenaLaCartaDeHoy } from './mitpet/cartas.js';
 import { anotaLaEspecieVista } from './mitpet/especies.js';
 import { pintaExpediciones } from './mitpet/expediciones.js';
 import {
@@ -56,18 +56,19 @@ import { pintaColeccion } from './mundo/coleccion.js';
 import { pintaEncargos } from './mundo/encargos.js';
 import { pintaHallazgos } from './mundo/hallazgos.js';
 import { cuelgaLoTuyo } from './mundo/arbol-por-dentro.js';
-import { pintaArbol, pintaElDiaEnElCentro } from './mundo/isla.js';
+import { acercaElCentro, pintaArbol, pintaElDiaEnElCentro } from './mundo/isla.js';
 import { ponElCieloDeHoy } from './mundo/cielo-de-hoy.js';
 import { ambientaLaTierra } from './mundo/mapas.js';
 import { pintaMirador } from './mundo/mirador.js';
 import { pintaMisterio } from './mundo/misterio.js';
-import { ponLaMarcaDelTesoro } from './mundo/tesoro-enterrado.js';
+import { esperaLosSucesos } from './mundo/sucesos.js';
+import { ponElMapaDelTesoro } from './mundo/tesoro-enterrado.js';
+import { pintaLoDeHoyPorAqui } from './mundo/por-aqui.js';
 import { ponElSecretoDelDia } from './mundo/tierras.js';
 import { pintaElMundoVivo, pintaMundo } from './mundo/vivo.js';
 import { pantallaDeArranque } from './marco/adornos.js';
 import { respondeALosGestos } from './marco/gestos.js';
 import {
-  abreLaVentanaDeLaTienda,
   ambientaLaPagina,
   animaLaPagina,
   muestraLosAvisosPendientes,
@@ -104,9 +105,7 @@ import { pintaCalculadora, pintaElSalon, pintaLosRetratosDelSalon, pintaRecords 
 import { pintaLasReliquias } from './paginas/reliquias.js';
 import { pintaCasa, pintaVecinos, pintaVisitas } from './paginas/vecinos.js';
 import { pintaPortada } from './portada/portada.js';
-import { ponElAguaEnElMapa } from './pociones/aguas.js';
 import { animaElSorbo, ponLaTiraDePociones } from './pociones/tira.js';
-import { pintaAlPersonaje } from './viajeros/personajes.js';
 import { ponElRetratoDeFamilia } from './viajeros/retrato-de-familia.js';
 
 export const PAGINAS = {
@@ -157,7 +156,7 @@ export const PAGINAS = {
   buscar: [pintaBuscar],
   pasaporte: [pintaPasaporte, ponRecuerdosEnElPasaporte, ponLaCredencial, ponInsigniasEnElPasaporte],
   cielo: [pintaCielo],
-  isla: [ponElSecretoDelDia, pintaElDiaEnElCentro, ponLaMarcaDelTesoro],
+  isla: [ponElSecretoDelDia, pintaElDiaEnElCentro, ponElMapaDelTesoro, acercaElCentro],
   especies: [anotaLaEspecieVista],
   album: [pintaAlbum],
   jardin: [pintaJardin],
@@ -194,7 +193,6 @@ export const EN_TODAS = [
   animaLaPagina,
   ambientaLaPagina,
   ponEncargoYVendedor,
-  abreLaVentanaDeLaTienda,
   ponAvisosYGuia,
   pantallaDeArranque,
   ponMotivosYComida,
@@ -202,15 +200,15 @@ export const EN_TODAS = [
   ponTablasYRotulos,
   respondeALosGestos,
   muestraLosAvisosPendientes,
-  ponBrillosYCartas,
+  ensenaLaCartaDeHoy,
   ambientaLaTierra,
   ponElCieloDeHoy,
   atiendeALaFamilia,
   laCampana,
   pintaElMundoVivo,
-  pintaAlPersonaje,
-  ponElAguaEnElMapa,
+  pintaLoDeHoyPorAqui,
   ponLaTiraDePociones,
   animaElSorbo,
   conectaElMundo,
+  esperaLosSucesos,
 ];

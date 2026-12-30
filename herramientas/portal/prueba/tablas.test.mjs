@@ -47,7 +47,7 @@ test('cada acción que pide un enlace o un formulario existe', () => {
       nombre: enlace || campo,
     })),
   );
-  assert.ok(pedidas.length > 100);
+  assert.ok(pedidas.length > 90); // que la búsqueda siga encontrándolas
   assert.deepEqual(
     pedidas.filter(({ nombre }) => !existe(nombre)).map(({ archivo, nombre }) => `${archivo}: ${nombre}`),
     [],

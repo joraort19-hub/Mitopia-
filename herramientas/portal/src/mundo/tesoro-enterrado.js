@@ -1,24 +1,15 @@
 /* El mapa del tesoro del Centro de Mitopía: lo que se explora en el mapa suelta de vez en cuando un pedazo, y con los
-   cuatro aparece una equis donde excavar. También lo que cada paseo da de más. */
+   cuatro se puede excavar donde marca la equis. También lo que cada paseo da de más. */
 import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { estampa } from '../nucleo/dibujos.js';
-import { busca } from '../nucleo/dom.js';
-import { azarDe } from '../nucleo/numeros.js';
 import { DATOS, PAGINA } from '../nucleo/pagina.js';
 import { ganaUnaComida } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
-import { enElLienzo, leeLosDatosDeLaIsla } from './mapas.js';
+import { alPieDelMapa } from './al-pie.js';
 
 const PEDAZOS = 4;
 const POSIBILIDAD_DE_PEDAZO = 0.25;
-const DONDE_SE_EXCAVA = [
-  [236, 372],
-  [610, 520],
-  [330, 596],
-  [690, 392],
-];
-
 const LO_QUE_DA_DE_MAS = {
   manantial() {
     partida.coins += 2000;
@@ -54,6 +45,20 @@ export function elMapaDelTesoro() {
   return `<figure class="mapa-tesoro"><div>${hojas.map(hoja => estampa(`mapa-del-tesoro/${hoja}`, LADO_DEL_MAPA)).join('')}</div><figcaption>${dice}</figcaption></figure>`;
 }
 
+const estaCompleto = () => (clasico().mapa | 0) >= PEDAZOS;
+
+/** Con los cuatro pedazos se excava desde «Hoy por aquí», en el Centro. */
+export function tarjetaDelTesoro(mapa) {
+  if (mapa !== 'isla' || !cuentaId || !estaCompleto()) return null;
+  return {
+    cual: 'tesoro',
+    dibujo: estampa('mapa-del-tesoro/completo', 96),
+    titulo: 'El mapa del tesoro está completo',
+    dice: 'La equis queda en este mapa. Trae la pala.',
+    botones: [{ txt: 'Excavar en la equis', cls: 'verde-b', href: 'isla.html?accion=excavar' }],
+  };
+}
+
 export function daAlgoDeMas(respuesta, datos, mensajes, accion) {
   respuesta[0] += LO_QUE_DA_DE_MAS[accion]?.() ?? '';
   if (accion !== 'cosechar') respuesta[0] += pedazoDeMapa();
@@ -61,7 +66,7 @@ export function daAlgoDeMas(respuesta, datos, mensajes, accion) {
 
 export function excava() {
   const avance = clasico();
-  if (PAGINA !== 'isla' || (avance.mapa | 0) < PEDAZOS) return ['Necesitas los cuatro pedazos del mapa.', 1];
+  if (PAGINA !== 'isla' || !estaCompleto()) return ['Necesitas los cuatro pedazos del mapa.', 1];
   avance.mapa = 0;
   avance.tesoros = (avance.tesoros | 0) + 1;
   partida.coins += 20000;
@@ -69,16 +74,7 @@ export function excava() {
   return ['¡Tesoro! Bajo la equis había un cofrecito con 20,000 Mitopuntos.'];
 }
 
-export function ponLaMarcaDelTesoro() {
-  const lienzo = busca('.isla-m .lienzo');
-  const avance = clasico() || {};
-  if (!cuentaId || !lienzo || !leeLosDatosDeLaIsla()) return;
-  if (!busca('.mapa-tesoro')) busca('.isla-m').insertAdjacentHTML('afterend', elMapaDelTesoro());
-  if ((avance.mapa | 0) < PEDAZOS || busca('.equis', lienzo)) return;
-  const azar = azarDe(`tesoro${avance.tesoros | 0}`);
-  const [x, y] = DONDE_SE_EXCAVA[Math.floor(azar() * DONDE_SE_EXCAVA.length)];
-  lienzo.insertAdjacentHTML(
-    'beforeend',
-    `<a class="equis" href="isla.html?accion=excavar" style="${enElLienzo(x, y)}" aria-label="La equis del mapa del tesoro: excavar aquí" title="Aquí marca el mapa"></a>`,
-  );
+/** Los pedazos que llevas, en el Centro, hasta que el mapa se completa. */
+export function ponElMapaDelTesoro() {
+  if (cuentaId && !estaCompleto()) alPieDelMapa().insertAdjacentHTML('afterend', elMapaDelTesoro());
 }

@@ -3,7 +3,6 @@ import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { mundoVivo } from './vivo.js';
 import { estampa } from '../nucleo/dibujos.js';
-import { busca } from '../nucleo/dom.js';
 import { dosCifras } from '../nucleo/numeros.js';
 import { archivoDeLaPagina, consulta, PAGINA } from '../nucleo/pagina.js';
 import { claveDelDia, DIA } from '../nucleo/tiempo.js';
@@ -48,7 +47,7 @@ export function nocheDe(fecha) {
     return {
       id: 'estrellas',
       nombre: `Noche de ${LLUVIAS_DE_ESTRELLAS[texto]}`,
-      txt: 'Caen estrellas fugaces sobre Mitopía. Busca una en el mapa y pide un deseo.',
+      txt: 'Caen estrellas fugaces sobre Mitopía. Busca una debajo del mapa del mundo y pide un deseo.',
     };
   }
   if (texto === '12-21') {
@@ -99,26 +98,25 @@ export function proximaNoche() {
   return null;
 }
 
-export function pintaLaEstrella() {
+/** La estrella fugaz, para «Hoy por aquí»: sale las noches especiales, en el mapa del mundo y en el Centro. */
+export function tarjetaDeLaEstrella(mapa) {
   const noche = nocheDeHoy();
-  const mapa = busca('.mapa');
-  if (!noche || !mapa || !cuentaId || (PAGINA !== 'mapa' && PAGINA !== 'isla')) {
-    return;
-  }
-  const mundo = mundoVivo();
-  const hoy = claveDelDia(fechaDeLaNoche());
-  if (mundo.noche === hoy) {
-    if (consulta.has('deseo') && !busca('.deseo-cumplido', mapa)) {
-      mapa.insertAdjacentHTML('beforeend', `<span class="deseo-cumplido">${estampa('noches/deseo', 160, 160)}</span>`);
-    }
-    return;
-  }
-  const enlace = document.createElement('a');
-  enlace.className = 'estrella240';
-  enlace.href = `${archivoDeLaPagina()}?accion=estrella240`;
-  enlace.setAttribute('aria-label', 'Una estrella fugaz. Tócala para pedir un deseo.');
-  enlace.innerHTML = estampa('noches/estrella-fugaz', 96);
-  mapa.appendChild(enlace);
+  if (!noche || !cuentaId || (mapa !== 'central' && mapa !== 'isla')) return null;
+  const tarjeta = { cual: 'estrella', dibujo: estampa('noches/estrella-fugaz', 96), titulo: 'Una estrella fugaz' };
+  if (mundoVivo().noche !== claveDelDia(fechaDeLaNoche()))
+    return {
+      ...tarjeta,
+      dice: `${noche.nombre}. Pide un deseo antes de que se vaya.`,
+      botones: [{ txt: 'Pedir un deseo', cls: 'verde-b', href: `${archivoDeLaPagina()}?accion=estrella240` }],
+    };
+  if (!consulta.has('deseo')) return null;
+  return {
+    ...tarjeta,
+    dibujo: estampa('noches/deseo', 96),
+    titulo: 'Tu deseo ya va en camino',
+    dice: 'La estrella se lo llevó. Vuelve en la próxima noche especial.',
+    botones: [{ txt: 'Ver las noches especiales', cls: 'azul', href: 'mundo.html' }],
+  };
 }
 
 export const DESEOS = [

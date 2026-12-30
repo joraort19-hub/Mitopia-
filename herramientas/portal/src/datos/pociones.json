@@ -221,7 +221,7 @@
     "dura": 0.1667,
     "pide": "",
     "aqui": "ciudad",
-    "hace": "Durante 10 minutos, los brillos escondidos de los mapas se ven a simple vista.",
+    "hace": "Durante 10 minutos ves qué se esconde en cada mapa y eliges qué buscar.",
     "colores": ["#f7f2ff", "#9a6be0", "#f28a1c"]
   },
   "escama": {

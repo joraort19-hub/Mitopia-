@@ -22,8 +22,6 @@ import { ponBarraDeAbajo, ponLasMigas } from '../marco/menus.js';
 import { lomosDeEspecies } from '../mitpet/especies.js';
 import { parpadea, pintaLosRetratos, trucosAlTocar } from '../mitpet/retrato.js';
 import { adornaElEstandarte, luzDelDia } from '../mundo/fiestas.js';
-import { daVidaALaIsla } from '../mundo/isla.js';
-import { nieblaDelMundo } from '../mundo/mapas.js';
 import { comprime, descomprime } from '../partida/compresion.js';
 import { partida } from '../partida/partida.js';
 import { heraldoTuyo } from '../portada/portada.js';
@@ -69,8 +67,6 @@ export function ambientaLaPagina() {
       link.href = 'icon-noche.png';
     }
   }
-  nieblaDelMundo();
-  daVidaALaIsla();
   ponLasMigas();
   ponBarraDeAbajo();
   lomosDeEspecies();
@@ -98,16 +94,6 @@ export function ponEncargoYVendedor() {
       );
     }
     ponAlVendedor();
-  }
-}
-
-export function abreLaVentanaDeLaTienda() {
-  const interior = busca('.interior');
-  if (interior && !busca('.ventana', interior) && /^(mercado|boutique|bazar|pinceles|banco)$/.test(PAGINA)) {
-    interior.insertAdjacentHTML(
-      'afterbegin',
-      '<i class="ventana isla" role="img" aria-label="Ventana hacia el Centro de Mitopía"></i>',
-    );
   }
 }
 

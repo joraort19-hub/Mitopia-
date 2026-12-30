@@ -15,7 +15,7 @@ from cambios import dato
 from reglas import correcciones
 from reglas.textos import del_archivo
 
-DEL_SITIO = ('*.html', '*.js', 'tesoros/*.js', 'secretos/**/*.js')
+DEL_SITIO = ('*.html', '*.js', 'tesoros/*.js', 'secretos/**/*.js', 'sucesos/*.js')
 # De dónde salen los archivos del sitio que se arman solos.
 DE_LAS_HERRAMIENTAS = tuple(
     'herramientas/%s/%s' % (herramienta, archivos)

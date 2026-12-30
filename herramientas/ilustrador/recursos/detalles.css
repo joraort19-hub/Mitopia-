@@ -1,31 +1,10 @@
-/* El brillo de los secretos en los mapas, y el secreto que se asoma donde brillaba. */
-.brillo237{position:absolute;z-index:3;width:42px;height:42px;margin:-21px 0 0 -21px;background:url(img/sorpresas/destello.webp) center/contain no-repeat;filter:drop-shadow(0 1px 2px #6b3d0088);opacity:.8}
-.brillo237:hover,.brillo237:focus-visible{opacity:1;transform:scale(1.35)}
-html:not(.quieto) .brillo237{animation:brilla 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
-.secreto-hallado{position:absolute;z-index:6;width:clamp(72px,14%,112px);transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 4px 5px #0006)}
-.secreto-hallado img{display:block;width:100%;height:auto}
-html:not(.quieto) .secreto-hallado{animation:se-asoma .8s cubic-bezier(.3,1.5,.5,1) both}
-@keyframes brilla{0%,100%{transform:scale(.78);opacity:.6}50%{transform:scale(1.12) rotate(12deg);opacity:1}}
-@keyframes se-asoma{from{transform:translate(-50%,-10%) scale(.2);opacity:0}}
-
 /* El libro de hallazgos: cada secreto con su dibujo; los que faltan, en silueta. */
 .hz237 li{display:flex;align-items:center;gap:12px;margin:0 0 10px;line-height:1.35}
 .hz237 li img{flex:none;width:72px;height:72px;object-fit:contain}
 .hz237 li.no img{filter:brightness(0);opacity:.17}
 html.noche .hz237 li.no img{filter:brightness(0) invert(1);opacity:.24}
 
-/* La estrella fugaz de las noches especiales sube dejando su estela, y el deseo se cumple a la vista. */
-.estrella240{position:absolute;z-index:7;left:60%;top:8%;width:clamp(60px,11%,96px)}
-.estrella240 img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 8px #fff3a0aa)}
-html:not(.quieto) .estrella240{left:6%;top:30%;animation:sube-la-estrella 7s ease-in-out infinite}
-html:not(.quieto) .estrella240:is(:hover,:focus-visible){animation-play-state:paused}
-.deseo-cumplido{position:absolute;z-index:7;left:50%;top:26%;width:clamp(96px,18%,160px);transform:translate(-50%,-50%);pointer-events:none}
-html:not(.quieto) .deseo-cumplido{animation:se-cumple 4s ease-out both}
-@keyframes sube-la-estrella{0%{translate:0 0;opacity:0}8%{opacity:1}58%{translate:min(58vw,520px) max(-14vw,-90px);opacity:1}72%,100%{translate:min(64vw,580px) max(-16vw,-104px);opacity:0}}
-@keyframes se-cumple{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}16%{transform:translate(-50%,-50%) scale(1.14);opacity:1}24%,82%{transform:translate(-50%,-50%);opacity:1}100%{transform:translate(-50%,-62%);opacity:0}}
-
 /* Los viajeros, con lo que traen para su oficio. */
-.vis240{width:clamp(56px,12%,104px)}
 .hoy240 .viajeros-hoy{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0 2px}
 .hoy240 .viajeros-hoy li{display:flex;align-items:center;gap:12px;padding:0;border:0}
 .viajeros-hoy img{flex:none;width:88px;height:88px;object-fit:contain;object-position:50% 100%}
@@ -117,15 +96,10 @@ html.noche .hoy240 .fiesta240{background:linear-gradient(90deg,#4a2342,transpare
 .exp237 p img{vertical-align:middle;margin:-4px 8px -4px 0}
 
 @media (max-width:620px){
-  .brillo237{background-size:30px}
   .vin237{grid-template-columns:repeat(3,1fr)}
   .etapas b{padding-right:10px}
   .etapas b img{width:30px;height:30px}
   .pas-portada{width:60px}
   .exp237.fuera{flex-direction:column;align-items:stretch}
   .exp-lejos{flex:none}
-}
-@media (prefers-reduced-motion:reduce){
-  html .brillo237,html .secreto-hallado,html .deseo-cumplido,html .estrella240{animation:none}
-  html:not(.quieto) .estrella240{left:60%;top:8%}
 }

@@ -3,7 +3,6 @@
   "pagina": "ciudad-aurora.html",
   "ilustracion": "img/ciudad-aurora-2x.webp",
   "base": [960, 640],
-  "cielo": 0.12,
   "relieve": {
     "tamano": [240, 160],
     "horizonte": [

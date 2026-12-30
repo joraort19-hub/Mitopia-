@@ -60,28 +60,30 @@ async function lasCartas(navegador, pantalla) {
   return errores;
 }
 
-/** De noche pasa una estrella; el deseo se festeja a su tamaño, dentro del mapa, y esa noche ya no pasa otra. */
+/** De noche pasa una estrella: se le pide el deseo en su tarjeta, debajo del mapa, y esa noche ya no pasa otra. */
 async function laEstrella(navegador, pantalla) {
   const { pagina, errores, cierra } = await abre(navegador, 'mapa.html', pantalla, { antes: DE_NOCHE });
-  assert.equal(await pagina.locator('.mapa .estrella240 img').count(), 1);
-  await pagina.locator('.estrella240').dispatchEvent('click');
-  await pagina.waitForSelector('.deseo-cumplido img');
-  const { mapa, deseo } = await pagina.evaluate(() => ({ mapa: document.querySelector('.mapa').clientWidth, deseo: document.querySelector('.deseo-cumplido').offsetWidth }));
-  assert.ok(deseo >= 90 && deseo <= 160 && deseo < mapa / 3, `el deseo mide ${deseo} en un mapa de ${mapa}`);
+  const estrella = pagina.locator('.por-aqui [data-cual="estrella"]');
+  await estrella.locator('a').dispatchEvent('click');
+  await pagina.waitForSelector('.por-aqui [data-cual="estrella"] img[src$="noches/deseo.webp"]');
+  (await dentroDe(pagina, '[data-cual="estrella"] .pa-dibujo', '[data-cual="estrella"]')).forEach((deseo) => cabe(deseo, TODO, 'el deseo'));
   await captura(pagina, `deseo-${pantalla}`, { completa: false });
   await pagina.goto(new URL('mapa.html', pagina.url()).href);
-  assert.equal(await pagina.locator('.estrella240, .deseo-cumplido').count(), 0);
+  assert.equal(await estrella.count(), 0);
   await cierra();
   return errores;
 }
 
-/** Al tocar un brillo, su secreto se asoma dentro del mapa y entra al libro con su dibujo. */
+/** Al explorar, el secreto se enseña en su tarjeta, debajo del mapa, y entra al libro con su dibujo. */
 async function losSecretos(navegador, pantalla) {
   const { pagina, errores, cierra } = await abre(navegador, 'isla.html', pantalla, { antes: DE_DIA });
-  await pagina.locator('.brillo237').first().dispatchEvent('click');
-  await pagina.waitForSelector('.secreto-hallado img');
-  await pagina.waitForTimeout(900);                   // lo que tarda en asomarse
-  (await dentroDe(pagina, '.secreto-hallado', '.mapa')).forEach((secreto) => cabe(secreto, TODO, 'el secreto'));
+  // Cada cuenta explora en su propio orden: también salen los animalitos y las sorpresas, que no van al libro.
+  const recienHallado = pagina.locator('.por-aqui [data-cual="explorar"] img[src*="hallazgos/"]');
+  for (let vuelta = 0; vuelta < 12 && !await recienHallado.count(); vuelta++) {
+    await Promise.all([pagina.waitForEvent('load'), pagina.locator('.por-aqui [data-cual="explorar"] a').first().dispatchEvent('click')]);
+    await pagina.waitForSelector('.por-aqui [data-cual="explorar"]');
+  }
+  (await dentroDe(pagina, '[data-cual="explorar"] .pa-dibujo', '[data-cual="explorar"]')).forEach((secreto) => cabe(secreto, TODO, 'el secreto'));
   await captura(pagina, `secreto-${pantalla}`);
   await pagina.goto(new URL('hallazgos.html', pagina.url()).href);
   assert.deepEqual(await pagina.evaluate(() => [document.querySelectorAll('.hz237 li').length, document.querySelectorAll('.hz237 li img').length, document.querySelectorAll('.hz237 li.ok').length]), [30, 30, 1]);

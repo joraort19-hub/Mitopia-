@@ -211,10 +211,6 @@ export function floreceElArbol() {
     return;
   }
   if (mundo.mis.fin) {
-    const mapa = busca('.mapa');
-    if (mapa) {
-      mapa.classList.add('florece240');
-    }
     tituloPag.insertAdjacentHTML(
       'afterend',
       `<p class="caja florece240-txt">${vineta('flores', 'flor')} El Gran Árbol florece con flores doradas gracias a ti, Guardián del Gran Árbol.</p>`,

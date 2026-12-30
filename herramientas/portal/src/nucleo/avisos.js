@@ -55,7 +55,8 @@ export function avisaYa(icono, titulo, texto) {
 
      lista   lo que se lee y se va: premios, resultados, respuestas. Sale de a poco y lo demás espera su turno.
      globo   lo que dice tu Mitpet. Solo habla si no hay nada más que leer.
-     base    la conexión y tu Mitpet. Cada uno se quita si debajo tiene un botón o un texto, y vuelve cuando hay lugar.
+     base    la conexión y tu Mitpet. Cada uno se quita si debajo tiene un botón, un texto o la ilustración de un lugar, y
+             vuelve cuando hay lugar.
 
    En el celular no sobra una esquina: ahí la base no flota. Tu Mitpet va en la barra de abajo, en su pestaña, y la
    conexión es el primer renglón del menú. Lo demás es igual.
@@ -101,6 +102,7 @@ export function rincon() {
   /* Lo que se toca: si está debajo de la base, la base se quita. */
   const SE_TOCA =
     'a[href],button,input,select,textarea,summary,label,area,iframe,canvas,video,img[usemap],[role="button"]';
+  const ILUSTRACION = [300, 160]; /* desde este tamaño, una imagen es la vista de un lugar: tampoco se tapa */
   let caja = null;
   let lista = null;
   let globo = null;
@@ -362,11 +364,16 @@ export function rincon() {
       }),
     );
   }
-  function seToca(elemento) {
-    return !!elemento.closest(SE_TOCA);
+  function esIlustracion(elemento) {
+    if (elemento.tagName !== 'IMG') return false;
+    const { width, height } = elemento.getBoundingClientRect();
+    return width > ILUSTRACION[0] && height > ILUSTRACION[1];
+  }
+  function seTocaOSeMira(elemento) {
+    return !!elemento.closest(SE_TOCA) || esIlustracion(elemento);
   }
   function seTocaOSeLee(elemento, zona) {
-    return seToca(elemento) || tieneTextoEn(elemento, zona);
+    return seTocaOSeMira(elemento) || tieneTextoEn(elemento, zona);
   }
   function laEstanUsando() {
     return !!base.querySelector('[aria-expanded="true"]') || !!base.querySelector(':focus-visible');
@@ -383,7 +390,7 @@ export function rincon() {
       const zona = pieza && pieza.getBoundingClientRect();
       if (zona && zona.width) base.classList.toggle(parte.sinLugar, !laEstanUsando() && hayDebajo(zona, seTocaOSeLee));
     });
-    if (globo && (!seVeTuMitpet() || hayDebajo(globo.getBoundingClientRect(), seToca))) callaElGlobo();
+    if (globo && (!seVeTuMitpet() || hayDebajo(globo.getBoundingClientRect(), seTocaOSeMira))) callaElGlobo();
   }
 
   /* Se vuelve a acomodar cuando la página queda quieta: al deslizar, al cambiar de tamaño, al llenarse, al tocar algo. */

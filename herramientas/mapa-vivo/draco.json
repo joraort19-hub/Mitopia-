@@ -3,7 +3,6 @@
   "pagina": "ciudad-draco.html",
   "ilustracion": "img/ciudad-draco-2x.webp",
   "base": [960, 640],
-  "cielo": 0.36,
   "relieve": {
     "tamano": [240, 160],
     "horizonte": [

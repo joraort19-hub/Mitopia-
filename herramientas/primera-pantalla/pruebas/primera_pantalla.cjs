@@ -607,24 +607,6 @@ const marcoGuardado = (pagina) => pagina.waitForFunction(() => {
   try { const marco = JSON.parse(sessionStorage.getItem('mitopia_marco') || 'null'); return !!marco && !!marco.partes['#jugador'] && Object.keys(marco.retratos || {}).length > 0; } catch (error) { return false; }
 }, null, { timeout: 15000 }).then(() => true, () => false);
 
-/** Lo que cae, sube o cruza el mapa (copos, burbujas, nubes) avanza sin cambiar de `top`, `bottom` ni `left`: así el
-    navegador no vuelve a acomodar la página en cada cuadro. Devuelve lo que no avanza y lo que sí la acomoda. */
-const revisaLoQueFlota = (pagina) => pagina.evaluate(async () => {
-  const deLaDecoracion = [...document.querySelectorAll('.vida238 :is(.p238,.nube238)')];
-  const toma = () => deLaDecoracion.map((pieza) => {
-    const estilo = getComputedStyle(pieza), caja = pieza.getBoundingClientRect();
-    return { puesto: [estilo.top, estilo.bottom, estilo.left].join(' '), x: caja.x, y: caja.y };
-  });
-  const antes = toma();
-  await new Promise((listo) => setTimeout(listo, 400));
-  const despues = toma();
-  return {
-    piezas: deLaDecoracion.length,
-    quietas: antes.filter((pieza, i) => pieza.x === despues[i].x && pieza.y === despues[i].y).length,
-    acomodan: deLaDecoracion.filter((pieza, i) => antes[i].puesto !== despues[i].puesto).map((pieza) => pieza.className),
-  };
-});
-
 async function revisaElInstante(navegador) {
   const retoca = {};
   const { pagina, errores, cierra } = await abreConCuenta(navegador, CELULAR, DE_VETERANO, null, { antes: anotaComoLlega, retoca });
@@ -697,13 +679,6 @@ async function revisaElInstante(navegador) {
   await pagina.waitForFunction(() => !document.documentElement.classList.contains('cargando245'));
   revisa(errores.length === 0, 'guardar las preferencias no deja errores: ' + errores.join(' | '));
   errores.length = 0;
-
-  // la nieve, las burbujas y las nubes de los mapas, que ahora salen en la primera pantalla
-  for (const ruta of ['ciudad-aurora.html', 'ciudad-coralina.html']) {
-    await va(pagina, ruta);
-    const flota = await revisaLoQueFlota(pagina);
-    revisa(flota.piezas > 0 && flota.quietas === 0 && flota.acomodan.length === 0, `en ${ruta} la decoración se mueve sin volver a acomodar la página: ${JSON.stringify(flota)}`);
-  }
 
   // sin el portal, lo único que puede poner el marco es el arranque: así se ve que es él quien lo adelanta
   revisa(await marcoGuardado(pagina), 'el marco se vuelve a guardar en cada página');

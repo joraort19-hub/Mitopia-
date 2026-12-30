@@ -47,7 +47,7 @@ export async function pinta(comun, panel) {
   const todos = paquetes.flatMap((paquete) => paquete.rumores.map((rumor) => ({ paquete, rumor }))), sigue = laQueSigue(ids, ABRE, hoy);
   const porAclarar = todos.filter(({ rumor }) => !mio.rumores[rumor.id]), yaClaros = todos.filter(({ rumor }) => mio.rumores[rumor.id]);
   panel.innerHTML = `
-    ${dice('rulito', '<p>Un rumor es una verdad que se puso ropa ajena. En cada tierra se la cambian. Oye dos versiones o más, fíjate en lo que se repite y sabrás qué hay debajo.</p><p>Se oyen en los mapas: busca al vecino que diga «¿Ya supiste?».</p>', 84)}
+    ${dice('rulito', '<p>Un rumor es una verdad que se puso ropa ajena. En cada tierra se la cambian. Oye dos versiones o más, fíjate en lo que se repite y sabrás qué hay debajo.</p><p>Se oyen debajo de cada mapa: busca la tarjeta que pregunta «¿Ya supiste?».</p>', 84)}
     <div class="an-rumores">${porAclarar.map(({ paquete, rumor }) => tarjeta(paquete, rumor)).join('')}</div>
     ${porAclarar.length ? '' : '<p class="centro">Ya aclaraste todo lo que se decía por ahí.</p>'}
     ${sigue ? `<p class="centro an-nota">Los siguientes rumores empiezan a correr ${cuando(sigue.fecha, hoy)}, o antes, si al árbol le sale otro anillo.</p>` : ''}

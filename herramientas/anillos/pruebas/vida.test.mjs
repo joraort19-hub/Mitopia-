@@ -56,7 +56,7 @@ test('de cada tierra siempre hay algo que contar, y no muy viejo', () => {
   for (const [, clave, tierra] of readFileSync(new URL('../../../secretos/tablas.js', import.meta.url), 'utf8').matchAll(/"([\w-]+)": \{\s*"tierra": "(\w+)"/g)) lugares[clave] = { tierra };
   let elMasViejo = 0;
   for (const dia of UN_ANO) {
-    for (const tierra of Object.keys(lee('corrillos'))) {
+    for (const tierra of new Set(lee('leyendas').map((leyenda) => leyenda.tierra).filter(Boolean))) {
       const suceso = vida.loUltimoAhi({ dia, minuto: 720 }, VIDA, NUEVO, (lugar) => lugares[lugar].tierra === tierra);
       assert.ok(suceso, `${dia}: no hay nada que contar de ${tierra}`);
       elMasViejo = Math.max(elMasViejo, suceso.hace);

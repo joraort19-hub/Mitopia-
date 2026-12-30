@@ -8,7 +8,7 @@ bolsillo y las historias de los objetos; el Mirador, el tablero de arte y la sub
 | I21 Lupa de coleccionista | la lupa de cada tarjeta en tiendas, Mochila, Códice… | `../portal/src/economia/lupa.js`, `datos/historias.json` |
 | I6 Marcos de avatar | `avatares.html`, el retrato de arriba, el perfil | `../portal/src/cuenta/marcos.js`, `../portal/src/datos/marcos-de-avatar.json`, `dibujos/marcos.py` |
 | I7 Tarjeta de viajero | al tocar el nombre de alguien | `../portal/src/viajeros/tarjeta.js`, `supabase/v28.4.1-tarjeta.sql` |
-| I8 Los 41 retratos cobran vida | los mapas, uno al día en cada uno | `../portal/src/viajeros/personajes.js`, `../portal/src/datos/personajes.json` |
+| I8 Los 41 retratos cobran vida | «Hoy por aquí», debajo de cada mapa, uno al día en cada uno | `../portal/src/viajeros/personajes.js`, `../portal/src/datos/personajes.json` |
 | I9 Calcomanías | chat del club, Plaza, muros, notas de regalo y cartas | `../portal/src/viajeros/calcomanias.js` |
 | I10 Retrato de familia | al final de Mis Mitpets | `../portal/src/viajeros/retrato-de-familia.js`, `dibujos/cuadros.py` |
 

@@ -1,4 +1,4 @@
-// Mitopía · Los Anillos del Gran Árbol: los dibujos y piezas que comparten la página, las huellas y los corrillos.
+// Mitopía · Los Anillos del Gran Árbol: los dibujos y piezas que comparten la página, las huellas y los rumores.
 import { laRunica } from './escritura.js';
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
