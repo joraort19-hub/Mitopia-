@@ -65,7 +65,7 @@ export function talentos() {
   /* Etiqueta de un talento: su icono y su nombre, con su color. */
   function etiqueta(talento) {
     const ficha = TABLA.talentos[talento];
-    return `<span class="tal-chip" style="--tal:${escapa(ficha.color)}"><img class="tal-ico" src="${escapa(ficha.icono)}" width="18" height="18" alt="">${escapa(ficha.nombre)}</span>`;
+    return `<span class="tal-chip" style="--tal:${escapa(ficha.color)}"><img class="tal-ico" src="${escapa(ficha.icono)}" width="22" height="22" alt="">${escapa(ficha.nombre)}</span>`;
   }
 
   /* Cómo le va a una criatura en un juego, en una frase corta. */

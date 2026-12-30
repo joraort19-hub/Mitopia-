@@ -76,5 +76,22 @@
   "tesoro-draco": {"original": "Escama-de-Brasita.png", "va_a": "img/secretos/tesoro-draco.webp", "lado": 360, "cuadro": true},
   "tesoro-dulce": {"original": "Pastelito-de-la-Bisabuela.png", "va_a": "img/secretos/tesoro-dulce.webp", "lado": 360, "cuadro": true},
   "tesoro-heroes": {"original": "Medalla-de-Cualquiera.png", "va_a": "img/secretos/tesoro-heroes.webp", "lado": 360, "cuadro": true},
-  "tesoro-oasis": {"original": "Puertita-del-Espejismo.png", "va_a": "img/secretos/tesoro-oasis.webp", "lado": 360, "cuadro": true}
+  "tesoro-oasis": {"original": "Puertita-del-Espejismo.png", "va_a": "img/secretos/tesoro-oasis.webp", "lado": 360, "cuadro": true},
+  "talento-alas": {"original": "Talento-alas.png", "va_a": "img/talentos/alas.webp", "lado": 128, "cuadro": true},
+  "talento-aletas": {"original": "Talento-aletas.png", "va_a": "img/talentos/aletas.webp", "lado": 128, "cuadro": true},
+  "talento-fuerza": {"original": "Talento-fuerza.png", "va_a": "img/talentos/fuerza.webp", "lado": 128, "cuadro": true},
+  "talento-memoria": {"original": "Talento-memoria.png", "va_a": "img/talentos/memoria.webp", "lado": 128, "cuadro": true},
+  "talento-suerte": {"original": "Talento-suerte.png", "va_a": "img/talentos/suerte.webp", "lado": 128, "cuadro": true},
+  "talento-zancada": {"original": "Talento-zancada.png", "va_a": "img/talentos/zancada.webp", "lado": 128, "cuadro": true},
+  "trineo-bosque": {"original": "Bosque-lejano.png"},
+  "trineo-estrella": {"original": "Estrella-de-premio.png"},
+  "trineo-farol": {"original": "Farol-encendido.png"},
+  "trineo-muneco-de-nieve": {"original": "Muneco-de-nieve.png"},
+  "trineo-nieve": {"original": "Nieve-del-suelo.png"},
+  "trineo-pino-a": {"original": "Pino-nevado-alto.png"},
+  "trineo-pino-b": {"original": "Pinos-nevados-juntos.png"},
+  "trineo-pino-c": {"original": "Pino-nevado-joven.png"},
+  "trineo-roca-nevada": {"original": "Roca-nevada.png"},
+  "trineo-sierra": {"original": "Sierra-nevada.png"},
+  "trineo-tronco": {"original": "Tronco-caido.png"}
 }

@@ -45,6 +45,11 @@ RECETAS = {
     **{'tesoro-' + tierra: ('tesoros', tierra, 1600) for tierra in ('isla', 'heroes', 'draco')},
     **{'tesoro-' + tierra: ('tesoros_de_vitrina', tierra, 1600) for tierra in ('aurora', 'caldera', 'coralina')},
     **{'tesoro-' + tierra: ('tesoros_de_fiesta', funcion, 1600) for tierra, funcion in (('cempasuchil', 'maceta'), ('dulce', 'dulce'), ('oasis', 'oasis'))},
+    **{'talento-' + talento: ('talentos', talento, 1024) for talento in ('alas', 'aletas', 'fuerza', 'memoria', 'suerte', 'zancada')},
+    **{'trineo-' + pieza: ('trineo', funcion, 1024) for pieza, funcion in (('pino-a', 'pino_solo'), ('pino-b', 'pinos_juntos'), ('pino-c', 'pino_joven'))},
+    **{'trineo-' + pieza: ('trineo_figuras', funcion, ancho) for pieza, funcion, ancho in (
+        ('estrella', 'estrella_dorada', 768), ('farol', 'farol', 512), ('muneco-de-nieve', 'muneco', 1024), ('roca-nevada', 'roca', 1280), ('tronco', 'tronco', 1536))},
+    **{'trineo-' + pieza: ('trineo_paisaje', funcion, ancho) for pieza, funcion, ancho in (('bosque', 'bosque', 4096), ('nieve', 'suelo', 1024), ('sierra', 'sierra', 4096))},
 }
 # lugar: (modelo de «escenas/», su pincel, ancho del original, muestras de luz, dibujo de JROV del que parte)
 LUGARES = {

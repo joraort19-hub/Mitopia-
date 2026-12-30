@@ -1,26 +1,4 @@
 [
-  {"id": "talentos", "nombre": "Seis iconos de talento", "porque": "Son pocos y salen en muchas partes: el Refugio, la Enciclopedia y la portada de cada juego.", "guia": "Mitopia-ficha-iconos-de-talento.pdf", "lienzo": [512, 512], "fondo": "transparente", "acomodo": "cuadro", "donde": "Refugio, Enciclopedia y Salón de juegos", "pagina": "especies.html", "piezas": [
-    {"id": "talento-alas", "nombre": "Talento Alas", "alias": ["alas"], "archivos": {"img/talentos/alas.svg": 256}},
-    {"id": "talento-aletas", "nombre": "Talento Aletas", "alias": ["aletas"], "archivos": {"img/talentos/aletas.svg": 256}},
-    {"id": "talento-zancada", "nombre": "Talento Zancada", "alias": ["zancada"], "archivos": {"img/talentos/zancada.svg": 256}},
-    {"id": "talento-fuerza", "nombre": "Talento Fuerza", "alias": ["fuerza"], "archivos": {"img/talentos/fuerza.svg": 256}},
-    {"id": "talento-suerte", "nombre": "Talento Suerte", "alias": ["suerte"], "archivos": {"img/talentos/suerte.svg": 256}},
-    {"id": "talento-memoria", "nombre": "Talento Memoria", "alias": ["memoria"], "archivos": {"img/talentos/memoria.svg": 256}}
-  ]},
-  {"id": "trineo", "nombre": "Trineo veloz en teatro de papel", "porque": "Es la muestra del estilo nuevo de los juegos. Si te convence con tus piezas, sigue con los demás.", "guia": "Mitopia-ficha-teatro-de-papel-trineo.pdf", "tierra": "aurora", "fondo": "transparente", "donde": "Dentro del juego Trineo veloz", "piezas": [
-    {"id": "trineo-sierra", "nombre": "Sierra nevada", "lienzo": [4096, 1024], "orillas": true},
-    {"id": "trineo-bosque", "nombre": "Bosque lejano con cabañas", "lienzo": [4096, 1024], "orillas": true},
-    {"id": "trineo-pino-1", "nombre": "Pino nevado alto", "lienzo": [1024, 1536]},
-    {"id": "trineo-pino-2", "nombre": "Pino nevado ancho", "lienzo": [1024, 1536]},
-    {"id": "trineo-pino-3", "nombre": "Pino nevado joven", "lienzo": [1024, 1536]},
-    {"id": "trineo-muneco", "nombre": "Muñeco de nieve", "lienzo": [1024, 1280]},
-    {"id": "trineo-tronco", "nombre": "Tronco caído", "lienzo": [1536, 768]},
-    {"id": "trineo-roca", "nombre": "Roca nevada", "lienzo": [1280, 896]},
-    {"id": "trineo-estrella", "nombre": "Estrella de premio", "lienzo": [768, 768]},
-    {"id": "trineo-nieve", "nombre": "Nieve del suelo", "lienzo": [1024, 1024], "fondo": "lleno"},
-    {"id": "trineo-farol", "nombre": "Farol encendido (opcional)", "lienzo": [512, 1536]},
-    {"id": "trineo-cielo", "nombre": "Cielo con aurora (opcional)", "lienzo": [4096, 1536], "fondo": "lleno"}
-  ]},
   {"id": "objetos", "nombre": "Objetos nuevos de cada tierra", "porque": "Primero las tierras a las que les falta menos: así se completan antes.", "guia": "Paquetes 13 a 19", "lienzo": [1024, 1024], "fondo": "transparente", "donde": "Tiendas, mochila y Gran Colección", "piezas": [
     {"id": "n25-oas-biombo-celosia-caravasar", "nombre": "Biombo de Celosía del Caravasar", "tierra": "oasis"},
     {"id": "n25-dra-dragon-nube-gigante", "nombre": "Dragón Nube Gigante", "tierra": "draco"},

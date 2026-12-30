@@ -488,8 +488,10 @@ def cuello_de_vidrio(L, cx, perfil, tono, k=.15, tinta=5):
     return T, z
 
 
-def esfera(L, z, cx, cy, R):
-    """El vidrio de una bola que ya tiene pintado lo de adentro (en la zona `z`): canto azul, luz de orilla, ventana y línea."""
+def esfera(L, z, cx, cy, R, boca=None):
+    """El vidrio de una bola que ya tiene pintado lo de adentro (en la zona `z`): canto azul, luz de orilla, ventana y línea.
+
+    Si es una pecera, ``boca`` es el ángulo donde el vidrio llega a la boca, y arriba de ahí no hay línea."""
     X, Y = z.xy
     d = R - np.hypot(X - cx, Y - cy)
     luz = -((X - cx) * .62 + (Y - cy) * .78) / R
@@ -500,4 +502,5 @@ def esfera(L, z, cx, cy, R):
     L.pon(ventana, '#ffffff', .62)
     L.pon(L.mancha(elipse(cx - R * .16, cy - R * .845, 22, 11, -10)), '#ffffff', .8)
     L.tinta(elipse(cx, cy, R - 30, de=22, a=58), 12, '#ffffff', opaco=.45, punta=(.4, .4))
-    L.tinta(elipse(cx, cy, R), 6, '#1c2c5e', cerrada=True, vivo=.45)
+    orilla = elipse(cx, cy, R) if boca is None else elipse(cx, cy, R, de=-boca, a=180 + boca)
+    L.tinta(orilla, 6, '#1c2c5e', cerrada=boca is None, vivo=.45, punta=None)

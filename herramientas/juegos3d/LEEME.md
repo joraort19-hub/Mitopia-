@@ -108,15 +108,15 @@ primero es Trineo veloz (`src/juegos/trineo.js`).
   la receta `teatro/<juego>.json`:
 
   ```
-  python3 -I teatro/arma.py trineo        # vuelve a armar las piezas de Trineo veloz
+  python3 -I teatro/arma.py trineo --arte <carpeta con los originales> [--solo pino-a]
   ```
 
-  Una pieza sale de un dibujo ya recortado de JROV (`"archivo"`), de un trozo de una ilustración suya que ya está en
-  el sitio (`"de"` + `"caja"`, provisional; necesita `pip install opencv-python-headless`) o de una figura sencilla
-  hecha por código (`"dibujo"`, provisional). Las provisionales llevan en la receta de dónde salieron.
-- **Cuando llega el dibujo de una pieza:** se guarda el PNG en el repositorio, en la receta se cambia el origen de
-  la pieza por `"archivo": "<ruta>"` y se quita `"provisional"`, y se corre `arma.py`. El código del juego no cambia:
-  solo conoce el nombre de la pieza. Después toca cerrar la versión, porque la copia sin conexión lista cada pieza.
+  Las de Trineo veloz las pinta el Ilustrador (`../ilustrador/pinta.py trineo-pino-a …`) y sus originales no se guardan
+  en el repositorio; el cielo es un trozo del Mirador de auroras de JROV. `arma.py` ajusta cada figura, le pone su orilla
+  de papel recortado y la deja a su medida.
+- **Para cambiar o sumar una pieza:** el PNG recortado va en la carpeta de los originales y su nombre, en la receta
+  (`"original"`). Si la pieza ya existía, el código del juego no cambia: solo conoce su nombre. Si es nueva, se suma a
+  `PIEZAS` en el juego. Después toca cerrar la versión, porque la copia sin conexión lista cada pieza.
 - **Pruebas de la herramienta** (desde `teatro/`): `python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"`.
 
 ## Efectos con firma
@@ -199,7 +199,7 @@ Quien pide «Entrar sin talento» en el portal juega con el talento dormido (`si
 Al terminar, el juego dice en `fin` qué talento contó (`talento`, o `''`): con eso el portal y el servidor guardan
 la marca en su categoría, para que las tablas con talento y sin talento no se mezclen.
 
-Los iconos (`img/talentos/*.svg`) son provisionales, hechos por código; los definitivos los dibuja JROV.
+Los iconos (`img/talentos/*.webp`) los pinta el Ilustrador (`../ilustrador/dibujos/talentos.py`).
 
 ## La Escalada del Gran Árbol
 

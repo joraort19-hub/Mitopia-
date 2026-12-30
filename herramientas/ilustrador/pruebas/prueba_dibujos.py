@@ -72,7 +72,7 @@ class EnElSitio(unittest.TestCase):
     def test_lo_dibujado_ya_no_se_pide(self):
         with open(SITIO.ruta('herramientas/taller/datos/pendientes.json'), encoding='utf-8') as archivo:
             pedidos = {ruta for grupo in json.load(archivo) for pieza in grupo['piezas'] for ruta in pieza.get('archivos', {})}
-        self.assertFalse(pedidos & {receta['va_a'] for receta in DIBUJOS.values()})
+        self.assertFalse(pedidos & {receta.get('va_a') for receta in DIBUJOS.values()})
 
 
 class LosPasos(unittest.TestCase):

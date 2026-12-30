@@ -3,6 +3,7 @@ import numpy as np
 
 from adornos import monyo
 import frascos_de_ofrenda  # noqa: F401 (registra la calabaza)
+import materiales  # noqa: F401 (registra el amarillo sol)
 import sorpresas  # noqa: F401 (registra el moño)
 from flores import cempasuchil
 from lamina import Lamina, MATERIAS, Materia, TAU, Zona, caja, curva, densa, elipse, gira, normales, plano, rampa
@@ -13,13 +14,11 @@ MATERIAS.update({
     'maceta': Materia(['#5a2413', '#8f4222', '#b9643a', '#db8a58', '#f3b487', '#ffe2c6'], brillo=.18, fino=14, rebote='#f0a07a', fuerza_rebote=.3, tinta='#45190c', escalones=.35, agua=.06),
     'paja': Materia(['#8a5a1c', '#b98430', '#dcaa4c', '#f2cd76', '#fde7a8', '#fff8da'], brillo=.15, fino=14, tinta='#5c3810', escalones=.3, agua=.05),
     'betun-rosa': Materia(['#a63368', '#d45a8e', '#f286b0', '#ffa9c8', '#ffcfe0', '#fff2f7'], brillo=.55, fino=26, rebote='#ffd0a8', tinta='#6e1c45', escalones=.3, agua=.02),
-    'merengue': Materia(['#b89a84', '#dcc4ae', '#f2e2d0', '#fff3e2', '#fffaf2', '#ffffff'], brillo=.35, fino=20, rebote='#ffc4dc', tinta='#6b4436', escalones=.3, agua=.02),
     'bizcocho': Materia(['#6e3714', '#9c5626', '#c8743e', '#e29a5e', '#f5c48e', '#ffe9c8'], tinta='#4c220c', escalones=.3, agua=.08),
     'porcelana': Materia(['#9aa6c8', '#c3cde6', '#e2e9f6', '#f5f8ff', '#ffffff', '#ffffff'], brillo=.5, fino=26, rebote='#ffd0e2', tinta='#46507c', escalones=.3, agua=.01),
     'menta': Materia(['#2c7a63', '#4fa488', '#7ecab0', '#a9e5d0', '#d2f7ea', '#f6fffb'], brillo=.3, fino=20, tinta='#1d5544', agua=.02),
     'cielo': Materia(['#2c5a9c', '#4a83c8', '#74abe6', '#a3cdf8', '#d0e8ff', '#f6fbff'], brillo=.3, fino=20, tinta='#1f3f74', agua=.02),
     'lila': Materia(['#5b3a94', '#8259bd', '#a884dc', '#c9adf2', '#e4d4ff', '#faf5ff'], brillo=.3, fino=20, tinta='#402670', agua=.02),
-    'sol': Materia(['#a8660a', '#d9921a', '#f7bb34', '#ffd766', '#ffeba6', '#fffae0'], brillo=.3, fino=20, tinta='#6e420a', agua=.02),
     'arena-dura': Materia(['#8a5a2a', '#b98044', '#dba765', '#edc684', '#f9deaa', '#fff3d6'], contraste=1.05, rebote='#f49a6a', fuerza_rebote=.3, tinta='#5e3a18', escalones=.35, agua=.07),
 })
 

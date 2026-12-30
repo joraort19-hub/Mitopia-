@@ -1862,7 +1862,7 @@ html.noche .pasaporte .sello.vacio-s .escudo{filter:brightness(0) invert(1);opac
 /* El recuadro «Talento que conviene» de la página de un juego. */
 .talento259{margin-top:16px}
 .talento259>h2{display:flex;align-items:center;gap:8px}
-.talento259>h2 .tal-ico{padding:2px;border-radius:50%;background:#fff}
+.talento259>h2 .tal-ico{padding:4px;border-radius:50%;background:#fff}
 .tal-grados{margin:0 0 8px;padding-left:20px}
 .tal-grados li{margin:2px 0}
 #talento-dyn{min-height:64px}

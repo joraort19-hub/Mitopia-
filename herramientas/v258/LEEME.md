@@ -48,9 +48,9 @@ las arma esta herramienta sino `../juegos3d/teatro/arma.py trineo`; el cierre so
 
 Decisiones que conviene conocer:
 
-- **Los recortes de Trineo veloz son provisionales.** Salen de ilustraciones que JROV ya hizo para otra cosa. Las
-  piezas definitivas las dibuja él con la ficha que se le entregó; al llegar, se cambian en la receta y el juego no
-  se toca (`../juegos3d/LEEME.md`, «Teatro de papel»).
+- **Los recortes de Trineo veloz nacieron provisionales**, sacados de ilustraciones que JROV ya había hecho para otra
+  cosa. Desde la v29.8 son piezas propias, pintadas por el Ilustrador; del recorte solo queda el cielo
+  (`../juegos3d/LEEME.md`, «Teatro de papel»).
 - **Nada es dibujo nuevo.** Los efectos se calculan en la tarjeta gráfica y el mapa usa la ilustración que ya estaba.
 - **El mapa nunca deja de funcionar.** La imagen de siempre se queda debajo y sigue recibiendo los toques. Con «menos
   movimiento», en aparatos modestos o sin WebGL2, se ve como antes.
