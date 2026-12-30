@@ -81,7 +81,7 @@ const pide = (parte, dato) => import('./trenza/entrada.js').then(({ empieza }) =
 
 /* ------------------------------------------------------------ en qué nudos estuvo cada quien */
 
-const enlace = ({ id, titulo }) => `<a href="cuaderno.html#${id}">«${escapa(titulo)}»</a>`;
+const enlace = ({ id, titulo }) => `<a href="cuaderno.html?hoja=trenza#${id}">«${escapa(titulo)}»</a>`;
 
 /* Los tres hilos de un nudo, encendidos los que ya oíste. */
 const losHilos = (mio, nudo) =>
@@ -91,7 +91,7 @@ const losHilos = (mio, nudo) =>
 function losNudos(lista) {
   const mio = loGuardado();
   const unNudo = nudo =>
-    `<li><a href="cuaderno.html#${nudo.id}">${losHilos(mio, nudo)}<span><b>${escapa(nudo.titulo)}</b><small>${escapa(nudo.gancho)}</small></span></a></li>`;
+    `<li><a href="cuaderno.html?hoja=trenza#${nudo.id}">${losHilos(mio, nudo)}<span><b>${escapa(nudo.titulo)}</b><small>${escapa(nudo.gancho)}</small></span></a></li>`;
   return `<ul class="tz-nudos">${lista.map(unNudo).join('')}</ul>`;
 }
 
@@ -116,7 +116,7 @@ export function tarjetaDelNudo(mapa) {
       dibujo: estampa('ic/trenza', 96),
       titulo: `Un nudo flojo: ${flojo.titulo}`,
       dice: flojo.gancho,
-      botones: [{ txt: 'Oír qué pasó', cls: 'azul', href: `cuaderno.html#${flojo.id}` }],
+      botones: [{ txt: 'Oír qué pasó', cls: 'azul', href: `cuaderno.html?hoja=trenza#${flojo.id}` }],
     }
   );
 }
@@ -134,7 +134,7 @@ export const faltanCabos = () => cabosDeHoy() < CABOS.length;
 
 /** Su renglón en las Diarias. */
 export const diariaDeLaTrenza = () => [
-  'cuaderno.html#hoy',
+  'cuaderno.html?hoja=trenza#hoy',
   'Cabos sueltos de la Trenza',
   'trenza',
   !faltanCabos(),

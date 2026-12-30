@@ -12,26 +12,6 @@ import { consulta, cuerpo, DATOS, enEstaPagina, PAGINA, QUIETO } from '../nucleo
 import { icono } from '../partida/objetos.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
 
-export function meGustas() {
-  todos('.meg[data-post]').forEach(elemento => {
-    const post = elemento.dataset.post;
-    const texto = 2 + Math.floor(azarDe(`mg${post}`)() * 8);
-    const leGusta = cuentaId && partida.clasico.megusta[post];
-    busca('span', elemento).textContent = texto + (leGusta ? 1 : 0);
-    if (leGusta) {
-      elemento.classList.add('si');
-    }
-    elemento.addEventListener('click', () => {
-      if (!cuentaId) {
-        avisoDeLaPagina('Entra con tu cuenta para dar «me gusta».', true);
-        return;
-      }
-      marcaElPase(location.pathname, 'megusta');
-      location.href = enEstaPagina(`accion=megusta&post=${encodeURIComponent(post)}`);
-    });
-  });
-}
-
 export function puenteConLaApp() {
   const app = window.MitopiaApp;
   if (app) {

@@ -2,7 +2,7 @@
 import { daExperiencia, experienciaQuePide, tituloDeNivel, TITULOS_POR_NIVEL } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { regala } from '../economia/libro.js';
-import { RUEDAS, vueltasDeHoy } from '../economia/ruedas.js';
+import { vueltasDeHoy } from '../economia/rueda.js';
 import { surtido } from '../economia/surtido.js';
 import { cabosDeHoy, cabosRecogidos, memoriasOidas, nudosApretados, quedanMemorias } from '../mundo/trenza.js';
 import { apuntaElAviso } from '../nucleo/avisos.js';
@@ -58,14 +58,6 @@ function cuantosSabores() {
 
 function cuantasComidas() {
   return Object.keys(DATOS.com).length;
-}
-
-function ruedasDeHoy() {
-  let cuenta = 0;
-  for (const rueda in RUEDAS) {
-    cuenta += vueltasDeHoy(rueda);
-  }
-  return cuenta;
 }
 
 function tierrasDeHoy() {
@@ -153,13 +145,11 @@ const MISIONES = [
   ],
   [
     'rueda',
-    'Gira {n} veces las ruedas de la suerte',
+    'Gira {n} veces la Rueda del Gran Árbol',
     'rueda',
     'rueda.html',
     [2, 3],
-    function () {
-      return ruedasDeHoy();
-    },
+    vueltasDeHoy,
   ],
   [
     'cocinar',
@@ -238,12 +228,12 @@ const MISIONES = [
     },
     hayConsulta,
   ],
-  ['cabos', 'Recoge {n} cabos sueltos de la Trenza', 'trenza', 'cuaderno.html#hoy', [2, 3], cabosDeHoy],
+  ['cabos', 'Recoge {n} cabos sueltos de la Trenza', 'trenza', 'cuaderno.html?hoja=trenza#hoy', [2, 3], cabosDeHoy],
   [
     'memorias',
     'Oye lo que recuerdan {n} de tus objetos',
     'trenza',
-    'cuaderno.html#memorias',
+    'cuaderno.html?hoja=trenza#memorias',
     [2, 3],
     function (base) {
       return memoriasOidas() - base.mem;
@@ -412,7 +402,7 @@ export const LOGROS_POR_NIVEL = [
   [
     'suerte',
     'Buena suerte',
-    'Vueltas a las ruedas de la suerte',
+    'Vueltas a la Rueda del Gran Árbol',
     'rueda',
     function () {
       return partida.clasico.m236.ruedasTot | 0;
@@ -444,7 +434,7 @@ const PASOS_DE_DON_SABIO = [
     return (partida.stats.games | 0) > 0;
   },
   function () {
-    return (partida.clasico.m236.ruedasTot | 0) > 0 || ruedasDeHoy() > 0;
+    return (partida.clasico.m236.ruedasTot | 0) > 0 || vueltasDeHoy() > 0;
   },
   function () {
     return (partida.clasico.m236.misTot | 0) > 0;
@@ -515,7 +505,7 @@ export function revisaElProgreso() {
     avance.rsd = hoy;
     avance.rs = 0;
   }
-  const ruedas = ruedasDeHoy();
+  const ruedas = vueltasDeHoy();
   if (ruedas > avance.rs) {
     avance.ruedasTot += ruedas - avance.rs;
     avance.rs = ruedas;

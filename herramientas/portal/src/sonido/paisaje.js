@@ -41,17 +41,17 @@ export const AMBIENTE_DE_LA_PAGINA = {
   cocina: 'cocina platillo:omelette platillo:sopa',
   golosinas: 'platillo:gelatina',
   fonda: 'comedor',
-  mercado: 'bazar mercado puesto tienda tiendas trueques',
+  mercado: 'ambulante bazar mercado puesto tienda tiendas trueques',
   monedas: 'banco caja-fuerte',
   costura: 'boutique',
   pintura: 'colorear pinceles',
-  biblioteca: 'biblioteca farmacia jugadores noticias',
-  museo: 'album especies galeria records',
+  biblioteca: 'biblioteca bitacora cuaderno farmacia jugadores noticias',
+  museo: 'album especies estampas galeria records',
   estrellas: 'cielo',
   feria: 'juegos pinata rueda',
-  plaza: 'plaza vecinos',
+  plaza: 'plaza',
   refugio: 'adoptar',
-  hogar: 'adviento casa criaturas',
+  hogar: 'adviento criaturas',
 };
 
 /* Los lugares de las tierras que no suenan como su página: el salón de juegos de las Grutas de hielo es una cueva. */

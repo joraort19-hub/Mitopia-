@@ -8,7 +8,7 @@ import { guardaLasPreferencias } from './cuenta/preferencias.js';
 import { saleDeLaCuenta } from './cuenta/sesion.js';
 import { cobraLosIntereses, deposita, retira } from './economia/banco.js';
 import { abreUnCofre, compraUnaCuriosidad } from './economia/curiosidades.js';
-import { giraLaRueda } from './economia/ruedas.js';
+import { giraLaRueda } from './economia/rueda.js';
 import {
   almacenRapido,
   ampliaLaTienda,
@@ -20,10 +20,12 @@ import {
   sacaDeLaCajaFuerte,
   sacaDelMostrador,
 } from './economia/tienda-propia.js';
-import { anotaLaCompraRegional, compra, compraAlVendedor, entregaElEncargo } from './economia/tiendas.js';
+import { compraAlVendedor } from './economia/ambulante.js';
+import { anotaLaCompraRegional, compra, entregaElEncargo } from './economia/tiendas.js';
+import { daMeGusta } from './marco/me-gusta.js';
 import { pideTuEstatua } from './enlinea/estatuas.js';
 import { guardaEnElMundo } from './enlinea/mundo.js';
-import { giraEnElServidorSiSePuede } from './enlinea/ruedas.js';
+import { pideLaVueltaEnSuPagina } from './enlinea/rueda.js';
 import { recuerdaLoQueComio } from './marco/adornos.js';
 import { cambiaElSonido } from './marco/barra.js';
 import { llenaConComidaEspecial } from './mitpet/cuidados.js';
@@ -77,7 +79,6 @@ import {
   mandaAviso,
   mandaBazar,
   mandaBloquear,
-  mandaBorraVisita,
   mandaDesbloqueo,
   mandaMonedas,
   mandaPerdona,
@@ -86,7 +87,6 @@ import {
 import { anotaElSabor, anotaLoCocinado, anotaLoComprado } from './paginas/misiones.js';
 import { llenaUnFrasco } from './pociones/aguas.js';
 import { usaLaPocion } from './pociones/usa.js';
-import { daMeGusta, firma, guardaLosRecados, visitaAUnVecino } from './paginas/vecinos.js';
 
 export const ACCIONES = {
   salir: {
@@ -152,14 +152,11 @@ export const ACCIONES = {
   sonido: {
     hace: cambiaElSonido,
   },
-  firmar: {
-    hace: firma,
-  },
   megusta: {
     hace: daMeGusta,
   },
   rueda: {
-    antes: [giraEnElServidorSiSePuede],
+    antes: [pideLaVueltaEnSuPagina],
     hace: giraLaRueda,
   },
   platillo: {
@@ -240,12 +237,6 @@ export const ACCIONES = {
   },
   pinata: {
     hace: rompeLaPinata,
-  },
-  visita: {
-    hace: visitaAUnVecino,
-  },
-  buzon: {
-    hace: guardaLosRecados,
   },
   fruto: {
     hace: comeElFruto,
@@ -337,5 +328,4 @@ export const DE_MANDO = {
   adm_bazar: mandaBazar,
   adm_regalo: mandaRegalo,
   adm_aviso: mandaAviso,
-  adm_borra_visita: mandaBorraVisita,
 };

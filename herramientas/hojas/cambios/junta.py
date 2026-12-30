@@ -8,6 +8,8 @@ toca con la dirección y ``hojas.js`` la pone antes de que nada se pinte.
 En la barra «IR A» de cada hoja van las pestañas de su página y, después, las salidas que diga ``ademas``. Las que llevan
 ``sin_pestanas`` (los juegos y las aventuras, que ya se eligen en su salón) conservan la suya.
 
+Las hojas que nacieron aquí, sin haber sido página (en la tabla no llevan archivo), salen de ``recursos/propias/<clave>.html``.
+
 Se puede correr varias veces: si llega otra vez el archivo suelto de una hoja (al fusionar una rama que no las conocía), su
 contenido entra a la hoja y el archivo se vuelve a borrar. ``--desde`` toma los archivos sueltos de otra copia del sitio.
 """
@@ -17,7 +19,7 @@ import re
 from comun import hojas, parches
 from comun.sitio import Sitio
 
-from cambios import dato
+from cambios import dato, recurso
 
 _IR_A = re.compile(r'<nav class="ir-a[^"]*"[^>]*>.*?</nav>', re.S)
 _EXTRAS = re.compile(r'<link rel="stylesheet" href="(?!portal\.|pieles\.)([^"]+)">')
@@ -43,8 +45,21 @@ class Suelta:
         self.guiones = _GUION.findall(html)
 
 
-def _las_hojas(tabla: dict, desde: Sitio, sitio: Sitio, archivo: str) -> list[tuple[str, str, str]]:
-    """[(clave, nombre corto, archivo que tenía)] de una página, en su orden."""
+def _las_sueltas(lista: list, desde: Sitio, sitio: Sitio) -> dict[str, Suelta]:
+    """Lo que llega de fuera de la página: las que tienen su archivo suelto y las propias."""
+    sueltas = {}
+    for clave, _, archivo, *_ in lista:
+        if not archivo:
+            propia = recurso('propias/%s.html' % clave)
+            css = _CSS_DEL_TEMA.search(propia).group(1)
+            sueltas[clave] = Suelta(clave + '.html', propia.replace(css, sitio.unico(css)))
+        elif desde.existe(archivo) and not hojas.tiene_hojas(desde.lee(archivo)):
+            sueltas[clave] = Suelta(archivo, desde.lee(archivo))
+    return sueltas
+
+
+def _las_hojas(tabla: dict, desde: Sitio, sitio: Sitio, archivo: str) -> list[tuple]:
+    """[(clave, nombre corto, archivo que tenía, {cuándo sale su pestaña})] de una página, en su orden."""
     if 'hojas' in tabla:
         return [tuple(hoja) for hoja in tabla['hojas']]
     prefijo, sufijo = tabla['hojas_de'].split('*')
@@ -54,8 +69,9 @@ def _las_hojas(tabla: dict, desde: Sitio, sitio: Sitio, archivo: str) -> list[tu
 
 
 def _las_pestanas(pagina: str, tabla: dict, lista: list, clave: str) -> str:
-    enlaces = ''.join('<a href="%s"%s>%s</a>' % (hojas.direccion(pagina, suya, not lugar), ' aria-current="page"' if suya == clave else '', corto)
-                      for lugar, (suya, corto, _) in enumerate(lista))
+    enlaces = ''.join('<a href="%s"%s%s>%s</a>' % (hojas.direccion(pagina, suya, not lugar), ' aria-current="page"' if suya == clave else '',
+                                                   ''.join(' data-%s="%s"' % par for cuando in condiciones for par in cuando.items()), corto)
+                      for lugar, (suya, corto, _, *condiciones) in enumerate(lista))
     salidas = ''.join('<a class="sale" href="%s">%s</a>' % tuple(salida) for salida in tabla.get('ademas', []))
     return '<nav class="ir-a hojas" aria-label="%s"><span>AQUÍ:</span>%s%s</nav>' % (escapes.escape(tabla['nombre']), enlaces, salidas)
 
@@ -83,22 +99,17 @@ def _en_orden(listas: list[list[str]]) -> list[str]:
 
 
 def junta(sitio: Sitio, desde: Sitio, pagina: str, tabla: dict) -> int:
-    """Arma una página con sus hojas. Devuelve cuántas llegaron de un archivo suelto."""
+    """Arma una página con sus hojas. Devuelve cuántas llegaron de fuera."""
     lista = _las_hojas(tabla, desde, sitio, pagina)
     actual = sitio.lee(pagina) if sitio.existe(pagina) else ''
     ya_juntas = {vista.hoja: vista for vista in hojas.vistas_de(pagina, actual) if vista.hoja}
-    sueltas: dict[str, Suelta] = {}
-    for clave, _, archivo in lista:
-        if desde.existe(archivo) and not hojas.tiene_hojas(desde.lee(archivo)):
-            sueltas[clave] = Suelta(archivo, desde.lee(archivo))
-    if not sueltas:
-        return 0
-    molde = actual if ya_juntas else desde.lee(lista[0][2] if lista[0][2] == pagina else sorted(suelta.vista.archivo for suelta in sueltas.values())[0])
+    sueltas = _las_sueltas(lista, desde, sitio)
+    molde = actual if ya_juntas else desde.lee(pagina if desde.existe(pagina) else sorted(archivo for _, _, archivo, *_ in lista if archivo)[0])
     un_solo_tema = not tabla.get('cada_quien_su_tema')
     clase = 'tema-%s tema-emb-%s' % (tabla['tema'], tabla['emblema'])
     css_de_ahora = dict(re.findall(r'content="([\w-]+)"[^>]*data-tema="([^"]+)"', actual))
     metas, plantillas = '', ''
-    for clave, _, archivo in lista:
+    for clave, _, archivo, *_ in lista:
         suelta = sueltas.get(clave)
         vista = suelta.vista if suelta else ya_juntas[clave]
         css = '' if un_solo_tema else (suelta.css_del_tema if suelta else css_de_ahora[clave])
@@ -158,8 +169,8 @@ def ejecuta(opciones) -> None:
     for pagina, tabla in tablas.items():
         lista = _las_hojas(tabla, desde, sitio, pagina)
         cuantas = junta(sitio, desde, pagina, tabla)
-        for _, _, archivo in lista:
-            if archivo != pagina and sitio.existe(archivo):
+        for _, _, archivo, *_ in lista:
+            if archivo and archivo != pagina and sitio.existe(archivo):
                 sitio.borra(archivo)
         if cuantas:
             print('junta: %s, con %d hojas' % (pagina, len(lista)))

@@ -1,7 +1,7 @@
 /* El mundo vivo: los viajeros que pasan por las tierras y la página que lo reúne todo. */
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
-import { pintaLosPremios } from '../economia/ruedas.js';
+import { pintaLosPremios } from '../economia/rueda.js';
 import { albumesDeLaColeccion, enSuCinta, estatuaEnLaPlaza, porCientoDe, titulosGanados } from './coleccion.js';
 import {
   deHoraAHora,

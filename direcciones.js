@@ -120,7 +120,7 @@
     "tienda-existencias.html": "tienda.html?hoja=existencias",
     "tienda-ventas.html": "tienda.html?hoja=ventas",
     "torneo.html": "records.html?hoja=torneo",
-    "trenza.html": "cuaderno.html",
+    "trenza.html": "cuaderno.html?hoja=trenza",
     "trueques.html": "plaza.html?hoja=trueques",
     "vecinos.html": "plaza.html?hoja=jugadores",
     "visitas.html": "plaza.html"

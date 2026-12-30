@@ -2,7 +2,7 @@
 import { clasico } from './diario.js';
 import { cuentaId } from './sesion.js';
 import { regala } from '../economia/libro.js';
-import { RUEDAS, VUELTAS_AL_DIA, vueltasDeHoy } from '../economia/ruedas.js';
+import { quedanVueltas } from '../economia/rueda.js';
 import { ajustesDelSitio } from '../economia/surtido.js';
 import { juegosDelSalonCon } from '../juegos/puente.js';
 import { alVolver } from '../mitpet/expediciones.js';
@@ -258,7 +258,9 @@ export function cuantoFaltaHoy() {
   if (avance.regalo !== hoy && ajustesDelSitio().regalo) {
     cuenta++;
   }
-  cuenta += Object.keys(RUEDAS).filter(clave => vueltasDeHoy(clave) < VUELTAS_AL_DIA).length;
+  if (quedanVueltas() > 0) {
+    cuenta++;
+  }
   cuenta += Object.keys(DATOS.platos || {}).length - pedazosDeHoy();
   if (partida.banco.interesClasico !== hoy && partida.banco.boveda >= 10000) {
     cuenta++;

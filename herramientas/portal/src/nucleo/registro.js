@@ -55,8 +55,6 @@ export const PAGINAS_SIN_CUENTA = {
   acerca: 1,
   mando: 1,
   guia: 1,
-  reabastecimiento: 1,
-  calculadora: 1,
   buscar: 1,
   estadio: 1,
   estelar: 1,

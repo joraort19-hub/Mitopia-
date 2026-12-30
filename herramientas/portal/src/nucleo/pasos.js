@@ -3,7 +3,7 @@ import { preferencias } from '../cuenta/preferencias.js';
 import { tituloDeNivel } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { ponLoMasRaro, ponLosTrazos } from '../economia/tarjetas.js';
-import { pintaElEncargo, ponAlVendedor } from '../economia/tiendas.js';
+import { pintaElEncargo } from '../economia/tiendas.js';
 import { rotulaElJuego } from '../juegos/puente.js';
 import {
   comeEnElAviso,
@@ -83,7 +83,7 @@ export function ambientaLaPagina() {
   });
 }
 
-export function ponEncargoYVendedor() {
+export function ponElEncargo() {
   if (cuentaId && partida) {
     pintaElEncargo();
     const formFila = busca('#ajustes-dyn fieldset form.fila');
@@ -93,7 +93,6 @@ export function ponEncargoYVendedor() {
         `<input type="hidden" name="musica" value="0"><label><input type="checkbox" name="musica" value="1"${preferencias().musica === true ? ' checked' : ''}> Música de cada tierra</label>`,
       );
     }
-    ponAlVendedor();
   }
 }
 

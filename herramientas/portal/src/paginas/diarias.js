@@ -3,11 +3,11 @@ import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia, marcasDeHoy } from '../cuenta/progreso.js';
 import { cuentaId, nombreDeCuenta } from '../cuenta/sesion.js';
 import { medidor } from '../economia/medidor.js';
-import { VUELTAS_AL_DIA, vueltasDeHoy } from '../economia/ruedas.js';
+import { quedanVueltas } from '../economia/rueda.js';
 import { ajustesDelSitio, hayBazar } from '../economia/surtido.js';
 import { vacio } from '../mitpet/fichas.js';
 import { almacen } from '../nucleo/almacen.js';
-import { archivoDe, marcaElPase } from '../nucleo/direccion.js';
+import { marcaElPase } from '../nucleo/direccion.js';
 import { lanzaConfeti } from '../nucleo/confeti.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { azarDe, enteroAlAzar, miles, unoDe } from '../nucleo/numeros.js';
@@ -238,13 +238,13 @@ export function pintaDiarias() {
       ['diarias.html?hoja=regalo', 'Regalo diario', 'regalo', avance.regalo === hoy],
       ['rueda.html', 'Rueda del Gran Árbol (3 vueltas)', 'estrella', vueltasDeHoy('arbol') >= VUELTAS_AL_DIA],
       [
-        'rueda.html?en=dulce',
+        'records.html?hoja=torneo&en=dulce-torre-dona',
         'Rueda de la Torre Dona (3 vueltas)',
         'estrella',
         vueltasDeHoy('dulce') >= VUELTAS_AL_DIA,
       ],
       [
-        'rueda.html?en=aurora',
+        'tiendas.html?hoja=ambulante&en=aurora-carrito-de-la-suerte',
         'Rueda del Carrito de la suerte (3 vueltas)',
         'estrella',
         vueltasDeHoy('aurora') >= VUELTAS_AL_DIA,
@@ -556,7 +556,7 @@ function escuchaLosGolpes(boton, zona, enElPatio) {
     if (golpes < GOLPES) {
       return;
     }
-    marcaElPase(`${archivoDe()}pinata.html`, 'pinata');
+    marcaElPase(location.pathname, 'pinata');
     const sigue = () => {
       location.href = `diarias.html?hoja=pinata&accion=pinata&g=${golpes}`;
     };

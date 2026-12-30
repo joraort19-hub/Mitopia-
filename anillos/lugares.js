@@ -129,7 +129,7 @@ export const LUGARES = {
  "coralina-casitas-de-concha": {
   "tierra": "coralina",
   "nombre": "Casitas de concha",
-  "pagina": "plaza.html?hoja=jugadores&en=coralina-casitas-de-concha"
+  "pagina": "tesoros.html?hoja=botellas&en=coralina-casitas-de-concha"
  },
  "coralina-fonda-de-las-algas": {
   "tierra": "coralina",
@@ -154,7 +154,7 @@ export const LUGARES = {
  "draco-barrio-de-las-gargolas": {
   "tierra": "draco",
   "nombre": "Barrio de las Gárgolas",
-  "pagina": "plaza.html?hoja=jugadores&en=draco-barrio-de-las-gargolas"
+  "pagina": "expediciones.html?en=draco-barrio-de-las-gargolas"
  },
  "draco-capilla-de-los-vitrales": {
   "tierra": "draco",
@@ -229,7 +229,7 @@ export const LUGARES = {
  "isla-casitas-de-los-vecinos": {
   "tierra": "isla",
   "nombre": "Casitas de los vecinos",
-  "pagina": "plaza.html?hoja=jugadores&en=isla-casitas-de-los-vecinos"
+  "pagina": "diarias.html?hoja=encargos&en=isla-casitas-de-los-vecinos"
  },
  "isla-fuente-del-reloj": {
   "tierra": "isla",

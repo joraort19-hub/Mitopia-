@@ -104,7 +104,8 @@
    ["pinceles", "Centro de Arte", "pinceles.html"],
    ["farmacia", "Farmacia", "farmacia.html"],
    ["bazar", "Bazar", "bazar.html"],
-   ["curiosidades", "Baúl de las mareas", "curiosidades.html"]
+   ["curiosidades", "Baúl de las mareas", "curiosidades.html"],
+   ["ambulante", "El vendedor", ""]
   ],
   "ademas": [["subastas.html", "Casa de Subastas"], ["tienda.html", "Mi tienda"]],
   "cada_quien_su_tema": true
@@ -140,7 +141,7 @@
    ["encargos", "Encargos", "encargos.html"],
    ["regalo", "Regalo diario", "regalo.html"],
    ["pinata", "Piñata", "pinata.html"],
-   ["adviento", "Adviento", "adviento.html"]
+   ["adviento", "Adviento", "adviento.html", {"mes": 12}]
   ],
   "ademas": [["rueda.html", "Rueda del Gran Árbol"], ["comedor.html", "Comedor de los Gigantes"]]
  },
@@ -155,18 +156,20 @@
  "cuaderno.html": {
   "nombre": "Cuaderno de misterios", "tema": "isla", "emblema": "estrella",
   "hojas": [
+   ["cuaderno", "Tu Cuaderno", ""],
    ["trenza", "La Trenza", "trenza.html"],
    ["misterio", "El Gran Árbol", "misterio.html"],
    ["anillos", "Los Anillos", "anillos.html"],
    ["secretos", "Secretos", "secretos.html"],
-   ["hallazgos", "Hallazgos", "hallazgos.html"]
+   ["hallazgos", "Hallazgos", "hallazgos.html"],
+   ["bitacora", "Bitácora", ""]
   ]
  },
  "album.html": {
   "nombre": "Tu Álbum", "tema": "isla", "emblema": "estrella",
   "hojas": [
-   ["album", "Estampas", "album.html"],
-   ["coleccion", "Gran Colección", "coleccion.html"],
+   ["album", "Tu Álbum", ""],
+   ["estampas", "Estampas", "album.html"],
    ["pasaporte", "Pasaporte", "pasaporte.html"],
    ["logros", "Logros", "logros.html"],
    ["sabores", "Sabores", "sabores.html"],
@@ -189,8 +192,8 @@
   "hojas": [
    ["plaza", "Plaza en vivo", "plaza.html"],
    ["jugadores", "Mundo en línea", "jugadores.html"],
-   ["clubes", "Clubes", "clubes.html"],
-   ["trueques", "Trueques y retos", "trueques.html"]
+   ["clubes", "Clubes", "clubes.html", {"social": "clubes"}],
+   ["trueques", "Trueques y retos", "trueques.html", {"social": "trueques"}]
   ]
  },
  "juego.html": {

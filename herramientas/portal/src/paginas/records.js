@@ -1,7 +1,6 @@
-/* Los récords, el Salón de la Fama y la calculadora. */
+/* Los récords y el Salón de la Fama. */
 import { cuentas } from '../cuenta/cuentas.js';
 import { cuentaId } from '../cuenta/sesion.js';
-import { diceElInteres, interesDe } from '../economia/libro.js';
 import { vacio } from '../mitpet/fichas.js';
 import { imagenDe, pintaLosRetratos } from '../mitpet/retrato.js';
 import { talentos } from '../mitpet/talentos.js';
@@ -36,31 +35,6 @@ export function pintaRecords() {
     }
     lista.sort((una, otra) => (otra[1] ? otra[1].p : -1) - (una[1] ? una[1].p : -1));
     recordsDyn.innerHTML = `<table class="tabla"><tr><th>Juego</th><th>En primer lugar</th><th>Puntos</th><th>Fecha</th></tr>${lista.map((uno, indice) => `<tr><td>${indice < 3 && uno[1] ? `${['🥇', '🥈', '🥉'][indice]} ` : ''}<a href="juego.html?hoja=${uno[0]}"><img class="mini-portada" src="img/juegos/${uno[0]}.webp" srcset="img/juegos/${uno[0]}-2x.webp 2x" width="64" height="36" alt="" loading="lazy">${escapa(DATOS.juegos[uno[0]][0])}</a></td><td>${uno[1] ? `${nombreQueSeToca(uno[1].n, uno[1].c)}` : '<span class="nota">¡nadie todavía!</span>'}</td><td class="n">${uno[1] ? miles(uno[1].p) : '—'}</td><td>${uno[1] ? MITOPIA_VOZ.diaCorto(uno[1].t) : ''}</td></tr>`).join('')}</table>`;
-  }
-}
-
-export function pintaCalculadora() {
-  const calcN = busca('#calc-n');
-  const calcT = busca('#calc-t');
-  if (calcN) {
-    function calcula() {
-      busca('#interes-hoy').textContent = diceElInteres();
-      const tope = Math.max(0, Math.floor(+calcN.value || 0));
-      let html = '<tr><th>Días</th><th>Interés del día</th><th>Bóveda al final</th></tr>';
-      [1, 7, 30, 90, 365].forEach(cada => {
-        let boveda = tope;
-        let numero = 0;
-        for (let cuenta = 0; cuenta < cada; cuenta++) {
-          numero = boveda >= 10000 ? interesDe(boveda) : 0;
-          boveda += numero;
-        }
-        html += `<tr><td>${cada}</td><td class="n">${miles(numero)}</td><td class="n">${miles(boveda)}</td></tr>`;
-      });
-      calcT.innerHTML = html;
-    }
-    calcN.addEventListener('input', calcula);
-    addEventListener('mitopia-mundo', calcula);
-    calcula();
   }
 }
 

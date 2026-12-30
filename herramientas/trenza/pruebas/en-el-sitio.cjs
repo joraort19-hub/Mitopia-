@@ -42,7 +42,7 @@ async function conLaLupa(navegador, pantalla, { NUDOS }) {
 async function cadaDia(navegador, pantalla) {
   const trenza = { cabos: { d: HOY, r: 'qc', n: 2 } };
   const { pagina, errores, cierra } = await abre(navegador, 'diarias.html', pantalla, { trenza });
-  await pagina.waitForSelector('a[href="cuaderno.html#hoy"]');
+  await pagina.waitForSelector('a[href="cuaderno.html?hoja=trenza#hoy"]');
   assert.ok((await pagina.locator('main').textContent()).includes('2/3 cabos recogidos'));
   await cierra();
   return errores;
@@ -50,7 +50,7 @@ async function cadaDia(navegador, pantalla) {
 
 /** De visita: el primer nudo se juega entero y nada queda guardado; los demás piden una cuenta. */
 async function deVisita(navegador, pantalla, { NUDOS }) {
-  const { pagina, errores, cierra } = await abrePagina(navegador, 'cuaderno.html', { ...PANTALLAS[pantalla], antes: [enElDia(`${HOY}T12:00:00`)] });
+  const { pagina, errores, cierra } = await abrePagina(navegador, 'cuaderno.html?hoja=trenza', { ...PANTALLAS[pantalla], antes: [enElDia(`${HOY}T12:00:00`)] });
   await pagina.waitForSelector('.tz-telar');
   const [primero, segundo] = NUDOS, historia = await historiaDe(primero.id);
   await pagina.evaluate((id) => { location.hash = id; }, primero.id);

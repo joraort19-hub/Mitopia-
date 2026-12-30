@@ -67,7 +67,7 @@ export const MUDANZA = {
       pagina: 'rueda.html',
       boton: 'Girar la rueda',
       lugares: ['rueda'],
-      cuenta: 'Cada rueda de la suerte da tres vueltas gratis al día. Gira la del Gran Árbol y vean qué les toca.',
+      cuenta: 'La Rueda del Gran Árbol da tres vueltas gratis al día. Gírala y vean qué les toca.',
       pide: 'Dicen que el Gran Árbol recibe a los vecinos nuevos con una vuelta de la suerte.',
       gesto: 'focus',
       logro: '¡Nos tocó premio de bienvenida!',

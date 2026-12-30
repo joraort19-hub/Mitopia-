@@ -98,15 +98,6 @@ export function mandaAviso(datos) {
   return [cfgClasico.aviso ? 'Aviso general publicado.' : 'Aviso general retirado.'];
 }
 
-export function mandaBorraVisita(datos) {
-  const tipo = +datos.get('t');
-  almacen.set(
-    'mitopia_visitas',
-    (almacen.get('mitopia_visitas', []) || []).filter(cada => cada.t !== tipo),
-  );
-  return ['Mensaje borrado del libro de visitas.'];
-}
-
 export function pintaMando() {
   const mandoDyn = busca('#mando-dyn');
   if (mandoDyn) {

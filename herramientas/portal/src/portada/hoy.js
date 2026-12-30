@@ -185,7 +185,7 @@ export function hoyTarjetas(partida, ahora) {
         'calendario',
         'Para hoy',
         partida.diarias === 1 ? 'Te queda 1 diaria' : `Te quedan ${partida.diarias} diarias`,
-        'Regalo, ruedas y platillos: pasa antes de que acabe el día.',
+        'Regalo, rueda y platillos: pasa antes de que acabe el día.',
         'diarias.html',
       );
     }

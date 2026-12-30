@@ -32,14 +32,33 @@ def configura(argumentos) -> None:
     argumentos.add_argument('--solo-el-sitio', action='store_true', help='no cambia las herramientas')
 
 
+def del_sitio(sitio: Sitio) -> list[str]:
+    """Los archivos del sitio que llevan direcciones y se pueden reescribir."""
+    return [archivo for patron in _DEL_SITIO for archivo in sitio.archivos(patron) if archivo not in _NO_SE_TOCAN]
+
+
+def de_las_herramientas(cambio) -> int:
+    """Aplica ``cambio(texto) → texto`` a las fuentes, recursos y datos de las herramientas vigentes. Dice cuántos cambiaron."""
+    cuantos = 0
+    for ruta in _las_de_las_herramientas():
+        with open(ruta, encoding='utf-8') as archivo:
+            antes = archivo.read()
+        ahora = cambio(antes)
+        if ahora != antes:
+            cuantos += 1
+            with open(ruta, 'w', encoding='utf-8') as archivo:
+                archivo.write(ahora)
+    return cuantos
+
+
 def mudadas(sitio: Sitio) -> dict[str, str]:
     """{archivo de antes: dirección de hoy}, en orden."""
-    tabla = {}
-    for pagina, suya in dato('paginas').items():
+    tabla, paginas = {}, dato('paginas')
+    for pagina, suya in paginas.items():
         lista = suya.get('hojas') or [(clave, clave, suya['hojas_de'].replace('*', clave)) for clave in hojas.hojas_de(sitio.lee(pagina))]
-        for lugar, (clave, _, archivo) in enumerate(lista):
+        for lugar, (clave, _, archivo, *_) in enumerate(lista):
             hoy = hojas.direccion(pagina, clave, not lugar and not suya.get('sin_portada'))
-            if archivo != hoy:
+            if archivo and archivo not in paginas:
                 tabla[archivo] = hoy
     tabla.update(dato('salen'))
     return dict(sorted(tabla.items()))
@@ -74,16 +93,9 @@ def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
     tabla = mudadas(sitio)
     traduce = Traductor(tabla)
-    cuantas = sum(sitio.cambia(archivo, traduce) for patron in _DEL_SITIO for archivo in sitio.archivos(patron) if archivo not in _NO_SE_TOCAN)
+    cuantas = sum(sitio.cambia(archivo, traduce) for archivo in del_sitio(sitio))
     if not opciones.solo_el_sitio:
-        for ruta in _las_de_las_herramientas():
-            with open(ruta, encoding='utf-8') as archivo:
-                antes = archivo.read()
-            ahora = traduce(antes)
-            if ahora != antes:
-                cuantas += 1
-                with open(ruta, 'w', encoding='utf-8') as archivo:
-                    archivo.write(ahora)
+        cuantas += de_las_herramientas(traduce)
     lista = ',\n'.join('    "%s": "%s"' % par for par in tabla.items())
     sitio.escribe('direcciones.js', recurso('direcciones.js').replace('{/*mudadas*/}', '{\n%s\n  }' % lista))
     print('direcciones: %d de antes; cambiaron en %d archivos' % (len(tabla), cuantas))

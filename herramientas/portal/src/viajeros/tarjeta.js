@@ -72,7 +72,9 @@ function deUnVecino(clave) {
     propia,
     caminos: propia
       ? [{ txt: 'Cambiar mi avatar', cls: 'azul', href: 'album.html?hoja=avatares' }]
-      : [{ txt: 'Visitar su casa', cls: 'verde-b', href: `plaza.html?hoja=jugadores&u=${encodeURIComponent(clave)}` }],
+      : suPartida.tienda
+        ? [{ txt: 'Ver su tienda', cls: 'verde-b', href: `tienda.html?u=${encodeURIComponent(clave)}` }]
+        : [],
   };
 }
 

@@ -14,7 +14,8 @@ import {
 import { ponTusConteos } from './cuenta/tus-conteos.js';
 import { llenaLaPila, pintaBanco, ponLaGraficaDelBanco } from './economia/banco.js';
 import { pintaCuriosidades, ponRecuerdosEnElPasaporte } from './economia/curiosidades.js';
-import { pintaRueda, ponLosSignosDeLaRueda } from './economia/ruedas.js';
+import { pintaAmbulante } from './economia/ambulante.js';
+import { pintaRueda, ponLosSignosDeLaRueda } from './economia/rueda.js';
 import { pintaCodice } from './economia/surtido.js';
 import {
   pintaCajaFuerte,
@@ -28,7 +29,7 @@ import {
   ponElLetreroDeLaTienda,
   ponVistaPrevia,
 } from './economia/tienda-propia.js';
-import { pintaReabastecimiento, pintaTiendas } from './economia/tiendas.js';
+import { pintaTiendas } from './economia/tiendas.js';
 import { pintaClubes } from './enlinea/clubes.js';
 import { ponLaEstatuaPublica } from './enlinea/estatuas.js';
 import { atiendeALaFamilia, pintaFamilia } from './enlinea/familia.js';
@@ -73,7 +74,7 @@ import {
   animaLaPagina,
   muestraLosAvisosPendientes,
   ponAvisosYGuia,
-  ponEncargoYVendedor,
+  ponElEncargo,
   ponLuzYVitrinas,
   ponMotivosYComida,
   ponTablasYRotulos,
@@ -101,9 +102,8 @@ import { pintaJardin } from './paginas/jardin.js';
 import { pintaElResumenDelMando, pintaLaRespuestaAlToque, pintaLasVitales, pintaMando } from './paginas/mando.js';
 import { pintaLogros, pintaMisiones, pintaSabores, ponLasMisionesEnDiarias } from './paginas/misiones.js';
 import { pintaLaMochilaConFiltros, pintaMochila } from './paginas/mochila.js';
-import { pintaCalculadora, pintaElSalon, pintaLosRetratosDelSalon, pintaRecords } from './paginas/records.js';
+import { pintaElSalon, pintaLosRetratosDelSalon, pintaRecords } from './paginas/records.js';
 import { pintaLasReliquias } from './paginas/reliquias.js';
-import { pintaCasa, pintaVecinos, pintaVisitas } from './paginas/vecinos.js';
 import { pintaPortada } from './portada/portada.js';
 import { animaElSorbo, ponLaTiraDePociones } from './pociones/tira.js';
 import { ponElRetratoDeFamilia } from './viajeros/retrato-de-familia.js';
@@ -126,9 +126,8 @@ export const PAGINAS = {
   adviento: [pintaAdviento, ponLaCasitaDeAdviento],
   avatares: [pintaAvatares],
   records: [pintaRecords, pintaElSalon, pintaLosRetratosDelSalon],
-  calculadora: [pintaCalculadora],
-  reabastecimiento: [pintaReabastecimiento],
   tiendas: [pintaTiendas],
+  ambulante: [pintaAmbulante],
   tienda: [pintaTienda, ponElLetreroDeLaTienda],
   'tienda-editar': [pintaTiendaEditar, ponVistaPrevia],
   'tienda-existencias': [pintaTiendaExistencias],
@@ -147,12 +146,10 @@ export const PAGINAS = {
     ponTusConteos,
   ],
   privacidad: [ponTusConteos],
-  vecinos: [pintaVecinos],
   entrar: [pintaEntrar],
   mando: [pintaMando, pintaElResumenDelMando, pintaLasVitales, pintaLaRespuestaAlToque],
   criatura: [pintaCriatura, pintaLaVidaDelMitpet, ponLosTrucos, ponLaConvivencia, pintaElVinculo],
   donaciones: [pintaDonaciones],
-  visitas: [pintaVisitas],
   buscar: [pintaBuscar],
   pasaporte: [pintaPasaporte, ponRecuerdosEnElPasaporte, ponLaCredencial, ponInsigniasEnElPasaporte],
   cielo: [pintaCielo],
@@ -163,7 +160,6 @@ export const PAGINAS = {
   cocina: [pintaCocina, eligeLosIngredientes],
   foto: [pintaFoto, ponLaPoseSentada, ponLasVistas],
   pinata: [pintaPinata],
-  casa: [pintaCasa],
   arbol: [cuelgaLoTuyo, pintaArbol],
   mirador: [pintaMirador],
   curiosidades: [pintaCuriosidades],
@@ -192,7 +188,7 @@ export const PAGINAS = {
 export const EN_TODAS = [
   animaLaPagina,
   ambientaLaPagina,
-  ponEncargoYVendedor,
+  ponElEncargo,
   ponAvisosYGuia,
   pantallaDeArranque,
   ponMotivosYComida,

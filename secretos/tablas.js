@@ -274,7 +274,7 @@ export const LUGARES = {
   "tierra": "isla",
   "nombre": "Casitas de los vecinos",
   "enFrase": "las Casitas de los vecinos",
-  "pagina": "plaza.html?hoja=jugadores&en=isla-casitas-de-los-vecinos"
+  "pagina": "diarias.html?hoja=encargos&en=isla-casitas-de-los-vecinos"
  },
  "isla-fuente-de-los-deseos": {
   "tierra": "isla",
@@ -328,7 +328,7 @@ export const LUGARES = {
   "tierra": "aurora",
   "nombre": "Carrito de la suerte",
   "enFrase": "el Carrito de la suerte",
-  "pagina": "rueda.html?en=aurora-carrito-de-la-suerte"
+  "pagina": "tiendas.html?hoja=ambulante&en=aurora-carrito-de-la-suerte"
  },
  "aurora-chocolateria-alpina": {
   "tierra": "aurora",
@@ -520,7 +520,7 @@ export const LUGARES = {
   "tierra": "coralina",
   "nombre": "Casitas de concha",
   "enFrase": "las Casitas de concha",
-  "pagina": "plaza.html?hoja=jugadores&en=coralina-casitas-de-concha"
+  "pagina": "tesoros.html?hoja=botellas&en=coralina-casitas-de-concha"
  },
  "coralina-fonda-de-las-algas": {
   "tierra": "coralina",
@@ -544,7 +544,7 @@ export const LUGARES = {
   "tierra": "draco",
   "nombre": "Barrio de las Gárgolas",
   "enFrase": "el Barrio de las Gárgolas",
-  "pagina": "plaza.html?hoja=jugadores&en=draco-barrio-de-las-gargolas"
+  "pagina": "expediciones.html?en=draco-barrio-de-las-gargolas"
  },
  "draco-biblioteca-arcana": {
   "tierra": "draco",
@@ -580,7 +580,7 @@ export const LUGARES = {
   "tierra": "dulce",
   "nombre": "Casa Barquillo",
   "enFrase": "la Casa Barquillo",
-  "pagina": "plaza.html?hoja=jugadores&en=dulce-casa-barquillo"
+  "pagina": "album.html?hoja=sabores&en=dulce-casa-barquillo"
  },
  "dulce-castillo-de-azucar": {
   "tierra": "dulce",
@@ -616,7 +616,7 @@ export const LUGARES = {
   "tierra": "dulce",
   "nombre": "Torre Dona",
   "enFrase": "la Torre Dona",
-  "pagina": "rueda.html?en=dulce-torre-dona"
+  "pagina": "records.html?hoja=torneo&en=dulce-torre-dona"
  },
  "dulce-villa-dulce": {
   "tierra": "dulce",
