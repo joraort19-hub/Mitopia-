@@ -381,6 +381,7 @@ class Zona:
 
 
 class Lamina:
+    trazo = 1.0  # cuánto engorda la línea fina: un dibujo que entra en chico a otro conserva así el grueso de su vecino
 
     def __init__(self, ancho, alto, px, ss=2, semilla=7, origen=(0, 0)):
         """`origen` es el punto del dibujo que cae en la esquina: deja aire arriba y a la izquierda sin mover las medidas."""
@@ -408,7 +409,7 @@ class Lamina:
 
     def _marco(self, puntos, margen):
         a, b = (puntos.min(0) - self.o) * self.e - margen, (puntos.max(0) - self.o) * self.e + margen
-        x0, y0 = max(int(a[0]), 0), max(int(a[1]), 0)
+        x0, y0 = min(max(int(a[0]), 0), self.W - 1), min(max(int(a[1]), 0), self.H - 1)       # lo que cae fuera deja una zona vacía en la orilla
         x1, y1 = min(int(b[0]) + 2, self.W), min(int(b[1]) + 2, self.H)
         return x0, y0, max(x1 - x0, 1), max(y1 - y0, 1)
 
@@ -443,6 +444,7 @@ class Lamina:
         p = densa(puntos, cerrada, cada=max(1.2, 1.5 / self.e))
         n = len(p)
         w = np.interp(np.linspace(0, 1, n), np.linspace(0, 1, np.size(grueso)), np.atleast_1d(grueso)).astype(float)
+        w *= 1 + (self.trazo - 1) * np.clip((14 - w) / 7, 0, 1)
         if vivo:
             c = normales(p, cerrada)
             w *= 1 + vivo * np.clip(c @ np.array([.62, .78]) * (1 if vuelta(p) > 0 else -1), -.7, 1)
