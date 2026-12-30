@@ -2,7 +2,8 @@
 import { emblemaDe } from '../cuenta/cuentas.js';
 import { avatarElegido, dibujoDeAvatar } from '../cuenta/avatares.js';
 import { conMarco } from '../cuenta/marcos.js';
-import { cuantoFaltaHoy, experienciaQuePide } from '../cuenta/progreso.js';
+import { experienciaQuePide } from '../cuenta/progreso.js';
+import { cuantoFaltaHoy } from '../mundo/tu-dia.js';
 import { cuentaId, nombreDeCuenta, soyAdmin } from '../cuenta/sesion.js';
 import { NECESIDADES } from '../mitpet/fichas.js';
 import { imagenDe } from '../mitpet/retrato.js';
@@ -144,5 +145,5 @@ function necesidadDeLaBarra(mitpet) {
 function barraConCuenta() {
   const mitpet = mitpetActivo();
   const falta = cuantoFaltaHoy();
-  return `${avatarDeLaBarra(mitpet)}<span class="quien">${emblemaDe()}<b>${nombreQueSeToca(nombreDeCuenta, cuentaId)}</b>${soyAdmin ? ' <span class="etiq rosa">JROV</span>' : ''}<br><small>Nivel ${partida.level} <span class="nivel"><i style="width:${Math.round((partida.xp / experienciaQuePide()) * 100)}%"></i></span></small></span>${necesidadDeLaBarra(mitpet)}<span class="esp"></span><a class="campana" href="diarias.html" title="Diarias pendientes" aria-label="Diarias pendientes: ${falta}">${signo('campana', 'g')}${falta ? `<b>${falta}</b>` : ''}</a>${relojDeLaBarra()}<a class="pildora" href="banco.html" title="Tus Mitopuntos"><span class="moneda"></span>${miles(partida.coins)}</a><a class="pildora" href="mochila.html" title="Mochila" aria-label="Mochila">${signo('mochila')}</a><a class="btn gris chico" href="ajustes.html?accion=salir">Salir</a>`;
+  return `${avatarDeLaBarra(mitpet)}<span class="quien">${emblemaDe()}<b>${nombreQueSeToca(nombreDeCuenta, cuentaId)}</b>${soyAdmin ? ' <span class="etiq rosa">JROV</span>' : ''}<br><small>Nivel ${partida.level} <span class="nivel"><i style="width:${Math.round((partida.xp / experienciaQuePide()) * 100)}%"></i></span></small></span>${necesidadDeLaBarra(mitpet)}<span class="esp"></span><a class="campana" href="diarias.html" title="Tu día" aria-label="Tu día: ${falta ? `te ${falta === 1 ? 'queda' : 'quedan'} ${falta} de cinco` : 'ya hiciste las cinco'}">${signo('campana', 'g')}${falta ? `<b>${falta}</b>` : ''}</a>${relojDeLaBarra()}<a class="pildora" href="banco.html" title="Tus Mitopuntos"><span class="moneda"></span>${miles(partida.coins)}</a><a class="pildora" href="mochila.html" title="Mochila" aria-label="Mochila">${signo('mochila')}</a><a class="btn gris chico" href="ajustes.html?accion=salir">Salir</a>`;
 }

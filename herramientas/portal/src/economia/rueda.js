@@ -154,7 +154,9 @@ export function dichoDeLaRueda(lugar, monto, objeto) {
 function listaDePremios() {
   return premiosDeLaRueda().map((premio, lugar) => {
     if (lugar === PREMIO_MAYOR) return `Premio mayor: ${miles(premio)} MP`;
-    return premio ? `${miles(premio)} MP` : { [COMIDA]: 'Algo de comer', [NADA]: '¡Nada!', [PINCEL]: 'Un pincel' }[lugar];
+    return premio
+      ? `${miles(premio)} MP`
+      : { [COMIDA]: 'Algo de comer', [NADA]: '¡Nada!', [PINCEL]: 'Un pincel' }[lugar];
   });
 }
 

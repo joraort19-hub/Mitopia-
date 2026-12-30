@@ -53,7 +53,7 @@ const constelacionesConNombre = () => {
 };
 
 const PAGINAS = [
-  { nombre: 'Gran Colección', ruta: 'album.html?hoja=coleccion', revisa: cuentaConCatalogo },
+  { nombre: 'Gran Colección', ruta: 'album.html', revisa: cuentaConCatalogo },
   { nombre: 'Mundo', ruta: 'mundo.html', revisa: cuentaConCatalogo },
   { nombre: 'Plaza', ruta: 'plaza.html', revisa: cuentaConCatalogo },
   { nombre: 'Omelette', ruta: 'comedor.html?hoja=omelette', revisa: sinPedazosADescubierto },

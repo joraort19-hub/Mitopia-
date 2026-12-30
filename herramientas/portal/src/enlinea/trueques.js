@@ -1,4 +1,5 @@
 /* Trueques entre jugadores y retos de puntos. */
+import { enPausa, estaAbierto } from './en-pausa.js';
 import { refrescaLaFamilia } from './familia.js';
 import { aplicaLoDelServidor, conectaConLaNube, enPalabras, llamaAlServidor, subeLaPartida } from './nube.js';
 import { NOMBRES_DE_JUEGOS } from './torneo.js';
@@ -132,39 +133,52 @@ export function pintaTrueques() {
           cancelado: 'cancelado',
           vencido: 'venció',
         };
-        let html = `${cajaAbierta('Cómo funciona', 'ayuda', 'tq-ayuda')}<p>Un <b>trueque</b> es cambiar comida o pedazos con otro jugador: lo que ofreces se guarda en el servidor hasta que la otra persona acepta o pasa el tiempo (48 h). Si no acepta, te lo regresamos. Un <b>reto</b> es invitar a alguien a superar tu marca sin talento en un juego: si lo logra gana 5,000 MP y, si nadie lo supera en 48 h, tú ganas 2,000 MP.</p></div></div>`;
-        html += `${cajaAbierta(`Trueques para ti${rec.length ? ` (${rec.length})` : ''}`, 'regalo') + (rec.length ? `<ul class="lista239">${rec.map(cada => `<li data-id="${cada.id}"><p><b>${escapa(cada.otro)}</b> te ofrece <b>${escapa(cosasEnFrase(cada.da))}</b> a cambio de <b>${escapa(cosasEnFrase(cada.pide))}</b>${cada.nota ? ` · «${escapa(cada.nota)}»` : ''} <small>(${horasQueQuedan(cada.vence)})</small></p><p><button type="button" class="btn chico verde-b tq-si">Aceptar</button> <button type="button" class="btn chico gris tq-no">No, gracias</button></p></li>`).join('')}</ul>` : '<p class="vacio">No tienes trueques esperando respuesta.</p>')}</div></div>`;
-        if (tabla.activo && tabla.sin_trueques) {
+        const hayTrueques = estaAbierto('trueques');
+        const hayRetos = estaAbierto('retos');
+        const comoFunciona = `${cajaAbierta('Cómo funciona', 'ayuda', 'tq-ayuda')}<p>Un <b>trueque</b> es cambiar comida o pedazos con otro jugador: lo que ofreces se guarda en el servidor hasta que la otra persona acepta o pasa el tiempo (48 h). Si no acepta, te lo regresamos. Un <b>reto</b> es invitar a alguien a superar tu marca sin talento en un juego: si lo logra gana 5,000 MP y, si nadie lo supera en 48 h, tú ganas 2,000 MP.</p></div></div>`;
+        let html = hayTrueques || hayRetos ? comoFunciona : enPausa('trueques');
+        if (hayTrueques || rec.length) {
+          html += `${cajaAbierta(`Trueques para ti${rec.length ? ` (${rec.length})` : ''}`, 'regalo') + (rec.length ? `<ul class="lista239">${rec.map(cada => `<li data-id="${cada.id}"><p><b>${escapa(cada.otro)}</b> te ofrece <b>${escapa(cosasEnFrase(cada.da))}</b> a cambio de <b>${escapa(cosasEnFrase(cada.pide))}</b>${cada.nota ? ` · «${escapa(cada.nota)}»` : ''} <small>(${horasQueQuedan(cada.vence)})</small></p><p><button type="button" class="btn chico verde-b tq-si">Aceptar</button> <button type="button" class="btn chico gris tq-no">No, gracias</button></p></li>`).join('')}</ul>` : '<p class="vacio">No tienes trueques esperando respuesta.</p>')}</div></div>`;
+        }
+        if (!hayTrueques) {
+          /* en pausa no se propone nada nuevo */
+        } else if (tabla.activo && tabla.sin_trueques) {
           html += `${cajaAbierta('Proponer un trueque', 'regalo')}<p class="aviso-fam">Los trueques están apagados por la cuenta familiar.</p></div></div>`;
         } else {
           html += `${cajaAbierta('Proponer un trueque', 'regalo') + (mias.length ? `<form class="tq-form"><p><label>¿Con quién? <input class="tq-nick" maxlength="20" required placeholder="Nombre de jugador" value="${escapa(con)}"></label></p><div class="tq-lados"><fieldset><legend>Tú das</legend>${eligeComidas('tq-da', mias, inv)}</fieldset><fieldset><legend>Tú pides</legend>${eligeComidas('tq-pide', todas)}</fieldset></div><p><label>Nota (opcional): <input class="tq-nota" maxlength="80" placeholder="¡Hola! ¿Cambiamos?"></label></p><p><button class="btn verde-b" type="submit">Proponer trueque</button></p><p class="mini">Puedes tener hasta 5 trueques esperando y proponer 10 al día.</p></form>` : '<p class="vacio">No tienes comida en tu mochila para ofrecer. Consigue algo en el <a href="tiendas.html?hoja=mercado">Supermercado</a>.</p>')}</div></div>`;
         }
-        html += `${cajaAbierta('Tus trueques enviados', 'flecha') + (env.length ? `<ul class="lista239">${env.map(cada => `<li data-id="${cada.id}"><p>A <b>${escapa(cada.otro)}</b>: das <b>${escapa(cosasEnFrase(cada.da))}</b>, pides <b>${escapa(cosasEnFrase(cada.pide))}</b> <small>(${horasQueQuedan(cada.vence)})</small></p><p><button type="button" class="btn chico gris tq-cancela">Cancelar y recuperar</button></p></li>`).join('')}</ul>` : '<p class="vacio">No tienes trueques esperando.</p>') + (hist.length ? `<details><summary>Últimos trueques</summary><ul class="lista239 hist">${hist.map(cada => `<li>${cada.yo_propuse ? 'A ' : 'De '}<b>${escapa(cada.otro)}</b>: ${escapa(cosasEnFrase(cada.da))} ⇄ ${escapa(cosasEnFrase(cada.pide))} · ${est[cada.estado] || cada.estado}</li>`).join('')}</ul></details>` : '')}</div></div>`;
+        if (hayTrueques || env.length || hist.length) {
+          html += `${cajaAbierta('Tus trueques enviados', 'flecha') + (env.length ? `<ul class="lista239">${env.map(cada => `<li data-id="${cada.id}"><p>A <b>${escapa(cada.otro)}</b>: das <b>${escapa(cosasEnFrase(cada.da))}</b>, pides <b>${escapa(cosasEnFrase(cada.pide))}</b> <small>(${horasQueQuedan(cada.vence)})</small></p><p><button type="button" class="btn chico gris tq-cancela">Cancelar y recuperar</button></p></li>`).join('')}</ul>` : '<p class="vacio">No tienes trueques esperando.</p>') + (hist.length ? `<details><summary>Últimos trueques</summary><ul class="lista239 hist">${hist.map(cada => `<li>${cada.yo_propuse ? 'A ' : 'De '}<b>${escapa(cada.otro)}</b>: ${escapa(cosasEnFrase(cada.da))} ⇄ ${escapa(cosasEnFrase(cada.pide))} · ${est[cada.estado] || cada.estado}</li>`).join('')}</ul></details>` : '')}</div></div>`;
+        }
         const meRetaron = losRetos.filter(cada => !cada.yo_rete && cada.estado === 'abierto');
         const mandados = losRetos.filter(cada => cada.yo_rete && cada.estado === 'abierto');
         const parte = losRetos.filter(cada => cada.estado !== 'abierto').slice(0, 10);
-        html += `${
-          cajaAbierta('Retos', 'trofeo') +
-          (meRetaron.length
-            ? `<ul class="lista239">${meRetaron.map(cada => `<li><p><b>${escapa(cada.otro)}</b> te reta a superar <b>${miles(cada.meta)}</b> puntos en <b>${escapa(NOMBRES_DE_JUEGOS[cada.juego] || cada.juego)}</b> <small>(${horasQueQuedan(cada.vence)})</small></p><p><a class="btn chico verde-b" href="juego.html?hoja=${escapa(cada.juego)}">Jugar</a></p></li>`).join('')}</ul>`
-            : '<p class="vacio">Nadie te ha retado. ¡Reta tú a alguien!</p>') +
-          (tabla.activo && tabla.sin_retos
-            ? '<p class="aviso-fam">Los retos están apagados por la cuenta familiar.</p>'
-            : `<form class="rt-form"><p><label>Retar a <input class="rt-nick" maxlength="20" required placeholder="Nombre de jugador" value="${escapa(con)}"></label> <label>en <select class="rt-juego">${Object.keys(
-                NOMBRES_DE_JUEGOS,
-              )
-                .sort((una, otra) => NOMBRES_DE_JUEGOS[una].localeCompare(NOMBRES_DE_JUEGOS[otra]))
-                .map(clave => `<option value="${clave}">${escapa(NOMBRES_DE_JUEGOS[clave])}</option>`)
-                .join(
-                  '',
-                )}</select></label> <button class="btn verde-b" type="submit">Retar</button></p><p class="mini">La meta es tu mejor marca sin talento (de la semana o de siempre) y se supera jugando sin talento. Hasta 5 retos al día.</p></form>`) +
-          (mandados.length
-            ? `<p><b>Tus retos esperando:</b></p><ul class="lista239">${mandados.map(uno => `<li><b>${escapa(uno.otro)}</b> · ${escapa(NOMBRES_DE_JUEGOS[uno.juego] || uno.juego)} · meta ${miles(uno.meta)} <small>(${horasQueQuedan(uno.vence)})</small></li>`).join('')}</ul>`
-            : '') +
-          (parte.length
-            ? `<details><summary>Resultados</summary><ul class="lista239 hist">${parte.map(cada => `<li>${cada.yo_rete ? 'Retaste a ' : 'Te retó '}<b>${escapa(cada.otro)}</b> en ${escapa(NOMBRES_DE_JUEGOS[cada.juego] || cada.juego)}: ${cada.estado === 'ganado' ? `lo superó con ${miles(cada.logrado)}` : `la marca de ${miles(cada.meta)} resistió`}</li>`).join('')}</ul></details>`
-            : '')
-        }</div></div>`;
+        if (hayRetos || losRetos.length) {
+          html += `${
+            cajaAbierta('Retos', 'trofeo') +
+            (meRetaron.length
+              ? `<ul class="lista239">${meRetaron.map(cada => `<li><p><b>${escapa(cada.otro)}</b> te reta a superar <b>${miles(cada.meta)}</b> puntos en <b>${escapa(NOMBRES_DE_JUEGOS[cada.juego] || cada.juego)}</b> <small>(${horasQueQuedan(cada.vence)})</small></p><p><a class="btn chico verde-b" href="juego.html?hoja=${escapa(cada.juego)}">Jugar</a></p></li>`).join('')}</ul>`
+              : `<p class="vacio">Nadie te ha retado${hayRetos ? '. ¡Reta tú a alguien!' : ' todavía.'}</p>`) +
+            (!hayRetos
+              ? ''
+              : tabla.activo && tabla.sin_retos
+                ? '<p class="aviso-fam">Los retos están apagados por la cuenta familiar.</p>'
+                : `<form class="rt-form"><p><label>Retar a <input class="rt-nick" maxlength="20" required placeholder="Nombre de jugador" value="${escapa(con)}"></label> <label>en <select class="rt-juego">${Object.keys(
+                    NOMBRES_DE_JUEGOS,
+                  )
+                    .sort((una, otra) => NOMBRES_DE_JUEGOS[una].localeCompare(NOMBRES_DE_JUEGOS[otra]))
+                    .map(clave => `<option value="${clave}">${escapa(NOMBRES_DE_JUEGOS[clave])}</option>`)
+                    .join(
+                      '',
+                    )}</select></label> <button class="btn verde-b" type="submit">Retar</button></p><p class="mini">La meta es tu mejor marca sin talento (de la semana o de siempre) y se supera jugando sin talento. Hasta 5 retos al día.</p></form>`) +
+            (mandados.length
+              ? `<p><b>Tus retos esperando:</b></p><ul class="lista239">${mandados.map(uno => `<li><b>${escapa(uno.otro)}</b> · ${escapa(NOMBRES_DE_JUEGOS[uno.juego] || uno.juego)} · meta ${miles(uno.meta)} <small>(${horasQueQuedan(uno.vence)})</small></li>`).join('')}</ul>`
+              : '') +
+            (parte.length
+              ? `<details><summary>Resultados</summary><ul class="lista239 hist">${parte.map(cada => `<li>${cada.yo_rete ? 'Retaste a ' : 'Te retó '}<b>${escapa(cada.otro)}</b> en ${escapa(NOMBRES_DE_JUEGOS[cada.juego] || cada.juego)}: ${cada.estado === 'ganado' ? `lo superó con ${miles(cada.logrado)}` : `la marca de ${miles(cada.meta)} resistió`}</li>`).join('')}</ul></details>`
+              : '')
+          }</div></div>`;
+        }
         truequesDyn.innerHTML = html;
         function ocupa(boton, hace) {
           boton.disabled = true;
@@ -219,7 +233,6 @@ export function pintaTrueques() {
         const cercano = tqForm && busca('.tq-nota', tqForm).closest('p');
         if (tqForm) {
           ctx.n.respeta('silencio', cercano, [cercano], 'Los trueques sí se pueden proponer, sin nota.');
-          ctx.n.respeta('trueques', tqForm, [tqForm], 'Los que ya están esperando no se pierden.');
           ctx.n.respeta('congelado', tqForm, [tqForm], '');
         }
         if (tqForm) {

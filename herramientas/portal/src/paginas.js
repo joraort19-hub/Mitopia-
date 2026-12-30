@@ -53,7 +53,7 @@ import {
 } from './mitpet/fichas.js';
 import { ponLosTrucos } from './mitpet/retrato.js';
 import { pintaElVinculo } from './mitpet/vinculo.js';
-import { pintaColeccion } from './mundo/coleccion.js';
+import { pintaAlbum } from './mundo/coleccion.js';
 import { pintaEncargos } from './mundo/encargos.js';
 import { pintaHallazgos } from './mundo/hallazgos.js';
 import { cuelgaLoTuyo } from './mundo/arbol-por-dentro.js';
@@ -79,7 +79,6 @@ import {
   ponMotivosYComida,
   ponTablasYRotulos,
 } from './nucleo/pasos.js';
-import { pintaAlbum } from './paginas/album.js';
 import { pintaBiblioteca } from './paginas/biblioteca.js';
 import { pintaCielo } from './paginas/cielo.js';
 import { eligeLosIngredientes, pintaCocina } from './paginas/cocina.js';
@@ -95,12 +94,14 @@ import {
   pintaRegalo,
   ponLaCasitaDeAdviento,
 } from './paginas/diarias.js';
+import { pintaCuaderno } from './paginas/cuaderno.js';
 import { pintaColorear, pintaFondos, pintaFoto, ponLaPoseSentada, ponLasVistas } from './paginas/foto.js';
 import { ponInsigniasEnElPasaporte, ponInsigniasEnLogros, ponInsigniasEnMisiones } from './paginas/insignias.js';
+import { pintaEstampas } from './paginas/estampas.js';
 import { pintaInstalar } from './paginas/instalar.js';
 import { pintaJardin } from './paginas/jardin.js';
 import { pintaElResumenDelMando, pintaLaRespuestaAlToque, pintaLasVitales, pintaMando } from './paginas/mando.js';
-import { pintaLogros, pintaMisiones, pintaSabores, ponLasMisionesEnDiarias } from './paginas/misiones.js';
+import { pintaLogros, pintaMisiones, pintaSabores } from './paginas/misiones.js';
 import { pintaLaMochilaConFiltros, pintaMochila } from './paginas/mochila.js';
 import { pintaElSalon, pintaLosRetratosDelSalon, pintaRecords } from './paginas/records.js';
 import { pintaLasReliquias } from './paginas/reliquias.js';
@@ -119,7 +120,7 @@ export const PAGINAS = {
   juegos: [pintaJuegos],
   aventura: [pintaAventura],
   juego: [pintaJuego],
-  diarias: [pintaDiarias, ponLasMisionesEnDiarias],
+  diarias: [pintaDiarias],
   rueda: [pintaRueda, ponLosSignosDeLaRueda],
   comedor: [pintaComedor],
   platillo: [pintaPlatillo, pintaLasMordidas],
@@ -155,7 +156,9 @@ export const PAGINAS = {
   cielo: [pintaCielo],
   isla: [ponElSecretoDelDia, pintaElDiaEnElCentro, ponElMapaDelTesoro, acercaElCentro],
   especies: [anotaLaEspecieVista],
-  album: [pintaAlbum],
+  album: [pintaAlbum, ponLaEstatuaPublica],
+  estampas: [pintaEstampas],
+  cuaderno: [pintaCuaderno],
   jardin: [pintaJardin],
   cocina: [pintaCocina, eligeLosIngredientes],
   foto: [pintaFoto, ponLaPoseSentada, ponLasVistas],
@@ -178,7 +181,6 @@ export const PAGINAS = {
   trueques: [pintaTrueques],
   familia: [pintaFamilia],
   misterio: [pintaMisterio, pintaLasReliquias],
-  coleccion: [pintaColeccion, ponLaEstatuaPublica],
   mundo: [pintaMundo],
   clubes: [pintaClubes],
   instalar: [pintaInstalar],

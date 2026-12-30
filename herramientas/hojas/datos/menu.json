@@ -9,7 +9,7 @@
    ["rueda.html", "rueda", "Rueda del Gran Árbol"],
    ["comedor.html", "comida", "Comedor de los Gigantes"],
    ["donaciones.html", "corazon", "Árbol de donaciones"],
-   ["diarias.html?hoja=adviento", "casa", "Calendario de adviento", {"mes": 12}]
+   ["diarias.html?hoja=adviento", "casa", "Calendario de adviento", {"cuando": "adviento"}]
   ]},
   {"titulo": "Qué pasa hoy", "icono": "periodico", "enlaces": [
    ["noticias.html", "periodico", "El Heraldo"],

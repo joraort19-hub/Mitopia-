@@ -4,11 +4,11 @@ import { busca, escapa } from '../nucleo/dom.js';
 import { conLugar, paginaDeTierra, TIERRAS, vistaDeTierra } from '../nucleo/pagina.js';
 import { partida } from '../partida/partida.js';
 
-export function pintaAlbum() {
-  const albumDyn = busca('#album-dyn');
-  if (albumDyn) {
+export function pintaEstampas() {
+  const estampasDyn = busca('#estampas-dyn');
+  if (estampasDyn) {
     if (!cuentaId) {
-      MITOPIA_ESTADO.faltaCuenta(albumDyn, 'ver tu álbum');
+      MITOPIA_ESTADO.faltaCuenta(estampasDyn, 'ver tus estampas');
       return;
     }
     const estampas = partida.clasico.estampas || {};
@@ -17,7 +17,7 @@ export function pintaAlbum() {
     claves.forEach(clave => {
       cuenta += (estampas[clave] || []).length;
     });
-    albumDyn.innerHTML = `<p class="centro">Tienes <b>${cuenta}</b> de ${claves.length * 4} estampas. Cada día que visitas una tierra encuentras una estampa nueva de ella.</p>${claves
+    estampasDyn.innerHTML = `<p class="centro">Tienes <b>${cuenta}</b> de ${claves.length * 4} estampas. Cada día que visitas una tierra encuentras una estampa nueva de ella.</p>${claves
       .map(clave => {
         const estampa = estampas[clave] || [];
         return `<div class="hoja-album"><h3><a href="${paginaDeTierra(clave)}">${escapa(TIERRAS[clave])}</a> <small>${estampa.length}/4</small></h3><div class="estampas">${[

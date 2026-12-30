@@ -19,7 +19,7 @@ const METAS = {
   estampas: {
     dice: meta => `Pega ${meta} estampas en tu álbum`,
     lleva: () => cuantasEstampas(),
-    pagina: 'album.html',
+    pagina: 'album.html?hoja=estampas',
   },
   diario: {
     dice: meta => `Llena ${meta} días de tu diario`,
@@ -101,6 +101,9 @@ export function avatarPorId(id) {
 /* Los de bienvenida son de todas las cuentas; los demás se anotan en clasico.logros el día en que se ganan. */
 const esDeBienvenida = avatar => avatar.tierra === 'bienvenida';
 const loTiene = avatar => !!cuentaId && (esDeBienvenida(avatar) || !!partida.clasico.logros[avatar.id]);
+
+/** Cuántos tienes y cuántos hay, para el Álbum. */
+export const cuantosAvatares = () => [todosLosAvatares().filter(loTiene).length, todosLosAvatares().length];
 
 function yaLoGano(avatar) {
   const avance = partida.clasico;

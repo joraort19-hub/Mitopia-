@@ -102,7 +102,7 @@ test('las páginas del mundo se dibujan completas con una partida que tiene de t
   const paginas = [
     'mundo.html',
     'cuaderno.html?hoja=hallazgos',
-    'album.html?hoja=coleccion',
+    'album.html',
     'criatura.html',
     'expediciones.html',
     'tiendas.html?hoja=curiosidades&en=coralina-baul-de-las-mareas&ver=rec',

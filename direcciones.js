@@ -40,7 +40,7 @@
     "carta.html": "acerca.html?hoja=carta",
     "casa.html": "plaza.html?hoja=jugadores",
     "clubes.html": "plaza.html?hoja=clubes",
-    "coleccion.html": "album.html?hoja=coleccion",
+    "coleccion.html": "album.html",
     "colorear.html": "foto.html?hoja=colorear",
     "consulta.html": "pociones.html?hoja=consulta",
     "cuarto.html": "tesoros.html",

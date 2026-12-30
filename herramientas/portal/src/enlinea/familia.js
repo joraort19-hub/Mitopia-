@@ -1,6 +1,7 @@
 /* La cuenta familiar: el PIN del adulto y el reloj de cuánto se juega al día. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { conectaConLaNube, enPalabras, llamaAlServidor, tieneSesion } from './nube.js';
+import { giraSiLoPidio } from '../economia/rueda-que-gira.js';
 import { alineaLasVueltas } from './rueda.js';
 import { cajaAbierta } from './trueques.js';
 import { avisaYa } from '../nucleo/avisos.js';

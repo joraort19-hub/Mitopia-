@@ -94,11 +94,7 @@ function ensenaElPremio({ lugar, objeto, mp, texto }) {
     titulo: TITULOS[lugar] || '¡Premio!',
     icono: pieza ? undefined : dibujoDelPremio(lugar, mp),
     pieza: pieza || undefined,
-    nombre: pieza
-      ? DATOS[bolsa][objeto][0]
-      : lugar === NADA
-        ? 'Mañana tendrás más suerte'
-        : `${miles(mp)} Mitopuntos`,
+    nombre: pieza ? DATOS[bolsa][objeto][0] : lugar === NADA ? 'Mañana tendrás más suerte' : `${miles(mp)} Mitopuntos`,
     texto,
     botones,
   });

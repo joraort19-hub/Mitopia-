@@ -1,4 +1,5 @@
 /* El torneo de la semana y la meta de la comunidad. */
+import { estaAbierto } from './en-pausa.js';
 import { aplicaLoDelServidor, conectaConLaNube, enPalabras, llamaAlServidor, subeLaPartida } from './nube.js';
 import { cajaAbierta } from './trueques.js';
 import { copaDelLugar, corona } from '../mundo/copas.js';
@@ -94,7 +95,9 @@ export function pintaTorneo() {
         const tope = marcas.meta > 0 ? Math.min(100, Math.round((marcas.avance * 100) / marcas.meta)) : 0;
         const cumple = marcas.avance >= marcas.meta;
         const meta = METAS_DE_LA_COMUNIDAD[marcas.tipo] || [marcas.tipo, ''];
-        const renglones = `${cajaAbierta('Meta de la comunidad', 'personas', 'meta239')}<p><b>${escapa(meta[0])}</b>: entre todos, <b>${miles(marcas.meta)}</b> esta semana. Para sumar, ${escapa(meta[1])}.</p><div class="barra239" role="progressbar" aria-valuemin="0" aria-valuemax="${marcas.meta}" aria-valuenow="${marcas.avance}"><i style="width:${tope}%"></i><span>${miles(marcas.avance)} / ${miles(marcas.meta)}</span></div><p>${marcas.gente} jugadores han aportado${marcas.mio > 0 ? `; tú llevas <b>${marcas.mio}</b>` : ''}. Premio para cada quien que aporte: <b>${miles(marcas.premio)} MP</b>.</p>${cumple && marcas.mio > 0 && !marcas.cobrado ? `<p><button type="button" class="btn grande verde-b meta-cobra">¡Lo logramos! Cobrar ${miles(marcas.premio)} MP</button></p>` : cumple && marcas.cobrado ? '<p class="verde">¡Lo logramos y ya cobraste tu premio!</p>' : cumple ? '<p class="mini">¡La comunidad lo logró! Aporta una vez esta semana para recibir el premio.</p>' : ''}</div></div>`;
+        /* en pausa solo sale si ya hay un premio tuyo por cobrar */
+        const porCobrar = cumple && marcas.mio > 0 && !marcas.cobrado;
+        const laMeta = `${cajaAbierta('Meta de la comunidad', 'personas', 'meta239')}<p><b>${escapa(meta[0])}</b>: entre todos, <b>${miles(marcas.meta)}</b> esta semana. Para sumar, ${escapa(meta[1])}.</p><div class="barra239" role="progressbar" aria-valuemin="0" aria-valuemax="${marcas.meta}" aria-valuenow="${marcas.avance}"><i style="width:${tope}%"></i><span>${miles(marcas.avance)} / ${miles(marcas.meta)}</span></div><p>${marcas.gente} jugadores han aportado${marcas.mio > 0 ? `; tú llevas <b>${marcas.mio}</b>` : ''}. Premio para cada quien que aporte: <b>${miles(marcas.premio)} MP</b>.</p>${porCobrar ? `<p><button type="button" class="btn grande verde-b meta-cobra">¡Lo logramos! Cobrar ${miles(marcas.premio)} MP</button></p>` : cumple && marcas.cobrado ? '<p class="verde">¡Lo logramos y ya cobraste tu premio!</p>' : cumple ? '<p class="mini">¡La comunidad lo logró! Aporta una vez esta semana para recibir el premio.</p>' : ''}</div></div>`;
         const tablas = `${cajaAbierta('Tablas de la semana', 'calendario')}<p><label>Juego: <select class="sel239">${Object.keys(
           NOMBRES_DE_JUEGOS,
         )
@@ -106,7 +109,7 @@ export function pintaTorneo() {
           .join(
             '',
           )}</select></label> <label>Tabla: <select class="cat259"><option value="">Sin talento</option><option value="1">Con talento</option></select></label></p><div class="ts239"></div><p class="mini">Se reinician cada lunes. Tu récord de siempre sigue en el <a href="records.html">Salón de la fama</a>.</p></div></div>`;
-        torneoDyn.innerHTML = html + renglones + trozo + tablas;
+        torneoDyn.innerHTML = html + (estaAbierto('metas') || porCobrar ? laMeta : '') + trozo + tablas;
         const sel = busca('.sel239', torneoDyn);
         const cat = busca('.cat259', torneoDyn);
         const out = busca('.ts239', torneoDyn);

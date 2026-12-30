@@ -1,14 +1,12 @@
 /* Detalles de todas las páginas: globos con explicación, «me gusta», contadores que suben, tablas que se deslizan, el
    puente con la app y lo que mide cuánto tardan en cargar y en responder. */
-import { cuantoFaltaHoy } from '../cuenta/progreso.js';
+import { cuantoFaltaHoy } from '../mundo/tu-dia.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { claveDeRetrato, mascotaDePapel, retrato } from '../mitpet/retrato.js';
 import { almacen } from '../nucleo/almacen.js';
-import { avisoDeLaPagina, versionNueva } from '../nucleo/avisos.js';
-import { marcaElPase } from '../nucleo/direccion.js';
+import { versionNueva } from '../nucleo/avisos.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
-import { azarDe } from '../nucleo/numeros.js';
-import { consulta, cuerpo, DATOS, enEstaPagina, PAGINA, QUIETO } from '../nucleo/pagina.js';
+import { consulta, cuerpo, DATOS, PAGINA, QUIETO } from '../nucleo/pagina.js';
 import { icono } from '../partida/objetos.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
 

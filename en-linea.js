@@ -478,7 +478,7 @@
     return preguntando;
   }
   function ponElMundo() {
-    ponElTema(); revisaLosLetreros();
+    ponElTema(); MUNDO.marca(); revisaLosLetreros();
     if (MUNDO.hayQueVer() && !document.querySelector('script[src="mundo.js"]')) {
       var s = document.createElement("script"); s.src = "mundo.js"; document.head.appendChild(s);
     }
@@ -496,9 +496,10 @@
      `respeta(que, lugar, controles, mientras)`: mientras `que` esté en pausa, un letrero antes de `lugar` dice por qué y
      termina con `mientras`, lo que sí se puede hacer; los `controles` se quedan quietos. `que` es "silencio" (nadie
      escribe), "congelado" (la partida de quien mira está en revisión) o un interruptor del Centro de mando: "plaza",
-     "trueques", "regalos", "registro" o "juego:<id>". A quien administra no lo detiene nada. */
+     "trueques", "retos", "clubes", "regalos", "registro" o "juego:<id>". A quien administra no lo detiene nada. */
   var EN_PAUSA = {
-    plaza: "La Plaza está cerrada por ahora.", trueques: "Los trueques están en pausa por ahora.", regalos: "Los regalos están en pausa por ahora.",
+    plaza: "La Plaza está cerrada por ahora.", trueques: "Los trueques abren cuando haya más gente en Mitopía.", regalos: "Los regalos están en pausa por ahora.",
+    clubes: "Los clubes abren cuando haya más gente en Mitopía.", retos: "Los retos abren cuando haya más gente en Mitopía.",
     registro: "Por ahora no se pueden crear cuentas nuevas.", juego: "Este juego está cerrado por ahora.",
     congelado: "Tu partida está en revisión: puedes seguir jugando, pero por ahora no puedes regalar, hacer trueques ni lanzar botellas."
   };

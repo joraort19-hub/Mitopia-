@@ -7,7 +7,7 @@
   {"titulo": "Tus Mitpets", "paginas": ["criaturas.html", "criatura.html", "adoptar.html", "especies.html", "fuente.html", "foto.html"]},
   {"titulo": "Cada día", "paginas": ["diarias.html", "diarias.html?hoja=misiones", "diarias.html?hoja=encargos", "diarias.html?hoja=regalo", "rueda.html", "diarias.html?hoja=pinata", "diarias.html?hoja=adviento", "mundo.html?hoja=calendario"]},
   {"titulo": "Comida gigante", "paginas": ["comedor.html", "comedor.html?hoja=omelette", "comedor.html?hoja=gelatina", "comedor.html?hoja=sopa", "comedor.html?hoja=pan"]},
-  {"titulo": "Mochila y colecciones", "paginas": ["mochila.html", "album.html?hoja=coleccion", "album.html", "album.html?hoja=galeria", "album.html?hoja=avatares", "album.html?hoja=logros", "album.html?hoja=pasaporte", "album.html?hoja=sabores", "cuaderno.html?hoja=hallazgos", "cuaderno.html?hoja=secretos"]},
+  {"titulo": "Mochila y colecciones", "paginas": ["mochila.html", "album.html", "album.html", "album.html?hoja=galeria", "album.html?hoja=avatares", "album.html?hoja=logros", "album.html?hoja=pasaporte", "album.html?hoja=sabores", "cuaderno.html?hoja=hallazgos", "cuaderno.html?hoja=secretos"]},
   {"titulo": "Expediciones y tesoros", "paginas": ["expediciones.html", "expediciones.html?hoja=flota", "tesoros.html", "tesoros.html?hoja=prestamos", "tesoros.html?hoja=orquesta", "album.html?hoja=resonancias", "duelo.html", "tesoros.html?hoja=botellas"]},
   {"titulo": "La Copa del Gran Árbol", "paginas": ["copa.html?hoja=estadio", "copa.html", "copa.html?hoja=estelar", "copa.html?hoja=los-diez", "copa.html?hoja=campeones"]},
   {"titulo": "Pociones", "paginas": ["pociones.html", "album.html?hoja=pocionario", "pociones.html?hoja=botiquin", "pociones.html?hoja=consulta"]},

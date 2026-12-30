@@ -9,7 +9,7 @@ import { vacio } from '../mitpet/fichas.js';
 import { almacen } from '../nucleo/almacen.js';
 import { marcaElPase } from '../nucleo/direccion.js';
 import { lanzaConfeti } from '../nucleo/confeti.js';
-import { busca, escapa, signo, todos } from '../nucleo/dom.js';
+import { barraDeAvance, busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { azarDe, enteroAlAzar, miles, unoDe } from '../nucleo/numeros.js';
 import { consulta, CUAL, DATOS, enEstaPagina, nombresDeTierras, sinMovimiento } from '../nucleo/pagina.js';
 import { claveDelDia, MES } from '../nucleo/tiempo.js';
@@ -29,9 +29,10 @@ import {
   todoLoQueTiene,
 } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
-import { diariaDeLaTrenza } from '../mundo/trenza.js';
+import { lasCincoDeHoy, yaRompisteLaPinata } from '../mundo/tu-dia.js';
 import { diariaDeLaBotica } from '../pociones/en-el-mundo.js';
 import { loQueTarda } from './jardin-piezas.js';
+import { misionesDeHoy } from './misiones.js';
 import { sonido } from '../sonido/efectos.js';
 
 export function pedazosDeHoy() {
@@ -223,84 +224,71 @@ export function pintaRegalo() {
   }
 }
 
+/* Lo demás de cada día, por gusto: [página, nombre, icono, ¿ya está?, detalle]. Nada de esto cuenta como pendiente. */
+function loDemasDeHoy() {
+  const avance = partida.clasico;
+  const hoy = claveDelDia();
+  const cumplidas = misionesDeHoy().filter(({ hecha }) => hecha).length;
+  const tomados = (avance.donTomadas[hoy] || {}).n | 0;
+  const vueltas = quedanVueltas();
+  const deLaTienda = partida.tienda && partida.tienda.caja > 0;
+  return [
+    [
+      'diarias.html?hoja=misiones',
+      'Las tres misiones del día',
+      'estrella',
+      cumplidas > 2,
+      `${cumplidas} de 3 y un cofre`,
+    ],
+    ajustesDelSitio().regalo && ['diarias.html?hoja=regalo', 'El regalo de Monedita', 'regalo', avance.regalo === hoy],
+    [
+      'rueda.html',
+      'La Rueda del Gran Árbol',
+      'rueda',
+      vueltas < 1,
+      `${vueltas} ${vueltas === 1 ? 'vuelta' : 'vueltas'}`,
+    ],
+    ['diarias.html?hoja=pinata', 'La piñata del día', 'estrella', yaRompisteLaPinata()],
+    ['comedor.html', 'El Comedor de los Gigantes', 'plato', pedazosDeHoy() >= 4, `${pedazosDeHoy()} de 4 pedazos`],
+    ['donaciones.html', 'El Árbol de donaciones', 'corazon', tomados >= 5, `${tomados} de 5 regalos`],
+    partida.banco.boveda >= 10000 && [
+      'banco.html',
+      'Los intereses del banco',
+      'banco',
+      partida.banco.interesClasico === hoy,
+    ],
+    deLaTienda && ['tienda.html?hoja=caja', 'La caja de tu tienda', 'bolsa', false, `${miles(partida.tienda.caja)} MP`],
+    medidor().diaria(),
+    diariaDeLaBotica(),
+    hayBazar() && ['tiendas.html?hoja=bazar', 'El Bazar de Kiko', 'carpa', false, 'Abre hoy'],
+  ].filter(Boolean);
+}
+
+function unaDeLasCinco({ que, texto, detalle, icono, pagina, hecha }) {
+  const boton = hecha ? '<span class="etiq">✔ Hecho</span>' : `<a class="btn chico" href="${pagina}">Ir</a>`;
+  return `<li class="mision236${hecha ? ' hecha' : ''}"><span class="m236-ic">${signo(icono)}</span><div class="m236-tx"><small>${que}</small><b>${escapa(texto)}</b>${hecha ? '' : `<small>${escapa(detalle)}</small>`}</div><span class="m236-acc">${boton}</span></li>`;
+}
+
 export function pintaDiarias() {
-  const diariasDyn = busca('#diarias-dyn');
-  if (diariasDyn) {
-    if (!cuentaId) {
-      MITOPIA_ESTADO.faltaCuenta(diariasDyn, 'ver tus diarias');
-      return;
-    }
-    const avance = partida.clasico;
-    const hoy = claveDelDia();
-    const fecha = new Date();
-    const cuantos = Object.keys(avance.explora[hoy] || {}).length;
-    const lista = [
-      ['diarias.html?hoja=regalo', 'Regalo diario', 'regalo', avance.regalo === hoy],
-      ['rueda.html', 'Rueda del Gran Árbol (3 vueltas)', 'estrella', vueltasDeHoy('arbol') >= VUELTAS_AL_DIA],
-      [
-        'records.html?hoja=torneo&en=dulce-torre-dona',
-        'Rueda de la Torre Dona (3 vueltas)',
-        'estrella',
-        vueltasDeHoy('dulce') >= VUELTAS_AL_DIA,
-      ],
-      [
-        'tiendas.html?hoja=ambulante&en=aurora-carrito-de-la-suerte',
-        'Rueda del Carrito de la suerte (3 vueltas)',
-        'estrella',
-        vueltasDeHoy('aurora') >= VUELTAS_AL_DIA,
-      ],
-      [
-        'comedor.html',
-        'Comedor de los Gigantes',
-        'corazon',
-        pedazosDeHoy() >= 4,
-        `${pedazosDeHoy()}/4 platillos gigantes`,
-      ],
-      [
-        'banco.html',
-        'Intereses del banco',
-        'banco',
-        partida.banco.interesClasico === hoy,
-        partida.banco.boveda < 10000 ? 'necesitas 10,000 MP en la bóveda' : '',
-      ],
-      [
-        'diarias.html?hoja=adviento',
-        'Calendario de adviento',
-        'regalo',
-        !!avance.adviento[fecha.getDate()],
-        fecha.getMonth() !== 11 || fecha.getDate() > 24 ? 'solo del 1 al 24 de diciembre' : '',
-      ],
-      [
-        'donaciones.html',
-        'Árbol de donaciones',
-        'corazon',
-        ((avance.donTomadas[hoy] || {}).n | 0) >= 5,
-        `${(avance.donTomadas[hoy] || {}).n | 0}/5 tomados`,
-      ],
-      medidor().diaria(),
-      diariaDeLaBotica(),
-      diariaDeLaTrenza(),
-      ['mapa.html', 'Visitar las tierras', 'mapa', false, `${cuantos} lugares revisados hoy`],
-      ['tiendas.html?hoja=bazar', 'Bazar de Kiko', 'carpa', !hayBazar(), hayBazar() ? '¡abierto hoy!' : 'cerrado hoy'],
-      [
-        'criatura.html',
-        'Cuidar a tus Mitpets',
-        'huella',
-        ((avance.cuidados[hoy] || {}).n | 0) >= 15,
-        `${(avance.cuidados[hoy] || {}).n | 0}/15 cuidados con experiencia`,
-      ],
-    ];
-    if (partida.tienda) {
-      lista.push([
-        'tienda.html?hoja=caja',
-        'Caja de tu tienda',
-        'bolsa',
-        !(partida.tienda.caja > 0),
-        partida.tienda.caja > 0 ? `${miles(partida.tienda.caja)} MP por recoger` : 'vacía',
-      ]);
-    }
-    diariasDyn.innerHTML = `<table class="tabla"><tr><th></th><th>Diaria</th><th>Estado</th></tr>${lista.map(uno => `<tr><td class="c"><i class="ic ic-${uno[2]}" aria-hidden="true"></i></td><td><a href="${uno[0]}">${escapa(uno[1])}</a>${uno[4] ? `<br><small class="nota">${escapa(uno[4])}</small>` : ''}</td><td class="c">${uno[3] ? '<span class="etiq">✔ Hecho</span>' : '<span class="etiq rosa">Pendiente</span>'}</td></tr>`).join('')}</table>`;
+  const hueco = busca('#diarias-dyn');
+  if (!hueco) return;
+  if (!cuentaId) {
+    MITOPIA_ESTADO.faltaCuenta(hueco, 'ver tu día');
+    return;
   }
+  const cinco = lasCincoDeHoy();
+  const hechas = cinco.filter(({ hecha }) => hecha).length;
+  const dice =
+    hechas === cinco.length
+      ? '<b>¡Día completo!</b> Ya hiciste las cinco. Lo que quieras hacer ahora es por gusto.'
+      : `Cinco cosas y unos diez minutos. Llevas <b>${hechas} de ${cinco.length}</b>.`;
+  hueco.innerHTML = `<p class="centro">${dice}</p>${barraDeAvance(hechas, cinco.length)}<ol class="mis236 tu-dia">${cinco.map(unaDeLasCinco).join('')}</ol>
+<details class="caja lo-demas"><summary>Si te quedas otro rato</summary><div class="in"><p>Esto también cambia cada día. Hazlo cuando se te antoje: si hoy no pasas, no pierdes nada de lo tuyo.</p><ul>${loDemasDeHoy()
+    .map(
+      ([pagina, nombre, icono, hecho, detalle]) =>
+        `<li><a href="${pagina}">${signo(icono)}<span><b>${escapa(nombre)}</b>${hecho ? '<small>Ya lo hiciste hoy</small>' : detalle ? `<small>${escapa(detalle)}</small>` : ''}</span></a></li>`,
+    )
+    .join('')}</ul></div></details>`;
 }
 
 export function pintaComedor() {
@@ -579,7 +567,7 @@ export function pintaPinata() {
     MITOPIA_ESTADO.faltaCuenta(pinataDyn, 'romper la piñata');
     return;
   }
-  const rota = !!(partida.clasico.premios[claveDelDia()] || {}).pinata;
+  const rota = yaRompisteLaPinata();
   const epoca = epocaDeHoy();
   const enElPatio = epoca === 'pinata';
   const picos = '<i></i>'.repeat(GOLPES);

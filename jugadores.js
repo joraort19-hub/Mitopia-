@@ -168,11 +168,14 @@
     }
     carga();
   }
-  /* (v23.9) trueques y retos con este jugador */
+  /* (v23.9) trueques y retos con este jugador; en pausa no se ofrecen (v32.0) */
   function trueque239(p) {
-    var g = caja("Trueque o reto con " + p.nick), q = "plaza.html?hoja=trueques&nick=" + encodeURIComponent(p.nick);
-    var t = el("a", "btn verde-b", "Proponer un trueque"); t.href = q; var r = el("a", "btn", "Retarle en un juego"); r.href = q + "#retos";
-    var f = el("p"); f.appendChild(t); f.appendChild(document.createTextNode(" ")); f.appendChild(r); g.appendChild(f);
+    var q = "plaza.html?hoja=trueques&nick=" + encodeURIComponent(p.nick);
+    var hay = [["trueques", "Proponer un trueque", q], ["retos", "Retarle en un juego", q + "#retos"]].filter(function (x) { return !window.MITOPIA_MUNDO.cerrado(x[0]); });
+    if (!hay.length) return;
+    var g = caja("Para hacer con " + p.nick), f = el("p", "fila");
+    hay.forEach(function (x, i) { var a = el("a", i ? "btn" : "btn verde-b", x[1]); a.href = x[2]; f.appendChild(a); });
+    g.appendChild(f);
   }
   function regalar(C, YO, p) {
     var g = caja("Enviar un regalo a " + p.nick), L = N.local(), d = window.MITOPIA_CLASICA.lee(L.uid) || {}, inv = d.inv || {};

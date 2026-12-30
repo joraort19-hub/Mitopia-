@@ -15,6 +15,8 @@ export const TITULOS_DE_LA_BOTICA = [
 ];
 
 /* Son funciones con nombre, y no flechas, porque la tabla de logros las usa mientras los módulos todavía se cargan. */
+export const POCIONES_QUE_HAY = 50;
+
 export function pocionesDescubiertas() {
   return Object.keys(loGuardado().recetas || {}).length;
 }
@@ -35,8 +37,6 @@ function vecinosAtendidos() {
   const { d, l = [] } = loGuardado().consulta || {};
   return d === claveDelDia() ? l.filter(({ ok }) => ok !== undefined).length : 0;
 }
-
-export const faltaLaConsulta = () => hayConsulta() && vecinosAtendidos() < PACIENTES_AL_DIA;
 
 /** Su renglón en las Diarias: la consulta o, mientras no se pueda atender, descubrir una poción. */
 export function diariaDeLaBotica() {

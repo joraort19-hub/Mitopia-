@@ -5,7 +5,8 @@ un módulo arma con una clave (`juego-${clave}.html`). Las listas de qué cambia
 
 Además deja, para quien llegue con una dirección de antes, la tabla de ``direcciones.js`` (la usan sw.js y 404.html).
 
-Se corre después de ``junta`` y se puede correr varias veces: una dirección de hoy no cambia.
+Borra también las páginas que se quitan (``datos/salen.json``). Se corre después de ``junta`` y se puede correr varias veces: una
+dirección de hoy no cambia.
 """
 import glob
 import os
@@ -91,6 +92,9 @@ def _las_de_las_herramientas() -> list[str]:
 
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
+    for archivo in dato('salen'):
+        if sitio.existe(archivo):
+            sitio.borra(archivo)
     tabla = mudadas(sitio)
     traduce = Traductor(tabla)
     cuantas = sum(sitio.cambia(archivo, traduce) for archivo in del_sitio(sitio))

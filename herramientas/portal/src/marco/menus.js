@@ -29,7 +29,8 @@ export function ponLasMigas() {
   }
 }
 
-/* Menús desplegables del listón (Ayuda, Eventos, Lugares, Criaturas, Juegos, Tiendas, Comunidad, Mi cuenta).
+/* Menús desplegables del listón (Hoy, Lugares, Mitpets, Juegos, Tiendas, Colecciones, Comunidad y Ayuda; los arma
+   herramientas/hojas con datos/menu.json).
    Un toque o un clic en el botón abre su panel y lo deja abierto; el siguiente toque elige una opción. Se cierra
    con el mismo botón, con la tecla Escape, al tocar fuera o al llevar el foco a otra parte. Al tocar, el panel
    nunca se abre por «pasar encima»: así no aparece bajo el dedo ni se elige una opción sin querer.
@@ -188,17 +189,6 @@ export function pestanasDeAbajo(hayCuenta) {
 function menuCompleto(tira, boton, hayCuenta) {
   const HOJA = 'menu-total'; /* id de la hoja */
   const ABIERTO = 'menu-completo'; /* clase de <html> mientras está abierta: la página de atrás no se desliza */
-  const ICONOS = {
-    Ayuda: 'ayuda',
-    Eventos: 'calendario',
-    Lugares: 'mapa',
-    Mitpets: 'huella',
-    Juegos: 'control',
-    Tiendas: 'tienda',
-    Comunidad: 'personas',
-    'Mi cuenta': 'engrane',
-  };
-  const ICONO_SI_NO_HAY = 'estrella';
   const raiz = document.documentElement;
   function hoja() {
     return document.getElementById(HOJA);
@@ -208,8 +198,8 @@ function menuCompleto(tira, boton, hayCuenta) {
     const paneles = todos(':scope > div > .mega', tira);
     return paneles
       .map((panel, indice) => {
-        const nombre = nombres[indice] ? nombres[indice].textContent.trim() : '';
-        return `<details class="menu-seccion" name="menu-seccion"><summary>${signo(ICONOS[nombre] || ICONO_SI_NO_HAY, 'g')}${escapa(nombre)}</summary><div class="panel">${panel.innerHTML}</div></details>`;
+        const { textContent, dataset } = nombres[indice];
+        return `<details class="menu-seccion" name="menu-seccion"><summary>${signo(dataset.icono, 'g')}${escapa(textContent)}</summary><div class="panel">${panel.innerHTML}</div></details>`;
       })
       .join('');
   }

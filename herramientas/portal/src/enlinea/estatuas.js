@@ -42,7 +42,7 @@ export function estatuasDeLaPlaza() {
         }
         interior.insertAdjacentHTML(
           'afterend',
-          `${caja('Estatuas de la Plaza', 'trofeo', 'estatuas241') + (lista.length ? `<p class="mini">Cada estatua es de alguien que llegó al bronce de su <a href="album.html?hoja=coleccion">Gran Colección</a>. Toca una para ver su perfil.</p><div class="ests241">${lista.map(uno => figuraDeEstatua(uno, uno.id === ctx.yo.id)).join('')}</div>` : '<p class="nota">Todavía no hay estatuas. Llega al bronce de tu <a href="album.html?hoja=coleccion">Gran Colección</a> y la tuya será la primera.</p>')}</div></div>`,
+          `${caja('Estatuas de la Plaza', 'trofeo', 'estatuas241') + (lista.length ? `<p class="mini">Cada estatua es de alguien que llegó al bronce de su <a href="album.html">Gran Colección</a>. Toca una para ver su perfil.</p><div class="ests241">${lista.map(uno => figuraDeEstatua(uno, uno.id === ctx.yo.id)).join('')}</div>` : '<p class="nota">Todavía no hay estatuas. Llega al bronce de tu <a href="album.html">Gran Colección</a> y la tuya será la primera.</p>')}</div></div>`,
         );
         const retrato = laNube().retrato;
         if (retrato) {
@@ -119,13 +119,13 @@ export function ponLaEstatuaPublica() {
     return;
   }
   const mundo = elMundo();
-  const coleccionDyn = busca('#coleccion-dyn');
-  if (!coleccionDyn || !mundo.col[0]) {
+  const albumDyn = busca('#album-dyn');
+  if (!albumDyn || !mundo.col[0]) {
     return;
   }
   let cuenta = 0;
   function mira() {
-    const estatua = busca('.estatua240', coleccionDyn);
+    const estatua = busca('.estatua240', albumDyn);
     if (!estatua) {
       if (cuenta++ < 40) {
         setTimeout(mira, 250);
@@ -134,7 +134,7 @@ export function ponLaEstatuaPublica() {
     }
     const pMini = estatua.parentNode.querySelector('p.mini');
     if (pMini) {
-      pMini.innerHTML = `Tu Mitpet activo posa en la <a href="plaza.html">Plaza</a> y <b>todos los jugadores lo pueden ver</b>, con tu nombre y tu título. ${mundo.estatua === false ? 'Ahora está guardada. <a class="btn verde-b" href="album.html?hoja=coleccion&accion=estatua241&v=1">Volver a mostrarla</a>' : '<a class="btn" href="album.html?hoja=coleccion&accion=estatua241&v=0">Guardarla (que no salga)</a>'}`;
+      pMini.innerHTML = `Tu Mitpet activo posa en la <a href="plaza.html">Plaza</a> y <b>todos los jugadores lo pueden ver</b>, con tu nombre y tu título. ${mundo.estatua === false ? 'Ahora está guardada. <a class="btn verde-b" href="album.html?accion=estatua241&v=1">Volver a mostrarla</a>' : '<a class="btn" href="album.html?accion=estatua241&v=0">Guardarla (que no salga)</a>'}`;
     }
   }
   mira();

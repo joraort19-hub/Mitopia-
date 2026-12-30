@@ -26,6 +26,8 @@ export const puertaDeLasPociones = {
   direccion: direccionDeLaPocion,
   /* ¿se está mirando un frasco nuevo desde el Centro de mando? Entonces se enseña sin velo */
   esLaMuestra,
-  /* quienes viven en Mitopía y pueden llegar a la consulta */
-  vecinos: LOS_PERSONAJES,
+  /* quienes viven en Mitopía y pueden llegar a la consulta; se lee al pedirlo, porque el portal arma este módulo antes que el suyo */
+  get vecinos() {
+    return LOS_PERSONAJES;
+  },
 };

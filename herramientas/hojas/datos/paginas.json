@@ -141,7 +141,7 @@
    ["encargos", "Encargos", "encargos.html"],
    ["regalo", "Regalo diario", "regalo.html"],
    ["pinata", "Piñata", "pinata.html"],
-   ["adviento", "Adviento", "adviento.html", {"mes": 12}]
+   ["adviento", "Adviento", "adviento.html", {"cuando": "adviento"}]
   ],
   "ademas": [["rueda.html", "Rueda del Gran Árbol"], ["comedor.html", "Comedor de los Gigantes"]]
  },

@@ -1,16 +1,16 @@
 /* «Hoy en Mitopía», lo primero de la portada: lo que tu partida tiene para ti en este momento. */
 import { senalDeLaCopa } from '../copa/en-el-mundo.js';
 import { preferencias } from '../cuenta/preferencias.js';
-import { cuantoFaltaHoy, loMirado } from '../cuenta/progreso.js';
+import { loMirado } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { expresion, imagenDe, pintaLosRetratos, quejas } from '../mitpet/retrato.js';
 import { fiestasDeLaFecha } from '../mundo/fiestas.js';
+import { lasCincoDeHoy } from '../mundo/tu-dia.js';
 import { almacen } from '../nucleo/almacen.js';
 import { enUnRato } from '../nucleo/arranque.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { CUAL, PAGINA, TIERRAS } from '../nucleo/pagina.js';
 import { loQueTarda } from '../paginas/jardin-piezas.js';
-import { misionesDeHoy } from '../paginas/misiones.js';
 import { guardaLaPartida, mitpetActivo, partida } from '../partida/partida.js';
 import { yaSeEnfrioElCaldero } from '../pociones/en-el-mundo.js';
 
@@ -62,8 +62,7 @@ function hoyEnLista(cosas) {
      macetas      [cuándo madura | null, …]              las macetas del jardín
      caja         Mitopuntos en la caja de tu tienda
      caldero      ¿se acaba de enfriar tu caldero en la Botica?
-     misiones     [{ texto, icono, pagina, va, meta, premio, hecha }]
-     diarias      cuántas diarias faltan hoy
+     cinco        las cinco de hoy: [{ que, texto, detalle, icono, pagina, hecha }] (mundo/tu-dia.js)
      fiestas      [nombre de cada fiesta de hoy]
      aventuras    { tierra: [estrellas de cada nivel] }
      ultimaAventura   la tierra de la última Aventura que abriste, o ""
@@ -166,27 +165,18 @@ export function hoyTarjetas(partida, ahora) {
     );
   }
 
-  /* Lo que te espera: la misión que sigue; sin misiones, las diarias; y si ya no queda nada, la fiesta o el descanso. */
+  /* Lo que te espera: la que sigue de las cinco de hoy; y si ya no queda ninguna, la fiesta o el descanso. */
   function espera() {
-    const mision = partida.misiones.filter(una => !una.hecha)[0];
-    if (mision) {
+    const sigue = partida.cinco.filter(una => !una.hecha)[0];
+    if (sigue) {
+      const llevas = partida.cinco.filter(una => una.hecha).length;
       return tarjeta(
         'espera',
-        mision.icono,
-        'Misión de hoy',
-        mision.texto,
-        `Vas ${mision.va} de ${mision.meta} · premio ${hoyMiles(mision.premio)} MP`,
-        mision.pagina,
-      );
-    }
-    if (partida.diarias > 0) {
-      return tarjeta(
-        'espera',
-        'calendario',
-        'Para hoy',
-        partida.diarias === 1 ? 'Te queda 1 diaria' : `Te quedan ${partida.diarias} diarias`,
-        'Regalo, rueda y platillos: pasa antes de que acabe el día.',
-        'diarias.html',
+        sigue.icono,
+        `Tu día: ${llevas} de ${partida.cinco.length}`,
+        sigue.texto,
+        sigue.detalle,
+        sigue.pagina,
       );
     }
     if (partida.fiestas.length) {
@@ -204,8 +194,8 @@ export function hoyTarjetas(partida, ahora) {
       'estrella',
       'Para mañana',
       '¡Día completo!',
-      'Cumpliste tus misiones y tus diarias. Mañana hay nuevas.',
-      'diarias.html?hoja=misiones',
+      'Ya hiciste las cinco cosas de hoy. Mañana hay otras.',
+      'diarias.html',
     );
   }
 
@@ -342,12 +332,6 @@ export function hoyEnMitopia() {
   /* Lo que la portada sabe de tu partida (ver hoyTarjetas). */
   function leeLaPartida(ahora) {
     const expediciones = partida.clasico.m237 || {};
-    let misiones = [];
-    try {
-      misiones = misionesDeHoy();
-    } catch (error) {
-      console.error(error);
-    }
     return {
       viajes: partida.pets
         .filter(criatura => criatura.exp && criatura.exp.fin > ahora)
@@ -365,8 +349,7 @@ export function hoyEnMitopia() {
       macetas: (partida.clasico.jardin || []).map(maceta => (maceta ? maceta.t + loQueTarda() : null)),
       caja: partida.tienda ? partida.tienda.caja | 0 : 0,
       caldero: yaSeEnfrioElCaldero(ahora),
-      misiones: misiones,
-      diarias: Math.max(0, cuantoFaltaHoy() - misiones.filter(una => !una.hecha).length),
+      cinco: lasCincoDeHoy(),
       fiestas: fiestasDeLaFecha().map(fiesta => fiesta[1]),
       aventuras: partida.clasico.aventuras || {},
       ultimaAventura: loMirado(partida).aventura || '',

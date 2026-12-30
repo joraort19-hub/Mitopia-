@@ -51,8 +51,7 @@ const partida = (cambios = {}) => ({
   regresos: [],
   macetas: [],
   caja: 0,
-  misiones: [],
-  diarias: 0,
+  cinco: [],
   fiestas: [],
   aventuras: {},
   ultimaAventura: '',
@@ -60,14 +59,13 @@ const partida = (cambios = {}) => ({
   companera: 'Grifito',
   ...cambios,
 });
-const mision = (cambios = {}) => ({
-  texto: 'Gira 3 veces las ruedas de la suerte',
-  icono: 'rueda',
-  pagina: 'rueda.html',
-  va: 1,
-  meta: 3,
-  premio: 4000,
-  hecha: 0,
+const una = (cambios = {}) => ({
+  que: 'Un cuidado',
+  texto: 'Atiende a uno de tus Mitpets',
+  detalle: 'Dale de comer o juega con él.',
+  icono: 'corazon',
+  pagina: 'criatura.html',
+  hecha: false,
   ...cambios,
 });
 
@@ -133,24 +131,21 @@ test('«lo que volvió»: sin nada en camino invita a la expedición, o al jard�
   assert.equal(hoyTarjetas(partida({ companera: '' }), AHORA).volvio.pagina, 'jardin.html');
 });
 
-test('«lo que te espera»: la primera misión sin cumplir, con su avance y su premio', () => {
+test('«lo que te espera»: la primera de las cinco de hoy que falta, y cuántas llevas', () => {
   const tarjetas = hoyTarjetas(
-    partida({ misiones: [mision({ hecha: 1, texto: 'Ya hecha' }), mision()], diarias: 4 }),
+    partida({ cinco: [una({ hecha: true, texto: 'Ya hecha' }), una(), una({ texto: 'La que sigue' })] }),
     AHORA,
   );
-  assert.equal(tarjetas.espera.titulo, 'Gira 3 veces las ruedas de la suerte');
-  assert.equal(tarjetas.espera.detalle, 'Vas 1 de 3 · premio 4,000 MP');
-  assert.equal(tarjetas.espera.pagina, 'rueda.html');
+  assert.equal(tarjetas.espera.rotulo, 'Tu día: 1 de 3');
+  assert.equal(tarjetas.espera.titulo, 'Atiende a uno de tus Mitpets');
+  assert.equal(tarjetas.espera.detalle, 'Dale de comer o juega con él.');
+  assert.equal(tarjetas.espera.pagina, 'criatura.html');
 });
 
-test('«lo que te espera»: sin misiones, las diarias; luego la fiesta; y al final el día completo', () => {
-  const hechas = [mision({ hecha: 1 })];
-  assert.equal(
-    hoyTarjetas(partida({ misiones: hechas, diarias: 1, fiestas: ['Kwanzaa'] }), AHORA).espera.titulo,
-    'Te queda 1 diaria',
-  );
-  assert.equal(hoyTarjetas(partida({ misiones: hechas, fiestas: ['Kwanzaa'] }), AHORA).espera.titulo, 'Kwanzaa');
-  assert.equal(hoyTarjetas(partida({ misiones: hechas }), AHORA).espera.titulo, '¡Día completo!');
+test('«lo que te espera»: con las cinco hechas, la fiesta; y sin fiesta, el día completo', () => {
+  const cinco = [una({ hecha: true })];
+  assert.equal(hoyTarjetas(partida({ cinco, fiestas: ['Navidad'] }), AHORA).espera.titulo, 'Navidad');
+  assert.equal(hoyTarjetas(partida({ cinco }), AHORA).espera.titulo, '¡Día completo!');
 });
 
 test('«dónde te quedaste»: la última Aventura que abriste, si sigue a medias', () => {

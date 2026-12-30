@@ -143,14 +143,7 @@ const MISIONES = [
       return tierrasDeHoy();
     },
   ],
-  [
-    'rueda',
-    'Gira {n} veces la Rueda del Gran Árbol',
-    'rueda',
-    'rueda.html',
-    [2, 3],
-    vueltasDeHoy,
-  ],
+  ['rueda', 'Gira {n} veces la Rueda del Gran Árbol', 'rueda', 'rueda.html', [2, 3], vueltasDeHoy],
   [
     'cocinar',
     'Cocina una receta en la Cocina del Centro de Mitopía',
@@ -658,6 +651,9 @@ export function pintaMisiones() {
   }
 }
 
+/** Cuántas medallas de logro tienes y cuántas hay, para el Álbum. */
+export const cuantasMedallas = () => [Object.keys(progreso().log).length, LOGROS_POR_NIVEL.length * NIVELES.length];
+
 export function pintaLogros() {
   const logrosDyn = busca('#logros-dyn');
   if (!logrosDyn) {
@@ -810,19 +806,6 @@ export function anotaLoComprado() {
   progreso().ev.comprar = (progreso().ev.comprar | 0) + 1;
 }
 
-export function ponLasMisionesEnDiarias() {
-  const renglon = busca('#diarias-dyn table tr');
-  if (cuentaId && partida && renglon) {
-    const avance = progreso();
-    const cuantos = avance.mis.l.filter(cada => cada[3]).length;
-    const cumplidas = cuantos >= avance.mis.l.length;
-    renglon.insertAdjacentHTML(
-      'afterend',
-      `<tr class="fila236"><td class="c">${signo('estrella')}</td><td><a href="diarias.html?hoja=misiones">Misiones del día</a><br><small class="nota">${cuantos} de ${avance.mis.l.length} cumplidas${avance.mis.cofre ? ' · cofre abierto' : ' · cumple las 3 y abre el cofre'}</small></td><td class="c">${cumplidas ? '<span class="etiq">✔ Hecho</span>' : '<span class="etiq rosa">Pendiente</span>'}</td></tr>`,
-    );
-  }
-}
-
 export function misionesDeHoy() {
   const avance = progreso();
   const mis = avance.mis;
@@ -831,6 +814,7 @@ export function misionesDeHoy() {
       const mision = misionPorClave(cada[0]);
       if (mision) {
         return {
+          id: cada[0],
           texto: textoDeMision(mision, cada[1]),
           icono: mision[2],
           pagina: mision[3],

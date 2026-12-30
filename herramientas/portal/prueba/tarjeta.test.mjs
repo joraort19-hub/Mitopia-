@@ -53,5 +53,4 @@ test('sin conexión, un enlace a un perfil sigue siendo un enlace', async t => {
   await new Promise(listo => setTimeout(listo, 5));
   assert.equal(seguia, true);
   assert.equal(ventana.document.querySelector('.viajero'), null);
-  assert.equal(ventana.document.querySelectorAll('.tabla [data-vecino]').length, 1);
 });

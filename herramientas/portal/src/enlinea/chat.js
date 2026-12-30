@@ -37,6 +37,7 @@ export function chatDelClub(box, ctx) {
     [chatForm],
     'Por ahora nadie puede escribir, pero puedes leer y seguir jugando.',
   );
+  laNube().respeta('clubes', chatForm, [chatForm], 'El tuyo sigue aquí, y puedes leer lo que platicaron.');
   function pinta(lista) {
     let chatVacio = busca('.chat-vacio', chatLista);
     lista.forEach(uno => {

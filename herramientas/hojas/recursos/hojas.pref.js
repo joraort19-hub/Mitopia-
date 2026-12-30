@@ -30,6 +30,10 @@ window.MITOPIA_HOJA = (function () {
       if (valor || cual !== "data-clima") cuerpo.setAttribute(cual, valor || "");
     });
   }
+  /* <html data-temporada="adviento">: los enlaces con data-cuando solo se ven en su temporada (hojas.css) */
+  var hoy = new Date(), esAdviento = hoy.getMonth() === 11 && hoy.getDate() < 25;
+  document.documentElement.setAttribute("data-temporada", esAdviento ? "adviento" : "");
+
   if (suya) {
     document.title = suya.getAttribute("data-titulo") + " · Mitopía";
     if (suya.hasAttribute("data-tema")) document.write('<link rel="stylesheet" id="css-tema" href="' + suya.getAttribute("data-tema") + '">');

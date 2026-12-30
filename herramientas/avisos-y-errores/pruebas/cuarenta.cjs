@@ -168,7 +168,7 @@ const REVISIONES = [
   } },
   // --- el menú del celular
   { que: 'Menú del celular con la conexión', ruta: 'mapa.html', pantalla: 'celular', nube: { gente: GENTE, regalos: 2 }, hace: despuesDe(abreElMenu) },
-  { que: 'Menú del celular, de noche y sin conexión', ruta: 'album.html?hoja=coleccion', pantalla: 'celular chico', preferencias: { noche: 'si' }, hace: despuesDe(abreElMenu) },
+  { que: 'Menú del celular, de noche y sin conexión', ruta: 'album.html', pantalla: 'celular chico', preferencias: { noche: 'si' }, hace: despuesDe(abreElMenu) },
   // --- comunidad
   { que: 'Plaza en vivo: al escribir', ruta: 'plaza.html', pantalla: 'celular', nube: { gente: GENTE }, hace: despuesDe(async (pagina, mira) => {
     const caja = pagina.locator('main input[type=text]:visible, main textarea:visible').first();

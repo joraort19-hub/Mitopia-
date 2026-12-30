@@ -1,4 +1,4 @@
-/* Lo que el portal pone de la Trenza de Mitopía: el nudo flojo de cada tierra, los cabos del día y los títulos. Su página, sus
+/* Lo que el portal pone de la Trenza de Mitopía: el nudo flojo de cada tierra y los títulos. Su página, sus
    reglas y lo que cuenta cada lugar se prueban en herramientas/trenza/pruebas. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -38,12 +38,6 @@ test('todos los personajes estuvieron en algún nudo', () => {
       .filter(id => !nombrados.has(id)),
     [],
   );
-});
-
-test('las Diarias dicen cuántos cabos de hoy van', async t => {
-  const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date());
-  const { ventana } = await abreUnaPagina(t, 'diarias.html', conTrenza({ cabos: { d: hoy, r: 'qd', n: 2 } }));
-  assert.match(ventana.document.querySelector('main').textContent, /2\/3 cabos recogidos/);
 });
 
 test('los títulos de la Trenza se ganan con nudos, con la punta y con todos los secretos', async t => {

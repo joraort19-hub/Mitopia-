@@ -1,6 +1,7 @@
 /* Los clubes del barrio: buscarlos, entrar, salir y su página. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { chatDelClub } from './chat.js';
+import { enPausa, estaAbierto } from './en-pausa.js';
 import { aplicaLoDelServidor, conectaConLaNube, enPalabras, llamaAlServidor, subeLaPartida } from './nube.js';
 import { avisoDeLaPagina } from '../nucleo/avisos.js';
 import { barraDeAvance, busca, caja, escapa, pideCuenta, signo } from '../nucleo/dom.js';
@@ -56,6 +57,8 @@ export function pintaClubes() {
           const club = miClub.club;
           const lleno = club.avance >= club.meta;
           html += `<div class="caja club240" style="--club:${escapa(paleta.colores[club.color - 1])}"><div class="club-cab">${insigniaDeClub(paleta, club, 1)}<div><h2>${escapa(club.nombre)}</h2><p class="lema">«${escapa(paleta.lemas[club.lema - 1])}»</p></div></div><div class="in"><h3>Misión de la semana</h3><p>Entre todo el club, jueguen <b>${club.meta}</b> partidas con su cuenta (cualquier juego). Llevan <b>${club.avance}</b>.</p>${barraDeAvance(club.avance, club.meta)}<p>${miClub.cobrado ? '<span class="ok240">Ya cobraste el premio de esta semana</span>' : lleno ? '<button class="btn verde-b club-cobra">Cobrar 10,000 MP</button>' : 'Si la logran, cada quien que haya jugado al menos una partida gana <b>10,000 MP</b>.'}</p><h3>Tu barrio (${club.miembros} de 20)</h3><table class="tabla239"><thead><tr><th>Jugador</th><th>Nivel</th><th>Partidas esta semana</th><th>Visto</th></tr></thead><tbody>${miClub.miembros.map(miembro => `<tr${miembro.yo ? ' class="yo"' : ''}><td>${nombreQueSeToca(miembro.nick)}</td><td>${miembro.nivel | 0}</td><td>${miembro.partidas | 0}</td><td>${escapa(haceCuanto(miembro.visto))}</td></tr>`).join('')}</tbody></table><div class="chat241"></div><p class="club-msg" role="status"></p><p class="mini"><button class="btn club-sale">Salir del club</button></p></div></div>`;
+        } else if (!estaAbierto('clubes')) {
+          html += enPausa('clubes');
         } else {
           function opciones(arr, pref) {
             return arr

@@ -1,20 +1,14 @@
 /* Lo que se va juntando: medallas, avatares, experiencia, niveles y lo que se anota con solo mirar. */
 import { clasico } from './diario.js';
-import { cuentaId } from './sesion.js';
 import { regala } from '../economia/libro.js';
-import { quedanVueltas } from '../economia/rueda.js';
-import { ajustesDelSitio } from '../economia/surtido.js';
 import { juegosDelSalonCon } from '../juegos/puente.js';
 import { alVolver } from '../mitpet/expediciones.js';
-import { faltanCabos } from '../mundo/trenza.js';
 import { intenta } from '../nucleo/intenta.js';
 import { miles } from '../nucleo/numeros.js';
-import { cuantasTierras, DATOS } from '../nucleo/pagina.js';
+import { cuantasTierras } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
-import { pedazosDeHoy } from '../paginas/diarias.js';
 import { revisaElProgreso } from '../paginas/misiones.js';
 import { partida } from '../partida/partida.js';
-import { faltaLaConsulta } from '../pociones/en-el-mundo.js';
 
 export function experienciaQuePide() {
   return 40 + partida.level * 30;
@@ -246,37 +240,6 @@ export function logrosNuevos() {
     partida.clasico.logros[logro[0]] = Date.now();
     return true;
   });
-}
-
-export function cuantoFaltaHoy() {
-  if (!cuentaId) {
-    return 0;
-  }
-  const avance = partida.clasico;
-  let cuenta = 0;
-  const hoy = claveDelDia();
-  if (avance.regalo !== hoy && ajustesDelSitio().regalo) {
-    cuenta++;
-  }
-  if (quedanVueltas() > 0) {
-    cuenta++;
-  }
-  cuenta += Object.keys(DATOS.platos || {}).length - pedazosDeHoy();
-  if (partida.banco.interesClasico !== hoy && partida.banco.boveda >= 10000) {
-    cuenta++;
-  }
-  const fecha = new Date();
-  if (fecha.getMonth() === 11 && fecha.getDate() <= 24 && !avance.adviento[fecha.getDate()]) {
-    cuenta++;
-  }
-  if (faltaLaConsulta()) {
-    cuenta++;
-  }
-  if (faltanCabos()) {
-    cuenta++;
-  }
-  const misiones = avance.m236 && avance.m236.mis ? avance.m236.mis.l : [];
-  return cuenta + misiones.filter(mision => !mision[3]).length;
 }
 
 export const TITULOS_POR_NIVEL = [
