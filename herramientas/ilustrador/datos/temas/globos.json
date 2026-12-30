@@ -1,0 +1,91 @@
+{
+ "nombre": "Cielo de globos",
+ "hojas": {
+  "fondo": "mas ilustraciones/Gemini_Generated_Image_7e0fdbd00a6fa494_4.jpeg",
+  "escena": "mas ilustraciones/Gemini_Generated_Image_7e0fdbd00a6fa494_5.jpeg",
+  "marco-grande": "mas ilustraciones/Gemini_Generated_Image_7e0fdbd00a6fa494_2.png",
+  "estandarte": "mas ilustraciones/Gemini_Generated_Image_3af8c93cc7f410d5_4.jpeg",
+  "estandarte-de-celular": "mas ilustraciones/Gemini_Generated_Image_3af8c93cc7f410d5_5.jpeg",
+  "textura": "mas ilustraciones/Gemini_Generated_Image_37e0dab3c3022cca_2.jpeg",
+  "marco-chico": "mas ilustraciones/Gemini_Generated_Image_37e0dab3c3022cca_2.png",
+  "tarjeta": "mas ilustraciones/Gemini_Generated_Image_37e0dab3c3022cca_7677.png",
+  "botones": "mas ilustraciones/Gemini_Generated_Image_71116b9867c3b3de_2.png",
+  "menu": "mas ilustraciones/Gemini_Generated_Image_71116b9867c3b3de_5.png",
+  "letreros": "mas ilustraciones/Gemini_Generated_Image_71116b9867c3b3de_8.png",
+  "mas-botones": "mas ilustraciones/Gemini_Generated_Image_65288b915905048b_2.png",
+  "mas-menu": "mas ilustraciones/Gemini_Generated_Image_65288b915905048b_5.png",
+  "mas-letreros": "mas ilustraciones/Gemini_Generated_Image_65288b915905048b_9.png"
+ },
+ "bandas": {
+  "boton-mimar": {"hoja": "botones", "caja": [187, 89, 1094, 413], "puntas": [280, 290], "alto": "2.6em"},
+  "boton-mimar-encendido": {"hoja": "botones", "caja": [1409, 92, 1094, 413], "puntas": [280, 290], "alto": "2.6em", "sin_velo": true},
+  "boton-ir": {"hoja": "botones", "caja": [204, 549, 1060, 423], "puntas": [370, 370], "alto": "2.6em", "liso": true},
+  "boton-ir-encendido": {"hoja": "botones", "caja": [1423, 549, 1060, 423], "puntas": [370, 370], "alto": "2.6em", "sin_velo": true, "liso": true},
+  "boton-lugar": {"hoja": "botones", "caja": [196, 1014, 1077, 439], "puntas": [250, 250], "alto": "2.6em"},
+  "boton-no": {"hoja": "mas-botones", "caja": [1408, 89, 1096, 413], "puntas": [280, 290], "alto": "2.6em", "liso": true},
+  "boton-si": {"hoja": "mas-botones", "caja": [204, 550, 1060, 422], "puntas": [350, 300], "alto": "2.6em", "liso": true},
+  "boton-opcion": {"hoja": "menu", "caja": [106, 567, 1179, 375], "puntas": [380, 380], "alto": "2.6em", "liso": true},
+  "menu": {"hoja": "menu", "caja": [99, 116, 1196, 378], "puntas": [300, 300], "alto": "52px"},
+  "menu-encendido": {"hoja": "menu", "caja": [1386, 106, 1212, 378], "puntas": [300, 300], "alto": "52px"},
+  "pestana": {"hoja": "menu", "caja": [106, 567, 1179, 375], "puntas": [380, 380], "alto": "2.4em", "liso": true},
+  "pestana-encendida": {"hoja": "menu", "caja": [1396, 566, 1196, 375], "puntas": [270, 310], "alto": "2.4em"},
+  "arriba-encendido": {"hoja": "menu", "caja": [1320, 1066, 788, 308], "puntas": [230, 215], "alto": "2.5em", "liso": true},
+  "barra": {"hoja": "mas-menu", "caja": [114, 174, 1407, 528], "puntas": [345, 345], "alto": "62px"},
+  "titulo": {"hoja": "menu", "caja": [107, 1018, 1123, 404], "puntas": [255, 245], "alto": "2.9em", "em": 30, "liso": true},
+  "encabezado": {"hoja": "letreros", "caja": [584, 915, 1498, 221], "puntas": [467, 445], "alto": "50px", "sueltos": 0.9, "liso": true}
+ },
+ "marcos": {
+  "marco-grande": {"hoja": "marco-grande", "cortes": [911, 891, 870, 891], "lado": 270, "fuera": 10, "borde": 28},
+  "marco-chico": {"hoja": "marco-chico", "cortes": [829, 803, 799, 803], "lado": 200, "fuera": 10, "borde": 10},
+  "aviso": {"hoja": "mas-menu", "cortes": [265, 300, 165, 300], "lado": 150, "fuera": 0, "borde": 0, "caja": [1628, 141, 950, 560], "relleno": true}
+ },
+ "sueltos": {
+  "barra-encendida": {"hoja": "mas-menu", "caja": [144, 808, 952, 568], "alto": 50},
+  "volver": {"hoja": "mas-menu", "caja": [1299, 854, 495, 494], "alto": 52},
+  "volver-encendido": {"hoja": "mas-menu", "caja": [1959, 816, 564, 572], "alto": 52, "sin_velo": true},
+  "tarjeta": {"hoja": "tarjeta", "caja": [47, 66, 1634, 2203], "alto": 353},
+  "precio": {"hoja": "letreros", "caja": [1000, 1148, 710, 336], "alto": 48, "sueltos": 0.5},
+  "liston": {"hoja": "letreros", "caja": [556, 557, 1575, 301], "alto": 110},
+  "signo": {"hoja": "mas-letreros", "caja": [538, 460, 1013, 658], "alto": 170},
+  "letrero": {"hoja": "letreros", "caja": [406, 49, 1879, 487], "alto": 150},
+  "palomita": {"hoja": "mas-botones", "caja": [268, 1053, 418, 359], "alto": 28},
+  "tache": {"hoja": "mas-botones", "caja": [777, 1053, 418, 359], "alto": 40}
+ },
+ "fondos": {
+  "fondo": {
+   "hoja": "fondo",
+   "altos": {
+    "fondo": 1080,
+    "fondo-2x": 1512
+   }
+  },
+  "textura": {
+   "hoja": "textura",
+   "altos": {
+    "textura": 1024
+   },
+   "funde": 96,
+   "calidad": 70
+  },
+  "escena": {
+   "hoja": "escena",
+   "altos": {
+    "escena": 900
+   }
+  },
+  "estandarte": {
+   "hoja": "estandarte",
+   "altos": {
+    "estandarte": 330,
+    "estandarte-2x": 660
+   }
+  },
+  "estandarte-de-celular": {
+   "hoja": "estandarte-de-celular",
+   "altos": {
+    "estandarte-de-celular": 343,
+    "estandarte-de-celular-2x": 514
+   }
+  }
+ }
+}

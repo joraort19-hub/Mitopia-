@@ -4,11 +4,11 @@ import { imagenDe, pintaLosRetratos } from '../mitpet/retrato.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
+import { conEstreno } from './estreno.js';
 
 export function temas() {
   try {
     const TEMAS = window.MITOPIA_TEMAS;
-    const documentElement = document.documentElement;
     function pref() {
       try {
         return JSON.parse(localStorage.getItem('mitopia_pref') || '{}') || {};
@@ -31,24 +31,22 @@ export function temas() {
         return `<p class="piel-evento">✨ Estás viendo el tema que JROV eligió para Mitopía: <b>${escapa(TEMAS.nombre(paraTodos.piel))}</b>. Si eliges otro, verás el tuyo.</p>`;
       }
     }
+    /* pone el tema que toca (pref.js sabe cuál y cómo) y deja el buscador donde ese tema lo lleva */
     function aplica() {
-      const gustos = pref();
-      const dibujo = TEMAS.dibujo(TEMAS.puesto());
-      documentElement.setAttribute('data-piel', dibujo);
-      documentElement.classList.toggle('piel-evento', !!TEMAS.evento());
-      documentElement.classList.toggle('piel-fondo', gustos.pielFondo === 'tema');
-      const busca = document.querySelector('.busca');
-      const estandarte = document.querySelector('.estandarte');
-      const barraPiel = document.querySelector('.barra-piel');
-      if (busca && estandarte && barraPiel) {
-        if (dibujo === 'clasico') {
-          if (busca.parentNode !== estandarte) {
-            estandarte.insertBefore(busca, estandarte.querySelector('.sup'));
+      TEMAS.viste(dibujo => {
+        const busca = document.querySelector('.busca');
+        const estandarte = document.querySelector('.estandarte');
+        const barraPiel = document.querySelector('.barra-piel');
+        if (busca && estandarte && barraPiel) {
+          if (dibujo === 'clasico') {
+            if (busca.parentNode !== estandarte) {
+              estandarte.insertBefore(busca, estandarte.querySelector('.sup'));
+            }
+          } else if (busca.parentNode !== barraPiel) {
+            barraPiel.insertBefore(busca, barraPiel.firstChild);
           }
-        } else if (busca.parentNode !== barraPiel) {
-          barraPiel.insertBefore(busca, barraPiel.firstChild);
         }
-      }
+      });
     }
     function guarda(clave, tema) {
       const gustos = pref();
@@ -191,9 +189,16 @@ export function temas() {
       recuadro.addEventListener('click', evento => {
         const cercano = evento.target.closest('[data-p]');
         if (cercano) {
-          guarda('piel', cercano.dataset.p);
-          marca();
-          busca('[data-o=auto]', recuadro).checked = false;
+          const elige = () => {
+            guarda('piel', cercano.dataset.p);
+            marca();
+            busca('[data-o=auto]', recuadro).checked = false;
+          };
+          if (TEMAS.dePiezas(cercano.dataset.p) && cercano.dataset.p !== act) {
+            conEstreno(cercano.dataset.p, TEMAS.nombre(cercano.dataset.p), elige);
+          } else {
+            elige();
+          }
         }
         if (evento.target === recuadro || evento.target.closest('.cerrar')) {
           cierra();

@@ -1,0 +1,26 @@
+/* ---- los colores de Retazos: mezclilla, fieltro, hilo y botones ---- */
+@font-face{font-family:Grandstander;src:url(fuentes/grandstander-700.woff2) format("woff2");font-weight:400 700;font-display:swap}
+html[data-piel=retazos]{
+ --t-letra:Grandstander,Fredoka,"Trebuchet MS",sans-serif;
+ --t-tinta:#4a2b3a;--t-papel:#fffaf1;--t-hoja:#fffdf8;--t-suave:#f6ead6;--t-orilla:#3f5f8f;--t-orilla2:#e3a93f;--t-sobre-orilla:#fff;--t-acento:#b8432f;--t-titulo:#4a2b3a;--t-contenido-aire:26px;--t-baja:.1em;--t-fondo:#f0e4cd;--t-de-noche:none;
+ --t-si:#1f3324;--t-ir:#fff;--t-mimar:#3a1015;--t-no:#33303a;--t-opcion:#4a2b3a;--t-lugar:#3a2230;
+ --t-menu:#34527e;--t-menu1:#3a1015;--t-menu-aire:0 18px 2px 48px;--t-pestana:#4a2b3a;--t-pestana1:#fff;--t-arriba:#fff;--t-arriba1:#4a2b3a;
+ --t-cinta:#fff;--t-titulo-aire:.42em 1.9em .72em;--t-cab:#3a1015;--t-cab-aire:4px 18px 14px;
+ --t-barra:#fff;--t-barra-fondo:linear-gradient(#4a6ea3,#3a5886);--t-pie:#fff;--t-pie-fondo:linear-gradient(#4a6ea3,#334f7a);--t-abajo1:#3a1015;--t-tubo:#e4d6c0;
+ --t-precio:#4a2b3a;--t-precio-aire:9px 17px 7px 38px;--t-aviso:#4a2b3a;--t-aviso-aire:18px 22px 20px 58px;
+ --t-tarjeta-forma:1532/2316;--t-tarjeta:#fff;--t-tarjeta-tinta:#4a2b3a;--t-tarjeta-lado:14%;--t-tarjeta-nombre:2% 6% 87.5%;--t-tarjeta-retrato:26% 23% 39%;--t-tarjeta-barras:70.2%;--t-tarjeta-paso:14px;--t-tarjeta-botones:85% 10.8% 4.4%;--t-chicos:#33121a}
+html.noche[data-piel=retazos]{--t-enlace:#a9c4f5;--t-papel:#2b2146;--t-hoja:#332852;--t-suave:#3d3160;--t-titulo:#ffe3d3;--t-acento:#ff9d86;--t-fondo:#1c1838}
+html.piezas.noche[data-piel=retazos]:not(.contraste)::before{background-image:var(--z-noche)!important}
+/* su estandarte: el nombre ya viene bordado en el bastidor, entre la casita y el puesto de telas, que se paran en la barra del menú */
+html.piezas[data-piel=retazos][data-piel] .estandarte:before{aspect-ratio:5;border-radius:0;box-shadow:none;background:var(--z-logo) center 30%/auto 92% no-repeat,var(--z-casita) 7% 100%/auto 88% no-repeat,var(--z-puesto) 93% 100%/auto 88% no-repeat}
+html.piezas[data-piel=retazos][data-piel] .estandarte .logo{opacity:0}
+html.piezas:not(.contraste)[data-piel=retazos] .estandarte .tira{margin-top:0}
+/* las hojas, los corazones, los botones y la flecha de sus botones van a los lados del texto, no debajo */
+html.piezas:not(.contraste)[data-piel=retazos] :is(.btn,button):is(.verde-b,.rosa,.rojo,.naranja):not(:disabled){padding-inline:2.15em}
+html.piezas:not(.contraste)[data-piel=retazos] :is(.btn,button).azul:not(:disabled){padding-right:2em}
+html.piezas:not(.contraste)[data-piel=retazos] #lateral .pl-activa:not(.pl-vacia) .pl-acc{gap:8px}
+@media (max-width:820px){
+ html.piezas[data-piel=retazos][data-piel] .estandarte:before{aspect-ratio:2400/1060;margin:0;background:var(--z-logo-de-celular) center/contain no-repeat}
+ /* fuera de la portada, la franja: el mismo bastidor entre la casita y el puesto */
+ html.piezas[data-piel=retazos][data-piel] body:not([data-pagina=portada]) .estandarte:before{aspect-ratio:4.6;background:var(--z-logo) center/auto 94% no-repeat,var(--z-casita) 3% 100%/auto 80% no-repeat,var(--z-puesto) 97% 100%/auto 80% no-repeat}
+}

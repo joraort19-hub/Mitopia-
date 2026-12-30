@@ -32,7 +32,7 @@ class Pasos(unittest.TestCase):
         self.assertNotIn('v23.0', nuevo)
 
     def test_de_la_hoja_solo_salen_los_colores_del_retirado(self):
-        self.assertEqual(temas.cambia_pieles('a{}\nhtml[data-piel=principal]{--p-r:7}\nb{}\n'), 'a{}\nb{}\n')
+        self.assertTrue(temas.cambia_pieles('a{}\nhtml[data-piel=principal]{--p-r:7}\nb{}\n').startswith('a{}\nb{}\n/* piezas */\n'))
 
     def test_si_falta_el_texto_de_partida_dice_que_cambio_fue(self):
         with self.assertRaisesRegex(parches.ParcheNoAplica, re.escape(temas.CAMBIOS_EN_EL_MANDO[0][0])):

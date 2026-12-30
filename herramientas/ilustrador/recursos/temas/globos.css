@@ -1,0 +1,20 @@
+/* ---- los colores de Cielo de globos: mimbre, nubes, cuadros de picnic y moños ---- */
+@font-face{font-family:"Bagel Fat One";src:url(fuentes/bagel-fat-one-400.woff2) format("woff2");font-weight:400 700;font-display:swap}
+html[data-piel=globos]{
+ --t-letra:"Bagel Fat One",Fredoka,"Trebuchet MS",sans-serif;
+ --t-tinta:#4a3550;--t-papel:#f4fbff;--t-hoja:#fffefb;--t-suave:#e2f1fb;--t-orilla:#8a5a33;--t-orilla2:#d9a878;--t-sobre-orilla:#fff3e0;--t-acento:#b8483f;--t-titulo:#7a4526;--t-fondo:#cfe8f7;--t-de-noche:brightness(.45) saturate(1.1) hue-rotate(12deg);
+ --t-si:#1f4a33;--t-ir:#27486b;--t-mimar:#6b2230;--t-no:#3c4753;--t-opcion:#5a4a6a;--t-lugar:#6a3d1c;
+ --t-menu:#6a3d1c;--t-menu1:#27486b;--t-menu-aire:0 26px 2px 34px;--t-pestana:#5a4a6a;--t-pestana1:#7a2432;--t-arriba:#6a3d1c;--t-arriba1:#4a3f7a;
+ --t-cinta:#27486b;--t-titulo-aire:.86em 1.9em .9em;--t-cab:#27486b;--t-cab-aire:0 104px 8px 116px;
+ --t-barra:#5a3a22;--t-barra-fondo:linear-gradient(#fdf3e4,#f6dfc2);--t-pie:#5a3a22;--t-pie-fondo:linear-gradient(#f6dfc2,#e9c79d);--t-abajo1:#27486b;--t-tubo:#d8e4ee;
+ --t-precio:#5a3a22;--t-precio-aire:12px 30px 12px 26px;--t-aviso:#4a3550;--t-aviso-aire:26px 40px 26px 64px;
+ --t-tarjeta-forma:1634/2203;--t-tarjeta:#7a4526;--t-tarjeta-tinta:#3d3050;--t-tarjeta-lado:20%;--t-tarjeta-nombre:12.5% 25% 78%;--t-tarjeta-retrato:23% 24% 42%;--t-tarjeta-barras:60%;--t-tarjeta-botones:101% 2% -11%;--t-chicos:#6a3d1c;--t-chicos-fondo:linear-gradient(#fffaf0,#f6dfc2);
+ --t-logo:#b8483f;--t-logo-brillo:0 2px 0 #fff;--t-logo-forma:1013/658;--t-logo-ancho:25%;--t-logo-aire:.208;--t-logo-donde:0 10%;--t-logo-ancho-celular:27%;--t-logo-donde-celular:-10% -4%}
+html.noche[data-piel=globos]{--t-enlace:#ffd0a6;--t-papel:#1e2846;--t-hoja:#283457;--t-suave:#32406a;--t-titulo:#ffe0c2;--t-acento:#ffb0a6}
+html.piezas:not(.contraste)[data-piel=globos] #lateral .pl-activa:not(.pl-vacia){margin-bottom:38px}
+html.piezas:not(.contraste)[data-piel=globos] #lateral .pl-activa:not(.pl-vacia) .pl-b{border:2px solid var(--t-orilla2)}
+html.piezas:not(.contraste)[data-piel=globos] .btn.azul:hover{--boton:var(--b-boton-ir-encendido)}
+html.piezas:not(.contraste)[data-piel=globos] .btn:is(.rosa,.rojo):hover{--boton:var(--b-boton-mimar-encendido)}
+/* su encabezado es un listón entre dos arcoíris: el texto va al centro del listón */
+html.piezas:not(.contraste)[data-piel=globos] .caja>h2{justify-content:center;text-align:center}
+@media (max-width:820px){html[data-piel=globos]{--t-cab-aire:0 66px 6px}html.piezas:not(.contraste)[data-piel=globos] .caja>h2:has(>small){padding-bottom:16px}}

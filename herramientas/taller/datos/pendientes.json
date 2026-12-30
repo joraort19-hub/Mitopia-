@@ -1,34 +1,5 @@
 [
-  {"id": "tema-retazos", "nombre": "Tema Retazos", "porque": "Elige uno de los tres temas y termínalo antes de empezar otro: un tema se estrena completo.", "guia": "Mitopia-tema-Retazos.pdf", "fondo": "transparente", "orillas": true, "donde": "El portal, cuando alguien elige este tema", "piezas": [
-    {"id": "retazos-01", "nombre": "Fondo de día", "alias": ["Retazos 01 Fondo de día"], "lienzo": [3840, 2160], "fondo": "lleno"},
-    {"id": "retazos-02", "nombre": "Estandarte", "alias": ["Retazos 02 Estandarte"], "lienzo": [2720, 1530]},
-    {"id": "retazos-03", "nombre": "Textura de página", "alias": ["Retazos 03 Textura de página"], "lienzo": [1024, 1024], "fondo": "lleno"},
-    {"id": "retazos-04", "nombre": "Marco grande", "alias": ["Retazos 04 Marco grande"], "lienzo": [2048, 2048]},
-    {"id": "retazos-05", "nombre": "Marco chico", "alias": ["Retazos 05 Marco chico"], "lienzo": [1024, 1024]},
-    {"id": "retazos-06", "nombre": "Tarjeta del Mitpet", "alias": ["Retazos 06 Tarjeta del Mitpet"], "lienzo": [1024, 1536]},
-    {"id": "retazos-07", "nombre": "Botones de acción", "alias": ["Retazos 07 Botones de acción"], "lienzo": [2720, 1530]},
-    {"id": "retazos-08", "nombre": "Botones del menú", "alias": ["Retazos 08 Botones del menú"], "lienzo": [2720, 1530]},
-    {"id": "retazos-09", "nombre": "Letreros y cintas", "alias": ["Retazos 09 Letreros y cintas"], "lienzo": [2720, 1530]},
-    {"id": "retazos-10", "nombre": "Tiras que se repiten", "alias": ["Retazos 10 Tiras que se repiten"], "lienzo": [2720, 1530]},
-    {"id": "retazos-11", "nombre": "Escena del pie", "alias": ["Retazos 11 Escena del pie"], "lienzo": [2720, 1530]},
-    {"id": "retazos-12", "nombre": "Medidores y placas", "alias": ["Retazos 12 Medidores y placas"], "lienzo": [2720, 1530]},
-    {"id": "retazos-13", "nombre": "Iconos A", "alias": ["Retazos 13 Iconos A"], "lienzo": [2720, 1530]},
-    {"id": "retazos-14", "nombre": "Iconos B", "alias": ["Retazos 14 Iconos B"], "lienzo": [2720, 1530]},
-    {"id": "retazos-15", "nombre": "Iconos C", "alias": ["Retazos 15 Iconos C"], "lienzo": [2720, 1530]},
-    {"id": "retazos-16", "nombre": "Iconos D", "alias": ["Retazos 16 Iconos D"], "lienzo": [2720, 1530]},
-    {"id": "retazos-17", "nombre": "Iconos E", "alias": ["Retazos 17 Iconos E"], "lienzo": [2720, 1530]},
-    {"id": "retazos-18", "nombre": "Iconos F", "alias": ["Retazos 18 Iconos F"], "lienzo": [2720, 1530]},
-    {"id": "retazos-19", "nombre": "Fondo de noche", "alias": ["Retazos 19 Fondo de noche"], "lienzo": [3840, 2160], "fondo": "lleno"},
-    {"id": "retazos-20", "nombre": "Logo solo", "alias": ["Retazos 20 Logo solo"], "lienzo": [2048, 1024]},
-    {"id": "retazos-21", "nombre": "Estampado", "alias": ["Retazos 21 Estampado"], "lienzo": [1024, 1024], "fondo": "lleno"},
-    {"id": "retazos-22", "nombre": "Marco de mapas", "alias": ["Retazos 22 Marco de mapas"], "lienzo": [2048, 1536]},
-    {"id": "retazos-23", "nombre": "Escenario del Mitpet", "alias": ["Retazos 23 Escenario del Mitpet"], "lienzo": [2720, 1530]},
-    {"id": "retazos-24", "nombre": "Dibujos de estado", "alias": ["Retazos 24 Dibujos de estado"], "lienzo": [2720, 1530]},
-    {"id": "retazos-25", "nombre": "Adornos sueltos", "alias": ["Retazos 25 Adornos sueltos"], "lienzo": [2720, 1530]},
-    {"id": "retazos-26", "nombre": "Punteros y partículas", "alias": ["Retazos 26 Punteros y partículas"], "lienzo": [2720, 1530]},
-    {"id": "retazos-27", "nombre": "Telón de cambio", "alias": ["Retazos 27 Telón de cambio"], "lienzo": [2720, 1530], "fondo": "lleno"}
-  ]},
-  {"id": "tema-burbuja-2000", "nombre": "Tema Burbuja 2000", "porque": "Elige uno de los tres temas y termínalo antes de empezar otro: un tema se estrena completo.", "guia": "Mitopia-tema-Burbuja-2000.pdf", "fondo": "transparente", "orillas": true, "donde": "El portal, cuando alguien elige este tema", "piezas": [
+  {"id": "tema-burbuja-2000", "nombre": "Tema Burbuja 2000", "porque": "Elige uno de los dos temas y termínalo antes de empezar otro: un tema se estrena completo.", "guia": "Mitopia-tema-Burbuja-2000.pdf", "fondo": "transparente", "orillas": true, "donde": "El portal, cuando alguien elige este tema", "piezas": [
     {"id": "burbuja-2000-01", "nombre": "Fondo de día", "alias": ["Burbuja 01 Fondo de día"], "lienzo": [3840, 2160], "fondo": "lleno"},
     {"id": "burbuja-2000-02", "nombre": "Estandarte", "alias": ["Burbuja 02 Estandarte"], "lienzo": [2720, 1530]},
     {"id": "burbuja-2000-03", "nombre": "Textura de página", "alias": ["Burbuja 03 Textura de página"], "lienzo": [1024, 1024], "fondo": "lleno"},
@@ -57,7 +28,7 @@
     {"id": "burbuja-2000-26", "nombre": "Punteros y partículas", "alias": ["Burbuja 26 Punteros y partículas"], "lienzo": [2720, 1530]},
     {"id": "burbuja-2000-27", "nombre": "Telón de cambio", "alias": ["Burbuja 27 Telón de cambio"], "lienzo": [2720, 1530], "fondo": "lleno"}
   ]},
-  {"id": "tema-feria-de-medianoche", "nombre": "Tema Feria de Medianoche", "porque": "Elige uno de los tres temas y termínalo antes de empezar otro: un tema se estrena completo.", "guia": "Mitopia-tema-Feria-de-Medianoche.pdf", "fondo": "transparente", "orillas": true, "donde": "El portal, cuando alguien elige este tema", "piezas": [
+  {"id": "tema-feria-de-medianoche", "nombre": "Tema Feria de Medianoche", "porque": "Elige uno de los dos temas y termínalo antes de empezar otro: un tema se estrena completo.", "guia": "Mitopia-tema-Feria-de-Medianoche.pdf", "fondo": "transparente", "orillas": true, "donde": "El portal, cuando alguien elige este tema", "piezas": [
     {"id": "feria-de-medianoche-01", "nombre": "Fondo de día", "alias": ["Feria 01 Fondo de día"], "lienzo": [3840, 2160], "fondo": "lleno"},
     {"id": "feria-de-medianoche-02", "nombre": "Estandarte", "alias": ["Feria 02 Estandarte"], "lienzo": [2720, 1530]},
     {"id": "feria-de-medianoche-03", "nombre": "Textura de página", "alias": ["Feria 03 Textura de página"], "lienzo": [1024, 1024], "fondo": "lleno"},
