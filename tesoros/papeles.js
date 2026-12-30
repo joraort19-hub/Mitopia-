@@ -462,6 +462,18 @@
     n303_puesto_de_costura: 'arte guarda',
     n303_corazon_alfiletero: 'arte guarda',
     n303_bastidor_del_gran_arbol: 'arte planta',
+    n304_trineo_del_farolito: 'rueda frio carga luz',
+    n304_caracola_de_la_perla: 'brilla mar suave',
+    n304_llave_de_raiz_de_oro: 'abre brilla planta',
+    n304_alas_de_vitral: 'vuela brilla arte',
+    n304_amuleto_del_ojo_solar: 'protege brilla cielo',
+    n304_cempasuchil_de_barro: 'planta jardin',
+    n304_veladora_de_platito: 'luz recuerda calor',
+    n304_escalinata_de_petalos: 'luz rumbo planta fiesta',
+    n304_cuatro_estrellas_fugaces: 'cielo luz vuela suerte',
+    n304_copo_de_los_cascabeles: 'frio musica brilla',
+    n304_alas_del_taller_de_vapor: 'vuela viento solo',
+    n304_estadio_en_miniatura: 'juega fiesta recuerda',
   };
 
   // Las demás piezas del catálogo se reconocen por cómo empieza su nombre. El orden importa: gana la primera que encaja.
@@ -551,7 +563,7 @@
     ['flauta', 'flauta'], ['ocarina', 'ocarina'], ['silbato', 'silbato'], ['caracola', 'caracola'], ['cuerno', 'cuerno'], ['trompeta', 'trompeta'],
     ['acorde[oó]n de burbujas|[oó]rgano de burbujas', 'burbujas'], ['acorde[oó]n', 'acordeon'], ['[oó]rgano|organillo', 'organo'],
     ['piano', 'piano'], ['xil[oó]fono', 'xilofono'], ['marimba', 'marimba'], ['kalimba', 'kalimba'],
-    ['campanas de viento|carill[oó]n|campanilla|collar de cascabeles', 'cascabeles'], ['campana', 'campana'], ['caja|palacio', 'cajita'],
+    ['campanas de viento|carill[oó]n|campanilla|collar de cascabeles|copo de los cascabeles', 'cascabeles'], ['campana', 'campana'], ['caja|palacio', 'cajita'],
     ['gram[oó]fono|tocadiscos|aud[ií]fonos', 'fonografo'],
   ].map(([empieza, timbre]) => [new RegExp(`^(?:${empieza})(?![a-záéíóúñ])`, 'i'), timbre]);
 
@@ -628,6 +640,7 @@
     n301_patineta_voladora: ['aire', 'tierra'],
     n303_globos_de_la_gran_fiesta: ['aire'],
     n303_camioneta_de_los_postres: ['tierra'],
+    n304_trineo_del_farolito: ['tierra'],
   };
   const CAMINOS = { aire: 'por aire', agua: 'por agua', tierra: 'sobre ruedas o patines' };
 

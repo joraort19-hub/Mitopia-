@@ -18,7 +18,7 @@ SITIO = Sitio(RAIZ)
 DIBUJOS = dibujos.todos()
 SUELTOS = {nombre: receta for nombre, receta in DIBUJOS.items() if 'lado' in receta}
 ESCENAS = {nombre: receta for nombre, receta in DIBUJOS.items() if 'anchos' in receta}
-DE_JROV = dato('de-jrov')
+DE_JROV = {**dato('de-jrov'), **dato('escenas')}
 FUENTES = ('*.html', '*.js', '*.css', 'tesoros/**/*.js', 'tesoros/**/*.css', 'pociones/**/*.js')
 
 
@@ -88,7 +88,9 @@ class LosPasos(unittest.TestCase):
     def test_cada_dibujo_que_se_recorta_llega_a_algun_lado(self):
         with open(SITIO.ruta('herramientas/ilustraciones/datos/objetos.json'), encoding='utf-8') as archivo:
             de_las_tiendas = {pieza['archivo'] + '.png' for pieza in json.load(archivo)['piezas'].values()}
-        self.assertFalse({*DE_JROV} - {receta['original'] for receta in DIBUJOS.values()} - de_las_tiendas)
+        with open(SITIO.ruta('herramientas/pociones/datos/dibujos.json'), encoding='utf-8') as archivo:
+            de_las_pociones = {receta['gala'] for receta in json.load(archivo).values() if 'gala' in receta}
+        self.assertFalse({*DE_JROV} - {receta['original'] for receta in DIBUJOS.values()} - de_las_tiendas - de_las_pociones)
 
     def test_los_objetos_de_las_tierras_tienen_quien_los_pinte_y_estan_en_el_catalogo(self):
         with open(SITIO.ruta('herramientas/ilustraciones/datos/objetos.json'), encoding='utf-8') as archivo:
@@ -126,8 +128,8 @@ class LosPasos(unittest.TestCase):
             self.assertEqual(len(hechos), 7)
 
     def test_sin_el_dibujo_de_jrov_se_dice_que_falta(self):
-        with tempfile.TemporaryDirectory() as arte, self.assertRaisesRegex(SystemExit, 'sala-de-los-vitrales.png'):
-            pinta.pinta('vitrales', os.path.join(arte, 'x.png'))
+        with tempfile.TemporaryDirectory() as arte, self.assertRaisesRegex(SystemExit, 'mechas.png'):
+            pinta.pinta('pose-mechas', os.path.join(arte, 'x.png'))
 
 
 if __name__ == '__main__':

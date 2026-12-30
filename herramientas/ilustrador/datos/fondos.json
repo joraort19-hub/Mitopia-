@@ -1,0 +1,26 @@
+{
+  "cine": {
+    "nombre": "Noche de cine", "de": "mas ilustraciones/Gemini_Generated_Image_fac4cb1561a3d0b2_1.jpeg",
+    "dice": "Leoncio con su megáfono, Bombón con lentes y palomitas, Cosmo volando y Avellana en el proyector"
+  },
+  "cine-ancho": {
+    "nombre": "Noche de cine", "de": "mas ilustraciones/Gemini_Generated_Image_fac4cb1561a3d0b2.jpeg",
+    "dice": "La sala de cine completa, de telón a telón, con el carrito de las palomitas"
+  },
+  "maquinitas": {
+    "nombre": "Maquinitas", "de": "mas ilustraciones/Gemini_Generated_Image_fac4cb1561a3d0b2_3.jpeg",
+    "dice": "Brasita y Ventisca en una maquinita, Mechas en la pista de baile y Cosmo en la máquina de peluches, con Remiendo adentro"
+  },
+  "maquinitas-ancho": {
+    "nombre": "Maquinitas", "de": "mas ilustraciones/Gemini_Generated_Image_fac4cb1561a3d0b2_2.jpeg",
+    "dice": "El salón de maquinitas completo, con sus luces de colores y su piso de cuadros"
+  },
+  "globos": {
+    "nombre": "Cielo de globos", "de": "mas ilustraciones/Gemini_Generated_Image_fac4cb1561a3d0b2_5.jpeg",
+    "dice": "Torito y Colmillo en globo, Avellana de día de campo en una nube, Mechas dormido en otra y Ventisca volando"
+  },
+  "globos-ancho": {
+    "nombre": "Cielo de globos", "de": "mas ilustraciones/Gemini_Generated_Image_fac4cb1561a3d0b2_4.jpeg",
+    "dice": "El cielo de globos completo, con papalotes, banderines y dos arcoíris"
+  }
+}

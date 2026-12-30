@@ -150,5 +150,23 @@
   "objetos/n303_pastel_de_la_gran_merienda.png": {"de": "mas ilustraciones/Gemini_Generated_Image_3855dc1a400c01ba_3.jpeg"},
   "objetos/n303_puesto_de_costura.png": {"de": "mas ilustraciones/Gemini_Generated_Image_e58390e7626e2366.png"},
   "objetos/n303_quiosco_de_la_plaza.png": {"de": "mas ilustraciones/Gemini_Generated_Image_1a7ba91ec3ade60e_6.jpeg"},
-  "objetos/n303_taza_de_chocolate.png": {"de": "mas ilustraciones/Gemini_Generated_Image_3a268892db9fabc8_6.jpeg", "macizo": [[300, 200, 370, 330]]}
+  "objetos/n303_taza_de_chocolate.png": {"de": "mas ilustraciones/Gemini_Generated_Image_3a268892db9fabc8_6.jpeg", "macizo": [[300, 200, 370, 330]]},
+  "objetos/n304_trineo_del_farolito.png": {"de": "Gemini_Generated_Image_42d20d762c28014c.jpeg", "cuadro": [110, 1104, 350, 420], "abre": [[110, 380, 70, 110], [880, 620, 60, 60]]},
+  "objetos/n304_caracola_de_la_perla.png": {"de": "Gemini_Generated_Image_42d20d762c28014c.jpeg", "cuadro": [543, 1104, 350, 420], "tapa": [[0, 0, 1000, 1000]]},
+  "objetos/n304_llave_de_raiz_de_oro.png": {"de": "Gemini_Generated_Image_42d20d762c28014c.jpeg", "cuadro": [977, 1104, 350, 420], "abre": [[480, 60, 400, 420]], "igual": 9},
+  "objetos/n304_alas_de_vitral.png": {"de": "Gemini_Generated_Image_42d20d762c28014c.jpeg", "cuadro": [1410, 1104, 350, 420], "tapa": [[0, 0, 1000, 1000]]},
+  "objetos/n304_amuleto_del_ojo_solar.png": {"de": "Gemini_Generated_Image_42d20d762c28014c.jpeg", "cuadro": [1843, 1104, 350, 420]},
+  "objetos/n304_veladora_de_platito.png": {"de": "mas ilustraciones/Gemini_Generated_Image_3a268892db9fabc8_7.jpeg"},
+  "objetos/n304_escalinata_de_petalos.png": {"de": "mas ilustraciones/Gemini_Generated_Image_46a02bb3b892eac5.jpeg", "abre": [[430, 280, 200, 320], [330, 560, 100, 120]]},
+  "objetos/n304_cempasuchil_de_barro.png": {"de": "mas ilustraciones/Gemini_Generated_Image_1a7ba91ec3ade60e_1.jpeg", "sin_velo": true},
+  "objetos/n304_cuatro_estrellas_fugaces.png": {"de": "mas ilustraciones/Gemini_Generated_Image_6c60843574a53bee_9.jpeg", "noche": [500, 500]},
+  "objetos/n304_copo_de_los_cascabeles.png": {"de": "mas ilustraciones/Gemini_Generated_Image_73f271912beb777f_1.jpeg", "abre": [[430, 60, 140, 200]]},
+  "objetos/n304_alas_del_taller_de_vapor.png": {"de": "mas ilustraciones/Gemini_Generated_Image_fb6c955ff1ecb2b9.jpeg", "abre": [[290, 340, 160, 130], [550, 340, 160, 130]]},
+  "objetos/n304_estadio_en_miniatura.png": {"de": "mas ilustraciones/Gemini_Generated_Image_d78b0c20eb9f8359.png"},
+  "Perla-Compartida-de-gala.png": {"de": "Gemini_Generated_Image_42d20d762c28014c.jpeg", "cuadro": [1843, 490, 350, 424], "tapa": [[600, 400, 300, 250]]},
+  "Mesa-Raiz.png": {"de": "mas ilustraciones/Gemini_Generated_Image_d78b0c20eb9f8359_3.png", "sueltos": 0.0004, "manchas": [
+    {"en": [388, 869]}, {"en": [1915, 869], "busca": [1500, 420, 2130, 1330], "giro": 15},
+    {"en": [694, 869], "busca": [480, 420, 2120, 1330], "giro": 30}, {"en": [1610, 869], "busca": [480, 420, 2120, 1330], "giro": 30},
+    {"en": [999, 869], "busca": [760, 480, 1540, 1270], "giro": 180}, {"en": [1304, 869], "busca": [760, 480, 1540, 1270], "giro": 180}]},
+  "Tablero-de-la-Copa.png": {"de": "mas ilustraciones/Gemini_Generated_Image_d78b0c20eb9f8359_1.png", "manchas": [{"tramo": [1074, 962, 172, 78]}]}
 }

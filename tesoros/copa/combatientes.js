@@ -20,7 +20,7 @@
     picuda: [0.45, 0.6, 0.9, 1.15, 1.35, 1.55],
   };
   const RONDAS = ['cuartos', 'semifinal', 'final'];
-  // Los objetos que llegaron con la Copa ya empezada (v29.4, v29.9, v30.1 y v30.3) no entran a estos mazos: cambiarían duelos que ya se contaron.
+  // Los objetos que llegaron con la Copa ya empezada (v29.4, v29.9, v30.1, v30.3 y v30.4) no entran a estos mazos: cambiarían duelos que ya se contaron.
   const LLEGARON_DESPUES = new Set([
     'o25_carcaj_de_laurel o25_casco_de_penacho o25_mascaras_de_teatro n25_perchero_ancla n25_repisa_jonica n25_barco_en_botella',
     'n25_biombo_de_celosia n25_dragon_nube_gigante n25_castillo_flotante_draco n25_tocado_de_cempasuchil n25_cojin_pan_de_muerto',
@@ -59,6 +59,9 @@
     'n303_ofrenda_de_la_luz n303_calabaza_hechicera n303_luna_de_los_faroles n303_tambor_de_carnaval n303_estandarte_del_bosque',
     'n303_estandarte_del_sol n303_estandarte_de_la_noche n303_papel_para_felicitar n303_osito_remendado n303_bisonte_de_las_nubes',
     'n303_casita_de_tela n303_puesto_de_costura n303_corazon_alfiletero n303_bastidor_del_gran_arbol',
+    'n304_trineo_del_farolito n304_caracola_de_la_perla n304_llave_de_raiz_de_oro n304_alas_de_vitral n304_amuleto_del_ojo_solar',
+    'n304_cempasuchil_de_barro n304_veladora_de_platito n304_escalinata_de_petalos n304_cuatro_estrellas_fugaces',
+    'n304_copo_de_los_cascabeles n304_alas_del_taller_de_vapor n304_estadio_en_miniatura',
   ].join(' ').split(' '));
 
   /** Los niveles de seis cartas que suman `total`, repartidos según esa forma. */

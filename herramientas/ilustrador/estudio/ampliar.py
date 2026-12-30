@@ -41,9 +41,14 @@ def _pasa(red, rgb, veces, lado, borde=12):
     return (np.clip(sale, 0, 1) * 255 + .5).astype(np.uint8)
 
 
+def al_doble(rgb, modelos):
+    """×2 con el modelo que respeta la línea."""
+    return _pasa(_red(modelos, 'realesr-animevideov3-x2'), rgb, 2, 400)
+
+
 def amplia(rgb, modelos):
     """×8 en dos pases: ×4 con el modelo de dibujos y ×2 con el que respeta la línea."""
-    return _pasa(_red(modelos, 'realesr-animevideov3-x2'), _pasa(_red(modelos, 'realesrgan-x4plus-anime'), rgb, 4, 220), 2, 400)
+    return al_doble(_pasa(_red(modelos, 'realesrgan-x4plus-anime'), rgb, 4, 220), modelos)
 
 
 def _luz(a):

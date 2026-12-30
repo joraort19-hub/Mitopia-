@@ -93,7 +93,7 @@ button.ts-elige-campo.elegida,button.ts-elige-campo.elegida:hover{border-color:#
 .ts-tablero[data-campo="cielo"]{--suelo:#4c3a63}
 
 /* La banda de cada lado. */
-.ts-lado{display:flex;align-items:center;gap:var(--e2);width:min(100%,820px);box-sizing:border-box;margin:0 auto;padding:4px var(--e2) 4px 4px;background:#fffdf6f2;border:3px solid #6b3f1d;border-radius:36px}
+.ts-lado{position:relative;z-index:1;display:flex;align-items:center;gap:var(--e2);width:min(100%,820px);box-sizing:border-box;margin:0 auto;padding:4px var(--e2) 4px 4px;background:#fffdf6f2;border:3px solid #6b3f1d;border-radius:36px}
 .ts-mio{border-color:#1f5a41}
 .ts-suyo{border-color:#b3322b}
 .ts-datos{flex:1;min-width:0;display:flex;align-items:center;gap:var(--e2)}
@@ -112,11 +112,10 @@ button.ts-elige-campo.elegida,button.ts-elige-campo.elegida:hover{border-color:#
 .ts-puntos b{min-width:.7em;font:700 var(--t5)/1 var(--red)}
 .ts-lado button{min-height:40px}
 
-/* La tabla, con sus raíces en las esquinas. */
-.ts-raiz{position:relative;z-index:0;width:min(100%,780px);box-sizing:border-box;margin:0 auto;padding:22px 34px 26px;transform:perspective(1500px) rotateX(9deg);transform-origin:50% 100%;filter:drop-shadow(0 12px 10px #0006)}
-.ts-raiz:before{content:"";position:absolute;inset:-4px;z-index:-1;border:84px solid #0000;border-image:url(../img/duelo/mesa.webp) 270 fill stretch}
-.ts-raiz:after{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/duelo/mesa-circulo.webp) center 64%/43% auto no-repeat;opacity:.5}
-.ts-ronda{width:max-content;max-width:100%;margin:0 auto var(--e2);padding:2px var(--e4);border-radius:14px;background:#6b3f1d;box-shadow:inset 0 0 0 2px #e3b67c;color:#fff6dc;font:600 var(--t3)/1.4 var(--red);text-align:center}
+/* La Mesa Raíz entera, con sus ramas alrededor: el letrero de la ronda cuelga de la viga de arriba y las cartas van sobre la tabla. */
+.ts-raiz{position:relative;z-index:0;width:min(100%,780px);box-sizing:border-box;margin:8px auto 6px;padding:4px 40px 48px;transform:perspective(1500px) rotateX(9deg);transform-origin:50% 100%;filter:drop-shadow(0 12px 10px #0006)}
+.ts-raiz:before{content:"";position:absolute;inset:-14px -8px;z-index:-1;background:url(../img/duelo/mesa.webp) center/100% 100% no-repeat}
+.ts-ronda{width:max-content;max-width:100%;margin:0 auto 14px;padding:2px var(--e4);border-radius:14px;background:#6b3f1d;box-shadow:inset 0 0 0 2px #e3b67c;color:#fff6dc;font:600 var(--t3)/1.4 var(--red);text-align:center}
 .ts-casillas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--rondas),minmax(0,1fr));gap:10px}
 .ts-casillas li{display:grid;justify-items:center;gap:5px}
 .ts-casilla{position:relative;display:block;width:100%;aspect-ratio:5/7;border-radius:12px;background:#3b24161f;box-shadow:inset 0 2px 5px #3b241666,0 1px 0 #ffffff4d}
@@ -204,8 +203,8 @@ button.ts-elige-campo.elegida,button.ts-elige-campo.elegida:hover{border-color:#
   .ts-monton small{display:none}
   .ts-monton i{width:16px;height:23px;margin-left:-9px}
   .ts-puntos{padding:1px 8px 1px 4px}
-  .ts-raiz{padding:10px 12px 14px;transform:perspective(900px) rotateX(7deg)}
-  .ts-raiz:before{border-width:46px}
+  .ts-raiz{margin:4px auto 2px;padding:2px 14px 28px;transform:perspective(900px) rotateX(7deg)}
+  .ts-raiz:before{inset:-8px -6px}
   .ts-ronda{margin-bottom:12px;font-size:var(--t2)}
   .ts-casillas{gap:5px}
   .ts-casillas li{gap:3px}

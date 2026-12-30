@@ -20,12 +20,30 @@ html main .co-falta p a:not(.btn){color:#ffe58a}
 .co-falta .co-vs{color:#ffe58a}
 
 /* ---------- el Estadio ---------- */
-.co-escena{margin:0 0 var(--e3);border:4px solid #3b2416;border-radius:22px;overflow:hidden;background:#123626}
+.co-escena{display:grid;margin:0 0 var(--e3);border:4px solid #3b2416;border-radius:22px;overflow:hidden;background:#123626}
 .co-escena picture,.co-escena picture img{display:block;width:100%;height:auto}
-.co-cartel{display:grid;grid-template-columns:auto 1fr;gap:var(--e4);align-items:center;padding:var(--e3) var(--e4) var(--e4);border-top:4px solid #6b3f1d;background:linear-gradient(#1f5a41,#123626);color:#fff6dc}
-.co-cartel h2{margin:0;padding:0;border:0;background:none;box-shadow:none;color:#ffe58a;font:700 2rem/1.1 var(--red);text-align:left;text-shadow:none}
-.co-cartel p{margin:var(--e1) 0;max-width:none}
-.co-edicion{font:600 var(--t2) var(--red)}
+/* El tablero de la Copa va primero: trae el título, el reloj y por dónde se entra. Todo se mide con su ancho. */
+.co-cartel{order:-1;display:grid;gap:var(--e2);padding:var(--e2) var(--e3) var(--e3);border-bottom:4px solid #6b3f1d;background:linear-gradient(#1f5a41,#123626);color:#fff6dc;text-align:center}
+.co-cartel p{margin:0;max-width:none}
+.co-tablero{position:relative;container-type:inline-size}
+.co-tablero h2,.co-cuenta,.co-boton{position:absolute;display:grid;place-items:center;box-sizing:border-box}
+.co-tablero h2{inset:4% 37% 85.5%;margin:0;padding:0;border:0;background:none;box-shadow:none;color:#fff1cf;font:700 2.5cqw/1 var(--red);text-shadow:0 2px 2px #3b2416;white-space:nowrap}
+.co-cuenta{inset:38% 34.5% 46%;align-content:center;gap:.5cqw;color:#3b2416;font:600 max(12px,1.5cqw)/1.15 var(--red)}
+/* El papel de la ventana, también detrás del texto: se lee aunque el dibujo no haya llegado. */
+.co-cuenta p{padding:0 .5cqw;background:#f4deac}
+.co-cuenta p:only-child{font-size:2.1cqw}
+.co-cuenta .copa-reloj{gap:.6cqw}
+.co-cuenta .copa-reloj span{display:block;min-width:0;padding:.2cqw .8cqw;border-radius:8px;background:#fffdf6;white-space:nowrap}
+.co-cuenta .copa-reloj b{font-size:2.2cqw}
+.co-cuenta .copa-reloj small{font-size:max(11px,1.25cqw)}
+.co-boton{top:66.6%;height:9.6%;border-radius:1cqw;color:#fff1cf;font:600 1.45cqw/1 var(--red);text-decoration:none;text-shadow:0 1px 2px #3b2416;transition:background .15s}
+.co-boton.jugar{left:35.6%;width:13.7%}
+.co-boton.vivo{left:50.8%;width:6.4%}
+.co-boton.muro{left:57.9%;width:6.5%}
+.co-boton:hover{background:#ffe58a33}
+.co-dice{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--e1) var(--e3)}
+.co-dice .co-botones{display:none}
+.co-edicion{font:600 var(--t2)/1.5 var(--red)}
 .co-caminos{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--e2);margin:0 0 var(--e3);padding:0}
 .co-caminos a{display:grid;justify-items:center;align-content:start;gap:4px;height:100%;box-sizing:border-box;padding:var(--e2);border:2px solid #d8b98a;border-radius:16px;background:#fffdf6;color:#3b2416;text-align:center;text-decoration:none;transition:transform .15s,box-shadow .15s}
 .co-caminos a:hover{transform:translateY(-3px);box-shadow:0 6px 14px #0002}
@@ -188,9 +206,19 @@ html.noche :is(.co-ahora .co-vs,.co-tabla thead th){color:var(--texto)}
 html.noche .co-tabla :is(th,td){border-color:#4a4580}
 
 @media (max-width:700px){
-  .co-cartel{grid-template-columns:1fr;justify-items:center;padding:var(--e3);text-align:center}
-  .co-cartel h2{font-size:1.6rem;text-align:center}
-  .co-cartel .co-botones{justify-content:center}
+  .co-cartel{order:0;padding:var(--e3);border:0;border-top:4px solid #6b3f1d}
+  .co-tablero{display:grid;justify-items:center;gap:var(--e2)}
+  .co-tablero picture{width:132px}
+  .co-tablero h2,.co-cuenta{position:static}
+  .co-tablero h2{color:#ffe58a;font-size:1.6rem;text-shadow:none}
+  .co-cuenta{gap:var(--e2);color:inherit;font:inherit}
+  .co-cuenta p{padding:0;background:none}
+  .co-cuenta p:only-child{font-size:inherit}
+  .co-cuenta .copa-reloj{gap:6px}
+  .co-cuenta .copa-reloj span{display:grid;min-width:48px;padding:4px 6px;background:#fff6dc}
+  .co-cuenta .copa-reloj b{font-size:1.5rem}
+  .co-boton{display:none}
+  .co-dice .co-botones{display:flex;justify-content:center;width:100%;margin-top:var(--e1)}
   .co-caminos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .co-caminos li:first-child{grid-column:1/-1}
   .co-grada{padding:var(--e3)}

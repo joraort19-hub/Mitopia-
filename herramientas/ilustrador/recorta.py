@@ -1,6 +1,6 @@
 """De un dibujo de JROV sobre papel crema a su original con transparencia, listo para «aplica.py».
 
-    <python con estudio/requirements.txt> herramientas/ilustrador/recorta.py --jrov <su carpeta> --arte <carpeta de originales> [nombre…]
+    <python con estudio/requirements.txt> herramientas/ilustrador/recorta.py --jrov <su carpeta> --arte <carpeta de originales> [--modelos <carpeta>] [nombre…]
 
 ``datos/de-jrov.json`` dice de qué archivo suyo sale cada original y, si hace falta, con qué ayuda se recorta. Lo que él ya mandó con
 transparencia se queda como está. El papel se quita en tres partes:
@@ -9,6 +9,9 @@ transparencia se queda como está. El papel se quita en tres partes:
    puesto sobre el papel, da lo mismo que él pintó.
 2. Los huecos que encierra el dibujo (un asa, los rayos de una rueda) se abren si son del color exacto del papel.
 3. Lo demás es macizo. En su orilla, de tres pixeles, se separa el color del dibujo y el del papel para que no quede halo claro.
+
+De una hoja con varios dibujos se toma uno con ``cuadro`` y antes se amplía, porque ahí vienen chicos: para eso son los ``--modelos``.
+Los números que solo eran guía se quitan con ``manchas`` (ver ``remienda.py``).
 """
 import argparse
 import json
@@ -17,6 +20,8 @@ from concurrent.futures import ProcessPoolExecutor
 
 import cv2
 import numpy as np
+
+from remienda import remienda
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PAPEL = 5                # hasta qué distancia del color del papel sigue siendo papel (el grano mide 2)
@@ -32,7 +37,12 @@ SOMBRA = 70              # lo más oscura que llega a ser una sombra en el piso
 MOTA = 24                # una mancha suelta más chica que esto es basura del JPEG
 ORILLA = 3               # ancho de la orilla donde se mezclan dibujo y papel
 MACIZO = 200             # desde qué opacidad un pixel es dibujo y no resplandor
+GRANO = 3                # el grano del papel, al medir un cielo de noche
+BRILLO = 24              # desde qué tan oscuro es un cielo de noche se distingue lo que brilla en él
+ESTRELLA = 41            # lo más angosto que es una estrella, y no su estela
+ANILLO = 12              # ancho de los anillos en que se mide un cielo de noche
 RAYOS = 14               # cuántos rayos lleva un cielo
+AMPLIA = 4               # cuánto crece lo que sale de una hoja con varios dibujos
 CRUZ, CUADRO = cv2.getStructuringElement(cv2.MORPH_CROSS, (3, 3)), np.ones((3, 3), np.uint8)
 
 
@@ -108,12 +118,30 @@ def _con_orilla(dibujo: np.ndarray, abierto: np.ndarray, velo: np.ndarray, tinta
     return alfa, np.where(orilla[..., None], mezcla, np.where(cerrado[..., None], dibujo, tinta))
 
 
-def recorta(dibujo: np.ndarray, igual: float = IGUAL, tapa=(), abre=(), macizo=(), suelo=()) -> np.ndarray:
+def _de_noche(dibujo: np.ndarray, papel: np.ndarray, centro) -> np.ndarray:
+    """Qué tan opaco es cada pixel de un cielo oscuro que se desvanece en redondo sobre el papel.
+
+    El cielo se mide por anillos, sin contar lo que brilla. Lo que brilla es más macizo cuanto más se aparta de su anillo."""
+    luz, claro = dibujo.mean(-1), papel.mean(-1)
+    x, y = np.float32(centro) * luz.shape[1] / 1000
+    renglon, columna = np.ogrid[:luz.shape[0], :luz.shape[1]]
+    lejos = np.hypot(columna - x, renglon - y) / ANILLO
+    anillo, oscuro = lejos.astype(int), claro - luz
+    cielo = np.float32([np.percentile(oscuro[anillo == cual], 75) for cual in range(anillo.max() + 1)])
+    cielo = np.maximum.accumulate(cv2.GaussianBlur(cielo[None], (0, 0), 2, borderType=cv2.BORDER_REPLICATE)[0, ::-1])[::-1]
+    aqui = np.interp(lejos, np.arange(len(cielo)) + .5, cielo).astype(np.float32)
+    aqui = np.maximum(aqui - GRANO, 0)
+    opaco, brillo = aqui / cielo[0], np.clip((aqui - oscuro) / np.maximum(aqui, 1), 0, 1) * np.minimum(aqui / BRILLO, 1)
+    return opaco + (1 - opaco) * brillo
+
+
+def recorta(dibujo: np.ndarray, igual: float = IGUAL, tapa=(), abre=(), macizo=(), suelo=(), noche=None) -> np.ndarray:
     """RGB de 0 a 255 sobre papel → RGBA. Casi todos salen bien sin ayuda; a los demás se les señala dónde, por zonas:
 
     ``igual``: qué tan parecido al papel es un hueco, en todo el dibujo (0 no abre ninguno). ``tapa``: aquí no se abre ningún hueco.
     ``abre``: aquí también son huecos los que tiñó un resplandor. ``macizo``: aquí nada es translúcido (crema, nieve, plumas blancas).
-    ``suelo``: aquí la sombra que cae al piso es translúcida aunque tenga la orilla marcada.
+    ``suelo``: aquí la sombra que cae al piso es translúcida aunque tenga la orilla marcada. ``noche``: el centro de un cielo oscuro
+    pintado en redondo; en medio es macizo, para que sus estelas claras no se pierdan sobre otro fondo.
     """
     dibujo = dibujo.astype(np.float32)
     papel = papel_de(dibujo)
@@ -133,10 +161,14 @@ def recorta(dibujo: np.ndarray, igual: float = IGUAL, tapa=(), abre=(), macizo=(
     if abre:
         agujeros |= _huecos(diferencia, liso & donde['abre'], TENIDO)
     abierto |= agujeros & ~(donde['tapa'] | donde['macizo'])
+    if noche:                                               # las estrellas son macizas; lo demás es cielo, con su propia opacidad
+        abierto = cv2.morphologyEx((~abierto).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (ESTRELLA, ESTRELLA))) == 0
 
     menor = np.minimum(dibujo, papel)
     velo = ((papel - menor) / papel).max(-1)
     velo = np.where(abierto, np.clip(velo - VELO * np.clip(2 - velo / VELO, 0, 1), 0, 1), 0).astype(np.float32)
+    if noche:
+        velo = np.where(abierto, np.maximum(velo, _de_noche(suave, papel, noche)), velo)
     tinta = np.clip(papel - (papel - menor) / np.maximum(velo, .004)[..., None], 0, 255)
     alfa, color = _con_orilla(dibujo, abierto, velo, tinta)
 
@@ -186,13 +218,24 @@ def con_renglones(dibujo: np.ndarray, desde, veces: int) -> np.ndarray:
     return dibujo
 
 
-def hace(de: str, a: str, ayuda: dict) -> str:
-    """Un original: del archivo de JROV a su PNG, con transparencia o, si lleva ``rayos``, sobre ellos."""
-    rayos, renglones = ayuda.pop('rayos', None), ayuda.pop('renglones', None)
+def de_la_hoja(hoja: np.ndarray, cuadro, modelos: str) -> np.ndarray:
+    """Un dibujo de una hoja con varios: su ``cuadro`` (x, y, ancho, alto, en pixeles de la hoja), al tamaño de una lámina suya."""
+    from estudio.ampliar import amplia
+    x, y, ancho, alto = cuadro
+    grande = amplia(np.ascontiguousarray(hoja[y:y + alto, x:x + ancho]), modelos)
+    return cv2.resize(grande, (ancho * AMPLIA, alto * AMPLIA), interpolation=cv2.INTER_AREA)
+
+
+def hace(dibujo: np.ndarray | str, a: str, ayuda: dict) -> str:
+    """Un original: del dibujo de JROV (o su archivo) a su PNG, con transparencia o, si lleva ``rayos``, sobre ellos."""
+    rayos, renglones, manchas = (ayuda.pop(nombre, None) for nombre in ('rayos', 'renglones', 'manchas'))
     del_sitio = {nombre: ayuda.pop(nombre) for nombre in ('parte', 'borra', 'sueltos', 'sin_velo') if nombre in ayuda}
-    dibujo = cv2.imread(de, cv2.IMREAD_UNCHANGED)
+    if isinstance(dibujo, str):
+        dibujo = cv2.imread(dibujo, cv2.IMREAD_UNCHANGED)
     if renglones:
         dibujo = con_renglones(dibujo, **renglones)
+    if manchas:
+        dibujo = remienda(dibujo, manchas)
     if dibujo.shape[2] == 3:
         dibujo = recorta(dibujo, **ayuda)
     os.makedirs(os.path.dirname(a), exist_ok=True)
@@ -206,12 +249,18 @@ def main() -> None:
     argumentos.add_argument('nombres', nargs='*', help='originales por hacer (por omisión, todos)')
     argumentos.add_argument('--jrov', required=True, help='su carpeta')
     argumentos.add_argument('--arte', required=True, help='carpeta de los originales')
+    argumentos.add_argument('--modelos', help='carpeta con los modelos que amplían (los pide lo que lleva «cuadro»; de dónde salen, en LEEME.md)')
     opciones = argumentos.parse_args()
     with open(os.path.join(AQUI, 'datos', 'de-jrov.json'), encoding='utf-8') as archivo:
-        suyos = json.load(archivo)
+        suyos = {nombre: receta for nombre, receta in json.load(archivo).items() if not opciones.nombres or nombre in opciones.nombres}
+    if not opciones.modelos and any('cuadro' in receta for receta in suyos.values()):
+        argumentos.error('falta --modelos')
+    dibujos = {nombre: os.path.join(opciones.jrov, receta.pop('de')) for nombre, receta in suyos.items()}
+    for nombre, receta in suyos.items():                    # la red ya usa todos los procesadores; el recorte, uno
+        if 'cuadro' in receta:
+            dibujos[nombre] = de_la_hoja(cv2.imread(dibujos[nombre]), receta.pop('cuadro'), opciones.modelos)
     with ProcessPoolExecutor() as taller:
-        hechos = [taller.submit(hace, os.path.join(opciones.jrov, receta.pop('de')), os.path.join(opciones.arte, nombre), receta)
-                  for nombre, receta in suyos.items() if not opciones.nombres or nombre in opciones.nombres]
+        hechos = [taller.submit(hace, dibujos[nombre], os.path.join(opciones.arte, nombre), receta) for nombre, receta in suyos.items()]
         for hecho in hechos:
             print(hecho.result())
 

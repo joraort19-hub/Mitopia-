@@ -19,6 +19,7 @@ const PERMITIDO = [
   ['.r22 *', 'la rueda gira detrás de su marco'],
   ['.puesto282 *', 'el dibujo es el puesto; el mapa desenfocado es su fondo'],
   ['.pinata-zona *', 'la piñata es a lo que se le pega'],
+  ['.co-tablero *', 'JROV dejó en blanco los huecos del tablero de la Copa para el reloj y los botones; no es un lugar'],
 ];
 
 const opciones = { modo: 'compu', parte: '0/1' }, pedidas = [];

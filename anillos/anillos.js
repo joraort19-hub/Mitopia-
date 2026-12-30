@@ -133,5 +133,6 @@ export const ANILLOS = [
 {"v": "30.0", "f": "2026-12-29", "t": "Le puse dibujo a lo que no tenía", "e": "heraldo-2026-12.html#n30-0", "c": "Avellana contó las ramas dos veces y le salió una de más. La anotó en su libreta como «ganancia».", "p": "muchos", "g": 4, "k": 0},
 {"v": "30.1", "f": "2026-12-29", "t": "Subió la marea y dejó diecinueve cosas", "e": "heraldo-2026-12.html#n30-1", "c": "Hojita durmió abrazada a la corteza y despertó con una rayita marcada en el cachete. Era la del anillo.", "p": "anillos.", "g": 4, "k": 0},
 {"v": "30.2", "f": "2026-12-30", "t": "Los mapas, despejados, y sorpresas en el camino", "e": "heraldo-2026-12.html#n30-2", "c": "El árbol crujió a mediodía. Al contar los anillos sobraba uno, todavía tibio.", "p": "Pisa", "g": 4, "k": 0},
-{"v": "30.3", "f": "2026-12-30", "t": "Se abrió un cuaderno y se salieron 34 cosas", "e": "heraldo-2026-12.html#n30-3", "c": "El árbol crujió a mediodía. Al contar los anillos sobraba uno, todavía tibio.", "p": "como", "g": 4, "k": 0}
+{"v": "30.3", "f": "2026-12-30", "t": "Se abrió un cuaderno y se salieron 34 cosas", "e": "heraldo-2026-12.html#n30-3", "c": "El árbol crujió a mediodía. Al contar los anillos sobraba uno, todavía tibio.", "p": "como", "g": 4, "k": 0},
+{"v": "30.4", "f": "2026-12-30", "t": "Al cuaderno le quedaban hojas pegadas", "e": "heraldo-2026-12.html#n30-4", "c": "Llegó un pájaro carpintero, escuchó un momento y decidió no picar ahí. Dejó una pluma, como quien deja propina.", "p": "quien", "g": 4, "k": 0}
 ];
