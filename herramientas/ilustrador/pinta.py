@@ -16,6 +16,8 @@ import tempfile
 from collections.abc import Sequence
 from concurrent.futures import ProcessPoolExecutor
 
+import familias
+
 AQUI = os.path.dirname(os.path.abspath(__file__))
 A_LA_VEZ = 3
 HILOS = ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'NUMBA_NUM_THREADS')
@@ -94,6 +96,10 @@ DE_JROV = {
 }
 # «constelacion-<especie>»: todas salen de la misma receta, con las estrellas de datos/constelaciones.json
 CONSTELACION, ANCHO_DE_CONSTELACION = 'constelacion-', 1536
+# Los detalles del mundo: familias enteras, en datos/detalles.json
+DETALLES = familias.detalles()
+RECETAS |= {nombre: detalle['receta'] for nombre, detalle in DETALLES.items() if not detalle['de']}
+DE_JROV |= {nombre: (*detalle['receta'], detalle['de']) for nombre, detalle in DETALLES.items() if detalle['de']}
 
 
 def _originales(salida: str, claves: Sequence[str]) -> list[str]:
@@ -137,7 +143,7 @@ def pinta(dibujo: str, salida: str, ancho: int | None = None) -> str:
 
 
 def main() -> None:
-    originales = {nombre: receta['original'] for nombre, receta in _dato('dibujos').items()}
+    originales = {nombre: receta['original'] for nombre, receta in (_dato('dibujos') | DETALLES).items()}
     originales |= {nombre: 'objetos/%s.png' % nombre.removeprefix('objeto-') for nombre in DE_LAS_TIERRAS}
     argumentos = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     argumentos.add_argument('dibujos', nargs='+', choices=list(originales), metavar='dibujo')

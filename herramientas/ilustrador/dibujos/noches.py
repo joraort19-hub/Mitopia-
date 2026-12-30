@@ -54,7 +54,7 @@ def luna_llena(vista, *tierras, px=2400):
     agua()
     camino_de_luz(L, 1180, 300, 596, 210)
     _las_nueve(L, tierras, '#7f9ce0', (('draco', 168, 366, 250), ('caldera', 452, 356, 236), ('aurora', 742, 362, 250), ('oasis', 1034, 370, 238), ('heroes', 1420, 372, 262),
-                                      ('dulce', 262, 520, 380), ('cempasuchil', 664, 512, 372), ('coralina', 1062, 526, 380), ('isla', 1410, 588, 400)))
+                                      ('dulce', 262, 520, 380), ('cempasuchil', 664, 512, 372), ('coralina', 1062, 526, 380), ('isla', 1396, 584, 380)))
     return L
 
 

@@ -1,6 +1,7 @@
 """Los dibujos: de su original en grande a los tamaños que usa el sitio.
 
-``datos/dibujos.json`` tiene un renglón por dibujo: de qué original sale y a dónde va. ``lado`` es lo más que mide el archivo
+``datos/dibujos.json`` tiene un renglón por dibujo: de qué original sale y a dónde va; los detalles del mundo van por familias en
+``datos/detalles.json``. ``lado`` es lo más que mide el archivo
 del sitio, de alto o de ancho. Con ``cuadro`` queda centrado en un cuadrado, que es como lo piden las páginas: sin eso, el
 navegador lo estira. ``entero`` no lo recorta: es para los que ya traen su aire, como las constelaciones. ``anchos``, en vez de ``lado``,
 saca una escena en varios anchos, en webp y avif, para que cada pantalla baje la que le queda; de ``SOLO_AVIF`` para arriba
@@ -14,10 +15,15 @@ from PIL import Image
 from comun import imagenes
 from comun.sitio import Sitio
 
+import familias
 from cambios import dato
 
 SOLO_AVIF = 2688
 GUARDA = {'webp': imagenes.guarda_webp, 'avif': imagenes.guarda_avif}
+
+
+def todos() -> dict[str, dict]:
+    return dato('dibujos') | familias.detalles()
 
 
 def configura(argumentos) -> None:
@@ -57,7 +63,7 @@ def _escena(original: str, ruta: str, anchos: list[int]) -> None:
 
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
-    pedidos = {nombre: receta for nombre, receta in dato('dibujos').items() if 'va_a' in receta and (not opciones.solo or nombre in opciones.solo)}
+    pedidos = {nombre: receta for nombre, receta in todos().items() if 'va_a' in receta and (not opciones.solo or nombre in opciones.solo)}
     for receta in pedidos.values():
         original, ruta = os.path.join(opciones.arte, receta['original']), sitio.ruta(receta['va_a'])
         if 'anchos' in receta:
