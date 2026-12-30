@@ -5,6 +5,7 @@ import { hallazgoEnElServidor, mundoActivo } from '../enlinea/mundo.js';
 import { hayFiestaEn } from './fiestas.js';
 import { mundoVivo } from './vivo.js';
 import { avisaJunto, muestraLosAvisos } from '../nucleo/avisos.js';
+import { estampa } from '../nucleo/dibujos.js';
 import { signo } from '../nucleo/dom.js';
 import { huellaFnv, masMitopuntos } from '../nucleo/numeros.js';
 import { conLugar, CUAL, PAGINA, TIERRA, TIERRAS } from '../nucleo/pagina.js';
@@ -33,6 +34,9 @@ export function nivelDeFama(puntos) {
   return cuenta;
 }
 
+/** El dibujo de un nivel de fama. */
+export const estampaDeFama = (nivel, lado) => estampa(`fama/${nivel}`, lado, lado, 'de-fama');
+
 export function sumaFama(tierra, puntos, msgs) {
   if (!TIERRAS[tierra] || !(puntos > 0)) {
     return;
@@ -46,7 +50,7 @@ export function sumaFama(tierra, puntos, msgs) {
     regala(PREMIOS_DE_FAMA[clave]);
     const texto = `¡Ya eres ${NIVELES_DE_FAMA[clave][1].toLowerCase()} ${conLugar('en', tierra)}!`;
     avisaJunto(
-      signo('estrella'),
+      estampaDeFama(clave, 48),
       texto,
       clave === 4 ? `Ganaste el título «Leyenda ${conLugar('de', tierra)}».` : 'Te conocen cada vez más por aquí.',
       masMitopuntos(PREMIOS_DE_FAMA[clave]),

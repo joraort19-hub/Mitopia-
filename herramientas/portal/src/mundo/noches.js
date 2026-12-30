@@ -2,9 +2,10 @@
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { mundoVivo } from './vivo.js';
+import { estampa } from '../nucleo/dibujos.js';
 import { busca } from '../nucleo/dom.js';
 import { dosCifras } from '../nucleo/numeros.js';
-import { archivoDeLaPagina, PAGINA } from '../nucleo/pagina.js';
+import { archivoDeLaPagina, consulta, PAGINA } from '../nucleo/pagina.js';
 import { claveDelDia, DIA } from '../nucleo/tiempo.js';
 import { partida } from '../partida/partida.js';
 
@@ -40,6 +41,7 @@ function edadDeLaLuna(fecha) {
   return ((((instante - Date.UTC(2000, 0, 6, 18, 14)) / DIA) % 29.530588853) + 29.530588853) % 29.530588853;
 }
 
+/** La noche especial de esa fecha, si lo es: su nombre, lo que se cuenta de ella y su escena, en img/noches. */
 export function nocheDe(fecha) {
   const texto = `${dosCifras(fecha.getMonth() + 1)}-${dosCifras(fecha.getDate())}`;
   if (LLUVIAS_DE_ESTRELLAS[texto]) {
@@ -51,14 +53,14 @@ export function nocheDe(fecha) {
   }
   if (texto === '12-21') {
     return {
-      id: 'solsticio',
+      id: 'mas-larga',
       nombre: 'La noche más larga del año',
       txt: 'Es el solsticio de invierno: hay más tiempo para mirar las estrellas.',
     };
   }
   if (texto === '06-21') {
     return {
-      id: 'solsticio',
+      id: 'mas-corta',
       nombre: 'La noche más corta del año',
       txt: 'Es el solsticio de verano: las luciérnagas salen temprano.',
     };
@@ -106,13 +108,16 @@ export function pintaLaEstrella() {
   const mundo = mundoVivo();
   const hoy = claveDelDia(fechaDeLaNoche());
   if (mundo.noche === hoy) {
+    if (consulta.has('deseo') && !busca('.deseo-cumplido', mapa)) {
+      mapa.insertAdjacentHTML('beforeend', `<span class="deseo-cumplido">${estampa('noches/deseo', 160, 160)}</span>`);
+    }
     return;
   }
   const enlace = document.createElement('a');
   enlace.className = 'estrella240';
   enlace.href = `${archivoDeLaPagina()}?accion=estrella240`;
   enlace.setAttribute('aria-label', 'Una estrella fugaz. Tócala para pedir un deseo.');
-  enlace.innerHTML = '<span></span>';
+  enlace.innerHTML = estampa('noches/estrella-fugaz', 96);
   mapa.appendChild(enlace);
 }
 
@@ -138,5 +143,10 @@ export function pideUnDeseo(datos, mensajes) {
   mundo.noche = hoy;
   partida.coins += 3000;
   daExperiencia(2, mensajes);
-  return [`Pediste un deseo: «${DESEOS[Math.floor(Math.random() * DESEOS.length)]}». La estrella te dejó 3,000 MP.`];
+  return [
+    `Pediste un deseo: «${DESEOS[Math.floor(Math.random() * DESEOS.length)]}». La estrella te dejó 3,000 MP.`,
+    0,
+    null,
+    { deseo: 1 },
+  ];
 }

@@ -3,8 +3,10 @@ import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { regala } from '../economia/libro.js';
+import DESTINOS from '../datos/destinos.json' with { type: 'json' };
 import { CADENAS, empiezaElPaso, estadoDeCadena, pasoListo, terminaElPaso } from '../mundo/encargos.js';
 import { avisaJunto } from '../nucleo/avisos.js';
+import { escena, estampa } from '../nucleo/dibujos.js';
 import { barraDeAvance, busca, escapa, pideCuenta, signo, todos } from '../nucleo/dom.js';
 import { acota, azarDe, miles } from '../nucleo/numeros.js';
 import { conLugar, DATOS, TIERRAS } from '../nucleo/pagina.js';
@@ -25,6 +27,17 @@ export const VIAJES = {
 };
 
 const EXPEDICIONES_AL_DIA = 3;
+
+const estampaDelViaje = (dur, lado) => estampa(`expediciones/${VIAJES[dur] ? dur : 'paseo'}`, lado);
+
+const deCuanto = viaje => `${miles(viaje[2][0])}–${miles(viaje[2][1])} MP`;
+
+/* Un Mitpet de viaje, parado en la tierra donde anda. En destinos.json, cada tierra es [escena, dónde pisa: x, y], en
+   partes de cien de la escena. */
+function alLaDistancia(retrato, tierra) {
+  const [dibujo, x, y] = DESTINOS[tierra] || DESTINOS.isla;
+  return `<span class="exp-lejos">${escena(dibujo, '(max-width:620px) 82vw, 280px')}<span style="left:${x}%;top:${y}%">${retrato}</span></span>`;
+}
 
 export function estaDeViaje(mitpet) {
   return mitpet && mitpet.exp && mitpet.exp.fin > Date.now();
@@ -93,7 +106,7 @@ export function alVolver() {
     }
     escribeEnElDiario(`Volví de mi ${viaje[0].toLowerCase()} ${conLugar('por', exp.tie)}.`);
     avisaJunto(
-      signo('mapa'),
+      estampaDelViaje(exp.dur, 48),
       `¡${mitpet.name} volvió ${conLugar('de', exp.tie)}!`,
       `Trajo: ${out.join(', ')}.${exp.relato ? ` ${exp.relato}` : ''}`,
       '',
@@ -254,7 +267,13 @@ export function pintaExpediciones() {
   const opD = Object.keys(VIAJES)
     .map(clave => {
       const viaje = VIAJES[clave];
-      return `<option value="${clave}">${viaje[0]} · ${cuantoFalta(viaje[1])} · ${miles(viaje[2][0])}–${miles(viaje[2][1])} MP</option>`;
+      return `<option value="${clave}">${viaje[0]} · ${cuantoFalta(viaje[1])} · ${deCuanto(viaje)}</option>`;
+    })
+    .join('');
+  const tipos = Object.keys(VIAJES)
+    .map(clave => {
+      const viaje = VIAJES[clave];
+      return `<li>${estampaDelViaje(clave, 88)}<b>${viaje[0]}</b><small>${cuantoFalta(viaje[1])}<br>${deCuanto(viaje)}</small></li>`;
     })
     .join('');
   const tarj = partida.pets
@@ -264,7 +283,7 @@ export function pintaExpediciones() {
       if (exp) {
         const viaje = VIAJES[exp.dur] || VIAJES.paseo;
         const pas = Math.max(0, Math.min(1, (Date.now() - exp.ini) / (exp.fin - exp.ini)));
-        return `<div class="exp237 fuera"><span class="exp-ret">${ret}</span><div><b>${escapa(mitpet.name)}</b><p>De ${viaje[0].toLowerCase()} <b>${escapa(conLugar('en', exp.tie))}</b></p>${barraDeAvance(Math.round(pas * 100), 100)}<small>Vuelve en <span data-fin="${exp.fin}">${cuantoFalta(exp.fin - Date.now())}</span></small></div></div>`;
+        return `<div class="exp237 fuera">${alLaDistancia(ret, exp.tie)}<div><b>${escapa(mitpet.name)}</b><p>${estampaDelViaje(exp.dur, 40)}De ${viaje[0].toLowerCase()} <b>${escapa(conLugar('en', exp.tie))}</b></p>${barraDeAvance(Math.round(pas * 100), 100)}<small>Vuelve en <span data-fin="${exp.fin}">${cuantoFalta(exp.fin - Date.now())}</span></small></div></div>`;
       }
       return `<div class="exp237"><span class="exp-ret">${ret}</span><div><b>${escapa(mitpet.name)}</b>${quedan > 0 ? `<form class="fila exp-form" action="expediciones.html" method="get"><input type="hidden" name="accion" value="expedicion"><input type="hidden" name="i" value="${indice}"><label>Tierra<br><select name="tierra">${opT}</select></label><label>Duración<br><select name="dur">${opD}</select></label><button class="verde-b chico">¡Que se vaya de viaje!</button></form>` : '<p class="nota">Está en casa. Mañana podrá salir de expedición.</p>'}</div></div>`;
     })
@@ -272,7 +291,7 @@ export function pintaExpediciones() {
   const hist = suVida.hist.length
     ? `<div class="caja"><h2>${signo('libro')} Diario de viajes</h2><div class="in"><ul class="hist237">${suVida.hist.map(cada => `<li><b>${escapa(cada.de)}</b> volvió de ${escapa((VIAJES[cada.dur] || VIAJES.paseo)[0].toLowerCase())} ${escapa(conLugar('en', cada.tie))}: ${escapa(cada.out.join(', '))}.</li>`).join('')}</ul></div></div>`
     : '';
-  expedicionesDyn.innerHTML = `<p class="centro">Manda a tus Mitpets a explorar las tierras de Mitopía. Regresan por su cuenta, con Mitopuntos, comida y a veces estampas u objetos de colección. Hoy pueden salir <b>${Math.max(0, quedan)}</b> de ${EXPEDICIONES_AL_DIA} expediciones más.</p><p class="centro nota">Mientras viajan no se les puede dar de comer ni cuidar; al volver llegan felices.</p><div class="exps237">${tarj}</div>${hist}`;
+  expedicionesDyn.innerHTML = `<p class="centro">Manda a tus Mitpets a explorar las tierras de Mitopía. Regresan por su cuenta, con Mitopuntos, comida y a veces estampas u objetos de colección. Hoy pueden salir <b>${Math.max(0, quedan)}</b> de ${EXPEDICIONES_AL_DIA} expediciones más.</p><p class="centro nota">Mientras viajan no se les puede dar de comer ni cuidar; al volver llegan felices.</p><ul class="viajes-tipos" aria-label="Cuánto dura cada expedición">${tipos}</ul><div class="exps237">${tarj}</div>${hist}`;
   cuentasAtras();
 }
 

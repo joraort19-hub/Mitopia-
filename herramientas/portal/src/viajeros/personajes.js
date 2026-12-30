@@ -9,6 +9,7 @@ import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { ponLaBarraAlDia } from '../marco/barra.js';
 import { mapaDeAqui, paginaDelMapa } from '../mundo/hallazgos.js';
+import { escena } from '../nucleo/dibujos.js';
 import { barraDeAvance, busca, escapa, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { conLugar } from '../nucleo/pagina.js';
@@ -105,19 +106,13 @@ function laFigura({ id }, lado, mas = '') {
   return `<img src="img/personajes/${id}.webp" width="${ancho}" height="${alto}" alt="" decoding="async"${mas}>`;
 }
 
-function suEscena({ escena }) {
-  const tamanos = tipo => [640, 1280].map(ancho => `img/interiores/${escena}-${ancho}.${tipo} ${ancho}w`).join(',');
-  const sizes = '(max-width:700px) 92vw, 640px';
-  return `<picture><source type="image/avif" srcset="${tamanos('avif')}" sizes="${sizes}"><img src="img/interiores/${escena}-640.webp" srcset="${tamanos('webp')}" sizes="${sizes}" width="640" height="360" alt="" decoding="async"></picture>`;
-}
-
 /** Abre la historia de un personaje. Si es la primera vez, lo conoces. */
 export function cuentaSuHistoria(personaje) {
   const regalo = seConocen(personaje);
   const compite = DE_LOS_DIEZ.includes(personaje.id);
   const recuadro = ventana({
     titulo: personaje.nombre,
-    html: `<div class="pj"><div class="pj-escena">${suEscena(personaje)}</div><div class="pj-saludo">${laFigura(personaje, 256)}<p class="pj-dice">${escapa(personaje.dice)}</p></div><p class="pj-donde">${escapa(`Vive en ${personaje.lugar}`)}</p><p class="pj-historia">${escapa(personaje.historia)}</p>${regalo ? `<p class="pj-regalo"><img src="img/personajes/${personaje.id}-c.webp" width="64" height="64" alt="">${escapa(regalo)}</p>` : ''}${cuentaId ? '' : '<p class="pj-regalo">Con una cuenta, su calcomanía se queda contigo.</p>'}</div>`,
+    html: `<div class="pj"><div class="pj-escena">${escena(`interiores/${personaje.escena}`, '(max-width:700px) 92vw, 640px')}</div><div class="pj-saludo">${laFigura(personaje, 256)}<p class="pj-dice">${escapa(personaje.dice)}</p></div><p class="pj-donde">${escapa(`Vive en ${personaje.lugar}`)}</p><p class="pj-historia">${escapa(personaje.historia)}</p>${regalo ? `<p class="pj-regalo"><img src="img/personajes/${personaje.id}-c.webp" width="64" height="64" alt="">${escapa(regalo)}</p>` : ''}${cuentaId ? '' : '<p class="pj-regalo">Con una cuenta, su calcomanía se queda contigo.</p>'}</div>`,
     botones: [
       { txt: `Ir ${alLugar(personaje.lugar)}`, cls: 'azul', href: personaje.pagina },
       ...(compite

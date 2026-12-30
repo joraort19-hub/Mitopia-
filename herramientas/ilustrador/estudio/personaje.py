@@ -29,6 +29,16 @@ class Pieza:
             m *= 1 - self._mancha(q, suave)
         return self._con(m)
 
+    def despega(self, puntos, fuera, tinta=112, come=1.5):
+        """Una mano o un pie, separado de lo que tiene detrás por su propia línea: `puntos` lo rodea a lo bruto y desde cada punto de
+        `fuera` se quita lo que no es suyo, hasta topar con la tinta."""
+        m = self._mancha(puntos, .8)
+        luz = cv2.GaussianBlur(self.c[..., :3] @ np.float32([.299, .587, .114]) + 1 - self.c[..., 3], (0, 0), 1) * 255
+        _, zonas = cv2.connectedComponents(((luz > tinta) & (m > .5)).astype(np.uint8), connectivity=4)
+        ajeno = {zonas[int(y - self.y0), int(x - self.x0)] for x, y in fuera} - {0}
+        lejos = cv2.distanceTransform((~np.isin(zonas, list(ajeno))).astype(np.uint8), cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
+        return self._con(m * np.clip((lejos - come) / 1.5, 0, 1).astype(np.float32))
+
     def entera(self):
         """Sin migajas: quita los pedacitos sueltos que deja un corte."""
         n, cual, datos, _ = cv2.connectedComponentsWithStats((self.c[..., 3] > .25).astype(np.uint8))

@@ -3,9 +3,10 @@ import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { vida } from '../mitpet/vinculo.js';
+import { estampa } from '../nucleo/dibujos.js';
 import { barraDeAvance, busca, escapa, pideCuenta } from '../nucleo/dom.js';
 import { azarDe } from '../nucleo/numeros.js';
-import { conLugar, elMapaDe, PAGINA, paginaDeTierra, TIERRA, TIERRAS } from '../nucleo/pagina.js';
+import { conLugar, consulta, elMapaDe, PAGINA, paginaDeTierra, TIERRA, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { partida } from '../partida/partida.js';
 import { vigente } from '../pociones/estado.js';
@@ -43,6 +44,9 @@ function cuantosHallazgos() {
   return cuenta;
 }
 
+/* El dibujo de un secreto: los de cada mapa van del 1 al 3. */
+const estampaDelSecreto = (mapa, cual, lado, clase) => estampa(`hallazgos/${mapa}-${cual + 1}`, lado, lado, clase);
+
 function dondeEsta(mapa, cual) {
   const azar = azarDe(`hz237${mapa}${cual}`);
   azar();
@@ -77,7 +81,12 @@ export function encuentraElSecreto(datos, mensajes) {
     html += ' ¡Y completaste el libro de hallazgos! 50,000 MP.';
   }
   escribeEnElDiario(`Encontramos un secreto: ${hallazgo[0]}.`);
-  return [`¡Secreto encontrado! «${hallazgo[0]}». ${hallazgo[1]} Ganaste 2,000 MP.${html}`];
+  return [
+    `¡Secreto encontrado! «${hallazgo[0]}». ${hallazgo[1]} Ganaste 2,000 MP.${html}`,
+    0,
+    null,
+    { secreto: texto },
+  ];
 }
 
 export function pintaHallazgos() {
@@ -100,15 +109,23 @@ export function pintaHallazgos() {
         .map((cada, indice) => {
           const cuando = suVida.hz[`${clave}-${indice}`];
           if (cuando) {
-            return `<li class="ok"><b>✦ ${escapa(cada[0])}</b><br>${escapa(cada[1])} <small class="nota">(${MITOPIA_VOZ.dia(cuando)})</small></li>`;
+            return `<li class="ok">${estampaDelSecreto(clave, indice, 72)}<div><b>${escapa(cada[0])}</b><br>${escapa(cada[1])} <small class="nota">(${MITOPIA_VOZ.dia(cuando)})</small></div></li>`;
           } else {
-            return `<li class="no"><b>???</b> <small class="nota">Busca un brillo escondido en ${escapa(elMapaDe(clave))}.</small></li>`;
+            return `<li class="no">${estampaDelSecreto(clave, indice, 72)}<div><b>???</b><br><small class="nota">Busca un brillo escondido en ${escapa(elMapaDe(clave))}.</small></div></li>`;
           }
         })
         .join('')}</ul></div></div>`;
     })
     .join('');
   hallazgosDyn.innerHTML = `<p class="centro">En cada mapa hay tres brillos escondidos. Tócalos para descubrir los secretos de Mitopía. Llevas <b>${cuantos}</b> de ${meta}.</p>${barraDeAvance(cuantos, meta)}<div class="hzs237">${texto}</div>`;
+}
+
+/* Recién encontrado, el secreto se asoma en el lugar donde brillaba. */
+function ensenaLoQueBrillaba(mapa, indice, [x, y]) {
+  mapa.insertAdjacentHTML(
+    'beforeend',
+    `<span class="secreto-hallado" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%">${estampaDelSecreto(mapaDeAqui(), indice, 112)}</span>`,
+  );
 }
 
 export const faltanBrillos = () => Object.keys(vida().hz).length < cuantosHallazgos();
@@ -127,10 +144,11 @@ export function ponLosBrillos() {
   const texto = location.pathname.split('/').pop() || 'index.html';
   HALLAZGOS[lug].forEach((cada, indice) => {
     const cual = `${lug}-${indice}`;
+    const lugar = dondeEsta(lug, indice);
     if (suVida.hz[cual]) {
+      if (consulta.get('secreto') === cual) ensenaLoQueBrillaba(mapa, indice, lugar);
       return;
     }
-    const lugar = dondeEsta(lug, indice);
     const enlace = document.createElement('a');
     enlace.className = 'brillo237';
     enlace.href = `${texto}?accion=hallazgo&k=${cual}`;

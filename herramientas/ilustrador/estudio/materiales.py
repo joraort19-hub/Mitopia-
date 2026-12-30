@@ -25,6 +25,7 @@ MATERIAS.update({
     'carbon': Materia(['#0c0d1c', '#191b30', '#2a2d48', '#434868', '#7178a0', '#c6cdee'], brillo=.5, fino=20, tinta='#080914', agua=.03),
     'peña': Materia(['#262c48', '#3d4766', '#5d6988', '#8590ab', '#b3bdd2', '#e4ebf7'], tinta='#171b30', escalones=.5, agua=.08),
     'loma': Materia(['#2c6a2c', '#438c38', '#66b04a', '#90d066', '#c0ea94', '#f0fcd6'], rebote='#ffe88a', tinta='#1c4a20', escalones=.35, agua=.06),
+    'luna': Materia(['#b98a4a', '#dcb870', '#f5dc9c', '#fdf0c2', '#fffae2', '#ffffff'], rebote='#ffd0b0', tinta='#4a3468', escalones=.25, agua=.05),
     'pliego': Materia(['#b8925a', '#d4b27c', '#ead0a0', '#f8e6c2', '#fff6e0', '#fffdf6'], rebote='#ffd0a0', tinta='#5a3a1c', escalones=.2, agua=.05),
     'huella-miel': Materia(['#a2551a', '#cf7a2a', '#f3a24a', '#ffc27c', '#ffdfb4', '#fff6e6'], brillo=.35, fino=20, rebote='#ff9ec4', tinta='#5a2a12', escalones=.3, agua=.02),
     'huella-lila': Materia(['#5a3aa8', '#7c58cc', '#a07eea', '#bda2fa', '#dccdff', '#f8f4ff'], brillo=.35, fino=20, rebote='#ffb8dc', tinta='#37206e', escalones=.3, agua=.02),

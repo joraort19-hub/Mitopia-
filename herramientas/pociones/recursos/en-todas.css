@@ -56,7 +56,6 @@
 
 /* Con «Antifaz de Ánima», los brillos escondidos de los mapas se ven de lejos. */
 .mapa.con-antifaz .brillo237{opacity:1;width:52px;height:52px;margin:-26px 0 0 -26px;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #c77dff) drop-shadow(0 0 22px #9d4edd)}
-.mapa.con-antifaz .brillo237:before,.mapa.con-antifaz .brillo237:after{height:46px;margin-top:-23px}
 
 @media (max-width:700px){
   .agua-mapa{width:32px;height:44px;margin:-36px 0 0 -16px}

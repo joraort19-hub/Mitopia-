@@ -1,0 +1,108 @@
+{"_": "Los detalles del mundo, por familias: qué archivo de «dibujos/» los pinta, a qué ancho, a dónde van y a qué medida. En «va_a», {} es el nombre sin su primera palabra. «de» son los dibujos de JROV de los que parte la receta.",
+ "familias": [
+  {"archivo": "premios", "ancho": 1024, "va_a": "img/premios/copa-{}.webp", "lado": 320, "cuadro": true, "dibujos": {
+    "copa-oro": "copa_oro", "copa-plata": "copa_plata", "copa-bronce": "copa_bronce"
+  }},
+  {"archivo": "premios", "ancho": 1024, "va_a": "img/premios/{}.webp", "lado": 320, "cuadro": true, "dibujos": {
+    "premio-corona": "corona_campeon", "premio-liston": "liston_participa"
+  }},
+  {"archivo": "premios", "ancho": 1600, "va_a": "img/premios/{}.webp", "lado": 1200, "dibujos": {
+    "podio": "podio"
+  }},
+  {"archivo": "premios", "ancho": 1024, "va_a": "img/premios/pedestal-{}.webp", "lado": 480, "dibujos": {
+    "pedestal-bronce": "pedestal_bronce", "pedestal-plata": "pedestal_plata", "pedestal-oro": "pedestal_oro",
+    "pedestal-diamante": "pedestal_diamante"
+  }},
+  {"archivo": "amistades", "ancho": 1024, "va_a": "img/vinculo/{}.webp", "lado": 256, "cuadro": true, "dibujos": {
+    "vinculo-0": "vin_0", "vinculo-1": "vin_1", "vinculo-2": "vin_2", "vinculo-3": "vin_3", "vinculo-4": "vin_4", "vinculo-5": "vin_5"
+  }},
+  {"archivo": "amistades", "ancho": 1024, "va_a": "img/fama/{}.webp", "lado": 256, "cuadro": true, "dibujos": {
+    "fama-0": "fama_0", "fama-1": "fama_1", "fama-2": "fama_2", "fama-3": "fama_3", "fama-4": "fama_4"
+  }},
+  {"archivo": "amistades", "ancho": 1024, "va_a": "img/etapas/{}.webp", "lado": 200, "dibujos": {
+    "etapa-bebe": "crece_bebe", "etapa-joven": "crece_joven", "etapa-mayor": "crece_adulta"
+  }},
+  {"archivo": "cielos", "ancho": 1024, "va_a": "img/clima/{}.webp", "lado": 200, "dibujos": {
+    "clima-calma": "calma", "clima-calor": "calor", "clima-chispas": "lluvia_de_chispas", "clima-claro": "agua_clara",
+    "clima-corriente": "corriente", "clima-despejado": "despejado", "clima-espejismo": "espejismo", "clima-fiesta": "dia_de_desfile",
+    "clima-fresco": "fresco", "clima-lluvia": "lluvia", "clima-sol": "sol_de_caramelo", "clima-tormenta": "tormenta",
+    "clima-vapor": "vapor", "clima-velas": "luz_de_velas", "clima-ventisca": "ventisca"
+  }},
+  {"archivo": "cielos", "ancho": 1024, "va_a": "img/noches/{}.webp", "lado": 256, "cuadro": true, "dibujos": {
+    "noche-estrella-fugaz": "estrella_fugaz"
+  }},
+  {"archivo": "cielos", "ancho": 1024, "va_a": "img/sorpresas/{}.webp", "lado": 256, "cuadro": true, "dibujos": {
+    "sorpresa-destello": "destello_del_mapa"
+  }},
+  {"archivo": "papeles", "ancho": 1200, "va_a": "img/cartas/{}.webp", "lado": 1080, "dibujos": {
+    "carta-valiente": "carta_valiente", "carta-timida": "carta_timida", "carta-curiosa": "carta_curiosa"
+  }},
+  {"archivo": "papeles", "ancho": 1600, "va_a": "img/titulos/{}.webp", "lado": 900, "dibujos": {
+    "titulo-leyenda": "titulo_leyenda", "titulo-guardian": "titulo_guardian", "titulo-coleccionista": "titulo_coleccionista"
+  }},
+  {"archivo": "papeles", "ancho": 1024, "va_a": "img/mapa-del-tesoro/{}.webp", "lado": 640, "entero": true, "dibujos": {
+    "mapa-1": "mapa_1", "mapa-2": "mapa_2", "mapa-3": "mapa_3", "mapa-4": "mapa_4", "mapa-completo": "mapa_completo"
+  }},
+  {"archivo": "papeles", "ancho": 1024, "va_a": "img/pasaporte/{}.webp", "lado": 700, "dibujos": {
+    "pasaporte-portada": "pasaporte"
+  }},
+  {"archivo": "viajes", "ancho": 1024, "va_a": "img/expediciones/{}.webp", "lado": 200, "cuadro": true, "dibujos": {
+    "expedicion-paseo": "paseo", "expedicion-aventura": "aventura", "expedicion-viaje": "viaje"
+  }},
+  {"archivo": "arrecife", "ancho": 1600, "va_a": "img/expediciones/{}", "anchos": [640, 1280], "dibujos": {
+    "expedicion-coralina": "mirador"
+  }},
+  {"archivo": "hallazgos_cercanos", "ancho": 1024, "va_a": "img/hallazgos/{}.webp", "lado": 256, "cuadro": true, "dibujos": {
+    "hallazgo-isla-1": "isla_1", "hallazgo-isla-2": "isla_2", "hallazgo-isla-3": "isla_3", "hallazgo-aurora-1": "aurora_1",
+    "hallazgo-aurora-2": "aurora_2", "hallazgo-aurora-3": "aurora_3", "hallazgo-caldera-1": "caldera_1",
+    "hallazgo-caldera-2": "caldera_2", "hallazgo-caldera-3": "caldera_3", "hallazgo-coralina-1": "coralina_1",
+    "hallazgo-coralina-2": "coralina_2", "hallazgo-coralina-3": "coralina_3", "hallazgo-central-1": "central_1",
+    "hallazgo-central-2": "central_2", "hallazgo-central-3": "central_3"
+  }},
+  {"archivo": "hallazgos_lejanos", "ancho": 1024, "va_a": "img/hallazgos/{}.webp", "lado": 256, "cuadro": true, "dibujos": {
+    "hallazgo-cempasuchil-1": "cempasuchil_1", "hallazgo-cempasuchil-2": "cempasuchil_2", "hallazgo-cempasuchil-3": "cempasuchil_3",
+    "hallazgo-draco-1": "draco_1", "hallazgo-draco-2": "draco_2", "hallazgo-draco-3": "draco_3", "hallazgo-dulce-1": "dulce_1",
+    "hallazgo-dulce-2": "dulce_2", "hallazgo-dulce-3": "dulce_3", "hallazgo-heroes-1": "heroes_1", "hallazgo-heroes-2": "heroes_2",
+    "hallazgo-heroes-3": "heroes_3", "hallazgo-oasis-1": "oasis_1", "hallazgo-oasis-2": "oasis_2", "hallazgo-oasis-3": "oasis_3"
+  }},
+  {"archivo": "letreros", "ancho": 2400, "va_a": "img/fiestas/{}.webp", "lado": 1200, "chicos": [480], "entero": true, "dibujos": {
+    "fiesta-anio": "anio", "fiesta-reyes": "reyes", "fiesta-amistad": "amistad", "fiesta-primavera": "primavera",
+    "fiesta-ninez": "ninez", "fiesta-verano": "verano"
+  }},
+  {"archivo": "letreros_de_otono", "ancho": 2400, "va_a": "img/fiestas/{}.webp", "lado": 1200, "chicos": [480], "entero": true, "dibujos": {
+    "fiesta-patria": "patria", "fiesta-otono": "otono", "fiesta-muertos": "muertos", "fiesta-posadas": "posadas",
+    "fiesta-navidad": "navidad"
+  }},
+  {"archivo": "noches", "ancho": 2400, "va_a": "img/noches/{}", "anchos": [640, 1280], "dibujos": {
+    "noche-luna": {"funcion": "luna_llena", "de": ["mar-del-mirador", "tierra-isla", "tierra-aurora", "tierra-caldera", "tierra-coralina", "tierra-cempasuchil", "tierra-oasis", "tierra-draco", "tierra-dulce", "tierra-heroes"]},
+    "noche-estrellas": {"funcion": "lluvia_de_estrellas", "de": ["mar-del-mirador", "tierra-isla", "tierra-draco", "tierra-heroes"]},
+    "noche-mas-larga": {"funcion": "noche_mas_larga", "de": ["mar-del-mirador", "tierra-aurora"]},
+    "noche-mas-corta": {"funcion": "noche_mas_corta", "de": ["mar-del-mirador", "tierra-isla", "tierra-coralina"]}
+  }},
+  {"archivo": "noches", "ancho": 1024, "va_a": "img/noches/{}.webp", "lado": 320, "cuadro": true, "dibujos": {
+    "noche-deseo": "deseo"
+  }},
+  {"archivo": "recuerdos", "ancho": 1500, "va_a": "img/recuerdos/{}.webp", "lado": 560, "entero": true, "dibujos": {
+    "recuerdo-isla": {"funcion": "isla", "de": ["mar-del-mirador", "tierra-isla"]},
+    "recuerdo-aurora": {"funcion": "aurora", "de": ["mar-del-mirador", "tierra-aurora"]},
+    "recuerdo-caldera": {"funcion": "caldera", "de": ["mar-del-mirador", "tierra-caldera"]},
+    "recuerdo-coralina": {"funcion": "coralina", "de": ["mar-del-mirador", "tierra-coralina"]},
+    "recuerdo-cempasuchil": {"funcion": "cempasuchil", "de": ["mar-del-mirador", "tierra-cempasuchil"]},
+    "recuerdo-draco": {"funcion": "draco", "de": ["mar-del-mirador", "tierra-draco"]},
+    "recuerdo-dulce": {"funcion": "dulce", "de": ["mar-del-mirador", "tierra-dulce"]},
+    "recuerdo-heroes": {"funcion": "heroes", "de": ["mar-del-mirador", "tierra-heroes"]},
+    "recuerdo-oasis": {"funcion": "oasis", "de": ["mar-del-mirador", "tierra-oasis"]}
+  }},
+  {"archivo": "viajeros_de_mano", "ancho": 2048, "va_a": "img/viajeros/{}.webp", "lado": 320, "dibujos": {
+    "viajero-kipo": {"funcion": "kipo", "de": ["kipo"]},
+    "viajero-ruko": {"funcion": "ruko", "de": ["ruko"]},
+    "viajero-rulito": {"funcion": "rulito", "de": ["rulito"]},
+    "viajero-zumbis": {"funcion": "zumbis", "de": ["zumbis"]}
+  }},
+  {"archivo": "viajeros_de_camino", "ancho": 2048, "va_a": "img/viajeros/{}.webp", "lado": 320, "dibujos": {
+    "viajero-burbu": {"funcion": "burbu", "de": ["burbu"]},
+    "viajero-mono": {"funcion": "mono", "de": ["mono"]},
+    "viajero-nebulo": {"funcion": "nebulo", "de": ["nebulo"]},
+    "viajero-pompon": {"funcion": "pompon", "de": ["pompon"]}
+  }}
+ ]}

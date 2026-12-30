@@ -18,6 +18,7 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 # En el orden en que se corren.
 PASOS = {
     'dibujos': 'los originales, en los tamaños del sitio (datos/dibujos.json dice a dónde va cada uno)',
+    'detalles': 'los estilos de los detalles del mundo en sus páginas, y fuera los de las figuras a las que relevan',
     'nitidez': 'los dibujos se suavizan al achicarse: fuera la regla de los iconos de pixeles',
     'cierre': 'noticia, versión y manifiesto sin conexión',
 }

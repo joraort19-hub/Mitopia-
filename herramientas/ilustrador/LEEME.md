@@ -4,8 +4,9 @@ Ilustraciones para Mitopía hechas con código, desde cero, con las de JROV como
 de componer. Nació en la v29.3 con las piezas de la Copa del Gran Árbol, en la v29.4 dibujó las 18 constelaciones y los seis frascos de
 pociones que faltaban, en la v29.5 puso en pose a Los Diez, les talló su mesa y pintó el cartel de la Copa, en la v29.7 levantó cinco puestos de
 mercado, pintó cuatro sorpresas y los nueve tesoros de los interiores, y completó doce objetos que venían cortados, en la v29.8 pintó el
-paisaje de Trineo veloz y los seis iconos de talento, en la v29.9 pintó los 133 objetos que les faltaban a las nueve tierras, y sirve para
-lo que sigue pendiente (`../taller/datos/pendientes.json`).
+paisaje de Trineo veloz y los seis iconos de talento, en la v29.9 pintó los 133 objetos que les faltaban a las nueve tierras, en la v30.0 los 120
+dibujos de los detalles del mundo (copas, medallas de fama, cartas, fiestas, secretos, viajes, noches y postales), y sirve para lo que
+sigue pendiente (`../taller/datos/pendientes.json`).
 
 ## Cómo se pinta
 
@@ -66,6 +67,15 @@ por los cuatro lados. No van al sitio con `aplica.py`: la orilla de papel y la m
 casa. `datos/objetos.json` dice qué función pinta cada uno; su nombre, su historia y su precio están en `../ilustraciones/datos/objetos.json`
 y su familia, en `../sin-cuarto/datos/objetos.json`. Se piden como `objeto-<id>` y los lleva al sitio `../ilustraciones`.
 
+**Los detalles del mundo van por familias** (`datos/detalles.json` y `familias.py`): los que salen del mismo archivo de `dibujos/`, al mismo
+ancho y a la misma carpeta del sitio se anotan juntos, y ahí mismo dice qué función pinta cada uno y de qué dibujos de JROV parte. `chicos`
+saca además copias menores, con su medida en el nombre. Quién pone cada uno en su página es el portal (`../portal/src`: `estampa` y
+`escena`, de `nucleo/dibujos.js`); sus estilos son `recursos/detalles.css`, que coloca el paso `detalles`.
+
+**Una criatura con oficio parte de su ficha de personaje** (`dibujos/viajeros.py`): `originales.py --fichas` la recorta con todo su tamaño, sin
+ampliarla (`datos/fichas.json`), y la receta le pone lo que trae en las manos o a su lado. Los Mitpets no se visten. Las tierras de las
+postales y de las noches especiales son las de JROV, enteras: `originales.py --tal-cual` (`datos/tal-cual.json`).
+
 **Un icono** (`dibujos/talentos.py`) es un solo objeto con contorno grueso. Se mira primero a 18 píxeles, que es como más se usa.
 
 **Los puestos de mercado son una familia** (`escenas/mercado.py` y `puesto_<tierra>.py`): la misma cámara, el mismo sol y el mismo tamaño de
@@ -110,7 +120,8 @@ abre como zip y se apunta a su carpeta `models` (`realesrgan-x4plus-anime` y `re
 <ese python> herramientas/ilustrador/originales.py --hoja <la hoja> --modelos <carpeta>/…/models --arte <carpeta> [torito]
 ```
 
-Para los objetos que se completan, la misma orden con `--objetos <carpeta con sus dibujos cortados>`.
+Para los objetos que se completan, la misma orden con `--objetos <carpeta con sus dibujos cortados>`; para las criaturas, con
+`--fichas <carpeta con las fichas de cada especie>`; para las tierras y el mar del Mirador, `--tal-cual <la carpeta de JROV>`, sin modelos.
 
 La Sala de los Vitrales pide el dibujo de JROV en `<carpeta>/originales/sala-de-los-vitrales.png`: es
 `img/interiores/int-draco-capilla-de-los-vitrales-2688.avif` como estaba en la v29.5, guardado como PNG.
@@ -122,7 +133,7 @@ Los originales no se guardan en el repositorio: se vuelven a pintar iguales. `da
 1. Lee su ficha y mira tres dibujos de JROV de la misma familia. Lo que él ya dibujó se respeta: no se inventa otra versión.
 2. Dibújalo en `dibujos/`, saca bocetos hasta que la silueta se entienda a 64 píxeles y pinta en grande.
 3. Míralo al 100 %, unión por unión, junto a los suyos. Si no llega a su nivel, no entra.
-4. Su receta va en `pinta.py`, su destino en `datos/dibujos.json`, y su pieza sale de `../taller/datos/pendientes.json`
+4. Su receta va en `pinta.py`, su destino en `datos/dibujos.json` (o los dos, en su familia de `datos/detalles.json`), y su pieza sale de `../taller/datos/pendientes.json`
    (después, el paso `mando` del taller).
 5. La pose de cada uno de Los Diez se llama `img/duelo/pose-<clave>.webp`. Quien entre a la Copa necesita la suya.
 
@@ -139,6 +150,7 @@ python3 -I ../tesoros/aplica.py modulos
 python3 -I ../secretos/aplica.py modulos
 python3 -I ../ilustraciones/aplica.py dibujos
 (cd ../portal && npm run arma)
+python3 -I aplica.py detalles
 python3 -I ../taller/aplica.py mando
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM
 ```
@@ -147,6 +159,7 @@ python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM
 
 ```
 python3 -m unittest discover -s pruebas -t . -p "prueba_*.py"
+node pruebas/detalles.cjs                            # cada detalle del mundo en su lugar, en computadora y celular
 node ../ilustraciones/pruebas/completas.cjs          # que nada salga cortado, en computadora y celular
 ```
 
@@ -172,3 +185,7 @@ node ../ilustraciones/pruebas/completas.cjs          # que nada salga cortado, e
 - Un cartel sale sin letras: el listón va liso y el texto lo escribe la página encima, para que se lea a cualquier tamaño.
 - Lo que el sitio estira por partes (`border-image`) guarda lo redondo aparte: por eso el círculo de la mesa es otro dibujo.
 - Muy bien también: personajes de JROV en pose, con alas, melena y telas. Sin probar: comida y multitudes.
+- El blanco de los ojos se revisa sobre un fondo oscuro: al quitarle el papel a una criatura se puede ir con él, y sobre una página clara
+  no se nota. Les pasó a siete especies y a 50 pinceles de disfraz, hasta la v30.0.
+- El sitio de un dibujo se mide: la placa de un letrero, el primer renglón de un papel. Con esos números el texto cae adentro en cualquier
+  pantalla, y `pruebas/detalles.cjs` lo vigila.

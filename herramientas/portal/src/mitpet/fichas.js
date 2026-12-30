@@ -7,6 +7,7 @@ import { MAXIMO_DE_MITPETS } from '../economia/surtido.js';
 import { pintaLaBarra } from '../marco/barra.js';
 import { diaEspecialDeHoy } from '../mundo/fiestas.js';
 import { avisoDeLaPagina } from '../nucleo/avisos.js';
+import { estampa } from '../nucleo/dibujos.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { acota, azarDe } from '../nucleo/numeros.js';
 import { consulta, DATOS, PAGINA, QUIETO } from '../nucleo/pagina.js';
@@ -481,17 +482,17 @@ export function loQuePiensa(mitpet) {
 
 /* El mismo Mitpet en sus tres etapas; la de hoy va resaltada y las que faltan, en silueta. */
 const ETAPAS = [
-  ['Bebé', 0, 72],
-  ['Joven', 100, 96],
-  ['Mayor', 999, 120],
+  ['Bebé', 0, 72, 'bebe'],
+  ['Joven', 100, 96, 'joven'],
+  ['Mayor', 999, 120, 'mayor'],
 ];
 
 function etapasDeSuVida(mitpet) {
   const suEtapa = etapa(mitpet);
   const lugar = ETAPAS.findIndex(([nombre]) => nombre === suEtapa);
-  const pasos = ETAPAS.map(([nombre, talla, lado], indice) => {
+  const pasos = ETAPAS.map(([nombre, talla, lado, dibujo], indice) => {
     const cuando = indice === lugar ? ' class="aqui" aria-current="step"' : indice > lugar ? ' class="falta"' : '';
-    return `<li${cuando}>${imagenDe({ ...mitpet, growth: talla }, lado, `${mitpet.name} de ${nombre.toLowerCase()}`, ' data-expr="happy"')}<b>${nombre}</b></li>`;
+    return `<li${cuando}>${imagenDe({ ...mitpet, growth: talla }, lado, `${mitpet.name} de ${nombre.toLowerCase()}`, ' data-expr="happy"')}<b>${estampa(`etapas/${dibujo}`, 44)}${nombre}</b></li>`;
   });
   return `<ol class="etapas" aria-label="Etapas de ${escapa(mitpet.name)}">${pasos.join('')}</ol>`;
 }

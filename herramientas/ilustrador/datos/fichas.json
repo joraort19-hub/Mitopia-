@@ -1,0 +1,11 @@
+{
+  "_": "Criaturas que se toman de su ficha (fichas de personaje de JROV, 1752 × 2336). suelo: desde qué altura, qué tan clara es su línea y puntos de la sombra pintada bajo las patas. hoyos: papel encerrado entre dos partes (x, y, alcance). sin_ficha: el dibujo del sitio al doble, y desde qué altura quitarle la sombra.",
+  "burbu": {"suelo": [1490, 118, [[470, 1610], [430, 1640], [700, 1590], [1000, 1600], [1330, 1600], [900, 1640]]]},
+  "kipo": {},
+  "mono": {},
+  "nebulo": {},
+  "pompon": {"suelo": [1700, 132, [[360, 1780], [700, 1810], [1200, 1840], [1400, 1740], [1000, 1850]]], "hoyos": [[1400, 1377, 60]]},
+  "ruko": {"sin_ficha": 880},
+  "rulito": {},
+  "zumbis": {}
+}
