@@ -39,10 +39,18 @@ function loQueNoSeLee(minimo) {
   };
   // El fondo que se ve detrás de un texto: las capas de sus padres hasta la primera que tapa. Un degradado cuenta por su
   // color medio; con un dibujo detrás no hay forma de saberlo y ese texto no se juzga.
+  const sobreUnDibujo = (elemento) => {
+    const letras = elemento.getBoundingClientRect();
+    return [...elemento.parentElement?.children || []].some((hermano) => {
+      const dibujo = hermano.localName === 'img' && hermano.getBoundingClientRect();
+      return dibujo && dibujo.left <= letras.left && dibujo.right >= letras.right && dibujo.top <= letras.top && dibujo.bottom >= letras.bottom;
+    });
+  };
   const fondoDe = (elemento) => {
     const capas = [];
     for (let padre = elemento; padre; padre = padre.parentElement) {
       const estilo = getComputedStyle(padre);
+      if (estilo.position === 'absolute' && sobreUnDibujo(padre)) return null;
       const imagen = capasDeFondo(estilo);
       const colores = (imagen.match(/rgba?\([^)]*\)|color\(srgb[^)]*\)/g) || []).map(canales).filter(Boolean);
       if (imagen.includes('url(') && !colores.length) return null;
