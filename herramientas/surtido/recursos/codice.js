@@ -345,7 +345,7 @@
 
     const usosDeUnPincel = (id) => [{
       dibujo: `<span class="bib-color" style="background:${escapa(portal.datos.pinc[id])}"></span>`, titulo: 'Para pintar a tu Mitpet',
-      texto: 'En la Piscina Arcoíris cambia a tu Mitpet a este acabado. Se gasta al usarlo.', enlace: 'fuente.html', ir: 'Piscina Arcoíris',
+      texto: 'En la Poza de los Tintes cambia a tu Mitpet a este acabado. Se gasta al usarlo.', enlace: 'fuente.html', ir: 'Poza de los Tintes',
     }];
 
     const USOS = { com: usosDeUnaComida, acc: usosDeUnObjeto, pin: usosDeUnPincel };

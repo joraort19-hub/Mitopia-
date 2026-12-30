@@ -16,7 +16,7 @@
   const LUGARES = {
     // ---------- Centro de Mitopía ----------
     arbol: ['arbol', 'el Gran Árbol', ['instrumentos', 'joyas', 'luces'], ['Las hojas del Gran Árbol caen en espiral y una trae una pista escrita con savia.', 'Una raíz se mueve apenas y deja ver una puertita que nadie había notado.']],
-    donaciones: ['donaciones', 'el Árbol del Dinero', ['mochilas', 'joyas'], ['Una moneda de hoja dorada baja flotando de una rama y se te queda en la mano.', 'Los regalos colgados tintinean todos a la vez, como si aplaudieran.']],
+    donaciones: ['donaciones', 'la Rama que Regala', ['mochilas', 'joyas'], ['Una moneda de hoja dorada baja flotando de una rama y se te queda en la mano.', 'Los regalos colgados tintinean todos a la vez, como si aplaudieran.']],
     pinceles: ['pinceles', 'el Centro de Arte', ['oficios', 'juguetes'], ['Un pincel se moja solo y pinta en el aire una flecha de colores.', 'Las manchas del piso se juntan y forman, por un momento, el mapa de un tesoro.']],
     juegos: ['juegos', 'la Juguetería', ['juguetes', 'relojes'], ['Todos los juguetes del estante giran la cabeza hacia ti y uno guiña un ojo.', 'Una caja sorpresa se abre sola y adentro hay una ficha con tu nombre.']],
     tiendas: ['subastas', 'la Casa de Subastas', ['joyas', 'defensas', 'relojes'], ['El mazo de las subastas golpea tres veces sin que nadie lo sostenga: «¡Adjudicado!».', 'Una vitrina vacía se enciende y muestra el lugar exacto donde iría tu pieza.']],
@@ -28,7 +28,7 @@
     bazar: ['bazar', 'el Bazar', ['guias', 'joyas', 'defensas'], ['En el fondo de un baúl de Kiko algo responde con el mismo brillo.', 'Una alfombra enrollada se desenrolla sola y enseña un bordado que parece mapa.']],
     adoptar: ['adoptar', 'la Tienda de Mascotas', ['juguetes', 'abrigos'], ['Todos los Mitpets del refugio se asoman al mismo tiempo, llenos de curiosidad.', 'Un cascabel suena debajo de una camita y de ahí sale rodando una canica.']],
     jardin: ['jardin', 'la Floristería', ['oficios', 'alas', 'luces'], ['Una flor que estaba cerrada se abre de golpe y suelta una mariposa de luz.', 'La tierra de una maceta se mueve y asoma un brote que no estaba sembrado.']],
-    fuente: ['fuente', 'la Piscina Arcoíris', ['alas', 'abrigos'], ['El agua salpica hacia arriba y deja en el aire un arcoíris chiquito.', 'Una burbuja de siete colores sube despacio y estalla en confeti.']],
+    fuente: ['fuente', 'la Poza de los Tintes', ['alas', 'abrigos'], ['El agua salpica hacia arriba y deja en el aire un arcoíris chiquito.', 'Una burbuja de siete colores sube despacio y estalla en confeti.']],
     noticias: ['noticias', 'El Heraldo', ['guias', 'oficios', 'instrumentos'], ['La imprenta echa a andar sola y saca una hoja con un titular: «¡Despertó un tesoro!».', 'Don Sabio levanta la vista de su periódico y asiente, como si ya lo supiera.']],
     plaza: ['plaza', 'la Plaza', ['instrumentos', 'alas', 'juguetes'], ['Las palomas de la plaza alzan el vuelo y dibujan un círculo sobre ti.', 'El kiosco se llena de música un momento, aunque los músicos no han llegado.']],
     jugadores: ['jugadores', 'el Correo', ['mochilas', 'alas', 'guias'], ['Una carta sin remitente cae del buzón más alto: adentro solo hay un dibujo de tu pieza.', 'Las palomas mensajeras se alborotan y una deja caer una pluma dorada.']],
@@ -82,7 +82,7 @@
     'coralina-acuario-de-perlas': ['galeria', 'el Acuario de perlas', ['joyas', 'luces', 'mochilas'], ['Una ostra se abre despacio y su perla brilla con tu color favorito.', 'Un banco de pececitos nada en fila y dibuja una espiral.']],
     'coralina-baul-de-las-mareas': ['curiosidades', 'el Baúl de las mareas', ['mochilas', 'guias', 'defensas'], ['El baúl cruje, se abre un dedo y deja salir una burbuja con algo adentro.', 'La marea deja en la orilla del baúl una botella con un papelito.']],
     'coralina-biblioteca-coralina': ['biblioteca', 'la Biblioteca coralina', ['guias', 'oficios', 'luces'], ['Un libro de coral pasa sus páginas solo y se detiene en un mapa del fondo del mar.', 'Las letras de un pergamino mojado se vuelven a poner en su lugar.']],
-    'coralina-caracoles-de-coleccion': ['album', 'la sala de los Caracoles de colección', ['instrumentos', 'joyas'], ['Todos los caracoles de la repisa suenan a mar al mismo tiempo.', 'Un caracol gira sobre sí mismo y por dentro brilla como aurora.']],
+    'coralina-caracoles-de-coleccion': ['album', 'el Caracolario', ['instrumentos', 'joyas'], ['Todos los caracoles de la repisa suenan a mar al mismo tiempo.', 'Un caracol gira sobre sí mismo y por dentro brilla como aurora.']],
     'coralina-casitas-de-concha': ['casa', 'las Casitas de concha', ['abrigos', 'juguetes', 'instrumentos'], ['Las conchas de los techos se abren y cierran como si aplaudieran.', 'De una ventanita redonda sale una hilera de burbujas con forma de corazón.']],
     'coralina-fonda-de-las-algas': ['sopa', 'la Fonda de las algas', ['oficios', 'mochilas'], ['La sopa del día hace un remolino y en el centro flota una estrellita de mar.', 'Las algas del techo se mecen a compás, como si bailaran un vals.']],
     'coralina-refugio-del-arrecife': ['adoptar', 'el Refugio del arrecife', ['abrigos', 'alas', 'juguetes'], ['Un caballito de mar da tres vueltas a tu alrededor y se esconde en el coral.', 'Las anémonas se abren todas juntas, como un jardín que despierta.']],

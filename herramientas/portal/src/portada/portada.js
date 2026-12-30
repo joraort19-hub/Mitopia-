@@ -42,7 +42,7 @@ export function pintaPortada() {
       );
     } else {
       html +=
-        '<div class="verde"><b>¡Te damos la bienvenida a Mitopía!</b> Un mundo virtual de criaturas míticas kawaii. <a class="btn verde-b chico" href="entrar.html">Crea tu cuenta gratis</a> <a class="btn azul chico" href="juegos.html">Prueba un juego</a></div>';
+        '<div class="verde"><b>¡Te damos la bienvenida a Mitopía!</b> Cuida a un Mitpet y descubre su mundo. <a class="btn verde-b chico" href="entrar.html">Crea tu cuenta gratis</a> <a class="btn azul chico" href="juegos.html">Prueba un juego</a></div>';
     }
     if (fecha.getMonth() === 11 && fecha.getDate() <= 24) {
       html += `<div class="azulito"><img src="img/especies/brinco.svg" width="56" height="56" alt=""><span>🎄 Hoy se abre la puertita <b>${fecha.getDate()}</b> del <a href="adviento.html">Calendario de adviento</a>.</span></div>`;

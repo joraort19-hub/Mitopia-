@@ -1,4 +1,4 @@
-/* Lo de todos los días: regalo, comedor, platillos gigantes, adviento, árbol de donaciones, piñata y calendario. */
+/* Lo de todos los días: regalo, comedor, platillos gigantes, adviento, donaciones, piñata y calendario. */
 import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia, marcasDeHoy } from '../cuenta/progreso.js';
 import { cuentaId, nombreDeCuenta } from '../cuenta/sesion.js';
@@ -123,7 +123,7 @@ export function dona(datos) {
   });
   almacen.set('mitopia_arbol', arbol.slice(0, 200));
   partida.clasico.donados = (partida.clasico.donados | 0) + 1;
-  return [`Colgaste ${nombreDe(texto)} en el Árbol de donaciones. ¡Qué generosidad!`];
+  return [`Colgaste ${nombreDe(texto)} en la Rama que Regala. ¡Qué generosidad!`];
 }
 
 export function tomaDelArbol(datos) {
@@ -272,7 +272,7 @@ export function pintaDiarias() {
       ],
       [
         'donaciones.html',
-        'Árbol de donaciones',
+        'La Rama que Regala',
         'corazon',
         ((avance.donTomadas[hoy] || {}).n | 0) >= 5,
         `${(avance.donTomadas[hoy] || {}).n | 0}/5 tomados`,

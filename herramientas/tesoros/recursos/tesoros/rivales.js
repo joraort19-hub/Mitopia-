@@ -61,7 +61,7 @@
       saluda: 'Siéntate, el chocolate está caliente y las cartas barajadas.', gana: 'Gané antes de que se enfriara la taza.', pierde: 'Bien jugado. La casa invita.',
     },
     {
-      clave: 'piscina', nombre: 'Aria', local: 'la Piscina Arcoíris', liga: 2, astucia: 3, tierra: 'coralina', familias: ['alas', 'joyas'],
+      clave: 'piscina', nombre: 'Aria', local: 'la Poza de los Tintes', liga: 2, astucia: 3, tierra: 'coralina', familias: ['alas', 'joyas'],
       niveles: [2, 3, 5, 6, 6, 8],
       saluda: 'El agua me dice qué carta vas a jugar. Casi siempre.', gana: 'Te llevó la corriente. Inténtalo otra vez.', pierde: 'Nadaste contra la corriente y llegaste. ¡Bravo!',
     },

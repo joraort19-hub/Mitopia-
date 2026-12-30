@@ -1,0 +1,14 @@
+/* Tres hilos, nueve tierras: el hilo de cada tierra, en su encabezado y en las tarjetas del mapa del mundo. */
+.del-hilo{--del-hilo:#2f7d43;display:inline-flex;align-items:center;gap:5px;margin-right:6px;padding:1px 10px 1px 6px;border-radius:999px;background:var(--del-hilo);color:#fff;font:600 var(--t3)/1.5 var(--red);white-space:nowrap;vertical-align:middle}
+.del-hilo.chispa{--del-hilo:#7a3fae}
+.del-hilo.engrane{--del-hilo:#9a5316}
+.del-hilo .ic{width:18px;height:18px;margin:0}
+.un-hilo{margin:0 0 22px;scroll-margin-top:16px}
+.un-hilo h3{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 8px;font:700 var(--t5)/1.2 var(--red);color:var(--titulo)}
+.un-hilo h3 .ic{width:34px;height:34px;margin:0}
+.un-hilo h3 small{font:400 var(--t4)/1.35 var(--comic);color:var(--texto)}
+.un-hilo .mapa-mundo{margin:0!important}
+.sub-mapa+.hilos-dice{margin:0 0 14px;padding:0;text-wrap:pretty}
+.tierra .solo-aqui{display:block;clear:both;margin-top:6px;padding-top:6px;border-top:2px dashed var(--borde2);font:400 var(--t3)/1.35 var(--comic)}
+.tierra .solo-aqui b{font-family:var(--red);font-weight:600}
+@media(max-width:600px){.del-hilo{display:flex;width:max-content;margin:2px auto 4px}}

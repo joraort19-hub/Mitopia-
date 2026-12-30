@@ -112,7 +112,7 @@ export default {
   ]
  },
  "coralina-caracoles-de-coleccion": {
-  "lugar": "la sala de los Caracoles de colección",
+  "lugar": "el Caracolario",
   "escena": "int-coralina-caracoles-de-coleccion",
   "leyenda": "Espirilla tiene un caracol que canta solo. Durante años creyó que cantaba para ella, hasta que se fijó en la letra: es una canción de cuna. Y es tan larga y tan lenta que tiene que ser para alguien enorme.",
   "acertijo": [

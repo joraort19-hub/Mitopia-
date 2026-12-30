@@ -107,7 +107,7 @@ function ensenaElPremio(casilla, obj, msg, clave, monto) {
             href: 'mochila.html',
           }
         : {
-            txt: 'Ir a la Piscina Arcoíris',
+            txt: 'Ir a la Poza de los Tintes',
             cls: 'verde-b',
             href: 'fuente.html',
           },
