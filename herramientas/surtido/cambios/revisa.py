@@ -13,7 +13,7 @@ import re
 from PIL import Image
 
 from comun import catalogo as catalogo_del_sitio
-from comun import parches
+from comun import hojas, parches
 from comun.productos import ACCESORIO, COMIDA, PINCEL
 from comun.sitio import Sitio
 
@@ -121,7 +121,7 @@ class Evidencia:
         return [Letrero(tierra, nombre, direccion) for tierra in self.datos['tierras'] for nombre, direccion in zonas(self.sitio.lee(mapa_de(tierra)))]
 
     def pagina(self, nombre: str) -> str | None:
-        return self.sitio.lee(nombre) if self.sitio.existe(nombre) else None
+        return hojas.vista(self.sitio, nombre).contenido if hojas.existe(self.sitio, nombre) else None
 
 
 def fallas_de(sitio: Sitio) -> list[Falla]:

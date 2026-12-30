@@ -13,6 +13,7 @@ import re
 from collections.abc import Callable, Iterable
 from typing import NamedTuple
 
+from comun import hojas
 from comun.productos import Clave
 from reglas.reparto import EN_SU_PUESTO, Reparto, Tablas
 from reglas.tabla import tabla_del_sitio
@@ -141,14 +142,14 @@ def letreros_que_llevan_a_otra_parte(letreros: Iterable[Letrero], tiendas: dict)
     fallas = []
     for tierra, nombre, direccion in letreros:
         clave, pagina = por_nombre.get((tierra, nombre), ('', ''))
-        suya = pagina if pagina == clave + '.html' else '%s?en=%s' % (pagina, clave)
+        suya = pagina if hojas.clave_de(pagina) == clave else hojas.con_el_lugar(pagina, clave)
         if clave and direccion != suya:
             fallas.append(Falla(TIENDA, nombre, 'su letrero en el mapa abre %s y tiene que abrir %s' % (direccion, suya)))
     return fallas
 
 
 def paginas_sin_mostrador(tiendas: dict, pagina: Callable[[str], str | None]) -> list[Falla]:
-    """``pagina(nombre)`` da el HTML de una página, o None si no existe."""
+    """``pagina(dirección)`` da el contenido de una página o de una hoja, o None si no existe."""
     return [Falla(TIENDA, tienda['nombre'], 'su página, %s, no existe o no enseña lo que vende (%s)' % (tienda['pagina'], MOSTRADOR))
             for tienda in tiendas.values() if MOSTRADOR not in (pagina(tienda['pagina']) or '')]
 

@@ -7,6 +7,7 @@ Se puede correr varias veces.
 """
 import re
 
+from comun import hojas
 from comun.sitio import Sitio
 
 from cambios import dato
@@ -18,10 +19,6 @@ _DE_LAS_RUEDAS = {'rueda.html?en=dulce': 'dulce-torre-dona', 'rueda.html?en=auro
 
 def configura(argumentos) -> None:
     """Este paso no tiene opciones propias."""
-
-
-def con_el_lugar(direccion: str, lugar: str) -> str:
-    return '%s%sen=%s' % (direccion, '&' if '?' in direccion else '?', lugar)
 
 
 class Mudanza:
@@ -40,8 +37,8 @@ class Mudanza:
         return self.tabla[lugar][1]
 
     def __call__(self, texto: str) -> str:
-        texto = self._de_las_ruedas.sub(lambda h: con_el_lugar('rueda.html', _DE_LAS_RUEDAS[h.group(1)]), texto)
-        return self._enlace.sub(lambda h: con_el_lugar(self.tabla[h.group(1)][0], h.group(1)), texto)
+        texto = self._de_las_ruedas.sub(lambda h: hojas.con_el_lugar('rueda.html', _DE_LAS_RUEDAS[h.group(1)]), texto)
+        return self._enlace.sub(lambda h: hojas.con_el_lugar(self.tabla[h.group(1)][0], h.group(1)), texto)
 
     def en_el_mapa(self, texto: str) -> str:
         texto = self._letrero.sub(lambda h: '%s · %s"' % (h.group(1), self._oficio(h.group(2))), self(texto))

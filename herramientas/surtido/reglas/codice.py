@@ -6,6 +6,7 @@ lo que vende y qué es y para qué sirve cada lugar de los mapas.
 import html
 import re
 
+from comun import hojas
 from comun.lugares import con_articulo
 from comun.texto import clave as con_guiones
 
@@ -14,7 +15,7 @@ from reglas.reparto import CENTRO, Reparto
 _LETRERO = re.compile(r'<area\b[^>]*>')
 _DIRECCION = re.compile(r'href="([^"]*)"')
 _ROTULO = re.compile(r'alt="([^"]*)"')
-_PAGINA_DE_UN_JUEGO = re.compile(r'juego-(\w+)\.html$')
+_PAGINA_DE_UN_JUEGO = re.compile(r'juego\.html\?hoja=(\w+)$')
 _EN_ESA_ESCENA = re.compile(r'[?&]en=([\w-]+)')
 _ESCENA = re.compile(r'<img src="(img/(?:interiores/|arbol-dentro)[\w-]*\.webp)"[^>]*alt="[^":]*: ([^"]*)"')
 _ANCHO = re.compile(r'-\d+(?=\.webp$)')
@@ -85,7 +86,7 @@ def _quien_recibe(anfitrion) -> list[str] | None:
 class Lugares:
     """Las fichas de todos los lugares: los de los nueve mapas, las tiendas sin letrero y las aldeas gigantes.
 
-    ``pagina(nombre)`` lee una página del sitio; ``escenas`` es la tabla ``LUGARES`` de lugares.js; ``juegos``,
+    ``pagina(dirección)`` da el contenido de una página o de una hoja del sitio; ``escenas`` es la tabla ``LUGARES`` de lugares.js; ``juegos``,
     ``{juego: [nombre, tierra]}``; ``textos``, el contenido de ``datos/codice.json``.
     """
 
@@ -104,14 +105,14 @@ class Lugares:
             if clave not in self.fichas:
                 self._sin_letrero(clave, tienda)
         for pagina, (nombre, que) in self.textos['aldeas'].items():
-            clave = pagina.removesuffix('.html')
+            clave = hojas.clave_de(pagina)
             self._pon(clave, nombre, CENTRO, pagina, 'img/aldeas/%s-480.webp' % clave, que, self._para(pagina), self._quien_atiende(pagina, TENDERO_EN_SU_PUERTA))
         if self._sin_texto:
             raise SinTexto(self._sin_texto)
         return self.fichas
 
     def _del_mapa(self, tierra: str, nombre: str, direccion: str) -> None:
-        clave, pagina = '%s-%s' % (tierra, con_guiones(nombre)), direccion.split('?')[0]
+        clave, pagina = '%s-%s' % (tierra, con_guiones(nombre)), hojas.sin_lugar(direccion)
         escena = _EN_ESA_ESCENA.search(direccion)
         if escena and escena.group(1) in self.escenas:              # un lugar que cambió de nombre conserva su clave
             clave = escena.group(1)
@@ -122,9 +123,9 @@ class Lugares:
             self._pon(clave, nombre_del_lugar, tierra, direccion.split('?accion=')[0], ESCENA_DE_UN_LUGAR % clave, descripcion.split(': ', 1)[1], para, _quien_recibe(anfitrion))
         elif juego and nombre in self.textos['juegos']:
             self._pon(clave, nombre, tierra, direccion, 'img/juegos/%s-2x.webp' % juego.group(1), self.textos['juegos'][nombre], SE_JUEGA % self.juegos[juego.group(1)][0], None)
-        elif tierra == CENTRO and (pagina in self.textos['edificios'] or pagina.removesuffix('.html') in self.tiendas):
+        elif tierra == CENTRO and (pagina in self.textos['edificios'] or hojas.clave_de(pagina) in self.tiendas):
             escena = _ESCENA.search(self.pagina(pagina))
-            self._pon(pagina.removesuffix('.html'), nombre, tierra, direccion, _ANCHO.sub('-640', escena.group(1)), html.unescape(escena.group(2)), self._para(pagina), self._quien_atiende(pagina))
+            self._pon(hojas.clave_de(pagina), nombre, tierra, direccion, _ANCHO.sub('-640', escena.group(1)), html.unescape(escena.group(2)), self._para(pagina), self._quien_atiende(pagina))
         elif clave in self.tiendas:
             self._sin_letrero(clave, self.tiendas[clave])
         else:
@@ -137,7 +138,7 @@ class Lugares:
         if not que:
             self._sin_texto.append(tienda['nombre'])
             return
-        direccion = pagina if pagina == clave + '.html' else '%s?en=%s' % (pagina, clave)
+        direccion = pagina if hojas.clave_de(pagina) == clave else hojas.con_el_lugar(pagina, clave)
         self._pon(clave, tienda['nombre'], tierra, direccion, imagen_de(tierra), que, '', None)
 
     def _pon(self, clave: str, nombre: str, tierra: str, enlace: str, imagen: str, que: str, para: str, anfitrion) -> None:
@@ -161,7 +162,7 @@ class Lugares:
 
     def _para(self, pagina: str) -> str:
         texto = self.textos['paginas'].get(pagina, '')
-        if not texto and pagina.removesuffix('.html') not in self.tiendas:
+        if not texto and hojas.clave_de(pagina) not in self.tiendas:
             self._sin_texto.append(pagina)
         return texto
 

@@ -55,6 +55,24 @@ def direccion(archivo: str, hoja: str, es_la_portada: bool) -> str:
     return archivo if es_la_portada else '%s?hoja=%s' % (archivo, hoja)
 
 
+def con_el_lugar(direccion_: str, lugar: str) -> str:
+    """La misma página, vista desde un lugar de los mapas: «comedor.html?hoja=pan&en=cempasuchil-panaderia-calabaza»."""
+    return '%s%sen=%s' % (direccion_, '&' if '?' in direccion_ else '?', lugar)
+
+
+def sin_lugar(direccion_: str) -> str:
+    """La página y su hoja, sin el lugar desde donde se mira ni la acción que se pide."""
+    archivo, _, pedido = direccion_.partition('?')
+    hoja = next((parte for parte in pedido.split('&') if parte.startswith('hoja=')), '')
+    return '%s?%s' % (archivo, hoja) if hoja else archivo
+
+
+def clave_de(direccion_: str) -> str:
+    """El nombre corto de una página: el de su hoja («gelatina») o el de su archivo («comedor»)."""
+    archivo, _, hoja = sin_lugar(direccion_).partition('?hoja=')
+    return hoja or archivo.removesuffix('.html')
+
+
 def tiene_hojas(html: str) -> bool:
     return '<template data-hoja=' in html
 
@@ -96,6 +114,12 @@ def vista(sitio: Sitio, cual: str) -> Vista:
         if una.direccion == cual:
             return una
     raise parches.ParcheNoAplica('no hay ninguna página en %s' % cual)
+
+
+def existe(sitio: Sitio, cual: str) -> bool:
+    """Si una dirección abre algo: su archivo está y, si pide una hoja, la tiene."""
+    archivo = cual.split('?')[0]
+    return sitio.existe(archivo) and any(una.direccion == sin_lugar(cual) for una in vistas(sitio, archivo))
 
 
 def cambia_la_hoja(html: str, clave: str, cambio) -> str:
