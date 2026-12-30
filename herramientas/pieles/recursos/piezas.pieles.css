@@ -20,3 +20,7 @@ html[data-piel=globos]{--p-ban:url(img/temas/globos/estandarte.webp);--p-ban2:ur
 .estreno-tema.se-va{opacity:0}
 @keyframes llega-tema{from{transform:translateY(18px) scale(.94);opacity:0}}
 .piel-modal .op input{flex:none}
+/* las miniaturas de los temas en una noticia */
+.vistas-de-temas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.vistas-de-temas a{display:grid;gap:4px;text-align:center}
+.vistas-de-temas img{width:100%;height:auto;border-radius:10px;box-shadow:0 2px 6px #0003}
