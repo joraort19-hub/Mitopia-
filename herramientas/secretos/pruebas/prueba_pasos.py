@@ -73,7 +73,7 @@ class ElSitio(unittest.TestCase):
 
     def test_la_copia_sin_conexion_trae_los_modulos(self):
         manifiesto = parches.lee_tabla(SITIO.lee('sw.js'), 'const MAN=')
-        for archivo in ('secretos.html', 'secretos/mirador.js', 'secretos/historias/oasis.js', 'img/secretos/tesoro-isla.svg'):
+        for archivo in ('secretos.html', 'secretos/mirador.js', 'secretos/historias/oasis.js', 'img/secretos/tesoro-isla.webp'):
             self.assertIn(archivo, manifiesto)
 
 

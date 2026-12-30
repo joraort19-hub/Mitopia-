@@ -189,6 +189,46 @@ def nitido(img, fuerza=.5, radio=1.2):
     return np.clip(img + (img - cv2.GaussianBlur(img.astype(np.float32), (0, 0), radio)) * fuerza, 0, 1)
 
 
+def sin_sueltos(alfa, indice, parte=2e-4):
+    """Quita las motas que quedaron separadas del dibujo, como la punta de una brizna que asoma detrás del suelo."""
+    n, zona, datos, _ = cv2.connectedComponentsWithStats((alfa > .02).astype(np.uint8), connectivity=8)
+    queda = np.concatenate([[False], datos[1:, cv2.CC_STAT_AREA] > alfa.size * parte])[zona]
+    return alfa * queda, indice * queda
+
+
+def sin_vacio(img, alfa):
+    """El color sigue un poco más allá de la orilla: así el pincel y la línea no recogen el negro del vacío."""
+    lleno = alfa > .98
+    _, cerca = cv2.distanceTransformWithLabels((~lleno).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    de = np.zeros(cerca.max() + 1, np.int64)
+    de[cerca[lleno]] = np.flatnonzero(lleno)
+    return img.reshape(-1, 3)[de[cerca]].reshape(img.shape)
+
+
+def por_fuera(img, alfa, indice, finas, grueso, delgado, hebras=()):
+    """Contorno por fuera: cierra la figura sobre cualquier fondo. Lo de ``finas`` (hojitas) lleva una orilla más delgada.
+
+    ``hebras``: el pasto. Su orilla es apenas un filo de su propio verde: con tinta, las briznas se empastan."""
+    silueta, hebra = (indice > 0).astype(np.float32), np.isin(indice, hebras)
+    grande = np.maximum(_engorda(silueta * ~np.isin(indice, finas), grueso), _engorda(silueta * ~hebra, delgado))
+    dentro = cv2.erode(silueta, np.ones((3, 3))) * cv2.GaussianBlur(silueta, (0, 0), .8)
+    if hebra.any():
+        filo = _engorda(hebra, 1.6)
+        img = img * (1 - np.clip(filo - dentro, 0, 1)[..., None] * .55)
+        alfa = np.maximum(alfa, filo)
+        grande = grande * (1 - hebra)
+        silueta = np.maximum(silueta, filo)
+    borde = np.clip(grande - dentro, 0, 1)[..., None]
+    return img * (1 - borde) + (img * .12 + TINTA * .66) * borde, np.maximum(grande, alfa * silueta)
+
+
+def resplandor(img, luz, color, u):
+    """Halo alrededor de lo que alumbra, también sobre lo transparente."""
+    luz = luz.astype(np.float32)
+    halo = np.clip(cv2.GaussianBlur(luz, (0, 0), 16 * u) * .55 + cv2.GaussianBlur(luz, (0, 0), 46 * u) * .75, 0, .8)[..., None]
+    return 1 - (1 - np.clip(img, 0, 1)) * (1 - halo * np.array(hexa(color)) * .62), halo[..., 0]
+
+
 def guarda(ruta, img, alfa=None):
     x = np.clip(img, 0, 1)[..., ::-1]
     if alfa is not None:

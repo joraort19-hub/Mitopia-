@@ -2,7 +2,6 @@
 import { COMIDAS_ESPECIALES } from '../mitpet/cuidados.js';
 import { escudo } from '../mundo/tierras.js';
 import { almacen } from '../nucleo/almacen.js';
-import { dibujoNuevo } from '../nucleo/dibujos.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
 import { consulta, DATOS, dibujoDeTierra, PAGINA, TIERRAS } from '../nucleo/pagina.js';
@@ -18,9 +17,14 @@ import { tarjetaDeObjeto } from './tarjetas.js';
 
 export const MAXIMO_DE_MITPETS = 5;
 
-/* Los puestos de tierra que ya pintó JROV (img/puestos) y cómo se cuentan a quien no los ve. */
+/* Los puestos de cada tierra (img/puestos), contados para quien no los ve. */
 const PUESTOS_DIBUJADOS = {
   isla: 'un carrito de madera con techo de hojas, bajo un árbol lleno de faroles',
+  dulce: 'un carrito de toldo rayado con ruedas de menta, frascos de caramelos y una torre de helado',
+  aurora: 'una cabaña de feria con el techo nevado, chocolate caliente, gorros y bufandas, y un muñeco de nieve',
+  coralina: 'un mostrador de madera de mar bajo una gran concha rosa, con caracoles, perlas y corales',
+  draco: 'una tienda de campaña morada y roja con huevos de dragón, pociones y un cofre de monedas, al pie del castillo',
+  heroes: 'un templete de mármol con techo de teja, ánforas, laureles y un yelmo de bronce',
 };
 
 export function ajustesDelSitio() {
@@ -506,13 +510,12 @@ export const surtido = (function () {
     },
   };
 
-  /* El puesto que ya tiene dibujo propio se ve en su tierra, con el mapa de fondo. */
+  /* El puesto de una tierra se ve en ella, con el mapa de fondo. */
   function alAireLibre(clave, tienda) {
     const tierra = clave.replace(/^puesto-/, '');
-    const dibujo = `img/puestos/${tierra}.webp`;
     const ensena = PUESTOS_DIBUJADOS[tierra];
-    return clave !== tierra && (ensena || dibujoNuevo(dibujo))
-      ? `<figure class="puesto282"><img class="puesto282-tierra" src="${dibujoDeTierra(tienda.tierra).replace('-480', '')}" width="960" height="640" alt="" decoding="async"><img class="puesto282-puesto" src="${dibujo}" width="879" height="900" alt="${escapa(tienda.nombre)}${ensena ? `: ${ensena}` : ''}" decoding="async"></figure>`
+    return clave !== tierra && ensena
+      ? `<figure class="puesto282"><img class="puesto282-tierra" src="${dibujoDeTierra(tienda.tierra).replace('-480', '')}" width="960" height="640" alt="" decoding="async"><img class="puesto282-puesto" src="img/puestos/${tierra}.webp" width="879" height="900" alt="${escapa(tienda.nombre)}: ${ensena}" decoding="async"></figure>`
       : '';
   }
 

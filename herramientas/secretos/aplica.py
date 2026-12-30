@@ -18,7 +18,7 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 
 # En el orden en que se corren.
 PASOS = {
-    'dibujos': 'los recuerdos (medallones recortados de cada ilustración) y los nueve tesoros, en img/secretos/',
+    'dibujos': 'los recuerdos (medallones recortados de cada ilustración), en img/secretos/',
     'modulos': 'la carpeta secretos/ del sitio (historias, módulos y hoja de estilos) y su bloque en portal.js',
     'paginas': 'el Álbum de secretos y las entradas a él (menú, Ayuda, Tus tesoros y mapa del sitio)',
     'cierre': 'noticia, versión y manifiesto sin conexión',

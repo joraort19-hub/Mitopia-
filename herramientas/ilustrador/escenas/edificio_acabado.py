@@ -4,20 +4,14 @@ import sys
 import cv2
 import numpy as np
 
-from acabado import TINTA, _engorda, abre, cerdas, color, guarda, hexa, linea, nitido, pincel, tinta
+from acabado import abre, cerdas, color, guarda, linea, nitido, pincel, por_fuera, resplandor, sin_vacio, tinta
 
 base, salida = sys.argv[1], sys.argv[2]
 img, alfa, normal, hondo, indice = abre(base)
 alto, ancho = alfa.shape
 u = ancho / 2048
 
-# el color sigue un poco más allá de la orilla: así el pincel y la línea no recogen el negro del vacío
-lleno = alfa > .98
-_, cerca = cv2.distanceTransformWithLabels((~lleno).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
-de = np.zeros(cerca.max() + 1, np.int64)
-de[cerca[lleno]] = np.flatnonzero(lleno)
-img = img.reshape(-1, 3)[de[cerca]].reshape(img.shape)
-
+img = sin_vacio(img, alfa)
 img = pincel(img, 4.2 * u + .7, .85)
 img = nitido(img, .7, 2.2 * u)
 img = cerdas(img, .03, int(18 * u) + 3, 1.5 * u + .3)
@@ -43,16 +37,6 @@ hsv[..., 0] += arena * np.clip(44 - hsv[..., 0], 0, 12)
 hsv[..., 1] = np.clip(hsv[..., 1] * (1 + .45 * arena), 0, .92)
 img = cv2.cvtColor(hsv, cv2.COLOR_HSV2RGB)
 
-# contorno por fuera: cierra la figura sobre cualquier fondo
-silueta = (indice > 0).astype(np.float32)
-firme = silueta * ~np.isin(indice, FINAS)                      # el pasto y las hojitas llevan una orilla más delgada
-grande = np.maximum(_engorda(firme, 5.6 * u + .4), _engorda(silueta, max(2.0, 2.6 * u + .3)))
-borde = np.clip(grande - cv2.erode(silueta, np.ones((3, 3))) * cv2.GaussianBlur(silueta, (0, 0), .8), 0, 1)[..., None]
-img = img * (1 - borde) + (img * .12 + TINTA * .66) * borde
-alfa = np.maximum(grande, alfa * silueta)
-
-# resplandor de los faroles, también sobre lo transparente
-luz = np.isin(indice, (913, 914)).astype(np.float32)
-halo = np.clip(cv2.GaussianBlur(luz, (0, 0), 16 * u) * .55 + cv2.GaussianBlur(luz, (0, 0), 46 * u) * .75, 0, .8)[..., None]
-img = 1 - (1 - np.clip(img, 0, 1)) * (1 - halo * np.array(hexa('#ffc65a')) * .62)
+img, alfa = por_fuera(img, alfa, indice, FINAS, 5.6 * u + .4, max(2.0, 2.6 * u + .3)) # el pasto y las hojitas llevan una orilla más delgada
+img, _ = resplandor(img, np.isin(indice, (913, 914)), '#ffc65a', u)
 guarda(salida, img, alfa)

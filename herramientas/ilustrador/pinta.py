@@ -39,15 +39,39 @@ RECETAS = {
     'pocion-trueque': ('frascos_de_mar', 'trueque', 1800),
     'pocion-ofrenda': ('frascos_de_ofrenda', 'ofrenda', 1600),
     'pocion-marchante': ('frascos_de_ofrenda', 'marchante', 1600),
+    'objeto-facetadas_pixel': ('alas', 'pixel', 1620),
+    'objeto-runico_bio': ('halo', 'halo', 1600),
+    **{'sorpresa-' + tierra: ('sorpresas', tierra, 1600) for tierra in ('isla', 'aurora', 'caldera', 'coralina')},
+    **{'tesoro-' + tierra: ('tesoros', tierra, 1600) for tierra in ('isla', 'heroes', 'draco')},
+    **{'tesoro-' + tierra: ('tesoros_de_vitrina', tierra, 1600) for tierra in ('aurora', 'caldera', 'coralina')},
+    **{'tesoro-' + tierra: ('tesoros_de_fiesta', funcion, 1600) for tierra, funcion in (('cempasuchil', 'maceta'), ('dulce', 'dulce'), ('oasis', 'oasis'))},
 }
-# lugar: (modelo de «escenas/», ancho del original, muestras de luz); su pincel es «<modelo>_acabado»
-LUGARES = {'estadio': ('estadio', 2688, 26, None), 'edificio': ('edificio', 2048, 26, None), 'vitrales': ('vitrales', 2688, 26, 'sala-de-los-vitrales')}
+# lugar: (modelo de «escenas/», su pincel, ancho del original, muestras de luz, dibujo de JROV del que parte)
+LUGARES = {
+    'estadio': ('estadio', 'estadio_acabado', 2688, 26, None),
+    'edificio': ('edificio', 'edificio_acabado', 2048, 26, None),
+    'vitrales': ('vitrales', 'vitrales_acabado', 2688, 26, 'sala-de-los-vitrales'),
+    **{'puesto-' + tierra: ('puesto_' + tierra, 'puesto_acabado', 2048, 26, None) for tierra in ('dulce', 'aurora', 'coralina', 'draco', 'heroes')},
+}
 MUESTRAS_DE_BOCETO = 6
-# Los que se arman con personajes de JROV, que originales.py deja en grande en «<arte>/originales/»: (archivo, función, ancho, quiénes)
+# Los que parten de dibujos de JROV, que originales.py deja en grande en «<arte>/originales/»: (archivo, función, ancho, cuáles)
 EN_POSE = ('bombon', 'brasita', 'colmillo', 'cosmo', 'leoncio', 'mechas', 'remiendo', 'torito', 'ventisca')
-CON_PERSONAJES = {
+OBJETOS = {     # de la espalda: arriba, su dibujo; abajo, lo que venía cortado
+    'adv25': ('espalda', 'capa'),
+    'cal654': ('alas', 'rayos_menta'),
+    'hada': ('alas', 'hada'),
+    'r_alasnube_cobre': ('alas_de_nube', 'cobre'),
+    'r_alasnube_escarcha': ('alas_de_nube', 'escarcha'),
+    'r_alasnube_orbital': ('alas_de_nube', 'orbital'),
+    'r_alasvapor_farol': ('alas_de_vapor', 'farol'),
+    'r_alasvapor_laca': ('alas_de_vapor', 'laca'),
+    'r_caparazonhada_escarcha': ('mochilas', 'escarcha'),
+    'r_caparazonhada_orbital': ('mochilas', 'orbital'),
+}
+DE_JROV = {
     **{'pose-' + clave: (clave, clave, 1600, (clave,)) for clave in EN_POSE},
     'cartel': ('cartel', 'cartel', 1536, ('mechas', 'leoncio', 'ventisca', 'cosmo', 'avellana')),
+    **{'objeto-' + clave: (*receta, 1600, (clave,)) for clave, receta in OBJETOS.items()},
 }
 # «constelacion-<especie>»: todas salen de la misma receta, con las estrellas de datos/constelaciones.json
 CONSTELACION, ANCHO_DE_CONSTELACION = 'constelacion-', 1536
@@ -62,18 +86,18 @@ def _originales(salida: str, claves: Sequence[str]) -> list[str]:
 
 
 def _lugar(nombre: str, salida: str, ancho: int | None) -> None:
-    modelo, grande, muestras, de_jrov = LUGARES[nombre]
-    encima = _originales(salida, [de_jrov]) if de_jrov else []
+    modelo, acabado, grande, muestras, original = LUGARES[nombre]
+    encima = _originales(salida, [original]) if original else []
     with tempfile.TemporaryDirectory() as mesa:
         base = os.path.join(mesa, nombre)
-        for guion, *senas in ((modelo, base, ancho or grande, MUESTRAS_DE_BOCETO if ancho else muestras), (modelo + '_acabado', base, *encima, salida)):
+        for guion, *senas in ((modelo, base, ancho or grande, MUESTRAS_DE_BOCETO if ancho else muestras), (acabado, base, *encima, salida)):
             subprocess.run([sys.executable, os.path.join(AQUI, 'escenas', guion + '.py'), *map(str, senas)], check=True)
 
 
-def _con_personajes(dibujo: str, salida: str, ancho: int | None) -> None:
-    archivo, funcion, grande, quienes = CON_PERSONAJES[dibujo]
+def _de_jrov(dibujo: str, salida: str, ancho: int | None) -> None:
+    archivo, funcion, grande, cuales = DE_JROV[dibujo]
     figura = importlib.import_module('personaje').figura
-    getattr(importlib.import_module(archivo), funcion)(*map(figura, _originales(salida, quienes)), ancho or grande).guarda(salida)
+    getattr(importlib.import_module(archivo), funcion)(*map(figura, _originales(salida, cuales)), ancho or grande).guarda(salida)
 
 
 def pinta(dibujo: str, salida: str, ancho: int | None = None) -> str:
@@ -85,8 +109,8 @@ def pinta(dibujo: str, salida: str, ancho: int | None = None) -> str:
         importlib.import_module('constelaciones').constelacion(dibujo.removeprefix(CONSTELACION), ancho or ANCHO_DE_CONSTELACION).guarda(salida)
         return dibujo
     importlib.import_module('cv2').setNumThreads(1)
-    if dibujo in CON_PERSONAJES:
-        _con_personajes(dibujo, salida, ancho)
+    if dibujo in DE_JROV:
+        _de_jrov(dibujo, salida, ancho)
         return dibujo
     archivo, funcion, grande = RECETAS[dibujo]
     getattr(importlib.import_module(archivo), funcion)(ancho or grande).guarda(salida)

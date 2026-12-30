@@ -45,7 +45,10 @@ JUBILADOS_DEL_PORTAL = ('.nube238{', '.p238.hoja{', '.p238.copo{', '.p238.chispa
                         '.mapa .huevo{', '@media (max-width:600px){.vitrina-s{', '.adviento', 'html.noche .adviento')
 JUBILADOS_DE_EXTRAS = ('.casita .adviento', '.vitrina-s')
 # El dibujo del puesto, en el botón que lleva a él: página, dirección, dibujo y su alto (todos miden 190 de ancho).
-PUESTOS = (('isla.html', 'puesto.html?en=puesto-isla', 'isla', 195), ('ciudad-oasis.html', 'puesto.html?en=oasis-bazar-del-oasis', 'oasis', 170))
+PUESTOS = (('isla.html', 'puesto.html?en=puesto-isla', 'isla', 195), ('ciudad-oasis.html', 'puesto.html?en=oasis-bazar-del-oasis', 'oasis', 170),
+           ('ciudad-dulce.html', 'puesto.html?en=puesto-dulce', 'dulce', 166), ('ciudad-aurora.html', 'puesto.html?en=puesto-aurora', 'aurora', 173),
+           ('ciudad-coralina.html', 'puesto.html?en=puesto-coralina', 'coralina', 166), ('ciudad-draco.html', 'puesto.html?en=puesto-draco', 'draco', 179),
+           ('ciudad-heroes.html', 'puesto.html?en=puesto-heroes', 'heroes', 164))
 
 # La página perdida, con el dibujo nuevo: lo que decía de él y lo que dice ahora.
 PERDIDA = ('<img class="te-dibujo" src="img/estados/perdida.webp" width="240" height="180" alt="Nebulo busca en un mapa que se acaba antes de llegar">',

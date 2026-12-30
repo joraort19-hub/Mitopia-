@@ -78,11 +78,11 @@ class EnElSitio(unittest.TestCase):
 class LosPasos(unittest.TestCase):
     def test_cada_dibujo_tiene_como_pintarse(self):
         constelaciones = {pinta.CONSTELACION + especie for especie in dato('constelaciones') if especie != '_'}
-        self.assertEqual(set(DIBUJOS), {*pinta.RECETAS, *pinta.LUGARES, *pinta.CON_PERSONAJES, *constelaciones})
+        self.assertEqual(set(DIBUJOS), {*pinta.RECETAS, *pinta.LUGARES, *pinta.DE_JROV, *constelaciones})
 
     def test_se_sabe_donde_esta_en_la_hoja_cada_personaje_que_se_usa(self):
-        usados = {clave for *_, quienes in pinta.CON_PERSONAJES.values() for clave in quienes}
-        self.assertEqual(usados, {clave for clave in dato('personajes') if clave != '_'})
+        usados = {clave for *_, cuales in pinta.DE_JROV.values() for clave in cuales}
+        self.assertEqual(usados - set(pinta.OBJETOS), {clave for clave in dato('personajes') if clave != '_'})
 
     def test_del_original_salen_los_tamanos_del_sitio(self):
         with tempfile.TemporaryDirectory() as arte, tempfile.TemporaryDirectory() as raiz:

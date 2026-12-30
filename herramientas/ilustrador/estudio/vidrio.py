@@ -428,13 +428,13 @@ def concha(L, x, y, r, mat='nacar', giro=0, medio=58, costillas=8, tinta=3.6, so
     return z
 
 
-def perla_viva(L, x, y, r, tinta=4, sombra=(3, 8, 7, .4), dentro=None):
+def perla_viva(L, x, y, r, tinta=4, sombra=(3, 8, 7, .4), dentro=None, mat='nacar'):
     """Perla con oriente: rosa de un lado, azul del otro y el reflejo de abajo."""
     z = L.mancha(elipse(x, y, r))
     if sombra:
         L.sombra(z, *sombra, dentro=dentro)
     N = L.infla(z, 1.0)
-    L.pinta(z, N, 'nacar', .02, dentro=dentro)
+    L.pinta(z, N, mat, .02, dentro=dentro)
     X, Y = z.xy
     a, b = (X - x) / r, (Y - y) / r
     for color, cx, cy, s, f in (('#ffb3d2', -.10, .52, .30, .55), ('#a8dcf4', .56, .02, .28, .55), ('#ffe6b8', -.58, .10, .24, .40), ('#c9b6f4', .34,
@@ -445,7 +445,7 @@ def perla_viva(L, x, y, r, tinta=4, sombra=(3, 8, 7, .4), dentro=None):
     L.pon(L.mancha(elipse(x - r * .62, y - r * .02, r * .07, r * .11, giro=-14)), '#ffffff', .8, dentro=z)
     L.tinta(elipse(x, y, r * .84, de=28, a=78), r * .10, '#ffffff', punta=(.4, .4), dentro=z, opaco=.75)
     if tinta:
-        L.tinta(elipse(x, y, r), tinta, materia('nacar').tinta, cerrada=True, vivo=.45, dentro=dentro)
+        L.tinta(elipse(x, y, r), tinta, materia(mat).tinta, cerrada=True, vivo=.45, dentro=dentro)
     return z
 
 
@@ -486,3 +486,18 @@ def cuello_de_vidrio(L, cx, perfil, tono, k=.15, tinta=5):
     L.pon(z, tabla[(t * 511).astype(int)])
     borde(L, z, tinta, linea)
     return T, z
+
+
+def esfera(L, z, cx, cy, R):
+    """El vidrio de una bola que ya tiene pintado lo de adentro (en la zona `z`): canto azul, luz de orilla, ventana y línea."""
+    X, Y = z.xy
+    d = R - np.hypot(X - cx, Y - cy)
+    luz = -((X - cx) * .62 + (Y - cy) * .78) / R
+    for f, c in ((.75 * np.exp(-d / 20) * (1 - .75 * paso(-.2, .9, luz)), '#23418c'), (.75 * np.exp(-((d - 15) / 5)**2) * paso(-.1, .9, luz), '#ffffff'), (.60 * np.exp(-((d - 13) / 6)**2) * paso(.1, .9, -luz), '#c9f2ff')):
+        L.pon(Zona(L, z.x0, z.y0, (z.m * f).astype(np.float32)), c)
+    ventana = L.mancha(np.concatenate([elipse(cx, cy, R - 34, de=192, a=250), elipse(cx + 26, cy + 34, R - 58, de=250, a=192)]))
+    ventana.m = ventana.m * paso(cy + R * .02, cy - R * .62, ventana.xy[1])
+    L.pon(ventana, '#ffffff', .62)
+    L.pon(L.mancha(elipse(cx - R * .16, cy - R * .845, 22, 11, -10)), '#ffffff', .8)
+    L.tinta(elipse(cx, cy, R - 30, de=22, a=58), 12, '#ffffff', opaco=.45, punta=(.4, .4))
+    L.tinta(elipse(cx, cy, R), 6, '#1c2c5e', cerrada=True, vivo=.45)
