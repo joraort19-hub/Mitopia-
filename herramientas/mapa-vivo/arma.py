@@ -5,7 +5,6 @@ Uso:  python3 -I arma.py <mapa> [--sitio <raíz del sitio>]      (por ejemplo: p
 La receta de cada mapa es ``<mapa>.json``, con las medidas de la ilustración base (las de los ``<area>``). Una
 figura es {caja: [x0, y0, x1, y1]}, {elipse: [centro x, centro y, radio x, radio y]} o {poligono: [[x, y], ...]}:
   pagina, ilustracion, base [ancho, alto]   la página del mapa, su ilustración más grande y las medidas base
-  cielo      fracción del alto del mapa que es cielo: por ahí pasan los pájaros (0 si el mapa no tiene cielo)
   relieve    horizonte y colinas (líneas quebradas de lado a lado), cielo, colina, suelo {lejos, cerca},
              planos sueltos: lejanos [{figura, profundidad}], detrás de los edificios, y primer_plano, delante de
              todo; acostados (destinos de zonas que no están de pie: plazas, agua) y tamano [ancho, alto] de la

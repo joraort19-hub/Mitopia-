@@ -3,7 +3,6 @@
   "pagina": "ciudad-oasis.html",
   "ilustracion": "img/ciudad-oasis-2x.webp",
   "base": [960, 640],
-  "cielo": 0,
   "relieve": {
     "tamano": [240, 160],
     "horizonte": [[0, 0], [960, 0]],

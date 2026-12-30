@@ -6,6 +6,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { JSDOM, requestInterceptor, VirtualConsole } from 'jsdom';
 import { arma } from '../build.mjs';
+import { PARTES } from '../src/partida/almacen.js';
 
 const SITIO = new URL('../../../', import.meta.url);
 export const LUGAR = 'https://mitopia.test/';
@@ -107,6 +108,12 @@ export async function abreUnaPagina(t, archivo, { partida = null, cuenta = {}, n
   t.after(() => ventana.close());
   await seMuestra(ventana.document);
   return { ventana, pedidos, errores };
+}
+
+/** La partida como quedó guardada en esa página, con todas sus partes. */
+export function laPartidaGuardada({ localStorage }) {
+  const parte = cual => JSON.parse(localStorage.getItem(`mitopia_v1:${CUENTA}${cual}`) || '{}');
+  return Object.assign(parte(''), ...Object.keys(PARTES).map(cual => parte(`:${cual}`)));
 }
 
 /** El portal quita la clase «cargando245» cuando la página ya está completa. */

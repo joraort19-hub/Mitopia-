@@ -5,7 +5,8 @@
      celular va debajo de «Hoy en Mitopía», que ocupa la primera pantalla y lleva arriba la señal de la Copa.
    - En las demás páginas, un listón delgado que dice qué está pasando; se puede quitar por el resto del día. En un
      celular no sale en los mapas, que tienen que caber enteros en la primera pantalla.
-   - En los mapas sale a pasear quien compite por esa tierra (viajeros/personajes.js) y, en el del Centro, está el Estadio.
+   - Debajo de cada mapa, en «Hoy por aquí», está quien compite por esa tierra (viajeros/personajes.js) y, en el del Centro,
+     el Estadio.
    - Quienes atienden las tiendas también hablan de la Copa. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { almacen } from '../nucleo/almacen.js';
@@ -181,17 +182,16 @@ function ponElListon() {
 
 /* ------------------------------------------------------------ en los mapas y en las tiendas */
 
-/* Dónde se levanta el Estadio en el mapa del Centro: entre la Farmacia y el puente, sin tapar edificios, letreros ni a
-   quien pasea. La medida es el pie de su letrero. */
-const EN_EL_CENTRO = 'left:57%;top:99%';
-
-function ponElEstadio() {
-  const mapa = busca('.mapa');
-  if (!mapa || PAGINA !== 'isla' || busca('.copa-en-el-mapa', mapa)) return;
-  mapa.insertAdjacentHTML(
-    'beforeend',
-    `<a class="copa-en-el-mapa" href="estadio.html" style="${EN_EL_CENTRO}"><img src="img/duelo/estadio-por-fuera.webp" width="400" height="361" alt=""><b>Estadio<span> de la Raíz</span></b></a>`,
-  );
+/** El Estadio, para «Hoy por aquí» en el Centro mientras dura la campaña. */
+export function tarjetaDelEstadio(mapa) {
+  if (mapa !== 'isla' || !seAnuncia()) return null;
+  return {
+    cual: 'estadio',
+    dibujo: '<img src="img/duelo/estadio-por-fuera.webp" width="400" height="361" alt="" decoding="async">',
+    titulo: 'El Estadio de la Raíz',
+    dice: 'Se levantó junto al río para la Copa del Gran Árbol.',
+    botones: [{ txt: 'Entrar al Estadio', cls: 'verde-b', href: 'estadio.html' }],
+  };
 }
 
 const FRASES_DE_TIENDA = [
@@ -226,7 +226,6 @@ function cualAnuncio() {
 export function laCampana() {
   daCuerda();
   if (!seAnuncia()) return;
-  ponElEstadio();
   daDeQueHablar();
   const pon = cualAnuncio();
   if (!pon) return;

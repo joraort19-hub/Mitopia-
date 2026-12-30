@@ -5,11 +5,9 @@ import { cuentaId } from '../cuenta/sesion.js';
 import { vida } from '../mitpet/vinculo.js';
 import { estampa } from '../nucleo/dibujos.js';
 import { barraDeAvance, busca, escapa, pideCuenta } from '../nucleo/dom.js';
-import { azarDe } from '../nucleo/numeros.js';
-import { conLugar, consulta, elMapaDe, PAGINA, paginaDeTierra, TIERRA, TIERRAS } from '../nucleo/pagina.js';
+import { conLugar, elMapaDe, PAGINA, paginaDeTierra, TIERRA, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { partida } from '../partida/partida.js';
-import { vigente } from '../pociones/estado.js';
 import HALLAZGOS from '../datos/hallazgos.json' with { type: 'json' };
 
 const HZN = {
@@ -45,13 +43,8 @@ function cuantosHallazgos() {
 }
 
 /* El dibujo de un secreto: los de cada mapa van del 1 al 3. */
-const estampaDelSecreto = (mapa, cual, lado, clase) => estampa(`hallazgos/${mapa}-${cual + 1}`, lado, lado, clase);
-
-function dondeEsta(mapa, cual) {
-  const azar = azarDe(`hz237${mapa}${cual}`);
-  azar();
-  return [10 + azar() * 80, 14 + azar() * 72];
-}
+export const estampaDelSecreto = (mapa, cual, lado, clase) =>
+  estampa(`hallazgos/${mapa}-${cual + 1}`, lado, lado, clase);
 
 export function encuentraElSecreto(datos, mensajes) {
   const suVida = vida();
@@ -111,52 +104,13 @@ export function pintaHallazgos() {
           if (cuando) {
             return `<li class="ok">${estampaDelSecreto(clave, indice, 72)}<div><b>${escapa(cada[0])}</b><br>${escapa(cada[1])} <small class="nota">(${MITOPIA_VOZ.dia(cuando)})</small></div></li>`;
           } else {
-            return `<li class="no">${estampaDelSecreto(clave, indice, 72)}<div><b>???</b><br><small class="nota">Busca un brillo escondido en ${escapa(elMapaDe(clave))}.</small></div></li>`;
+            return `<li class="no">${estampaDelSecreto(clave, indice, 72)}<div><b>???</b><br><small class="nota">Te espera en ${escapa(elMapaDe(clave))}.</small></div></li>`;
           }
         })
         .join('')}</ul></div></div>`;
     })
     .join('');
-  hallazgosDyn.innerHTML = `<p class="centro">En cada mapa hay tres brillos escondidos. Tócalos para descubrir los secretos de Mitopía. Llevas <b>${cuantos}</b> de ${meta}.</p>${barraDeAvance(cuantos, meta)}<div class="hzs237">${texto}</div>`;
+  hallazgosDyn.innerHTML = `<p class="centro">En cada mapa hay tres secretos escondidos. Toca «Explorar», debajo del mapa, para descubrirlos. Llevas <b>${cuantos}</b> de ${meta}.</p>${barraDeAvance(cuantos, meta)}<div class="hzs237">${texto}</div>`;
 }
 
-/* Recién encontrado, el secreto se asoma en el lugar donde brillaba. */
-function ensenaLoQueBrillaba(mapa, indice, [x, y]) {
-  mapa.insertAdjacentHTML(
-    'beforeend',
-    `<span class="secreto-hallado" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%">${estampaDelSecreto(mapaDeAqui(), indice, 112)}</span>`,
-  );
-}
-
-export const faltanBrillos = () => Object.keys(vida().hz).length < cuantosHallazgos();
-
-export function ponLosBrillos() {
-  const lug = mapaDeAqui();
-  if (!lug || !HALLAZGOS[lug]) {
-    return;
-  }
-  const mapa = busca('.mapa');
-  if (!mapa) {
-    return;
-  }
-  const suVida = vida();
-  mapa.classList.toggle('con-antifaz', !!vigente('antifaz'));
-  const texto = location.pathname.split('/').pop() || 'index.html';
-  HALLAZGOS[lug].forEach((cada, indice) => {
-    const cual = `${lug}-${indice}`;
-    const lugar = dondeEsta(lug, indice);
-    if (suVida.hz[cual]) {
-      if (consulta.get('secreto') === cual) ensenaLoQueBrillaba(mapa, indice, lugar);
-      return;
-    }
-    const enlace = document.createElement('a');
-    enlace.className = 'brillo237';
-    enlace.href = `${texto}?accion=hallazgo&k=${cual}`;
-    enlace.style.left = `${lugar[0].toFixed(1)}%`;
-    enlace.style.top = `${lugar[1].toFixed(1)}%`;
-    enlace.setAttribute('aria-label', 'Algo brilla aquí');
-    enlace.title = '¿Qué brilla ahí?';
-    enlace.style.setProperty('--d', `${(indice * 0.7).toFixed(1)}s`);
-    mapa.appendChild(enlace);
-  });
-}
+export const faltanSecretos = () => Object.keys(vida().hz).length < cuantosHallazgos();

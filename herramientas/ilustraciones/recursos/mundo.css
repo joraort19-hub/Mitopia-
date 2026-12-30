@@ -1,23 +1,10 @@
 /* Los dibujos de JROV en los mapas, los cielos, las sorpresas, los puestos, el adviento y las páginas que están vacías. */
 
-/* Lo que flota sobre los mapas: --l es el lado de cada dibujo; el tamaño de cada uno varía con --e (mapas.js). */
-.nube238{position:absolute;left:-30%;width:11%;aspect-ratio:2;background:center/contain no-repeat;opacity:.92;transform:scale(var(--s,1));animation:n238 var(--d,90s) linear infinite;animation-delay:var(--r,0s)}
-.nube238.n1{background-image:url(img/particulas/nube-1.webp)}
-.nube238.n2{background-image:url(img/particulas/nube-2.webp)}
-.nube238.n3{background-image:url(img/particulas/nube-3.webp)}
-.p238,.papel282{width:var(--l,16px);height:var(--l,16px);background:center/contain no-repeat}
-.d-hoja{--l:20px;background-image:url(img/particulas/hoja.webp)}
-.d-copo{--l:16px;background-image:url(img/particulas/copo.webp)}
-.d-chispa{--l:14px;background-image:url(img/particulas/chispa.webp)}
-.d-burbuja{--l:20px;background-image:url(img/particulas/burbuja.webp)}
-.d-petalo{--l:18px;background-image:url(img/particulas/petalo.webp)}
-.d-brillo{--l:16px;background-image:url(img/particulas/brillo.webp)}
-.d-grano{--l:12px;background-image:url(img/particulas/grano.webp)}
+.papel282{width:var(--l,16px);height:var(--l,16px);background:center/contain no-repeat}
 .d-confeti-1{--l:18px;background-image:url(img/particulas/confeti-1.webp)}
 .d-confeti-2{--l:18px;background-image:url(img/particulas/confeti-2.webp)}
 .d-confeti-3{--l:18px;background-image:url(img/particulas/confeti-3.webp)}
 .d-confeti-4{--l:13px;background-image:url(img/particulas/confeti-4.webp)}
-@media (max-width:600px){.p238[class*=d-]{width:calc(var(--l)*.7);height:calc(var(--l)*.7)}}
 
 /* El cielo de hoy, debajo del mapa */
 .cielo282{display:flex;align-items:center;gap:14px;margin:14px 0;padding:10px 16px 10px 12px;border:2px solid var(--borde2);border-radius:16px;background:linear-gradient(100deg,#e4f3ff,#fff8e8)}
@@ -44,9 +31,6 @@ html.noche .cielo282 small,html.noche .cielos282 small{color:#cfc8f0}
 }
 
 /* La sorpresa escondida de cada tierra y su vitrina */
-.mapa .huevo{position:absolute;display:grid;place-items:center;width:34px;height:34px;opacity:.86;z-index:2;filter:drop-shadow(0 2px 2px #0006);transition:transform .2s}
-.mapa .huevo:hover,.mapa .huevo:focus-visible{opacity:1;transform:scale(1.3)}
-.mapa .huevo img{width:100%;height:100%;object-fit:contain}
 .vitrina-s{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;background:#7a4a1e;padding:10px;border-radius:12px}
 .vitrina-s span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 6px;border-radius:8px;background:#3b2416;color:#f3e2c6;text-align:center}
 .vitrina-s img{width:100%;height:58px;object-fit:contain}

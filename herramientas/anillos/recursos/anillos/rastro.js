@@ -1,7 +1,8 @@
-// Mitopía · Los Anillos del Gran Árbol: la hoja dorada que marca una huella en la ilustración de un lugar.
+// Mitopía · Los Anillos del Gran Árbol: la hoja dorada que marca una huella en un lugar.
 //
-// Solo aparece en los lugares del capítulo que se está investigando. Va sobre el dibujo, en el detalle que dice su acertijo, o
-// junto a la pieza de la página que diga su `ancla` (el undécimo asiento del Estadio).
+// Solo aparece en los lugares del capítulo que se está investigando. Va debajo de la ilustración, nunca encima; al tocarla, una
+// lente enseña el detalle del dibujo que dice su acertijo. Si la huella tiene `ancla` (el undécimo asiento del Estadio), va junto a
+// esa pieza de la página.
 import { ABRE } from './agenda.js';
 import { CAPITULOS } from './misterios/indice.js';
 import { HOJA_DORADA, abreVentana, cadaQuePinten, loGanado } from './piezas.js';
@@ -33,18 +34,6 @@ function muestraLaHuella(portal, capitulo, pista, imagen, alCerrar) {
   });
 }
 
-/** Pone la hoja sobre la ilustración: sigue a la imagen aunque cambie de tamaño. */
-function sobreElDibujo(hoja, figura, imagen, { x, y }) {
-  const acomoda = () => {
-    hoja.style.left = `${imagen.offsetLeft + (imagen.offsetWidth * x) / 100}px`;
-    hoja.style.top = `${imagen.offsetTop + (imagen.offsetHeight * y) / 100}px`;
-  };
-  figura.classList.add('an-con-hoja');
-  figura.append(hoja);
-  acomoda();
-  new ResizeObserver(acomoda).observe(imagen);
-}
-
 export async function ponLaHuella(portal, clave) {
   const mio = guardadoDe(portal.partida()), { dia } = enMitopia();
   const abierto = elAbierto(mio, CAPITULOS.map(({ id }) => id), ABRE, dia);
@@ -57,15 +46,16 @@ export async function ponLaHuella(portal, clave) {
 
   const hoja = document.createElement('button');
   hoja.type = 'button';
-  hoja.className = 'an-huella';
-  hoja.innerHTML = HOJA_DORADA;
+  hoja.className = `an-huella${pista.ancla ? '' : ' an-al-pie'}`;
   const nombra = () => {
     const ya = Boolean(guardadoDe(portal.partida()).pistas[claveDeLaPista(capitulo, pista)]);
+    const [titulo, mas] = ya ? [pista.titulo, 'Volver a mirar la huella'] : ['Una hoja dorada', 'No estaba aquí antes'];
     hoja.classList.toggle('an-ya', ya);
-    hoja.setAttribute('aria-label', ya ? `La huella «${pista.titulo}», que ya encontraste` : 'Una hoja dorada que no estaba aquí antes');
+    hoja.innerHTML = pista.ancla ? HOJA_DORADA : `${HOJA_DORADA}<span><b>${portal.escapa(titulo)}</b><small>${mas}</small></span>`;
+    if (pista.ancla) hoja.setAttribute('aria-label', `${titulo}. ${mas}`);
   };
   hoja.addEventListener('click', () => muestraLaHuella(portal, capitulo, pista, imagen, nombra));
   nombra();
   if (pista.ancla) cadaQuePinten(`#${pista.ancla}`, (puesto) => puesto.append(hoja));
-  else sobreElDibujo(hoja, figura, imagen, pista);
+  else figura.after(hoja);
 }

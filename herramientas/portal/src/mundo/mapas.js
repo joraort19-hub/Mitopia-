@@ -1,12 +1,7 @@
-/* Los mapas: sus zonas que se tocan, los letreros, el ambiente de cada tierra y el acercamiento al entrar. */
-import { clasico } from '../cuenta/diario.js';
-import { cuentaId } from '../cuenta/sesion.js';
+/* Los mapas: sus zonas que se tocan, la luz de cada una, el color de la tierra y el acercamiento al entrar. */
 import TIERRA_DE_JUEGO from '../datos/tierra-de-juego.json' with { type: 'json' };
 import { busca, todos } from '../nucleo/dom.js';
-import { azarDe } from '../nucleo/numeros.js';
-import { CUAL, cuerpo, PAGINA, paginaDeTierra, QUIETO, sinMovimiento, TIERRA } from '../nucleo/pagina.js';
-import { partida } from '../partida/partida.js';
-import { dibujoDeSorpresa } from './sorpresas.js';
+import { CUAL, cuerpo, PAGINA, sinMovimiento, TIERRA } from '../nucleo/pagina.js';
 
 export function preparaLosMapas() {
   todos('img[usemap]').forEach(elemento => {
@@ -27,7 +22,7 @@ export function preparaLosMapas() {
       if (!document.getElementById('etq-css')) {
         document.head.insertAdjacentHTML(
           'beforeend',
-          '<style id="etq-css">.lienzo .marca,.lienzo .etq,.lienzo .sil{display:none!important}.lienzo .luz{position:absolute;z-index:4;pointer-events:none;box-sizing:content-box;margin:-3px;border:2.5px solid #fffbe9;opacity:0;transition:opacity .16s ease;box-shadow:0 0 0 1.5px #f5b72e,0 0 9px 3px #ffd75ecc,0 0 20px 6px #ff9fd666}.lienzo .luz.on{opacity:1;animation:luz-p 1.2s ease-in-out infinite alternate}@keyframes luz-p{to{box-shadow:0 0 0 2px #ffc93c,0 0 13px 5px #ffe07aee,0 0 28px 10px #ffa8dc88}}.lienzo .luz.flota{margin:0;width:auto;height:auto;white-space:nowrap;transform:translateX(-50%);padding:2px 10px;border-radius:10px;background:#fdf3d6;border-color:#ecdebc;color:#3a2a18;font:600 clamp(.66rem,1.5vw,.9rem)/1.35 var(--red,inherit)}@media (prefers-reduced-motion:reduce){.lienzo .luz.on{animation:none}}@media (forced-colors:active){.lienzo .luz{border-color:Highlight}}</style>',
+          '<style id="etq-css">.lienzo .luz{position:absolute;z-index:4;pointer-events:none;box-sizing:content-box;margin:-3px;border:2.5px solid #fffbe9;opacity:0;transition:opacity .16s ease;box-shadow:0 0 0 1.5px #f5b72e,0 0 9px 3px #ffd75ecc,0 0 20px 6px #ff9fd666}.lienzo .luz.on{opacity:1;animation:luz-p 1.2s ease-in-out infinite alternate}@keyframes luz-p{to{box-shadow:0 0 0 2px #ffc93c,0 0 13px 5px #ffe07aee,0 0 28px 10px #ffa8dc88}}.lienzo .luz.flota{margin:0;width:auto;height:auto;white-space:nowrap;transform:translateX(-50%);padding:2px 10px;border-radius:10px;background:#fdf3d6;border-color:#ecdebc;color:#3a2a18;font:600 clamp(.66rem,1.5vw,.9rem)/1.35 var(--red,inherit)}@media (prefers-reduced-motion:reduce){.lienzo .luz.on{animation:none}}@media (forced-colors:active){.lienzo .luz{border-color:Highlight}}</style>',
         );
       }
       elementos.forEach(elemento => {
@@ -183,137 +178,22 @@ export function preparaLosMapas() {
       }
       elemento.addEventListener('load', mide);
       addEventListener('resize', mide);
-      if (!QUIETO) {
-        elementos
-          .filter(elemento => !elemento.hasAttribute('data-rotulo'))
-          .forEach((elemento, indice) => {
-            const lista = elemento.dataset.orig.split(',').map(Number);
-            const uno = elemento.shape === 'circle' ? lista[0] : (lista[0] + lista[2]) / 2;
-            const otroUno = elemento.shape === 'circle' ? lista[1] : (lista[1] + lista[3]) / 2;
-            if (indice < 14) {
-              padre.insertAdjacentHTML(
-                'beforeend',
-                `<i class="chispa ic-estrella" style="left:${(uno / numero) * 100}%;top:${(otroUno / atributo) * 100}%;--r:${((indice * 0.37) % 2.4).toFixed(2)}s"></i>`,
-              );
-            }
-          });
-      }
-      if (TIERRA && cuentaId && !(partida.clasico.huevos || {})[TIERRA]) {
-        const azar = azarDe(`huevo${TIERRA}${cuentaId}`);
-        padre.insertAdjacentHTML(
-          'beforeend',
-          `<a class="huevo" href="${paginaDeTierra(TIERRA)}?accion=huevo" style="left:${(6 + azar() * 86).toFixed(1)}%;top:${(58 + azar() * 30).toFixed(1)}%" aria-label="Sorpresa escondida" title="¿Qué es esto?">${dibujoDeSorpresa(TIERRA)}</a>`,
-        );
-      }
     }
   });
 }
 
-export function nieblaDelMundo() {
-  if (PAGINA === 'mapa') {
-    const img = busca('.mapa img[usemap]');
-    const mapa = busca('.mapa');
-    if (!!img && !!mapa) {
-      const numero = +img.dataset.w;
-      const atributo = +img.getAttribute('height');
-      const visReg = (clasico() && clasico().visReg) || {};
-      todos('map area').forEach(elemento => {
-        const halla = /region-([\w-]+)\.html/.exec(elemento.getAttribute('href') || '');
-        if (halla) {
-          const lista = (elemento.dataset.orig || elemento.coords).split(',').map(Number);
-          const uno = elemento.shape === 'circle' ? lista[0] : (lista[0] + lista[2]) / 2;
-          const otroUno = elemento.shape === 'circle' ? lista[1] : (lista[1] + lista[3]) / 2;
-          if (cuentaId && !visReg[halla[1]]) {
-            mapa.insertAdjacentHTML(
-              'beforeend',
-              `<i class="niebla" style="left:${(uno / numero) * 100}%;top:${(otroUno / atributo) * 100}%"></i>`,
-            );
-          }
-          elemento.addEventListener('click', evento => {
-            if (!QUIETO && !evento.ctrlKey && !evento.metaKey && !mapa.querySelector('.barco')) {
-              evento.preventDefault();
-              const icono = document.createElement('i');
-              icono.className = 'barco';
-              icono.style.left = '50%';
-              icono.style.top = '52%';
-              mapa.appendChild(icono);
-              requestAnimationFrame(() => {
-                icono.style.left = `${(uno / numero) * 100}%`;
-                icono.style.top = `${(otroUno / atributo) * 100}%`;
-              });
-              setTimeout(() => {
-                location.href = elemento.href;
-              }, 650);
-            }
-          });
-        }
-      });
-    }
-  }
-}
-
-let datosDeLaIsla = null;
-
-export function leeLosDatosDeLaIsla() {
-  if (datosDeLaIsla) {
-    return datosDeLaIsla;
-  }
-  const islaDatos = busca('#isla-datos');
-  try {
-    datosDeLaIsla = islaDatos ? JSON.parse(islaDatos.textContent) : null;
-  } catch (error) {
-    datosDeLaIsla = null;
-  }
-  return datosDeLaIsla;
-}
-
-export function enElLienzo(izquierda, arriba) {
-  return `left:${((izquierda / datosDeLaIsla.w) * 100).toFixed(2)}%;top:${((arriba / datosDeLaIsla.h) * 100).toFixed(2)}%`;
-}
-
-/* ---------- datos de cada tierra ---------- */
-/* color de cada tierra y partículas de su ambiente (desde la v25.6 ya no hay clima del día) */
-const AMBIENTE_DE_TIERRA = {
-  isla: {
-    c: '#3fae5a',
-    amb: 'hojas',
-  },
-  aurora: {
-    c: '#4aa8e0',
-    amb: 'nieve',
-  },
-  caldera: {
-    c: '#e0703a',
-    amb: 'chispas',
-  },
-  coralina: {
-    c: '#22a9c0',
-    amb: 'burbujas',
-  },
-  cempasuchil: {
-    c: '#f28a1c',
-    amb: 'petalos',
-  },
-  draco: {
-    c: '#7b5cd6',
-    amb: 'brasas',
-  },
-  dulce: {
-    c: '#ff6fa5',
-    amb: 'chispitas',
-  },
-  heroes: {
-    c: '#3a6fd8',
-    amb: 'confeti',
-  },
-  oasis: {
-    c: '#d9a640',
-    amb: 'arena',
-  },
-  central: {
-    c: '#5b7fd6',
-    amb: 'nubes',
-  },
+/* El color de cada tierra, para lo que la rodea. A su ilustración no se le pone nada encima. */
+const COLOR_DE_TIERRA = {
+  isla: '#3fae5a',
+  aurora: '#4aa8e0',
+  caldera: '#e0703a',
+  coralina: '#22a9c0',
+  cempasuchil: '#f28a1c',
+  draco: '#7b5cd6',
+  dulce: '#ff6fa5',
+  heroes: '#3a6fd8',
+  oasis: '#d9a640',
+  central: '#5b7fd6',
 };
 
 function tierraDeLaPagina() {
@@ -326,57 +206,6 @@ function tierraDeLaPagina() {
   } else {
     return '';
   }
-}
-
-/* ---------- mapas con vida ---------- */
-/* Cada mapa se ve igual a cualquier hora y cualquier día: la ilustración tal cual, con las partículas de su tierra.
-   Los estados del tiempo y el tinte de noche se quitaron porque oscurecían los dibujos. */
-const PARTICULAS = {
-  hojas: ['hoja', 14, 'cae'],
-  nieve: ['copo', 26, 'cae'],
-  chispas: ['chispa', 18, 'sube'],
-  burbujas: ['burbuja', 18, 'sube'],
-  petalos: ['petalo', 18, 'cae'],
-  brasas: ['chispa', 14, 'sube'],
-  chispitas: ['brillo', 16, 'flota'],
-  confeti: ['confeti', 20, 'cae'],
-  arena: ['grano', 22, 'lado'],
-  nubes: ['brillo', 8, 'flota'],
-};
-const CONFETIS = 4;
-/* Bajo el agua y dentro de la montaña no pasan nubes. */
-const SIN_NUBES = ['coralina', 'caldera'];
-
-function daVida(elemento, clave) {
-  if (elemento.querySelector('.vida238')) {
-    return;
-  }
-  const ambiente = AMBIENTE_DE_TIERRA[clave];
-  const azar = azarDe(`vida238${clave}`);
-  const quieto = sinMovimiento();
-  const capa = document.createElement('div');
-  capa.className = `vida238 a-${ambiente.amb}`;
-  capa.setAttribute('aria-hidden', 'true');
-  let html = '<b class="marco238"></b>';
-  /* nubes: chicas y altas, para no tapar los letreros */
-  if (SIN_NUBES.indexOf(clave) < 0) {
-    for (let vuelta = 1; vuelta <= 3; vuelta++) {
-      html += `<b class="nube238 n${vuelta}" style="top:${(0.5 + azar() * 2).toFixed(1)}%;--d:${(90 + azar() * 60).toFixed(0)}s;--r:-${(azar() * 90).toFixed(0)}s;--s:${(0.75 + azar() * 0.5).toFixed(2)}"></b>`;
-    }
-  }
-  /* partículas del ambiente de la tierra */
-  const particula = PARTICULAS[ambiente.amb];
-  const tope = quieto ? Math.min(6, particula[1]) : particula[1];
-  for (let otra = 0; otra < tope; otra++) {
-    const dibujo = particula[0] === 'confeti' ? `confeti-${(otra % CONFETIS) + 1}` : particula[0];
-    html += `<i class="p238 d-${dibujo} m-${particula[2]}" style="left:${(azar() * 100).toFixed(1)}%;top:${particula[2] === 'flota' || particula[2] === 'lado' ? `${(azar() * 90).toFixed(1)}%` : ''};--d:${(4 + azar() * 7).toFixed(1)}s;--r:-${(azar() * 10).toFixed(1)}s;--x:${Math.round(azar() * 80 - 40)}px;--e:${(0.6 + azar() * 0.8).toFixed(2)}"></i>`;
-  }
-  /* rayos de luz bajo el agua */
-  if (clave === 'coralina') {
-    html += '<b class="rayos-luz238"></b>';
-  }
-  capa.innerHTML = html;
-  elemento.appendChild(capa);
 }
 
 /* ---------- zoom al entrar a un lugar del mapa ---------- */
@@ -425,13 +254,9 @@ export function ambientaLaTierra() {
   const clave = tierraDeLaPagina();
   if (clave) {
     cuerpo.dataset.tierra = clave;
-    cuerpo.style.setProperty('--t238', AMBIENTE_DE_TIERRA[clave].c);
+    cuerpo.style.setProperty('--t238', COLOR_DE_TIERRA[clave]);
   }
   if ((PAGINA === 'isla' || PAGINA === 'ciudad' || PAGINA === 'mapa') && clave) {
-    const mapa = busca('.mapa');
-    if (mapa) {
-      daVida(mapa, clave);
-    }
     acercaAlEntrar();
   } else {
     try {

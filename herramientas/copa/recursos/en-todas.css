@@ -43,10 +43,6 @@ html.noche .copa-liston .copa-ir{color:#fff6dc}
 .copa-liston.en-vivo{background:linear-gradient(90deg,#b3322b,#7c1f1a)}
 .copa-liston button{flex:none;width:44px;height:44px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;color:#fff6dc;font-size:1.3rem;text-shadow:none}
 
-.copa-en-el-mapa{position:absolute;z-index:6;display:grid;justify-items:center;width:max-content;transform:translate(-50%,-100%);text-decoration:none}
-.copa-en-el-mapa img{width:clamp(56px,11vw,112px);height:auto;filter:drop-shadow(0 2px 2px #0005);transform-origin:50% 90%;transition:transform .15s}
-.copa-en-el-mapa:hover img{transform:scale(1.1)}
-.copa-en-el-mapa b{position:relative;margin-top:1px;padding:2px 9px;border-radius:10px;background:#1f5a41;border:2px solid #ffe58a;color:#fff;font:600 .78rem/1.3 var(--red);white-space:nowrap}
 
 @media (max-width:700px){
   .copa-anuncio{grid-template-columns:64px 1fr;gap:4px 12px;padding:12px 14px}
@@ -61,9 +57,6 @@ html.noche .copa-liston .copa-ir{color:#fff6dc}
   .copa-anuncio .copa-botones{display:grid;gap:8px}
   .copa-diez img{width:44px;height:44px}
   .copa-diez{display:grid;grid-template-columns:repeat(5,44px);gap:6px;justify-content:space-between}
-  .copa-en-el-mapa{margin-left:4px}
-  .copa-en-el-mapa b{padding:1px 6px;font-size:.66rem}
-  .copa-en-el-mapa b span{display:none}
   .copa-dicho b{display:block;font-size:.8rem}
   .copa-dicho>span{font-size:.86rem;white-space:nowrap}
   .copa-liston{margin:-4px 0 8px}
@@ -74,5 +67,5 @@ html.noche .copa-liston .copa-ir{color:#fff6dc}
 }
 @media (prefers-reduced-motion:reduce){
   .copa-punto{animation:none}
-  .copa-diez img,.copa-cartel,.copa-en-el-mapa img{transition:none}
+  .copa-diez img,.copa-cartel{transition:none}
 }

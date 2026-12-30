@@ -34,11 +34,15 @@ function cuentaDePrueba() {
 // atajar, ni a quien juega le pasa nada).
 const DEL_NAVEGADOR = /^AbortError: Transition was skipped/;
 
+// Los sucesos sorpresa llegan cuando quieren y taparían lo que una prueba está tocando.
+const SIN_SUCESOS = { 'sucesos/sorpresa.js': () => 'export const empieza = () => {};' };
+
 /**
  * Contesta cada petición con el archivo del sitio; `compilado` reemplaza la carpeta juegos3d/ (para probar sin publicar)
- * y `retoca` cambia el texto de un archivo antes de servirlo (puede devolver una promesa).
+ * y `retoca` cambia el texto de un archivo antes de servirlo (puede devolver una promesa). La prueba puede quitar o poner
+ * retoques a media corrida; `deFabrica` son los que valen mientras ella no diga otra cosa.
  */
-function sirve(compilado, retoca) {
+function sirve(compilado, retoca, deFabrica = {}) {
   return async (ruta) => {
     const relativa = decodeURIComponent(ruta.request().url().split('?')[0].slice(ORIGEN.length + 1));
     const enCompilado = compilado && relativa.startsWith('juegos3d/');
@@ -46,7 +50,8 @@ function sirve(compilado, retoca) {
     if (!archivo.startsWith(enCompilado ? compilado : SITIO) || !fs.existsSync(archivo) || !fs.statSync(archivo).isFile()) {
       return ruta.fulfill({ status: 404, body: '' });
     }
-    const cuerpo = retoca[relativa] ? await retoca[relativa](fs.readFileSync(archivo, 'utf8')) : fs.readFileSync(archivo);
+    const cambia = retoca[relativa] || deFabrica[relativa];
+    const cuerpo = cambia ? await cambia(fs.readFileSync(archivo, 'utf8')) : fs.readFileSync(archivo);
     return ruta.fulfill({ status: 200, body: cuerpo, headers: { 'content-type': TIPOS[path.extname(archivo)] || 'application/octet-stream' } });
   };
 }
@@ -60,16 +65,17 @@ function sirve(compilado, retoca) {
  *   capturas que verá una persona), antes (función, o lista de funciones, que corre en cada página antes que el
  *   código del sitio), retoca ({ archivo: (texto) => texto }: lo que se cambia de un archivo del sitio al servirlo),
  *   prepara ((contexto) => promesa: lo último antes de abrir la página, por ejemplo para cortarle una petición),
+ *   sucesos (true para que salgan los sucesos sorpresa; los prueba herramientas/sucesos/pruebas),
  *   hasta (qué se espera de la página antes de devolverla; «commit» para mirarla mientras carga)
  * @returns {Promise<{pagina, errores: string[], cierra: () => Promise<void>}>}
  */
-async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto = 600, celular = false, estado = undefined, densidad = 1, antes = null, retoca = {}, prepara = null, hasta = 'load' } = {}) {
+async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto = 600, celular = false, estado = undefined, densidad = 1, antes = null, retoca = {}, prepara = null, sucesos = false, hasta = 'load' } = {}) {
   const contexto = await navegador.newContext({
     viewport: { width: ancho, height: alto }, deviceScaleFactor: densidad, hasTouch: celular, isMobile: celular,
     storageState: estado, serviceWorkers: 'block',
   });
   await contexto.route(esDeAfuera, (peticion) => peticion.abort());
-  await contexto.route(ORIGEN + '/**', sirve(compilado && path.resolve(compilado), retoca));
+  await contexto.route(ORIGEN + '/**', sirve(compilado && path.resolve(compilado), retoca, sucesos ? {} : SIN_SUCESOS));
   for (const guion of [].concat(antes || [])) await contexto.addInitScript(guion);
   if (prepara) await prepara(contexto);
   const pagina = await contexto.newPage();

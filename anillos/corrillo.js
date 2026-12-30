@@ -1,14 +1,12 @@
-// Mitopía · Los Anillos del Gran Árbol: el corrillo de cada mapa y la hoja que sube por el río del Centro.
+// Mitopía · Los Anillos del Gran Árbol: lo que se cuenta en cada tierra.
 //
-// En cada tierra se cuenta el mismo rumor de otra manera. Cuando hay algo que oír, un vecino aparece junto al camino y lo
-// cuenta: la versión se guarda en la página de los Anillos, donde se comparan todas.
+// En cada tierra se cuenta el mismo rumor de otra manera. Cuando hay algo que oír, un vecino lo cuenta desde su tarjeta de «Hoy
+// por aquí», debajo del mapa (la pone el portal, mundo/anillos.js); la versión se guarda en la página de los Anillos, donde se
+// comparan todas.
 import { ABRE } from './agenda.js';
-import { CAPITULOS } from './misterios/indice.js';
-import { HOJA_DORADA, abreVentana, dice, laCara } from './piezas.js';
+import { abreVentana, dice, laCara } from './piezas.js';
 import { PAQUETES } from './rumores/indice.js';
 import { cuantasOyo, enMitopia, guardadoDe, oyeLaVersion, PARA_ACLARAR, porOirEn, yaAbrio } from './reglas.js';
-
-const DONDE_SUBE_LA_HOJA = { x: 63, y: 71 };        // en % del mapa del Centro: en el agua, entre los dos puentes
 
 function cuentaElRumor(portal, tierra, porOir, alCerrar) {
   const mio = guardadoDe(portal.partida()), { escapa } = portal;
@@ -29,42 +27,18 @@ function cuentaElRumor(portal, tierra, porOir, alCerrar) {
   });
 }
 
-/** El vecino con algo que contar, si en esa tierra corre una versión que el jugador no ha oído. */
-async function ponAlVecino(portal, { tierra, x, y }, mapa) {
+/** El vecino con algo que contar, si en esa tierra corre una versión que el jugador no ha oído. Sin él, la tarjeta se queda como estaba. */
+export async function ponElCorrillo(portal, { tierra, tarjeta }) {
+  if (!tarjeta) return;
   const { dia } = enMitopia(), mio = guardadoDe(portal.partida());
   const abiertos = Object.keys(PAQUETES).filter((id) => yaAbrio(ABRE, id, dia) && PAQUETES[id].some((rumor) => !mio.rumores[rumor]));
   const paquetes = await Promise.all(abiertos.map(async (id) => (await import(`./rumores/${id}.js`)).default));
   const porOir = porOirEn(tierra, paquetes, mio, ABRE, dia);
   if (!porOir.length) return;
-  const vecino = document.createElement('button'), { quien, retrato } = porOir[0].dicho;
-  vecino.type = 'button';
-  vecino.className = 'an-corrillo';
-  vecino.style.left = `${x}%`;
-  vecino.style.top = `${y}%`;
-  vecino.setAttribute('aria-label', `${quien} tiene algo que contarte. Hay ${porOir.length === 1 ? 'un rumor nuevo' : `${porOir.length} rumores nuevos`} aquí.`);
-  vecino.innerHTML = `${laCara(retrato, 56)}<span>¿Ya supiste?</span>`;
-  vecino.addEventListener('click', () => cuentaElRumor(portal, tierra, porOir, () => { if (!porOir.length) vecino.remove(); }));
-  mapa.append(vecino);
-}
-
-/** La hoja que sube del río del Centro: está ahí hasta que se resuelve el primer capítulo. */
-function ponLaHojaDelRio(portal, mapa) {
-  const primero = CAPITULOS[0].id;
-  if (!yaAbrio(ABRE, primero, enMitopia().dia) || guardadoDe(portal.partida()).resueltos[primero]) return;
-  const hoja = document.createElement('a');
-  hoja.className = 'an-hoja-del-rio';
-  hoja.href = 'anillos.html#misterios';
-  hoja.style.left = `${DONDE_SUBE_LA_HOJA.x}%`;
-  hoja.style.top = `${DONDE_SUBE_LA_HOJA.y}%`;
-  hoja.setAttribute('aria-label', 'Una hoja dorada sale del río y sube. ¿Las hojas suben?');
-  hoja.innerHTML = HOJA_DORADA;
-  mapa.append(hoja);
-}
-
-/** `corrillo` es { tierra, x, y }: dónde se junta la gente en ese mapa, en % de la ilustración. */
-export async function ponElCorrillo(portal, corrillo) {
-  const mapa = portal.uno('.mapa');
-  if (!mapa) return;
-  if (corrillo.tierra === 'isla') ponLaHojaDelRio(portal, mapa);
-  await ponAlVecino(portal, corrillo, mapa);
+  const comoEstaba = tarjeta.innerHTML, { quien, retrato } = porOir[0].dicho;
+  tarjeta.querySelector('.pa-dibujo').innerHTML = laCara(retrato, 72);
+  tarjeta.querySelector('b').textContent = '¿Ya supiste?';
+  tarjeta.querySelector('p').textContent = `${quien} tiene ${porOir.length === 1 ? 'un rumor nuevo' : `${porOir.length} rumores nuevos`} que contarte.`;
+  tarjeta.querySelector('.pa-botones').innerHTML = '<button type="button" class="chico verde-b" data-oye>Oír el rumor</button>';
+  tarjeta.querySelector('[data-oye]').addEventListener('click', () => cuentaElRumor(portal, tierra, porOir, () => { if (!porOir.length) tarjeta.innerHTML = comoEstaba; }));
 }

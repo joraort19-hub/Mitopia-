@@ -1,7 +1,6 @@
-/* Las aguas de las nueve tierras: cada día brota un frasco en cada mapa y sirve para el caldero de la Botica. */
+/* Las aguas de las nueve tierras: cada día brota un frasco en cada tierra y sirve para el caldero de la Botica. */
 import AGUAS from '../datos/aguas.json' with { type: 'json' };
 import { cuentaId } from '../cuenta/sesion.js';
-import { busca } from '../nucleo/dom.js';
 import { archivoDeLaPagina, conLugar, TIERRA } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { cuaderno, loGuardado } from './estado.js';
@@ -26,7 +25,7 @@ function porQueNoSeLlena(tierra) {
 
 /* La acción «agua»: llena un frasco en la tierra donde estás. */
 export function llenaUnFrasco() {
-  if (!AGUAS[TIERRA]) return ['El agua para las pociones brota en los mapas de las nueve tierras.', 1];
+  if (!AGUAS[TIERRA]) return ['El agua para las pociones brota en las nueve tierras. Búscala debajo de cada mapa.', 1];
   const porQueNo = porQueNoSeLlena(TIERRA);
   if (porQueNo) return [porQueNo, 1];
   const n = frascosDe(TIERRA).n + 1;
@@ -38,13 +37,15 @@ export function llenaUnFrasco() {
 
 const FRASQUITO = `<svg viewBox="0 0 48 66" aria-hidden="true"><ellipse class="agua-sombra" cx="24" cy="61" rx="15" ry="3.5"/><path class="agua-vidrio" d="M18 15v9C10 28 5 35 5 43c0 10 8 17 19 17s19-7 19-17c0-8-5-15-13-19v-9z"/><path class="agua-liquido" d="M8 40c5-4 10 3 16 0s11-3 16 0c1 9-6 17-16 17S7 49 8 40z"/><path class="agua-brillo" d="M12 36c1-4 4-7 7-9"/><circle class="agua-burbuja" cx="19" cy="49" r="2"/><circle class="agua-burbuja" cx="29" cy="46" r="1.6"/><path class="agua-corcho" d="M17 6h14l-1 11H18z"/><path class="agua-hilo" d="M17 17h14"/></svg>`;
 
-/* El frasco del mapa: solo está mientras hoy se pueda llenar. */
-export function ponElAguaEnElMapa() {
-  const mapa = busca('.mapa');
-  if (!mapa || !cuentaId || !AGUAS[TIERRA] || porQueNoSeLlena(TIERRA)) return;
-  const { nombre, color, x, y } = AGUAS[TIERRA];
-  mapa.insertAdjacentHTML(
-    'beforeend',
-    `<a class="agua-mapa" href="${archivoDeLaPagina()}?accion=agua" style="left:${x}%;top:${y}%;--agua:${color}" aria-label="Llenar un frasco de ${nombre}" title="${nombre}">${FRASQUITO}</a>`,
-  );
+/** El frasco de esta tierra, para «Hoy por aquí»: solo está mientras hoy se pueda llenar. */
+export function tarjetaDelAgua(tierra) {
+  if (!cuentaId || !AGUAS[tierra] || porQueNoSeLlena(tierra)) return null;
+  const { nombre, color } = AGUAS[tierra];
+  return {
+    cual: 'agua',
+    dibujo: `<span class="agua-frasco" style="--agua:${color}">${FRASQUITO}</span>`,
+    titulo: nombre,
+    dice: `Hoy brotó un frasco. Llevas ${frascosDe(tierra).n} de ${FRASCOS_POR_TIERRA} para tus pociones.`,
+    botones: [{ txt: 'Llenar un frasco', cls: 'azul', href: `${archivoDeLaPagina()}?accion=agua` }],
+  };
 }

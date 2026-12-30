@@ -1,19 +1,15 @@
-/* El Centro de Mitopía: el Gran Árbol, su fruto, el manantial, la playa, los rincones y los listones de deseo. */
+/* El Centro de Mitopía: el Gran Árbol, su fruto, el manantial, la playa, los rincones, los listones de deseo y su mapa de cerca. */
 import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
 import { marcasDeHoy, medallas } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
-import { hayBazar } from '../economia/surtido.js';
-import { imagenDe, pintaLosRetratos } from '../mitpet/retrato.js';
-import { busca, escapa, signo, todos } from '../nucleo/dom.js';
+import { estampa } from '../nucleo/dibujos.js';
+import { busca, escapa, signo } from '../nucleo/dom.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
-import { cuantasTierras, DATOS, PAGINA, QUIETO } from '../nucleo/pagina.js';
+import { cuantasTierras, DATOS, PAGINA } from '../nucleo/pagina.js';
 import { claveDelDia, estacion, HOY } from '../nucleo/tiempo.js';
-import { ganaUnaComida, regalaObjetoDeColeccion } from '../partida/objetos.js';
-import { guardaLaPartida, mitpetActivo, partida } from '../partida/partida.js';
+import { ganaUnaComida, icono, regalaObjetoDeColeccion } from '../partida/objetos.js';
+import { guardaLaPartida, partida } from '../partida/partida.js';
 import { gasta, vigente } from '../pociones/estado.js';
-import { ANIMALITOS, DIBUJO_DE_LA_RAMA, DIBUJO_DEL_PUESTO } from './dibujos-del-mapa.js';
-import { fiestasDeLaFecha } from './fiestas.js';
-import { enElLienzo, leeLosDatosDeLaIsla } from './mapas.js';
 
 const SUSURROS = [
   'Lo que se cuida, crece.',
@@ -225,10 +221,19 @@ export function buscaEnLaPlaya() {
   ];
 }
 
-const RINCONES = {
-  cueva: 'Detrás de la cascada hay una cueva fresca. Alguien dejó ahí una bolsita con 4,000 Mitopuntos.',
-  nido: 'En lo alto de la copa hay un nido vacío… con 4,000 Mitopuntos brillantes.',
-  ardilla: 'La ardilla guardaba 4,000 Mitopuntos en su hueco y te los presta «para siempre».',
+export const RINCONES = {
+  cueva: {
+    nombre: 'La cueva de la cascada',
+    dice: 'Detrás de la cascada hay una cueva fresca. Alguien dejó ahí una bolsita con 4,000 Mitopuntos.',
+  },
+  nido: {
+    nombre: 'El nido de la copa',
+    dice: 'En lo alto de la copa hay un nido vacío… con 4,000 Mitopuntos brillantes.',
+  },
+  ardilla: {
+    nombre: 'El hueco de la ardilla',
+    dice: 'La ardilla guardaba 4,000 Mitopuntos en su hueco y te los presta «para siempre».',
+  },
 };
 
 export function miraEnElRincon(datos) {
@@ -244,7 +249,7 @@ export function miraEnElRincon(datos) {
     avance.rincones[clave] = claveDelDia();
     partida.coins += 4000;
     escribeEnElDiario('Descubrimos un rincón secreto del Centro de Mitopía.');
-    return [`¡Rincón secreto! ${RINCONES[clave]}`];
+    return [`¡Rincón secreto! ${RINCONES[clave].dice}`];
   }
 }
 
@@ -281,228 +286,92 @@ export function descuelgaElListon(datos) {
   }
 }
 
-export function daVidaALaIsla() {
-  if (PAGINA === 'isla') {
-    const suPuntos = leeLosDatosDeLaIsla();
-    const islaM = busca('.isla-m');
-    const lienzo = busca('.isla-m .lienzo');
-    const img = lienzo && busca('img', lienzo);
-    if (!!suPuntos && !!lienzo && !!img) {
-      let html = '';
-      const hora = HOY.getHours();
-      const puntos = suPuntos.puntos;
-      const avance = clasico() || {};
-      const marcas = cuentaId ? marcasDeHoy('explora') : {};
-      const azar = azarDe(`isla${claveDelDia()}`);
-      const laEstacion = estacion();
-      const cumple = Date.now() % 21600000 < 3600000;
-      let cuenta;
-      if (laEstacion !== 'verano' && suPuntos.copa) {
-        const copa = suPuntos.copa;
-        const texto = `img/copa-${laEstacion}`;
-        html += `<img class="copa-est" alt="" src="${texto}.webp" srcset="${texto}.webp 700w, ${texto}-2x.webp 1400w" sizes="(max-width:520px) 350px, 700px" width="${copa[2] - copa[0]}" height="${copa[3] - copa[1]}" style="${enElLienzo(copa[0], copa[1])};width:${(((copa[2] - copa[0]) / suPuntos.w) * 100).toFixed(2)}%">`;
+/** El fruto de hoy del Gran Árbol, para «Hoy por aquí» en el Centro, mientras no lo hayas recogido. */
+export function tarjetaDelFruto(mapa) {
+  if (mapa !== 'isla' || !cuentaId || marcasDeHoy('explora')['isla:fruto']) return null;
+  return {
+    cual: 'fruto',
+    dibujo: icono('com', 'mango', 84),
+    titulo: 'El fruto de hoy',
+    dice: 'Maduró uno en la copa del Gran Árbol. Sacude la rama y mira qué trae.',
+    botones: [{ txt: 'Sacudir la rama', cls: 'verde-b', href: 'isla.html?accion=fruto' }],
+  };
+}
+
+/** El Capitán Ancla viene al Centro los fines de semana con su baúl. */
+export function tarjetaDelCapitan(mapa) {
+  const esFinDeSemana = HOY.getDay() === 0 || HOY.getDay() === 6;
+  if (mapa !== 'isla' || !esFinDeSemana) return null;
+  return {
+    cual: 'capitan',
+    dibujo: estampa('puestos/coralina', 96),
+    titulo: 'El baúl del Capitán Ancla',
+    dice: 'Vino de Ciudad Coralina con sus curiosidades. Se queda solo el fin de semana.',
+    botones: [{ txt: 'Ver las curiosidades', cls: 'azul', href: 'curiosidades.html?en=coralina-baul-de-las-mareas' }],
+  };
+}
+
+/** El mapa del Centro se acerca con su botón y, ya de cerca, se arrastra. */
+export function acercaElCentro() {
+  const islaM = busca('.isla-m');
+  const img = islaM && busca('.lienzo img', islaM);
+  if (!img) return;
+  const islaZoom = busca('#isla-zoom');
+  if (islaZoom) {
+    islaZoom.addEventListener('click', () => {
+      const ampliada = islaM.classList.toggle('zoom');
+      islaZoom.textContent = ampliada ? 'Alejar' : 'Acercar';
+      islaZoom.setAttribute('aria-pressed', ampliada ? 'true' : 'false');
+      img.sizes = ampliada ? '1920px' : '(max-width:520px) 480px, 960px';
+      if (ampliada) {
+        islaM.scrollLeft = (islaM.scrollWidth - islaM.clientWidth) / 2;
+        islaM.scrollTop = (islaM.scrollHeight - islaM.clientHeight) * 0.35;
       }
-      if (!QUIETO) {
-        suPuntos.chimeneas.forEach((chimenea, indice) => {
-          html += `<i class="humo" style="${enElLienzo(chimenea[0], chimenea[1])};animation-delay:-${(indice * 0.9).toFixed(1)}s"></i>`;
-        });
-      }
-      if (cuentaId) {
-        const tope = Math.min(10, frutosDelArbol());
-        const ramaX = puntos.rama[0];
-        const liston = puntos.listones[0];
-        for (cuenta = 0; cuenta < tope; cuenta++) {
-          html += `<i class="farolito" style="${enElLienzo(ramaX[0] + ((liston[0] - ramaX[0]) * (cuenta + 0.5)) / 10, ramaX[1] + ((liston[1] - ramaX[1]) * (cuenta + 0.5)) / 10 + 10)}"></i>`;
-        }
-        const puntaDelListon = puntos.listones[1];
-        const ramaY = puntos.rama[1];
-        (avance.listones || []).slice(-6).forEach((liston, indice) => {
-          html += `<i class="liston l${indice % 6}${liston.ok ? ' ok' : ''}" style="${enElLienzo(puntaDelListon[0] + ((ramaY[0] - puntaDelListon[0]) * (indice + 0.5)) / 6, puntaDelListon[1] + ((ramaY[1] - puntaDelListon[1]) * (indice + 0.5)) / 6 + 8)}"></i>`;
-        });
-      }
-      if (cuentaId && !marcas['isla:fruto']) {
-        const punto = puntos.fruto[Math.floor(azar() * puntos.fruto.length)];
-        html += `<a class="fruto" href="isla.html?accion=fruto" style="${enElLienzo(punto[0], punto[1])}" aria-label="El fruto de hoy: tócalo para que caiga" title="El fruto de hoy"></a>`;
-      }
-      if (cuentaId) {
-        puntos.secretos.forEach(secreto => {
-          if (!(avance.rincones || {})[secreto[0]]) {
-            html += `<a class="rincon" href="isla.html?accion=rincon&k=${secreto[0]}" style="${enElLienzo(secreto[1], secreto[2])}" aria-label="Algo se mueve por aquí"></a>`;
-          }
-        });
-      }
-      puntos.animales.forEach(animal => {
-        html += `<i class="animalito a-${animal[0]}" style="${enElLienzo(animal[1], animal[2])}">${ANIMALITOS[animal[0]]}</i>`;
-      });
-      if (!QUIETO) {
-        const claves = Object.keys(suPuntos.senderos);
-        const especies = Object.keys(DATOS.esp);
-        const cuantos = hora >= 9 && hora < 19 ? 6 : 4;
-        for (cuenta = 0; cuenta < cuantos; cuenta++) {
-          const sendero = suPuntos.senderos[claves[Math.floor(azar() * claves.length)]];
-          const desde = sendero[0];
-          const hasta = sendero[sendero.length - 1];
-          const clave = especies[Math.floor(azar() * especies.length)];
-          html += `<i class="habitante" title="${escapa(DATOS.esp[clave][0])}" style="--x0:${((desde[0] / suPuntos.w) * 100).toFixed(1)}%;--y0:${((desde[1] / suPuntos.h) * 100).toFixed(1)}%;--x1:${((hasta[0] / suPuntos.w) * 100).toFixed(1)}%;--y1:${((hasta[1] / suPuntos.h) * 100).toFixed(1)}%;animation-duration:${(16 + azar() * 14).toFixed(0)}s;animation-delay:-${(azar() * 12).toFixed(0)}s;background-image:url(img/criaturas/b-${clave}.webp)${hasta[0] < desde[0] ? ';--giro:-1' : ''}"></i>`;
-        }
-      }
-      if (cuentaId && partida.pets.length) {
-        html += `<span class="mi-cria" style="${enElLienzo(puntos.casa[0], puntos.casa[1])}" title="${escapa(mitpetActivo().name)} te espera">${imagenDe('activa', 48, `${mitpetActivo().name} junto a Tu casa`, ' data-expr="happy"')}</span>`;
-      }
-      if (HOY.getDay() === 0 || HOY.getDay() === 6) {
-        [
-          [560, 455],
-          [330, 565],
-        ].forEach(cada => {
-          html += `<a class="puesto" href="curiosidades.html?en=coralina-baul-de-las-mareas" style="${enElLienzo(cada[0], cada[1])}" aria-label="El Capitán Ancla vino de Ciudad Coralina con su baúl: ver las curiosidades" title="El baúl del Capitán Ancla, solo en fin de semana">${DIBUJO_DEL_PUESTO}</a>`;
-        });
-      }
-      const fiestas = fiestasDeLaFecha();
-      if (fiestas.length) {
-        const fiesta = fiestas[0][0];
-        const adorno = /navidad|invierno|posada|nieve|reyes/.test(fiesta)
-          ? 'nieve'
-          : /muert|ofrenda|hallow/.test(fiesta)
-            ? 'ofrenda'
-            : /faro|luna|linterna/.test(fiesta)
-              ? 'faroles'
-              : 'picado';
-        html += `<i class="fiesta-esc fe-${adorno} isla-fiesta" title="Hoy: ${escapa(fiestas[0][1])}"></i>`;
-      }
-      const datos = {
-        mercado: 1,
-        boutique: 1,
-        bazar: 1,
-        pinceles: 1,
-        banco: 1,
-      };
-      Object.keys(suPuntos.puertas).forEach(clave => {
-        const puerta = suPuntos.puertas[clave];
-        if (datos[clave]) {
-          const texto =
-            clave === 'banco'
-              ? hora >= 8 && hora < 20
-                ? 'Abierto'
-                : 'Cajero 24 h'
-              : clave === 'bazar' && !hayBazar()
-                ? 'Hoy no vino'
-                : cumple
-                  ? '¡Llegó mercancía!'
-                  : 'Abierto';
-          html += `<span class="estado-t${/mercancía/.test(texto) ? ' nuevo' : ''}" style="${enElLienzo(puerta[0] - 14, puerta[1] - 78)}">${texto}</span>`;
-        }
-      });
-      lienzo.insertAdjacentHTML('beforeend', html);
-      if (!QUIETO) {
-        islaM.insertAdjacentHTML(
-          'beforeend',
-          `<i class="nube-i n1"></i><i class="nube-i n2"></i><i class="hojas-pp h1">${DIBUJO_DE_LA_RAMA}</i><i class="hojas-pp h2">${DIBUJO_DE_LA_RAMA}</i>`,
-        );
-        function ponLosRotulos(evento) {
-          const recuadro = islaM.getBoundingClientRect();
-          islaM.style.setProperty('--px', (((evento.clientX - recuadro.left) / recuadro.width) * 2 - 1).toFixed(3));
-          islaM.style.setProperty('--py', (((evento.clientY - recuadro.top) / recuadro.height) * 2 - 1).toFixed(3));
-        }
-        islaM.addEventListener('pointermove', ponLosRotulos, {
-          passive: true,
-        });
-        addEventListener(
-          'scroll',
-          () => {
-            const recuadro = islaM.getBoundingClientRect();
-            islaM.style.setProperty('--py', Math.max(-1, Math.min(1, -(recuadro.top / (innerHeight || 1)))).toFixed(3));
-          },
-          {
-            passive: true,
-          },
-        );
-      }
-      pintaLosRetratos();
-      const miCria = busca('.mi-cria', lienzo);
-      if (miCria && !QUIETO) {
-        todos('map[name=m-isla] area').forEach(elemento => {
-          elemento.addEventListener('click', evento => {
-            if (evento.detail !== 0 && !evento.ctrlKey && !evento.metaKey && !evento.shiftKey && !islaM.dataset.yendo) {
-              const lista = (elemento.dataset.orig || elemento.coords).split(',').map(Number);
-              evento.preventDefault();
-              islaM.dataset.yendo = '1';
-              miCria.classList.add('anda');
-              miCria.style.left = `${((lista[0] + lista[2]) / 2 / suPuntos.w) * 100}%`;
-              miCria.style.top = `${(lista[3] / suPuntos.h) * 100}%`;
-              setTimeout(() => {
-                location.href = elemento.getAttribute('href');
-              }, 620);
-            }
-          });
-        });
-      }
-      addEventListener('pageshow', evento => {
-        if (evento.persisted) {
-          delete islaM.dataset.yendo;
-          if (miCria) {
-            miCria.classList.remove('anda');
-            miCria.style.cssText = enElLienzo(puntos.casa[0], puntos.casa[1]);
-          }
-        }
-      });
-      const islaZoom = busca('#isla-zoom');
-      if (islaZoom) {
-        islaZoom.addEventListener('click', () => {
-          const ampliada = islaM.classList.toggle('zoom');
-          islaZoom.textContent = ampliada ? 'Alejar' : 'Acercar';
-          islaZoom.setAttribute('aria-pressed', ampliada ? 'true' : 'false');
-          img.sizes = ampliada ? '1920px' : '(max-width:520px) 480px, 960px';
-          if (ampliada) {
-            islaM.scrollLeft = (islaM.scrollWidth - islaM.clientWidth) / 2;
-            islaM.scrollTop = (islaM.scrollHeight - islaM.clientHeight) * 0.35;
-          }
-          dispatchEvent(new Event('resize'));
-        });
-      }
-      let lista = null;
-      islaM.addEventListener('pointerdown', evento => {
-        if (!!islaM.classList.contains('zoom') && evento.pointerType !== 'touch') {
-          lista = [evento.clientX, evento.clientY, islaM.scrollLeft, islaM.scrollTop, 0];
-        }
-      });
-      addEventListener(
-        'pointermove',
-        evento => {
-          if (lista) {
-            const dx = evento.clientX - lista[0];
-            const dy = evento.clientY - lista[1];
-            if (Math.abs(dx) + Math.abs(dy) > 6) {
-              lista[4] = 1;
-            }
-            islaM.scrollLeft = lista[2] - dx;
-            islaM.scrollTop = lista[3] - dy;
-          }
-        },
-        {
-          passive: true,
-        },
-      );
-      addEventListener('pointerup', () => {
-        if (lista && lista[4]) {
-          islaM.dataset.arrastro = '1';
-          setTimeout(() => {
-            delete islaM.dataset.arrastro;
-          }, 60);
-        }
-        lista = null;
-      });
-      islaM.addEventListener(
-        'click',
-        evento => {
-          if (islaM.dataset.arrastro) {
-            evento.preventDefault();
-            evento.stopPropagation();
-          }
-        },
-        true,
-      );
-    }
+      dispatchEvent(new Event('resize'));
+    });
   }
+  let arrastre = null;
+  islaM.addEventListener('pointerdown', evento => {
+    if (!!islaM.classList.contains('zoom') && evento.pointerType !== 'touch') {
+      arrastre = [evento.clientX, evento.clientY, islaM.scrollLeft, islaM.scrollTop, 0];
+    }
+  });
+  addEventListener(
+    'pointermove',
+    evento => {
+      if (arrastre) {
+        const dx = evento.clientX - arrastre[0];
+        const dy = evento.clientY - arrastre[1];
+        if (Math.abs(dx) + Math.abs(dy) > 6) {
+          arrastre[4] = 1;
+        }
+        islaM.scrollLeft = arrastre[2] - dx;
+        islaM.scrollTop = arrastre[3] - dy;
+      }
+    },
+    {
+      passive: true,
+    },
+  );
+  addEventListener('pointerup', () => {
+    if (arrastre && arrastre[4]) {
+      islaM.dataset.arrastro = '1';
+      setTimeout(() => {
+        delete islaM.dataset.arrastro;
+      }, 60);
+    }
+    arrastre = null;
+  });
+  islaM.addEventListener(
+    'click',
+    evento => {
+      if (islaM.dataset.arrastro) {
+        evento.preventDefault();
+        evento.stopPropagation();
+      }
+    },
+    true,
+  );
 }
 
 export function pintaElDiaEnElCentro() {
@@ -511,10 +380,10 @@ export function pintaElDiaEnElCentro() {
     islaDyn.dataset.listo = '1';
     const clave = estacion();
     const datos = {
-      invierno: 'Invierno: la copa amaneció nevada',
-      primavera: 'Primavera: el árbol está en flor',
+      invierno: 'Invierno: el árbol descansa y guarda su savia',
+      primavera: 'Primavera: al árbol le brotan hojas nuevas',
       verano: 'Verano: el árbol está cargado de frutos',
-      otono: 'Otoño: la copa se puso dorada',
+      otono: 'Otoño: el árbol suelta sus primeras hojas',
     };
     const marcas = cuentaId ? marcasDeHoy('explora') : {};
     if (cuentaId) {
@@ -537,7 +406,7 @@ export function pintaArbol() {
     }
     html += `<div class="caja" id="susurro"><h2>El susurro de hoy</h2><div class="in"><p class="arbol-susurro">«${escapa(susurroDeHoy())}»</p><p class="mini">El corazón del árbol dice algo distinto cada día.</p></div></div>`;
     if (cuentaId) {
-      html += `<div class="caja" id="rama"><h2>Tu rama</h2><div class="in"><p>Tu rama tiene <b>${cuenta}</b> ${cuenta === 1 ? 'farolito' : 'farolitos'}: uno por cada medalla ganada y por cada deseo cumplido. Cuelgan ahí arriba y también se ven en el Centro de Mitopía.</p><p class="arbol-rama">${new Array(Math.min(cuenta, 24) + 1).join('<i class="farolito fijo"></i>')}${cuenta ? '' : '<span class="mini">Aún no hay farolitos. Gana tu primera medalla en el <a href="pasaporte.html">Pasaporte</a>.</span>'}</p><h3>Listones de deseos</h3>${
+      html += `<div class="caja" id="rama"><h2>Tu rama</h2><div class="in"><p>Tu rama tiene <b>${cuenta}</b> ${cuenta === 1 ? 'farolito' : 'farolitos'}: uno por cada medalla ganada y por cada deseo cumplido. Cuelgan ahí arriba.</p><p class="arbol-rama">${new Array(Math.min(cuenta, 24) + 1).join('<i class="farolito fijo"></i>')}${cuenta ? '' : '<span class="mini">Aún no hay farolitos. Gana tu primera medalla en el <a href="pasaporte.html">Pasaporte</a>.</span>'}</p><h3>Listones de deseos</h3>${
         listones.length
           ? `<ul class="arbol-listones">${listones
               .map((liston, indice) => {

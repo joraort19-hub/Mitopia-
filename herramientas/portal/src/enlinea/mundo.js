@@ -16,6 +16,7 @@ import { esHoraDorada, nivelDeFama, NIVELES_DE_FAMA } from '../mundo/fama.js';
 import { fiestaDeHoy, FIESTAS } from '../mundo/fiestas.js';
 import { CAPITULOS } from '../mundo/misterio.js';
 import { DESEOS } from '../mundo/noches.js';
+import { pintaLoDeHoyPorAqui } from '../mundo/por-aqui.js';
 import { mundoVivo, repintaElMundo, VIAJEROS } from '../mundo/vivo.js';
 import { avisaJunto, muestraLosAvisos } from '../nucleo/avisos.js';
 import { vuelveA } from '../nucleo/direccion.js';
@@ -98,6 +99,12 @@ function cargaParaMudar() {
   };
 }
 
+/* Lo que llegó del servidor cambia lo que se ve del mundo en esta página. */
+function repinta() {
+  repintaElMundo();
+  pintaLoDeHoyPorAqui();
+}
+
 /* avisos de premios que manda el servidor */
 function avisosDelServidor(respuesta) {
   (respuesta.avisos || []).forEach(aviso => {
@@ -174,7 +181,7 @@ function arrancaElMundo() {
               };
               const cambio = ponElEstado(est);
               if (cambio && !pend) {
-                repintaElMundo();
+                repinta();
               }
             }
           }
@@ -300,7 +307,7 @@ function famaEnElServidor(ctx) {
   return hazlo()
     .then(() => {
       if (pendiente) {
-        repintaElMundo();
+        repinta();
         muestraLosAvisos();
       }
     })

@@ -1,6 +1,6 @@
 // Mitopía · Los Anillos del Gran Árbol: la pestaña del gran misterio, «El undécimo asiento».
 //
-// Un capítulo se resuelve en tres pasos: se juntan sus huellas (una hoja dorada en la ilustración de cada lugar), se
+// Un capítulo se resuelve en tres pasos: se juntan sus huellas (una hoja dorada debajo de la ilustración de cada lugar), se
 // completa la frase con las palabras que dejaron y se lee lo que pasó. Al final queda un cabo suelto: el capítulo que sigue.
 import { ABRE } from './agenda.js';
 import { LUGARES } from './lugares.js';
@@ -113,7 +113,7 @@ function laRespuesta(comun, capitulo, caja, alElegir) {
 function pintaElAbierto(comun, capitulo, caja) {
   const { portal, mio } = comun, { escapa } = portal, van = pistasHalladas(mio, capitulo).length;
   caja.innerHTML = `<h2>${ic('lupa')} ${escapa(capitulo.titulo)}</h2><div class="in">${dice('rulito', parrafos(capitulo.intro, escapa), 84)}
-    <h3 class="an-paso-del-caso">Las huellas <small>${van} de ${capitulo.pistas.length}</small></h3><p class="an-nota">Cada acertijo es un lugar. Ve y busca en su ilustración una hoja dorada que sube.</p><ul class="an-huellas">${lasHuellas(capitulo, mio, escapa)}</ul>
+    <h3 class="an-paso-del-caso">Las huellas <small>${van} de ${capitulo.pistas.length}</small></h3><p class="an-nota">Cada acertijo es un lugar. Ve ahí: debajo de su ilustración te espera una hoja dorada.</p><ul class="an-huellas">${lasHuellas(capitulo, mio, escapa)}</ul>
     <h3 class="an-paso-del-caso">Lo que pasó</h3><div class="an-lo-que-paso"></div></div>`;
   caja.addEventListener('click', (toque) => {
     if (toque.target.closest('[data-sigue]')) comun.repinta();

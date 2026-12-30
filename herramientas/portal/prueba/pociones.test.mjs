@@ -4,11 +4,8 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 import AGUAS from '../src/datos/aguas.json' with { type: 'json' };
-import PERSONAJES from '../src/datos/personajes.json' with { type: 'json' };
 import POCIONES from '../src/datos/pociones.json' with { type: 'json' };
-import { PARTES } from '../src/partida/almacen.js';
-import { cajaDelFrasco, cajaDelPersonaje, loQueSeToca, loQueTapa } from './en-el-mapa.mjs';
-import { abreUnaPagina, ponLaPagina } from './navegador.mjs';
+import { abreUnaPagina, laPartidaGuardada, ponLaPagina } from './navegador.mjs';
 
 ponLaPagina();
 const BOTICA = await import('../src/pociones/en-el-mundo.js');
@@ -34,10 +31,6 @@ const mitpet = mas => ({
   needs: { h: 40, e: 40, f: 40, l: 40 },
   ...mas,
 });
-const guardada = ventana => {
-  const parte = cual => JSON.parse(ventana.localStorage.getItem(`mitopia_v1:cuenta-de-prueba${cual}`) || '{}');
-  return Object.assign(parte(''), ...Object.keys(PARTES).map(cual => parte(`:${cual}`)));
-};
 
 async function abre(t, direccion, { clasico = {}, pets = [mitpet()], dosis = {}, ...mas } = {}) {
   const pociones = { ...clasico.pociones, dosis };
@@ -52,7 +45,7 @@ async function abre(t, direccion, { clasico = {}, pets = [mitpet()], dosis = {},
   const direccionFinal = new URL(ventana.location.href).searchParams;
   return {
     ventana,
-    partida: guardada(ventana),
+    partida: laPartidaGuardada(ventana),
     dice: direccionFinal.get('aviso') || ventana.document.querySelector('.aviso, .avisos236')?.textContent || '',
   };
 }
@@ -278,26 +271,14 @@ test('una dosis de cada una al día y, si otra de su clase hace efecto, pide con
 
 const mapaDe = tierra => (tierra === 'isla' ? 'isla.html' : `ciudad-${tierra}.html`);
 
-test('el agua brota donde no tapa un letrero, ni casi todo un edificio, ni a un personaje', () => {
-  Object.entries(AGUAS).forEach(([tierra, lugar]) => {
-    const { zonas, ...medidas } = loQueSeToca(mapaDe(tierra));
-    const frasco = cajaDelFrasco(lugar, medidas);
-    const personajes = PERSONAJES[tierra].map(quien => ({ alt: quien.id, caja: cajaDelPersonaje(quien, medidas) }));
-    [...zonas, ...personajes].forEach(({ alt, letrero, caja }) => {
-      const tapa = loQueTapa(frasco, caja);
-      assert.ok(tapa <= (letrero === false ? 0.2 : 0), `${tierra}: tapa ${Math.round(tapa * 100)} % de ${alt}`);
-    });
-  });
-});
-
 test('cada tierra da un frasco de agua al día, hasta cinco', async t => {
   for (const tierra in AGUAS) {
     const pagina = mapaDe(tierra);
     const antes = await abre(t, pagina);
-    assert.equal(antes.ventana.document.querySelectorAll('.agua-mapa').length, 1, tierra);
+    assert.equal(antes.ventana.document.querySelectorAll('.por-aqui [data-cual="agua"]').length, 1, tierra);
     const { partida, ventana } = await abre(t, `${pagina}?accion=agua`);
     assert.deepEqual(partida.clasico.pociones.aguas, { [tierra]: { n: 1, d: HOY } });
-    assert.equal(ventana.document.querySelectorAll('.agua-mapa').length, 0, tierra);
+    assert.equal(ventana.document.querySelectorAll('.por-aqui [data-cual="agua"]').length, 0, tierra);
   }
   const lleno = { pociones: { aguas: { isla: { n: 5, d: 'ayer' } } } };
   assert.equal((await abre(t, 'isla.html?accion=agua', { clasico: lleno })).partida.clasico.pociones.aguas.isla.n, 5);

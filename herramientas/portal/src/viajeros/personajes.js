@@ -1,5 +1,6 @@
-/* Los personajes del mapa: los 41 retratos viven en algún lugar de Mitopía y salen a pasear, uno al día en cada mapa.
-   Al tocarlo se abre su historia, con el dibujo de su lugar. El primer encuentro se anota en clasico.personajes
+/* Los personajes de los retratos: los 41 viven en algún lugar de Mitopía y salen a pasear, uno al día en cada tierra. Nunca van
+   encima de un mapa: se les encuentra debajo, en «Hoy por aquí» (mundo/por-aqui.js). Al tocar su tarjeta se abre su historia, con
+   el dibujo de su lugar. El primer encuentro se anota en clasico.personajes
    ({ id: día }), deja un regalo y da su calcomanía. */
 import AVATARES from '../datos/avatares.json' with { type: 'json' };
 import FIGURAS from '../datos/figuras.json' with { type: 'json' };
@@ -8,9 +9,9 @@ import { COPA, esDiaDeLaCopa } from '../copa/calendario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { ponLaBarraAlDia } from '../marco/barra.js';
-import { mapaDeAqui, paginaDelMapa } from '../mundo/hallazgos.js';
+import { paginaDelMapa } from '../mundo/hallazgos.js';
 import { escena } from '../nucleo/dibujos.js';
-import { barraDeAvance, busca, escapa, todos } from '../nucleo/dom.js';
+import { barraDeAvance, escapa, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { conLugar } from '../nucleo/pagina.js';
 import { claveDelDia, DIA } from '../nucleo/tiempo.js';
@@ -124,26 +125,30 @@ export function cuentaSuHistoria(personaje) {
     ],
   });
   recuadro.classList.add('personaje');
-  if (regalo) todos('.pj-mapa').forEach(marca => marca.classList.add('ya'));
 }
 
-/* ------------------------------------------------------------ en el mapa */
+/* ------------------------------------------------------------ debajo del mapa */
 
-/** Pone en el mapa de aquí al personaje de hoy. */
-export function pintaAlPersonaje() {
-  const mapa = busca('.mapa');
-  const personaje = mapa && !busca('.pj-mapa', mapa) && personajeDeHoy(mapaDeAqui());
-  if (!personaje) return;
-  const marca = document.createElement('button');
-  marca.type = 'button';
-  marca.className = `pj-mapa${loConoces(personaje.id) ? ' ya' : ''}`;
-  marca.style.left = `${personaje.x}%`;
-  marca.style.top = `${personaje.y}%`;
-  marca.style.setProperty('--ancho', FIGURAS[personaje.id][0] / LADO_DEL_RETRATO);
-  marca.setAttribute('aria-label', `${personaje.nombre} anda por aquí. Toca para oír su historia.`);
-  marca.innerHTML = `${laFigura(personaje, 96)}<span aria-hidden="true"><b>${escapa(personaje.nombre)}</b></span>`;
-  marca.addEventListener('click', () => cuentaSuHistoria(personaje));
-  mapa.appendChild(marca);
+/** Quien hoy anda por este mapa, para «Hoy por aquí». */
+export function tarjetaDelPersonaje(mapa) {
+  const personaje = personajeDeHoy(mapa);
+  if (!personaje) return null;
+  const yaSeConocen = loConoces(personaje.id);
+  return {
+    cual: 'personaje',
+    dibujo: laFigura(personaje, 96),
+    titulo: `${personaje.nombre} anda por aquí`,
+    dice: yaSeConocen
+      ? 'Ya se conocen. Puedes volver a leer su historia cuando quieras.'
+      : `Tiene una historia que contarte y su calcomanía para ti.`,
+    botones: [
+      {
+        txt: yaSeConocen ? 'Leer su historia' : 'Oír su historia',
+        cls: yaSeConocen ? 'gris' : 'verde-b',
+        alTocar: () => cuentaSuHistoria(personaje),
+      },
+    ],
+  };
 }
 
 /* ------------------------------------------------------------ en la página Avatares */
@@ -164,7 +169,7 @@ function fichaDelPersonaje(personaje) {
 export function laSeccionDePersonajes() {
   const van = personajesConocidos().length;
   const total = LOS_PERSONAJES.length;
-  return `<section class="pj-album" id="personajes"><h2>Los personajes de los retratos</h2><p>Cada retrato vive en algún lugar de Mitopía. Todos los días sale uno a pasear por cada mapa. Si lo encuentras y lo tocas, te cuenta su historia, te da ${miles(REGALO)} MP y te regala su calcomanía.</p><p class="centro">Conoces a <b>${van}</b> de ${total}. ${barraDeAvance(van, total)}</p><ul>${LOS_PERSONAJES.map(fichaDelPersonaje).join('')}</ul></section>`;
+  return `<section class="pj-album" id="personajes"><h2>Los personajes de los retratos</h2><p>Cada retrato vive en algún lugar de Mitopía. Todos los días sale uno a pasear por cada tierra y lo encuentras debajo de su mapa. Si oyes su historia, te da ${miles(REGALO)} MP y te regala su calcomanía.</p><p class="centro">Conoces a <b>${van}</b> de ${total}. ${barraDeAvance(van, total)}</p><ul>${LOS_PERSONAJES.map(fichaDelPersonaje).join('')}</ul></section>`;
 }
 
 export function atiendeElAlbumDePersonajes(zona) {

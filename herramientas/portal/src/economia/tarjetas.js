@@ -41,16 +41,16 @@ export function ponLosTrazos() {
 export function ponLoMasRaro() {
   const interior = busca('.interior');
   const elementos = todos('.tarjeta.comprable[data-rz]:not(.agotado)');
-  if (!!interior && !!elementos.length && !busca('.vitrina-dia')) {
+  if (!!interior && !!elementos.length && !busca('.lo-mas-raro')) {
     const elemento = elementos
       .slice()
       .sort((una, otra) => otra.dataset.rz - una.dataset.rz || (una.dataset.id < otra.dataset.id ? -1 : 1))[0];
     if (!(+elemento.dataset.rz < 2)) {
       interior.insertAdjacentHTML(
-        'beforeend',
-        `<a href="#" class="vitrina-dia" title="El más raro de hoy: ${escapa(elemento.dataset.n)}"><small>Lo más raro de hoy</small>${icono(elemento.dataset.t, elemento.dataset.id, 72)}</a>`,
+        'afterend',
+        `<a href="#" class="lo-mas-raro">${icono(elemento.dataset.t, elemento.dataset.id, 56)}<span><small>Lo más raro de hoy</small><b>${escapa(elemento.dataset.n)}</b></span></a>`,
       );
-      busca('.vitrina-dia').addEventListener('click', evento => {
+      busca('.lo-mas-raro').addEventListener('click', evento => {
         evento.preventDefault();
         elemento.click();
       });

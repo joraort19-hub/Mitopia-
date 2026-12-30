@@ -35,8 +35,7 @@ Correr un paso dos veces deja lo mismo que correrlo una.
   el mismo color que el jarabe y sus letras corrían con él. Ahora ninguna zona viva pasa por encima de un letrero.
 - **La laguna de Aldea Aurora no tiembla:** está helada.
 - **El marco pintado del mapa del mundo no se desplaza**, para que sus esquinas queden siempre en su lugar.
-- **Oasis Espejismo, la Caldera, Ciudad Coralina y el mapa del mundo no tienen pájaros:** su ilustración no tiene un
-  cielo abierto por donde pasen.
+- **Sin pájaros** desde la v30.2: sobre un mapa solo va su ilustración.
 - **No es clima.** Los lugares se siguen viendo siempre igual; no cae nieve ni lluvia.
 
 ## Pruebas

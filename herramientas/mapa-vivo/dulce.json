@@ -3,7 +3,6 @@
   "pagina": "ciudad-dulce.html",
   "ilustracion": "img/ciudad-dulce-2x.webp",
   "base": [960, 640],
-  "cielo": 0.13,
   "relieve": {
     "tamano": [240, 160],
     "horizonte": [

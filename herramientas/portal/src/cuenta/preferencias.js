@@ -20,6 +20,7 @@ const INTERRUPTORES = [
   'sonido',
   'ambiente',
   'comp',
+  'sucesos',
   'contraste',
   'musica',
   'dalton',
@@ -126,7 +127,7 @@ export function ponAjustesDeSonido() {
     }
     ajustesDyn.insertAdjacentHTML(
       'afterbegin',
-      `<fieldset><legend>Sonido y compañía</legend><form action="ajustes.html" method="get" class="fila"><input type="hidden" name="accion" value="pref">${casilla('sonido', 'Sonidos de botones y compras')}${casilla('ambiente', 'Ambiente de cada lugar')}${casilla('comp', 'Que mi Mitpet me acompañe en todas las páginas')}<button class="chico azul">Guardar</button></form><p class="nota">El sonido empieza con tu primer toque en cada página (los navegadores no dejan sonar antes).</p></fieldset>`,
+      `<fieldset><legend>Sonido y compañía</legend><form action="ajustes.html" method="get" class="fila"><input type="hidden" name="accion" value="pref">${casilla('sonido', 'Sonidos de botones y compras')}${casilla('ambiente', 'Ambiente de cada lugar')}${casilla('comp', 'Que mi Mitpet me acompañe en todas las páginas')}${casilla('sucesos', 'Sucesos sorpresa mientras paseo')}<button class="chico azul">Guardar</button></form><p class="nota">El sonido empieza con tu primer toque en cada página (los navegadores no dejan sonar antes).</p></fieldset>`,
     );
   }
 }

@@ -3,7 +3,6 @@
   "pagina": "isla.html",
   "ilustracion": "img/isla-2x.webp",
   "base": [960, 720],
-  "cielo": 0.1,
   "relieve": {
     "tamano": [240, 180],
     "horizonte": [[0, 78], [160, 64], [330, 80], [480, 70], [640, 58], [800, 74], [960, 52]],

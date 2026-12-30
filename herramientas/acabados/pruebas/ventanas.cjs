@@ -27,7 +27,7 @@ const VENTANAS = [
   { nombre: 'lupa de leyenda', ruta: 'boutique.html', abre: pica('.surt-vitrina .ver') },
   { nombre: 'agotado', ruta: 'boutique.html', abre: pica('.tarjeta.comprable.agotado') },
   { nombre: 'pincel', ruta: 'pinceles.html', abre: pica('.tarjeta.comprable:not(.agotado)') },
-  { nombre: 'personaje', ruta: 'isla.html', abre: pica('.pj-mapa') },
+  { nombre: 'personaje', ruta: 'isla.html', abre: pica('.por-aqui [data-cual="personaje"] button') },
   { nombre: 'viajero', ruta: 'pasaporte.html', abre: pica('[data-vecino]') },
   { nombre: 'avatar', ruta: 'avatares.html', abre: pica('.av-galeria li button,.av-galeria li a') },
   { nombre: 'pedazo', ruta: 'omelette.html', abre: picaYVuelve('#platillo-dyn a.btn') },

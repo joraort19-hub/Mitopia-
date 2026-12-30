@@ -10,7 +10,7 @@ El primero fue el del Centro de Mitopía (v25.8); los demás entran en la v26.7,
 Qué hace este paso, para cada mapa de ``MAPAS``:
  1. Arma su relieve y sus zonas (``herramientas/mapa-vivo/arma.py``) y los deja en ``img/vivo/``.
  2. Copia ``mapa-vivo.js`` (``herramientas/mapa-vivo``) a la raíz del sitio.
- 3. En la página del mapa, marca la caja del mapa con ``data-vivo`` y ``data-cielo`` y pide ``mapa-vivo.js``.
+ 3. En la página del mapa, marca la caja del mapa con ``data-vivo`` y pide ``mapa-vivo.js``.
 
 Para sumar otro mapa: escribir su receta en ``herramientas/mapa-vivo/<mapa>.json`` y agregarlo a ``MAPAS``.
 """
@@ -51,9 +51,9 @@ def lee_la_receta(mapa: str) -> dict:
         return json.load(archivo)
 
 
-def marca_la_pagina(html: str, mapa: str, caja: str, cielo: float) -> str:
+def marca_la_pagina(html: str, mapa: str, caja: str) -> str:
     """Marca la caja del mapa como mapa con profundidad y pide el guion. Se puede volver a correr."""
-    marcada = '%s data-vivo="%s" data-cielo="%s">' % (caja[:-1], mapa, cielo)
+    marcada = '%s data-vivo="%s">' % (caja[:-1], mapa)
     return parches.aplica_cambios(html, (('marca la caja del mapa', caja, marcada), PIDE_EL_GUION))
 
 
@@ -66,5 +66,5 @@ def ejecuta(opciones) -> None:
         receta = lee_la_receta(mapa)
         for renglon in arma.arma_receta(receta, pathlib.Path(sitio.raiz)):
             print('mapas: ' + renglon)
-        cambio = sitio.cambia(receta['pagina'], lambda html: marca_la_pagina(html, mapa, caja, receta['cielo']))
+        cambio = sitio.cambia(receta['pagina'], lambda html: marca_la_pagina(html, mapa, caja))
         print('mapas: %s %s' % (receta['pagina'], 'marcada' if cambio else 'ya estaba al día'))
