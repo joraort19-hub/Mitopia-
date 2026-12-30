@@ -170,5 +170,32 @@
   "orca": "n25_orca_de_peluche",
   "trono": "n25_trono_almeja",
   "palacio": "n25_palacio_de_coralina"
+ },
+ "curiosidades_de_juego": {
+  "pelota": "n301_pelota_de_colores",
+  "cuerda": "n301_cuerda_de_saltar",
+  "sonaja": "n301_sonaja_de_semillas",
+  "barquito": "n301_barquito_de_vela",
+  "globos": "n301_globos_de_colores",
+  "patineta": "n301_patineta_voladora",
+  "cana": "n301_cana_fina"
+ },
+ "curiosidades_de_leer": {
+  "raices": "n301_las_raices_que_sostienen",
+  "faro": "n301_el_faro_que_no_dormia",
+  "rio": "n301_adonde_va_el_riachuelo",
+  "estrellas": "n301_nombres_para_las_estrellas"
+ },
+ "curiosidades_de_alacena": {
+  "unguento": "n301_unguento_de_miel",
+  "cataplasma": "n301_cataplasma_de_hojas",
+  "vainilla": "n301_vainilla",
+  "chile": "n301_chile_seco"
+ },
+ "curiosidades_de_fiesta": {
+  "farol": "n301_farolito_de_fiesta",
+  "pinata": "n301_estrella_de_pinata",
+  "flor": "n301_flor_de_papel",
+  "copo_de_fiesta": "n301_copo_de_fiesta"
  }
 }

@@ -1,5 +1,5 @@
 {
- "_": "Las piezas que se hicieron para el Cuarto (220 que lo decoraban o iban a decorarlo, las 25 que llegaron después y las 133 que pintó el Ilustrador), ya como objetos de colección: su familia (tesoros/base.js: lo que hacen en la maleta y en el duelo), y de cada una su nombre, su precio de siempre en Mitopuntos, su rareza y su tierra. El orden dentro de cada familia es el de su hoja de iconos: lo nuevo va al final.",
+ "_": "Las piezas que se hicieron para el Cuarto (220 que lo decoraban o iban a decorarlo, las 25 que llegaron después y las 152 que pintó el Ilustrador), ya como objetos de colección: su familia (tesoros/base.js: lo que hacen en la maleta y en el duelo), y de cada una su nombre, su precio de siempre en Mitopuntos, su rareza y su tierra. El orden dentro de cada familia es el de su hoja de iconos: lo nuevo va al final.",
  "relojes": {
   "n24_reloj_de_pared_aurora_estelar": {"nombre": "Reloj de pared aurora estelar", "precio": 65000, "rareza": "Mágico", "tierra": "aurora"},
   "n24_reloj_de_bolsillo_del_tiempo_a": {"nombre": "Reloj de bolsillo del tiempo astral", "precio": 40000, "rareza": "Mega raro", "tierra": "caldera"},
@@ -31,7 +31,10 @@
   "n25_bicicleta_de_pipo": {"nombre": "Bicicleta cartera de Pipo", "precio": 24500, "rareza": "Súper raro", "tierra": "isla"},
   "n25_patines_de_cristal": {"nombre": "Patines de cristal de la laguna", "precio": 10000, "rareza": "Raro", "tierra": "aurora"},
   "n25_aletas_de_sirenito": {"nombre": "Aletas de sirenito", "precio": 24500, "rareza": "Súper raro", "tierra": "coralina"},
-  "n25_ballena_de_burbujas": {"nombre": "Ballena de burbujas flotante", "precio": 200000, "rareza": "Ultra raro", "tierra": "coralina"}
+  "n25_ballena_de_burbujas": {"nombre": "Ballena de burbujas flotante", "precio": 200000, "rareza": "Ultra raro", "tierra": "coralina"},
+  "n301_barquito_de_vela": {"nombre": "Barquito de vela", "precio": 15000, "rareza": "Muy raro", "tierra": "coralina"},
+  "n301_globos_de_colores": {"nombre": "Globos de colores", "precio": 24500, "rareza": "Súper raro", "tierra": "dulce"},
+  "n301_patineta_voladora": {"nombre": "Patineta voladora", "precio": 24500, "rareza": "Súper raro", "tierra": "heroes"}
  },
  "mochilas": {
   "n24_buzon_postal_mensajero_de_luz": {"nombre": "Buzón postal mensajero de luz", "precio": 40000, "rareza": "Mega raro", "tierra": "aurora"},
@@ -98,7 +101,8 @@
   "n25_farolillo_pez_linterna": {"nombre": "Farolillo de pez linterna", "precio": 24500, "rareza": "Súper raro", "tierra": "coralina"},
   "n25_casita_de_concha": {"nombre": "Casita de concha en miniatura", "precio": 24500, "rareza": "Súper raro", "tierra": "coralina"},
   "n25_lampara_pez_globo": {"nombre": "Lámpara pez globo", "precio": 40000, "rareza": "Mega raro", "tierra": "coralina"},
-  "n25_candelabro_de_coral": {"nombre": "Candelabro de coral luminoso", "precio": 120000, "rareza": "Legendario", "tierra": "coralina"}
+  "n25_candelabro_de_coral": {"nombre": "Candelabro de coral luminoso", "precio": 120000, "rareza": "Legendario", "tierra": "coralina"},
+  "n301_farolito_de_fiesta": {"nombre": "Farolito de fiesta", "precio": 10000, "rareza": "Raro", "tierra": "draco"}
  },
  "guias": {
   "n24_proyector_de_constelaciones_os": {"nombre": "Proyector de constelaciones oso", "precio": 40000, "rareza": "Mega raro", "tierra": "aurora"},
@@ -129,7 +133,11 @@
   "n25_goggles_de_aria": {"nombre": "Goggles arcoíris de Aria", "precio": 65000, "rareza": "Mágico", "tierra": "isla"},
   "n25_ventana_de_escarcha": {"nombre": "Ventana de escarcha estelar", "precio": 200000, "rareza": "Ultra raro", "tierra": "aurora"},
   "n25_gafas_de_soldar": {"nombre": "Gafas de soldar del Hojalatero", "precio": 6500, "rareza": "Poco común", "tierra": "caldera"},
-  "n25_snorkel_de_burbujas": {"nombre": "Snorkel de burbuja saltarina", "precio": 6500, "rareza": "Poco común", "tierra": "coralina"}
+  "n25_snorkel_de_burbujas": {"nombre": "Snorkel de burbuja saltarina", "precio": 6500, "rareza": "Poco común", "tierra": "coralina"},
+  "n301_las_raices_que_sostienen": {"nombre": "Las raíces que sostienen", "precio": 10000, "rareza": "Raro", "tierra": "isla"},
+  "n301_el_faro_que_no_dormia": {"nombre": "El faro que no dormía", "precio": 15000, "rareza": "Muy raro", "tierra": "coralina"},
+  "n301_adonde_va_el_riachuelo": {"nombre": "Adónde va el riachuelo", "precio": 10000, "rareza": "Raro", "tierra": "isla"},
+  "n301_nombres_para_las_estrellas": {"nombre": "Nombres para las estrellas", "precio": 15000, "rareza": "Muy raro", "tierra": "oasis"}
  },
  "instrumentos": {
   "n246_campana_de_resonancia_natural": {"nombre": "Campana de resonancia natural", "precio": 120000, "rareza": "Legendario", "tierra": "isla"},
@@ -174,7 +182,8 @@
   "n25_collar_de_cascabeles": {"nombre": "Collar de cascabeles del trineo", "precio": 15000, "rareza": "Muy raro", "tierra": "aurora"},
   "n25_carillon_de_hielo": {"nombre": "Carillón de campanas de hielo", "precio": 120000, "rareza": "Legendario", "tierra": "aurora"},
   "n25_palacio_de_hielo": {"nombre": "Palacio de hielo musical", "precio": 400000, "rareza": "Ultra legendario", "tierra": "aurora"},
-  "n25_organillo_de_vapor": {"nombre": "Organillo de tubos de vapor", "precio": 65000, "rareza": "Mágico", "tierra": "caldera"}
+  "n25_organillo_de_vapor": {"nombre": "Organillo de tubos de vapor", "precio": 65000, "rareza": "Mágico", "tierra": "caldera"},
+  "n301_sonaja_de_semillas": {"nombre": "Sonaja de semillas", "precio": 10000, "rareza": "Raro", "tierra": "cempasuchil"}
  },
  "defensas": {
   "n24_espantapajaros_de_paja_feliz": {"nombre": "Espantapájaros de paja feliz", "precio": 65000, "rareza": "Mágico", "tierra": "isla"},
@@ -224,7 +233,10 @@
   "n25_esfera_nevada": {"nombre": "Esfera nevada de Aldea Aurora", "precio": 40000, "rareza": "Mega raro", "tierra": "aurora"},
   "n25_maceta_mecanica": {"nombre": "Maceta mecánica de flor de engranes", "precio": 40000, "rareza": "Mega raro", "tierra": "caldera"},
   "n25_caballito_de_mar": {"nombre": "Caballito de mar mecedor", "precio": 15000, "rareza": "Muy raro", "tierra": "coralina"},
-  "n25_orca_de_peluche": {"nombre": "Orca de peluche abrazable", "precio": 120000, "rareza": "Legendario", "tierra": "coralina"}
+  "n25_orca_de_peluche": {"nombre": "Orca de peluche abrazable", "precio": 120000, "rareza": "Legendario", "tierra": "coralina"},
+  "n301_pelota_de_colores": {"nombre": "Pelota de colores", "precio": 6500, "rareza": "Poco común", "tierra": "isla"},
+  "n301_cuerda_de_saltar": {"nombre": "Cuerda de saltar", "precio": 6500, "rareza": "Poco común", "tierra": "isla"},
+  "n301_estrella_de_pinata": {"nombre": "Estrella de piñata", "precio": 15000, "rareza": "Muy raro", "tierra": "cempasuchil"}
  },
  "abrigos": {
   "n246_hamaca_hoja_de_platano": {"nombre": "Hamaca hoja de plátano", "precio": 65000, "rareza": "Mágico", "tierra": "oasis"},
@@ -344,7 +356,12 @@
   "n25_ventilador_de_engranes": {"nombre": "Ventilador de techo de engranes", "precio": 120000, "rareza": "Legendario", "tierra": "caldera"},
   "n25_maquina_de_suenos": {"nombre": "Máquina de sueños de la Caldera", "precio": 400000, "rareza": "Ultra legendario", "tierra": "caldera"},
   "n25_cuenco_de_sopa": {"nombre": "Cuenco de sopa de algas de la Fonda", "precio": 6500, "rareza": "Poco común", "tierra": "coralina"},
-  "n25_libro_de_escamas": {"nombre": "Libro de escamas de la Biblioteca", "precio": 40000, "rareza": "Mega raro", "tierra": "coralina"}
+  "n25_libro_de_escamas": {"nombre": "Libro de escamas de la Biblioteca", "precio": 40000, "rareza": "Mega raro", "tierra": "coralina"},
+  "n301_unguento_de_miel": {"nombre": "Ungüento de miel", "precio": 6500, "rareza": "Poco común", "tierra": "isla"},
+  "n301_cataplasma_de_hojas": {"nombre": "Cataplasma de hojas", "precio": 6500, "rareza": "Poco común", "tierra": "draco"},
+  "n301_vainilla": {"nombre": "Vainilla", "precio": 6500, "rareza": "Poco común", "tierra": "dulce"},
+  "n301_chile_seco": {"nombre": "Chile seco", "precio": 6500, "rareza": "Poco común", "tierra": "cempasuchil"},
+  "n301_cana_fina": {"nombre": "Caña fina", "precio": 24500, "rareza": "Súper raro", "tierra": "coralina"}
  },
  "joyas": {
   "n24_fuente_de_agua_fluorescente": {"nombre": "Fuente de agua fluorescente", "precio": 200000, "rareza": "Ultra raro", "tierra": "aurora"},
@@ -401,6 +418,8 @@
   "n25_tiara_de_coral": {"nombre": "Tiara de coral rosa", "precio": 24500, "rareza": "Súper raro", "tierra": "coralina"},
   "n25_vitrina_de_caracoles": {"nombre": "Vitrina de caracoles de colección", "precio": 40000, "rareza": "Mega raro", "tierra": "coralina"},
   "n25_columna_sumergida": {"nombre": "Columna de las Ruinas sumergidas", "precio": 65000, "rareza": "Mágico", "tierra": "coralina"},
-  "n25_palacio_de_coralina": {"nombre": "Palacio de Coralina en burbuja", "precio": 400000, "rareza": "Ultra legendario", "tierra": "coralina"}
+  "n25_palacio_de_coralina": {"nombre": "Palacio de Coralina en burbuja", "precio": 400000, "rareza": "Ultra legendario", "tierra": "coralina"},
+  "n301_flor_de_papel": {"nombre": "Flor de papel", "precio": 10000, "rareza": "Raro", "tierra": "cempasuchil"},
+  "n301_copo_de_fiesta": {"nombre": "Copo de fiesta", "precio": 15000, "rareza": "Muy raro", "tierra": "aurora"}
  }
 }

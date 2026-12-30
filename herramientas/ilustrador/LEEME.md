@@ -5,8 +5,8 @@ de componer. Nació en la v29.3 con las piezas de la Copa del Gran Árbol, en la
 pociones que faltaban, en la v29.5 puso en pose a Los Diez, les talló su mesa y pintó el cartel de la Copa, en la v29.7 levantó cinco puestos de
 mercado, pintó cuatro sorpresas y los nueve tesoros de los interiores, y completó doce objetos que venían cortados, en la v29.8 pintó el
 paisaje de Trineo veloz y los seis iconos de talento, en la v29.9 pintó los 133 objetos que les faltaban a las nueve tierras, en la v30.0 los 120
-dibujos de los detalles del mundo (copas, medallas de fama, cartas, fiestas, secretos, viajes, noches y postales), y sirve para lo que
-sigue pendiente (`../taller/datos/pendientes.json`).
+dibujos de los detalles del mundo (copas, medallas de fama, cartas, fiestas, secretos, viajes, noches y postales), en la v30.1 las 19 curiosidades
+que quedaban sueltas (`dibujos/curiosidades_de_*.py`), y sirve para lo que sigue pendiente (`../taller/datos/pendientes.json`).
 
 ## Cómo se pinta
 

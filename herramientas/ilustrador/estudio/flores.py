@@ -14,12 +14,14 @@ class Pincel:
     def __init__(self, L, x, y, w, h):
         e = L.e
         self.L = L
-        self.x0, self.y0 = max(int(x * e), 0), max(int(y * e), 0)
-        self.w, self.h = max(min(int((x + w) * e) + 1, L.W) - self.x0, 1), max(min(int((y + h) * e) + 1, L.H) - self.y0, 1)
+        a, b = (x - L.o[0]) * e, (y - L.o[1]) * e
+        self.x0, self.y0 = max(int(a), 0), max(int(b), 0)
+        self.w, self.h = max(min(int(a + w * e) + 1, L.W) - self.x0, 1), max(min(int(b + h * e) + 1, L.H) - self.y0, 1)
         self.hoja = np.zeros((self.h, self.w, 4), np.uint8)
-        self.lienzo = skia.Surface(self.hoja, colorType=skia.kRGBA_8888_ColorType).getCanvas()
+        self.lienzo = skia.Surface(self.hoja, colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType).getCanvas()
         self.lienzo.translate(-self.x0, -self.y0)
         self.lienzo.scale(e, e)
+        self.lienzo.translate(*map(float, -L.o))
 
     @staticmethod
     def _color(c, a=1.0):

@@ -1,6 +1,6 @@
 {
- "version": "30.0",
- "retratos_nuevos": true,
+ "version": "30.1",
+ "retratos_nuevos": false,
  "noticias_en_la_portada": 3,
  "al_manifiesto": ["img/duelo/*.webp", "img/mirador/*.webp", "img/cartas/*.webp", "img/clima/*.webp", "img/farolito.webp", "img/secretos/tesoro-*.webp", "img/teatro/trineo/*.webp", "img/talentos/*.webp",
    "img/vinculo/*.webp", "img/fama/*.webp", "img/etapas/*.webp", "img/premios/*.webp", "img/hallazgos/*.webp", "img/viajeros/*.webp", "img/sorpresas/destello.webp",

@@ -20,7 +20,7 @@
     picuda: [0.45, 0.6, 0.9, 1.15, 1.35, 1.55],
   };
   const RONDAS = ['cuartos', 'semifinal', 'final'];
-  // Los objetos que llegaron con la Copa ya empezada (v29.4 y v29.9) no entran a estos mazos: cambiarían duelos que ya se contaron.
+  // Los objetos que llegaron con la Copa ya empezada (v29.4, v29.9 y v30.1) no entran a estos mazos: cambiarían duelos que ya se contaron.
   const LLEGARON_DESPUES = new Set([
     'o25_carcaj_de_laurel o25_casco_de_penacho o25_mascaras_de_teatro n25_perchero_ancla n25_repisa_jonica n25_barco_en_botella',
     'n25_biombo_de_celosia n25_dragon_nube_gigante n25_castillo_flotante_draco n25_tocado_de_cempasuchil n25_cojin_pan_de_muerto',
@@ -47,7 +47,10 @@
     'n25_collar_de_las_mareas n25_caballito_de_mar n25_farolillo_pez_linterna n25_tiara_de_coral n25_aletas_de_sirenito',
     'n25_casita_de_concha n25_sillon_anemona n25_lampara_pez_globo n25_libro_de_escamas n25_vitrina_de_caracoles n25_tortuga_cofre',
     'n25_manto_mantarraya n25_columna_sumergida n25_orca_de_peluche n25_candelabro_de_coral n25_trono_almeja n25_ballena_de_burbujas',
-    'n25_palacio_de_coralina',
+    'n25_palacio_de_coralina n301_pelota_de_colores n301_cuerda_de_saltar n301_sonaja_de_semillas n301_las_raices_que_sostienen',
+    'n301_el_faro_que_no_dormia n301_adonde_va_el_riachuelo n301_nombres_para_las_estrellas n301_unguento_de_miel',
+    'n301_cataplasma_de_hojas n301_vainilla n301_chile_seco n301_barquito_de_vela n301_globos_de_colores n301_patineta_voladora',
+    'n301_cana_fina n301_farolito_de_fiesta n301_estrella_de_pinata n301_flor_de_papel n301_copo_de_fiesta',
   ].join(' ').split(' '));
 
   /** Los niveles de seis cartas que suman `total`, repartidos según esa forma. */

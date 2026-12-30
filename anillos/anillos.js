@@ -130,5 +130,6 @@ export const ANILLOS = [
 {"v": "29.7", "f": "2026-12-29", "t": "Cinco puestos estrenan casa", "e": "heraldo-2026-12.html#n29-7", "c": "Nadie oyó nada. A la mañana siguiente, las hojas estaban un dedo más lejos del suelo.", "p": "oigo", "g": 4, "k": 0},
 {"v": "29.8", "f": "2026-12-29", "t": "La bajada del trineo ya tiene bosque", "e": "heraldo-2026-12.html#n29-8", "c": "Las bancas de los Oyentes amanecieron tibias, y era invierno.", "p": "desde", "g": 4, "k": 0},
 {"v": "29.9", "f": "2026-12-29", "t": "Las tiendas amanecieron llenas", "e": "heraldo-2026-12.html#n29-9", "c": "Las bancas de los Oyentes amanecieron tibias, y era invierno.", "p": "hace", "g": 4, "k": 0},
-{"v": "30.0", "f": "2026-12-29", "t": "Le puse dibujo a lo que no tenía", "e": "heraldo-2026-12.html#n30-0", "c": "Avellana contó las ramas dos veces y le salió una de más. La anotó en su libreta como «ganancia».", "p": "muchos", "g": 4, "k": 0}
+{"v": "30.0", "f": "2026-12-29", "t": "Le puse dibujo a lo que no tenía", "e": "heraldo-2026-12.html#n30-0", "c": "Avellana contó las ramas dos veces y le salió una de más. La anotó en su libreta como «ganancia».", "p": "muchos", "g": 4, "k": 0},
+{"v": "30.1", "f": "2026-12-29", "t": "Subió la marea y dejó diecinueve cosas", "e": "heraldo-2026-12.html#n30-1", "c": "Hojita durmió abrazada a la corteza y despertó con una rayita marcada en el cachete. Era la del anillo.", "p": "anillos.", "g": 4, "k": 0}
 ];
