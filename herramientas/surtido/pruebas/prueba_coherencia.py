@@ -139,7 +139,7 @@ class ADondeLlevanLosLetreros(unittest.TestCase):
         self.assertEqual(self.revisa('draco', 'Castillo', 'juego-guardianes.html'), [])
 
     def test_si_abre_un_juego_u_otra_tienda_se_dice(self):
-        for direccion in ('juego-ascenso.html', 'puesto.html', 'puesto.html?en=draco-forja-vieja'):
+        for direccion in ('juego.html?hoja=ascenso', 'puesto.html', 'puesto.html?en=draco-forja-vieja'):
             falla, = self.revisa('draco', 'Forja', direccion)
             self.assertEqual((falla.regla, falla.cosa), (coherencia.TIENDA, 'Forja'))
             self.assertIn(direccion, falla.que)
@@ -206,7 +206,7 @@ class ElSitioDeHoy(unittest.TestCase):
         self.assertIn('Todo en su lugar', revision.stdout)
 
     def test_un_letrero_que_vuelve_a_abrir_un_juego_detiene_la_version(self):
-        revision = self.con_cambio('ciudad-draco.html', 'puesto.html?en=draco-jugueteria-del-dragon', 'juego-ascenso.html')
+        revision = self.con_cambio('ciudad-draco.html', 'puesto.html?en=draco-jugueteria-del-dragon', 'juego.html?hoja=ascenso')
         self.assertEqual(revision.returncode, 1, revision.stderr)
         self.assertIn('Juguetería del Dragón', revision.stdout)
 
@@ -216,9 +216,9 @@ class ElSitioDeHoy(unittest.TestCase):
         self.assertIn('Quimera asada', revision.stdout)
 
     def test_una_pagina_de_tienda_sin_mostrador_detiene_la_version(self):
-        revision = self.con_cambio('farmacia.html', 'id="surtido-dyn"', 'id="otra-cosa"')
+        revision = self.con_cambio('jardin.html', 'id="surtido-dyn"', 'id="otra-cosa"')
         self.assertEqual(revision.returncode, 1, revision.stderr)
-        self.assertIn('Farmacia', revision.stdout)
+        self.assertIn('Floristería', revision.stdout)
 
 
 class LasTablasDelRevisor(unittest.TestCase):

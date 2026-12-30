@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { HOY, MDAT, SITIO, TESOROS, azarFijo, baseCon, igual } from './sitio_de_mentira.mjs';
+import { HOY, MDAT, SITIO, TESOROS, azarFijo, baseCon, existeLaPagina, igual } from './sitio_de_mentira.mjs';
 
 const BASE = baseCon();
 const FICHAS = Object.keys(MDAT.acc).map((id) => BASE.pieza(id));
@@ -191,7 +191,7 @@ const RINCONES = TESOROS.resonancias.reglas.reglasCon(ECOS, MDAT.tierras);
 
 test('los rincones: cada lugar es una página del sitio y cada pieza despierta en uno de su tierra', () => {
   for (const [clave, [pagina, nombre, familias, pasa]] of Object.entries(ECOS.LUGARES)) {
-    assert.ok(existsSync(new URL(`${pagina}.html`, SITIO)), `${clave}: no existe ${pagina}.html`);
+    assert.ok(existeLaPagina(pagina), `${clave}: no existe ${pagina}`);
     assert.ok(nombre && familias.length && pasa.length, clave);
     for (const familia of familias) assert.ok(BASE.FAMILIAS.some((una) => una.clave === familia), `${clave}: familia ${familia}`);
   }
@@ -207,7 +207,7 @@ test('los rincones: cada lugar es una página del sitio y cada pieza despierta e
 
 test('los rincones: los que son tiendas abren la página de esa tienda', () => {
   const tiendas = MDAT.surtido.tiendas;
-  for (const [clave, [pagina]] of Object.entries(ECOS.LUGARES)) if (tiendas[clave]) assert.equal(`${pagina}.html`, tiendas[clave].pagina, clave);
+  for (const [clave, [pagina]] of Object.entries(ECOS.LUGARES)) if (tiendas[clave]) assert.equal(pagina, tiendas[clave].pagina, clave);
 });
 
 test('los rincones: las piezas con historia propia existen y su lugar también', () => {

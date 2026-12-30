@@ -23,7 +23,7 @@ Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demá
 """
 import re
 
-from comun import parches
+from comun import hojas, parches
 from comun.sitio import Sitio
 
 from cambios import dato, recurso
@@ -34,15 +34,15 @@ ABRE_LA_TIRA = '<div class="medidor-dia"'
 CIERRA_LO_PUESTO = '<!--/medidor268-->'
 SALON = 'juegos.html'
 ANTES_EN_EL_SALON = '<figure class="escena22">'          # la ilustración de la juguetería, que abre la página
-PAGINAS_DE_JUEGO = 'juego-*.html'
-SIN_MEDIDOR = ('juego-tablero.html',)                    # su premio es el Cofre del día, que no pasa por el medidor
+PAGINAS_DE_JUEGO = 'juego.html'                          # cada juego es una hoja suya
+SIN_MEDIDOR = ('juego.html?hoja=tablero',)               # su premio es el Cofre del día, que no pasa por el medidor
 # El pie del recuadro del juego («Mito3D · 70 segundos») y el cierre del recuadro: la tira va justo después.
 _FIN_DEL_RECUADRO_DEL_JUEGO = re.compile(r'<div class="pie-applet">(?:<span>[^<]*</span>)+</div></div>')
 
 # ---------- los textos ----------
 
-ESCALADA = 'juego-escalada.html'
-AVENTURAS = 'aventura-*.html'
+ESCALADA = 'juego.html?hoja=escalada'
+AVENTURAS = 'aventura.html'                              # cada tierra es una hoja suya
 AYUDA = 'ayuda.html'
 TIERRAS = ('isla.html', 'ciudad-*.html')
 
@@ -118,7 +118,7 @@ def pon_la_tira_bajo_el_juego(pagina: str, tira: str) -> str:
 
 def paginas_con_medidor(sitio: Sitio) -> list[str]:
     """Las páginas de los juegos que llenan el medidor: los 27 del Salón y la Escalada."""
-    return [pagina for pagina in sitio.archivos(PAGINAS_DE_JUEGO) if pagina not in SIN_MEDIDOR]
+    return [vista.direccion for vista in hojas.vistas(sitio, PAGINAS_DE_JUEGO) if vista.direccion not in SIN_MEDIDOR]
 
 
 def ejecuta(opciones) -> None:
@@ -126,11 +126,13 @@ def ejecuta(opciones) -> None:
     reglas, tira = dato('medidor'), la_tira()
     cambiados: list[str] = []
 
-    def cambia(archivo: str, cambio) -> None:
-        if sitio.cambia(archivo, cambio) and archivo not in cambiados:
-            cambiados.append(archivo)
+    def cambia(pagina: str, cambio) -> None:
+        if hojas.cambia(sitio, pagina, cambio):
+            cambiados.append(pagina)
 
-    cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(hoja, 'medidor268', recurso('medidor.css')))
+    estilos = sitio.unico('portal.*.css')
+    if sitio.cambia(estilos, lambda hoja: parches.pon_bloque(hoja, 'medidor268', recurso('medidor.css'))):
+        cambiados.append(estilos)
 
     cambia(SALON, lambda salon: pon_la_tira_en_el_salon(pon_la_frase(salon, FRASE_DEL_SALON), tira))
     con_medidor = paginas_con_medidor(sitio)
@@ -138,13 +140,13 @@ def ejecuta(opciones) -> None:
         cambia(pagina, lambda juego: pon_la_tira_bajo_el_juego(juego, tira))
 
     cambia(ESCALADA, lambda escalada: pon_la_frase(escalada, FRASE_DE_LA_ESCALADA))
-    for pagina in sitio.archivos(AVENTURAS):
-        cambia(pagina, lambda aventura: pon_la_frase(aventura, FRASE_DE_UNA_AVENTURA))
+    for aventura in hojas.vistas(sitio, AVENTURAS):
+        cambia(aventura.direccion, lambda aventura: pon_la_frase(aventura, FRASE_DE_UNA_AVENTURA))
     for patron in TIERRAS:
         for pagina in sitio.archivos(patron):
             cambia(pagina, lambda tierra: pon_la_frase(tierra, FRASE_DE_UNA_TIERRA))
     cambia(AYUDA, lambda ayuda: pon_la_explicacion(pon_la_frase(ayuda, FRASE_DE_LA_AYUDA), recurso('ayuda.html')))
 
-    print('medidor: tope de %s Mitopuntos al día; la tira en el Salón y en %d juegos; %d archivos cambiados%s'
+    print('medidor: tope de %s Mitopuntos al día; la tira en el Salón y en %d juegos; %d páginas cambiadas%s'
           % (con_comas(reglas['tope']), len(con_medidor), len(cambiados),
              ': ' + ', '.join(cambiados) if cambiados else ' (todo estaba al día)'))

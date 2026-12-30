@@ -1,11 +1,9 @@
-"""Los pasos sobre muestras: la calle de los vecinos, las hojas de estilo y las hojas de iconos."""
+"""Los pasos sobre muestras: las hojas de estilo y las hojas de iconos."""
 import unittest
 
 from comun import coleccion
 
-from cambios import estilos, paginas
-
-CASAS = '<main><h1>Casas</h1><p>Visita su cuarto y déjales un recado</p>\n<div id="casa-dyn"></div>\n</main>'
+from cambios import estilos
 
 
 class LasHojas(unittest.TestCase):
@@ -28,17 +26,9 @@ class LasHojas(unittest.TestCase):
                 self.assertEqual(estilos.sin_reglas(hoja), hoja)
 
     def test_el_bloque_de_los_muebles_se_va_entero_y_repetirlo_no_cambia_nada(self):
-        una = paginas.sin_el_cuarto('.uno{a:1}\n/* muebles */\n.cuarto243{min-height:0}\n.otra{b:2}\n/* fin muebles */\n.dos{c:3}\n')
+        una = estilos.sin_el_cuarto('.uno{a:1}\n/* muebles */\n.cuarto243{min-height:0}\n.otra{b:2}\n/* fin muebles */\n.dos{c:3}\n')
         self.assertEqual(una, '.uno{a:1}\n.dos{c:3}\n')
-        self.assertEqual(paginas.sin_el_cuarto(una), una)
-
-
-class LasCasas(unittest.TestCase):
-    def test_la_calle_va_una_sola_vez_arriba_de_lo_que_pinta_el_portal(self):
-        una = paginas.con_la_calle(CASAS)
-        self.assertNotIn('cuarto', una)
-        self.assertLess(una.index('calle-de-los-vecinos'), una.index('casa-dyn'))
-        self.assertEqual(paginas.con_la_calle(una), una)
+        self.assertEqual(estilos.sin_el_cuarto(una), una)
 
 
 class LasHojasDeIconos(unittest.TestCase):

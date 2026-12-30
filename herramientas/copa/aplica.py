@@ -19,10 +19,8 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 # En el orden en que se corren.
 PASOS = {
     'modulos': 'los módulos de la Copa, en tesoros/copa; sus dibujos, en img/duelo, y su tabla para el portal',
-    'paginas': 'las cinco páginas de la Copa, la sala del Duelo y su lugar en el mapa del sitio',
     'estilos': 'la hoja de la campaña: lo que se ve de la Copa en las demás páginas',
-    'buscador': 'los nombres de hoy en el buscador: objetos, comidas, pinceles y páginas',
-    'anuncios': 'los caminos que llegan a la Copa: el menú, la Ayuda y el buscador',
+    'buscador': 'los nombres de hoy en el buscador: objetos, comidas y pinceles',
     'letrero': 'el mapa de Isla Draco, con el letrero «Sala de los Vitrales»',
     'cierre': 'la noticia, la versión y la copia sin conexión; siempre al final',
 }

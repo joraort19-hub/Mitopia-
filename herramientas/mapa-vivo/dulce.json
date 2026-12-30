@@ -24,7 +24,7 @@
       { "caja": [505, 500, 540, 600], "profundidad": 0.92 },
       { "caja": [420, 475, 478, 560], "profundidad": 0.88 }
     ],
-    "acostados": ["pastel.html?en=dulce-villa-dulce"]
+    "acostados": ["tiendas.html?hoja=pastel&en=dulce-villa-dulce"]
   },
   "zonas": { "tamano": [480, 320] },
   "agua": {

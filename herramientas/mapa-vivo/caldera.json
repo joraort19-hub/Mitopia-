@@ -30,7 +30,7 @@
       },
       { "poligono": [[670, 600], [740, 600], [740, 640], [670, 640]], "profundidad": 0.92 }
     ],
-    "acostados": ["juego-lava.html", "juego-vagoneta.html", "cielo.html?en=caldera-observatorio-de-cristales"]
+    "acostados": ["juego.html?hoja=lava", "juego.html?hoja=vagoneta", "cielo.html?en=caldera-observatorio-de-cristales"]
   },
   "zonas": { "tamano": [480, 320] },
   "agua": {

@@ -13,7 +13,7 @@ import cambios
 
 RAIZ_DEL_SITIO = os.path.dirname(os.path.dirname(cambios.CARPETA))
 LO_QUE_TOCAN = ('*.html', '*.js', '*.css')
-EN_SU_ORDEN = ('reparto', 'paginas', 'codice')
+EN_SU_ORDEN = ('reparto', 'letreros', 'codice')
 
 
 class ConLosPasos(unittest.TestCase):

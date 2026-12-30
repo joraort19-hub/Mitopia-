@@ -9,16 +9,15 @@ Qué deja este paso en el sitio:
  5. El buscador y la ventana de «Ver de cerca» llevan a la ficha de cada cosa.
  6. El Mapa del sitio, al día.
 
-Va después de «paginas» y de ``paquetes/integra.py lugares``: lee los mapas y lugares.js. Se puede volver a correr.
+Va después de «letreros» y de ``paquetes/integra.py lugares``: lee los mapas y lugares.js. Se puede volver a correr.
 
 Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demás del sitio.
 """
 import re
 
-from comun import catalogo, hojas, parches
+from comun import hojas, parches
 from comun.sitio import Sitio
-from comun.texto import sin_acentos
-from pasos import mapa_del_sitio, paginas
+from pasos import buscador, mapa_del_sitio, paginas
 
 from cambios import dato, recurso, reparto_de_hoy
 from reglas import codice
@@ -26,6 +25,7 @@ from reglas import codice
 PAGINA, GUION, HOJA, DATOS = 'codice.html', 'codice.js', 'codice.css', 'codice.datos.js'
 TABLA = 'window.MITOPIA_CODICE_DATOS='                # dónde quedan los datos, en codice.datos.js
 _DE_LA_TIERRA = re.compile(r'<a class="tierra" href="(?:isla|ciudad-([a-z]+))\.html".*?<small[^>]*>([^<]*)</small>', re.S)
+
 
 def configura(argumentos) -> None:
     """Este paso no tiene opciones propias."""
@@ -61,6 +61,5 @@ def ejecuta(opciones) -> None:
     sitio.cambia(PAGINA, lambda pagina: paginas.con_contenido(
         paginas.con_titulo(pagina, de_la_pagina['titulo'], de_la_pagina['descripcion']), recurso(PAGINA)))
     mapa_del_sitio.al_dia(sitio)
-    sitio.cambia(sitio.unico('catalogo.*.js'), lambda guion: catalogo.con_pagina(guion, PAGINA, de_la_pagina['titulo'], sin_acentos('%(titulo)s %(palabras)s' % de_la_pagina)))
-    sitio.cambia(sitio.unico('datos.[0-9a-f]*.js'), lambda guion: catalogo.con_la_clave_de_la_copia(guion, dato('version')['version']))
+    buscador.al_dia(sitio)
     print('codice: %d productos, %d lugares y %d tierras' % (len(datos['productos']), len(datos['lugares']), len(datos['tierras'])))

@@ -7,11 +7,11 @@ import unittest
 
 from PIL import Image
 
-from comun import parches
+from comun import hojas
 from comun.sitio import Sitio
 
 import cambios
-from cambios import dibujos, historia, modulos, paginas, revisa
+from cambios import dibujos, historia, modulos, revisa
 
 SITIO = Sitio(os.path.dirname(os.path.dirname(cambios.CARPETA)))
 
@@ -46,7 +46,7 @@ class LosModulos(unittest.TestCase):
                     self.assertTrue(SITIO.existe('img/' + cara))
         for clave, lugar in historia.los_lugares(SITIO).items():
             with self.subTest(clave):
-                self.assertTrue(SITIO.existe(re.split('[?#]', lugar['pagina'])[0]))
+                self.assertTrue(hojas.existe(SITIO, lugar['pagina'].split('#')[0]))
                 for medida in ('640.webp', '1280.webp', '640.avif', '1280.avif'):
                     self.assertTrue(SITIO.existe('img/interiores/%s-%s' % (lugar['escena'], medida)))
 
@@ -64,23 +64,16 @@ class LosDibujos(unittest.TestCase):
                     self.assertEqual(Image.open(io.BytesIO(contenido)).height, dibujos.ALTO_DE_LA_MEDALLA)
 
 
-class LasPaginas(unittest.TestCase):
-    def test_la_pagina_esta_una_vez_en_cada_entrada(self):
-        for pagina in paginas.ANTES_DE:
-            with self.subTest(pagina):
-                self.assertEqual(SITIO.lee(pagina).count(paginas._ENLACE), 1)
+class LaPagina(unittest.TestCase):
+    def test_es_una_hoja_del_cuaderno_con_sus_estilos_y_los_nombres_de_los_objetos(self):
+        self.assertTrue(hojas.existe(SITIO, 'cuaderno.html?hoja=trenza'))
+        cuaderno = SITIO.lee('cuaderno.html')
+        self.assertIn('href="%s/trenza.css"' % cambios.CARPETA_EN_EL_SITIO, cuaderno)
+        self.assertIn('<script src="%s"></script>' % SITIO.unico('datos-obj.*.js'), cuaderno)
+
+    def test_se_llega_desde_la_ayuda_y_el_codice(self):
         self.assertEqual(SITIO.lee('ayuda.html').count('id="la-trenza-de-mitopia"'), 1)
-        self.assertEqual(SITIO.lee('sitio.html').count('href="trenza.html"'), 1)
         self.assertEqual(SITIO.lee('codice.html').count('<script src="trenza/en-el-codice.js"></script>'), 1)
-
-    def test_la_pagina_pide_los_nombres_de_los_objetos(self):
-        self.assertIn('<script src="%s"></script>' % SITIO.unico('datos-obj.*.js'), SITIO.lee(paginas.PAGINA))
-
-    def test_los_enlaces_de_los_textos_existen(self):
-        for recurso in ('pagina.html', 'entrada-ayuda.html', 'noticia.html'):
-            for enlace in re.findall(r'href="([^"#?]+)', cambios.recurso(recurso)):
-                with self.subTest(recurso):
-                    self.assertTrue(SITIO.existe(enlace))
 
     def test_el_portal_conoce_los_mismos_nudos(self):
         tabla = SITIO.lee('portal.js')
@@ -94,20 +87,6 @@ class LaCopiaSinConexion(unittest.TestCase):
         van = {archivo for patron in cambios.dato('version')['al_manifiesto'] for archivo in SITIO.archivos(patron)}
         self.assertEqual({archivo for archivo in SITIO.archivos('trenza/**/*.*')} - van, set())
         self.assertEqual({ruta for ruta in dibujos.los_dibujos(SITIO)} - van, set())
-
-
-class ElMarco(unittest.TestCase):
-    def test_el_menu_la_lleva_una_vez(self):
-        for que, _, nuevo in paginas.EN_EL_MARCO:
-            with self.subTest(que):
-                self.assertEqual(SITIO.lee(SITIO.unico('marco.*.js')).count(nuevo), 1)
-
-    def test_volver_a_correr_no_duplica(self):
-        ayuda = SITIO.lee('ayuda.html')
-        self.assertEqual(paginas.en_la_ayuda(ayuda), ayuda)
-        self.assertEqual(paginas.la_pagina(SITIO.lee(paginas.MOLDE), SITIO.unico('datos-obj.*.js')).count(paginas.HOJA), 1)
-        marco = SITIO.lee(SITIO.unico('marco.*.js'))
-        self.assertEqual(parches.aplica_cambios(marco, paginas.EN_EL_MARCO), marco)
 
 
 if __name__ == '__main__':

@@ -1,10 +1,8 @@
 {
- "nota": "El sendero de cada Aventura sobre el mapa de su tierra. Los niveles están en herramientas/juegos3d/src/datos/aventuras.json; aquí va lo que es de la página: pagina (el archivo), molde (una página de juego de esa tierra, de donde sale el marco con su tema), nombre y descripcion (el título de la página y lo que dice al compartirla), tierra (cómo se llama) y enElMapa (la página de su mapa, donde va el botón de entrada), mapa (la ilustración que ya está en el sitio: imagen, tamanos para srcset, chico para el recuadro del Salón, grande para armar imágenes, y ancho y alto en px), paradas (el centro de cada nivel sobre el mapa, en px de esas medidas, en orden), caraDelGuardian (la de la última parada) y portadaDelDuelo (imagen y tamanos). Las que están en img/guardianes las arma el paso «guardianes».",
+ "nota": "El sendero de cada Aventura sobre el mapa de su tierra. Los niveles están en herramientas/juegos3d/src/datos/aventuras.json; aquí va lo que es de la página: pagina (su dirección), nombre (su título), tierra (cómo se llama) y enElMapa (la página de su mapa, donde va el botón de entrada), mapa (la ilustración que ya está en el sitio: imagen, tamanos para srcset, chico para el recuadro del Salón, grande para armar imágenes, y ancho y alto en px), paradas (el centro de cada nivel sobre el mapa, en px de esas medidas, en orden), caraDelGuardian (la de la última parada) y portadaDelDuelo (imagen y tamanos). Las que están en img/guardianes las arma el paso «guardianes».",
  "isla": {
-  "pagina": "aventura-isla.html",
-  "molde": "juego-vuelohada.html",
+  "pagina": "aventura.html?hoja=isla",
   "nombre": "Aventura del Centro de Mitopía",
-  "descripcion": "Diez niveles por el Centro de Mitopía y un duelo con su guardián",
   "tierra": "Centro de Mitopía",
   "enElMapa": "isla.html",
   "mapa": {
@@ -12,7 +10,7 @@
    "tamanos": "img/isla-480.webp 480w, img/isla.webp 960w, img/isla-2x.webp 1920w",
    "ancho": 960,
    "alto": 720,
-   "chico": "img/isla-480.webp",
+   "chico": "img/isla-3x2-480.webp",
    "grande": "img/isla-2x.webp"
   },
   "paradas": [
@@ -34,10 +32,8 @@
   }
  },
  "aurora": {
-  "pagina": "aventura-aurora.html",
-  "molde": "juego-trineo.html",
+  "pagina": "aventura.html?hoja=aurora",
   "nombre": "Aventura de Aldea Aurora",
-  "descripcion": "Diez niveles por Aldea Aurora y un duelo con su guardián",
   "tierra": "Aldea Aurora",
   "enElMapa": "ciudad-aurora.html",
   "mapa": {
@@ -67,10 +63,8 @@
   }
  },
  "caldera": {
-  "pagina": "aventura-caldera.html",
-  "molde": "juego-lava.html",
+  "pagina": "aventura.html?hoja=caldera",
   "nombre": "Aventura de la Caldera de Engranes",
-  "descripcion": "Diez niveles por la Caldera de Engranes y un duelo con su guardián",
   "tierra": "Caldera de Engranes",
   "enElMapa": "ciudad-caldera.html",
   "mapa": {
@@ -100,10 +94,8 @@
   }
  },
  "coralina": {
-  "pagina": "aventura-coralina.html",
-  "molde": "juego-nado.html",
+  "pagina": "aventura.html?hoja=coralina",
   "nombre": "Aventura de Ciudad Coralina",
-  "descripcion": "Diez niveles por Ciudad Coralina y un duelo con su guardián",
   "tierra": "Ciudad Coralina",
   "enElMapa": "ciudad-coralina.html",
   "mapa": {
@@ -133,10 +125,8 @@
   }
  },
  "cempasuchil": {
-  "pagina": "aventura-cempasuchil.html",
-  "molde": "juego-calaveritas.html",
+  "pagina": "aventura.html?hoja=cempasuchil",
   "nombre": "Aventura de Pueblo Cempasúchil",
-  "descripcion": "Diez niveles por Pueblo Cempasúchil y un duelo con su guardián",
   "tierra": "Pueblo Cempasúchil",
   "enElMapa": "ciudad-cempasuchil.html",
   "mapa": {
@@ -166,10 +156,8 @@
   }
  },
  "draco": {
-  "pagina": "aventura-draco.html",
-  "molde": "juego-guardianes.html",
+  "pagina": "aventura.html?hoja=draco",
   "nombre": "Aventura de Isla Draco",
-  "descripcion": "Diez niveles por Isla Draco y un duelo con su guardián",
   "tierra": "Isla Draco",
   "enElMapa": "ciudad-draco.html",
   "mapa": {
@@ -199,10 +187,8 @@
   }
  },
  "dulce": {
-  "pagina": "aventura-dulce.html",
-  "molde": "juego-petalos.html",
+  "pagina": "aventura.html?hoja=dulce",
   "nombre": "Aventura de Villa Dulce",
-  "descripcion": "Diez niveles por Villa Dulce y un duelo con su guardián",
   "tierra": "Villa Dulce",
   "enElMapa": "ciudad-dulce.html",
   "mapa": {
@@ -232,10 +218,8 @@
   }
  },
  "heroes": {
-  "pagina": "aventura-heroes.html",
-  "molde": "juego-pelota.html",
+  "pagina": "aventura.html?hoja=heroes",
   "nombre": "Aventura de la Ciudad de los Héroes",
-  "descripcion": "Diez niveles por la Ciudad de los Héroes y un duelo con su guardián",
   "tierra": "Ciudad de los Héroes",
   "enElMapa": "ciudad-heroes.html",
   "mapa": {
@@ -265,10 +249,8 @@
   }
  },
  "oasis": {
-  "pagina": "aventura-oasis.html",
-  "molde": "juego-dunas.html",
+  "pagina": "aventura.html?hoja=oasis",
   "nombre": "Aventura del Oasis Espejismo",
-  "descripcion": "Diez niveles por el Oasis Espejismo y un duelo con su guardián",
   "tierra": "Oasis Espejismo",
   "enElMapa": "ciudad-oasis.html",
   "mapa": {

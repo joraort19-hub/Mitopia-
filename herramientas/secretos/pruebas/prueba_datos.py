@@ -4,15 +4,16 @@ import math
 import os
 import unittest
 
-from comun import parches
+from comun import hojas, parches
 from comun.sitio import Sitio
 
 from cambios import CARPETA, dato, las_historias
 from cambios.dibujos import INTERIORES, el_recorte
-from cambios.modulos import EDIFICIOS, POSTALES, nombre_de
+from cambios.modulos import POSTALES, nombre_de, paginas_de_los_lugares
 
 SITIO = Sitio(os.path.dirname(os.path.dirname(CARPETA)))
 TODAS = {lugar: historia for historias in las_historias().values() for lugar, historia in historias.items()}
+PAGINAS = paginas_de_los_lugares(SITIO)
 ALTO_ENTRE_ANCHO = 9 / 16
 
 
@@ -40,10 +41,9 @@ class LosLugares(unittest.TestCase):
     def test_cada_edificio_del_centro_tiene_su_pagina(self):
         for lugar in TODAS:
             if '-' not in lugar:
-                archivo = EDIFICIOS.get(lugar, lugar + '.html')
-                pagina = SITIO.lee(archivo)
-                self.assertIn('data-pagina="%s"' % archivo.removesuffix('.html'), pagina)
-                self.assertIn('img/interiores/%s-' % TODAS[lugar]['escena'], pagina)
+                pagina = hojas.vista(SITIO, PAGINAS[lugar])
+                self.assertEqual(pagina.pagina, hojas.clave_de(PAGINAS[lugar]))
+                self.assertIn('img/interiores/%s-' % TODAS[lugar]['escena'], pagina.contenido)
 
     def test_la_cuenta_que_dicen_los_textos_es_la_real(self):
         self.assertEqual(len(TODAS), 89)

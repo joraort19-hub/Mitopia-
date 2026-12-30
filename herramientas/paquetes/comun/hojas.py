@@ -139,6 +139,12 @@ def cambia_la_hoja(html: str, clave: str, cambio) -> str:
     return cambiado
 
 
+def cambia(sitio: Sitio, cual: str, cambio) -> bool:
+    """Aplica ``cambio(texto) → texto`` a lo que se abre en esa dirección: la página entera o solo su hoja. Dice si cambió algo."""
+    una = vista(sitio, cual)
+    return sitio.cambia(una.archivo, lambda html: cambia_la_hoja(html, una.hoja, cambio) if una.hoja else cambio(html))
+
+
 def sola(html: str, clave: str) -> str:
     """La página como si solo tuviera esa hoja: sirve de molde para una página que no lleva pestañas."""
     contenido = hojas_de(html)[clave]

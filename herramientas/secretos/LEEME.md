@@ -28,7 +28,7 @@ datos/
   epilogo.json, version.json
 recursos/
   secretos/          los módulos y su hoja de estilos: se copian tal cual a la carpeta secretos/ del sitio
-  pagina.html, entrada-ayuda.html, noticia.html
+  noticia.html
 pruebas/
 eslint.config.mjs
 ```
@@ -43,7 +43,6 @@ mirador y las historias de esa tierra, hasta que alguien toca la invitación.
 ```
 python3 -I aplica.py dibujos     # los medallones (recortes de las ilustraciones), a img/secretos/
 python3 -I aplica.py modulos     # la carpeta secretos/ del sitio
-python3 -I aplica.py paginas     # el Álbum, las entradas a él, la Ayuda, el Mapa del sitio y el buscador
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
 

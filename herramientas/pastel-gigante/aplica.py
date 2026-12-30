@@ -17,7 +17,6 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 
 # En el orden en que se corren.
 PASOS = {
-    'quita': 'el Pastel gigante sale de las diarias, el Comedor, el menú y su página, que queda como la Panadería',
     'cierre': 'noticia, versión y copia sin conexión (siempre al final)',
 }
 

@@ -12,19 +12,19 @@ import glob
 import os
 import re
 
-from comun import hojas, parches
+from comun import hojas
 from comun.sitio import Sitio
 
 from cambios import CARPETA, dato, recurso
 
 # Donde hay direcciones que alguien puede abrir. Lo que se arma solo (portal.js) no está: sale de su fuente.
 _DEL_SITIO = ('*.html', '*.js', 'manifest.json', 'trenza/**/*.js', 'tesoros/**/*.js', 'secretos/**/*.js', 'anillos/**/*.js', 'sucesos/**/*.js')
-_NO_SE_TOCAN = {'portal.js', 'sw.js', 'direcciones.js', 'mudada.js'}
+_NO_SE_TOCAN = {'portal.js', 'sw.js', 'direcciones.js'}
 # Las herramientas que siguen trabajando: su fuente, sus recursos y sus datos. Las de versiones viejas ya cumplieron y son historia.
 VIGENTES = ('acabados', 'anillos', 'avisos-y-errores', 'centro', 'cimientos', 'coherencia', 'confianza', 'copa', 'ilustraciones', 'ilustrador',
             'juegos3d', 'mapa-vivo', 'paisaje-sonoro', 'paquetes', 'pieles', 'pociones', 'portal', 'primera-pantalla', 'secretos', 'sin-cuarto',
-            'sucesos', 'surtido', 'taller', 'tesoros', 'trenza', 'viajeros', 'voz')
-_DE_LAS_HERRAMIENTAS = ('recursos/**/*.*', 'src/**/*.*', 'prueba/**/*.mjs', 'pruebas/**/*.*js', 'datos/**/*.json')
+            'sucesos', 'surtido', 'taller', 'tesoros', 'trenza', 'v260', 'v266', 'v268', 'viajeros', 'voz')
+_DE_LAS_HERRAMIENTAS = ('LEEME.md', '*.json', 'recursos/**/*.*', 'src/**/*.*', 'prueba/**/*.mjs', 'pruebas/**/*.*js', 'datos/**/*.json')
 # De qué está hecha una versión o una página que ya salió: son nombres de archivo, no direcciones.
 _NI_ESTAS = re.compile(r'node_modules|/datos/(?:paginas|version)\.json$|\.(?:png|webp|woff2|svg)$')
 

@@ -2,6 +2,7 @@
 import os
 import unittest
 
+from comun import hojas
 from comun.sitio import Sitio
 
 import cambios
@@ -56,9 +57,6 @@ class LaDelSitio(unittest.TestCase):
     def test_un_lugar_que_cambio_de_nombre_conserva_su_clave(self):
         self.assertEqual(self.lugares['draco-capilla-de-los-vitrales']['nombre'], 'Sala de los Vitrales')
 
-    def test_la_direccion_de_antes_lleva_al_codice_con_lo_que_pedia(self):
-        self.assertIn('data-va="codice.html" data-tal-cual', self.sitio.lee('biblia.html'))
-
     def test_cada_tienda_tiene_su_ficha_y_dice_que_se_compra(self):
         for clave in cambios.dato('tiendas')['tiendas']:
             self.assertRegex(self.lugares[clave['clave']]['para'], '^Compras ', clave['clave'])
@@ -84,7 +82,7 @@ class LaDelSitio(unittest.TestCase):
             self.assertNotRegex(lugar['que'], r'el juego|sin dibujar|sin letras|decorativ|nunca de miedo|nada tétrico', clave)
 
     def test_ningun_texto_escrito_se_queda_sin_usar(self):
-        textos, usadas = cambios.dato('codice'), {lugar['enlace'].split('?')[0] for lugar in self.lugares.values()}
+        textos, usadas = cambios.dato('codice'), {hojas.sin_lugar(lugar['enlace']) for lugar in self.lugares.values()}
         self.assertEqual([pagina for pagina in textos['paginas'] if pagina not in usadas], [])
 
 

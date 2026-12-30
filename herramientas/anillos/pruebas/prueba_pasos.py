@@ -3,12 +3,12 @@ import os
 import re
 import unittest
 
-from comun import parches
+from comun import hojas, parches
 from comun.sitio import Sitio
 from pasos import anillos
 
 import cambios
-from cambios import modulos, paginas
+from cambios import modulos
 
 SITIO = Sitio(os.path.dirname(os.path.dirname(cambios.CARPETA)))
 LOS_DEL_CIERRE = {'anillos.js', 'agenda.js', 'lugares.js'}
@@ -39,22 +39,15 @@ class LosModulos(unittest.TestCase):
 
 
 class LasPaginas(unittest.TestCase):
-    def test_la_pagina_existe_una_vez_en_cada_entrada(self):
-        for nombre in ('misterio.html', 'mundo.html', 'secretos.html', 'hallazgos.html'):
-            with self.subTest(nombre):
-                self.assertEqual(SITIO.lee(nombre).count('<a href="anillos.html">'), 1)
+    def test_son_una_hoja_del_cuaderno_con_su_hoja_de_estilos(self):
+        self.assertTrue(hojas.existe(SITIO, 'cuaderno.html?hoja=anillos'))
+        self.assertIn('href="%s/anillos.css"' % cambios.CARPETA_EN_EL_SITIO, SITIO.lee('cuaderno.html'))
         self.assertEqual(SITIO.lee('ayuda.html').count('id="los-anillos-del-gran-arbol"'), 1)
-
-    def test_los_enlaces_de_los_textos_existen(self):
-        for recurso in ('pagina.html', 'entrada-ayuda.html', 'noticia.html'):
-            for enlace in re.findall(r'href="([^"#?]+)', cambios.recurso(recurso)):
-                with self.subTest(recurso):
-                    self.assertTrue(enlace == paginas.PAGINA or SITIO.existe(enlace))
 
     def test_los_rumores_llevan_a_paginas_que_existen(self):
         for rumor in (rumor for paquete in cambios.dato('rumores') for rumor in paquete['rumores'] if 'enlace' in rumor):
             with self.subTest(rumor['id']):
-                self.assertTrue(SITIO.existe(re.split('[?#]', rumor['enlace'][0])[0]))
+                self.assertTrue(hojas.existe(SITIO, rumor['enlace'][0].split('#')[0]))
 
 
 class LaCopiaSinConexion(unittest.TestCase):
@@ -67,7 +60,7 @@ class LaCopiaSinConexion(unittest.TestCase):
         lugares = parches.lee_tabla(SITIO.lee('anillos/lugares.js'), 'export const LUGARES = ')
         for clave, lugar in lugares.items():
             with self.subTest(clave):
-                self.assertTrue(lugar['nombre'] and SITIO.existe(re.split('[?#]', lugar['pagina'])[0]))
+                self.assertTrue(lugar['nombre'] and hojas.existe(SITIO, lugar['pagina'].split('#')[0]))
 
 
 if __name__ == '__main__':

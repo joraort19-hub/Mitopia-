@@ -1,7 +1,7 @@
 // Lo que comparten las pruebas de Node de los tesoros: una página de mentira con el catálogo de objetos que el sitio
 // tiene hoy y los módulos de recursos/tesoros/ cargados como en el navegador, y un azar que se repite.
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 
 export const SITIO = new URL('../../../', import.meta.url);
@@ -22,6 +22,13 @@ const delSitio = (patron) => {
   const [nombre] = readdirSync(SITIO).filter((archivo) => patron.test(archivo));
   return readFileSync(new URL(nombre, SITIO), 'utf8');
 };
+
+/** Si una dirección del sitio abre algo: su archivo está y, si pide una hoja, la tiene. */
+export function existeLaPagina(direccion) {
+  const [archivo, pedido = ''] = direccion.split('#')[0].split('?'), hoja = new URLSearchParams(pedido).get('hoja');
+  const url = new URL(archivo, SITIO);
+  return existsSync(url) && (!hoja || readFileSync(url, 'utf8').includes(`<template data-hoja="${hoja}">`));
+}
 
 /** La página de mentira: su `window` trae MDAT (los datos del sitio) y MITOPIA_TESOROS (los módulos). */
 function abreElSitio() {

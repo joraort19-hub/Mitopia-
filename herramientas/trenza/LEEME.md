@@ -63,12 +63,9 @@ python3 -I aplica.py revisa
 python3 -I aplica.py modulos
 python3 -I aplica.py dibujos      # el icono y las medallas; se pintan con pinta-dibujos.mjs solo si cambian
 python3 -I aplica.py estilos
-python3 -I aplica.py paginas
 (cd ../portal && npm run arma)
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM
 ```
-
-`paginas` va después de los pasos de las otras herramientas: usa `hallazgos.html` como molde y suma su apartado a la Ayuda.
 
 ## Pruebas
 

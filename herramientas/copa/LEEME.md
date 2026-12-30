@@ -33,7 +33,7 @@ portada, el listón, el mapa del Centro, la tienda y el banco.
 ## Archivos
 
 - `datos/copa.json`: fechas, torneos, premios y títulos. `datos/programa.json`: los 46 duelos en vivo. `datos/resultados.json`: cómo
-  salen, para que ninguna versión los cambie. `datos/combatientes.json`: Los Diez. `datos/paginas.json`: las cinco páginas.
+  salen, para que ninguna versión los cambie. `datos/combatientes.json`: Los Diez. Las cinco páginas son hojas de `copa.html`.
 - `supabase/v29.1-copa.sql`: el Muro (`copa_gana`, `copa_muro`), la Fronda (`copa_apoya`) y los dos títulos. Va antes que el sitio. Sin
   él todo funciona, menos el Muro de los demás.
 - Los dibujos: `recursos/img/` tiene los paisajes de las cartas (`dibujos/pinta.cjs`); el emblema, las copas, la corona, el banderín, la
@@ -44,13 +44,11 @@ portada, el listón, el mapa del Centro, la tienda y el banco.
 ```
 python3 -I herramientas/copa/aplica.py modulos      # tesoros/copa, img/duelo y la tabla del portal
 (cd herramientas/portal && npm run arma)            # si cambió la tabla o el portal
-python3 -I herramientas/copa/aplica.py paginas
 python3 -I herramientas/copa/aplica.py estilos
 python3 -I herramientas/copa/aplica.py letrero      # el mapa de Isla Draco
 python3 -I herramientas/surtido/aplica.py codice
-python3 -I herramientas/copa/aplica.py buscador      # después de cambiar el nombre de un objeto o de una página
+python3 -I herramientas/copa/aplica.py buscador      # después de cambiar el nombre de un objeto
 python3 -I herramientas/surtido/aplica.py reparto     # las tiendas acomodan por nombre
-python3 -I herramientas/copa/aplica.py anuncios
 python3 -I herramientas/copa/aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM
 ```
 

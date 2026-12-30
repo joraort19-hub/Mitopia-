@@ -23,9 +23,9 @@
       { "caja": [500, 590, 640, 640], "profundidad": 0.9 }
     ],
     "acostados": [
-      "juego-patinaje.html",
-      "juego-juguetes.html",
-      "juego-trineo.html",
+      "juego.html?hoja=patinaje",
+      "juego.html?hoja=juguetes",
+      "juego.html?hoja=trineo",
       "juegos.html?en=aurora-grutas-de-hielo"
     ]
   },

@@ -13,7 +13,7 @@ const REGLAS = require('../datos/medidor.json');
 
 const JUEGO = 'trineo';
 // Lo que el portal le pasa al juego (?j3d=…): sin cuenta atrás, sin sonido, por WebGL2 y con partidas de 5 segundos.
-const PAGINA_DEL_JUEGO = `juego-${JUEGO}.html?j3d=${encodeURIComponent('rapido&mudo&gl&dur=5')}`;
+const PAGINA_DEL_JUEGO = `juego.html?hoja=${JUEGO}&j3d=${encodeURIComponent('rapido&mudo&gl&dur=5')}`;
 const ESPERA_DEL_FIN = 120000;
 const CELULAR = { ancho: 390, alto: 780, celular: true };
 const TOPE = REGLAS.tope;
@@ -296,20 +296,20 @@ async function unDiaDoble(navegador) {
 }
 
 async function dondeNoSale(navegador) {
-  for (const ruta of ['juegos.html', `juego-${JUEGO}.html`]) {
+  for (const ruta of ['juegos.html', `juego.html?hoja=${JUEGO}`]) {
     const deVisita = await abrePagina(navegador, ruta);
     await deVisita.pagina.waitForSelector('.invita-visita');
     revisa((await leeLaTira(deVisita.pagina)) === null, `de visita, ${ruta} no muestra el medidor`);
     revisa(deVisita.errores.length === 0, `de visita, ${ruta} sin errores: ` + deVisita.errores.join(' | '));
     await deVisita.cierra();
   }
-  const tablero = await abreConCuenta(navegador, 'juego-tablero.html');
+  const tablero = await abreConCuenta(navegador, 'juego.html?hoja=tablero');
   revisa((await tablero.pagina.locator('#medidor-dia').count()) === 0, 'el Gran Tablero no lleva la tira: su premio es el Cofre');
   revisa(/Cofre del Gran Árbol/.test(await texto(tablero.pagina, '#premios-hoy')), 'en el Gran Tablero «Hoy» sigue hablando del Cofre');
   revisa(tablero.errores.length === 0, 'Gran Tablero sin errores: ' + tablero.errores.join(' | '));
   await tablero.cierra();
 
-  const escalada = await abreConCuenta(navegador, 'juego-escalada.html');
+  const escalada = await abreConCuenta(navegador, 'juego.html?hoja=escalada');
   revisaLaTira(await leeLaTira(escalada.pagina), 0, 'la Escalada');
   revisa(escalada.errores.length === 0, 'la Escalada sin errores: ' + escalada.errores.join(' | '));
   await escalada.cierra();

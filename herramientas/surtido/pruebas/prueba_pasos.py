@@ -4,14 +4,12 @@ import re
 import subprocess
 import unittest
 
-from comun import catalogo
+from comun import catalogo, hojas
 from comun.texto import sin_acentos
-
-import cambios
 
 from pruebas.copia_del_sitio import RAIZ_DEL_SITIO, ConLosPasos
 
-ENLACE = re.compile(r'href=\\?"([\w-]+\.html)')
+ENLACE = re.compile(r'href=\\?"([\w-]+\.html(?:\?hoja=[\w-]+)?)')
 
 
 class LosPasos(ConLosPasos):
@@ -29,7 +27,7 @@ class LosPasos(ConLosPasos):
         self.assertEqual(distintos, [], 'alguien cambió un archivo a mano, o falta correr un paso')
 
     def test_todo_el_javascript_que_queda_se_puede_leer(self):
-        for nombre in ('portal.js', 'pref.js', 'lugares.js', 'mudada.js', self.sitio.unico('marco.*.js'), self.sitio.unico('datos.[0-9a-f]*.js')):
+        for nombre in ('portal.js', 'pref.js', 'lugares.js', self.sitio.unico('marco.*.js'), self.sitio.unico('datos.[0-9a-f]*.js')):
             with self.subTest(nombre):
                 revision = subprocess.run(['node', '--check', self.sitio.ruta(nombre)], capture_output=True, text=True)
                 self.assertEqual(revision.returncode, 0, revision.stderr[:400])
@@ -39,18 +37,11 @@ class LosPasos(ConLosPasos):
         perdidas = [del_buscador['pags'][numero][1] for numero, palabras in del_buscador['idx']['pag'] if not palabras.startswith(sin_acentos(del_buscador['pags'][numero][1]))]
         self.assertEqual(perdidas, [])
 
-    def test_ningun_enlace_lleva_a_una_pagina_mudada_ni_a_una_que_no_existe(self):
-        mudadas = cambios.dato('paginas')['mudadas']
+    def test_ningun_enlace_lleva_a_una_pagina_que_no_existe(self):
+        hay = {vista.direccion for vista in hojas.vistas(self.sitio)}
         for nombre, texto in self.archivos().items():
-            if nombre in mudadas:
-                continue
-            for destino in set(ENLACE.findall(texto)):
-                self.assertNotIn(destino, mudadas, nombre)
-                self.assertTrue(self.sitio.existe(destino), '%s enlaza a %s' % (nombre, destino))
-
-    def test_la_copia_sin_conexion_guarda_lo_nuevo(self):
-        for nombre in ('farmacia.html', 'mudada.js'):
-            self.assertIn(nombre, cambios.dato('version')['al_manifiesto'])
+            perdidos = {destino for destino in ENLACE.findall(texto) if destino not in hay and not self.sitio.existe(destino)}
+            self.assertEqual(perdidos, set(), nombre)
 
 
 if __name__ == '__main__':

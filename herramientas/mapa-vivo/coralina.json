@@ -29,7 +29,7 @@
       { "poligono": [[470, 430], [540, 420], [590, 480], [640, 560], [440, 600], [460, 500]], "profundidad": 0.9 },
       { "poligono": [[880, 480], [960, 380], [960, 640], [830, 560]], "profundidad": 0.95 }
     ],
-    "acostados": ["juego-nado.html"]
+    "acostados": ["juego.html?hoja=nado"]
   },
   "zonas": { "tamano": [480, 320] },
   "agua": {

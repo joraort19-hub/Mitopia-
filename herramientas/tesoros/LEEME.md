@@ -35,8 +35,8 @@ aplica.py         único punto de entrada: python3 -I aplica.py <paso> [--sitio 
 cambios/          un módulo por paso; cada uno explica arriba qué cambia
 recursos/
   tesoros/        los módulos y su hoja de estilos: se copian tal cual a la carpeta tesoros/ del sitio
-  pagina.html, entrada-*.html, noticia.html
-datos/            paginas.json: las páginas nuevas; version.json: la versión que se cierra
+  noticia.html
+datos/            version.json: la versión que se cierra
 pruebas/          de unidad (Python y Node), de navegador y de servidor
 eslint.config.mjs
 ```
@@ -51,12 +51,10 @@ las marcas de las piezas que ya no son del jugador y quién pide qué.
 ```
 python3 -I aplica.py modulos     # la carpeta tesoros/ del sitio
 python3 -I aplica.py postales    # las postales de la Flota, recortadas de los mapas (img/flota)
-python3 -I aplica.py paginas     # las páginas nuevas, las entradas a ellas y la Ayuda
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
 
-Correr un paso dos veces deja lo mismo que correrlo una. Si el texto de una entrada o de un módulo cambia, volver a
-correr el paso lo renueva en su lugar.
+Correr un paso dos veces deja lo mismo que correrlo una. El texto de sus páginas se cambia en ellas.
 
 Esta versión va **encima de la v26.8** (el medidor del día): el bloque usa `$medidorCuentas` y `$topeDelDia`.
 

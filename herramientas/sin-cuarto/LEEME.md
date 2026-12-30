@@ -23,8 +23,7 @@ Lo que hacen el ayudante y el amuleto mientras la página está cerrada lo calcu
 - **La Mueblería** cerró y cada pieza se vende en la tienda que le toca (`../surtido/datos/giros.json`).
 - **Los discos** están en la Orquesta; **los tesoros de los secretos**, arriba del Álbum de secretos (`../secretos`). Los recuerdos ya
   no se cuelgan en la pared: siguen en el álbum.
-- **A los vecinos** se les visita en su puerta: la calle de las Casitas, completa, y su Mitpet que sale al camino.
-- **`cuarto.html`** es una página mudada (`../surtido/datos/paginas.json`) y lleva a Tus tesoros a quien guardó su dirección.
+- **`cuarto.html`** ya no existe; `direcciones.js` (`../hojas`) lleva a Tus tesoros a quien guardó su dirección.
 - **La luz que JROV pintó detrás de 183 piezas** se ve cuando se miran de cerca (`dibujoDeCerca`, en el portal).
 
 La Carta de Mitopía pide darle función nueva a un objeto en el mismo cambio en que se le quita la que tenía. Por eso todo esto va en
@@ -36,7 +35,7 @@ una sola versión, y `../cimientos` sabe que las piezas cambiaron de clase (`pz`
 aplica.py    único punto de entrada: python3 -I aplica.py <paso> [--sitio <raíz>] [opciones]
 cambios/     un módulo por paso; estilos.py quita de una hoja de estilo las reglas del Cuarto y deja lo demás tal cual
 datos/       objetos.json: las 446 piezas con su familia (245 del Cuarto, tres de la v29.4, 133 de la v29.9, 19 de la v30.1, 34 de la v30.3 y 12 de la v30.4); familias.json: cómo se llama cada una; version.json
-recursos/    la calle de los vecinos, los estilos nuevos y la noticia
+recursos/    los estilos nuevos y la noticia
 pruebas/     de unidad (prueba_*.py), de navegador (navegador.cjs)
 ```
 

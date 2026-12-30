@@ -8,7 +8,7 @@ de cada versión. Se puede correr varias veces.
  · ``palabras``: además de su nombre, con qué se encuentra.
  · ``tambien``: las que se buscan aunque no estén en el Mapa del sitio.
 """
-from comun import catalogo, datos, parches
+from comun import catalogo, datos
 from comun.sitio import Sitio
 from comun.texto import sin_acentos
 from pasos import mapa_del_sitio

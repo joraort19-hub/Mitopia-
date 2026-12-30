@@ -3,8 +3,18 @@
 ``sin_reglas`` lee la hoja como la lee el navegador, regla por regla, y quita las que ya no pintan nada: aquellas en las que
 todos sus selectores piden una clase que no existe más. Si una regla era del Cuarto y de otra cosa, se queda con la otra. Lo
 demás sale tal cual, hasta el último espacio.
+
+El paso las limpia y les pone el bloque de ``recursos/estilos.css``: cómo se ve de cerca un objeto. Se puede volver a correr.
 """
 import re
+
+from comun import parches
+from comun.sitio import Sitio
+
+from cambios import recurso
+
+HOJAS = ('portal.*.css', 'extras.*.css', 'pieles.css')
+BLOQUE = 'sin cuarto'
 
 # Las clases del Cuarto y de las tarjetas de sus piezas: ninguna página ni módulo del sitio las vuelve a poner.
 CLASES = re.compile(r'\.(?:cuarto(?:243)?|(?:saludo-)?hab|mb|mb-[a-z]+|mb24c?|fxw?244|pz244(?:caja)?|rz244(?:-[a-z]+)?|fam246|repisa243|sub243|puestos243|t-tapete|t-techo|'
@@ -18,6 +28,10 @@ COMENTARIOS = {
     'Mientras suena un disco, del cuarto salen notas.': '',
 }
 CON_REGLAS_ADENTRO = ('@media', '@supports')
+
+
+def configura(argumentos) -> None:
+    """Este paso no tiene opciones propias."""
 
 
 def _separa(selectores: str) -> list[str]:
@@ -73,3 +87,17 @@ def sin_reglas(hoja: str) -> str:
             fin += 1                                       # el renglón se fue entero: tampoco deja su hueco
         lugar = fin
     return queda
+
+
+def sin_el_cuarto(hoja: str) -> str:
+    """Una hoja de estilo sin el Cuarto. El bloque «muebles» entero era suyo."""
+    abre, cierra = '/* muebles */', '/* fin muebles */\n'
+    return sin_reglas(parches.quita_entre(hoja, abre, cierra) if abre in hoja else hoja)
+
+
+def ejecuta(opciones) -> None:
+    sitio = Sitio(opciones.sitio)
+    for patron in HOJAS:
+        sitio.cambia(sitio.unico(patron), sin_el_cuarto)
+    sitio.cambia(sitio.unico('portal.*.css'), lambda hoja: parches.pon_bloque(hoja, BLOQUE, recurso('estilos.css')))
+    print('estilos: las hojas de estilo, sin el Cuarto')

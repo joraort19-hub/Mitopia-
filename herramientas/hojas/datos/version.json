@@ -1,0 +1,5 @@
+{
+ "version": "32.0",
+ "noticias_en_la_portada": 3,
+ "al_manifiesto": ["juego.html", "aventura.html", "cuaderno.html", "hojas.js", "direcciones.js", "tesoros/*.js", "img/fiestas/*.svg"]
+}

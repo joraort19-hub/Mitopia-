@@ -35,9 +35,7 @@ pocas que el portal también necesita).
 ```
 python3 -I aplica.py dibujos --arte <carpeta «mitopía pociones» de JROV>
 python3 -I aplica.py modulos
-python3 -I aplica.py paginas
 python3 -I aplica.py estilos
-python3 -I aplica.py botica
 python3 -I ../tesoros/aplica.py modulos
 python3 -I ../surtido/aplica.py codice
 python3 -I ../secretos/aplica.py modulos

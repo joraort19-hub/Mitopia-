@@ -1,5 +1,5 @@
 {
  "version": "29.1",
  "noticias_en_la_portada": 3,
- "al_manifiesto": ["estadio.html", "copa.html", "estelar.html", "los-diez.html", "campeones.html", "tesoros/*.js", "tesoros/*.css", "tesoros/copa/*.js", "tesoros/copa/*.css", "img/duelo/*.webp", "img/duelo/*.svg", "img/marcos/*.svg", "codice.html", "codice.js", "codice.css", "codice.datos.js", "biblia.html", "juegos3d/*.js"]
+ "al_manifiesto": ["copa.html", "tesoros/*.js", "tesoros/*.css", "tesoros/copa/*.js", "tesoros/copa/*.css", "img/duelo/*.webp", "img/duelo/*.svg", "img/marcos/*.svg", "codice.html", "codice.js", "codice.css", "codice.datos.js", "juegos3d/*.js"]
 }

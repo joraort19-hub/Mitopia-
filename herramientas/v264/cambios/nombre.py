@@ -112,7 +112,7 @@ CAMBIOS_A_MANO = (
      'Regalo diario<small>en el Centro de Mitopía</small>', 'Regalo diario<small>de Monedita</small>', 1),
     ('arbol.html', 'la puerta del árbol sale al Centro de Mitopía',
      'alt="Salir a la isla"', 'alt="Salir al Centro de Mitopía"', 1),
-    ('novedades.html', 'el adjetivo sigue al nombre',
+    ('noticias.html', 'el adjetivo sigue al nombre',
      'Centro de Mitopía isométrica:', 'Centro de Mitopía isométrico:', 1),
     ('heraldo-2026-12.html', 'la noticia de los 20 edificios habla del mismo mapa que su título',
      'Toca un edificio en el mapa de la isla y asómate', 'Toca un edificio en el mapa del Centro de Mitopía y asómate', 1),
