@@ -1464,7 +1464,7 @@ html.cargando245 .barra-piel{height:55px;overflow:hidden;box-sizing:border-box}
 @media (max-width:760px){html.cargando245 .barra-piel{height:51px}}
 /* v24.6 · sin saltos: mientras la página llega a medias, las filas de la cuadrícula se estiraban para llenar la pantalla
    (el estandarte bajaba y crecía) y al llegar el resto se encogían. El espacio que sobre va solo a la fila del contenido. */
-@media (min-width:1100px){html[data-piel]:not([data-piel=clasico]) #sitio{grid-template-rows:auto auto auto 1fr auto}}
+@media (min-width:1100px){html[data-piel]:root #sitio{grid-template-rows:auto auto auto 1fr auto}}
 /* v24.6 · el margen superior de #sitio ya no «atraviesa» el body: si algo se agregaba al principio del body, el body brincaba 16 px */
 body{display:flow-root}
 /* fin v24.6 */
@@ -2240,7 +2240,7 @@ html.noche .mud-mitpet{background:radial-gradient(circle at 50% 46%,#4a4580 0 46
 html.cargando245 :is(.barra-piel,#tira,#jugador,#lateral)[data-marco-puesto]{visibility:visible}
 /* El buscador espera escondido a que el portal lo pase del estandarte a la barra de la cuenta: antes se asomaba un
    instante sobre el estandarte. En el tema clásico vive en el estandarte y no se esconde. */
-html.cargando245:not([data-piel=clasico]) .estandarte>.busca{visibility:hidden}
+html.cargando245:root .estandarte>.busca{visibility:hidden}
 /* Entre una página y otra, la anterior se queda a la vista hasta que la nueva está dibujada, y entonces una se
    funde en la otra; antes la hoja se veía en blanco mientras el portal dibujaba. La transición entera espera en
    pausa lo que dura «cargando245» (pref.js lo quita a los 3.2 s pase lo que pase) y corre al quitarse. */
@@ -3240,7 +3240,7 @@ html.noche table.tabla td{border-top-color:#ffffff1f}
 .const-si>:nth-child(3n) img{animation-delay:-2.7s}
 
 /* El pie llega hasta el final de la página: debajo se asomaba una tira del fondo. */
-@media (max-width:1320px){html[data-piel]:not([data-piel=clasico]) :is(#sitio,#pie){margin-bottom:0;border-radius:0}}
+@media (max-width:1320px){html[data-piel]:root :is(#sitio,#pie){margin-bottom:0;border-radius:0}}
 @media (max-width:820px){
  body:has(#pie){padding-bottom:0}
  html #sitio>#pie{padding-bottom:76px}

@@ -1,55 +1,41 @@
-/* v23.0 · Temas del portal (ilustraciones de JROV). Todo cuelga de html[data-piel]; «clasico» deja el diseño anterior. */
+/* v23.0 · Temas del portal (ilustraciones de JROV). Todo cuelga de html[data-piel], que siempre lleva uno. */
 html[data-piel=bosque]{--p-ban:url(img/pieles/bosque-1320.webp);--p-ban2:url(img/pieles/bosque-2640.webp);--p-banm:url(img/pieles/bosque-m800.webp);--p-banm2:url(img/pieles/bosque-m1200.webp);--p-r:5.734;
  --p-barra:linear-gradient(#f7f0de,#ebe0c4);--p-barra-t:#3a3a22;--p-barra-l:#bf9e6b;--p-fondo:#f8f1e0;--p-panel:#f4ead2;--p-marco:#d9bd7c;--p-marco2:#9b7a3f;
  --p-b1:#fbf5e6;--p-b2:#eadbb8;--p-bb:#3f6b48;--p-bt:#2f3b22;--p-cinta:linear-gradient(#3c7a50,#2a5a3a);--p-cinta-t:#fbeec8;--p-pie:linear-gradient(#efe3c6,#e2d0aa);--p-pie-t:#3a3a22;--p-af:#e9f2df;
  --p-letra:Georgia,"Times New Roman",serif}
-html[data-piel=aurora]{--p-ban:url(img/pieles/aurora-1320.webp);--p-ban2:url(img/pieles/aurora-2640.webp);--p-banm:url(img/pieles/aurora-m800.webp);--p-banm2:url(img/pieles/aurora-m1200.webp);--p-r:8.375;
- --p-barra:linear-gradient(90deg,#f6eef8,#e6f3fb,#f8eaf2);--p-barra-t:#3b3a6b;--p-barra-l:#c9b8e6;--p-fondo:linear-gradient(160deg,#c8c9ee,#e4d6f0 50%,#cfe3f2);--p-panel:linear-gradient(170deg,#fbf7fd,#eef0fb);--p-marco:#efe0c0;--p-marco2:#b99d6a;
- --p-b1:#ffffff;--p-b2:#e9ecfb;--p-bb:#c7b0e8;--p-bt:#3b3a6b;--p-cinta:linear-gradient(90deg,#f5e9cf,#fff8e8,#f5e9cf);--p-cinta-t:#4a3b2a;--p-pie:linear-gradient(90deg,#efe6f6,#e2eefa,#f4e6f0);--p-pie-t:#3b3a6b;--p-af:#efe9fb}
-html[data-piel=real]{--p-ban:url(img/pieles/real-1320.webp);--p-ban2:url(img/pieles/real-2640.webp);--p-banm:url(img/pieles/real-m800.webp);--p-banm2:url(img/pieles/real-m1200.webp);--p-r:6.811;
- --p-barra:linear-gradient(#1e4283,#14306a);--p-barra-t:#fff6dc;--p-barra-l:#d8b46a;--p-fondo:#faf3e0;--p-panel:#fdf6e4;--p-marco:#f2d48f;--p-marco2:#b88c3a;
- --p-b1:#2a4f98;--p-b2:#15336f;--p-bb:#d8b46a;--p-bt:#fff6dc;--p-cinta:linear-gradient(#1e4283,#14306a);--p-cinta-t:#fff2c8;--p-pie:linear-gradient(#1a3a78,#122a5a);--p-pie-t:#fff6dc;--p-af:#e4ebf8}
 html[data-piel=nevada]{--p-ban:url(img/pieles/nevada-1320.webp);--p-ban2:url(img/pieles/nevada-2640.webp);--p-banm:url(img/pieles/nevada-m800.webp);--p-banm2:url(img/pieles/nevada-m1200.webp);--p-r:6.905;
  --p-barra:linear-gradient(#eef8fd,#d6ecf8);--p-barra-t:#173a52;--p-barra-l:#e3b54c;--p-fondo:#fdf9ed;--p-panel:linear-gradient(#3d8a45,#2e6e36);--p-marco:#f6d77a;--p-marco2:#c9963f;
  --p-b1:#e0463f;--p-b2:#b72a28;--p-bb:#f2cf6a;--p-bt:#fff;--p-cinta:linear-gradient(#fff8e6,#ffe7a6);--p-cinta-t:#7a1d1a;--p-pie:linear-gradient(#eef8fd,#d9eef9);--p-pie-t:#173a52;--p-af:#fff3f0;--p-nieve:1}
-html[data-piel=nochebuena]{--p-ban:url(img/pieles/nochebuena-1320.webp);--p-ban2:url(img/pieles/nochebuena-2640.webp);--p-banm:url(img/pieles/nochebuena-m800.webp);--p-banm2:url(img/pieles/nochebuena-m1200.webp);--p-r:8.121;
- --p-barra:linear-gradient(#22405f,#172f48);--p-barra-t:#f6ecd2;--p-barra-l:#c9a45a;--p-fondo:#f7f1e3;--p-panel:linear-gradient(#1f3a58,#172e47);--p-marco:#e9cf94;--p-marco2:#a8853f;
- --p-b1:#9c2a33;--p-b2:#6e1c25;--p-bb:#e6cf9a;--p-bt:#fff4dc;--p-cinta:linear-gradient(#8e2530,#64161f);--p-cinta-t:#fff1d0;--p-pie:linear-gradient(#1f3a58,#142a42);--p-pie-t:#f6ecd2;--p-af:#f3e7d2;--p-nieve:1;--p-oscuro:1}
-html[data-piel=jengibre]{--p-ban:url(img/pieles/jengibre-1320.webp);--p-ban2:url(img/pieles/jengibre-2640.webp);--p-banm:url(img/pieles/jengibre-m800.webp);--p-banm2:url(img/pieles/jengibre-m1200.webp);--p-r:10;
- --p-barra:linear-gradient(#f3d79c,#e7c27c);--p-barra-t:#4a2a12;--p-barra-l:#a8673a;--p-fondo:#fdf6e8;--p-panel:#dff0e6;--p-marco:#e2b27a;--p-marco2:#8c5530;
- --p-b1:#c8874a;--p-b2:#9a5e30;--p-bb:#fff6ea;--p-bt:#fff;--p-cinta:linear-gradient(#a8673a,#83491f);--p-cinta-t:#fff4e2;--p-pie:linear-gradient(#f3d79c,#e2bb76);--p-pie-t:#4a2a12;--p-af:#fbeedd;--p-nieve:1}
-html[data-piel=clasico] .barra-piel,html[data-piel=clasico] #lateral{display:none}
 
 /* estructura */
-html[data-piel]:not([data-piel=clasico]) #sitio{max-width:1320px;background:var(--p-fondo);border:0;border-radius:0 0 22px 22px;box-shadow:0 10px 40px #0003;overflow:visible}
-html[data-piel]:not([data-piel=clasico]) #sitio>.esq{display:none}
-html.piel-fondo[data-piel]:not([data-piel=clasico])::before{background:var(--p-fondo)!important}
+html[data-piel]:root #sitio{max-width:1320px;background:var(--p-fondo);border:0;border-radius:0 0 22px 22px;box-shadow:0 10px 40px #0003;overflow:visible}
+html[data-piel]:root #sitio>.esq{display:none}
+html.piel-fondo[data-piel]:root::before{background:var(--p-fondo)!important}
 .barra-piel{display:flex;align-items:center;gap:14px;padding:7px 18px;background:var(--p-barra);color:var(--p-barra-t);border-bottom:3px solid var(--p-barra-l);font:600 .95rem var(--red,inherit)}
 .barra-piel .enlaces{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 12px}
 .barra-piel .enlaces i{width:2px;height:16px;background:currentColor;opacity:.35}
 .barra-piel a{color:inherit;text-decoration:none}.barra-piel a:hover{text-decoration:underline}
 .barra-piel .busca{position:static;margin:0;display:flex;align-items:center}
 .barra-piel .busca input{width:200px}
-html[data-piel]:not([data-piel=clasico]) .estandarte{height:auto;margin:14px 18px 6px;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
-html[data-piel]:not([data-piel=clasico]) .estandarte:before{display:block!important;content:"";position:relative;inset:auto;aspect-ratio:var(--p-r);background:transparent image-set(var(--p-ban) 1x,var(--p-ban2) 2x) center/100% 100% no-repeat;border-radius:18px;filter:drop-shadow(0 4px 6px #0002);pointer-events:none}
-html[data-piel]:not([data-piel=clasico]) .estandarte .capa,html[data-piel]:not([data-piel=clasico]) .estandarte .cr,html[data-piel]:not([data-piel=clasico]) .estandarte .banderin,html[data-piel]:not([data-piel=clasico]) .estandarte .sup,html[data-piel]:not([data-piel=clasico]) .estandarte .hoy,html[data-piel]:not([data-piel=clasico]) .estandarte .fiesta-hoy,html[data-piel]:not([data-piel=clasico]) .estandarte .guirnalda,html[data-piel]:not([data-piel=clasico]) .estandarte:after{display:none}
-html[data-piel]:not([data-piel=clasico]) .estandarte .logo{position:absolute;left:30%;right:30%;top:0;bottom:48px;transform:none;width:auto;height:auto;opacity:0}
-html[data-piel=jengibre] .estandarte{margin:0 0 6px}html[data-piel=jengibre] .estandarte:before{border-radius:0}
-html[data-piel]:not([data-piel=clasico]) .estandarte .tira{position:relative!important;left:auto;right:auto;top:auto;bottom:auto;margin:10px 0 0;transform:none}
-html[data-piel]:not([data-piel=clasico]) .jugador{margin-top:0;padding-top:8px;background:transparent;border-bottom:2px dashed var(--p-marco2)}
+html[data-piel]:root .estandarte{height:auto;margin:14px 18px 6px;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+html[data-piel]:root .estandarte:before{display:block!important;content:"";position:relative;inset:auto;aspect-ratio:var(--p-r);background:transparent image-set(var(--p-ban) 1x,var(--p-ban2) 2x) center/100% 100% no-repeat;border-radius:18px;filter:drop-shadow(0 4px 6px #0002);pointer-events:none}
+html[data-piel]:root .estandarte .capa,html[data-piel]:root .estandarte .cr,html[data-piel]:root .estandarte .banderin,html[data-piel]:root .estandarte .sup,html[data-piel]:root .estandarte .hoy,html[data-piel]:root .estandarte .fiesta-hoy,html[data-piel]:root .estandarte .guirnalda,html[data-piel]:root .estandarte:after{display:none}
+html[data-piel]:root .estandarte .logo{position:absolute;left:30%;right:30%;top:0;bottom:48px;transform:none;width:auto;height:auto;opacity:0}
+html[data-piel]:root .estandarte .tira{position:relative!important;left:auto;right:auto;top:auto;bottom:auto;margin:10px 0 0;transform:none}
+html[data-piel]:root .jugador{margin-top:0;padding-top:8px;background:transparent;border-bottom:2px dashed var(--p-marco2)}
 /* menú principal con los colores del tema */
-html[data-piel]:not([data-piel=clasico]) .tira{background:var(--p-panel);border-color:var(--p-marco2)}
-html[data-piel]:not([data-piel=clasico]) .tira>div>button,html[data-piel]:not([data-piel=clasico]) .tira>div>a{background:linear-gradient(var(--p-b1),var(--p-b2));color:var(--p-bt);border-color:var(--p-bb)}
+html[data-piel]:root .tira{background:var(--p-panel);border-color:var(--p-marco2)}
+html[data-piel]:root .tira>div>button,html[data-piel]:root .tira>div>a{background:linear-gradient(var(--p-b1),var(--p-b2));color:var(--p-bt);border-color:var(--p-bb)}
 /* lateral */
 #lateral{display:none}
 @media (min-width:1100px){
- html[data-piel]:not([data-piel=clasico]) #sitio{display:grid;grid-template-columns:262px minmax(0,1fr);grid-template-areas:"barra barra" "est est" "jug jug" "lat main" "pie pie";column-gap:22px}
- html[data-piel]:not([data-piel=clasico]) .barra-piel{grid-area:barra}
- html[data-piel]:not([data-piel=clasico]) .estandarte{grid-area:est}
- html[data-piel]:not([data-piel=clasico]) .jugador{grid-area:jug}
- html[data-piel]:not([data-piel=clasico]) #lateral{grid-area:lat;display:flex;flex-direction:column;gap:14px;padding:14px 0 18px 18px;align-self:start;position:sticky;top:8px}
- html[data-piel]:not([data-piel=clasico]) #contenido{grid-area:main;min-width:0;margin:14px 18px 18px 0}
- html[data-piel]:not([data-piel=clasico]) #pie{grid-area:pie}
+ html[data-piel]:root #sitio{display:grid;grid-template-columns:262px minmax(0,1fr);grid-template-areas:"barra barra" "est est" "jug jug" "lat main" "pie pie";column-gap:22px}
+ html[data-piel]:root .barra-piel{grid-area:barra}
+ html[data-piel]:root .estandarte{grid-area:est}
+ html[data-piel]:root .jugador{grid-area:jug}
+ html[data-piel]:root #lateral{grid-area:lat;display:flex;flex-direction:column;gap:14px;padding:14px 0 18px 18px;align-self:start;position:sticky;top:8px}
+ html[data-piel]:root #contenido{grid-area:main;min-width:0;margin:14px 18px 18px 0}
+ html[data-piel]:root #pie{grid-area:pie}
 }
 #lateral .pl-botones{display:flex;flex-direction:column;gap:9px;padding:12px;border-radius:16px;background:var(--p-panel);border:3px solid var(--p-marco2);box-shadow:inset 0 0 0 3px var(--p-marco)}
 #lateral .pl-botones a{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:12px;background:linear-gradient(var(--p-b1),var(--p-b2));border:2px solid var(--p-bb);box-shadow:0 3px 0 #0002,inset 0 1px 0 #fff8;color:var(--p-bt);font:700 1.05rem var(--p-letra,var(--red,inherit));text-decoration:none;transition:transform .15s,filter .15s}
@@ -66,54 +52,51 @@ html[data-piel]:not([data-piel=clasico]) .tira>div>button,html[data-piel]:not([d
 #lateral .pl-b{flex:1;display:inline-block;padding:6px 4px;border-radius:10px;background:linear-gradient(var(--p-b1),var(--p-b2));border:2px solid var(--p-bb);color:var(--p-bt);font:700 .78rem var(--red,inherit);text-decoration:none}
 #lateral .pl-activa.pl-vacia p{font-size:.85rem}
 #lateral .elige-piel{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:12px;border:2px dashed var(--p-marco2);background:var(--p-panel);color:inherit;font:600 .82rem var(--red,inherit);cursor:pointer}
-html[data-piel=nevada] #lateral .pl-botones,html[data-piel=nochebuena] #lateral .pl-botones,html[data-piel=nevada] #lateral .elige-piel,html[data-piel=nochebuena] #lateral .elige-piel{color:#fff}
+html[data-piel=nevada] #lateral .pl-botones,html[data-piel=nevada] #lateral .elige-piel{color:#fff}
 /* nieve en las orillas de los temas navideños */
-html[data-piel=nevada] #lateral .pl-botones a,html[data-piel=nochebuena] #lateral .pl-botones a,html[data-piel=jengibre] #lateral .pl-botones a{position:relative}
-html[data-piel=nevada] #lateral .pl-botones a:before,html[data-piel=nochebuena] #lateral .pl-botones a:before,html[data-piel=jengibre] #lateral .pl-botones a:before{content:"";position:absolute;left:6px;right:6px;top:-5px;height:9px;border-radius:9px 9px 6px 6px;background:radial-gradient(circle at 20% 100%,#fff 5px,#0000 6px),radial-gradient(circle at 55% 90%,#fff 6px,#0000 7px),radial-gradient(circle at 85% 100%,#fff 5px,#0000 6px),#fff;opacity:.95;box-shadow:0 1px 0 #cfe3ef}
-html[data-piel=jengibre] #lateral .pl-botones a:after{content:"";position:absolute;right:-6px;top:-4px;bottom:-4px;width:10px;border-radius:6px;background:repeating-linear-gradient(135deg,#e2312f 0 6px,#fff 6px 12px);box-shadow:0 1px 2px #0003}
+html[data-piel=nevada] #lateral .pl-botones a{position:relative}
+html[data-piel=nevada] #lateral .pl-botones a:before{content:"";position:absolute;left:6px;right:6px;top:-5px;height:9px;border-radius:9px 9px 6px 6px;background:radial-gradient(circle at 20% 100%,#fff 5px,#0000 6px),radial-gradient(circle at 55% 90%,#fff 6px,#0000 7px),radial-gradient(circle at 85% 100%,#fff 5px,#0000 6px),#fff;opacity:.95;box-shadow:0 1px 0 #cfe3ef}
 /* contenido enmarcado */
-html[data-piel]:not([data-piel=clasico]) #contenido{border-radius:18px;border:3px solid var(--p-marco2);box-shadow:inset 0 0 0 3px var(--p-marco),0 4px 0 #0001;padding:14px 18px 20px;background:var(--tinte1,#fff)}
-html[data-piel]:not([data-piel=clasico]) .titulo-pag h1{-webkit-text-stroke:0;text-shadow:0 2px 0 #0003;display:inline-block;padding:6px 26px;background:var(--p-cinta);color:var(--p-cinta-t);border:3px solid var(--p-marco2);border-radius:12px;box-shadow:0 3px 0 #0002;font-family:var(--p-letra,var(--red));clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%,12px 50%)}
-html[data-piel]:not([data-piel=clasico]) .titulo-pag>div{text-align:center}
-html[data-piel]:not([data-piel=clasico]) .migas a,html[data-piel]:not([data-piel=clasico]) .migas span{border-radius:6px;border:2px solid var(--p-marco2);background:linear-gradient(var(--p-b1),var(--p-b2));color:var(--p-bt);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,8px 50%);padding:3px 18px 3px 16px}
-html[data-piel]:not([data-piel=clasico]) .migas span{background:var(--p-cinta);color:var(--p-cinta-t)}
-html[data-piel]:not([data-piel=clasico]) .migas i{display:none}
-html[data-piel]:not([data-piel=clasico]) #pie{background:var(--p-pie);color:var(--p-pie-t);border-radius:0 0 22px 22px;margin-top:6px}
-html[data-piel]:not([data-piel=clasico]) #pie a{color:inherit}
+html[data-piel]:root #contenido{border-radius:18px;border:3px solid var(--p-marco2);box-shadow:inset 0 0 0 3px var(--p-marco),0 4px 0 #0001;padding:14px 18px 20px;background:var(--tinte1,#fff)}
+html[data-piel]:root .titulo-pag h1{-webkit-text-stroke:0;text-shadow:0 2px 0 #0003;display:inline-block;padding:6px 26px;background:var(--p-cinta);color:var(--p-cinta-t);border:3px solid var(--p-marco2);border-radius:12px;box-shadow:0 3px 0 #0002;font-family:var(--p-letra,var(--red));clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%,12px 50%)}
+html[data-piel]:root .titulo-pag>div{text-align:center}
+html[data-piel]:root .migas a,html[data-piel]:root .migas span{border-radius:6px;border:2px solid var(--p-marco2);background:linear-gradient(var(--p-b1),var(--p-b2));color:var(--p-bt);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,8px 50%);padding:3px 18px 3px 16px}
+html[data-piel]:root .migas span{background:var(--p-cinta);color:var(--p-cinta-t)}
+html[data-piel]:root .migas i{display:none}
+html[data-piel]:root #pie{background:var(--p-pie);color:var(--p-pie-t);border-radius:0 0 22px 22px;margin-top:6px}
+html[data-piel]:root #pie a{color:inherit}
 /* selector */
 .piel-modal{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:16px;background:#1a123acc;overflow:auto}
 .piel-modal>.caja{max-width:860px;width:100%;margin:0}
 .piel-modal .pieles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:10px 0}
 .piel-modal .pieles button{display:flex;flex-direction:column;gap:3px;padding:8px;border-radius:14px;border:3px solid #d9cfe8;background:#fff;cursor:pointer;text-align:left;color:#2a2340}
 .piel-modal .pieles button[aria-pressed=true]{border-color:#ff6fa5;box-shadow:0 0 0 3px #ffc2da}
-.piel-modal .pieles img,.piel-modal .vista{width:100%;height:auto;aspect-ratio:16/9;border-radius:9px;object-fit:cover}
-.piel-modal .vista.clasica{display:block;background:url(img/fondo/central-1280.webp) center/cover}
+.piel-modal .pieles img{width:100%;height:auto;aspect-ratio:16/9;border-radius:9px;object-fit:cover}
 .piel-modal .pieles small{font-size:.75rem;color:#6a6080}
 .piel-modal .op{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:.9rem}
 /* noche: el estandarte se queda, los marcos se oscurecen */
-html.noche[data-piel]:not([data-piel=clasico]) #sitio{background:#1d1938}
-html.noche[data-piel]:not([data-piel=clasico]) #lateral .pl-botones,html.noche[data-piel]:not([data-piel=clasico]) #lateral .elige-piel{background:#2a2550}
-html.noche[data-piel]:not([data-piel=clasico]) #lateral .pl-activa{background:linear-gradient(#2c2852,#231f44);color:#f1ecff}
-html.noche[data-piel]:not([data-piel=clasico]) #lateral .pl-nec i{background:linear-gradient(90deg,var(--c) var(--v),#4a4578 var(--v))}
-html.noche[data-piel]:not([data-piel=clasico]) #lateral .pl-activa .pl-retr{background:radial-gradient(#3a3570,#26224a)}
+html.noche[data-piel]:root #sitio{background:#1d1938}
+html.noche[data-piel]:root #lateral .pl-botones,html.noche[data-piel]:root #lateral .elige-piel{background:#2a2550}
+html.noche[data-piel]:root #lateral .pl-activa{background:linear-gradient(#2c2852,#231f44);color:#f1ecff}
+html.noche[data-piel]:root #lateral .pl-nec i{background:linear-gradient(90deg,var(--c) var(--v),var(--i-tarjeta,#4a4578) var(--v))}
+html.noche[data-piel]:root #lateral .pl-activa .pl-retr{background:radial-gradient(#3a3570,#26224a)}
 /* celular y tableta */
 @media (max-width:1099px){
- html[data-piel]:not([data-piel=clasico]) #sitio{border-radius:0}
- html[data-piel]:not([data-piel=clasico]) .estandarte{margin:8px 10px 4px}
+ html[data-piel]:root #sitio{border-radius:0}
+ html[data-piel]:root .estandarte{margin:8px 10px 4px}
 }
 @media (max-width:820px){
- html[data-piel]:not([data-piel=clasico]) .estandarte{height:auto;margin:6px 8px 2px}
- html[data-piel]:not([data-piel=clasico]) .estandarte:before{aspect-ratio:2.6;background-image:image-set(var(--p-banm) 1x,var(--p-banm2) 2x);border-radius:14px}
- html[data-piel=jengibre] .estandarte{margin:0 0 4px}html[data-piel=jengibre] .estandarte:before{border-radius:0}
- html[data-piel]:not([data-piel=clasico]) .estandarte .logo{left:12%;right:12%;bottom:44px}
+ html[data-piel]:root .estandarte{height:auto;margin:6px 8px 2px}
+ html[data-piel]:root .estandarte:before{aspect-ratio:2.6;background-image:image-set(var(--p-banm) 1x,var(--p-banm2) 2x);border-radius:14px}
+ html[data-piel]:root .estandarte .logo{left:12%;right:12%;bottom:44px}
  .barra-piel{padding:5px 10px;gap:8px;font-size:.8rem}
  .barra-piel .hola,.barra-piel .enlaces i:first-of-type{display:none}
  .barra-piel .busca input{width:110px}
- html[data-piel]:not([data-piel=clasico]) #contenido{border-width:0;box-shadow:none;border-radius:0;padding:10px 12px 16px}
- html[data-piel]:not([data-piel=clasico]) .titulo-pag h1{padding:5px 18px;font-size:1.3rem}
+ html[data-piel]:root #contenido{border-width:0;box-shadow:none;border-radius:0;padding:10px 12px 16px}
+ html[data-piel]:root .titulo-pag h1{padding:5px 18px;font-size:1.3rem}
 }
-html[data-piel]:not([data-piel=clasico]) .ir-a{background:linear-gradient(var(--p-b1),var(--p-b2));border-color:var(--p-bb);color:var(--p-bt)}
-html[data-piel]:not([data-piel=clasico]) .ir-a>span{color:inherit}
+html[data-piel]:root .ir-a{background:linear-gradient(var(--p-b1),var(--p-b2));border-color:var(--p-bb);color:var(--p-bt)}
+html[data-piel]:root .ir-a>span{color:inherit}
 html .barra-piel a,html.noche .barra-piel a,html .barra-piel .hola{color:var(--p-barra-t)}
 #lateral .pl-nec span{white-space:nowrap}
 /* v23.1 · tema para todos (Centro de mando) y aviso del evento en el selector */
@@ -125,7 +108,6 @@ html.noche .piel-evento{background:#3a1d33;color:#ffe3f1;border-color:#ff7fb6}
 .mn-temas button[aria-checked=true]{border-color:var(--borde);background:color-mix(in srgb,var(--borde) 14%,#fff);box-shadow:0 0 0 3px color-mix(in srgb,var(--borde) 30%,transparent)}
 .mn-temas button:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
 .mn-tema-vista{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
-.mn-tema-vista.clasica{background:url(img/fondo/central-1280.webp) center/cover}
 .mn-tema-vista.auto{display:grid;place-items:center;font-size:2.2rem;background:linear-gradient(135deg,#dff3ff,#ffe3e3)}
 html.noche .mn-temas button{background:#241b3d;color:#f4eeff}
 /* v23.2 · ruedas de la suerte de JROV (disco que gira + marco fijo) */
@@ -155,8 +137,8 @@ html.noche .mn-temas button{background:#241b3d;color:#f4eeff}
 @media (max-width:820px){
  /* Con un tema puesto la barra del jugador era transparente; como en el celular se queda pegada arriba, el
     contenido se veía pasar por detrás. Ahora lleva el mismo fondo que la página. */
- html[data-piel]:not([data-piel=clasico]) .jugador{background:var(--p-fondo)}
- html.noche[data-piel]:not([data-piel=clasico]) .jugador{background:#1d1938}
+ html[data-piel]:root .jugador{background:var(--p-fondo)}
+ html.noche[data-piel]:root .jugador{background:#1d1938}
 
  /* Barra de arriba en un renglón: buscador y cuenta. Los Mitopuntos y las diarias ya están en la barra del
     jugador, así que aquí sobran; los enlaces que quedan miden lo que pide un dedo. */
@@ -177,32 +159,18 @@ html.noche .mn-temas button{background:#241b3d;color:#f4eeff}
 @media (max-width:820px){
  /* La barra de arriba (buscador, Mi cuenta, Salir) deja su lugar: todo eso está en «Menú». */
  .barra-piel{display:none}
- html[data-piel]:not([data-piel=clasico]) body:not([data-pagina=portada]) .estandarte{margin:6px 8px 0}
- html[data-piel]:not([data-piel=clasico]) body:not([data-pagina=portada]) .estandarte:before{aspect-ratio:var(--p-r);background-image:var(--p-ban);border-radius:10px}
- html[data-piel=jengibre] body:not([data-pagina=portada]) .estandarte{margin:0}
- html[data-piel=jengibre] body:not([data-pagina=portada]) .estandarte:before{border-radius:0}
+ html[data-piel]:root body:not([data-pagina=portada]) .estandarte{margin:6px 8px 0}
+ html[data-piel]:root body:not([data-pagina=portada]) .estandarte:before{aspect-ratio:var(--p-r);background-image:var(--p-ban);border-radius:10px}
  /* Sin listón debajo, todo el estandarte lleva a la portada; su dibujo, que no se ve, no debe salirse y tapar lo que sigue. */
- html[data-piel]:not([data-piel=clasico]) .estandarte .logo{left:0;right:0;bottom:0;overflow:hidden}
- html[data-piel]:not([data-piel=clasico]) .estandarte{margin-bottom:0}
-
- /* Tema clásico: una franja con el nombre de Mitopía, sin criaturas, banderines ni adornos de fiesta, que no caben. */
- html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte{height:60px;border-radius:0}
- html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte .cr,
- html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte .logo small,
- html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte .banderin,
- html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte .guirnalda,
- html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte .fiesta-hoy,
- html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte .busca,
- html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte:after{display:none}
- html[data-piel=clasico] body:not([data-pagina=portada]) .estandarte .logo{top:6px;left:50%;width:132px;transform:translateX(-50%)}
- html[data-piel=clasico] .estandarte .busca{display:none}
-}
+ html[data-piel]:root .estandarte .logo{left:0;right:0;bottom:0;overflow:hidden}
+ html[data-piel]:root .estandarte{margin-bottom:0}
+ }
 /* fin cabecera */
 /* pie */
 /* El pie de cada página se lee con cualquier tema: sus títulos y su aviso legal toman el color de texto que el tema
    eligió para el pie (--p-pie-t), y el buscador, tinta oscura sobre blanco o clara sobre oscuro. Antes se quedaban en
    blanco aunque el pie fuera claro. Fuente: herramientas/centro/recursos/pie.pieles.css */
-html[data-piel]:not([data-piel=clasico]) #pie :is(h4,.copy){color:inherit}
+html[data-piel]:root #pie :is(h4,.copy){color:inherit}
 #pie :is(input,select){background:#fff;color:#2b2140}
 #pie input::placeholder{color:#6d6488}
 html.noche #pie :is(input,select){background:#2a2450;color:#fff}
@@ -213,7 +181,7 @@ html.noche #pie input::placeholder{color:#cfc6e8}
    marco ocupa toda la ventana y no hay hacia dónde asomar, así que la página se ensanchaba: ahí llega justo a las orillas.
    Fuente: herramientas/centro/recursos/noticias.pieles.css */
 @media (min-width:821px) and (max-width:1099px){
- html[data-piel]:not([data-piel=clasico]) .noticia{margin-inline:-18px}
+ html[data-piel]:root .noticia{margin-inline:-18px}
 }
 /* fin noticias */
 /* cuenta */
@@ -293,3 +261,24 @@ html[data-piel=globos]{--p-ban:url(img/temas/globos/estandarte.webp);--p-ban2:ur
 .vistas-de-temas a{display:grid;gap:4px;text-align:center}
 .vistas-de-temas img{width:100%;height:auto;border-radius:10px;box-shadow:0 2px 6px #0003}
 /* fin piezas */
+/* por dentro */
+/* Bosque dorado y Navidad nevada, también por dentro: las cajas, los títulos, los enlaces y las orillas de cada página llevan los
+   colores del tema en lugar de los de su sección. Los temas pintados pieza por pieza ya lo hacen en su hoja, piel-<clave>.css.
+   Con «Alto contraste» no se toca nada. Fuente: herramientas/pieles/recursos/interior.pieles.css */
+html[data-piel=bosque]{--i-orilla:#3f6b48;--i-orilla2:#d9bd7c;--i-papel:#fdf8ea;--i-suave:#f1e7cc;--i-titulo:#2c4a32;--i-acento:#a4551a;--i-enlace:#2f6b3f}
+html[data-piel=nevada]{--i-orilla:#b3302b;--i-orilla2:#efcd78;--i-papel:#fffaf0;--i-suave:#e6f3fb;--i-titulo:#7a1d1a;--i-acento:#2e6e36;--i-enlace:#a3221f}
+html.noche[data-piel=bosque]{--i-orilla:#4c7d57;--i-orilla2:#6d6a41;--i-papel:#1a2a20;--i-suave:#22362a;--i-titulo:#f3e3b4;--i-acento:#f0b35e;--i-enlace:#a9e0b4;--i-fondo:#121e17;--i-tarjeta:#263d2f}
+html.noche[data-piel=nevada]{--i-orilla:#b3403a;--i-orilla2:#7b6a45;--i-papel:#1b2636;--i-suave:#23324a;--i-titulo:#ffe6ae;--i-acento:#8fd49a;--i-enlace:#ffb3a8;--i-fondo:#131c2a;--i-tarjeta:#28395a}
+html:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) :is(body,.noticia){--borde:var(--i-orilla);--borde2:var(--i-orilla2);--tinte1:var(--i-papel);--tinte2:var(--i-suave);--titulo:var(--i-titulo);--acento:var(--i-acento);--emb:none}
+html:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #contenido :is(p,li,td,dd,small) a:not(.btn,[class]){color:var(--i-enlace)}
+html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]){--papel:var(--i-papel);--tarjeta:var(--i-tarjeta)}
+html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) :is(#sitio,.jugador){background:var(--i-fondo)}
+html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) :is(#sitio a,.dice b,.titulo-pag p b){--borde:var(--i-enlace)}      /* los enlaces leen su color de «--borde» */
+html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #lateral :is(.pl-botones,.elige-piel,.pl-activa){background:var(--i-suave)}
+html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #lateral .pl-activa .pl-retr{background:radial-gradient(var(--i-tarjeta),var(--i-papel))}
+html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) :is(:where(#contenido) :is(input,select,textarea),.sonidos button:not(.on),.lugar22,.lugar254,.mudanza,.hoy,.hoy-tarjeta,.baldosa,.maquina,.cielo282,.lo-mas-raro,.fogon,.tarjeta-estado,.por-aqui li,.puesto243 .btn){background:var(--i-suave);border-color:var(--i-orilla2);box-shadow:none}
+html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) :is(.hoy,.mudanza){background:linear-gradient(160deg,var(--i-suave),var(--i-papel))}
+html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) :is(.mud-mitpet,.hoy-mitpet){background:radial-gradient(var(--i-tarjeta),var(--i-papel))}
+html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #pie :is(input,select){background:#fffdf5;border-color:#cdb27a;color:#3a2c18}      /* el pie queda claro en estos dos temas */
+html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #pie input::placeholder{color:#6d6488}
+/* fin por dentro */

@@ -49,11 +49,17 @@ test('quien no ha elegido ve el principal', () => {
   assert.equal(abre({ guardado: { mitopia_pref: null, mitopia_tema_global: null } }).pintado, 'bosque');
 });
 
-test('quien tenía el tema retirado ve el principal y cuenta como quien no ha elegido', () => {
-  const { pintado, temas } = abre({ eligio: 'principal' });
-  assert.equal(pintado, 'bosque');
-  assert.equal(temas.elegido(), '');
-  assert.equal(temas.nombre(temas.puesto()), 'Bosque dorado');
+test('hay seis temas: el principal, los cuatro de JROV y uno de Navidad', () => {
+  assert.deepEqual(Array.from(abre().temas.LISTA, ([clave]) => clave), ['bosque', 'retazos', 'cine', 'maquinitas', 'globos', 'nevada']);
+});
+
+test('quien tenía un tema retirado ve el principal y cuenta como quien no ha elegido', () => {
+  for (const retirado of ['principal', 'aurora', 'real', 'clasico', 'nochebuena', 'jengibre']) {
+    const { pintado, temas } = abre({ eligio: retirado });
+    assert.equal(pintado, 'bosque');
+    assert.equal(temas.elegido(), '');
+    assert.equal(temas.nombre(temas.puesto()), 'Bosque dorado');
+  }
 });
 
 test('quien eligió otro se queda con el suyo', () => {
@@ -67,23 +73,23 @@ test('por temporada: Navidad del 1 de diciembre al 6 de enero y el principal el 
 });
 
 test('un evento lo ven todos y, al terminar, cada quien vuelve al suyo', () => {
-  const evento = { piel: 'nochebuena', modo: 'forzar', hasta: MANANA };
-  assert.equal(abre({ eligio: 'real', paraTodos: evento }).pintado, 'nochebuena');
-  assert.equal(abre({ eligio: 'real', paraTodos: evento }).temas.suyo(), 'real');
+  const evento = { piel: 'nevada', modo: 'forzar', hasta: MANANA };
+  assert.equal(abre({ eligio: 'retazos', paraTodos: evento }).pintado, 'nevada');
+  assert.equal(abre({ eligio: 'retazos', paraTodos: evento }).temas.suyo(), 'retazos');
   assert.equal(abre({ eligio: 'principal', paraTodos: evento }).temas.suyo(), 'bosque');
-  assert.equal(abre({ eligio: 'real', paraTodos: { ...evento, hasta: AYER } }).pintado, 'real');
-  assert.equal(abre({ paraTodos: { ...evento, hasta: null } }).pintado, 'nochebuena');
+  assert.equal(abre({ eligio: 'retazos', paraTodos: { ...evento, hasta: AYER } }).pintado, 'retazos');
+  assert.equal(abre({ paraTodos: { ...evento, hasta: null } }).pintado, 'nevada');
 });
 
-test('sin forzar, solo lo ve quien no ha elegido (o tenía el retirado)', () => {
-  const propuesto = { piel: 'aurora', modo: 'omision', hasta: null };
-  assert.equal(abre({ paraTodos: propuesto }).pintado, 'aurora');
-  assert.equal(abre({ eligio: 'principal', paraTodos: propuesto }).pintado, 'aurora');
-  assert.equal(abre({ eligio: 'real', paraTodos: propuesto }).pintado, 'real');
+test('sin forzar, solo lo ve quien no ha elegido (o tenía uno retirado)', () => {
+  const propuesto = { piel: 'globos', modo: 'omision', hasta: null };
+  assert.equal(abre({ paraTodos: propuesto }).pintado, 'globos');
+  assert.equal(abre({ eligio: 'principal', paraTodos: propuesto }).pintado, 'globos');
+  assert.equal(abre({ eligio: 'retazos', paraTodos: propuesto }).pintado, 'retazos');
 });
 
-test('si del servidor llega el tema retirado, se pinta el principal', () => {
-  const { pintado, temas } = abre({ eligio: 'real', paraTodos: { piel: 'principal', modo: 'forzar', hasta: null } });
+test('si del servidor llega un tema retirado, se pinta el principal', () => {
+  const { pintado, temas } = abre({ eligio: 'retazos', paraTodos: { piel: 'principal', modo: 'forzar', hasta: null } });
   assert.equal(pintado, 'bosque');
   assert.equal(temas.nombre(temas.puesto()), 'Bosque dorado');
 });
@@ -101,16 +107,16 @@ test('un tema de piezas trae su propia hoja, y los demás no la piden', () => {
   const { clase, hojas } = abre({ eligio: 'cine' });
   assert.deepEqual(hojas, ['piel-cine.css']);
   assert.equal(clase, 'dia piezas');
-  assert.deepEqual(abre({ eligio: 'real' }).hojas, []);
+  assert.deepEqual(abre({ eligio: 'nevada' }).hojas, []);
 });
 
 test('al cambiar a uno de piezas con la página abierta, se espera a que llegue su hoja', () => {
-  const pagina = abre({ eligio: 'real' });
+  const pagina = abre({ eligio: 'nevada' });
   pagina.documento.readyState = 'complete';
   pagina.elige('globos');
   let aviso;
   pagina.temas.viste((clave) => { aviso = clave; });
-  assert.equal(pagina.pintado, 'real');
+  assert.equal(pagina.pintado, 'nevada');
   assert.equal(pagina.hojas[0].href, 'piel-globos.css');
   pagina.hojas[0].onload();
   assert.equal(pagina.pintado, 'globos');

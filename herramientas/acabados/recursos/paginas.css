@@ -98,7 +98,7 @@ html.noche table.tabla td{border-top-color:#ffffff1f}
 .const-si>:nth-child(3n) img{animation-delay:-2.7s}
 
 /* El pie llega hasta el final de la página: debajo se asomaba una tira del fondo. */
-@media (max-width:1320px){html[data-piel]:not([data-piel=clasico]) :is(#sitio,#pie){margin-bottom:0;border-radius:0}}
+@media (max-width:1320px){html[data-piel]:root :is(#sitio,#pie){margin-bottom:0;border-radius:0}}
 @media (max-width:820px){
  body:has(#pie){padding-bottom:0}
  html #sitio>#pie{padding-bottom:76px}

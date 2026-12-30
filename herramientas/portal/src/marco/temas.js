@@ -31,30 +31,13 @@ export function temas() {
         return `<p class="piel-evento">✨ Estás viendo el tema que JROV eligió para Mitopía: <b>${escapa(TEMAS.nombre(paraTodos.piel))}</b>. Si eliges otro, verás el tuyo.</p>`;
       }
     }
-    /* pone el tema que toca (pref.js sabe cuál y cómo) y deja el buscador donde ese tema lo lleva */
-    function aplica() {
-      TEMAS.viste(dibujo => {
-        const busca = document.querySelector('.busca');
-        const estandarte = document.querySelector('.estandarte');
-        const barraPiel = document.querySelector('.barra-piel');
-        if (busca && estandarte && barraPiel) {
-          if (dibujo === 'clasico') {
-            if (busca.parentNode !== estandarte) {
-              estandarte.insertBefore(busca, estandarte.querySelector('.sup'));
-            }
-          } else if (busca.parentNode !== barraPiel) {
-            barraPiel.insertBefore(busca, barraPiel.firstChild);
-          }
-        }
-      });
-    }
     function guarda(clave, tema) {
       const gustos = pref();
       gustos[clave] = tema;
       try {
         localStorage.setItem('mitopia_pref', JSON.stringify(gustos));
       } catch (error) {}
-      aplica();
+      TEMAS.viste();
       pinta();
       const elemento = busca('#pieles-dyn p:not(.piel-evento) b');
       if (elemento) {
@@ -67,7 +50,7 @@ export function temas() {
     }
     window.MITOPIA_PIEL = {
       refresca: function () {
-        aplica();
+        TEMAS.viste();
         try {
           pinta();
         } catch (error) {}
@@ -166,7 +149,7 @@ export function temas() {
       recuadro.setAttribute('role', 'dialog');
       recuadro.setAttribute('aria-modal', 'true');
       recuadro.setAttribute('aria-label', 'Elige el tema del portal');
-      recuadro.innerHTML = `<div class="caja"><h2>Tema del portal</h2><div class="in"><p>Elige cómo se ve Mitopía en este dispositivo. Se guarda en tus ajustes.</p>${nota()}<div class="pieles">${TEMAS.LISTA.map(uno => `<button type="button" data-p="${uno[0]}"${act === uno[0] ? ' aria-pressed="true"' : ' aria-pressed="false"'}>${uno[0] === 'clasico' ? '<span class="vista clasica"></span>' : `<img src="img/pieles/vista-${uno[0]}.webp" srcset="img/pieles/vista-${uno[0]}.webp 480w, img/pieles/vista-${uno[0]}-2x.webp 960w" sizes="240px" width="480" height="270" alt="" loading="lazy">`}<b>${uno[1]}</b><small>${uno[0] === TEMAS.PRINCIPAL ? 'El tema principal. ' : ''}${uno[2]}</small></button>`).join('')}</div><label class="op"><input type="checkbox" data-o="auto"${act === 'auto' ? ' checked' : ''}> Cambiar solo con la temporada (Navidad nevada del 1 de diciembre al 6 de enero; el resto del año, ${escapa(TEMAS.nombre(TEMAS.PRINCIPAL))})</label><label class="op"><input type="checkbox" data-o="fondo"${gustos.pielFondo === 'tema' ? ' checked' : ''}> Usar el color del tema de fondo en lugar del mapa del mundo</label><p class="centro"><button type="button" class="btn azul cerrar">Listo</button></p></div></div>`;
+      recuadro.innerHTML = `<div class="caja"><h2>Tema del portal</h2><div class="in"><p>Elige cómo se ve Mitopía en este dispositivo. Se guarda en tus ajustes.</p>${nota()}<div class="pieles">${TEMAS.LISTA.map(uno => `<button type="button" data-p="${uno[0]}"${act === uno[0] ? ' aria-pressed="true"' : ' aria-pressed="false"'}><img src="img/pieles/vista-${uno[0]}.webp" srcset="img/pieles/vista-${uno[0]}.webp 480w, img/pieles/vista-${uno[0]}-2x.webp 960w" sizes="240px" width="480" height="270" alt="" loading="lazy"><b>${uno[1]}</b><small>${uno[0] === TEMAS.PRINCIPAL ? 'El tema principal. ' : ''}${uno[2]}</small></button>`).join('')}</div><label class="op"><input type="checkbox" data-o="auto"${act === 'auto' ? ' checked' : ''}> Cambiar solo con la temporada (Navidad nevada del 1 de diciembre al 6 de enero; el resto del año, ${escapa(TEMAS.nombre(TEMAS.PRINCIPAL))})</label><label class="op"><input type="checkbox" data-o="fondo"${gustos.pielFondo === 'tema' ? ' checked' : ''}> Usar el color del tema de fondo en lugar del mapa del mundo</label><p class="centro"><button type="button" class="btn azul cerrar">Listo</button></p></div></div>`;
       document.body.appendChild(recuadro);
       function marca() {
         const suyo = TEMAS.suyo();
@@ -230,6 +213,6 @@ export function temas() {
     if (pielesDyn) {
       cfg(pielesDyn);
     }
-    aplica();
+    TEMAS.viste();
   } catch (error) {}
 }

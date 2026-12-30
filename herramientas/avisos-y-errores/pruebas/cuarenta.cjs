@@ -80,7 +80,7 @@ const REVISIONES = [
   { que: 'Portada con cuenta', ruta: 'index.html', pantalla: 'laptop', preferencias: { piel: 'nevada' }, nube: { gente: GENTE.slice(0, 2) }, hace: recorrido },
   { que: 'Portada con cuenta, de noche', ruta: 'index.html', pantalla: 'celular', preferencias: { noche: 'si' }, hace: recorrido },
   { que: 'Portada de visita', ruta: 'index.html', pantalla: 'celular chico', visita: true, hace: recorrido },
-  { que: 'Portada de visita', ruta: 'index.html', pantalla: 'pantalla ancha', visita: true, preferencias: { piel: 'nochebuena' }, hace: recorrido },
+  { que: 'Portada de visita', ruta: 'index.html', pantalla: 'pantalla ancha', visita: true, preferencias: { piel: 'nevada' }, hace: recorrido },
   // --- mapas y tierras
   { que: 'Mapa del mundo', ruta: 'mapa.html', pantalla: 'laptop', preferencias: { piel: 'aurora' }, nube: { gente: GENTE }, hace: recorrido },
   { que: 'Centro de Mitopía', ruta: 'isla.html', pantalla: 'celular acostado', hace: recorrido },
