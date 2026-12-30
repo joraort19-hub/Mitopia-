@@ -409,6 +409,25 @@
     n25_trono_almeja: 'asiento realeza mar',
     n25_ballena_de_burbujas: 'vuela mar suave',
     n25_palacio_de_coralina: 'mar realeza luz',
+    n301_pelota_de_colores: 'juega suave rueda',
+    n301_cuerda_de_saltar: 'juega',
+    n301_sonaja_de_semillas: 'musica fiesta juega',
+    n301_las_raices_que_sostienen: 'lee cuento planta',
+    n301_el_faro_que_no_dormia: 'lee cuento luz mar',
+    n301_adonde_va_el_riachuelo: 'lee cuento agua rumbo',
+    n301_nombres_para_las_estrellas: 'lee cuento cielo',
+    n301_unguento_de_miel: 'suave guarda',
+    n301_cataplasma_de_hojas: 'calor suave',
+    n301_vainilla: 'postre cocina',
+    n301_chile_seco: 'cocina calor',
+    n301_barquito_de_vela: 'navega viento mar juega',
+    n301_globos_de_colores: 'vuela viento asiento',
+    n301_patineta_voladora: 'vuela viento juega',
+    n301_cana_fina: 'pesca',
+    n301_farolito_de_fiesta: 'luz fiesta',
+    n301_estrella_de_pinata: 'fiesta juega postre',
+    n301_flor_de_papel: 'fiesta brilla arte',
+    n301_copo_de_fiesta: 'brilla fiesta frio',
   };
 
   // Las demás piezas del catálogo se reconocen por cómo empieza su nombre. El orden importa: gana la primera que encaja.
@@ -493,7 +512,7 @@
   // orquesta.js; una prueba cuida que todos existan). El orden importa: el tambor de setas no suena como los demás.
   const TIMBRES = [
     ['tambor de setas', 'setas'], ['tambor de nube', 'nube'], ['tambor', 'tambor'],
-    ['pandereta|pandero', 'pandereta'], ['maracas', 'maracas'],
+    ['pandereta|pandero', 'pandereta'], ['maracas|sonaja', 'maracas'],
     ['arpa', 'arpa'], ['lira', 'lira'], ['la[uú]d', 'laud'], ['viol[ií]n', 'violin'], ['guitarr[oó]n', 'guitarron'],
     ['flauta', 'flauta'], ['ocarina', 'ocarina'], ['silbato', 'silbato'], ['caracola', 'caracola'], ['cuerno', 'cuerno'], ['trompeta', 'trompeta'],
     ['acorde[oó]n de burbujas|[oó]rgano de burbujas', 'burbujas'], ['acorde[oó]n', 'acordeon'], ['[oó]rgano|organillo', 'organo'],
@@ -570,6 +589,9 @@
     n25_bicicleta_de_pipo: ['tierra'],
     n25_autobus_de_galleta: ['tierra'],
     n25_patines_de_cristal: ['tierra'],
+    n301_barquito_de_vela: ['agua'],
+    n301_globos_de_colores: ['aire'],
+    n301_patineta_voladora: ['aire', 'tierra'],
   };
   const CAMINOS = { aire: 'por aire', agua: 'por agua', tierra: 'sobre ruedas o patines' };
 

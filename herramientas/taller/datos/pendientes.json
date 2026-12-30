@@ -85,26 +85,5 @@
     {"id": "feria-de-medianoche-25", "nombre": "Adornos sueltos", "alias": ["Feria 25 Adornos sueltos"], "lienzo": [2720, 1530]},
     {"id": "feria-de-medianoche-26", "nombre": "Punteros y partículas", "alias": ["Feria 26 Punteros y partículas"], "lienzo": [2720, 1530]},
     {"id": "feria-de-medianoche-27", "nombre": "Telón de cambio", "alias": ["Feria 27 Telón de cambio"], "lienzo": [2720, 1530], "fondo": "lleno"}
-  ]},
-  {"id": "opcionales", "nombre": "Opcionales", "porque": "Lindos de tener, sin prisa. Nada se ve incompleto si no llegan.", "guia": "Paquetes 19 a 22", "lienzo": [1024, 1024], "fondo": "transparente", "piezas": [
-    {"id": "cur-jug-pelota", "nombre": "Pelota de colores", "donde": "Baúl de las mareas"},
-    {"id": "cur-jug-cuerda", "nombre": "Cuerda de saltar", "donde": "Baúl de las mareas"},
-    {"id": "cur-jug-sonaja", "nombre": "Sonaja de semillas", "donde": "Baúl de las mareas"},
-    {"id": "cur-lib-raices", "nombre": "Las raíces que sostienen", "donde": "Baúl de las mareas"},
-    {"id": "cur-lib-faro", "nombre": "El faro que no dormía", "donde": "Baúl de las mareas"},
-    {"id": "cur-lib-rio", "nombre": "Adónde va el riachuelo", "donde": "Baúl de las mareas"},
-    {"id": "cur-lib-estrellas", "nombre": "Nombres para las estrellas", "donde": "Baúl de las mareas"},
-    {"id": "cur-rem-unguento", "nombre": "Ungüento de miel", "donde": "Baúl de las mareas"},
-    {"id": "cur-rem-cataplasma", "nombre": "Cataplasma de hojas", "donde": "Baúl de las mareas"},
-    {"id": "cur-esp-vainilla", "nombre": "Vainilla", "donde": "Baúl de las mareas"},
-    {"id": "cur-esp-chile", "nombre": "Chile seco", "donde": "Baúl de las mareas"},
-    {"id": "cur-tra-barquito", "nombre": "Barquito de vela", "donde": "Baúl de las mareas"},
-    {"id": "cur-tra-globo", "nombre": "Globo de colores", "donde": "Baúl de las mareas"},
-    {"id": "cur-tra-patineta", "nombre": "Patineta voladora", "donde": "Baúl de las mareas"},
-    {"id": "cur-fie-farol", "nombre": "Farolito de fiesta", "donde": "Baúl de las mareas"},
-    {"id": "cur-fie-estrella", "nombre": "Estrella de piñata", "donde": "Baúl de las mareas"},
-    {"id": "cur-fie-flor", "nombre": "Flor de papel", "donde": "Baúl de las mareas"},
-    {"id": "cur-fie-copo", "nombre": "Copo de fiesta", "donde": "Baúl de las mareas"},
-    {"id": "cur-her-cana", "nombre": "Caña fina", "donde": "Baúl de las mareas"}
   ]}
 ]

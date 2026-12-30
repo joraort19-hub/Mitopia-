@@ -21,7 +21,8 @@ from nube_de_pruebas import aplica_reglas, base_nueva  # noqa: E402  (va despué
 from servidor_de_pruebas import Servidor  # noqa: E402
 
 VERSIONES = (                               # y cuántos accesorios deja cada una
-    ('v28.2-coleccion.sql', 510), ('v28.3-coleccion.sql', 755), ('v29.4-coleccion.sql', 761), ('v29.9-coleccion.sql', 894))
+    ('v28.2-coleccion.sql', 510), ('v28.3-coleccion.sql', 755), ('v29.4-coleccion.sql', 761), ('v29.9-coleccion.sql', 894),
+    ('v30.1-coleccion.sql', 913))
 LISTA = re.compile(r'(?<=accs text\[\] := array\[)[^\]]*')
 UN_SEPTIMO = 14.29                          # los accesorios son una de las siete partes de la Gran Colección
 
