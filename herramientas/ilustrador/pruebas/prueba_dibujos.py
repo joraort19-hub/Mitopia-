@@ -15,7 +15,7 @@ from cambios import dato, dibujos
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 SITIO = Sitio(RAIZ)
-DIBUJOS = dato('dibujos')
+DIBUJOS = dibujos.todos()
 SUELTOS = {nombre: receta for nombre, receta in DIBUJOS.items() if 'lado' in receta}
 ESCENAS = {nombre: receta for nombre, receta in DIBUJOS.items() if 'anchos' in receta}
 FUENTES = ('*.html', '*.js', '*.css', 'tesoros/**/*.js', 'tesoros/**/*.css', 'pociones/**/*.js')
@@ -24,10 +24,11 @@ FUENTES = ('*.html', '*.js', '*.css', 'tesoros/**/*.js', 'tesoros/**/*.css', 'po
 class EnElSitio(unittest.TestCase):
     def test_cada_suelto_mide_lo_suyo(self):
         for nombre, receta in SUELTOS.items():
-            with self.subTest(nombre), Image.open(SITIO.ruta(receta['va_a'])) as imagen:
-                self.assertEqual(max(imagen.size), receta['lado'])
-                if receta.get('cuadro'):
-                    self.assertEqual(imagen.width, imagen.height)
+            for archivo, lado in dibujos.archivos_de(receta).items():
+                with self.subTest(nombre, archivo=archivo), Image.open(SITIO.ruta(archivo)) as imagen:
+                    self.assertEqual(max(imagen.size), lado)
+                    if receta.get('cuadro'):
+                        self.assertEqual(imagen.width, imagen.height)
 
     def test_ningun_dibujo_de_fondo_transparente_toca_la_orilla_de_lleno(self):
         """Uno cortado tiene un lado entero pintado; uno completo solo lo roza con sus puntas."""
@@ -88,9 +89,9 @@ class LosPasos(unittest.TestCase):
                 self.assertIn('\ndef %s(px=' % funcion, SITIO.lee('herramientas/ilustrador/dibujos/%s.py' % archivo))
                 self.assertEqual(piezas[nombre.removeprefix('objeto-')]['archivo'], 'objetos/' + nombre.removeprefix('objeto-'))
 
-    def test_se_sabe_donde_esta_en_la_hoja_cada_personaje_que_se_usa(self):
+    def test_se_sabe_de_donde_sale_cada_dibujo_de_jrov_que_se_usa(self):
         usados = {clave for *_, cuales in pinta.DE_JROV.values() for clave in cuales}
-        self.assertEqual(usados - set(pinta.OBJETOS), {clave for clave in dato('personajes') if clave != '_'})
+        self.assertEqual(usados - set(pinta.OBJETOS), {*dato('personajes'), *dato('fichas'), *dato('tal-cual')} - {'_'})
 
     def test_del_original_salen_los_tamanos_del_sitio(self):
         with tempfile.TemporaryDirectory() as arte, tempfile.TemporaryDirectory() as raiz:

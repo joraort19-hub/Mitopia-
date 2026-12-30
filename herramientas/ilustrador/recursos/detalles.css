@@ -46,6 +46,9 @@ html.noche .hoy240 .fiesta240{background:linear-gradient(90deg,#4a2342,transpare
 
 /* La fama: una medalla por nivel. */
 .de-fama{vertical-align:middle;margin:-4px 8px -4px 0}
+.tierra240 p:has(>.de-fama){display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.tierra240 .de-fama{margin:0}
+.tierra240 .de-fama+b{max-width:calc(100% - 66px)}
 
 /* El vínculo, paso a paso. */
 .vin237{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0;padding:0;list-style:none}
@@ -114,6 +117,7 @@ html.noche .hoy240 .fiesta240{background:linear-gradient(90deg,#4a2342,transpare
 .exp237 p img{vertical-align:middle;margin:-4px 8px -4px 0}
 
 @media (max-width:620px){
+  .brillo237{background-size:30px}
   .vin237{grid-template-columns:repeat(3,1fr)}
   .etapas b{padding-right:10px}
   .etapas b img{width:30px;height:30px}

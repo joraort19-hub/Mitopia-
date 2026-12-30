@@ -52,6 +52,16 @@ def _fichas(opciones, carpeta) -> None:
         list(taller.map(_criatura, *zip(*pedidas)))
 
 
+def _tal_cual(opciones, carpeta) -> None:
+    """Lo que ya viene en grande y sin nada que quitarle solo cambia de nombre."""
+    import cv2
+    with open(os.path.join(AQUI, 'datos', 'tal-cual.json'), encoding='utf-8') as archivo:
+        dibujos = {clave: de for clave, de in json.load(archivo).items() if clave != '_'}
+    for clave in opciones.claves or dibujos:
+        cv2.imwrite(os.path.join(carpeta, clave + '.png'), cv2.imread(os.path.join(opciones.tal_cual, dibujos[clave]), cv2.IMREAD_UNCHANGED))
+        print('listo:', clave, flush=True)
+
+
 def main() -> None:
     with open(os.path.join(AQUI, 'datos', 'personajes.json'), encoding='utf-8') as archivo:
         personajes = {clave: senas for clave, senas in json.load(archivo).items() if clave != '_'}
@@ -61,9 +71,12 @@ def main() -> None:
     de.add_argument('--hoja', help='la hoja con los 41 personajes, de 2720 puntos de ancho')
     de.add_argument('--objetos', help='carpeta con los objetos sueltos, en webp sin fondo')
     de.add_argument('--fichas', help='carpeta con las fichas de cada especie, en jpeg')
-    argumentos.add_argument('--modelos', required=True, help='carpeta con los modelos de Real-ESRGAN para ncnn')
+    de.add_argument('--tal-cual', help='la carpeta de JROV, para los dibujos que se usan enteros')
+    argumentos.add_argument('--modelos', help='carpeta con los modelos de Real-ESRGAN para ncnn (los de «--tal-cual» no la piden)')
     argumentos.add_argument('--arte', required=True, help='la carpeta de los originales, la misma de pinta.py')
     opciones = argumentos.parse_args()
+    if not (opciones.modelos or opciones.tal_cual):
+        argumentos.error('falta --modelos')
 
     sys.path.insert(0, os.path.join(AQUI, 'estudio'))
     import cv2
@@ -72,6 +85,8 @@ def main() -> None:
 
     carpeta = os.path.join(opciones.arte, 'originales')
     os.makedirs(carpeta, exist_ok=True)
+    if opciones.tal_cual:
+        return _tal_cual(opciones, carpeta)
     if opciones.fichas:
         return _fichas(opciones, carpeta)
     if opciones.objetos:

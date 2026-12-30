@@ -1,5 +1,9 @@
 {
- "version": "29.9",
+ "version": "30.0",
+ "retratos_nuevos": true,
  "noticias_en_la_portada": 3,
- "al_manifiesto": ["img/duelo/*.webp", "img/mirador/*.webp", "img/cartas/*.webp", "img/clima/*.webp", "img/farolito.webp", "img/secretos/tesoro-*.webp", "img/teatro/trineo/*.webp", "img/talentos/*.webp", "juegos3d/*"]
+ "al_manifiesto": ["img/duelo/*.webp", "img/mirador/*.webp", "img/cartas/*.webp", "img/clima/*.webp", "img/farolito.webp", "img/secretos/tesoro-*.webp", "img/teatro/trineo/*.webp", "img/talentos/*.webp",
+   "img/vinculo/*.webp", "img/fama/*.webp", "img/etapas/*.webp", "img/premios/*.webp", "img/hallazgos/*.webp", "img/viajeros/*.webp", "img/sorpresas/destello.webp",
+   "img/titulos/*.webp", "img/mapa-del-tesoro/*.webp", "img/pasaporte/*.webp", "img/recuerdos/*.webp", "img/expediciones/*.webp", "img/fiestas/*-480.webp", "img/noches/*-640.webp", "img/noches/estrella-fugaz.webp", "img/noches/deseo.webp",
+   "juegos3d/*"]
 }

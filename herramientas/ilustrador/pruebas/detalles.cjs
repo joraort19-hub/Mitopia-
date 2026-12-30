@@ -1,0 +1,112 @@
+// Los dibujos de los detalles del mundo, puestos en su página: que cada uno quede donde le toca, entero y del tamaño que le toca.
+//   node herramientas/ilustrador/pruebas/detalles.cjs [--capturas <carpeta>] [--pantalla computadora|celular]
+const assert = require('node:assert/strict');
+const { enElDia } = require('../../juegos3d/prueba/arnes.cjs');
+const { abre, captura, corre, sinDesborde } = require('../../tesoros/pruebas/escenario.cjs');
+
+const DE_DIA = enElDia('2026-12-31T12:00:00'), DE_NOCHE = enElDia('2027-01-03T21:00:00');   // Año Nuevo y las Cuadrántidas
+const LA_PLACA = { x: [0.305, 0.697], y: [0.329, 0.673] };                                   // de los letreros de las fiestas
+const LARGA = 'Hola… te escribo bajito para contarte un secreto. Fui de paseo a la Ciudad de los Héroes. Ahí alguien me contó que ' +
+  'el Gran Árbol guarda un secreto. Te guardé algo en la mochila. ¡Que te guste! Y vuelve pronto, por favor.';
+
+/** Dónde queda `nodo` dentro de `marco`, en partes del marco: { x0, y0, x1, y1 }. El texto cuenta por sus letras. */
+const dentroDe = (pagina, nodo, marco) => pagina.$$eval(nodo, (nodos, elMarco) => nodos.map((uno) => {
+  const suyo = uno.closest(elMarco).getBoundingClientRect(), letras = document.createRange();
+  letras.selectNodeContents(uno);
+  const caja = uno.querySelector('img') ? uno.getBoundingClientRect() : letras.getBoundingClientRect();
+  return {
+    dice: uno.textContent.slice(0, 30), x0: (caja.left - suyo.left) / suyo.width, x1: (caja.right - suyo.left) / suyo.width,
+    y0: (caja.top - suyo.top) / suyo.height, y1: (caja.bottom - suyo.top) / suyo.height,
+  };
+}), marco);
+
+const cabe = ({ dice, x0, x1, y0, y1 }, { x, y }, donde) =>
+  assert.ok(x0 >= x[0] - 0.005 && x1 <= x[1] + 0.005 && y0 >= y[0] - 0.005 && y1 <= y[1] + 0.005,
+    `${donde}: «${dice}» se sale (${[x0, x1, y0, y1].map((parte) => parte.toFixed(3)).join(', ')})`);
+
+const TODO = { x: [0, 1], y: [0, 1] };
+
+/** Cada fiesta escribe su nombre dentro de la placa de su letrero, también en la tarjeta de su tierra. */
+async function lasFiestas(navegador, pantalla) {
+  const { pagina, errores, cierra } = await abre(navegador, 'mundo.html', pantalla, { antes: DE_DIA });
+  const nombres = await dentroDe(pagina, '.letrero-fiesta b', '.letrero-fiesta');
+  assert.equal(nombres.length, 12, 'las once del calendario y la de hoy');
+  nombres.forEach((nombre) => cabe(nombre, LA_PLACA, 'calendario'));
+  await sinDesborde(pagina, 'mundo');
+  await captura(pagina, `mundo-${pantalla}`);
+  await pagina.goto(new URL('isla.html', pagina.url()).href);
+  await pagina.waitForSelector('.tierra240 .letrero-fiesta b');
+  (await dentroDe(pagina, '.tierra240 .letrero-fiesta b', '.letrero-fiesta')).forEach((nombre) => cabe(nombre, LA_PLACA, 'la tierra'));
+  await cierra();
+  return errores;
+}
+
+/** La carta más larga cabe en cada papel: empieza debajo de su dibujo de arriba y acaba antes que los de abajo. */
+async function lasCartas(navegador, pantalla) {
+  const { pagina, errores, cierra } = await abre(navegador, 'criatura.html', pantalla, {
+    dato: LARGA,
+    prepara: (partida, txt) => {
+      partida.clasico.m237 = { cnt: {}, cad: {}, expD: {}, hz: {}, hist: [], cartas: ['juguetona', 'dormilona', 'glotona', 'valiente', 'timida', 'curiosa']
+        .map((per) => ({ d: '2026-12-20', de: 'Grifito', sp: 'aullo', per, txt, reg: 'com:perlas_de_azucar' })) };
+    },
+  });
+  await pagina.$$eval('.cartas237 details', (cartas) => cartas.forEach((carta) => { carta.open = true; }));
+  const textos = await dentroDe(pagina, '.carta237.en-papel', '.carta237');
+  assert.equal(textos.length, 6, 'cada personalidad tiene su papel');
+  textos.forEach((texto) => cabe(texto, { x: [0.12, 0.88], y: [0.2, 0.83] }, 'carta'));
+  await sinDesborde(pagina, 'criatura');
+  await captura(pagina, `criatura-${pantalla}`);
+  await cierra();
+  return errores;
+}
+
+/** De noche pasa una estrella; el deseo se festeja a su tamaño, dentro del mapa, y esa noche ya no pasa otra. */
+async function laEstrella(navegador, pantalla) {
+  const { pagina, errores, cierra } = await abre(navegador, 'mapa.html', pantalla, { antes: DE_NOCHE });
+  assert.equal(await pagina.locator('.mapa .estrella240 img').count(), 1);
+  await pagina.locator('.estrella240').dispatchEvent('click');
+  await pagina.waitForSelector('.deseo-cumplido img');
+  const { mapa, deseo } = await pagina.evaluate(() => ({ mapa: document.querySelector('.mapa').clientWidth, deseo: document.querySelector('.deseo-cumplido').offsetWidth }));
+  assert.ok(deseo >= 90 && deseo <= 160 && deseo < mapa / 3, `el deseo mide ${deseo} en un mapa de ${mapa}`);
+  await captura(pagina, `deseo-${pantalla}`, { completa: false });
+  await pagina.goto(new URL('mapa.html', pagina.url()).href);
+  assert.equal(await pagina.locator('.estrella240, .deseo-cumplido').count(), 0);
+  await cierra();
+  return errores;
+}
+
+/** Al tocar un brillo, su secreto se asoma dentro del mapa y entra al libro con su dibujo. */
+async function losSecretos(navegador, pantalla) {
+  const { pagina, errores, cierra } = await abre(navegador, 'isla.html', pantalla, { antes: DE_DIA });
+  await pagina.locator('.brillo237').first().dispatchEvent('click');
+  await pagina.waitForSelector('.secreto-hallado img');
+  await pagina.waitForTimeout(900);                   // lo que tarda en asomarse
+  (await dentroDe(pagina, '.secreto-hallado', '.mapa')).forEach((secreto) => cabe(secreto, TODO, 'el secreto'));
+  await captura(pagina, `secreto-${pantalla}`);
+  await pagina.goto(new URL('hallazgos.html', pagina.url()).href);
+  assert.deepEqual(await pagina.evaluate(() => [document.querySelectorAll('.hz237 li').length, document.querySelectorAll('.hz237 li img').length, document.querySelectorAll('.hz237 li.ok').length]), [30, 30, 1]);
+  await sinDesborde(pagina, 'hallazgos');
+  await cierra();
+  return errores;
+}
+
+/** Quien anda de viaje se ve en su tierra, con los pies en el suelo de la escena. */
+async function losViajes(navegador, pantalla) {
+  const { pagina, errores, cierra } = await abre(navegador, 'expediciones.html', pantalla, {
+    antes: DE_DIA,
+    prepara: (partida) => partida.pets.forEach((mitpet, lugar) => {
+      const ahora = new Date('2026-12-31T12:00:00').getTime();
+      mitpet.exp = { tie: ['aurora', 'coralina', 'oasis', 'draco'][lugar % 4], dur: 'viaje', ini: ahora - 3600000, fin: ahora + 3600000, mp: 5000, com: [] };
+    }),
+  });
+  const lejos = await dentroDe(pagina, '.exp-lejos > span', '.exp-lejos');
+  assert.ok(lejos.length > 1);
+  lejos.forEach((mitpet) => cabe(mitpet, TODO, 'expedición'));
+  await sinDesborde(pagina, 'expediciones');
+  await captura(pagina, `expediciones-${pantalla}`);
+  await cierra();
+  return errores;
+}
+
+corre('los detalles del mundo', async (navegador, pantalla) =>
+  (await Promise.all([lasFiestas, lasCartas, laEstrella, losSecretos, losViajes].map((prueba) => prueba(navegador, pantalla)))).flat());
