@@ -137,8 +137,8 @@
  {"id": "papalote-de-la-estrella", "dibujo": "acc:n303_papalote_de_la_estrella", "titulo": "Se atoró en una estrella", "dice": "{mitpet} jaló el hilo y la estrella jaló de vuelta. Van empatados.", "horas": [19, 6]},
  {"id": "tambor-de-carnaval", "dibujo": "acc:n303_tambor_de_carnaval", "titulo": "Se oye un tambor", "dice": "Viene de la otra cuadra. {mitpet} ya agarró el paso y no lo piensa soltar.", "ve": ["orquesta.html", "Ir a la Orquesta"]},
  {"id": "chocolate-para-dos", "dibujo": "acc:n303_taza_de_chocolate", "titulo": "Chocolate para dos", "dice": "{mitpet} le puso moño a la taza y te guardó la mitad con más espuma.", "da": "com:chocolate"},
- {"id": "tema-retazos", "dibujo": "pieles/vista-retazos", "titulo": "Mitopía amaneció de tela", "dice": "Alguien cosió marcos, botones y letreros para todo el portal. Pruébalos.", "ve": ["ajustes.html", "Cambiar de tema"]},
- {"id": "tema-cine", "dibujo": "pieles/vista-cine", "titulo": "¡Noche de estreno!", "dice": "{mitpet} ya apartó asiento. El portal también puede vestirse de cine.", "ve": ["ajustes.html", "Cambiar de tema"]},
- {"id": "tema-maquinitas", "dibujo": "pieles/vista-maquinitas", "titulo": "Una ficha en el suelo", "dice": "Rodó desde las maquinitas. Con ella se prende todo el portal de neón.", "ve": ["ajustes.html", "Cambiar de tema"]},
- {"id": "tema-globos", "dibujo": "pieles/vista-globos", "titulo": "Merienda en las nubes", "dice": "{mitpet} vio pasar una canasta con mantel. El portal también puede subir.", "ve": ["ajustes.html", "Cambiar de tema"]}
+ {"id": "tema-retazos", "dibujo": "temas/retazos/escena", "titulo": "Mitopía amaneció de tela", "dice": "Alguien cosió marcos, botones y letreros para todo el portal. Pruébalos.", "ve": ["ajustes.html", "Cambiar de tema"]},
+ {"id": "tema-cine", "dibujo": "temas/cine/escena", "titulo": "¡Noche de estreno!", "dice": "{mitpet} ya apartó asiento. El portal también puede vestirse de cine.", "ve": ["ajustes.html", "Cambiar de tema"]},
+ {"id": "tema-maquinitas", "dibujo": "temas/maquinitas/escena", "titulo": "Una ficha en el suelo", "dice": "Rodó desde las maquinitas. Con ella se prende todo el portal de neón.", "ve": ["ajustes.html", "Cambiar de tema"]},
+ {"id": "tema-globos", "dibujo": "temas/globos/escena", "titulo": "Merienda en las nubes", "dice": "{mitpet} vio pasar una canasta con mantel. El portal también puede subir.", "ve": ["ajustes.html", "Cambiar de tema"]}
 ]
