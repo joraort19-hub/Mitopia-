@@ -63,10 +63,9 @@
     var uid = null; try { uid = sessionStorage.getItem("mitopia_sesion_tmp") || localStorage.getItem("mitopia_sesion"); } catch (e) { /* sin sesión */ }
     try { return uid && MITOPIA_CLASICA.lee(uid) || null; } catch (e) { return null; }
   }
-  function archivo() { return location.pathname.split("/").pop() || "index.html"; }
   /* lo que esta página cuenta: que alguien la abrió y, si es una tierra o una tienda, cuál */
   function deLaPagina() {
-    var esta = ["pagina:" + archivo().replace(/\.html$/, "")];
+    var esta = ["pagina:" + MITOPIA_HOJA.nombre];
     if (PAGINA.pagina === "isla") return esta.concat("lugar:isla");
     if (PAGINA.pagina === "ciudad") return esta.concat("lugar:" + PAGINA.id);
     return TIENDAS.indexOf(PAGINA.pagina) >= 0 ? esta.concat("tienda:" + PAGINA.pagina) : esta;
@@ -104,7 +103,7 @@
     var ya = []; try { ya = JSON.parse(sessionStorage.getItem("mitopia_fallas")) || []; } catch (x) { /* la primera */ }
     if (estaApagado() || mandados >= 5 || ya.indexOf(mensaje) >= 0) return;
     mandados++; ya.push(mensaje); try { sessionStorage.setItem("mitopia_fallas", JSON.stringify(ya.slice(-20))); } catch (x) { /* se mandará otra vez */ }
-    manda("anota_error", { p_mensaje: (donde || "") + mensaje, p_pagina: archivo(), p_version: String((window.MDAT || {}).ver || "") }).catch(function () { /* sin red no hay a quién decirle */ });
+    manda("anota_error", { p_mensaje: (donde || "") + mensaje, p_pagina: MITOPIA_HOJA.nombre + ".html", p_version: String((window.MDAT || {}).ver || "") }).catch(function () { /* sin red no hay a quién decirle */ });
   }
 
   window.MITOPIA_CONTEOS = { cuenta: cuenta, empieza: empieza, termina: termina };

@@ -22,7 +22,7 @@ import { especieDeHoy } from '../partida/retirados.js';
 
 const LADO = 84;
 const MEDALLAS_A_LA_VISTA = 6;
-const DE_PERFIL = /(?:^|\/)jugadores\.html\?j=([0-9a-f-]{36})(?:$|[&#])/i;
+const DE_PERFIL = /(?:^|\/)plaza\.html\?hoja=jugadores&j=([0-9a-f-]{36})(?:$|[&#])/i;
 const COLUMNAS = 'id,nick,nivel,criatura,criaturas,lema,tarjeta';
 
 /* ------------------------------------------------------------ lo que se comparte */
@@ -188,7 +188,8 @@ export function atiendeLosNombres() {
   document.addEventListener('click', evento => {
     if (evento.defaultPrevented || evento.button || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
     const tocado =
-      evento.target.closest && evento.target.closest('[data-vecino],[data-viajero],a[href*="plaza.html?hoja=jugadores&j="]');
+      evento.target.closest &&
+      evento.target.closest('[data-vecino],[data-viajero],a[href*="plaza.html?hoja=jugadores&j="]');
     if (!tocado || tocado.closest('.viajero')) return; /* desde la tarjeta sí se va al perfil */
     const { vecino, viajero } = tocado.dataset;
     const [, id] = (tocado.matches('a') && DE_PERFIL.exec(tocado.getAttribute('href'))) || [];

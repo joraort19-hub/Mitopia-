@@ -27,8 +27,8 @@
 
   /* La barra de abajo, con encendida la pestaña de esta página. No va en las páginas que el portal le dijo. */
   function ponLaBarra(cuerpo) {
-    var tipo = cuerpo.getAttribute("data-pagina") || "", noVa = marco.barra.noVa || {};
-    if (tipo === noVa.tipo || (noVa.direccion && location.pathname.indexOf(noVa.direccion) >= 0)) return;
+    var tipo = cuerpo.getAttribute("data-pagina") || "";
+    if ([].concat(marco.barra.noVa || []).indexOf(tipo) >= 0) return;
     var barra = document.createElement("nav");
     barra.id = BARRA;
     barra.setAttribute(ADELANTADA, "");

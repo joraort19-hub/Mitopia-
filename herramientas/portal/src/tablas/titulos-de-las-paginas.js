@@ -1,16 +1,8 @@
-/* Cómo se llama cada página: { 'mochila': 'Mochila' }, tal como lo dice su pestaña en el navegador. */
-import { readdirSync, readFileSync } from 'node:fs';
-
-const SITIO = new URL('../../../../', import.meta.url);
-
-function tituloDe(archivo) {
-  const [, titulo] = readFileSync(new URL(archivo, SITIO), 'utf8').match(/<title>(.*?)<\/title>/);
-  return titulo.replace(/ · Mitopía$/, '').replaceAll('&amp;', '&');
-}
-
-const paginas = readdirSync(SITIO).filter(archivo => archivo.endsWith('.html'));
+/* Cómo se llama cada página, por el nombre con que la conocen los conteos: { 'mochila': 'Mochila', 'comedor-sopa': 'Valle de
+   la Sopa' }, tal como lo dice su pestaña en el navegador. */
+import { nombreDe, vistasDelSitio } from '../../vistas.mjs';
 
 export default {
-  ...Object.fromEntries(paginas.map(archivo => [archivo.replace('.html', ''), tituloDe(archivo)])),
+  ...Object.fromEntries(vistasDelSitio().map(({ direccion, titulo }) => [nombreDe(direccion), titulo])),
   index: 'Portada',
 };

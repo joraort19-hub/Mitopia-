@@ -207,9 +207,9 @@
     }).catch(function (e) { ponEstado("error", /duplicate|unique/i.test(e && e.message || "") ? "Ese nombre ya lo usa otra persona en el mundo en línea." : /foreign key/i.test(e && e.message || "") ? "Esta cuenta se borró del mundo en línea. Lo que ves solo está en este dispositivo; para quitarlo también de aquí, ve a Ajustes." : texto(MITOPIA_ESTADO.dicho(e), 120)); return null; });
   }
   function pagina() {
-    var p = (document.body && document.body.dataset.pagina) || (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
+    var p = (document.body && document.body.dataset.pagina) || MITOPIA_HOJA.nombre;
     var t = p === "index" ? "Inicio" : (document.querySelector(".titulo-pag h1") || {}).textContent || document.title.split("·")[0];
-    return { p: texto(p, 40), t: texto(t, 40), u: texto(location.pathname.split("/").pop() || "index.html", 60) };
+    return { p: texto(p, 40), t: texto(t, 40), u: texto(MITOPIA_HOJA.direccion, 60) };
   }
   var conocidos251 = {};
   function conoce251(ids, luego) {
@@ -231,7 +231,7 @@
       Object.keys(st).forEach(function (k) {
         var m = st[k] && st[k][st[k].length - 1]; if (!m || typeof m !== "object") return;
         if (k !== yo.id) { if (!/^[0-9a-f-]{36}$/i.test(k)) return; if (!conocidos251[k]) { if (!(k in conocidos251)) faltan.push(k); return; } }
-        n[k] = { id: k, nick: texto(k === yo.id ? m.nick : conocidos251[k].nick, 20) || "Jugador", nivel: Math.max(1, Math.min(999, +m.nivel || 1)), pet: limpiaPet(m.pet), p: texto(m.p, 40), t: texto(m.t, 40), u: /^[a-z0-9_-]+\.html$/i.test(String(m.u || "").split("?")[0]) ? String(m.u).split("?")[0] : "index.html", yo: k === yo.id };
+        n[k] = { id: k, nick: texto(k === yo.id ? m.nick : conocidos251[k].nick, 20) || "Jugador", nivel: Math.max(1, Math.min(999, +m.nivel || 1)), pet: limpiaPet(m.pet), p: texto(m.p, 40), t: texto(m.t, 40), u: /^[a-z0-9_-]+\.html(\?hoja=[a-z0-9_-]+)?$/i.test(String(m.u || "").split("?")[0]) ? String(m.u).split("?")[0] : "index.html", yo: k === yo.id };
       });
       gente = n; emite("gente", gente); pinta();
       if (faltan.length) conoce251(faltan, alSync);
@@ -399,8 +399,8 @@
   }
   /* minijuegos: el servidor cronometra cada partida y valida el récord */
   function vigilaJuegos() {
-    var m = /^juego-([a-z0-9_-]+)\.html$/.exec(location.pathname.split("/").pop() || ""); if (!m) return;
-    var juego = m[1], sesion = null;
+    if (document.body.dataset.pagina !== "juego") return;
+    var juego = document.body.dataset.id, sesion = null;
     addEventListener("message", function (ev) {
       var d = ev.data || {}, fr = Array.prototype.filter.call(document.querySelectorAll('iframe[src*="modo=juego"], iframe[src*="juegos3d/"]'), function (x) { return x.contentWindow === ev.source; })[0];
       if (!fr) return;
@@ -450,8 +450,7 @@
           if (Array.isArray(x.data.owned)) S.owned = x.data.owned;
           M().anota(S, "premios"); S.last = Date.now(); M().escribe(L.uid, S);
           guarda(metaK(), { v: x.data.version, last: S.last, h: huella(S) });
-          var u = location.pathname.split("/").pop() || "index.html";
-          try { sessionStorage.setItem("mitopia_paso251a", JSON.stringify({ t: Date.now() })); } catch (e) {} location.replace(u + "?aviso=" + encodeURIComponent("¡Recibiste el premio de JROV! Ya está en tu partida."));
+          try { sessionStorage.setItem("mitopia_paso251a", JSON.stringify({ t: Date.now() })); } catch (e) {} location.replace(MITOPIA_HOJA.con("aviso=" + encodeURIComponent("¡Recibiste el premio de JROV! Ya está en tu partida.")));
         }).catch(function () { msg.textContent = "No se pudo conectar. Intenta de nuevo."; b.disabled = l.disabled = false; });
       });
       premioEnFila = true;

@@ -5,7 +5,8 @@ import { test } from 'node:test';
 import { AMBIENTES } from '../../paisaje-sonoro/src/ambientes.js';
 import { PROFUNDIDAD } from '../../paisaje-sonoro/src/partitura.js';
 import { TEMAS } from '../../paisaje-sonoro/src/temas.js';
-import { delSitio, paginasDelSitio, ponLaPagina } from './navegador.mjs';
+import { delSitio, ponLaPagina } from './navegador.mjs';
+import { vistasDelSitio } from '../vistas.mjs';
 
 ponLaPagina();
 const { AMBIENTE_DE_LA_PAGINA, AMBIENTE_DEL_LUGAR, AMBIENTE_DEL_MAPA, paisajeDe } =
@@ -102,14 +103,7 @@ test('todo ambiente que el portal pide existe, y ninguno de los que existen se q
 });
 
 test('las tablas nombran páginas y lugares que están en el sitio, cada uno una sola vez', () => {
-  const paginas = new Set(
-    paginasDelSitio().flatMap(archivo => {
-      const cuerpo = /<body[^>]*data-pagina="([^"]+)"[^>]*>/.exec(delSitio(archivo));
-      if (!cuerpo) return [];
-      const muestra = /data-id="([^"]+)"/.exec(cuerpo[0]);
-      return muestra ? [cuerpo[1], `${cuerpo[1]}:${muestra[1]}`] : [cuerpo[1]];
-    }),
-  );
+  const paginas = new Set(vistasDelSitio().flatMap(({ pagina, id }) => (id ? [pagina, `${pagina}:${id}`] : [pagina])));
   for (const [donde, nombradas] of [
     [paginas, AMBIENTE_DE_LA_PAGINA],
     [new Set(Object.keys(LUGARES)), AMBIENTE_DEL_LUGAR],
@@ -125,12 +119,11 @@ test('las tablas nombran páginas y lugares que están en el sitio, cada uno una
 });
 
 test('los 69 lugares de las tierras tienen ambiente', () => {
+  const vistas = vistasDelSitio();
   for (const [clave, [archivo]] of Object.entries(LUGARES)) {
-    const cuerpo = /<body[^>]*>/.exec(delSitio(archivo))[0],
-      dato = nombre => (new RegExp(`${nombre}="([^"]*)"`).exec(cuerpo) || ['', ''])[1];
-    const pagina = dato('data-pagina');
+    const { pagina, id } = vistas.find(({ direccion }) => direccion === archivo);
     const suena = de(pagina, {
-      muestra: dato('data-id'),
+      muestra: id,
       mapaDe: { isla: 'isla', mapa: 'central' }[pagina] || '',
       lugar: clave,
     });

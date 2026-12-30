@@ -20,7 +20,7 @@
     c.cuerpo.appendChild(formulario); c.cuerpo.appendChild(lista);
     function paginas(puesta) {
       var juegos = u.datos.juegos || {}, tierras = u.datos.tierras || {};
-      var todas = PAGINAS.concat(Object.keys(tierras).map(function (t) { return [t === "isla" ? "isla.html" : "ciudad-" + t + ".html", tierras[t]]; }), Object.keys(juegos).map(function (j) { return ["juego.html?hoja=" + j + "", "Juego: " + juegos[j][0]]; }));
+      var todas = PAGINAS.concat(Object.keys(tierras).map(function (t) { return [t === "isla" ? "isla.html" : "ciudad-" + t + ".html", tierras[t]]; }), Object.keys(juegos).map(function (j) { return ["juego.html?hoja=" + j, "Juego: " + juegos[j][0]]; }));
       if (puesta && !todas.some(function (p) { return p[0] === puesta; })) todas.push([puesta, puesta]);
       return h("select", { "aria-label": "Botón que lleva a" }, todas.map(function (p) { return h("option", { value: p[0], text: p[1], selected: p[0] === puesta }); }));
     }

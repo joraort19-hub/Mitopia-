@@ -40,7 +40,7 @@ test('ningún tipo de página enciende dos pestañas a la vez', () => {
 });
 
 test('la barra no va en las páginas de juego ni al entrar', () => {
-  assert.deepEqual(barraDeAbajoNoVa(), { direccion: 'juego-', tipo: 'entrar' });
+  assert.deepEqual(barraDeAbajoNoVa(), ['juego', 'entrar']);
 });
 
 // ------------------------------------------------------------ «Hoy en Mitopía»

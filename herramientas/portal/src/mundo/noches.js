@@ -4,7 +4,7 @@ import { cuentaId } from '../cuenta/sesion.js';
 import { mundoVivo } from './vivo.js';
 import { estampa } from '../nucleo/dibujos.js';
 import { dosCifras } from '../nucleo/numeros.js';
-import { archivoDeLaPagina, consulta, PAGINA } from '../nucleo/pagina.js';
+import { consulta, enEstaPagina, PAGINA } from '../nucleo/pagina.js';
 import { claveDelDia, DIA } from '../nucleo/tiempo.js';
 import { partida } from '../partida/partida.js';
 
@@ -107,7 +107,7 @@ export function tarjetaDeLaEstrella(mapa) {
     return {
       ...tarjeta,
       dice: `${noche.nombre}. Pide un deseo antes de que se vaya.`,
-      botones: [{ txt: 'Pedir un deseo', cls: 'verde-b', href: `${archivoDeLaPagina()}?accion=estrella240` }],
+      botones: [{ txt: 'Pedir un deseo', cls: 'verde-b', href: enEstaPagina('accion=estrella240') }],
     };
   if (!consulta.has('deseo')) return null;
   return {

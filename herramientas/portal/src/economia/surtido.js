@@ -4,7 +4,7 @@ import { escudo } from '../mundo/tierras.js';
 import { almacen } from '../nucleo/almacen.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
-import { consulta, DATOS, dibujoDeTierra, PAGINA, TIERRAS } from '../nucleo/pagina.js';
+import { consulta, DATOS, dibujoDeTierra, estaPagina, PAGINA, TIERRAS } from '../nucleo/pagina.js';
 import { tieneLaClave } from '../nucleo/tablas.js';
 import { claveDelDia, claveDeTurno } from '../nucleo/tiempo.js';
 import { vacioDibujado } from '../nucleo/vacios.js';
@@ -269,7 +269,7 @@ export function surtidoDe(mundo) {
   /* La dirección que abre una tienda. Las del Centro son su página; las demás se piden por su clave. */
   function direccion(clave) {
     const pagina = tiendas[clave].pagina;
-    return pagina === `${clave}.html` ? pagina : `${pagina}?en=${clave}`;
+    return pagina.endsWith(`hoja=${clave}`) ? pagina : `${pagina}${pagina.includes('?') ? '&' : '?'}en=${clave}`;
   }
   function puestoDe(tierra) {
     return Object.keys(tiendas).filter(clave => tiendas[clave].puesto && tiendas[clave].tierra === tierra)[0] || '';
@@ -305,7 +305,6 @@ export const surtido = (function () {
   const FALTAN_QUE_SE_NOMBRAN = 6;
   const TIENDAS_QUE_SE_NOMBRAN = 2;
   const POCOS = 12; /* con pocos productos la tienda no se parte en estantes: van juntos, cada uno con su giro */
-  const PAGINA_DE_LA_TIENDA = `${(location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '')}.html`;
   function nombreDeTierra(id) {
     const tierra = TIERRAS[id];
     return id === 'isla' ? 'Centro de Mitopía' : Array.isArray(tierra) ? tierra[0] : tierra || id;
@@ -349,7 +348,7 @@ export const surtido = (function () {
   /* ---------- qué tienda es esta página ---------- */
   function abreAqui(clave) {
     const tienda = reglas.tienda(clave || '');
-    return !!tienda && tienda.pagina === PAGINA_DE_LA_TIENDA;
+    return !!tienda && tienda.pagina === estaPagina();
   }
 
   /* El lugar que viste la página manda; sin lugar, la del Centro que lleva el nombre de la página o la única que abre en ella. */
@@ -360,14 +359,14 @@ export const surtido = (function () {
     if (lugar) return '';
     if (PAGINA === 'puesto') return reglas.puestoDe(consulta.get('t')) || reglas.puestoDe('isla');
     if (abreAqui(PAGINA)) return PAGINA;
-    const suyas = reglas.claves().filter(clave => reglas.tienda(clave).pagina === `${PAGINA}.html`);
+    const suyas = reglas.claves().filter(clave => abreAqui(clave));
     return suyas.length === 1 ? suyas[0] : '';
   }
 
   /* Lo que se agrega a una compra para volver a la misma tienda. */
   function regreso() {
     const clave = aqui();
-    return clave && reglas.direccion(clave).indexOf('?') > 0 ? `&en=${clave}` : '';
+    return clave && reglas.direccion(clave).endsWith(`en=${clave}`) ? `en=${clave}` : '';
   }
 
   /* ---------- enlaces ---------- */

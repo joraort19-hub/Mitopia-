@@ -16,7 +16,7 @@ window.MITOPIA_ESTADO = (function () {
   var raiz = document.documentElement;
   var LA_PAGINA_SE_VE = 3200, TARDA_DE_MAS = 8000;      /* milisegundos */
   var REINTENTAR = { texto: "Reintentar" };
-  var EN_EL_MAPA = /(^|\/)mapa\.html$/.test(location.pathname);
+  var EN_EL_MAPA = MITOPIA_HOJA.archivo === "mapa.html";
   var AL_MAPA = EN_EL_MAPA ? { texto: "Ir al inicio", va: "index.html" } : { texto: "Volver al mapa", va: "mapa.html" };
   var SIN_RED = "No se pudo conectar. Revisa tu internet y vuelve a intentarlo.";
   var ESTADOS = {
@@ -34,11 +34,9 @@ window.MITOPIA_ESTADO = (function () {
     },
     cuenta: {
       titulo: "Aquí hace falta tu cuenta", texto: "Entra con tu nombre y contraseña y vuelves a este mismo lugar.",
-      dibujo: "Mono saluda junto a la llave de Mitopía", salidas: [{ texto: "Entrar o crear cuenta", va: "entrar.html?volver=" + estaPagina() }, AL_MAPA]
+      dibujo: "Mono saluda junto a la llave de Mitopía", salidas: [{ texto: "Entrar o crear cuenta", va: "entrar.html?volver=" + encodeURIComponent(MITOPIA_HOJA.direccion) }, AL_MAPA]
     }
   };
-
-  function estaPagina() { return location.pathname.split("/").pop() || "index.html"; }
 
   function hazlo(etiqueta, clase, texto) {
     var elemento = document.createElement(etiqueta);

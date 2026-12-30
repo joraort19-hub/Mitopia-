@@ -140,7 +140,7 @@ export function temas() {
     }
     function pinta() {
       lateral.innerHTML = `<nav class="pl-botones">${BOT.map(cada => {
-        const cumple = location.pathname.split('/').pop() === cada[0];
+        const cumple = MITOPIA_HOJA.direccion === cada[0] || MITOPIA_HOJA.archivo === cada[0];
         return `<a href="${cada[0]}"${cumple ? ' aria-current="page"' : ''}><i class="ic ic-${cada[1]}" aria-hidden="true"></i>${cada[2]}</a>`;
       }).join(
         '',

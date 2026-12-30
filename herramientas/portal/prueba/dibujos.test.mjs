@@ -121,7 +121,11 @@ test('el mapa del tesoro enseña los pedazos que tienes, y los que faltan no', a
   const pedazos = async mapa => {
     const partida = conDeTodo();
     partida.clasico.mapa = mapa;
-    const { ventana } = await abreUnaPagina(t, 'tiendas.html?hoja=curiosidades&en=coralina-baul-de-las-mareas&ver=rec', { partida });
+    const { ventana } = await abreUnaPagina(
+      t,
+      'tiendas.html?hoja=curiosidades&en=coralina-baul-de-las-mareas&ver=rec',
+      { partida },
+    );
     return ventana.document.querySelectorAll('.mapa-tesoro img').length;
   };
   assert.equal(await pedazos(1), 1);

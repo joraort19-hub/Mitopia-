@@ -11,6 +11,8 @@
      archivo               «comedor.html»
      direccion             «comedor.html?hoja=sopa»; la primera hoja se queda con el puro archivo
      con("accion=probar")  esa dirección con algo más: «comedor.html?hoja=sopa&accion=probar»
+     es(direccion)         ¿esa dirección, con lo que además pida, es de esta misma página?
+     nombre                «comedor-sopa», como la conocen los conteos
    Es el primer bloque de pref.js porque los demás preguntan en qué página están.
    Fuente: herramientas/hojas/recursos/hojas.pref.js */
 window.MITOPIA_HOJA = (function () {
@@ -46,6 +48,11 @@ window.MITOPIA_HOJA = (function () {
     clave: clave,
     archivo: archivo,
     direccion: direccion,
+    nombre: direccion.replace("?hoja=", "-").replace(".html", ""),
+    es: function (otra) {
+      var va = new URL(otra, location.href), hoja = va.searchParams.get("hoja") || (hojas[0] ? hojas[0].content : "");
+      return va.origin === location.origin && va.pathname === location.pathname && hoja === clave;
+    },
     con: function (consulta) { return direccion + (direccion.indexOf("?") < 0 ? "?" : "&") + consulta; }
   };
 })();
@@ -69,7 +76,7 @@ window.MITOPIA_ESTADO = (function () {
   var raiz = document.documentElement;
   var LA_PAGINA_SE_VE = 3200, TARDA_DE_MAS = 8000;      /* milisegundos */
   var REINTENTAR = { texto: "Reintentar" };
-  var EN_EL_MAPA = /(^|\/)mapa\.html$/.test(location.pathname);
+  var EN_EL_MAPA = MITOPIA_HOJA.archivo === "mapa.html";
   var AL_MAPA = EN_EL_MAPA ? { texto: "Ir al inicio", va: "index.html" } : { texto: "Volver al mapa", va: "mapa.html" };
   var SIN_RED = "No se pudo conectar. Revisa tu internet y vuelve a intentarlo.";
   var ESTADOS = {
@@ -87,11 +94,9 @@ window.MITOPIA_ESTADO = (function () {
     },
     cuenta: {
       titulo: "Aquí hace falta tu cuenta", texto: "Entra con tu nombre y contraseña y vuelves a este mismo lugar.",
-      dibujo: "Mono saluda junto a la llave de Mitopía", salidas: [{ texto: "Entrar o crear cuenta", va: "entrar.html?volver=" + estaPagina() }, AL_MAPA]
+      dibujo: "Mono saluda junto a la llave de Mitopía", salidas: [{ texto: "Entrar o crear cuenta", va: "entrar.html?volver=" + encodeURIComponent(MITOPIA_HOJA.direccion) }, AL_MAPA]
     }
   };
-
-  function estaPagina() { return location.pathname.split("/").pop() || "index.html"; }
 
   function hazlo(etiqueta, clase, texto) {
     var elemento = document.createElement(etiqueta);
@@ -475,7 +480,7 @@ window.MITOPIA_VOZ = (function () {
 
   try {
     var consulta = new URLSearchParams(location.search);
-    var pagina = location.pathname.split("/").pop() || "index.html";
+    var pagina = MITOPIA_HOJA.direccion;
     var lugar = consulta.get("en") || "";
     if (!lugar) {
       lugar = lugarRecordado(pagina);
@@ -524,8 +529,8 @@ window.MITOPIA_VOZ = (function () {
 
   /* La barra de abajo, con encendida la pestaña de esta página. No va en las páginas que el portal le dijo. */
   function ponLaBarra(cuerpo) {
-    var tipo = cuerpo.getAttribute("data-pagina") || "", noVa = marco.barra.noVa || {};
-    if (tipo === noVa.tipo || (noVa.direccion && location.pathname.indexOf(noVa.direccion) >= 0)) return;
+    var tipo = cuerpo.getAttribute("data-pagina") || "";
+    if ([].concat(marco.barra.noVa || []).indexOf(tipo) >= 0) return;
     var barra = document.createElement("nav");
     barra.id = BARRA;
     barra.setAttribute(ADELANTADA, "");
@@ -588,7 +593,7 @@ window.MITOPIA_VOZ = (function () {
     cerrado: function (que) { var a = lee("apagados"); return Array.isArray(a) && a.indexOf(que) >= 0; },
     /* el mantenimiento que le toca a esta página, o null */
     mantenimiento: function () {
-      var pagina = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
+      var pagina = MITOPIA_HOJA.nombre;
       try { if (sessionStorage.getItem("mitopia_adm") || SIN_MANTENIMIENTO.test(pagina)) return null; } catch (e) { return null; }
       return lee("mantenimiento", SE_FIA_DEL_MANTENIMIENTO);
     },

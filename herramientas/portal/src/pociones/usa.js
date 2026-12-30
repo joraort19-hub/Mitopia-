@@ -3,7 +3,7 @@ import { surtido } from '../economia/surtido.js';
 import { cualMitpet } from '../mitpet/fichas.js';
 import { estaDeViaje } from '../mitpet/expediciones.js';
 import { SE_CONSERVAN } from '../nucleo/direccion.js';
-import { archivoDeLaPagina, consulta, CUAL, PAGINA, TIERRA } from '../nucleo/pagina.js';
+import { consulta, CUAL, PAGINA, TIERRA } from '../nucleo/pagina.js';
 import { claveDelDia, cuantoFalta } from '../nucleo/tiempo.js';
 import { partida } from '../partida/partida.js';
 import { EFECTOS, empiezaElEfecto, OPCIONES } from './efectos.js';
@@ -100,7 +100,7 @@ export function direccionDeLaPocion(id, eleccion, cambia = false) {
   datos.set('poc', id);
   Object.keys(eleccion).forEach(parte => datos.set(parte, eleccion[parte]));
   if (cambia) datos.set('cambia', '1');
-  return `${archivoDeLaPagina()}?${datos}`;
+  return `${MITOPIA_HOJA.archivo}?${datos}`;
 }
 
 /* La acción «pocion»: poc (cuál), i y j (los Mitpets), t (lo demás que se eligió) y cambia=1 si acepta perder la que tenía. */

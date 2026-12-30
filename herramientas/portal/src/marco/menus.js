@@ -281,13 +281,10 @@ function menuCompleto(tira, boton, hayCuenta) {
   });
 }
 
-/* Dónde no va la barra de abajo: en una página de juego (por su dirección), donde el juego ocupa la pantalla, y al
-   entrar o crear la cuenta (por su tipo), donde taparía el formulario al abrirse el teclado. */
+/* En qué páginas (por su `data-pagina`) no va la barra de abajo: en un juego, que ocupa la pantalla, y al entrar o crear la
+   cuenta, donde taparía el formulario al abrirse el teclado. */
 export function barraDeAbajoNoVa() {
-  return {
-    direccion: 'juego-',
-    tipo: 'entrar',
-  };
+  return ['juego', 'entrar'];
 }
 
 /* Pone la barra de abajo en la página. La hoja de estilo solo la muestra en pantallas angostas. Si pref.js ya la
@@ -295,10 +292,9 @@ export function barraDeAbajoNoVa() {
 function barraDeAbajo() {
   const BARRA = 'abajo';
   const ADELANTADA = 'data-adelantada'; /* la marca que le pone pref.js */
-  const noVa = barraDeAbajoNoVa();
   let barra = document.getElementById(BARRA);
   if (barra && !barra.hasAttribute(ADELANTADA)) return;
-  if (location.pathname.indexOf(noVa.direccion) >= 0 || PAGINA === noVa.tipo) {
+  if (barraDeAbajoNoVa().includes(PAGINA)) {
     if (barra) barra.remove();
     return;
   }

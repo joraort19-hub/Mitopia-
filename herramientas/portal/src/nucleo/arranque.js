@@ -22,7 +22,17 @@ import { consultaConAviso, puertaDeAcciones, quedoFuera, vuelveA } from './direc
 import { busca, todos } from './dom.js';
 import { laPaginaFallo } from './errores.js';
 import { intenta } from './intenta.js';
-import { cambiaLaConsulta, conLugar, consulta, cuerpo, DATOS, estampaNueva, PAGINA, TIERRA } from './pagina.js';
+import {
+  cambiaLaConsulta,
+  conLugar,
+  consulta,
+  cuerpo,
+  DATOS,
+  estampaNueva,
+  estaPagina,
+  PAGINA,
+  TIERRA,
+} from './pagina.js';
 import { DE_MANDO, SIN_CUENTA } from '../acciones.js';
 import { EN_TODAS } from '../paginas.js';
 import { existeLaAccion, hazAccion, PAGINAS_SIN_CUENTA, pintaLaPagina } from './registro.js';
@@ -177,7 +187,7 @@ function noEntraSinCuenta() {
   if (cuentaId || PAGINAS_SIN_CUENTA[PAGINA]) {
     return false;
   }
-  location.replace(`entrar.html?volver=${encodeURIComponent(location.pathname.split('/').pop() || 'index.html')}`);
+  location.replace(`entrar.html?volver=${encodeURIComponent(estaPagina())}`);
   return true;
 }
 

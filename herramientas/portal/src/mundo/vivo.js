@@ -23,10 +23,10 @@ import { escena, estampa } from '../nucleo/dibujos.js';
 import { barraDeAvance, busca, caja, escapa, pideCuenta, signo, todos } from '../nucleo/dom.js';
 import { azarDe, huellaFnv } from '../nucleo/numeros.js';
 import {
-  archivoDeLaPagina,
   clavesDeTierras,
   conLugar,
   cuerpo,
+  enEstaPagina,
   PAGINA,
   paginaDeTierra,
   TIERRA,
@@ -94,7 +94,7 @@ export function tarjetaDelViajero(mapa) {
     dibujo: estampaDelViajero(viajero, 104),
     titulo: `${nombre}, ${oficio}`,
     dice: 'Viene de viaje, solo por hoy, y trae un regalo para quien lo salude.',
-    botones: [{ txt: 'Saludar', cls: 'verde-b', href: `${archivoDeLaPagina()}?accion=visita240&k=${mapa}` }],
+    botones: [{ txt: 'Saludar', cls: 'verde-b', href: enEstaPagina(`accion=visita240&k=${mapa}`) }],
   };
 }
 

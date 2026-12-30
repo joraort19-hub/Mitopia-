@@ -6,6 +6,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { JSDOM, requestInterceptor, VirtualConsole } from 'jsdom';
 import { arma } from '../build.mjs';
+import { vistasDelSitio } from '../vistas.mjs';
 import { PARTES } from '../src/partida/almacen.js';
 
 const SITIO = new URL('../../../', import.meta.url);
@@ -13,7 +14,9 @@ export const LUGAR = 'https://mitopia.test/';
 const CUENTA = 'cuenta-de-prueba';
 
 export const delSitio = archivo => readFileSync(new URL(archivo, SITIO), 'utf8');
-export const paginasDelSitio = () => readdirSync(SITIO).filter(archivo => archivo.endsWith('.html'));
+export const archivosDelSitio = () => readdirSync(SITIO).filter(archivo => archivo.endsWith('.html'));
+/* Las direcciones que se pueden abrir: las páginas solas y cada hoja de las que se juntaron. */
+export const paginasDelSitio = () => vistasDelSitio().map(({ direccion }) => direccion);
 /* Las tablas del sitio: datos.<huella>.js y luego datos-obj.<huella>.js, que les suma el catálogo de objetos. */
 const lasTablas = () =>
   [/^datos\.[0-9a-f]+\.js$/, /^datos-obj\.[0-9a-f]+\.js$/].map(patron =>

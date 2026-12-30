@@ -8,6 +8,8 @@
      archivo               «comedor.html»
      direccion             «comedor.html?hoja=sopa»; la primera hoja se queda con el puro archivo
      con("accion=probar")  esa dirección con algo más: «comedor.html?hoja=sopa&accion=probar»
+     es(direccion)         ¿esa dirección, con lo que además pida, es de esta misma página?
+     nombre                «comedor-sopa», como la conocen los conteos
    Es el primer bloque de pref.js porque los demás preguntan en qué página están.
    Fuente: herramientas/hojas/recursos/hojas.pref.js */
 window.MITOPIA_HOJA = (function () {
@@ -43,6 +45,11 @@ window.MITOPIA_HOJA = (function () {
     clave: clave,
     archivo: archivo,
     direccion: direccion,
+    nombre: direccion.replace("?hoja=", "-").replace(".html", ""),
+    es: function (otra) {
+      var va = new URL(otra, location.href), hoja = va.searchParams.get("hoja") || (hojas[0] ? hojas[0].content : "");
+      return va.origin === location.origin && va.pathname === location.pathname && hoja === clave;
+    },
     con: function (consulta) { return direccion + (direccion.indexOf("?") < 0 ? "?" : "&") + consulta; }
   };
 })();

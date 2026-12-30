@@ -120,7 +120,13 @@
       "juego.html?hoja=coro",
       "Oír el coro"
     ],
-    ["claro", "Agua clara hasta el fondo", "Los peces se ven pasar desde la orilla.", "juego.html?hoja=nado", "Ir a nadar"],
+    [
+      "claro",
+      "Agua clara hasta el fondo",
+      "Los peces se ven pasar desde la orilla.",
+      "juego.html?hoja=nado",
+      "Ir a nadar"
+    ],
     [
       "corriente",
       "Corriente suave",

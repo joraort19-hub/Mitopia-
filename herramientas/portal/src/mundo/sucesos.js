@@ -7,7 +7,7 @@ import { enUnRato } from '../nucleo/arranque.js';
 import { rincon, tiempoDeLectura } from '../nucleo/avisos.js';
 import { escapa } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
-import { archivoDeLaPagina, DATOS, lugarDeHoy, PAGINA, TIERRA, TIERRAS } from '../nucleo/pagina.js';
+import { DATOS, lugarDeHoy, PAGINA, TIERRA, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { da, icono } from '../partida/objetos.js';
 import { guardaLaPartida, mitpetActivo, partida } from '../partida/partida.js';
@@ -64,7 +64,7 @@ function recoge(regalo) {
 export function puertaDeLosSucesos() {
   const mitpet = cuentaId ? mitpetActivo() : null;
   return {
-    direccion: archivoDeLaPagina() + location.search,
+    direccion: MITOPIA_HOJA.archivo + location.search,
     tierra: tierraDeAqui(),
     conCuenta: Boolean(cuentaId),
     mitpet: mitpet ? mitpet.name : '',

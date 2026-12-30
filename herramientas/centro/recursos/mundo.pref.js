@@ -27,7 +27,7 @@
     cerrado: function (que) { var a = lee("apagados"); return Array.isArray(a) && a.indexOf(que) >= 0; },
     /* el mantenimiento que le toca a esta página, o null */
     mantenimiento: function () {
-      var pagina = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
+      var pagina = MITOPIA_HOJA.nombre;
       try { if (sessionStorage.getItem("mitopia_adm") || SIN_MANTENIMIENTO.test(pagina)) return null; } catch (e) { return null; }
       return lee("mantenimiento", SE_FIA_DEL_MANTENIMIENTO);
     },

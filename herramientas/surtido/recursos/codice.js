@@ -367,7 +367,7 @@
 
     function quienLoVende(tipo, id) {
       const venden = surtido.donde(tipo, id), platillo = tipo === 'com' && portal.platillo(id);
-      if (platillo) return `<p>No se vende: se gana. Sale al tomar tu pedazo del platillo gigante, uno al día.</p>${boton(`${platillo.clave}.html`, platillo.nombre, 'verde-b')}`;
+      if (platillo) return `<p>No se vende: se gana. Sale al tomar tu pedazo del platillo gigante, uno al día.</p>${boton(`comedor.html?hoja=${platillo.clave}`, platillo.nombre, 'verde-b')}`;
       if (!venden.length) {
         return `<p>No se vende: se gana. Sale en la Rueda de la suerte, en los cofres y en el Gran Tablero.</p>
           <p class="fila">${boton('rueda.html', 'Rueda de la suerte')}${boton('juego.html?hoja=tablero', 'Gran Tablero')}</p>`;

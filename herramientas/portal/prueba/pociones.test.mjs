@@ -379,7 +379,8 @@ test('los posos del caldero abonan el Jardín', async t => {
 
 test('la segunda rebanada se puede tomar', async t => {
   const pide = async estado =>
-    Object.values((await abre(t, 'comedor.html?hoja=omelette&accion=platillo&p=omelette', estado)).partida.inv || {}).length;
+    Object.values((await abre(t, 'comedor.html?hoja=omelette&accion=platillo&p=omelette', estado)).partida.inv || {})
+      .length;
   const comido = { platosDia: { [HOY]: { omelette: 1 } } };
   assert.equal(await pide({ clasico: comido }), 0);
   const { clasico } = await hace(t, 'rebanada', { con: '&t=omelette', clasico: comido });
@@ -422,7 +423,10 @@ test('las Diarias piden descubrir una poción y, con tres recetas de ayer, atend
   assert.match(renglon(nueva.ventana, 'pociones.html').join(), /Descubrir una poción.*sabes hacer 1; con 3/s);
   const abierta = { recetas: TRES, consulta: { d: HOY, l: [{ f: 'a', p: [], ok: 1 }] } };
   const conFila = await abre(t, 'diarias.html', { clasico: { pociones: abierta } });
-  assert.match(renglon(conFila.ventana, 'pociones.html?hoja=consulta').join(), /Consulta de Doña Ruda.*1\/3 vecinos atendidos/s);
+  assert.match(
+    renglon(conFila.ventana, 'pociones.html?hoja=consulta').join(),
+    /Consulta de Doña Ruda.*1\/3 vecinos atendidos/s,
+  );
   assert.equal(cuentaDe(nueva.ventana), cuentaDe(conFila.ventana));
 });
 

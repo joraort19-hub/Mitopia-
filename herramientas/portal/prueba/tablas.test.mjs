@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { delSitio, paginasDelSitio, ponLaPagina } from './navegador.mjs';
+import { archivosDelSitio, delSitio, ponLaPagina } from './navegador.mjs';
+import { vistasDelSitio } from '../vistas.mjs';
 
 ponLaPagina();
 const { ACCIONES, DE_MANDO, SIN_CUENTA } = await import('../src/acciones.js');
@@ -13,8 +14,8 @@ const FUENTE = new URL('../src/', import.meta.url);
 const delSrc = readdirSync(FUENTE, { recursive: true })
   .filter(archivo => archivo.endsWith('.js'))
   .map(archivo => ({ archivo, texto: readFileSync(new URL(archivo, FUENTE), 'utf8') }));
-const delHtml = paginasDelSitio().map(archivo => ({ archivo, texto: delSitio(archivo) }));
-const TIPOS = new Set(delHtml.flatMap(({ texto }) => /<body[^>]*data-pagina="([^"]+)"/.exec(texto)?.[1] ?? []));
+const delHtml = archivosDelSitio().map(archivo => ({ archivo, texto: delSitio(archivo) }));
+const TIPOS = new Set(vistasDelSitio().map(({ pagina }) => pagina));
 
 test('cada página de la tabla está en el sitio', () => {
   assert.deepEqual(

@@ -79,7 +79,9 @@ export function discos(paisaje) {
     muestraLosAvisos();
   }
   function queFalta(disco) {
-    const enlaces = disco.faltan.map(juego => `<a href="juego.html?hoja=${juego}">${escapa(DATOS.juegos[juego][0])}</a>`);
+    const enlaces = disco.faltan.map(
+      juego => `<a href="juego.html?hoja=${juego}">${escapa(DATOS.juegos[juego][0])}</a>`,
+    );
     return `Juega ${enlaces.length > 1 ? `${enlaces.slice(0, -1).join(', ')} y ` : ''}${enlaces[enlaces.length - 1]}.`;
   }
 

@@ -105,7 +105,7 @@ export function pintaBuscar() {
         });
         renglon('Comidas', mitpet.com, clave => {
           const objeto = DATOS.com[clave];
-          return `<tr><td class="c">${icono('com', clave, 40)}</td><td><b><a href="${surtido.ficha('com', clave)}">${escapa(objeto[0])}</a></b></td><td class="n">${miles(objeto[5])} MP</td><td>${DATOS.platoDe && DATOS.platoDe[clave] ? `<a href="${DATOS.platoDe[clave]}.html">${escapa(DATOS.platos[DATOS.platoDe[clave]][0])}</a> · ${RAREZAS[pedazoDe(clave).tier]}` : surtido.enlaces('com', clave) || 'Premio especial'}</td></tr>`;
+          return `<tr><td class="c">${icono('com', clave, 40)}</td><td><b><a href="${surtido.ficha('com', clave)}">${escapa(objeto[0])}</a></b></td><td class="n">${miles(objeto[5])} MP</td><td>${DATOS.platoDe && DATOS.platoDe[clave] ? `<a href="comedor.html?hoja=${DATOS.platoDe[clave]}">${escapa(DATOS.platos[DATOS.platoDe[clave]][0])}</a> · ${RAREZAS[pedazoDe(clave).tier]}` : surtido.enlaces('com', clave) || 'Premio especial'}</td></tr>`;
         });
         renglon('Pinceles', mitpet.pin, id => {
           const objeto = DATOS.pin[id];

@@ -63,9 +63,7 @@ export function preparaLaSiguiente() {
           return;
         }
         const perf = almacen.get('mitopia_perf', {}) || {};
-        const texto = (location.pathname.split('/').pop() || 'index.html')
-          .replace(/-(\d+|[a-z]+-\d+)\.html$/, '-*.html')
-          .replace(/^(region|juego)-.*$/, '$1-*.html');
+        const texto = MITOPIA_HOJA.archivo;
         const lista = perf[texto] || [0, 0, 0];
         lista[0]++;
         lista[1] += navegacion.loadEventEnd;
@@ -327,7 +325,7 @@ function paginasAlInstante() {
   const ANCHO_DE_ILUSTRACION = 300; /* px: de ahí para arriba es una ilustración, no un icono */
   const PEDIDA = 1;
   const COMPLETA = 2; /* hasta dónde se preparó una página: solo ella, o también lo que trae */
-  const preparadas = {}; /* dirección de la página → PEDIDA | COMPLETA */
+  const preparadas = {}; /* dirección de la página y su hoja → PEDIDA | COMPLETA */
   const vistos = new WeakSet(); /* enlaces por los que ya pasó el ratón o el teclado */
 
   function conAhorro() {
@@ -341,14 +339,15 @@ function paginasAlInstante() {
     });
   }
 
-  /* De la página que llegó, sus hojas de estilo y sus primeras ilustraciones. */
-  function adelanta(html) {
+  /* De la página que llegó, sus hojas de estilo y sus primeras ilustraciones: las de la hoja que se pidió, si tiene hojas. */
+  function adelanta(html, hoja) {
     const pagina = new DOMParser().parseFromString(html, 'text/html');
+    const suya = busca(`template[data-hoja="${hoja}"]`, pagina) || busca('template[data-hoja]', pagina);
     todos('link[rel="stylesheet"][href]', pagina).forEach(hoja => {
       if (!busca(`link[rel="stylesheet"][href="${hoja.getAttribute('href')}"]`))
         trae(hoja.getAttribute('href')).catch(() => {});
     });
-    todos('main img[src]', pagina)
+    todos('img[src]', suya ? suya.content : busca('main', pagina))
       .filter(
         imagen => imagen.getAttribute('loading') !== 'lazy' && +imagen.getAttribute('width') >= ANCHO_DE_ILUSTRACION,
       )
@@ -365,13 +364,15 @@ function paginasAlInstante() {
      el botón ya abajo (`completa`) se piden también sus hojas de estilo y sus primeras ilustraciones. */
   function prepara(direccion, completa) {
     const pagina = paginaPorPreparar(direccion, location.href);
+    const hoja = new URL(direccion, location.href).searchParams.get('hoja') || '';
+    const cual = `${pagina}#${hoja}`;
     const hasta = completa ? COMPLETA : PEDIDA;
-    if (!pagina || preparadas[pagina] >= hasta || conAhorro()) return;
-    preparadas[pagina] = hasta;
+    if (!pagina || preparadas[cual] >= hasta || conAhorro()) return;
+    preparadas[cual] = hasta;
     trae(pagina)
       .then(respuesta => (completa && respuesta.ok ? respuesta.text() : ''))
       .then(html => {
-        if (html) adelanta(html);
+        if (html) adelanta(html, hoja);
       })
       .catch(() => {
         /* sin red: la página abrirá de su copia guardada, como siempre */

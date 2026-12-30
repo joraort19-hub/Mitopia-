@@ -50,7 +50,13 @@ export function albumesDeLaColeccion() {
     ['Especies adoptadas', 'huella', esp.filter(clave => tabla[clave]).length, esp.length, 'adoptar.html'],
     ['Secretos de los mapas', 'lupa', Object.keys(m237.hz || {}).length, 30, 'cuaderno.html?hoja=hallazgos'],
     ['Fama en las tierras', 'estrella', famaPts, clavesDeTierras().length * 4, 'mundo.html'],
-    ['Misterio del Gran Árbol', 'arbol', capitulosResueltos() + (mundo.mis.fin ? 1 : 0), 5, 'cuaderno.html?hoja=misterio'],
+    [
+      'Misterio del Gran Árbol',
+      'arbol',
+      capitulosResueltos() + (mundo.mis.fin ? 1 : 0),
+      5,
+      'cuaderno.html?hoja=misterio',
+    ],
   ];
 }
 

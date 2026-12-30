@@ -307,7 +307,13 @@ export function tarjetaDelCapitan(mapa) {
     dibujo: estampa('puestos/coralina', 96),
     titulo: 'El baúl del Capitán Ancla',
     dice: 'Vino de Ciudad Coralina con sus curiosidades. Se queda solo el fin de semana.',
-    botones: [{ txt: 'Ver las curiosidades', cls: 'azul', href: 'tiendas.html?hoja=curiosidades&en=coralina-baul-de-las-mareas' }],
+    botones: [
+      {
+        txt: 'Ver las curiosidades',
+        cls: 'azul',
+        href: 'tiendas.html?hoja=curiosidades&en=coralina-baul-de-las-mareas',
+      },
+    ],
   };
 }
 

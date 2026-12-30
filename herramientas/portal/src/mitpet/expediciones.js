@@ -9,7 +9,7 @@ import { avisaJunto } from '../nucleo/avisos.js';
 import { escena, estampa } from '../nucleo/dibujos.js';
 import { barraDeAvance, busca, escapa, pideCuenta, signo, todos } from '../nucleo/dom.js';
 import { acota, azarDe, miles } from '../nucleo/numeros.js';
-import { conLugar, DATOS, TIERRAS } from '../nucleo/pagina.js';
+import { conLugar, DATOS, estaPagina, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia, cuantoFalta, HORA, MINUTO } from '../nucleo/tiempo.js';
 import { comidasDeTienda, guardaEnLaMochila, regalaObjetoDeColeccion } from '../partida/objetos.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
@@ -314,7 +314,7 @@ function cuentasAtras() {
     if (fin && fin === els.length) {
       clearInterval(reloj);
       setTimeout(() => {
-        location.replace(location.pathname);
+        location.replace(estaPagina());
       }, 1500);
     }
   }

@@ -11,7 +11,7 @@ import { archivoDe, marcaElPase } from '../nucleo/direccion.js';
 import { lanzaConfeti } from '../nucleo/confeti.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { azarDe, enteroAlAzar, miles, unoDe } from '../nucleo/numeros.js';
-import { consulta, CUAL, DATOS, nombresDeTierras, sinMovimiento } from '../nucleo/pagina.js';
+import { consulta, CUAL, DATOS, enEstaPagina, nombresDeTierras, sinMovimiento } from '../nucleo/pagina.js';
 import { claveDelDia, MES } from '../nucleo/tiempo.js';
 import { vacioDibujado } from '../nucleo/vacios.js';
 import {
@@ -338,7 +338,7 @@ export function pintaPlatillo() {
         return `<div class="tarjeta de-objeto${plato ? '' : ' silueta'}">${pieza('com', cada[0])}<b>${plato ? escapa(DATOS.com[cada[0]][0]) : '???'}</b><span class="rz rz${cada[1]}">${RAREZAS[cada[1]]}</span><small>${plato ? `Encontrado × ${plato}` : 'Sin encontrar'}</small></div>`;
       })
       .join('');
-    platilloDyn.innerHTML = `<p class="centro">${cuentaId ? (mordidas ? '<b>Ya tomaste tu pedazo de hoy.</b> Vuelve mañana por otro.' : `<a class="btn grande verde-b" href="${CUAL}.html?accion=platillo&p=${CUAL}">Tomar un pedazo al azar</a>`) : '<a href="entrar.html">Entra</a> para tomar tu pedazo.'}</p><div class="caja"><h2>Colección de pedazos (${cuenta} de ${plato[1].length})</h2><div class="in"><div class="tarjetas">${texto}</div><p class="centro nota">Los pedazos más raros alimentan más y valen más en tu tienda. <a href="comedor.html">Ver las probabilidades</a>.</p></div></div>`;
+    platilloDyn.innerHTML = `<p class="centro">${cuentaId ? (mordidas ? '<b>Ya tomaste tu pedazo de hoy.</b> Vuelve mañana por otro.' : `<a class="btn grande verde-b" href="${enEstaPagina(`accion=platillo&p=${CUAL}`)}">Tomar un pedazo al azar</a>`) : '<a href="entrar.html">Entra</a> para tomar tu pedazo.'}</p><div class="caja"><h2>Colección de pedazos (${cuenta} de ${plato[1].length})</h2><div class="in"><div class="tarjetas">${texto}</div><p class="centro nota">Los pedazos más raros alimentan más y valen más en tu tienda. <a href="comedor.html">Ver las probabilidades</a>.</p></div></div>`;
   }
 }
 
