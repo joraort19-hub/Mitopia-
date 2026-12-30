@@ -3556,6 +3556,11 @@ html.noche .hoy240 .fiesta240{background:linear-gradient(90deg,#4a2342,transpare
 .exp-lejos>span{position:absolute;width:31%;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 3px #0005)}
 .exp-lejos>span>*{display:block;width:100%!important;height:auto!important}
 .exp237 p img{vertical-align:middle;margin:-4px 8px -4px 0}
+/* El retrato de quien firma la noticia no siempre es cuadrado (Kipo, Rulito…): cabe entero, sin estirarse. */
+.noticia-cab>img{object-fit:contain}
+
+/* Los pedestales son más altos que anchos: en la lista de premios de la Gran Colección se ven completos. */
+.cp240 li>img{object-fit:contain}
 
 @media (max-width:620px){
   .vin237{grid-template-columns:repeat(3,1fr)}
