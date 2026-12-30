@@ -11,6 +11,13 @@ const PORQUE = {
     'Los trueques y los retos abren cuando haya más gente en Mitopía. Así, cuando propongas algo, habrá quien te conteste.',
 };
 
+/** Sin cuenta o sin conexión no se sabe si tienes algo a medias: si está en pausa, se dice eso antes que pedir que te conectes. */
+export function ponLaPausa(hueco, que) {
+  if (estaAbierto(que)) return false;
+  hueco.innerHTML = enPausa(que);
+  return true;
+}
+
 /** El recuadro de lo que está en pausa. */
 export function enPausa(que) {
   return vacioDibujado(

@@ -2,10 +2,11 @@
 import { barraDeAvance, escapa, signo } from './dom.js';
 import { miles } from './numeros.js';
 
-/* Lo que dice el avance: «3 de 36», «12» si no hay total, o que todavía no llega. */
+/* Lo que dice el avance: «3 de 36», «12» o «Ninguna todavía» si no hay total, o que apenas se está cargando. */
 function cuantoLleva(van, total) {
   if (van == null) return 'cargando…';
-  return total ? `${miles(van)} de ${miles(total)}` : miles(van);
+  if (total) return `${miles(van)} de ${miles(total)}`;
+  return van ? miles(van) : 'Ninguna todavía';
 }
 
 /** Una ficha: { nombre, icono, van, total, pagina, dice }. `van` nulo es «cargando»; sin `total` no lleva barra. */

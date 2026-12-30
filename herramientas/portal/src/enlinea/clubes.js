@@ -1,7 +1,7 @@
 /* Los clubes del barrio: buscarlos, entrar, salir y su página. */
 import { cuentaId } from '../cuenta/sesion.js';
 import { chatDelClub } from './chat.js';
-import { enPausa, estaAbierto } from './en-pausa.js';
+import { enPausa, estaAbierto, ponLaPausa } from './en-pausa.js';
 import { aplicaLoDelServidor, conectaConLaNube, enPalabras, llamaAlServidor, subeLaPartida } from './nube.js';
 import { avisoDeLaPagina } from '../nucleo/avisos.js';
 import { barraDeAvance, busca, caja, escapa, pideCuenta, signo } from '../nucleo/dom.js';
@@ -23,7 +23,8 @@ export function pintaClubes() {
     return;
   }
   if (!cuentaId) {
-    return pideCuenta(clubesDyn, 'los clubes');
+    if (!ponLaPausa(clubesDyn, 'clubes')) pideCuenta(clubesDyn, 'los clubes');
+    return;
   }
   MITOPIA_ESTADO.pon(clubesDyn, 'espera', {
     alReintentar: pintaClubes,
@@ -37,6 +38,7 @@ export function pintaClubes() {
   }
   conectaConLaNube().then(ctx => {
     if (!ctx) {
+      if (ponLaPausa(clubesDyn, 'clubes')) return;
       MITOPIA_ESTADO.sinMundo(clubesDyn, {
         para: 'entrar a los clubes, que se juegan con otras personas',
         alReintentar: pintaClubes,

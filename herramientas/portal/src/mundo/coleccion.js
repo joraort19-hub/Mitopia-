@@ -210,7 +210,7 @@ export function pintaAlbum() {
     const cobrado = mundo.col[indice];
     const puede = porCientoDe(albumesDeLaColeccion()) >= pide;
     const boton = `<a class="btn verde-b" href="album.html?accion=coleccion240&n=${indice}">Cobrar</a>`;
-    return `<li class="${cobrado ? 'ok' : puede ? 'listo' : ''}">${estampa(`premios/pedestal-${nivel}`, 56)}<b>Nivel ${nivel}</b> · ${pide} % · ${miles(monto)} MP${indice === 0 ? ' y tu estatua en la Plaza' : ''} ${cobrado ? '<span class="ok240">Cobrado</span>' : puede ? boton : ''}</li>`;
+    return `<li class="${cobrado ? 'ok' : puede ? 'listo' : ''}">${estampa(`premios/pedestal-${nivel}`, 56)}<span><b>Nivel ${nivel}</b> · ${pide} % · ${miles(monto)} MP${indice === 0 ? ' y tu estatua en la Plaza' : ''}</span> ${cobrado ? '<span class="ok240">Cobrado</span>' : puede ? boton : ''}</li>`;
   }
   function pinta() {
     if (!DATOS.acc && intentos++ < 40) setTimeout(pinta, 250);

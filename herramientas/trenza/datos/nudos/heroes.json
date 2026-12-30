@@ -20,7 +20,7 @@
   "preguntas": [["¿Quién dejó algo listo sesenta años antes de que hiciera falta?", "engrane"], ["¿Quién supo que ahí arriba había alguien, por cómo temblaba la luz?", "chispa"], ["¿Quién se dio cuenta desde la tarde?", "raiz"]],
   "manos": ["Alguien", "Por la mañana estaban los once barcos, amarrados uno con otro. En el Faro no había nadie. La manivela seguía tibia. La ciudad lleva años buscando a quién hacerle la estatua: preguntan por los más fuertes, los más altos, los que salen en los poemas. Han buscado en todos lados menos cerca del suelo. Los nudos de la cuerda están hechos con mucho cuidado, con la lengua de fuera, se nota."],
   "ley": "La Raíz se junta, el Engrane espera sesenta años y la Chispa es no soltar. Con eso llegan once barcos.",
-  "secreto": "Canelo sí sabe quién fue: le olió las manos, a hierro y a aceituna. Por eso va todos los días al muelle. No espera a su dueño. Cuida que nadie moleste a cierta persona que pasa muy de prisa a la hora de la cena. En el Álbum de secretos de esta ciudad se puede averiguar lo demás. Prométele a Canelo que vas a hablar bajito.",
+  "secreto": "Canelo sí sabe quién fue: le olió las manos, a hierro y a aceituna. Por eso va todos los días al muelle. No espera a su dueño. Cuida que nadie moleste a cierta persona que pasa muy de prisa a la hora de la cena. En el Libro de secretos de esta ciudad se puede averiguar lo demás. Prométele a Canelo que vas a hablar bajito.",
   "cabo": ["segundo-lugar", "Desde esa noche la ciudad empezó a dudar de cómo escogía a sus héroes."]},
 
  {"id": "segundo-lugar", "titulo": "El torneo que ganó el segundo lugar", "tramo": 5, "cuando": "Los últimos juegos del Coliseo",

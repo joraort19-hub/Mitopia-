@@ -466,7 +466,7 @@ window.MITOPIA_VOZ = (function () {
    Va en pref.js porque se decide antes de que la página se pinte. Fuente: herramientas/paquetes/recursos/lugares.pide.js */
 (function () {
   var POSTAL_DE_LA_ACCION = {"isla.html":{"manantial":"isla-rio","playa":"isla-orilla-del-rio"}};      /* { página: { acción: lugar } } */
-  var LUGAR_DE_LA_PAGINA = {"tiendas.html?hoja=curiosidades":"coralina-baul-de-las-mareas"};   /* { página: el lugar donde está siempre, aunque no se pida } */
+  var LUGAR_DE_LA_PAGINA = {"tiendas.html?hoja=curiosidades":"coralina-baul-de-las-mareas","tiendas.html?hoja=ambulante":"aurora-carrito-de-la-suerte"};   /* { página: el lugar donde está siempre, aunque no se pida } */
   var PAGINAS_SIN_LUGARES = ["buscar.html"];   /* ahí «en» es un filtro de la búsqueda */
   var CLAVE_VALIDA = /^[a-z0-9-]{3,48}$/;
   var MEMORIA = "mitopia_lugar";               /* la escribe lugares.js */

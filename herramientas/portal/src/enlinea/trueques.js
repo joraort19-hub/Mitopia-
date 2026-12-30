@@ -1,5 +1,5 @@
 /* Trueques entre jugadores y retos de puntos. */
-import { enPausa, estaAbierto } from './en-pausa.js';
+import { enPausa, estaAbierto, ponLaPausa } from './en-pausa.js';
 import { refrescaLaFamilia } from './familia.js';
 import { aplicaLoDelServidor, conectaConLaNube, enPalabras, llamaAlServidor, subeLaPartida } from './nube.js';
 import { NOMBRES_DE_JUEGOS } from './torneo.js';
@@ -71,6 +71,7 @@ export function pintaTrueques() {
   });
   conectaConLaNube().then(ctx => {
     if (!ctx) {
+      if (!estaAbierto('retos') && ponLaPausa(truequesDyn, 'trueques')) return;
       MITOPIA_ESTADO.sinMundo(truequesDyn, {
         para: 'intercambiar con otras personas',
         alReintentar: pintaTrueques,

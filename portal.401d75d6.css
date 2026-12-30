@@ -3696,7 +3696,8 @@ html.quieto .tz-ganado{animation:none}
 html:not([data-temporada~="adviento"]) [data-cuando="adviento"]:not([aria-current]),
 html:not([data-abierto~="clubes"]) [data-social="clubes"]:not([aria-current]),
 html:not([data-abierto~="trueques"]):not([data-abierto~="retos"]) [data-social="trueques"]:not([aria-current]),
-html:not([data-abierto~="metas"]) [data-social="metas"]{display:none!important}
+html:not([data-abierto~="metas"]) [data-social="metas"],
+html[data-abierto~="clubes"] [data-en-pausa="clubes"]{display:none!important}
 
 /* «Tu día»: las cinco cosas y, aparte, lo que se hace por gusto. */
 .tu-dia{list-style:none;padding:0}
@@ -3715,8 +3716,16 @@ html:not([data-abierto~="metas"]) [data-social="metas"]{display:none!important}
 .ambulante-dice{flex:1;min-width:0}
 
 /* Las portadas del Cuaderno y del Álbum. */
+#cuaderno-dyn .col240{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.cp240 li{flex-wrap:nowrap}
+.cp240 li>img{flex:none}
+.cp240 li>span:not(.ok240){flex:1}
 .col240-f small{grid-column:2;opacity:.8}
 .col240-f.completa{border-color:#8fdcaa}
+#cuaderno-dyn .col240{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.cp240 li{flex-wrap:nowrap}
+.cp240 li>img{flex:none}
+.cp240 li>span:not(.ok240){flex:1}
 .cuaderno-trenza .in{display:flex;align-items:center;gap:20px}
 .cuaderno-trenza .in>img{flex:none}
 .cuaderno-trenza .in>div{flex:1;min-width:0}

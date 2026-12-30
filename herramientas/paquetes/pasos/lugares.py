@@ -24,8 +24,6 @@ from comun.sitio import Sitio
 from comun.texto import clave
 
 ANCHOS_WEBP = (640, 1280, 1920)
-# Páginas que ya dicen en qué tierra están con su propio «?en=<tierra>» (ver «alias» en datos/lugares.json).
-PAGINAS_CON_EN_PROPIO = ('rueda.html',)
 # Lugares que cambiaron de nombre en su letrero y conservan su clave: {clave del letrero: clave del lugar}.
 RENOMBRADOS = {'draco-sala-de-los-vitrales': 'draco-capilla-de-los-vitrales'}
 
@@ -35,6 +33,11 @@ def configura(argumentos) -> None:
 
 
 # ---------------------------------------------------------------- 1. mapas
+
+def sin_lugar(direccion: str) -> str:
+    """La página que abre una dirección, con su hoja si la tiene: «tiendas.html?hoja=ambulante&en=…» sin el «en»."""
+    return re.sub(r'[?&]en=[\w-]*', '', direccion)
+
 
 class Letreros:
     """Reescribe los letreros de una tierra y recuerda qué página abre cada lugar."""
@@ -51,11 +54,11 @@ class Letreros:
 
     def _destino(self, lugar: str, direccion: str) -> str:
         """Dirección que debe llevar el letrero de ``lugar`` y, de paso, anota su página."""
-        pagina = direccion.split('?')[0]
-        self.pagina_de[lugar] = pagina
-        if lugar in self.postales or pagina in PAGINAS_CON_EN_PROPIO:
-            return direccion                      # siguen con su toque o su «?en=» de siempre
-        return '%s?en=%s' % (pagina, lugar)
+        if lugar in self.postales:                # siguen con su toque de siempre
+            self.pagina_de[lugar] = direccion.split('?')[0]
+            return direccion
+        pagina = self.pagina_de[lugar] = sin_lugar(direccion)
+        return '%s%sen=%s' % (pagina, '&' if '?' in pagina else '?', lugar)
 
     def area(self, hallazgo: re.Match) -> str:
         """Un ``<area>`` del mapa: su texto alternativo es «Letrero · qué hay ahí»."""
@@ -87,10 +90,10 @@ class Letreros:
         """El Centro de Mitopía repite cada letrero como enlace de texto bajo el mapa, con el mismo rótulo completo."""
         for etiqueta in re.findall(r'<area[^>]*>', pagina):
             direccion = re.search(r'href="([^"]*)"', etiqueta).group(1)
-            if '?en=' + self.tierra + '-' not in direccion:
+            if 'en=' + self.tierra + '-' not in direccion:
                 continue
             rotulo = re.search(r'alt="([^"]*)"', etiqueta).group(1)
-            pagina = pagina.replace('<a href="%s">%s</a>' % (direccion.split('?')[0], rotulo),
+            pagina = pagina.replace('<a href="%s">%s</a>' % (sin_lugar(direccion), rotulo),
                                     '<a href="%s">%s</a>' % (direccion, rotulo))
         return pagina
 
