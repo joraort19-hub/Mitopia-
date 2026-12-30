@@ -32,8 +32,6 @@ RECETAS = {
     'banderin': ('duelo', 'banderin', 1600),
     'hoja': ('duelo', 'hoja_dorada', 1600),
     'reverso': ('duelo', 'reverso', 1500),
-    'mesa': ('mesa', 'mesa', 2400),
-    'mesa-circulo': ('mesa', 'circulo', 800),
     'pocion-cuerda': ('frascos_de_tesoro', 'cuerda', 1600),
     'pocion-nido': ('frascos_de_tesoro', 'nido', 1600),
     'pocion-bano': ('frascos_de_mar', 'bano', 1600),
@@ -60,11 +58,8 @@ DE_LAS_TIERRAS = {'objeto-' + id_: (archivo, funcion, ANCHO_DE_OBJETO)
                   for archivo, suyos in _dato('objetos').items() if archivo != '_' for funcion, id_ in suyos.items()}
 RECETAS |= DE_LAS_TIERRAS
 
-# lugar: (modelo de «escenas/», su pincel, ancho del original, muestras de luz, dibujo de JROV del que parte)
-LUGARES = {
-    'estadio': ('estadio', 'estadio_acabado', 2688, 26, None),
-    'vitrales': ('vitrales', 'vitrales_acabado', 2688, 26, 'sala-de-los-vitrales'),
-}
+# lugar: (modelo de «escenas/», su pincel, ancho del original, muestras de luz)
+LUGARES = {'estadio': ('estadio', 'estadio_acabado', 2688, 26)}
 MUESTRAS_DE_BOCETO = 6
 # Los que parten de dibujos de JROV, que originales.py deja en grande en «<arte>/originales/»: (archivo, función, ancho, cuáles)
 DE_JROV = {'pose-' + clave: (clave, clave, 1600, (clave,)) for clave in ('mechas', 'remiendo')}
@@ -85,31 +80,31 @@ def _originales(salida: str, claves: Sequence[str]) -> list[str]:
 
 
 def _lugar(nombre: str, salida: str, ancho: int | None) -> None:
-    modelo, acabado, grande, muestras, original = LUGARES[nombre]
-    encima = _originales(salida, [original]) if original else []
+    modelo, acabado, grande, muestras = LUGARES[nombre]
     with tempfile.TemporaryDirectory() as mesa:
         base = os.path.join(mesa, nombre)
-        for guion, *senas in ((modelo, base, ancho or grande, MUESTRAS_DE_BOCETO if ancho else muestras), (acabado, base, *encima, salida)):
+        for guion, *senas in ((modelo, base, ancho or grande, MUESTRAS_DE_BOCETO if ancho else muestras), (acabado, base, salida)):
             subprocess.run([sys.executable, os.path.join(AQUI, 'escenas', guion + '.py'), *map(str, senas)], check=True)
 
 
-def _de_jrov(dibujo: str, salida: str, ancho: int | None) -> None:
-    archivo, funcion, grande, cuales = DE_JROV[dibujo]
+def _de_jrov(dibujo: str, originales: Sequence[str], salida: str, ancho: int | None) -> None:
+    archivo, funcion, grande, _ = DE_JROV[dibujo]
     figura = importlib.import_module('personaje').figura
-    getattr(importlib.import_module(archivo), funcion)(*map(figura, _originales(salida, cuales)), ancho or grande).guarda(salida)
+    getattr(importlib.import_module(archivo), funcion)(*map(figura, originales), ancho or grande).guarda(salida)
 
 
 def pinta(dibujo: str, salida: str, ancho: int | None = None) -> str:
     if dibujo in LUGARES:
         _lugar(dibujo, salida, ancho)
         return dibujo
+    originales = _originales(salida, DE_JROV[dibujo][-1]) if dibujo in DE_JROV else []
     sys.path[:0] = [os.path.join(AQUI, 'estudio'), os.path.join(AQUI, 'dibujos')]
     if dibujo.startswith(CONSTELACION):
         importlib.import_module('constelaciones').constelacion(dibujo.removeprefix(CONSTELACION), ancho or ANCHO_DE_CONSTELACION).guarda(salida)
         return dibujo
     importlib.import_module('cv2').setNumThreads(1)
-    if dibujo in DE_JROV:
-        _de_jrov(dibujo, salida, ancho)
+    if originales:
+        _de_jrov(dibujo, originales, salida, ancho)
         return dibujo
     archivo, funcion, grande = RECETAS[dibujo]
     getattr(importlib.import_module(archivo), funcion)(ancho or grande).guarda(salida)

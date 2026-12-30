@@ -3562,7 +3562,15 @@ html.noche .hoy240 .fiesta240{background:linear-gradient(90deg,#4a2342,transpare
 /* Los pedestales son más altos que anchos: en la lista de premios de la Gran Colección se ven completos. */
 .cp240 li>img{object-fit:contain}
 
+/* Las escenas para fondo de pantalla, enteras: a la izquierda la de una pantalla y a la derecha la de dos. */
+.escenas-pantalla ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
+.escenas-pantalla li{display:grid;justify-items:center;align-content:center;gap:4px;text-align:center}
+.escenas-pantalla li img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 2px 8px #0003}
+.escenas-pantalla li b{margin-top:4px;font:600 var(--t3)/1.2 var(--red)}
+.escenas-pantalla li small{font:500 var(--t2)/1.3 var(--sans)}
+
 @media (max-width:620px){
+  .escenas-pantalla ul{grid-template-columns:1fr}
   .vin237{grid-template-columns:repeat(3,1fr)}
   .etapas b{padding-right:10px}
   .etapas b img{width:30px;height:30px}

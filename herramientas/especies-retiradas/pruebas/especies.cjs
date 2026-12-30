@@ -55,13 +55,18 @@ const A_LA_VEZ = 5;
 const loQueDice = (pagina) => pagina.evaluate(() => [document.title, document.body.innerText,
   ...[...document.querySelectorAll('[alt], [aria-label], [title], option')].map((uno) => [uno.getAttribute('alt'), uno.getAttribute('aria-label'), uno.title, uno.textContent].join(' '))].join('\n'));
 
-/** Los dibujos de la página que no cargaron, después de bajar hasta el final (los de más abajo se piden al llegar a ellos). */
+/** Los dibujos de la página que no cargaron, después de bajar hasta el final (los de más abajo se piden al llegar a ellos). Los
+    de una noticia plegada no se piden hasta que se abre: a esos no se les espera más de `SIN_PEDIR`. */
 async function dibujosRotos(pagina) {
+  const SIN_PEDIR = 3000;
   await pagina.evaluate(async () => {
     for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) { scrollTo(0, y); await new Promise((sigue) => { setTimeout(sigue, 60); }); }
     scrollTo(0, 0);
   });
-  await pagina.evaluate(() => Promise.all([...document.images].filter((una) => una.checkVisibility()).map((una) => una.decode().catch(() => { /* rota: se cuenta abajo */ }))));
+  await pagina.evaluate((espera) => Promise.race([
+    Promise.all([...document.images].filter((una) => una.checkVisibility()).map((una) => una.decode().catch(() => { /* rota: se cuenta abajo */ }))),
+    new Promise((sigue) => { setTimeout(sigue, espera); }),
+  ]), SIN_PEDIR);
   return pagina.evaluate(() => [...document.images].filter((una) => una.complete && !una.naturalWidth && una.getAttribute('src'))
     .map((una) => una.getAttribute('src').slice(0, 80)));
 }

@@ -395,5 +395,17 @@
   "n303_casita_de_tela": [-16.1, -17.8, 132.1, 135.5],
   "n303_puesto_de_costura": [-16.3, -16.1, 132.7, 132.1],
   "n303_corazon_alfiletero": [-16.6, -16.1, 133.1, 132.1],
-  "n303_bastidor_del_gran_arbol": [-17.5, -16.1, 135.0, 132.1]
+  "n303_bastidor_del_gran_arbol": [-17.5, -16.1, 135.0, 132.1],
+  "n304_trineo_del_farolito": [-16.1, -20.7, 132.1, 141.4],
+  "n304_caracola_de_la_perla": [-20.3, -16.1, 140.5, 132.1],
+  "n304_llave_de_raiz_de_oro": [-19.7, -16.1, 139.3, 132.1],
+  "n304_alas_de_vitral": [-16.1, -17.0, 132.1, 134.0],
+  "n304_amuleto_del_ojo_solar": [-25.0, -16.1, 150.0, 132.1],
+  "n304_cempasuchil_de_barro": [-28.8, -16.1, 157.7, 132.1],
+  "n304_veladora_de_platito": [-19.7, -16.1, 139.4, 132.1],
+  "n304_escalinata_de_petalos": [-19.4, -16.1, 138.9, 132.1],
+  "n304_cuatro_estrellas_fugaces": [-16.1, -16.1, 132.1, 132.1],
+  "n304_copo_de_los_cascabeles": [-22.8, -16.1, 145.7, 132.1],
+  "n304_alas_del_taller_de_vapor": [-16.1, -25.6, 132.1, 151.3],
+  "n304_estadio_en_miniatura": [-16.1, -20.1, 132.1, 140.3]
 }

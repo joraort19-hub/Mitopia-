@@ -22,15 +22,30 @@
 
     // --- la grada
 
+    /** Las tres placas del tablero de la Copa: la grande lleva su letrero; las otras dos, su dibujo. */
+    const PLACAS = [
+      ['estelar.html', 'vivo', 'Duelos en vivo'],
+      ['campeones.html', 'muro', 'Muro de Campeones'],
+    ];
+
+    /** En pantallas anchas es el tablero de la Copa, con el reloj en su ventana; en celular, el emblema y los botones de siempre. */
     const elCartel = () => {
       const { fase, torneo, cambia } = copa.enQueVa();
-      const dice = {
-        antes: () => `<p>Tres días. Diez rivales. Una Copa.</p><p>Empieza en</p>${copa.reloj(cambia)}`,
-        abierta: () => `<p>Hoy abrió la <b>${escapa(torneo.nombre)}</b></p>${copa.reloj(cambia)}<p>${cambia >= copa.cierra ? 'y se cierra la primera edición' : 'para la siguiente copa'}</p>`,
-        despues: () => '<p>La primera edición ya es historia.</p><p>Los nombres se quedan en el Muro.</p>',
+      const { cuenta, dice, jugar = 'Ver las copas' } = {
+        antes: () => ({ cuenta: `<p>Empieza en</p>${copa.reloj(cambia)}`, dice: 'Tres días. Diez rivales. Una Copa.' }),
+        abierta: () => ({
+          cuenta: `<p>${cambia >= copa.cierra ? 'La primera edición se cierra en' : 'La siguiente copa abre en'}</p>${copa.reloj(cambia)}`,
+          dice: `Hoy abrió la <b>${escapa(torneo.nombre)}</b>`, jugar: 'Jugar la Copa',
+        }),
+        despues: () => ({ cuenta: '<p>La primera edición ya es historia</p>', dice: 'Los nombres se quedan en el Muro.' }),
       }[fase]();
-      return `<div class="co-cartel"><img src="img/duelo/emblema.webp" width="132" height="132" alt="Emblema de la Copa del Gran Árbol"><div><h2>Copa del Gran Árbol</h2><p class="co-edicion">${escapa(datos.edicion)} · 29, 30 y 31 de diciembre de 2026</p>${dice}` +
-        `<p class="co-botones"><a class="btn verde-b" href="copa.html">${fase === 'abierta' ? 'Jugar la Copa' : 'Ver las tres copas'}</a> <a class="btn azul" href="estelar.html">Duelos en vivo</a></p></div></div>`;
+      return '<div class="co-cartel"><div class="co-tablero">' +
+        '<picture><source media="(min-width:701px)" srcset="img/duelo/tablero-976.webp 976w,img/duelo/tablero.webp 1952w" sizes="(max-width:1100px) 760px, 976px">' +
+        '<img src="img/duelo/emblema.webp" alt="Emblema de la Copa del Gran Árbol"></picture>' +
+        `<h2>Copa del Gran Árbol</h2><div class="co-cuenta">${cuenta}</div><a class="co-boton jugar" href="copa.html">${jugar}</a>` +
+        `${PLACAS.map(([enlace, cual, nombre]) => `<a class="co-boton ${cual}" href="${enlace}" title="${nombre}" aria-label="${nombre}"></a>`).join('')}</div>` +
+        `<div class="co-dice"><p class="co-edicion">${escapa(datos.edicion)} · 29, 30 y 31 de diciembre de 2026</p><p>${dice}</p>` +
+        `<p class="co-botones"><a class="btn verde-b" href="copa.html">${jugar}</a> <a class="btn azul" href="estelar.html">Duelos en vivo</a></p></div></div>`;
     };
 
     const elAsiento = (quien) => `<li><a class="co-asiento" href="los-diez.html#${quien.clave}" style="--suyo:${quien.colores[0]};--suyo2:${quien.colores[1]}">${combatientes.cara(quien, 72)}<b>${escapa(quien.nombre)}</b></a></li>`;

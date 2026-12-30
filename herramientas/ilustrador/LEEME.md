@@ -6,12 +6,15 @@ Lleva a Mitopía las ilustraciones que faltan, de dos maneras:
 - **Las que se pintan con código** (`pinta.py`), con las suyas como base: su luz, su contorno, sus colores y su manera de componer.
 
 **Lo de JROV manda.** Cuando dibuja algo que estaba pintado con código y queda mejor, su dibujo toma el lugar y la receta se borra. Así
-salieron en la v30.3 unas noventa piezas: los premios, el vínculo, la fama, las fiestas, ocho de Los Diez, los puestos y 24 objetos.
+salieron en la v30.3 unas noventa piezas (los premios, el vínculo, la fama, las fiestas, ocho de Los Diez, los puestos y 24 objetos) y en la
+v30.4, la Sala de los Vitrales y la Mesa Raíz.
 
 ## De un dibujo de JROV al sitio
 
 `datos/de-jrov.json` dice de qué archivo suyo sale cada original y con qué ayuda: `tapa` (un hueco que no se abre), `abre` (uno que sí),
 `macizo`, `suelo`, `parte` (solo un trozo de la lámina), `borra`, `sueltos` (cuánto mide lo más chico que se queda), `rayos` y `renglones`.
+Además: `noche` (el centro de un cielo oscuro que se desvanece en redondo), `cuadro` (uno solo de una hoja con varios; se amplía, y por eso
+pide `--modelos`) y `manchas` (los números de guía de un acomodo, que `remienda.py` cambia por un pedazo del mismo dibujo).
 `recorta.py` explica cómo distingue el papel del dibujo.
 
 ```
@@ -22,6 +25,13 @@ salieron en la v30.3 unas noventa piezas: los premios, el vínculo, la fama, las
 2. Anota de dónde sale en `datos/de-jrov.json` y adónde va en `datos/dibujos.json` o en su familia de `datos/detalles.json`, sin receta.
 3. Mira el recorte al 100 % sobre fondo claro y oscuro: sin halo, sin huecos tapados y sin nada cortado.
 4. Borra la receta que hacía ese dibujo y lo que solo ella usaba.
+
+**Un lugar entero** no lleva transparencia: `escena.py`, con las mismas carpetas, le quita el marco a su lámina y la amplía
+(`datos/escenas.json`). Si la historia del lugar nombra algo que el dibujo nuevo no trae, `pega` lo toma del anterior: la Sala de los
+Vitrales conserva el dragón tallado de su atril, porque ahí se abre su secreto. Los acertijos señalan cosas por su sitio: hay que revisar
+que ahí sigan (`datos` de `../secretos`) y volver a sacar su recuerdo (`../secretos/aplica.py dibujos`).
+
+**Una escena para fondo de pantalla** va entera a `fondos.html`: se anota en `datos/fondos.json` y se corre el paso `fondos --jrov <su carpeta>`.
 
 ## Cómo se pinta
 
@@ -83,20 +93,13 @@ saca además copias menores, con su medida en el nombre. Quién pone cada uno en
 ampliarla (`datos/fichas.json`), y la receta le pone lo que trae en las manos o a su lado. Los Mitpets no se visten. Las tierras de las
 postales y de las noches especiales son las de JROV, enteras: `originales.py --tal-cual` (`datos/tal-cual.json`).
 
-**Un lugar que JROV ya dibujó se cambia solo en lo que la ficha pide** (`escenas/vitrales*.py`). La Sala de los Vitrales conserva sus
-vitrales, sus muros, su techo, el atril y las repisas; en vez de bancas y altar lleva el taller de la Maga Prisma. Los muebles se modelan
-con la misma cámara de su dibujo (`vitrales_planos.py`: el punto de fuga y la altura de los ojos se midieron en su piso), y el corte entre
-su piso y el nuevo sigue las juntas de las losas, así que no se ve. Los acertijos del lugar señalan cosas por su sitio: esas no se mueven.
-
 | Archivo | Para qué |
 |---|---|
 | `escenas/modelo.py` | Formas, materiales, luces y la foto con sus capas |
 | `escenas/bosque.py` | Troncos, corteza, musgo, follaje, helechos, flores, hongos y piedras |
 | `escenas/acabado.py` | Pincel con rumbo, cerdas, tinta sacada de la forma (nunca del color) y ajuste de color |
 | `escenas/enseres.py` | Lo que cuelga y adorna afuera: faroles, banderines, telas, cuerdas y enredaderas |
-| `escenas/muebles.py` | Tablas, libreros, libros, frascos, cristales, asientos y telescopio |
 | `escenas/estadio.py`, `estadio_acabado.py` | El Estadio por dentro y su pintura final |
-| `escenas/vitrales_planos.py`, `vitrales.py`, `vitrales_acabado.py` | La Sala de los Vitrales: cámara, piso y vitrales; el taller; y todo junto con el dibujo de JROV |
 
 ## Cómo se usa
 
@@ -111,17 +114,15 @@ python3 -I herramientas/ilustrador/aplica.py dibujos --arte <carpeta> [--solo co
 ```
 
 Antes de pintar una pose hay que sacar a su personaje de la hoja. Los modelos que amplían vienen dentro de otro paquete; se baja, se
-abre como zip y se apunta a su carpeta `models` (`realesrgan-x4plus-anime` y `realesr-animevideov3-x2`, licencia BSD-3):
+abre como zip y se apunta a su carpeta `models` (`realesrgan-x4plus-anime` y `realesr-animevideov3-x2`, licencia BSD-3). El paquete no
+se instala, así que da igual para qué sistema y qué Python sea:
 
 ```
-<ese python> -m pip download --no-deps realesrgan-ncnn-py -d <carpeta>
+<ese python> -m pip download --no-deps --only-binary=:all: --python-version 3.10 --platform win_amd64 realesrgan-ncnn-py -d <carpeta>
 <ese python> herramientas/ilustrador/originales.py --hoja <la hoja> --modelos <carpeta>/…/models --arte <carpeta> [mechas]
 ```
 
 Para las criaturas, la misma orden con `--fichas <carpeta con las fichas de cada especie>`; para las tierras y el mar del Mirador, `--tal-cual <la carpeta de JROV>`, sin modelos.
-
-La Sala de los Vitrales pide el dibujo de JROV en `<carpeta>/originales/sala-de-los-vitrales.png`: es
-`img/interiores/int-draco-capilla-de-los-vitrales-2688.avif` como estaba en la v29.5, guardado como PNG.
 
 Los originales no se guardan en el repositorio: se vuelven a recortar o a pintar iguales. `datos/dibujos.json` dice a dónde va cada uno y de qué tamaño.
 
@@ -148,6 +149,7 @@ python3 -I ../secretos/aplica.py modulos
 python3 -I ../ilustraciones/aplica.py dibujos
 (cd ../portal && npm run arma)
 python3 -I aplica.py detalles
+python3 -I aplica.py fondos
 python3 -I ../taller/aplica.py mando
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM
 ```
@@ -203,7 +205,7 @@ node ../ilustraciones/pruebas/completas.cjs          # que nada salga cortado, e
 - Al girar una cabeza, la boca y los ojos cambian de humor: una sonrisa cerrada de cabeza parece tristeza.
 - La nieve, la espuma y el humo se pintan bulto por bulto, del más lejano al más cercano (`bolas`); transparentes parecen burbujas.
 - Un cartel sale sin letras: el listón va liso y el texto lo escribe la página encima, para que se lea a cualquier tamaño.
-- Lo que el sitio estira por partes (`border-image`) guarda lo redondo aparte: por eso el círculo de la mesa es otro dibujo.
+- Un tablero con ventanas (el de la Copa, la Mesa Raíz) se pone entero y lo de adentro se mide con su ancho (`cqw`): nada se estira por partes.
 - Muy bien también: personajes de JROV en pose y telas.
 - El blanco de los ojos se revisa sobre un fondo oscuro: al quitarle el papel a una criatura se puede ir con él, y sobre una página clara
   no se nota. Les pasó a siete especies y a 50 pinceles de disfraz, hasta la v30.0.

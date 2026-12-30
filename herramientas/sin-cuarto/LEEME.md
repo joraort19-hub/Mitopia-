@@ -35,7 +35,7 @@ una sola versión, y `../cimientos` sabe que las piezas cambiaron de clase (`pz`
 ```
 aplica.py    único punto de entrada: python3 -I aplica.py <paso> [--sitio <raíz>] [opciones]
 cambios/     un módulo por paso; estilos.py quita de una hoja de estilo las reglas del Cuarto y deja lo demás tal cual
-datos/       objetos.json: las 434 piezas con su familia (245 del Cuarto, tres de la v29.4, 133 de la v29.9, 19 de la v30.1 y 34 de la v30.3); familias.json: cómo se llama cada una; version.json
+datos/       objetos.json: las 446 piezas con su familia (245 del Cuarto, tres de la v29.4, 133 de la v29.9, 19 de la v30.1, 34 de la v30.3 y 12 de la v30.4); familias.json: cómo se llama cada una; version.json
 recursos/    la calle de los vecinos, los estilos nuevos y la noticia
 pruebas/     de unidad (prueba_*.py), de navegador (navegador.cjs)
 ```

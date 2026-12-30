@@ -21,6 +21,7 @@ PASOS = {
     'detalles': 'los estilos de los detalles del mundo en sus páginas, y fuera los de las figuras a las que relevan',
     'nitidez': 'los dibujos se suavizan al achicarse: fuera la regla de los iconos de pixeles',
     'temas': 'las hojas de estilo de los temas pintados pieza por pieza (sus dibujos los corta cose.py)',
+    'fondos': 'las escenas para fondo de pantalla de fondos.html',
     'cierre': 'noticia, versión y manifiesto sin conexión',
 }
 
