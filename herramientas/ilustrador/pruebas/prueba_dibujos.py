@@ -78,7 +78,15 @@ class EnElSitio(unittest.TestCase):
 class LosPasos(unittest.TestCase):
     def test_cada_dibujo_tiene_como_pintarse(self):
         constelaciones = {pinta.CONSTELACION + especie for especie in dato('constelaciones') if especie != '_'}
-        self.assertEqual(set(DIBUJOS), {*pinta.RECETAS, *pinta.LUGARES, *pinta.DE_JROV, *constelaciones})
+        self.assertEqual({*DIBUJOS, *pinta.DE_LAS_TIERRAS}, {*pinta.RECETAS, *pinta.LUGARES, *pinta.DE_JROV, *constelaciones})
+
+    def test_los_objetos_de_las_tierras_tienen_quien_los_pinte_y_estan_en_el_catalogo(self):
+        with open(SITIO.ruta('herramientas/ilustraciones/datos/objetos.json'), encoding='utf-8') as archivo:
+            piezas = json.load(archivo)['piezas']
+        for nombre, (archivo, funcion, _) in pinta.DE_LAS_TIERRAS.items():
+            with self.subTest(nombre):
+                self.assertIn('\ndef %s(px=' % funcion, SITIO.lee('herramientas/ilustrador/dibujos/%s.py' % archivo))
+                self.assertEqual(piezas[nombre.removeprefix('objeto-')]['archivo'], 'objetos/' + nombre.removeprefix('objeto-'))
 
     def test_se_sabe_donde_esta_en_la_hoja_cada_personaje_que_se_usa(self):
         usados = {clave for *_, cuales in pinta.DE_JROV.values() for clave in cuales}

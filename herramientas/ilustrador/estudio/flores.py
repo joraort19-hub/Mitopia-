@@ -5,6 +5,7 @@ import skia
 
 from lamina import Materia, TAU, Zona, curva, elipse, gira, hexa, materia
 from naturaleza import Hoja, de_tabla, hoja
+from orfebre import perla
 
 
 class Pincel:
@@ -93,3 +94,10 @@ def cempasuchil(L, x, y, r, giro=0, semilla=1, hojas=((-152, 1.75), (-24, 1.6), 
             P.forma(curva(gira(p, np.degrees(f)) + base, True, 5), de_tabla(mat, np.clip(luz, 0, 1)), tinta * .55, materia(mat).tinta)
             P.raya([base * .6 + fin * .4, base * .15 + fin * .85], de_tabla(mat, np.clip(luz - .25, 0, 1)), tinta * .45, .7)
     P.pon()
+
+
+def florecita(L, x, y, r, mat, tinta=4.0, giro=0, centro='oro-claro'):
+    """Flor sencilla de cinco pétalos con su botón, de las que JROV riega en las orillas."""
+    for i in range(5):
+        L.forma(gira(elipse(0, -r * .68, r * .46, r * .56), i * 72 + giro) + [x, y], mat, tinta=tinta, sombra=None)
+    perla(L, x, y, r * .34, centro, tinta * .8)

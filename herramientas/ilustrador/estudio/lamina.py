@@ -821,7 +821,8 @@ class Lamina:
         return (np.clip(np.dstack([fina, a]), 0, 1) * 255 + .5).astype(np.uint8)
 
     def encuadra(self, margen=.045, crece=(.86, 1.18), fijo=None):
-        """Centra el dibujo y lo ajusta al lienzo con el mismo respiro en sus lados más largos.
+        """Centra el dibujo y lo ajusta al lienzo con el mismo respiro en sus lados más largos. Los resplandores se apagan en ese
+        respiro: si llegaran a la orilla, se verían cortados.
 
         `fijo` es (escala, x, y): lo usan las piezas de una misma familia, para quedar del mismo tamaño."""
         if fijo:
@@ -831,7 +832,11 @@ class Lamina:
         ys, xs = np.nonzero(a.any(1))[0], np.nonzero(a.any(0))[0]
         w, h = xs[-1] - xs[0], ys[-1] - ys[0]
         k = float(np.clip(min(self.W * (1 - 2 * margen) / w, self.H * (1 - 2 * margen) / h), *crece))
-        return self._mueve(k, (xs[0] + xs[-1]) / 2, (ys[0] + ys[-1]) / 2)
+        self._mueve(k, (xs[0] + xs[-1]) / 2, (ys[0] + ys[-1]) / 2)
+        x, y = (np.clip((np.minimum(np.arange(n), n - 1 - np.arange(n))) / (n * margen), 0, 1) for n in (self.W, self.H))
+        cerca = np.minimum(x[None], y[:, None])
+        self.c *= np.maximum(cerca * cerca * (3 - 2 * cerca), np.clip(self.c[..., 3] * 4 - 2, 0, 1))[..., None].astype(np.float32)
+        return self
 
     def _mueve(self, k, cx, cy):
         self.c = cv2.warpAffine(self.c,

@@ -19,7 +19,7 @@ corre('ayudantes y amuletos', async (navegador, pantalla) => {
   // Sin ayudante: la tarea dice cuáles hay y dónde los venden.
   let abierta = await abre(navegador, 'jardin.html', pantalla, { modulo: 'ayudantes' });
   await abierta.pagina.locator('.ts-tarea[data-tarea="riego"]').click();
-  assert.equal(await abierta.pagina.locator('.ts-ventana .ts-donde li').count(), 11, 'los once ayudantes que hay');
+  assert.equal(await abierta.pagina.locator('.ts-ventana .ts-donde li').count(), 14, 'los catorce ayudantes que hay');
   await captura(abierta.pagina, `cuidados-1-cuales-hay-${pantalla}`, { completa: false });
   const errores = abierta.errores.slice();
   await abierta.cierra();

@@ -51,6 +51,20 @@ RECETAS = {
         ('estrella', 'estrella_dorada', 768), ('farol', 'farol', 512), ('muneco-de-nieve', 'muneco', 1024), ('roca-nevada', 'roca', 1280), ('tronco', 'tronco', 1536))},
     **{'trineo-' + pieza: ('trineo_paisaje', funcion, ancho) for pieza, funcion, ancho in (('bosque', 'bosque', 4096), ('nieve', 'suelo', 1024), ('sierra', 'sierra', 4096))},
 }
+
+# Los objetos de las tierras: «objeto-<id>», con la tabla de datos/objetos.json
+ANCHO_DE_OBJETO = 1600
+
+
+def _dato(nombre: str) -> dict:
+    with open(os.path.join(AQUI, 'datos', nombre + '.json'), encoding='utf-8') as archivo:
+        return json.load(archivo)
+
+
+DE_LAS_TIERRAS = {'objeto-' + id_: (archivo, funcion, ANCHO_DE_OBJETO)
+                  for archivo, suyos in _dato('objetos').items() if archivo != '_' for funcion, id_ in suyos.items()}
+RECETAS |= DE_LAS_TIERRAS
+
 # lugar: (modelo de «escenas/», su pincel, ancho del original, muestras de luz, dibujo de JROV del que parte)
 LUGARES = {
     'estadio': ('estadio', 'estadio_acabado', 2688, 26, None),
@@ -123,18 +137,19 @@ def pinta(dibujo: str, salida: str, ancho: int | None = None) -> str:
 
 
 def main() -> None:
-    with open(os.path.join(AQUI, 'datos', 'dibujos.json'), encoding='utf-8') as archivo:
-        originales = json.load(archivo)
+    originales = {nombre: receta['original'] for nombre, receta in _dato('dibujos').items()}
+    originales |= {nombre: 'objetos/%s.png' % nombre.removeprefix('objeto-') for nombre in DE_LAS_TIERRAS}
     argumentos = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     argumentos.add_argument('dibujos', nargs='+', choices=list(originales), metavar='dibujo')
     argumentos.add_argument('--arte', required=True, help='carpeta donde quedan los originales')
     argumentos.add_argument('--ancho', type=int, help='ancho en puntos (por omisión, el del original)')
     opciones = argumentos.parse_args()
-    os.makedirs(opciones.arte, exist_ok=True)
+    for original in originales.values():
+        os.makedirs(os.path.dirname(os.path.join(opciones.arte, original)), exist_ok=True)
     os.environ.update(dict.fromkeys(HILOS, '1'))        # cada dibujo con su procesador: si se los pelean, tarda diez veces más
     with ProcessPoolExecutor(min(A_LA_VEZ, len(opciones.dibujos))) as taller:
         pedidos = [
-            taller.submit(pinta, dibujo, os.path.join(opciones.arte, originales[dibujo]['original']), opciones.ancho) for dibujo in opciones.dibujos
+            taller.submit(pinta, dibujo, os.path.join(opciones.arte, originales[dibujo]), opciones.ancho) for dibujo in opciones.dibujos
         ]
         for pedido in pedidos:
             print('listo:', pedido.result(), flush=True)

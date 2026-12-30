@@ -6,7 +6,7 @@ por coherencia y por lógica tendría que vender ese producto». Después aprob�
 
 | Qué | Dónde se ve | De dónde sale |
 |---|---|---|
-| El reparto: 869 productos en 44 tiendas | cada tienda y su letrero del mapa | `reglas/reparto.py` y las tablas de `datos/` |
+| El reparto: 1002 productos en 44 tiendas | cada tienda y su letrero del mapa | `reglas/reparto.py` y las tablas de `datos/` |
 | El Códice: una ficha de cada cosa y cada lugar | `codice.html` | `reglas/codice.py`, `datos/codice.json`, `recursos/codice.js` |
 | El Revisor | al cerrar cualquier versión, o a mano | `reglas/coherencia.py`, `cambios/revisa.py` |
 

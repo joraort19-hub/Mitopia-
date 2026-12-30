@@ -1,6 +1,6 @@
 """Revisión del servidor · la Gran Colección cuenta los mismos accesorios que vende el sitio.
 
-Tres versiones le sumaron accesorios a su lista; cada una se revisa sobre la base como estaba antes de ella. Corre las reglas
+Cuatro versiones le sumaron accesorios a su lista; cada una se revisa sobre la base como estaba antes de ella. Corre las reglas
 SQL del repositorio (``supabase/``) en un Postgres local. Necesita psycopg2 y un Postgres donde dice
 ``../../prueba-nube/servidor.py`` (ver LEEME.md de v256). La base de pruebas se crea de nuevo para cada versión.
 
@@ -20,7 +20,8 @@ sys.path.insert(0, str(HERRAMIENTAS / 'v256' / 'pruebas'))
 from nube_de_pruebas import aplica_reglas, base_nueva  # noqa: E402  (va después de poner la ruta)
 from servidor_de_pruebas import Servidor  # noqa: E402
 
-VERSIONES = (('v28.2-coleccion.sql', 510), ('v28.3-coleccion.sql', 755), ('v29.4-coleccion.sql', 761))     # y cuántos accesorios deja
+VERSIONES = (                               # y cuántos accesorios deja cada una
+    ('v28.2-coleccion.sql', 510), ('v28.3-coleccion.sql', 755), ('v29.4-coleccion.sql', 761), ('v29.9-coleccion.sql', 894))
 LISTA = re.compile(r'(?<=accs text\[\] := array\[)[^\]]*')
 UN_SEPTIMO = 14.29                          # los accesorios son una de las siete partes de la Gran Colección
 

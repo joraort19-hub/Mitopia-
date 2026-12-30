@@ -1,5 +1,7 @@
-"""Los pasos sobre textos de muestra: la calle de los vecinos y las hojas de estilo."""
+"""Los pasos sobre muestras: la calle de los vecinos, las hojas de estilo y las hojas de iconos."""
 import unittest
+
+from comun import coleccion
 
 from cambios import estilos, paginas
 
@@ -37,6 +39,17 @@ class LasCasas(unittest.TestCase):
         self.assertNotIn('cuarto', una)
         self.assertLess(una.index('calle-de-los-vecinos'), una.index('casa-dyn'))
         self.assertEqual(paginas.con_la_calle(una), una)
+
+
+class LasHojasDeIconos(unittest.TestCase):
+    def test_cada_fila_apunta_a_la_hoja_y_al_lugar_donde_quedo_su_icono(self):
+        ids = ['pieza_%d' % lugar for lugar in range(coleccion.POR_HOJA + 18)]
+        filas = coleccion.filas({id_: {'nombre': id_, 'precio': 6500, 'rareza': 'Raro', 'tierra': 'draco'} for id_ in ids}, ['Raro'], 2)
+        hojas = coleccion.por_hojas(ids, 2)
+        self.assertEqual([hoja for hoja, _ in hojas], [2, 3])
+        for hoja, suyos in hojas:
+            for lugar, id_ in enumerate(suyos):
+                self.assertEqual(filas[ids.index(id_)][-3:], [hoja, lugar % coleccion.COLUMNAS, lugar // coleccion.COLUMNAS])
 
 
 if __name__ == '__main__':

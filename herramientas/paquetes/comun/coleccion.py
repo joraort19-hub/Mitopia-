@@ -11,14 +11,20 @@ from comun.texto import sin_acentos
 from pasos.accesorios import CALIDAD, CELDA_DEL_ICONO, icono
 
 COLUMNAS = 16                                         # las que tiene toda hoja de objetos (MDAT.hojas)
+POR_HOJA = 3 * COLUMNAS                               # una lista más larga sigue en la hoja que viene: así cada página baja solo lo que enseña
 ARTE = 'img/objetos/arte/%s.webp'
 HOJA_DE_ICONOS = 'img/objetos/accesorios-%s-%d.webp'
 DE_LEYENDA = ('Legendario', 'Ultra raro', 'Ultra legendario', 'Único en su tipo')     # salen de uno en uno en la vitrina de su tienda
 POR_CIEN = 100                                        # en el catálogo, los precios van en cientos
 
 
+def por_hojas(ids: list[str], primera: int) -> list[tuple[int, list[str]]]:
+    """Las hojas que ocupa una lista a partir de ``primera``: ``[(número de hoja, sus ids)]``."""
+    return [(primera + desde // POR_HOJA, ids[desde:desde + POR_HOJA]) for desde in range(0, len(ids), POR_HOJA)]
+
+
 def arma_la_hoja(raiz: str, lista: str, hoja: int, ids: list[str]) -> None:
-    """La hoja de iconos de una lista, en el orden de ``ids``, con los dibujos de img/objetos/arte."""
+    """Una hoja de iconos de una lista, en el orden de ``ids``, con los dibujos de img/objetos/arte."""
     sitio, renglones = Sitio(raiz), -(-len(ids) // COLUMNAS)
     lienzo = Image.new('RGBA', (COLUMNAS * CELDA_DEL_ICONO, renglones * CELDA_DEL_ICONO), (0, 0, 0, 0))
     for lugar, id_ in enumerate(ids):
@@ -27,9 +33,10 @@ def arma_la_hoja(raiz: str, lista: str, hoja: int, ids: list[str]) -> None:
 
 
 def filas(objetos: dict[str, dict], rarezas: list[str], hoja: int) -> list[list]:
-    """Cada objeto (``{id: {nombre, precio, rareza, tierra}}``) como lo lee el catálogo, en el orden de su hoja de iconos."""
+    """Cada objeto (``{id: {nombre, precio, rareza, tierra}}``) como lo lee el catálogo, en el orden de sus hojas de iconos."""
     return [[id_, ficha['nombre'], ficha['precio'] // POR_CIEN, rarezas.index(ficha['rareza']), [ficha['tierra']], 0,
-             'z' if ficha['rareza'] in DE_LEYENDA else 't:' + ficha['tierra'], hoja, lugar % COLUMNAS, lugar // COLUMNAS]
+             'z' if ficha['rareza'] in DE_LEYENDA else 't:' + ficha['tierra'],
+             hoja + lugar // POR_HOJA, lugar % COLUMNAS, lugar % POR_HOJA // COLUMNAS]
             for lugar, (id_, ficha) in enumerate(objetos.items())]
 
 
