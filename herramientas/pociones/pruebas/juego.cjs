@@ -8,7 +8,7 @@ const JUEGO = 'trineo', SU_TALENTO = 'alas';       // el talento que le conviene
 const PARA_EL_JUEGO = encodeURIComponent('rapido&mudo&gl&dur=5');
 
 corre('el talento prestado', async (navegador, pantalla) => {
-  const { pagina, errores, cierra } = await abre(navegador, `juego-${JUEGO}.html?j3d=${PARA_EL_JUEGO}`, pantalla, {
+  const { pagina, errores, cierra } = await abre(navegador, `juego.html?hoja=${JUEGO}&j3d=${PARA_EL_JUEGO}`, pantalla, {
     prepara: (laPartida, talento) => {
       const ahora = Date.now();
       laPartida.pets[laPartida.active || 0].pocion = {

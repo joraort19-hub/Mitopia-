@@ -89,7 +89,7 @@ export function pintaTiendas() {
             })
             .join('')}</table>`
         : '<p>Nadie ha abierto una tienda todavía.</p>'
-    }${cuentaId && !partida.tienda ? '<p><a class="btn verde-b" href="tienda-editar.html">Abrir mi tienda</a></p>' : ''}</div></div>`;
+    }${cuentaId && !partida.tienda ? '<p><a class="btn verde-b" href="tienda.html?hoja=editar">Abrir mi tienda</a></p>' : ''}</div></div>`;
     tiendasDyn.innerHTML = html;
   }
 }

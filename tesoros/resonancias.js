@@ -1,4 +1,4 @@
-// Mitopía · tesoros: cada objeto despierta en un lugar (el aviso en cada lugar y la página resonancias.html).
+// Mitopía · tesoros: cada objeto despierta en un lugar (el aviso en cada lugar y la página album.html?hoja=resonancias).
 //
 // Cada pieza tiene un rincón de Mitopía donde cobra vida (los datos están en ecos.js). Si entras a ese lugar con
 // la pieza en la mochila, algo empieza a vibrar: al tocarlo la pieza despierta, cuenta lo que pasó, deja un
@@ -95,7 +95,7 @@
         `<div class="ts-eco"><span class="ts-eco-pieza">${portal.icono(ficha.id, 96)}</span><p class="ts-eco-historia">${escapa(historia)}</p>` +
         `<p class="ts-eco-premio"><b>+${portal.numero(PREMIO)} MP</b> y una página nueva en tu Libro de resonancias (llevas ${total}).</p>` +
         (avisos.length ? `<p class="nota">${escapa(avisos.join(' '))}</p>` : '') +
-        '<p class="ts-eco-botones"><a class="btn azul" href="resonancias.html">Ver el libro</a> <button type="button" class="verde-b ts-cierra">Seguir</button></p></div>', 'ts-ventana-eco');
+        '<p class="ts-eco-botones"><a class="btn azul" href="album.html?hoja=resonancias">Ver el libro</a> <button type="button" class="verde-b ts-cierra">Seguir</button></p></div>', 'ts-ventana-eco');
     }
 
     function pintaLaLlamada() {

@@ -13,7 +13,7 @@ const laEscena = (direccion) => /interiores\/(.+)-\d+\.\w+$/.exec(direccion)[1];
 
 (async () => {
   const navegador = await chromium.launch();
-  const { pagina, errores, cierra } = await abre(navegador, 'secretos.html', PANTALLA);
+  const { pagina, errores, cierra } = await abre(navegador, 'cuaderno.html?hoja=secretos', PANTALLA);
   await pagina.emulateMedia({ reducedMotion: 'reduce' });
   await pagina.waitForSelector('a.sc-casilla');
   const { LUGARES } = await pagina.evaluate(() => import('./secretos/tablas.js').then((tablas) => ({ LUGARES: tablas.LUGARES })));

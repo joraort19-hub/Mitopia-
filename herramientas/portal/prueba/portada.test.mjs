@@ -160,18 +160,18 @@ test('«dónde te quedaste»: la última Aventura que abriste, si sigue a medias
   );
   assert.equal(tarjetas.sigue.titulo, 'Aventura de Aldea Aurora');
   assert.equal(tarjetas.sigue.detalle, 'Sigue el nivel 3 · llevas 4 de 30 ★');
-  assert.equal(tarjetas.sigue.pagina, 'aventura-aurora.html');
+  assert.equal(tarjetas.sigue.pagina, 'aventura.html?hoja=aurora');
 });
 
 test('«dónde te quedaste»: sin última, la que va más avanzada; con todos los niveles jugados, las estrellas que faltan', () => {
   const avanzada = hoyTarjetas(partida({ aventuras: { isla: [3, 3, 3, 3, 2], aurora: [3, 1] } }), AHORA).sigue;
-  assert.equal(avanzada.pagina, 'aventura-isla.html');
+  assert.equal(avanzada.pagina, 'aventura.html?hoja=isla');
   const casi = hoyTarjetas(partida({ aventuras: { isla: [3, 3, 3, 3, 3, 3, 3, 3, 3, 1] } }), AHORA).sigue;
   assert.equal(casi.detalle, 'Te faltan 2 estrellas para completarla · llevas 28 de 30 ★');
 });
 
 test('«dónde te quedaste»: sin empezar ninguna, la del Centro; con todas completas, el Salón de juegos', () => {
-  assert.equal(hoyTarjetas(partida(), AHORA).sigue.pagina, 'aventura-isla.html');
+  assert.equal(hoyTarjetas(partida(), AHORA).sigue.pagina, 'aventura.html?hoja=isla');
   const completa = Array(10).fill(3);
   assert.equal(
     hoyTarjetas(partida({ aventuras: { isla: completa, aurora: completa } }), AHORA).sigue.pagina,

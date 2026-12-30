@@ -39,7 +39,7 @@ export default {
    "cierta": 1,
    "verdad": "Cambió el animal y cambió el tamaño. En las cuatro versiones había algo dorado que salía del agua y subía. Era una hoja, y las hojas no suben. Ahí hay un misterio.",
    "enlace": [
-    "anillos.html#misterios",
+    "cuaderno.html?hoja=anillos#misterios",
     "Abrir el misterio"
    ]
   },

@@ -59,7 +59,7 @@
       const deCada = alacena.calderos().map((hasta) => (hasta ? `se enfría ${base.cuantoFalta(hasta - Date.now())} más` : 'listo'));
       enEstado.innerHTML = '<ul>' +
         `<li><b>${nombre}</b><span>${sigue ? `${rep} de ${sigue.desde} de reputación para ser ${sigue.nombre}` : `${rep} de reputación`}</span><small>${da}</small></li>` +
-        `<li><b>${sabe} de ${alacena.recetas.length} pociones</b><span><a href="pocionario.html">Ver tu Pocionario</a></span></li>` +
+        `<li><b>${sabe} de ${alacena.recetas.length} pociones</b><span><a href="album.html?hoja=pocionario">Ver tu Pocionario</a></span></li>` +
         `<li class="po-viva" style="--agua:${aguas[viva].color}">${trazos.agua(viva, 38)}<b>Agua viva de hoy</b><span>${escapa(aguas[viva].nombre)}: da una dosis más</span></li>` +
         `<li><b>${deCada.length > 1 ? 'Tus calderos' : 'Tu caldero'}</b><span>${base.conMayuscula(base.enSerie(deCada))}</span>${posos ? `<small>Tienes ${posos === 1 ? 'un poso' : `${posos} posos`}: ${posos === 1 ? 'sirve' : 'sirven'} de abono en tu <a href="jardin.html">Jardín</a>.</small>` : ''}</li></ul>`;
     }
@@ -148,7 +148,7 @@
       fruto: () => ({
         titulo: 'El fruto', nota: 'Una comida de tu mochila. Se gasta, salga o no salga la poción.',
         filas: alacena.frutos().map(({ id, nombre, cuantos }) => ({ valor: id, dibujo: portal.comida(id, 48), nombre, dice: cuantos > 1 ? `Tienes ${cuantos}` : 'Tienes una', marca: laNota('fruto', id) })),
-        vacio: 'Tu mochila no tiene comida. La hay en el <a href="mercado.html">Supermercado</a>, en la <a href="cocina.html">Cocina</a> y en tu <a href="jardin.html">Jardín</a>.',
+        vacio: 'Tu mochila no tiene comida. La hay en el <a href="tiendas.html?hoja=mercado">Supermercado</a>, en la <a href="cocina.html">Cocina</a> y en tu <a href="jardin.html">Jardín</a>.',
       }),
       tesoro: () => ({
         titulo: 'El tesoro', nota: 'Cualquiera de esa familia sirve. No se gasta: descansa hasta mañana. Si es de la tierra del agua, sale una dosis más.',
@@ -300,7 +300,7 @@
       enCentro.insertAdjacentHTML('beforeend', `<div class="po-sale" style="--c:${receta.colores[0]}">${trazos.frasco(receta.id, 220, { gala: estrena })}</div>`);
       enDer.innerHTML = `<div class="po-hecha" role="status"><h2>${exacto ? '¡En su mero punto!' : nueva ? '¡Salió!' : 'Quedó lista'}</h2><p class="po-total"><b>${total}</b> dosis</p><ul>${partes.map(([cuantas, porQue]) => `<li><b>+${cuantas}</b> ${porQue}</li>`).join('')}${dura ? `<li><b>+${dura} %</b> Dura más, por medirla bien</li>` : ''}</ul>` +
         `${rango ? `<p class="po-premio">Ahora eres ${rango.nombre}. ${rango.da}</p>` : ''}${gala && receta.gala ? '<p class="po-premio">Ya la hiciste tres veces: estrena frasco de gala.</p>' : ''}</div>` +
-        `<div class="po-botones">${cuento ? '<button type="button" class="verde-b po-oye">Doña Ruda te quiere contar algo</button>' : ''}<a class="btn${cuento ? '' : ' verde-b'}" href="botiquin.html?ver=${receta.id}">Verla en tu Botiquín</a><button type="button" class="po-sigue">Preparar otra</button></div>`;
+        `<div class="po-botones">${cuento ? '<button type="button" class="verde-b po-oye">Doña Ruda te quiere contar algo</button>' : ''}<a class="btn${cuento ? '' : ' verde-b'}" href="pociones.html?hoja=botiquin&ver=${receta.id}">Verla en tu Botiquín</a><button type="button" class="po-sigue">Preparar otra</button></div>`;
       const oye = enDer.querySelector('.po-oye');
       if (oye) oye.addEventListener('click', () => cuentos.cuenta(cuento, limpia));
       if (avisos.length) portal.avisa(avisos.join(' '));

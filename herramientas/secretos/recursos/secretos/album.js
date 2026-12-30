@@ -1,4 +1,4 @@
-// Mitopía · secretos de los interiores: el álbum (secretos.html).
+// Mitopía · secretos de los interiores: el álbum (cuaderno.html?hoja=secretos).
 //
 // Arriba, la repisa de los tesoros (repisa.js). Después, una sección por tierra con el hilo de su historia, los recuerdos de cada lugar (los que faltan, en blanco y con el
 // camino para ir a buscarlos) y su tesoro. Los recuerdos se tocan para volver a leer su secreto.

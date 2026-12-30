@@ -22,7 +22,7 @@ export function tarjetaDelCorrillo(mapa) {
     dibujo: estampa('viajeros/rulito', 96),
     titulo: 'Lo que se cuenta aquí',
     dice: 'Hoy nadie trae un rumor nuevo. Los que ya oíste están en los Anillos.',
-    botones: [{ txt: 'Comparar versiones', cls: 'gris', href: 'anillos.html#rumores' }],
+    botones: [{ txt: 'Comparar versiones', cls: 'gris', href: 'cuaderno.html?hoja=anillos#rumores' }],
   };
 }
 
@@ -35,7 +35,7 @@ export function tarjetaDeLaHoja(mapa) {
     dibujo: estampa('duelo/hoja', 96),
     titulo: 'Una hoja dorada en el río',
     dice: 'Sale del agua y sube, en vez de irse con la corriente. ¿Las hojas suben?',
-    botones: [{ txt: 'Seguir la hoja', cls: 'azul', href: 'anillos.html#misterios' }],
+    botones: [{ txt: 'Seguir la hoja', cls: 'azul', href: 'cuaderno.html?hoja=anillos#misterios' }],
   };
 }
 
@@ -48,7 +48,7 @@ export function anillos() {
     if (!junto) return null;
     const elemento = document.createElement('p');
     elemento.className = 'caja hoy240-p an-franja';
-    elemento.innerHTML = `${signo('hoja')} <span>Escuchando qué pasa ${tierra ? escapa(conLugar('en', tierra)) : 'en Mitopía'}…</span> <a class="mas" href="anillos.html">Los Anillos »</a>`;
+    elemento.innerHTML = `${signo('hoja')} <span>Escuchando qué pasa ${tierra ? escapa(conLugar('en', tierra)) : 'en Mitopía'}…</span> <a class="mas" href="cuaderno.html?hoja=anillos">Los Anillos »</a>`;
     junto.after(elemento);
     return elemento;
   }

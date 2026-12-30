@@ -101,12 +101,12 @@ test('cada noche especial del año tiene su escena', () => {
 test('las páginas del mundo se dibujan completas con una partida que tiene de todo', async t => {
   const paginas = [
     'mundo.html',
-    'hallazgos.html',
-    'coleccion.html',
+    'cuaderno.html?hoja=hallazgos',
+    'album.html?hoja=coleccion',
     'criatura.html',
     'expediciones.html',
-    'curiosidades.html?en=coralina-baul-de-las-mareas&ver=rec',
-    'pasaporte.html',
+    'tiendas.html?hoja=curiosidades&en=coralina-baul-de-las-mareas&ver=rec',
+    'album.html?hoja=pasaporte',
     'isla.html',
     'mapa.html',
   ];
@@ -121,7 +121,7 @@ test('el mapa del tesoro enseña los pedazos que tienes, y los que faltan no', a
   const pedazos = async mapa => {
     const partida = conDeTodo();
     partida.clasico.mapa = mapa;
-    const { ventana } = await abreUnaPagina(t, 'curiosidades.html?en=coralina-baul-de-las-mareas&ver=rec', { partida });
+    const { ventana } = await abreUnaPagina(t, 'tiendas.html?hoja=curiosidades&en=coralina-baul-de-las-mareas&ver=rec', { partida });
     return ventana.document.querySelectorAll('.mapa-tesoro img').length;
   };
   assert.equal(await pedazos(1), 1);

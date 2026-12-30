@@ -166,13 +166,13 @@ export const LUGARES = {
   "tierra": "isla",
   "nombre": "Centro de Arte",
   "enFrase": "el Centro de Arte",
-  "pagina": "pinceles.html"
+  "pagina": "tiendas.html?hoja=pinceles"
  },
  "bazar": {
   "tierra": "isla",
   "nombre": "Bazar",
   "enFrase": "el Bazar",
-  "pagina": "bazar.html"
+  "pagina": "tiendas.html?hoja=bazar"
  },
  "cocina": {
   "tierra": "isla",
@@ -196,13 +196,13 @@ export const LUGARES = {
   "tierra": "isla",
   "nombre": "Correo",
   "enFrase": "el Correo",
-  "pagina": "jugadores.html"
+  "pagina": "plaza.html?hoja=jugadores"
  },
  "farmacia": {
   "tierra": "isla",
   "nombre": "Farmacia",
   "enFrase": "la Farmacia",
-  "pagina": "farmacia.html"
+  "pagina": "tiendas.html?hoja=farmacia"
  },
  "jardin": {
   "tierra": "isla",
@@ -232,7 +232,7 @@ export const LUGARES = {
   "tierra": "isla",
   "nombre": "Tienda de Magia",
   "enFrase": "la Tienda de Magia",
-  "pagina": "boutique.html"
+  "pagina": "tiendas.html?hoja=boutique"
  },
  "adoptar": {
   "tierra": "isla",
@@ -244,7 +244,7 @@ export const LUGARES = {
   "tierra": "isla",
   "nombre": "Panadería",
   "enFrase": "la Panadería",
-  "pagina": "pastel.html"
+  "pagina": "tiendas.html?hoja=pastel"
  },
  "fuente": {
   "tierra": "isla",
@@ -268,19 +268,19 @@ export const LUGARES = {
   "tierra": "isla",
   "nombre": "Supermercado",
   "enFrase": "el Supermercado",
-  "pagina": "mercado.html"
+  "pagina": "tiendas.html?hoja=mercado"
  },
  "isla-casitas-de-los-vecinos": {
   "tierra": "isla",
   "nombre": "Casitas de los vecinos",
   "enFrase": "las Casitas de los vecinos",
-  "pagina": "casa.html?en=isla-casitas-de-los-vecinos"
+  "pagina": "plaza.html?hoja=jugadores&en=isla-casitas-de-los-vecinos"
  },
  "isla-fuente-de-los-deseos": {
   "tierra": "isla",
   "nombre": "Fuente de los deseos",
   "enFrase": "la Fuente de los deseos",
-  "pagina": "regalo.html?en=isla-fuente-de-los-deseos"
+  "pagina": "diarias.html?hoja=regalo&en=isla-fuente-de-los-deseos"
  },
  "isla-fuente-del-reloj": {
   "tierra": "isla",
@@ -322,7 +322,7 @@ export const LUGARES = {
   "tierra": "aurora",
   "nombre": "Calendario de adviento",
   "enFrase": "el Calendario de adviento",
-  "pagina": "adviento.html?en=aurora-calendario-de-adviento"
+  "pagina": "diarias.html?hoja=adviento&en=aurora-calendario-de-adviento"
  },
  "aurora-carrito-de-la-suerte": {
   "tierra": "aurora",
@@ -364,7 +364,7 @@ export const LUGARES = {
   "tierra": "aurora",
   "nombre": "Piñata del día",
   "enFrase": "la Piñata del día",
-  "pagina": "pinata.html?en=aurora-pinata-del-dia"
+  "pagina": "diarias.html?hoja=pinata&en=aurora-pinata-del-dia"
  },
  "aurora-raspados-del-polo": {
   "tierra": "aurora",
@@ -388,7 +388,7 @@ export const LUGARES = {
   "tierra": "aurora",
   "nombre": "Taller de regalos",
   "enFrase": "el Taller de regalos",
-  "pagina": "regalo.html?en=aurora-taller-de-regalos"
+  "pagina": "diarias.html?hoja=regalo&en=aurora-taller-de-regalos"
  },
  "caldera-cafe-de-lava": {
   "tierra": "caldera",
@@ -424,7 +424,7 @@ export const LUGARES = {
   "tierra": "caldera",
   "nombre": "Grutas de cuarzo",
   "enFrase": "las Grutas de cuarzo",
-  "pagina": "caja-fuerte.html?en=caldera-grutas-de-cuarzo"
+  "pagina": "banco.html?hoja=caja-fuerte&en=caldera-grutas-de-cuarzo"
  },
  "caldera-observatorio-de-cristales": {
   "tierra": "caldera",
@@ -478,7 +478,7 @@ export const LUGARES = {
   "tierra": "cempasuchil",
   "nombre": "Panadería Calabaza",
   "enFrase": "la Panadería Calabaza",
-  "pagina": "pan.html?en=cempasuchil-panaderia-calabaza"
+  "pagina": "comedor.html?hoja=pan&en=cempasuchil-panaderia-calabaza"
  },
  "cempasuchil-panteon-de-las-ofrendas": {
   "tierra": "cempasuchil",
@@ -496,13 +496,13 @@ export const LUGARES = {
   "tierra": "coralina",
   "nombre": "Acuario de perlas",
   "enFrase": "el Acuario de perlas",
-  "pagina": "galeria.html?en=coralina-acuario-de-perlas"
+  "pagina": "album.html?hoja=galeria&en=coralina-acuario-de-perlas"
  },
  "coralina-baul-de-las-mareas": {
   "tierra": "coralina",
   "nombre": "Baúl de las mareas",
   "enFrase": "el Baúl de las mareas",
-  "pagina": "curiosidades.html?en=coralina-baul-de-las-mareas"
+  "pagina": "tiendas.html?hoja=curiosidades&en=coralina-baul-de-las-mareas"
  },
  "coralina-biblioteca-coralina": {
   "tierra": "coralina",
@@ -520,13 +520,13 @@ export const LUGARES = {
   "tierra": "coralina",
   "nombre": "Casitas de concha",
   "enFrase": "las Casitas de concha",
-  "pagina": "casa.html?en=coralina-casitas-de-concha"
+  "pagina": "plaza.html?hoja=jugadores&en=coralina-casitas-de-concha"
  },
  "coralina-fonda-de-las-algas": {
   "tierra": "coralina",
   "nombre": "Fonda de las algas",
   "enFrase": "la Fonda de las algas",
-  "pagina": "sopa.html?en=coralina-fonda-de-las-algas"
+  "pagina": "comedor.html?hoja=sopa&en=coralina-fonda-de-las-algas"
  },
  "coralina-refugio-del-arrecife": {
   "tierra": "coralina",
@@ -544,7 +544,7 @@ export const LUGARES = {
   "tierra": "draco",
   "nombre": "Barrio de las Gárgolas",
   "enFrase": "el Barrio de las Gárgolas",
-  "pagina": "vecinos.html?en=draco-barrio-de-las-gargolas"
+  "pagina": "plaza.html?hoja=jugadores&en=draco-barrio-de-las-gargolas"
  },
  "draco-biblioteca-arcana": {
   "tierra": "draco",
@@ -562,7 +562,7 @@ export const LUGARES = {
   "tierra": "draco",
   "nombre": "Estudio del Pintor",
   "enFrase": "el Estudio del Pintor",
-  "pagina": "colorear.html?en=draco-estudio-del-pintor"
+  "pagina": "foto.html?hoja=colorear&en=draco-estudio-del-pintor"
  },
  "draco-forja-de-cristales": {
   "tierra": "draco",
@@ -580,7 +580,7 @@ export const LUGARES = {
   "tierra": "dulce",
   "nombre": "Casa Barquillo",
   "enFrase": "la Casa Barquillo",
-  "pagina": "casa.html?en=dulce-casa-barquillo"
+  "pagina": "plaza.html?hoja=jugadores&en=dulce-casa-barquillo"
  },
  "dulce-castillo-de-azucar": {
   "tierra": "dulce",
@@ -604,13 +604,13 @@ export const LUGARES = {
   "tierra": "dulce",
   "nombre": "Montaña de gomitas",
   "enFrase": "la Montaña de gomitas",
-  "pagina": "pinata.html?en=dulce-montana-de-gomitas"
+  "pagina": "diarias.html?hoja=pinata&en=dulce-montana-de-gomitas"
  },
  "dulce-museo-de-gelatina": {
   "tierra": "dulce",
   "nombre": "Museo de gelatina",
   "enFrase": "el Museo de gelatina",
-  "pagina": "gelatina.html?en=dulce-museo-de-gelatina"
+  "pagina": "comedor.html?hoja=gelatina&en=dulce-museo-de-gelatina"
  },
  "dulce-torre-dona": {
   "tierra": "dulce",
@@ -622,7 +622,7 @@ export const LUGARES = {
   "tierra": "dulce",
   "nombre": "Pastelería de Villa Dulce",
   "enFrase": "la Pastelería de Villa Dulce",
-  "pagina": "pastel.html?en=dulce-villa-dulce"
+  "pagina": "tiendas.html?hoja=pastel&en=dulce-villa-dulce"
  },
  "heroes-faro-del-puerto": {
   "tierra": "heroes",

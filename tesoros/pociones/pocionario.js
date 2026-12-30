@@ -1,4 +1,4 @@
-// Mitopía · pociones: el Pocionario (página pocionario.html).
+// Mitopía · pociones: el Pocionario (página album.html?hoja=pocionario).
 //
 // El mueble de la Botica: una repisa por tierra, con sus cinco frascos y el cuento que Doña Ruda cuenta al completarla, y arriba
 // los Grandes Elixires. Lo que falta por descubrir se ve en silueta. Al tocar un frasco se abre su ficha.
@@ -73,7 +73,7 @@
       const dibujos = `<div class="po-frascos">${trazos.frasco(id, deGala ? 130 : 180, { velado: !sabe })}${deGala ? trazos.frasco(id, 180, { gala: true }) : ''}</div>`;
       const cual = `<p class="po-cual" style="--clase:${color}">${trazos.signo(clase, 22)} ${suClase}</p>`;
       const lleva = `<ul class="po-lleva">${sabe || (elixir && abierto) ? loQueLleva(receta).map(([dibujo, dice]) => `<li>${dibujo}<span>${escapa(dice)}</span></li>`).join('') : ''}</ul>`;
-      const botones = sabe ? `<a class="btn" href="pociones.html?poc=${id}">Hacer otra</a>${pociones.dosis(id) ? `<a class="btn verde-b" href="botiquin.html?ver=${id}">Usarla</a>` : ''}` :
+      const botones = sabe ? `<a class="btn" href="pociones.html?poc=${id}">Hacer otra</a>${pociones.dosis(id) ? `<a class="btn verde-b" href="pociones.html?hoja=botiquin&ver=${id}">Usarla</a>` : ''}` :
         abierto ? `<a class="btn verde-b" href="pociones.html?poc=${id}">${elixir ? 'Prepararlo en el caldero' : 'Buscarla en el caldero'}</a>` : '';
       base.ventana(sabe || elixir ? escapa(nombre) : 'Una poción por descubrir', dibujos + cual +
         (sabe ? `<p class="po-hace">${escapa(receta.hace)}</p>${lleva}<p class="po-porque">${escapa(receta.porque)}</p><p class="ts-nota">${laHistoria(receta)}</p>` :

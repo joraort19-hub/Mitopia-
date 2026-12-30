@@ -121,7 +121,7 @@ export default {
    "cierta": 0,
    "verdad": "Enamorado, espía o fantasma, todos lo vieron pagar y nadie lo vio sentarse. ¿A quién conoces en Mitopía que siempre esté de pie?",
    "enlace": [
-    "anillos.html#misterios",
+    "cuaderno.html?hoja=anillos#misterios",
     "Ver los misterios"
    ]
   },
@@ -162,7 +162,7 @@ export default {
    "cierta": 1,
    "verdad": "La luna, una estrella, la luz de una heladería, el Faro. Cuatro cosas distintas en cuatro días distintos. Hay rumores que son nada más ganas de platicar.",
    "enlace": [
-    "anillos.html#rumores",
+    "cuaderno.html?hoja=anillos#rumores",
     "Oír otro rumor"
    ]
   }

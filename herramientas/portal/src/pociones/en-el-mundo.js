@@ -43,7 +43,7 @@ export function diariaDeLaBotica() {
   if (hayConsulta()) {
     const cuantos = vecinosAtendidos();
     const detalle = `${cuantos}/${PACIENTES_AL_DIA} vecinos atendidos`;
-    return ['consulta.html', 'Consulta de Doña Ruda', 'corazon', cuantos >= PACIENTES_AL_DIA, detalle];
+    return ['pociones.html?hoja=consulta', 'Consulta de Doña Ruda', 'corazon', cuantos >= PACIENTES_AL_DIA, detalle];
   }
   const descubrioHoy = Object.values(loGuardado().recetas || {}).includes(claveDelDia());
   const faltan = `sabes hacer ${pocionesDescubiertas()}; con ${PARA_CONSULTAR} te deja atender a los vecinos`;
@@ -73,6 +73,6 @@ export function frascosEnLaMochila() {
   }
   const frasco = id => `<img class="de-pocion" src="img/pociones/${id}.webp" alt="" loading="lazy" decoding="async">`;
   const tarjeta = id =>
-    `<a class="tarjeta de-objeto" href="botiquin.html?ver=${id}">${piezaCon(frasco(id))}<b>${laPocion(id).nombre}</b><small>× ${cuantasDosis(id)}</small></a>`;
-  return `<div class="tarjetas">${llenos.map(tarjeta).join('')}</div><p class="fila"><a class="btn verde-b" href="botiquin.html">Abrir el Botiquín</a><a class="btn" href="pociones.html">Preparar otra</a></p>`;
+    `<a class="tarjeta de-objeto" href="pociones.html?hoja=botiquin&ver=${id}">${piezaCon(frasco(id))}<b>${laPocion(id).nombre}</b><small>× ${cuantasDosis(id)}</small></a>`;
+  return `<div class="tarjetas">${llenos.map(tarjeta).join('')}</div><p class="fila"><a class="btn verde-b" href="pociones.html?hoja=botiquin">Abrir el Botiquín</a><a class="btn" href="pociones.html">Preparar otra</a></p>`;
 }

@@ -14,7 +14,7 @@ corre('sueños', async (navegador, pantalla) => {
   let caja = abierta.pagina.locator('.ts-sueno');
   assert.match(await caja.textContent(), /Anoche soñó con «Catalejo»/);
   assert.match(await caja.textContent(), /Todavía no lo tienes\. Lo encuentras en Baúl de las mareas, en Ciudad Coralina/);
-  assert.equal(await caja.locator('a.btn', { hasText: 'Ir a buscarlo' }).getAttribute('href'), 'curiosidades.html?en=coralina-baul-de-las-mareas');
+  assert.equal(await caja.locator('a.btn', { hasText: 'Ir a buscarlo' }).getAttribute('href'), 'tiendas.html?hoja=curiosidades&en=coralina-baul-de-las-mareas');
   await sinDesborde(abierta.pagina, 'la criatura con su sueño');
   await caja.scrollIntoViewIfNeeded();
   await captura(abierta.pagina, `suenos-1-falta-${pantalla}`, { completa: false });

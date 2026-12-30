@@ -86,10 +86,10 @@ export function pintaVisitas() {
       mascotaDePapel('pompon', 0, 40, ';display:inline-block;vertical-align:middle');
     visitasDyn.innerHTML =
       (cuentaId
-        ? `<fieldset><legend>${signo('pluma')} Firma el libro</legend><form action="visitas.html" method="get"><input type="hidden" name="accion" value="firmar"><textarea name="texto" maxlength="200" required placeholder="¡Saluda a quien use Mitopía en este dispositivo!"></textarea><button class="verde-b">Firmar</button></form></fieldset>`
+        ? `<fieldset><legend>${signo('pluma')} Firma el libro</legend><form action="plaza.html" method="get"><input type="hidden" name="accion" value="firmar"><textarea name="texto" maxlength="200" required placeholder="¡Saluda a quien use Mitopía en este dispositivo!"></textarea><button class="verde-b">Firmar</button></form></fieldset>`
         : '<p><a href="entrar.html">Entra</a> para firmar el libro.</p>') +
       (visitas.length
-        ? `<div class="libro-abierto" id="libro">${visitas.map(visita => `<article>${firmante(visita)} ${cuentas()[visita.u] ? nombreQueSeToca(visita.n, visita.u) : `<b>${escapa(visita.n)}</b>`} escribió:<br>${escapa(visita.x)}<br><small>${MITOPIA_VOZ.diaYHora(visita.t)}</small>${soyAdmin ? ` <a class="btn chico gris" href="visitas.html?accion=adm_borra_visita&t=${visita.t}">Borrar</a>` : ''}</article>`).join('')}</div>`
+        ? `<div class="libro-abierto" id="libro">${visitas.map(visita => `<article>${firmante(visita)} ${cuentas()[visita.u] ? nombreQueSeToca(visita.n, visita.u) : `<b>${escapa(visita.n)}</b>`} escribió:<br>${escapa(visita.x)}<br><small>${MITOPIA_VOZ.diaYHora(visita.t)}</small>${soyAdmin ? ` <a class="btn chico gris" href="plaza.html?accion=adm_borra_visita&t=${visita.t}">Borrar</a>` : ''}</article>`).join('')}</div>`
         : vacio('rulito', 2, 'Las páginas están en blanco. ¡Sé la primera persona en firmar!'));
   }
 }
@@ -167,7 +167,7 @@ function saleARecibirte(mitpet) {
 function tarjetaDeSuCasa(clave, nombre) {
   const mitpet = mitpetDe(clave);
   const quienVive = mitpet ? imagenDe(mitpet, 80, `Retrato de ${mitpet.name}`) : signo('casa');
-  return `<a class="tarjeta" href="casa.html?u=${encodeURIComponent(clave)}"><div class="marco-obj">${quienVive}</div><b>Casa de ${escapa(nombre)}</b><small>${mitpet ? escapa(mitpet.name) : 'sin Mitpet'}</small></a>`;
+  return `<a class="tarjeta" href="plaza.html?hoja=jugadores&u=${encodeURIComponent(clave)}"><div class="marco-obj">${quienVive}</div><b>Casa de ${escapa(nombre)}</b><small>${mitpet ? escapa(mitpet.name) : 'sin Mitpet'}</small></a>`;
 }
 
 export function pintaCasa() {
@@ -192,7 +192,7 @@ export function pintaCasa() {
     }
     const mitpet = mitpetDe(dueno);
     const marca = marcasDeHoy('premios')[`casa:${dueno}`];
-    casaDyn.innerHTML = `<h2 class="centro">Casa de ${escapa(lasCuentas[dueno].nick)}</h2>${mitpet ? `<p class="centro">Tocas a la puerta y <b>${escapa(mitpet.name)}</b> sale a recibirte.</p>` : ''}${marca ? '<p class="centro nota">Ya le dejaste recado hoy.</p>' : `<form class="fila centro" action="casa.html" method="get"><input type="hidden" name="accion" value="visita"><input type="hidden" name="u" value="${escapa(dueno)}"><label>Recado <select name="m">${RECADOS.map((recado, indice) => `<option value="${indice}">${recado}</option>`).join('')}</select></label><button class="verde-b">Dejar recado y regalito</button></form>`}<p class="centro"><a href="casa.html">Ver otras casas</a></p>`;
+    casaDyn.innerHTML = `<h2 class="centro">Casa de ${escapa(lasCuentas[dueno].nick)}</h2>${mitpet ? `<p class="centro">Tocas a la puerta y <b>${escapa(mitpet.name)}</b> sale a recibirte.</p>` : ''}${marca ? '<p class="centro nota">Ya le dejaste recado hoy.</p>' : `<form class="fila centro" action="plaza.html?hoja=jugadores" method="get"><input type="hidden" name="accion" value="visita"><input type="hidden" name="u" value="${escapa(dueno)}"><label>Recado <select name="m">${RECADOS.map((recado, indice) => `<option value="${indice}">${recado}</option>`).join('')}</select></label><button class="verde-b">Dejar recado y regalito</button></form>`}<p class="centro"><a href="plaza.html?hoja=jugadores">Ver otras casas</a></p>`;
     if (mitpet) {
       saleARecibirte(mitpet);
     }

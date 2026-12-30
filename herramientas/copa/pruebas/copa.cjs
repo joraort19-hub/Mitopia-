@@ -127,7 +127,7 @@ async function laFinal(navegador, pantalla, errores) {
   assert.match(await lee(pagina, '.co-torneo .ts-nota'), /Esta copa ya es tuya/);
   assert.equal(await pagina.locator('.co-copa.ganada').count(), 3);
 
-  await pagina.goto(new URL('campeones.html', pagina.url()).href);
+  await pagina.goto(new URL('copa.html?hoja=campeones', pagina.url()).href);
   assert.equal(await pagina.locator('.co-vitrina li:not(.falta)').count(), 5, 'la vitrina está completa');
   assert.ok(await pagina.locator('#hueco-del-muro').count());
   await captura(pagina, `copa-vitrina-${pantalla}`);

@@ -34,7 +34,7 @@ const METAS = {
   prestamos: {
     dice: meta => `Presta ${meta} objetos a los tenderos`,
     lleva: avance => ((avance.tesoros || {}).prestamos || {}).n | 0,
-    pagina: 'prestamos.html',
+    pagina: 'tesoros.html?hoja=prestamos',
   },
   aurora: {
     dice: meta => `Visita Aldea Aurora ${meta} días`,
@@ -44,7 +44,7 @@ const METAS = {
   hallazgos: {
     dice: meta => `Descubre ${meta} secretos de los mapas`,
     lleva: avance => cuantos((avance.m237 || {}).hz),
-    pagina: 'hallazgos.html',
+    pagina: 'cuaderno.html?hoja=hallazgos',
   },
   comidas: {
     dice: meta => `Sirve ${meta} comidas a tus Mitpets`,
@@ -54,7 +54,7 @@ const METAS = {
   secretos: {
     dice: meta => `Encuentra ${meta} secretos de los interiores`,
     lleva: avance => cuantos((avance.secretos || {}).hallados),
-    pagina: 'secretos.html',
+    pagina: 'cuaderno.html?hoja=secretos',
   },
   juegos: {
     dice: meta => `Juega ${meta} juegos distintos`,
@@ -69,12 +69,12 @@ const METAS = {
   misiones: {
     dice: meta => `Cumple ${meta} misiones del día`,
     lleva: avance => (avance.m236 || {}).misTot | 0,
-    pagina: 'misiones.html',
+    pagina: 'diarias.html?hoja=misiones',
   },
   vinculo: {
     dice: meta => `Llega a ${meta} puntos de vínculo con un Mitpet`,
     lleva: () => partida.pets.reduce((mayor, mitpet) => Math.max(mayor, mitpet.vin | 0), 0),
-    pagina: 'familia.html',
+    pagina: 'ajustes.html?hoja=familia',
   },
 };
 
@@ -175,7 +175,7 @@ export function presentaLosAvatares(ganados) {
       ? 'Lograste una meta y ganaste un avatar. Puede acompañar a tu nombre en todo Mitopía.'
       : 'Todo lo que ya hiciste en Mitopía cuenta. Elige el que más te guste.',
     botones: [
-      { txt: 'Ver avatares', cls: 'azul', href: 'avatares.html' },
+      { txt: 'Ver avatares', cls: 'azul', href: 'album.html?hoja=avatares' },
       { txt: '¡Genial!', cls: 'verde-b' },
     ],
   });
@@ -183,7 +183,7 @@ export function presentaLosAvatares(ganados) {
 
 /* ------------------------------------------------------------ la página Avatares */
 
-const direccionPara = id => `avatares.html?accion=avatar&id=${id}`;
+const direccionPara = id => `album.html?hoja=avatares&accion=avatar&id=${id}`;
 
 function botonDeUso(avatar) {
   if (!loTiene(avatar)) return '';

@@ -5,6 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://ntzaoynxuwxyavcnwwal.supabase.co; style-src 'self' 'unsafe-inline'; script-src 'self' 'inline-speculation-rules'; font-src 'self' data:; frame-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co http://127.0.0.1:* http://localhost:*; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="same-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salón de la fama · Mitopía</title>
+<meta name="hoja" content="records" data-titulo="Salón de la fama" data-cuerpo="tema-juegos tema-emb-estrella" data-pagina="records">
+<meta name="hoja" content="torneo" data-titulo="Torneo de la semana" data-cuerpo="tema-juegos tema-emb-estrella" data-pagina="torneo">
 <meta name="description" content="¡Supera a tus vecinos!">
 <meta name="theme-color" content="#3c4ac3">
 <meta property="og:title" content="Salón de la fama · Mitopía"><meta property="og:description" content="¡Supera a tus vecinos!"><meta property="og:image" content="compartir.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
@@ -23,11 +25,20 @@
 <div class="jugador" id="jugador"></div>
 <aside id="lateral" aria-label="Accesos y tu Mitpet"></aside>
 <main id="contenido" tabindex="-1">
+<template data-hoja="records">
 <div id="aviso-general" class="aviso" hidden></div>
 <div id="aviso" class="aviso" role="status" hidden></div>
-<nav class="migas" aria-label="Dónde estás"><a href="index.html">Inicio</a><i></i><span aria-current="page">Salón de la fama</span></nav><div class="titulo-pag"><a class="volver" href="index.html" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>Salón de la fama</h1><p>¡Supera a tus vecinos!</p></div><span></span></div><nav class="ir-a" aria-label="Ir a"><span>IR A:</span><a href="juegos.html">Salón de juegos</a><a href="records.html" aria-current="page">Salón de la fama</a><a href="diarias.html">Diarias</a></nav>
+<nav class="migas" aria-label="Dónde estás"><a href="index.html">Inicio</a><i></i><span aria-current="page">Salón de la fama</span></nav><div class="titulo-pag"><a class="volver" href="index.html" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>Salón de la fama</h1><p>¡Supera a tus vecinos!</p></div><span></span></div><nav class="ir-a hojas" aria-label="Salón de la fama"><span>AQUÍ:</span><a href="records.html" aria-current="page">Salón de la fama</a><a href="records.html?hoja=torneo">Torneo de la semana</a><a class="sale" href="juegos.html">Salón de juegos</a><a class="sale" href="copa.html">Copa del Gran Árbol</a></nav>
 <p class="centro">Los mejores récords de cada juego entre todas las cuentas de este dispositivo.</p><div id="records-dyn"></div>
+</template>
+<template data-hoja="torneo">
+<div id="aviso-general" class="aviso" hidden></div>
+<div id="aviso" class="aviso" role="status" hidden></div>
+<nav class="migas" aria-label="Dónde estás"><a href="index.html">Inicio</a><i></i><a href="juegos.html">Salón de juegos</a><i></i><span aria-current="page">Torneo de la semana</span></nav><div class="titulo-pag"><a class="volver" href="juegos.html" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>Torneo de la semana</h1><p>Cada semana una tierra, tres juegos y una meta para toda la comunidad</p></div><span></span></div><nav class="ir-a hojas" aria-label="Salón de la fama"><span>AQUÍ:</span><a href="records.html">Salón de la fama</a><a href="records.html?hoja=torneo" aria-current="page">Torneo de la semana</a><a class="sale" href="juegos.html">Salón de juegos</a><a class="sale" href="copa.html">Copa del Gran Árbol</a></nav>
+<div id="torneo-dyn"><div data-espera></div></div>
+</template>
 </main>
+<script src="hojas.js"></script>
 <footer id="pie"></footer>
 </div>
 <script src="marco.71c11f13.js"></script>

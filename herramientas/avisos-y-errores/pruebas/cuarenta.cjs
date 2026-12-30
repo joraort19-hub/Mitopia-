@@ -140,7 +140,7 @@ const REVISIONES = [
     await mira.alDeslizar();
   } },
   // --- todo al mismo tiempo
-  { que: 'Todo a la vez: premios, resultado, respuesta, regalos y versión nueva', ruta: 'misiones.html', pantalla: 'laptop', antes: CON_VERSION_ANTERIOR, nube: { gente: GENTE, respuestas: RESPUESTA, regalos: 5 }, hace: async (pagina, mira) => {
+  { que: 'Todo a la vez: premios, resultado, respuesta, regalos y versión nueva', ruta: 'diarias.html?hoja=misiones', pantalla: 'laptop', antes: CON_VERSION_ANTERIOR, nube: { gente: GENTE, respuestas: RESPUESTA, regalos: 5 }, hace: async (pagina, mira) => {
     await E.cierraLasVentanas(pagina);
     await versionNueva(pagina);
     await dice(pagina, '¡Misión cumplida! Ganaste 1,500 Mitopuntos y una estampa para tu álbum.');
@@ -153,7 +153,7 @@ const REVISIONES = [
     await E.quitaLasTarjetas(pagina);
     await mira.alDeslizar();
   } },
-  { que: 'Todo a la vez: premios, resultado, respuesta, regalos y versión nueva', ruta: 'misiones.html', pantalla: 'celular', antes: CON_VERSION_ANTERIOR, nube: { gente: GENTE, respuestas: RESPUESTA, regalos: 5 }, hace: async (pagina, mira) => {
+  { que: 'Todo a la vez: premios, resultado, respuesta, regalos y versión nueva', ruta: 'diarias.html?hoja=misiones', pantalla: 'celular', antes: CON_VERSION_ANTERIOR, nube: { gente: GENTE, respuestas: RESPUESTA, regalos: 5 }, hace: async (pagina, mira) => {
     await E.cierraLasVentanas(pagina);
     await versionNueva(pagina);
     await dice(pagina, '¡Misión cumplida! Ganaste 1,500 Mitopuntos y una estampa para tu álbum.');
@@ -168,7 +168,7 @@ const REVISIONES = [
   } },
   // --- el menú del celular
   { que: 'Menú del celular con la conexión', ruta: 'mapa.html', pantalla: 'celular', nube: { gente: GENTE, regalos: 2 }, hace: despuesDe(abreElMenu) },
-  { que: 'Menú del celular, de noche y sin conexión', ruta: 'coleccion.html', pantalla: 'celular chico', preferencias: { noche: 'si' }, hace: despuesDe(abreElMenu) },
+  { que: 'Menú del celular, de noche y sin conexión', ruta: 'album.html?hoja=coleccion', pantalla: 'celular chico', preferencias: { noche: 'si' }, hace: despuesDe(abreElMenu) },
   // --- comunidad
   { que: 'Plaza en vivo: al escribir', ruta: 'plaza.html', pantalla: 'celular', nube: { gente: GENTE }, hace: despuesDe(async (pagina, mira) => {
     const caja = pagina.locator('main input[type=text]:visible, main textarea:visible').first();
@@ -177,22 +177,22 @@ const REVISIONES = [
     await mira('con el cursor en la caja de texto');
   }) },
   { que: 'Plaza en vivo', ruta: 'plaza.html', pantalla: 'laptop', nube: { gente: GENTE }, hace: recorrido },
-  { que: 'Clubes', ruta: 'clubes.html', pantalla: 'tableta acostada', preferencias: { piel: 'aurora' }, hace: recorrido },
-  { que: 'Trueques', ruta: 'trueques.html', pantalla: 'computadora', preferencias: { noche: 'si', piel: 'real' }, hace: recorrido },
+  { que: 'Clubes', ruta: 'plaza.html?hoja=clubes', pantalla: 'tableta acostada', preferencias: { piel: 'aurora' }, hace: recorrido },
+  { que: 'Trueques', ruta: 'plaza.html?hoja=trueques', pantalla: 'computadora', preferencias: { noche: 'si', piel: 'real' }, hace: recorrido },
   // --- tiendas y listas largas
-  { que: 'Supermercado: lo que vende y sus vecinas', ruta: 'mercado.html', pantalla: 'laptop', nube: { gente: GENTE }, hace: recorrido },
+  { que: 'Supermercado: lo que vende y sus vecinas', ruta: 'tiendas.html?hoja=mercado', pantalla: 'laptop', nube: { gente: GENTE }, hace: recorrido },
   { que: 'Códice de Mitopía: todas las tiendas, letra grande', ruta: 'codice.html?ver=tiendas', pantalla: 'celular', preferencias: { letra: 'grande', piel: 'nevada' }, hace: recorrido },
   { que: 'Especies: la lista completa', ruta: 'especies.html', pantalla: 'tableta', visita: true, preferencias: { piel: 'jengibre' }, hace: recorrido },
   { que: 'Juegos', ruta: 'juegos.html', pantalla: 'celular acostado', visita: true, preferencias: { noche: 'si' }, hace: recorrido },
   { que: 'El Heraldo', ruta: 'noticias.html', pantalla: 'laptop', preferencias: { letra: 'enorme' }, hace: recorrido },
   // --- jugar y entrar: ahí tu Mitpet no sale
-  { que: 'Un juego abierto', ruta: 'juego-memorama.html', pantalla: 'laptop', nube: { gente: GENTE }, hace: recorrido },
-  { que: 'Un juego abierto', ruta: 'juego-trineo.html', pantalla: 'celular', visita: true, hace: recorrido },
+  { que: 'Un juego abierto', ruta: 'juego.html?hoja=memorama', pantalla: 'laptop', nube: { gente: GENTE }, hace: recorrido },
+  { que: 'Un juego abierto', ruta: 'juego.html?hoja=trineo', pantalla: 'celular', visita: true, hace: recorrido },
   { que: 'Entrar o crear cuenta', ruta: 'entrar.html', pantalla: 'celular chico', visita: true, hace: recorrido },
   // --- quien necesita otra lectura
-  { que: 'La Orquesta, sin animaciones y con alto contraste', ruta: 'orquesta.html', pantalla: 'laptop', preferencias: { quieto: true, contraste: true }, hace: recorrido },
+  { que: 'La Orquesta, sin animaciones y con alto contraste', ruta: 'tesoros.html?hoja=orquesta', pantalla: 'laptop', preferencias: { quieto: true, contraste: true }, hace: recorrido },
   { que: 'Diarias, con lectura fácil, más espacio y una mano', ruta: 'diarias.html', pantalla: 'celular', preferencias: { facil: true, espacio: true, unamano: true }, hace: recorrido },
-  { que: 'Logros, de noche, letra enorme', ruta: 'logros.html', pantalla: 'celular acostado', preferencias: { noche: 'si', letra: 'enorme' }, hace: recorrido },
+  { que: 'Logros, de noche, letra enorme', ruta: 'album.html?hoja=logros', pantalla: 'celular acostado', preferencias: { noche: 'si', letra: 'enorme' }, hace: recorrido },
 ];
 
 /** De día o de noche según la revisión, no según la hora en que se corre (el sitio se oscurece solo de 8 pm a 6 am). */

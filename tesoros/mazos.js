@@ -42,7 +42,7 @@
       const cartas = misCartas().sort((una, otra) => otra.nivel - una.nivel || una.nombre.localeCompare(otra.nombre, 'es'));
       if (!cartas.length) {
         base.ventana('Armar mi mazo', '<p class="ts-vacio">Todavía no tienes objetos de colección. Mientras tanto juegas con cartas de práctica.</p>' +
-          '<div class="ts-pie"><span></span><a class="btn verde-b" href="boutique.html">Ir a la Tienda de Magia</a></div>');
+          '<div class="ts-pie"><span></span><a class="btn verde-b" href="tiendas.html?hoja=boutique">Ir a la Tienda de Magia</a></div>');
         return;
       }
       let elegidas = miMazo(liga).map((una) => una.id);

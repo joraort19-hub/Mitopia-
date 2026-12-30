@@ -156,7 +156,7 @@ window.MITOPIA_ESTADO = (function () {
     if (como && como.estado === "falta-clave") {
       return pon(lugar, "cuenta", con(opciones, {
         titulo: "Conecta tu cuenta", texto: como.detalle || "Escribe una vez tu contraseña en Mundo en línea y vuelve aquí.",
-        salidas: [{ texto: "Conectar mi cuenta", va: "jugadores.html" }, AL_MAPA]
+        salidas: [{ texto: "Conectar mi cuenta", va: "plaza.html?hoja=jugadores" }, AL_MAPA]
       }));
     }
     if (como && como.estado === "error" && como.detalle) return fallo(lugar, como.detalle, opciones);

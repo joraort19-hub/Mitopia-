@@ -87,7 +87,7 @@ export function pintaBuscar() {
           return (
             surtido.enlaces('acc', otro) ||
             (uno === 'g:arbol'
-              ? '<a href="misterio.html">Reliquia del misterio del Gran Árbol</a>'
+              ? '<a href="cuaderno.html?hoja=misterio">Reliquia del misterio del Gran Árbol</a>'
               : 'Premio especial (explora, adviento o rueda)')
           );
         }

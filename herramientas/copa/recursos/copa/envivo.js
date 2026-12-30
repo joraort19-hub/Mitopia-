@@ -1,4 +1,4 @@
-// Mitopía · la Copa del Gran Árbol: el duelo estelar (página estelar.html).
+// Mitopía · la Copa del Gran Árbol: el duelo estelar (página copa.html?hoja=estelar).
 //
 // Durante la Copa, cada hora dos de Los Diez juegan en vivo: todo el mundo ve la misma ronda a la misma hora. Antes de que
 // empiece se puede decir a quién le vas; si le atinas, son Mitopuntos (gratis: no se apuesta nada). Lo que ya pasó se puede

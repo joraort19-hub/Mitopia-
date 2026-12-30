@@ -1,5 +1,55 @@
 /* v25.1 · Mitopía no se deja incrustar en páginas de otros sitios (así nadie puede taparla con botones falsos) */
 (function(){try{if(window.top!==window.self){var mio=!1;try{mio=window.top.location.origin===location.origin}catch(e){}if(!mio){document.documentElement.style.display="none";try{window.top.location=location.href}catch(e){}}}}catch(e){}})();
+/* hojas */
+/* Qué página es esta. Varias viven juntas en un archivo, cada una en su hoja: «comedor.html» es el Comedor y
+   «comedor.html?hoja=sopa», el Valle de la Sopa. Cada hoja trae sus datos en un <meta name="hoja">: su nombre, lo que va en
+   el <body> (de ahí sabe el portal qué pintar) y, si no es el de toda la página, su tema. Aquí se elige la que pide la
+   dirección; hojas.js pone su contenido.
+
+   window.MITOPIA_HOJA:
+     clave                 la hoja: «sopa»; vacía si la página no tiene hojas
+     archivo               «comedor.html»
+     direccion             «comedor.html?hoja=sopa»; la primera hoja se queda con el puro archivo
+     con("accion=probar")  esa dirección con algo más: «comedor.html?hoja=sopa&accion=probar»
+   Es el primer bloque de pref.js porque los demás preguntan en qué página están.
+   Fuente: herramientas/hojas/recursos/hojas.pref.js */
+window.MITOPIA_HOJA = (function () {
+  var archivo = location.pathname.split("/").pop() || "index.html";
+  var hojas = [].slice.call(document.querySelectorAll('meta[name="hoja"]'));
+  var pedida = new URLSearchParams(location.search).get("hoja");
+  var sinPortada = document.querySelector('meta[name="sin-portada"]');      /* a los juegos se llega por su salón */
+  var suya = hojas.filter(function (hoja) { return hoja.content === pedida; })[0];
+  if (!suya && sinPortada) location.replace(sinPortada.content);
+  suya = suya || hojas[0];
+  var clave = suya ? suya.content : "";
+  var direccion = suya && (sinPortada || suya !== hojas[0]) ? archivo + "?hoja=" + clave : archivo;
+
+  function visteElCuerpo(cuerpo) {
+    cuerpo.className = suya.getAttribute("data-cuerpo");
+    ["data-pagina", "data-id", "data-clima"].forEach(function (cual) {
+      var valor = suya.getAttribute(cual);
+      if (valor || cual !== "data-clima") cuerpo.setAttribute(cual, valor || "");
+    });
+  }
+  if (suya) {
+    document.title = suya.getAttribute("data-titulo") + " · Mitopía";
+    if (suya.hasAttribute("data-tema")) document.write('<link rel="stylesheet" id="css-tema" href="' + suya.getAttribute("data-tema") + '">');
+    /* el <body> todavía no llega: se viste en cuanto aparece, antes de que se pinte */
+    var vigia = new MutationObserver(function () {
+      if (!document.body) return;
+      vigia.disconnect();
+      visteElCuerpo(document.body);
+    });
+    vigia.observe(document.documentElement, { childList: true });
+  }
+  return {
+    clave: clave,
+    archivo: archivo,
+    direccion: direccion,
+    con: function (consulta) { return direccion + (direccion.indexOf("?") < 0 ? "?" : "&") + consulta; }
+  };
+})();
+/* fin hojas */
 /* estados */
 /* Esperas y fallas con salida: cuando algo tarda o falla, un dibujo dice qué pasa y hay por dónde seguir («Reintentar»
    o «Volver al mapa»). Va en pref.js porque tiene que funcionar aunque el resto de la página no haya llegado.
@@ -159,7 +209,7 @@ window.MITOPIA_ESTADO = (function () {
     if (como && como.estado === "falta-clave") {
       return pon(lugar, "cuenta", con(opciones, {
         titulo: "Conecta tu cuenta", texto: como.detalle || "Escribe una vez tu contraseña en Mundo en línea y vuelve aquí.",
-        salidas: [{ texto: "Conectar mi cuenta", va: "jugadores.html" }, AL_MAPA]
+        salidas: [{ texto: "Conectar mi cuenta", va: "plaza.html?hoja=jugadores" }, AL_MAPA]
       }));
     }
     if (como && como.estado === "error" && como.detalle) return fallo(lugar, como.detalle, opciones);
@@ -407,7 +457,7 @@ window.MITOPIA_VOZ = (function () {
    Va en pref.js porque se decide antes de que la página se pinte. Fuente: herramientas/paquetes/recursos/lugares.pide.js */
 (function () {
   var POSTAL_DE_LA_ACCION = {"isla.html":{"manantial":"isla-rio","playa":"isla-orilla-del-rio"}};      /* { página: { acción: lugar } } */
-  var LUGAR_DE_LA_PAGINA = {"curiosidades.html":"coralina-baul-de-las-mareas"};   /* { página: el lugar donde está siempre, aunque no se pida } */
+  var LUGAR_DE_LA_PAGINA = {"tiendas.html?hoja=curiosidades":"coralina-baul-de-las-mareas"};   /* { página: el lugar donde está siempre, aunque no se pida } */
   var PAGINAS_SIN_LUGARES = ["buscar.html"];   /* ahí «en» es un filtro de la búsqueda */
   var CLAVE_VALIDA = /^[a-z0-9-]{3,48}$/;
   var MEMORIA = "mitopia_lugar";               /* la escribe lugares.js */

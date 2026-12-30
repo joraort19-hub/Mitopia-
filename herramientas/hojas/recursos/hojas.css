@@ -1,0 +1,7 @@
+/* Las pestañas de una página con hojas van en la barra «IR A»; las que salen a otra página, al final y más calladas. */
+.ir-a.hojas a:not(.sale)+.sale{margin-left:14px}
+.ir-a.hojas .sale{background:#fff7e0b0;border-style:dashed}
+.ir-a.hojas .sale:hover{background:#fff4cf}
+@media (max-width:700px){
+ .ir-a.hojas a:not(.sale)+.sale{margin-left:6px}
+}

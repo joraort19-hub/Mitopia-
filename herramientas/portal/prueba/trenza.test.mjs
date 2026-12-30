@@ -22,7 +22,7 @@ test('cada tierra enseña su nudo más viejo sin apretar, y ninguno cuando ya es
   for (const [listos, sigue] of van) {
     const { ventana } = await abreUnaPagina(t, 'ciudad-aurora.html', conTrenza(apretados(listos)));
     assert.ok(elNudoFlojo(ventana).textContent.includes(sigue.titulo));
-    assert.ok(elNudoFlojo(ventana).querySelector(`a[href="trenza.html#${sigue.id}"]`));
+    assert.ok(elNudoFlojo(ventana).querySelector(`a[href="cuaderno.html#${sigue.id}"]`));
   }
   const { ventana, errores } = await abreUnaPagina(t, 'ciudad-aurora.html', conTrenza(apretados(deAurora)));
   assert.equal(elNudoFlojo(ventana), null);

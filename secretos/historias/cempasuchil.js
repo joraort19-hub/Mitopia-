@@ -39,7 +39,7 @@ export default {
     "r": 6,
     "texto": "El recetario no trae recetas: trae acertijos. Cada uno es una poción, y la que resuelves queda en tu Pocionario.",
     "enlace": [
-     "pocionario.html",
+     "album.html?hoja=pocionario",
      "Ver el Pocionario"
     ]
    }

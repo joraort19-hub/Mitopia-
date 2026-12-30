@@ -90,7 +90,7 @@
       const fichas = base.mias().sort((una, otra) => otra.precio - una.precio || una.nombre.localeCompare(otra.nombre, 'es'));
       if (!fichas.length) {
         base.ventana('Enterrar un objeto', '<p class="ts-vacio">Todavía no tienes objetos de colección. Los consigues en la Tienda de Magia, en las tiendas de cada tierra y en las expediciones.</p>' +
-          '<div class="ts-pie"><span></span><a class="btn verde-b" href="boutique.html">Ir a la Tienda de Magia</a></div>');
+          '<div class="ts-pie"><span></span><a class="btn verde-b" href="tiendas.html?hoja=boutique">Ir a la Tienda de Magia</a></div>');
         return;
       }
       base.elige({

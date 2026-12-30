@@ -110,17 +110,17 @@
 
     const USOS = [
       ['mochila', 'La maleta de expedición', 'expediciones.html', deLaMaleta],
-      ['mapa', 'La Flota', 'flota.html', deLaFlota],
+      ['mapa', 'La Flota', 'expediciones.html?hoja=flota', deLaFlota],
       ['luna', 'Los sueños del Mitpet', 'criatura.html', deLosSuenos],
       ['corazon', 'Amuleto de la semana', 'criatura.html#amuleto', deLosAmuletos],
       ['engrane', 'Ayudantes de cuerda', 'jardin.html#ayudantes', deLosAyudantes],
-      ['personas', 'Se presta', 'prestamos.html', deLosPrestamos],
-      ['campana', 'La Orquesta', 'orquesta.html', deLaOrquesta],
+      ['personas', 'Se presta', 'tesoros.html?hoja=prestamos', deLosPrestamos],
+      ['campana', 'La Orquesta', 'tesoros.html?hoja=orquesta', deLaOrquesta],
       ['tienda', 'Casa de Subastas', 'subastas.html', deLasSubastas],
-      ['libro', 'Libro de resonancias', 'resonancias.html', deLosRincones],
+      ['libro', 'Libro de resonancias', 'album.html?hoja=resonancias', deLosRincones],
       ['trofeo', 'Duelo de tesoros', 'duelo.html', delDuelo],
       ['calendario', 'Cápsulas del tiempo', 'jardin.html#capsulas', deLasCapsulas],
-      ['gota', 'Botellas al mar', 'botellas.html', delMar],
+      ['gota', 'Botellas al mar', 'tesoros.html?hoja=botellas', delMar],
     ];
 
     const usos = () => `<ul class="ts-usos">${USOS.map(([icono, titulo, enlace, estado]) => `<li><a class="ts-uso" href="${enlace}">${base.ic(icono)}<b>${titulo}</b><span>${estado()}</span></a></li>`).join('')}</ul>`;
@@ -143,7 +143,7 @@
       const todas = base.mias().sort((una, otra) => otra.nivel - una.nivel || una.nombre.localeCompare(otra.nombre, 'es'));
       if (!todas.length) {
         return '<div class="caja" id="coleccion"><h2>Tu colección</h2><div class="in"><p class="ts-vacio">Todavía no tienes objetos de colección. Los consigues en la Tienda de Magia, en las tiendas de cada tierra, ' +
-          'en el Bazar y como premio de las expediciones.</p><p class="centro"><a class="btn verde-b" href="boutique.html">Ir a la Tienda de Magia</a></p></div></div>';
+          'en el Bazar y como premio de las expediciones.</p><p class="centro"><a class="btn verde-b" href="tiendas.html?hoja=boutique">Ir a la Tienda de Magia</a></p></div></div>';
       }
       const porFamilia = {};
       for (const ficha of todas) porFamilia[ficha.familia] = (porFamilia[ficha.familia] | 0) + 1;
@@ -188,7 +188,7 @@
       const lugar = rincones.rinconDe(ficha), eco = mio.ecos[ficha.id], seSabe = mio.pistas[ficha.id] && mio.pistas[ficha.id] <= Date.now();
       if (eco) return `<b>Su rincón:</b> despertó en ${escapa(rincones.nombreDe(lugar))}.`;
       if (seSabe) return `<b>Su rincón:</b> despierta en ${escapa(rincones.nombreDe(lugar))}. <a href="${rincones.direccionDe(lugar)}">Ir allá</a>`;
-      return `<b>Su rincón:</b> despierta en algún lugar ${escapa(portal.enFrase('de', rincones.tierraDe(lugar)))}. <a href="resonancias.html">Ver el Libro de resonancias</a>`;
+      return `<b>Su rincón:</b> despierta en algún lugar ${escapa(portal.enFrase('de', rincones.tierraDe(lugar)))}. <a href="album.html?hoja=resonancias">Ver el Libro de resonancias</a>`;
     }
 
     function enCapsula(ficha) {

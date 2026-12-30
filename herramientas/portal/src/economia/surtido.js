@@ -445,7 +445,7 @@ export const surtido = (function () {
   /* El juego del Salón que se abre desde la tienda (la Juguetería del Dragón guarda la Torre del castillo). */
   function juegoDeLaTienda(id) {
     if (!id) return '';
-    const pagina = `juego-${id}.html`;
+    const pagina = `juego.html?hoja=${id}`;
     const nombre = escapa(DATOS.juegos[id][0]);
     return `<section class="surt-juego" aria-label="${nombre}"><img src="img/juegos/${id}-2x.webp" width="640" height="360" alt="" loading="lazy"><div><h2>${nombre}</h2><p>También se juega aquí.</p><a class="btn verde-b" href="${pagina}">${icono('control')} Jugar</a></div></section>`;
   }

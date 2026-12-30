@@ -14,7 +14,7 @@
   function nombreObjeto(o) { var x = (MD.com || {})[o]; return x && x[0] || o; }
   function ico(o, t) { try { return window.MITOPIA_CLASICA.ico("com", o, t || 40); } catch (e) { return ""; } }
   function tarjeta(p, extra) {
-    var a = el("a", "jug-tar"); a.href = "jugadores.html?j=" + encodeURIComponent(p.id);
+    var a = el("a", "jug-tar"); a.href = "plaza.html?hoja=jugadores&j=" + encodeURIComponent(p.id);
     var im = el("img"); im.alt = ""; im.width = 88; im.height = 88; N.retrato(p.criatura || p.pet, im); a.appendChild(im);
     a.appendChild(el("b", null, p.nick)); a.appendChild(el("small", null, "Nivel " + (p.nivel || 1) + (extra ? " · " + extra : "")));
     return a;
@@ -89,7 +89,7 @@
     Object.keys(MD.juegos || {}).forEach(function (j) { var o = el("option", null, nombreJuego(j)); o.value = j; sel.appendChild(o); });
     fm.appendChild(sel); fm.appendChild(cat); var tb = el("ol", "jug-fama"); fm.appendChild(tb);
     fm.appendChild(el("p", "plz-nota", "Cada partida la cronometra el servidor: solo entran los récords que se juegan conectado y que son posibles en el tiempo jugado. Las partidas con talento tienen su propia tabla."));
-    function fama() { C.from("records").select("puntos,fecha,jugador,perfiles(nick,nivel)").eq("juego", sel.value)[cat.value ? "neq" : "eq"]("talento", "").order("puntos", { ascending: false }).limit(10).then(oFalla(tb, fama)).then(function (r) { tb.innerHTML = ""; (r.data || []).forEach(function (x) { var li = el("li"); var a = el("a", null, (x.perfiles || {}).nick || "Jugador"); a.href = "jugadores.html?j=" + x.jugador; li.appendChild(a); li.appendChild(el("b", null, Number(x.puntos).toLocaleString("es-MX") + " pts")); if (x.jugador === YO.id) li.classList.add("yo"); tb.appendChild(li); }); if (!tb.children.length) tb.appendChild(el("li", "vacio", "Nadie ha marcado récord aquí todavía. ¡Sé la primera persona!")); }); }
+    function fama() { C.from("records").select("puntos,fecha,jugador,perfiles(nick,nivel)").eq("juego", sel.value)[cat.value ? "neq" : "eq"]("talento", "").order("puntos", { ascending: false }).limit(10).then(oFalla(tb, fama)).then(function (r) { tb.innerHTML = ""; (r.data || []).forEach(function (x) { var li = el("li"); var a = el("a", null, (x.perfiles || {}).nick || "Jugador"); a.href = "plaza.html?hoja=jugadores&j=" + x.jugador; li.appendChild(a); li.appendChild(el("b", null, Number(x.puntos).toLocaleString("es-MX") + " pts")); if (x.jugador === YO.id) li.classList.add("yo"); tb.appendChild(li); }); if (!tb.children.length) tb.appendChild(el("li", "vacio", "Nadie ha marcado récord aquí todavía. ¡Sé la primera persona!")); }); }
     sel.addEventListener("change", fama); cat.addEventListener("change", fama); fama();
     if (location.hash === "#buzon") setTimeout(function () { var b = document.getElementById("buzon"); b && b.scrollIntoView(); }, 300);
   }
@@ -111,7 +111,7 @@
           (x.data.regalos || []).forEach(function (g) { n += g.cantidad | 0; });
           if (x.data.inv && typeof x.data.inv === "object") d.inv = x.data.inv;
           d.last = Date.now(); M.escribe(L.uid, d); N.anotaVersion(x.data.version);
-          location.replace("jugadores.html?recibidos=" + n + "#buzon");
+          location.replace("plaza.html?hoja=jugadores&recibidos=" + n + "#buzon");
         });
       });
     });
@@ -141,7 +141,7 @@
       } else if (enl) { var ap = el("a", "btn", "Ir a donde está"); ap.href = enl.u; dd.appendChild(ap); }
       muro(C, YO, p, soy);
       if (!soy) { regalar(C, YO, p); trueque239(p); reportar(C, YO, p); }
-      var vr = el("p"); var va = el("a", null, "← Volver al mundo en línea"); va.href = "jugadores.html"; vr.appendChild(va); raiz.appendChild(vr);
+      var vr = el("p"); var va = el("a", null, "← Volver al mundo en línea"); va.href = "plaza.html?hoja=jugadores"; vr.appendChild(va); raiz.appendChild(vr);
     });
   }
   function muro(C, YO, p, soy) {
@@ -159,7 +159,7 @@
         lista.innerHTML = "";
         (r.data || []).forEach(function (x) {
           var li = el("li"), im = el("img"); im.alt = ""; im.width = 40; im.height = 40; N.retrato((x.perfiles || {}).criatura, im); li.appendChild(im);
-          var tx = el("div"), a = el("a", null, (x.perfiles || {}).nick || "Jugador"); a.href = "jugadores.html?j=" + x.de; tx.appendChild(a); tx.appendChild(el("time", null, " · " + hace(x.creado))); var dice = el("p"); dice.innerHTML = window.MITOPIA_CLASICA.calcomanias.enTexto(N.amable(x.texto, 160)); tx.appendChild(dice); li.appendChild(tx);
+          var tx = el("div"), a = el("a", null, (x.perfiles || {}).nick || "Jugador"); a.href = "plaza.html?hoja=jugadores&j=" + x.de; tx.appendChild(a); tx.appendChild(el("time", null, " · " + hace(x.creado))); var dice = el("p"); dice.innerHTML = window.MITOPIA_CLASICA.calcomanias.enTexto(N.amable(x.texto, 160)); tx.appendChild(dice); li.appendChild(tx);
           if (soy || x.de === YO.id) { var bo = el("button", "jug-borrar", "Borrar"); bo.type = "button"; bo.addEventListener("click", function () { C.from("muro").delete().eq("id", x.id).then(carga); }); li.appendChild(bo); }
           lista.appendChild(li);
         });
@@ -170,7 +170,7 @@
   }
   /* (v23.9) trueques y retos con este jugador */
   function trueque239(p) {
-    var g = caja("Trueque o reto con " + p.nick), q = "trueques.html?nick=" + encodeURIComponent(p.nick);
+    var g = caja("Trueque o reto con " + p.nick), q = "plaza.html?hoja=trueques&nick=" + encodeURIComponent(p.nick);
     var t = el("a", "btn verde-b", "Proponer un trueque"); t.href = q; var r = el("a", "btn", "Retarle en un juego"); r.href = q + "#retos";
     var f = el("p"); f.appendChild(t); f.appendChild(document.createTextNode(" ")); f.appendChild(r); g.appendChild(f);
   }
@@ -200,7 +200,7 @@
           var d3 = window.MITOPIA_CLASICA.lee(L.uid); d3.inv = d3.inv || {};
           if (x.data.quedan > 0) d3.inv[k] = x.data.quedan; else delete d3.inv[k];
           d3.last = Date.now(); window.MITOPIA_CLASICA.escribe(L.uid, d3); N.anotaVersion(x.data.version);
-          location.replace("jugadores.html?j=" + p.id + "&enviado=" + encodeURIComponent(k));
+          location.replace("plaza.html?hoja=jugadores&j=" + p.id + "&enviado=" + encodeURIComponent(k));
         });
       });
     });
@@ -213,7 +213,7 @@
     var t = el("input"); t.maxLength = 300; t.placeholder = "¿Qué pasó? (opcional)"; t.setAttribute("aria-label", "Detalle"); var b = el("button", "btn", "Enviar reporte"); b.type = "submit";
     [s, t, b].forEach(function (x) { f.appendChild(x); }); i.appendChild(f);
     var nota = el("p", "plz-nota", "Nunca le decimos a nadie quién avisó. Las reglas y tus reportes están en el "), re = el("a", null, "Reglamento");
-    re.href = "reglamento.html"; nota.appendChild(re); nota.appendChild(document.createTextNode(".")); i.appendChild(nota);
+    re.href = "ayuda.html?hoja=reglamento"; nota.appendChild(re); nota.appendChild(document.createTextNode(".")); i.appendChild(nota);
     f.addEventListener("submit", function (e) { e.preventDefault(); b.disabled = true; C.from("reportes").insert({ sobre: p.id, motivo: s.value, texto: N.texto(t.value, 300) }).then(function (x) {
       b.disabled = false; aviso(x.error ? x.error.message : "Gracias por avisar. Lo vamos a revisar y aquí mismo te contestaremos.", !!x.error);
       if (!x.error) { f.reset(); d.open = false; }

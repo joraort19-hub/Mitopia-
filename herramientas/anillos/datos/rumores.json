@@ -7,7 +7,7 @@
     {"tierra": "aurora", "quien": "Algodón", "retrato": "r-algodon", "dice": "Un pájaro dorado, pero sin alas. Salió del agua y subió despacito, como subo yo cuando me esponjo."},
     {"tierra": "draco", "quien": "Rugidito", "retrato": "r-rugidito", "dice": "¡Un dragón dorado! Salió del río y subió. Bueno, un dragón chiquito. Bueno, del tamaño de mi mano."}],
    "opciones": ["Un pez del Centro aprendió a volar", "Algo dorado sale del agua y se va para arriba", "Alguien avienta sus Mitopuntos al río"], "cierta": 1,
-   "verdad": "Cambió el animal y cambió el tamaño. En las cuatro versiones había algo dorado que salía del agua y subía. Era una hoja, y las hojas no suben. Ahí hay un misterio.", "enlace": ["anillos.html#misterios", "Abrir el misterio"]},
+   "verdad": "Cambió el animal y cambió el tamaño. En las cuatro versiones había algo dorado que salía del agua y subía. Era una hoja, y las hojas no suben. Ahí hay un misterio.", "enlace": ["cuaderno.html?hoja=anillos#misterios", "Abrir el misterio"]},
   {"id": "r2", "asunto": "El reloj del Banco",
    "versiones": [
     {"tierra": "isla", "quien": "Otoño", "retrato": "r-otono", "dice": "Está embrujado. Va cinco minutos adelante y, por más que lo miro feo, no se corrige."},
@@ -159,7 +159,7 @@
     {"tierra": "cempasuchil", "quien": "Cerezo", "retrato": "r-cerezo", "dice": "Nada de tesoros. Hay una escalera que sale al otro lado del mundo, donde la gente camina de manos."},
     {"tierra": "aurora", "quien": "Mechas", "retrato": "r-mechas", "dice": "Una orquesta de peces. Los martes ensayan. Yo no los he oído, pero me lo contaron con mucho detalle."}],
    "opciones": ["Hay un tesoro de plata", "Hay una escalera", "Nada: cada quien inventó la suya"], "cierta": 2,
-   "verdad": "Esta era difícil. Castillo, tesoro, escalera, orquesta: no hay una sola cosa que se repita. Cuando nada se repite, nadie vio nada. Eso sí, qué bonito mienten.", "enlace": ["anillos.html#rumores", "Oír otro rumor"]},
+   "verdad": "Esta era difícil. Castillo, tesoro, escalera, orquesta: no hay una sola cosa que se repita. Cuando nada se repite, nadie vio nada. Eso sí, qué bonito mienten.", "enlace": ["cuaderno.html?hoja=anillos#rumores", "Oír otro rumor"]},
   {"id": "r20", "asunto": "El helado que nadie cobra",
    "versiones": [
     {"tierra": "dulce", "quien": "Ensueño", "retrato": "r-ensueno", "dice": "En la Heladería Nube hay un helado servido que no se derrite. Es de una señora que lo pagó y no volvió."},
@@ -193,7 +193,7 @@
     {"tierra": "oasis", "quien": "Cocolín", "retrato": "r-cocolin", "dice": "Es un espía. De pie, muy derechito, con prisa de no tener prisa. Los zapatos, eso sí, impecables."},
     {"tierra": "coralina", "quien": "Olita", "retrato": "r-olita", "dice": "Un fantasma muy cumplido. No se sienta porque los fantasmas no se cansan. ¿O sí se cansan?"}],
    "opciones": ["Alguien que no se sienta la paga cada mes", "La paga el Hotel", "Es un fantasma"], "cierta": 0,
-   "verdad": "Enamorado, espía o fantasma, todos lo vieron pagar y nadie lo vio sentarse. ¿A quién conoces en Mitopía que siempre esté de pie?", "enlace": ["anillos.html#misterios", "Ver los misterios"]},
+   "verdad": "Enamorado, espía o fantasma, todos lo vieron pagar y nadie lo vio sentarse. ¿A quién conoces en Mitopía que siempre esté de pie?", "enlace": ["cuaderno.html?hoja=anillos#misterios", "Ver los misterios"]},
   {"id": "r24", "asunto": "Quién apagó la luna del jueves",
    "versiones": [
     {"tierra": "cempasuchil", "quien": "Lunita", "retrato": "r-lunita", "dice": "El jueves la luna se apagó un ratito. Yo estaba colgada de cabeza y la vi perfecto."},
@@ -201,6 +201,6 @@
     {"tierra": "dulce", "quien": "Menta", "retrato": "r-menta", "dice": "Se fue la luz en la Heladería. Eso fue todo. Pero ya sabes cómo se ponen las cosas cuando viajan."},
     {"tierra": "heroes", "quien": "Rebote", "retrato": "r-rebote", "dice": "¡Boing! ¿La luna? ¿Cuál luna? Yo hablo del Faro. El Faro está perfecto. ¡Boing!"}],
    "opciones": ["La luna se apagó de verdad", "Nadie vio lo mismo: no hay nada en común", "Se cayó una estrella"], "cierta": 1,
-   "verdad": "La luna, una estrella, la luz de una heladería, el Faro. Cuatro cosas distintas en cuatro días distintos. Hay rumores que son nada más ganas de platicar.", "enlace": ["anillos.html#rumores", "Oír otro rumor"]}
+   "verdad": "La luna, una estrella, la luz de una heladería, el Faro. Cuatro cosas distintas en cuatro días distintos. Hay rumores que son nada más ganas de platicar.", "enlace": ["cuaderno.html?hoja=anillos#rumores", "Oír otro rumor"]}
  ]}
 ]

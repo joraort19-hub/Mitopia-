@@ -195,7 +195,7 @@ async function revisaLaCabecera(navegador) {
   await va(pagina, 'index.html');
   revisa((await mide(pagina, '.estandarte')).alto >= 120, `la portada conserva su estandarte grande: ${JSON.stringify(await mide(pagina, '.estandarte'))}`);
   revisa(iguales((await laBarra(pagina)).encendidas, ['Inicio']), 'en la portada queda encendida «Inicio»');
-  await va(pagina, 'juego-trineo.html');
+  await va(pagina, 'juego.html?hoja=trineo');
   revisa((await laBarra(pagina)) === null, 'una página de juego va sin barra de abajo: el juego ocupa la pantalla');
   revisa(errores.length === 0, 'cabecera en celular sin errores: ' + errores.join(' | '));
   await cierra();
@@ -243,7 +243,7 @@ async function revisaLaCabecera(navegador) {
 /** Ciudad Coralina trae un botón grande más que las otras tierras (las botellas al mar): dónde quedó. */
 async function abreLaTierraConBotonExtra(pagina) {
   await va(pagina, 'ciudad-coralina.html');
-  return { tira: await laTira(pagina), enLaTira: (await laTira(pagina)).includes('Botellas al mar'), botonGrande: await seVe(pagina, 'p.puesto243 a[href="botellas.html"]') };
+  return { tira: await laTira(pagina), enLaTira: (await laTira(pagina)).includes('Botellas al mar'), botonGrande: await seVe(pagina, 'p.puesto243 a[href="tesoros.html?hoja=botellas"]') };
 }
 
 async function revisaElMoverse(navegador) {
@@ -359,8 +359,8 @@ async function revisaLaPortada(navegador) {
   await cambiaLaPartida(pagina, 'c.pets[1].exp={tie:"aurora",fin:Date.now()+dato*2,ini:Date.now()};c.tienda=c.tienda||{stock:{},caja:0,ventas:[],ultima:Date.now(),creada:Date.now(),nombre:"Tienda de prueba",saludo:"Pásale",desc:"",lista:"",diseno:"clasica",tendero:0};c.tienda.caja=12500;c.clasico.aventuras={aurora:[3,2]};c.clasico.hoy={aventura:"aurora"};', UNA_HORA);
   await va(pagina, 'index.html');
   const movidas = await pagina.evaluate(() => [...document.querySelectorAll('#hoy .hoy-tarjeta')].map((tarjeta) => [tarjeta.getAttribute('href'), tarjeta.querySelector('b').textContent, tarjeta.querySelector('small').textContent]));
-  revisa(movidas[0][0] === 'tienda-caja.html' && /12,500 Mitopuntos/.test(movidas[0][2]), `las ventas de tu tienda salen en «lo que volvió»: ${JSON.stringify(movidas[0])}`);
-  revisa(movidas[2][0] === 'aventura-aurora.html' && /Sigue el nivel 3 · llevas 5 de 30/.test(movidas[2][2]), `«dónde te quedaste» es la Aventura que dejaste a medias: ${JSON.stringify(movidas[2])}`);
+  revisa(movidas[0][0] === 'tienda.html?hoja=caja' && /12,500 Mitopuntos/.test(movidas[0][2]), `las ventas de tu tienda salen en «lo que volvió»: ${JSON.stringify(movidas[0])}`);
+  revisa(movidas[2][0] === 'aventura.html?hoja=aurora' && /Sigue el nivel 3 · llevas 5 de 30/.test(movidas[2][2]), `«dónde te quedaste» es la Aventura que dejaste a medias: ${JSON.stringify(movidas[2])}`);
   await cambiaLaPartida(pagina, 'c.tienda.caja=0;');
   await va(pagina, 'index.html');
   const enCamino = await pagina.evaluate(() => { const tarjeta = document.querySelector('#hoy .hoy-tarjeta'); return [tarjeta.getAttribute('href'), tarjeta.querySelector('em').textContent, tarjeta.querySelector('small').textContent]; });
@@ -371,7 +371,7 @@ async function revisaLaPortada(navegador) {
 
   // Ajustes, donde el aparato no puede avisar
   await va(pagina, 'ajustes.html');
-  const recuadro = await pagina.evaluate(() => { const suyo = document.querySelector('fieldset#avisos-de-hoy'); return suyo && { dice: suyo.textContent, boton: !!suyo.querySelector('button'), instalar: !!suyo.querySelector('a[href="instalar.html"]') }; });
+  const recuadro = await pagina.evaluate(() => { const suyo = document.querySelector('fieldset#avisos-de-hoy'); return suyo && { dice: suyo.textContent, boton: !!suyo.querySelector('button'), instalar: !!suyo.querySelector('a[href="ajustes.html?hoja=instalar"]') }; });
   revisa(recuadro && !recuadro.boton && recuadro.instalar && /solo funciona en la app instalada en un celular Android/.test(recuadro.dice), `Ajustes dice la verdad: los avisos solo existen en la app instalada en Android: ${JSON.stringify(recuadro)}`);
   revisa(errores.length === 0, 'portada con cuenta sin errores: ' + errores.join(' | '));
   await cierra();
@@ -490,7 +490,7 @@ async function revisaLaMudanza(navegador) {
   revisa(!(await pagina.$('aside.mudanza')) && (await laGuia(pagina)).guia.oculta === 1, 'la × la guarda para después');
   await va(pagina, 'criatura.html', { conAvisos: true });
   revisa(!(await pagina.$('aside.mudanza')), 'guardada, no vuelve a salir en las páginas');
-  await va(pagina, 'misiones.html', { conAvisos: true });
+  await va(pagina, 'diarias.html?hoja=misiones', { conAvisos: true });
   const recuadro = await pagina.evaluate(() => { const boton = document.querySelector('#guia236'); return boton && [boton.textContent.trim(), boton.closest('.caja').querySelector('h2').textContent.trim()]; });
   revisa(recuadro && recuadro[0] === 'Seguir con la mudanza' && /La mudanza de tu Mitpet$/.test(recuadro[1]), `Misiones del día la ofrece otra vez: ${JSON.stringify(recuadro)}`);
   await Promise.all([pagina.waitForNavigation(), pagina.tap('#guia236')]);
@@ -534,7 +534,7 @@ async function revisaLaMudanza(navegador) {
   // el final: el regalo es una mochila para la maleta de expedición
   const alFinal = await abreConCuenta(navegador, CELULAR, RECIEN_LLEGADA + 'c.stats.comidas=1;c.stats.games=1;c.clasico.visTie={isla:1};c.clasico.m236.ruedasTot=1;c.clasico.m236.misTot=1;c.owned=c.owned.filter(function(o){return o!=="e24_hoja_menta"});', { ini: 1, p: 5 });
   const alEmpezar = await laGuia(alFinal.pagina);
-  await va(alFinal.pagina, 'misiones.html', { conAvisos: true });
+  await va(alFinal.pagina, 'diarias.html?hoja=misiones', { conAvisos: true });
   const final = await laMudanza(alFinal.pagina), alTerminar = await laGuia(alFinal.pagina);
   revisa(final && final.clase === 'mud-escena mud-final' && /terminada$/.test(final.encabezado) && /ya vive en Mitopía/.test(final.titulo), `al cumplir el sexto paso sale el final de la mudanza: ${JSON.stringify(final)}`);
   revisa(alTerminar.guia.fin === 1 && alTerminar.guia.mud === 1 && alTerminar.guia.regalo === 'mochila' && alTerminar.mochila, `queda anotada y llega la mochila ${MOCHILA_DE_REGALO}: ${JSON.stringify(alTerminar)}`);

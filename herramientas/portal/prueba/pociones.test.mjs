@@ -228,7 +228,7 @@ test('esencias de sorpresa', async t => {
   assert.equal(activa(await hace(t, 'anzuelo'), 'esencia'), 'anzuelo');
   const antifaz = await hace(t, 'antifaz').then(({ clasico }) => clasico.pociones.activas.esencia);
   assert.ok(Math.abs(antifaz.hasta - antifaz.desde - 10 * 60000) < 1000);
-  const { ventana } = await abre(t, 'misiones.html');
+  const { ventana } = await abre(t, 'diarias.html?hoja=misiones');
   const [mision] = [...ventana.document.querySelectorAll('#misiones-dyn li, .mision')];
   assert.ok(mision);
   await hace(t, 'vuelo', { con: '&t=0' });
@@ -306,7 +306,7 @@ test('la tira ofrece las que ahora sirven aquí, y solo esas', async t => {
   assert.equal((await enLaTira('banco.html', { dosis })).length, 0);
   const pets = [mitpet({ pocion: { remedio: { p: 'bano', desde: Date.now(), hasta: Date.now() + HORA } } })];
   const conBano = await enLaTira('criatura.html', { dosis, pets });
-  assert.equal(conBano[0], 'botiquin.html?ver=bano');
+  assert.equal(conBano[0], 'pociones.html?hoja=botiquin&ver=bano');
 });
 
 /* ------------------------------------------------------------ mientras hacen efecto */
@@ -334,11 +334,11 @@ test('la próxima expedición sale con lo que le toca, y el tónico de un viaje 
 });
 
 test('Pásele, Marchante cobra la mitad una vez, y con una rebaja que tiene tope', async t => {
-  const { ventana } = await abre(t, 'mercado.html');
+  const { ventana } = await abre(t, 'tiendas.html?hoja=mercado');
   const { reglas } = ventana.MITOPIA_SURTIDO;
   const id = Object.keys(ventana.MDAT.com).find(cual => !reglas.impide('mercado', 'com', cual));
   const precio = reglas.precio('com', id);
-  const compra = await abre(t, `mercado.html?accion=comprar&t=com&id=${id}&tienda=mercado`, {
+  const compra = await abre(t, `tiendas.html?hoja=mercado&accion=comprar&t=com&id=${id}&tienda=mercado`, {
     clasico: encendida('brebaje', 'marchante'),
   });
   assert.equal(compra.partida.inv[id], 1);
@@ -379,7 +379,7 @@ test('los posos del caldero abonan el Jardín', async t => {
 
 test('la segunda rebanada se puede tomar', async t => {
   const pide = async estado =>
-    Object.values((await abre(t, 'omelette.html?accion=platillo&p=omelette', estado)).partida.inv || {}).length;
+    Object.values((await abre(t, 'comedor.html?hoja=omelette&accion=platillo&p=omelette', estado)).partida.inv || {}).length;
   const comido = { platosDia: { [HOY]: { omelette: 1 } } };
   assert.equal(await pide({ clasico: comido }), 0);
   const { clasico } = await hace(t, 'rebanada', { con: '&t=omelette', clasico: comido });
@@ -387,7 +387,7 @@ test('la segunda rebanada se puede tomar', async t => {
 });
 
 test('el Reflejo abre el cofre de hoy otra vez, con todo su premio', async t => {
-  const { clasico } = (await abre(t, 'misiones.html')).partida;
+  const { clasico } = (await abre(t, 'diarias.html?hoja=misiones')).partida;
   Object.values(clasico).find(parte => parte && parte.mis).mis.cofre = 1;
   const { partida, dice } = await hace(t, 'reflejo', { clasico });
   assert.ok(partida.coins >= 110000, dice);
@@ -422,13 +422,13 @@ test('las Diarias piden descubrir una poción y, con tres recetas de ayer, atend
   assert.match(renglon(nueva.ventana, 'pociones.html').join(), /Descubrir una poción.*sabes hacer 1; con 3/s);
   const abierta = { recetas: TRES, consulta: { d: HOY, l: [{ f: 'a', p: [], ok: 1 }] } };
   const conFila = await abre(t, 'diarias.html', { clasico: { pociones: abierta } });
-  assert.match(renglon(conFila.ventana, 'consulta.html').join(), /Consulta de Doña Ruda.*1\/3 vecinos atendidos/s);
+  assert.match(renglon(conFila.ventana, 'pociones.html?hoja=consulta').join(), /Consulta de Doña Ruda.*1\/3 vecinos atendidos/s);
   assert.equal(cuentaDe(nueva.ventana), cuentaDe(conFila.ventana));
 });
 
 test('la mochila enseña los frascos que se llevan encima, y sin ninguno dice dónde se hacen', async t => {
   const { ventana } = await abre(t, 'mochila.html', { dosis: { raiz: [0, 0], cuerda: [20] } });
-  const frascos = [...ventana.document.querySelectorAll('a.tarjeta[href^="botiquin.html?ver="]')];
+  const frascos = [...ventana.document.querySelectorAll('a.tarjeta[href^="pociones.html?hoja=botiquin&ver="]')];
   assert.deepEqual(
     frascos.map(frasco => frasco.textContent.replace(/\s+/g, ' ').trim()),
     ['Raíz Fuerte× 2', 'Cuerda Nueva× 1'],
@@ -450,7 +450,7 @@ test('la portada avisa el día en que se enfría el caldero, y ya no al siguient
 
 test('el logro y los títulos de la Botica salen de lo que se sabe hacer y de la reputación', async t => {
   const pociones = { recetas: { ...TRES, sabor: AYER, brazo: AYER }, rep: 95 };
-  const logros = await abre(t, 'logros.html', { clasico: { pociones } });
+  const logros = await abre(t, 'album.html?hoja=logros', { clasico: { pociones } });
   assert.ok(logros.ventana.document.body.textContent.includes('Mano de botica'));
   assert.ok(logros.ventana.document.querySelector('img[src="img/ui/log-pociones.webp"]'));
   const perfil = await abre(t, 'mundo.html', { clasico: { pociones } });

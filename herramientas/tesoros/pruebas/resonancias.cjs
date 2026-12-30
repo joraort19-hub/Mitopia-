@@ -5,7 +5,7 @@ const { abre, cuantasPiezas, partida, esperaLosTesoros, captura, sinDesborde, bo
 const { apartaLosAvisos } = require('../../juegos3d/prueba/arnes.cjs');
 
 corre('resonancias', async (navegador, pantalla) => {
-  const { pagina, errores, cierra } = await abre(navegador, 'resonancias.html', pantalla, { modulo: 'resonancias' });
+  const { pagina, errores, cierra } = await abre(navegador, 'album.html?hoja=resonancias', pantalla, { modulo: 'resonancias' });
   const libro = pagina.locator('#resonancias-dyn');
   assert.match(await libro.textContent(), new RegExp(`Has despertado 0 de ${cuantasPiezas()} piezas`));
   assert.equal(await libro.locator('.ts-libro-tierra').count(), 9, 'una sección por tierra');
@@ -44,7 +44,7 @@ corre('resonancias', async (navegador, pantalla) => {
   assert.ok(!despues.clasico.tesoros.llamadas.includes('jardin'), 'el portal ya no pide el módulo en este lugar');
 
   // Una pieza legendaria lo anota en su bitácora; un interior de otra tierra también cuenta como lugar.
-  await pagina.goto(new URL('boutique.html', pagina.url()).href);
+  await pagina.goto(new URL('tiendas.html?hoja=boutique', pagina.url()).href);
   await esperaLosTesoros(pagina, 'resonancias');
   await apartaLosAvisos(pagina);
   await pagina.click('.ts-despierta');
@@ -68,7 +68,7 @@ corre('resonancias', async (navegador, pantalla) => {
   assert.equal(await pagina.locator('.ts-llamada').count(), 0, 'en el Banco no despierta ninguna pieza de esta colección');
 
   // De vuelta en el libro, las tres tienen su página.
-  await pagina.goto(new URL('resonancias.html', pagina.url()).href);
+  await pagina.goto(new URL('album.html?hoja=resonancias', pagina.url()).href);
   await esperaLosTesoros(pagina, 'resonancias');
   assert.match(await pagina.locator('#resonancias-dyn').textContent(), new RegExp(`Has despertado 3 de ${cuantasPiezas()} piezas`));
   assert.equal(await pagina.locator('.ts-hoja.despierta').count(), 3);

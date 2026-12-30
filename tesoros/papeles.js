@@ -732,14 +732,14 @@
     const usos = [], timbre = timbreDe(ficha), caminos = caminosDe(ficha);
     if (timbre) {
       const lucen = SILLAS.filter((silla) => cabe(silla.clave, timbre) && silla.lucen.includes(timbre)).map((silla) => silla.nombre.toLowerCase());
-      usos.push({ ic: 'campana', titulo: 'En la Orquesta', texto: `Tiene su propio sonido. Luce en la silla de ${enSerie(lucen)}.`, enlace: 'orquesta.html', ir: 'Ir a la Orquesta' });
+      usos.push({ ic: 'campana', titulo: 'En la Orquesta', texto: `Tiene su propio sonido. Luce en la silla de ${enSerie(lucen)}.`, enlace: 'tesoros.html?hoja=orquesta', ir: 'Ir a la Orquesta' });
     }
     if (esAyudante(ficha)) usos.push({ ic: 'engrane', titulo: 'Ayudante de cuerda', texto: `Con una vuelta de cuerda trabaja ${cuerdaDe(ficha)} horas: riega tu jardín o le da de comer a tus Mitpets.`, enlace: 'jardin.html#ayudantes', ir: 'Darle cuerda' });
-    if (caminos.length) usos.push({ ic: 'mapa', titulo: 'En la Flota', texto: `Lleva a tu Mitpet ${enSerie(caminos.map((camino) => CAMINOS[camino]))} a lugares a los que no se llega a pie.`, enlace: 'flota.html', ir: 'Ir a la Flota' });
+    if (caminos.length) usos.push({ ic: 'mapa', titulo: 'En la Flota', texto: `Lleva a tu Mitpet ${enSerie(caminos.map((camino) => CAMINOS[camino]))} a lugares a los que no se llega a pie.`, enlace: 'expediciones.html?hoja=flota', ir: 'Ir a la Flota' });
     if (esAmuleto(ficha)) usos.push({ ic: 'corazon', titulo: 'Amuleto de la semana', texto: `Durante siete días, tu Mitpet no pierde ${ficha.nivel >= CUIDAN_LAS_DOS ? 'energía ni felicidad' : 'energía o felicidad, lo que elijas'}.`, enlace: 'criatura.html#amuleto', ir: 'Ponerlo a cuidar' });
     if (loQueHaceEnElJardin(ficha)) usos.push({ ic: 'hoja', titulo: 'En tu jardín', texto: loQueHaceEnElJardin(ficha), enlace: 'jardin.html', ir: 'Ir al jardín' });
     if (utensilioDe(ficha)) usos.push({ ic: 'gota', titulo: 'Utensilio de pociones', texto: loQueMejora[utensilioDe(ficha)](ficha.nivel >= DESDE_MEGA_RARO), enlace: 'pociones.html', ir: 'Ir al caldero' });
-    usos.push({ ic: 'regalo', titulo: 'Se presta', texto: `Un tendero te la puede pedir. Sirve para ${enSerie(sirvePara(ficha).map((saber) => SABERES[saber]))}.`, enlace: 'prestamos.html', ir: 'Ver quién necesita algo' });
+    usos.push({ ic: 'regalo', titulo: 'Se presta', texto: `Un tendero te la puede pedir. Sirve para ${enSerie(sirvePara(ficha).map((saber) => SABERES[saber]))}.`, enlace: 'tesoros.html?hoja=prestamos', ir: 'Ver quién necesita algo' });
     return usos;
   }
 

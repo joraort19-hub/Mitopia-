@@ -45,14 +45,14 @@ corre('sin el Cuarto', async (navegador, pantalla) => {
   await captura(pagina, `sin-cuarto-1-aviso-${pantalla}`, { completa: false });
 
   // La dirección de antes.
-  await pagina.goto(new URL('cuarto.html', pagina.url()).href);
+  await pagina.goto(new URL('tesoros.html', pagina.url()).href);
   await pagina.waitForURL(/tesoros\.html$/);
   await pagina.waitForSelector('.ts-ficha');
   assert.doesNotMatch(await pagina.locator('main').textContent(), /cuarto/i);
 
   // Las casas de los vecinos: la calle completa y una tarjeta por casa.
   await pagina.evaluate(conVecinos);
-  await pagina.goto(new URL('casa.html', pagina.url()).href);
+  await pagina.goto(new URL('plaza.html?hoja=jugadores', pagina.url()).href);
   await pagina.waitForSelector('#casa-dyn .tarjeta');
   assert.deepEqual(await pagina.locator('#casa-dyn .tarjeta small').allTextContents(), ['Merengue', 'sin Mitpet']);
   await pagina.waitForSelector('#casa-dyn img[data-listo2]');
@@ -80,7 +80,7 @@ corre('sin el Cuarto', async (navegador, pantalla) => {
   assert.equal((await partida(pagina)).coins, antes + 500);
 
   // Quien todavía no tiene Mitpet también recibe visitas.
-  await pagina.goto(new URL('casa.html?u=u_roco', pagina.url()).href);
+  await pagina.goto(new URL('plaza.html?hoja=jugadores&u=u_roco', pagina.url()).href);
   await pagina.waitForSelector('#casa-dyn h2');
   assert.equal(await pagina.locator('.quien-recibe').count(), 0);
   await cierra();

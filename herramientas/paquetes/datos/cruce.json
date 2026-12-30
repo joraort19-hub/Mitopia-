@@ -109,7 +109,7 @@
   "nombre": "Medalla Comerciante",
   "bloque": "Medallas del pasaporte",
   "detalle": "Pasaporte · Medalla",
-  "desc": "Por qué existe: Se gana por: Abre tu tienda. | Qué se dibuja: Escudo con la parte de arriba en arco de toldo (5 ondas), borde de oro grueso con 6 remaches redondos. Tiendita kawaii de frente: toldo a rayas rosa y crema con borde ondulado, mostrador de madera con 3 frascos de dulces y una bolsa de monedas MP, letrero colgante en blanco (sin letras), un Mitpet pequeño asomado detrás del mostrador saludando. | Paleta: oro #ffcf3f, oro sombra #d99a1e, fondo #fff1d6, toldo #ff8fc6, toldo claro #fff8ef, madera #a8642e, frascos #7fd3ff, moneda #ffd84a | Material: Oro pulido con remaches | Efecto: Destellos dorados sobre el toldo y una moneda que brilla. Halo: #fff1a8 | Animación: Gira y destella al ganarla | Dónde se ve: pasaporte.html"
+  "desc": "Por qué existe: Se gana por: Abre tu tienda. | Qué se dibuja: Escudo con la parte de arriba en arco de toldo (5 ondas), borde de oro grueso con 6 remaches redondos. Tiendita kawaii de frente: toldo a rayas rosa y crema con borde ondulado, mostrador de madera con 3 frascos de dulces y una bolsa de monedas MP, letrero colgante en blanco (sin letras), un Mitpet pequeño asomado detrás del mostrador saludando. | Paleta: oro #ffcf3f, oro sombra #d99a1e, fondo #fff1d6, toldo #ff8fc6, toldo claro #fff8ef, madera #a8642e, frascos #7fd3ff, moneda #ffd84a | Material: Oro pulido con remaches | Efecto: Destellos dorados sobre el toldo y una moneda que brilla. Halo: #fff1a8 | Animación: Gira y destella al ganarla | Dónde se ve: album.html?hoja=pasaporte"
  },
  "pas-ahorro": {
   "paq": 1,
@@ -117,7 +117,7 @@
   "nombre": "Medalla Ahorro",
   "bloque": "Medallas del pasaporte",
   "detalle": "Pasaporte · Medalla",
-  "desc": "Por qué existe: Se gana por: Guarda 100,000 Mitopuntos en el banco. | Qué se dibuja: Octágono de oro con remache en cada esquina (8), como la puerta de una bóveda, borde interior en relieve. Bóveda redonda de frente con puerta entreabierta y volante de 6 radios, dentro pilas de monedas MP doradas y una bolsita con moño; dos monedas saltando al frente. Sin letras. | Paleta: oro #ffcf3f, oro sombra #d99a1e, fondo #dff3ff, acero #b8c4d6, acero oscuro #7f8ca3, monedas #ffd84a, moño #ff6b8a | Material: Oro pulido con remaches | Efecto: Monedas que destellan y un brillo que cruza la puerta de la bóveda. Halo: #fff1a8 | Animación: Gira y destella al ganarla | Dónde se ve: pasaporte.html"
+  "desc": "Por qué existe: Se gana por: Guarda 100,000 Mitopuntos en el banco. | Qué se dibuja: Octágono de oro con remache en cada esquina (8), como la puerta de una bóveda, borde interior en relieve. Bóveda redonda de frente con puerta entreabierta y volante de 6 radios, dentro pilas de monedas MP doradas y una bolsita con moño; dos monedas saltando al frente. Sin letras. | Paleta: oro #ffcf3f, oro sombra #d99a1e, fondo #dff3ff, acero #b8c4d6, acero oscuro #7f8ca3, monedas #ffd84a, moño #ff6b8a | Material: Oro pulido con remaches | Efecto: Monedas que destellan y un brillo que cruza la puerta de la bóveda. Halo: #fff1a8 | Animación: Gira y destella al ganarla | Dónde se ve: album.html?hoja=pasaporte"
  },
  "pas-constancia": {
   "paq": 1,
@@ -125,7 +125,7 @@
   "nombre": "Medalla Constancia",
   "bloque": "Medallas del pasaporte",
   "detalle": "Pasaporte · Medalla",
-  "desc": "Por qué existe: Se gana por: Visita Mitopía 100 veces. | Qué se dibuja: Círculo de oro con borde de 10 ondas suaves (como flor), 4 remaches en los puntos cardinales. Calendario de taco gordo con argollas arriba, hojitas que se ven por capas (al menos 8 bordes visibles), la hoja de enfrente con un corazón y una estrellita en vez de número, hojita del Gran Árbol pegada en la esquina. Sin números ni letras. | Paleta: oro #ffcf3f, oro sombra #d99a1e, fondo #e6ffd9, hojas #fff8ef, encabezado #ff8fc6, argollas #b8c4d6, corazón #ff4f6b, hojita #7fd36a | Material: Oro pulido con remaches | Efecto: Hojitas que se levantan como si pasaran solas, con destellos. Halo: #e6ffd9 | Animación: Gira y destella al ganarla | Dónde se ve: pasaporte.html"
+  "desc": "Por qué existe: Se gana por: Visita Mitopía 100 veces. | Qué se dibuja: Círculo de oro con borde de 10 ondas suaves (como flor), 4 remaches en los puntos cardinales. Calendario de taco gordo con argollas arriba, hojitas que se ven por capas (al menos 8 bordes visibles), la hoja de enfrente con un corazón y una estrellita en vez de número, hojita del Gran Árbol pegada en la esquina. Sin números ni letras. | Paleta: oro #ffcf3f, oro sombra #d99a1e, fondo #e6ffd9, hojas #fff8ef, encabezado #ff8fc6, argollas #b8c4d6, corazón #ff4f6b, hojita #7fd36a | Material: Oro pulido con remaches | Efecto: Hojitas que se levantan como si pasaran solas, con destellos. Halo: #e6ffd9 | Animación: Gira y destella al ganarla | Dónde se ve: album.html?hoja=pasaporte"
  },
  "pas-nivel-10": {
   "paq": 1,
@@ -133,7 +133,7 @@
   "nombre": "Medalla Nivel 10",
   "bloque": "Medallas del pasaporte",
   "detalle": "Pasaporte · Medalla",
-  "desc": "Por qué existe: Se gana por: Llega al nivel 10. | Qué se dibuja: Estrella de oro de 10 picos redondeados, con un círculo interior y 5 remaches. Escalera de 10 escalones de colores del arcoíris subiendo en diagonal hacia la derecha, en la punta una banderita con estrella; un Mitpet pequeño celebrando en el último escalón con los brazos arriba. Sin números. | Paleta: oro #ffcf3f, oro sombra #d99a1e, fondo #e8f2ff, escalones #ff6b8a, escalones 2 #ffcf3f, escalones 3 #7fd36a, escalones 4 #7fd3ff, bandera #c9a7ff | Material: Oro pulido con remaches | Efecto: Confeti y destellos alrededor de la banderita. Halo: #ffe9a8 | Animación: Gira y destella al ganarla | Dónde se ve: pasaporte.html"
+  "desc": "Por qué existe: Se gana por: Llega al nivel 10. | Qué se dibuja: Estrella de oro de 10 picos redondeados, con un círculo interior y 5 remaches. Escalera de 10 escalones de colores del arcoíris subiendo en diagonal hacia la derecha, en la punta una banderita con estrella; un Mitpet pequeño celebrando en el último escalón con los brazos arriba. Sin números. | Paleta: oro #ffcf3f, oro sombra #d99a1e, fondo #e8f2ff, escalones #ff6b8a, escalones 2 #ffcf3f, escalones 3 #7fd36a, escalones 4 #7fd3ff, bandera #c9a7ff | Material: Oro pulido con remaches | Efecto: Confeti y destellos alrededor de la banderita. Halo: #ffe9a8 | Animación: Gira y destella al ganarla | Dónde se ve: album.html?hoja=pasaporte"
  },
  "mis-cap-1": {
   "paq": 1,
@@ -141,7 +141,7 @@
   "nombre": "Capítulo 1 · La semilla que late",
   "bloque": "Gráficos · El misterio del Gran Árbol (historia oficial)",
   "detalle": "Mundo vivo y eventos",
-  "desc": "Qué dibujar: Don Sabio, con los lentes en la punta, escucha latir la semilla dorada en su mano, en su estudio entre las raíces del Gran Árbol. Arriba, como recuerdo en una burbuja, las nueve tierras se pasan la semilla de mano en mano. | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (misterio.html): una escena por capítulo, y la Isla cuando se resuelve."
+  "desc": "Qué dibujar: Don Sabio, con los lentes en la punta, escucha latir la semilla dorada en su mano, en su estudio entre las raíces del Gran Árbol. Arriba, como recuerdo en una burbuja, las nueve tierras se pasan la semilla de mano en mano. | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (cuaderno.html?hoja=misterio): una escena por capítulo, y la Isla cuando se resuelve."
  },
  "mis-cap-2": {
   "paq": 1,
@@ -149,7 +149,7 @@
   "nombre": "Capítulo 2 · Una promesa partida",
   "bloque": "Gráficos · El misterio del Gran Árbol (historia oficial)",
   "detalle": "Mundo vivo y eventos",
-  "desc": "Qué dibujar: Las dos mitades del estandarte (la morada de Draco y la azul de los Héroes) se juntan sobre una mesa; bordado, un árbol (sin letras). Al fondo, chiquita, la semilla rueda lejos mientras dos figuras discuten. | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (misterio.html): una escena por capítulo, y la Isla cuando se resuelve."
+  "desc": "Qué dibujar: Las dos mitades del estandarte (la morada de Draco y la azul de los Héroes) se juntan sobre una mesa; bordado, un árbol (sin letras). Al fondo, chiquita, la semilla rueda lejos mientras dos figuras discuten. | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (cuaderno.html?hoja=misterio): una escena por capítulo, y la Isla cuando se resuelve."
  },
  "mis-cap-3": {
   "paq": 1,
@@ -157,7 +157,7 @@
   "nombre": "Capítulo 3 · Las estrellas que se repiten",
   "bloque": "Gráficos · El misterio del Gran Árbol (historia oficial)",
   "detalle": "Mundo vivo y eventos",
-  "desc": "Qué dibujar: Noche: las estrellas bajo el hielo de Aurora y las que dibujó el viento en las dunas del Oasis forman la misma figura, una flecha que apunta al centro del mapa. Don Sabio susurra mirando arriba. | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (misterio.html): una escena por capítulo, y la Isla cuando se resuelve."
+  "desc": "Qué dibujar: Noche: las estrellas bajo el hielo de Aurora y las que dibujó el viento en las dunas del Oasis forman la misma figura, una flecha que apunta al centro del mapa. Don Sabio susurra mirando arriba. | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (cuaderno.html?hoja=misterio): una escena por capítulo, y la Isla cuando se resuelve."
  },
  "mis-cap-4": {
   "paq": 1,
@@ -165,7 +165,7 @@
   "nombre": "Capítulo 4 · Nueve tierras alrededor",
   "bloque": "Gráficos · El misterio del Gran Árbol (historia oficial)",
   "detalle": "Mundo vivo y eventos",
-  "desc": "Qué dibujar: Un papel picado de Cempasúchil enorme cuenta la historia (un árbol, una semilla, nueve tierras); delante, la brújula de nueve puntas con todas sus agujas apuntando al Gran Árbol. | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (misterio.html): una escena por capítulo, y la Isla cuando se resuelve."
+  "desc": "Qué dibujar: Un papel picado de Cempasúchil enorme cuenta la historia (un árbol, una semilla, nueve tierras); delante, la brújula de nueve puntas con todas sus agujas apuntando al Gran Árbol. | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (cuaderno.html?hoja=misterio): una escena por capítulo, y la Isla cuando se resuelve."
  },
  "mis-final": {
   "paq": 1,
@@ -173,7 +173,7 @@
   "nombre": "Final · La semilla vuelve a casa",
   "bloque": "Gráficos · El misterio del Gran Árbol (historia oficial)",
   "detalle": "Mundo vivo y eventos",
-  "desc": "Qué dibujar: La semilla dorada vuelve al Gran Árbol y florece con flores doradas; las nueve tierras alrededor celebran. | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (misterio.html): una escena por capítulo, y la Isla cuando se resuelve."
+  "desc": "Qué dibujar: La semilla dorada vuelve al Gran Árbol y florece con flores doradas; las nueve tierras alrededor celebran. | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (cuaderno.html?hoja=misterio): una escena por capítulo, y la Isla cuando se resuelve."
  },
  "mis-flores": {
   "paq": 1,
@@ -181,7 +181,7 @@
   "nombre": "Flores doradas para la Isla",
   "bloque": "Gráficos · El misterio del Gran Árbol (historia oficial)",
   "detalle": "Mundo vivo y eventos",
-  "desc": "Qué dibujar: Capa suelta con flores doradas que se pone ENCIMA del mapa de la Isla cuando el jugador termina el misterio (mismo lienzo que el mapa de la Isla: 1920×1320). | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (misterio.html): una escena por capítulo, y la Isla cuando se resuelve."
+  "desc": "Qué dibujar: Capa suelta con flores doradas que se pone ENCIMA del mapa de la Isla cuando el jugador termina el misterio (mismo lienzo que el mapa de la Isla: 1920×1320). | Efecto: La semilla late con luz dorada; en el final, caen flores doradas. | Dónde se ve: El misterio del Gran Árbol (cuaderno.html?hoja=misterio): una escena por capítulo, y la Isla cuando se resuelve."
  },
  "relicario-semilla-dorada": {
   "paq": 1,

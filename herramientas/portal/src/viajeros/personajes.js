@@ -118,7 +118,7 @@ export function cuentaSuHistoria(personaje) {
     botones: [
       { txt: `Ir ${alLugar(personaje.lugar)}`, cls: 'azul', href: personaje.pagina },
       ...(compite
-        ? [{ txt: 'Su ficha en la Copa', cls: 'verde-b', href: `los-diez.html#${personaje.id.slice(2)}` }]
+        ? [{ txt: 'Su ficha en la Copa', cls: 'verde-b', href: `copa.html?hoja=los-diez#${personaje.id.slice(2)}` }]
         : []),
       cuentaId
         ? { txt: 'Cerrar', cls: 'gris' }

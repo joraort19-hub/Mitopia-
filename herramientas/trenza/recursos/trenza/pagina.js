@@ -1,4 +1,4 @@
-// Mitopía · La Trenza: la página (trenza.html).
+// Mitopía · La Trenza: la página (cuaderno.html).
 //
 // Arriba, lo que llevas. Abajo, una de cuatro vistas, según la dirección: la trenza entera (sin nada), los cabos de hoy (#hoy),
 // las memorias de tus objetos (#memorias) o un nudo (#tres-brotes). Cada vista vive en su módulo y se descarga al abrirla.

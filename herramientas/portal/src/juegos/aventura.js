@@ -370,7 +370,7 @@ function aventura() {
         porGuardian: +caja.dataset.porGuardian,
       });
       elegido = niveles[avance.elQueSigue(ganadas()) - 1];
-      if (!cuentaId) visita().invita(INVITACION, `aventura-${tierra}.html`);
+      if (!cuentaId) visita().invita(INVITACION, `aventura.html?hoja=${tierra}`);
       niveles.forEach(nivel => {
         nivel.parada.addEventListener('click', () => {
           elige(nivel);

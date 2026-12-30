@@ -47,6 +47,10 @@ class Sitio:
             archivo.write(contenido)
         return True
 
+    def borra(self, relativa: str) -> None:
+        """Quita un archivo del sitio."""
+        os.remove(self.ruta(relativa))
+
     def cambia(self, relativa: str, cambio: Callable[[str], str]) -> bool:
         """Aplica ``cambio(texto) → texto`` a un archivo. Devuelve si el archivo cambió."""
         return self.escribe(relativa, cambio(self.lee(relativa)))

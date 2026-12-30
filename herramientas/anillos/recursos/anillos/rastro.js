@@ -30,7 +30,7 @@ function muestraLaHuella(portal, capitulo, pista, imagen, alCerrar) {
     clase: 'an-huella-ventana',
     alCerrar,
     html: `${laLente(imagen, pista)}<h3>${escapa(pista.titulo)}</h3><p>${texto}</p>${loGanado(portal, hecho)}<p class="an-nota">${faltan}</p>` +
-      `<p class="an-botones"><button type="button" class="btn" data-cierra>Seguir aquí</button><a class="btn verde-b" href="anillos.html#misterios">${hecho.faltan ? 'Ver el misterio' : 'Resolver el capítulo'}</a></p>`,
+      `<p class="an-botones"><button type="button" class="btn" data-cierra>Seguir aquí</button><a class="btn verde-b" href="cuaderno.html?hoja=anillos#misterios">${hecho.faltan ? 'Ver el misterio' : 'Resolver el capítulo'}</a></p>`,
   });
 }
 

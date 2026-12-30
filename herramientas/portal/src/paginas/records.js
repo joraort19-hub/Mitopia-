@@ -35,7 +35,7 @@ export function pintaRecords() {
       lista.push([juego, datos]);
     }
     lista.sort((una, otra) => (otra[1] ? otra[1].p : -1) - (una[1] ? una[1].p : -1));
-    recordsDyn.innerHTML = `<table class="tabla"><tr><th>Juego</th><th>En primer lugar</th><th>Puntos</th><th>Fecha</th></tr>${lista.map((uno, indice) => `<tr><td>${indice < 3 && uno[1] ? `${['🥇', '🥈', '🥉'][indice]} ` : ''}<a href="juego-${uno[0]}.html"><img class="mini-portada" src="img/juegos/${uno[0]}.webp" srcset="img/juegos/${uno[0]}-2x.webp 2x" width="64" height="36" alt="" loading="lazy">${escapa(DATOS.juegos[uno[0]][0])}</a></td><td>${uno[1] ? `${nombreQueSeToca(uno[1].n, uno[1].c)}` : '<span class="nota">¡nadie todavía!</span>'}</td><td class="n">${uno[1] ? miles(uno[1].p) : '—'}</td><td>${uno[1] ? MITOPIA_VOZ.diaCorto(uno[1].t) : ''}</td></tr>`).join('')}</table>`;
+    recordsDyn.innerHTML = `<table class="tabla"><tr><th>Juego</th><th>En primer lugar</th><th>Puntos</th><th>Fecha</th></tr>${lista.map((uno, indice) => `<tr><td>${indice < 3 && uno[1] ? `${['🥇', '🥈', '🥉'][indice]} ` : ''}<a href="juego.html?hoja=${uno[0]}"><img class="mini-portada" src="img/juegos/${uno[0]}.webp" srcset="img/juegos/${uno[0]}-2x.webp 2x" width="64" height="36" alt="" loading="lazy">${escapa(DATOS.juegos[uno[0]][0])}</a></td><td>${uno[1] ? `${nombreQueSeToca(uno[1].n, uno[1].c)}` : '<span class="nota">¡nadie todavía!</span>'}</td><td class="n">${uno[1] ? miles(uno[1].p) : '—'}</td><td>${uno[1] ? MITOPIA_VOZ.diaCorto(uno[1].t) : ''}</td></tr>`).join('')}</table>`;
   }
 }
 

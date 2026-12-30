@@ -119,7 +119,7 @@
     function laLiga(liga) {
       const seAbre = abierta(liga), anterior = LIGAS[LIGAS.indexOf(liga) - 1];
       const candado = seAbre ? '' : `<p class="ts-novedad">Se abre al vencer a ${PASAN} rivales de la ${escapa(anterior.nombre)} (llevas ${vencidosEn(anterior)}).</p>`;
-      const deQueVa = liga === NACIONAL ? '<p class="ts-nota">Los Diez que compiten por la Copa del Gran Árbol. Cada quien trae una jugada con firma: una regla que solo se cumple de su lado. <a href="los-diez.html">Conocerlos a todos</a></p>' : '';
+      const deQueVa = liga === NACIONAL ? '<p class="ts-nota">Los Diez que compiten por la Copa del Gran Árbol. Cada quien trae una jugada con firma: una regla que solo se cumple de su lado. <a href="copa.html?hoja=los-diez">Conocerlos a todos</a></p>' : '';
       return `<div class="caja ts-liga${seAbre ? '' : ' cerrada'}${liga === NACIONAL ? ' nacional' : ''}" data-liga="${liga.clave}"><h2>${base.ic('trofeo')} ${escapa(liga.nombre)} <small>${vencidosEn(liga)} de ${deLaLiga(liga).length} vencidos</small></h2>` +
         `<div class="in">${deQueVa}${candado}${seAbre ? mazos.renglon(liga) : ''}<ul class="ts-rivales">${deLaLiga(liga).map((rival) => tarjetaDelRival(rival, liga, seAbre)).join('')}</ul></div></div>`;
     }

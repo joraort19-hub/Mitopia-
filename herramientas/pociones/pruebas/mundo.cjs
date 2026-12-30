@@ -50,7 +50,7 @@ corre('las pociones en el mundo', async (navegador, pantalla) => {
   assert.equal((await partida(pagina)).clasico.pociones.usadas, 1);
 
   // El antifaz: antes de explorar se ve qué se esconde en el mapa, y se elige.
-  await pagina.goto(new URL('botiquin.html', pagina.url()).href);
+  await pagina.goto(new URL('pociones.html?hoja=botiquin', pagina.url()).href);
   await pagina.locator('[data-id="antifaz"] .po-usa').click();
   await pagina.waitForSelector('.po-activa');
   await pagina.goto(new URL('isla.html', pagina.url()).href);

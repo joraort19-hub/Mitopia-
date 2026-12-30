@@ -121,7 +121,7 @@ export function temas() {
       ['juegos.html', 'control', 'Juegos'],
       ['tiendas.html', 'tienda', 'Tiendas'],
       ['banco.html', 'banco', 'Banco MP'],
-      ['jugadores.html', 'personas', 'Comunidad'],
+      ['plaza.html?hoja=jugadores', 'personas', 'Comunidad'],
     ];
     function tarjeta() {
       const mitpet = mitpetActivo && mitpetActivo();

@@ -148,7 +148,7 @@
     NUBE.respeta("plaza", salas, [salas, cuerpo], "Mientras tanto, los juegos y las tierras siguen abiertos.");
   }
   var cuenta2 = el("p", "plz-nota"); cin.appendChild(cuenta2);
-  var reglas = el("details", "caja plz-reglas"); reglas.innerHTML = '<summary>Reglas de la plaza y privacidad</summary><div class="in"><ul><li>Sé amable: aquí conviven personas de todas las edades.</li><li>No compartas tu nombre real, dirección, teléfono, escuela ni contraseñas. Los enlaces, correos y números largos se tapan solos.</li><li>Los mensajes se borran solos a los 10 minutos.</li><li>Cada nombre de la plaza lo confirma el servidor: nadie puede escribir haciéndose pasar por otra persona. Aun así, nadie del equipo de Mitopía te pedirá tu contraseña.</li><li>Si alguien te incomoda, toca su tarjeta y elige <b>Silenciar</b>: dejarás de ver sus mensajes en este dispositivo.</li><li>Para avisar a quien cuida Mitopía, toca su nombre y, al final de su perfil, abre <b>Reportar</b>. Todas las reglas están en el <a href="reglamento.html">Reglamento</a>.</li></ul></div>'; raiz.appendChild(reglas);
+  var reglas = el("details", "caja plz-reglas"); reglas.innerHTML = '<summary>Reglas de la plaza y privacidad</summary><div class="in"><ul><li>Sé amable: aquí conviven personas de todas las edades.</li><li>No compartas tu nombre real, dirección, teléfono, escuela ni contraseñas. Los enlaces, correos y números largos se tapan solos.</li><li>Los mensajes se borran solos a los 10 minutos.</li><li>Cada nombre de la plaza lo confirma el servidor: nadie puede escribir haciéndose pasar por otra persona. Aun así, nadie del equipo de Mitopía te pedirá tu contraseña.</li><li>Si alguien te incomoda, toca su tarjeta y elige <b>Silenciar</b>: dejarás de ver sus mensajes en este dispositivo.</li><li>Para avisar a quien cuida Mitopía, toca su nombre y, al final de su perfil, abre <b>Reportar</b>. Todas las reglas están en el <a href="ayuda.html?hoja=reglamento">Reglamento</a>.</li></ul></div>'; raiz.appendChild(reglas);
 
   if (!enLinea) { var lis = reglas.querySelectorAll("li"); lis[2].textContent = "En modo de prueba los mensajes no se guardan: solo los ven las pestañas abiertas en este dispositivo."; lis[3].textContent = "En modo de prueba los nombres no se verifican. Nadie del equipo de Mitopía te pedirá tu contraseña."; }
   var personas = {};   // id -> {n,l,p,visto,nodo,burbuja,cuenta[]}
@@ -162,7 +162,7 @@
     if (abajo || cls.indexOf("mio") >= 0) log.scrollTop = log.scrollHeight;
   }
   /* el portal enseña la tarjeta de viajero al tocarlo */
-  function nombreConTarjeta(n, id) { var a = el("a", "plz-nom", n); a.href = "jugadores.html?j=" + id; a.title = "Ver quién es " + n; return a; }
+  function nombreConTarjeta(n, id) { var a = el("a", "plz-nom", n); a.href = "plaza.html?hoja=jugadores&j=" + id; a.title = "Ver quién es " + n; return a; }
   function burbuja(per, txt) {
     if (!per || !per.nodo) return;
     per.burbuja.innerHTML = window.MITOPIA_CLASICA.calcomanias.enTexto(txt); per.burbuja.hidden = false; per.nodo.classList.add("habla");

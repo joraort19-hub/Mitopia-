@@ -32,13 +32,13 @@ export function albumesDeLaColeccion() {
   const mundo = mundoVivo();
   const famaPts = clavesDeTierras().reduce((suma, clave) => suma + (mundo.famaN[clave] | 0), 0);
   return [
-    ['Libro de sabores', 'comida', lista.filter(uno => sab[uno] > 0).length, lista.length, 'sabores.html'],
+    ['Libro de sabores', 'comida', lista.filter(uno => sab[uno] > 0).length, lista.length, 'album.html?hoja=sabores'],
     [
       'Pinceles',
       'pincel',
       pins.filter(clave => (partida.brushes || {})[clave] > 0).length,
       pins.length,
-      'pinceles.html',
+      'tiendas.html?hoja=pinceles',
     ],
     [
       'Accesorios',
@@ -48,9 +48,9 @@ export function albumesDeLaColeccion() {
       'mochila.html',
     ],
     ['Especies adoptadas', 'huella', esp.filter(clave => tabla[clave]).length, esp.length, 'adoptar.html'],
-    ['Secretos de los mapas', 'lupa', Object.keys(m237.hz || {}).length, 30, 'hallazgos.html'],
+    ['Secretos de los mapas', 'lupa', Object.keys(m237.hz || {}).length, 30, 'cuaderno.html?hoja=hallazgos'],
     ['Fama en las tierras', 'estrella', famaPts, clavesDeTierras().length * 4, 'mundo.html'],
-    ['Misterio del Gran Árbol', 'arbol', capitulosResueltos() + (mundo.mis.fin ? 1 : 0), 5, 'misterio.html'],
+    ['Misterio del Gran Árbol', 'arbol', capitulosResueltos() + (mundo.mis.fin ? 1 : 0), 5, 'cuaderno.html?hoja=misterio'],
   ];
 }
 
@@ -140,7 +140,7 @@ export function pintaColeccion() {
       (nivele, indice) => {
         const cobrado = mundo.col[indice];
         const puede = porCiento >= nivele[0];
-        return `<li class="${cobrado ? 'ok' : puede ? 'listo' : ''}">${estampa(`premios/pedestal-${nivele[1]}`, 56)}<b>Nivel ${nivele[1]}</b> · ${nivele[0]} % · ${miles(nivele[2])} MP${indice === 0 ? ' y tu estatua en la Plaza' : ''} ${cobrado ? '<span class="ok240">Cobrado</span>' : puede ? `<a class="btn verde-b" href="coleccion.html?accion=coleccion240&n=${indice}">Cobrar</a>` : ''}</li>`;
+        return `<li class="${cobrado ? 'ok' : puede ? 'listo' : ''}">${estampa(`premios/pedestal-${nivele[1]}`, 56)}<b>Nivel ${nivele[1]}</b> · ${nivele[0]} % · ${miles(nivele[2])} MP${indice === 0 ? ' y tu estatua en la Plaza' : ''} ${cobrado ? '<span class="ok240">Cobrado</span>' : puede ? `<a class="btn verde-b" href="album.html?hoja=coleccion&accion=coleccion240&n=${indice}">Cobrar</a>` : ''}</li>`;
       },
     ).join(
       '',
@@ -165,7 +165,7 @@ export function estatuaEnLaPlaza() {
   if (laEstatua) {
     interior.insertAdjacentHTML(
       'afterend',
-      `${caja('Tu estatua', 'trofeo', 'plaza240') + laEstatua}<p class="centro mini">Por tu Gran Colección. <a href="coleccion.html">Ver mi colección</a></p></div></div>`,
+      `${caja('Tu estatua', 'trofeo', 'plaza240') + laEstatua}<p class="centro mini">Por tu Gran Colección. <a href="album.html?hoja=coleccion">Ver mi colección</a></p></div></div>`,
     );
   }
 }

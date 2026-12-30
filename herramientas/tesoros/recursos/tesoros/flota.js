@@ -1,4 +1,4 @@
-// Mitopía · tesoros: la Flota (página flota.html).
+// Mitopía · tesoros: la Flota (página expediciones.html?hoja=flota).
 //
 // Los vehículos de la colección llevan a un Mitpet a lugares a los que no se llega a pie: unos por aire, otros por agua y
 // otros sobre ruedas o patines. Cada tierra tiene uno. El viaje es una expedición de las de siempre (cuenta entre las del

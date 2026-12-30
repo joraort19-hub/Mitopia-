@@ -176,11 +176,11 @@ test('los sueños: uno nuevo cuando no hay, cuando pasaron sus noches o cuando s
 
 test('dónde se consigue una pieza: la tienda que la vende hoy, no la fuente del catálogo', () => {
   const sastreria = { nombre: 'Sastrería de Tuercas', tierra: 'Caldera de Engranes', enlace: 'puesto.html?en=caldera-sastreria-de-tuercas', deVezEnCuando: false };
-  const kiko = { nombre: 'Bazar', tierra: 'Centro de Mitopía', enlace: 'bazar.html', deVezEnCuando: true };
+  const kiko = { nombre: 'Bazar', tierra: 'Centro de Mitopía', enlace: 'tiendas.html?hoja=bazar', deVezEnCuando: true };
   const donde = (fuente, ...tiendas) => baseCon({}, { tiendasDe: (id) => (id === 'capa' ? tiendas : []) }).dondeSeConsigue({ id: 'capa', fuente });
   igual(donde('b:espalda-1', sastreria), { texto: 'Sastrería de Tuercas, en Caldera de Engranes', enlace: sastreria.enlace });
-  igual(donde('z', kiko), { texto: 'Bazar, en Centro de Mitopía, el día que llegue a su vitrina', enlace: 'bazar.html' });
-  igual(donde('g:arbol'), { texto: 'el misterio del Gran Árbol', enlace: 'misterio.html' });
+  igual(donde('z', kiko), { texto: 'Bazar, en Centro de Mitopía, el día que llegue a su vitrina', enlace: 'tiendas.html?hoja=bazar' });
+  igual(donde('g:arbol'), { texto: 'el misterio del Gran Árbol', enlace: 'cuaderno.html?hoja=misterio' });
   assert.equal(donde('g:rueda').enlace, '', 'un premio no tiene tienda a dónde ir');
 });
 

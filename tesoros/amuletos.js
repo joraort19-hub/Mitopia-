@@ -64,7 +64,7 @@
         nota: 'La joya se queda con tu Mitpet siete días: mientras tanto no viaja, no se presta y no juega en el duelo.',
         impide: (ficha) => base.fuera(ficha.id),
         detalle: (ficha) => (papeles.loQueCuida(ficha, cual).length > 1 ? 'Cuida la energía y la felicidad' : `Cuida la ${NECESIDADES[cual].nombre.toLowerCase()}`),
-        vacio: 'Todavía no tienes una joya que cuide: un amuleto, un anillo, un collar, una corona… Las hay en la <a href="boutique.html">Tienda de Magia</a> y en <a href="codice.html?ver=tiendas">las tiendas de cada tierra</a>.',
+        vacio: 'Todavía no tienes una joya que cuide: un amuleto, un anillo, un collar, una corona… Las hay en la <a href="tiendas.html?hoja=boutique">Tienda de Magia</a> y en <a href="codice.html?ver=tiendas">las tiendas de cada tierra</a>.',
         alElegir: (ficha) => portal.dialogo({
           titulo: '¿Que cuide esta semana?', icono: portal.icono(ficha.id, 96), nombre: ficha.nombre,
           texto: `Se queda siete días con ${criatura.name}. Hasta entonces no puedes poner otra.`,

@@ -53,15 +53,15 @@ const constelacionesConNombre = () => {
 };
 
 const PAGINAS = [
-  { nombre: 'Gran Colección', ruta: 'coleccion.html', revisa: cuentaConCatalogo },
+  { nombre: 'Gran Colección', ruta: 'album.html?hoja=coleccion', revisa: cuentaConCatalogo },
   { nombre: 'Mundo', ruta: 'mundo.html', revisa: cuentaConCatalogo },
   { nombre: 'Plaza', ruta: 'plaza.html', revisa: cuentaConCatalogo },
-  { nombre: 'Omelette', ruta: 'omelette.html', revisa: sinPedazosADescubierto },
-  { nombre: 'Omelette de noche', ruta: 'omelette.html', revisa: sinPedazosADescubierto, preferencias: { noche: 'si' } },
+  { nombre: 'Omelette', ruta: 'comedor.html?hoja=omelette', revisa: sinPedazosADescubierto },
+  { nombre: 'Omelette de noche', ruta: 'comedor.html?hoja=omelette', revisa: sinPedazosADescubierto, preferencias: { noche: 'si' } },
   { nombre: 'Portada', ruta: 'index.html', revisa: postalesEnteras },
   { nombre: 'Mitpet', ruta: 'criatura.html', revisa: tresEtapas },
   { nombre: 'Refugio', ruta: 'adoptar.html', revisa: cunasEnteras },
-  { nombre: 'Calendario', ruta: 'calendario.html', revisa: calendarioDelMes },
+  { nombre: 'Calendario', ruta: 'mundo.html?hoja=calendario', revisa: calendarioDelMes },
   { nombre: 'Cielo', ruta: 'cielo.html', revisa: constelacionesConNombre },
   { nombre: 'Comedor en lista', ruta: 'comedor.html', revisa: () => [], preferencias: { dens: 'lista' } },
 ];

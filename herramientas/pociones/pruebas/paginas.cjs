@@ -19,7 +19,7 @@ const conPociones = (laPartida, { SABE: sabe, ANTES: antes }) => {
 const laPagina = (navegador, pantalla, direccion) => abre(navegador, direccion, pantalla, { modulo: direccion.split('.')[0], prepara: conPociones, dato: { SABE, ANTES } });
 
 async function elPocionario(navegador, pantalla) {
-  const { pagina, errores, cierra } = await laPagina(navegador, pantalla, 'pocionario.html');
+  const { pagina, errores, cierra } = await laPagina(navegador, pantalla, 'album.html?hoja=pocionario');
   await sinDesborde(pagina, 'el Pocionario');
   assert.equal(await pagina.locator('.po-repisa').count(), 10);
   assert.equal(await pagina.locator('.po-lugar').count(), 50);
@@ -46,7 +46,7 @@ async function elPocionario(navegador, pantalla) {
 }
 
 async function elBotiquin(navegador, pantalla) {
-  const { pagina, errores, cierra } = await laPagina(navegador, pantalla, 'botiquin.html?ver=eclipse');
+  const { pagina, errores, cierra } = await laPagina(navegador, pantalla, 'pociones.html?hoja=botiquin&ver=eclipse');
   await sinDesborde(pagina, 'el Botiquín');
   assert.equal(await pagina.locator('.po-dosis-lista').count(), SABE.length);
   assert.ok(await pagina.locator('.po-dosis-lista.pedida[data-id="eclipse"]').isVisible());
@@ -94,7 +94,7 @@ async function elBotiquin(navegador, pantalla) {
 }
 
 async function laConsulta(navegador, pantalla) {
-  const { pagina, errores, cierra } = await laPagina(navegador, pantalla, 'consulta.html');
+  const { pagina, errores, cierra } = await laPagina(navegador, pantalla, 'pociones.html?hoja=consulta');
   await sinDesborde(pagina, 'la Consulta');
   await captura(pagina, `consulta-1-${pantalla}`);
   assert.equal(await pagina.locator('.po-espera-turno li').count(), 3);

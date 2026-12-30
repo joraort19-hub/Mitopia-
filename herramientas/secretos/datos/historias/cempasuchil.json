@@ -34,7 +34,7 @@
     "y": 78,
     "r": 6,
     "texto": "El recetario no trae recetas: trae acertijos. Cada uno es una poción, y la que resuelves queda en tu Pocionario.",
-    "enlace": ["pocionario.html", "Ver el Pocionario"]
+    "enlace": ["album.html?hoja=pocionario", "Ver el Pocionario"]
    }
   ]
  },

@@ -54,7 +54,7 @@ const TABLA = {
       nombre: 'Supermercado',
       tierra: 'isla',
       tendero: 'Nutro',
-      pagina: 'mercado.html',
+      pagina: 'tiendas.html?hoja=mercado',
       forma: 'tienda',
       vende: { fresco: 'manzana' },
     },
@@ -62,7 +62,7 @@ const TABLA = {
       nombre: 'Centro de Arte',
       tierra: 'isla',
       tendero: 'Pincelito',
-      pagina: 'pinceles.html',
+      pagina: 'tiendas.html?hoja=pinceles',
       forma: 'tienda',
       vende: { pincel: 'azul' },
     },
@@ -70,7 +70,7 @@ const TABLA = {
       nombre: 'Bazar',
       tierra: 'isla',
       tendero: 'Kiko',
-      pagina: 'bazar.html',
+      pagina: 'tiendas.html?hoja=bazar',
       forma: 'caravana',
       caravana: 1,
       vende: { manjar: 'nectar', joyas: joyas.join(' ') },
@@ -216,7 +216,7 @@ test('lo que hoy no trajeron no se compra aunque sea de esa tienda', () => {
 });
 
 test('cada tienda tiene una dirección que la abre', () => {
-  assert.equal(mundo().direccion('mercado'), 'mercado.html');
+  assert.equal(mundo().direccion('mercado'), 'tiendas.html?hoja=mercado');
   assert.equal(mundo().direccion('aurora-neveria'), 'puesto.html?en=aurora-neveria');
 });
 

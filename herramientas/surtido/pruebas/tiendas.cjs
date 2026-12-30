@@ -82,24 +82,24 @@ corre('tiendas', async (navegador, pantalla) => {
   });
 
   // Una tienda no vende lo que no es suyo, aunque alguien escriba la dirección a mano: dice dónde está.
-  await con('mercado.html', async (pagina) => {
+  await con('tiendas.html?hoja=mercado', async (pagina) => {
     const pan = tiendas.pastel.vende.pan.split(' ')[0], antes = await partida(pagina);
-    await Promise.all([pagina.waitForNavigation(), pagina.evaluate((id) => { location.href = `mercado.html?accion=comprar&t=com&id=${id}&tienda=mercado`; }, pan)]);
+    await Promise.all([pagina.waitForNavigation(), pagina.evaluate((id) => { location.href = `tiendas.html?hoja=mercado&accion=comprar&t=com&id=${id}&tienda=mercado`; }, pan)]);
     assert.match(await pagina.locator('#aviso').textContent(), /no se vende aquí: búscalo en Panadería \(Centro de Mitopía\)/);
     assert.equal((await partida(pagina)).coins, antes.coins);
   });
 
   // Las direcciones que alguien guardó siguen sirviendo.
   await cadaUna([
-    ['mercado-2.html?en=aurora-neveria-copo-dulce', 'puesto.html?en=aurora-neveria-copo-dulce', /Nevería Copo Dulce/],
-    ['mercado.html?en=caldera-fonda-del-fogon', 'puesto.html?en=caldera-fonda-del-fogon', /Fonda del Fogón/],
-    ['bazar.html?en=caldera-taller-del-hojalatero', 'puesto.html?en=caldera-taller-del-hojalatero', /Taller del Hojalatero/],
-    ['curiosidades.html?en=cempasuchil-botica-de-pociones', 'puesto.html?en=cempasuchil-botica-de-pociones', /Botica de pociones/],
-    ['boutique-mano-1.html', 'boutique.html', /Tienda de Magia/],
-    ['mercado-3.html', 'mercado.html', /Supermercado/],
+    ['tiendas.html?hoja=mercado&en=aurora-neveria-copo-dulce', 'puesto.html?en=aurora-neveria-copo-dulce', /Nevería Copo Dulce/],
+    ['tiendas.html?hoja=mercado&en=caldera-fonda-del-fogon', 'puesto.html?en=caldera-fonda-del-fogon', /Fonda del Fogón/],
+    ['tiendas.html?hoja=bazar&en=caldera-taller-del-hojalatero', 'puesto.html?en=caldera-taller-del-hojalatero', /Taller del Hojalatero/],
+    ['tiendas.html?hoja=curiosidades&en=cempasuchil-botica-de-pociones', 'puesto.html?en=cempasuchil-botica-de-pociones', /Botica de pociones/],
+    ['tiendas.html?hoja=boutique', 'tiendas.html?hoja=boutique', /Tienda de Magia/],
+    ['tiendas.html?hoja=mercado', 'tiendas.html?hoja=mercado', /Supermercado/],
     ['puesto.html?t=draco', 'puesto.html?t=draco', /Puesto de Isla Draco/],
     ['puesto.html?t=caldera', 'puesto.html?t=caldera', /Taller del Hojalatero/],
-    ['curiosidades.html', 'curiosidades.html', /Baúl de las mareas/],
+    ['tiendas.html?hoja=curiosidades', 'tiendas.html?hoja=curiosidades', /Baúl de las mareas/],
   ], ([vieja, nueva, nombre]) => con(vieja, async (pagina) => {
     await pagina.waitForURL((direccion) => direccion.href.endsWith(nueva));
     await pagina.waitForSelector('#surtido-dyn .tarjeta');
@@ -107,12 +107,12 @@ corre('tiendas', async (navegador, pantalla) => {
   }));
 
   // El Bazar abre los días de Kiko, con sus doce tesoros y sus manjares; los demás días dice cuándo vuelve.
-  await con('bazar.html', async (pagina) => {
+  await con('tiendas.html?hoja=bazar', async (pagina) => {
     assert.equal(await pagina.locator('.surt-vitrina .tarjeta').count(), 12);
     assert.ok(await pagina.locator('#surtido-dyn .tarjeta[data-t="com"]').count() > 0, 'trae sus manjares');
     await captura(pagina, `bazar-abierto-${pantalla}`);
   });
-  await con('bazar.html', async (pagina) => {
+  await con('tiendas.html?hoja=bazar', async (pagina) => {
     assert.match(await pagina.locator('#surtido-dyn .vacio').textContent(), /no está hoy\. Llega cada martes, jueves y sábado/);
     assert.equal(await pagina.locator('#surtido-dyn .tarjeta').count(), 0);
   }, { antes: enElDia(LUNES) });
@@ -124,7 +124,7 @@ corre('tiendas', async (navegador, pantalla) => {
   });
 
   // La Guía de estilo enseña una tarjeta de cada rareza, con objetos que existen y su dibujo.
-  await con('estilo.html', async (pagina) => {
+  await con('acerca.html?hoja=estilo', async (pagina) => {
     await pagina.locator('#rarezas-dyn .tarjeta').first().waitFor();
     assert.deepEqual(await pagina.$$eval('#rarezas-dyn .tarjeta', (tarjetas) => tarjetas.map((una) => una.dataset.rz)), ['0', '1', '2', '3', '4']);
     assert.deepEqual(await pagina.$$eval('#rarezas-dyn .tarjeta', (tarjetas) => tarjetas.filter((una) => !window.MDAT.acc[una.dataset.id]).map((una) => una.dataset.n)), []);

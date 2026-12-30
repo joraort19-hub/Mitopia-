@@ -7,7 +7,7 @@ const lasPiezas = idsDelCatalogo();
 
 corre('orquesta', async (navegador, pantalla) => {
   // Sin instrumentos: no se puede dar concierto, y la silla dice dónde los venden.
-  let abierta = await abre(navegador, 'orquesta.html', pantalla, { modulo: 'orquesta', prepara: (laPartida) => { laPartida.owned = ['hada']; } });
+  let abierta = await abre(navegador, 'tesoros.html?hoja=orquesta', pantalla, { modulo: 'orquesta', prepara: (laPartida) => { laPartida.owned = ['hada']; } });
   assert.equal(await abierta.pagina.locator('.ts-silla.vacia').count(), 5, 'cinco sillas libres');
   assert.ok(await abierta.pagina.locator('.ts-da').isDisabled() && await abierta.pagina.locator('.ts-ensaya').isDisabled());
   await sinDesborde(abierta.pagina, 'la orquesta vacía');
@@ -19,7 +19,7 @@ corre('orquesta', async (navegador, pantalla) => {
   await abierta.cierra();
 
   // Con todos los instrumentos: se acomodan solos y llegan a tres estrellas.
-  abierta = await abre(navegador, 'orquesta.html', pantalla, { modulo: 'orquesta', dato: lasPiezas, prepara: (laPartida, ids) => { laPartida.owned = ids; laPartida.xp = 0; } });
+  abierta = await abre(navegador, 'tesoros.html?hoja=orquesta', pantalla, { modulo: 'orquesta', dato: lasPiezas, prepara: (laPartida, ids) => { laPartida.owned = ids; laPartida.xp = 0; } });
   const { pagina } = abierta, antes = await partida(pagina);
   await pagina.locator('.ts-acomoda').click();
   assert.equal(await pagina.locator('.ts-silla.vacia').count(), 0, 'la banda está completa');

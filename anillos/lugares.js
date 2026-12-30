@@ -9,7 +9,7 @@ export const LUGARES = {
  "aurora-calendario-de-adviento": {
   "tierra": "aurora",
   "nombre": "Calendario de adviento",
-  "pagina": "adviento.html?en=aurora-calendario-de-adviento"
+  "pagina": "diarias.html?hoja=adviento&en=aurora-calendario-de-adviento"
  },
  "aurora-chocolateria-alpina": {
   "tierra": "aurora",
@@ -39,7 +39,7 @@ export const LUGARES = {
  "bazar": {
   "tierra": "isla",
   "nombre": "Bazar",
-  "pagina": "bazar.html"
+  "pagina": "tiendas.html?hoja=bazar"
  },
  "biblioteca": {
   "tierra": "isla",
@@ -69,7 +69,7 @@ export const LUGARES = {
  "caldera-grutas-de-cuarzo": {
   "tierra": "caldera",
   "nombre": "Grutas de cuarzo",
-  "pagina": "caja-fuerte.html?en=caldera-grutas-de-cuarzo"
+  "pagina": "banco.html?hoja=caja-fuerte&en=caldera-grutas-de-cuarzo"
  },
  "caldera-taller-del-hojalatero": {
   "tierra": "caldera",
@@ -89,7 +89,7 @@ export const LUGARES = {
  "cempasuchil-panaderia-calabaza": {
   "tierra": "cempasuchil",
   "nombre": "Panadería Calabaza",
-  "pagina": "pan.html?en=cempasuchil-panaderia-calabaza"
+  "pagina": "comedor.html?hoja=pan&en=cempasuchil-panaderia-calabaza"
  },
  "cempasuchil-panteon-de-las-ofrendas": {
   "tierra": "cempasuchil",
@@ -114,12 +114,12 @@ export const LUGARES = {
  "coralina-acuario-de-perlas": {
   "tierra": "coralina",
   "nombre": "Acuario de perlas",
-  "pagina": "galeria.html?en=coralina-acuario-de-perlas"
+  "pagina": "album.html?hoja=galeria&en=coralina-acuario-de-perlas"
  },
  "coralina-baul-de-las-mareas": {
   "tierra": "coralina",
   "nombre": "Baúl de las mareas",
-  "pagina": "curiosidades.html?en=coralina-baul-de-las-mareas"
+  "pagina": "tiendas.html?hoja=curiosidades&en=coralina-baul-de-las-mareas"
  },
  "coralina-biblioteca-coralina": {
   "tierra": "coralina",
@@ -129,12 +129,12 @@ export const LUGARES = {
  "coralina-casitas-de-concha": {
   "tierra": "coralina",
   "nombre": "Casitas de concha",
-  "pagina": "casa.html?en=coralina-casitas-de-concha"
+  "pagina": "plaza.html?hoja=jugadores&en=coralina-casitas-de-concha"
  },
  "coralina-fonda-de-las-algas": {
   "tierra": "coralina",
   "nombre": "Fonda de las algas",
-  "pagina": "sopa.html?en=coralina-fonda-de-las-algas"
+  "pagina": "comedor.html?hoja=sopa&en=coralina-fonda-de-las-algas"
  },
  "coralina-refugio-del-arrecife": {
   "tierra": "coralina",
@@ -154,7 +154,7 @@ export const LUGARES = {
  "draco-barrio-de-las-gargolas": {
   "tierra": "draco",
   "nombre": "Barrio de las Gárgolas",
-  "pagina": "vecinos.html?en=draco-barrio-de-las-gargolas"
+  "pagina": "plaza.html?hoja=jugadores&en=draco-barrio-de-las-gargolas"
  },
  "draco-capilla-de-los-vitrales": {
   "tierra": "draco",
@@ -164,7 +164,7 @@ export const LUGARES = {
  "draco-estudio-del-pintor": {
   "tierra": "draco",
   "nombre": "Estudio del Pintor",
-  "pagina": "colorear.html?en=draco-estudio-del-pintor"
+  "pagina": "foto.html?hoja=colorear&en=draco-estudio-del-pintor"
  },
  "draco-forja-de-cristales": {
   "tierra": "draco",
@@ -194,12 +194,12 @@ export const LUGARES = {
  "dulce-villa-dulce": {
   "tierra": "dulce",
   "nombre": "Pastelería de Villa Dulce",
-  "pagina": "pastel.html?en=dulce-villa-dulce"
+  "pagina": "tiendas.html?hoja=pastel&en=dulce-villa-dulce"
  },
  "estadio": {
   "tierra": "isla",
   "nombre": "Estadio de la Raíz",
-  "pagina": "estadio.html"
+  "pagina": "copa.html?hoja=estadio"
  },
  "heroes-faro-del-puerto": {
   "tierra": "heroes",
@@ -229,7 +229,7 @@ export const LUGARES = {
  "isla-casitas-de-los-vecinos": {
   "tierra": "isla",
   "nombre": "Casitas de los vecinos",
-  "pagina": "casa.html?en=isla-casitas-de-los-vecinos"
+  "pagina": "plaza.html?hoja=jugadores&en=isla-casitas-de-los-vecinos"
  },
  "isla-fuente-del-reloj": {
   "tierra": "isla",
@@ -264,12 +264,12 @@ export const LUGARES = {
  "jugadores": {
   "tierra": "isla",
   "nombre": "Correo",
-  "pagina": "jugadores.html"
+  "pagina": "plaza.html?hoja=jugadores"
  },
  "mercado": {
   "tierra": "isla",
   "nombre": "Supermercado",
-  "pagina": "mercado.html"
+  "pagina": "tiendas.html?hoja=mercado"
  },
  "noticias": {
   "tierra": "isla",
@@ -299,12 +299,12 @@ export const LUGARES = {
  "pastel": {
   "tierra": "isla",
   "nombre": "Panadería",
-  "pagina": "pastel.html"
+  "pagina": "tiendas.html?hoja=pastel"
  },
  "pinceles": {
   "tierra": "isla",
   "nombre": "Centro de Arte",
-  "pagina": "pinceles.html"
+  "pagina": "tiendas.html?hoja=pinceles"
  },
  "plaza": {
   "tierra": "isla",

@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { abre, captura, sinDesborde, botonesAlDedo, corre } = require('../../tesoros/pruebas/escenario.cjs');
 const { apartaLosAvisos } = require('../../juegos3d/prueba/arnes.cjs');
 
-const BOTICA = 'en=cempasuchil-botica-de-pociones', LAS_CUATRO = ['pociones.html', 'pocionario.html', 'botiquin.html', 'consulta.html'];
+const BOTICA = 'en=cempasuchil-botica-de-pociones', LAS_CUATRO = ['pociones.html', 'album.html?hoja=pocionario', 'pociones.html?hoja=botiquin', 'pociones.html?hoja=consulta'];
 const HACE_DIAS = '2026-12-1', SABE = ['raiz', 'sabor', 'cuerda', 'bano', 'ofrenda'];
 
 /** Una partida con cinco recetas, dosis de tres y un caldero que se está enfriando. Corre en la página. */
@@ -51,7 +51,7 @@ corre('las pociones en el sitio', async (navegador, pantalla) => {
   }, null);
 
   // Sus curiosidades llevan al caldero.
-  await en(`curiosidades.html?${BOTICA}`, async (pagina) => {
+  await en(`tiendas.html?hoja=curiosidades&${BOTICA}`, async (pagina) => {
     await pagina.waitForSelector('main .escena-lugar, main [class*="sc-"]');
     await mira(pagina, 'main [class*="sc-"]', 'mirador');
   });
@@ -59,9 +59,9 @@ corre('las pociones en el sitio', async (navegador, pantalla) => {
   // El menú de todas las páginas y el buscador.
   await en('index.html', async (pagina) => {
     const suyos = await destinos(pagina, 'nav#tira');
-    for (const cual of ['pociones.html', 'botiquin.html', `puesto.html?${BOTICA}`]) assert.ok(suyos.includes(cual), `el menú no lleva a ${cual}`);
+    for (const cual of ['pociones.html', 'pociones.html?hoja=botiquin', `puesto.html?${BOTICA}`]) assert.ok(suyos.includes(cual), `el menú no lleva a ${cual}`);
   });
-  for (const [buscado, halla] of [['caldero', 'pociones.html'], ['raiz fuerte', 'pocionario.html'], ['dosis', 'botiquin.html'], ['pacientes', 'consulta.html']]) {
+  for (const [buscado, halla] of [['caldero', 'pociones.html'], ['raiz fuerte', 'album.html?hoja=pocionario'], ['dosis', 'pociones.html?hoja=botiquin'], ['pacientes', 'pociones.html?hoja=consulta']]) {
     await en(`buscar.html?q=${encodeURIComponent(buscado)}`, async (pagina) => {
       await pagina.locator(`main a[href="${halla}"]`).first().waitFor();
     });
@@ -94,15 +94,15 @@ corre('las pociones en el sitio', async (navegador, pantalla) => {
   });
 
   // Lo que se hace cada día, lo que se lleva encima y lo que se ha logrado.
-  await en('diarias.html', async (pagina) => mira(pagina, 'main a[href="consulta.html"]', 'diarias'));
+  await en('diarias.html', async (pagina) => mira(pagina, 'main a[href="pociones.html?hoja=consulta"]', 'diarias'));
   await en('mochila.html', async (pagina) => {
-    assert.equal(await pagina.locator('a.tarjeta[href^="botiquin.html?ver="]').count(), 3);
-    const tapados = await pagina.locator('a.tarjeta[href^="botiquin.html?ver="]').evaluateAll((tarjetas) => tarjetas
+    assert.equal(await pagina.locator('a.tarjeta[href^="pociones.html?hoja=botiquin&ver="]').count(), 3);
+    const tapados = await pagina.locator('a.tarjeta[href^="pociones.html?hoja=botiquin&ver="]').evaluateAll((tarjetas) => tarjetas
       .filter((una) => una.querySelector('.de-pocion').getBoundingClientRect().bottom > una.querySelector('b').getBoundingClientRect().top + 1)
       .map((una) => una.textContent));
     assert.deepEqual(tapados, [], 'el frasco no tapa su nombre');
-    await mira(pagina, 'a.tarjeta[href^="botiquin.html?ver="]', 'mochila');
+    await mira(pagina, 'a.tarjeta[href^="pociones.html?hoja=botiquin&ver="]', 'mochila');
   });
-  await en('logros.html', async (pagina) => mira(pagina, 'img[src="img/ui/log-pociones.webp"]', 'logros'));
+  await en('album.html?hoja=logros', async (pagina) => mira(pagina, 'img[src="img/ui/log-pociones.webp"]', 'logros'));
   return errores;
 });

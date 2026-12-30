@@ -3,7 +3,7 @@
 import { VERSION } from '../version.js';
 
 const EN_LAS_TIRAS = [
-  { pagina: 'jugadores.html', icono: 'ic-mapa', nombre: 'Mundo en línea' },
+  { pagina: 'plaza.html?hoja=jugadores', icono: 'ic-mapa', nombre: 'Mundo en línea' },
   { pagina: 'plaza.html', icono: 'ic-personas', nombre: 'Plaza en vivo' },
 ];
 
@@ -13,7 +13,7 @@ function diceLaVersion() {
 }
 
 function completaLasTiras() {
-  document.querySelectorAll('.tira a[href="vecinos.html"]').forEach(vecinos => {
+  document.querySelectorAll('.tira a[href="plaza.html?hoja=jugadores"]').forEach(vecinos => {
     if (vecinos.parentNode.querySelector('a[href="plaza.html"]')) return;
     vecinos.before(
       ...EN_LAS_TIRAS.map(({ pagina, icono, nombre }) => {

@@ -1,0 +1,204 @@
+{
+ "ayuda.html": {
+  "nombre": "Ayuda", "tema": "isla", "emblema": "estrella",
+  "hojas": [
+   ["ayuda", "Preguntas", "ayuda.html"],
+   ["guia", "Primeros pasos", "guia.html"],
+   ["reglamento", "Reglamento", "reglamento.html"],
+   ["familias", "Para familias", "familias.html"]
+  ]
+ },
+ "acerca.html": {
+  "nombre": "Acerca de Mitopía", "tema": "isla", "emblema": "estrella",
+  "hojas": [
+   ["acerca", "Acerca de", "acerca.html"],
+   ["carta", "La Carta", "carta.html"],
+   ["estilo", "Guía de estilo", "estilo.html"]
+  ],
+  "ademas": [["privacidad.html", "Aviso de privacidad"], ["terminos.html", "Términos de uso"]]
+ },
+ "ajustes.html": {
+  "nombre": "Ajustes", "tema": "isla", "emblema": "estrella",
+  "hojas": [
+   ["ajustes", "Ajustes", "ajustes.html"],
+   ["familia", "Cuenta familiar", "familia.html"],
+   ["instalar", "Instalar", "instalar.html"]
+  ]
+ },
+ "noticias.html": {
+  "nombre": "El Heraldo", "tema": "noticias", "emblema": "hoja",
+  "hojas": [
+   ["noticias", "Noticias", "noticias.html"],
+   ["novedades", "Qué hay de nuevo", "novedades.html"]
+  ]
+ },
+ "arbol.html": {
+  "nombre": "El Gran Árbol", "tema": "isla", "emblema": "estrella",
+  "hojas": [
+   ["arbol", "Dentro del árbol", "arbol.html"],
+   ["mirador", "Mirador de la copa", "mirador.html"]
+  ],
+  "ademas": [["cuaderno.html", "Cuaderno de misterios"], ["isla.html", "Centro de Mitopía"]]
+ },
+ "foto.html": {
+  "nombre": "Modo foto", "tema": "criaturas", "emblema": "flor",
+  "hojas": [
+   ["foto", "Modo foto", "foto.html"],
+   ["fondos", "Fondos de pantalla", "fondos.html"],
+   ["colorear", "Para colorear", "colorear.html"]
+  ],
+  "ademas": [["criaturas.html", "Mis Mitpets"]]
+ },
+ "expediciones.html": {
+  "nombre": "Expediciones", "tema": "isla", "emblema": "estrella",
+  "hojas": [
+   ["expediciones", "Expediciones", "expediciones.html"],
+   ["flota", "La Flota", "flota.html"]
+  ],
+  "ademas": [["criaturas.html", "Mis Mitpets"], ["tesoros.html", "Tus tesoros"]]
+ },
+ "banco.html": {
+  "nombre": "Banco del Gran Árbol", "tema": "banco", "emblema": "escudo",
+  "hojas": [
+   ["banco", "Tu cuenta", "banco.html"],
+   ["caja-fuerte", "Caja fuerte", "caja-fuerte.html"]
+  ],
+  "ademas": [["mochila.html", "Mochila"], ["tiendas.html", "Tiendas"]]
+ },
+ "tesoros.html": {
+  "nombre": "Tus tesoros", "tema": "isla", "emblema": "estrella",
+  "hojas": [
+   ["tesoros", "Tus tesoros", "tesoros.html"],
+   ["prestamos", "Se presta", "prestamos.html"],
+   ["botellas", "Botellas al mar", "botellas.html"],
+   ["orquesta", "La Orquesta", "orquesta.html"]
+  ],
+  "ademas": [["duelo.html", "Duelo de tesoros"], ["mochila.html", "Mochila"]]
+ },
+ "pociones.html": {
+  "nombre": "Pociones", "tema": "isla", "emblema": "estrella",
+  "hojas": [
+   ["pociones", "El Caldero", "pociones.html"],
+   ["consulta", "La Consulta", "consulta.html"],
+   ["botiquin", "Tu Botiquín", "botiquin.html"]
+  ],
+  "ademas": [["album.html?hoja=pocionario", "Pocionario"], ["jardin.html", "Jardín"]]
+ },
+ "comedor.html": {
+  "nombre": "Comedor de los Gigantes", "tema": "mercado", "emblema": "corazon",
+  "hojas": [
+   ["comedor", "El Comedor", "comedor.html"],
+   ["sopa", "Valle de la Sopa", "sopa.html"],
+   ["pan", "Villa del Pan", "pan.html"],
+   ["gelatina", "Reino de Gelatina", "gelatina.html"],
+   ["omelette", "Colina del Omurice", "omelette.html"]
+  ]
+ },
+ "tiendas.html": {
+  "nombre": "Tiendas", "tema": "isla", "emblema": "estrella",
+  "hojas": [
+   ["tiendas", "Todas", "tiendas.html"],
+   ["mercado", "Supermercado", "mercado.html"],
+   ["pastel", "Panadería", "pastel.html"],
+   ["boutique", "Tienda de Magia", "boutique.html"],
+   ["pinceles", "Centro de Arte", "pinceles.html"],
+   ["farmacia", "Farmacia", "farmacia.html"],
+   ["bazar", "Bazar", "bazar.html"],
+   ["curiosidades", "Baúl de las mareas", "curiosidades.html"]
+  ],
+  "ademas": [["subastas.html", "Casa de Subastas"], ["tienda.html", "Mi tienda"]],
+  "cada_quien_su_tema": true
+ },
+ "tienda.html": {
+  "nombre": "Tu tienda", "tema": "d-clasica", "emblema": "estrella",
+  "hojas": [
+   ["tienda", "Frente", "tienda.html"],
+   ["existencias", "Existencias", "tienda-existencias.html"],
+   ["almacen", "Almacén rápido", "tienda-almacen.html"],
+   ["caja", "Caja", "tienda-caja.html"],
+   ["ventas", "Ventas", "tienda-ventas.html"],
+   ["editar", "Editar", "tienda-editar.html"]
+  ],
+  "ademas": [["tiendas.html", "Todas las tiendas"]]
+ },
+ "copa.html": {
+  "nombre": "Copa del Gran Árbol", "tema": "isla", "emblema": "estrella",
+  "hojas": [
+   ["copa", "La Copa", "copa.html"],
+   ["estadio", "Estadio de la Raíz", "estadio.html"],
+   ["estelar", "Duelos en vivo", "estelar.html"],
+   ["los-diez", "Los Diez", "los-diez.html"],
+   ["campeones", "Muro de Campeones", "campeones.html"]
+  ],
+  "ademas": [["duelo.html", "Duelo de tesoros"]]
+ },
+ "diarias.html": {
+  "nombre": "Diarias", "tema": "invierno", "emblema": "copo",
+  "hojas": [
+   ["diarias", "Tu día", "diarias.html"],
+   ["misiones", "Misiones", "misiones.html"],
+   ["encargos", "Encargos", "encargos.html"],
+   ["regalo", "Regalo diario", "regalo.html"],
+   ["pinata", "Piñata", "pinata.html"],
+   ["adviento", "Adviento", "adviento.html"]
+  ],
+  "ademas": [["rueda.html", "Rueda del Gran Árbol"], ["comedor.html", "Comedor de los Gigantes"]]
+ },
+ "mundo.html": {
+  "nombre": "Mundo vivo", "tema": "isla", "emblema": "estrella",
+  "hojas": [
+   ["mundo", "Hoy en Mitopía", "mundo.html"],
+   ["calendario", "Calendario", "calendario.html"]
+  ],
+  "ademas": [["mapa.html", "Mapa del mundo"], ["noticias.html", "El Heraldo"]]
+ },
+ "cuaderno.html": {
+  "nombre": "Cuaderno de misterios", "tema": "isla", "emblema": "estrella",
+  "hojas": [
+   ["trenza", "La Trenza", "trenza.html"],
+   ["misterio", "El Gran Árbol", "misterio.html"],
+   ["anillos", "Los Anillos", "anillos.html"],
+   ["secretos", "Secretos", "secretos.html"],
+   ["hallazgos", "Hallazgos", "hallazgos.html"]
+  ]
+ },
+ "album.html": {
+  "nombre": "Tu Álbum", "tema": "isla", "emblema": "estrella",
+  "hojas": [
+   ["album", "Estampas", "album.html"],
+   ["coleccion", "Gran Colección", "coleccion.html"],
+   ["pasaporte", "Pasaporte", "pasaporte.html"],
+   ["logros", "Logros", "logros.html"],
+   ["sabores", "Sabores", "sabores.html"],
+   ["pocionario", "Pocionario", "pocionario.html"],
+   ["resonancias", "Resonancias", "resonancias.html"],
+   ["avatares", "Avatares", "avatares.html"],
+   ["galeria", "Galería", "galeria.html"]
+  ]
+ },
+ "records.html": {
+  "nombre": "Salón de la fama", "tema": "juegos", "emblema": "estrella",
+  "hojas": [
+   ["records", "Salón de la fama", "records.html"],
+   ["torneo", "Torneo de la semana", "torneo.html"]
+  ],
+  "ademas": [["juegos.html", "Salón de juegos"], ["copa.html", "Copa del Gran Árbol"]]
+ },
+ "plaza.html": {
+  "nombre": "Plaza", "tema": "comunidad", "emblema": "corazon",
+  "hojas": [
+   ["plaza", "Plaza en vivo", "plaza.html"],
+   ["jugadores", "Mundo en línea", "jugadores.html"],
+   ["clubes", "Clubes", "clubes.html"],
+   ["trueques", "Trueques y retos", "trueques.html"]
+  ]
+ },
+ "juego.html": {
+  "nombre": "Juegos", "tema": "juegos", "emblema": "estrella",
+  "hojas_de": "juego-*.html", "sin_portada": "juegos.html", "sin_pestanas": true, "cada_quien_su_tema": true
+ },
+ "aventura.html": {
+  "nombre": "Aventuras", "tema": "isla", "emblema": "estrella",
+  "hojas_de": "aventura-*.html", "sin_portada": "juegos.html", "sin_pestanas": true, "cada_quien_su_tema": true
+ }
+}

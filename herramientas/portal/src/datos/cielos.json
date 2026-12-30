@@ -4,7 +4,7 @@
       "nubes",
       "Nubes de paseo sobre la copa",
       "Desde el Mirador se les ven las formas.",
-      "mirador.html",
+      "arbol.html?hoja=mirador",
       "Subir al Mirador"
     ],
     [
@@ -32,13 +32,13 @@
       "lluvia",
       "Lluvia tibia sobre el pueblo",
       "Las casitas encendieron temprano sus faroles.",
-      "casa.html?en=isla-casitas-de-los-vecinos",
+      "plaza.html?hoja=jugadores&en=isla-casitas-de-los-vecinos",
       "Ir a las casitas"
     ]
   ],
   "aurora": [
-    ["nieve", "Nieva despacito", "La laguna amaneció lisa como un espejo.", "juego-patinaje.html", "Ir a patinar"],
-    ["viento", "Viento de montaña", "El trineo casi baja solo.", "juego-trineo.html", "Subir al trineo"],
+    ["nieve", "Nieva despacito", "La laguna amaneció lisa como un espejo.", "juego.html?hoja=patinaje", "Ir a patinar"],
+    ["viento", "Viento de montaña", "El trineo casi baja solo.", "juego.html?hoja=trineo", "Subir al trineo"],
     [
       "niebla",
       "Niebla entre los pinos",
@@ -80,14 +80,14 @@
       "viento",
       "Sopla aire caliente del túnel",
       "Las vagonetas van más rápido que ayer.",
-      "juego-vagoneta.html",
+      "juego.html?hoja=vagoneta",
       "Subir a una vagoneta"
     ],
     [
       "calma",
       "Calma en la mina",
       "Las lámparas de las grutas casi no se mueven.",
-      "caja-fuerte.html?en=caldera-grutas-de-cuarzo",
+      "banco.html?hoja=caja-fuerte&en=caldera-grutas-de-cuarzo",
       "Bajar a las grutas"
     ],
     [
@@ -110,22 +110,22 @@
       "marea",
       "Marea alta",
       "Las olas trajeron cosas nuevas al baúl.",
-      "curiosidades.html?en=coralina-baul-de-las-mareas",
+      "tiendas.html?hoja=curiosidades&en=coralina-baul-de-las-mareas",
       "Ver el Baúl de las mareas"
     ],
     [
       "marea",
       "Marea de caracolas",
       "Hoy el eco de la torre se oye en toda la bahía.",
-      "juego-coro.html",
+      "juego.html?hoja=coro",
       "Oír el coro"
     ],
-    ["claro", "Agua clara hasta el fondo", "Los peces se ven pasar desde la orilla.", "juego-nado.html", "Ir a nadar"],
+    ["claro", "Agua clara hasta el fondo", "Los peces se ven pasar desde la orilla.", "juego.html?hoja=nado", "Ir a nadar"],
     [
       "corriente",
       "Corriente suave",
       "Las conchas rebotan más lejos que ayer.",
-      "juego-rebotelago.html",
+      "juego.html?hoja=rebotelago",
       "Lanzar conchas"
     ]
   ],
@@ -148,7 +148,7 @@
       "nubes",
       "Nubes bajas y olor a pan",
       "En la panadería acaban de sacar una charola.",
-      "pan.html?en=cempasuchil-panaderia-calabaza",
+      "comedor.html?hoja=pan&en=cempasuchil-panaderia-calabaza",
       "Ir por pan"
     ],
     [
@@ -171,7 +171,7 @@
       "niebla",
       "Niebla alrededor del castillo",
       "Con esta luz se ven mejor las luciérnagas.",
-      "juego-luciernagas.html",
+      "juego.html?hoja=luciernagas",
       "Buscar luciérnagas"
     ],
     [
@@ -185,7 +185,7 @@
       "nubes",
       "Las nubes pasan debajo de la isla",
       "El Estudio del Pintor tiene la mejor vista.",
-      "colorear.html?en=draco-estudio-del-pintor",
+      "foto.html?hoja=colorear&en=draco-estudio-del-pintor",
       "Entrar al estudio"
     ],
     [
@@ -215,14 +215,14 @@
       "azucar",
       "Nevada de azúcar glas",
       "Los techos de galleta amanecieron blancos.",
-      "pastel.html?en=dulce-villa-dulce",
+      "tiendas.html?hoja=pastel&en=dulce-villa-dulce",
       "Ir a Villa Dulce"
     ],
     [
       "sol",
       "Sol de caramelo",
       "La montaña amaneció blandita.",
-      "pinata.html?en=dulce-montana-de-gomitas",
+      "diarias.html?hoja=pinata&en=dulce-montana-de-gomitas",
       "Ir a la montaña"
     ]
   ],
@@ -231,7 +231,7 @@
       "viento",
       "Viento a favor en el puerto",
       "Las banderas del Coliseo no paran quietas.",
-      "juego-pelota.html",
+      "juego.html?hoja=pelota",
       "Entrar al Coliseo"
     ],
     [
@@ -261,7 +261,7 @@
       "arena",
       "El viento dibuja dunas nuevas",
       "Ninguna carrera repite el camino de ayer.",
-      "juego-dunas.html",
+      "juego.html?hoja=dunas",
       "Correr por las dunas"
     ],
     [

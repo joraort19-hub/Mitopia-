@@ -21,13 +21,13 @@
     }
 
     const elPocionario = () => ({
-      va: 'pocionario.html', nombre: 'Pocionario', como: `Sabes hacer ${alacena.conocidas().length} de ${alacena.recetas.length}`, dibujo: portal.icono(LIBRO, LADO),
+      va: 'album.html?hoja=pocionario', nombre: 'Pocionario', como: `Sabes hacer ${alacena.conocidas().length} de ${alacena.recetas.length}`, dibujo: portal.icono(LIBRO, LADO),
     });
 
     function elBotiquin() {
       const llenos = alacena.recetas.filter(({ id }) => pociones.dosis(id)), dosis = llenos.reduce((suma, { id }) => suma + pociones.dosis(id), 0);
       return {
-        va: 'botiquin.html', nombre: 'Tu Botiquín', como: !dosis ? 'Vacío por ahora' : dosis === 1 ? 'Te queda 1 dosis' : `Llevas ${dosis} dosis`,
+        va: 'pociones.html?hoja=botiquin', nombre: 'Tu Botiquín', como: !dosis ? 'Vacío por ahora' : dosis === 1 ? 'Te queda 1 dosis' : `Llevas ${dosis} dosis`,
         dibujo: trazos.frasco(llenos.length ? llenos[0].id : FRASCO, LADO, { velado: !llenos.length }),
       };
     }
@@ -38,7 +38,7 @@
       const como = faltan > 0 ? (faltan === 1 ? `${quien.nombre} espera` : `Esperan ${faltan} vecinos`) : pacientes.length ? 'Mañana llegan más' :
         alacena.conocidas().length < recetario.PARA_CONSULTAR ? `Abre cuando sepas ${recetario.PARA_CONSULTAR}` : 'Abre mañana';
       return {
-        va: 'consulta.html', nombre: 'La Consulta', como, listo: faltan > 0,
+        va: 'pociones.html?hoja=consulta', nombre: 'La Consulta', como, listo: faltan > 0,
         dibujo: `<img class="${pacientes.length ? '' : 'velado'}" src="img/personajes/${quien.id}.webp" height="${LADO}" alt="" decoding="async">`,
       };
     }

@@ -38,7 +38,7 @@
 
     /** Qué falta para que se abra un cuaderno. */
     const cerrado = (clase) => (clase === 'elixir' ?
-      `Se abre cuando seas ${recetario.RANGOS[recetario.ALQUIMISTA].nombre}. Te falta reputación: se gana descubriendo pociones y atendiendo en la <a href="consulta.html">Consulta</a>.` :
+      `Se abre cuando seas ${recetario.RANGOS[recetario.ALQUIMISTA].nombre}. Te falta reputación: se gana descubriendo pociones y atendiendo en la <a href="pociones.html?hoja=consulta">Consulta</a>.` :
       `Doña Ruda lo abre cuando sepas hacer ${recetario.claseDe(clase).abre} pociones. Ya sabes ${alacena.conocidas().length}.`);
 
     /** Doña Ruda, que habla. `dice` es HTML. */

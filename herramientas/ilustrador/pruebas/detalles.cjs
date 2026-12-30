@@ -96,7 +96,7 @@ async function losSecretos(navegador, pantalla) {
   }
   (await dentroDe(pagina, '[data-cual="explorar"] .pa-dibujo', '[data-cual="explorar"]')).forEach((secreto) => cabe(secreto, TODO, 'el secreto'));
   await captura(pagina, `secreto-${pantalla}`);
-  await pagina.goto(new URL('hallazgos.html', pagina.url()).href);
+  await pagina.goto(new URL('cuaderno.html?hoja=hallazgos', pagina.url()).href);
   assert.deepEqual(await pagina.evaluate(() => [document.querySelectorAll('.hz237 li').length, document.querySelectorAll('.hz237 li img').length, document.querySelectorAll('.hz237 li.ok').length]), [30, 30, 1]);
   await sinDesborde(pagina, 'hallazgos');
   await cierra();

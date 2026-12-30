@@ -87,7 +87,7 @@ export function visita() {
     mitpet: mitpetDeMuestra,
     /* Página de un juego. `marco` es el recuadro donde se abre. */
     juego: function (marco, juego) {
-      const pagina = `juego-${juego}.html`;
+      const pagina = `juego.html?hoja=${juego}`;
       const boton = busca('#jugar');
       const pideCuenta = juego === JUEGO_QUE_PIDE_CUENTA;
       ponTexto('#premios-hoy', 'Los premios piden cuenta');

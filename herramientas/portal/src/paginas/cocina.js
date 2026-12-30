@@ -111,7 +111,7 @@ export function pintaCocina() {
         .map(clave => `<option value="${clave}">${escapa(DATOS.com[clave][0])} (×${partida.inv[clave]})</option>`)
         .join('');
     }
-    cocinaDyn.innerHTML = `${claves.length ? `<form class="fogon" action="cocina.html" method="get"><input type="hidden" name="accion" value="cocinar"><label>Primer ingrediente<br><select name="a">${opciones()}</select></label><span class="mas">+</span><label>Segundo ingrediente<br><select name="b">${opciones()}</select></label><button class="verde-b">¡A la olla!</button></form>` : vacio('pip', 1, 'No tienes comida en la mochila. Compra en el Supermercado o cosecha en el Jardín.', '<a class="btn" href="mercado.html">Ir al Supermercado</a>')}<div class="caja"><h2>Recetario (${conocidas.length})</h2><div class="in">${
+    cocinaDyn.innerHTML = `${claves.length ? `<form class="fogon" action="cocina.html" method="get"><input type="hidden" name="accion" value="cocinar"><label>Primer ingrediente<br><select name="a">${opciones()}</select></label><span class="mas">+</span><label>Segundo ingrediente<br><select name="b">${opciones()}</select></label><button class="verde-b">¡A la olla!</button></form>` : vacio('pip', 1, 'No tienes comida en la mochila. Compra en el Supermercado o cosecha en el Jardín.', '<a class="btn" href="tiendas.html?hoja=mercado">Ir al Supermercado</a>')}<div class="caja"><h2>Recetario (${conocidas.length})</h2><div class="in">${
       conocidas.length
         ? `<ul class="recetario">${conocidas
             .map(texto => {
@@ -142,7 +142,7 @@ export function eligeLosIngredientes() {
   if (cocinaDyn && cuentaId) {
     cocinaDyn.insertAdjacentHTML(
       'beforeend',
-      `<p class="centro"><a class="btn" href="sabores.html">${signo('libro')} Libro de sabores y pista del día</a></p>`,
+      `<p class="centro"><a class="btn" href="album.html?hoja=sabores">${signo('libro')} Libro de sabores y pista del día</a></p>`,
     );
   }
 }

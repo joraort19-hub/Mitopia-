@@ -5,6 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://ntzaoynxuwxyavcnwwal.supabase.co; style-src 'self' 'unsafe-inline'; script-src 'self' 'inline-speculation-rules'; font-src 'self' data:; frame-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co http://127.0.0.1:* http://localhost:*; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="same-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Copa del Gran Árbol · Mitopía</title>
+<meta name="hoja" content="copa" data-titulo="Copa del Gran Árbol" data-cuerpo="tema-isla tema-emb-estrella" data-pagina="copa">
+<meta name="hoja" content="estadio" data-titulo="Estadio de la Raíz" data-cuerpo="tema-isla tema-emb-estrella" data-pagina="estadio">
+<meta name="hoja" content="estelar" data-titulo="Duelos en vivo" data-cuerpo="tema-isla tema-emb-estrella" data-pagina="estelar">
+<meta name="hoja" content="los-diez" data-titulo="Los Diez" data-cuerpo="tema-isla tema-emb-estrella" data-pagina="los-diez">
+<meta name="hoja" content="campeones" data-titulo="Muro de Campeones" data-cuerpo="tema-isla tema-emb-estrella" data-pagina="campeones">
 <meta name="description" content="Tres copas en tres días, contra Los Diez. Los premios de la primera edición no se repiten">
 <meta name="theme-color" content="#3c4ac3">
 <meta property="og:title" content="Copa del Gran Árbol · Mitopía"><meta property="og:description" content="Tres copas en tres días, contra Los Diez. Los premios de la primera edición no se repiten"><meta property="og:image" content="compartir.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
@@ -13,7 +18,7 @@
 <style>body{margin:0;background-color:#aab2f8}.tema-isla{--borde:#3c4ac3;--borde2:#aab2f8;--tinte1:#f3f4fe;--tinte2:#fce8f0;--acento:#ff6fa5;--titulo:#20286f}#sitio{max-width:1040px;margin:16px auto;background:#fff;min-height:100vh}.estandarte{height:250px}</style>
 <link rel="preload" href="fuentes/fredoka-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fuentes/fredoka-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fuentes/fredoka-700.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fuentes/comic-neue-700.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fuentes/vt323.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="portal.401d75d6.css">
-<link rel="stylesheet" href="extras.31bf2e05.css"><link rel="stylesheet" id="css-tema" href="t-isla.4f5c9278.css"><link rel="stylesheet" href="pieles.css"><link rel="stylesheet" href="tesoros/tesoros.css"><link rel="stylesheet" href="tesoros/duelo.css"><link rel="stylesheet" href="tesoros/copa/copa.css">
+<link rel="stylesheet" href="extras.31bf2e05.css"><link rel="stylesheet" href="tesoros/tesoros.css"><link rel="stylesheet" href="tesoros/duelo.css"><link rel="stylesheet" href="tesoros/copa/copa.css"><link rel="stylesheet" id="css-tema" href="t-isla.4f5c9278.css"><link rel="stylesheet" href="pieles.css">
 <script src="pref.js"></script>
 </head>
 <body class="tema-isla tema-emb-estrella" data-pagina="copa" data-id="">
@@ -23,11 +28,38 @@
 <div class="jugador" id="jugador"></div>
 <aside id="lateral" aria-label="Accesos y tu Mitpet"></aside>
 <main id="contenido" tabindex="-1">
+<template data-hoja="copa">
 <div id="aviso-general" class="aviso" hidden></div>
 <div id="aviso" class="aviso" role="status" hidden></div>
-<nav class="migas" aria-label="Dónde estás"><a href="index.html">Inicio</a><i></i><a href="estadio.html">Estadio de la Raíz</a><i></i><span aria-current="page">Copa del Gran Árbol</span></nav><div class="titulo-pag"><a class="volver" href="estadio.html" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>Copa del Gran Árbol</h1><p>Tres copas en tres días, contra Los Diez. Los premios de la primera edición no se repiten</p></div><span></span></div><nav class="ir-a" aria-label="Ir a"><span>IR A:</span><a href="estadio.html">Estadio</a><a href="copa.html" aria-current="page">La Copa</a><a href="estelar.html">Duelos en vivo</a><a href="los-diez.html">Los Diez</a><a href="campeones.html">Muro de Campeones</a><a href="duelo.html">Duelo de tesoros</a><a href="tesoros.html">Tus tesoros</a></nav>
+<nav class="migas" aria-label="Dónde estás"><a href="index.html">Inicio</a><i></i><a href="copa.html?hoja=estadio">Estadio de la Raíz</a><i></i><span aria-current="page">Copa del Gran Árbol</span></nav><div class="titulo-pag"><a class="volver" href="copa.html?hoja=estadio" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>Copa del Gran Árbol</h1><p>Tres copas en tres días, contra Los Diez. Los premios de la primera edición no se repiten</p></div><span></span></div><nav class="ir-a hojas" aria-label="Copa del Gran Árbol"><span>AQUÍ:</span><a href="copa.html" aria-current="page">La Copa</a><a href="copa.html?hoja=estadio">Estadio de la Raíz</a><a href="copa.html?hoja=estelar">Duelos en vivo</a><a href="copa.html?hoja=los-diez">Los Diez</a><a href="copa.html?hoja=campeones">Muro de Campeones</a><a class="sale" href="duelo.html">Duelo de tesoros</a></nav>
 <div id="copa-dyn"><div data-espera></div></div>
+</template>
+<template data-hoja="estadio">
+<div id="aviso-general" class="aviso" hidden></div>
+<div id="aviso" class="aviso" role="status" hidden></div>
+<nav class="migas" aria-label="Dónde estás"><a href="index.html">Inicio</a><i></i><a href="isla.html">Centro de Mitopía</a><i></i><span aria-current="page">Estadio de la Raíz</span></nav><div class="titulo-pag"><a class="volver" href="isla.html" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>Estadio de la Raíz</h1><p>La casa del Duelo de tesoros y de la Copa del Gran Árbol</p></div><span></span></div><nav class="ir-a hojas" aria-label="Copa del Gran Árbol"><span>AQUÍ:</span><a href="copa.html">La Copa</a><a href="copa.html?hoja=estadio" aria-current="page">Estadio de la Raíz</a><a href="copa.html?hoja=estelar">Duelos en vivo</a><a href="copa.html?hoja=los-diez">Los Diez</a><a href="copa.html?hoja=campeones">Muro de Campeones</a><a class="sale" href="duelo.html">Duelo de tesoros</a></nav>
+<div id="estadio-dyn"><div data-espera></div></div>
+</template>
+<template data-hoja="estelar">
+<div id="aviso-general" class="aviso" hidden></div>
+<div id="aviso" class="aviso" role="status" hidden></div>
+<nav class="migas" aria-label="Dónde estás"><a href="index.html">Inicio</a><i></i><a href="copa.html?hoja=estadio">Estadio de la Raíz</a><i></i><span aria-current="page">Duelos en vivo</span></nav><div class="titulo-pag"><a class="volver" href="copa.html?hoja=estadio" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>Duelos en vivo</h1><p>Los Diez frente a frente, uno cada hora, con narración desde la grada</p></div><span></span></div><nav class="ir-a hojas" aria-label="Copa del Gran Árbol"><span>AQUÍ:</span><a href="copa.html">La Copa</a><a href="copa.html?hoja=estadio">Estadio de la Raíz</a><a href="copa.html?hoja=estelar" aria-current="page">Duelos en vivo</a><a href="copa.html?hoja=los-diez">Los Diez</a><a href="copa.html?hoja=campeones">Muro de Campeones</a><a class="sale" href="duelo.html">Duelo de tesoros</a></nav>
+<div id="estelar-dyn"><div data-espera></div></div>
+</template>
+<template data-hoja="los-diez">
+<div id="aviso-general" class="aviso" hidden></div>
+<div id="aviso" class="aviso" role="status" hidden></div>
+<nav class="migas" aria-label="Dónde estás"><a href="index.html">Inicio</a><i></i><a href="copa.html?hoja=estadio">Estadio de la Raíz</a><i></i><span aria-current="page">Los Diez</span></nav><div class="titulo-pag"><a class="volver" href="copa.html?hoja=estadio" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>Los Diez</h1><p>Quiénes compiten por la Copa, qué jugada traen y cómo ganarles</p></div><span></span></div><nav class="ir-a hojas" aria-label="Copa del Gran Árbol"><span>AQUÍ:</span><a href="copa.html">La Copa</a><a href="copa.html?hoja=estadio">Estadio de la Raíz</a><a href="copa.html?hoja=estelar">Duelos en vivo</a><a href="copa.html?hoja=los-diez" aria-current="page">Los Diez</a><a href="copa.html?hoja=campeones">Muro de Campeones</a><a class="sale" href="duelo.html">Duelo de tesoros</a></nav>
+<div id="los-diez-dyn"><div data-espera></div></div>
+</template>
+<template data-hoja="campeones">
+<div id="aviso-general" class="aviso" hidden></div>
+<div id="aviso" class="aviso" role="status" hidden></div>
+<nav class="migas" aria-label="Dónde estás"><a href="index.html">Inicio</a><i></i><a href="copa.html?hoja=estadio">Estadio de la Raíz</a><i></i><span aria-current="page">Muro de Campeones</span></nav><div class="titulo-pag"><a class="volver" href="copa.html?hoja=estadio" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>Muro de Campeones</h1><p>Las placas de quienes ganaron, tu vitrina y las crónicas del Heraldo Deportivo</p></div><span></span></div><nav class="ir-a hojas" aria-label="Copa del Gran Árbol"><span>AQUÍ:</span><a href="copa.html">La Copa</a><a href="copa.html?hoja=estadio">Estadio de la Raíz</a><a href="copa.html?hoja=estelar">Duelos en vivo</a><a href="copa.html?hoja=los-diez">Los Diez</a><a href="copa.html?hoja=campeones" aria-current="page">Muro de Campeones</a><a class="sale" href="duelo.html">Duelo de tesoros</a></nav>
+<div id="campeones-dyn"><div data-espera></div></div>
+</template>
 </main>
+<script src="hojas.js"></script>
 <footer id="pie"></footer>
 </div>
 <script src="marco.71c11f13.js"></script>

@@ -39,8 +39,8 @@ export function hojaDeCalcomanias(alElegir) {
   hoja.className = 'calco-hoja';
   const tengo = personajesConocidos();
   hoja.innerHTML = tengo.length
-    ? `<ul>${tengo.map(({ id, nombre }) => `<li><button type="button" data-calco="${id}" title="${escapa(nombre)}">${laCalcomania(id, 64)}</button></li>`).join('')}</ul>${tengo.length < LOS_PERSONAJES.length ? `<p>Tienes ${tengo.length} de ${LOS_PERSONAJES.length}. <a href="avatares.html#personajes">Mira quién sale hoy</a>.</p>` : ''}`
-    : '<p>Todavía no tienes calcomanías. Te las dan los personajes que pasean por los mapas. <a href="avatares.html#personajes">Mira quién sale hoy</a>.</p>';
+    ? `<ul>${tengo.map(({ id, nombre }) => `<li><button type="button" data-calco="${id}" title="${escapa(nombre)}">${laCalcomania(id, 64)}</button></li>`).join('')}</ul>${tengo.length < LOS_PERSONAJES.length ? `<p>Tienes ${tengo.length} de ${LOS_PERSONAJES.length}. <a href="album.html?hoja=avatares#personajes">Mira quién sale hoy</a>.</p>` : ''}`
+    : '<p>Todavía no tienes calcomanías. Te las dan los personajes que pasean por los mapas. <a href="album.html?hoja=avatares#personajes">Mira quién sale hoy</a>.</p>';
   todos('[data-calco]', hoja).forEach(boton => {
     boton.addEventListener('click', () => alElegir(personajePorId(boton.dataset.calco)));
   });

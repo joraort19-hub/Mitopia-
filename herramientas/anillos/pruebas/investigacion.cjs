@@ -58,16 +58,16 @@ async function resuelve(pagina, pantalla, capitulo) {
 }
 
 corre('investigacion', async (navegador, pantalla) => {
-  const { pagina, errores, cierra } = await abre(navegador, 'anillos.html#misterios', pantalla, { anillos: { ...conCapitulos(...LOS_DE_ANTES), respuesta: LA_RESPUESTA }, dias: CUANDO_TODO_ABRIO });
+  const { pagina, errores, cierra } = await abre(navegador, 'cuaderno.html?hoja=anillos#misterios', pantalla, { anillos: { ...conCapitulos(...LOS_DE_ANTES), respuesta: LA_RESPUESTA }, dias: CUANDO_TODO_ABRIO });
   for (const capitulo of POR_JUGAR) {
-    await va(pagina, 'anillos.html#misterios', '#capitulo');
+    await va(pagina, 'cuaderno.html?hoja=anillos#misterios', '#capitulo');
     assert.ok((await pagina.locator('#capitulo h2').textContent()).includes(capitulo.titulo), `se esperaba el capítulo ${capitulo.id}`);
     assert.equal(await pagina.locator('#capitulo [data-donde]').count(), capitulo.pistas.length);
     await pagina.locator('#capitulo [data-donde]').first().click();
     assert.ok(await pagina.locator('#capitulo .an-donde-es a').first().isVisible(), 'la ayuda no dice qué lugar es');
     await captura(pagina, `${pantalla}-${capitulo.id}-abierto`);
     for (const pista of capitulo.pistas) await buscaLaHuella(pagina, pantalla, capitulo, pista);
-    await va(pagina, 'anillos.html#misterios', '#capitulo');
+    await va(pagina, 'cuaderno.html?hoja=anillos#misterios', '#capitulo');
     const antes = await mitopuntos(pagina), esElUltimo = capitulo === CAPITULOS[CAPITULOS.length - 1];
     await resuelve(pagina, pantalla, capitulo);
     assert.equal(await mitopuntos(pagina), antes + PREMIO.capitulo + (esElUltimo ? PREMIO.fin : 0), `${capitulo.id} no dio su premio`);
@@ -86,11 +86,11 @@ corre('investigacion', async (navegador, pantalla) => {
   assert.equal(Object.keys(mio.resueltos).length, LOS_DE_ANTES.length + POR_JUGAR.length);
   assert.equal(mio.respuesta, LA_RESPUESTA);
   if (mio.resueltos[CAPITULOS[CAPITULOS.length - 1].id]) {
-    await va(pagina, 'estadio.html', '#undecimo-asiento .co-hueco .an-hojita');
+    await va(pagina, 'copa.html?hoja=estadio', '#undecimo-asiento .co-hueco .an-hojita');
     assert.match(await pagina.locator('#undecimo-asiento .co-placa').textContent(), /^Vaivén vuelve/);
     await alCentro(pagina, '#undecimo-asiento');
     await captura(pagina, `${pantalla}-estadio-con-vaiven`, { completa: false });
-    await va(pagina, 'campeones.html', '#hueco-del-muro .an-hojita');
+    await va(pagina, 'copa.html?hoja=campeones', '#hueco-del-muro .an-hojita');
     assert.equal(await pagina.locator('#hueco-del-muro b').textContent(), 'Don Sabio y Vaivén');
     await alCentro(pagina, '#hueco-del-muro');
     await captura(pagina, `${pantalla}-muro-con-su-placa`, { completa: false });

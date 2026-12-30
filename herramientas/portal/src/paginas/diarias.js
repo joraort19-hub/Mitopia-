@@ -219,7 +219,7 @@ export function pintaRegalo() {
     regaloDyn.innerHTML =
       cuentaId && partida.clasico.regalo === claveDelDia()
         ? `${tarjeta('regalo-abierto', 'Regalo abierto, lleno de confeti y monedas', 341, consulta.has('abierto') ? 'abre22' : '')}<p class="centro">Ya abriste tu regalo de hoy. ¡Vuelve mañana por otra sorpresa!</p>`
-        : `${tarjeta('regalo-cerrado', 'Regalo cerrado con moño dorado', 413, 'flota22')}<p class="centro">${cuentaId ? '<a class="btn grande verde-b" href="regalo.html?accion=regalo">¡Abrir mi regalo!</a>' : '<a href="entrar.html">Entra</a> para abrir tu regalo.'}</p>`;
+        : `${tarjeta('regalo-cerrado', 'Regalo cerrado con moño dorado', 413, 'flota22')}<p class="centro">${cuentaId ? '<a class="btn grande verde-b" href="diarias.html?hoja=regalo&accion=regalo">¡Abrir mi regalo!</a>' : '<a href="entrar.html">Entra</a> para abrir tu regalo.'}</p>`;
   }
 }
 
@@ -235,7 +235,7 @@ export function pintaDiarias() {
     const fecha = new Date();
     const cuantos = Object.keys(avance.explora[hoy] || {}).length;
     const lista = [
-      ['regalo.html', 'Regalo diario', 'regalo', avance.regalo === hoy],
+      ['diarias.html?hoja=regalo', 'Regalo diario', 'regalo', avance.regalo === hoy],
       ['rueda.html', 'Rueda del Gran Árbol (3 vueltas)', 'estrella', vueltasDeHoy('arbol') >= VUELTAS_AL_DIA],
       [
         'rueda.html?en=dulce',
@@ -264,7 +264,7 @@ export function pintaDiarias() {
         partida.banco.boveda < 10000 ? 'necesitas 10,000 MP en la bóveda' : '',
       ],
       [
-        'adviento.html',
+        'diarias.html?hoja=adviento',
         'Calendario de adviento',
         'regalo',
         !!avance.adviento[fecha.getDate()],
@@ -281,7 +281,7 @@ export function pintaDiarias() {
       diariaDeLaBotica(),
       diariaDeLaTrenza(),
       ['mapa.html', 'Visitar las tierras', 'mapa', false, `${cuantos} lugares revisados hoy`],
-      ['bazar.html', 'Bazar de Kiko', 'carpa', !hayBazar(), hayBazar() ? '¡abierto hoy!' : 'cerrado hoy'],
+      ['tiendas.html?hoja=bazar', 'Bazar de Kiko', 'carpa', !hayBazar(), hayBazar() ? '¡abierto hoy!' : 'cerrado hoy'],
       [
         'criatura.html',
         'Cuidar a tus Mitpets',
@@ -292,7 +292,7 @@ export function pintaDiarias() {
     ];
     if (partida.tienda) {
       lista.push([
-        'tienda-caja.html',
+        'tienda.html?hoja=caja',
         'Caja de tu tienda',
         'bolsa',
         !(partida.tienda.caja > 0),
@@ -361,7 +361,7 @@ function puertaDeAdviento(numero, dia, enDiciembre, yaAbierta) {
     return `<span class="puerta ya${recien}" title="Puerta ${numero}, abierta">${hojaDeLaPuerta('abierta')}${loQueHabia(numero)}${recien ? hojaDeLaPuerta('cerrada') : ''}${numerito}</span>`;
   }
   if (enDiciembre && numero === dia && cuentaId) {
-    return `<a class="puerta hoy" href="adviento.html?accion=adviento" aria-label="Abrir la puerta ${numero}">${hojaDeLaPuerta('cerrada')}${numerito}</a>`;
+    return `<a class="puerta hoy" href="diarias.html?hoja=adviento&accion=adviento" aria-label="Abrir la puerta ${numero}">${hojaDeLaPuerta('cerrada')}${numerito}</a>`;
   }
   return `<span class="puerta${enDiciembre && numero < dia ? ' paso' : ' pronto'}">${hojaDeLaPuerta('cerrada')}${numerito}</span>`;
 }
@@ -558,7 +558,7 @@ function escuchaLosGolpes(boton, zona, enElPatio) {
     }
     marcaElPase(`${archivoDe()}pinata.html`, 'pinata');
     const sigue = () => {
-      location.href = `pinata.html?accion=pinata&g=${golpes}`;
+      location.href = `diarias.html?hoja=pinata&accion=pinata&g=${golpes}`;
     };
     if (enElPatio && !sinMovimiento()) {
       zona.classList.add('se-rompe');
@@ -638,7 +638,7 @@ export function pintaCalendario() {
       month: 'long',
       year: 'numeric',
     });
-    html += `<p class="fila centro cal-nav"><a class="btn chico gris" href="calendario.html?m=${(+consulta.get('m') || 0) - 1}">‹ Mes anterior</a><b class="cal-mes">${escapa(nombreDelMes.charAt(0).toUpperCase() + nombreDelMes.slice(1))}</b><a class="btn chico gris" href="calendario.html?m=${(+consulta.get('m') || 0) + 1}">Mes siguiente ›</a></p><div class="cal-g" role="table" aria-label="Calendario de ${escapa(nombreDelMes)}"><div class="cal-s" role="row">${['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map(cada => `<b role="columnheader">${cada}</b>`).join('')}</div><div class="cal-d">`;
+    html += `<p class="fila centro cal-nav"><a class="btn chico gris" href="mundo.html?hoja=calendario&m=${(+consulta.get('m') || 0) - 1}">‹ Mes anterior</a><b class="cal-mes">${escapa(nombreDelMes.charAt(0).toUpperCase() + nombreDelMes.slice(1))}</b><a class="btn chico gris" href="mundo.html?hoja=calendario&m=${(+consulta.get('m') || 0) + 1}">Mes siguiente ›</a></p><div class="cal-g" role="table" aria-label="Calendario de ${escapa(nombreDelMes)}"><div class="cal-s" role="row">${['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map(cada => `<b role="columnheader">${cada}</b>`).join('')}</div><div class="cal-d">`;
     for (let cuenta = 0; cuenta < (primerDia.getDay() + 6) % 7; cuenta++) {
       html += '<span class="cal-c vacio"></span>';
     }

@@ -22,15 +22,15 @@ const picaYVuelve = (selector) => async (pagina) => {
 };
 
 const VENTANAS = [
-  { nombre: 'lupa', ruta: 'boutique.html', abre: pica('.de-objeto .ver') },
+  { nombre: 'lupa', ruta: 'tiendas.html?hoja=boutique', abre: pica('.de-objeto .ver') },
   { nombre: 'lupa de comida', ruta: 'comedor.html', abre: pica('.de-objeto .ver') },
-  { nombre: 'lupa de leyenda', ruta: 'boutique.html', abre: pica('.surt-vitrina .ver') },
-  { nombre: 'agotado', ruta: 'boutique.html', abre: pica('.tarjeta.comprable.agotado') },
-  { nombre: 'pincel', ruta: 'pinceles.html', abre: pica('.tarjeta.comprable:not(.agotado)') },
+  { nombre: 'lupa de leyenda', ruta: 'tiendas.html?hoja=boutique', abre: pica('.surt-vitrina .ver') },
+  { nombre: 'agotado', ruta: 'tiendas.html?hoja=boutique', abre: pica('.tarjeta.comprable.agotado') },
+  { nombre: 'pincel', ruta: 'tiendas.html?hoja=pinceles', abre: pica('.tarjeta.comprable:not(.agotado)') },
   { nombre: 'personaje', ruta: 'isla.html', abre: pica('.por-aqui [data-cual="personaje"] button') },
-  { nombre: 'viajero', ruta: 'pasaporte.html', abre: pica('[data-vecino]') },
-  { nombre: 'avatar', ruta: 'avatares.html', abre: pica('.av-galeria li button,.av-galeria li a') },
-  { nombre: 'pedazo', ruta: 'omelette.html', abre: picaYVuelve('#platillo-dyn a.btn') },
+  { nombre: 'viajero', ruta: 'album.html?hoja=pasaporte', abre: pica('[data-vecino]') },
+  { nombre: 'avatar', ruta: 'album.html?hoja=avatares', abre: pica('.av-galeria li button,.av-galeria li a') },
+  { nombre: 'pedazo', ruta: 'comedor.html?hoja=omelette', abre: picaYVuelve('#platillo-dyn a.btn') },
   { nombre: 'rueda', ruta: 'rueda.html', abre: picaElQueDice('Girar la rueda') },
   { nombre: 'carta', ruta: 'ciudad-aurora.html', conVentanas: true },
 ];

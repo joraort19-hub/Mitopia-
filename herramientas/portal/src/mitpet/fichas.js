@@ -317,7 +317,7 @@ export function pintaPiscina() {
     let html = `${eligeMitpet('fuente.html', mitpet)}<div class="centro">${imagenDe(mitpet, 220, `Retrato de ${otroMitpet.name}`)}<p><b>${escapa(otroMitpet.name)}</b> · ${otroMitpet.paint && DATOS.pin[otroMitpet.paint] ? `pintada con ${escapa(DATOS.pin[otroMitpet.paint][0])}` : 'colores originales'}</p></div>`;
     html += claves.length
       ? `<p class="centro">Elige un pincel: al sumergirte en la fuente se usa uno y cambian los colores.</p><div class="tarjetas">${claves.map(clave => `<div class="tarjeta de-objeto">${pieza('pin', clave)}<b>${escapa(DATOS.pin[clave][0])}</b><small>× ${partida.brushes[clave]}</small><a class="btn chico azul" data-confirma="¿Pintar a ${escapa(otroMitpet.name)} con el ${escapa(DATOS.pin[clave][0])}? Se usará un pincel." href="fuente.html?accion=pintar&i=${mitpet}&pincel=${encodeURIComponent(clave)}">Pintar</a></div>`).join('')}</div>`
-      : '<div class="azulito"><img src="img/especies/brinco.svg" width="56" height="56" alt=""><span>No tienes pinceles. Cómpralos con el <a href="pinceles.html">Pincelito</a>.</span></div>';
+      : '<div class="azulito"><img src="img/especies/brinco.svg" width="56" height="56" alt=""><span>No tienes pinceles. Cómpralos con el <a href="tiendas.html?hoja=pinceles">Pincelito</a>.</span></div>';
     if (otroMitpet.paint) {
       html += `<p class="centro"><a class="btn gris" data-confirma="¿Usar el jabón arcoíris por 15,000 Mitopuntos?" href="fuente.html?accion=lavar&i=${mitpet}">Jabón arcoíris · 15,000 MP</a></p>`;
     }

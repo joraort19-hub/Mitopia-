@@ -19,7 +19,7 @@ function cuentaElRumor(portal, tierra, porOir, alCerrar) {
       ? `Ya oíste ${van} de ${total} versiones. Con eso puedes aclararlo, o seguir oyendo.`
       : 'En otra tierra lo cuentan distinto. Junta dos versiones y busca qué tienen en común.';
     return `<h3>${escapa(rumor.asunto)}</h3>${dice(dicho.retrato, `<b>${escapa(dicho.quien)}</b><p>${escapa(dicho.dice)}</p>`, 84)}<p class="an-nota">${sigue}</p>` +
-      `<p class="an-botones">${porOir.length ? '<button type="button" class="btn" data-otra>¿Y qué más se cuenta?</button>' : '<button type="button" class="btn" data-cierra>Seguir paseando</button>'}<a class="btn verde-b" href="anillos.html#rumores">Comparar versiones</a></p>`;
+      `<p class="an-botones">${porOir.length ? '<button type="button" class="btn" data-otra>¿Y qué más se cuenta?</button>' : '<button type="button" class="btn" data-cierra>Seguir paseando</button>'}<a class="btn verde-b" href="cuaderno.html?hoja=anillos#rumores">Comparar versiones</a></p>`;
   };
   const ventana = abreVentana({ titulo: 'Lo que se cuenta aquí', html: deEseRumor(), alCerrar });
   ventana.addEventListener('click', (toque) => {

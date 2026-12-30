@@ -1,4 +1,4 @@
-// Mitopía · la Copa del Gran Árbol: quién es quién (página los-diez.html) y el álbum de estampas.
+// Mitopía · la Copa del Gran Árbol: quién es quién (página copa.html?hoja=los-diez) y el álbum de estampas.
 //
 // Una ficha por combatiente: su figura entera, su jugada, un consejo para ganarle y su porra. Su estampa se gana viendo un duelo
 // suyo hasta el final, y la dorada, venciéndole en la llave de la Copa.
@@ -24,7 +24,7 @@
     function elAlbum() {
       const tengo = DIEZ.filter(suEstampa).length, doradas = DIEZ.filter((quien) => suEstampa(quien) === DORADA).length;
       const comoSeGanan = copa.enQueVa().fase === 'despues' ? 'Las estampas de la primera edición ya no se reparten: las que tienes son de quien estuvo ahí.' :
-        'Del 29 al 31 de diciembre: ve <a href="estelar.html">un duelo en vivo o su repetición</a> hasta el final y te llevas las estampas de quienes jugaron. La dorada se gana al vencerle en <a href="copa.html">la Copa</a>.';
+        'Del 29 al 31 de diciembre: ve <a href="copa.html?hoja=estelar">un duelo en vivo o su repetición</a> hasta el final y te llevas las estampas de quienes jugaron. La dorada se gana al vencerle en <a href="copa.html">la Copa</a>.';
       return comun.caja('estrella', 'Tu álbum de estampas', `<p>${comoSeGanan}</p><ul class="co-album">${DIEZ.map(estampa).join('')}</ul>`, 'co-el-album', `${tengo} de ${DIEZ.length}${doradas ? ` · ${doradas} ${doradas === 1 ? 'dorada' : 'doradas'}` : ''}`);
     }
 

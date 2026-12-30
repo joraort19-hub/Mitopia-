@@ -121,7 +121,7 @@ export function hoyTarjetas(partida, ahora) {
         'Ventas',
         'Tu tienda vendió',
         `${hoyMiles(partida.caja)} Mitopuntos te esperan en la caja.`,
-        'tienda-caja.html',
+        'tienda.html?hoja=caja',
       );
     }
     if (partida.caldero) {
@@ -205,7 +205,7 @@ export function hoyTarjetas(partida, ahora) {
       'Para mañana',
       '¡Día completo!',
       'Cumpliste tus misiones y tus diarias. Mañana hay nuevas.',
-      'misiones.html',
+      'diarias.html?hoja=misiones',
     );
   }
 
@@ -236,7 +236,7 @@ export function hoyTarjetas(partida, ahora) {
         'Tu Aventura',
         `Aventura ${hoyDe(nombreDe(tierra))}`,
         `${sinJugar < 0 ? `Te faltan ${todas - estrellas(tierra)} estrellas para completarla` : `Sigue el nivel ${sinJugar + 1}`} · llevas ${estrellas(tierra)} de ${todas} ★`,
-        `aventura-${tierra}.html`,
+        `aventura.html?hoja=${tierra}`,
       );
     }
     if (empezadas.length && empezadas.length === Object.keys(partida.tierras).length) {
@@ -259,7 +259,7 @@ export function hoyTarjetas(partida, ahora) {
         ? `Te espera la Aventura ${hoyDe(nombreDe(primera))}`
         : 'Tu Aventura empieza en el Centro de Mitopía',
       `${TARJETAS_DE_HOY.NIVELES_POR_AVENTURA} niveles y un duelo con su guardián.`,
-      `aventura-${primera}.html`,
+      `aventura.html?hoja=${primera}`,
     );
   }
   return {
@@ -593,7 +593,7 @@ export function avisosDeHoy(portada) {
   function pintaLosAjustes(recuadro) {
     const si = encendidos();
     if (!sePuede()) {
-      recuadro.innerHTML = `<legend>Avisos de la app</legend><p>Mitopía puede avisarte ${QUE_AVISA}. Por ahora solo funciona en la app instalada en un celular Android. <a href="instalar.html">Cómo instalar Mitopía</a>.</p>`;
+      recuadro.innerHTML = `<legend>Avisos de la app</legend><p>Mitopía puede avisarte ${QUE_AVISA}. Por ahora solo funciona en la app instalada en un celular Android. <a href="ajustes.html?hoja=instalar">Cómo instalar Mitopía</a>.</p>`;
       return;
     }
     recuadro.innerHTML = `<legend>Avisos de la app</legend><p>Ahora están <b>${si ? 'encendidos' : 'apagados'}</b>. ${si ? 'Te avisamos ' : 'Si los enciendes, te avisamos '}${QUE_AVISA}. Llegan cuando tu celular revisa, no al minuto.</p><button type="button" class="${si ? 'gris' : 'verde-b'}">${si ? 'Apagar avisos' : 'Encender avisos'}</button><p class="nota" role="status"></p>`;

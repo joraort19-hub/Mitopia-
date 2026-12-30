@@ -516,7 +516,7 @@ function premios(nuevos) {
   if (!reparto.juntas.length) return;
   const mas = document.createElement('a');
   mas.className = 'ra-tarjeta aviso236 mas';
-  mas.href = 'logros.html';
+  mas.href = 'album.html?hoja=logros';
   mas.textContent = `Y ${reparto.juntas.length} premios más · ver mis logros`;
   mas.addEventListener('click', () => {
     porLeer().leidos(reparto.juntas);
@@ -653,7 +653,7 @@ export function conexionEnElMenu() {
   const cuantos = Object.keys(nube.gente()).length;
   const regalos = nube.pendientes();
   const dice = conectado ? `${cuantos} en línea` : ahora === 'conectando' ? 'Conectando…' : 'Sin conectar';
-  return `<a class="menu-conexion" href="jugadores.html${regalos ? '#buzon' : ''}"><i class="nube-punto ${conectado ? 'si' : ahora === 'conectando' ? 'medio' : 'no'}" aria-hidden="true"></i><b>${dice}</b><span>${regalos ? `🎁 ${regalos}${regalos === 1 ? ' regalo te espera' : ' regalos te esperan'}` : 'Mundo en línea'}</span></a>`;
+  return `<a class="menu-conexion" href="plaza.html?hoja=jugadores${regalos ? '#buzon' : ''}"><i class="nube-punto ${conectado ? 'si' : ahora === 'conectando' ? 'medio' : 'no'}" aria-hidden="true"></i><b>${dice}</b><span>${regalos ? `🎁 ${regalos}${regalos === 1 ? ' regalo te espera' : ' regalos te esperan'}` : 'Mundo en línea'}</span></a>`;
 }
 
 /* Tu Mitpet en el rincón y lo que dice al llegar. No sale en una página de juego ni al entrar. */

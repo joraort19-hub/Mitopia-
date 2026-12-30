@@ -75,7 +75,7 @@ export const MUDANZA = {
     },
     {
       titulo: 'Su primer encargo del día',
-      pagina: 'misiones.html',
+      pagina: 'diarias.html?hoja=misiones',
       boton: 'Ver las misiones',
       lugares: ['misiones'],
       cuenta: 'Cada día hay tres misiones nuevas. Cumplan una; con las tres se abre el cofre del día.',

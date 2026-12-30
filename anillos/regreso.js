@@ -1,6 +1,6 @@
 // Mitopía · Los Anillos del Gran Árbol: lo que cambia en la Copa cuando se resuelve el último capítulo.
 //
-// El undécimo asiento (estadio.html) y el hueco del Muro (campeones.html) son de la Copa del Gran Árbol, que los pinta sin
+// El undécimo asiento (copa.html?hoja=estadio) y el hueco del Muro (copa.html?hoja=campeones) son de la Copa del Gran Árbol, que los pinta sin
 // explicarlos. Para quien ya resolvió el misterio, el asiento tiene dueño y el hueco, su placa.
 import { CAPITULOS } from './misterios/indice.js';
 import { HOJA_DORADA, cadaQuePinten } from './piezas.js';

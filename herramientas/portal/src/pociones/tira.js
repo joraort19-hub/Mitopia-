@@ -38,11 +38,11 @@ function fichaDeUso(id) {
   const eleccion = eleccionDeAqui(id);
   const directa = eleccion && !impideLaPocion(id, eleccion) && !laQueSePierde(id, eleccion);
   const cuantas = cuantasDosis(id);
-  return `<li><a class="poc-ficha" href="${escapa(directa ? direccionDeLaPocion(id, eleccion) : `botiquin.html?ver=${id}`)}">${frasco(id, 44)}<span><b>${laPocion(id).nombre}</b><small>${escapa(directa ? paraQuien(eleccion) : 'Elegir en el Botiquín')}</small></span>${cuantas > 1 ? `<i>${cuantas}</i>` : ''}</a></li>`;
+  return `<li><a class="poc-ficha" href="${escapa(directa ? direccionDeLaPocion(id, eleccion) : `pociones.html?hoja=botiquin&ver=${id}`)}">${frasco(id, 44)}<span><b>${laPocion(id).nombre}</b><small>${escapa(directa ? paraQuien(eleccion) : 'Elegir en el Botiquín')}</small></span>${cuantas > 1 ? `<i>${cuantas}</i>` : ''}</a></li>`;
 }
 
 const fichaActiva = ({ p, hasta }) =>
-  `<li><a class="poc-ficha activa" href="botiquin.html?ver=${p}">${frasco(p, 44)}<span><b>${laPocion(p).nombre}</b><small>Hace efecto: quedan ${cuantoFalta(hasta - Date.now())}</small></span></a></li>`;
+  `<li><a class="poc-ficha activa" href="pociones.html?hoja=botiquin&ver=${p}">${frasco(p, 44)}<span><b>${laPocion(p).nombre}</b><small>Hace efecto: quedan ${cuantoFalta(hasta - Date.now())}</small></span></a></li>`;
 
 /* Las pociones que en esta página están haciendo efecto. */
 export function activasDeAqui() {
@@ -59,7 +59,7 @@ export function ponLaTiraDePociones() {
   const sobran = sirven.length - CUANTAS;
   titulo.insertAdjacentHTML(
     'afterend',
-    `<section class="poc-tira" aria-label="Tus pociones"><ul>${activas.map(fichaActiva).join('')}${sirven.slice(0, CUANTAS).map(fichaDeUso).join('')}${sobran > 0 ? `<li><a class="poc-ficha mas" href="botiquin.html"><span><b>${sobran} más</b><small>En tu Botiquín</small></span></a></li>` : ''}</ul></section>`,
+    `<section class="poc-tira" aria-label="Tus pociones"><ul>${activas.map(fichaActiva).join('')}${sirven.slice(0, CUANTAS).map(fichaDeUso).join('')}${sobran > 0 ? `<li><a class="poc-ficha mas" href="pociones.html?hoja=botiquin"><span><b>${sobran} más</b><small>En tu Botiquín</small></span></a></li>` : ''}</ul></section>`,
   );
 }
 

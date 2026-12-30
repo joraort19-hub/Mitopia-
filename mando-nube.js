@@ -30,7 +30,7 @@
   }
   function fecha(t) { return MITOPIA_VOZ.enTabla(t) || "—"; }
   function nombreObj(t, k) { var x = t === "acc" ? (D.acc || {})[k] : t === "pin" ? (D.pin || {})[k] : (D.com || {})[k]; return x ? x[0] : k; }
-  function nombreJuego(j) { var a = document.querySelector('a[href="juego-' + j + '.html"]'); return a ? a.textContent.trim() : j; }
+  function nombreJuego(j) { var a = document.querySelector('a[href="juego.html?hoja=' + j + '"]'); return a ? a.textContent.trim() : j; }
   function aviso(t, mal) { var a = document.getElementById("aviso"); if (!a) return; a.textContent = t; a.hidden = false; a.classList.toggle("mal", !!mal); }
   function rpc(n, args) {
     return C.rpc(n, args || {}).then(function (r) {

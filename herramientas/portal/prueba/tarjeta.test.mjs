@@ -19,7 +19,7 @@ const toca = (ventana, donde) =>
     .dispatchEvent(new ventana.MouseEvent('click', { bubbles: true, cancelable: true }));
 
 test('se comparten claves y cifras, nunca texto libre', async t => {
-  const { ventana } = await abreUnaPagina(t, 'pasaporte.html', YO);
+  const { ventana } = await abreUnaPagina(t, 'album.html?hoja=pasaporte', YO);
   const tarjeta = ventana.MITOPIA_CLASICA.tarjeta({ clasico: CLASICO });
   assert.equal(tarjeta.tierra, 'oasis', 'pesa más la fama que las visitas');
   assert.equal(tarjeta.fama, 2);
@@ -30,7 +30,7 @@ test('se comparten claves y cifras, nunca texto libre', async t => {
 });
 
 test('tu nombre en la barra de arriba abre tu tarjeta', async t => {
-  const { ventana, errores } = await abreUnaPagina(t, 'pasaporte.html', YO);
+  const { ventana, errores } = await abreUnaPagina(t, 'album.html?hoja=pasaporte', YO);
   toca(ventana, '.jugador .nombre-v');
   const tarjeta = ventana.document.querySelector('.viajero .tv');
   assert.match(tarjeta.textContent, /Prueba.*nivel 7.*Copo.*Oasis Espejismo.*Parte del barrio/s);
@@ -40,10 +40,10 @@ test('tu nombre en la barra de arriba abre tu tarjeta', async t => {
 });
 
 test('sin conexión, un enlace a un perfil sigue siendo un enlace', async t => {
-  const { ventana } = await abreUnaPagina(t, 'vecinos.html', YO);
+  const { ventana } = await abreUnaPagina(t, 'plaza.html?hoja=jugadores', YO);
   ventana.document.body.insertAdjacentHTML(
     'beforeend',
-    '<a id="otra" href="jugadores.html?j=11111111-1111-4111-8111-111111111111">Luna</a>',
+    '<a id="otra" href="plaza.html?hoja=jugadores&j=11111111-1111-4111-8111-111111111111">Luna</a>',
   );
   let seguia = null;
   ventana.document.querySelector('#otra').addEventListener('click', evento => {

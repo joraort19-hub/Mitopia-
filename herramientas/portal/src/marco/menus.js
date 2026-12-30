@@ -18,7 +18,7 @@ export function ponLasMigas() {
         'index.html': 'Inicio',
         'mapa.html': 'Mapa',
         'isla.html': 'Centro de Mitopía',
-        'boutique.html': 'Tienda de Magia',
+        'tiendas.html?hoja=boutique': 'Tienda de Magia',
         'juegos.html': 'Juegos',
         'comedor.html': 'Comedor',
       }[atributo] || '';

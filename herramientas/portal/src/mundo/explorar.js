@@ -59,7 +59,7 @@ export function tarjetaDeExplorar(mapa) {
       ...tarjeta,
       titulo: 'Ya no queda nada escondido',
       dice: `Encontraste las ${todo.length} cosas que guardaba este mapa.`,
-      botones: [{ txt: 'Ver mis hallazgos', href: 'hallazgos.html', cls: 'azul' }],
+      botones: [{ txt: 'Ver mis hallazgos', href: 'cuaderno.html?hoja=hallazgos', cls: 'azul' }],
     };
   if (vigente('antifaz'))
     return {

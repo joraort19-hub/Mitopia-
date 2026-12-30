@@ -7,7 +7,7 @@
     if (pendientes <= dichos || !window.MITOPIA_AVISOS || pagina().p === "jugadores") return;
     try { sessionStorage.setItem(YA_LO_DIJE, pendientes); } catch (e) { /* sin memoria: se vuelve a decir */ }
     var tarjeta = el("a", "ra-tarjeta aviso236");
-    tarjeta.href = "jugadores.html#buzon";
+    tarjeta.href = "plaza.html?hoja=jugadores#buzon";
     tarjeta.setAttribute("role", "status");
     tarjeta.appendChild(el("span", "a236-ic", "🎁"));
     tarjeta.appendChild(el("b", null, pendientes === 1 ? "Tienes un regalo esperando" : "Tienes " + pendientes + " regalos esperando"));

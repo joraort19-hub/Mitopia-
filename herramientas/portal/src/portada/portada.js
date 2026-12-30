@@ -38,14 +38,14 @@ export function pintaPortada() {
         mitpetActivo() ? mitpetActivo().species : 'plumas',
         'El Gran Árbol',
         `¡Hola de nuevo, ${nombreDeCuenta}!`,
-        `<p>Tienes <b>${miles(partida.coins)}</b> Mitopuntos, ${partida.pets.length} Mitpet${partida.pets.length === 1 ? '' : 's'} y ${partida.owned.length} accesorios. ${falta ? `Te quedan <b>${falta}</b> diarias pendientes: <a href="diarias.html">revísalas</a>.` : '¡Ya hiciste todas tus diarias de hoy!'}</p>${partida.pets.length ? '' : sinMitpets()}${partida.tienda && partida.tienda.caja > 0 ? `<p>💰 Tu tienda tiene <b>${miles(partida.tienda.caja)}</b> Mitopuntos en la caja. <a href="tienda-caja.html">Recógelos</a>.</p>` : ''}`,
+        `<p>Tienes <b>${miles(partida.coins)}</b> Mitopuntos, ${partida.pets.length} Mitpet${partida.pets.length === 1 ? '' : 's'} y ${partida.owned.length} accesorios. ${falta ? `Te quedan <b>${falta}</b> diarias pendientes: <a href="diarias.html">revísalas</a>.` : '¡Ya hiciste todas tus diarias de hoy!'}</p>${partida.pets.length ? '' : sinMitpets()}${partida.tienda && partida.tienda.caja > 0 ? `<p>💰 Tu tienda tiene <b>${miles(partida.tienda.caja)}</b> Mitopuntos en la caja. <a href="tienda.html?hoja=caja">Recógelos</a>.</p>` : ''}`,
       );
     } else {
       html +=
         '<div class="verde"><b>¡Te damos la bienvenida a Mitopía!</b> Un mundo virtual de criaturas míticas kawaii. <a class="btn verde-b chico" href="entrar.html">Crea tu cuenta gratis</a> <a class="btn azul chico" href="juegos.html">Prueba un juego</a></div>';
     }
     if (fecha.getMonth() === 11 && fecha.getDate() <= 24) {
-      html += `<div class="azulito"><img src="img/especies/brinco.svg" width="56" height="56" alt=""><span>🎄 Hoy se abre la puertita <b>${fecha.getDate()}</b> del <a href="adviento.html">Calendario de adviento</a>.</span></div>`;
+      html += `<div class="azulito"><img src="img/especies/brinco.svg" width="56" height="56" alt=""><span>🎄 Hoy se abre la puertita <b>${fecha.getDate()}</b> del <a href="diarias.html?hoja=adviento">Calendario de adviento</a>.</span></div>`;
     }
     noticiasHoy.innerHTML = html;
   }
@@ -89,7 +89,7 @@ export function heraldoTuyo() {
       }
       const sorpresas = cuantasTierras(avance.huevos);
       lista.push(
-        `Sorpresas encontradas: <b>${sorpresas}</b> de ${Object.keys(TIERRAS).length}. <a href="pasaporte.html">Ver tu pasaporte</a>.`,
+        `Sorpresas encontradas: <b>${sorpresas}</b> de ${Object.keys(TIERRAS).length}. <a href="album.html?hoja=pasaporte">Ver tu pasaporte</a>.`,
       );
       const fiestas = FECHAS_DEL_ANO.map(fecha => {
         const cuando = new Date(HOY.getFullYear(), +fecha[0].slice(0, 2) - 1, +fecha[0].slice(3));

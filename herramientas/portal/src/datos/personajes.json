@@ -4,7 +4,7 @@
       "id": "r-azulin",
       "escena": "correo",
       "lugar": "el Correo",
-      "pagina": "jugadores.html",
+      "pagina": "plaza.html?hoja=jugadores",
       "dice": "¡Carta para ti! Bueno, casi: todavía no la escribe nadie.",
       "historia": "Azulín quería ser cartero, pero corre tan rápido que llegaba antes que las cartas. Tocaba la puerta, avisaba «¡ya viene!» y se iba. A la gente le gustó tanto que ahora ese es su trabajo: anuncia buenas noticias que todavía no han pasado. Dice que muchas se cumplen solo porque alguien ya las está esperando."
     },
@@ -20,7 +20,7 @@
       "id": "r-espinita",
       "escena": "panaderia",
       "lugar": "la Panadería",
-      "pagina": "pastel.html",
+      "pagina": "tiendas.html?hoja=pastel",
       "dice": "Buenos días. ¿O ya son buenas tardes? Venía en camino.",
       "historia": "Espinita sale temprano por el pan y llega cuando ya es merienda. No es que camine despacio: es que saluda a cada flor, y hay muchas. Una mañana se dio prisa para no fallar, y todo el pueblo salió a preguntarle si estaba bien. Ahora le guardan un cuernito en una servilleta con su nombre. Siempre se lo come tibio."
     },
@@ -114,7 +114,7 @@
       "id": "r-topacio",
       "escena": "int-caldera-grutas-de-cuarzo",
       "lugar": "las Grutas de cuarzo",
-      "pagina": "caja-fuerte.html?en=caldera-grutas-de-cuarzo",
+      "pagina": "banco.html?hoja=caja-fuerte&en=caldera-grutas-de-cuarzo",
       "dice": "Camina despacio. Aquí abajo todo suena más grande.",
       "historia": "Topacio cavaba túneles para no encontrarse con nadie. Uno salió a la Fonda, otro al Café y otro a media fiesta de cumpleaños. Se dio por vencido y puso letreros. Hoy media Caldera viaja por sus atajos, y él refunfuña mientras barre la entrada y revisa que haya luz. Si le das las gracias, se mete a su caparazón un ratito."
     },
@@ -156,7 +156,7 @@
       "id": "r-doradin",
       "escena": "int-coralina-acuario-de-perlas",
       "lugar": "el Acuario de perlas",
-      "pagina": "galeria.html?en=coralina-acuario-de-perlas",
+      "pagina": "album.html?hoja=galeria&en=coralina-acuario-de-perlas",
       "dice": "¡Hola! ¿Ya nos conocíamos? ¡Qué gusto conocerte!",
       "historia": "Dicen que Doradín olvida todo a los tres segundos. No es cierto. Se acuerda muy bien, pero descubrió que a la gente le encanta que la saluden como si fuera la primera vez, así que lo hace a propósito, con el mismo asombro, todos los días. Perlina es la única que sabe el truco. Le guarda el secreto porque a ella también la saluda así."
     },
@@ -164,7 +164,7 @@
       "id": "r-gotita",
       "escena": "int-coralina-casitas-de-concha",
       "lugar": "las Casitas de concha",
-      "pagina": "casa.html?en=coralina-casitas-de-concha",
+      "pagina": "plaza.html?hoja=jugadores&en=coralina-casitas-de-concha",
       "dice": "No me toques muy fuerte. ¡Ay! Ah, no, estoy bien.",
       "historia": "Gotita pasó su primer año sin moverse, por miedo a reventar. Un día una corriente la arrastró contra un coral, una roca y la nariz de un tiburón. Rebotó en los tres. Se quedó pensando un rato y luego empezó a reírse, y con cada carcajada le salió una burbuja nueva. Esas que la siguen son todas las veces que creyó que no iba a poder."
     },
@@ -224,7 +224,7 @@
       "id": "r-rugidito",
       "escena": "int-draco-estudio-del-pintor",
       "lugar": "el Estudio del Pintor",
-      "pagina": "colorear.html?en=draco-estudio-del-pintor",
+      "pagina": "foto.html?hoja=colorear&en=draco-estudio-del-pintor",
       "dice": "¡GRRR! Significa «qué bonito te quedó».",
       "historia": "Rugidito quería pintar murales, pero con sus brazos cortitos solo alcanza a pintar cosas chiquitas y muy de cerca. Maese Trazo le regaló un pincel de tres pelos. Ahora pinta miniaturas: castillos en una nuez, el mar en un botón. Cuando le gusta como quedan, ruge. Los vidrios del Estudio ya los cambiaron cuatro veces."
     },
@@ -266,7 +266,7 @@
       "id": "r-bombon",
       "escena": "int-dulce-villa-dulce",
       "lugar": "la Pastelería de Villa Dulce",
-      "pagina": "pastel.html?en=dulce-villa-dulce",
+      "pagina": "tiendas.html?hoja=pastel&en=dulce-villa-dulce",
       "dice": "No me muerdas. Bueno, la cereza sí, si la pides.",
       "historia": "Bombón se cayó de cachorro al río de chocolate y salió encantado, con una cucharada de crema en la cabeza. El Chef Merengue quiso lavarlo tres veces. Tres veces regresó al río. Al final le puso una cereza y declaró que estaba terminado. Los domingos se para en el aparador, muy serio, y la gente pregunta cuánto cuesta. Un abrazo, contesta."
     },
