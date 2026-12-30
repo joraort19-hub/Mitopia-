@@ -1,12 +1,11 @@
 """Muebles y cosas de taller: tablas, libros, frascos, cristales, asientos, telescopio y caballete."""
 import math
 
-import bpy
 import numpy as np
 from mathutils import Vector
 
 from bosque import malla_np
-from modelo import TAU, liso, malla, material, suaviza, torno, tubo
+from modelo import TAU, malla, material, suaviza, torno, tubo
 
 CARAS_DE_CAJA = np.array([(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
 ESQUINAS = np.array([(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1)], float)

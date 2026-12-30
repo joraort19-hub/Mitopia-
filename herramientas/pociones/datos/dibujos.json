@@ -1,6 +1,6 @@
 {
   "raiz": {"dibujo": 55, "gala": 72},
-  "carta": {"dibujo": 56},
+  "carta": {"dibujo": 56, "gala": "pocion corazon.png"},
   "bolsillo": {"dibujo": 24},
   "pagina": {"dibujo": 51},
   "savia": {"dibujo": 52},
@@ -11,7 +11,7 @@
   "vapor": {"dibujo": 26, "gala": 34},
   "kiko": {"dibujo": 27, "gala": 71},
   "serenata": {"dibujo": 33},
-  "petalos": {"dibujo": 54},
+  "petalos": {"dibujo": 54, "gala": "pocion rosa petalo.png"},
   "antifaz": {"dibujo": 63},
   "escama": {"dibujo": 59, "gala": 38},
   "sueno": {"dibujo": 60, "gala": 39},
@@ -32,7 +32,7 @@
   "caravana": {"dibujo": 18, "gala": 7},
   "reflejo": {"dibujo": 49, "gala": 8},
   "semilla": {"dibujo": 40, "gala": 9},
-  "estrella": {"dibujo": 10},
+  "estrella": {"dibujo": 10, "gala": "pocion estelar.png"},
   "corazon": {"dibujo": 67, "gala": 50},
   "estandarte": {"dibujo": 68, "gala": 22},
   "reloj": {"dibujo": 69, "gala": 23},
@@ -42,5 +42,5 @@
   "perla": {"dibujo": "Gemini_Generated_Image_1a17687ab0eb6aa1_5.png"},
   "caracola": {"dibujo": "Gemini_Generated_Image_1a17687ab0eb6aa1_6.png"},
   "anzuelo": {"dibujo": "Gemini_Generated_Image_1a17687ab0eb6aa1_7.png"},
-  "eclipse": {"dibujo": "Gemini_Generated_Image_1a17687ab0eb6aa1_8.png"}
+  "eclipse": {"dibujo": "Gemini_Generated_Image_1a17687ab0eb6aa1_8.png", "gala": "pocion del día.png"}
 }

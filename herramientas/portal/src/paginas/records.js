@@ -94,7 +94,7 @@ export function pintaElSalon() {
             .filter(clave => claves[clave])
             .map(
               clave =>
-                `<div class="p${clave + 1}">${copaDelLugar(clave + 1, 88)}${nombreQueSeToca(lasCuentas[claves[clave]].nick, claves[clave])}<small>${tabla[claves[clave]]} récord${tabla[claves[clave]] > 1 ? 's' : ''}</small><i>${clave + 1}</i></div>`,
+                `<div class="p${clave + 1}">${copaDelLugar(clave + 1, 88)}${nombreQueSeToca(lasCuentas[claves[clave]].nick, claves[clave])}<small>${tabla[claves[clave]]} récord${tabla[claves[clave]] > 1 ? 's' : ''}</small></div>`,
             )
             .join('')}</div>`
         : vacio('mono', 4, 'El podio está vacío. ¡Juega y sube al primer lugar!'),

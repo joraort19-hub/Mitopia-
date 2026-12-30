@@ -57,11 +57,3 @@ class Vista:
         return L.tinta(p, grueso, color, dentro=dentro, opaco=opaco, vivo=0, punta=punta)
 
 
-def tablas(L, V, zona, a, b, c, n, color, luz, grueso=3.0):
-    """Reparte una cara en ``n`` tablas: ``a`` es una esquina, ``b`` el rumbo de las tablas y ``c`` el lado que se reparte."""
-    a, b, c = (np.asarray(q, float) for q in (a, b, c))
-    for i in range(1, n):
-        p = a + (c - a) * i / n
-        V.veta(L, p, p + b - a, grueso, color, zona, .8, punta=(.02, .02))
-        q = p + (c - a) / n * .10
-        V.veta(L, q, q + b - a, grueso * .6, luz, zona, .5, punta=(.05, .1))

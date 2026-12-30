@@ -1,11 +1,10 @@
 """Objetos de Pueblo Cempasúchil y del Oasis para el cuarto: calabaza, sombrerito, alebrije, botiquín, mecedora, alfombra de pétalos y biombo."""
 import numpy as np
 
-from adornos import vela
 from espacio import Vista
-from flores import CEMPASUCHIL, CEMPASUCHIL_AMARILLO, Pincel, cempasuchil
-from lamina import TAU, Lamina, curva, elipse, gira, normales, rampa
-from naturaleza import Hoja, corteza, de_tabla, hoja
+from flores import cempasuchil
+from lamina import TAU, Lamina, curva, elipse, normales, rampa
+from naturaleza import Hoja, corteza, hoja
 from objetos_de_ofrenda import _bordada, _fleco
 from orfebre import estrella, perla
 
@@ -387,44 +386,6 @@ def curva3(p, n=10):
     p = np.asarray(p, float)
     a, b = curva(p[:, :2], n=n), curva(p[:, [0, 2]], n=n)
     return np.column_stack([a, np.interp(np.linspace(0, 1, len(a)), np.linspace(0, 1, len(b)), b[:, 1])])
-
-
-def alfombra(px=1024):
-    """Camino de pétalos de cempasúchil en curva, con velitas a los lados."""
-    L = Lamina(1024, 1024, px, semilla=126)
-    eje = curva([(700, 178), (600, 236), (470, 306), (404, 392), (470, 494), (590, 590), (620, 706), (540, 846)], n=30)
-    t = np.linspace(0, 1, len(eje))
-    ancho = np.interp(t, [0, .3, .6, 1], [118, 190, 268, 390]) / 2
-    en = lambda u, v: np.array([np.interp(u, t, eje[:, 0]) + v * np.interp(u, t, ancho), np.interp(u, t, eje[:, 1]) + abs(v)**2 * -8])
-    r = np.random.default_rng(6)
-    izq, der = np.array([en(u, -1) for u in t]), np.array([en(u, 1) for u in t])
-    L.brillo(np.concatenate([izq, der[::-1]]), 40, '#ffb36b', .35)
-    L.forma(np.concatenate([izq, [en(1, v) + [0, 26 * (1 - v * v)] for v in np.linspace(-1, 1, 16)], der[::-1]]), 'cempasuchil-naranja', vol='placa', bisel=8, tinta=None, sombra=(0, 14, 12, .45), sube=-.16)
-    P = Pincel(L, 60, 90, 900, 900)
-    for i in range(2100):                                                                 # pétalos de lejos a cerca, en franjas
-        u = (i + r.uniform(0, 1)) / 2100
-        u = u**.80
-        v = r.uniform(-1.04, 1.04)
-        k = np.interp(u, [0, 1], [.42, 1.22])
-        c = en(u, v) + [r.normal(0, 3), r.normal(0, 4) + 26 * u**6 * (1 - v * v)]
-        franja = abs(v) > .74 or abs(v) < .16 or np.sin(u * 46 + abs(v) * 5) > .55
-        mat = CEMPASUCHIL_AMARILLO if franja else CEMPASUCHIL
-        q = curva(gira(np.array([(-19, 0), (-8, -10), (12, -9), (20, 0), (12, 9), (-8, 10)]) * k, r.uniform(0, 360)) + c, True, 4)
-        luz = r.uniform(.42, .86)
-        P.forma(q + [1.5 * k, 3 * k], '#7a2406', opaco=.35)
-        P.forma(q, de_tabla(mat, luz), 1.6 * k, mat.tinta if hasattr(mat, 'tinta') else '#7a2406', opaca_tinta=.55)
-        P.raya([c + (q[0] - c) * .7, c + (q[len(q) // 2] - c) * .5], de_tabla(mat, luz - .22), 1.5 * k, .7)
-    P.pon()
-    puestos = [(u, s) for u in (.06, .27, .47, .72, .97) for s in (-1, 1)]
-    for u, s in sorted(puestos):
-        k = np.interp(u, [0, 1], [.50, 1.12])
-        x, y = en(u, s * 1.30) + [s * 22 * k, 6]
-        L.brillo(elipse(x - s * 20 * k, y, 80 * k, 32 * k), 18 * k, '#ffd27a', .45)
-        vela(L, x, y, 92 * k * (1.0 if (int(u * 10) % 2) else .82), 25 * k, semilla=int(u * 100) + s)
-        for g, d in ((20, -34), (160, 36)):
-            q = np.array([x + d * k, y + 10 * k])
-            L.forma(gira(curva(np.array([(-15, 0), (0, -8), (15, 0), (0, 8)]) * k + q, True, 6), g, q), 'cempasuchil-naranja', tinta=1.8, sombra=(0, 2, 2, .3))
-    return L.encuadra()
 
 
 def biombo(px=1024):

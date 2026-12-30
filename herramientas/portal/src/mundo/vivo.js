@@ -121,8 +121,6 @@ export function saludaAlViajero(datos, mensajes) {
 
 /* ---------- Mundo vivo (página) ---------- */
 
-const ANCHO_DEL_LETRERO = '(max-width:620px) 88vw, 520px';
-
 /* Lo que se celebra hoy, con su letrero, o la fiesta que sigue. */
 function laFiesta(mundo) {
   const fiesta = fiestaDeHoy();
@@ -130,7 +128,7 @@ function laFiesta(mundo) {
     const regalo = mundo.fi[claveDeFiesta(fiesta)]
       ? '<span class="ok240">Regalo recibido</span>'
       : '<a class="btn verde-b" href="mundo.html?accion=fiesta240">Recibir el regalo de la fiesta</a>';
-    return `<li class="fiesta240">${letreroDeFiesta(fiesta, ANCHO_DEL_LETRERO)}${signo('regalo')} <b>¡Hoy es ${escapa(fiesta[1])}!</b> ${escapa(fiesta[6])} La fama ${escapa(conLugar('en', fiesta[5]))} vale el doble. ${regalo}</li>`;
+    return `<li class="fiesta240">${letreroDeFiesta(fiesta)}${signo('regalo')} <b>¡Hoy es ${escapa(fiesta[1])}!</b> ${escapa(fiesta[6])} La fama ${escapa(conLugar('en', fiesta[5]))} vale el doble. ${regalo}</li>`;
   }
   const proxima = proximaFiesta();
   if (!proxima) return '';
@@ -195,7 +193,7 @@ export function pintaMundo() {
   const dia = mesYDia();
   const cal = `${caja('Calendario de fiestas', 'calendario')}<ul class="cal240">${FIESTAS.map(fiesta => {
     const ahora = estaDentro(dia, fiesta);
-    return `<li class="${ahora ? 'ahora' : ''}">${letreroDeFiesta(fiesta, '260px')}${escapa(mesYDiaEnFrase(fiesta[2]))}${fiesta[2] === fiesta[3] ? '' : ` al ${escapa(mesYDiaEnFrase(fiesta[3]))}`}${ahora ? ' <span class="ok240">¡Hoy!</span>' : ''}<br><small class="nota">${escapa(fiesta[6])} Regalo: 2 × ${escapa(nombreDeComida(comidaODePremio(fiesta[4])))} y 5,000 MP.</small></li>`;
+    return `<li class="${ahora ? 'ahora' : ''}">${letreroDeFiesta(fiesta)}${escapa(mesYDiaEnFrase(fiesta[2]))}${fiesta[2] === fiesta[3] ? '' : ` al ${escapa(mesYDiaEnFrase(fiesta[3]))}`}${ahora ? ' <span class="ok240">¡Hoy!</span>' : ''}<br><small class="nota">${escapa(fiesta[6])} Regalo: 2 × ${escapa(nombreDeComida(comidaODePremio(fiesta[4])))} y 5,000 MP.</small></li>`;
   }).join('')}</ul></div></div>`;
   const html = `${caja('Tus títulos', 'trofeo') + (tit.length ? `${mundo.tit ? enSuCinta(mundo.tit) : ''}<p>Tu título se muestra en tu estatua de la Plaza.</p><div class="tit240">${tit.map(cada => `<a class="btn${mundo.tit === cada ? ' verde-b' : ''}" href="mundo.html?accion=titulo240&t=${encodeURIComponent(cada)}">${escapa(MITOPIA_VOZ.conArticulos(cada))}</a>`).join('')}${mundo.tit ? '<a class="btn" href="mundo.html?accion=titulo240&t=">Sin título</a>' : ''}</div>` : '<p class="nota">Gana títulos siendo «Leyenda» en una tierra, resolviendo el misterio del Gran Árbol, completando la historia de una tierra en el Álbum de secretos, llegando a Alquimista en la Botica o completando niveles de la Gran Colección.</p>')}</div></div>`;
   const mas = `<div class="mas240"><a href="misterio.html">${signo('arbol')}<b>El misterio del Gran Árbol</b><span>${capitulosResueltos()} de 4 capítulos</span></a><a href="coleccion.html">${signo('trofeo')}<b>Gran Colección</b><span>${porCientoDe(albumesDeLaColeccion())} %</span></a><a href="clubes.html">${signo('personas')}<b>Clubes del barrio</b><span>en línea</span></a><a href="instalar.html">${signo('isla')}<b>Instalar Mitopía</b><span>en tu celular</span></a></div>`;
@@ -246,7 +244,7 @@ function cajaDeLaTierra() {
   const esDorada = esHoraDorada(tierra);
   const fiesta = fiestaDeHoy();
   const deFiesta = fiesta && fiesta[5] === tierra;
-  const html = `<div class="caja tierra240"><div class="in">${deFiesta ? letreroDeFiesta(fiesta, ANCHO_DEL_LETRERO) : ''}<p>${estampaDeFama(clave, 56)}<b>Tu fama ${escapa(conLugar('en', tierra))}: ${NIVELES_DE_FAMA[clave][1]}</b> ${sig ? `${barraDeAvance(cuantos - NIVELES_DE_FAMA[clave][0], sig[0] - NIVELES_DE_FAMA[clave][0])} <small class="nota">${cuantos} de ${sig[0]}</small>` : '<small class="ok240">¡Eres leyenda aquí!</small>'}</p><p>${signo('sol')} Hora dorada de hoy: <b>${deHoraAHora(desde)}</b>${esDorada ? ' · <b>¡es ahora!</b>' : ''}${deFiesta ? ` · ${signo('regalo')} <b>${escapa(fiesta[1])}</b>: tu fama vale el doble` : ''}</p><p class="mini"><a href="mundo.html">Ver el mundo vivo</a></p></div></div>`;
+  const html = `<div class="caja tierra240"><div class="in">${deFiesta ? letreroDeFiesta(fiesta) : ''}<p>${estampaDeFama(clave, 56)}<b>Tu fama ${escapa(conLugar('en', tierra))}: ${NIVELES_DE_FAMA[clave][1]}</b> ${sig ? `${barraDeAvance(cuantos - NIVELES_DE_FAMA[clave][0], sig[0] - NIVELES_DE_FAMA[clave][0])} <small class="nota">${cuantos} de ${sig[0]}</small>` : '<small class="ok240">¡Eres leyenda aquí!</small>'}</p><p>${signo('sol')} Hora dorada de hoy: <b>${deHoraAHora(desde)}</b>${esDorada ? ' · <b>¡es ahora!</b>' : ''}${deFiesta ? ` · ${signo('regalo')} <b>${escapa(fiesta[1])}</b>: tu fama vale el doble` : ''}</p><p class="mini"><a href="mundo.html">Ver el mundo vivo</a></p></div></div>`;
   alPieDelMapa().insertAdjacentHTML('afterend', html);
 }
 

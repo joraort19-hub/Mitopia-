@@ -6,13 +6,15 @@
   "botica": [
    "n24_set_de_pociones_cristal_aurora n246_caldero_de_calabaza_burbujeant m24_caldero_magico n282_te_de_hierbas",
    "n25_botiquin_de_la_botica n25_estetoscopio_de_corazon",
-   "n301_unguento_de_miel n301_cataplasma_de_hojas"
+   "n301_unguento_de_miel n301_cataplasma_de_hojas",
+   "n303_mortero_de_la_botica"
   ],
   "magia": [
    "n24_cetro_del_oraculo_de_la_aurora n24_cetro_de_cristal_de_los_deseos n24_amuleto_de_la_rosa_eterna_de_o n24_oraculo_estelar_de_cartas_de_o",
    "n246_baston_de_sabio_de_corteza_sag n246_amuleto_de_hoja_de_ambar n246_ventana_a_otros_mundos n246_espejo_del_eclipse n246_cetro_de_la_llama_eterna",
    "n246_esfera_de_aurora_cautiva n25_botella_de_arena",
-   "n25_cetro_de_algodon n25_grimorio_de_pelusi n25_varita_de_copo"
+   "n25_cetro_de_algodon n25_grimorio_de_pelusi n25_varita_de_copo",
+   "n303_calabaza_hechicera"
   ],
   "jardineria": [
    "n24_arbol_bonsai_de_neon_cosmico n24_invernadero_de_cristal_miniatu n24_carretilla_floreada_del_huerto n24_regadera_de_hada_y_brotes",
@@ -22,13 +24,15 @@
    "n282_maceta_de_flores n282_cerca_del_huerto n282_muneco_espantapajaros n282_gnomo_de_piedra n282_arco_de_rosas n282_camino_de_roca",
    "n282_banca_de_jardin n282_columpio_de_flores n282_farol_de_vela n282_fuente_de_piedra n282_fuente_de_pajaritos n282_lampara_zen n282_pajarera",
    "n282_manzano_en_maceta n282_ciruelo_en_maceta n282_naranjo_en_maceta n282_miel_de_azahar",
-   "n25_olivo_bonsai n25_movil_de_semillas n25_florero_regadera"
+   "n25_olivo_bonsai n25_movil_de_semillas n25_florero_regadera",
+   "n303_maceta_de_cempasuchiles n303_arbol_de_los_deseos n303_cerezo_de_las_ventanitas"
   ],
   "papeleria": [
    "n24_buzon_postal_mensajero_de_luz n246_libro_de_secretos_de_la_savia n246_carta_grulla_de_san_valentin m24_buzon_de_cartas m24_abaco_de_madera",
    "m24_biblioteca_arbol_de_paginas n25_bestiario_de_dragones n25_sello_saltarin n282_receta_de_nutro n282_viento_mensajero",
    "n25_pulpito_portalapices n25_libro_de_escamas",
-   "n301_las_raices_que_sostienen n301_el_faro_que_no_dormia n301_adonde_va_el_riachuelo n301_nombres_para_las_estrellas"
+   "n301_las_raices_que_sostienen n301_el_faro_que_no_dormia n301_adonde_va_el_riachuelo n301_nombres_para_las_estrellas",
+   "n303_figuras_del_cielo n303_el_puente_del_sauce n303_el_barco_y_la_luz n303_el_arbol_de_las_hojas_de_oro n303_papel_para_felicitar"
   ],
   "juguetes": [
    "n246_gabinete_arcade_neon_mitopia n246_patineta_flotante_cometa n246_mayordomo_esfera_bip n246_scooter_burbuja n246_globo_de_nieve_aldea_de_cabana",
@@ -39,7 +43,8 @@
    "n25_diadema_de_confeti n25_teatrino_de_pogu n25_lanzabolas_de_nieve n25_pinata_reno_polar n25_casita_de_adviento n25_esfera_nevada",
    "n25_envolvedora_de_regalos n25_robotito_tetera n25_caballito_de_mar n25_orca_de_peluche",
    "n301_pelota_de_colores n301_cuerda_de_saltar n301_barquito_de_vela n301_globos_de_colores n301_patineta_voladora",
-   "n301_estrella_de_pinata"
+   "n301_estrella_de_pinata",
+   "n303_globos_de_la_gran_fiesta n303_camioneta_de_los_postres n303_papalote_de_la_estrella n303_osito_remendado n303_bisonte_de_las_nubes"
   ],
   "musica": [
    "n246_campana_de_resonancia_natural n246_arpa_de_hojas_y_cuerdas_de_sed n246_gramofono_de_caracola_marina n246_flauta_de_cana_de_cristal",
@@ -52,7 +57,8 @@
    "n25_xilofono_de_hielo n25_campana_del_alba n25_carillon_de_caracolas n25_tambor_de_nube n25_flauta_de_rocio n25_caja_de_la_estrella_fugaz",
    "n25_violin_de_ambar",
    "n25_lira_de_las_musas n25_collar_de_cascabeles n25_carillon_de_hielo n25_organillo_de_vapor",
-   "n301_sonaja_de_semillas"
+   "n301_sonaja_de_semillas",
+   "n303_tambor_de_carnaval"
   ],
   "luces": [
    "n24_farol_de_neon_gato_lunar n24_farol_de_jardin_con_enredadera n24_lampara_planetario_de_cristal n246_farol_de_luciernagas_ancestral",
@@ -61,7 +67,8 @@
    "n25_veladora_de_la_luna n25_linterna_valiente n25_lampara_casa_barquillo n25_candelabro_de_paletas n25_farol_del_guardian n25_lampara_raspado",
    "n25_lampara_de_estalactita n25_vela_de_cuarzo n25_guirnalda_de_faroles n25_farolillo_pez_linterna n25_casita_de_concha n25_lampara_pez_globo",
    "n25_candelabro_de_coral",
-   "n301_farolito_de_fiesta"
+   "n301_farolito_de_fiesta",
+   "n303_farol_de_la_fortuna n303_brote_de_brasas n303_ofrenda_de_la_luz n303_luna_de_los_faroles"
   ],
   "armas": [
    "m24_yunque_de_hierro n25_orbe_de_la_forja"
@@ -93,13 +100,15 @@
    "n246_huevo_del_ave_del_alba m24_joyero_tallado n25_joyero_castillo_de_azucar",
    "n25_tocado_de_cempasuchil n25_aretes_de_calaverita n25_collar_de_ositos n25_tiara_de_crema n25_corona_de_gelatina n25_laurel_de_campeon",
    "n25_copa_de_la_fama n25_broche_de_tuerca n25_colgante_linterna n25_tocado_de_estrellas n25_collar_de_las_mareas n25_tiara_de_coral",
-   "n301_copo_de_fiesta"
+   "n301_copo_de_fiesta",
+   "n303_escarapela_de_cempasuchil"
   ],
   "artesania": [
    "n25_gargola_guardiana n25_marco_de_ofrenda n25_trajinera_florida n25_arbol_de_la_vida n25_gran_ofrenda n25_cuadro_de_arena n25_repisa_jonica n25_barco_en_botella",
    "n25_papel_picado_calaveritas n25_alebrije_mini_mitpet n25_alfombra_de_petalos n25_anfora_del_huerto n25_maceta_mecanica n25_mini_caldera",
    "n25_brazo_mecanico n25_ventilador_de_engranes",
-   "n301_flor_de_papel"
+   "n301_flor_de_papel",
+   "n303_quiosco_de_la_plaza n303_estandarte_del_bosque n303_estandarte_del_sol n303_estandarte_de_la_noche"
   ],
   "coleccion": [
    "n24_fuente_de_agua_fluorescente n24_acuario_de_medusas_de_luz n246_espejo_de_agua_del_gran_arbol n246_holo_acuario_de_peces_de_luz",
@@ -113,7 +122,8 @@
    "n25_busto_de_marmol n25_telar_de_historias n25_armadura_de_heroe n25_coliseo_vivo n25_pecera_del_rio n25_bicicleta_de_pipo n25_llavero_carrusel",
    "n25_alfombra_mapa n25_martillo_de_barnaby n25_cochinito_de_don_oro n25_cama_nido_de_celeste n25_hamaca_de_la_copa n25_puerta_de_las_raices",
    "n25_iglu_para_mitpets n25_chimenea_portatil n25_ventana_de_escarcha n25_palacio_de_hielo n25_vagoneta_cama n25_geoda_gigante n25_maquina_de_suenos",
-   "n25_sillon_anemona n25_vitrina_de_caracoles n25_tortuga_cofre n25_columna_sumergida n25_trono_almeja n25_ballena_de_burbujas n25_palacio_de_coralina"
+   "n25_sillon_anemona n25_vitrina_de_caracoles n25_tortuga_cofre n25_columna_sumergida n25_trono_almeja n25_ballena_de_burbujas n25_palacio_de_coralina",
+   "n303_estrella_de_la_primera_vez"
   ],
   "cocina": [
    "n246_tetera_de_porcelana_de_petalos n246_tostadora_mecanica_de_galletas n246_balanza_de_especias_de_laton n246_sopera_de_calabaza_dorada",
@@ -123,13 +133,15 @@
    "m24_fuente_de_chocolate_cascada m24_gelatina_acuario m24_croissant_media_luna_en_campan m24_boveda_de_bombones_de_don_oro n25_taza_gargola",
    "n25_taza_latte_de_misha n25_servicio_de_te n282_cacao",
    "n25_taza_de_chispitas n25_dispensador_de_chispitas n25_batidora_de_nubes n25_fabrica_de_dulces n25_tazon_alpino n25_taza_volcan n25_cuenco_de_sopa",
-   "n301_vainilla n301_chile_seco"
+   "n301_vainilla n301_chile_seco",
+   "n303_olla_de_miel_silvestre n303_casita_de_jengibre n303_taza_de_chocolate n303_pastel_de_la_gran_merienda"
   ],
   "arte": [
    "n25_boina_de_pincelito"
   ],
   "costura": [
-   "n25_cinturon_de_herramientas"
+   "n25_cinturon_de_herramientas",
+   "n303_casita_de_tela n303_puesto_de_costura n303_corazon_alfiletero n303_bastidor_del_gran_arbol"
   ]
  },
  "reglas": [

@@ -131,9 +131,9 @@ const losDiez = () =>
 const TAMANOS_DEL_CARTEL = '(max-width:700px) 124px, 236px'; /* los de copa/en-todas.css */
 const enAnchos = tipo => [480, 960].map(ancho => `img/duelo/cartel-${ancho}.${tipo} ${ancho}w`).join(', ');
 
-/* El cartel no trae letras: el listón de abajo viene liso y aquí se escribe lo que dice. */
+/* El cartel no trae letras: su listón de madera viene liso y aquí se escribe el nombre de la Copa. */
 const elCartel = () =>
-  `<a class="copa-cartel" href="estadio.html" aria-label="Cartel de la Copa: entrar al Estadio"><picture><source type="image/avif" srcset="${enAnchos('avif')}" sizes="${TAMANOS_DEL_CARTEL}"><img src="img/duelo/cartel-480.webp" srcset="${enAnchos('webp')}" sizes="${TAMANOS_DEL_CARTEL}" width="480" height="640" alt="" decoding="async"></picture><span aria-hidden="true"><b>Copa del Gran Árbol</b><i>Cada tesoro cuenta</i></span></a>`;
+  `<a class="copa-cartel" href="estadio.html" aria-label="Cartel de la Copa: entrar al Estadio"><picture><source type="image/avif" srcset="${enAnchos('avif')}" sizes="${TAMANOS_DEL_CARTEL}"><img src="img/duelo/cartel-480.webp" srcset="${enAnchos('webp')}" sizes="${TAMANOS_DEL_CARTEL}" width="480" height="640" alt="" decoding="async"></picture><b aria-hidden="true">Copa del Gran Árbol</b></a>`;
 
 /* El anuncio grande: en la portada y en la sala del Duelo (`donde`). */
 export function anuncioDeLaCopa(donde) {

@@ -4,7 +4,7 @@ import numpy as np
 import sorpresas  # noqa: F401 (registra el moño)
 import tesoros_de_fiesta  # noqa: F401 (registra merengue, porcelana, menta y cielo)
 from adornos import monyo
-from dulceria import baston, cereza, chispitas, crema, dona, gomita, horneado, osito, riega
+from dulceria import baston, cereza, chispitas, crema, gomita, horneado, osito, riega
 from lamina import TAU, Lamina, curva, elipse, gira, plano
 from naturaleza import Hoja, hoja
 from orfebre import estrella, perla
@@ -32,32 +32,6 @@ def gorro(px=1024):
         L.pon(L.mancha(elipse(c[0] - 6, c[1] - 7, 6, 4.4, -30)), '#ffffff', .9)
         for s in (-1, 1):
             L.forma(np.array([c + [s * 20, 0], c + [s * 38, -13], c + [s * 35, 0], c + [s * 38, 13]]), 'azucar', tinta=2.8, sombra=None, dentro=z)
-    return L.encuadra()
-
-
-def taza(px=1024):
-    """Taza blanca cubierta de chispitas, con asa de bastón de caramelo."""
-    L = Lamina(1024, 1024, px, semilla=132)
-    cx, k = 440, .24
-    L.forma(elipse(cx + 10, 878, 340, 72), 'porcelana', vol=(0, -.5, .85), tinta=6, sombra=(0, 14, 14, .4))
-    L.forma(elipse(cx + 10, 868, 250, 48), 'porcelana', vol=(0, -.3, .95), tinta=3.4, sombra=None, sube=-.08)
-    baston(L, curva([(690, 440), (800, 404), (880, 460), (892, 580), (842, 690), (740, 742), (668, 738)], n=16), [62, 62], tinta=5.5, cada=1.7)
-    y0, y1, r0, r1 = 330, 846, 288, 214
-    lado = [(1.0, 0), (.99, .30), (.96, .60), (.90, .84), (.76, 1.0)]
-    der = curva([(cx + r0 * a, y0 + (y1 - y0) * b) for a, b in lado], n=12)
-    izq = np.stack([2 * cx - der[::-1, 0], der[::-1, 1]], 1)
-    base = curva([der[-1], (cx + r1 * .5, y1 + 34), (cx, y1 + 42), (cx - r1 * .5, y1 + 34), izq[0]], n=9)
-    cuerpo = np.concatenate([der, base[1:-1], izq])
-    z = L.forma(cuerpo, 'porcelana', tinta=6.5, sombra=(0, 14, 12, .45), filo=(9, .12, .14))
-    chispitas(L, z, [q for q in riega(170, cx, 600, 300, 290, 4, 1.0) if q[1] > 392 + 62 * np.sqrt(max(0, 1 - ((q[0] - cx) / 288)**2))], 38, 3)
-    L.forma(elipse(cx, y0, r0, r0 * k), 'porcelana', vol=(0, -.4, .9), tinta=6, sombra=None)
-    dentro = L.forma(elipse(cx, y0 + 4, r0 - 24, (r0 - 24) * k), 'porcelana', vol=(0, .6, .8), tinta=4, sombra=None, sube=-.18)
-    L.forma(elipse(cx, y0 + 22, r0 - 40, (r0 - 40) * k), 'betun-rosa', vol=(0, -.4, .9), tinta=3.4, sombra=None, dentro=dentro)
-    cima = crema(L, cx - 6, y0 + 26, 184, 190, vueltas=3, tinta=5, punta=False)                 # chocolate rosa con crema y su cereza
-    chispitas(L, None, [(cx - 120, 296), (cx - 62, 246), (cx + 40, 250), (cx + 104, 290), (cx - 26, 190), (cx + 20, 312), (cx - 80, 322)], 28, 8)
-    cereza(L, *(cima + [0, -30]), 46, (.6, -1.35))
-    for s in (-1, 1):
-        L.tinta(np.stack([cx + s * np.linspace(.86, .80, 12) * r0, np.linspace(430, 690, 12)], 1), 22 if s < 0 else 10, '#ffffff', dentro=z, opaco=.7, vivo=0, punta=(.2, .4))
     return L.encuadra()
 
 
@@ -93,25 +67,6 @@ def paleta(px=1024):
         u = np.radians(np.linspace(a0, a1, 24))
         L.tinta(np.stack([cx + R * q * np.cos(u), cy + R * q * np.sin(u)], 1), w, '#ffffff', dentro=z, opaco=.75, vivo=0, punta=(.25, .3))
     monyo(L, (512, 722), 1.75, 'lila', tinta=5)
-    return L.encuadra()
-
-
-def lentes(px=1024):
-    """Lentes con marco de dona glaseada y puente de bastón."""
-    L = Lamina(1024, 1024, px, semilla=134)
-    for s in (-1, 1):                                                                     # patitas que se van hacia atrás
-        baston(L, curva([(512 + s * 430, 470), (512 + s * 476, 426), (512 + s * 470, 350), (512 + s * 430, 300)], n=10), [36, 32, 26, 22], tinta=4.6, cada=1.7)
-    for s in (-1, 1):
-        c = np.array([512 + s * 240, 530])
-        mica = L.mancha(elipse(*c, 128, 128))
-        L.pon(mica, '#ffd6ea', .58)
-        for d, w in ((-34, 30), (18, 14)):
-            L.tinta(np.array([c + [d + 62, -96], c + [d - 62, 96]]), w, '#ffffff', dentro=mica, opaco=.55, vivo=0, punta=(.1, .1))
-    baston(L, curva([(416, 500), (462, 444), (512, 428), (562, 444), (608, 500)], n=12), [44, 40, 44], tinta=5, cada=1.7)
-    for s in (-1, 1):
-        dona(L, 512 + s * 240, 530, 224, 118, 'betun-rosa', tinta=6, semilla=5 + s, n=54, largo=30)
-    L.forma(curva(np.array([(0, 26), (-29, -3), (-18, -26), (0, -13), (18, -26), (29, -3)]) + [512, 392], True, 8, picos=(0, 3)), 'corazon', tinta=4, sombra=(0, 5, 4, .4))
-    L.pon(L.mancha(elipse(501, 380, 6, 4, -30)), '#ffffff', .9)
     return L.encuadra()
 
 

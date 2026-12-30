@@ -2,6 +2,7 @@
 
 Un tema viste todo el portal: estandarte, marco, listones y botones. Los dibujó JROV en maquetas de 2720×1530.
 Los estrenó la v23.0; desde la **v27.7** Mitopía abre con **Bosque dorado** y ya no existe el tema «Principal» de antes.
+La **v30.3** sumó cuatro que JROV dibujó pieza por pieza: **Retazos**, **Noche de cine**, **Maquinitas** y **Cielo de globos**.
 
 ## Dónde vive cada cosa
 
@@ -10,6 +11,8 @@ Los estrenó la v23.0; desde la **v27.7** Mitopía abre con **Bosque dorado** y 
 | La lista de temas, cuál es el principal y cuál le toca a cada quien (`window.MITOPIA_TEMAS`) | `recursos/temas.pref.js` → bloque `temas` de `pref.js`, que corre antes de pintar la página |
 | Los colores de cada tema | `pieles.css`, en `html[data-piel=<clave>]` con variables `--p-*` |
 | Los dibujos | `img/pieles/<clave>-1320` y `-2640` (computadora), `-m800` y `-m1200` (celular), `vista-<clave>` y `-2x` (selector) |
+| Los temas de piezas (`PIEZAS` en `temas.pref.js`) | sus colores para «Alto contraste», en `recursos/piezas.pieles.css`; todo lo demás, en `../ilustrador/` (paso `temas`) |
+| La escena que se ve al elegir uno de piezas | `../portal/src/marco/estreno.js`; se toca para quitarla y con «Menos movimiento» no sale |
 | El selector, la barra de arriba y el menú lateral | módulo de temas de `portal.js` (`window.MITOPIA_PIEL`) |
 | El tema para todos | Centro de mando → Avisos y premios (`mando-nube.js`) y `herramientas/tema/LEEME.md` |
 
@@ -41,6 +44,9 @@ con *sus* archivos del sitio donde choquen y volver a correr los dos.
 4. **Servidor.** Solo si JROV va a poderlo poner para todos: sumar la clave en `mitopia_es_tema()`, en `adm_tema()` y en
    la condición de la tabla `tema_global`. El servidor todavía acepta la clave `principal`, que ya nada manda; si llegara,
    se pinta el principal. Esa clave se puede quitar en ese mismo SQL.
+
+Ese es el camino de un tema de maqueta. Uno de piezas (marcos, botones, letreros y escenas en hojas sueltas) sigue el de
+`../ilustrador/LEEME.md`, «Un tema pieza por pieza», y aquí solo suma su renglón en `LISTA`, su clave en `PIEZAS` y sus colores.
 
 ## Pruebas
 

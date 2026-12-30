@@ -1,6 +1,7 @@
 /* Los temas del portal (ilustraciones de JROV): cuáles hay, con cuál abre Mitopía y cuál le toca a esta persona.
    Es la única lista: de aquí la toman el selector (portal.js) y el Centro de mando (mando-nube.js). Cada tema tiene sus
-   colores en pieles.css, dentro de html[data-piel=<clave>], y sus dibujos en img/pieles/.
+   colores en pieles.css, dentro de html[data-piel=<clave>], y sus dibujos en img/pieles/. Los de PIEZAS cambian además el
+   fondo, los marcos, los botones y la letra: traen su propia hoja, piel-<clave>.css, que solo se baja con el tema puesto.
    Va en pref.js porque se decide antes de que la página se pinte. Fuente: herramientas/pieles/recursos/temas.pref.js */
 (function () {
   var PRINCIPAL = "bosque";                    /* el que ve quien no ha elegido ninguno */
@@ -13,8 +14,13 @@
     ["nevada", "Navidad nevada", "Nieve, luces y listones rojos"],
     ["nochebuena", "Nochebuena", "Noche azul, faroles y muérdago"],
     ["jengibre", "Casita de jengibre", "Galleta, glaseado y bastones"],
+    ["retazos", "Retazos", "Mezclilla, botones y puntadas"],
+    ["cine", "Noche de cine", "Focos, terciopelo y palomitas"],
+    ["maquinitas", "Maquinitas", "Neón, fichas y palancas"],
+    ["globos", "Cielo de globos", "Mimbre, nubes y moños"],
     ["clasico", "Clásico", "El portal de antes de que hubiera temas"]
   ];
+  var PIEZAS = ["retazos", "cine", "maquinitas", "globos"];     /* herramientas/ilustrador, paso «temas» */
 
   function guardado(clave) {
     try { return JSON.parse(localStorage.getItem(clave) || "null") || {}; } catch (e) { return {}; }
@@ -63,7 +69,32 @@
     }
   };
 
-  var raiz = document.documentElement;
-  raiz.setAttribute("data-piel", TEMAS.dibujo(TEMAS.puesto()));
-  if (guardado("mitopia_pref").pielFondo === "tema") raiz.className += " piel-fondo";
+  TEMAS.dePiezas = function (clave) { return PIEZAS.indexOf(clave) >= 0; };
+  /* La hoja de un tema de piezas. Mientras la página se está leyendo se escribe en su lugar, para que nada se pinte antes
+     de tenerla; si el tema cambia después, se agrega y se espera a que llegue. */
+  function trae(clave, listo) {
+    var direccion = "piel-" + clave + ".css", hoja = document.getElementById("css-" + clave);
+    if (hoja) return listo();
+    if (document.readyState === "loading" && document.currentScript) {
+      document.write('<link rel="stylesheet" id="css-' + clave + '" href="' + direccion + '">');
+      return listo();
+    }
+    hoja = document.createElement("link");
+    hoja.rel = "stylesheet"; hoja.id = "css-" + clave; hoja.href = direccion;
+    hoja.onload = hoja.onerror = listo;
+    document.head.appendChild(hoja);
+  }
+  /* pone el tema que toca; «listo» avisa cuando ya se ve */
+  TEMAS.viste = function (listo) {
+    var raiz = document.documentElement, clave = TEMAS.dibujo(TEMAS.puesto()), dePiezas = TEMAS.dePiezas(clave);
+    function pon() {
+      raiz.setAttribute("data-piel", clave);
+      raiz.classList.toggle("piezas", dePiezas);
+      raiz.classList.toggle("piel-evento", !!TEMAS.evento());
+      raiz.classList.toggle("piel-fondo", guardado("mitopia_pref").pielFondo === "tema");
+      if (listo) listo(clave);
+    }
+    if (dePiezas) trae(clave, pon); else pon();
+  };
+  TEMAS.viste();
 })();

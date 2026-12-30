@@ -3405,9 +3405,7 @@ form.fila.centro{margin-bottom:14px}
 .copa-cartel{grid-column:3;grid-row:1/4;align-self:start;position:relative;display:block;container-type:inline-size;border-radius:14px;overflow:hidden;box-shadow:0 0 0 3px #f2b632,0 8px 18px #0007;text-decoration:none;transition:transform .15s}
 .copa-cartel:hover{transform:translateY(-3px) rotate(.6deg)}
 .copa-cartel img{display:block;width:100%;height:auto}
-.copa-cartel span{position:absolute;inset:71.5% 7% 11.5%;display:grid;align-content:center;justify-items:center;gap:1cqw;color:#fff6dc;text-align:center;text-shadow:0 2px 0 #0b3a2a}
-.copa-cartel b{color:#ffe58a;font:700 8.4cqw/1.05 var(--red)}
-.copa-cartel i{font:600 5.4cqw/1.1 var(--red)}
+.copa-cartel b{position:absolute;inset:78% 10% 13.2%;display:grid;place-items:center;color:#fff1c4;font:700 7.6cqw/1 var(--red);white-space:nowrap;text-shadow:0 .1em 0 #4a2a12,0 0 .3em #4a2a12}
 .copa-diez{grid-column:1/3;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0}
 .copa-diez a{display:block;border-radius:50%}
 .copa-diez img{display:block;width:52px;height:52px;border:3px solid #f2b632;border-radius:50%;background:#fff6dc;transition:transform .15s}
@@ -3473,10 +3471,10 @@ html.noche .hz237 li.no img{filter:brightness(0) invert(1);opacity:.24}
 .viajeros-hoy img{flex:none;width:88px;height:88px;object-fit:contain;object-position:50% 100%}
 .viajeros-hoy div{display:grid;gap:2px;justify-items:start}
 
-/* Los letreros de las fiestas, con el nombre en su placa. */
-.letrero-fiesta{position:relative;container-type:inline-size;width:min(100%,520px);margin:0 auto 10px!important}
-.letrero-fiesta img{display:block;width:100%;height:auto}
-.letrero-fiesta b{position:absolute;inset:33.5% 31%;display:grid;place-items:center;font:700 5.2cqi/1.02 var(--red);color:#5a2d12;text-align:center;text-wrap:balance}
+/* Las fiestas: el emblema de cada una y, debajo, su nombre. */
+.letrero-fiesta{display:grid;justify-items:center;gap:4px;margin:0 auto 8px!important;text-align:center}
+.letrero-fiesta img{width:min(100%,190px);height:auto;aspect-ratio:1;object-fit:contain}
+.letrero-fiesta b{font:700 var(--t3)/1.15 var(--red)}
 .cal240 li{text-align:center}
 html.noche .hoy240 .fiesta240{background:linear-gradient(90deg,#4a2342,transparent)}
 
@@ -3504,12 +3502,12 @@ html.noche .hoy240 .fiesta240{background:linear-gradient(90deg,#4a2342,transpare
 .etapas b img{width:40px;height:40px;object-fit:contain}
 
 /* Las estatuas, en el pedestal de su nivel. */
-.est-base{width:160px;aspect-ratio:1;margin:0 auto;background:url(img/premios/pedestal-bronce.webp) center/contain no-repeat}
+.est-base{width:150px;height:200px;margin:0 auto;background:url(img/premios/pedestal-bronce.webp) top/contain no-repeat}
 .t-plata .est-base{background-image:url(img/premios/pedestal-plata.webp)}
 .t-oro .est-base{background-image:url(img/premios/pedestal-oro.webp)}
 .t-diamante .est-base{background-image:url(img/premios/pedestal-diamante.webp)}
 .est-fig{margin-bottom:-26px}
-.est241 .est-base{width:120px}
+.est241 .est-base{width:120px;height:156px}
 .est241 .est-fig{margin-bottom:-20px}
 .ests241{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 
@@ -3519,16 +3517,14 @@ html.noche .hoy240 .fiesta240{background:linear-gradient(90deg,#4a2342,transpare
 .titulo-cinta.cinta-guardian{border-image-source:url(img/titulos/guardian.webp);color:#5a3a06}
 .titulo-cinta.cinta-coleccionista{border-image-source:url(img/titulos/coleccionista.webp);color:#35206b}
 
-/* El podio del Salón: cada quien en su escalón, con su copa. */
-.podio{container-type:inline-size;display:grid;grid-template-columns:repeat(3,1fr);align-items:end;width:min(100%,600px);margin:0 auto 24px;background:url(img/premios/podio.webp) bottom/100% auto no-repeat}
-.podio div{grid-row:1;position:relative;display:grid;width:auto;justify-items:center;gap:2px;min-width:0;padding:0 4px;font:600 var(--t3)/1.2 var(--red);text-align:center;overflow-wrap:anywhere}
-.podio .p1{grid-column:2;padding-bottom:42cqi}
-.podio .p2{grid-column:1;padding-bottom:28.5cqi}
-.podio .p3{grid-column:3;padding-bottom:21.5cqi}
+/* El podio del Salón: cada quien encima de su escalón, con su copa. El dibujo está en perspectiva: las columnas y el pie de cada
+   una salen de dónde queda su tablado, en partes del ancho. */
+.podio{container-type:inline-size;display:grid;grid-template-columns:6.5% 29% 28% 6% 28.5%;align-items:end;width:min(100%,600px);margin:0 auto 24px;background:url(img/premios/podio.webp) bottom/100% auto no-repeat}
+.podio div{grid-row:1;display:grid;width:auto;justify-items:center;gap:2px;min-width:0;padding:0 2px;font:600 var(--t3)/1.2 var(--red);text-align:center;overflow-wrap:anywhere}
+.podio .p1{grid-column:3;padding-bottom:44.5cqi}
+.podio .p2{grid-column:2;padding-bottom:36.5cqi}
+.podio .p3{grid-column:5;padding-bottom:26.5cqi}
 .podio img{order:3;width:min(15cqi,88px);height:auto}
-.podio i{position:absolute;inset:auto 0 9.6cqi;font:700 6cqi/1 var(--red);color:#5a2d12}
-.podio .p1 i{bottom:15.6cqi;font-size:8cqi}
-.podio .p3 i{bottom:6.8cqi;font-size:5cqi}
 
 /* El torneo: copas, listón y la corona de quien va ganando. */
 .con-copa{display:inline-flex;align-items:center;gap:4px}
@@ -3547,16 +3543,24 @@ html.noche .hoy240 .fiesta240{background:linear-gradient(90deg,#4a2342,transpare
 .mapa-tesoro div{display:grid}
 .mapa-tesoro img{grid-area:1/1;width:100%;height:auto;filter:drop-shadow(0 4px 5px #0003)}
 
+/* El talento de cada especie es un medallón: se ve a un tamaño en que se distingue qué trae. */
+.tal-chip .tal-ico{width:30px;height:30px}
+
 /* Las expediciones: qué tan lejos van y, mientras viajan, dónde andan. */
 .viajes-tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:640px;margin:14px auto;padding:0;list-style:none;text-align:center}
 .viajes-tipos li{display:grid;justify-items:center;align-content:start;gap:2px;font:600 var(--t3)/1.2 var(--red)}
-.viajes-tipos img{width:min(88px,100%);height:auto}
+.viajes-tipos img{width:min(120px,100%);height:auto}
 .viajes-tipos small{font:500 var(--t2)/1.35 var(--sans)}
 .exp-lejos{position:relative;flex:0 0 280px}
 .exp-lejos picture img{display:block;width:100%;height:auto;border-radius:12px}
 .exp-lejos>span{position:absolute;width:31%;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 3px #0005)}
 .exp-lejos>span>*{display:block;width:100%!important;height:auto!important}
 .exp237 p img{vertical-align:middle;margin:-4px 8px -4px 0}
+/* El retrato de quien firma la noticia no siempre es cuadrado (Kipo, Rulito…): cabe entero, sin estirarse. */
+.noticia-cab>img{object-fit:contain}
+
+/* Los pedestales son más altos que anchos: en la lista de premios de la Gran Colección se ven completos. */
+.cp240 li>img{object-fit:contain}
 
 @media (max-width:620px){
   .vin237{grid-template-columns:repeat(3,1fr)}

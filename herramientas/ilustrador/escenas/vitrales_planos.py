@@ -27,13 +27,6 @@ def en_piso(x, y):
     return (np.asarray(x, float) - FUGA[0]) * fondo / FOCO, fondo
 
 
-def al_dibujo():
-    """Matriz que lleva un punto de la lámina del piso (en sus píxeles) a su lugar en el dibujo."""
-    x0, _, _, f1 = PISO
-    a_metros = np.array([[1 / POR_METRO, 0, x0], [0, -1 / POR_METRO, f1], [0, 0, 1]])
-    return np.array([[FOCO, FUGA[0], 0], [0, FUGA[1], FOCO * OJO], [0, 1, 0]]) @ a_metros
-
-
 def lajas(semilla=5):
     """Piso de piedras irregulares visto desde arriba, con sus juntas hondas."""
     az = np.random.default_rng(semilla)

@@ -1,7 +1,6 @@
-"""Deja en grande y sin fondo los dibujos de JROV de los que parte una receta: personajes de su hoja u objetos sueltos.
+"""Deja en grande y sin fondo los dibujos de JROV de los que parte una receta: personajes de su hoja y criaturas de sus fichas.
 
     <python con estudio/requirements.txt> herramientas/ilustrador/originales.py --hoja <la hoja> --modelos <carpeta> --arte <carpeta> [personaje…]
-    <python con estudio/requirements.txt> herramientas/ilustrador/originales.py --objetos <carpeta> --modelos <carpeta> --arte <carpeta> [objeto…]
     <python con estudio/requirements.txt> herramientas/ilustrador/originales.py --fichas <carpeta> --modelos <carpeta> --arte <carpeta> [especie…]
 
 Quedan en ``<arte>/originales/<clave>.png`` y de ahí los toma ``pinta.py``. ``datos/personajes.json`` dice dónde está cada uno en la hoja, y
@@ -18,16 +17,6 @@ RETRATOS = os.path.join(AQUI, '..', '..', 'img', 'personajes', 'r-%s.webp')
 ESPECIES = os.path.join(AQUI, '..', '..', 'img', 'especies', '%s.webp')
 IZQUIERDA, ARRIBA, ANCHO, ALTO = 112, 104, 224, 200      # el pedazo de la hoja que toca a cada quien, desde su centro
 A_LA_VEZ = 4
-
-
-def _objetos(opciones, carpeta) -> None:
-    """Un objeto ya viene sin fondo: solo se amplía."""
-    import cv2
-    from ampliar import amplia_suelto
-    for clave in opciones.claves or sorted(archivo.removesuffix('.webp') for archivo in os.listdir(opciones.objetos) if archivo.endswith('.webp')):
-        chico = cv2.imread(os.path.join(opciones.objetos, clave + '.webp'), cv2.IMREAD_UNCHANGED)
-        cv2.imwrite(os.path.join(carpeta, clave + '.png'), amplia_suelto(chico, opciones.modelos))
-        print('listo:', clave, flush=True)
 
 
 def _criatura(clave, senas, fichas, modelos, salida) -> None:
@@ -69,7 +58,6 @@ def main() -> None:
     argumentos.add_argument('claves', nargs='*', help='cuáles (por omisión, todos)')
     de = argumentos.add_mutually_exclusive_group(required=True)
     de.add_argument('--hoja', help='la hoja con los 41 personajes, de 2720 puntos de ancho')
-    de.add_argument('--objetos', help='carpeta con los objetos sueltos, en webp sin fondo')
     de.add_argument('--fichas', help='carpeta con las fichas de cada especie, en jpeg')
     de.add_argument('--tal-cual', help='la carpeta de JROV, para los dibujos que se usan enteros')
     argumentos.add_argument('--modelos', help='carpeta con los modelos de Real-ESRGAN para ncnn (los de «--tal-cual» no la piden)')
@@ -89,8 +77,6 @@ def main() -> None:
         return _tal_cual(opciones, carpeta)
     if opciones.fichas:
         return _fichas(opciones, carpeta)
-    if opciones.objetos:
-        return _objetos(opciones, carpeta)
     hoja = cv2.imread(opciones.hoja)
     pedidos = opciones.claves or list(personajes)
 

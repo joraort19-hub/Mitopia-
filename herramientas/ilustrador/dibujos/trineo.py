@@ -102,24 +102,6 @@ def _monticulo(L, x, y, ancho, alto):
     return L.forma(curva(q, True, 12), 'nieve-noche', tinta=5, sombra=None, filo=(6, .12, .12))
 
 
-def pino_solo(px=1024):
-    """Alto y solo."""
-    L = Lamina(1024, 1536, px, semilla=91)
-    _pino(L, 512, 1440, 1370, 5, 6, .30)
-    _monticulo(L, 512, 1452, 190, 38)
-    return L
-
-
-def pinos_juntos(px=1024):
-    """En pareja: uno ancho y su compañero, medio escondido."""
-    L = Lamina(1024, 1536, px, semilla=92)
-    _pino(L, 716, 1396, 960, 8, 5, .25, 2)
-    _monticulo(L, 730, 1412, 150, 30)
-    _pino(L, 420, 1440, 1220, 12, 6, .27)
-    _monticulo(L, 470, 1452, 250, 40)
-    return L
-
-
 def pino_joven(px=1024):
     """Joven y bajito, muy cargado de nieve."""
     L = Lamina(1024, 1536, px, semilla=93)

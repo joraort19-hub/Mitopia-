@@ -1,0 +1,26 @@
+/* Los temas pintados pieza por pieza. Sus dibujos y su montaje van aparte, en piel-<clave>.css (herramientas/ilustrador). Aquí queda lo que
+   hace falta aunque esa hoja no esté o no se use: los colores de cada tema, que son los que se ven con «Alto contraste», y la escena con la
+   que se estrena un tema al elegirlo. Fuente: herramientas/pieles/recursos/piezas.pieles.css */
+html[data-piel=retazos]{--p-ban:none;--p-ban2:none;--p-banm:none;--p-banm2:none;--p-r:6;
+ --p-barra:linear-gradient(#4a6ea3,#3a5886);--p-barra-t:#fff;--p-barra-l:#e3a93f;--p-fondo:#fffaf1;--p-panel:#f6ead6;--p-marco:#8fb996;--p-marco2:#3f5f8f;
+ --p-b1:#fffdf8;--p-b2:#f1e2c8;--p-bb:#3f5f8f;--p-bt:#34527e;--p-cinta:linear-gradient(#4a6ea3,#3f5f8f);--p-cinta-t:#fff;--p-pie:linear-gradient(#4a6ea3,#3a5886);--p-pie-t:#fff;--p-af:#fbe3e0}
+html[data-piel=cine]{--p-ban:url(img/temas/cine/estandarte.webp);--p-ban2:url(img/temas/cine/estandarte-2x.webp);--p-banm:url(img/temas/cine/estandarte-de-celular.webp);--p-banm2:url(img/temas/cine/estandarte-de-celular-2x.webp);--p-r:4;
+ --p-barra:linear-gradient(#8e1f24,#6b141a);--p-barra-t:#ffe9bf;--p-barra-l:#d9a441;--p-fondo:#fff6e2;--p-panel:#f7e6c4;--p-marco:#d9a441;--p-marco2:#7d1a22;
+ --p-b1:#9c2630;--p-b2:#751820;--p-bb:#d9a441;--p-bt:#ffe9bf;--p-cinta:linear-gradient(#9c2630,#751820);--p-cinta-t:#ffe9bf;--p-pie:linear-gradient(#7d1a22,#55101a);--p-pie-t:#ffe9bf;--p-af:#fdeed0}
+html[data-piel=maquinitas]{--p-ban:url(img/temas/maquinitas/estandarte.webp);--p-ban2:url(img/temas/maquinitas/estandarte-2x.webp);--p-banm:url(img/temas/maquinitas/estandarte-de-celular.webp);--p-banm2:url(img/temas/maquinitas/estandarte-de-celular-2x.webp);--p-r:4;
+ --p-barra:linear-gradient(#43277f,#2a1657);--p-barra-t:#d9f7ff;--p-barra-l:#59d6f2;--p-fondo:#f4eefe;--p-panel:#e7dafa;--p-marco:#59d6f2;--p-marco2:#43277f;
+ --p-b1:#4d2f92;--p-b2:#331b69;--p-bb:#59d6f2;--p-bt:#d9f7ff;--p-cinta:linear-gradient(#4d2f92,#331b69);--p-cinta-t:#ffd1f5;--p-pie:linear-gradient(#35206a,#1f1045);--p-pie-t:#d9f7ff;--p-af:#f0e3fd}
+html[data-piel=globos]{--p-ban:url(img/temas/globos/estandarte.webp);--p-ban2:url(img/temas/globos/estandarte-2x.webp);--p-banm:url(img/temas/globos/estandarte-de-celular.webp);--p-banm2:url(img/temas/globos/estandarte-de-celular-2x.webp);--p-r:4;
+ --p-barra:linear-gradient(#fdf3e4,#f6dfc2);--p-barra-t:#5a3a22;--p-barra-l:#c98d55;--p-fondo:#f3faff;--p-panel:#e2f1fb;--p-marco:#eebfb6;--p-marco2:#a86f3d;
+ --p-b1:#fffefb;--p-b2:#dff0fb;--p-bb:#c98d55;--p-bt:#5a3a22;--p-cinta:linear-gradient(#cfe8f7,#b7dbf1);--p-cinta-t:#2f4468;--p-pie:linear-gradient(#f6dfc2,#e9c79d);--p-pie-t:#5a3a22;--p-af:#fdeeea}
+
+.estreno-tema{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;align-content:center;gap:0;padding:16px;background:#120c20e8;cursor:pointer;transition:opacity .35s}
+.estreno-tema img{max-width:min(1040px,100%);max-height:min(74vh,585px);border-radius:18px;box-shadow:0 18px 50px #000a;animation:llega-tema .45s cubic-bezier(.2,.9,.3,1.2)}
+.estreno-tema b{display:grid;place-items:center;width:min(480px,86vw);aspect-ratio:1600/295;margin-top:-34px;padding-bottom:12px;box-sizing:border-box;background:var(--liston) center/100% 100% no-repeat;color:var(--letra);font:700 clamp(1.1rem,4.6vw,1.7rem)/1 var(--t-letra,var(--red));animation:llega-tema .45s .12s cubic-bezier(.2,.9,.3,1.2) backwards}
+.estreno-tema.se-va{opacity:0}
+@keyframes llega-tema{from{transform:translateY(18px) scale(.94);opacity:0}}
+.piel-modal .op input{flex:none}
+/* las miniaturas de los temas en una noticia */
+.vistas-de-temas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.vistas-de-temas a{display:grid;gap:4px;text-align:center}
+.vistas-de-temas img{width:100%;height:auto;border-radius:10px;box-shadow:0 2px 6px #0003}

@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 
 import vitrales_planos as planos
-from acabado import abre, brilla, cerdas, color, guarda, linea, nitido, pincel, tinta
+from acabado import abre, cerdas, color, guarda, linea, nitido, pincel, tinta
 
 base, original, salida = sys.argv[1:4]
 img, alfa, normal, hondo, indice = abre(base)

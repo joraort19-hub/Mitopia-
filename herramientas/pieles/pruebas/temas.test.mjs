@@ -15,11 +15,33 @@ function abre({ eligio, paraTodos, fecha = EN_VERANO, guardado = {}, fondo } = {
     constructor(...partes) { super(...(partes.length ? partes : [ahora])); }
     static now() { return ahora; }
   }
-  const raiz = { className: 'dia', atributos: {}, setAttribute(nombre, valor) { this.atributos[nombre] = valor; } };
-  const contexto = { localStorage: { getItem: (clave) => memoria[clave] ?? null }, document: { documentElement: raiz }, Date: Reloj };
+  const clases = new Set(['dia']), hojas = [];
+  const raiz = {
+    atributos: {},
+    setAttribute(nombre, valor) { this.atributos[nombre] = valor; },
+    classList: { toggle: (clase, va) => (va ? clases.add(clase) : clases.delete(clase)) },
+  };
+  /* al abrir, la hoja de un tema de piezas se escribe en la página que se está leyendo; después, se agrega */
+  const documento = {
+    documentElement: raiz,
+    readyState: 'loading',
+    currentScript: {},
+    write: (texto) => hojas.push(/href="([^"]+)"/.exec(texto)[1]),
+    getElementById: () => null,
+    createElement: () => ({}),
+    head: { appendChild: (hoja) => hojas.push(hoja) },
+  };
+  const contexto = { localStorage: { getItem: (clave) => memoria[clave] ?? null }, document: documento, Date: Reloj };
   contexto.window = contexto;
   vm.runInNewContext(CODIGO, contexto);
-  return { pintado: raiz.atributos['data-piel'], clase: raiz.className, temas: contexto.MITOPIA_TEMAS };
+  return {
+    get pintado() { return raiz.atributos['data-piel']; },
+    get clase() { return [...clases].join(' '); },
+    elige(clave) { memoria.mitopia_pref = JSON.stringify({ piel: clave }); },
+    temas: contexto.MITOPIA_TEMAS,
+    documento,
+    hojas,
+  };
 }
 
 test('quien no ha elegido ve el principal', () => {
@@ -73,4 +95,24 @@ test('con lo guardado ilegible la página abre con el principal', () => {
 test('el fondo con el color del tema se pone sin quitar las demás clases', () => {
   assert.equal(abre({ fondo: 'tema' }).clase, 'dia piel-fondo');
   assert.equal(abre().clase, 'dia');
+});
+
+test('un tema de piezas trae su propia hoja, y los demás no la piden', () => {
+  const { clase, hojas } = abre({ eligio: 'cine' });
+  assert.deepEqual(hojas, ['piel-cine.css']);
+  assert.equal(clase, 'dia piezas');
+  assert.deepEqual(abre({ eligio: 'real' }).hojas, []);
+});
+
+test('al cambiar a uno de piezas con la página abierta, se espera a que llegue su hoja', () => {
+  const pagina = abre({ eligio: 'real' });
+  pagina.documento.readyState = 'complete';
+  pagina.elige('globos');
+  let aviso;
+  pagina.temas.viste((clave) => { aviso = clave; });
+  assert.equal(pagina.pintado, 'real');
+  assert.equal(pagina.hojas[0].href, 'piel-globos.css');
+  pagina.hojas[0].onload();
+  assert.equal(pagina.pintado, 'globos');
+  assert.equal(aviso, 'globos');
 });

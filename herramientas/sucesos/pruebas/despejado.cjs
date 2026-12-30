@@ -74,13 +74,16 @@ function loQueEstorba(permitido) {
   return { cuantas: ilustraciones.length, males: [...males] };
 }
 
-/** El rincón se acomoda cuando la página deja de moverse y tarda en desvanecerse: lo que sale mal se vuelve a mirar. */
+/** El rincón se acomoda cuando la página deja de moverse y tarda en desvanecerse (con la máquina cargada, más): lo que sale
+    mal se vuelve a mirar hasta que se quita o se acaban las vueltas. */
 async function mide(pagina, permitido) {
-  const SE_ACOMODA = 700;
-  const primera = await pagina.evaluate(loQueEstorba, permitido);
-  if (!primera.males.length) return primera;
-  await pagina.waitForTimeout(SE_ACOMODA);
-  return pagina.evaluate(loQueEstorba, permitido);
+  const SE_ACOMODA = 700, VUELTAS = 5;
+  let visto = await pagina.evaluate(loQueEstorba, permitido);
+  for (let vuelta = 0; visto.males.length && vuelta < VUELTAS; vuelta++) {
+    await pagina.waitForTimeout(SE_ACOMODA);
+    visto = await pagina.evaluate(loQueEstorba, permitido);
+  }
+  return visto;
 }
 
 /** Desliza hasta que la esquina del rincón cae sobre cada ilustración, que es donde lo que flota podría taparla. */

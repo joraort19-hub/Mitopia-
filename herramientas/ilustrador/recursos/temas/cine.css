@@ -1,0 +1,15 @@
+/* ---- los colores de Noche de cine: terciopelo, latón y focos ---- */
+@font-face{font-family:Righteous;src:url(fuentes/righteous-400.woff2) format("woff2");font-weight:400 700;font-display:swap}
+html[data-piel=cine]{
+ --t-letra:Righteous,Fredoka,"Trebuchet MS",sans-serif;
+ --t-tinta:#4a1d16;--t-papel:#fff6e2;--t-hoja:#fffbf0;--t-suave:#f7e6c4;--t-orilla:#7d1a22;--t-orilla2:#d9a441;--t-sobre-orilla:#ffe9bf;--t-acento:#a81e2a;--t-titulo:#7d1a22;--t-fondo:#0f2540;--t-de-noche:brightness(.6);
+ --t-si:#fff;--t-ir:#fff;--t-mimar:#fff;--t-no:#4d463c;--t-opcion:#5a2a1a;--t-lugar:#4a2606;--t-si-sombra:0 1px 2px #0009;--t-ir-sombra:0 1px 2px #0009;--t-mimar-sombra:0 1px 2px #5a0008;
+ --t-menu:#ffe9bf;--t-menu1:#4a2606;--t-menu-aire:0 18px 3px 28px;--t-pestana:#5a2a1a;--t-pestana1:#4a2606;--t-arriba:#ffe9bf;--t-arriba1:#4a2606;
+ --t-cinta:#ffe9bf;--t-titulo-aire:.72em 1.7em .84em;--t-cab:#4a2606;--t-cab-aire:4px 60px 8px 62px;
+ --t-barra:#ffe9bf;--t-barra-fondo:linear-gradient(#8e1f24,#6b141a);--t-pie:#ffe9bf;--t-pie-fondo:linear-gradient(#7d1a22,#55101a);--t-abajo1:#ffe9bf;--t-tubo:#e6d3ae;
+ --t-precio:#4a2606;--t-precio-aire:9px 20px 10px;--t-aviso:#ffe9bf;--t-aviso-aire:18px 28px 20px 58px;
+ --t-tarjeta-forma:1592/2208;--t-tarjeta:#4a2606;--t-tarjeta-tinta:#4a1d16;--t-tarjeta-lado:21.5%;--t-tarjeta-nombre:26.5% 27% 64.5%;--t-tarjeta-retrato:36.5% 26% 41%;--t-tarjeta-barras:60%;--t-tarjeta-botones:91% 6% 2%;--t-chicos:#4a2606;--t-chicos-fondo:linear-gradient(#f2cf7c,#c98f2c);
+ --t-logo:#7d1a22;--t-logo-forma:980/484;--t-logo-ancho:20%;--t-logo-donde:-6% 0;--t-logo-aire:.143;--t-logo-ancho-celular:34%}
+html.noche[data-piel=cine]{--t-enlace:#ffcf7a;--t-papel:#2b1519;--t-hoja:#3a1d21;--t-suave:#4a272b;--t-titulo:#ffe2a8;--t-acento:#ffb648}
+html.piezas:not(.contraste)[data-piel=cine] .btn.azul:hover{--boton:var(--b-boton-ir-encendido)}
+html.piezas:not(.contraste)[data-piel=cine] .btn.naranja:hover{--boton:var(--b-boton-lugar-encendido)}

@@ -5,7 +5,8 @@
 2. El portal: el selector y Ajustes usan esa lista en lugar de su propia copia. Quitar «por temporada» deja a la persona
    sin elección (el principal) en vez de elegirle uno.
 3. mando-nube.js: el Centro de mando ofrece los temas de esa misma lista.
-4. pieles.css e img/pieles/: se retiran los colores y los dibujos del tema que sale.
+4. pieles.css e img/pieles/: se retiran los colores y los dibujos del tema que sale. Se suman los colores y el telón de los
+   temas pintados pieza por pieza; lo demás de esos temas lo escribe herramientas/ilustrador (paso «temas»).
 
 Supabase no cambia: el servidor sigue aceptando la clave retirada, pero ya nada la manda, y si llegara, el portal pinta el
 principal.
@@ -50,7 +51,7 @@ _COLORES = re.compile(r'html\[data-piel=%s\]\{[^}]*\}\n' % RETIRADO)
 
 
 def cambia_pieles(texto: str) -> str:
-    return _COLORES.sub('', texto)
+    return parches.pon_bloque(_COLORES.sub('', texto), 'piezas', recurso('piezas.pieles.css'))
 
 
 # ------------------------------------------------------------------------------------------------ img/pieles/

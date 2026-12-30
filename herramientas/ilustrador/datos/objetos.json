@@ -6,8 +6,7 @@
   "sombrerito": "n25_sombrerito_de_mariachi",
   "alebrije": "n25_alebrije_mini_mitpet",
   "botiquin": "n25_botiquin_de_la_botica",
-  "mecedora": "n25_mecedora_de_palma",
-  "alfombra": "n25_alfombra_de_petalos"
+  "mecedora": "n25_mecedora_de_palma"
  },
  "objetos_de_draco": {
   "dragon_nube": "n25_dragon_nube_gigante",
@@ -18,14 +17,11 @@
   "cojin": "n25_cojin_pan_de_muerto",
   "papel_picado": "n25_papel_picado_calaveritas",
   "aretes": "n25_aretes_de_calaverita",
-  "veladora": "n25_veladora_de_la_luna",
   "rebozo": "n25_rebozo_de_la_ofrenda"
  },
  "objetos_dulces": {
   "gorro": "n25_gorro_de_merengue",
-  "taza": "n25_taza_de_chispitas",
   "paleta": "n25_paleta_remolino",
-  "lentes": "n25_lentes_de_dona",
   "collar": "n25_collar_de_ositos",
   "zapatos": "n25_zapatos_de_gelatina",
   "tiara": "n25_tiara_de_crema",
@@ -35,13 +31,10 @@
   "corona": "n25_corona_de_gelatina"
  },
  "objetos_dulces_de_casa": {
-  "dispensador": "n25_dispensador_de_chispitas",
   "lampara": "n25_lampara_casa_barquillo",
   "batidora": "n25_batidora_de_nubes",
   "autobus": "n25_autobus_de_galleta",
-  "candelabro": "n25_candelabro_de_paletas",
   "ropero": "n25_ropero_de_jengibre",
-  "noria": "n25_noria_de_cupcakes",
   "fabrica": "n25_fabrica_de_dulces"
  },
  "objetos_de_heroes": {
@@ -50,7 +43,6 @@
   "anfora": "n25_anfora_del_huerto",
   "busto": "n25_busto_de_marmol",
   "lira": "n25_lira_de_las_musas",
-  "olivo": "n25_olivo_bonsai",
   "manto": "n25_manto_de_olas",
   "copa": "n25_copa_de_la_fama"
  },
@@ -171,31 +163,11 @@
   "trono": "n25_trono_almeja",
   "palacio": "n25_palacio_de_coralina"
  },
- "curiosidades_de_juego": {
-  "pelota": "n301_pelota_de_colores",
-  "cuerda": "n301_cuerda_de_saltar",
-  "sonaja": "n301_sonaja_de_semillas",
-  "barquito": "n301_barquito_de_vela",
-  "globos": "n301_globos_de_colores",
-  "patineta": "n301_patineta_voladora",
-  "cana": "n301_cana_fina"
- },
- "curiosidades_de_leer": {
-  "raices": "n301_las_raices_que_sostienen",
-  "faro": "n301_el_faro_que_no_dormia",
-  "rio": "n301_adonde_va_el_riachuelo",
-  "estrellas": "n301_nombres_para_las_estrellas"
- },
  "curiosidades_de_alacena": {
-  "unguento": "n301_unguento_de_miel",
-  "cataplasma": "n301_cataplasma_de_hojas",
   "vainilla": "n301_vainilla",
   "chile": "n301_chile_seco"
  },
  "curiosidades_de_fiesta": {
-  "farol": "n301_farolito_de_fiesta",
-  "pinata": "n301_estrella_de_pinata",
-  "flor": "n301_flor_de_papel",
-  "copo_de_fiesta": "n301_copo_de_fiesta"
+  "pinata": "n301_estrella_de_pinata"
  }
 }

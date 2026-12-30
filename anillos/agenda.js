@@ -25,4 +25,4 @@ export const ABRE = {
  "p6": "2027-01-18"
 };
 
-export const NUEVO = {"v": "30.2", "f": "2026-12-30", "t": "Los mapas, despejados, y sorpresas en el camino"};
+export const NUEVO = {"v": "30.3", "f": "2026-12-30", "t": "Se abrió un cuaderno y se salieron 34 cosas"};

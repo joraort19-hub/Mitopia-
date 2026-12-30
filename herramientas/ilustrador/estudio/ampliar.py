@@ -46,18 +46,6 @@ def amplia(rgb, modelos):
     return _pasa(_red(modelos, 'realesr-animevideov3-x2'), _pasa(_red(modelos, 'realesrgan-x4plus-anime'), rgb, 4, 220), 2, 400)
 
 
-def amplia_suelto(rgba, modelos):
-    """Lo mismo con un objeto sin fondo: antes corre su color hacia afuera, para que la orilla no agarre el negro de lo vacío."""
-    color, alfa = rgba[..., :3], rgba[..., 3]
-    lleno = alfa > 200
-    _, vecino = cv2.distanceTransformWithLabels((~lleno).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
-    de = np.zeros(vecino.max() + 1, np.int64)
-    de[vecino[lleno]] = np.flatnonzero(lleno)
-    corrido = np.where((alfa > 8)[..., None], color, color.reshape(-1, 3)[de[vecino]])
-    grande = amplia(np.ascontiguousarray(corrido), modelos)
-    return np.dstack([grande, amplia(np.repeat(alfa[..., None], 3, 2), modelos).mean(-1).astype(np.uint8)])
-
-
 def _luz(a):
     return a[..., 0] * .299 + a[..., 1] * .587 + a[..., 2] * .114
 

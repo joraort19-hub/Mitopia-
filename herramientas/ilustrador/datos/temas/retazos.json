@@ -1,0 +1,81 @@
+{
+ "nombre": "Retazos",
+ "hojas": {
+  "fondo": "mas ilustraciones/Gemini_Generated_Image_913396c984d9d327.jpeg",
+  "noche": "mas ilustraciones/Gemini_Generated_Image_e58390e7626e2366.jpeg",
+  "textura": "mas ilustraciones/Gemini_Generated_Image_913396c984d9d327_1.jpeg",
+  "logo": "mas ilustraciones/Gemini_Generated_Image_913396c984d9d327.png",
+  "logo-de-celular": "mas ilustraciones/Gemini_Generated_Image_913396c984d9d327_1.png",
+  "marco-grande": "mas ilustraciones/Gemini_Generated_Image_913396c984d9d327_2.png",
+  "marco-chico": "mas ilustraciones/Gemini_Generated_Image_913396c984d9d327_3.png",
+  "tarjeta": "mas ilustraciones/Gemini_Generated_Image_913396c984d9d327_4.png",
+  "botones": "mas ilustraciones/Gemini_Generated_Image_913396c984d9d327_5.png",
+  "menu": "mas ilustraciones/Gemini_Generated_Image_913396c984d9d327_6.png",
+  "letreros": "mas ilustraciones/Gemini_Generated_Image_913396c984d9d327_7.png",
+  "escena": "mas ilustraciones/Gemini_Generated_Image_e58390e7626e2366_1.jpeg",
+  "puesto": "mas ilustraciones/Gemini_Generated_Image_e58390e7626e2366.png",
+  "casita": "mas ilustraciones/Gemini_Generated_Image_e58390e7626e2366_1.png"
+ },
+ "bandas": {
+  "boton-si": {"hoja": "botones", "caja": [147, 150, 1127, 331], "puntas": [240, 240], "alto": "2.6em"},
+  "boton-ir": {"hoja": "botones", "caja": [1414, 150, 1127, 331], "puntas": [120, 210], "alto": "2.6em"},
+  "boton-mimar": {"hoja": "botones", "caja": [148, 591, 1126, 332], "puntas": [235, 235], "alto": "2.6em"},
+  "boton-no": {"hoja": "botones", "caja": [1414, 591, 1127, 333], "puntas": [110, 110], "alto": "2.6em"},
+  "boton-opcion": {"hoja": "botones", "caja": [147, 1033, 1127, 333], "puntas": [270, 270], "alto": "2.6em"},
+  "boton-lugar": {"hoja": "botones", "caja": [1407, 1027, 1141, 346], "puntas": [260, 260], "alto": "2.6em"},
+  "menu": {"hoja": "menu", "caja": [102, 115, 1187, 360], "puntas": [300, 110], "alto": "52px"},
+  "menu-encendido": {"hoja": "menu", "caja": [1399, 114, 1187, 361], "puntas": [330, 110], "alto": "52px"},
+  "pestana": {"hoja": "menu", "caja": [103, 577, 1186, 359], "puntas": [300, 300], "alto": "2.4em"},
+  "pestana-encendida": {"hoja": "menu", "caja": [1399, 577, 1187, 359], "puntas": [300, 300], "alto": "2.4em"},
+  "arriba-encendido": {"hoja": "menu", "caja": [103, 1050, 1186, 358], "puntas": [130, 130], "alto": "2.5em"},
+  "barra": {"hoja": "menu", "caja": [1399, 577, 1187, 359], "puntas": [300, 300], "alto": "62px"},
+  "titulo": {"hoja": "letreros", "caja": [707, 84, 1274, 261], "puntas": [270, 270], "alto": "2em", "em": 30},
+  "encabezado": {"hoja": "letreros", "caja": [144, 419, 1137, 242], "puntas": [60, 60], "alto": "50px"},
+  "precio": {"hoja": "letreros", "caja": [1306, 739, 672, 286], "puntas": [250, 60], "alto": "2.3em"}
+ },
+ "marcos": {
+  "marco-grande": {"hoja": "marco-grande", "cortes": [470, 470, 470, 470], "lado": 240, "fuera": 8, "borde": 30},
+  "marco-chico": {"hoja": "marco-chico", "cortes": [369, 369, 369, 369], "lado": 150, "fuera": 7, "borde": 16},
+  "aviso": {"hoja": "letreros", "cortes": [70, 70, 70, 180], "lado": 150, "fuera": 0, "borde": 0, "caja": [1394, 1100, 643, 343], "relleno": true}
+ },
+ "sueltos": {
+  "barra-encendida": {"hoja": "menu", "caja": [1397, 1044, 698, 369], "alto": 50},
+  "volver": {"hoja": "menu", "caja": [2198, 1036, 387, 386], "alto": 52},
+  "tarjeta": {"hoja": "tarjeta", "caja": [66, 89, 1532, 2316], "alto": 366},
+  "liston": {"hoja": "letreros", "caja": [1413, 419, 1130, 234], "alto": 110},
+  "logo": {"hoja": "logo", "caja": [72, 284, 2544, 925], "alto": 260},
+  "logo-de-celular": {"hoja": "logo-de-celular", "caja": [143, 237, 2400, 1039], "alto": 150},
+  "casita": {"hoja": "casita", "caja": [87, 176, 1880, 1704], "alto": 190},
+  "puesto": {"hoja": "puesto", "caja": [216, 211, 1648, 1674], "alto": 190}
+ },
+ "fondos": {
+  "fondo": {
+   "hoja": "fondo",
+   "altos": {
+    "fondo": 1080,
+    "fondo-2x": 1512
+   }
+  },
+  "textura": {
+   "hoja": "textura",
+   "altos": {
+    "textura": 1024
+   },
+   "funde": 96,
+   "calidad": 70
+  },
+  "escena": {
+   "hoja": "escena",
+   "altos": {
+    "escena": 900
+   }
+  },
+  "noche": {
+   "hoja": "noche",
+   "altos": {
+    "noche": 1512
+   },
+   "espejo": 2688
+  }
+ }
+}

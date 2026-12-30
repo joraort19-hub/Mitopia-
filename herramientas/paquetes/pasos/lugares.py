@@ -26,6 +26,8 @@ from comun.texto import clave
 ANCHOS_WEBP = (640, 1280, 1920)
 # Páginas que ya dicen en qué tierra están con su propio «?en=<tierra>» (ver «alias» en datos/lugares.json).
 PAGINAS_CON_EN_PROPIO = ('rueda.html',)
+# Lugares que cambiaron de nombre en su letrero y conservan su clave: {clave del letrero: clave del lugar}.
+RENOMBRADOS = {'draco-sala-de-los-vitrales': 'draco-capilla-de-los-vitrales'}
 
 
 def configura(argumentos) -> None:
@@ -44,7 +46,8 @@ class Letreros:
         self.pagina_de: dict[str, str] = {}
 
     def _lugar(self, rotulo: str) -> str:
-        return self.tierra + '-' + clave(rotulo)
+        lugar = self.tierra + '-' + clave(rotulo)
+        return RENOMBRADOS.get(lugar, lugar)
 
     def _destino(self, lugar: str, direccion: str) -> str:
         """Dirección que debe llevar el letrero de ``lugar`` y, de paso, anota su página."""
