@@ -23,16 +23,17 @@ const conLaPuertaALaVista = (codigo) => conLaEspera('AL_RATO', 300)(codigo)
 /**
  * Abre una página donde los sucesos salen pronto. `mazo` es lo único que puede salir (sin él, el de siempre); `azar`,
  * el número que da Math.random (0.99 para que no toque una noticia del mundo, 0 para que sí); `gustos`, lo de Ajustes;
- * `llega`, a los cuántos milisegundos toca el primero.
+ * `llega`, a los cuántos milisegundos toca el primero; `pausa`, cuántos pasan entre uno y otro.
  */
-function abre(navegador, ruta, pantalla, { mazo = null, azar = 0.99, conCuenta = false, gustos = {}, llega = 200, ...mas } = {}) {
+function abre(navegador, ruta, pantalla, { mazo = null, azar = 0.99, conCuenta = false, gustos = {}, llega = 200, pausa = 0, ...mas } = {}) {
+  const laEspera = (cual, valor) => (valor ? conLaEspera(cual, `[${valor}, ${valor + 1}]`) : (codigo) => codigo);
   return abrePagina(navegador, ruta, {
     ...PANTALLAS[pantalla], sucesos: true, estado: conCuenta ? cuentaDePrueba() : undefined,
     antes: [
       `Math.random = () => ${azar};`,
       `localStorage.setItem('mitopia_pref', JSON.stringify(${JSON.stringify(gustos)}));`,
     ],
-    retoca: { 'sucesos/reparte.js': conLaEspera('AL_LLEGAR', `[${llega}, ${llega + 1}]`), 'sucesos/sorpresa.js': conLaPuertaALaVista, ...(mazo && { 'sucesos/mazo.js': () => `export default ${JSON.stringify(mazo)};` }) },
+    retoca: { 'sucesos/reparte.js': (codigo) => laEspera('AL_LLEGAR', llega)(laEspera('ENTRE_UNO_Y_OTRO', pausa)(codigo)), 'sucesos/sorpresa.js': conLaPuertaALaVista, ...(mazo && { 'sucesos/mazo.js': () => `export default ${JSON.stringify(mazo)};` }) },
     ...mas,
   });
 }

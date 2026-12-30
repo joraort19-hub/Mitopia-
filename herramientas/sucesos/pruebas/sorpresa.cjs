@@ -6,6 +6,7 @@ const { SUCESO, abre, corre, esperaElSuceso } = require('./escenario.cjs');
 const SUELTO = { id: 'suelto', dibujo: 'clima/arcoiris', titulo: 'Salió un arcoíris', dice: 'Se ve completo desde el Centro.' };
 const REGALO = { id: 'regalo', dibujo: 'premios/regalo-cerrado', titulo: 'Un paquete sin nombre', dice: 'Lo dejaron en tu puerta y ya se fueron.', da: 'mp:700' };
 const COMIDA = { ...REGALO, id: 'comida', da: 'com:mango' };
+const SIN_DIBUJO = { ...SUELTO, id: 'roto', dibujo: 'clima/no-existe' };
 const CON_ENLACE = { ...SUELTO, id: 'enlace', ve: ['jardin.html', 'Ir al jardín'] };
 
 const monedas = (pagina) => pagina.evaluate(() => JSON.parse(localStorage.getItem(`mitopia_v1:${localStorage.getItem('mitopia_sesion').replace(/"/g, '')}`)).coins);
@@ -90,13 +91,27 @@ corre({
     assert.equal(await pagina.locator(SUCESO).count(), 0);
     await cierra();
   },
+  'si su dibujo no llega, no sale, y el que sigue sí': async (navegador, pantalla) => {
+    // Con el azar en 0.99 toca primero el último del mazo.
+    const { pagina, errores, cierra } = await abre(navegador, 'ayuda.html', pantalla, { mazo: [SUELTO, SIN_DIBUJO], pausa: 1500 });
+    const pedido = pagina.waitForRequest(/no-existe/, { timeout: 15000 });
+    await pagina.waitForSelector(SUCESO, { timeout: 15000 });
+    await pedido;
+    assert.match(await pagina.locator(SUCESO).textContent(), /Salió un arcoíris/);
+    assert.ok(!errores.some((error) => /decode|EncodingError/i.test(error)), errores.join('\n'));
+    await cierra();
+  },
   'mientras escribes, espera': async (navegador, pantalla) => {
     const { pagina, cierra } = await abre(navegador, 'buscar.html', pantalla, { mazo: [SUELTO], llega: 2500 });
-    const caja = pagina.locator('main input[type=search], main input[type=text]').first();
-    await caja.focus();
+    // La caja no recibe el teclado hasta que la página se enseña: se insiste, y todo antes de que toque el suceso.
+    await pagina.waitForFunction(() => {
+      const caja = document.querySelector('main input[type=search]');
+      caja.focus();
+      return window.__puerta && document.activeElement === caja;
+    });
     await pagina.waitForTimeout(4500);
     assert.equal(await pagina.locator(SUCESO).count(), 0);
-    await caja.evaluate((quien) => quien.blur());
+    await pagina.evaluate(() => document.activeElement.blur());
     await pagina.waitForSelector(SUCESO, { timeout: 9000 });
     await cierra();
   },

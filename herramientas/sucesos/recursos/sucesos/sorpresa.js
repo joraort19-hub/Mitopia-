@@ -76,7 +76,8 @@ export function tarjetaDe(suceso, puerta) {
 
 /* ---------- cuál sigue ---------- */
 
-/** Lo que acaba de pasar en algún lugar de Mitopía. Lo llevan los Anillos del Gran Árbol: aquí solo se cuenta. */
+/** Lo que acaba de pasar en algún lugar de Mitopía. Lo llevan los Anillos del Gran Árbol: aquí solo se cuenta, y si no
+    llegan (sin conexión), toca una sorpresa. */
 async function unaNoticia(puerta) {
   const [{ enMitopia }, { haceCuanto, loUltimo }, { default: vida }, { NUEVO }, { LUGARES }] = await Promise.all([
     import('../anillos/reglas.js'), import('../anillos/vida.js'), import('../anillos/sucesos.js'), import('../anillos/agenda.js'), import('../anillos/lugares.js'),
@@ -102,11 +103,10 @@ const noEsMomento = () => document.hidden
   || Boolean(document.activeElement && document.activeElement.closest('input:not([type=checkbox],[type=radio],[type=button],[type=submit]),textarea,select,[contenteditable="true"]'))
   || Boolean(document.querySelector('.ra-lista > *'));
 
-/** El dibujo se baja antes de enseñar la tarjeta: sin él no hay sorpresa. */
-async function conSuDibujo(tarjeta) {
+/** El dibujo se baja antes de enseñar la tarjeta. Devuelve si llegó: sin él no hay sorpresa. */
+async function yaTieneSuDibujo(tarjeta) {
   const imagen = tarjeta.querySelector('img:not([data-criatura])');
-  if (imagen) await imagen.decode();
-  return tarjeta;
+  return !imagen || imagen.decode().then(() => true, () => false);
 }
 
 export function empieza(puerta) {
@@ -116,10 +116,10 @@ export function empieza(puerta) {
   async function toca() {
     if (noEsMomento()) return alRato(AL_RATO);
     if (memoria().sigue > Date.now()) return elQueSigue();          // ya salió uno en otra pestaña
-    const { suceso, anota } = (Math.random() < GANAS_DE_NOTICIA && await unaNoticia(puerta)) || unaSorpresa(puerta);
+    const { suceso, anota } = (Math.random() < GANAS_DE_NOTICIA && await unaNoticia(puerta).catch(() => null)) || unaSorpresa(puerta);
     recuerda({ ...anota, sigue: siguienteVez({ ahora: Date.now(), azar: Math.random }) });
-    if (suceso) {
-      const tarjeta = await conSuDibujo(tarjetaDe(suceso, puerta));
+    const tarjeta = suceso && tarjetaDe(suceso, puerta);
+    if (tarjeta && await yaTieneSuDibujo(tarjeta)) {
       const dura = puerta.tiempoDeLectura(tarjeta.textContent) + (tarjeta.querySelector('.su-pie') ? MAS_TIEMPO_PARA_TOCAR : 0);
       puerta.rincon.cuandoSeDesocupe(() => puerta.rincon.mensaje(tarjeta, { dura }));
     }
