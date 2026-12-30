@@ -128,5 +128,6 @@ export const ANILLOS = [
 {"v": "29.5", "f": "2026-12-29", "t": "Los Diez ya posaron para la Copa", "e": "heraldo-2026-12.html#n29-5", "c": "El agua de la fuente hizo una onda sin que nadie echara una moneda. El árbol había dado un trago.", "p": "caminando.", "g": 4, "k": 0},
 {"v": "29.6", "f": "2026-12-29", "t": "La Maga Prisma abrió su taller", "e": "heraldo-2026-12.html#n29-6", "c": "Un gorrión tuvo que mudar su nido: la rama había engordado. Se quejó un poco. Luego vio que ahora cabían dos.", "p": "Lo", "g": 4, "k": 0},
 {"v": "29.7", "f": "2026-12-29", "t": "Cinco puestos estrenan casa", "e": "heraldo-2026-12.html#n29-7", "c": "Nadie oyó nada. A la mañana siguiente, las hojas estaban un dedo más lejos del suelo.", "p": "oigo", "g": 4, "k": 0},
-{"v": "29.8", "f": "2026-12-29", "t": "La bajada del trineo ya tiene bosque", "e": "heraldo-2026-12.html#n29-8", "c": "Las bancas de los Oyentes amanecieron tibias, y era invierno.", "p": "desde", "g": 4, "k": 0}
+{"v": "29.8", "f": "2026-12-29", "t": "La bajada del trineo ya tiene bosque", "e": "heraldo-2026-12.html#n29-8", "c": "Las bancas de los Oyentes amanecieron tibias, y era invierno.", "p": "desde", "g": 4, "k": 0},
+{"v": "29.9", "f": "2026-12-29", "t": "Las tiendas amanecieron llenas", "e": "heraldo-2026-12.html#n29-9", "c": "Las bancas de los Oyentes amanecieron tibias, y era invierno.", "p": "hace", "g": 4, "k": 0}
 ];

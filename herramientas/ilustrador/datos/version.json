@@ -1,5 +1,5 @@
 {
- "version": "29.8",
+ "version": "29.9",
  "noticias_en_la_portada": 3,
  "al_manifiesto": ["img/duelo/*.webp", "img/mirador/*.webp", "img/cartas/*.webp", "img/clima/*.webp", "img/farolito.webp", "img/secretos/tesoro-*.webp", "img/teatro/trineo/*.webp", "img/talentos/*.webp", "juegos3d/*"]
 }

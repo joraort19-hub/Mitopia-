@@ -107,7 +107,7 @@
   const SIN_BUSCADOR = 12;                   // hasta cuántas piezas caben en una ventana sin que haga falta buscarlas
 
   // Los nombres que van en plural («sus alas», no «su alas»).
-  const EN_PLURAL = /^(alas|globos|campanas|farolitos|audífonos|botas|guantes|maracas|canicas|dados|gafas|binoculares|tijeras|lentes|anteojos|cuernitos|tenazas|aretes|sandalias)(?![a-záéíóúñ])/i;
+  const EN_PLURAL = /^(alas|globos|campanas|farolitos|audífonos|botas|guantes|maracas|canicas|dados|gafas|binoculares|tijeras|lentes|anteojos|cuernitos|tenazas|aretes|sandalias|zapatos|orejeras|patines|goggles|aletas)(?![a-záéíóúñ])/i;
 
   /** «su» o «sus», según el nombre de la pieza. */
   function su(nombre) {

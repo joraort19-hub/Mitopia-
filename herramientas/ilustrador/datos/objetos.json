@@ -1,0 +1,174 @@
+{
+ "_": "Los objetos de las tierras: por cada archivo de «dibujos/», qué función pinta cada objeto (por su id en el catálogo). Sus originales se guardan en «<arte>/objetos/<id>.png» y al sitio los lleva ../ilustraciones (paso «objetos»).",
+ "objetos_de_ofrenda_en_casa": {
+  "biombo": "n25_biombo_de_celosia",
+  "calabaza": "n25_linterna_valiente",
+  "sombrerito": "n25_sombrerito_de_mariachi",
+  "alebrije": "n25_alebrije_mini_mitpet",
+  "botiquin": "n25_botiquin_de_la_botica",
+  "mecedora": "n25_mecedora_de_palma",
+  "alfombra": "n25_alfombra_de_petalos"
+ },
+ "objetos_de_draco": {
+  "dragon_nube": "n25_dragon_nube_gigante",
+  "castillo": "n25_castillo_flotante_draco"
+ },
+ "objetos_de_ofrenda": {
+  "tocado": "n25_tocado_de_cempasuchil",
+  "cojin": "n25_cojin_pan_de_muerto",
+  "papel_picado": "n25_papel_picado_calaveritas",
+  "aretes": "n25_aretes_de_calaverita",
+  "veladora": "n25_veladora_de_la_luna",
+  "rebozo": "n25_rebozo_de_la_ofrenda"
+ },
+ "objetos_dulces": {
+  "gorro": "n25_gorro_de_merengue",
+  "taza": "n25_taza_de_chispitas",
+  "paleta": "n25_paleta_remolino",
+  "lentes": "n25_lentes_de_dona",
+  "collar": "n25_collar_de_ositos",
+  "zapatos": "n25_zapatos_de_gelatina",
+  "tiara": "n25_tiara_de_crema",
+  "papalote": "n25_papalote_de_gomitas",
+  "capa": "n25_capa_de_picnic",
+  "cetro": "n25_cetro_de_algodon",
+  "corona": "n25_corona_de_gelatina"
+ },
+ "objetos_dulces_de_casa": {
+  "dispensador": "n25_dispensador_de_chispitas",
+  "lampara": "n25_lampara_casa_barquillo",
+  "batidora": "n25_batidora_de_nubes",
+  "autobus": "n25_autobus_de_galleta",
+  "candelabro": "n25_candelabro_de_paletas",
+  "ropero": "n25_ropero_de_jengibre",
+  "noria": "n25_noria_de_cupcakes",
+  "fabrica": "n25_fabrica_de_dulces"
+ },
+ "objetos_de_heroes": {
+  "panoleta": "n25_panoleta_marinera",
+  "laurel": "n25_laurel_de_campeon",
+  "anfora": "n25_anfora_del_huerto",
+  "busto": "n25_busto_de_marmol",
+  "lira": "n25_lira_de_las_musas",
+  "olivo": "n25_olivo_bonsai",
+  "manto": "n25_manto_de_olas",
+  "copa": "n25_copa_de_la_fama"
+ },
+ "objetos_de_heroes_en_casa": {
+  "cuadriga": "n25_cuadriga_de_juguete",
+  "telar": "n25_telar_de_historias",
+  "pegaso": "n25_pegaso_mecedor",
+  "armadura": "n25_armadura_de_heroe",
+  "esfera": "n25_esfera_de_los_heroes",
+  "coliseo": "n25_coliseo_vivo"
+ },
+ "objetos_del_centro": {
+  "lentes": "n25_lentes_de_don_sabio",
+  "estetoscopio": "n25_estetoscopio_de_corazon",
+  "diadema": "n25_diadema_de_confeti",
+  "llavero": "n25_llavero_carrusel",
+  "martillo": "n25_martillo_de_barnaby",
+  "goggles": "n25_goggles_de_aria",
+  "boina": "n25_boina_de_pincelito"
+ },
+ "objetos_del_centro_de_mesa": {
+  "pecera": "n25_pecera_del_rio",
+  "cubeta": "n25_cubeta_de_conchas",
+  "bicicleta": "n25_bicicleta_de_pipo",
+  "florero": "n25_florero_regadera",
+  "cochinito": "n25_cochinito_de_don_oro",
+  "grimorio": "n25_grimorio_de_pelusi"
+ },
+ "objetos_del_centro_en_casa": {
+  "movil": "n25_movil_de_semillas",
+  "alfombra": "n25_alfombra_mapa",
+  "teatrino": "n25_teatrino_de_pogu",
+  "cama": "n25_cama_nido_de_celeste",
+  "farol": "n25_farol_del_guardian",
+  "hamaca": "n25_hamaca_de_la_copa",
+  "puerta": "n25_puerta_de_las_raices"
+ },
+ "objetos_de_aurora": {
+  "orejeras": "n25_orejeras_de_copo",
+  "lanzabolas": "n25_lanzabolas_de_nieve",
+  "patines": "n25_patines_de_cristal",
+  "collar": "n25_collar_de_cascabeles",
+  "gorro": "n25_gorro_de_aprendiz",
+  "chal": "n25_chal_de_aurora",
+  "varita": "n25_varita_de_copo",
+  "casco": "n25_casco_del_trineo",
+  "abrigo": "n25_abrigo_de_lana"
+ },
+ "objetos_de_aurora_de_mesa": {
+  "tazon": "n25_tazon_alpino",
+  "raspado": "n25_lampara_raspado",
+  "adviento": "n25_casita_de_adviento",
+  "esfera_nevada": "n25_esfera_nevada",
+  "carillon": "n25_carillon_de_hielo",
+  "ventana": "n25_ventana_de_escarcha"
+ },
+ "objetos_de_aurora_en_casa": {
+  "pinata": "n25_pinata_reno_polar",
+  "iglu": "n25_iglu_para_mitpets",
+  "envolvedora": "n25_envolvedora_de_regalos",
+  "chimenea": "n25_chimenea_portatil",
+  "estalactitas": "n25_lampara_de_estalactita",
+  "palacio": "n25_palacio_de_hielo"
+ },
+ "objetos_de_caldera": {
+  "gafas": "n25_gafas_de_soldar",
+  "lonchera": "n25_lonchera_de_lata",
+  "broche": "n25_broche_de_tuerca",
+  "palanca": "n25_palanca_de_vagoneta",
+  "chistera": "n25_chistera_de_vapor",
+  "cinturon": "n25_cinturon_de_herramientas",
+  "casco": "n25_casco_minero",
+  "brazo": "n25_brazo_mecanico",
+  "colgante": "n25_colgante_linterna",
+  "botas": "n25_botas_de_magma"
+ },
+ "objetos_de_caldera_de_mesa": {
+  "vela_de_cuarzo": "n25_vela_de_cuarzo",
+  "taza": "n25_taza_volcan",
+  "guirnalda": "n25_guirnalda_de_faroles",
+  "maceta": "n25_maceta_mecanica",
+  "barometro": "n25_barometro_de_lava",
+  "ventilador": "n25_ventilador_de_engranes"
+ },
+ "objetos_de_caldera_en_casa": {
+  "robotito": "n25_robotito_tetera",
+  "mini_caldera": "n25_mini_caldera",
+  "vagoneta": "n25_vagoneta_cama",
+  "organillo": "n25_organillo_de_vapor",
+  "geoda": "n25_geoda_gigante",
+  "maquina_de_suenos": "n25_maquina_de_suenos"
+ },
+ "objetos_de_coralina": {
+  "snorkel": "n25_snorkel_de_burbujas",
+  "tocado": "n25_tocado_de_estrellas",
+  "collar": "n25_collar_de_las_mareas",
+  "farolillo": "n25_farolillo_pez_linterna",
+  "tiara": "n25_tiara_de_coral",
+  "aletas": "n25_aletas_de_sirenito",
+  "libro": "n25_libro_de_escamas",
+  "manto": "n25_manto_mantarraya"
+ },
+ "objetos_de_coralina_de_mesa": {
+  "cuenco": "n25_cuenco_de_sopa",
+  "pulpito": "n25_pulpito_portalapices",
+  "casita": "n25_casita_de_concha",
+  "pez_globo": "n25_lampara_pez_globo",
+  "vitrina": "n25_vitrina_de_caracoles",
+  "candelabro": "n25_candelabro_de_coral",
+  "ballena": "n25_ballena_de_burbujas"
+ },
+ "objetos_de_coralina_en_casa": {
+  "caballito": "n25_caballito_de_mar",
+  "anemona": "n25_sillon_anemona",
+  "tortuga": "n25_tortuga_cofre",
+  "columna": "n25_columna_sumergida",
+  "orca": "n25_orca_de_peluche",
+  "trono": "n25_trono_almeja",
+  "palacio": "n25_palacio_de_coralina"
+ }
+}

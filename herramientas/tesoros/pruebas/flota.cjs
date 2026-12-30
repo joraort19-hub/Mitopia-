@@ -7,7 +7,7 @@ corre('la Flota', async (navegador, pantalla) => {
   // Sin vehículo: dice cuáles hay y dónde se consiguen.
   let abierta = await abre(navegador, 'flota.html', pantalla, { modulo: 'flota' });
   assert.equal(await abierta.pagina.locator('.ts-postal').count(), 9, 'nueve destinos');
-  assert.equal(await abierta.pagina.locator('.ts-mi-flota .ts-donde li').count(), 10, 'los diez vehículos que hay');
+  assert.equal(await abierta.pagina.locator('.ts-mi-flota .ts-donde li').count(), 16, 'los dieciséis vehículos que hay');
   await abierta.pagina.locator('.ts-ve[data-destino="templo"]').click();
   assert.match(await abierta.pagina.locator('.ts-ventana').textContent(), /solo se llega por agua, y todavía no tienes en qué/);
   assert.ok(await abierta.pagina.locator('.ts-ventana .ts-donde a[href]').count() >= 1);
