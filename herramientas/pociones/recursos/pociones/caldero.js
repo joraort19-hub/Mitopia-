@@ -137,7 +137,7 @@
     };
     const ELIGE = {
       agua: () => ({
-        titulo: 'El agua', nota: 'Cada tierra tiene la suya. En su mapa brota un frasco al día.',
+        titulo: 'El agua', nota: 'Cada tierra tiene la suya. Debajo de su mapa llenas un frasco al día.',
         filas: Object.keys(aguas).map((tierra) => {
           const n = pociones.frascos(tierra), viva = tierra === alacena.aguaViva();
           return { valor: tierra, dibujo: trazos.agua(tierra, 48), nombre: aguas[tierra].nombre, marca: laNota('agua', tierra), impide: n ? '' : 'No te queda ningún frasco.',

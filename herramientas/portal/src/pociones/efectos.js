@@ -15,7 +15,7 @@ import {
   sumaVinculo,
   vida,
 } from '../mitpet/vinculo.js';
-import { faltanBrillos } from '../mundo/hallazgos.js';
+import { faltanSecretos } from '../mundo/hallazgos.js';
 import { VIAJEROS, viajerosDeHoy } from '../mundo/vivo.js';
 import { acota, miles, unoDe } from '../nucleo/numeros.js';
 import { conLugar, DATOS, TIERRAS } from '../nucleo/pagina.js';
@@ -316,8 +316,8 @@ export const EFECTOS = {
   },
   anzuelo: { hace: () => 'Tu próxima pesca en el manantial trae seguro un objeto de colección que no se vende.' },
   antifaz: {
-    impide: () => (faltanBrillos() ? '' : 'Ya encontraste todos los brillos escondidos de los mapas.'),
-    hace: () => 'Con el antifaz puesto, los brillos escondidos de los mapas se ven a simple vista.',
+    impide: () => (faltanSecretos() ? '' : 'Ya encontraste todos los secretos escondidos de los mapas.'),
+    hace: () => 'Con el antifaz puesto, debajo de cada mapa ves qué se esconde ahí y eliges qué buscar.',
   },
   vuelo: {
     impide: () => (hayOtraMision() ? '' : 'Hoy no queda otra misión por la que cambiarla.'),

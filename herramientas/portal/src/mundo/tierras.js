@@ -15,6 +15,7 @@ import {
 } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { partida } from '../partida/partida.js';
+import { alPieDelMapa } from './al-pie.js';
 import CON_ESCUDO from '../tablas/tierras-con-escudo.js';
 
 export function recogeElHuevo(datos, mensajes) {
@@ -120,9 +121,8 @@ function secretoDeAqui() {
 
 export function ponElSecretoDelDia() {
   const secreto = secretoDeAqui();
-  const mapa = busca('.mapa');
-  if (cuentaId && secreto && mapa && !(partida.clasico.secretos || {})[secreto[0]]) {
-    mapa.insertAdjacentHTML(
+  if (cuentaId && secreto && busca('.mapa') && !(partida.clasico.secretos || {})[secreto[0]]) {
+    alPieDelMapa().insertAdjacentHTML(
       'afterend',
       `<p class="centro"><a class="secreto" href="isla.html?accion=secreto" aria-label="Algo brilla por aquí">${signo('estrella')}</a></p>`,
     );

@@ -3,6 +3,7 @@ import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { ponLaBarraAlDia } from '../marco/barra.js';
+import { estampa } from '../nucleo/dibujos.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { laPaginaFallo } from '../nucleo/errores.js';
 import { miles } from '../nucleo/numeros.js';
@@ -12,6 +13,31 @@ import { da, icono } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
 import { sonido } from '../sonido/efectos.js';
 import DE_LOS_ANILLOS from '../tablas/anillos.js';
+
+/** Lo que se cuenta en esta tierra, para «Hoy por aquí». La tarjeta aparta su lugar; quién habla llega después, de anillos/corrillo.js. */
+export function tarjetaDelCorrillo(mapa) {
+  if (!cuentaId || mapa === 'central') return null;
+  return {
+    cual: 'corrillo',
+    dibujo: estampa('viajeros/rulito', 96),
+    titulo: 'Lo que se cuenta aquí',
+    dice: 'Hoy nadie trae un rumor nuevo. Los que ya oíste están en los Anillos.',
+    botones: [{ txt: 'Comparar versiones', cls: 'gris', href: 'anillos.html#rumores' }],
+  };
+}
+
+/** La hoja que sube por el río del Centro, hasta que se resuelve el primer capítulo del gran misterio. */
+export function tarjetaDeLaHoja(mapa) {
+  const { resueltos = {} } = (cuentaId && partida.clasico.anillos) || {};
+  if (!cuentaId || mapa !== 'isla' || resueltos[DE_LOS_ANILLOS.primero]) return null;
+  return {
+    cual: 'hoja',
+    dibujo: estampa('duelo/hoja', 96),
+    titulo: 'Una hoja dorada en el río',
+    dice: 'Sale del agua y sube, en vez de irse con la corriente. ¿Las hojas suben?',
+    botones: [{ txt: 'Seguir la hoja', cls: 'azul', href: 'anillos.html#misterios' }],
+  };
+}
 
 export function anillos() {
   const HOJA = 'anillos/anillos.css';
@@ -36,7 +62,7 @@ export function anillos() {
       if (elemento) lista.push(['franja', { elemento, tierra: TIERRA }]);
     }
     if (cuentaId && partida) {
-      if (TIERRA) lista.push(['mapa', { tierra: TIERRA, ...DE_LOS_ANILLOS.corrillos[TIERRA] }]);
+      if (TIERRA) lista.push(['corrillo', { tierra: TIERRA, tarjeta: busca('.por-aqui [data-cual="corrillo"]') }]);
       if (DE_LOS_ANILLOS.conHuella.includes(lugarDeHoy())) lista.push(['huella', lugarDeHoy()]);
       if (DE_LOS_ANILLOS.delRegreso.includes(PAGINA)) lista.push(['regreso']);
     }

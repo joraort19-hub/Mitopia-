@@ -127,10 +127,3 @@ test('el mapa del tesoro enseña los pedazos que tienes, y los que faltan no', a
   assert.equal(await pedazos(1), 1);
   assert.equal(await pedazos(3), 3);
 });
-
-test('un secreto recién hallado se asoma en su sitio del mapa', async t => {
-  const { ventana } = await abreUnaPagina(t, 'isla.html?secreto=isla-1', { partida: conDeTodo() });
-  const { document } = ventana;
-  assert.equal(document.querySelectorAll('.mapa .secreto-hallado img').length, 1);
-  noFalta(document.querySelector('.secreto-hallado').innerHTML, 'isla-1');
-});

@@ -1,56 +1,38 @@
 {
   "isla": {
     "nombre": "Rocío del Gran Árbol",
-    "color": "#7fd6a6",
-    "x": 44.5,
-    "y": 66.5
+    "color": "#7fd6a6"
   },
   "aurora": {
     "nombre": "Deshielo de Aurora",
-    "color": "#a9dcf7",
-    "x": 39,
-    "y": 70
+    "color": "#a9dcf7"
   },
   "caldera": {
     "nombre": "Vapor de la Caldera",
-    "color": "#f2b48a",
-    "x": 46,
-    "y": 70
+    "color": "#f2b48a"
   },
   "coralina": {
     "nombre": "Espuma de Coralina",
-    "color": "#6fd9dc",
-    "x": 44,
-    "y": 73
+    "color": "#6fd9dc"
   },
   "cempasuchil": {
     "nombre": "Agua de Cempasúchil",
-    "color": "#f7b45c",
-    "x": 36,
-    "y": 74
+    "color": "#f7b45c"
   },
   "draco": {
     "nombre": "Niebla de Draco",
-    "color": "#b7a3ea",
-    "x": 46.5,
-    "y": 71.5
+    "color": "#b7a3ea"
   },
   "dulce": {
     "nombre": "Jarabe de Villa Dulce",
-    "color": "#ffb3cf",
-    "x": 21,
-    "y": 97
+    "color": "#ffb3cf"
   },
   "heroes": {
     "nombre": "Agua de Laurel",
-    "color": "#9dbcf2",
-    "x": 52,
-    "y": 91
+    "color": "#9dbcf2"
   },
   "oasis": {
     "nombre": "Agua del Manantial Espejismo",
-    "color": "#f0d58a",
-    "x": 36,
-    "y": 47
+    "color": "#f0d58a"
   }
 }

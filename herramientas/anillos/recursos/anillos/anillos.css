@@ -1,4 +1,4 @@
-/* Mitopía · Los Anillos del Gran Árbol: el tronco, las pestañas, las huellas en los lugares y los corrillos de los mapas.
+/* Mitopía · Los Anillos del Gran Árbol: el tronco, las pestañas, las huellas en los lugares y el renglón «Ahora mismo».
    Usa las medidas y colores del portal (--t1…--t6, --e1…--e5, --titulo, --borde, --red, --sans…).
    Fuente: herramientas/anillos/recursos/anillos/anillos.css */
 
@@ -224,27 +224,20 @@ button.an-cierra{position:absolute;z-index:2;top:10px;right:10px;width:44px;heig
 .an-lente{width:min(250px,62vw);aspect-ratio:1;margin:20px auto var(--e3);border:6px solid #8a5a00;border-radius:50%;background:#26331d center/cover no-repeat;box-shadow:0 0 0 3px #ffd45e,inset 0 0 34px #0007,0 8px 22px #0005}
 .an-sin-dibujo{display:grid;place-items:center;padding:56px}
 
-/* ---------- la huella en la ilustración de un lugar ---------- */
-main .escena22.an-con-hoja{position:relative}
-button.an-huella{position:absolute;z-index:4;width:56px;height:56px;min-width:0;margin:0;padding:12px;border:0;border-radius:50%;background:none;box-shadow:none;transform:translate(-50%,-50%);cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* ---------- la huella de un lugar: debajo de su ilustración o junto a su ancla ---------- */
+button.an-huella{min-width:0;border:0;background:none;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .an-huella .an-hojita{filter:drop-shadow(0 0 2px #3a2300) drop-shadow(0 0 7px #ffe07a);animation:an-asoma 5s ease-in-out infinite}
-@keyframes an-asoma{0%{transform:translateY(30%) rotate(-14deg) scale(.7);opacity:0}25%{opacity:1}60%{transform:translateY(-22%) rotate(16deg) scale(1)}85%{opacity:1}100%{transform:translateY(-70%) rotate(-6deg) scale(.85);opacity:0}}
-button.an-huella:hover,button.an-huella:focus-visible{background:radial-gradient(circle,#ffe07a99,#ffe07a00 70%)}
+@keyframes an-asoma{0%,100%{transform:translateY(8%) rotate(-10deg)}50%{transform:translateY(-10%) rotate(12deg)}}
 .an-huella.an-ya .an-hojita{animation:none;opacity:.85;filter:grayscale(.45) drop-shadow(0 0 2px #3a2300)}
+button.an-al-pie{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;min-height:54px;margin:10px auto 14px;padding:4px 20px 4px 12px;border:2px solid #8a5a00;border-radius:999px;background:linear-gradient(#fffdf2,#ffe08a);color:#4a2f06;text-align:left;text-shadow:none;line-height:1.15;box-shadow:0 3px 0 #8a5a00}
+.an-al-pie .an-hojita{flex:none;width:40px;height:40px}
+.an-al-pie b{display:block;font:600 var(--t3) var(--red)}
+.an-al-pie small{display:block;font:var(--t2) var(--sans);color:#6b4a14}
+button.an-al-pie:hover{filter:brightness(1.04)}
 #undecimo-asiento{position:relative}
-#undecimo-asiento>.an-huella{top:-14px;left:-14px;transform:none}
+#undecimo-asiento>.an-huella{position:absolute;z-index:4;top:-14px;left:-14px;width:56px;height:56px;margin:0;padding:12px;border-radius:50%}
+#undecimo-asiento>.an-huella:is(:hover,:focus-visible){background:radial-gradient(circle,#ffe07a99,#ffe07a00 70%)}
 #undecimo-asiento .co-hueco .an-hojita,.an-de-la-placa .an-hojita{display:block;width:48px;height:48px;margin:auto}
-
-/* ---------- los mapas: el corrillo y la hoja del río ---------- */
-button.an-corrillo{position:absolute;z-index:6;width:clamp(44px,7%,62px);height:auto;aspect-ratio:1;min-width:0;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;transform:translate(-50%,-100%);cursor:pointer}
-.an-corrillo .an-cara{display:block;width:100%;height:100%;animation:an-cuchichea 3.4s ease-in-out infinite}
-.an-corrillo span{position:absolute;left:62%;bottom:88%;padding:2px 9px;border:2px solid #7a3d00;border-radius:12px 12px 12px 2px;background:#fffdf6;color:#5a2d00;font:700 12px/1.4 var(--red);white-space:nowrap;text-shadow:none}
-@keyframes an-pregunta{0%,5%,45%,100%{opacity:0;transform:scale(.8)}10%,40%{opacity:1;transform:none}}
-@keyframes an-cuchichea{0%,70%,100%{transform:none}76%{transform:rotate(-7deg)}82%{transform:rotate(7deg)}88%{transform:rotate(-4deg)}}
-button.an-corrillo:hover .an-cara,button.an-corrillo:focus-visible .an-cara{box-shadow:0 0 0 4px #ffd45e,0 0 16px #ffd45e}
-.an-hoja-del-rio{position:absolute;z-index:5;width:clamp(44px,5.4%,52px);aspect-ratio:1;padding:9px;transform:translate(-50%,-50%)}
-.an-hoja-del-rio .an-hojita{filter:drop-shadow(0 0 2px #3a2300) drop-shadow(0 0 8px #ffe07a);animation:an-del-rio 7s ease-in-out infinite}
-@keyframes an-del-rio{0%{transform:translateY(40%) rotate(-12deg) scale(.55);opacity:0}15%{opacity:1}50%{transform:translate(35%,-130%) rotate(22deg)}85%{opacity:1}100%{transform:translate(-10%,-330%) rotate(-10deg) scale(.8);opacity:0}}
 
 /* ---------- el renglón «Ahora mismo» ---------- */
 .an-franja{min-height:46px}
@@ -264,8 +257,6 @@ button.an-corrillo:hover .an-cara,button.an-corrillo:focus-visible .an-cara{box-
   .an-rumores,.an-temas,.an-leyendas{grid-template-columns:minmax(0,1fr)}
   .an-dentro{padding:18px 16px 20px}
   .an-runa,button.an-runa{width:44px}
-  /* En un mapa chico el globo taparía los letreros: aparece un momento y se guarda. */
-  .an-corrillo span{font-size:11px;padding:1px 7px;animation:an-pregunta 8s ease-in-out infinite}
 }
 
 /* ---------- de noche ---------- */
@@ -292,7 +283,7 @@ html.noche .an-ventana h3{color:#ffe39a}
 
 @media (prefers-reduced-motion:reduce){
   .an-sube{display:none}
-  .an-huella .an-hojita,.an-hoja-del-rio .an-hojita,.an-corrillo .an-cara,.an-corrillo span,.an-vivo li:first-child:before,.an-ganado,.an-ventana[open],.an-frase span{animation:none}
+  .an-huella .an-hojita,.an-vivo li:first-child:before,.an-ganado,.an-ventana[open],.an-frase span{animation:none}
 }
 html.quieto .an-sube{display:none}
-html.quieto :is(.an-huella .an-hojita,.an-hoja-del-rio .an-hojita,.an-corrillo .an-cara,.an-corrillo span,.an-vivo li:first-child:before,.an-ganado,.an-ventana[open],.an-frase span){animation:none}
+html.quieto :is(.an-huella .an-hojita,.an-vivo li:first-child:before,.an-ganado,.an-ventana[open],.an-frase span){animation:none}

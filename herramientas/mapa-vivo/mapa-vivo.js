@@ -5,8 +5,8 @@
 // y es lo que se ve si el lienzo no llega a encenderse. El lienzo le agrega:
 //   · profundidad: cielo, colinas, suelo y lo que está de pie se desplazan apenas, cada plano a su paso, al mover
 //     el ratón o inclinar el celular (y, si nadie lo mueve, con un vaivén lento);
-//   · zonas vivas: el agua corre por su cauce, las copas y las banderas se mecen, los globos suben y bajan y pasan
-//     pájaros por el cielo.
+//   · zonas vivas: el agua corre por su cauce, las copas y las banderas se mecen, los globos suben y bajan.
+// No le agrega nada que no esté pintado: sobre un mapa solo va su ilustración.
 // El relieve y las zonas de cada mapa son dos imágenes de datos (img/vivo/<mapa>-relieve.webp y -zonas.webp) que
 // arma herramientas/mapa-vivo/arma.py. En un aparato modesto, sin WebGL2 o con «menos movimiento», no hace nada.
 (function () {
@@ -41,7 +41,6 @@ uniform sampler2D uZonas;    // rojo: agua · verde: lo que mece el viento · az
 uniform vec2 uInclina;       // de -1 a 1 en cada eje
 uniform float uTiempo;       // segundos
 uniform float uAspecto;      // ancho entre alto
-uniform float uCielo;        // fracción del alto que es cielo; 0 si el mapa no tiene
 
 // Todas las distancias van en anchos de mapa.
 const float PIVOTE = 0.55;         // la profundidad que no se mueve: el suelo donde están los edificios
@@ -54,10 +53,6 @@ const float CAUCE = 0.03;          // tramo que recorre la pintura del agua en c
 const float CICLOS = 0.35;         // ciclos del agua por segundo
 const float ONDA = 0.0013;         // temblor del agua quieta
 const float BRILLO = 0.22;         // destellos sobre el agua
-const vec3 PLUMA = vec3(0.23, 0.14, 0.09);
-const float PAJAROS = 3.0;
-const float ALA = 0.011;
-const float DESCANSO = 2.2;       // cada pájaro cruza y luego falta un rato: de cada vuelta, vuela 1 / DESCANSO
 
 float azar(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 
@@ -66,29 +61,6 @@ float ruido(vec2 p) {
   dentro = dentro * dentro * (3.0 - 2.0 * dentro);
   return mix(mix(azar(celda), azar(celda + vec2(1.0, 0.0)), dentro.x),
              mix(azar(celda + vec2(0.0, 1.0)), azar(celda + vec2(1.0, 1.0)), dentro.x), dentro.y);
-}
-
-float aLaRaya(vec2 p, vec2 a, vec2 b) {
-  vec2 tramo = b - a;
-  return length(p - a - tramo * clamp(dot(p - a, tramo) / dot(tramo, tramo), 0.0, 1.0));
-}
-
-// Cuánto tapa un pájaro este punto: cada uno cruza el cielo a su altura y a su paso, batiendo las alas.
-float pajaros(vec2 lugar) {
-  float tapa = 0.0;
-  for (float i = 0.0; i < PAJAROS; i++) {
-    float vuelta = 26.0 + i * 9.0;
-    float numero = floor(uTiempo / vuelta + i * 0.37);
-    float cruce = fract(uTiempo / vuelta + i * 0.37) * DESCANSO; // pasa de 1 cuando ya salió del mapa
-    float sentido = azar(vec2(numero, i)) < 0.5 ? 1.0 : -1.0;
-    float altura = uCielo * mix(0.2, 0.8, azar(vec2(i, numero)));
-    vec2 centro = vec2(0.5 + sentido * (cruce * 1.3 - 0.65), altura + sin(cruce * 9.0 + i) * uCielo * 0.07);
-    vec2 p = (lugar - centro) * vec2(1.0, 1.0 / uAspecto);
-    float aleteo = sin(uTiempo * 9.0 + i * 2.0) * ALA * 0.55;
-    float trazo = min(aLaRaya(p, vec2(0.0), vec2(-ALA, -aleteo)), aLaRaya(p, vec2(0.0), vec2(ALA, -aleteo)));
-    tapa = max(tapa, 1.0 - smoothstep(ALA * 0.1, ALA * 0.24, trazo));
-  }
-  return tapa;
 }
 
 void main() {
@@ -129,9 +101,6 @@ void main() {
     float destello = pow(ruido(p * vec2(170.0, 170.0 / uAspecto) - corre * uTiempo * 2.0 + uTiempo * 0.25), 7.0);
     tinta = mix(tinta, agua + destello * BRILLO, zona.r);
   }
-
-  // 4. Los pájaros.
-  if (uCielo > 0.0) tinta = mix(tinta, PLUMA, pajaros(vLugar) * 0.85);
 
   color = vec4(tinta, 1.0);
 }`;
@@ -286,7 +255,6 @@ void main() {
     gl.uniform1i(en('uMapa'), 0);
     gl.uniform1i(en('uRelieve'), 1);
     gl.uniform1i(en('uZonas'), 2);
-    gl.uniform1f(en('uCielo'), Number(caja.dataset.cielo) || 0);
     const uInclina = en('uInclina'), uTiempo = en('uTiempo'), uAspecto = en('uAspecto');
 
     const inclinacion = creaInclinacion(caja);

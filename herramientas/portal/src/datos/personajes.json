@@ -2,8 +2,6 @@
   "central": [
     {
       "id": "r-azulin",
-      "x": 48,
-      "y": 59.5,
       "escena": "correo",
       "lugar": "el Correo",
       "pagina": "jugadores.html",
@@ -12,8 +10,6 @@
     },
     {
       "id": "r-nubecita",
-      "x": 34,
-      "y": 37,
       "escena": "int-isla-globo",
       "lugar": "la Estación del globo",
       "pagina": "mapa.html?en=isla-globo",
@@ -22,8 +18,6 @@
     },
     {
       "id": "r-espinita",
-      "x": 32.5,
-      "y": 82,
       "escena": "panaderia",
       "lugar": "la Panadería",
       "pagina": "pastel.html",
@@ -32,8 +26,6 @@
     },
     {
       "id": "r-retumbo",
-      "x": 66,
-      "y": 58,
       "escena": "int-caldera-estacion-de-vapor",
       "lugar": "la Estación de vapor",
       "pagina": "mapa.html?en=caldera-estacion-de-vapor",
@@ -42,8 +34,6 @@
     },
     {
       "id": "r-cosmo",
-      "x": 91,
-      "y": 42,
       "escena": "int-isla-globo-del-cielo",
       "lugar": "el Globo del cielo",
       "pagina": "cielo.html?en=isla-globo-del-cielo",
@@ -54,8 +44,6 @@
   "isla": [
     {
       "id": "r-hojita",
-      "x": 55,
-      "y": 51,
       "escena": "arbol",
       "lugar": "el Gran Árbol",
       "pagina": "arbol.html",
@@ -64,8 +52,6 @@
     },
     {
       "id": "r-avellana",
-      "x": 47,
-      "y": 32,
       "escena": "banco",
       "lugar": "el Banco",
       "pagina": "banco.html",
@@ -74,8 +60,6 @@
     },
     {
       "id": "r-semillita",
-      "x": 82,
-      "y": 65,
       "escena": "floristeria",
       "lugar": "la Floristería",
       "pagina": "jardin.html",
@@ -84,8 +68,6 @@
     },
     {
       "id": "r-otono",
-      "x": 71,
-      "y": 37.5,
       "escena": "libreria",
       "lugar": "la Librería",
       "pagina": "biblioteca.html",
@@ -96,8 +78,6 @@
   "aurora": [
     {
       "id": "r-escarchin",
-      "x": 20,
-      "y": 100,
       "escena": "int-aurora-ropa-de-invierno",
       "lugar": "la tienda de Ropa de invierno",
       "pagina": "puesto.html?en=aurora-ropa-de-invierno",
@@ -106,8 +86,6 @@
     },
     {
       "id": "r-algodon",
-      "x": 51,
-      "y": 64,
       "escena": "int-aurora-neveria-copo-dulce",
       "lugar": "la Nevería Copo Dulce",
       "pagina": "puesto.html?en=aurora-neveria-copo-dulce",
@@ -116,8 +94,6 @@
     },
     {
       "id": "r-lobezno",
-      "x": 84,
-      "y": 34.5,
       "escena": "int-aurora-mirador-de-auroras",
       "lugar": "el Mirador de auroras",
       "pagina": "cielo.html?en=aurora-mirador-de-auroras",
@@ -126,8 +102,6 @@
     },
     {
       "id": "r-mechas",
-      "x": 63,
-      "y": 92,
       "escena": "int-aurora-chocolateria-alpina",
       "lugar": "la Chocolatería alpina",
       "pagina": "cocina.html?en=aurora-chocolateria-alpina",
@@ -138,8 +112,6 @@
   "caldera": [
     {
       "id": "r-topacio",
-      "x": 64,
-      "y": 73,
       "escena": "int-caldera-grutas-de-cuarzo",
       "lugar": "las Grutas de cuarzo",
       "pagina": "caja-fuerte.html?en=caldera-grutas-de-cuarzo",
@@ -148,8 +120,6 @@
     },
     {
       "id": "r-guijarro",
-      "x": 31,
-      "y": 74,
       "escena": "int-caldera-taller-del-hojalatero",
       "lugar": "el Taller del Hojalatero",
       "pagina": "puesto.html?en=caldera-taller-del-hojalatero",
@@ -158,8 +128,6 @@
     },
     {
       "id": "r-chamuco",
-      "x": 85,
-      "y": 99,
       "escena": "int-caldera-fonda-del-fogon",
       "lugar": "la Fonda del Fogón",
       "pagina": "puesto.html?en=caldera-fonda-del-fogon",
@@ -168,8 +136,6 @@
     },
     {
       "id": "r-brasita",
-      "x": 57,
-      "y": 88,
       "escena": "int-caldera-cafe-de-lava",
       "lugar": "el Café de lava",
       "pagina": "comedor.html?en=caldera-cafe-de-lava",
@@ -180,8 +146,6 @@
   "coralina": [
     {
       "id": "r-olita",
-      "x": 45,
-      "y": 39,
       "escena": "int-coralina-refugio-del-arrecife",
       "lugar": "el Refugio del arrecife",
       "pagina": "adoptar.html?en=coralina-refugio-del-arrecife",
@@ -190,8 +154,6 @@
     },
     {
       "id": "r-doradin",
-      "x": 27,
-      "y": 35,
       "escena": "int-coralina-acuario-de-perlas",
       "lugar": "el Acuario de perlas",
       "pagina": "galeria.html?en=coralina-acuario-de-perlas",
@@ -200,8 +162,6 @@
     },
     {
       "id": "r-gotita",
-      "x": 64,
-      "y": 58,
       "escena": "int-coralina-casitas-de-concha",
       "lugar": "las Casitas de concha",
       "pagina": "casa.html?en=coralina-casitas-de-concha",
@@ -210,8 +170,6 @@
     },
     {
       "id": "r-colmillo",
-      "x": 39,
-      "y": 39,
       "escena": "int-coralina-biblioteca-coralina",
       "lugar": "la Biblioteca coralina",
       "pagina": "biblioteca.html?en=coralina-biblioteca-coralina",
@@ -222,8 +180,6 @@
   "cempasuchil": [
     {
       "id": "r-cerezo",
-      "x": 63,
-      "y": 60,
       "escena": "int-cempasuchil-tianguis-de-la-ofrenda",
       "lugar": "el Tianguis de la Ofrenda",
       "pagina": "puesto.html?en=cempasuchil-tianguis-de-la-ofrenda",
@@ -232,8 +188,6 @@
     },
     {
       "id": "r-lunita",
-      "x": 34,
-      "y": 31,
       "escena": "int-cempasuchil-observatorio-de-la-luna",
       "lugar": "el Observatorio de la Luna",
       "pagina": "cielo.html?en=cempasuchil-observatorio-de-la-luna",
@@ -242,8 +196,6 @@
     },
     {
       "id": "r-remiendo",
-      "x": 62,
-      "y": 90,
       "escena": "int-cempasuchil-casa-chueca",
       "lugar": "la Casa Chueca",
       "pagina": "juegos.html?en=cempasuchil-casa-chueca",
@@ -252,8 +204,6 @@
     },
     {
       "id": "r-lucero",
-      "x": 77,
-      "y": 78,
       "escena": "int-cempasuchil-panteon-de-las-ofrendas",
       "lugar": "el Panteón de las ofrendas",
       "pagina": "donaciones.html?en=cempasuchil-panteon-de-las-ofrendas",
@@ -264,8 +214,6 @@
   "draco": [
     {
       "id": "r-grifito",
-      "x": 80,
-      "y": 76,
       "escena": "int-draco-puerto-de-dirigibles",
       "lugar": "el Puerto de dirigibles",
       "pagina": "mapa.html?en=draco-puerto-de-dirigibles",
@@ -274,8 +222,6 @@
     },
     {
       "id": "r-rugidito",
-      "x": 69,
-      "y": 68,
       "escena": "int-draco-estudio-del-pintor",
       "lugar": "el Estudio del Pintor",
       "pagina": "colorear.html?en=draco-estudio-del-pintor",
@@ -284,8 +230,6 @@
     },
     {
       "id": "r-serpentin",
-      "x": 58,
-      "y": 63,
       "escena": "int-draco-biblioteca-arcana",
       "lugar": "la Biblioteca arcana",
       "pagina": "biblioteca.html?en=draco-biblioteca-arcana",
@@ -294,8 +238,6 @@
     },
     {
       "id": "r-ventisca",
-      "x": 57,
-      "y": 74.5,
       "escena": "int-draco-capilla-de-los-vitrales",
       "lugar": "la Sala de los Vitrales",
       "pagina": "album.html?en=draco-capilla-de-los-vitrales",
@@ -306,8 +248,6 @@
   "dulce": [
     {
       "id": "r-quesito",
-      "x": 37,
-      "y": 41,
       "escena": "int-dulce-fabrica-de-caramelos",
       "lugar": "la Fábrica de caramelos",
       "pagina": "cocina.html?en=dulce-fabrica-de-caramelos",
@@ -316,8 +256,6 @@
     },
     {
       "id": "r-menta",
-      "x": 7,
-      "y": 77,
       "escena": "int-dulce-heladeria-nube",
       "lugar": "la Heladería Nube",
       "pagina": "comedor.html?en=dulce-heladeria-nube",
@@ -326,8 +264,6 @@
     },
     {
       "id": "r-bombon",
-      "x": 33,
-      "y": 69,
       "escena": "int-dulce-villa-dulce",
       "lugar": "la Pastelería de Villa Dulce",
       "pagina": "pastel.html?en=dulce-villa-dulce",
@@ -336,8 +272,6 @@
     },
     {
       "id": "r-ensueno",
-      "x": 68,
-      "y": 41,
       "escena": "int-dulce-castillo-de-azucar",
       "lugar": "el Castillo de Azúcar",
       "pagina": "juegos.html?en=dulce-castillo-de-azucar",
@@ -348,8 +282,6 @@
   "heroes": [
     {
       "id": "r-rebote",
-      "x": 41.5,
-      "y": 96,
       "escena": "int-heroes-huerto-de-olivos",
       "lugar": "el Huerto de olivos",
       "pagina": "jardin.html?en=heroes-huerto-de-olivos",
@@ -358,8 +290,6 @@
     },
     {
       "id": "r-canelo",
-      "x": 25.5,
-      "y": 47,
       "escena": "int-heroes-puerto-viejo",
       "lugar": "el Puerto Viejo",
       "pagina": "puesto.html?en=heroes-puerto-viejo",
@@ -368,8 +298,6 @@
     },
     {
       "id": "r-torito",
-      "x": 57,
-      "y": 74,
       "escena": "int-heroes-palacio-de-los-heroes",
       "lugar": "el Palacio de los Héroes",
       "pagina": "records.html?en=heroes-palacio-de-los-heroes",
@@ -378,8 +306,6 @@
     },
     {
       "id": "r-rayitas",
-      "x": 71,
-      "y": 96,
       "escena": "int-heroes-templo-de-las-musas",
       "lugar": "el Templo de las Musas",
       "pagina": "biblioteca.html?en=heroes-templo-de-las-musas",
@@ -390,8 +316,6 @@
   "oasis": [
     {
       "id": "r-cocolin",
-      "x": 72,
-      "y": 92,
       "escena": "int-oasis-manantial-espejismo",
       "lugar": "el Manantial Espejismo",
       "pagina": "fuente.html?en=oasis-manantial-espejismo",
@@ -400,8 +324,6 @@
     },
     {
       "id": "r-antifaz",
-      "x": 54,
-      "y": 45,
       "escena": "int-oasis-bazar-del-oasis",
       "lugar": "el Bazar del Oasis",
       "pagina": "puesto.html?en=oasis-bazar-del-oasis",
@@ -410,8 +332,6 @@
     },
     {
       "id": "r-rocio",
-      "x": 47,
-      "y": 52,
       "escena": "int-oasis-puente-de-las-palmeras",
       "lugar": "el Puente de las Palmeras",
       "pagina": "juegos.html?en=oasis-puente-de-las-palmeras",
@@ -420,8 +340,6 @@
     },
     {
       "id": "r-leoncio",
-      "x": 72.5,
-      "y": 76,
       "escena": "int-oasis-caravana-errante",
       "lugar": "la Caravana errante",
       "pagina": "tiendas.html?en=oasis-caravana-errante",

@@ -79,8 +79,6 @@ def revisa() -> list[str]:
     """Todo lo que no cuadra, en frases. Vacía si está bien."""
     capitulos, leyendas, paquetes = dato('misterios'), dato('leyendas'), dato('rumores')
     males = _del_misterio(capitulos) + _de_las_letras(capitulos, leyendas) + _de_los_rumores(paquetes)
-    if tuple(dato('corrillos')) != TIERRAS:
-        males.append('falta el corrillo de alguna tierra')
     return males
 
 

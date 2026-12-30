@@ -6,7 +6,6 @@ import { test } from 'node:test';
 import AVATARES from '../src/datos/avatares.json' with { type: 'json' };
 import FIGURAS from '../src/datos/figuras.json' with { type: 'json' };
 import PERSONAJES from '../src/datos/personajes.json' with { type: 'json' };
-import { cajaDelPersonaje, loQueSeToca, loQueTapa } from './en-el-mapa.mjs';
 import { abreUnaPagina } from './navegador.mjs';
 
 const SITIO = new URL('../../../', import.meta.url);
@@ -39,7 +38,7 @@ test('los 41 retratos son personajes, cada uno en el mapa de su tierra', () => {
 });
 
 test('cada uno tiene su figura, su calcomanía, su escena, una página que existe y una historia corta', () => {
-  todos.forEach(({ id, escena, pagina, historia, dice, x, y }) => {
+  todos.forEach(({ id, escena, pagina, historia, dice }) => {
     [
       `img/personajes/${id}.webp`,
       `img/personajes/${id}-c.webp`,
@@ -51,7 +50,6 @@ test('cada uno tiene su figura, su calcomanía, su escena, una página que exist
     const palabras = historia.split(/\s+/).length;
     assert.ok(palabras >= 40 && palabras <= 75, `${id}: ${palabras} palabras`);
     assert.ok(dice.length <= 60, `${id}: saluda muy largo`);
-    assert.ok(x > 4 && x < 96 && y > 25 && y <= 100, `${id}: se sale del mapa`);
   });
 });
 
@@ -68,27 +66,14 @@ test('el lugar al que mandan está en el mapa de su tierra', () => {
   );
 });
 
-test('ninguno tapa el letrero de un edificio ni casi todo un edificio sin letrero', () => {
-  Object.entries(PERSONAJES).forEach(([mapa, lista]) => {
-    const { zonas, ...medidas } = loQueSeToca(MAPAS[mapa]);
-    assert.ok(zonas.length > 5, mapa);
-    lista.forEach(personaje =>
-      zonas.forEach(({ alt, letrero, caja }) => {
-        const tapa = loQueTapa(cajaDelPersonaje(personaje, medidas), caja);
-        assert.ok(tapa <= (letrero ? 0.01 : 0.2), `${personaje.id} tapa ${Math.round(tapa * 100)} % de ${alt}`);
-      }),
-    );
-  });
-});
+const elBoton = ({ document }) => document.querySelector('.por-aqui [data-cual="personaje"] button');
 
-test('en cada mapa anda uno, también de visita, y sin cuenta no se anota nada', async t => {
+test('debajo de cada mapa anda uno, también de visita, y sin cuenta no se anota nada', async t => {
   await Promise.all(
     Object.entries(MAPAS).map(async ([mapa, pagina]) => {
       const { ventana, errores } = await abreUnaPagina(t, pagina, {});
       assert.deepEqual(errores, [], pagina);
-      const marcas = ventana.document.querySelectorAll('.mapa .pj-mapa');
-      assert.equal(marcas.length, 1, pagina);
-      marcas[0].click();
+      elBoton(ventana).click();
       const texto = ventana.document.querySelector('.personaje .pj-historia').textContent;
       assert.ok(
         PERSONAJES[mapa].some(({ historia }) => historia === texto),
@@ -102,14 +87,13 @@ test('en cada mapa anda uno, también de visita, y sin cuenta no se anota nada',
 test('conocer a un personaje se anota y se premia una sola vez', async t => {
   const { ventana, errores } = await abreUnaPagina(t, 'ciudad-dulce.html', conCuenta());
   const antes = guardada(ventana).coins;
-  const marca = ventana.document.querySelector('.pj-mapa');
+  const marca = elBoton(ventana);
   marca.click();
   const despues = guardada(ventana);
   const [conocido, ...otros] = Object.keys(despues.clasico.personajes);
   assert.ok(PERSONAJES.dulce.some(({ id }) => id === conocido));
   assert.deepEqual(otros, []);
   assert.equal(despues.coins - antes, 2000);
-  assert.ok(marca.classList.contains('ya'));
   ventana.document.querySelector('.personaje .dlg-pie button').click();
   marca.click();
   assert.equal(guardada(ventana).coins, despues.coins);
@@ -124,7 +108,7 @@ test('al conocer a los cuatro de una tierra hay un regalo más', async t => {
     );
     const { ventana } = await abreUnaPagina(t, 'ciudad-dulce.html', conCuenta({ personajes: conocidos }));
     const antes = guardada(ventana).coins;
-    ventana.document.querySelector('.pj-mapa').click();
+    elBoton(ventana).click();
     return guardada(ventana).coins - antes;
   };
   const regalos = await Promise.all([0, 1, 2, 3].map(faltaUno));

@@ -6,7 +6,7 @@
   vida.test.mjs         de unidad, con Node: lo que pasa a cada hora, la escritura de ramas y los anillos del tronco
   investigacion.cjs     el gran misterio de principio a fin (``--capitulos c1,c2`` para jugar una parte)
   leyendas.cjs          las diez leyendas y las frases en ramas
-  rumores.cjs           los corrillos de los nueve mapas y cómo se aclara cada rumor
+  rumores.cjs           lo que se cuenta debajo de los nueve mapas y cómo se aclara cada rumor
   pagina.cjs            el tronco, las pestañas, la noche, sin cuenta y «Ahora mismo»
 
 Lo que corre en cada cierre (``paquetes/pasos/anillos.py``) se prueba en ``paquetes/pruebas/prueba_anillos.py``.

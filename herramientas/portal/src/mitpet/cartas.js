@@ -1,6 +1,5 @@
 /* Las cartas que el Mitpet te escribe cuando tardas en volver. */
 import { cuentaId } from '../cuenta/sesion.js';
-import { ponLosBrillos } from '../mundo/hallazgos.js';
 import { muestraLosAvisos } from '../nucleo/avisos.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { azarDe } from '../nucleo/numeros.js';
@@ -156,11 +155,8 @@ function ensenaLaCarta() {
   });
 }
 
-export function ponBrillosYCartas() {
-  if (cuentaId && partida) {
-    ponLosBrillos();
-    ensenaLaCarta();
-  }
+export function ensenaLaCartaDeHoy() {
+  if (cuentaId && partida) ensenaLaCarta();
 }
 
 export function saludaConUnaCarta() {

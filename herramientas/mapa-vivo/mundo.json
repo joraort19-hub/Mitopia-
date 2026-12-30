@@ -3,7 +3,6 @@
   "pagina": "mapa.html",
   "ilustracion": "img/mapa-central-2x.webp",
   "base": [960, 540],
-  "cielo": 0,
   "relieve": {
     "tamano": [240, 135],
     "horizonte": [[0, 0], [960, 0]],

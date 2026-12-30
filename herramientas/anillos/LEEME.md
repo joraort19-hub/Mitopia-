@@ -18,11 +18,11 @@ abre solo, porque ya tiene fecha. Y a toda hora pasa algo, a la misma hora para 
 | pestaña Hoy | lo que está pasando, lo que falta por averiguar y cuándo llega más | `hoy.js`, `vida.js` |
 | pestaña Misterios | «El undécimo asiento», en siete capítulos | `misterios.js`, `ramas.js` |
 | pestaña Leyendas | diez, una por tierra y la que aparece al final | `leyendas-pestana.js` |
-| pestaña Rumores | lo que se oyó en los mapas, para comparar | `rumores-pestana.js` |
+| pestaña Rumores | lo que se oyó en cada tierra, para comparar | `rumores-pestana.js` |
 | pestaña El árbol | la frase y la crónica de cada versión | `arbol.js` |
 | pestaña Tu cuaderno | lo que se lleva, los cabos sueltos y las letras | `cuaderno.js` |
-| los lugares de cada capítulo | una hoja dorada en un detalle de la ilustración | `rastro.js` |
-| los nueve mapas | un vecino que dice «¿Ya supiste?», y la hoja que sube por el río del Centro | `corrillo.js` |
+| los lugares de cada capítulo | una hoja dorada debajo de la ilustración; al tocarla, una lente enseña el detalle | `rastro.js` |
+| debajo de los nueve mapas | la tarjeta «¿Ya supiste?» de «Hoy por aquí» (la pone el portal, `mundo/anillos.js`) | `corrillo.js` |
 | la portada y los mapas | el renglón «Ahora mismo» | `franja.js` |
 | `estadio.html` y `campeones.html` | lo que cambia cuando se resuelve el último capítulo | `regreso.js` |
 

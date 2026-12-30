@@ -6,7 +6,8 @@ nuevo: todo sale de la ilustración que ya está en el sitio.
 - **Profundidad:** el cielo, las colinas, el suelo y lo que está de pie se desplazan apenas, cada plano a su paso,
   al mover el ratón o inclinar el celular. Si nadie lo mueve, el mapa tiene un vaivén lento.
 - **Zonas vivas:** el agua corre por su cauce (o la lava, o el jarabe), el mar tiembla, las copas, las banderas, las
-  algas y los faroles se mecen, los globos, los barcos y los peces suben y bajan, y pasan pájaros por el cielo.
+  algas y los faroles se mecen, y los globos, los barcos y los peces suben y bajan. Se mueve lo que está pintado; no se
+  le agrega nada (los pájaros que cruzaban el cielo salieron en la v30.2, con todo lo demás que iba sobre los mapas).
 - **Lo que no cambia:** la imagen de siempre se queda en su sitio, debajo. Sigue recibiendo los toques (sus
   `<area>`), es lo que lee un lector de pantalla y es lo que se ve si el lienzo no llega a encenderse. El
   acercamiento al tocar un edificio es el que ya tenía el portal (`zoom238`); el lienzo lo acompaña.
@@ -60,7 +61,7 @@ encima del mapa (habitantes, humo, el Mitpet que camina) no se despega de su edi
 Lo que toca la orilla de abajo se queda en `cerca` o apenas más adelante: junto al borde el desplazamiento se apaga,
 y un farol que llega hasta ahí con mucha profundidad se dobla al inclinar el mapa.
 
-Un mapa sin cielo lleva `"cielo": 0` y no tiene pájaros. Un interior no necesita río ni horizonte: basta el suelo
+Un interior no necesita río ni horizonte: basta el suelo
 y lo que esté de pie.
 
 ## Reglas de la casa

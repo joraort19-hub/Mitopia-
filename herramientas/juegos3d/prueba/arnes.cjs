@@ -60,16 +60,19 @@ function sirve(compilado, retoca) {
  *   capturas que verá una persona), antes (función, o lista de funciones, que corre en cada página antes que el
  *   código del sitio), retoca ({ archivo: (texto) => texto }: lo que se cambia de un archivo del sitio al servirlo),
  *   prepara ((contexto) => promesa: lo último antes de abrir la página, por ejemplo para cortarle una petición),
+ *   sucesos (true para que salgan los sucesos sorpresa: por omisión se quedan callados, porque llegan cuando quieren y
+ *   taparían lo que otra prueba está tocando; los suyos son los de herramientas/sucesos/pruebas),
  *   hasta (qué se espera de la página antes de devolverla; «commit» para mirarla mientras carga)
  * @returns {Promise<{pagina, errores: string[], cierra: () => Promise<void>}>}
  */
-async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto = 600, celular = false, estado = undefined, densidad = 1, antes = null, retoca = {}, prepara = null, hasta = 'load' } = {}) {
+async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto = 600, celular = false, estado = undefined, densidad = 1, antes = null, retoca = {}, prepara = null, sucesos = false, hasta = 'load' } = {}) {
   const contexto = await navegador.newContext({
     viewport: { width: ancho, height: alto }, deviceScaleFactor: densidad, hasTouch: celular, isMobile: celular,
     storageState: estado, serviceWorkers: 'block',
   });
   await contexto.route(esDeAfuera, (peticion) => peticion.abort());
-  await contexto.route(ORIGEN + '/**', sirve(compilado && path.resolve(compilado), retoca));
+  const callados = sucesos ? {} : { 'sucesos/sorpresa.js': () => 'export const empieza = () => {};' };
+  await contexto.route(ORIGEN + '/**', sirve(compilado && path.resolve(compilado), { ...callados, ...retoca }));
   for (const guion of [].concat(antes || [])) await contexto.addInitScript(guion);
   if (prepara) await prepara(contexto);
   const pagina = await contexto.newPage();

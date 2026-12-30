@@ -4,6 +4,7 @@ import { busca, escapa } from '../nucleo/dom.js';
 import { azarDe } from '../nucleo/numeros.js';
 import { conLugar, PAGINA, paginaDeTierra, TIERRA, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
+import { alPieDelMapa } from './al-pie.js';
 
 /* En cielos.json, cada cielo es [dibujo, qué pasa, qué se nota, a dónde invita, qué dice su botón]. */
 export function cieloDeHoy(tierra) {
@@ -37,5 +38,5 @@ export function ponElCieloDeHoy() {
   if (!mapa || (PAGINA !== 'mapa' && !CIELOS[TIERRA])) {
     return;
   }
-  mapa.insertAdjacentHTML('afterend', PAGINA === 'mapa' ? deTodoElMundo() : deUnaTierra(TIERRA));
+  alPieDelMapa().insertAdjacentHTML('afterend', PAGINA === 'mapa' ? deTodoElMundo() : deUnaTierra(TIERRA));
 }

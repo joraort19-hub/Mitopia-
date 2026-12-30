@@ -1,5 +1,4 @@
-/* El mundo vivo: los viajeros que pasan por los mapas y la página que lo reúne todo. */
-import AGUAS from '../datos/aguas.json' with { type: 'json' };
+/* El mundo vivo: los viajeros que pasan por las tierras y la página que lo reúne todo. */
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { pintaLosPremios } from '../economia/ruedas.js';
@@ -17,7 +16,8 @@ import {
 import { claveDeFiesta, estaDentro, fiestaDeHoy, FIESTAS, letreroDeFiesta, proximaFiesta } from './fiestas.js';
 import { mapaDeAqui, paginaDelMapa } from './hallazgos.js';
 import { capitulosResueltos, floreceElArbol } from './misterio.js';
-import { fechaDeLaNoche, nocheDeHoy, pintaLaEstrella, proximaNoche } from './noches.js';
+import { fechaDeLaNoche, nocheDeHoy, proximaNoche } from './noches.js';
+import { alPieDelMapa } from './al-pie.js';
 import { escudo } from './tierras.js';
 import { escena, estampa } from '../nucleo/dibujos.js';
 import { barraDeAvance, busca, caja, escapa, pideCuenta, signo, todos } from '../nucleo/dom.js';
@@ -36,8 +36,7 @@ import { pintaLaPagina } from '../nucleo/registro.js';
 import { claveDelDia, MESES, mesYDia, mesYDiaEnFrase } from '../nucleo/tiempo.js';
 import { comidaODePremio, da, nombreDeComida } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
-import DE_LOS_ANILLOS from '../tablas/anillos.js';
-import { personajeDeHoy, personajesDeHoy } from '../viajeros/personajes.js';
+import { personajesDeHoy } from '../viajeros/personajes.js';
 
 export function mundoVivo() {
   const avance = partida.clasico;
@@ -53,7 +52,7 @@ export function mundoVivo() {
   return guardado;
 }
 
-/* ---------- visitantes: cada día pasan 3 viajeros por los mapas ---------- */
+/* ---------- visitantes: cada día pasan 3 viajeros por las tierras ---------- */
 export const VIAJEROS = [
   [
     'kipo',
@@ -80,54 +79,23 @@ export function viajerosDeHoy() {
   for (let vuelta = 0; vuelta < 3 && lug.length; vuelta++) {
     const tierra = lug.splice(huellaFnv(`vis${hoy}l${vuelta}`) % lug.length, 1)[0];
     const viajero = parte.splice(huellaFnv(`vis${hoy}v${vuelta}`) % parte.length, 1)[0];
-    out.push({
-      k: tierra,
-      v: viajero,
-      x: 12 + (huellaFnv(`vis${hoy}x${vuelta}`) % 7200) / 100,
-      y: 30 + (huellaFnv(`vis${hoy}y${vuelta}`) % 4500) / 100,
-    });
+    out.push({ k: tierra, v: viajero });
   }
   return out;
 }
 
-const CERCA = { x: 13, y: 24 }; /* en puntos del mapa: más cerca, dos figuras se enciman */
-const ORILLAS = [8, 92];
-const HOLGURA = 0.5;
-
-/** Corre a un viajero hacia un lado, lo menos posible, si caería encima del personaje de hoy, del agua de la tierra o del corrillo. */
-export function enUnLugarLibre(mapa, { x, y }) {
-  const ocupados = [personajeDeHoy(mapa), AGUAS[mapa], DE_LOS_ANILLOS.corrillos[mapa]].filter(
-    suyo => suyo && Math.abs(suyo.y - y) < CERCA.y,
-  );
-  const juntoAUno = CERCA.x + HOLGURA;
-  const libres = [x, ...ocupados.flatMap(suyo => [suyo.x - juntoAUno, suyo.x + juntoAUno])].filter(
-    lado => lado >= ORILLAS[0] && lado <= ORILLAS[1] && ocupados.every(suyo => Math.abs(suyo.x - lado) >= CERCA.x),
-  );
-  const masCerca = libres.reduce((uno, otro) => (Math.abs(otro - x) < Math.abs(uno - x) ? otro : uno), libres[0] ?? x);
-  return { x: masCerca, y };
-}
-
-function pintaAlViajero() {
-  const lug = mapaDeAqui();
-  const mapa = busca('.mapa');
-  if (!lug || !mapa || !cuentaId) {
-    return;
-  }
-  const mundo = mundoVivo();
-  viajerosDeHoy().forEach(viajero => {
-    if (viajero.k !== lug || mundo.vis[lug] === claveDelDia()) {
-      return;
-    }
-    const enlace = document.createElement('a');
-    enlace.className = 'vis240';
-    enlace.href = `${archivoDeLaPagina()}?accion=visita240&k=${lug}`;
-    const { x, y } = enUnLugarLibre(lug, viajero);
-    enlace.style.left = `${x.toFixed(1)}%`;
-    enlace.style.top = `${y.toFixed(1)}%`;
-    enlace.setAttribute('aria-label', `${viajero.v[1]}, ${viajero.v[2]}, está de visita. Tócalo para saludar.`);
-    enlace.innerHTML = `${estampaDelViajero(viajero, 104)}<span>¡Hola!</span>`;
-    mapa.appendChild(enlace);
-  });
+/** El viajero que hoy pasa por este mapa, para «Hoy por aquí», mientras no lo hayas saludado. */
+export function tarjetaDelViajero(mapa) {
+  const viajero = cuentaId && viajerosDeHoy().find(({ k }) => k === mapa);
+  if (!viajero || mundoVivo().vis[mapa] === claveDelDia()) return null;
+  const [, nombre, oficio] = viajero.v;
+  return {
+    cual: 'viajero',
+    dibujo: estampaDelViajero(viajero, 104),
+    titulo: `${nombre}, ${oficio}`,
+    dice: 'Viene de viaje, solo por hoy, y trae un regalo para quien lo salude.',
+    botones: [{ txt: 'Saludar', cls: 'verde-b', href: `${archivoDeLaPagina()}?accion=visita240&k=${mapa}` }],
+  };
 }
 
 export function saludaAlViajero(datos, mensajes) {
@@ -178,7 +146,7 @@ function laNoche(mundo) {
   const deseo =
     mundo.noche === claveDelDia(fechaDeLaNoche())
       ? '<span class="ok240">Deseo pedido</span>'
-      : '<a href="mapa.html">Buscar la estrella en el mapa</a>';
+      : '<a href="mapa.html">Buscar la estrella</a>';
   const texto = noche
     ? `<b>${escapa(noche.nombre)}.</b> ${escapa(noche.txt)} ${deseo}`
     : `Próxima noche especial: <b>${escapa(cual.nombre)}</b>, el ${proxima.d.getDate()} de ${MESES[proxima.d.getMonth()]} (desde las 7 de la noche).`;
@@ -260,7 +228,7 @@ function mundoEnLaPortada() {
   );
 }
 
-/* tarjeta de la tierra debajo del mapa: fama, hora dorada y visitante */
+/* tarjeta de la tierra debajo del mapa: fama y hora dorada */
 function cajaDeLaTierra() {
   if (!TIERRA || !cuentaId) {
     return;
@@ -278,17 +246,14 @@ function cajaDeLaTierra() {
   const esDorada = esHoraDorada(tierra);
   const fiesta = fiestaDeHoy();
   const deFiesta = fiesta && fiesta[5] === tierra;
-  const viajero = viajerosDeHoy().filter(viajero => viajero.k === tierra)[0];
-  const html = `<div class="caja tierra240"><div class="in">${deFiesta ? letreroDeFiesta(fiesta, ANCHO_DEL_LETRERO) : ''}<p>${estampaDeFama(clave, 56)}<b>Tu fama ${escapa(conLugar('en', tierra))}: ${NIVELES_DE_FAMA[clave][1]}</b> ${sig ? `${barraDeAvance(cuantos - NIVELES_DE_FAMA[clave][0], sig[0] - NIVELES_DE_FAMA[clave][0])} <small class="nota">${cuantos} de ${sig[0]}</small>` : '<small class="ok240">¡Eres leyenda aquí!</small>'}</p><p>${signo('sol')} Hora dorada de hoy: <b>${deHoraAHora(desde)}</b>${esDorada ? ' · <b>¡es ahora!</b>' : ''}${deFiesta ? ` · ${signo('regalo')} <b>${escapa(fiesta[1])}</b>: tu fama vale el doble` : ''}</p>${viajero && mundo.vis[tierra] !== claveDelDia() ? `<p>${signo('personas')} <b>${escapa(viajero.v[1])}</b>, ${escapa(viajero.v[2])}, anda por el mapa. ¡Búscalo y salúdalo!</p>` : ''}<p>${signo('mapa')} <b>${escapa(personajeDeHoy(tierra).nombre)}</b> salió a pasear por aquí. Toca su figura en el mapa y te cuenta su historia.</p><p class="mini"><a href="mundo.html">Ver el mundo vivo</a></p></div></div>`;
-  mapa.insertAdjacentHTML('afterend', html);
+  const html = `<div class="caja tierra240"><div class="in">${deFiesta ? letreroDeFiesta(fiesta, ANCHO_DEL_LETRERO) : ''}<p>${estampaDeFama(clave, 56)}<b>Tu fama ${escapa(conLugar('en', tierra))}: ${NIVELES_DE_FAMA[clave][1]}</b> ${sig ? `${barraDeAvance(cuantos - NIVELES_DE_FAMA[clave][0], sig[0] - NIVELES_DE_FAMA[clave][0])} <small class="nota">${cuantos} de ${sig[0]}</small>` : '<small class="ok240">¡Eres leyenda aquí!</small>'}</p><p>${signo('sol')} Hora dorada de hoy: <b>${deHoraAHora(desde)}</b>${esDorada ? ' · <b>¡es ahora!</b>' : ''}${deFiesta ? ` · ${signo('regalo')} <b>${escapa(fiesta[1])}</b>: tu fama vale el doble` : ''}</p><p class="mini"><a href="mundo.html">Ver el mundo vivo</a></p></div></div>`;
+  alPieDelMapa().insertAdjacentHTML('afterend', html);
 }
 
 export function pintaElMundoVivo() {
   if (cuentaId && partida) {
     famaDeHoy();
     pintaLosPremios();
-    pintaAlViajero();
-    pintaLaEstrella();
     cajaDeLaTierra();
     floreceElArbol();
     estatuaEnLaPlaza();
@@ -297,15 +262,9 @@ export function pintaElMundoVivo() {
 }
 
 export function repintaElMundo() {
-  todos('.vis240,.estrella240,.tierra240,.hoy240-p,.florece240-txt,.plaza240').forEach(elemento => {
+  todos('.tierra240,.hoy240-p:not(.an-franja),.florece240-txt,.plaza240').forEach(elemento => {
     elemento.remove();
   });
-  const mapa = busca('.mapa');
-  if (mapa) {
-    mapa.classList.remove('florece240');
-  }
-  pintaAlViajero();
-  pintaLaEstrella();
   cajaDeLaTierra();
   floreceElArbol();
   estatuaEnLaPlaza();

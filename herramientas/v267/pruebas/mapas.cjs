@@ -41,8 +41,8 @@ const SIN_PRISA = { 'mapa-vivo.js': (codigo) => {
   if (!codigo.includes('lento: 0.07')) throw new Error('mapa-vivo.js ya no trae el límite de lentitud que esta prueba cambia');
   return codigo.replace('lento: 0.07', 'lento: 9');
 } };
-// Todo lo que el portal pone sobre el mapa (brillos, luces, pétalos, vecinos) se oculta para medir solo el lienzo.
-const SOLO_EL_LIENZO = '.mapa>:not(.lienzo),.lienzo>:not(img,map,.mapa-vivo),.mi-cria,.glo{display:none!important}';
+// Sobre el mapa solo va la luz de la zona que se toca; se oculta para medir nada más el lienzo.
+const SOLO_EL_LIENZO = '.mapa>:not(.lienzo),.lienzo>:not(img,map,.mapa-vivo){display:none!important}';
 
 const RECETAS = path.join(__dirname, '..', '..', 'mapa-vivo');
 const recetaDe = (mapa) => JSON.parse(fs.readFileSync(path.join(RECETAS, mapa + '.json'), 'utf8'));
