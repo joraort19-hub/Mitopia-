@@ -127,5 +127,18 @@
  {"id": "deseo", "dibujo": "noches/deseo", "titulo": "Se cumplió un deseo", "dice": "No se sabe de quién. Por el brillo, era de los grandes.", "horas": [19, 6]},
  {"id": "liston", "dibujo": "premios/liston", "titulo": "¡Primer lugar!", "dice": "Era un concurso y no te habías dado cuenta. Ganaste por naturalidad.", "da": "mp:700"},
  {"id": "porra", "dibujo": "duelo/banderin", "titulo": "Gritos en el Estadio", "dice": "Ganó alguien, o alguien encontró por fin su asiento.", "ve": ["estadio.html", "Ir al Estadio"]},
- {"id": "vagon-de-gelatina", "dibujo": "com:gelatinalimon", "titulo": "Todo está temblando", "dice": "Doña Tembleque destapó el molde grande. Tranquilidad: es de limón.", "da": "com:gelatinalimon"}
+ {"id": "vagon-de-gelatina", "dibujo": "com:gelatinalimon", "titulo": "Todo está temblando", "dice": "Doña Tembleque destapó el molde grande. Tranquilidad: es de limón.", "da": "com:gelatinalimon"},
+ {"id": "osito-remendado", "dibujo": "acc:n303_osito_remendado", "titulo": "El osito ya tiene nombre", "dice": "{mitpet} se lo dijo al oído y ahora es un secreto de los dos."},
+ {"id": "papelito-de-los-deseos", "tierra": "isla", "dibujo": "acc:n303_arbol_de_los_deseos", "titulo": "Se soltó un papelito", "dice": "Cayó del Árbol de los deseos. Dice que a quien lo lea le vaya bonito.", "da": "mp:700"},
+ {"id": "camioneta-de-los-postres", "tierra": "dulce", "dibujo": "acc:n303_camioneta_de_los_postres", "titulo": "¡Ya llegó la camioneta!", "dice": "Dio tres vueltas tocando su campanita. A ti te tocó lo de la última charola.", "da": "com:pastelfresa"},
+ {"id": "calabaza-hechicera", "tierra": "cempasuchil", "dibujo": "acc:n303_calabaza_hechicera", "titulo": "El hechizo salió al revés", "dice": "La calabaza quería un conejo y le salió un moño. Está encantada con el moño."},
+ {"id": "bisonte-de-las-nubes", "tierra": "aurora", "dibujo": "acc:n303_bisonte_de_las_nubes", "titulo": "Una nube con cuernos", "dice": "{mitpet} jura que lo saludó. Tenía muy buena cara y nada de prisa."},
+ {"id": "bastidor", "dibujo": "acc:n303_bastidor_del_gran_arbol", "titulo": "Puntada por puntada", "dice": "Alguien bordó el Gran Árbol completo. Le faltó una hoja y no dirá cuál."},
+ {"id": "papalote-de-la-estrella", "dibujo": "acc:n303_papalote_de_la_estrella", "titulo": "Se atoró en una estrella", "dice": "{mitpet} jaló el hilo y la estrella jaló de vuelta. Van empatados.", "horas": [19, 6]},
+ {"id": "tambor-de-carnaval", "dibujo": "acc:n303_tambor_de_carnaval", "titulo": "Se oye un tambor", "dice": "Viene de la otra cuadra. {mitpet} ya agarró el paso y no lo piensa soltar.", "ve": ["orquesta.html", "Ir a la Orquesta"]},
+ {"id": "chocolate-para-dos", "dibujo": "acc:n303_taza_de_chocolate", "titulo": "Chocolate para dos", "dice": "{mitpet} le puso moño a la taza y te guardó la mitad con más espuma.", "da": "com:chocolate"},
+ {"id": "tema-retazos", "dibujo": "pieles/vista-retazos", "titulo": "Mitopía amaneció de tela", "dice": "Alguien cosió marcos, botones y letreros para todo el portal. Pruébalos.", "ve": ["ajustes.html", "Cambiar de tema"]},
+ {"id": "tema-cine", "dibujo": "pieles/vista-cine", "titulo": "¡Noche de estreno!", "dice": "{mitpet} ya apartó asiento. El portal también puede vestirse de cine.", "ve": ["ajustes.html", "Cambiar de tema"]},
+ {"id": "tema-maquinitas", "dibujo": "pieles/vista-maquinitas", "titulo": "Una ficha en el suelo", "dice": "Rodó desde las maquinitas. Con ella se prende todo el portal de neón.", "ve": ["ajustes.html", "Cambiar de tema"]},
+ {"id": "tema-globos", "dibujo": "pieles/vista-globos", "titulo": "Merienda en las nubes", "dice": "{mitpet} vio pasar una canasta con mantel. El portal también puede subir.", "ve": ["ajustes.html", "Cambiar de tema"]}
 ]
