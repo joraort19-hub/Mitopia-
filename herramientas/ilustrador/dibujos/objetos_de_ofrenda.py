@@ -5,7 +5,7 @@ import frascos_de_ofrenda  # noqa: F401 (registra el rosa mexicano)
 import materiales  # noqa: F401 (registra telas y papeles)
 import tesoros_de_fiesta  # noqa: F401 (registra la porcelana y el lila)
 from flores import CEMPASUCHIL_AMARILLO, Pincel, cempasuchil
-from lamina import TAU, Lamina, curva, elipse, gira, materia, plano, rampa
+from lamina import TAU, Lamina, curva, elipse, gira, materia, plano
 from naturaleza import Hoja, hoja
 from orfebre import perla
 
@@ -188,7 +188,6 @@ def papel_picado(px=1024):
     return L.encuadra()
 
 
-
 def _calaverita(L, x, y, k, lado):
     """Calaverita de azúcar: redonda, con ojos de flor, corazón en la frente y sonrisa de puntitos."""
     f = lambda p: np.asarray(p, float) * [k * lado, k] + [x, y]
@@ -246,70 +245,6 @@ def aretes(px=1024):
             L.cinta(np.array([(x + dx, y0 - 8), (x + dx, y0 + l)], float), [4, 4], 'oro', 1.8, None)
             L.forma(curva([(x + dx, y0 + l - 6), (x + dx + 18, y0 + l + 26), (x + dx, y0 + l + 46), (x + dx - 18, y0 + l + 26)], True, 9, picos=(0,)), ('cielo', 'rosa-mexicano', 'cielo')[i], tinta=3.2, sombra=(1, 5, 4, .35))
             L.pon(L.mancha(elipse(x + dx - 6, y0 + l + 20, 4, 7, 20)), '#ffffff', .85)
-    return L.encuadra()
-
-
-def veladora(px=1024):
-    """Vaso de vidrio con su veladora, la luna pintada y un tapete de flores."""
-    L = Lamina(1024, 1024, px, semilla=115, origen=(0, 10))
-    cx, k = 512, .20
-    L.brillo(elipse(cx, 440, 260, 300), 56, '#ffb36b', .34)
-    en = lambda g, a, b, y: np.array([cx + a * np.cos(np.radians(g)), y + b * np.sin(np.radians(g))])
-    for i, g in enumerate((200, 340, 228, 312, 256, 284)):
-        cempasuchil(L, *en(g, 330, 92, 812), 62, giro=g, semilla=40 + i, hojas=(), aplasta=.80, mat='cempasuchil-naranja' if i % 2 else CEMPASUCHIL_AMARILLO)
-    L.forma(elipse(cx, 826, 318, 96), 'cempasuchil-naranja', vol=(0, -.5, .85), tinta=4, sombra=None, sube=-.22)
-    y0, y1, r0, r1 = 214, 806, 214, 190
-    r = lambda y: r0 + (r1 - r0) * (y - y0) / (y1 - y0)
-    lado = np.linspace(y0, y1 - 40, 20)
-    fondo = curva([(cx + r1 + 2, y1 - 40), (cx + r1 * .92, y1 + 6), (cx + r1 * .5, y1 + 30), (cx, y1 + 36), (cx - r1 * .5, y1 + 30), (cx - r1 * .92, y1 + 6), (cx - r1 - 2, y1 - 40)], n=9)
-    vaso = np.concatenate([np.stack([cx + r(lado), lado], 1), fondo[1:-1], np.stack([cx - r(lado[::-1]), lado[::-1]], 1), elipse(cx, y0, r0, r0 * k, de=180, a=360)])
-    L.sombra(L.mancha(vaso), 0, 16, 14, .45)
-    z = L.mancha(vaso)
-    t = np.clip(np.abs(z.xy[0] - cx) / r0, 0, 1)
-    L.pon(z, rampa(['#f3e6ff', '#e4d0fb', '#c3a4ea', '#9a78cc'])[(t**1.6 * 511).astype(int)], .82)
-    # la cera, con la flama que la alumbra por dentro
-    yc = 440
-    rc = lambda y: r(y) - 16
-    ys = np.linspace(yc, y1 - 46, 14)
-    cera = np.concatenate([np.stack([cx + rc(ys), ys], 1), curva([(cx + r1 - 14, y1 - 46), (cx + r1 * .8, y1 - 8), (cx, y1 + 16), (cx - r1 * .8, y1 - 8), (cx - r1 + 14, y1 - 46)], n=9)[1:-1], np.stack([cx - rc(ys[::-1]), ys[::-1]], 1)])
-    zc = L.forma(cera, 'cera', vol='infla', tinta=3.4, sombra=None, filo=None)
-    luz = L.mancha(cera)
-    luz.m = luz.m * np.clip(1 - np.hypot((luz.xy[0] - cx) / 230, (luz.xy[1] - yc) / 300), 0, 1)
-    L.pon(luz, '#ffb24a', .85, zc)
-    L.forma(elipse(cx, yc, rc(yc), rc(yc) * k), 'cera', vol=(0, -.6, .8), tinta=3.4, sombra=None)
-    L.pon(L.mancha(elipse(cx, yc + 4, rc(yc) * .62, rc(yc) * .62 * k)), '#ffdf94', .95)
-    L.tinta(elipse(cx, yc + 4, rc(yc) * .62, rc(yc) * .62 * k), 2.4, '#d9a050', cerrada=True, vivo=0, opaco=.8)
-    b = np.array([cx, yc + 2.0])
-    L.tinta(np.array([b, b - [4, 22], b - [-3, 40]]), 7, '#3a1c10', punta=None, vivo=0)
-    h = 132
-    flama = lambda q, dy=0: curva(np.array([(0, -1.18), (.24, -.78), (.40, -.42), (.30, -.12), (0, 0), (-.30, -.12), (-.38, -.42), (-.16, -.76)]) * [h * q, h * q] + b - [0, 22 + dy], True, 12, picos=(0,))
-    L.brillo(elipse(cx, 330, 110, 140), 40, '#ffc04a', .85)
-    zf = L.mancha(flama(1))
-    L.pon(zf, rampa(['#ff7a1c', '#ff9a26', '#ffc23c', '#ffe27a', '#fff3b8'])[(np.clip((zf.xy[1] - (b[1] - 178)) / 160, 0, 1) * 511).astype(int)])
-    L.pon(L.mancha(flama(.60, 4)), '#fff6c8', .95)
-    L.pon(L.mancha(flama(.30, 4)), '#ffffff', .95)
-    L.tinta(flama(1), 4, '#c4560e', cerrada=True, vivo=.4)
-    # pintura del vaso: luna con carita dormida, estrellas y puntitos
-    luna = np.concatenate([elipse(cx - 6, 632, 104, 104, de=62, a=298), curva([(cx + 43, 540), (cx - 8, 584), (cx - 22, 640), (cx + 4, 696), (cx + 43, 724)], n=10)])
-    zl = L.forma(luna, 'oro-claro', tinta=5, sombra=(2, 6, 5, .4), filo=(6, .16, .14))
-    L.tinta(curva([(cx - 72, 620), (cx - 60, 630), (cx - 46, 622)]), 6, '#7a4a12', dentro=zl, vivo=0, punta=(.1, .1))
-    L.tinta(curva([(cx - 58, 668), (cx - 44, 678), (cx - 30, 672)]), 5, '#7a4a12', dentro=zl, vivo=0, punta=(.1, .2))
-    L.brillo(elipse(cx - 74, 650, 15, 10), 5, '#ff8f8f', .7)
-    for x, y, s in ((cx + 74, 566, 30), (cx + 118, 654, 20), (cx + 58, 640, 22), (cx - 136, 548, 19), (cx + 92, 734, 24), (cx - 128, 742, 18)):
-        a = np.arange(10) * np.pi / 5
-        q = np.where(np.arange(10) % 2 == 0, s, s * .46)
-        L.forma(curva(np.stack([x + q * np.sin(a), y - q * np.cos(a)], 1), True, 4, picos=tuple(range(0, 10, 2))), 'oro-claro', tinta=3.2, sombra=(1, 3, 2, .35))
-    # canto del vaso y sus luces
-    for y in (y0,):
-        L.tinta(elipse(cx, y, r0 - 12, (r0 - 12) * k), 4, '#8a66c0', cerrada=True, vivo=0, opaco=.75)
-        L.tinta(elipse(cx, y, r0 - 3, (r0 - 3) * k), 9, '#f8efff', cerrada=True, vivo=0, opaco=.9)
-    L.tinta(vaso, 6, '#4a2c78', cerrada=True, vivo=.4)
-    for x0, w, a, b_ in ((-.80, 26, 262, 640), (-.80, 26, 676, 712), (.82, 12, 290, 600)):
-        ys = np.linspace(a, b_, 14)
-        L.tinta(np.stack([cx + x0 * r(ys), ys], 1), w, '#ffffff', opaco=.62, vivo=0, punta=(.2, .4))
-    for i, g in enumerate((172, 8, 148, 32, 122, 58, 90)):
-        rr = 66 + 18 * np.sin(np.radians(g))
-        cempasuchil(L, *en(g, 338, 98, 826), rr, giro=g * 1.7, semilla=60 + i, hojas=((g - 40, 1.5), (g + 36, 1.45)), aplasta=.86, mat=CEMPASUCHIL_AMARILLO if i % 2 else 'cempasuchil-naranja')
     return L.encuadra()
 
 

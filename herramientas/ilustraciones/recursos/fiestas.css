@@ -40,10 +40,9 @@ html.noche .foto-fichas input:checked+span{background:#4a3f86}
 .carta237.papel-dormilona{--alto:1.419;--arriba:.3;--izquierda:.142;--derecha:.138;--letra:.042;--renglon:.0519;background-image:url(img/cartas/dormilona.webp);color:#43306b}
 .carta237.papel-dormilona small{color:#6b4a9c}
 .carta237.papel-glotona{--alto:1.326;--arriba:.276;--izquierda:.168;--derecha:.165;--letra:.0425;--renglon:.0658;background-image:url(img/cartas/glotona.webp)}
-.carta237.papel-valiente,.carta237.papel-timida,.carta237.papel-curiosa{--alto:1.349;--arriba:.348;--izquierda:.157;--derecha:.15;--letra:.0415;--renglon:.0695}
-.carta237.papel-valiente{background-image:url(img/cartas/valiente.webp)}
-.carta237.papel-timida{background-image:url(img/cartas/timida.webp)}
-.carta237.papel-curiosa{--arriba:.375;background-image:url(img/cartas/curiosa.webp)}
+.carta237.papel-valiente{--alto:1.349;--arriba:.348;--izquierda:.157;--derecha:.15;--letra:.0415;--renglon:.0695;background-image:url(img/cartas/valiente.webp)}
+.carta237.papel-timida{--alto:1.3585;--arriba:.344;--izquierda:.16;--derecha:.16;--letra:.0415;--renglon:.0691;background-image:url(img/cartas/timida.webp)}
+.carta237.papel-curiosa{--alto:1.3466;--arriba:.349;--izquierda:.165;--derecha:.165;--letra:.0385;--renglon:.0547;background-image:url(img/cartas/curiosa.webp)}
 
 /* El sobre de cada carta: cerrado hasta que la abres. */
 .cartas237 summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer}

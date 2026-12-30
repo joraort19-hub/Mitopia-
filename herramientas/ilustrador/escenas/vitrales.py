@@ -50,7 +50,6 @@ PIEDRA = material(
         k.principal(Base_Color=k.rampa(k.ruido(k.t.nodes.new('ShaderNodeNewGeometry').outputs['Position'], 2.2, 7, .62), (.30, '#a68d68'), (.70, '#cfb68c')), Roughness=.85)))
 SOMBRA = liso('#7a6249', .9)                                  # el muro bajo de atrás del barandal
 HOJA = follaje('#9ccf58', '#4f9440', '#1f5a34', .3)
-TALLO = liso('#5f7a35', .7)
 
 
 def lamina_de(nombre, imagen, luz=0.0):
@@ -161,7 +160,6 @@ def librero(m, ancho_, alto, fondo, filas, columnas, semilla, vacias=(), zoclo=.
     t.cierra(), lomos.cierra()
 
 
-GX = 63.3                                                     # píxeles por metro a esa distancia
 librero(lugar(-5.0, 8.7, 0, math.pi / 2), 11.9, 1.36, .52, 2, 12, 31)
 torno('pie del globo', suaviza([(0, 0), (.10, 0), (.10, .02), (.035, .05), (.025, .10), (0, .11)], 4), LATON, 28, donde=(-5.2, 15.2, 1.43))
 tubo('arco del globo', [(-5.2 + .17 * math.cos(b), 15.2, 1.43 + .25 + .17 * math.sin(b)) for b in np.linspace(-1.9, 1.3, 14)], .013, LATON, fino=3)
@@ -198,8 +196,6 @@ for q in range(21):                                           # luceros repartid
     f, k = divmod(q, 3)
     lucero(AQUI, (nicho0 + (nicho1 - nicho0) * ((k + (.75 if f % 2 else .35)) / 3.1) + az.uniform(-.04, .04), FY + .27, TARIMA + .75 + f * .62 + az.uniform(-.12, .12)),
            (.095, .055, .075)[(q * 2 + f) % 3], FILETE)
-# escalera de mano que corre por el librero
-esc = Cajas('escalera', 3)
 for s in (0, .52):
     p0, p1 = np.array([FX + 3.72 + s, FY - .75, TARIMA]), np.array([FX + 3.72 + s, FY - .10, TARIMA + 3.9])
     tubo('larguero', [tuple(p0 + (p1 - p0) * t) for t in (0, .5, 1)], .038, ROBLE[2], fino=2)

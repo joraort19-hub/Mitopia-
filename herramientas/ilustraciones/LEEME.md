@@ -7,7 +7,7 @@ recortada: «se necesita acomodar, de manera estética y con un acomodo totalmen
 | Qué | Cuánto | Dónde se ve |
 |---|---|---|
 | Avatares | 12 obras de autor y 41 retratos de bolsillo | `avatares.html`, el retrato de arriba y el pasaporte |
-| Objetos | 229 piezas y 32 accesorios (seis llegaron con la v29.4; de `../ilustrador` llegaron 133 con la v29.9 y 19 con la v30.1), más un órgano de burbujas redibujado | las tiendas de cada tierra y su ficha en el Códice |
+| Objetos | 263 piezas y 32 accesorios (seis llegaron con la v29.4; de `../ilustrador` llegaron 133 con la v29.9, 19 con la v30.1 y 34 con la v30.3), más un órgano de burbujas redibujado | las tiendas de cada tierra y su ficha en el Códice |
 | Jardín | la escena del claro, la maceta, el brote, la flor y 17 piezas que hacen algo | `jardin.html` |
 | Lugares | el Gran Árbol por dentro, con su farolito, y el Mirador con sus nueve tierras y su barandal (v29.4) | `arbol.html`, `mirador.html` |
 | Constelaciones | las 23 que dibujó JROV; las otras 18 son de `../ilustrador` (v29.4) | `cielo.html` y la Enciclopedia |

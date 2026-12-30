@@ -9,7 +9,6 @@ from mar import burbuja, pez
 from mecanica import chispas, cuarzo
 from naturaleza import Hoja, hoja
 from orfebre import Torno, estrella, perla, torneado
-from pares import mezcla
 from vidrio import espuma
 
 TINTA_NUBE = '#4a3a70'
@@ -28,6 +27,16 @@ MATERIAS.update({
 
 
 # ---------- lo que se repite ----------
+
+
+def mezcla(L, z, manchas):
+    """Color que cambia suave de un punto a otro: cada mancha es (x, y, alcance, color)."""
+    X, Y = z.xy
+    peso = suma = 0
+    for x, y, r, color in manchas:
+        w = np.exp(-((X - x)**2 + (Y - y)**2) / (2 * r * r))[..., None] + 1e-7
+        peso, suma = peso + w, suma + w * hexa(color)
+    L.pon(z, suma / peso)
 
 
 def carita(L, x, y, k=1.0, gesto='feliz', color='#33244f', mejillas='#ff8fa8', dentro=None):

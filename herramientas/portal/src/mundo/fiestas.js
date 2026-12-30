@@ -186,10 +186,13 @@ export function hayFiestaEn(tierra) {
   return fiesta && fiesta[5] === tierra;
 }
 
-/** El letrero de una fiesta, con su nombre escrito en la placa; ``sizes`` dice qué tan ancho se ve ahí. */
-export function letreroDeFiesta([id, nombre], sizes) {
-  const archivo = `img/fiestas/${id}`;
-  return `<p class="letrero-fiesta"><img src="${archivo}-480.webp" srcset="${archivo}-480.webp 480w,${archivo}.webp 1200w" sizes="${sizes}" width="480" height="180" alt="" loading="lazy" decoding="async"><b>${escapa(nombre)}</b></p>`;
+/* Dos fiestas ya tenían su dibujo en otra parte del mundo. */
+const EMBLEMAS_DE_CASA = { reyes: 'premios/corona', posadas: 'fiestas/pinata' };
+
+/** El emblema de una fiesta con su nombre debajo. */
+export function letreroDeFiesta([id, nombre]) {
+  const emblema = EMBLEMAS_DE_CASA[id] || `fiestas/${id}`;
+  return `<p class="letrero-fiesta"><img src="img/${emblema}.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><b>${escapa(nombre)}</b></p>`;
 }
 
 export function claveDeFiesta(fiesta) {

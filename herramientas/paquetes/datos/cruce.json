@@ -714,10 +714,10 @@
  "int-draco-capilla-de-los-vitrales": {
   "paq": 3,
   "archivo": "p03/Capilla de los Vitrales.jpeg",
-  "nombre": "Capilla de los Vitrales",
+  "nombre": "Sala de los Vitrales",
   "bloque": "Interiores · Isla Draco",
   "detalle": "Isla Draco · Edificio con tendero · tanda 13 «El castillo entre las nubes»",
-  "desc": "Qué se ve: Capilla luminosa de techo alto con nueve vitrales: cada vitral muestra la estampa de una tierra. Los rayos de color pintan el piso de mosaico. | Debe tener: Nueve vitrales, uno por tierra, con sus colores; Rosetón al fondo; Bancas de madera con cojines; Atril con un álbum enorme; Velas y flores en jarrones | De fuera hacia adentro: Por fuera es una capilla gótica oscura de ventanales dorados: ventanales altos y en punta por dentro. | Efecto: Rayos de color que se mueven lento con la luz del día. | Abre en el juego: Álbum de estampas | Tendero: Hermana Prisma · especie sugerida: Zarpón (lince atigrado) · frase: «Cada estampa es una ventana a otra tierra.»"
+  "desc": "Qué se ve: Sala luminosa de techo alto con nueve vitrales: cada vitral muestra la estampa de una tierra. Los rayos de color pintan el piso de mosaico. | Debe tener: Nueve vitrales, uno por tierra, con sus colores; Rosetón al fondo; Bancas de madera con cojines; Atril con un álbum enorme; Velas y flores en jarrones | De fuera hacia adentro: Por fuera es una capilla gótica oscura de ventanales dorados: ventanales altos y en punta por dentro. | Efecto: Rayos de color que se mueven lento con la luz del día. | Abre en el juego: Álbum de estampas | Tendero: Maga Prisma · especie sugerida: Zarpón (lince atigrado) · frase: «Cada estampa es una ventana a otra tierra.»"
  },
  "int-draco-puerto-de-dirigibles": {
   "paq": 4,

@@ -5,7 +5,6 @@ const { enElDia } = require('../../juegos3d/prueba/arnes.cjs');
 const { abre, captura, corre, sinDesborde } = require('../../tesoros/pruebas/escenario.cjs');
 
 const DE_DIA = enElDia('2026-12-31T12:00:00'), DE_NOCHE = enElDia('2027-01-03T21:00:00');   // Año Nuevo y las Cuadrántidas
-const LA_PLACA = { x: [0.305, 0.697], y: [0.329, 0.673] };                                   // de los letreros de las fiestas
 const LARGA = 'Hola… te escribo bajito para contarte un secreto. Fui de paseo a la Ciudad de los Héroes. Ahí alguien me contó que ' +
   'el Gran Árbol guarda un secreto. Te guardé algo en la mochila. ¡Que te guste! Y vuelve pronto, por favor.';
 
@@ -26,17 +25,29 @@ const cabe = ({ dice, x0, x1, y0, y1 }, { x, y }, donde) =>
 
 const TODO = { x: [0, 1], y: [0, 1] };
 
-/** Cada fiesta escribe su nombre dentro de la placa de su letrero, también en la tarjeta de su tierra. */
+/** Cada fiesta trae su emblema, cuadrado y ya cargado, y su nombre debajo sin taparlo. */
+async function susEmblemas(pagina, donde) {
+  await pagina.$$eval(`${donde} img`, (dibujos) => Promise.all(dibujos.map((uno) => { uno.loading = 'eager'; return uno.decode(); })));
+  const letreros = await pagina.$$eval(donde, (todos) => todos.map((uno) => {
+    const dibujo = uno.querySelector('img').getBoundingClientRect(), nombre = uno.querySelector('b').getBoundingClientRect();
+    return { dice: uno.textContent, ancho: dibujo.width, alto: dibujo.height, separa: nombre.top - dibujo.bottom, cabe: nombre.width <= uno.clientWidth };
+  }));
+  letreros.forEach(({ dice, ancho, alto, separa, cabe: entra }) => {
+    assert.ok(ancho >= 140 && Math.abs(ancho - alto) < 1, `el emblema de «${dice}» mide ${ancho} × ${alto}`);
+    assert.ok(separa >= 0 && entra, `el nombre «${dice}» no queda debajo de su emblema`);
+  });
+  return letreros.length;
+}
+
+/** Las once fiestas del calendario y la de hoy, también en la tarjeta de su tierra. */
 async function lasFiestas(navegador, pantalla) {
   const { pagina, errores, cierra } = await abre(navegador, 'mundo.html', pantalla, { antes: DE_DIA });
-  const nombres = await dentroDe(pagina, '.letrero-fiesta b', '.letrero-fiesta');
-  assert.equal(nombres.length, 12, 'las once del calendario y la de hoy');
-  nombres.forEach((nombre) => cabe(nombre, LA_PLACA, 'calendario'));
+  assert.equal(await susEmblemas(pagina, '.letrero-fiesta'), 12, 'las once del calendario y la de hoy');
   await sinDesborde(pagina, 'mundo');
   await captura(pagina, `mundo-${pantalla}`);
   await pagina.goto(new URL('isla.html', pagina.url()).href);
   await pagina.waitForSelector('.tierra240 .letrero-fiesta b');
-  (await dentroDe(pagina, '.tierra240 .letrero-fiesta b', '.letrero-fiesta')).forEach((nombre) => cabe(nombre, LA_PLACA, 'la tierra'));
+  assert.equal(await susEmblemas(pagina, '.tierra240 .letrero-fiesta'), 1, 'la de hoy, en su tierra');
   await cierra();
   return errores;
 }

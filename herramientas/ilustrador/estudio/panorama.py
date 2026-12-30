@@ -7,8 +7,6 @@ from lamina import TAU, Zona, curva, elipse, hexa, paso, rampa, ruido
 from personaje import Pieza, coloca
 
 HORIZONTE_DEL_MAR = .336        # en la vista del Mirador, dónde acaba el cielo
-NOCHE = ('#0b1440', '#1c3078', '#3a62b4', '#86b8ea', '#eef8ff')
-TIBIO = np.array([1.0, .84, .52], np.float32)
 
 
 def _toda(L, hasta=None):

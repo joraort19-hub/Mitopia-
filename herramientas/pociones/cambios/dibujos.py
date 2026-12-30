@@ -16,7 +16,7 @@ CALIDAD = 84
 
 def configura(argumentos) -> None:
     argumentos.add_argument('--arte', required=True, help='carpeta «mitopía pociones» de JROV')
-    argumentos.add_argument('--solo', nargs='*', help='pociones por hacer (por omisión, todas)')
+    argumentos.add_argument('--solo', nargs='*', help='frascos por hacer, con el nombre de su archivo: «carta», «carta-gala»… (por omisión, todos)')
 
 
 class Originales:
@@ -30,16 +30,16 @@ class Originales:
         return imagenes.abre(os.path.join(self.carpeta, archivo), 'RGBA')
 
 
+def _frascos() -> dict:
+    """De qué original sale cada frasco: ``{nombre del archivo: original}``."""
+    suyos = dato('dibujos')
+    return {pocion: cuales['dibujo'] for pocion, cuales in suyos.items()} | {pocion + '-gala': cuales['gala'] for pocion, cuales in suyos.items() if 'gala' in cuales}
+
+
 def ejecuta(opciones) -> None:
     sitio, originales = Sitio(opciones.sitio), Originales(opciones.arte)
-
-    def guarda(nombre: str, dibujo) -> None:
-        dibujo = imagenes.que_quepa(imagenes.sin_orilla_transparente(dibujo), LADO)
+    toca = {nombre: original for nombre, original in _frascos().items() if not opciones.solo or nombre in opciones.solo}
+    for nombre, original in toca.items():
+        dibujo = imagenes.que_quepa(imagenes.sin_orilla_transparente(originales.abre(original)), LADO)
         imagenes.guarda_webp(dibujo, sitio.ruta('img/pociones/%s.webp' % nombre), CALIDAD)
-
-    suyos = {pocion: cuales for pocion, cuales in dato('dibujos').items() if not opciones.solo or pocion in opciones.solo}
-    for pocion, cuales in suyos.items():
-        guarda(pocion, originales.abre(cuales['dibujo']))
-        if 'gala' in cuales:
-            guarda(pocion + '-gala', originales.abre(cuales['gala']))
-    print('dibujos: %d frascos de JROV y %d de gala' % (len(suyos), sum('gala' in cuales for cuales in suyos.values())))
+    print('dibujos: %d frascos, %d de gala' % (len(toca), sum(nombre.endswith('-gala') for nombre in toca)))

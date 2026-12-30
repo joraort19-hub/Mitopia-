@@ -8,7 +8,6 @@ from dulceria import baston, dona
 from flores import cempasuchil as flor_de_muerto
 from invierno import copo
 from lamina import MATERIAS, Lamina, Materia, a_lab, caja, curva, de_lab, elipse, gira, hexa, materia
-from letrero import hilo, tendido
 from mar import burbuja, caracola, coral, estrella_de_mar
 from mecanica import cuarzo, engranaje, remaches
 from naturaleza import piedra
@@ -22,6 +21,24 @@ from sorpresas import pino
 ANCHO, ALTO = 1500, 1000
 MARCO = 46                      # orilla blanca de la postal
 HORIZONTE = 470
+
+
+def tendido(a, b, cae, n, orilla=.0):
+    """Hilo colgado de ``a`` a ``b``: su línea y ``n`` lugares parejos con su pendiente en grados."""
+    t = np.linspace(0, 1, 80)
+    a, b = np.array(a, float), np.array(b, float)
+    hilo = a + (b - a) * t[:, None] + np.stack([0 * t, cae * 4 * t * (1 - t)], 1)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(hilo, axis=0), axis=1))]
+    s /= s[-1]
+    lugares = []
+    for u in np.linspace(orilla, 1 - orilla, n) if orilla else (np.arange(n) + .5) / n:
+        p, q = [np.array([np.interp(np.clip(v, 0, 1), s, hilo[:, i]) for i in (0, 1)]) for v in (u - .01, u + .01)]
+        lugares.append(((p + q) / 2, float(np.degrees(np.arctan2(*(q - p)[::-1])))))
+    return hilo, lugares
+
+
+def hilo(L, linea, mat='cordel', grueso=6, tinta=2.6):
+    L.cinta(linea, [grueso, grueso], mat, tinta, (1, 4, 3, .3))
 
 
 def _postal(px, semilla, vista, colores, sitios, tonos=None, parejo=0.0, sol=None, horizonte=HORIZONTE):

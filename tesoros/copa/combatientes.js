@@ -20,7 +20,7 @@
     picuda: [0.45, 0.6, 0.9, 1.15, 1.35, 1.55],
   };
   const RONDAS = ['cuartos', 'semifinal', 'final'];
-  // Los objetos que llegaron con la Copa ya empezada (v29.4, v29.9 y v30.1) no entran a estos mazos: cambiarían duelos que ya se contaron.
+  // Los objetos que llegaron con la Copa ya empezada (v29.4, v29.9, v30.1 y v30.3) no entran a estos mazos: cambiarían duelos que ya se contaron.
   const LLEGARON_DESPUES = new Set([
     'o25_carcaj_de_laurel o25_casco_de_penacho o25_mascaras_de_teatro n25_perchero_ancla n25_repisa_jonica n25_barco_en_botella',
     'n25_biombo_de_celosia n25_dragon_nube_gigante n25_castillo_flotante_draco n25_tocado_de_cempasuchil n25_cojin_pan_de_muerto',
@@ -51,6 +51,14 @@
     'n301_el_faro_que_no_dormia n301_adonde_va_el_riachuelo n301_nombres_para_las_estrellas n301_unguento_de_miel',
     'n301_cataplasma_de_hojas n301_vainilla n301_chile_seco n301_barquito_de_vela n301_globos_de_colores n301_patineta_voladora',
     'n301_cana_fina n301_farolito_de_fiesta n301_estrella_de_pinata n301_flor_de_papel n301_copo_de_fiesta',
+    'n303_mortero_de_la_botica n303_olla_de_miel_silvestre n303_criaturas_del_cielo n303_el_puente_del_sauce',
+    'n303_el_barco_y_la_luz n303_el_arbol_de_las_hojas_de_oro n303_escarapela_de_cempasuchil n303_farol_de_la_fortuna',
+    'n303_globos_de_la_gran_fiesta n303_camioneta_de_los_postres n303_casita_de_jengibre n303_taza_de_chocolate',
+    'n303_papalote_de_la_estrella n303_maceta_de_cempasuchiles n303_brote_de_brasas n303_pastel_de_la_gran_merienda',
+    'n303_estrella_de_la_primera_vez n303_arbol_de_los_deseos n303_cerezo_de_las_ventanitas n303_quiosco_de_la_plaza',
+    'n303_ofrenda_de_la_luz n303_calabaza_hechicera n303_luna_de_los_faroles n303_tambor_de_carnaval n303_estandarte_del_bosque',
+    'n303_estandarte_del_sol n303_estandarte_de_la_noche n303_papel_para_felicitar n303_osito_remendado n303_bisonte_de_las_nubes',
+    'n303_casita_de_tela n303_puesto_de_costura n303_corazon_alfiletero n303_bastidor_del_gran_arbol',
   ].join(' ').split(' '));
 
   /** Los niveles de seis cartas que suman `total`, repartidos según esa forma. */

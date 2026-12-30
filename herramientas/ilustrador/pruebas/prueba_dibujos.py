@@ -18,6 +18,7 @@ SITIO = Sitio(RAIZ)
 DIBUJOS = dibujos.todos()
 SUELTOS = {nombre: receta for nombre, receta in DIBUJOS.items() if 'lado' in receta}
 ESCENAS = {nombre: receta for nombre, receta in DIBUJOS.items() if 'anchos' in receta}
+DE_JROV = dato('de-jrov')
 FUENTES = ('*.html', '*.js', '*.css', 'tesoros/**/*.js', 'tesoros/**/*.css', 'pociones/**/*.js')
 
 
@@ -77,9 +78,17 @@ class EnElSitio(unittest.TestCase):
 
 
 class LosPasos(unittest.TestCase):
-    def test_cada_dibujo_tiene_como_pintarse(self):
+    def test_cada_dibujo_sale_de_una_receta_o_de_uno_de_jrov_y_nunca_de_los_dos(self):
         constelaciones = {pinta.CONSTELACION + especie for especie in dato('constelaciones') if especie != '_'}
-        self.assertEqual({*DIBUJOS, *pinta.DE_LAS_TIERRAS}, {*pinta.RECETAS, *pinta.LUGARES, *pinta.DE_JROV, *constelaciones})
+        recortados = {nombre for nombre, receta in DIBUJOS.items() if receta['original'] in DE_JROV}
+        pintados = {*pinta.RECETAS, *pinta.LUGARES, *pinta.DE_JROV, *constelaciones}
+        self.assertFalse(recortados & pintados)
+        self.assertEqual({*DIBUJOS, *pinta.DE_LAS_TIERRAS}, recortados | pintados)
+
+    def test_cada_dibujo_que_se_recorta_llega_a_algun_lado(self):
+        with open(SITIO.ruta('herramientas/ilustraciones/datos/objetos.json'), encoding='utf-8') as archivo:
+            de_las_tiendas = {pieza['archivo'] + '.png' for pieza in json.load(archivo)['piezas'].values()}
+        self.assertFalse({*DE_JROV} - {receta['original'] for receta in DIBUJOS.values()} - de_las_tiendas)
 
     def test_los_objetos_de_las_tierras_tienen_quien_los_pinte_y_estan_en_el_catalogo(self):
         with open(SITIO.ruta('herramientas/ilustraciones/datos/objetos.json'), encoding='utf-8') as archivo:
@@ -91,7 +100,7 @@ class LosPasos(unittest.TestCase):
 
     def test_se_sabe_de_donde_sale_cada_dibujo_de_jrov_que_se_usa(self):
         usados = {clave for *_, cuales in pinta.DE_JROV.values() for clave in cuales}
-        self.assertEqual(usados - set(pinta.OBJETOS), {*dato('personajes'), *dato('fichas'), *dato('tal-cual')} - {'_'})
+        self.assertEqual(usados, {*dato('personajes'), *dato('fichas'), *dato('tal-cual')} - {'_'})
 
     def test_del_original_salen_los_tamanos_del_sitio(self):
         with tempfile.TemporaryDirectory() as arte, tempfile.TemporaryDirectory() as raiz:

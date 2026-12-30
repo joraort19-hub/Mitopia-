@@ -3,12 +3,9 @@ import numpy as np
 
 import materiales  # noqa: F401 (registra papeles, telas y metales)
 from cielos import carita, lucecitas
-from flores import florecita
-from lamina import MATERIAS, Lamina, Materia, Zona, caja, curva, densa, elipse, espiral, gira, hexa, materia, paso, plano, ruido
-from naturaleza import Hoja, corteza, hoja
-from orfebre import estrella, gema, perla
-from plumas import follaje
-from premios import huella
+from lamina import MATERIAS, Lamina, Materia, Zona, caja, curva, densa, elipse, espiral, gira, hexa, materia, paso, ruido
+from naturaleza import Hoja, hoja
+from orfebre import estrella, perla
 
 MATERIAS.update({
     'tapa': Materia(['#0f3f34', '#185a48', '#247a60', '#3c9c7c', '#74c8a4', '#d0f6e4'], brillo=.25, fino=16, rebote='#ffe08a', tinta='#0a2a22', escalones=.3, agua=.05),
@@ -117,70 +114,6 @@ def carta_valiente(px=1200):
     return L
 
 
-def carta_timida(px=1200):
-    """Carta de los tímidos: papel pastel, florecitas y un botón que se asoma entre sus hojas."""
-    L, z = _carta(px, 502, '#fffafc', '#fbdcea', '#e29ab8', '#6a3a5c', '#e6b4c8')
-    for g, l in ((-160, 122), (-20, 122), (164, 112), (16, 112)):
-        u = np.array([np.cos(np.radians(g)), np.sin(np.radians(g))])
-        a = np.array([600, 316]) + u * 30
-        hoja(L, Hoja(a, a + u * l, 56, comba=.12, nervios=4), 'tela-verde', tinta=5.5, sombra=(2, 6, 5, .25))
-    for i in range(8):
-        q = gira(elipse(0, -66, 30, 42), i * 45) + [600, 262]
-        L.forma(q, 'algodon-rosa', tinta=5.5, sombra=(1, 5, 4, .25))
-    c = L.forma(elipse(600, 262, 56), 'algodon-crema', tinta=5.5, sombra=(1, 5, 4, .3))
-    carita(L, 600, 254, .52, 'calma', '#6a3a4c', '#ff7a9c', c)
-    for s in (-1, 1):                                                                                                # dos hojas que le tapan la mitad: le da pena
-        f = lambda p: np.asarray(p, float) * [s, 1] + [600, 0]
-        h = Hoja(f([(2, 380)])[0], f([(112, 262)])[0], 78, comba=.16 * s, nervios=5)
-        hoja(L, h, 'tela-verde', tinta=6, sombra=(1, 7, 6, .3))
-    mats = ('algodon-rosa', 'algodon-azul', 'algodon-amarillo', 'pluma-blanca')
-    for s in (-1, 1):
-        f = lambda x: 600 + s * x
-        for q in ([(420, 1400), (392, 1280), (424, 1180), (404, 1090)], [(420, 1396), (300, 1372), (200, 1396), (120, 1372)]):
-            e = curva([(f(a), b) for a, b in q], n=16)
-            L.cinta(e, [9, 8, 5], 'tela-verde', tinta=3.6, sombra=None)
-            for i, u in enumerate((.24, .44, .64, .84)):
-                p = e[int(u * (len(e) - 1))]
-                d = gira([(1, 0)], (-60 if i % 2 else 200) + (0 if s > 0 else 20))[0]
-                hoja(L, Hoja(p, p + d * 40, 20, comba=.1, nervios=3), 'tela-verde', tinta=3.4, sombra=None)
-        for i, (x, y, r) in enumerate(((404, 1086, 22), (420, 1186, 27), (396, 1284, 25), (400, 1372, 36), (306, 1370, 28), (212, 1390, 24), (122, 1370, 20), (300, 240, 24), (372, 282, 30), (400, 368, 20), (228, 262, 17))):
-            florecita(L, f(x), y, r, mats[(i + (s > 0)) % 4], 3.8, i * 17)
-    lucecitas(L, ((216, 520, 16), (984, 560, 16), (216, 820, 14), (984, 860, 14), (468, 210, 16), (738, 212, 16)), '#e29ab8', '#ffffff')
-    return L
-
-
-def carta_curiosa(px=1200):
-    """Carta de los curiosos: papel cuadriculado, una lupa y las hojas que se encontró."""
-    L, z = _carta(px, 503, '#fbfff6', '#dcefcf', '#8cb878', '#2c4a2a', '#8fbf9a', cuadros=True)
-    for x, y, g, m, l in ((388, 296, 196, 'estrella-naranja', 104), (806, 300, -20, 'olivo', 112), (424, 232, 230, 'olivo', 88), (770, 232, -50, 'sol', 84)):
-        u = gira([(1, 0)], g)[0]
-        hoja(L, Hoja((x, y), np.array([x, y]) + u * l, 52, comba=.1, nervios=5), m, tinta=5.5, sombra=(2, 6, 5, .25))
-    c = np.array([584., 266.])
-    L.cinta(np.array([c + [62, 62], c + [92, 92]]), [22, 22], 'oro-vivo', tinta=5.5, sombra=(2, 6, 5, .3))
-    L.cinta(np.array([c + [88, 88], c + [162, 162]]), [34, 42], 'madera-oscura', tinta=6.5, sombra=(3, 9, 8, .3))
-    vidrio = L.mancha(elipse(*c, 84))
-    L.pon(vidrio, '#e6f8ff', .95)
-    hoja(L, Hoja(c + [-46, 44], c + [50, -50], 88, comba=.08, nervios=5), 'olivo', tinta=6, sombra=(2, 6, 5, .2))       # lo que mira, más grande
-    L.pon(L.mancha(elipse(c[0] - 34, c[1] - 40, 24, 13, -40)), '#ffffff', .85)
-    L.tinta(elipse(*c, 66, de=20, a=80), 6, '#ffffff', opaco=.7)
-    L.forma(elipse(*c, 100), 'oro-vivo', tinta=6.5, sombra=(3, 10, 8, .3), menos=(elipse(*c, 80), ))
-    for x, y, g, k in ((262, 246, 40, 24), (232, 306, 26, 24), (276, 356, 40, 24), (930, 252, -40, 24), (968, 312, -26, 24), (928, 362, -38, 24)):
-        huella(L, lambda p, x=x, y=y, g=g: gira(p, g) + [x, y], k, 'chocolate', 2.6, None)
-    for x, y, g, m, l, w in ((236, 1386, -68, 'estrella-naranja', 172, 84), (262, 1398, -24, 'olivo', 168, 74), (222, 1392, -108, 'sol', 120, 60), (964, 1386, -112, 'olivo', 172, 84), (938, 1398, -156, 'estrella-naranja', 168, 74), (978, 1392, -72, 'tela-roja', 120, 60)):
-        u = gira([(1, 0)], g)[0]
-        hoja(L, Hoja((x, y), np.array([x, y]) + u * l, w, comba=.1, nervios=6), m, tinta=5.5, sombra=(2, 7, 6, .28))
-    for x, y in ((246, 1390), (954, 1390)):                                                                         # bellotas
-        L.forma(curva([(x - 28, y - 6), (x + 28, y - 6), (x + 22, y + 30), (x, y + 50), (x - 22, y + 30)], True, 10), 'miel', tinta=5, sombra=(1, 6, 5, .3))
-        L.forma(curva([(x - 36, y - 2), (x - 26, y - 30), (x, y - 38), (x + 26, y - 30), (x + 36, y - 2), (x, y + 6)], True, 10), 'madera-oscura', tinta=5, sombra=(1, 5, 4, .3))
-        L.cinta(np.array([(x, y - 36), (x + 5, y - 58)]), [9, 8], 'madera-oscura', tinta=4, sombra=None)
-    for x, y, g, k in ((600, 1370, 8, 1.0), (520, 1384, -12, .7), (684, 1382, 14, .7)):                                # preguntas
-        q = curva(np.array([(-15, -20), (-6, -34), (12, -32), (16, -14), (2, 0), (0, 14)], float) * k)
-        L.tinta(gira(q, g) + [x, y], 9 * k, '#e8843c', punta=(.1, .1))
-        L.pon(L.mancha(gira(elipse(0, 30 * k, 6 * k), g) + [x, y]), '#e8843c')
-    lucecitas(L, ((466, 214, 17), (734, 356, 17), (420, 380, 13)))
-    return L
-
-
 # ---------- las cintas de los títulos ----------
 
 
@@ -269,7 +202,6 @@ def _rasgado(a, b, semilla, onda=26, n=26):
 
 
 ORILLA = [(84, 118), (300, 84), (520, 108), (724, 78), (922, 112), (940, 330), (918, 520), (944, 730), (908, 916), (700, 938), (500, 914), (290, 942), (88, 906), (64, 700), (90, 500), (60, 300)]
-CORTES = (((500, 40), (486, 520), 3), ((486, 520), (508, 980), 5), ((30, 508), (486, 520), 7), ((486, 520), (980, 498), 9))
 
 
 def _mapa(px, brilla):
@@ -349,115 +281,6 @@ def mapa_completo(px=1024):
     return _mapa(px, True)[0]
 
 
-def _pedazo(px, cual):
-    """Un cuarto del mapa, en su sitio: los cuatro encimados arman el mapa entero."""
-    L, hojaz = _mapa(px, False)
-    arriba, abajo, izquierda, derecha = [_rasgado(a, b, s) for a, b, s in CORTES]
-    contorno = {1: np.concatenate([arriba, izquierda[::-1], [(-20, 508), (-20, -20), (500, -20)]]),
-                2: np.concatenate([arriba, derecha, [(1020, 498), (1020, -20), (500, -20)]]),
-                3: np.concatenate([abajo[::-1], izquierda[::-1], [(-20, 508), (-20, 1020), (508, 1020)]]),
-                4: np.concatenate([abajo[::-1], derecha, [(1020, 498), (1020, 1020), (508, 1020)]])}[cual]
-    corte = np.concatenate({1: (arriba, izquierda[::-1]), 2: (arriba, derecha), 3: (abajo[::-1], izquierda[::-1]), 4: (abajo[::-1], derecha)}[cual])
-    m = np.zeros((L.H, L.W), np.float32)
-    z = L.mancha(contorno)
-    m[z.vista] = z.m
-    L.c *= m[..., None]
-    dentro = Zona(L, hojaz.x0, hojaz.y0, L.cruce(hojaz, z))
-    L.tinta(corte, 22, '#fff4dc', dentro=dentro, punta=None)                                                          # la fibra del papel roto
-    L.tinta(corte, 7, materia('pliego').tinta, dentro=dentro, punta=None)
-    x, y = np.nonzero(dentro.m > .5)[::-1]
-    L.caja = (dentro.x0 + x.min(), dentro.y0 + y.min(), dentro.x0 + x.max(), dentro.y0 + y.max())
-    return L
-
-
-def mapa_1(px=1024):
-    """El pedazo de arriba a la izquierda, con el barco."""
-    return _pedazo(px, 1)
-
-
-def mapa_2(px=1024):
-    """El de arriba a la derecha, con el bosque."""
-    return _pedazo(px, 2)
-
-
-def mapa_3(px=1024):
-    """El de abajo a la izquierda, con la rosa de los vientos."""
-    return _pedazo(px, 3)
-
-
-def mapa_4(px=1024):
-    """El de abajo a la derecha, con la X."""
-    return _pedazo(px, 4)
-
-
 # ---------- el pasaporte ----------
 
 
-def pasaporte(px=1024):
-    """Portada del pasaporte: tapas acolchadas y el Gran Árbol en relieve dorado."""
-    L = Lamina(1024, 1400, px, semilla=531)
-    x0, y0, w, h = 118, 96, 772, 1190
-    L.forma(caja(x0 + 18, y0 + 30, w + 18, h + 6, 40), 'tapa', vol='placa', bisel=14, tinta=9, sombra=None, sube=-.12)     # tapa de atrás
-    for i in range(6):                                                                                                # las hojas
-        L.forma(caja(x0 + 20, y0 + 26, w + 8 - i * 3, h - 4 - i * 4, 30), 'papel-crema', vol='placa', bisel=5, tinta=3.4, sombra=None)
-    z = L.forma(caja(x0, y0, w, h, 44), 'tapa', vol='placa', bisel=22, tinta=10, sombra=(8, 14, 12, .35))
-    X, Y = z.xy
-    a, b = (X - 500) / 58 + (Y - 690) / 58, (X - 500) / 58 - (Y - 690) / 58                                            # acolchado en rombos
-    ga, gb = [.42 * np.cos(np.pi * t / 2) * np.sign(np.sin(np.pi * t / 2)) for t in (a, b)]
-    zona = Zona(L, z.x0, z.y0, z.m.copy())
-    N = np.dstack([ga + gb, ga - gb, np.ones_like(a)])
-    N /= np.linalg.norm(N, axis=2, keepdims=True)
-    marco = L.mancha(caja(x0 + 108, y0 + 58, w - 162, h - 116, 26))
-    zona.m = L.cruce(zona, marco)
-    L.pinta(zona, N.astype(np.float32), 'tapa')
-    for i in range(-14, 26):                                                                                           # costuras del acolchado
-        for s in (1, -1):
-            p = np.array([(500 + (i - 6) * 116 - s * 900, 690 - 900), (500 + (i - 6) * 116 + s * 900, 690 + 900)], float)
-            L.tinta(p, 3.4, materia('tapa').tinta, dentro=zona, punta=None, opaco=.6)
-    for i in range(-6, 7):
-        for j in range(-12, 13):
-            if (i + j) % 2 == 0:
-                p = np.array([500 + i * 58, 690 + j * 58], float)
-                if x0 + 130 < p[0] < x0 + w - 76 and y0 + 84 < p[1] < y0 + h - 84 and np.hypot((p[0] - 532) / 296, (p[1] - 640) / 350) > 1:
-                    perla(L, *p, 9, 'oro-vivo', 3.4, (1, 3, 3, .4))
-    L.tinta(caja(x0 + 108, y0 + 58, w - 162, h - 116, 26), 8, materia('tapa').tinta, cerrada=True, vivo=0)
-    L.tinta(caja(x0 + 100, y0 + 50, w - 146, h - 100, 32), 5, '#ffd047', cerrada=True, vivo=0)
-    lomo = np.array([(x0 + 74, y0 + 8), (x0 + 74, y0 + h - 8)], float)
-    L.tinta(lomo, 9, materia('tapa').tinta, dentro=z, punta=None, opaco=.8)
-    L.tinta(lomo + [7, 0], 4, '#74c8a4', dentro=z, punta=None, opaco=.7)
-    for y in np.arange(y0 + 60, y0 + h - 40, 44):
-        L.tinta(np.array([(x0 + 37, y), (x0 + 37, y + 24)]), 5, '#ffd047', dentro=z, punta=None)
-    for sx, sy, cx, cy in ((1, 1, x0 + w, y0), (1, -1, x0 + w, y0 + h)):                                              # cantoneras
-        q = np.array([(8, -8), (-150, -8), (-138, 28), (-96, 44), (-64, 74), (-46, 104), (-30, 146), (8, 156)], float) * [sx, sy] + [cx, cy]
-        L.forma(curva(q, True, 10, picos=(0, 1, 7)), 'oro-vivo', vol='placa', bisel=10, tinta=7, sombra=(2, 7, 6, .4))
-        perla(L, cx - 34, cy + sy * 34, 14, 'cereza', 5)
-    c = np.array([532., 640.])                                                                                        # el medallón
-    L.forma(elipse(*c, 292, 344), 'oro-vivo', vol='placa', bisel=18, tinta=9, sombra=(4, 14, 12, .42))
-    m = L.forma(elipse(*c, 258, 310), 'tapa', vol='placa', bisel=14, tinta=6, sombra=None, sube=-.10)
-    for i in range(40):
-        g = np.radians(i * 9)
-        perla(L, c[0] + 275 * np.cos(g), c[1] + 327 * np.sin(g), 7.5, 'oro-claro', 2.6, None)
-    for g in range(0, 360, 15):
-        L.tinta(np.array([c + [70 * np.cos(np.radians(g)), -40 + 70 * np.sin(np.radians(g))], c + [420 * np.cos(np.radians(g)), -40 + 420 * np.sin(np.radians(g))]]), 5, '#3c9c7c', dentro=m, punta=None, opaco=.55)
-    for s in (-1, 1):
-        corteza(L, curva([c + [0, 30], c + [s * 54, -22], c + [s * 108, -70]]), [38, 30, 18], 'oro-vivo', 6, vetas=1, semilla=5 + s)
-    corteza(L, curva([c + [0, 210], c + [0, 150], c + [-5, 90], c + [4, 10], c + [0, -80]]), [210, 140, 78, 58, 70], 'oro-vivo', 7, vetas=3, semilla=8)
-    cresta = curva([c + [-260, 176], c + [-150, 140], c + [-60, 150], c + [0, 158], c + [60, 150], c + [150, 140], c + [260, 176]])
-    loma = L.mancha(np.concatenate([cresta, [c + [260, 330], c + [-260, 330]]]))
-    loma.m = L.cruce(loma, m)
-    L.sombra(loma, 0, -4, 5, .25)
-    L.pinta(loma, plano(loma, (0, .05, 1)), 'oro-vivo', filo=(9, .2, .2))
-    L.tinta(cresta, 6, materia('oro-vivo').tinta, dentro=m, punta=None)
-    for x, y in ((-150, 200), (-70, 226), (40, 206), (130, 224), (-10, 262)):                                          # matitas de pasto
-        for g in (-24, 0, 24):
-            L.tinta(np.array([c + [x, y], c + [x, y] + gira([(0, -24)], g)[0]]), 6, '#a8660a', dentro=m, punta=(.05, .5))
-    L.tinta(elipse(*c, 258, 310), 6, materia('tapa').tinta, cerrada=True, vivo=0)
-    follaje(L, [(c[0], c[1] - 126, 178, 104), (c[0] - 116, c[1] - 66, 88, 66), (c[0] + 116, c[1] - 66, 88, 66), (c[0], c[1] - 188, 118, 60)], ('#d08a14', '#f0b428', '#ffd75a', '#fff4bc'), n=240, largo=42, ancho=21, semilla=4, tinta=4, color_tinta='#5a3004')
-    for dx, dy in ((-96, -92), (12, -170), (104, -118), (-24, -84), (62, -52)):
-        gema(L, elipse(c[0] + dx, c[1] + dy, 14, n=8), 'esmeralda', 3)
-    q = L.forma(curva([c + [-196, 424], c + [-160, 392], c + [160, 392], c + [196, 424], c + [160, 456], c + [-160, 456]], True, 10, picos=(0, 1, 2, 3, 4, 5)), 'oro-vivo', vol='placa', bisel=10, tinta=7, sombra=(2, 8, 7, .4))
-    huella(L, lambda p: np.asarray(p, float) + c + [0, 420], 21, 'tapa', 2.6, None, dentro=q)
-    for s in (-1, 1):
-        estrella(L, c[0] + s * 88, c[1] + 424, 19, 'tapa', 3, sombra=None)
-    L.cinta(np.array([(x0 + w - 150, y0 + h - 8), (x0 + w - 146, y0 + h + 74)]), [44, 44], 'tela-roja', tinta=7, sombra=None, redondas=False)
-    return L.encuadra(crece=(.86, 1.02))

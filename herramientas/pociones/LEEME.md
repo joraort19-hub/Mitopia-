@@ -55,8 +55,8 @@ el sitio anterior sigue funcionando con él.
 `datos/dibujos.json` dice qué original de JROV le toca a cada poción. Los seis que no están ahí (Cuerda Nueva, Baño de Burbujas,
 Trueque de Marea, Mesa de Ofrenda, «Pásele, Marchante» y Nido de Monedas) los pinta `../ilustrador` desde la v29.4.
 
-Si JROV dibuja uno de esos: se anota en `datos/dibujos.json`, se corre `python3 -I aplica.py dibujos --arte … --solo <poción>` y su
-receta sale del Ilustrador. También puede llegar por el Centro de mando: el dibujo aprobado toma su lugar sin publicar otra versión.
+Si JROV dibuja uno de esos: se anota en `datos/dibujos.json`, se corre `python3 -I aplica.py dibujos --arte … --solo <poción>` (o
+`<poción>-gala`) y su receta sale del Ilustrador. También puede llegar por el Centro de mando: el dibujo aprobado toma su lugar sin publicar otra versión.
 
 ## Para sumar o cambiar una poción
 

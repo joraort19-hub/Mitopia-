@@ -102,22 +102,6 @@ def compon(*capas, ancho=1792, alto=1632):
     return Pieza(L.c.copy())
 
 
-def dobla(eje, giro, x0, x1):
-    """Cuerpo que se curva: quieto hasta `x0`, girado del todo desde `x1`. Devuelve cómo doblar una pieza y a dónde va un punto."""
-    def atras(x, y):
-        g = -np.radians(giro) * paso(x0, x1, x)
-        u, v = x - eje[0], y - eje[1]
-        return eje[0] + u * np.cos(g) - v * np.sin(g), eje[1] + u * np.sin(g) + v * np.cos(g)
-
-    def va(q):
-        q = np.asarray(q, float)
-        p = q.copy()
-        for _ in range(60):
-            p = p + .6 * (q - np.stack(atras(p[..., 0], p[..., 1]), -1))
-        return p
-    return (lambda pieza: pieza.tuerce(atras)), va
-
-
 def matriz(L, pieza, eje=(0, 0), a=None, giro=0, k=1.0, estira=(1, 1)):
     """Del dibujo a la lámina: gira y escala sobre `eje`, y lo lleva a `a` (si no, se queda en su sitio)."""
     a = eje if a is None else a

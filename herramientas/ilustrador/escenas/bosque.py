@@ -162,22 +162,8 @@ def piedra(claro='#b9b3a2', medio='#8a8577', hondo='#4a4640', musgo=.35, verde=(
 
 FORMA = np.array([(0, 0, 0), (-.30, .28, .06), (0, .30, -.03), (.30, .28, .06), (-.36, .52, .07), (0, .55, -.03), (.36, .52, .07), (-.20, .80, .02),
                   (0, .80, -.05), (.20, .80, .02), (0, 1.06, -.14)])
-HOJA_C = np.array([(0, 2, 1, 1), (0, 3, 2, 2), (1, 2, 5, 4), (2, 3, 6, 5), (4, 5, 8, 7), (5, 6, 9, 8), (7, 8, 10, 10), (8, 9, 10, 10)])
 HOJA_T = np.array([(0, 2, 1), (0, 3, 2), (1, 2, 5), (1, 5, 4), (2, 3, 6), (2, 6, 5), (4, 5, 8), (4, 8, 7), (5, 6, 9), (5, 9, 8), (7, 8, 10),
                    (8, 9, 10)])
-
-
-def hoja_fina(pliegue=.10, cae=.16, nervio=False, filas=12):
-    """Hoja de orilla curva para las que se ven de cerca; con ``nervio``, solo la raya de en medio, un poco encima."""
-    t = np.linspace(0, 1, filas + 1)
-    lados = np.array([-1, -.55, 0, .55, 1]) if not nervio else np.array([-1, 1])
-    medio = (t**.62 * (1 - t)**.78) / .3765 * .5 if not nervio else .022 * (1 - t) + .004
-    x = medio[:, None] * lados[None]
-    y = np.repeat(t[:, None], len(lados), 1) * (1 if not nervio else .90)
-    z = pliegue * (np.abs(lados)[None] * (medio * 2)[:, None] if not nervio else 0) - cae * y**2.4 + (.012 if nervio else 0)
-    i = (np.arange(filas)[:, None] * len(lados) + np.arange(len(lados) - 1)[None]).ravel()
-    a, b, c, d = i, i + 1, i + len(lados) + 1, i + len(lados)
-    return np.stack([x, y, z + 0 * x], -1).reshape(-1, 3), np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, d], 1)])
 
 
 def hojas(nombre, p, rumbo, arriba, largo, ancho, mat, tono=None, forma=None, **mas):

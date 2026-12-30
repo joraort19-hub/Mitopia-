@@ -3,11 +3,9 @@ import numpy as np
 
 import materiales  # noqa: F401 (registra telas, bronce, mármol y terracota)
 from adornos import corazon, monyo
-from flores import Pincel
-from lamina import TAU, Lamina, curva, densa, elipse, gira, normales
-from naturaleza import Hoja, corteza, de_tabla, hoja
+from lamina import Lamina, curva, densa, elipse, gira, normales
+from naturaleza import Hoja, de_tabla, hoja
 from orfebre import Torno, boca, cordon, estrella, perla, torneado
-from plumas import follaje
 from tesoros_de_fiesta import _greca
 
 NEGRO = '#2a1830'
@@ -298,54 +296,6 @@ def busto(px=1024):
     for s in (-1, 1):
         L.tinta(np.array([(cx + s * 36, 1108), (cx + s * 98, 1106)]), 5, '#5d6278', vivo=0, punta=(.05, .1))
         L.tinta(np.array([(cx + s * 36, 1124), (cx + s * 80, 1122)]), 4, '#5d6278', vivo=0, punta=(.05, .1))
-    return L.encuadra()
-
-
-def olivo(px=1024):
-    """Olivo bonsái de tronco retorcido en maceta de barro con greca."""
-    L = Lamina(1024, 1120, px, semilla=166)
-    cx = 512
-    T = Torno(cx, [(250, 820), (262, 836), (252, 862), (232, 872), (224, 930), (196, 1010), (170, 1040), (170, 1062)], .17)
-    tonos = ['#2f5a24', '#467a30', '#62983e', '#86b852', '#aed672', '#d6f0a0']
-    # masas de sombra del follaje, por detrás del tronco
-    nubes = ((300, 330, 170, 104), (520, 196, 196, 122), (742, 330, 168, 108), (420, 440, 128, 74), (650, 470, 120, 66))
-    for x, y, a, b in nubes[:3]:
-        L.pon(L.mancha(elipse(x, y + 20, a * .86, b * .80)), '#274c20')
-    follaje(L, [(x, y + 16, a, b) for x, y, a, b in nubes[:3]], tonos[:3], 230, 50, 19, 3, 2.4)
-    # maceta con su tierra
-    r = np.random.default_rng(12)
-    z = torneado(L, T, 'terracota', 6.5, (0, 14, 12, .45), filo=(9, .14, .16), aros=[T.en(870)])
-    _greca(L, T, z, 896, 62, 7, NEGRO, '#8a4a30')
-    for y in (884, 972):
-        L.tinta(T.aro(T.en(y)), 8, '#c2362e', dentro=z, vivo=0, punta=None)
-    L.tinta(curva([(cx - 212, 900), (cx - 196, 970), (cx - 176, 1020)]), 15, '#ffffff', dentro=z, opaco=.45, vivo=0, punta=(.25, .35))
-    boca(L, cx, 822, 252, 30, .17, 'terracota', 'raiz', 5)
-    tierra = L.mancha(elipse(cx, 832, 214, 32))
-    L.pon(tierra, '#4e2c18')
-    P = Pincel(L, 280, 780, 470, 100)
-    for i in range(170):
-        a, q = r.uniform(0, TAU), np.sqrt(r.uniform(0, 1))
-        x, y, s = cx + 208 * q * np.cos(a), 832 + 30 * q * np.sin(a), r.uniform(5, 12)
-        P.forma(elipse(x, y, s, s * .55, n=10), ('#6a9a48', '#4f7c34', '#7c4c28', '#93bf62')[i % 4], 1.6, '#2c1a0c')
-    P.pon()
-    # tronco que se retuerce
-    ramas = (([(500, 560), (430, 470), (330, 430), (290, 370)], [58, 44, 30, 20], 5), ([(540, 540), (610, 450), (700, 420), (752, 372)], [56, 42, 28, 18], 7), ([(520, 560), (540, 440), (500, 330), (522, 250)], [62, 46, 32, 20], 9))
-    for q, w, s in ramas:
-        corteza(L, curva(q, n=14), w, 'raiz', 5, (0, 9, 8, .4), vetas=4, semilla=s)
-    raices = (([(500, 772), (440, 806), (352, 832)], 3), ([(530, 772), (600, 806), (690, 828)], 4), ([(508, 780), (490, 820), (446, 856)], 5), ([(526, 780), (556, 822), (610, 852)], 8))
-    for q, s in raices:                                                                   # raíces que se agarran de la tierra
-        corteza(L, curva(q, n=12), [66, 38, 12], 'raiz', 5, (0, 7, 6, .4), vetas=3, semilla=s)
-    corteza(L, curva([(514, 826), (482, 744), (548, 652), (500, 566), (524, 500)], n=16), [124, 108, 96, 84, 70], 'raiz', 6.5, None, vetas=8, nudos=2, semilla=2)
-    for q, s in raices[2:]:
-        corteza(L, curva(q, n=12), [58, 34, 12], 'raiz', 4.6, None, vetas=3, semilla=s)
-    # follaje de enfrente y aceitunas
-    follaje(L, [(300, 316, 158, 88), (520, 176, 182, 104), (742, 316, 156, 92), (418, 436, 112, 60), (654, 464, 104, 54)], tonos, 520, 50, 19, 6, 2.4)
-    for x, y in ((226, 372), (322, 392), (386, 300), (410, 470), (470, 248), (566, 262), (612, 150), (440, 130), (684, 390), (790, 384), (836, 300), (704, 254), (640, 494), (540, 96), (262, 268)):
-        L.tinta(np.array([(x, y - 22), (x, y)]), 4, '#3a5a24', vivo=0)
-        z = L.forma(elipse(x, y + 8, 14, 18, r.uniform(-20, 20)), 'reves', tinta=3.4, sombra=(1, 5, 4, .4))
-        L.pon(L.mancha(elipse(x - 5, y, 4, 5)), '#ffffff', .85, z)
-    for x, y, g in ((300, 1040, 30), (742, 1050, -20)):                                   # hojitas que ya cayeron
-        hoja(L, Hoja((x, y), (x + 54 * np.cos(np.radians(g)), y + 54 * np.sin(np.radians(g))), 21, nervios=4), 'olivo', tinta=3, sombra=(0, 4, 3, .35))
     return L.encuadra()
 
 

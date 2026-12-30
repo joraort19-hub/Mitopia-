@@ -9,7 +9,6 @@ from espacio import Vista
 from lamina import TAU, Lamina, curva, elipse, gira
 from naturaleza import de_tabla
 from orfebre import estrella, perla
-from vidrio import esfera
 
 COLORES = ('gomita-rosa', 'gomita-amarilla', 'gomita-azul', 'gomita-verde', 'gomita-lila', 'gomita-naranja', 'gomita-roja')
 
@@ -54,66 +53,6 @@ def paletita(L, x, y, r, mat, dentro=None, tinta=4.0):
     L.tinta(q, r * .17, '#ffffff', dentro=z, opaco=.88, vivo=0, punta=(.1, .25))
     L.pon(L.mancha(elipse(x - r * .42, y - r * .52, r * .24, r * .12, -34)), '#ffffff', .95, z)
     return z
-
-
-def dispensador(px=1024):
-    """Dispensador redondo de cristal con dulces y chispitas, de manivela de paleta."""
-    L = Lamina(1024, 1130, px, semilla=151, origen=(0, -110))
-    cx, cy, R = 512, 372, 288
-    globo = elipse(cx, cy, R, R)
-    fondo = L.mancha(globo)
-    L.sombra(fondo, 2, 14, 12, .35)
-    L.pon(fondo, '#e4f6ff', .96)
-    r = np.random.default_rng(3)
-    lugares = []
-    for _ in range(5000):                                                                 # abajo ya están apretados
-        s, x, y = r.uniform(27, 41), cx + r.uniform(-R, R), cy + r.uniform(40, R)
-        if np.hypot(x - cx, y - cy) < R - s - 8 and all(np.hypot(x - a, y - b) > (s + c) * .82 for a, b, c in lugares):
-            lugares.append((x, y, s))
-    for _ in range(420):                                                                  # cada dulce cae hasta que otro (o el cristal) lo detiene
-        s, x, y = r.uniform(27, 41), cx + r.uniform(-R, R) * .86, cy - 40
-        while np.hypot(x - cx, y + 4 - cy) < R - s - 8 and all(np.hypot(x - a, y + 4 - b) > (s + c) * .84 for a, b, c in lugares):
-            y += 4
-        if y > cy - 36 and np.hypot(x - cx, y - cy) < R - s - 8:
-            lugares.append((x, y, s))
-    lecho = L.mancha(np.concatenate([[(cx - R * .96, cy + 10)], curva([(cx - R * .96, cy + 10), (cx - 140, cy - 20), (cx, cy + 14), (cx + 140, cy - 18), (cx + R * .96, cy + 10)], n=9), [(cx + R, cy + R), (cx - R, cy + R)]]))
-    L.pon(lecho, '#b0609a', .55, fondo)
-    chispitas(L, fondo, [q for q in riega(260, cx, cy + 120, 276, 170, 5, 1.0) if q[1] > cy + 34], 26, 4)
-    for i, (x, y, s) in enumerate(sorted(lugares, key=lambda q: q[1])):
-        caramelo(L, x, y, s, COLORES[i % 7], fondo)
-    velo = L.mancha(globo)
-    borde = np.clip((np.hypot((velo.xy[0] - cx) / R, (velo.xy[1] - cy) / R) - .80) / .20, 0, 1)**1.6
-    velo.m = velo.m * borde
-    L.pon(velo, '#7fbfe6', .50)
-    esfera(L, fondo, cx, cy, R)
-    L.tinta(globo, 6.5, '#2c5c86', cerrada=True, vivo=.4)
-    # tapa con su cereza
-    L.forma(curva([(cx - 128, 118), (cx - 100, 74), (cx, 50), (cx + 100, 74), (cx + 128, 118), (cx, 146)], True, 12), 'betun-rosa', tinta=6, sombra=(0, 9, 8, .4), filo=(7, .14, .14))
-    hilo(L, curva([(cx - 124, 116), (cx - 60, 136), (cx, 142), (cx + 60, 136), (cx + 124, 116)], n=9), 25)
-    cereza(L, cx, 34, 44, (.7, -1.4), hojita=True)
-    # cincho y base esmaltada
-    cuerpo = curva([(cx - 190, 640), (cx + 190, 640), (cx + 214, 760), (cx + 250, 900), (cx + 236, 944), (cx, 966), (cx - 236, 944), (cx - 250, 900), (cx - 214, 760)], True, 13, picos=(0, 1))
-    for s in (-1, 1):
-        L.forma(elipse(cx + s * 176, 962, 50, 30), 'gomita-roja', tinta=5, sombra=(0, 9, 8, .4))
-    z = L.forma(cuerpo, 'betun-rosa', tinta=6.5, sombra=(0, 14, 12, .45), filo=(9, .14, .14))
-    L.tinta(curva([(cx - 168, 700), (cx - 184, 780), (cx - 206, 880)]), 20, '#ffffff', dentro=z, opaco=.6, vivo=0, punta=(.3, .4))
-    L.forma(curva([(cx - 214, 634), (cx, 664), (cx + 214, 634), (cx + 218, 664), (cx, 698), (cx - 218, 664)], True, 10, picos=(0, 2, 3, 5)), 'azucar', tinta=5, sombra=(0, 8, 6, .4), filo=(6, .14, .14))
-    for t in np.linspace(-.86, .86, 9):
-        perla(L, cx + 216 * t, 681 - 28 * t * t, 10, 'corazon', 2.6, (0, 3, 2, .3))
-    hilo(L, curva([(cx - 244, 902), (cx - 120, 926), (cx, 932), (cx + 120, 926), (cx + 244, 902)], n=10), 26)
-    # manivela: paleta que gira en su plato
-    L.forma(elipse(cx + 104, 790, 74, 74), 'laton', tinta=5, sombra=(0, 8, 7, .45))
-    L.forma(elipse(cx + 104, 790, 57, 57), 'azucar', tinta=3, sombra=None, sube=-.12)
-    baston(L, np.array([(cx + 104, 790), (cx + 134, 752), (cx + 164, 714)], float), [24, 24], tinta=4, cada=2)
-    perla(L, cx + 104, 790, 17, 'laton', 3.6, (0, 4, 3, .4))
-    paletita(L, cx + 182, 692, 50, 'gomita-roja', tinta=4.6)
-    # boquita de salida con un dulce listo
-    x = cx - 96
-    L.forma(curva([(x - 76, 884), (x - 76, 800), (x - 44, 748), (x + 44, 748), (x + 76, 800), (x + 76, 884)], True, 10, picos=(0, 5)), 'azucar', tinta=5, sombra=(0, 8, 7, .4))
-    hueco = L.forma(curva([(x - 53, 880), (x - 53, 808), (x - 30, 772), (x + 30, 772), (x + 53, 808), (x + 53, 880)], True, 10, picos=(0, 5)), 'chocolate', vol=(0, .5, .85), tinta=4, sombra=None, sube=-.22)
-    caramelo(L, x + 2, 850, 36, 'gomita-amarilla', hueco, 4)
-    L.forma(curva([(x - 92, 878), (x + 92, 878), (x + 84, 914), (x, 924), (x - 84, 914)], True, 9, picos=(0, 1)), 'corazon', tinta=5, sombra=(0, 8, 6, .4), filo=(6, .16, .14))
-    return L.encuadra()
 
 
 def lampara(px=1024):
@@ -289,60 +228,6 @@ def autobus(px=1024):
     return L.encuadra()
 
 
-def candelabro(px=1024):
-    """Candelabro de aro de chocolate con seis paletas de luz."""
-    L = Lamina(1160, 1180, px, semilla=155, origen=(-68, -20))
-    cx, cy, a, b = 512, 470, 372, 104
-    en = lambda g, f=1.0: np.array([cx + a * f * np.cos(np.radians(g)), cy + b * f * np.sin(np.radians(g))])
-    # florón del techo y listones que lo cuelgan
-    L.forma(curva([(cx - 88, 30), (cx + 88, 30), (cx + 74, 74), (cx + 26, 104), (cx - 26, 104), (cx - 74, 74)], True, 10, picos=(0, 1)), 'chocolate', tinta=6, sombra=(0, 9, 8, .4), filo=(7, .16, .14))
-    hilo(L, np.array([(cx - 84, 36), (cx + 84, 36)], float), 24)
-
-    def cuelga(g):
-        p = en(g)
-        baston(L, curva([(cx + (p[0] - cx) * .06, 96), (cx + (p[0] - cx) * .52, 270), tuple(p + [0, -14])], n=14), [21, 21], tinta=3.8, cada=2.1)
-
-    def paleta(g, mat):
-        p = en(g)
-        k = .80 + .22 * np.sin(np.radians(g))
-        c = p + [0, 262 * k + 16]
-        L.brillo(elipse(*c, 128 * k, 128 * k), 34 * k, de_tabla(mat, .9), .75)
-        baston(L, np.array([p + [0, 10], (p + c) / 2, c], float), [19 * k, 19 * k], tinta=3.6, cada=2.1)
-        L.forma(elipse(*(p + [0, 20]), 21 * k, 15 * k), 'laton', tinta=3.4, sombra=(0, 4, 3, .4))
-        paletita(L, *c, 82 * k, mat, tinta=5)
-        luz = L.mancha(elipse(*c, 82 * k, 82 * k))
-        luz.m = luz.m * np.clip(1 - np.hypot(luz.xy[0] - c[0], luz.xy[1] - c[1]) / (74 * k), 0, 1)
-        L.pon(luz, '#ffffff', .55)
-
-    def aro(de, a_):
-        g = np.linspace(de, a_, 90)
-        q = np.array([en(u) for u in g])
-        z = L.cinta(q, [58, 58], 'chocolate', 6, (0, 12, 10, .4), filo=(8, .18, .14))
-        L.tinta(q + [0, -15], 8, '#ffffff', dentro=z, opaco=.45, vivo=0, punta=(.2, .2))
-        return q, z
-
-    for g, m in ((190, 'gomita-lila'), (310, 'gomita-verde'), (250, 'gomita-naranja')):
-        paleta(g, m)
-    aro(180, 360)
-    for g in (212, 328):
-        cuelga(g)
-    q, z = aro(0, 180)
-    gotas = q + [0, -4]                                                                   # betún que baña el aro por el frente
-    r = np.random.default_rng(2)
-    orilla_ = []
-    for i, p in enumerate(gotas):
-        orilla_.append(p + [0, 6 + 17 * max(np.sin(i * .55 + 1.1 * np.sin(i * .21)), -.2)])
-    L.forma(np.concatenate([gotas + [0, -26], np.array(orilla_)[::-1]]), 'betun-rosa', tinta=4.6, sombra=(0, 6, 5, .35), filo=(5, .16, .12), dentro=z)
-    chispitas(L, z, [en(g) + [r.uniform(-4, 4), r.uniform(-16, 0)] for g in np.linspace(12, 168, 34)], 22, 7)
-    cuelga(98)
-    for g, m in ((10, 'gomita-azul'), (130, 'gomita-amarilla'), (70, 'gomita-rosa')):
-        paleta(g, m)
-    for g in (40, 98, 157):
-        p = en(g)
-        L.forma(corazon(p[0], p[1] + 20, 22), 'corazon', tinta=3.6, sombra=(0, 5, 4, .4))
-    return L.encuadra()
-
-
 def ropero(px=1024):
     """Ropero en forma de casita de jengibre, con puertas glaseadas."""
     L = Lamina(1024, 1200, px, semilla=156)
@@ -414,68 +299,6 @@ def ropero(px=1024):
     hilo(L, [V(w / 2, y, h + t + 10) for y in np.linspace(d + 20, -vuela, 16)], 28)
     p = V(w / 2, -vuela, h + t + 6)
     cereza(L, p[0], p[1] - 34, 44, (.7, -1.4), hojita=True)
-    return L.encuadra()
-
-
-def _cupcake(L, x, y, k, betun):
-    """Canastilla de cupcake: papel plisado con copete de betún, colgada de su perno."""
-    f = lambda p: np.asarray(p, float) * k + [x, y]
-    for s in (-1, 1):                                                                     # tirantes
-        L.cinta(f(curva([(0, 0), (s * 58, 34), (s * 66, 96)])), [9 * k, 9 * k], 'laton', 3, (0, 4, 3, .35))
-    crema(L, *f((0, 118)), 72 * k, 92 * k, 3, betun, 3.6, punta=False, surcos=6)
-    vaso = f([(-74, 104), (74, 104), (54, 186), (-54, 186)])
-    z = L.forma(vaso, 'gomita-rosa' if betun != 'betun-rosa' else 'gomita-azul', tinta=4.6, sombra=(0, 8, 7, .4))
-    for u in np.linspace(-.82, .82, 8):
-        L.tinta(f([(74 * u, 104), (54 * u, 186)]), 5 * k, '#ffffff', dentro=z, opaco=.55, vivo=0, punta=None)
-        L.tinta(f([(74 * u + 7, 104), (54 * u + 6, 186)]), 3.4 * k, '#7c1c4c', dentro=z, opaco=.35, vivo=0, punta=None)
-    hilo(L, f([(-78, 106), (78, 106)]), 17 * k, 2.8, betun)
-    cereza(L, *f((0, 14)), 19 * k, None)
-    perla(L, x, y, 13 * k, 'oro', 3.4)
-
-
-def noria(px=1024):
-    """Rueda de la fortuna de oblea con seis cupcakes y soportes de bastón."""
-    L = Lamina(1200, 1300, px, semilla=157, origen=(0, -40))
-    cx, cy, R = 600, 500, 390
-    en = lambda g, r=R: np.array([cx + r * np.cos(np.radians(g)), cy + r * np.sin(np.radians(g))])
-    for s in (-1, 1):                                                                     # soportes de atrás
-        baston(L, np.array([(cx + s * 14, cy), (cx + s * 150, 780), (cx + s * 262, 1120)], float), [36, 36], tinta=5, cada=1.8)
-    t = np.linspace(0, TAU, 160, endpoint=False)
-    aro = lambda r: np.stack([cx + r * np.cos(t), cy + r * np.sin(t)], 1)
-    for g in range(0, 360, 30):                                                           # rayos
-        L.cinta(np.array([en(g, 40), en(g, R - 10)]), [17, 17], 'galleta', 4, (0, 6, 5, .35))
-    z = L.forma(aro(R + 30), 'galleta', menos=[aro(R - 30)], tinta=6.5, sombra=(0, 14, 12, .4), filo=(8, .16, .16))
-    for g in np.arange(0, 360, 6):                                                        # cuadrícula de la oblea
-        for s in (-5, 5):
-            L.tinta(np.array([en(g - s, R - 28), en(g + s, R + 28)]), 4, '#8a4a1c', dentro=z, opaco=.6, vivo=0, punta=None)
-    for r in (R - 30, R + 30):
-        L.tinta(aro(r), 6, de_tabla('galleta', .02), cerrada=True, vivo=.4)
-    L.forma(aro(222), 'betun-rosa', menos=[aro(196)], tinta=4.6, sombra=(0, 7, 6, .35))
-    for i in range(24):                                                                   # luces: en el aro chico y a medio rayo
-        p = en(i * 15, 209)
-        L.brillo(elipse(*p, 20, 20), 8, '#ffe066', .8)
-        caramelo(L, *p, 10, ('gomita-amarilla', 'azucar')[i % 2], None, 2.4, None)
-    for i in range(12):
-        p = en(i * 30, 300)
-        L.brillo(elipse(*p, 32, 32), 12, '#ffe066', .9)
-        caramelo(L, *p, 16, 'gomita-amarilla', None, 3)
-    for i in range(12):
-        caramelo(L, *en(i * 30 + 15), 14, COLORES[i % 7], None, 3)
-    estrella(L, cx, cy, 92, 'sol', 6, giro=0, sombra=(0, 9, 8, .4))
-    L.forma(elipse(cx, cy, 40, 40), 'corazon', tinta=5, sombra=(0, 6, 5, .4))
-    L.pon(L.mancha(elipse(cx - 13, cy - 16, 10, 6, -30)), '#ffffff', .95)
-    # base de galleta
-    base = curva([(250, 1140), (300, 1104), (600, 1090), (900, 1104), (950, 1140), (944, 1194), (880, 1222), (600, 1232), (320, 1222), (256, 1194)], True, 12)
-    zb = L.forma(base, 'galleta', tinta=6.5, sombra=(0, 14, 12, .45), filo=(9, .16, .16))
-    horneado(L, zb, riega(50, 600, 1166, 330, 56, 4), 5)
-    te = curva([(262, 1132), (300, 1100), (600, 1086), (900, 1100), (938, 1132), (912, 1160), (876, 1142), (832, 1170), (780, 1146), (716, 1178), (650, 1150), (590, 1182), (524, 1150), (460, 1176), (400, 1146), (350, 1168), (306, 1142), (284, 1158)], True, 9)
-    zt = L.forma(te, 'merengue', tinta=5, sombra=(0, 7, 6, .35), filo=(7, .14, .14))
-    chispitas(L, zt, riega(40, 600, 1122, 300, 22, 8), 24, 5)
-    for i, g in enumerate((210, 270, 330, 30, 150, 90)):                                  # los de abajo van encima
-        _cupcake(L, *en(g), 1.0, ('merengue', 'betun-rosa', 'menta')[i % 3])
-    for s in (-1, 1):
-        p = (cx + s * 262, 1118)
-        gomita(L, elipse(*p, 40, 32), 'gomita-roja', 4.6, (0, 8, 7, .4))
     return L.encuadra()
 
 

@@ -1,12 +1,27 @@
 # El Ilustrador
 
-Ilustraciones para Mitopía hechas con código, desde cero, con las de JROV como base: su luz, su contorno, sus colores y su manera
-de componer. Nació en la v29.3 con las piezas de la Copa del Gran Árbol, en la v29.4 dibujó las 18 constelaciones y los seis frascos de
-pociones que faltaban, en la v29.5 puso en pose a Los Diez, les talló su mesa y pintó el cartel de la Copa, en la v29.7 levantó cinco puestos de
-mercado, pintó cuatro sorpresas y los nueve tesoros de los interiores, y completó doce objetos que venían cortados, en la v29.8 pintó el
-paisaje de Trineo veloz y los seis iconos de talento, en la v29.9 pintó los 133 objetos que les faltaban a las nueve tierras, en la v30.0 los 120
-dibujos de los detalles del mundo (copas, medallas de fama, cartas, fiestas, secretos, viajes, noches y postales), en la v30.1 las 19 curiosidades
-que quedaban sueltas (`dibujos/curiosidades_de_*.py`), y sirve para lo que sigue pendiente (`../taller/datos/pendientes.json`).
+Lleva a Mitopía las ilustraciones que faltan, de dos maneras:
+
+- **Las que dibuja JROV** (`recorta.py` y `datos/de-jrov.json`): llegan sobre papel crema; se les quita el papel y se mandan a su lugar.
+- **Las que se pintan con código** (`pinta.py`), con las suyas como base: su luz, su contorno, sus colores y su manera de componer.
+
+**Lo de JROV manda.** Cuando dibuja algo que estaba pintado con código y queda mejor, su dibujo toma el lugar y la receta se borra. Así
+salieron en la v30.3 unas noventa piezas: los premios, el vínculo, la fama, las fiestas, ocho de Los Diez, los puestos y 24 objetos.
+
+## De un dibujo de JROV al sitio
+
+`datos/de-jrov.json` dice de qué archivo suyo sale cada original y con qué ayuda: `tapa` (un hueco que no se abre), `abre` (uno que sí),
+`macizo`, `suelo`, `parte` (solo un trozo de la lámina), `borra`, `sueltos` (cuánto mide lo más chico que se queda), `rayos` y `renglones`.
+`recorta.py` explica cómo distingue el papel del dibujo.
+
+```
+<ese python> herramientas/ilustrador/recorta.py --jrov <la carpeta de JROV> --arte <carpeta> [premio-podio.png]
+```
+
+1. Mira el dibujo junto al que ya está en el sitio. Solo lo reemplaza si se ve mejor; si están iguales, se queda el que funciona.
+2. Anota de dónde sale en `datos/de-jrov.json` y adónde va en `datos/dibujos.json` o en su familia de `datos/detalles.json`, sin receta.
+3. Mira el recorte al 100 % sobre fondo claro y oscuro: sin halo, sin huecos tapados y sin nada cortado.
+4. Borra la receta que hacía ese dibujo y lo que solo ella usaba.
 
 ## Cómo se pinta
 
@@ -35,26 +50,18 @@ Las piezas y las criaturas salen de `estudio/`, un taller de dibujo escrito para
 | `estudio/mar.py` | Coral, estrellas, caracoles, algas, burbujas, escamas, valvas y peces |
 | `estudio/mecanica.py` | Engranes, tuercas, manómetros, válvulas, caños, faroles, cuarzos y vapor |
 | `estudio/espacio.py` | Muebles y edificios en tres cuartos: ancho, fondo y alto que se proyectan a la lámina |
+| `estudio/panorama.py`, `rincones.py` | Vistas anchas con las nueve tierras a la hora que pide la escena, y el pedacito de suelo donde pasa una viñeta |
 | `estudio/ampliar.py` | De un dibujo chico de JROV a uno ocho veces más grande y sin fondo |
-| `estudio/pares.py` | Remates para los objetos de JROV: el lado que se refleja, colores que se funden, caños, ruedas y copos |
 | `estudio/personaje.py` | Un personaje en piezas que giran por sus coyunturas, y cómo pintar lo nuevo igual que él (`cel`, `tono`, `raya`, `bolas`) |
 
 **Un personaje que JROV ya dibujó se pone en pose con su propio dibujo.** Sus 41 personajes están juntos en una hoja
 (`PERSONAJES ALTERNOS` de su carpeta). `originales.py` saca de ahí al que toca, ocho veces más grande y recortado; su archivo en
-`dibujos/` (`torito.py`, `cosmo.py`…) lo separa en piezas, las gira por sus coyunturas y pinta lo que la ficha pide de más: una regadera,
-una avalancha, un libro. La cara, el pelo y las sombras siguen siendo las suyas.
+`dibujos/` (`mechas.py`, `remiendo.py`) lo separa en piezas, las gira por sus coyunturas y pinta lo que la ficha pide de más: una
+avalancha, unas cartas. La cara, el pelo y las sombras siguen siendo las suyas.
 
-**Una criatura sin original grande se calca** (`dibujos/avellana.py`): silueta, proporciones, sombras y pelo. De la pose
-solo cambia lo que la ficha pide. Va con color plano y sombra de orilla limpia (`tinte`, `tono`), mechones afilados (`mechas`) y filo de
-luz (`orilla_viva`), sin inflar las partes.
-
-**Una constelación también se calca** (`dibujos/constelaciones.py`): toma el dibujo de su especie, lo pinta de noche con los azules y
+**Una constelación se calca** (`dibujos/constelaciones.py`): toma el dibujo de su especie, lo pinta de noche con los azules y
 violetas de las de JROV y pone encima las estrellas y las uniones de `datos/constelaciones.json`. `"piso": true` le quita la sombra del
 suelo a la que la trae pintada. `pinta.py constelacion-<especie>`.
-
-**Un objeto que venía cortado se completa** (`dibujos/espalda.py`, `alas*.py`, `mochilas.py`, `halo.py`): de lo que JROV pintó se conserva
-todo, ampliado con `originales.py --objetos`; lo que faltaba se pinta debajo con `cel`, siguiendo sus mismas plumas, nervios o tornillos. La
-unión va por una línea que ya estaba en su dibujo.
 
 **Un lugar se modela con volumen y sol** (`escenas/`, con Blender sin ventana) y después se pasa a pincel y tinta. Así salió el Estadio:
 JROV comparó las dos versiones y eligió esta, por su luz y su profundidad.
@@ -72,15 +79,9 @@ ancho y a la misma carpeta del sitio se anotan juntos, y ahí mismo dice qué fu
 saca además copias menores, con su medida en el nombre. Quién pone cada uno en su página es el portal (`../portal/src`: `estampa` y
 `escena`, de `nucleo/dibujos.js`); sus estilos son `recursos/detalles.css`, que coloca el paso `detalles`.
 
-**Una criatura con oficio parte de su ficha de personaje** (`dibujos/viajeros.py`): `originales.py --fichas` la recorta con todo su tamaño, sin
+**Una criatura con oficio parte de su ficha de personaje** (`dibujos/viajeros_de_*.py`): `originales.py --fichas` la recorta con todo su tamaño, sin
 ampliarla (`datos/fichas.json`), y la receta le pone lo que trae en las manos o a su lado. Los Mitpets no se visten. Las tierras de las
 postales y de las noches especiales son las de JROV, enteras: `originales.py --tal-cual` (`datos/tal-cual.json`).
-
-**Un icono** (`dibujos/talentos.py`) es un solo objeto con contorno grueso. Se mira primero a 18 píxeles, que es como más se usa.
-
-**Los puestos de mercado son una familia** (`escenas/mercado.py` y `puesto_<tierra>.py`): la misma cámara, el mismo sol y el mismo tamaño de
-base que el Puesto del Centro y el Bazar del Oasis, que son de JROV. Cada uno pone lo suyo: de qué está hecho, qué lo cubre y qué vende. La
-mercancía va grande, porque en el mapa el puesto mide 190 píxeles. `pinta.py puesto-<tierra>`.
 
 **Un lugar que JROV ya dibujó se cambia solo en lo que la ficha pide** (`escenas/vitrales*.py`). La Sala de los Vitrales conserva sus
 vitrales, sus muros, su techo, el atril y las repisas; en vez de bancas y altar lleva el taller de la Maga Prisma. Los muebles se modelan
@@ -94,10 +95,7 @@ su piso y el nuevo sigue las juntas de las losas, así que no se ve. Los acertij
 | `escenas/acabado.py` | Pincel con rumbo, cerdas, tinta sacada de la forma (nunca del color) y ajuste de color |
 | `escenas/enseres.py` | Lo que cuelga y adorna afuera: faroles, banderines, telas, cuerdas y enredaderas |
 | `escenas/muebles.py` | Tablas, libreros, libros, frascos, cristales, asientos y telescopio |
-| `escenas/mercado.py` | Lo que comparten los puestos: suelo, mostrador, toldo, canastas, costales, barriles, faroles, montones de fruta, cámara y luz |
-| `escenas/puesto_<tierra>.py`, `puesto_acabado.py` | Los puestos de Villa Dulce, Aldea Aurora, Ciudad Coralina, Isla Draco y Ciudad de los Héroes, y la pintura final de los cinco |
 | `escenas/estadio.py`, `estadio_acabado.py` | El Estadio por dentro y su pintura final |
-| `escenas/edificio.py`, `edificio_acabado.py` | El Estadio por fuera, recortado, para el mapa del Centro |
 | `escenas/vitrales_planos.py`, `vitrales.py`, `vitrales_acabado.py` | La Sala de los Vitrales: cámara, piso y vitrales; el taller; y todo junto con el dibujo de JROV |
 
 ## Cómo se usa
@@ -117,18 +115,17 @@ abre como zip y se apunta a su carpeta `models` (`realesrgan-x4plus-anime` y `re
 
 ```
 <ese python> -m pip download --no-deps realesrgan-ncnn-py -d <carpeta>
-<ese python> herramientas/ilustrador/originales.py --hoja <la hoja> --modelos <carpeta>/…/models --arte <carpeta> [torito]
+<ese python> herramientas/ilustrador/originales.py --hoja <la hoja> --modelos <carpeta>/…/models --arte <carpeta> [mechas]
 ```
 
-Para los objetos que se completan, la misma orden con `--objetos <carpeta con sus dibujos cortados>`; para las criaturas, con
-`--fichas <carpeta con las fichas de cada especie>`; para las tierras y el mar del Mirador, `--tal-cual <la carpeta de JROV>`, sin modelos.
+Para las criaturas, la misma orden con `--fichas <carpeta con las fichas de cada especie>`; para las tierras y el mar del Mirador, `--tal-cual <la carpeta de JROV>`, sin modelos.
 
 La Sala de los Vitrales pide el dibujo de JROV en `<carpeta>/originales/sala-de-los-vitrales.png`: es
 `img/interiores/int-draco-capilla-de-los-vitrales-2688.avif` como estaba en la v29.5, guardado como PNG.
 
-Los originales no se guardan en el repositorio: se vuelven a pintar iguales. `datos/dibujos.json` dice a dónde va cada uno y de qué tamaño.
+Los originales no se guardan en el repositorio: se vuelven a recortar o a pintar iguales. `datos/dibujos.json` dice a dónde va cada uno y de qué tamaño.
 
-## Para sumar un dibujo
+## Para pintar uno con código
 
 1. Lee su ficha y mira tres dibujos de JROV de la misma familia. Lo que él ya dibujó se respeta: no se inventa otra versión.
 2. Dibújalo en `dibujos/`, saca bocetos hasta que la silueta se entienda a 64 píxeles y pinta en grande.
@@ -175,17 +172,18 @@ node ../ilustraciones/pruebas/completas.cjs          # que nada salga cortado, e
 - Los frascos de JROV llevan cordel con moño, no un nudo suelto (`lazada`), y su tapón se mete en la boca: lo de adentro lo tapa el labio.
 - Una línea del mismo grueso en una punta delgada la vuelve un borrón: la tinta se adelgaza con la forma.
 - Lo que se repite mucho y es delgado (red, estrías de una columna, pliegues de una cortina) va sin tinta por dentro: con ella se vuelve un
-  enredo. Su grupo se anota en `GRUPOS` de `mercado.py` y en `puesto_acabado.py`.
+  enredo.
 - Un coral, o cualquier cosa que se ramifica, se funde en una sola piel (`funde`): tubo por tubo se le ven las costuras.
 - Muy bien: objetos, frascos, trofeos, madera, metal, cristal, hojas, telas, muebles y lugares.
 - Una pieza se corta mirando el dibujo con su cuadrícula encima, y nunca por la línea: por dentro queda sin orilla y por fuera arrastra
   la del vecino. `entera` le quita las migajas. La unión se difumina solo donde los dos lados son del mismo color.
-- Al girar una cabeza, la boca y los ojos cambian de humor: una sonrisa cerrada de cabeza parece tristeza (Cosmo la lleva abierta).
+- Al girar una cabeza, la boca y los ojos cambian de humor: una sonrisa cerrada de cabeza parece tristeza.
 - La nieve, la espuma y el humo se pintan bulto por bulto, del más lejano al más cercano (`bolas`); transparentes parecen burbujas.
 - Un cartel sale sin letras: el listón va liso y el texto lo escribe la página encima, para que se lea a cualquier tamaño.
 - Lo que el sitio estira por partes (`border-image`) guarda lo redondo aparte: por eso el círculo de la mesa es otro dibujo.
-- Muy bien también: personajes de JROV en pose, con alas, melena y telas. Sin probar: comida y multitudes.
+- Muy bien también: personajes de JROV en pose y telas.
 - El blanco de los ojos se revisa sobre un fondo oscuro: al quitarle el papel a una criatura se puede ir con él, y sobre una página clara
   no se nota. Les pasó a siete especies y a 50 pinceles de disfraz, hasta la v30.0.
-- El sitio de un dibujo se mide: la placa de un letrero, el primer renglón de un papel. Con esos números el texto cae adentro en cualquier
+- Un icono se mira primero a 30 píxeles, que es como más se usa.
+- El sitio de un dibujo se mide: el tablado de un podio, el primer renglón de un papel. Con esos números el texto cae adentro en cualquier
   pantalla, y `pruebas/detalles.cjs` lo vigila.

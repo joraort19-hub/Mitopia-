@@ -34,23 +34,16 @@ RECETAS = {
     'reverso': ('duelo', 'reverso', 1500),
     'mesa': ('mesa', 'mesa', 2400),
     'mesa-circulo': ('mesa', 'circulo', 800),
-    'pose-avellana': ('avellana', 'avellana', 1600),
     'pocion-cuerda': ('frascos_de_tesoro', 'cuerda', 1600),
     'pocion-nido': ('frascos_de_tesoro', 'nido', 1600),
     'pocion-bano': ('frascos_de_mar', 'bano', 1600),
     'pocion-trueque': ('frascos_de_mar', 'trueque', 1800),
     'pocion-ofrenda': ('frascos_de_ofrenda', 'ofrenda', 1600),
     'pocion-marchante': ('frascos_de_ofrenda', 'marchante', 1600),
-    'objeto-facetadas_pixel': ('alas', 'pixel', 1620),
-    'objeto-runico_bio': ('halo', 'halo', 1600),
-    **{'sorpresa-' + tierra: ('sorpresas', tierra, 1600) for tierra in ('isla', 'aurora', 'caldera', 'coralina')},
-    **{'tesoro-' + tierra: ('tesoros', tierra, 1600) for tierra in ('isla', 'heroes', 'draco')},
-    **{'tesoro-' + tierra: ('tesoros_de_vitrina', tierra, 1600) for tierra in ('aurora', 'caldera', 'coralina')},
-    **{'tesoro-' + tierra: ('tesoros_de_fiesta', funcion, 1600) for tierra, funcion in (('cempasuchil', 'maceta'), ('dulce', 'dulce'), ('oasis', 'oasis'))},
-    **{'talento-' + talento: ('talentos', talento, 1024) for talento in ('alas', 'aletas', 'fuerza', 'memoria', 'suerte', 'zancada')},
-    **{'trineo-' + pieza: ('trineo', funcion, 1024) for pieza, funcion in (('pino-a', 'pino_solo'), ('pino-b', 'pinos_juntos'), ('pino-c', 'pino_joven'))},
-    **{'trineo-' + pieza: ('trineo_figuras', funcion, ancho) for pieza, funcion, ancho in (
-        ('estrella', 'estrella_dorada', 768), ('farol', 'farol', 512), ('muneco-de-nieve', 'muneco', 1024), ('roca-nevada', 'roca', 1280), ('tronco', 'tronco', 1536))},
+    'tesoro-heroes': ('tesoros', 'heroes', 1600),
+    'tesoro-oasis': ('tesoros_de_fiesta', 'oasis', 1600),
+    'trineo-pino-c': ('trineo', 'pino_joven', 1024),
+    'trineo-estrella': ('trineo_figuras', 'estrella_dorada', 768),
     **{'trineo-' + pieza: ('trineo_paisaje', funcion, ancho) for pieza, funcion, ancho in (('bosque', 'bosque', 4096), ('nieve', 'suelo', 1024), ('sierra', 'sierra', 4096))},
 }
 
@@ -70,34 +63,15 @@ RECETAS |= DE_LAS_TIERRAS
 # lugar: (modelo de «escenas/», su pincel, ancho del original, muestras de luz, dibujo de JROV del que parte)
 LUGARES = {
     'estadio': ('estadio', 'estadio_acabado', 2688, 26, None),
-    'edificio': ('edificio', 'edificio_acabado', 2048, 26, None),
     'vitrales': ('vitrales', 'vitrales_acabado', 2688, 26, 'sala-de-los-vitrales'),
-    **{'puesto-' + tierra: ('puesto_' + tierra, 'puesto_acabado', 2048, 26, None) for tierra in ('dulce', 'aurora', 'coralina', 'draco', 'heroes')},
 }
 MUESTRAS_DE_BOCETO = 6
 # Los que parten de dibujos de JROV, que originales.py deja en grande en «<arte>/originales/»: (archivo, función, ancho, cuáles)
-EN_POSE = ('bombon', 'brasita', 'colmillo', 'cosmo', 'leoncio', 'mechas', 'remiendo', 'torito', 'ventisca')
-OBJETOS = {     # de la espalda: arriba, su dibujo; abajo, lo que venía cortado
-    'adv25': ('espalda', 'capa'),
-    'cal654': ('alas', 'rayos_menta'),
-    'hada': ('alas', 'hada'),
-    'r_alasnube_cobre': ('alas_de_nube', 'cobre'),
-    'r_alasnube_escarcha': ('alas_de_nube', 'escarcha'),
-    'r_alasnube_orbital': ('alas_de_nube', 'orbital'),
-    'r_alasvapor_farol': ('alas_de_vapor', 'farol'),
-    'r_alasvapor_laca': ('alas_de_vapor', 'laca'),
-    'r_caparazonhada_escarcha': ('mochilas', 'escarcha'),
-    'r_caparazonhada_orbital': ('mochilas', 'orbital'),
-}
-DE_JROV = {
-    **{'pose-' + clave: (clave, clave, 1600, (clave,)) for clave in EN_POSE},
-    'cartel': ('cartel', 'cartel', 1536, ('mechas', 'leoncio', 'ventisca', 'cosmo', 'avellana')),
-    **{'objeto-' + clave: (*receta, 1600, (clave,)) for clave, receta in OBJETOS.items()},
-}
+DE_JROV = {'pose-' + clave: (clave, clave, 1600, (clave,)) for clave in ('mechas', 'remiendo')}
 # «constelacion-<especie>»: todas salen de la misma receta, con las estrellas de datos/constelaciones.json
 CONSTELACION, ANCHO_DE_CONSTELACION = 'constelacion-', 1536
-# Los detalles del mundo: familias enteras, en datos/detalles.json
-DETALLES = familias.detalles()
+# Los detalles del mundo: familias enteras, en datos/detalles.json. Los que trae ilustrados JROV no se pintan: los deja listos recorta.py
+DETALLES = {nombre: detalle for nombre, detalle in familias.detalles().items() if 'receta' in detalle}
 RECETAS |= {nombre: detalle['receta'] for nombre, detalle in DETALLES.items() if not detalle['de']}
 DE_JROV |= {nombre: (*detalle['receta'], detalle['de']) for nombre, detalle in DETALLES.items() if detalle['de']}
 

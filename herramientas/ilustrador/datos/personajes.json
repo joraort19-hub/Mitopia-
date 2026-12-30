@@ -1,13 +1,5 @@
 {
   "_": "centro: dónde está en la hoja de 41 personajes (2720 puntos de ancho). rincones: fondo encerrado entre dos partes, en el dibujo ya ampliado. tinta: qué tan oscura es su línea",
-  "avellana": {"centro": [2086, 1119]},
-  "bombon": {"centro": [2268, 1360]},
-  "brasita": {"centro": [1722, 879]},
-  "colmillo": {"centro": [995, 640]},
-  "cosmo": {"centro": [2451, 398], "tinta": 80},
-  "leoncio": {"centro": [451, 1360]},
   "mechas": {"centro": [1722, 400]},
-  "remiendo": {"centro": [1905, 1360]},
-  "torito": {"centro": [2086, 640], "rincones": [[1020, 1300, 90], [462, 350, 30], [352, 486, 30], [1562, 536, 20]]},
-  "ventisca": {"centro": [812, 1360]}
+  "remiendo": {"centro": [1905, 1360]}
 }
