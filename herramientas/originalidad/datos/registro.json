@@ -1,6 +1,5 @@
 {
  "porRetocar": [
-  {"nombre": "Mapa del mundo", "archivos": ["img/mapa-central*.webp"], "conEl": ["img/fondo/*", "img/vivo/mundo-*.webp"]},
   {"nombre": "Caldera de Engranes", "archivos": ["img/ciudad-caldera*.webp"], "conEl": ["img/vivo/caldera-*.webp"]},
   {"nombre": "Ciudad de los Héroes", "archivos": ["img/ciudad-heroes*.webp"], "conEl": ["img/vivo/heroes-*.webp"]},
   {"nombre": "Pueblo Cempasúchil", "archivos": ["img/ciudad-cempasuchil*.webp"], "conEl": ["img/vivo/cempasuchil-*.webp"]}

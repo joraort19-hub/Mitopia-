@@ -8,7 +8,8 @@ donde hay espacio: la cabecera de su página, su letrero y su tarjeta en el mapa
     toca: el nombre era femenino y ahora es masculino. Ver ``renombra``.
  2. Hace los cambios que no salen de una regla (``CAMBIOS_A_MANO``): el subtítulo, la descripción de los dos
     mapas, la miga de las páginas y los botones que decían «la isla» con minúscula.
- 3. Copia el mapa del mundo con la placa del centro vuelta a rotular (recursos/mapa/, hecha con placa.py).
+ 3. Copia el mapa del mundo con la placa del centro vuelta a rotular (recursos/mapa/, hecha con placa.py). Si el
+    mapa del sitio ya no es el de la v26.3, lo deja como está.
  4. Vuelve a compilar paisaje-sonoro.js, que lleva escrito el nombre de cada tema.
  5. Pone en la hoja de estilos el bloque ``textos264`` (recursos/textos.css): los títulos y los botones que
     ahora son más largos se acomodan bien cuando no caben en un renglón.
@@ -25,6 +26,7 @@ pasa al nombre entero.
 Los juegos 3D toman el nombre al compilarse (paso ``juegos``) y el servidor, de supabase/v26.4-centro-de-mitopia.sql.
 Se puede volver a correr: no duplica nada. Al terminar revisa que el nombre viejo no quede en lo que cambió.
 """
+import hashlib
 import os
 import re
 import shutil
@@ -125,7 +127,12 @@ TEXTOS = ('*.html', '*.js', '*.css', '*.md', '*.txt')
 # Estos dos no se cambian a mano: se compilan de su fuente (herramientas/paisaje-sonoro y herramientas/portal).
 COMPILADOS = (arma.GUION, 'portal.js')
 
-MAPA_ROTULADO = ('mapa-central.webp', 'mapa-central-2x.webp', 'mapa-central-480.webp')
+# El mapa del mundo de la v26.3, con su huella: solo a ese se le cambia la placa. Los retoques de después (../originalidad) ya la traen.
+MAPA_SIN_ROTULAR = {
+    'mapa-central.webp': '12f02a3a6c9ea41135b81ac6b9b3ac9a3720db5f6ec3ff5819b91db2b9a87c75',
+    'mapa-central-2x.webp': '25f30c9897bf06e958cd221fbaeaf6eb2a9f2775b6cfb696cbd901a52848a23a',
+    'mapa-central-480.webp': '9fc760aee9b0e9e013ab3042058b49bff21e16a9117dca987e123b847e52f9f1',
+}
 
 BLOQUE_DE_LA_HOJA = 'textos264'
 
@@ -154,12 +161,13 @@ def _cambia_a_mano(sitio: Sitio) -> set[str]:
 
 def _copia_el_mapa(sitio: Sitio) -> set[str]:
     cambiados = set()
-    for nombre in MAPA_ROTULADO:
-        origen, destino = os.path.join(CARPETA, 'recursos', 'mapa', nombre), sitio.ruta('img/' + nombre)
-        with open(origen, 'rb') as nuevo, open(destino, 'rb') as actual:
-            if nuevo.read() != actual.read():
-                shutil.copyfile(origen, destino)
-                cambiados.add('img/' + nombre)
+    for nombre, huella in MAPA_SIN_ROTULAR.items():
+        destino = sitio.ruta('img/' + nombre)
+        with open(destino, 'rb') as actual:
+            sin_rotular = hashlib.sha256(actual.read()).hexdigest() == huella
+        if sin_rotular:
+            shutil.copyfile(os.path.join(CARPETA, 'recursos', 'mapa', nombre), destino)
+            cambiados.add('img/' + nombre)
     return cambiados
 
 

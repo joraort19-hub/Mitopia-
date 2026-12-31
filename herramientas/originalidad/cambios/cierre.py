@@ -1,4 +1,4 @@
-"""Cierre de la 33.2: noticia, versión en el pie y copia sin conexión. Siempre al final.
+"""Cierre de la 33.3: noticia, versión en el pie y copia sin conexión. Siempre al final.
 
 Usa los mismos pasos que el cierre de herramientas/paquetes (pasos/cierre.py), con la noticia y la versión de esta
 carpeta (recursos/noticia.html y datos/version.json).

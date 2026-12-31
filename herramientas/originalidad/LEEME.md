@@ -1,15 +1,16 @@
-# Mitopía propia y original (v31.1, v32.1 y v33.2)
+# Mitopía propia y original (v31.1, v32.1, v33.2 y v33.3)
 
 El 30 de diciembre de 2026 JROV aprobó que Mitopía se vea y se llame como nada más: mapas con detalles propios, nombres propios, una sola
 identidad y nueve tierras repartidas en tres hilos. Aquí está lo que no necesitaba dibujos nuevos y el control que se queda para siempre. La
-32.1 retocó los mapas; la 33.2 terminó sus acabados y cambió de lugar y de casa nueve sitios de Aldea Aurora y Ciudad Coralina.
+32.1 retocó los mapas; la 33.2 terminó sus acabados y cambió de lugar y de casa nueve sitios de Aldea Aurora y Ciudad Coralina; la 33.3 puso
+al día el mapa del mundo, donde el Centro y Aldea Aurora se ven en chico.
 
 ## Los pasos
 
 | Paso | Qué hace |
 |---|---|
 | `zonas` | lo que se toca en los mapas, donde quedó cada edificio que se mudó y los tres letreros de Pueblo Cempasúchil que se encimaban |
-| `mapas` | los ocho mapas retocados, en todos sus tamaños; el Centro, también de noche |
+| `mapas` | los nueve mapas retocados (ocho tierras y el del mundo), en todos sus tamaños; el Centro, también de noche |
 | `lema` | «Cuida a un Mitpet y descubre su mundo» (`datos/identidad.json`), igual en todas partes |
 | `estandartes` | el lema en los estandartes que traían otro pintado |
 | `letreros` | los letreros pintados de los veinte interiores más viejos, sin la palabra «Interior»; la Rama que Regala y la Poza de los Tintes estrenan el suyo |
@@ -23,7 +24,7 @@ identidad y nueve tierras repartidas en tres hilos. Aquí está lo que no necesi
 pip install -r requirements.txt                     # numpy, Pillow y OpenCV: para mapas, estandartes, letreros y compara.py
 python3 -I aplica.py zonas
 python3 aplica.py mapas
-(cd ../mapa-vivo && for mapa in isla aurora coralina caldera draco heroes cempasuchil dulce; do python3 -I arma.py $mapa; done)
+(cd ../mapa-vivo && for mapa in mundo isla aurora coralina caldera draco heroes cempasuchil dulce; do python3 -I arma.py $mapa; done)
 python3 -I ../v266/aplica.py aventura                # si cambió el camino de una Aventura (../v266/datos/senderos.json)
 python3 ../puertas-abiertas/aplica.py peso           # las copias de 1200 px; antes se borran las de los mapas que cambiaron
 python3 aplica.py estandartes
@@ -58,8 +59,8 @@ lugar tenga lo mismo en el mismo orden se mira a ojo.
 
 El 30 de diciembre JROV decidió que las ilustraciones de los mapas se quedan y que solo se editan o se quitan los detalles que se parezcan a
 otros sitios. En el Centro pidió, además, cambiar de lugar los edificios y sacar el arcoíris; en Aldea Aurora y Ciudad Coralina, mover y
-cambiar nueve casas. Los mapas que la comparación ya no señala salieron de `porRetocar`: el Centro, Aldea Aurora, Ciudad Coralina, Isla
-Draco, Villa Dulce y el Oasis. Cuando no quede ninguno, `revisa` pide quitar de `acerca.html` la
+cambiar nueve casas. Los mapas que la comparación ya no señala salieron de `porRetocar`: el del mundo, el Centro, Aldea Aurora, Ciudad
+Coralina, Isla Draco, Villa Dulce y el Oasis. Cuando no quede ninguno, `revisa` pide quitar de `acerca.html` la
 frase de que algunos mapas se están retocando.
 
 **Para retocar un mapa:**
@@ -72,8 +73,9 @@ frase de que algunos mapas se están retocando.
 4. Si cambió algo que se mece, flota o es agua, se corrige la receta de `../mapa-vivo/<mapa>.json`; si una parada de la Aventura quedó
    encima de un letrero o de una puerta, su lugar en `../v266/datos/senderos.json`.
 5. Se corren los pasos de arriba, se borra `img/<mapa>-1200.webp` y `../puertas-abiertas/aplica.py peso` la vuelve a sacar (y se la vuelve a
-   poner a la página de las Aventuras). Al final, `compara.py --anota`. Si es el mapa del mundo, también `../nitidez/fondo.py`: de él sale el
-   fondo de las páginas.
+   poner a la página de las Aventuras). Al final, `compara.py --anota`. Si es el mapa del mundo, antes de `peso` va
+   `../nitidez/fondo.py` y se borran `img/fondo/lados-*`: de él sale el fondo de las páginas.
+6. Si se mudó un edificio que se reconoce en el mapa del mundo (`img/mapa-central*.webp`), también se muda ahí: son las mismas tierras en chico.
 
 La versión de noche del Centro (`img/isla-n*.webp`, para la cabina de fotos y la espera al entrar) no se pinta: sale de la de día
 (`cambios/noche.py`), con los letreros encendidos.
