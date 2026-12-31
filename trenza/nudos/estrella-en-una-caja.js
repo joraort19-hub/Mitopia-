@@ -56,6 +56,7 @@ export default {
   "n25_caja_de_la_estrella_fugaz": "Es la caja. Busca el seguro: verás que alguien lo limó.",
   "n25_caravana_mecanica": "El astrónomo la hizo después, sin una sola tapa.",
   "n246_bonsai_de_cristal_estelar": "Tintinea cuando la estrella pasa por la ventana.",
-  "n304_amuleto_del_ojo_solar": "Vio entrar a Antifaz y parpadeó hacia otro lado."
+  "n304_amuleto_del_ojo_solar": "Vio entrar a Antifaz y parpadeó hacia otro lado.",
+  "n340_frasco_del_astrolabio": "Es lo que el astrónomo construyó en lugar de otra caja. El corcho se quita con un suspiro."
  }
 };

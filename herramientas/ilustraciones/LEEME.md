@@ -35,7 +35,7 @@ final, el cierre de aquí:
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM
 ```
 
-Cada vez que entran objetos hace falta un `supabase/v*-coleccion.sql` que los sume a la Gran Colección del servidor (v28.2, v28.3, v29.4, v29.9, v30.1, v30.3 y v30.4).
+Cada vez que entran objetos hace falta un `supabase/v*-coleccion.sql` que los sume a la Gran Colección del servidor (v28.2, v28.3, v29.4, v29.9, v30.1, v30.3, v30.4 y v34.0).
 `pruebas/coleccion_servidor.py` comprueba que cuente los mismos que el sitio.
 
 ## Los dibujos que estaban cortados

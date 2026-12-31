@@ -77,7 +77,8 @@
   "e24_trebol_cielo": ["raiz", "Llevaba cartas río arriba, a pie, contando tréboles para no aburrirse."],
   "e24_huellita_menta": ["chispa", "El Mitpet que la llenó de huellas entregó once cartas ese día. Todas babeadas."],
   "n25_alfombra_mapa": ["engrane", "Tiene bordado el camino que hizo a pie Pipo Primero la primera semana."],
-  "cal190": ["chispa", "Guiaba de noche a las cartas que no conocían la calle."]
+  "cal190": ["chispa", "Guiaba de noche a las cartas que no conocían la calle."],
+  "n340_estampilla_de_la_estrella": ["chispa", "La primera se la pusieron a la respuesta de la abuela. Desde entonces ninguna carta suya se ha perdido."]
  },
  "noche-del-farol": {
   "o24_bola_de_cristal": ["chispa", "Esa noche encontró cuarenta llaves perdidas y a un señor que no sabía dónde estaba."],
@@ -133,7 +134,8 @@
   "n282_receta_de_nutro": ["engrane", "La página que falta la arrancaron esa noche para anotar «una silla más»."],
   "n303_corazon_alfiletero": ["engrane", "Sujetó los nueve manteles. Tiene nueve hoyitos de recuerdo."],
   "m24_casa_de_campana": ["raiz", "Ahí durmieron los de las tierras lejanas. Las historias de esa noche acabaron bien."],
-  "o24_pocion_magica": ["chispa", "Burbujeó cuando alguien dijo «no, ya comí». Lo sentaron de inmediato."]
+  "o24_pocion_magica": ["chispa", "Burbujeó cuando alguien dijo «no, ya comí». Lo sentaron de inmediato."],
+  "n340_mesa_de_raiz_viva": ["raiz", "Las nueve mesas eran prestadas. Esta salió del suelo esa noche, para quien no alcanzó lugar."]
  },
  "plaza-sin-musica": {
   "o24_sombrero_de_copa_jardin_secret": ["chispa", "Era del director de la banda. Hasta su jardín se quedó callado."],

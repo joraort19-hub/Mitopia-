@@ -62,6 +62,8 @@
     'n304_trineo_del_farolito n304_caracola_de_la_perla n304_llave_de_raiz_de_oro n304_alas_de_vitral n304_amuleto_del_ojo_solar',
     'n304_cempasuchil_de_barro n304_veladora_de_platito n304_escalinata_de_petalos n304_cuatro_estrellas_fugaces',
     'n304_copo_de_los_cascabeles n304_alas_del_taller_de_vapor n304_estadio_en_miniatura',
+    'n340_estampilla_de_la_estrella n340_mesa_de_raiz_viva n340_gramofono_de_campana_dorada',
+    'n340_frasco_del_astrolabio',
   ].join(' ').split(' '));
 
   /** Los niveles de seis cartas que suman `total`, repartidos según esa forma. */

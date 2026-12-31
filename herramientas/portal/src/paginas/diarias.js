@@ -342,7 +342,7 @@ function puertaDeAdviento(numero, dia, enDiciembre, yaAbierta) {
   if (enDiciembre && numero === dia) {
     return `<a class="puerta hoy" href="diarias.html?hoja=adviento&accion=adviento" aria-label="Abrir la puerta ${numero}">${hojaDeLaPuerta('cerrada')}${numerito}</a>`;
   }
-  return `<span class="puerta${enDiciembre && numero < dia ? ' paso' : ' pronto'}">${hojaDeLaPuerta('cerrada')}${numerito}</span>`;
+  return `<span class="puerta${enDiciembre && numero < dia ? ' paso' : ' pronto'}">${hojaDeLaPuerta('guardada')}${numerito}</span>`;
 }
 
 export function pintaAdviento() {

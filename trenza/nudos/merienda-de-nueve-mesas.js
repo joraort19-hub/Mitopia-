@@ -67,6 +67,7 @@ export default {
   "n282_receta_de_nutro": "La página que falta la arrancaron esa noche para anotar «una silla más».",
   "n303_corazon_alfiletero": "Sujetó los nueve manteles. Tiene nueve hoyitos de recuerdo.",
   "m24_casa_de_campana": "Ahí durmieron los de las tierras lejanas. Las historias de esa noche acabaron bien.",
-  "o24_pocion_magica": "Burbujeó cuando alguien dijo «no, ya comí». Lo sentaron de inmediato."
+  "o24_pocion_magica": "Burbujeó cuando alguien dijo «no, ya comí». Lo sentaron de inmediato.",
+  "n340_mesa_de_raiz_viva": "Las nueve mesas eran prestadas. Esta salió del suelo esa noche, para quien no alcanzó lugar."
  }
 };

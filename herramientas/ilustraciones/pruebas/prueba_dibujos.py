@@ -35,7 +35,7 @@ def medidas(ruta: str) -> tuple[int, int]:
 
 class CadaDibujoEstaEnElSitio(unittest.TestCase):
     def test_los_objetos_nuevos(self):
-        for id_ in (*OBJETOS['piezas'], *OBJETOS['accesorios'], *OBJETOS['redibujadas']):
+        for id_ in (*OBJETOS['piezas'], *OBJETOS['accesorios'], *OBJETOS['redibujadas'], *OBJETOS['redibujados']):
             with self.subTest(id_):
                 self.assertTrue(SITIO.existe('img/objetos/arte/%s.webp' % id_))
 

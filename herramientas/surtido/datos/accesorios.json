@@ -34,7 +34,8 @@
    "m24_biblioteca_arbol_de_paginas n25_bestiario_de_dragones n25_sello_saltarin n282_receta_de_nutro n282_viento_mensajero",
    "n25_pulpito_portalapices n25_libro_de_escamas",
    "n301_las_raices_que_sostienen n301_el_faro_que_no_dormia n301_adonde_va_el_riachuelo n301_nombres_para_las_estrellas",
-   "n303_figuras_del_cielo n303_el_puente_del_sauce n303_el_barco_y_la_luz n303_el_arbol_de_las_hojas_de_oro n303_papel_para_felicitar"
+   "n303_figuras_del_cielo n303_el_puente_del_sauce n303_el_barco_y_la_luz n303_el_arbol_de_las_hojas_de_oro n303_papel_para_felicitar",
+   "n340_estampilla_de_la_estrella"
   ],
   "juguetes": [
    "n246_gabinete_arcade_neon_mitopia n246_patineta_flotante_cometa n246_mayordomo_esfera_bip n246_scooter_burbuja n246_globo_de_nieve_aldea_de_cabana",
@@ -62,7 +63,8 @@
    "n25_lira_de_las_musas n25_collar_de_cascabeles n25_carillon_de_hielo n25_organillo_de_vapor",
    "n301_sonaja_de_semillas",
    "n303_tambor_de_carnaval",
-   "n304_copo_de_los_cascabeles"
+   "n304_copo_de_los_cascabeles",
+   "n340_gramofono_de_campana_dorada"
   ],
   "luces": [
    "n24_farol_de_neon_gato_lunar n24_farol_de_jardin_con_enredadera n24_lampara_planetario_de_cristal n246_farol_de_luciernagas_ancestral",
@@ -100,7 +102,8 @@
    "m24_timon_de_barco m24_ancla_marina m24_casa_de_campana m24_trineo_de_madera m24_bote_de_remos n25_esfera_de_meteoritos n25_reloj_de_agua",
    "n25_esfera_de_los_heroes n25_lentes_de_don_sabio n25_cubeta_de_conchas n25_goggles_de_aria n25_gafas_de_soldar n25_palanca_de_vagoneta",
    "n25_barometro_de_lava n25_snorkel_de_burbujas",
-   "n301_cana_fina"
+   "n301_cana_fina",
+   "n340_frasco_del_astrolabio"
   ],
   "joyas": [
    "n24_corona_de_filigrana_del_rey_de n24_broche_de_mariposa_de_opalo_mi n24_relicario_del_corazon_de_rubi n24_tiara_lunar_de_perlas_y_zafiro",
@@ -133,7 +136,8 @@
    "n25_iglu_para_mitpets n25_chimenea_portatil n25_ventana_de_escarcha n25_palacio_de_hielo n25_vagoneta_cama n25_geoda_gigante n25_maquina_de_suenos",
    "n25_sillon_anemona n25_vitrina_de_caracoles n25_tortuga_cofre n25_columna_sumergida n25_trono_almeja n25_ballena_de_burbujas n25_palacio_de_coralina",
    "n303_estrella_de_la_primera_vez",
-   "n304_llave_de_raiz_de_oro n304_estadio_en_miniatura"
+   "n304_llave_de_raiz_de_oro n304_estadio_en_miniatura",
+   "n340_mesa_de_raiz_viva"
   ],
   "cocina": [
    "n246_tetera_de_porcelana_de_petalos n246_tostadora_mecanica_de_galletas n246_balanza_de_especias_de_laton n246_sopera_de_calabaza_dorada",

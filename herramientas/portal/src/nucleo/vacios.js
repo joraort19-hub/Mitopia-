@@ -1,10 +1,10 @@
 /* Lo que se ve donde todavía no hay nada: un dibujo que lo cuenta, una frase y por dónde seguir. No son fallas: esas
    van en MITOPIA_ESTADO (pref.js). */
 const DIBUJOS = {
-  nada: 'Un Mitpet con cuernitos busca con una lupa',
-  nido: 'Un nido con tres huevos que brillan',
-  mochila: 'Una mochila abierta y vacía, de la que sale una mariposa',
-  cerrada: 'Una tienda con las ventanas cerradas, un candado en la puerta y su farol dormido',
+  nada: 'Una lupa y un listón con una lupita tachada',
+  nido: 'Un nido mullido y vacío, con musgo y helechos',
+  mochila: 'Una mochila abierta y vacía, de la que asoma una pluma',
+  cerrada: 'Un letrero con una luna dormida y un candadito cuelga de su tejado',
 };
 
 export function vacioDibujado(cual, texto, abajo) {

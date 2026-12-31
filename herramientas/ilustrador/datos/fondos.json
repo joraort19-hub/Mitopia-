@@ -7,6 +7,10 @@
     "nombre": "Noche de cine", "de": "mas ilustraciones/Gemini_Generated_Image_fac4cb1561a3d0b2.jpeg",
     "dice": "La sala de cine completa, de telón a telón, con el carrito de las palomitas"
   },
+  "cine-amigos": {
+    "nombre": "Noche de cine", "de": "Nuevas ilustraciones/para mitopía (8).jpeg",
+    "dice": "Leoncio con su claqueta, Bombón con lentes y palomitas, y Cosmo y Avellana entre las butacas"
+  },
   "maquinitas": {
     "nombre": "Maquinitas", "de": "mas ilustraciones/Gemini_Generated_Image_fac4cb1561a3d0b2_3.jpeg",
     "dice": "Brasita y Ventisca en una maquinita, Mechas en la pista de baile y Cosmo en la máquina de peluches, con Remiendo adentro"
@@ -15,6 +19,10 @@
     "nombre": "Maquinitas", "de": "mas ilustraciones/Gemini_Generated_Image_fac4cb1561a3d0b2_2.jpeg",
     "dice": "El salón de maquinitas completo, con sus luces de colores y su piso de cuadros"
   },
+  "maquinitas-amigos": {
+    "nombre": "Maquinitas", "de": "Nuevas ilustraciones/para mitopía (6).jpeg",
+    "dice": "Brasita, Ventisca, Mechas con audífonos, Cosmo y Remiendo en la pista de baile"
+  },
   "globos": {
     "nombre": "Cielo de globos", "de": "mas ilustraciones/Gemini_Generated_Image_fac4cb1561a3d0b2_5.jpeg",
     "dice": "Torito y Colmillo en globo, Avellana de día de campo en una nube, Mechas dormido en otra y Ventisca volando"
@@ -22,5 +30,13 @@
   "globos-ancho": {
     "nombre": "Cielo de globos", "de": "mas ilustraciones/Gemini_Generated_Image_fac4cb1561a3d0b2_4.jpeg",
     "dice": "El cielo de globos completo, con papalotes, banderines y dos arcoíris"
+  },
+  "globos-amigos": {
+    "nombre": "Cielo de globos", "de": "Nuevas ilustraciones/para mitopía (7).jpeg",
+    "dice": "Torito llega en globo al día de campo de Avellana, Mechas, Ventisca y Colmillo sobre las nubes"
+  },
+  "puerto-de-dirigibles": {
+    "nombre": "Puerto de dirigibles", "de": "Nuevas ilustraciones/para mitopía (10).jpeg",
+    "dice": "El puerto de Isla Draco entre las nubes, con sus muelles, su torre y cinco dirigibles"
   }
 }

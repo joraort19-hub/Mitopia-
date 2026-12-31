@@ -67,6 +67,8 @@
   "puesto-aurora": {"original": "Puesto-de-Aldea-Aurora.png", "va_a": "img/puestos/aurora.webp", "lado": 900},
   "puesto-coralina": {"original": "Puesto-de-Ciudad-Coralina.png", "va_a": "img/puestos/coralina.webp", "lado": 900},
   "puesto-draco": {"original": "Puesto-del-Castillo-de-Draco.png", "va_a": "img/puestos/draco.webp", "lado": 900},
+  "puesto-caldera": {"original": "Puesto-de-la-Caldera.png", "va_a": "img/puestos/caldera.webp", "lado": 900},
+  "puesto-cempasuchil": {"original": "Puesto-de-Cempasuchil.png", "va_a": "img/puestos/cempasuchil.webp", "lado": 900},
   "puesto-heroes": {"original": "Puesto-de-la-Ciudad-de-los-Heroes.png", "va_a": "img/puestos/heroes.webp", "lado": 900},
   "tesoro-isla": {"original": "Llave-de-la-Casita.png", "va_a": "img/secretos/tesoro-isla.webp", "lado": 360, "cuadro": true},
   "tesoro-aurora": {"original": "Esfera-de-la-Aurora.png", "va_a": "img/secretos/tesoro-aurora.webp", "lado": 360, "cuadro": true},

@@ -28,9 +28,10 @@
   "juego.html?hoja=juguetes": {"caja": [628, 194, 724, 244]}
  },
  "ciudad-coralina.html": {
-  "comedor.html?hoja=sopa&en=coralina-fonda-de-las-algas": {"caja": [720, 384, 932, 550], "letrero": [773, 358, 148, 28, 14]},
+  "comedor.html?hoja=sopa&en=coralina-fonda-de-las-algas": {"caja": [742, 386, 938, 562], "letrero": [773, 358, 148, 28, 14]},
   "album.html?en=coralina-caracoles-de-coleccion": {"caja": [392, 262, 574, 418], "letrero": [380, 235, 189, 28, 14]},
-  "juego.html?hoja=rebotelago": {"caja": [34, 372, 154, 522], "letrero": [150, 376, 154, 29, 14.5]}
+  "juego.html?hoja=rebotelago": {"caja": [34, 372, 154, 522], "letrero": [150, 376, 154, 29, 14.5]},
+  "juego.html?hoja=nado": {"caja": [632, 458, 740, 556]}
  },
  "ciudad-cempasuchil.html": {
   "puesto.html?en=cempasuchil-botica-de-pociones": {"letrero": [214, 280, 107, 46, 4]},
