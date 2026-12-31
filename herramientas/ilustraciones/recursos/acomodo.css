@@ -43,5 +43,3 @@ html.con-secreto main .escena22{padding-bottom:64px;background:linear-gradient(#
 
 /* Las estampas guardan la forma de los mapas */
 .estampa{aspect-ratio:3/2}
-
-@media (max-width:820px){.jugador .avatar{width:46px;height:46px}}

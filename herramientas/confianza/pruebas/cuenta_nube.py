@@ -54,7 +54,7 @@ async def el_permiso(todo: Escenario):
     await pagina.click('#form-crear button')
     await pagina.wait_for_timeout(400)
     revisa('sin el permiso no se crea la cuenta y se dice qué falta', 'permiso' in await luna.ve('#msg-crear') and 'entrar.html' in pagina.url, await luna.ve('#msg-crear'))
-    await todo.nube.crea_la_cuenta(luna, 'Luna', 'zorro', 'Nube')
+    await todo.nube.crea_la_cuenta(luna, 'Luna', 'kipo', 'Nube')
     quien = await pagina.evaluate(QUIEN)
     revisa('la cuenta nueva guarda la versión de los textos que aceptó', quien and quien['terminos'] == VIGENTES, quien)
     await luna.abre('index.html', 1500)
@@ -128,7 +128,7 @@ async def se_borra(todo: Escenario, luna) -> None:
 async def dos_dispositivos(todo: Escenario) -> None:
     """La cuenta se borra en el celular; la copia de la computadora no la revive y también se puede quitar."""
     celular, computadora = await todo.aparato(390, 844, celular=True), await todo.aparato(1280, 850)
-    await todo.nube.crea_la_cuenta(celular, 'Sol', 'gato', 'Chispa')
+    await todo.nube.crea_la_cuenta(celular, 'Sol', 'kipo', 'Chispa')
     await todo.nube.entra_con_la_cuenta(computadora, 'Sol')
     await en_borrar(celular)
     await pide(celular, 'Sol', CLAVE, espera_ms=4500)

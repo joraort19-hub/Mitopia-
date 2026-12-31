@@ -54,9 +54,9 @@ class LoQueSeDice(unittest.TestCase):
         lema = dato('identidad')['lema']
         for pagina in SITIO.archivos('*.html'):
             html = SITIO.lee(pagina)
-            if 'class="logo' in html:
+            if 'class="logo"' in html:
                 with self.subTest(pagina):
-                    self.assertIn('<small>%s</small>' % lema, html)
+                    self.assertRegex(html, 'class="logo"[^>]* aria-label="[^"]*%s' % lema)
 
 
 if __name__ == '__main__':

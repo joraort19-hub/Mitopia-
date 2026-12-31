@@ -1,5 +1,5 @@
 /* lo que está en pausa: el letrero de cada lugar y sus controles quietos */
-.nube-silencio{margin:10px 0 8px;padding:10px 14px;border:2px solid #8f7fe0;border-radius:12px;background:#ece8ff;color:#2f2560;font-size:.92rem;line-height:1.45}
+.nube-silencio{margin:10px 0 8px;padding:10px 14px;border:2px solid #8f7fe0;border-radius:12px;background:#ece8ff;color:#2f2560;font-size:var(--tam-2);line-height:1.45}
 .nube-silencio[hidden]{display:none}
 .nube-callado{opacity:.45}
 html.noche .nube-silencio{background:#2d2555;color:#e9e3ff;border-color:#8f7fe0}

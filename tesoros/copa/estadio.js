@@ -6,7 +6,7 @@
 // El undécimo asiento (#undecimo-asiento) y el hueco del Muro (#hueco-del-muro, en campeones.js) son el principio de una
 // historia que sigue en otras partes de Mitopía: aquí solo se ven. No se explican.
 //
-// Usa de `portal`: copa, escapa, guarda, numero, tierras y uno. Funciona también sin cuenta.
+// Usa de `portal`: copa, escapa, guarda, numero, tierras y uno. Sin cuenta solo falta escoger qué tierra apoyas: eso se cuenta en el servidor.
 (function (tesoros) {
   'use strict';
 

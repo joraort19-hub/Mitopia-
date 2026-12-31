@@ -1,7 +1,6 @@
 /* La Rueda del Gran Árbol: qué premia, cuántas vueltas quedan hoy y cómo se pinta su página.
    Hasta la v31 hubo tres; la partida y el servidor todavía llaman «arbol» a esta. */
 import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { palanca, porDoble } from './libro.js';
 import { CASILLAS, laRueda, pintaElBoton, ponLaRueda } from './rueda-que-gira.js';
 import { busca, signo, todos } from '../nucleo/dom.js';
@@ -105,10 +104,6 @@ export function pintaRueda() {
   const rotula = () => rotulaLaRueda(rueda);
   rotula();
   addEventListener('mitopia-mundo', rotula);
-  if (!cuentaId) {
-    MITOPIA_ESTADO.faltaCuenta(busca('#rueda-dyn'), 'girar la rueda');
-    return;
-  }
   if (consulta.has('gira')) giraHastaLoQueSalio(+consulta.get('gira'));
   pintaElBoton();
 }

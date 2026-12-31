@@ -142,8 +142,8 @@
    ["ajustes.html", "engrane", "Ajustes"],
    ["ajustes.html?hoja=familia", "personas", "Cuenta familiar"],
    ["ajustes.html?hoja=instalar", "estrella", "Instalar Mitopía"],
-   ["ajustes.html#copia", "nube", "Copia en línea"],
-   ["ajustes.html?accion=salir", "salir", "Salir"]
+   ["ajustes.html#copia", "nube", "Tu partida guardada"],
+   ["ajustes.html?accion=salir", "salir", "Salir", {"cuando": "cuenta"}]
   ]}
  ]}
 ]

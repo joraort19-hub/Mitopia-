@@ -15,6 +15,14 @@ const picaElQueDice = (texto) => (pagina) => pagina.evaluate((dice) => {
   boton.scrollIntoView({ block: 'center' });
   boton.click();
 }, texto);
+/** Los avisos salen de a uno: el que trae este botón puede tardar en llegar. */
+const picaEnSuAviso = (texto) => (pagina) => pagina.getByRole('button', { name: texto }).click({ timeout: 40000 });
+/** Lo que nadie pidió sale una vez por visita: la primera es del avatar que se acaba de ganar. */
+const enOtraVisita = (haz) => async (pagina) => {
+  await pagina.evaluate(() => sessionStorage.clear());
+  await pagina.reload();
+  await haz(pagina);
+};
 /** Para los botones que recargan la página y abren su ventana al volver. */
 const picaYVuelve = (selector) => async (pagina) => {
   await Promise.all([pagina.waitForNavigation(), pica(selector)(pagina)]);
@@ -32,7 +40,7 @@ const VENTANAS = [
   { nombre: 'avatar', ruta: 'album.html?hoja=avatares', abre: pica('.av-galeria li button,.av-galeria li a') },
   { nombre: 'pedazo', ruta: 'comedor.html?hoja=omelette', abre: picaYVuelve('#platillo-dyn a.btn') },
   { nombre: 'rueda', ruta: 'rueda.html', abre: picaElQueDice('Girar la rueda') },
-  { nombre: 'carta', ruta: 'ciudad-aurora.html', conVentanas: true },
+  { nombre: 'carta', ruta: 'ciudad-aurora.html', conVentanas: true, abre: enOtraVisita(picaEnSuAviso('Leer la carta')) },
 ];
 const MODOS = [{ pantalla: 'laptop' }, { pantalla: 'celular' }, { pantalla: 'celular acostado' }];
 

@@ -46,7 +46,8 @@ corre('la Flota', async (navegador, pantalla) => {
   const antes = (await partida(pagina)).coins;
   await pagina.reload();
   await pagina.waitForSelector('.ts-postal');
-  await pagina.waitForFunction(() => document.body.textContent.includes('¡Camino completo!'), null, { timeout: 8000 });
+  // Los avisos salen de a uno: antes se lee el de quien volvió del viaje.
+  await pagina.waitForFunction(() => document.body.textContent.includes('¡Camino completo!'), null, { timeout: 25000 });
   await captura(pagina, `flota-5-camino-completo-${pantalla}`, { completa: false });
   const completo = await partida(pagina);
   assert.equal(completo.clasico.tesoros.flota.caminos.aire, 1);

@@ -1,8 +1,8 @@
 /* El Códice de Mitopía (v27.2). Fuente: herramientas/surtido/recursos/codice.css */
 .bib-busca{margin:0 0 20px;padding:14px 16px;border:2px solid var(--borde2);border-radius:14px;background:var(--papel,#fff)}
-.bib-busca label{display:block;margin:0 0 8px;font:600 1.15rem/1.2 var(--red);color:var(--titulo)}
+.bib-busca label{display:block;margin:0 0 8px;font:600 var(--tam-3)/1.2 var(--red);color:var(--titulo)}
 .bib-busca>div{display:grid;grid-template-columns:1fr auto;gap:8px}
-.bib-busca input{min-width:0;min-height:44px;box-sizing:border-box;padding:4px 14px;font-size:1rem}
+.bib-busca input{min-width:0;min-height:44px;box-sizing:border-box;padding:4px 14px;font-size:var(--tam-2)}
 .bib-busca button{margin:0;min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .bib-cuenta{margin:0 0 10px;font-weight:bold}
 
@@ -11,9 +11,9 @@
 .bib-lugar{display:block;overflow:hidden;padding:0 0 10px;border:2px solid var(--borde2);border-radius:14px;color:inherit;background:var(--papel,#fff);text-decoration:none;transition:transform .15s,box-shadow .15s}
 .bib-lugar:hover,.bib-lugar:focus-visible{transform:translateY(-3px);box-shadow:0 6px 0 color-mix(in srgb,var(--borde) 35%,transparent)}
 .bib-lugar img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#efe2c4}
-.bib-lugar b{display:block;margin:8px 12px 2px;font:600 1rem/1.2 var(--red);color:var(--titulo)}
-.bib-lugar small{display:-webkit-box;overflow:hidden;margin:0 12px;font-size:.78rem;font-weight:normal;line-height:1.35;-webkit-box-orient:vertical;-webkit-line-clamp:3}
-.bib-capitulo b{font-size:1.15rem}
+.bib-lugar b{display:block;margin:8px 12px 2px;font:600 var(--tam-2)/1.2 var(--red);color:var(--titulo)}
+.bib-lugar small{display:-webkit-box;overflow:hidden;margin:0 12px;font-size:var(--tam-1);font-weight:normal;line-height:1.35;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+.bib-capitulo b{font-size:var(--tam-3)}
 .bib-capitulo img{object-fit:contain}
 #bib-capitulos{margin:0 0 20px}
 #bib-capitulos[hidden]{display:none}
@@ -25,7 +25,7 @@
 .bib-hallado>img{max-width:64px;max-height:48px;width:auto;height:auto;border-radius:6px}
 .bib-lista b,.bib-lista small{display:block}
 .bib-lista small{font-weight:normal}
-.bib-lista b{font:600 .95rem/1.2 var(--red);color:var(--titulo)}
+.bib-lista b{font:600 var(--tam-2)/1.2 var(--red);color:var(--titulo)}
 
 .bib-opciones{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .bib-opciones .btn{margin:0;min-height:40px;display:inline-flex;align-items:center;gap:6px}
@@ -35,7 +35,7 @@
 
 /* Una ficha */
 .bib-ficha{display:grid;grid-template-columns:208px 1fr;gap:0 20px;align-items:center;padding:16px}
-.bib-ficha h2{margin:0 0 6px;padding:0;font:600 1.15rem/1.2 var(--red);color:var(--titulo);background:none}
+.bib-ficha h2{margin:0 0 6px;padding:0;font:600 var(--tam-3)/1.2 var(--red);color:var(--titulo);background:none}
 .bib-ficha p{margin:0 0 8px}
 .bib-dibujo{display:grid;place-items:center;gap:6px}
 .bib-dibujo>.pieza{--lado:176px;margin:6px auto 0}
@@ -49,14 +49,14 @@
 .bib-usos li,.bib-ventas li{display:grid;grid-template-columns:44px 1fr auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--borde2) 60%,transparent)}
 .bib-usos li:first-child,.bib-ventas li:first-child{border-top:0;padding-top:0}
 .bib-usos li:last-child,.bib-ventas li:last-child{padding-bottom:0}
-.bib-uso-dibujo{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:22px;color:var(--titulo);background:var(--tinte1)}
-.bib-usos b{font:600 1rem/1.25 var(--red);color:var(--titulo)}
+.bib-uso-dibujo{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:var(--tam-4);color:var(--titulo);background:var(--tinte1)}
+.bib-usos b{font:600 var(--tam-2)/1.25 var(--red);color:var(--titulo)}
 .bib-usos p{margin:2px 0 0;line-height:1.45}
 .bib-usos p b{font:inherit;font-weight:bold;color:inherit}
 .bib-usos .btn,.bib-ventas .btn{min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
 .bib-efectos{display:flex;flex-wrap:wrap;gap:4px 16px}
 .bib-color{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 2px #0002,inset 0 6px 8px #fff8}
-.bib-precio{font-size:1.05rem}
+.bib-precio{font-size:var(--tam-2)}
 .bib-ventas li{grid-template-columns:64px 1fr auto}
 .bib-ventas img{display:block;width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--tinte1)}
 .bib-ventas small{display:block;line-height:1.4}
@@ -67,8 +67,8 @@
 .bib-quien p{margin:0;line-height:1.5}
 .bib-porque{margin:0;padding:0 0 0 20px}
 .bib-porque li+li{margin-top:6px}
-.bib-apartado h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:600 1rem/1.2 var(--red);color:var(--titulo)}
-.bib-apartado h3 small{font:700 .72rem/1 var(--sans);padding:4px 8px;border-radius:999px;color:var(--sobre,#fff);background:var(--borde)}
+.bib-apartado h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:600 var(--tam-2)/1.2 var(--red);color:var(--titulo)}
+.bib-apartado h3 small{font:700 var(--tam-1)/1 var(--sans);padding:4px 8px;border-radius:999px;color:var(--sobre,#fff);background:var(--borde)}
 .bib-todo{margin:0 0 20px}
 .bib-todo>summary{display:inline-flex;align-items:center;min-height:40px;cursor:pointer;list-style:none}
 .bib-todo>summary::-webkit-details-marker{display:none}

@@ -1,5 +1,4 @@
 /* Lo que ya no está en Mitopía: a quien lo tenía se le devuelve lo que costó y se le cuenta, una sola vez. */
-import { cuentaId } from '../cuenta/sesion.js';
 import { sigueEnElBaul } from '../economia/curiosidades.js';
 import { avisaJunto, muestraLosAvisos } from '../nucleo/avisos.js';
 import { signo } from '../nucleo/dom.js';
@@ -97,7 +96,7 @@ function devuelveLoQueCostaron() {
 
 /* A quien tenía piezas en el Cuarto se le cuenta, una vez, que ahora están en su mochila (lo-del-cuarto.js). */
 export function cuentaQueYaNoHayCuarto() {
-  const suyo = cuentaId && partida && partida.clasico && partida.clasico.sinCuarto;
+  const suyo = partida && partida.clasico && partida.clasico.sinCuarto;
   if (!suyo) return;
   delete partida.clasico.sinCuarto;
   guardaLaPartida();
@@ -141,7 +140,7 @@ function cuentaLasPrimerasRetiradas() {
 }
 
 export function cambiaObjetosRetirados() {
-  if (!cuentaId || !partida || !partida.clasico || !partida.owned) return;
+  if (!partida || !partida.clasico || !partida.owned) return;
   devuelveLoQueCostaron();
   cuentaLasPrimerasRetiradas();
   muestraLosAvisos();
@@ -155,7 +154,7 @@ export function especieDeHoy(clave) {
 }
 
 export function avisaDeRetiradas() {
-  if (!cuentaId || !partida || !Array.isArray(partida.pets)) return;
+  if (!partida || !Array.isArray(partida.pets)) return;
   const cambiados = partida.pets.filter(
     mitpet => mitpet && ESPECIES_RETIRADAS.includes(mitpet.antes) && !mitpet.av250 && DATOS.esp[mitpet.species],
   );

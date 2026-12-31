@@ -1,6 +1,5 @@
 /* La Biblioteca: las últimas páginas de tu diario. */
 import { clasico } from '../cuenta/diario.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { busca, escapa } from '../nucleo/dom.js';
 
 const DIAS_A_LA_VISTA = 5;
@@ -8,10 +7,6 @@ const DIAS_A_LA_VISTA = 5;
 export function pintaBiblioteca() {
   const lugar = busca('#biblioteca-dyn');
   if (!lugar) return;
-  if (!cuentaId) {
-    MITOPIA_ESTADO.faltaCuenta(lugar, 'visitar la Biblioteca');
-    return;
-  }
   const dias = (clasico().diario || [])
     .slice(-DIAS_A_LA_VISTA)
     .reverse()

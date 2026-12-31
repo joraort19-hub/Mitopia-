@@ -1,4 +1,4 @@
-/* Quién está jugando en esta página: una cuenta de este dispositivo, JROV o nadie. */
+/* Quién está jugando en esta página: una cuenta de este dispositivo, JROV o quien todavía no crea la suya. */
 import { almacen, almacenDePestana } from '../nucleo/almacen.js';
 import { HORA } from '../nucleo/tiempo.js';
 import { ADMIN, bloqueados, cuentas } from './cuentas.js';
@@ -39,7 +39,18 @@ export function esperaALaNube() {
   });
 }
 
+/* Quien no tiene cuenta también tiene partida: se guarda en este dispositivo con esta clave y se la lleva a su cuenta el día
+   que la crea (visita.js). */
+export const VISITA = 'visita';
+
+/* De quién es la partida que está abierta. Solo queda en nada un instante, mientras la página se va (al salir o al borrar la
+   cuenta), para que ya no se guarde nada. */
 export let cuentaId = null;
+
+/* Lo que se hace con otras personas o se guarda en la nube pide cuenta. Todo lo demás es para cualquiera. */
+export function tieneCuenta() {
+  return !!cuentaId && cuentaId !== VISITA;
+}
 
 export function cierraLaCuenta(valor) {
   cuentaId = valor;
@@ -65,7 +76,10 @@ export function empiezaLaSesion() {
   if (sesionTmp && lasCuentas[sesionTmp] && bloqueados().indexOf(sesionTmp) < 0) {
     cuentaId = sesionTmp;
     nombreDeCuenta = lasCuentas[sesionTmp].nick;
+    return;
   }
+  cuentaId = VISITA;
+  nombreDeCuenta = 'visitante';
 }
 
 export function saleDeLaCuenta() {

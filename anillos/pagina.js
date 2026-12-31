@@ -6,7 +6,7 @@ import { ANILLOS } from './anillos.js';
 import { ponElTronco } from './disco.js';
 import { elAlfabeto } from './escritura.js';
 import { LEYENDAS } from './leyendas.js';
-import { HOJA_DORADA, abreVentana, fechaDicha, ic } from './piezas.js';
+import { HOJA_DORADA, fechaDicha, ic } from './piezas.js';
 import { diasEntre, enMitopia, guardadoDe } from './reglas.js';
 
 const PESTANAS = {
@@ -37,16 +37,6 @@ export async function pintaLaPagina(portal, zona) {
     eligeElAnillo(cual) {
       elige(cual);
       zona.querySelector('.an-tronco').scrollIntoView({ block: 'start' });
-    },
-    /** Para guardar algo hace falta una partida. Sin ella se explica, y contesta falso. */
-    puedeGuardar() {
-      if (portal.partida()) return true;
-      abreVentana({
-        titulo: 'Para guardar lo que averigües',
-        html: `<h3>Para guardar lo que averigües</h3><p>Aquí puedes leer todo sin cuenta. Con una, Rulito te aparta un cuaderno: guarda tus huellas, tus letras y tus premios.</p>
-          <p class="an-botones"><button type="button" class="btn" data-cierra>Seguir leyendo</button><a class="btn verde-b" href="entrar.html">Entrar o crear mi cuenta</a></p>`,
-      });
-      return false;
     },
   };
 

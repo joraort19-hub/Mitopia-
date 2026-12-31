@@ -2,7 +2,8 @@
 //   · cabecera: en celular la página empieza arriba, el mapa cabe en la primera pantalla, la barra de abajo enciende
 //     la pestaña de donde estás y «Menú» abre la hoja con las ocho secciones; en computadora sigue el listón;
 //   · moverse: tiras cortas, las tierras empiezan con su Aventura y su puesto, y los lugares están en el Mapa del sitio;
-//   · portada: con cuenta, tu Mitpet y las tres tarjetas de hoy arriba del Heraldo; de visita, la portada de siempre;
+//   · portada: con cuenta, tu Mitpet y las tres tarjetas de hoy arriba del Heraldo; a quien todavía no tiene Mitpet, la llegada
+//     (qué es Mitopía y un botón para adoptar);
 //     el aviso de la app solo se ofrece donde el aparato puede darlo y deja escrito lo pendiente;
 //   · mudanza: escena en su lugar, tira en las demás páginas, festejo con su premio, final con regalo (en la
 //     mochila) y la mudanza guardada para después;
@@ -19,9 +20,9 @@ const ANGOSTO = { ancho: 360, alto: 640, celular: true };
 const COMPUTADORA = { ancho: 1280, alto: 800 };
 const DEDO = 44;                          // pixeles que debe medir lo que se toca en un celular
 const DONDE_EMPEZABA_EL_CONTENIDO = 370;  // en la v26.7, a 390 px de ancho
-const LA_FRANJA = 66;                     // a 390 px de ancho: la del tema principal, Bosque dorado, mide 65
+const LA_FRANJA = 66;                     // a 390 px de ancho: el letrero del tema principal, Bosque dorado, mide 65
 const MAXIMO_EN_LA_TIRA = 6;              // cinco destinos y, en las tierras del celular, su Aventura y su puesto
-const PESTANAS = { conCuenta: ['Inicio', 'Mitpet', 'Mochila', 'Mapa', 'Menú'], deVisita: ['Inicio', 'Mapa', 'Juegos', 'Entrar', 'Menú'] };
+const PESTANAS = { conCuenta: ['Inicio', 'Mitpet', 'Mochila', 'Mapa', 'Menú'], deVisita: ['Inicio', 'Mapa', 'Adoptar', 'Juegos', 'Menú'] };
 const SECCIONES_DEL_MENU = 8;
 const TIERRAS = 9;
 const PREMIO_DE_UN_PASO = 2000, PREMIO_DEL_FINAL = 10000;
@@ -94,6 +95,7 @@ const mide = (pagina, selector) => pagina.evaluate((cual) => {
   return { arriba: Math.round(caja.top + scrollY), abajo: Math.round(caja.bottom + scrollY), alto: Math.round(caja.height), ancho: Math.round(caja.width), seVe: elemento.getClientRects().length > 0 && getComputedStyle(elemento).visibility !== 'hidden' };
 }, selector);
 
+const elLetreroEsFranja = async (pagina) => { const letrero = await mide(pagina, '.estandarte .logo'); return !!letrero && letrero.seVe && letrero.alto <= LA_FRANJA; };
 const seVe = async (pagina, selector) => { const medida = await mide(pagina, selector); return !!medida && medida.seVe; };
 const sinDesbordar = (pagina) => pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
@@ -131,7 +133,7 @@ async function revisaLaCabecera(navegador) {
   const contenido = await mide(pagina, '#contenido'), barra = await laBarra(pagina);
   revisa(contenido.arriba <= DONDE_EMPEZABA_EL_CONTENIDO / 2, `en celular el contenido empieza arriba (antes en ${DONDE_EMPEZABA_EL_CONTENIDO}): ${contenido.arriba}`);
   revisa(!(await seVe(pagina, '#tira')), 'en celular el listón de ocho menús ya no va arriba');
-  revisa((await mide(pagina, '.estandarte')).alto <= LA_FRANJA, `fuera de la portada el estandarte es una franja: ${JSON.stringify(await mide(pagina, '.estandarte'))}`);
+  revisa(await elLetreroEsFranja(pagina), `el letrero es una franja: ${JSON.stringify(await mide(pagina, '.estandarte .logo'))}`);
   revisa(barra && iguales(barra.pestanas, PESTANAS.conCuenta), `la barra de abajo lleva a ${PESTANAS.conCuenta.join(', ')}: ${JSON.stringify(barra)}`);
   revisa(barra && iguales(barra.encendidas, ['Mitpet']), `en el perfil queda encendida «Mitpet»: ${JSON.stringify(barra && barra.encendidas)}`);
   revisa(barra && barra.pegadaAbajo && barra.chica >= DEDO, `la barra va pegada abajo y el dedo alcanza cada pestaña: ${JSON.stringify(barra)}`);
@@ -191,9 +193,9 @@ async function revisaLaCabecera(navegador) {
   await pagina.tap('#cierra-menu');
   revisa(!(await pagina.$('#menu-total')), '«Cerrar» también la cierra');
 
-  // la portada conserva su estandarte grande; un juego y la entrada van sin barra
+  // la portada lleva el mismo letrero que las demás; un juego y la entrada van sin barra
   await va(pagina, 'index.html');
-  revisa((await mide(pagina, '.estandarte')).alto >= 120, `la portada conserva su estandarte grande: ${JSON.stringify(await mide(pagina, '.estandarte'))}`);
+  revisa(await elLetreroEsFranja(pagina), `en la portada el letrero es la misma franja: ${JSON.stringify(await mide(pagina, '.estandarte .logo'))}`);
   revisa(iguales((await laBarra(pagina)).encendidas, ['Inicio']), 'en la portada queda encendida «Inicio»');
   await va(pagina, 'juego.html?hoja=trineo');
   revisa((await laBarra(pagina)) === null, 'una página de juego va sin barra de abajo: el juego ocupa la pantalla');
@@ -288,10 +290,11 @@ async function revisaElMoverse(navegador) {
   const ancha = await abreConCuenta(navegador, COMPUTADORA, DE_VETERANO);
   await va(ancha.pagina, 'ciudad-aurora.html');
   const enAncha = await laTira(ancha.pagina);
-  revisa(!enAncha.includes('★ Aventura') && !enAncha.includes('Puesto') && enAncha.length >= 2, `en computadora la Aventura y el puesto siguen en sus botones grandes, no en la tira: ${JSON.stringify(enAncha)}`);
-  revisa((await seVe(ancha.pagina, 'p.av-entrada a')) && (await seVe(ancha.pagina, 'p.puesto243 a')), 'y los botones grandes de la Aventura y del puesto siguen arriba del mapa');
+  revisa(enAncha.includes('★ Aventura') && enAncha.includes('Puesto'), `en computadora la tira de una tierra también empieza con la Aventura y el puesto: ${JSON.stringify(enAncha)}`);
+  revisa((await seVe(ancha.pagina, 'p.av-entrada a')) && (await seVe(ancha.pagina, 'p.puesto243 a')), 'y sus botones grandes siguen a la vista');
+  revisa(await ancha.pagina.evaluate(() => document.querySelector('.de-la-tierra').getBoundingClientRect().top >= document.querySelector('.mapa').getBoundingClientRect().bottom), 'debajo del mapa, no encima');
   const coralinaAncha = await abreLaTierraConBotonExtra(ancha.pagina);
-  revisa(!coralinaAncha.enLaTira && coralinaAncha.botonGrande, `en computadora las botellas al mar siguen en su botón grande: ${JSON.stringify(coralinaAncha)}`);
+  revisa(coralinaAncha.enLaTira && coralinaAncha.botonGrande, `en computadora las botellas al mar están en la tira y en su botón grande: ${JSON.stringify(coralinaAncha)}`);
   revisa(ancha.errores.length === 0, 'moverse en computadora sin errores: ' + ancha.errores.join(' | '));
   await ancha.cierra();
 }
@@ -320,6 +323,16 @@ const loPendiente = (pagina) => pagina.evaluate(async () => {
   return guardado ? (await guardado.json()).pendientes : null;
 });
 
+/** La portada de quien todavía no tiene Mitpet. */
+const laLlegada = (pagina) => pagina.evaluate(() => {
+  const caja = document.querySelector('#hoy'), boton = caja.querySelector('.llegada-botones .btn'), entrar = caja.querySelector('.llegada-entrar');
+  return {
+    esLlegada: !caja.hidden && caja.classList.contains('llegada'), titulo: caja.querySelector('h1').textContent, va: boton && boton.getAttribute('href'),
+    hasta: boton && Math.round(boton.getBoundingClientRect().bottom), entrar: !!entrar && entrar.getClientRects().length > 0,
+    puertas: [...document.querySelectorAll('.llegada-puertas > a')].filter((puerta) => puerta.getClientRects().length).length, tarjetas: caja.querySelectorAll('.hoy-tarjeta').length,
+  };
+});
+
 async function revisaLaPortada(navegador) {
   const { pagina, errores, cierra } = await abreConCuenta(navegador, CELULAR, DE_VETERANO);
   await va(pagina, 'index.html');
@@ -332,7 +345,7 @@ async function revisaLaPortada(navegador) {
       tarjetas: [...caja.querySelectorAll('.hoy-tarjeta')].map((tarjeta) => ({ que: tarjeta.dataset.que, va: tarjeta.getAttribute('href'), rotulo: tarjeta.querySelector('em').textContent, titulo: tarjeta.querySelector('b').textContent, detalle: tarjeta.querySelector('small').textContent, alto: Math.round(tarjeta.getBoundingClientRect().height) })),
       abajoDeLasTarjetas: Math.round(caja.querySelector('.hoy-tarjetas').getBoundingClientRect().bottom),
       arribaDelHeraldo: caja.compareDocumentPosition(document.querySelector('#heraldo-tuyo')) & Node.DOCUMENT_POSITION_FOLLOWING,
-      destacados: (() => { const hueco = document.querySelector('#destacados-hoy'); return hueco && [hueco.hidden, hueco.previousElementSibling && hueco.previousElementSibling.id]; })(),
+      destacados: (() => { const hueco = document.querySelector('#destacados-hoy'); return hueco && [hueco.hidden, !!(caja.compareDocumentPosition(hueco) & Node.DOCUMENT_POSITION_FOLLOWING)]; })(),
       sonido: !!caja.querySelector('.hoy-cab .sonidos'),
       nombre: window.MITOPIA_CLASICA.lee(localStorage.getItem('mitopia_sesion')).pets[0].name,
     };
@@ -344,7 +357,7 @@ async function revisaLaPortada(navegador) {
   revisa(hoy.tarjetas.every((tarjeta) => /\.html/.test(tarjeta.va) && tarjeta.rotulo && tarjeta.titulo && tarjeta.detalle && tarjeta.alto >= DEDO), `cada tarjeta dice algo y lleva a su página: ${JSON.stringify(hoy.tarjetas)}`);
   revisa(barra && hoy.abajoDeLasTarjetas <= barra.arriba, `en celular el Mitpet y las tres tarjetas caben en la primera pantalla: tarjetas hasta ${hoy.abajoDeLasTarjetas}, barra en ${barra && barra.arriba}`);
   revisa(!!hoy.arribaDelHeraldo, 'el Heraldo queda un escalón abajo de «Hoy en Mitopía»');
-  revisa(hoy.destacados && hoy.destacados[0] === true && hoy.destacados[1] === 'hoy', `el hueco de los destacados del Centro de mando va debajo y escondido mientras nadie lo llene: ${JSON.stringify(hoy.destacados)}`);
+  revisa(iguales(hoy.destacados, [true, true]), `el hueco de los destacados del Centro de mando va debajo y escondido mientras nadie lo llene: ${JSON.stringify(hoy.destacados)}`);
   revisa(hoy.sonido, 'los botones de sonido de la portada van en el encabezado de «Hoy», sin renglón propio');
   revisa(!(await pagina.$('.hoy-avisos')), 'donde el aparato no puede avisar, la portada no ofrece avisos');
   revisa(await sinDesbordar(pagina), 'la portada no se desborda en celular');
@@ -375,10 +388,12 @@ async function revisaLaPortada(navegador) {
   revisa(errores.length === 0, 'portada con cuenta sin errores: ' + errores.join(' | '));
   await cierra();
 
-  // de visita: la portada de siempre
+  // de visita: la llegada, con el botón de adoptar en la primera pantalla
   const deVisita = await abrePagina(navegador, 'index.html', CELULAR);
   await va(deVisita.pagina, 'index.html');
-  revisa(!(await seVe(deVisita.pagina, '#hoy')) && !(await seVe(deVisita.pagina, '#destacados-hoy')), 'de visita no sale «Hoy en Mitopía»: la portada es la de siempre');
+  const llegada = await laLlegada(deVisita.pagina);
+  revisa(llegada.esLlegada && llegada.va === 'adoptar.html' && llegada.puertas === 3 && llegada.hasta <= (await laBarra(deVisita.pagina)).arriba, `de visita, la portada dice qué es Mitopía e invita a adoptar en la primera pantalla: ${JSON.stringify(llegada)}`);
+  revisa(!(await seVe(deVisita.pagina, '#destacados-hoy')), 'y sin destacados del Centro de mando no queda su hueco');
   revisa(deVisita.errores.length === 0, 'portada de visita sin errores: ' + deVisita.errores.join(' | '));
   await captura(deVisita.pagina, 'portada-visita');
   await deVisita.cierra();
@@ -386,8 +401,8 @@ async function revisaLaPortada(navegador) {
   // cuenta sin Mitpet: la portada invita al Refugio
   const sinMitpet = await abreConCuenta(navegador, CELULAR, RECIEN_LLEGADA + 'c.pets=[];c.active=0;', { ini: 1, p: 0 });
   await va(sinMitpet.pagina, 'index.html');
-  const invitacion = await sinMitpet.pagina.evaluate(() => { const caja = document.querySelector('#hoy'); return { seVe: !caja.hidden, titulo: caja.querySelector('#hoy-titulo').textContent, va: caja.querySelector('.hoy-dice a').getAttribute('href'), tarjetas: caja.querySelectorAll('.hoy-tarjeta').length }; });
-  revisa(iguales(invitacion, { seVe: true, titulo: 'Tu Mitpet te espera en el Refugio', va: 'adoptar.html', tarjetas: 0 }), `sin Mitpet todavía, la portada invita al Refugio: ${JSON.stringify(invitacion)}`);
+  const invitacion = await laLlegada(sinMitpet.pagina);
+  revisa(invitacion.esLlegada && invitacion.va === 'adoptar.html' && !invitacion.entrar && invitacion.tarjetas === 0, `con cuenta y sin Mitpet, la portada invita al Refugio y ya no a entrar: ${JSON.stringify(invitacion)}`);
   revisa(sinMitpet.errores.length === 0, 'portada sin Mitpet sin errores: ' + sinMitpet.errores.join(' | '));
   await captura(sinMitpet.pagina, 'portada-sin-mitpet');
   await sinMitpet.cierra();
@@ -468,7 +483,7 @@ async function revisaLaMudanza(navegador) {
   revisa(escena && escena.retrato && escena.dice.length === 1 && escena.hechos === 1, `con el Mitpet, lo que pide y los pasos cumplidos: ${JSON.stringify(escena)}`);
   revisa(escena && escena.conMudanza && !escena.globoTapa && escena.dentro, `y el globo del compañero ya no tapa el texto de la guía: ${JSON.stringify(escena)}`);
   const empieza = await mide(pagina, '.mudanza ~ *');
-  revisa(escena && escena.arriba + escena.alto <= 560, `en celular la escena deja ver la página en la primera pantalla (antes el contenido empezaba en 817): termina en ${escena && escena.arriba + escena.alto}`);
+  revisa(escena && escena.arriba + escena.alto <= (await laBarra(pagina)).arriba - 100, `en celular la escena deja ver la página en la primera pantalla (antes el contenido empezaba en 817): termina en ${escena && escena.arriba + escena.alto}`);
   revisa(!!empieza, 'la página sigue debajo de la escena');
   revisa(!(await pagina.$('.sabio236')) && !(await pagina.$('#recorrido')), 'ya no salen la tarjeta de Don Sabio ni el recorrido de bienvenida');
   await captura(pagina, 'mudanza-escena');
@@ -501,12 +516,10 @@ async function revisaLaMudanza(navegador) {
   await cambiaLaPartida(pagina, 'c.stats.comidas=1;');
   await va(pagina, 'mochila.html', { conAvisos: true });
   const festejo = await laMudanza(pagina), despues = await laGuia(pagina);
-  revisa(festejo && festejo.clase === 'mud-escena mud-festejo' && /paso 2 de 6 cumplido$/.test(festejo.encabezado) && festejo.hechos === 2, `al cumplir el paso, el Mitpet lo festeja: ${JSON.stringify(festejo)}`);
+  revisa(festejo && festejo.clase === 'mud-escena mud-festejo' && /paso 2 de 6 cumplido \+2,000 MP$/.test(festejo.encabezado) && festejo.hechos === 2, `al cumplir el paso, el Mitpet lo festeja y dice el premio: ${JSON.stringify(festejo)}`);
   revisa(festejo && iguales(festejo.botones.map((boton) => boton[0]), ['mapa.html']), `y dice a dónde sigue: ${JSON.stringify(festejo && festejo.botones)}`);
   revisa(despues.guia.p === 2 && despues.monedas - antes.monedas === PREMIO_DE_UN_PASO, `el paso da sus ${PREMIO_DE_UN_PASO} Mitopuntos de siempre: de ${antes.monedas} a ${despues.monedas}, paso ${despues.guia.p}`);
-  await pagina.waitForSelector('.aviso236:has-text("La mudanza: paso 2 de 6")', { timeout: 20000 }).catch(() => { /* lo dice la revisión que sigue */ });
-  const tarjetita = await pagina.evaluate(() => { const aviso = document.querySelector('.avisos236'); return aviso ? aviso.textContent : ''; });
-  revisa(/La mudanza: paso 2 de 6/.test(tarjetita), `la tarjetita de premio habla de la mudanza: ${JSON.stringify(tarjetita.slice(0, 160))}`);
+  revisa(!(await pagina.locator('.aviso236', { hasText: 'La mudanza' }).count()), 'y no sale otra tarjetita con lo mismo');
   await captura(pagina, 'mudanza-festejo');
   await va(pagina, 'mochila.html', { conAvisos: true });
   const yaVisto = await laMudanza(pagina);
@@ -535,7 +548,7 @@ async function revisaLaMudanza(navegador) {
   const alEmpezar = await laGuia(alFinal.pagina);
   await va(alFinal.pagina, 'diarias.html?hoja=misiones', { conAvisos: true });
   const final = await laMudanza(alFinal.pagina), alTerminar = await laGuia(alFinal.pagina);
-  revisa(final && final.clase === 'mud-escena mud-final' && /terminada$/.test(final.encabezado) && /ya vive en Mitopía/.test(final.titulo), `al cumplir el sexto paso sale el final de la mudanza: ${JSON.stringify(final)}`);
+  revisa(final && final.clase === 'mud-escena mud-final' && /terminada \+12,000 MP$/.test(final.encabezado) && /ya vive en Mitopía/.test(final.titulo), `al cumplir el sexto paso sale el final de la mudanza: ${JSON.stringify(final)}`);
   revisa(alTerminar.guia.fin === 1 && alTerminar.guia.mud === 1 && alTerminar.guia.regalo === 'mochila' && alTerminar.mochila, `queda anotada y llega la mochila ${MOCHILA_DE_REGALO}: ${JSON.stringify(alTerminar)}`);
   revisa(alTerminar.monedas - alEmpezar.monedas === PREMIO_DE_UN_PASO + PREMIO_DEL_FINAL, `el final da los Mitopuntos de siempre (${PREMIO_DE_UN_PASO} + ${PREMIO_DEL_FINAL}): ${alTerminar.monedas - alEmpezar.monedas}`);
   revisa(final && iguales(final.botones.map((boton) => boton[0]), ['expediciones.html', 'foto.html']), `invita a usar el regalo y a tomar la primera foto: ${JSON.stringify(final && final.botones)}`);
@@ -553,7 +566,10 @@ async function revisaLaMudanza(navegador) {
   const sinMitpet = await abreConCuenta(navegador, CELULAR, RECIEN_LLEGADA + 'c.pets=[];c.active=0;', { ini: 1, p: 0 });
   await va(sinMitpet.pagina, 'adoptar.html', { conAvisos: true });
   const primerPaso = await laMudanza(sinMitpet.pagina);
-  revisa(primerPaso && primerPaso.clase === 'mud-escena' && /paso 1 de 6$/.test(primerPaso.encabezado) && primerPaso.dice.length === 0 && !primerPaso.retrato, `antes de adoptar, el primer paso sale en el Refugio sin Mitpet que pida nada: ${JSON.stringify(primerPaso)}`);
+  revisa(primerPaso === null, `el Refugio ya invita a adoptar: la mudanza no lo repite ahí: ${JSON.stringify(primerPaso)}`);
+  await va(sinMitpet.pagina, 'juegos.html', { conAvisos: true });
+  const desdeOtra = await laMudanza(sinMitpet.pagina);
+  revisa(desdeOtra && desdeOtra.clase === 'mud-tira' && /paso 1 de 6$/.test(desdeOtra.encabezado) && iguales(desdeOtra.botones.map((boton) => boton[0]), ['adoptar.html']) && !desdeOtra.retrato, `en otra página, el primer paso es un renglón que lleva al Refugio: ${JSON.stringify(desdeOtra)}`);
   revisa(sinMitpet.errores.length === 0, 'mudanza sin Mitpet sin errores: ' + sinMitpet.errores.join(' | '));
   await captura(sinMitpet.pagina, 'mudanza-refugio');
   await sinMitpet.cierra();
@@ -565,7 +581,8 @@ async function revisaLaMudanza(navegador) {
 
   const deVisita = await abrePagina(navegador, 'mochila.html', CELULAR);
   await va(deVisita.pagina, 'juegos.html');
-  revisa(!(await deVisita.pagina.$('aside.mudanza')), 'de visita no hay mudanza');
+  const dePaso = await laMudanza(deVisita.pagina);
+  revisa(dePaso && dePaso.clase === 'mud-tira' && iguales(dePaso.botones.map((boton) => boton[0]), ['adoptar.html']), `quien llega sin cuenta empieza por el mismo primer paso: ${JSON.stringify(dePaso)}`);
   await deVisita.cierra();
 
   const ancha = await abreConCuenta(navegador, COMPUTADORA, RECIEN_LLEGADA, { ini: 1, p: 1 });

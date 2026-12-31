@@ -1,0 +1,13 @@
+/* El paisaje de Mitopía Central, detrás del sitio. Solo se baja donde se ve: a los lados, en una pantalla más ancha que el
+   portal. En las demás queda su color. Va en html::before, fijo, para que no se estire a lo largo de toda la página. */
+body{background:#d6c8f0}
+html.noche body{background:#0d0b1e}
+body.t-fondo-nieve{background-image:none}
+body:after{content:none}
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#d6c8f0 50% 50%/cover no-repeat}
+@media(min-width:1361px){html:not(.ahorro)::before{background-image:url(img/fondo/lados-1920.webp);background-image:image-set(url(img/fondo/lados-1920.avif) type("image/avif") 1x,url(img/fondo/lados-1920.webp) type("image/webp") 1x,url(img/fondo/lados-2560.avif) type("image/avif") 2x,url(img/fondo/lados-2560.webp) type("image/webp") 2x)}}
+@media(max-width:1360px){html[data-piel]:root body #sitio{margin-block:0;border-radius:0}}     /* sin paisaje que enseñar, el portal llega a las orillas */
+/* un velo suave: de día apenas enmarca; de noche oscurece el paisaje para que el portal resalte */
+body:before{background:radial-gradient(ellipse 75% 85% at 50% 40%,#fff0 55%,#2b17521f)}
+html.noche::before{filter:brightness(.6) saturate(1.3)}
+html.noche body:before{background:radial-gradient(ellipse 75% 85% at 50% 40%,#1c166026 40%,#0d0b1ea6)}

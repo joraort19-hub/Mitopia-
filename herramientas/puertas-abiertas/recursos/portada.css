@@ -1,0 +1,46 @@
+/* La portada de quien llega (html.sin-mitpet): la escena y la frase, y debajo tres puertas para mirar antes de adoptar. Lo que
+   habla de una partida que todavía no empieza espera a que haya un Mitpet.
+   Fuente: herramientas/puertas-abiertas/recursos/portada.css */
+.llegada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:32px;margin:4px 0 20px}
+.llegada-mundo{order:1}
+.llegada-mundo img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--p-marco2,var(--borde2)),0 10px 24px #0003}
+.llegada-dice h1{margin:0 0 12px;padding:0;border:0;background:none;box-shadow:none;clip-path:none;font:700 var(--tam-5)/1.08 var(--red);color:var(--titulo);text-align:left;text-shadow:none;text-wrap:balance}
+.llegada-dice p{margin:0 0 20px;font-size:var(--tam-3);line-height:1.45;text-wrap:pretty}
+.llegada .llegada-botones{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0}
+.llegada-botones .grande{padding:12px 26px;font-size:var(--tam-3)}
+.llegada-entrar{padding:10px 0;font:600 var(--tam-2) var(--red);text-decoration:underline;text-underline-offset:4px}
+.llegada-puertas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 22px}
+.llegada-puertas a{display:grid;grid-template:auto auto 1fr/repeat(3,1fr);gap:0;padding:0 0 12px;border:2px solid var(--borde2);border-radius:16px;overflow:hidden;background:var(--tarjeta);color:inherit;text-align:center;font-weight:400;text-decoration:none;transition:transform .15s}
+.llegada-puertas a:hover{transform:translateY(-3px)}
+.llegada-puertas img{grid-column:1/-1;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.llegada-puertas a:last-child img{grid-column:auto;align-self:end;aspect-ratio:auto 1/1;padding:62% 0 38%;object-fit:contain}      /* los tres miden de alto lo que las otras dos escenas */
+.llegada-puertas :is(b,span){grid-column:1/-1;padding:0 10px}
+.llegada-puertas b{margin-top:10px;font:600 var(--tam-3)/1.2 var(--red);color:var(--titulo)}
+.llegada-puertas span{font-size:var(--tam-2);line-height:1.35}
+html:not(.sin-mitpet) .llegada-puertas,html.sin-mitpet :is(#heraldo-tuyo,.baldosas,body[data-pagina=adoptar] .ir-a){display:none}
+/* quien ya adoptó sin cuenta: cómo guardarlo */
+.guarda-mitpet{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 16px;padding:14px 18px;border-radius:16px;background:linear-gradient(100deg,#eafbe4,#fdf6dc);box-shadow:inset 0 0 0 2px #8fcf7c;color:#23391d}
+.guarda-mitpet p{flex:1 1 260px;margin:0;line-height:1.4}
+.guarda-mitpet .btn{flex:none}
+html.noche .guarda-mitpet{background:#1f3524;color:#e9f7e4}
+@media (max-width:820px){
+ .llegada{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:0}
+ .llegada-mundo{order:0}
+ .llegada-mundo img{aspect-ratio:780/540}
+ .llegada-dice,.llegada-dice h1{text-align:center}
+ .llegada-dice p{margin-bottom:14px;font-size:var(--tam-2)}
+ .llegada .llegada-botones{flex-direction:column;gap:6px}
+ .llegada-puertas{grid-template-columns:minmax(0,1fr);gap:10px}
+ .llegada-puertas a{grid-template:1fr auto auto 1fr/132px minmax(0,1fr);padding:0;text-align:left}
+ .llegada-puertas a:not(:last-child) img{grid-area:1/1/-1/2;height:100%;aspect-ratio:auto}
+ .llegada-puertas b{grid-area:2/2;margin:0;padding:8px 12px 0}
+ .llegada-puertas span{grid-area:3/2;padding:0 12px 8px}
+ .llegada-puertas a:last-child img{grid-area:1/1/-1/2;height:92px;padding:0;align-self:center}
+ .llegada-puertas a:last-child img:not(:first-child){display:none}
+}
+html.sin-mitpet body[data-pagina=portada] .sonidos{display:none}
+/* el premio de un paso, junto a su nombre */
+.mud-premio{display:inline-block;margin-left:6px;padding:0 9px;border:2px solid #9fe0b4;border-radius:999px;background:#e7f9ec;color:#14693a;font-weight:700;white-space:nowrap}
+html.noche .mud-premio{background:#17402a;border-color:#3f8f62;color:#bff3d1}
+/* un aviso que se abre solo si lo tocas: su botón va debajo de lo que dice */
+.aviso236>.azul{grid-column:2;justify-self:start;margin-top:6px}

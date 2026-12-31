@@ -1,0 +1,13 @@
+{
+  "_": "La escena de la portada, con dibujos que ya están en el sitio. Medidas en píxeles del archivo más grande. islas: [tierra, x, y, ancho, bruma]; mitpet: [especie, x, dónde pisa, alto].",
+  "mundo": {
+    "ancho": 1160, "alto": 880, "horizonte": 250, "anchos": [580, 1160],
+    "islas": [["dulce", 905, 205, 215, 0.34], ["aurora", 25, 215, 270, 0.30], ["coralina", 800, 390, 330, 0.08], ["cempasuchil", 40, 420, 330, 0.06]],
+    "baranda": [1150, 16], "mitpet": ["pipin", 372, 705, 610]
+  },
+  "mundo-celular": {
+    "ancho": 780, "alto": 540, "horizonte": 140, "anchos": [390, 780],
+    "islas": [["dulce", 600, 110, 160, 0.34], ["aurora", 15, 120, 190, 0.30], ["coralina", 535, 235, 235, 0.08], ["cempasuchil", 20, 250, 230, 0.06]],
+    "baranda": [774, 10], "mitpet": ["pipin", 232, 420, 390]
+  }
+}

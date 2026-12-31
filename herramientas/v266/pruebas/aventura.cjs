@@ -1,7 +1,7 @@
 // Prueba de punta a punta de las Aventuras por tierra, con el sitio tal como se publica (portal + juego en su marco).
 // En la primera tierra que se pida (el Centro de Mitopía, si no se dice otra), el recorrido completo:
 //   · de visita: la página se abre sin cuenta, el sendero muestra qué está abierto, se juega un nivel con un Mitpet
-//     de muestra, las estrellas se ven en el sendero y no se guarda nada;
+//     de muestra, y las estrellas se ven en el sendero y se guardan en el dispositivo;
 //   · con cuenta: las estrellas se guardan con la partida, cada estrella nueva paga sus Mitopuntos una sola vez,
 //     al volver a la página siguen ahí, y con las estrellas que pide se abre el duelo con el guardián.
 // En todas las tierras: el Salón y el mapa de la tierra llevan a su Aventura, la página trae su sendero, el duelo
@@ -87,7 +87,7 @@ async function deVisita(navegador, aventura) {
   const { pagina } = abierta;
   await pagina.waitForSelector('.av-parada.elegida');
   revisa(pagina.url().startsWith(`${ORIGEN}/${aventura.pagina}`), 'de visita, la página de la Aventura se queda abierta');
-  revisa((await pagina.getAttribute('.invita-visita a.btn', 'href')) === `entrar.html?volver=${encodeURIComponent(aventura.pagina)}`, 'la página invita a crear cuenta y volver a ella');
+  revisa((await pagina.getAttribute('.invita-visita a.btn', 'href')) === 'adoptar.html', 'la página invita a adoptar');
 
   const alLlegar = await sendero(pagina);
   const sinPedir = niveles.map((nivel, i) => (nivel.pide === 0 ? i + 1 : 0)).filter(Boolean);
@@ -108,18 +108,18 @@ async function deVisita(navegador, aventura) {
 
   await pagina.click('.av-parada[data-nivel="1"]');
   const marco = await empiezaAJugar(pagina);
-  const pedido = await marco.evaluate(() => { const { visita, aventura, juego } = window.__mj.J.datos; return { visita, aventura, juego }; });
-  revisa(pedido.visita === true && pedido.juego === niveles[0].juego, 'el juego del nivel se abre de visita: ' + JSON.stringify(pedido));
+  const pedido = await marco.evaluate(() => { const { aventura, juego } = window.__mj.J.datos; return { aventura, juego }; });
+  revisa(pedido.juego === niveles[0].juego, 'el juego del nivel se abre de visita: ' + JSON.stringify(pedido));
   revisa(pedido.aventura && pedido.aventura.tierra === tierra && pedido.aventura.nivel === 1, 'el juego recibe qué nivel es: ' + JSON.stringify(pedido.aventura));
   const partidas = await juegaHastaGanar(pagina, marco), ganadas = partidas[partidas.length - 1].estrellas;
   revisa(ganadas > 0, `el bot logra el nivel 1 en ${INTENTOS} intentos: ` + JSON.stringify(partidas));
   await esperaElAviso(pagina, /Nivel 1 superado/);
   const aviso = await texto(pagina, '#aviso');
-  revisa(/Con tu cuenta se guardan tus estrellas/.test(aviso) && !/Mitopuntos/.test(aviso), 'de visita el aviso no promete Mitopuntos e invita a la cuenta: ' + aviso);
+  revisa(/Mitopuntos/.test(aviso) && !/cuenta/.test(aviso), 'de visita el aviso dice lo que se ganó y no pide una cuenta: ' + aviso);
   const despues = await sendero(pagina);
   revisa(despues[0].ganada && despues[0].estrellas === ganadas, `la parada 1 muestra las ${ganadas} estrellas ganadas: ` + JSON.stringify(despues[0]));
-  const guardado = await pagina.evaluate(() => Object.keys(localStorage).filter((clave) => /^mitopia_(v1:|sesion|cuentas)/.test(clave)));
-  revisa(guardado.length === 0, 'de visita no se guarda cuenta ni partida: ' + guardado.join(', '));
+  const guardadas = await pagina.evaluate((suya) => window.MITOPIA_CLASICA.lee('visita').clasico.aventuras[suya][0], tierra);
+  revisa(guardadas === ganadas, `las estrellas de quien llega sin cuenta se guardan en su dispositivo: ${guardadas} de ${ganadas}`);
   revisa(abierta.errores.length === 0, 'Aventura de visita sin errores: ' + abierta.errores.join(' | '));
   await abierta.cierra();
 }
@@ -135,7 +135,6 @@ async function conCuenta(navegador, aventura) {
   // Un nivel jugado: las estrellas nuevas pagan y se guardan.
   const antes = await partida(pagina);
   const marco = await empiezaAJugar(pagina);
-  revisa((await marco.evaluate(() => window.__mj.J.datos.visita)) !== true, 'con cuenta el nivel no se juega de visita');
   const partidas = await juegaHastaGanar(pagina, marco), ganadas = partidas[partidas.length - 1].estrellas;
   revisa(ganadas > 0, `el bot logra el nivel 1 en ${INTENTOS} intentos: ` + JSON.stringify(partidas));
   await esperaElAviso(pagina, /Nivel 1 superado/);

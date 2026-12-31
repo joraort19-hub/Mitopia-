@@ -55,7 +55,7 @@ export async function pinta(comun, panel) {
 
   panel.querySelector('.an-rumores').addEventListener('click', (toque) => {
     const boton = toque.target.closest('[data-rumor]');
-    if (!boton || !comun.puedeGuardar()) return;
+    if (!boton) return;
     const { paquete, rumor } = todos.find((uno) => uno.rumor.id === boton.dataset.rumor);
     if (Number(boton.dataset.opcion) === rumor.cierta) premios[rumor.id] = loGanado(portal, aclaraElRumor(portal, mio, rumor));
     else avisos[rumor.id] = `«${escapa(rumor.opciones[boton.dataset.opcion])}» no sale en todas. Busca lo que nadie cambia.`;

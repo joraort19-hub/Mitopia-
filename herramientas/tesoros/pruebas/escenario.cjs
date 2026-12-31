@@ -40,8 +40,8 @@ function idsDelCatalogo() {
 }
 const cuantasPiezas = () => idsDelCatalogo().length;
 
-/** La partida guardada, tal como quedó. */
-const partida = (pagina) => pagina.evaluate(() => window.MITOPIA_CLASICA.lee(localStorage.getItem('mitopia_sesion')));
+/** Lo guardado de quien juega: su cuenta o, sin ella, la partida de visita. */
+const partida = (pagina) => pagina.evaluate(() => window.MITOPIA_CLASICA.lee(localStorage.getItem('mitopia_sesion') || 'visita'));
 
 /**
  * Corre en cada página antes que el código del sitio. El sitio guarda el contenido invisible mientras se arma (la
@@ -125,21 +125,20 @@ async function sinDesborde(pagina, donde) {
 }
 
 /**
- * Después de cobrar o pagar sin recargar la página, la cabecera sigue completa: los Mitopuntos nuevos en sus dos
- * lugares (la barra de hasta arriba solo se ve en computadora), el retrato de la criatura y el reloj andando.
+ * Después de cobrar o pagar sin recargar la página, la cabecera sigue completa: los Mitopuntos nuevos, el retrato de la
+ * criatura, el nombre de quien juega y la hora.
  */
 async function cabeceraAlDia(pagina, donde) {
   const mitopuntos = (await partida(pagina)).coins.toLocaleString('en-US');
-  await pagina.waitForFunction((cuantos) => document.querySelector('#jugador a.pildora[href="banco.html"]').textContent === cuantos, mitopuntos, { timeout: 5000 });
+  await pagina.waitForFunction((cuantos) => document.querySelector('#jugador a.pildora[href="banco.html"]').textContent === cuantos, mitopuntos, { timeout: 5000 })
+    .catch(() => assert.fail(`${donde}: la cabecera se quedó con los Mitopuntos de antes`));
   const cabecera = await pagina.evaluate(() => ({
-    barra: document.querySelector('.enlaces a[href="banco.html"]').textContent,
     retrato: !!document.querySelector('#jugador .avatar img').dataset.listo2,
-    titulo: !!document.querySelector('#jugador .titulo-j'),
-    reloj: document.querySelector('#reloj').textContent,
+    nombre: document.querySelector('#jugador .quien b').textContent.trim(),
+    hora: document.querySelector('#reloj .hm').textContent,
   }));
-  assert.equal(cabecera.barra, `Mitopuntos: ${mitopuntos} MP`, `${donde}: la barra de arriba se quedó con los Mitopuntos de antes`);
-  assert.ok(cabecera.retrato && cabecera.titulo, `${donde}: la cabecera perdió el retrato o el título del jugador`);
-  await pagina.waitForFunction((antes) => document.querySelector('#reloj').textContent !== antes, cabecera.reloj, { timeout: 5000 });
+  assert.ok(cabecera.retrato && cabecera.nombre, `${donde}: la cabecera perdió el retrato o el nombre de quien juega`);
+  assert.match(cabecera.hora, /^\d{1,2}:\d{2}$/, `${donde}: la cabecera perdió la hora`);
 }
 
 /** Lo que se toca con el dedo mide al menos 40 px en el celular, y su letrero cabe adentro. */

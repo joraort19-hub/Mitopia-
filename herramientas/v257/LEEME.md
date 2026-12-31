@@ -45,14 +45,12 @@ Correr un paso dos veces deja lo mismo que correrlo una.
 | El Mitpet en el juego | Era su ilustración pegada en un plano rígido | La misma ilustración sobre una malla flexible: respira, se inclina, se encoge y se estira, parpadea, celebra y se entristece (`motor/titere.js`, con las medidas de cada especie en `datos/anclas.json`) |
 | Cámara | Cada juego movía la única cámara que había | El juego mueve un «trípode» y otra cámara, la que se dibuja, lo sigue y agrega velocidad, sacudidas, cámara lenta y el encuadre del final (`motor/cine.js`) |
 | Portada y final | Un letrero con el título al empezar y otro con los puntos al terminar | La portada se muestra sobre la escena viva, hay botón de pausa con ajustes y la partida termina con un acercamiento al Mitpet y una foto para guardar |
-| Visitantes | `juegos.html` y cada `juego-*.html` mandaban a `entrar.html` | De visita se puede jugar con un Mitpet de muestra; la página y la tarjeta final invitan a crear la cuenta (`herramientas/portal/src/cuenta/visita.js`) |
+| Visitantes | `juegos.html` y cada `juego-*.html` mandaban a `entrar.html` | De visita se puede jugar con un Mitpet de muestra; la página invita a adoptar (`herramientas/portal/src/cuenta/visita.js`) |
 
 Decisiones que conviene conocer:
 
-- **De visita no se guarda nada.** Ni Mitopuntos, ni récords, ni partida, ni en el aparato ni en la nube. El portal
-  le dice al juego que quien juega está de visita (`visita: true` en el mensaje «jugar») y el juego no anuncia premio.
-- **El Gran Tablero sigue pidiendo cuenta.** Su premio es el Cofre del Gran Árbol, que se abre una vez al día por
-  cuenta; de visita, su botón lleva a crear la cuenta y la página explica por qué.
+- **De visita se juega igual que con cuenta** (desde la 33.0, `herramientas/puertas-abiertas`): la partida paga, cuenta
+  para el récord y se guarda en el dispositivo; el Gran Tablero también se abre. En la 25.7 no se guardaba nada.
 - **El Mitpet de muestra** es de una especie al azar, la misma mientras dure la visita. Se dibuja con la
   ilustración de su especie, sin pasar por el taller de retratos.
 - **Con cuenta, nada cambia en las reglas:** tres partidas con premio al día por juego, y el servidor sigue

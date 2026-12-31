@@ -1,7 +1,6 @@
 /* Detalles de todas las páginas: globos con explicación, «me gusta», contadores que suben, tablas que se deslizan, el
    puente con la app y lo que mide cuánto tardan en cargar y en responder. */
 import { cuantoFaltaHoy } from '../mundo/tu-dia.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { claveDeRetrato, mascotaDePapel, retrato } from '../mitpet/retrato.js';
 import { almacen } from '../nucleo/almacen.js';
 import { versionNueva } from '../nucleo/avisos.js';
@@ -18,48 +17,46 @@ export function puenteConLaApp() {
         app.colorBarra(getComputedStyle(cuerpo).getPropertyValue('--borde').trim() || '#6b4fd8');
       }
     } catch (error) {}
-    if (cuentaId) {
-      try {
-        const mitpet = mitpetActivo();
-        if (app.widget && mitpet) {
-          const datos = {
-            nombre: mitpet.name,
-            especie: (DATOS.esp[mitpet.species] || [''])[0],
-            needs: mitpet.needs,
-            t: partida.last,
-            monedas: partida.coins,
-            diarias: cuantoFaltaHoy(),
-          };
-          const texto = 'mitopia_widget_k';
-          const clave = claveDeRetrato(mitpet, {
+    try {
+      const mitpet = mitpetActivo();
+      if (app.widget && mitpet) {
+        const datos = {
+          nombre: mitpet.name,
+          especie: (DATOS.esp[mitpet.species] || [''])[0],
+          needs: mitpet.needs,
+          t: partida.last,
+          monedas: partida.coins,
+          diarias: cuantoFaltaHoy(),
+        };
+        const texto = 'mitopia_widget_k';
+        const clave = claveDeRetrato(mitpet, {
+          expr: 'happy',
+          pose: 'stand',
+        });
+        if (almacen.raw(texto) !== clave) {
+          retrato(mitpet, {
             expr: 'happy',
             pose: 'stand',
+          }).then(respuesta => {
+            const imagen = new Image();
+            imagen.onload = () => {
+              try {
+                const lienzo = document.createElement('canvas');
+                lienzo.width = lienzo.height = 160;
+                lienzo.getContext('2d').drawImage(imagen, 0, 0, 160, 160);
+                app.widget(JSON.stringify(datos), lienzo.toDataURL('image/png'));
+                localStorage.setItem(texto, clave);
+              } catch (error) {
+                app.widget(JSON.stringify(datos), '');
+              }
+            };
+            imagen.src = respuesta;
           });
-          if (almacen.raw(texto) !== clave) {
-            retrato(mitpet, {
-              expr: 'happy',
-              pose: 'stand',
-            }).then(respuesta => {
-              const imagen = new Image();
-              imagen.onload = () => {
-                try {
-                  const lienzo = document.createElement('canvas');
-                  lienzo.width = lienzo.height = 160;
-                  lienzo.getContext('2d').drawImage(imagen, 0, 0, 160, 160);
-                  app.widget(JSON.stringify(datos), lienzo.toDataURL('image/png'));
-                  localStorage.setItem(texto, clave);
-                } catch (error) {
-                  app.widget(JSON.stringify(datos), '');
-                }
-              };
-              imagen.src = respuesta;
-            });
-          } else {
-            app.widget(JSON.stringify(datos), '');
-          }
+        } else {
+          app.widget(JSON.stringify(datos), '');
         }
-      } catch (error) {}
-    }
+      }
+    } catch (error) {}
   }
 }
 

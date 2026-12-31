@@ -39,9 +39,7 @@ const JUEGOS = {
 
 const DURACION_DE_PORTADA = 3400; // milisegundos que se ve el título sobre el escenario (un toque lo salta)
 const ESPERA_ANTES_DE_LA_FOTO = 1200;
-const NOTA_DE_VISITA = 'Juegas de visita. Crea tu cuenta gratis para ganar Mitopuntos y guardar tus récords.';
 const NOTA_DE_NIVEL = 'Cada estrella nueva te da Mitopuntos.';
-const NOTA_DE_NIVEL_DE_VISITA = 'Juegas de visita. Crea tu cuenta gratis para guardar tus estrellas.';
 const NIVEL_EN_LA_DIRECCION = /^([a-z]+)-(\d+)$/;   // ?nivel=isla-3
 const ORDINAL_DE_LA_ESTRELLA = ['primera', 'segunda', 'tercera'];
 
@@ -262,13 +260,12 @@ class Sesion {
     this.foto = estrella ? await new Promise((resuelve) => { m.alDibujar = (lienzo) => tomaFoto(lienzo, { titulo: meta.titulo || '', renglon }).then(resuelve); }) : null;
     if (!sigue()) return;
 
-    const deVisita = this.datos.visita === true;      // el portal lo dice cuando quien juega no tiene cuenta
     const talento = J.talento.grado > 0 ? J.talento.id : '';
     if (nivel) {
       m.hud.tarjetaFinal({
         titulo: loLogro ? '¡Nivel superado!' : '¡Casi! Inténtalo otra vez',
         estrellas, puntos, mitopuntos: 0,
-        nota: [loQuePideLaSiguiente(nivel, estrellas), deVisita ? NOTA_DE_NIVEL_DE_VISITA : enPortal ? NOTA_DE_NIVEL : ''].filter(Boolean).join(' '),
+        nota: [loQuePideLaSiguiente(nivel, estrellas), enPortal ? NOTA_DE_NIVEL : ''].filter(Boolean).join(' '),
         foto: this.foto,
       }, () => this.nueva());
       avisaAlPortal({ tipo: 'fin', juego: id, puntos, mitopuntos: 0, talento, aventura: { tierra: nivel.tierra, nivel: nivel.numero, estrellas } });
@@ -279,9 +276,9 @@ class Sesion {
     m.hud.tarjetaFinal({
       titulo: loLogro ? '¡Lo lograste!' : '¡Fin del juego!',
       puntos: meta.sinPuntos ? null : puntos,
-      mitopuntos: deVisita ? 0 : premio.mitopuntos,   // de visita no hay premio que anunciar
+      mitopuntos: premio.mitopuntos,
       hasta: premio.hasta,
-      nota: deVisita ? NOTA_DE_VISITA : enPortal ? premio.nota : '',
+      nota: enPortal ? premio.nota : '',
       foto: this.foto,
     }, () => this.nueva());
     avisaAlPortal({ tipo: 'fin', juego: id, puntos, mitopuntos, talento, ...resultado.extra });

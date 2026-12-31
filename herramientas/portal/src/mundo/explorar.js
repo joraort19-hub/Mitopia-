@@ -43,7 +43,6 @@ function loRecienHallado(mapa) {
 }
 
 export function tarjetaDeExplorar(mapa) {
-  if (!cuentaId) return null;
   const todo = loEscondido(mapa);
   const falta = todo.filter(({ hallado }) => !hallado);
   const hallazgo = loRecienHallado(mapa);

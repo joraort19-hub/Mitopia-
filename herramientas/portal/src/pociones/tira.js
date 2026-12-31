@@ -1,5 +1,4 @@
 /* La tira de pociones de cada página: las que ahora mismo sirven aquí y las que siguen haciendo efecto. */
-import { cuentaId } from '../cuenta/sesion.js';
 import { surtido } from '../economia/surtido.js';
 import { cualMitpet } from '../mitpet/fichas.js';
 import { busca, escapa } from '../nucleo/dom.js';
@@ -52,7 +51,7 @@ export function activasDeAqui() {
 
 export function ponLaTiraDePociones() {
   const titulo = busca('#contenido .titulo-pag');
-  if (!cuentaId || !partida || !titulo) return;
+  if (!partida || !titulo) return;
   const activas = activasDeAqui();
   const sirven = todasLasPociones().filter(id => cuantasDosis(id) && sirveAqui(id) && !porQueGuardarla(id));
   if (!activas.length && !sirven.length) return;

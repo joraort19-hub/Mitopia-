@@ -1,5 +1,6 @@
 /* Los menús del celular: la tira «Ir a», el cajón y la barra de abajo. */
-import { cuentaId } from '../cuenta/sesion.js';
+import { partida } from '../partida/partida.js';
+import { tieneCuenta } from '../cuenta/sesion.js';
 import { caraEnLaBarra, conexionEnElMenu } from '../nucleo/avisos.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { cuerpo, PAGINA } from '../nucleo/pagina.js';
@@ -42,6 +43,7 @@ export function menus(tira) {
   const MARGEN_AL_SUBIR = 8; /* px que quedan sobre el listón al acercar el panel */
   const raiz = document.documentElement;
   const botones = [].slice.call(tira.querySelectorAll(':scope > div > button'));
+  if (!tieneCuenta()) todos('[data-cuando=cuenta]', tira).forEach(enlace => enlace.remove());
 
   /* Telón: en pantallas táctiles cubre la página mientras hay un panel abierto, para que tocar fuera solo lo cierre. */
   const telon = document.createElement('div');
@@ -119,7 +121,7 @@ export function centraIrA(tira) {
    la barra de abajo; la hoja de estilo ya no los dibuja arriba (cabecera.css). Con eso lo primero que se ve es la
    página: el Mitpet, el mapa o la tienda.
 
-   La barra de abajo sale también de visita (con «Juegos» y «Entrar» en vez de la criatura y la mochila) y deja
+   La barra de abajo lleva a tu Mitpet y a su mochila; antes de adoptar, al Refugio y a los juegos. Deja
    encendida la pestaña de donde estás. No hay barra en una página de juego, donde el juego ocupa la pantalla, ni
    al entrar o crear la cuenta, donde taparía el formulario al abrirse el teclado.
 
@@ -128,7 +130,7 @@ export function centraIrA(tira) {
 
 /* Las pestañas de la barra de abajo, en orden: a dónde lleva, su icono, su nombre y los tipos de página donde queda
    encendida. La última abre el menú completo. */
-export function pestanasDeAbajo(hayCuenta) {
+export function pestanasDeAbajo(hayMitpet) {
   const inicio = {
     va: 'index.html',
     icono: 'isla',
@@ -147,7 +149,7 @@ export function pestanasDeAbajo(hayCuenta) {
     nombre: 'Menú',
     paginas: [],
   };
-  if (hayCuenta) {
+  if (hayMitpet) {
     return [
       inicio,
       {
@@ -170,23 +172,23 @@ export function pestanasDeAbajo(hayCuenta) {
     inicio,
     mapa,
     {
+      va: 'adoptar.html',
+      icono: 'huella',
+      nombre: 'Adoptar',
+      paginas: ['adoptar'],
+    },
+    {
       va: 'juegos.html',
       icono: 'control',
       nombre: 'Juegos',
       paginas: ['juegos', 'aventura'],
-    },
-    {
-      va: 'entrar.html',
-      icono: 'feliz',
-      nombre: 'Entrar',
-      paginas: [],
     },
     menu,
   ];
 }
 
 /* El menú completo. `tira` es el listón de la página (de ahí salen las secciones); `boton`, quien lo abre y lo cierra. */
-function menuCompleto(tira, boton, hayCuenta) {
+function menuCompleto(tira, boton) {
   const HOJA = 'menu-total'; /* id de la hoja */
   const ABIERTO = 'menu-completo'; /* clase de <html> mientras está abierta: la página de atrás no se desliza */
   const raiz = document.documentElement;
@@ -204,7 +206,7 @@ function menuCompleto(tira, boton, hayCuenta) {
       .join('');
   }
   function cuenta() {
-    return hayCuenta
+    return tieneCuenta()
       ? `<a class="btn azul" href="ajustes.html">${signo('engrane')}Mi cuenta</a><a class="btn gris" href="ajustes.html?accion=salir">${signo('salir')}Salir</a>`
       : '<a class="btn azul" href="entrar.html">Entrar</a><a class="btn verde-b" href="entrar.html#form-crear">Crear cuenta</a>';
   }
@@ -288,12 +290,11 @@ function barraDeAbajo() {
     if (barra) barra.remove();
     return;
   }
-  const hayCuenta = !!cuentaId;
   barra = barra || document.createElement('nav');
   barra.id = BARRA;
   barra.removeAttribute(ADELANTADA);
   barra.setAttribute('aria-label', 'Accesos rápidos');
-  barra.innerHTML = pestanasDeAbajo(hayCuenta)
+  barra.innerHTML = pestanasDeAbajo(partida.pets.length > 0)
     .map(pestana => {
       const esMenu = pestana.va === '#menu';
       return `<a href="${pestana.va}"${esMenu ? ' id="abre-menu" role="button"' : ` data-paginas="${pestana.paginas.join(' ')}"`}>${pestana.va === 'criatura.html' ? caraEnLaBarra(signo(pestana.icono, 'g')) : signo(pestana.icono, 'g')}<span>${pestana.nombre}</span></a>`;
@@ -322,5 +323,5 @@ function barraDeAbajo() {
     if (evento.persisted) enciende(esLaDeAqui);
   });
   const tira = document.getElementById('tira');
-  if (tira) menuCompleto(tira, busca('#abre-menu', barra), hayCuenta);
+  if (tira) menuCompleto(tira, busca('#abre-menu', barra));
 }

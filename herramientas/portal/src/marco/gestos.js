@@ -1,7 +1,7 @@
 /* Lo que contesta la página al tocarla: vibra, rebota, enseña una vista rápida y pasa de pestaña con el dedo. Aquí están también
    los cinco toques al reloj que abren la puerta de JROV. */
 import { preferencias } from '../cuenta/preferencias.js';
-import { cuentaId, soyAdmin } from '../cuenta/sesion.js';
+import { soyAdmin } from '../cuenta/sesion.js';
 import { almacen, almacenDePestana } from '../nucleo/almacen.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
@@ -56,7 +56,7 @@ export function cuentaLosToquesAlReloj() {
 
 /* El color de acento sigue al Mitpet que te acompaña, si así se eligió en Ajustes. */
 function tomaElColorDelMitpet(gustos) {
-  const mitpet = cuentaId && partida && partida.pets.length ? mitpetActivo() : null;
+  const mitpet = partida && partida.pets.length ? mitpetActivo() : null;
   if (!gustos.acento || !mitpet || !mitpet.c1 || gustos.acentoC === mitpet.c1) return;
   gustos.acentoC = mitpet.c1;
   almacen.set('mitopia_pref', gustos);
@@ -148,8 +148,8 @@ function vistaRapidaAlPasar() {
       .map(renglon => renglon.textContent.trim())
       .filter(Boolean)
       .slice(0, 3);
-    const falta = cuentaId ? precio - partida.coins : 0;
-    const siAlcanza = cuentaId ? `<small>${falta > 0 ? `Te faltan ${miles(falta)} MP` : 'Te alcanza'}</small>` : '';
+    const falta = precio - partida.coins;
+    const siAlcanza = `<small>${falta > 0 ? `Te faltan ${miles(falta)} MP` : 'Te alcanza'}</small>`;
     ficha = document.createElement('div');
     ficha._de = tarjeta;
     ficha.className = 'vista-r';
@@ -186,6 +186,6 @@ export function respondeALosGestos() {
     viajaElDibujo();
     rebotanLosBotones();
   }
-  if (gustos.unamano && cuentaId) pasaDePestanaConElDedo();
+  if (gustos.unamano) pasaDePestanaConElDedo();
   if (matchMedia('(hover:hover) and (pointer:fine)').matches) vistaRapidaAlPasar();
 }

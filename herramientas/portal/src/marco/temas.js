@@ -1,8 +1,6 @@
-/* Temas del portal (ilustraciones de JROV): barra superior, estandarte, menú lateral y criatura activa */
-import { cuentaId, nombreDeCuenta } from '../cuenta/sesion.js';
+/* Temas del portal (ilustraciones de JROV): el que está puesto, su selector, el menú lateral y la criatura activa. */
 import { imagenDe, pintaLosRetratos } from '../mitpet/retrato.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
-import { miles } from '../nucleo/numeros.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
 import { conEstreno } from './estreno.js';
 
@@ -68,36 +66,11 @@ export function temas() {
       },
     };
     const sitio = busca('#sitio');
-    if (!sitio || !busca('.estandarte', sitio)) {
+    if (!sitio) {
       return;
     }
-    // barra superior
-    const sitioBarraPiel = busca('#sitio>.barra-piel') || document.createElement('div');
-    sitioBarraPiel.className = 'barra-piel';
-    sitioBarraPiel.setAttribute('role', 'navigation');
-    sitioBarraPiel.setAttribute('aria-label', 'Tu cuenta');
-    const buscador = busca('.estandarte .busca');
-    function barra() {
-      let html = '';
-      if (cuentaId && partida) {
-        const elemento = busca('#jugador .campana b');
-        const texto = elemento ? +elemento.textContent || 0 : 0;
-        html = `<span class="hola">¡Hola, <b>${escapa(nombreDeCuenta)}</b>!</span><i></i><a href="banco.html">Mitopuntos: <b>${miles(partida.coins)} MP</b></a><i></i><a href="ajustes.html">Mi cuenta</a><i></i><a href="diarias.html">Diarias${texto ? ` (${texto})` : ''}</a><i></i><a href="ajustes.html?accion=salir">Salir</a>`;
-      } else {
-        html =
-          '<span class="hola">¡Hola, visitante!</span><i></i><a href="entrar.html">Entrar</a><i></i><a href="entrar.html#form-crear">Crear cuenta</a>';
-      }
-      sitioBarraPiel.innerHTML = `<div class="enlaces">${html}</div>`;
-      if (buscador) {
-        sitioBarraPiel.insertBefore(buscador, sitioBarraPiel.firstChild);
-      }
-    }
-    barra();
-    sitio.insertBefore(sitioBarraPiel, sitio.firstChild);
     // menú lateral
-    const lateral = busca('#lateral') || document.createElement('aside');
-    lateral.id = 'lateral';
-    lateral.setAttribute('aria-label', 'Accesos y tu Mitpet');
+    const lateral = busca('#lateral');
     const BOT = [
       ['adoptar.html', 'huella', 'Adoptar'],
       ['mapa.html', 'mapa', 'Explorar'],
@@ -108,8 +81,8 @@ export function temas() {
     ];
     function tarjeta() {
       const mitpet = mitpetActivo && mitpetActivo();
-      if (!cuentaId || !mitpet) {
-        return `<div class="pl-activa pl-vacia"><h3>Tu Mitpet</h3><p>${cuentaId ? 'Todavía no adoptas a nadie.</p><a class="pl-b" href="adoptar.html">Adoptar</a>' : 'Entra para ver a tu Mitpet aquí.</p><a class="pl-b" href="entrar.html">Entrar</a>'}</div>`;
+      if (!mitpet) {
+        return '<div class="pl-activa pl-vacia"><h3>Tu Mitpet</h3><p>Todavía no adoptas a nadie.</p><a class="pl-b" href="adoptar.html">Adoptar</a></div>';
       }
       const necesidades = mitpet.needs || {};
       function bar(clave, nombre, suClave) {
@@ -136,8 +109,6 @@ export function temas() {
         eligePiel.addEventListener('click', selector);
       }
     }
-    const jugador = busca('#jugador', sitio);
-    (jugador || busca('main', sitio)).insertAdjacentElement(jugador ? 'afterend' : 'beforebegin', lateral);
     pinta();
     // selector de temas
     function selector() {

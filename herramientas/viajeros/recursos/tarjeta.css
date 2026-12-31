@@ -16,21 +16,21 @@
 .tv-quien .con-marco{margin:0 18px 18px 14px}
 .tv-quien .con-marco .avatar{border-width:2px}
 .tv-quien>div{min-width:0;padding:40px 0 4px} /* el nombre va debajo de la postal; solo el retrato la pisa */
-.tv-quien h3{font:700 1.45rem/1.1 var(--red);color:var(--titulo);overflow-wrap:anywhere}
-.tv-ahora{font-size:.88rem;font-weight:700;color:#1d7a3a}
+.tv-quien h3{font:700 var(--tam-4)/1.1 var(--red);color:var(--titulo);overflow-wrap:anywhere}
+.tv-ahora{font-size:var(--tam-2);font-weight:700;color:#1d7a3a}
 .tv-ahora:before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:#3fbf5f}
-.tv-lema{margin:0 0 12px!important;font:1.05rem/1.4 var(--comic);text-align:center}
+.tv-lema{margin:0 0 12px!important;font:var(--tam-2)/1.4 var(--sans);text-align:center}
 .tv-datos{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:start}
-.tv h4{font:600 .95rem var(--red);color:var(--borde)}
+.tv h4{font:600 var(--tam-2) var(--red);color:var(--borde)}
 .tv-mitpet{text-align:center}
 .tv-mitpet img{display:block;margin:2px auto;max-width:100%;height:auto;object-fit:contain}
 .tv-mitpet small{display:block;opacity:.8}
 .tv-medallas ul{list-style:none;margin:4px 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 .tv-medallas li{line-height:0}
 .tv-medallas .med247{--m247:54px}
-.tv-medallas .tv-mas{font-size:.9rem;line-height:1.2}
-.tv-tierra small{display:block;font-size:.9rem}
-.tv-nada{margin:2px 0 12px!important;font-size:.95rem;opacity:.85}
+.tv-medallas .tv-mas{font-size:var(--tam-2);line-height:1.2}
+.tv-tierra small{display:block;font-size:var(--tam-2)}
+.tv-nada{margin:2px 0 12px!important;font-size:var(--tam-2);opacity:.85}
 html.noche .tv-ahora{color:#8ee0a4}
 html.noche .perfil241{color:#3b2b1a}html.noche .perfil241 a{color:#7a3d00} /* el renglón de honores del perfil es claro también de noche */
 @media(max-width:480px){

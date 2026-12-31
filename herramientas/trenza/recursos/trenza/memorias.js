@@ -8,11 +8,6 @@ import { HILOS, dondeEsta, oyeLaMemoria, porContar } from './reglas.js';
 export function pinta(comun, zona) {
   const { portal } = comun, { escapa, numero } = portal, deCual = dondeEsta(NUDOS), nudosCon = (lista) => NUDOS.filter((nudo) => lista.some((id) => deCual.get(id)?.nudo === nudo));
 
-  if (!portal.partida()) {
-    zona.innerHTML = '<section class="caja"><h2>Tus memorias</h2><div class="in centro"><p>Cada objeto de Mitopía estuvo en alguna de estas historias, y cuando es tuyo te cuenta qué hacía ahí.</p><p><a class="btn verde-b" href="entrar.html#form-crear">Crear mi cuenta</a></p></div></section>';
-    return;
-  }
-
   /** El siguiente que tiene algo que contar. `recien`: el que se acaba de oír, con lo que dio. */
   async function pintalo(recien = null) {
     const { mio } = comun, faltan = porContar(portal, mio, NUDOS), oidas = mio.memorias.filter((id) => deCual.has(id));

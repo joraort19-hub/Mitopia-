@@ -97,7 +97,7 @@ async def mantenimiento(e: Escenario, jrov: Dispositivo, visita: Dispositivo) ->
 
 async def recorrido(e: Escenario) -> None:
     luna, visita = await e.aparato(1280, 850), await e.aparato(390, 844, celular=True)
-    await e.nube.crea_la_cuenta(luna, 'Luna', 'pelusi', 'Mishi')
+    await e.nube.crea_la_cuenta(luna, 'Luna', 'pipin', 'Mishi')
     siembra.vecinos(e)
     e.nube.enciende_lo_social()
     jrov = await e.entra_jrov()

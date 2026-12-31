@@ -1,0 +1,6 @@
+/* La cabecera arriba, los accesos a un lado y el pie al final. Va con los temas, junto a la regla que pone los accesos a un
+   lado: si la hoja del portal no llega, nada se encima. */
+@media (min-width:1100px){
+ html[data-piel] #sitio{display:grid;grid-template:"est est" auto "lat main" 1fr "pie pie" auto/262px minmax(0,1fr);column-gap:22px}
+ html[data-piel] .estandarte{grid-area:est}
+}

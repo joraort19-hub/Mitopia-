@@ -3,6 +3,7 @@
 import { avisaDeLosTextosNuevos } from './cuenta/avisos-de-la-cuenta.js';
 import { cierraSiLaBorraron } from './cuenta/cuentas.js';
 import { empiezaLaSesion } from './cuenta/sesion.js';
+import { sigueALaCuenta } from './cuenta/visita.js';
 import { atiendeAlMundo } from './economia/libro.js';
 import { traeElMundoEnLinea } from './enlinea/carga.js';
 import { cuentaLosToquesAlReloj, vibraAlTocar } from './marco/gestos.js';
@@ -54,6 +55,7 @@ publica();
 seDejaProbar();
 atiendeAlMundo();
 cierraSiLaBorraron();
+sigueALaCuenta();
 avisaSiSeVaLaSenal();
 avisoDeAccion();
 centraIrA(busca('.ir-a'));

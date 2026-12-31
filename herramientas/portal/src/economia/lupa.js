@@ -1,7 +1,6 @@
 /* La lupa de coleccionista: un objeto en grande con un vidrio de aumento que sigue al dedo, su historia y sus detalles.
    La abre cualquier cosa con data-lupa="tipo:id"; en una página con varias, las flechas pasan de una a otra. */
 import { surtido } from './surtido.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { pideDibujo } from '../mitpet/dibujante.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { pideGuion } from '../nucleo/guiones.js';
@@ -156,7 +155,7 @@ function losDetalles(tipo, id) {
       : 'Es un premio: no se vende',
   ]);
   if (venden.length) detalles.push(['Cuesta', `${miles(reglas.precio(tipo, id))} MP`]);
-  if (cuentaId) detalles.push(['Contigo', loTienes(tipo, id)]);
+  detalles.push(['Contigo', loTienes(tipo, id)]);
   return detalles;
 }
 

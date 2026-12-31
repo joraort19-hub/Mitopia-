@@ -5,7 +5,7 @@
 
    El servidor vuelve a sacar los puntos de cada escalada antes de anotarla (supabase/v26.0-escalada.sql). La manda
    en-linea.js al terminar la partida, y cuando el servidor contesta avisa con «record»: ahí se vuelve a pintar. */
-import { cuentaId } from '../cuenta/sesion.js';
+import { tieneCuenta } from '../cuenta/sesion.js';
 import { conectaConLaNube, llamaAlServidor } from '../enlinea/nube.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
@@ -92,7 +92,7 @@ export function escalada() {
     pagina: function (juego) {
       const caja = busca('#escalada-dyn');
       if (juego !== JUEGO || !caja) return;
-      if (!cuentaId) {
+      if (!tieneCuenta()) {
         caja.innerHTML = PIDE_CUENTA;
         return;
       }

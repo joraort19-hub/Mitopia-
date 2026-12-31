@@ -1,6 +1,6 @@
-// Abre todas las páginas con el tema principal y dice qué texto no se distingue del fondo que de verdad tiene detrás.
-//   node herramientas/cimientos/pruebas/noche_navegador.cjs [--dia] [--ancho 390] [--parte 1/4] [página.html …]
-// Con --parte se reparte entre varios procesos (cada uno tarda alrededor de un minuto).
+// Abre todas las páginas y dice qué texto no se distingue del fondo que de verdad tiene detrás.
+//   node herramientas/cimientos/pruebas/noche_navegador.cjs [--dia] [--visita] [--piel cine] [--ancho 390] [--parte 1/4] [página.html …]
+// Con --visita se ve como quien llega sin cuenta; con --piel, con ese tema en vez del principal. Con --parte se reparte entre varios procesos (cada uno tarda alrededor de un minuto).
 const { abreNavegador, abrePagina, cuentaDePrueba, lasPaginas } = require('../../juegos3d/prueba/arnes.cjs');
 
 const MINIMO = 2.6;                                   // contraste con el que un letrero grande todavía se lee; menos es no verlo
@@ -11,7 +11,8 @@ const argumento = (nombre, siFalta) => {
   const lugar = process.argv.indexOf(nombre);
   return lugar > 0 ? process.argv[lugar + 1] : siFalta;
 };
-const deDia = process.argv.includes('--dia'), ancho = Number(argumento('--ancho', 1280));
+const deDia = process.argv.includes('--dia'), deVisita = process.argv.includes('--visita'), piel = argumento('--piel', '');
+const ancho = Number(argumento('--ancho', 1280));
 const [parte, partes] = argumento('--parte', '1/1').split('/').map(Number);
 const pedidas = process.argv.slice(2).filter((uno) => uno.includes('.html'));
 
@@ -31,7 +32,8 @@ function loQueNoSeLee(minimo) {
   /** Las capas de fondo de un estilo, sin las franjas de adorno: un toldo de 13 px arriba de la tarjeta no está detrás del texto. */
   const capasDeFondo = (estilo) => {
     const medidas = estilo.backgroundSize.split(', '), repite = estilo.backgroundRepeat.split(', ');
-    return estilo.backgroundImage.split(/,\s*(?=(?:repeating-)?(?:linear|radial|conic)-gradient\(|url\()/)
+    const sinToldo = estilo.backgroundImage.replace(/linear-gradient\((rgba?\([^)]*\)|color\([^)]*\)) 0px, \1 (?:1?\d|2[0-4])px, /g, 'linear-gradient(');
+    return sinToldo.split(/,\s*(?=(?:repeating-)?(?:linear|radial|conic)-gradient\(|url\()/)
       .filter((_, lugar) => repite[lugar % repite.length] !== 'no-repeat' || !/ \d+(\.\d+)?px$/.test(medidas[lugar % medidas.length])).join(', ');
   };
   // El fondo que se ve detrás de un texto: las capas de sus padres hasta la primera que tapa. Un degradado cuenta por su
@@ -48,6 +50,7 @@ function loQueNoSeLee(minimo) {
     for (let padre = elemento; padre; padre = padre.parentElement) {
       const estilo = getComputedStyle(padre);
       if (estilo.position === 'absolute' && sobreUnDibujo(padre)) return null;
+      if (estilo.borderImageSource !== 'none') return null;          // los temas pintados pieza por pieza
       const imagen = capasDeFondo(estilo);
       const colores = (imagen.match(/rgba?\([^)]*\)|color\(srgb[^)]*\)/g) || []).map(canales).filter(Boolean);
       if (imagen.includes('url(') && !colores.length) return null;
@@ -74,10 +77,10 @@ function loQueNoSeLee(minimo) {
   return hallados;
 }
 
-/** Corre antes que el código del sitio: fija de día o de noche, sin importar la hora de Mitopía. */
+/** Corre antes que el código del sitio: fija de día o de noche, sin importar la hora de Mitopía, y el tema. */
 const ponLaHora = `(() => { try {
   const preferencias = JSON.parse(localStorage.getItem('mitopia_pref') || '{}');
-  localStorage.setItem('mitopia_pref', JSON.stringify({ ...preferencias, noche: '${deDia ? 'no' : 'si'}' }));
+  localStorage.setItem('mitopia_pref', JSON.stringify({ ...preferencias, noche: '${deDia ? 'no' : 'si'}'${piel && `, piel: '${piel}'`} }));
 } catch { /* un marco sin memoria propia */ } })()`;
 
 (async () => {
@@ -87,7 +90,7 @@ const ponLaHora = `(() => { try {
   const sinDibujos = (contexto) => contexto.route(/\.(webp|png|jpg)$/, (peticion) => peticion.abort());
 
   const revisa = async (ruta) => {
-    const { pagina, cierra } = await abrePagina(navegador, ruta, { ancho, alto: 900, celular: ancho < 600, estado: cuentaDePrueba(), antes: ponLaHora, prepara: sinDibujos });
+    const { pagina, cierra } = await abrePagina(navegador, ruta, { ancho, alto: 900, celular: ancho < 600, estado: deVisita ? undefined : cuentaDePrueba(), antes: ponLaHora, prepara: sinDibujos });
     await pagina.waitForFunction(() => !document.documentElement.classList.contains('cargando245'));
     await pagina.waitForTimeout(1300);                // lo que se pinta después de mostrarse la página
     for (const { donde, dice, contraste } of await pagina.evaluate(loQueNoSeLee, MINIMO)) {
@@ -101,6 +104,6 @@ const ponLaHora = `(() => { try {
   await navegador.close();
 
   for (const [donde, { dice, contraste, rutas }] of fallas) console.error(`✗ ${donde}: «${dice}» (${contraste}) en ${[...rutas].slice(0, 4).join(', ')}${rutas.size > 4 ? ` y ${rutas.size - 4} más` : ''}`);
-  console.log(`${fallas.size ? '✗' : '✓'} ${deDia ? 'de día' : 'de noche'} · ${ancho} px · ${revisadas} páginas`);
+  console.log(`${fallas.size ? '✗' : '✓'} ${deDia ? 'de día' : 'de noche'}${deVisita ? ', de visita' : ''}${piel && `, tema ${piel}`} · ${ancho} px · ${revisadas} páginas`);
   process.exitCode = fallas.size ? 1 : 0;
 })();

@@ -1,18 +1,18 @@
 /* La campaña de la Copa del Gran Árbol: lo que se ve de ella fuera de sus páginas, desde que se publica hasta un día
    después de que cierra.
 
-   - En la portada (también de visita), un anuncio con la cuenta regresiva, Los Diez y la invitación de Don Sabio. En un
-     celular va debajo de «Hoy en Mitopía», que ocupa la primera pantalla y lleva arriba la señal de la Copa.
+   - En la portada (también de visita), un anuncio con la cuenta regresiva, Los Diez y la invitación de Don Sabio.
+     Va debajo de lo tuyo; el primer día no sale, para que solo hable la guía.
    - En las demás páginas, un listón delgado que dice qué está pasando; se puede quitar por el resto del día. En un
      celular no sale en los mapas, que tienen que caber enteros en la primera pantalla.
    - Debajo de cada mapa, en «Hoy por aquí», está quien compite por esa tierra (viajeros/personajes.js) y, en el del Centro,
      el Estadio.
    - Quienes atienden las tiendas también hablan de la Copa. */
-import { cuentaId } from '../cuenta/sesion.js';
 import { almacen } from '../nucleo/almacen.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { PAGINA } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
+import { esElPrimerDia } from '../nucleo/turnos.js';
 import { COPA, enQueVa, losDuelos, seAnuncia } from './calendario.js';
 import { miCopa } from './estado.js';
 
@@ -146,13 +146,10 @@ export function anuncioDeLaCopa(donde) {
 
 function ponEnLaPortada() {
   const antes = busca('.copa-anuncio');
-  const contenido = busca('#contenido');
-  const hoy = busca('#hoy', contenido);
   const nuevo = document.createElement('div');
   nuevo.innerHTML = anuncioDeLaCopa('portada');
   if (antes) antes.replaceWith(...nuevo.childNodes);
-  else if (hoy && cuentaId && matchMedia(CELULAR).matches) (busca('#destacados-hoy') || hoy).after(nuevo.firstChild);
-  else contenido.insertBefore(nuevo.firstChild, hoy || contenido.firstChild);
+  else busca('#destacados-hoy').after(nuevo.firstChild);
   const senal = busca('.copa-senal');
   if (senal) senal.outerHTML = senalDeLaCopa();
 }
@@ -225,7 +222,7 @@ function cualAnuncio() {
 /* Todo lo de la campaña que toca en esta página. Se llama antes de que la página se muestre: así nada brinca. */
 export function laCampana() {
   daCuerda();
-  if (!seAnuncia()) return;
+  if (!seAnuncia() || esElPrimerDia()) return;
   daDeQueHablar();
   const pon = cualAnuncio();
   if (!pon) return;

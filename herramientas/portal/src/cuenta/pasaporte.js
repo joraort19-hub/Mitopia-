@@ -17,10 +17,6 @@ import { mitpetActivo, partida } from '../partida/partida.js';
 export function pintaPasaporte() {
   const pasaporteDyn = busca('#pasaporte-dyn');
   if (pasaporteDyn) {
-    if (!cuentaId) {
-      MITOPIA_ESTADO.faltaCuenta(pasaporteDyn, 'ver tu pasaporte');
-      return;
-    }
     const avance = clasico();
     const visTie = avance.visTie || {};
     const visTieF = avance.visTieF || {};
@@ -178,7 +174,7 @@ function dibujaLaCredencial() {
 
 export function ponLaCredencial() {
   const pasCab = busca('#pasaporte-dyn .pas-cab');
-  if (!!pasCab && !!cuentaId && !busca('#cred-btn')) {
+  if (!!pasCab && !busca('#cred-btn')) {
     const emblema = emblemaDe(null, 40);
     if (emblema) {
       pasCab.insertAdjacentHTML('afterbegin', emblema);

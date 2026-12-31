@@ -68,7 +68,7 @@ partidas perfectas y que no pase de la décima parte de lo de antes.
   portal.
 - **Dónde se ve**: una tira con barra en el Salón (bajo «IR A») y bajo cada juego; la casilla «Hoy» de «Tus premios»; la
   tarjeta final del juego y el aviso al terminar; el renglón «Medidor de los juegos» de las Diarias; y en cada tarjeta
-  del Salón, lo que ese juego ya pagó hoy. De visita no hay medidor: nada se guarda.
+  del Salón, lo que ese juego ya pagó hoy. De visita también sale (desde la 33.0 lo ganado se guarda en el dispositivo).
 - **Lo guardado va en la partida** (`clasico.medidor = { d: día, n: pagado, p: partidas que dieron experiencia,
   j: { juego: pagado } }`), como los Mitopuntos mismos, y se vacía solo al cambiar el día. Las cuentas por juego de la
   regla anterior (dentro de `clasico.premios[día]`) ya no se leen; ese cajón sigue sirviendo a la piñata y a las

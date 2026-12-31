@@ -3,7 +3,7 @@
 // De arriba abajo: qué pasó y dónde, las tres versiones, las preguntas que lo aprietan, los objetos que se acuerdan, el secreto
 // y el cabo que lleva a otro nudo. Se vuelve a pintar entero cada vez que algo cambia; el texto pesado ya está descargado.
 import { LUGARES, NUDOS, HILOS as LOS_HILOS, PERSONAJES, TRAMOS } from './indice.js';
-import { conArticulo, elIcono, hayDondeGuardar, ic, laCara, laVista, loGanado, loQueCuesta, porPrecio, suena } from './piezas.js';
+import { conArticulo, elIcono, ic, laCara, laVista, loGanado, loQueCuesta, porPrecio, suena } from './piezas.js';
 import { HILOS, PARA_EL_DOBLE, abreLaVersion, aprieta, comoSeAbre, cuantasVersiones, estaApretado, faltanParaElDoble, leeElSecreto, losTuyos, oyeLaMemoria, seAbre,
   seLeeElSecreto, yaConto, yaSeOyo } from './reglas.js';
 
@@ -114,7 +114,6 @@ export async function pinta(comun, zona, nudo) {
     const alTocar = (selector, hace) => zona.querySelectorAll(selector).forEach((boton) => boton.addEventListener('click', () => hace(boton)));
 
     alTocar('[data-abre]', ({ dataset: { abre: hilo } }) => {
-      if (!nudo.primero && !hayDondeGuardar(portal)) return;
       const hecho = abreLaVersion(portal, comun.mio, nudo, hilo);
       if (!hecho.nueva) return;
       pintalo();

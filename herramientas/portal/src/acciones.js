@@ -6,6 +6,7 @@ import { cambiaElMarco } from './cuenta/marcos.js';
 import { guardaElEmblema } from './cuenta/pasaporte.js';
 import { guardaLasPreferencias } from './cuenta/preferencias.js';
 import { saleDeLaCuenta } from './cuenta/sesion.js';
+import { dejaALosDeLaVisita, olvidaLaVisita, traeALosDeLaVisita } from './cuenta/visita.js';
 import { cobraLosIntereses, deposita, retira } from './economia/banco.js';
 import { abreUnCofre, compraUnaCuriosidad } from './economia/curiosidades.js';
 import { giraLaRueda } from './economia/rueda.js';
@@ -91,6 +92,15 @@ import { usaLaPocion } from './pociones/usa.js';
 export const ACCIONES = {
   salir: {
     hace: saleDeLaCuenta,
+  },
+  traer: {
+    hace: traeALosDeLaVisita,
+  },
+  dejar: {
+    hace: dejaALosDeLaVisita,
+  },
+  olvida: {
+    hace: olvidaLaVisita,
   },
   pocion: {
     hace: usaLaPocion,
@@ -316,7 +326,8 @@ export const ACCIONES = {
   },
 };
 
-export const SIN_CUENTA = {
+/* La que no pasa por la partida: guarda lo que se elige en Ajustes. */
+export const SIN_PARTIDA = {
   pref: guardaLasPreferencias,
 };
 

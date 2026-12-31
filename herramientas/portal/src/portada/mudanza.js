@@ -12,10 +12,10 @@
    Los premios y cuándo se cumple cada paso siguen en el módulo de progreso, que toma de aquí los textos.
    Mientras la tarjeta está en pantalla, la criatura que acompaña no abre su globo: antes tapaba el texto de la guía. */
 import { loMirado } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { imagenDe, pintaLosRetratos } from '../mitpet/retrato.js';
 import { avisoDeLaPagina } from '../nucleo/avisos.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
+import { masMitopuntos } from '../nucleo/numeros.js';
 import { cuerpo, PAGINA } from '../nucleo/pagina.js';
 import { da } from '../partida/objetos.js';
 import { guardaLaPartida, mitpetActivo, partida } from '../partida/partida.js';
@@ -35,6 +35,7 @@ export function mudanzaQueToca(guia, pagina, festejados) {
       : null;
   if (guia.oculta) return null;
   const cumplidos = guia.p | 0;
+  if (!cumplidos && MUDANZA.YA_INVITAN.indexOf(pagina) >= 0) return null;
   if ((festejados | 0) < cumplidos)
     return {
       que: 'festejo',
@@ -53,14 +54,17 @@ function mudanzaCara(gesto, lado) {
   return partida.pets.length ? imagenDe('activa', lado, '', ` data-expr="${gesto}"`) : signo('casa');
 }
 
+/* En esta página la mudanza sale con su propia tarjeta, que ya dice el premio: no hace falta otro aviso. */
+export const conSuTarjeta = () => !MUDANZA.SIN_TARJETA.includes(PAGINA);
+
 /* La tarjetita de premio de un paso cumplido, como la pide el módulo de progreso: [icono, título, texto, premio, va primero]. */
-export function mudanzaPremio(indice, premio) {
+export function mudanzaPremio(indice) {
   const paso = MUDANZA.PASOS[indice];
   return [
     mudanzaCara(paso.festejo, 44),
     `La mudanza: paso ${indice + 1} de ${MUDANZA.PASOS.length}`,
     `${paso.titulo}.`,
-    premio,
+    masMitopuntos(MUDANZA.PREMIO),
     1,
   ];
 }
@@ -71,14 +75,15 @@ export function mudanzaRegala(partida) {
 }
 
 /* Termina la mudanza: queda anotada, llega el regalo y devuelve su tarjetita de premio. */
-export function mudanzaTermina(guia, premio) {
+export function mudanzaTermina(guia) {
   guia.mud = 1;
   guia.regalo = mudanzaRegala(partida);
   return [
     mudanzaCara('love', 44),
     '¡Mudanza terminada!',
     `${mitpetActivo() ? mitpetActivo().name : 'Tu Mitpet'} ya vive en Mitopía.${guia.regalo ? ` De regalo llegó ${MUDANZA.REGALOS[guia.regalo].llego}.` : ''}`,
-    premio,
+    masMitopuntos(MUDANZA.PREMIO_FINAL),
+    1,
   ];
 }
 
@@ -103,6 +108,8 @@ export function mudanza() {
       (paso, indice) => `<i class="${indice < cumplidos ? 'hecho' : indice === cumplidos ? 'aqui' : ''}"></i>`,
     ).join('')}</p>`;
   }
+
+  const premio = monto => `<span class="mud-premio">${masMitopuntos(monto)}</span>`;
 
   /* «La mudanza de Grifito · paso 2 de 6». El nombre va aparte porque la tira del celular lo omite para caber. */
   function encabezado(dice) {
@@ -130,10 +137,10 @@ export function mudanza() {
   function festejo(indice, sigue) {
     const paso = MUDANZA.PASOS[indice];
     const siguiente = MUDANZA.PASOS[sigue];
-    return `${retrato(paso.festejo, RETRATO)}<div>${encabezado(`paso ${indice + 1} de ${total} cumplido`)}<h3 class="mud-dice">«${escapa(paso.logro)}»</h3><p>Sigue: <b>${escapa(siguiente.titulo)}</b>. ${escapa(siguiente.cuenta)}</p><p class="fila"><a class="btn chico verde-b" href="${siguiente.pagina}">${escapa(siguiente.boton)}</a></p>${puntos(sigue)}</div>`;
+    return `${retrato(paso.festejo, RETRATO)}<div>${encabezado(`paso ${indice + 1} de ${total} cumplido ${premio(MUDANZA.PREMIO)}`)}<h3 class="mud-dice">«${escapa(paso.logro)}»</h3><p>Sigue: <b>${escapa(siguiente.titulo)}</b>. ${escapa(siguiente.cuenta)}</p><p class="fila"><a class="btn chico verde-b" href="${siguiente.pagina}">${escapa(siguiente.boton)}</a></p>${puntos(sigue)}</div>`;
   }
 
-  /* El final: el regalo y la primera foto. En el Modo foto la tarjeta dice cómo tomarla. */
+  /* El final: el premio del último paso con el de terminar, el regalo y la primera foto. En el Modo foto la tarjeta dice cómo tomarla. */
   function final() {
     const regalo = MUDANZA.REGALOS[guia().regalo];
     const loQueLlego = regalo
@@ -143,7 +150,7 @@ export function mudanza() {
       PAGINA === 'foto'
         ? 'Elige escenario, gesto y pose, y guarda su primera foto.'
         : 'Y tómale su primera foto de recuerdo.';
-    return `${retrato('love', RETRATO)}<div>${encabezado('terminada')}<h3>¡${escapa(nombre())} ya vive en Mitopía!</h3><p class="mud-dice">«${escapa(MUDANZA.PASOS[total - 1].logro)}»</p><p>${loQueLlego}${laFoto}</p><p class="fila">${regalo && PAGINA !== regalo.lugar ? `<a class="btn chico verde-b" href="${regalo.pagina}">${escapa(regalo.boton)}</a>` : ''}${PAGINA === 'foto' ? '' : '<a class="btn chico azul" href="foto.html">Tomar su primera foto</a>'}<button type="button" class="chico gris mud-cierra">Listo</button></p></div>`;
+    return `${retrato('love', RETRATO)}<div>${encabezado(`terminada ${premio(MUDANZA.PREMIO + MUDANZA.PREMIO_FINAL)}`)}<h3>¡${escapa(nombre())} ya vive en Mitopía!</h3><p class="mud-dice">«${escapa(MUDANZA.PASOS[total - 1].logro)}»</p><p>${loQueLlego}${laFoto}</p><p class="fila">${regalo && PAGINA !== regalo.lugar ? `<a class="btn chico verde-b" href="${regalo.pagina}">${escapa(regalo.boton)}</a>` : ''}${PAGINA === 'foto' ? '' : '<a class="btn chico azul" href="foto.html">Tomar su primera foto</a>'}<button type="button" class="chico gris mud-cierra">Listo</button></p></div>`;
   }
 
   /* ---------- en la página ---------- */
@@ -210,7 +217,7 @@ export function mudanza() {
   return {
     /* Al cargar una página, después de la portada. */
     empieza: function () {
-      if (!cuentaId || !partida || !partida.clasico || !busca('#contenido')) return;
+      if (!partida || !partida.clasico || !busca('#contenido')) return;
       const toca = mudanzaQueToca(guia(), PAGINA, loMirado(partida).festejo);
       if (!toca) {
         pintaLosRetratos(); /* los retratos de las tarjetitas de premio, si las hay */

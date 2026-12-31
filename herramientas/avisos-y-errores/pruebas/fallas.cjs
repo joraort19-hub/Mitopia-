@@ -87,7 +87,7 @@ const SE_ABRE_EL_JUEGO = '#applet iframe[style*="visible"]';
 
 /* Cada prueba: qué falla, dónde, cómo se provoca, qué estado debe verse (`estado`), dónde (`en`), cuánto esperar
    (`espera`), si se mira mientras la página carga (`alVuelo`), si es la tarjeta chica (sin «Volver al mapa»), qué salida ofrece en vez
-   de «Volver al mapa» (`salida`), a dónde lleva la página (`lleva`), qué debe verse después de «Reintentar» (`despues`)
+   de «Volver al mapa» (`salida`), qué debe verse después de «Reintentar» (`despues`)
    o una prueba propia en vez de la revisión de la tarjeta (`guion`). */
 const FALLAS = [
   // --- toda la página
@@ -136,10 +136,11 @@ const FALLAS = [
   { nombre: 'va-y-vuelve', que: 'la señal se va y vuelve', ruta: 'mochila.html', guion: vaYVuelve },
   { nombre: 'va-y-vuelve-visita', que: 'la señal se va y vuelve, de visita', ruta: 'juegos.html', visita: true, guion: vaYVuelve },
   { nombre: 'conecta', que: 'la cuenta no está conectada', ruta: 'records.html?hoja=torneo', nube: { ...CON_NUBE, sinSesion: true }, estado: 'cuenta', dice: /contraseña/ },
-  // --- de visita: las páginas que piden cuenta llevan a Entrar y recuerdan a dónde se iba
+  // --- de visita: lo que trata con otras personas dice para qué sirve la cuenta; lo demás se abre igual
   { nombre: 'reglamento-visita', que: 'tus reportes, de visita', ruta: 'ayuda.html?hoja=reglamento', visita: true, estado: 'cuenta', chica: true, dice: /la respuesta de cada reporte/ },
-  ...Object.entries({ jardin: 'jardin.html', torneo: 'records.html?hoja=torneo', tesoros: 'tesoros.html', plaza: 'plaza.html', jugadores: 'plaza.html?hoja=jugadores' }).map(([pagina, ruta]) =>
-    ({ nombre: `${pagina}-visita`, que: 'sin cuenta lleva a Entrar', ruta, visita: true, estado: null, lleva: `entrar.html?volver=${encodeURIComponent(ruta)}` })),
+  { nombre: 'torneo-visita', que: 'el torneo, de visita', ruta: 'records.html?hoja=torneo', visita: true, estado: 'cuenta', dice: /cuenta/ },
+  { nombre: 'jugadores-visita', que: 'los jugadores, de visita', ruta: 'plaza.html?hoja=jugadores', visita: true, estado: 'cuenta', dice: /cuenta/ },
+  ...['jardin.html', 'tesoros.html', 'plaza.html', 'mochila.html'].map((ruta) => ({ nombre: `${ruta.slice(0, -5)}-visita`, que: 'se abre sin cuenta', ruta, visita: true, estado: null })),
 ];
 
 /** Lo que se ve de la tarjeta y lo que le falta. Corre en la página. */
@@ -194,7 +195,7 @@ async function prueba(navegador, falla, pantalla) {
       await pagina.waitForSelector(`.te-${falla.estado}`, { state: 'visible', timeout: 12000 }).catch(() => { /* lo dice la revisión */ });
     }
     await despejaElRincon(pagina);
-    if (falla.lleva && !pagina.url().endsWith(falla.lleva)) males.push(`quedó en ${pagina.url()}`);
+    if (falla.visita && !pagina.url().endsWith(ruta)) males.push(`quedó en ${pagina.url()}`);
     males.push(...await pagina.evaluate(`(${revisaLaTarjeta})(${JSON.stringify({ ...falla, dice: falla.dice && falla.dice.source })})`));
     const carpeta = E.argumento('--capturas');
     if (carpeta) await pagina.waitForTimeout(400);          // que el rincón termine de acomodarse tras deslizar

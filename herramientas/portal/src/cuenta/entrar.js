@@ -9,12 +9,50 @@ import {
   huellaDeLaClave,
   LLAVE_DE_CUENTAS,
 } from './cuentas.js';
-import { cuentaId, esperaALaNube, nombreDeCuenta } from './sesion.js';
+import { cierraLaCuenta, esperaALaNube, nombreDeCuenta, tieneCuenta } from './sesion.js';
+import { llevaLaVisitaA, mitpetsDeLaVisita } from './visita.js';
 import { almacen, almacenDePestana } from '../nucleo/almacen.js';
 import { marcaElAviso } from '../nucleo/direccion.js';
 import { busca, escapa, llena, todos } from '../nucleo/dom.js';
 import { consulta } from '../nucleo/pagina.js';
 import TEXTOS_LEGALES from '../tablas/textos-legales.js';
+
+const PARA_SABER_SI_ESTA_LIBRE = 4000; /* lo que se espera al servidor; sin respuesta, la cuenta se crea igual */
+
+/* Si alguien más ya se llama así en el Mundo en línea, mejor saberlo antes de crear la cuenta. */
+function elNombreEstaLibre(nombre) {
+  const pregunta = esperaALaNube().then(nube =>
+    nube && nube.activo ? nube.consulta('nombre_libre', { p_nick: nombre }) : true,
+  );
+  const seTarda = new Promise(listo => setTimeout(() => listo(true), PARA_SABER_SI_ESTA_LIBRE));
+  return Promise.race([pregunta, seTarda])
+    .then(libre => libre !== false)
+    .catch(() => true);
+}
+
+/* Crea la cuenta en este dispositivo, con lo que ya llevaba la visita, y abre su sesión. Contesta si se pudo guardar. */
+function creaLaCuenta(nick, clave) {
+  const uid = `L${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+  const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  const deAntes = cuentas();
+  const nueva = {
+    uid,
+    nick,
+    salt,
+    hash: huellaDeLaClave(uid, clave, salt),
+    creado: Date.now(),
+    terminos: TEXTOS_LEGALES.desde,
+  };
+  if (!almacen.set(LLAVE_DE_CUENTAS, { ...deAntes, [uid]: nueva })) return false;
+  if (!llevaLaVisitaA(uid)) {
+    almacen.set(LLAVE_DE_CUENTAS, deAntes);
+    return false;
+  }
+  cierraLaCuenta(null); /* la visita ya se mudó: esta página no vuelve a guardarla */
+  almacenDePestana.del('mitopia_adm');
+  localStorage.setItem('mitopia_sesion', uid);
+  return true;
+}
 
 export function pintaEntrar() {
   let volver = consulta.get('volver') || 'index.html';
@@ -33,19 +71,30 @@ export function pintaEntrar() {
       elemento.disabled = texto;
     });
   }
-  if (cuentaId) {
+  const [esperando] = mitpetsDeLaVisita();
+  if (tieneCuenta()) {
     llena(
       '#entrar-dyn',
       `<div class="aviso">Ya entraste como <b>${escapa(nombreDeCuenta)}</b>. <a href="${escapa(volver)}">Continuar</a> o <a href="ajustes.html?accion=salir">cerrar sesión</a>.</div>`,
     );
+  } else if (esperando) {
+    llena(
+      '#entrar-dyn',
+      `<div class="verde"><b>${escapa(esperando.name)} se va contigo.</b> Al crear tu cuenta se guarda todo lo que llevas: tus Mitpets, tus Mitopuntos y tus objetos.</div>`,
+    );
+  }
+  /* en un dispositivo sin cuentas, lo primero es crear la suya */
+  const cajaDeCrear = busca('#form-crear') && busca('#form-crear').closest('.caja');
+  if (cajaDeCrear && !Object.keys(cuentas()).length) {
+    cajaDeCrear.parentNode.prepend(cajaDeCrear);
   }
   const formEntrar = busca('#form-entrar');
   if (formEntrar) {
     formEntrar.addEventListener('submit', evento => {
       evento.preventDefault();
-      const texto = formEntrar.nick.value.trim();
-      const valor = formEntrar.clave.value;
-      const checked = formEntrar.mantener.checked;
+      const texto = formEntrar.elements.nick.value.trim();
+      const valor = formEntrar.elements.clave.value;
+      const checked = formEntrar.elements.mantener.checked;
       volverA('#msg-entrar', 'Revisando…');
       falla(formEntrar, true);
       setTimeout(() => {
@@ -58,7 +107,7 @@ export function pintaEntrar() {
               n: 0,
               until: 0,
             };
-            formEntrar.clave.value = '';
+            formEntrar.elements.clave.value = '';
             if (admLock.until > Date.now()) {
               return volverA('#msg-entrar', 'Demasiados intentos. Espera 5 minutos.');
             }
@@ -131,7 +180,7 @@ export function pintaEntrar() {
               n: datos.n + 1,
               until: datos.n + 1 >= 5 ? Date.now() + 300000 : 0,
             });
-            formEntrar.clave.value = '';
+            formEntrar.elements.clave.value = '';
             return volverA('#msg-entrar', 'Nombre o contraseña incorrectos.');
           }
           almacen.del(candado);
@@ -158,9 +207,9 @@ export function pintaEntrar() {
   if (formCrear) {
     formCrear.addEventListener('submit', evento => {
       evento.preventDefault();
-      const texto = formCrear.nick.value.trim();
-      const valor = formCrear.clave.value;
-      const repetida = formCrear.clave2.value;
+      const texto = formCrear.elements.nick.value.trim();
+      const valor = formCrear.elements.clave.value;
+      const repetida = formCrear.elements.clave2.value;
       if (!esNombreValido(texto)) {
         return volverA(
           '#msg-crear',
@@ -181,39 +230,29 @@ export function pintaEntrar() {
       if (valor !== repetida) {
         return volverA('#msg-crear', 'Las contraseñas no coinciden.');
       }
-      if (!formCrear.reglas.checked) {
+      if (!formCrear.elements.reglas.checked) {
         return volverA('#msg-crear', 'Marca la casilla de las reglas para continuar.');
       }
-      if (formCrear.permiso && !formCrear.permiso.checked) {
+      if (formCrear.elements.permiso && !formCrear.elements.permiso.checked) {
         return volverA('#msg-crear', 'Marca la casilla del permiso y los Términos para continuar.');
       }
       volverA('#msg-crear', 'Creando tu cuenta…');
       falla(formCrear, true);
-      setTimeout(() => {
-        try {
-          const nuevaCuenta = `L${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
-          const suma = Math.random().toString(36).slice(2) + Date.now().toString(36);
-          const lasCuentas = cuentas();
-          lasCuentas[nuevaCuenta] = {
-            uid: nuevaCuenta,
-            nick: texto,
-            salt: suma,
-            hash: huellaDeLaClave(nuevaCuenta, valor, suma),
-            creado: Date.now(),
-            terminos: TEXTOS_LEGALES.desde,
-          };
-          if (!almacen.set(LLAVE_DE_CUENTAS, lasCuentas)) {
-            return volverA('#msg-crear', 'No se pudo guardar la cuenta: el almacenamiento está lleno.');
-          }
-          almacenDePestana.del('mitopia_adm');
-          localStorage.setItem('mitopia_sesion', nuevaCuenta);
-          formCrear.clave.value = formCrear.clave2.value = '';
-          marcaElAviso();
-          location.href = `adoptar.html?aviso=${encodeURIComponent(`¡Cuenta creada! Te damos la bienvenida a Mitopía, ${texto}. Adopta tu primer Mitpet.`)}`;
-        } finally {
-          falla(formCrear, false);
+      elNombreEstaLibre(texto).then(libre => {
+        falla(formCrear, false);
+        if (!libre) {
+          return volverA('#msg-crear', 'Alguien más ya se llama así en Mitopía. Prueba con otro nombre.');
         }
-      }, 40);
+        if (!creaLaCuenta(texto, valor)) {
+          return volverA('#msg-crear', 'No se pudo guardar la cuenta: el almacenamiento está lleno.');
+        }
+        formCrear.elements.clave.value = formCrear.elements.clave2.value = '';
+        marcaElAviso();
+        const [pagina, dice] = esperando
+          ? [volver, `¡Listo, ${texto}! Tu cuenta ya guarda a ${esperando.name}. Mañana te espera.`]
+          : ['adoptar.html', `¡Cuenta creada! Te damos la bienvenida a Mitopía, ${texto}. Adopta tu primer Mitpet.`];
+        location.href = `${pagina}${pagina.includes('?') ? '&' : '?'}aviso=${encodeURIComponent(dice)}`;
+      });
     });
   }
 }

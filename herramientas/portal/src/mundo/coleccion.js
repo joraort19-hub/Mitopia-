@@ -1,13 +1,12 @@
 /* La portada del Álbum: la Gran Colección con sus premios, las demás colecciones y los títulos que se ganan. */
 import { cuantosAvatares } from '../cuenta/avatares.js';
 import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { titulosDeLaCopa } from '../copa/regalos.js';
 import { capitulosResueltos } from './misterio.js';
 import { mundoVivo } from './vivo.js';
 import { fichasDeAvance } from '../nucleo/avances.js';
 import { estampa } from '../nucleo/dibujos.js';
-import { barraDeAvance, busca, caja, escapa, pideCuenta } from '../nucleo/dom.js';
+import { barraDeAvance, busca, caja, escapa } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { clavesDeTierras, cuantasTierras, DATOS, PAGINA, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
@@ -200,10 +199,6 @@ function estatua(porCiento) {
 export function pintaAlbum() {
   const hueco = busca('#album-dyn');
   if (!hueco) return;
-  if (!cuentaId) {
-    pideCuenta(hueco, 'tu Álbum');
-    return;
-  }
   const mundo = mundoVivo();
   let intentos = 0;
   function premio([pide, nivel, monto], indice) {
@@ -225,7 +220,7 @@ ${caja('Tu estatua en la Plaza', 'feliz')}${conEstatua ? `${estatua(porCiento)}<
 }
 
 export function estatuaEnLaPlaza() {
-  if (PAGINA !== 'plaza' || !cuentaId) {
+  if (PAGINA !== 'plaza') {
     return;
   }
   const mundo = mundoVivo();

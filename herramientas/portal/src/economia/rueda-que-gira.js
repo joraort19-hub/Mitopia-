@@ -1,5 +1,4 @@
 /* La Rueda del Gran Árbol gira sin salir de la página y el premio sale en una ventana. */
-import { cuentaId } from '../cuenta/sesion.js';
 import { premiosDeLaRueda, quedanVueltas, VUELTAS_AL_DIA } from './rueda.js';
 import { enPalabras, tieneSesion } from '../enlinea/nube.js';
 import { pideUnaVuelta, yaNoQuedan } from '../enlinea/rueda.js';
@@ -38,9 +37,6 @@ let girando = false;
 function pintaLasMonedas() {
   todos('a.pildora[href="banco.html"]').forEach(elemento => {
     elemento.innerHTML = `<span class="moneda"></span>${miles(partida.coins)}`;
-  });
-  todos('.barra-piel a[href="banco.html"] b').forEach(elemento => {
-    elemento.textContent = `${miles(partida.coins)} MP`;
   });
 }
 
@@ -152,7 +148,7 @@ export function giraSiLoPidio(consulta) {
 
 export function escuchaElBoton() {
   const ruedaDyn = busca('#rueda-dyn');
-  if (!ruedaDyn || !cuentaId) return;
+  if (!ruedaDyn) return;
   ruedaDyn.addEventListener('click', evento => {
     if (!evento.target.closest(`a[href="${GIRAR}"]`)) return;
     evento.preventDefault();

@@ -1,4 +1,6 @@
 /* Qué pinta cada página (por el `data-pagina` de su <body>, en orden) y lo que se pone en todas. */
+import { ponLaPrueba } from './cuenta/prueba.js';
+import { ofreceALosDeLaVisita, ofreceGuardarlo } from './cuenta/visita.js';
 import { laCampana } from './copa/en-el-mundo.js';
 import { pintaEntrar } from './cuenta/entrar.js';
 import { pintaAvatares } from './cuenta/avatares.js';
@@ -110,8 +112,8 @@ import { animaElSorbo, ponLaTiraDePociones } from './pociones/tira.js';
 import { ponElRetratoDeFamilia } from './viajeros/retrato-de-familia.js';
 
 export const PAGINAS = {
-  portada: [pintaPortada],
-  criaturas: [pintaCriaturas, ponElRetratoDeFamilia],
+  portada: [pintaPortada, ofreceGuardarlo, ofreceALosDeLaVisita],
+  criaturas: [pintaCriaturas, ponElRetratoDeFamilia, ofreceALosDeLaVisita],
   adoptar: [pintaAdoptar],
   mochila: [pintaMochila, pintaLaMochilaConFiltros],
   fuente: [pintaPiscina, pintaElAguaDeLaPiscina],
@@ -149,7 +151,7 @@ export const PAGINAS = {
   privacidad: [ponTusConteos],
   entrar: [pintaEntrar],
   mando: [pintaMando, pintaElResumenDelMando, pintaLasVitales, pintaLaRespuestaAlToque],
-  criatura: [pintaCriatura, pintaLaVidaDelMitpet, ponLosTrucos, ponLaConvivencia, pintaElVinculo],
+  criatura: [pintaCriatura, pintaLaVidaDelMitpet, ponLosTrucos, ponLaConvivencia, pintaElVinculo, ofreceGuardarlo],
   donaciones: [pintaDonaciones],
   buscar: [pintaBuscar],
   pasaporte: [pintaPasaporte, ponRecuerdosEnElPasaporte, ponLaCredencial, ponInsigniasEnElPasaporte],
@@ -210,4 +212,5 @@ export const EN_TODAS = [
   animaElSorbo,
   conectaElMundo,
   esperaLosSucesos,
+  ponLaPrueba,
 ];

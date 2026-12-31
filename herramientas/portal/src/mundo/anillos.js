@@ -1,7 +1,6 @@
 /* Los Anillos del Gran Árbol: lo que hace falta en todas las páginas y la puerta de la carpeta anillos/ del sitio. */
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { ponLaBarraAlDia } from '../marco/barra.js';
 import { estampa } from '../nucleo/dibujos.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
@@ -16,7 +15,7 @@ import DE_LOS_ANILLOS from '../tablas/anillos.js';
 
 /** Lo que se cuenta en esta tierra, para «Hoy por aquí». La tarjeta aparta su lugar; quién habla llega después, de anillos/corrillo.js. */
 export function tarjetaDelCorrillo(mapa) {
-  if (!cuentaId || mapa === 'central') return null;
+  if (mapa === 'central') return null;
   return {
     cual: 'corrillo',
     dibujo: estampa('viajeros/rulito', 96),
@@ -28,8 +27,8 @@ export function tarjetaDelCorrillo(mapa) {
 
 /** La hoja que sube por el río del Centro, hasta que se resuelve el primer capítulo del gran misterio. */
 export function tarjetaDeLaHoja(mapa) {
-  const { resueltos = {} } = (cuentaId && partida.clasico.anillos) || {};
-  if (!cuentaId || mapa !== 'isla' || resueltos[DE_LOS_ANILLOS.primero]) return null;
+  const { resueltos = {} } = partida.clasico.anillos || {};
+  if (mapa !== 'isla' || resueltos[DE_LOS_ANILLOS.primero]) return null;
   return {
     cual: 'hoja',
     dibujo: estampa('duelo/hoja', 96),
@@ -61,7 +60,7 @@ export function anillos() {
       const elemento = apartaLaFranja(TIERRA);
       if (elemento) lista.push(['franja', { elemento, tierra: TIERRA }]);
     }
-    if (cuentaId && partida) {
+    if (partida) {
       if (TIERRA) lista.push(['corrillo', { tierra: TIERRA, tarjeta: busca('.por-aqui [data-cual="corrillo"]') }]);
       if (DE_LOS_ANILLOS.conHuella.includes(lugarDeHoy())) lista.push(['huella', lugarDeHoy()]);
       if (DE_LOS_ANILLOS.delRegreso.includes(PAGINA)) lista.push(['regreso']);
@@ -85,9 +84,8 @@ export function anillos() {
   /* La puerta: lo único del portal que ven los módulos de anillos/. */
   function puerta() {
     return {
-      /* La partida, o null si se entró sin cuenta: casi todo se puede leer así. */
       partida: function () {
-        return cuentaId ? partida : null;
+        return partida;
       },
       guarda: function () {
         return guardaLaPartida();

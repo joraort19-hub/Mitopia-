@@ -1,5 +1,4 @@
 /* La portada del Cuaderno de misterios: la Trenza, que es el hilo principal, y lo que llevas de los demás misterios. */
-import { cuentaId } from '../cuenta/sesion.js';
 import { cuantosHallazgos } from '../mundo/hallazgos.js';
 import { capitulosResueltos, CAPITULOS } from '../mundo/misterio.js';
 import { cabosDeHoy, CUANTOS_NUDOS, elNudoQueSigue, nudosApretados } from '../mundo/trenza.js';
@@ -15,9 +14,9 @@ const cuantos = tabla => Object.keys(tabla || {}).length;
 
 /* Lo que sigue de la Trenza: el nudo más viejo que falta por apretar o, con todos, la noticia. */
 function laTrenza() {
-  const van = cuentaId ? nudosApretados() : 0;
+  const van = nudosApretados();
   const sigue = elNudoQueSigue();
-  const cabos = cuentaId ? cabosDeHoy() : 0;
+  const cabos = cabosDeHoy();
   const dice = sigue
     ? `<h3>Sigue: ${escapa(sigue.titulo)}</h3><p>${escapa(sigue.gancho)}</p><p><a class="btn verde-b" href="cuaderno.html?hoja=trenza#${sigue.id}">Oír qué pasó</a> <a class="btn" href="cuaderno.html?hoja=trenza#hoy">Cabos de hoy: ${cabos} de 3</a></p>`
     : '<h3>La Trenza está firme</h3><p>Apretaste todos los nudos. Los cabos sueltos siguen llegando cada día.</p><p><a class="btn" href="cuaderno.html?hoja=trenza#hoy">Ver los cabos de hoy</a></p>';
@@ -26,13 +25,13 @@ function laTrenza() {
 
 /* Los demás misterios. Sin cuenta se ven igual, en cero: así se sabe qué hay. */
 function losDemas() {
-  const avance = cuentaId ? partida.clasico : {};
-  const florecio = cuentaId && mundoVivo().mis.fin ? 1 : 0;
+  const avance = partida.clasico;
+  const florecio = mundoVivo().mis.fin ? 1 : 0;
   return [
     {
       nombre: 'El misterio del Gran Árbol',
       icono: 'arbol',
-      van: cuentaId ? capitulosResueltos() + florecio : 0,
+      van: capitulosResueltos() + florecio,
       total: CAPITULOS.length + 1,
       pagina: 'cuaderno.html?hoja=misterio',
       dice: 'Una semilla dorada se perdió. Júntala con las pistas de los mapas.',
@@ -74,8 +73,5 @@ function losDemas() {
 export function pintaCuaderno() {
   const hueco = busca('#cuaderno-dyn');
   if (!hueco) return;
-  const entrada = cuentaId
-    ? ''
-    : '<p class="centro">El primer nudo de la Trenza se puede leer sin cuenta. Para que el Cuaderno recuerde lo que averiguas, <a href="entrar.html">crea la tuya</a>: es gratis.</p>';
-  hueco.innerHTML = `${entrada}${laTrenza()}<h2 class="centro">Lo demás que has averiguado</h2>${fichasDeAvance(losDemas())}`;
+  hueco.innerHTML = `${laTrenza()}<h2 class="centro">Lo demás que has averiguado</h2>${fichasDeAvance(losDemas())}`;
 }

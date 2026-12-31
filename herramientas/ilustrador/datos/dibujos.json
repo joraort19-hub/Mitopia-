@@ -1,5 +1,5 @@
 {
-  "emblema": {"original": "Emblema-del-Duelo.png", "va_a": "img/duelo/emblema.webp", "lado": 512, "cuadro": true},
+  "emblema": {"original": "Emblema-del-Duelo.png", "va_a": "img/duelo/emblema.webp", "lado": 280, "cuadro": true},
   "copa-raiz": {"original": "Copa-de-la-Raiz.png", "va_a": "img/duelo/copa-raiz.webp", "lado": 512, "cuadro": true},
   "copa-rama": {"original": "Copa-de-la-Rama.png", "va_a": "img/duelo/copa-rama.webp", "lado": 512, "cuadro": true},
   "copa-estrella": {"original": "Copa-de-la-Estrella.png", "va_a": "img/duelo/copa-estrella.webp", "lado": 512, "cuadro": true},

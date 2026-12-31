@@ -105,7 +105,7 @@ async def jrov_lee_y_recoge(e: Escenario, jrov: Dispositivo, luna: Dispositivo) 
 
 async def recorrido(e: Escenario) -> None:
     luna, visita = await e.aparato(1280, 850), await e.aparato(390, 844, celular=True)
-    await e.nube.crea_la_cuenta(luna, 'Luna', 'pelusi', 'Mishi')
+    await e.nube.crea_la_cuenta(luna, 'Luna', 'pipin', 'Mishi')
     jrov = await e.entra_jrov()
     await jrov_publica(e, jrov)
     await se_lee(e, luna, visita)

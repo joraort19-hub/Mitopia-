@@ -1,6 +1,5 @@
 /* El jardín: un claro al pie del Gran Árbol donde siembras, cosechas y ponen a trabajar sus piezas. */
 import { escribeEnElDiario } from '../cuenta/diario.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { busca } from '../nucleo/dom.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
 import { DATOS } from '../nucleo/pagina.js';
@@ -179,10 +178,6 @@ function fichaDePieza(pieza) {
 export function pintaJardin() {
   const lugar = busca('#jardin-dyn');
   if (!lugar) return;
-  if (!cuentaId) {
-    MITOPIA_ESTADO.faltaCuenta(lugar, 'cuidar tu jardín');
-    return;
-  }
   const plantas = Array.from({ length: cuantasMacetas() }, (_, cual) => (partida.clasico.jardin || [])[cual] || null);
   const mias = PIEZAS.filter(tengoLaPieza);
   const faltan = PIEZAS.length - mias.length;

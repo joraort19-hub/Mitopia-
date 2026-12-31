@@ -9,7 +9,7 @@ html[data-piel=globos]{
  --t-barra:#5a3a22;--t-barra-fondo:linear-gradient(#fdf3e4,#f6dfc2);--t-pie:#5a3a22;--t-pie-fondo:linear-gradient(#f6dfc2,#e9c79d);--t-abajo1:#27486b;--t-tubo:#d8e4ee;
  --t-precio:#5a3a22;--t-precio-aire:12px 30px 12px 26px;--t-aviso:#4a3550;--t-aviso-aire:26px 40px 26px 64px;
  --t-tarjeta-forma:1634/2203;--t-tarjeta:#7a4526;--t-tarjeta-tinta:#3d3050;--t-tarjeta-lado:20%;--t-tarjeta-nombre:12.5% 25% 78%;--t-tarjeta-retrato:23% 24% 42%;--t-tarjeta-barras:60%;--t-tarjeta-botones:101% 2% -11%;--t-chicos:#6a3d1c;--t-chicos-fondo:linear-gradient(#fffaf0,#f6dfc2);
- --t-logo:#b8483f;--t-logo-brillo:0 2px 0 #fff;--t-logo-forma:1013/658;--t-logo-ancho:25%;--t-logo-aire:.208;--t-logo-donde:0 10%;--t-logo-ancho-celular:27%;--t-logo-donde-celular:-10% -4%}
+ --t-logo:#b8483f;--t-logo-brillo:0 2px 0 #fff;--t-logo-forma:1013/658;--t-logo-aire:.208;--t-logo-donde:0 10%;}
 html.noche[data-piel=globos]{--t-enlace:#ffd0a6;--t-papel:#1e2846;--t-hoja:#283457;--t-suave:#32406a;--t-titulo:#ffe0c2;--t-acento:#ffb0a6}
 html.piezas:not(.contraste)[data-piel=globos] #lateral .pl-activa:not(.pl-vacia){margin-bottom:38px}
 html.piezas:not(.contraste)[data-piel=globos] #lateral .pl-activa:not(.pl-vacia) .pl-b{border:2px solid var(--t-orilla2)}

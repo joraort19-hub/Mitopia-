@@ -1,5 +1,4 @@
 /* El álbum de estampas de las tierras. */
-import { cuentaId } from '../cuenta/sesion.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { conLugar, paginaDeTierra, TIERRAS, vistaDeTierra } from '../nucleo/pagina.js';
 import { partida } from '../partida/partida.js';
@@ -7,10 +6,6 @@ import { partida } from '../partida/partida.js';
 export function pintaEstampas() {
   const estampasDyn = busca('#estampas-dyn');
   if (estampasDyn) {
-    if (!cuentaId) {
-      MITOPIA_ESTADO.faltaCuenta(estampasDyn, 'ver tus estampas');
-      return;
-    }
     const estampas = partida.clasico.estampas || {};
     const claves = Object.keys(TIERRAS);
     let cuenta = 0;

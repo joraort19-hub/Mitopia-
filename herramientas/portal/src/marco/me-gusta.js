@@ -1,6 +1,4 @@
 /* Los «me gusta» de las noticias. */
-import { cuentaId } from '../cuenta/sesion.js';
-import { avisoDeLaPagina } from '../nucleo/avisos.js';
 import { marcaElPase } from '../nucleo/direccion.js';
 import { busca, todos } from '../nucleo/dom.js';
 import { azarDe } from '../nucleo/numeros.js';
@@ -19,14 +17,10 @@ export function daMeGusta(datos) {
 export function meGustas() {
   todos('.meg[data-post]').forEach(boton => {
     const { post } = boton.dataset;
-    const leGusta = cuentaId && partida.clasico.megusta[post];
+    const leGusta = partida.clasico.megusta[post];
     busca('span', boton).textContent = 2 + Math.floor(azarDe(`mg${post}`)() * 8) + (leGusta ? 1 : 0);
     boton.classList.toggle('si', !!leGusta);
     boton.addEventListener('click', () => {
-      if (!cuentaId) {
-        avisoDeLaPagina('Entra con tu cuenta para dar «me gusta».', true);
-        return;
-      }
       marcaElPase(location.pathname, 'megusta');
       location.href = enEstaPagina(`accion=megusta&post=${encodeURIComponent(post)}`);
     });

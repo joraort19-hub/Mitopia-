@@ -33,7 +33,7 @@ async def cabe(aparato: Dispositivo, donde: str) -> None:
 async def recorrido(e: Escenario) -> None:
     luna, sol = await e.aparato(1280, 850), await e.aparato(390, 844, celular=True)
     await e.nube.crea_la_cuenta(luna, 'Luna', 'pompon', 'Copo')
-    await e.nube.crea_la_cuenta(sol, 'Sol', 'rulito', 'Trueno')
+    await e.nube.crea_la_cuenta(sol, 'Sol', 'chispita', 'Trueno')
     await luna.pagina.evaluate(CONOCE, ['r-azulin'])
     await sol.pagina.evaluate(CONOCE, LAS_DE_SOL)
     e.nube.sql("update perfiles set creado = now() - interval '30 days', nivel = 9 returning nick")

@@ -78,7 +78,7 @@ export function pintaTiendas() {
             })
             .join('')}</table>`
         : '<p>Nadie ha abierto una tienda todavía.</p>'
-    }${cuentaId && !partida.tienda ? '<p><a class="btn verde-b" href="tienda.html?hoja=editar">Abrir mi tienda</a></p>' : ''}</div></div>`;
+    }${!partida.tienda ? '<p><a class="btn verde-b" href="tienda.html?hoja=editar">Abrir mi tienda</a></p>' : ''}</div></div>`;
     tiendasDyn.innerHTML = html;
   }
 }
@@ -160,7 +160,7 @@ function encargoDeHoy(clave) {
 export function pintaElEncargo() {
   const suEncargo = encargoDeHoy(PAGINA);
   const encargo = busca('#encargo');
-  if (!!suEncargo && !!encargo && !!cuentaId) {
+  if (!!suEncargo && !!encargo) {
     const avance = partida.clasico;
     const entregado = (avance.encargos || {})[suEncargo.k];
     const elemento = busca('.interior .dice b');

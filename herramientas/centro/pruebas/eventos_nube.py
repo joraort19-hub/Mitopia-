@@ -89,7 +89,7 @@ async def destacados(e: Escenario, jrov: Dispositivo, luna: Dispositivo, visita:
 
 async def recorrido(e: Escenario) -> None:
     luna, visita = await e.aparato(1280, 850), await e.aparato(390, 844, celular=True)
-    await e.nube.crea_la_cuenta(luna, 'Luna', 'pelusi', 'Mishi')
+    await e.nube.crea_la_cuenta(luna, 'Luna', 'pipin', 'Mishi')
     jrov = await e.entra_jrov()
     await calendario(e, jrov, luna)
     await destacados(e, jrov, luna, visita)

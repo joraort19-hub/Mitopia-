@@ -1,5 +1,4 @@
 /* El cielo de Mitopía: una constelación por especie y siete figuras que no son de ninguna. */
-import { cuentaId } from '../cuenta/sesion.js';
 import { especiesConocidas } from '../mitpet/especies.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { azarDe } from '../nucleo/numeros.js';
@@ -46,10 +45,6 @@ function lasSueltas(encendidas) {
 export function pintaCielo() {
   const cieloDyn = busca('#cielo-dyn');
   if (!cieloDyn) {
-    return;
-  }
-  if (!cuentaId) {
-    MITOPIA_ESTADO.faltaCuenta(cieloDyn, 'ver tu cielo');
     return;
   }
   const conocidas = especiesConocidas();

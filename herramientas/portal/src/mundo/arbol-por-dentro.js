@@ -1,6 +1,5 @@
 /* El Gran Árbol por dentro: de la rama que pintó JROV cuelgan tus farolitos y tus listones de deseos. */
 import { clasico } from '../cuenta/diario.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { busca } from '../nucleo/dom.js';
 import { frutosDelArbol } from './isla.js';
 
@@ -30,7 +29,7 @@ const en = ([x, y]) => `left:${x}%;top:${y}%`;
 
 export function cuelgaLoTuyo() {
   const lienzo = busca('.arbol-m .lienzo');
-  if (!lienzo || !cuentaId) {
+  if (!lienzo) {
     return;
   }
   const farolitos = FAROLITOS.slice(0, frutosDelArbol()).map(lugar => `<i class="farolito" style="${en(lugar)}"></i>`);

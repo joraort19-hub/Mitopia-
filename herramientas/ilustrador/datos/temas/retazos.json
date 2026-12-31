@@ -5,7 +5,6 @@
   "noche": "mas ilustraciones/Gemini_Generated_Image_e58390e7626e2366.jpeg",
   "textura": "mas ilustraciones/Gemini_Generated_Image_913396c984d9d327_1.jpeg",
   "logo": "mas ilustraciones/Gemini_Generated_Image_913396c984d9d327.png",
-  "logo-de-celular": "mas ilustraciones/Gemini_Generated_Image_913396c984d9d327_1.png",
   "marco-grande": "mas ilustraciones/Gemini_Generated_Image_913396c984d9d327_2.png",
   "marco-chico": "mas ilustraciones/Gemini_Generated_Image_913396c984d9d327_3.png",
   "tarjeta": "mas ilustraciones/Gemini_Generated_Image_913396c984d9d327_4.png",
@@ -44,7 +43,6 @@
   "tarjeta": {"hoja": "tarjeta", "caja": [66, 89, 1532, 2316], "alto": 366},
   "liston": {"hoja": "letreros", "caja": [1413, 419, 1130, 234], "alto": 110},
   "logo": {"hoja": "logo", "caja": [72, 284, 2544, 925], "alto": 260},
-  "logo-de-celular": {"hoja": "logo-de-celular", "caja": [143, 237, 2400, 1039], "alto": 150},
   "casita": {"hoja": "casita", "caja": [87, 176, 1880, 1704], "alto": 190},
   "puesto": {"hoja": "puesto", "caja": [216, 211, 1648, 1674], "alto": 190}
  },

@@ -12,6 +12,7 @@ import { PARTES } from '../src/partida/almacen.js';
 const SITIO = new URL('../../../', import.meta.url);
 export const LUGAR = 'https://mitopia.test/';
 const CUENTA = 'cuenta-de-prueba';
+export const VISITA = 'visita'; /* la clave de quien juega sin cuenta */
 
 export const delSitio = archivo => readFileSync(new URL(archivo, SITIO), 'utf8');
 export const archivosDelSitio = () => readdirSync(SITIO).filter(archivo => archivo.endsWith('.html'));
@@ -25,6 +26,16 @@ const lasTablas = () =>
 
 /** Deja correr las promesas pendientes. */
 export const unMomento = () => new Promise(listo => setTimeout(listo, 0));
+
+/** Lo que tarda un instante en salir, como un aviso del rincón: espera hasta que esté y lo entrega. */
+export async function cuandoHaya(documento, selector) {
+  const ESPERA = 4000;
+  for (const desde = Date.now(); Date.now() - desde < ESPERA; await new Promise(listo => setTimeout(listo, 20))) {
+    const elemento = documento.querySelector(selector);
+    if (elemento) return elemento;
+  }
+  throw new Error(`no salió ${selector}`);
+}
 
 /** Lo que jsdom no trae y las páginas dan por hecho. */
 function completa(ventana) {
@@ -65,14 +76,14 @@ export function ponLaPagina({ html = '<!doctype html><body data-pagina="portada"
 
 let elPortal;
 
-/** `partida` es lo que tiene guardado quien juega (sin ella, es una visita); `cuenta`, lo que dice su cuenta además del
-    nombre; `noLlegan`, qué archivos se pierden; `vieneDe`, la página donde se tocó el enlace; `fecha`, qué día es ahí
-    («2026-11-01», al mediodía; si no se dice, hoy).
+/** `partida` es lo que tiene guardado quien juega con su cuenta; sin ella es una visita, y `visita` es lo que lleva guardado
+    en este dispositivo (nada, si apenas llega). `cuenta`: lo que dice su cuenta además del nombre; `noLlegan`, qué archivos se
+    pierden; `vieneDe`, la página donde se tocó el enlace; `fecha`, qué día es ahí («2026-11-01», al mediodía; si no, hoy).
     La página se cierra al acabar la prueba `t`, le haya ido como le haya ido. */
 export async function abreUnaPagina(
   t,
   archivo,
-  { partida = null, cuenta = {}, noLlegan = () => false, vieneDe, fecha } = {},
+  { partida = null, visita = null, cuenta = {}, noLlegan = () => false, vieneDe, fecha } = {},
 ) {
   elPortal ||= arma();
   const portal = await elPortal;
@@ -105,13 +116,13 @@ export async function abreUnaPagina(
     beforeParse(ventana) {
       completa(ventana);
       if (fecha) ponLaFecha(ventana, fecha);
+      const guarda = (quien, suya) =>
+        ventana.localStorage.setItem(`mitopia_v1:${quien}`, JSON.stringify({ v: 1, eco: 100, coins: 20000, ...suya }));
+      if (visita) guarda(VISITA, visita);
       if (!partida) return;
       ventana.localStorage.setItem('mitopia_cuentas', JSON.stringify({ [CUENTA]: { nick: 'Prueba', ...cuenta } }));
       ventana.localStorage.setItem('mitopia_sesion', CUENTA);
-      ventana.localStorage.setItem(
-        `mitopia_v1:${CUENTA}`,
-        JSON.stringify({ v: 1, eco: 100, coins: 20000, ...partida }),
-      );
+      guarda(CUENTA, partida);
     },
   });
   t.after(() => ventana.close());
@@ -133,9 +144,9 @@ function ponLaFecha(ventana, fecha) {
   };
 }
 
-/** La partida como quedó guardada en esa página, con todas sus partes. */
-export function laPartidaGuardada({ localStorage }) {
-  const parte = cual => JSON.parse(localStorage.getItem(`mitopia_v1:${CUENTA}${cual}`) || '{}');
+/** La partida de `quien` como quedó guardada en esa página, con todas sus partes. */
+export function laPartidaGuardada({ localStorage }, quien = CUENTA) {
+  const parte = cual => JSON.parse(localStorage.getItem(`mitopia_v1:${quien}${cual}`) || '{}');
   return Object.assign(parte(''), ...Object.keys(PARTES).map(cual => parte(`:${cual}`)));
 }
 

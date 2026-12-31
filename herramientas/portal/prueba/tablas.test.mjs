@@ -6,9 +6,9 @@ import { archivosDelSitio, delSitio, ponLaPagina } from './navegador.mjs';
 import { vistasDelSitio } from '../vistas.mjs';
 
 ponLaPagina();
-const { ACCIONES, DE_MANDO, SIN_CUENTA } = await import('../src/acciones.js');
+const { ACCIONES, DE_MANDO, SIN_PARTIDA } = await import('../src/acciones.js');
 const { EN_TODAS, PAGINAS } = await import('../src/paginas.js');
-const { existeLaAccion, hayPagina, PAGINAS_SIN_CUENTA } = await import('../src/nucleo/registro.js');
+const { existeLaAccion, hayPagina } = await import('../src/nucleo/registro.js');
 
 const FUENTE = new URL('../src/', import.meta.url);
 const delSrc = readdirSync(FUENTE, { recursive: true })
@@ -22,17 +22,13 @@ test('cada página de la tabla está en el sitio', () => {
     Object.keys(PAGINAS).filter(pagina => !TIPOS.has(pagina)),
     [],
   );
-  assert.deepEqual(
-    Object.keys(PAGINAS_SIN_CUENTA).filter(pagina => !TIPOS.has(pagina)),
-    [],
-  );
 });
 
 test('todo lo que se pinta y se hace es una función', () => {
   const pasos = [
     ...Object.values(PAGINAS).flat(),
     ...EN_TODAS,
-    ...Object.values(SIN_CUENTA),
+    ...Object.values(SIN_PARTIDA),
     ...Object.values(DE_MANDO),
   ];
   for (const { antes = [], hace, siSaleBien = [] } of Object.values(ACCIONES))
@@ -41,7 +37,7 @@ test('todo lo que se pinta y se hace es una función', () => {
 });
 
 test('cada acción que pide un enlace o un formulario existe', () => {
-  const existe = nombre => existeLaAccion(nombre) || nombre in SIN_CUENTA || nombre in DE_MANDO;
+  const existe = nombre => existeLaAccion(nombre) || nombre in SIN_PARTIDA || nombre in DE_MANDO;
   const pedidas = [...delSrc, ...delHtml].flatMap(({ archivo, texto }) =>
     [...texto.matchAll(/accion=([a-z_]+\d*)|name="accion" value="([a-z_]+\d*)"/g)].map(([, enlace, campo]) => ({
       archivo,

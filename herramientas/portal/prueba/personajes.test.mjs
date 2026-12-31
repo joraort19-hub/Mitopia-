@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import AVATARES from '../src/datos/avatares.json' with { type: 'json' };
 import FIGURAS from '../src/datos/figuras.json' with { type: 'json' };
 import PERSONAJES from '../src/datos/personajes.json' with { type: 'json' };
-import { abreUnaPagina } from './navegador.mjs';
+import { abreUnaPagina, laPartidaGuardada, VISITA } from './navegador.mjs';
 
 const SITIO = new URL('../../../', import.meta.url);
 const MAPAS = {
@@ -68,7 +68,7 @@ test('el lugar al que mandan está en el mapa de su tierra', () => {
 
 const elBoton = ({ document }) => document.querySelector('.por-aqui [data-cual="personaje"] button');
 
-test('debajo de cada mapa anda uno, también de visita, y sin cuenta no se anota nada', async t => {
+test('debajo de cada mapa anda uno, y de visita también se conoce y da su calcomanía', async t => {
   await Promise.all(
     Object.entries(MAPAS).map(async ([mapa, pagina]) => {
       const { ventana, errores } = await abreUnaPagina(t, pagina, {});
@@ -79,7 +79,8 @@ test('debajo de cada mapa anda uno, también de visita, y sin cuenta no se anota
         PERSONAJES[mapa].some(({ historia }) => historia === texto),
         pagina,
       );
-      assert.match(ventana.document.querySelector('.personaje .pj-regalo').textContent, /Con una cuenta/);
+      assert.match(ventana.document.querySelector('.personaje .pj-regalo').textContent, /Te dio su calcomanía/);
+      assert.equal(Object.keys(laPartidaGuardada(ventana, VISITA).clasico.personajes).length, 1);
     }),
   );
 });

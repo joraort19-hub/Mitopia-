@@ -8,7 +8,7 @@ html.noche #pm-arte,html.noche .ta-ventana{--ta-hoja:#241b3d;--ta-suave:#d9cff2;
 /* subir */
 .ta-zona{display:grid;justify-items:center;gap:8px;padding:26px 16px;border:3px dashed var(--borde);border-radius:18px;background:color-mix(in srgb,var(--borde) 7%,var(--ta-hoja));text-align:center;transition:background .15s,transform .15s}
 .ta-zona.encima{background:color-mix(in srgb,var(--acento) 35%,var(--ta-hoja));border-style:solid;transform:scale(1.01)}
-.ta-zona b{font-size:1.2rem}.ta-zona p{margin:0;max-width:52ch}
+.ta-zona b{font-size:var(--tam-3)}.ta-zona p{margin:0;max-width:52ch}
 .quieto .ta-zona{transition:none}
 .ta-llegadas{display:grid;gap:8px;margin:12px 0 0!important}
 .ta-llegadas li{padding:10px 12px;border:2px solid var(--ta-linea);border-left-width:6px;border-radius:12px;background:var(--ta-hoja)}
@@ -25,16 +25,16 @@ html.noche #pm-arte,html.noche .ta-ventana{--ta-hoja:#241b3d;--ta-suave:#d9cff2;
 .ta-tarjeta:is(:hover,:focus-visible){border-color:var(--borde)}
 .ta-tarjeta img{width:120px;height:120px;object-fit:contain}
 .ta-tarjeta b{line-height:1.25}
-.ta-estado{display:inline-block;padding:2px 10px;border-radius:999px;background:#e9e4f3;color:#3d3355;font:600 .78rem/1.5 var(--red);white-space:nowrap}
+.ta-estado{display:inline-block;padding:2px 10px;border-radius:999px;background:#e9e4f3;color:#3d3355;font:600 var(--tam-1)/1.5 var(--red);white-space:nowrap}
 .ta-tarjeta .ta-estado{white-space:normal}
 .ta-estado.espera{background:#ffe3a3;color:#5a3a00}.ta-estado.visible{background:#c9f0d2;color:#0d4a22}.ta-estado.guardado{background:#cfe4ff;color:#12396b}
 
 /* lo que falta */
-.ta-cuenta{margin:0 0 6px}.ta-cuenta b{font-size:1.5rem}
+.ta-cuenta{margin:0 0 6px}.ta-cuenta b{font-size:var(--tam-4)}
 .ta-barra{height:10px;border-radius:999px;background:color-mix(in srgb,var(--borde) 18%,var(--ta-hoja));overflow:hidden}
 .ta-barra i{display:block;height:100%;border-radius:999px;background:#2fb344}
 .ta-sigue{margin:14px 0;padding:14px 16px;border:3px solid var(--acento);border-radius:18px;background:color-mix(in srgb,var(--acento) 14%,var(--ta-hoja))}
-.ta-sigue>small{font-weight:700;letter-spacing:.02em}.ta-sigue h3{margin:0;font-size:1.3rem}.ta-sigue p{margin:4px 0 10px}
+.ta-sigue>small{font-weight:700;letter-spacing:.02em}.ta-sigue h3{margin:0;font-size:var(--tam-3)}.ta-sigue p{margin:4px 0 10px}
 .ta-sigue ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:8px}
 .ta-sigue li,.ta-grupo li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--ta-hoja)}
 .ta-sigue li>div,.ta-grupo li>div{flex:1;min-width:0}
@@ -42,7 +42,7 @@ html.noche #pm-arte,html.noche .ta-ventana{--ta-hoja:#241b3d;--ta-suave:#d9cff2;
 .ta-grupo{border:2px solid var(--ta-linea);border-radius:14px;background:color-mix(in srgb,var(--borde) 5%,var(--ta-hoja))}
 .ta-grupo summary{display:grid;grid-template-columns:28px 1fr auto;gap:4px 10px;align-items:center;min-height:48px;padding:8px 14px;cursor:pointer;list-style:none}
 .ta-grupo summary::-webkit-details-marker{display:none}
-.ta-grupo summary>i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--borde);color:#fff;font:600 .9rem var(--red)}
+.ta-grupo summary>i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--borde);color:#fff;font:600 var(--tam-2) var(--red)}
 .ta-grupo summary .ta-barra{grid-column:2/-1;height:6px}
 .ta-grupo[open] summary{border-bottom:2px solid var(--ta-linea)}
 .ta-grupo>p{margin:8px 14px}.ta-grupo>.ta-buscador{margin:8px 14px 14px}

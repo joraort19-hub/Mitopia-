@@ -4,9 +4,9 @@
 .pa-dibujo{grid-row:1/3;display:grid;place-items:center;width:84px;height:84px}
 .pa-dibujo :is(img,svg,picture){display:block;width:100%;height:100%;object-fit:contain}
 .por-aqui li>div{align-self:end}
-.por-aqui li b{display:block;font:600 var(--t4)/1.15 var(--red);color:var(--titulo);text-wrap:balance}
+.por-aqui li b{display:block;font:600 var(--tam-3)/1.15 var(--red);color:var(--titulo);text-wrap:balance}
 .por-aqui li p{margin:0;text-wrap:pretty}
-.por-aqui li div p{margin-top:3px;font-size:var(--t3);line-height:1.35}
+.por-aqui li div p{margin-top:3px;font-size:var(--tam-2);line-height:1.35}
 .pa-botones{display:flex;flex-wrap:wrap;gap:6px;align-self:start}
 html.noche .por-aqui li{background:linear-gradient(100deg,#1f2a55,#2f2750)}
 .agua-frasco{display:block;width:62px;height:84px}
@@ -15,8 +15,8 @@ html.noche .por-aqui li{background:linear-gradient(100deg,#1f2a55,#2f2750)}
 .lo-mas-raro{display:flex;align-items:center;justify-content:center;gap:12px;width:fit-content;max-width:100%;margin:10px auto;padding:6px 20px 6px 10px;border:2px solid #d9a12a;border-radius:999px;background:linear-gradient(100deg,#fff3bf,#fffaf0);color:#4a2f16;text-align:left;text-decoration:none}
 .lo-mas-raro:hover{border-color:#a86f0c;text-decoration:none}
 .lo-mas-raro .ico{flex:none}
-.lo-mas-raro small{display:block;font:500 var(--t2)/1.2 var(--red);color:#7a4a1e}
-.lo-mas-raro b{display:block;font:600 var(--t4)/1.2 var(--red)}
+.lo-mas-raro small{display:block;font:500 var(--tam-2)/1.2 var(--red);color:#7a4a1e}
+.lo-mas-raro b{display:block;font:600 var(--tam-3)/1.2 var(--red)}
 html.noche .lo-mas-raro{background:linear-gradient(100deg,#4a3a12,#2f2750);border-color:#a8842e;color:#ffeec2}
 html.noche .lo-mas-raro small{color:#f0d58a}
 

@@ -12,8 +12,12 @@ export const MUDANZA = {
       boton: 'Preparar su expedición',
     },
   },
+  PREMIO: 2000 /* Mitopuntos por cada paso */,
+  PREMIO_FINAL: 10000,
   /* Páginas donde la mudanza no se asoma: ahí se está en otra cosa. */
   SIN_TARJETA: ['entrar', 'mando', 'juego'],
+  /* Estas páginas ya invitan a adoptar por su cuenta: el primer paso no se repite en ellas. */
+  YA_INVITAN: ['portada', 'adoptar'],
   /* Los seis pasos, en orden (el mismo de siempre: adoptar, comer, visitar, jugar, girar la rueda y una misión).
      lugares: tipos de página donde el paso ocurre. gesto y festejo: la cara del Mitpet antes y después. */
   PASOS: [

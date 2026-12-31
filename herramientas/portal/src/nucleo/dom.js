@@ -40,10 +40,6 @@ export function barraDeAvance(valor, meta) {
   return `<span class="barra236" role="meter" aria-valuemin="0" aria-valuemax="${meta}" aria-valuenow="${Math.min(valor, meta)}"><i style="width:${tope}%"></i></span>`;
 }
 
-export function pideCuenta(elemento, que) {
-  MITOPIA_ESTADO.faltaCuenta(elemento, `ver ${que}`);
-}
-
 export function caja(titulo, icono, clase) {
   return `<div class="caja ${clase || ''}"><h2>${icono ? `${signo(icono)} ` : ''}${titulo}</h2><div class="in">`;
 }

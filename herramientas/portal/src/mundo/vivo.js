@@ -1,6 +1,5 @@
 /* El mundo vivo: los viajeros que pasan por las tierras y la página que lo reúne todo. */
 import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { pintaLosPremios } from '../economia/rueda.js';
 import { albumesDeLaColeccion, enSuCinta, estatuaEnLaPlaza, porCientoDe, titulosGanados } from './coleccion.js';
 import {
@@ -21,7 +20,7 @@ import { fechaDeLaNoche, nocheDeHoy, proximaNoche } from './noches.js';
 import { alPieDelMapa } from './al-pie.js';
 import { escudo } from './tierras.js';
 import { escena, estampa } from '../nucleo/dibujos.js';
-import { barraDeAvance, busca, caja, escapa, pideCuenta, signo, todos } from '../nucleo/dom.js';
+import { barraDeAvance, busca, caja, escapa, signo, todos } from '../nucleo/dom.js';
 import { azarDe, huellaFnv } from '../nucleo/numeros.js';
 import {
   clavesDeTierras,
@@ -87,7 +86,7 @@ export function viajerosDeHoy() {
 
 /** El viajero que hoy pasa por este mapa, para «Hoy por aquí», mientras no lo hayas saludado. */
 export function tarjetaDelViajero(mapa) {
-  const viajero = cuentaId && viajerosDeHoy().find(({ k }) => k === mapa);
+  const viajero = viajerosDeHoy().find(({ k }) => k === mapa);
   if (!viajero || mundoVivo().vis[mapa] === claveDelDia()) return null;
   const [, nombre, oficio] = viajero.v;
   return {
@@ -168,9 +167,6 @@ export function pintaMundo() {
   if (!mundoDyn) {
     return;
   }
-  if (!cuentaId) {
-    return pideCuenta(mundoDyn, 'el mundo vivo');
-  }
   const mundo = mundoVivo();
   const tit = titulosGanados();
   const hoy = `${caja('Hoy en Mitopía', 'sol', 'hoy240')}<ul>${laFiesta()}${laNoche(mundo)}<li>${signo('personas')} Viajeros de visita hoy:${losViajeros(mundo)}</li><li>${signo('mapa')} Personajes de paseo hoy: ${personajesDeHoy()
@@ -196,7 +192,7 @@ export function pintaMundo() {
 
 /* tarjeta pequeña en la portada */
 function mundoEnLaPortada() {
-  if (PAGINA !== 'portada' || !cuentaId) {
+  if (PAGINA !== 'portada') {
     return;
   }
   const baldosas = busca('main .baldosas');
@@ -222,7 +218,7 @@ function mundoEnLaPortada() {
 
 /* tarjeta de la tierra debajo del mapa: fama y hora dorada */
 function cajaDeLaTierra() {
-  if (!TIERRA || !cuentaId) {
+  if (!TIERRA) {
     return;
   }
   const mapa = busca('.mapa');
@@ -242,7 +238,7 @@ function cajaDeLaTierra() {
 }
 
 export function pintaElMundoVivo() {
-  if (cuentaId && partida) {
+  if (partida) {
     famaDeHoy();
     pintaLosPremios();
     cajaDeLaTierra();

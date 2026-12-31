@@ -1,5 +1,4 @@
 /* El banco: depósitos, retiros, intereses y la gráfica del saldo. */
-import { cuentaId } from '../cuenta/sesion.js';
 import { anotaEnElLibro, diceElInteres, interesDe, interesDeHoy } from './libro.js';
 import { busca } from '../nucleo/dom.js';
 import { acota, azarDe, miles } from '../nucleo/numeros.js';
@@ -109,12 +108,12 @@ export function graficaDelBanco(saldos, color) {
         `${(enX(indice) + (azar() - 0.5) * 2).toFixed(1)},${(enY(saldo) + (azar() - 0.5) * 2).toFixed(1)}`,
     )
     .join(' ');
-  return `<svg class="crayon" viewBox="0 0 ${cuenta} ${alto}" role="img" aria-label="Gráfica: de ${miles(saldos[0])} a ${miles(saldos[saldos.length - 1])}"><path d="M10 ${alto - 12}h${cuenta - 20}M12 8v${alto - 20}" stroke="#3b2416" stroke-width="2" fill="none" stroke-linecap="round"/><polyline points="${texto}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><polyline points="${texto}" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="1 5" opacity=".7"/><text x="${cuenta - 12}" y="14" text-anchor="end" font-size="11" font-weight="700" fill="#3b2416">${miles(numero)} MP</text></svg>`;
+  return `<svg class="crayon" viewBox="0 0 ${cuenta} ${alto}" role="img" aria-label="Gráfica: de ${miles(saldos[0])} a ${miles(saldos[saldos.length - 1])}"><path d="M10 ${alto - 12}h${cuenta - 20}M12 8v${alto - 20}" stroke="#3b2416" stroke-width="2" fill="none" stroke-linecap="round"/><polyline points="${texto}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><polyline points="${texto}" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="1 5" opacity=".7"/><text x="${cuenta - 12}" y="16" text-anchor="end" font-size="16" font-weight="700" fill="#3b2416">${miles(numero)} MP</text></svg>`;
 }
 
 export function ponLaGraficaDelBanco() {
   const bancoDyn = busca('#banco-dyn');
-  if (!!bancoDyn && !!cuentaId) {
+  if (!!bancoDyn) {
     const saldos = (partida.banco.libro || [])
       .slice(0, 30)
       .reverse()

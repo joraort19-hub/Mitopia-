@@ -27,7 +27,7 @@ lugar o un personaje se queda sin historia, así que un objeto nuevo se suma aqu
 | La punta | el nudo 36, que se abre con los otros 35 apretados | 25,000 MP |
 
 Nada se gasta salvo el hilito, nada se pierde y equivocarse no cuesta. Lo que abrió un objeto se queda abierto aunque el objeto se
-venda. El primer nudo presta sus tres objetos: se puede jugar sin cuenta y sin haber comprado nada. Además hay tres logros, tres
+venda. El primer nudo presta sus tres objetos: se puede jugar sin haber comprado nada. Además hay tres logros, tres
 títulos, dos misiones y una diaria.
 
 ## Dónde está cada cosa

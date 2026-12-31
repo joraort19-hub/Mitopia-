@@ -36,7 +36,7 @@ test('se usa un marco ganado o el de bienvenida, y nunca uno que falta', async t
   const usa = async id => {
     const { ventana } = await abreUnaPagina(t, `album.html?hoja=avatares&accion=marco&id=${id}`, {
       ...conCuenta({ marcos: { oro: 1 }, marco: 'oro' }),
-      vieneDe: 'https://mitopia.test/avatares.html',
+      vieneDe: 'https://mitopia.test/album.html?hoja=avatares',
     });
     return guardada(ventana).marco;
   };
@@ -64,7 +64,7 @@ test('lo que falta ganar lleva a una página que existe', async t => {
   const enlaces = [...ventana.document.querySelectorAll('.av-marcos .por-ganar a')].map(enlace =>
     enlace.getAttribute('href'),
   );
-  assert.equal(enlaces.length, MARCOS.length);
+  assert.equal(enlaces.length, MARCOS.filter(({ cuenta }) => cuenta !== 'bienvenida').length);
   const paginas = new Set(paginasDelSitio());
   enlaces.forEach(enlace => assert.ok(paginas.has(enlace), enlace));
 });

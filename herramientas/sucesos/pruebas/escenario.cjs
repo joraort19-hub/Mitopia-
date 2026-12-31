@@ -25,7 +25,7 @@ const conLaPuertaALaVista = (codigo) => conLaEspera('AL_RATO', 300)(codigo)
  * el número que da Math.random (0.99 para que no toque una noticia del mundo, 0 para que sí); `gustos`, lo de Ajustes;
  * `llega`, a los cuántos milisegundos toca el primero; `pausa`, cuántos pasan entre uno y otro.
  */
-function abre(navegador, ruta, pantalla, { mazo = null, azar = 0.99, conCuenta = false, gustos = {}, llega = 200, pausa = 0, ...mas } = {}) {
+function abre(navegador, ruta, pantalla, { mazo = null, azar = 0.99, conCuenta = true, gustos = {}, llega = 200, pausa = 0, ...mas } = {}) {
   const laEspera = (cual, valor) => (valor ? conLaEspera(cual, `[${valor}, ${valor + 1}]`) : (codigo) => codigo);
   return abrePagina(navegador, ruta, {
     ...PANTALLAS[pantalla], sucesos: true, estado: conCuenta ? cuentaDePrueba() : undefined,

@@ -200,8 +200,6 @@ export function tesoros(elPaisaje) {
   };
   /* Los de un lugar que comparte su página con otros: su clave de lugares.js. */
   const DEL_LUGAR = { 'cempasuchil-botica-de-pociones': [...DE_LAS_POCIONES, 'pociones/trastienda'] };
-  /* Las que se ven también sin cuenta: la Copa se anuncia a quien todavía no tiene una. */
-  const SIN_CUENTA = { estadio: 1, estelar: 1, 'los-diez': 1, campeones: 1 };
   /* Donde no se interrumpe: los juegos llenan la pantalla y el Centro de mando es de trabajo. */
   const SIN_AVISOS = {
     juego: 1,
@@ -272,7 +270,7 @@ export function tesoros(elPaisaje) {
       quieto: sinMovimiento,
       seAcomodaSola: seAcomodaSola,
       pociones: puertaDeLasPociones,
-      copa: puertaDeLaCopa,
+      copa: puertaDeLaCopa(),
       /* las copas ganadas, que también son cartas del Duelo */
       trofeos: misTrofeos,
       sonido: sonido,
@@ -432,10 +430,8 @@ export function tesoros(elPaisaje) {
   return {
     /* Pide lo de esta página. Devuelve una promesa que se cumple cuando todo lo pedido ya pintó (o no llegó). */
     empieza: function () {
-      const deVisita = SIN_CUENTA[PAGINA] ? [DE_LA_PAGINA[PAGINA]] : [];
-      const grupos = cuentaId && partida ? quePide() : deVisita;
       return Promise.all(
-        grupos.map(modulos =>
+        quePide().map(modulos =>
           pideModulos(modulos).catch(error => {
             if (modulos === DE_LA_PAGINA[PAGINA] && !hayPagina(PAGINA)) laPaginaFallo(error);
             else console.error(error);

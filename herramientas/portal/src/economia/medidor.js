@@ -12,7 +12,6 @@
    mensaje «jugar» y, después de cada partida, en un mensaje «medidor»: con eso su tarjeta final anuncia lo mismo que
    aquí se paga (herramientas/juegos3d/src/medidor.js). */
 import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { palanca, porDoble } from './libro.js';
 import { busca, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
@@ -215,12 +214,12 @@ export function medidor() {
           : 'Tu medidor de hoy está lleno. ¡Sigue jugando por tu récord!';
       }
     },
-    /* Salón de juegos: la tira y, en cada tarjeta, lo que ese juego ya pagó hoy. De visita no hay medidor. */
+    /* Salón de juegos: la tira y, en cada tarjeta, lo que ese juego ya pagó hoy. */
     salon: function () {
-      const medidor = cuentaId ? ahora() : null;
-      if (medidor) pintaLaTira(medidor);
+      const medidor = ahora();
+      pintaLaTira(medidor);
       todos('.premio-juego').forEach(rotulo => {
-        const pagado = medidor ? medidor.hoy.j[rotulo.dataset.j] || 0 : 0;
+        const pagado = medidor.hoy.j[rotulo.dataset.j] || 0;
         rotulo.textContent = pagado ? `+${miles(pagado)} MP hoy` : '';
       });
     },

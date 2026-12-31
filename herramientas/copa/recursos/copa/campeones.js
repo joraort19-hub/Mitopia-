@@ -3,7 +3,7 @@
 // El Muro lo guarda el servidor: una placa numerada por cada copa ganada. Si no contesta, se ve tu placa y se dice por qué
 // faltan las demás. La numeración empieza en el 1 y antes hay un hueco (#hueco-del-muro): ver estadio.js.
 //
-// Usa de `portal`: copa, escapa, numero y uno. Funciona también sin cuenta.
+// Usa de `portal`: copa, escapa, numero y uno.
 (function (tesoros) {
   'use strict';
 
@@ -31,7 +31,6 @@
     // --- tu vitrina
 
     function laVitrina() {
-      if (!copa.conCuenta()) return '';
       const { torneos, corona, estampas } = copa.lee(), jugo = Object.values(torneos).some(({ intentos }) => intentos);
       const repisa = (tiene, dibujo, falta) => `<li class="${tiene ? '' : 'falta'}">${dibujo}<b>${escapa(falta.nombre)}</b><small>${tiene ? falta.lograda : falta.como}</small></li>`;
       const lasCopas = COPAS.map((torneo) => {

@@ -16,10 +16,11 @@ corre('sin el Cuarto', async (navegador, pantalla) => {
   const mia = await partida(pagina);
   assert.deepEqual(DEL_CUARTO.filter((id) => !mia.owned.includes(id)), [], 'sus piezas están en la Mochila');
   assert.equal(mia.clasico.cuarto, undefined);
-  // Se le avisa. Los avisos salen de a pocos: se cierran los que van antes hasta que le toca al del Cuarto.
+  // Se le avisa. Los avisos salen de a pocos: se cierran los que van antes hasta que le toca al del Cuarto. El que junta
+  // varios premios en un renglón no trae botón y se va solo.
   const aviso = pagina.getByText('Tus piezas del Cuarto ya trabajan');
-  for (let vez = 0; vez < 12 && !await aviso.count(); vez++) {
-    await pagina.locator('.ra-cierra').first().click({ timeout: 3000 });
+  for (let vez = 0; vez < 30 && !await aviso.count(); vez++) {
+    if (await pagina.locator('.ra-cierra').count()) await pagina.locator('.ra-cierra').first().click({ timeout: 3000 });
     await pagina.waitForTimeout(500);
   }
   await aviso.waitFor({ timeout: 5000 });

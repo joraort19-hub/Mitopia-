@@ -45,7 +45,6 @@ export function ponLaFrase(comun, caja, id, { texto, dice, donde }) {
   caja.addEventListener('click', (toque) => {
     const runa = toque.target.closest('[data-runa]'), tecla = toque.target.closest('[data-letra]');
     if (!runa && !tecla && !toque.target.closest('[data-sopla], [data-lee]')) return;
-    if (!comun.puedeGuardar()) return;
     mensaje = '';
     if (runa) {
       eligiendo = Object.keys(alfabeto).find((letra) => alfabeto[letra] === Number(runa.dataset.runa));

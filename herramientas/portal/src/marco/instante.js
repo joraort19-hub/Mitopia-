@@ -1,7 +1,7 @@
 /* Páginas que abren al instante (mejora 5). Mitopía carga una página completa en cada toque; para que se sienta
    como caminar y no como esperar:
 
-   1. El marco no parpadea. Lo que es igual en todas las páginas (la barra de la cuenta, el listón, la barra del
+   1. El marco no parpadea. Lo que es igual en todas las páginas (el listón, la barra del
       jugador con tu Mitpet y tus Mitopuntos, el menú lateral y la barra de abajo) se guarda al salir de cada página
       y pref.js lo pone en la siguiente antes del primer cuadro. Aquí se guarda, y al cargar se siembran los
       retratos, que el portal vuelve a pedir en cada página y tardan un instante en llegar.
@@ -18,7 +18,7 @@ import { barraDeAbajoNoVa } from './menus.js';
 import { almacen } from '../nucleo/almacen.js';
 import { enUnRato } from '../nucleo/arranque.js';
 import { busca, todos } from '../nucleo/dom.js';
-import { QUIETO, raiz } from '../nucleo/pagina.js';
+import { raiz } from '../nucleo/pagina.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
 
 export function preparaLaSiguiente() {
@@ -32,29 +32,6 @@ export function preparaLaSiguiente() {
   document.addEventListener('visibilitychange', () => {
     raiz.classList.toggle('pausa', document.hidden);
   });
-  const estandarte = busca('.estandarte');
-  if (estandarte && !QUIETO && matchMedia('(hover:hover)').matches) {
-    let seMovio = false;
-    estandarte.addEventListener(
-      'mousemove',
-      evento => {
-        if (!seMovio) {
-          seMovio = true;
-          requestAnimationFrame(() => {
-            seMovio = false;
-            const recuadro = estandarte.getBoundingClientRect();
-            estandarte.style.setProperty(
-              '--px',
-              (((evento.clientX - recuadro.left) / recuadro.width) * 2 - 1).toFixed(3),
-            );
-          });
-        }
-      },
-      {
-        passive: true,
-      },
-    );
-  }
   addEventListener('load', () => {
     setTimeout(() => {
       try {
@@ -84,7 +61,7 @@ const MARCO = {
   /* memoria de la pestaña; la lee pref.js antes de pintar */
   SESION: 'mitopia_sesion',
   /* de quién es la partida abierta en este aparato */
-  PARTES: ['.barra-piel', '#tira', '#jugador', '#lateral'],
+  PARTES: ['#tira', '#jugador', '#lateral'],
   BARRA: '#abajo',
   NITIDEZ: 2,
   /* los retratos se guardan al doble de su tamaño en pantalla */

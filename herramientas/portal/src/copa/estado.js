@@ -7,7 +7,6 @@
      pronosticos  { número del duelo: a quién le fuiste }
      cobrados     { número del duelo: 1 }, los pronósticos que ya se contaron
      visto        lo que ya se te avisó */
-import { cuentaId } from '../cuenta/sesion.js';
 import { partida } from '../partida/partida.js';
 
 const EN_BLANCO = () => ({
@@ -22,7 +21,7 @@ const EN_BLANCO = () => ({
 
 /* Para leer: lo guardado o, sin cuenta o antes de jugar, una hoja en blanco que no se escribe. */
 export function miCopa() {
-  return { ...EN_BLANCO(), ...((cuentaId && partida && partida.clasico && partida.clasico.copa) || {}) };
+  return { ...EN_BLANCO(), ...((partida && partida.clasico && partida.clasico.copa) || {}) };
 }
 
 /* Para escribir: lo guardado, con todas sus partes. Después hay que llamar a `guardaLaPartida`. */

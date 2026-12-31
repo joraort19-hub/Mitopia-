@@ -1,9 +1,8 @@
 /* La portada: tu resumen, el Heraldo y lo destacado. */
 import { clasico } from '../cuenta/diario.js';
 import { cuantoFaltaHoy } from '../mundo/tu-dia.js';
-import { cuentaId, nombreDeCuenta } from '../cuenta/sesion.js';
+import { nombreDeCuenta, tieneCuenta } from '../cuenta/sesion.js';
 import { juegosDelSalonCon } from '../juegos/puente.js';
-import { sinMitpets } from '../mitpet/fichas.js';
 import { etapa, expresion, quejas } from '../mitpet/retrato.js';
 import { especieDelDia } from '../mitpet/su-dia.js';
 import { fiestaDeHoy, proximaFiesta } from '../mundo/fiestas.js';
@@ -32,18 +31,15 @@ export function pintaPortada() {
         `<div class="verde"><b>¡Hoy es el Día del ${escapa(DATOS.esp[clave][0])}!</b> Si adoptas uno hoy, recibes 10,000 Mitopuntos de regalo.</div><p><a class="btn verde-b" href="adoptar.html?especie=${clave}#adoptar-form">Adoptar un ${escapa(DATOS.esp[clave][0])}</a></p>`,
       );
     }
-    if (cuentaId) {
+    if (partida.pets.length) {
       const falta = cuantoFaltaHoy();
       html += noticia(
         `hola-${claveDelDia()}`,
         mitpetActivo() ? mitpetActivo().species : 'plumas',
         'El Gran Árbol',
-        `¡Hola de nuevo, ${nombreDeCuenta}!`,
-        `<p>Tienes <b>${miles(partida.coins)}</b> Mitopuntos, ${partida.pets.length} Mitpet${partida.pets.length === 1 ? '' : 's'} y ${partida.owned.length} accesorios. ${falta ? `De las cinco cosas de <a href="diarias.html">tu día</a>, te ${falta === 1 ? 'queda' : 'quedan'} <b>${falta}</b>.` : 'Ya hiciste las cinco cosas de tu día.'}</p>${partida.pets.length ? '' : sinMitpets()}${partida.tienda && partida.tienda.caja > 0 ? `<p>💰 Tu tienda tiene <b>${miles(partida.tienda.caja)}</b> Mitopuntos en la caja. <a href="tienda.html?hoja=caja">Recógelos</a>.</p>` : ''}`,
+        tieneCuenta() ? `¡Hola de nuevo, ${nombreDeCuenta}!` : '¡Hola de nuevo!',
+        `<p>Tienes <b>${miles(partida.coins)}</b> Mitopuntos, ${partida.pets.length} Mitpet${partida.pets.length === 1 ? '' : 's'} y ${partida.owned.length} accesorios. ${falta ? `De las cinco cosas de <a href="diarias.html">tu día</a>, te ${falta === 1 ? 'queda' : 'quedan'} <b>${falta}</b>.` : 'Ya hiciste las cinco cosas de tu día.'}</p>${partida.tienda && partida.tienda.caja > 0 ? `<p>💰 Tu tienda tiene <b>${miles(partida.tienda.caja)}</b> Mitopuntos en la caja. <a href="tienda.html?hoja=caja">Recógelos</a>.</p>` : ''}`,
       );
-    } else {
-      html +=
-        '<div class="verde"><b>¡Te damos la bienvenida a Mitopía!</b> Cuida a un Mitpet y descubre su mundo. <a class="btn verde-b chico" href="entrar.html">Crea tu cuenta gratis</a> <a class="btn azul chico" href="juegos.html">Prueba un juego</a></div>';
     }
     if (fecha.getMonth() === 11 && fecha.getDate() <= 24) {
       html += `<div class="azulito"><img src="img/especies/brinco.svg" width="56" height="56" alt=""><span>🎄 Hoy se abre la puertita <b>${fecha.getDate()}</b> del <a href="diarias.html?hoja=adviento">Calendario de adviento</a>.</span></div>`;
@@ -55,7 +51,7 @@ export function pintaPortada() {
 export function heraldoTuyo() {
   if (PAGINA === 'portada') {
     const deTuHeraldo = busca('#heraldo-tuyo .in');
-    if (!!cuentaId && !!partida && !!deTuHeraldo) {
+    if (deTuHeraldo) {
       const avance = clasico();
       const mitpet = mitpetActivo();
       const lista = [];

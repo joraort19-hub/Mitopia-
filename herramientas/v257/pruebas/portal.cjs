@@ -1,6 +1,6 @@
 // Prueba de punta a punta de la v25.7, con el sitio tal como se publica (portal + juego dentro de su marco):
-//   · de visita: el Salón de juegos y un juego se abren sin cuenta, se juega con un Mitpet de muestra, el final
-//     invita a crear cuenta, no se guarda nada y el Gran Tablero manda a crear la cuenta;
+//   · de visita: el Salón y los juegos se abren sin cuenta, se juega con un Mitpet de muestra, la partida paga y se
+//     guarda en el dispositivo, y el Gran Tablero también se abre;
 //   · con cuenta: la partida paga sus Mitopuntos, cuenta como partida con premio y «Jugar otra vez» no recarga.
 //
 //   NODE_PATH=<donde esté playwright> node portal.cjs
@@ -31,31 +31,33 @@ async function deVisita(navegador) {
   const salon = await abrePagina(navegador, 'juegos.html');
   await salon.pagina.waitForSelector('.invita-visita');
   revisa(salon.pagina.url() === `${ORIGEN}/juegos.html`, 'de visita, el Salón de juegos se queda abierto');
-  revisa((await salon.pagina.getAttribute('.invita-visita a.btn', 'href')) === 'entrar.html?volver=juegos.html', 'el Salón invita a crear cuenta y volver a él');
+  revisa((await salon.pagina.getAttribute('.invita-visita a.btn', 'href')) === 'adoptar.html', 'el Salón invita a adoptar');
   revisa(salon.errores.length === 0, 'Salón de visita sin errores: ' + salon.errores.join(' | '));
   await salon.cierra();
 
   const juego = await abrePagina(navegador, PAGINA_DEL_JUEGO);
   const { pagina } = juego;
   await pagina.waitForSelector('.invita-visita');
-  revisa((await texto(pagina, '#premios-hoy')) === 'Los premios piden cuenta', 'la página del juego dice que los premios piden cuenta');
+  revisa(/Mitopuntos en tu medidor de hoy/.test(await texto(pagina, '#premios-hoy')), 'la página del juego dice cuánto se puede ganar hoy');
   const marco = await empiezaAJugar(pagina);
-  const quienJuega = await marco.evaluate(() => { const { visita, pet } = window.__mj.J.datos; return { visita, especie: pet.species, nombre: pet.name }; });
+  const quienJuega = await marco.evaluate(() => { const { pet } = window.__mj.J.datos; return { especie: pet.species, nombre: pet.name }; });
   const especies = await pagina.evaluate(() => Object.keys(window.MDAT.esp));
-  revisa(quienJuega.visita === true, 'el juego sabe que se juega de visita');
   revisa(especies.includes(quienJuega.especie) && quienJuega.nombre, 'el Mitpet de muestra es una especie de Mitopía: ' + JSON.stringify(quienJuega));
   await terminaLaPartida(marco);
-  revisa(/de visita/.test(await marco.textContent('.tarjeta.fin .nota')), 'la tarjeta final dice que se jugó de visita');
-  revisa((await marco.locator('.tarjeta.fin .mp').count()) === 0, 'de visita la tarjeta final no anuncia Mitopuntos');
-  revisa(await pagina.locator('#aviso').isHidden(), 'al terminar, la página no pone otro aviso encima de la tarjeta final');
-  const guardado = await pagina.evaluate(() => Object.keys(localStorage).filter((clave) => /^mitopia_(v1:|sesion|cuentas)/.test(clave)));
-  revisa(guardado.length === 0, 'de visita no se guarda cuenta ni partida: ' + guardado.join(', '));
+  const premio = await marco.evaluate(() => window.__mj.fin.mitopuntos);
+  revisa(premio > 0 && (await marco.locator('.tarjeta.fin .mp').count()) === 1 && !/cuenta/i.test(await marco.textContent('.tarjeta.fin')), 'la tarjeta final anuncia los Mitopuntos y no pide una cuenta');
+  await pagina.waitForFunction(() => /ganaste/.test(document.querySelector('#aviso').textContent), null, { timeout: 10000 });
+  const suya = await pagina.evaluate(() => { const { coins, clasico } = window.MITOPIA_CLASICA.lee('visita'); return { coins, medidor: clasico.medidor.n }; });
+  revisa(suya.coins >= premio && suya.medidor === premio, `lo que gana quien llega sin cuenta se guarda en su dispositivo: ${premio} y ${JSON.stringify(suya)}`);
   revisa(juego.errores.length === 0, 'juego de visita sin errores: ' + juego.errores.join(' | '));
   await juego.cierra();
 
   const tablero = await abrePagina(navegador, 'juego.html?hoja=tablero');
   await tablero.pagina.waitForSelector('.invita-visita');
-  await Promise.all([tablero.pagina.waitForURL('**/entrar.html?volver=juego.html%3Fhoja%3Dtablero'), tablero.pagina.click('#jugar')]);
+  await tablero.pagina.click('#jugar');
+  await marcoDelJuego(tablero.pagina);
+  revisa(tablero.pagina.url() === `${ORIGEN}/juego.html?hoja=tablero`, 'de visita, el Gran Tablero también se abre');
+  revisa(tablero.errores.length === 0, 'Gran Tablero de visita sin errores: ' + tablero.errores.join(' | '));
   await tablero.cierra();
 }
 
@@ -68,7 +70,6 @@ async function conCuenta(navegador) {
   revisa((await pagina.locator('.invita-visita').count()) === 0, 'con cuenta no sale la invitación de visita');
   const antes = await mitopuntos();
   const marco = await empiezaAJugar(pagina);
-  revisa((await marco.evaluate(() => window.__mj.J.datos.visita)) !== true, 'con cuenta el juego no se juega de visita');
   await terminaLaPartida(marco);
   const premio = await marco.evaluate(() => window.__mj.fin.mitopuntos);
   await pagina.waitForFunction(() => /ganaste/.test(document.querySelector('#aviso').textContent), null, { timeout: 10000 });

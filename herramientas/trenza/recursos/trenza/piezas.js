@@ -44,17 +44,6 @@ export function suena(portal, final = false) {
   notas.forEach((nota, lugar) => setTimeout(() => portal.nota(nota, final ? 0.9 : 0.4), lugar * 110));
 }
 
-/** Para guardar algo hace falta una cuenta. Sin ella se explica, y contesta falso. */
-export function hayDondeGuardar(portal) {
-  if (portal.partida()) return true;
-  portal.ventana({
-    titulo: 'Para seguir trenzando',
-    html: '<p>El primer nudo se puede leer sin cuenta. Los demás se abren con los objetos que tengas, y para tenerlos hace falta una mochila.</p><p>Tu cuenta la guarda, junto con tus nudos y tus Mitopuntos.</p>',
-    botones: [{ txt: 'Crear mi cuenta', cls: 'verde-b', href: 'entrar.html#form-crear' }, { txt: 'Seguir leyendo', cls: 'gris' }],
-  });
-  return false;
-}
-
 /** Lo que cuesta un objeto, o que es un premio. */
 export const loQueCuesta = (portal, id) => (portal.precio(id) ? `${portal.numero(portal.precio(id))} MP` : 'Premio');
 

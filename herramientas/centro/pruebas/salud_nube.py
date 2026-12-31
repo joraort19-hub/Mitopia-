@@ -47,7 +47,7 @@ async def quien_llega(e: Escenario) -> Dispositivo:
     revisa('la primera visita cuenta una llegada', conteos(e) == {'embudo:llega': 1, 'pagina:index': 1}, conteos(e))
     guardado = e.nube.sql("select string_agg(column_name, ',' order by ordinal_position) from information_schema.columns where table_name = 'conteos'")[0][0]
     revisa('el servidor no tiene dónde anotar de quién es cada conteo', guardado == 'dia,clave,n', guardado)
-    await e.nube.crea_la_cuenta(nuevo, 'Luna', 'pelusi', 'Mishi')
+    await e.nube.crea_la_cuenta(nuevo, 'Luna', 'pipin', 'Mishi')
     for pagina in ('ciudad-aurora.html', 'tiendas.html?hoja=mercado', 'isla.html', 'ciudad-aurora.html'):
         await nuevo.abre(pagina, 1000)
     lugares = conteos(e, 'lugar', 'tienda')
@@ -144,7 +144,7 @@ async def lo_que_ve_jrov(e: Escenario) -> None:
     await jrov.pagina.click('.mn-salud-linea button')
     await jrov.pagina.wait_for_timeout(1500)
     revisa('de ahí se llega a Salud', await jrov.pagina.locator('#pm-salud:visible').count() == 1)
-    revisa('el embudo dice dónde se quedan más', await dice(jrov, '#pm-salud', 'Llegan por primera vez', 'Donde más se quedan: entre «llegan por primera vez» y «crean su cuenta»'), (await jrov.ve('#pm-salud'))[:600])
+    revisa('el embudo dice dónde se quedan más', await dice(jrov, '#pm-salud', 'Llegan por primera vez', 'Donde más se quedan: entre «llegan por primera vez» y «adoptan un Mitpet»'), (await jrov.ve('#pm-salud'))[:600])
     revisa('lo más jugado va primero y lo que nadie abrió, aparte', (await jrov.ve('#pm-salud .mn-renglones li:first-child')).count('Trineo veloz') == 1 and await dice(jrov, '#pm-salud', 'Nadie entró a:'), await jrov.ve('#pm-salud .mn-renglones li:first-child'))
     revisa('los juegos dicen cuántos llegan al final y cuántos vuelven', await dice(jrov, '#pm-salud', 'acaban 79 %', 'repiten 51 %'), await jrov.ve('#pm-salud'))
     revisa('la mudanza dice dónde se atoran', await dice(jrov, '#pm-salud', 'La primera hora: la mudanza', 'entre «le dan de comer» y «conocen una tierra»'), await jrov.ve('#pm-salud'))

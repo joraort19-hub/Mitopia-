@@ -6,16 +6,16 @@ html body .puesto243 .btn:has(>img){display:inline-grid;grid-template-columns:au
 .puesto243 .btn:has(>img):before,.puesto243 .btn:has(>img):after{content:none}
 .puesto243 .btn:has(>img):hover{background:#fff}
 .puesto243 .btn>img{grid-row:1/5;width:auto;height:132px;margin:0}
-.puesto243 .btn>img~span{grid-row:2;font:700 var(--t4)/1.2 var(--red);color:var(--titulo)}
-.puesto243 .btn>img~small{grid-row:3;font-size:var(--t2);opacity:1}
+.puesto243 .btn>img~span{grid-row:2;font:700 var(--tam-3)/1.2 var(--red);color:var(--titulo)}
+.puesto243 .btn>img~small{grid-row:3;font-size:var(--tam-2);opacity:1}
 html.noche .puesto243 .btn:has(>img){background:#2a2450;color:#efeaff}
 html.noche .puesto243 .btn>img~span{color:#fff}
 
 /* Las baldosas de la portada son postales: el dibujo entero arriba y su letrero abajo. */
 .baldosa{display:flex;flex-direction:column;aspect-ratio:auto;background:#fffaf0 top/100% auto no-repeat}
 .baldosa:before{content:"";display:block;aspect-ratio:7/4}
-.baldosa span{position:static;flex:1;padding:7px 6px 8px;border-radius:0;background:#fffaf0;color:#3b2416;text-align:center;text-shadow:none;font:700 var(--t2)/1.2 var(--red)}
-.baldosa small{margin-top:2px;color:#6b5a4a;font:var(--t1)/1.25 var(--sans)}
+.baldosa span{position:static;flex:1;padding:7px 6px 8px;border-radius:0;background:#fffaf0;color:#3b2416;text-align:center;text-shadow:none;font:700 var(--tam-2)/1.2 var(--red)}
+.baldosa small{margin-top:2px;color:#6b5a4a;font:var(--tam-1)/1.25 var(--sans)}
 html.noche .baldosa,html.noche .baldosa span{background-color:#2a2450;color:#fff}
 html.noche .baldosa small{color:#d9cff2}
 
@@ -36,7 +36,7 @@ html.noche .baldosa small{color:#d9cff2}
 /* El mismo Mitpet en sus tres etapas. */
 .etapas{display:flex;align-items:flex-end;justify-content:space-evenly;gap:8px;margin:0 0 10px;padding:0;list-style:none}
 .etapas li{display:grid;justify-items:center;gap:6px;text-align:center}
-.etapas b{padding:2px 12px;border-radius:99px;font:600 var(--t2)/1.4 var(--red);color:#5c4a3a;background:#0000000d}
+.etapas b{padding:2px 12px;border-radius:99px;font:600 var(--tam-2)/1.4 var(--red);color:#5c4a3a;background:#0000000d}
 .etapas .aqui b{background:var(--borde);color:var(--sobre)}
 .etapas .falta img{filter:grayscale(1) opacity(.45)}
 html.noche .etapas b{color:#e6defa;background:#ffffff1a}
@@ -59,7 +59,7 @@ html.noche table.tabla td{border-top-color:#ffffff1f}
 /* Calendario: el día de hoy y la agenda del mes. */
 .cal-c .cal-e.e-fiesta{white-space:normal;line-height:1.2}
 .cal-agenda{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:0 0 14px;padding:0;list-style:none}
-.cal-agenda .cal-e{padding:7px 12px;border-radius:10px;font:500 var(--t2)/1.35 var(--sans);white-space:normal}
+.cal-agenda .cal-e{padding:7px 12px;border-radius:10px;font:500 var(--tam-2)/1.35 var(--sans);white-space:normal}
 .cal-agenda b{margin-right:6px;font-family:var(--red)}
 
 /* La repisa de recuerdos: ancha, con sus postales de pie. */
@@ -76,13 +76,13 @@ html.noche table.tabla td{border-top-color:#ffffff1f}
 .tarjeta.cuna .marco-obj:before{left:26%;right:26%;bottom:2px}
 .cuna .bb{position:relative;z-index:1;width:min(100%,132px)}
 .cuna:is(:hover,:focus-visible) .bb{background-position:100% 0}
-.cuna b{font:700 var(--t3)/1.2 var(--red)}
-.cuna small{font-size:var(--t1);line-height:1.3}
+.cuna b{font:700 var(--tam-2)/1.2 var(--red)}
+.cuna small{font-size:var(--tam-1);line-height:1.3}
 .cuna .tal-linea{margin-top:auto;padding-top:2px}
 
 /* El cielo: primero las constelaciones que ya brillan, dibujadas; las que faltan, juntas y en chico. */
 .cielo-n{padding:18px 16px;border:3px solid #3b2416;border-radius:16px;background:radial-gradient(ellipse at 50% 0,#27306e,#0e1030 70%)}
-.cielo-n h2{margin:18px 0 8px;padding:0;border:0;background:none;text-align:center;font:600 var(--t3)/1.2 var(--red);color:#aab2e8}
+.cielo-n h2{margin:18px 0 8px;padding:0;border:0;background:none;text-align:center;font:600 var(--tam-2)/1.2 var(--red);color:#aab2e8}
 .const-si{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));justify-items:center;gap:12px}
 .const-si .const{box-sizing:border-box;width:100%;max-width:240px}
 @media (max-width:600px){.cielo-n{padding:14px 10px}.const-si{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}}
@@ -92,7 +92,7 @@ html.noche table.tabla td{border-top-color:#ffffff1f}
 .const-nota{margin:0 0 10px;text-align:center;color:#cfd6ff}
 .const-si+.const-nota{margin:12px 0 0}
 .mpv-const img{width:150px;border-radius:12px;background:radial-gradient(ellipse at 50% 30%,#27306e,#0e1030)}
-.const b{font:600 var(--t3) var(--red);color:#fff6c9}
+.const b{font:600 var(--tam-2) var(--red);color:#fff6c9}
 .const-si .const{background:#ffffff0d}
 .const:is(:hover,:focus-visible){background:#ffffff1c}
 .const-si>:nth-child(3n+2) img{animation-delay:-1.4s}
@@ -113,9 +113,6 @@ html.noche .cal240 small{color:inherit}
 html.noche :is(.ts-donde li,.ts-prestado,.ts-uso,.ts-fam,.ts-sueno-hoy,.ts-rival,.ts-lote) a:not(.btn){color:#2f3aa0}
 
 /* El buscador de arriba es una sola pastilla: antes se veía una caja dentro de otra, y de noche una oscura dentro de una blanca. */
-html .barra-piel .busca :is(input,input:focus){padding:4px 0;border:0;background:none;box-shadow:none;color:#2b2140}
-html .barra-piel .busca input::placeholder{color:#6d6488}
-.barra-piel .busca:focus-within{outline:3px solid var(--acento,#ff6fa5);outline-offset:1px}
 
 /* La insignia de rareza va siempre en un renglón, y la dorada sin el contorno que la dejaba borrosa. */
 .rz,.etiq{white-space:nowrap}
@@ -139,13 +136,9 @@ form.fila.centro{margin-bottom:14px}
 .muestra span{display:block;padding:5px 4px;color:#3b2416;background:#fffaf0;text-shadow:none}
 
 /* Nada de letra que no se alcanza a leer. */
-.btn.chico>small,.ramas-sitio a>small,.nota small,small>.ts-nivel{font-size:var(--t1)}
+.btn.chico>small,.ramas-sitio a>small,.nota small,small>.ts-nivel{font-size:var(--tam-1)}
 .a236-ic>img{object-fit:contain}
 
-@media (min-width:821px) and (max-width:1000px){
- .barra-piel{gap:8px;padding-inline:10px}
- .barra-piel .enlaces{flex-wrap:nowrap;gap:4px 8px;font-size:.84rem;white-space:nowrap}
-}
 @media (max-width:600px){
  :is(#form-entrar,#form-crear) input:is([type=text],[type=password]){width:100%}
  body .fogon{display:grid;justify-items:stretch;gap:8px}
@@ -159,7 +152,7 @@ form.fila.centro{margin-bottom:14px}
 @media (max-width:640px){
  .fama240 thead{display:none}
  .fama240 tr{display:grid;grid-template-columns:1fr auto;column-gap:12px;padding:8px 0;border-bottom:1px solid #8080a040}
- .fama240 td,.fama240 td:nth-child(2){padding:2px 4px;border:0;font-size:var(--t2)}
+ .fama240 td,.fama240 td:nth-child(2){padding:2px 4px;border:0;font-size:var(--tam-2)}
  .fama240 td:nth-child(2):before{content:"Hora dorada: "}
  .fama240 td:nth-child(3){display:block;grid-area:1/2/3/3;text-align:right}
  .fama240 .barra236{width:96px}

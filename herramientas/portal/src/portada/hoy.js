@@ -2,7 +2,7 @@
 import { senalDeLaCopa } from '../copa/en-el-mundo.js';
 import { preferencias } from '../cuenta/preferencias.js';
 import { loMirado } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
+import { tieneCuenta } from '../cuenta/sesion.js';
 import { expresion, imagenDe, pintaLosRetratos, quejas } from '../mitpet/retrato.js';
 import { fiestaDeHoy } from '../mundo/fiestas.js';
 import { lasCincoDeHoy } from '../mundo/tu-dia.js';
@@ -14,12 +14,12 @@ import { loQueTarda } from '../paginas/jardin-piezas.js';
 import { guardaLaPartida, mitpetActivo, partida } from '../partida/partida.js';
 import { yaSeEnfrioElCaldero } from '../pociones/en-el-mundo.js';
 
-/* Portada «Hoy en Mitopía» (mejora 3): al entrar con tu cuenta, lo primero es tu Mitpet en grande y tres cosas
+/* Portada «Hoy en Mitopía» (mejora 3): si ya tienes un Mitpet, lo primero es él en grande y tres cosas
    para hoy: lo que volvió (expedición, cosecha, ventas de tu tienda), lo que te espera (misión, diarias, fiesta) y
    dónde te quedaste (tu Aventura). El Heraldo queda un escalón abajo.
 
-   La página trae el hueco vacío (<section id="hoy" hidden>): se llena al cargar, antes de que la página se muestre,
-   así que nada brinca. De visita el hueco sigue escondido y la portada es la de siempre. */
+   Lo que la página trae ahí (<section id="hoy">) es la bienvenida para quien todavía no adopta. Se cambia al cargar, antes
+   de que la página se muestre, así que nada brinca. */
 
 const TARJETAS_DE_HOY = {
   UN_MINUTO: 6e4,
@@ -383,11 +383,6 @@ export function hoyEnMitopia() {
     return `<div class="hoy-escena"><a class="hoy-mitpet${viaje ? ' de-viaje' : ''}" href="criatura.html" aria-label="Ver a ${escapa(criatura.name)}">${imagenDe('activa', RETRATO, `Retrato de ${criatura.name}`, ' fetchpriority="high"')}</a><div class="hoy-dice"><h2 id="hoy-titulo">${escapa(saludo.titulo)}</h2><p>${escapa(saludo.dice)}</p><a class="btn chico verde-b" href="${saludo.pagina}">${escapa(saludo.boton)}</a></div></div>`;
   }
 
-  /* Cuenta nueva, todavía sin Mitpet: la portada invita a ir por él. */
-  function escribeLaInvitacion() {
-    return '<div class="hoy-escena"><span class="hoy-mitpet sin-mitpet" aria-hidden="true"></span><div class="hoy-dice"><h2 id="hoy-titulo">Tu Mitpet te espera en el Refugio</h2><p>Elige al tuyo y hoy mismo se muda contigo.</p><a class="btn chico verde-b" href="adoptar.html">Ir al Refugio</a></div></div>';
-  }
-
   /* Los botones de sonido de la portada, que van sueltos arriba de la página, pasan al encabezado del recuadro:
      así no ocupan un renglón propio. */
   function acomodaElSonido(caja) {
@@ -395,18 +390,16 @@ export function hoyEnMitopia() {
     if (sonido) busca('.hoy-cab', caja).appendChild(sonido);
   }
   function pintaLaPortada(caja) {
-    const ahora = Date.now();
-    let laPartida;
-    let tarjetas;
+    /* la página ya trae la bienvenida de quien todavía no adopta */
     if (!partida.pets.length) {
-      caja.innerHTML = escribeElEncabezado(nombreDeLaFiesta()) + escribeLaInvitacion();
-    } else {
-      laPartida = leeLaPartida(ahora);
-      tarjetas = hoyTarjetas(laPartida, ahora);
-      caja.innerHTML = `${escribeElEncabezado(laPartida.fiesta) + escribeLaEscena(laPartida, ahora)}<div class="hoy-tarjetas">${escribeLaTarjeta(tarjetas.volvio)}${escribeLaTarjeta(tarjetas.espera)}${escribeLaTarjeta(tarjetas.sigue)}</div>`;
+      busca('.llegada-entrar', caja).hidden = tieneCuenta();
+      return;
     }
-    caja.setAttribute('aria-labelledby', 'hoy-titulo');
-    caja.hidden = false;
+    const ahora = Date.now();
+    const laPartida = leeLaPartida(ahora);
+    const tarjetas = hoyTarjetas(laPartida, ahora);
+    caja.className = 'hoy';
+    caja.innerHTML = `${escribeElEncabezado(laPartida.fiestas) + escribeLaEscena(laPartida, ahora)}<div class="hoy-tarjetas">${escribeLaTarjeta(tarjetas.volvio)}${escribeLaTarjeta(tarjetas.espera)}${escribeLaTarjeta(tarjetas.sigue)}</div>`;
     acomodaElSonido(caja);
     pintaLosRetratos();
   }
@@ -423,7 +416,6 @@ export function hoyEnMitopia() {
     /* Al cargar una página, ya pintada por el portal. */
     empieza: function () {
       const caja = busca('#hoy');
-      if (!cuentaId || !partida || !partida.clasico) return;
       recuerdaLaAventura();
       if (PAGINA === 'portada' && caja) pintaLaPortada(caja);
     },
@@ -605,7 +597,6 @@ export function avisosDeHoy(portada) {
     empieza: function () {
       const hoy = busca('#hoy');
       const ajustes = busca('#ajustes-dyn');
-      if (!cuentaId || !partida || !partida.clasico) return;
       if (PAGINA === 'ajustes' && ajustes && !busca('#avisos-de-hoy')) ponLosAjustes(ajustes);
       if (PAGINA === 'portada' && hoy && !hoy.hidden && partida.pets.length && sePuede() && elegido() === undefined)
         invitaEnLaPortada(hoy);

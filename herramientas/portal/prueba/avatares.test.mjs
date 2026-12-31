@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import AVATARES from '../src/datos/avatares.json' with { type: 'json' };
-import { abreUnaPagina, ponLaPagina } from './navegador.mjs';
+import { abreUnaPagina, cuandoHaya, ponLaPagina } from './navegador.mjs';
 
 ponLaPagina();
 const { avatarPorId } = await import('../src/cuenta/avatares.js');
@@ -31,12 +31,16 @@ test('las tierras dan sus retratos según las visitas, y las obras, al cumplir s
   const { ventana } = await abreUnaPagina(
     t,
     'album.html?hoja=avatares',
-    conCuenta({ visTie: { oasis: 4, dulce: 1 }, cosechas: 3, diario: [] }),
+    conCuenta({ visitas: 9, visTie: { oasis: 4, dulce: 1 }, cosechas: 3, diario: [] }),
   );
   const { logros } = guardada(ventana);
   const ganados = Object.keys(logros).filter(id => /^[gr]-/.test(id));
   assert.deepEqual(ganados.sort(), ['g-celeste', 'r-antifaz', 'r-cocolin', 'r-quesito', 'r-rocio']);
-  assert.equal(ventana.document.querySelector('.dlg-cab').textContent.trim(), '¡5 avatares nuevos!');
+  /* El aviso espera en el rincón; la ventana con todos solo se abre si se toca. */
+  const { document } = ventana;
+  assert.equal(document.querySelector('.dlg-cab'), null);
+  (await cuandoHaya(document, '.ra-tarjeta .azul')).click();
+  assert.equal(document.querySelector('.dlg-cab').textContent.trim(), '¡5 avatares nuevos!');
   assert.equal(ventana.document.querySelectorAll('.av-obra').length, AVATARES.obras.length);
 });
 
@@ -44,7 +48,7 @@ test('se usa un avatar ganado o de bienvenida, y nunca uno que falta', async t =
   const usa = async id => {
     const { ventana } = await abreUnaPagina(t, `album.html?hoja=avatares&accion=avatar&id=${id}`, {
       ...conCuenta({ logros: { 'g-draco': 1 }, avatar: 'g-draco' }),
-      vieneDe: 'https://mitopia.test/avatares.html',
+      vieneDe: 'https://mitopia.test/album.html?hoja=avatares',
     });
     return guardada(ventana).avatar;
   };
@@ -55,9 +59,9 @@ test('se usa un avatar ganado o de bienvenida, y nunca uno que falta', async t =
   assert.equal(await usa(''), '');
 });
 
-test('de visita se ve la galería completa, sin botones para usarla', async t => {
+test('de visita se ve la galería completa y se puede usar un retrato de bienvenida', async t => {
   const { ventana, errores } = await abreUnaPagina(t, 'album.html?hoja=avatares');
   assert.deepEqual(errores, []);
   assert.equal(ventana.document.querySelectorAll('.av-racimo li').length, RETRATOS.length);
-  assert.equal(ventana.document.querySelectorAll('[href*="accion=avatar"]').length, 0);
+  assert.equal(ventana.document.querySelectorAll('[href*="accion=avatar"]').length, 5);
 });

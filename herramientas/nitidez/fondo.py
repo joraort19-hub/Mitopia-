@@ -1,5 +1,5 @@
 """v22.5: fondo del portal = Mitopía Central de JROV ampliada 4× (Real-ESRGAN x4plus-anime) con los letreros del sitio
-(mismos textos y posiciones que /root/w/central/retoca.py, dibujados a 4×) y exportada en varios tamaños."""
+(mismos textos y posiciones que /root/w/central/retoca.py, dibujados a 4×)."""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 Image.MAX_IMAGE_PIXELS=None
 K=4; F=ImageFont.truetype('/root/w/central/fredoka-600.ttf', 37*K)
@@ -23,9 +23,4 @@ for (x0,y0,x1,y1), t in L:
 sh = sh.filter(ImageFilter.GaussianBlur(6*K)); im.alpha_composite(sh); im.alpha_composite(cp); out = im.convert('RGB')
 out.resize((W//2,H//2),Image.LANCZOS).save('/root/w/fondo23/central-maestra-5440.png')
 D='/root/w/web/mitopia-web/img/fondo/'; import os; os.makedirs(D,exist_ok=True)
-def guarda(img,n):
-    img.save(D+n+'.webp',quality=86,method=6); img.save(D+n+'.avif',quality=62,speed=4)
-    print(n,img.size,os.path.getsize(D+n+'.webp')//1024,'KB webp',os.path.getsize(D+n+'.avif')//1024,'KB avif')
-for w in (1280,1920,2560,3840): guarda(out.resize((w,round(w*H/W)),Image.LANCZOS),'central-%d'%w)
-cw=round(H*9/16); x0=W//2-cw//2; v=out.crop((x0,0,x0+cw,H))
-for w in (720,1080,1620): guarda(v.resize((w,round(w*16/9)),Image.LANCZOS),'central-v-%d'%w)
+out.resize((3840,round(3840*H/W)),Image.LANCZOS).save(D+'central-3840.webp',quality=86,method=6)      # las que se publican salen de esta: ../puertas-abiertas, paso «peso»

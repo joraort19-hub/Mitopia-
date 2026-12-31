@@ -1,10 +1,11 @@
 /* Las cartas que el Mitpet te escribe cuando tardas en volver. */
 import { cuentaId } from '../cuenta/sesion.js';
-import { muestraLosAvisos } from '../nucleo/avisos.js';
-import { busca, escapa, signo, todos } from '../nucleo/dom.js';
+import { avisaYEspera, muestraLosAvisos } from '../nucleo/avisos.js';
+import { escapa, signo, todos } from '../nucleo/dom.js';
 import { azarDe } from '../nucleo/numeros.js';
 import { conLugar, consulta, DATOS, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia, HORA } from '../nucleo/tiempo.js';
+import { pideLaPalabra } from '../nucleo/turnos.js';
 import { ventana } from '../nucleo/ventanas.js';
 import { guardaEnLaMochila } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
@@ -45,7 +46,7 @@ export function escribeUnaCarta(guardado, gap, vuelta = '') {
   if (!vivos.length) {
     return;
   }
-  const azar = azarDe(`carta237${claveDelDia()}${cuentaId || ''}${vuelta}`);
+  const azar = azarDe(`carta237${claveDelDia()}${cuentaId}${vuelta}`);
   const vivo = vivos[Math.floor(azar() * vivos.length)];
   const gustos = gustosDe(vivo);
   const tie = azar() < 0.6 ? gustos.tie : Object.keys(TIERRAS)[Math.floor(azar() * 9)];
@@ -129,16 +130,23 @@ function ensenaLaCarta() {
   if (!guardado || !guardado.cartas.length || !guardado.cartas[0].nueva || consulta.get('aviso')) {
     return;
   }
-  if (busca('.dlg')) {
-    setTimeout(ensenaLaCarta, 700);
-    return;
-  }
-  const carta = guardado.cartas[0];
+  const [carta] = guardado.cartas;
+  if (!pideLaPalabra()) return;
+  avisaYEspera({
+    dibujo: '<img src="img/cartas/sobre.webp" width="56" height="43" alt="">',
+    titulo: `Carta de ${carta.de}`,
+    texto: 'Te escribió mientras no estabas.',
+    boton: 'Leer la carta',
+    alTocar: () => abreLaCarta(carta),
+  });
+}
+
+function abreLaCarta(carta) {
   carta.nueva = 0;
   guardaLaPartida();
   ventana({
     titulo: '¡Tienes una carta!',
-    icono: `<span class="con-sobre"><img src="img/especies/${escapa(especieDeHoy(carta.sp))}.webp" width="145" height="160" alt=""><img class="su-sobre" src="img/cartas/sobre.webp" width="74" height="57" alt=""></span>`,
+    icono: `<span class="con-sobre"><img src="img/especies/medianos/${escapa(especieDeHoy(carta.sp))}.webp" width="145" height="160" alt=""><img class="su-sobre" src="img/cartas/sobre.webp" width="74" height="57" alt=""></span>`,
     nombre: `De ${carta.de}`,
     texto: `${carta.txt} Regalo: ${regaloDeLaCarta(carta)}.`,
     botones: [
@@ -156,7 +164,7 @@ function ensenaLaCarta() {
 }
 
 export function ensenaLaCartaDeHoy() {
-  if (cuentaId && partida) ensenaLaCarta();
+  ensenaLaCarta();
 }
 
 export function saludaConUnaCarta() {

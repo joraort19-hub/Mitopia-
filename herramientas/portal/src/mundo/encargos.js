@@ -1,12 +1,11 @@
 /* Los encargos en cadena de los tenderos: varios pasos seguidos con un premio al final. */
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { regala } from '../economia/libro.js';
 import { surtido } from '../economia/surtido.js';
 import { mejorVinculo, saboresProbados, vida } from '../mitpet/vinculo.js';
 import { avisaJunto } from '../nucleo/avisos.js';
-import { barraDeAvance, busca, escapa, pideCuenta } from '../nucleo/dom.js';
+import { barraDeAvance, busca, escapa } from '../nucleo/dom.js';
 import { masMitopuntos, miles } from '../nucleo/numeros.js';
 import { DATOS } from '../nucleo/pagina.js';
 import { ganaUnaComida, guardaEnLaMochila, regalaObjetoDeColeccion } from '../partida/objetos.js';
@@ -286,9 +285,6 @@ export function pintaEncargos() {
   const encargosDyn = busca('#encargos-dyn');
   if (!encargosDyn) {
     return;
-  }
-  if (!cuentaId) {
-    return pideCuenta(encargosDyn, 'los encargos');
   }
   const suVida = vida();
   let hechos = 0;

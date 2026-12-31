@@ -2,7 +2,8 @@
 
 Cada menú tiene columnas y cada columna, enlaces: [dirección, icono, nombre, {condiciones}]. Con ``{"cuando": "adviento"}`` el
 enlace solo sale en esa temporada y con ``{"social": "clubes"}``, cuando esa parte de la comunidad está encendida: pref.js dice en
-``<html>`` qué toca y la hoja de estilo esconde lo demás (``recursos/hojas.css``).
+``<html>`` qué toca y la hoja de estilo esconde lo demás (``recursos/hojas.css``). Con ``{"cuando": "cuenta"}`` el portal lo quita a
+quien va de visita (``marco/menus.js``).
 
 Revisa que cada enlace abra una página que existe.
 """
