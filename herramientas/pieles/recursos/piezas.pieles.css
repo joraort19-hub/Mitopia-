@@ -14,6 +14,10 @@ html[data-piel=globos]{--p-ban:url(img/temas/globos/estandarte.webp);--p-r:4;
  --p-barra:linear-gradient(#fdf3e4,#f6dfc2);--p-barra-t:#5a3a22;--p-barra-l:#c98d55;--p-fondo:#f3faff;--p-panel:#e2f1fb;--p-marco:#eebfb6;--p-marco2:#a86f3d;
  --p-b1:#fffefb;--p-b2:#dff0fb;--p-bb:#c98d55;--p-bt:#5a3a22;--p-cinta:linear-gradient(#cfe8f7,#b7dbf1);--p-cinta-t:#2f4468;--p-pie:linear-gradient(#f6dfc2,#e9c79d);--p-pie-t:#5a3a22;--p-af:#fdeeea}
 
+/* con «Alto contraste» el encabezado va sobre el fondo del tema, no sobre su barra: la letra de la barra no se leería */
+html.piezas.contraste .estandarte :is(.jugador,.tira>div>:is(button,a)){color:#000}
+html.piezas.contraste.noche .estandarte :is(.jugador,.tira>div>:is(button,a)){color:#fff}
+
 .estreno-tema{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;align-content:center;gap:0;padding:16px;background:#120c20e8;cursor:pointer;transition:opacity .35s}
 .estreno-tema>img{max-width:min(1040px,100%);max-height:min(74vh,585px);border-radius:18px;box-shadow:0 18px 50px #000a;animation:llega-tema .45s cubic-bezier(.2,.9,.3,1.2)}
 .estreno-tema b{position:relative;display:grid;place-items:center;width:min(480px,86vw);margin-top:-34px;color:var(--t-titulo,#4a2606);font:700 var(--tam-4)/1 var(--t-letra,var(--red));animation:llega-tema .45s .12s cubic-bezier(.2,.9,.3,1.2) backwards}

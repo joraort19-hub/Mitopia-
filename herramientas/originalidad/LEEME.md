@@ -1,9 +1,13 @@
-# Mitopía propia y original (v31.1, v32.1, v33.2 y v33.3)
+# Mitopía propia y original (v31.1, v32.1, v33.2, v33.3 y v34.0)
 
 El 30 de diciembre de 2026 JROV aprobó que Mitopía se vea y se llame como nada más: mapas con detalles propios, nombres propios, una sola
 identidad y nueve tierras repartidas en tres hilos. Aquí está lo que no necesitaba dibujos nuevos y el control que se queda para siempre. La
 32.1 retocó los mapas; la 33.2 terminó sus acabados y cambió de lugar y de casa nueve sitios de Aldea Aurora y Ciudad Coralina; la 33.3 puso
 al día el mapa del mundo, donde el Centro y Aldea Aurora se ven en chico.
+
+En la v34.0 los mapas estrenaron veintidós edificios que dibujó JROV: veinte repartidos en Caldera, Cempasúchil, Draco, Héroes y el Oasis, y
+la Fonda de las algas y el arco de Ruinas sumergidas en Ciudad Coralina. Con ellos bajó otra vez el parecido de los tres que siguen en
+`porRetocar` (los rasgos que coinciden pasaron de 240 a 51 en Héroes, de 350 a 24 en Cempasúchil y de 250 a 20 en Caldera).
 
 ## Los pasos
 

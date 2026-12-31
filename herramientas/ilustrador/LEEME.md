@@ -157,14 +157,17 @@ python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM
 ## Un tema pieza por pieza
 
 JROV dibuja un tema del portal en unas doce hojas: fondo, estandarte (y el de celular), textura, marco grande, marco chico, tarjeta del
-Mitpet, botones, menú, letreros y la escena de estreno. De ahí a verlo puesto:
+Mitpet, botones, menú, letreros y la escena de estreno. En la v34.0 sumó, para el cine, las maquinitas y los globos, una segunda tanda: su noche, el
+escenario del telón, el emblema, el marco del retrato, el estampado, los medidores, los iconos, los ánimos y los listones o las luces. De
+ahí a verlo puesto:
 
 1. Las medidas, en `datos/temas/<clave>.json`: de qué hoja sale cada pieza, su caja, sus puntas o sus esquinas y cuánto mide en la
    página. `temas.py` explica cada dato. Se miden sobre el dibujo a tamaño real, no a ojo.
 2. `cose.py --jrov <su carpeta>` corta las piezas a `img/temas/<clave>/`. `costuras.py` busca en su propio dibujo un tramo que empate
    consigo mismo: por eso un botón crece sin deformar sus puntas y sin que se le note la unión. Con `--solo cine/menu` va una sola.
 3. `recursos/temas/<clave>.css`: sus colores, su letra y dónde caen las cosas en su tarjeta. `recursos/temas/montaje.css` es igual para
-   todos: ahí se dice qué pieza viste cada parte del portal.
+   todos: ahí se dice qué pieza viste cada parte del portal. `acabados.css` viste lo de la segunda tanda y solo entra en el tema que trae
+   `escenario`; una pieza que falte deja las cosas como las dejó el montaje.
 4. `python3 -I aplica.py temas` arma `piel-<clave>.css`, que solo se pide cuando ese tema está puesto.
 5. `node vista.cjs <carpeta>` y `cose.py --vistas <carpeta>`: su miniatura para el selector.
 6. Su alta en la lista de temas: `../pieles/LEEME.md`. Para ponerlo a todos desde el Centro de mando, también en `mitopia_es_tema()`.
@@ -175,7 +178,9 @@ Mitpet, botones, menú, letreros y la escena de estreno. De ahí a verlo puesto:
 - El color del botón dice qué hace, igual que en los demás temas: verde compra, azul lleva a otro lado, rojo mima, crema es otra opción.
 - Donde un botón queda en puro icono (celular) no cabe la pieza: va liso, con los colores del tema.
 - Con «Alto contraste» solo se quedan el estandarte y los colores.
-- Falta por dibujar, y mientras usan los de siempre: iconos, dibujos de estado, adornos sueltos y punteros.
+- Con «Alto contraste» el encabezado va sobre el fondo del tema y no sobre su barra: por eso su letra es negra, o blanca de noche
+  (`../pieles/recursos/piezas.pieles.css`).
+- Falta por dibujar, y mientras usan los de siempre: los dibujos de estado y los punteros de los cuatro, y la segunda tanda de Retazos.
 
 ## Cómo se prueba
 
