@@ -19,6 +19,7 @@ TEMAS = temas.temas()
 MONTAJE = recurso('temas/montaje.css')
 ACABADOS = recurso('temas/acabados.css')
 ESTRENO = portal.lee_el_modulo('marco/estreno.js')
+SUCESOS = SITIO.lee('sucesos/mazo.js')           # la escena de cada tema sale también en un suceso sorpresa
 PIELES = SITIO.lee('pieles.css')
 PREF = SITIO.lee('pref.js')
 LISTA = re.findall(r'^ +\["([a-z]+)", "', PREF.split('/* temas */')[1].split('/* fin temas */')[0], re.M)
@@ -56,7 +57,8 @@ class EnElSitio(unittest.TestCase):
             propio = recurso('temas/%s.css' % tema)
             acabados = ACABADOS if 'escenario' in datos['fondos'] else ''
             usadas = set(re.findall(r'var\(--[bz]-([a-z0-9-]+)', MONTAJE + acabados + propio))
-            directas = del_estreno(tema) | {pieza for pieza in dibujos(datos) if temas.direccion(tema, pieza) in PIELES}
+            directas = del_estreno(tema) | {
+                pieza for pieza in dibujos(datos) if temas.direccion(tema, pieza) in PIELES or 'temas/%s/%s"' % (tema, pieza) in SUCESOS}
             with self.subTest(tema):
                 self.assertFalse(dibujos(datos) - usadas - directas)
 

@@ -2,6 +2,7 @@
  "nombre": "Maquinitas",
  "hojas": {
   "fondo": "mas ilustraciones/Gemini_Generated_Image_7e0fdbd00a6fa494_2.jpeg",
+  "escena": "mas ilustraciones/Gemini_Generated_Image_7e0fdbd00a6fa494_3.jpeg",
   "marco-grande": "mas ilustraciones/Gemini_Generated_Image_7e0fdbd00a6fa494_1.png",
   "estandarte": "mas ilustraciones/Gemini_Generated_Image_3af8c93cc7f410d5_2.jpeg",
   "textura": "mas ilustraciones/Gemini_Generated_Image_37e0dab3c3022cca_1.jpeg",
@@ -94,6 +95,7 @@
  "fondos": {
   "fondo": {"hoja": "fondo", "altos": {"fondo": 1080, "fondo-2x": 1512}},
   "textura": {"hoja": "textura", "altos": {"textura": 1024}, "funde": 96, "calidad": 70},
+  "escena": {"hoja": "escena", "altos": {"escena": 900}},
   "estandarte": {"hoja": "estandarte", "altos": {"estandarte": 330}},
   "noche": {"hoja": "noche", "altos": {"fondo-noche": 1080, "fondo-noche-2x": 1512}},
   "escenario": {"hoja": "escenario", "altos": {"telon": 1080, "escenario": 480}},
