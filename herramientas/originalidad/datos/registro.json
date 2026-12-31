@@ -1,8 +1,6 @@
 {
  "porRetocar": [
   {"nombre": "Mapa del mundo", "archivos": ["img/mapa-central*.webp"], "conEl": ["img/fondo/*", "img/vivo/mundo-*.webp"]},
-  {"nombre": "Ciudad Coralina", "archivos": ["img/ciudad-coralina*.webp"], "conEl": ["img/vivo/coralina-*.webp"]},
-  {"nombre": "Aldea Aurora", "archivos": ["img/ciudad-aurora*.webp"], "conEl": ["img/vivo/aurora-*.webp"]},
   {"nombre": "Caldera de Engranes", "archivos": ["img/ciudad-caldera*.webp"], "conEl": ["img/vivo/caldera-*.webp"]},
   {"nombre": "Ciudad de los Héroes", "archivos": ["img/ciudad-heroes*.webp"], "conEl": ["img/vivo/heroes-*.webp"]},
   {"nombre": "Pueblo Cempasúchil", "archivos": ["img/ciudad-cempasuchil*.webp"], "conEl": ["img/vivo/cempasuchil-*.webp"]}

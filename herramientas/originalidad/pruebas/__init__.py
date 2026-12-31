@@ -1,4 +1,4 @@
-"""Pruebas de la 31.1 y la 32.1, Mitopía propia y original.
+"""Pruebas de la 31.1, la 32.1 y la 33.2, Mitopía propia y original.
 
   prueba_textos.py      de unidad: los nombres con su artículo, el lema y lo que se dice de los dibujos
   prueba_mapas.py       de unidad: el parche de un mapa, su versión de noche y las zonas que se tocan (pide requirements.txt)

@@ -1,6 +1,6 @@
 {
  "isla": {"parche": "centro", "esquina": [37, 44], "aTresMedios": true, "deNoche": {"mapa": "isla-n", "pagina": "isla.html"}},
- "ciudad-aurora": {"parche": "aurora", "esquina": [72, 148]},
+ "ciudad-aurora": {"parche": "aurora", "esquina": [0, 97]},
  "ciudad-coralina": {"parche": "coralina", "esquina": [0, 20]},
  "ciudad-caldera": {"parche": "caldera", "esquina": [152, 0]},
  "ciudad-draco": {"parche": "draco", "esquina": [340, 384]},

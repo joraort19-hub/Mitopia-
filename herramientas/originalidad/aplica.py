@@ -1,4 +1,4 @@
-"""Mitopía propia y original (v31.1 y v32.1): aplica al sitio lo que la hace suya.
+"""Mitopía propia y original (v31.1, v32.1 y v33.2): aplica al sitio lo que la hace suya.
 Un paso por tema; ver LEEME.md.
 
 Uso:  python3 aplica.py <paso> [--sitio <raíz del sitio>] [opciones del paso]

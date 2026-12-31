@@ -3499,7 +3499,8 @@ html.noche .lo-mas-raro small{color:#f0d58a}
 @keyframes su-brinca{40%{transform:translateY(-14px) scale(1.06)}}
 
 @media (max-width:820px){
- .suceso{gap:4px 12px;padding:10px 12px}
+ .suceso{gap:4px 12px;padding:9px 12px}
+ .suceso .su-pie{margin-top:6px}
  .su-dibujo{--lado:88px}
  .su-dibujo>.ico{zoom:.846}
  /* en el celular la escena va a un lado: arriba taparía media página */

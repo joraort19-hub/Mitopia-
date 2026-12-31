@@ -33,6 +33,14 @@ class ElParche(unittest.TestCase):
         mapa.paste((203, 38, 43), (12, 12, 16, 16))
         self.assertTrue(mapas.ya_esta(mapa, self.parche, (10, 10)))
 
+    def test_no_se_da_por_puesto_si_falta_un_retoque_chico(self):
+        parche = Image.new('RGBA', (160, 160), (90, 160, 90, 255))
+        mapa = parche.convert('RGB')
+        parche.paste((200, 40, 40, 255), (64, 64, 76, 76))
+        self.assertFalse(mapas.ya_esta(mapa, parche, (0, 0)))
+        mapa.paste((200, 40, 40), (64, 64, 76, 76))
+        self.assertTrue(mapas.ya_esta(mapa, parche, (0, 0)))
+
 
 class LaNoche(unittest.TestCase):
     def test_oscurece_el_dia_enciende_las_luces_y_deja_los_letreros(self):
