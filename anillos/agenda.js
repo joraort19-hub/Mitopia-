@@ -25,4 +25,4 @@ export const ABRE = {
  "p6": "2027-01-18"
 };
 
-export const NUEVO = {"v": "31.1", "f": "2026-12-30", "t": "Cada tierra cuida un hilo"};
+export const NUEVO = {"v": "32.0", "f": "2026-12-30", "t": "Mitopía se ordenó: menos vueltas y todo en su lugar"};
