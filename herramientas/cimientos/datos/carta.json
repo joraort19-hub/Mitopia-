@@ -1,3 +1,9 @@
 {
- "vigente_desde": "2026-12-28"
+ "vigente_desde": "2026-12-28",
+ "cambio": {
+  "desde": "2027-01-07",
+  "por_que": "Desde la versión 33.0, la partida de visita también se guarda.",
+  "antes": "De visita no se guarda la partida: la promesa empieza con tu cuenta.",
+  "ahora": "De visita, tu partida se guarda solo en tu dispositivo: la promesa empieza con tu cuenta."
+ }
 }

@@ -139,5 +139,6 @@ export const ANILLOS = [
 {"v": "31.1", "f": "2026-12-30", "t": "Cada tierra cuida un hilo", "e": "heraldo-2026-12.html#n31-1", "c": "Ese día la sombra del árbol alcanzó a tapar una banca más. Alguien se sentó en ella sin saber que era nueva.", "p": "a", "g": 4, "k": 0},
 {"v": "32.0", "f": "2026-12-30", "t": "Mitopía se ordenó: menos vueltas y todo en su lugar", "e": "heraldo-2026-12.html#n32-0", "c": "El agua de la fuente hizo una onda sin que nadie echara una moneda. El árbol había dado un trago.", "p": "su", "g": 4, "k": 0},
 {"v": "32.1", "f": "2026-12-30", "t": "Mudanza en el Centro de Mitopía", "e": "heraldo-2026-12.html#n32-1", "c": "Avellana contó las ramas dos veces y le salió una de más. La anotó en su libreta como «ganancia».", "p": "casa", "g": 4, "k": 0},
-{"v": "33.0", "f": "2026-12-30", "t": "Mitopía dejó la puerta abierta", "e": "heraldo-2026-12.html#n33-0", "c": "Ese día la sombra del árbol alcanzó a tapar una banca más. Alguien se sentó en ella sin saber que era nueva.", "p": "y", "g": 4, "k": 0}
+{"v": "33.0", "f": "2026-12-30", "t": "Mitopía dejó la puerta abierta", "e": "heraldo-2026-12.html#n33-0", "c": "Ese día la sombra del árbol alcanzó a tapar una banca más. Alguien se sentó en ella sin saber que era nueva.", "p": "y", "g": 4, "k": 0},
+{"v": "33.1", "f": "2026-12-30", "t": "La Carta de Mitopía va a cambiar una frase", "e": "heraldo-2026-12.html#n33-1", "c": "Semillita aseguró que lo oyó crecer. «Suena a cuando te estiras», dijo. Se estiró. Sí, suena igual.", "p": "no", "g": 3, "k": 0}
 ];

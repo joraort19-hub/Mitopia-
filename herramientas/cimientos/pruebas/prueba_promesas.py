@@ -2,6 +2,7 @@
 import json
 import os
 import unittest
+from datetime import date
 
 from comun.sitio import Sitio
 from pasos import cierre
@@ -32,6 +33,23 @@ class TuPartidaNoSeBorra(unittest.TestCase):
 
     def test_un_comentario_no_borra_nada(self):
         self.assertEqual(self.fallas('-- delete from partidas;\n/* truncate perfiles; */ select 1;'), 0)
+
+
+class UnCambioSeAvisaAntes(unittest.TestCase):
+    CAMBIO = {'desde': '2027-01-07', 'antes': 'Dice esto.', 'ahora': 'Dirá esto otro.'}
+
+    def fallas(self, carta: str, hoy: date, cambio=CAMBIO) -> int:
+        return len(promesas.mal_anunciado(cambio, carta, hoy))
+
+    def test_se_anuncia_con_las_palabras_de_la_carta(self):
+        self.assertEqual(self.fallas('<li>Dice esto.</li>', date(2027, 1, 6)), 0)
+        self.assertEqual(self.fallas('<li>Dice otra cosa.</li>', date(2027, 1, 6)), 1)
+
+    def test_llegado_el_dia_hay_que_hacerlo(self):
+        self.assertEqual(self.fallas('<li>Dice esto.</li>', date(2027, 1, 7)), 1)
+
+    def test_sin_cambio_no_hay_nada_que_revisar(self):
+        self.assertEqual(self.fallas('<li>Dice esto.</li>', date(2027, 1, 7), None), 0)
 
 
 class NiNftNiVenta(unittest.TestCase):

@@ -19,6 +19,15 @@ class LaCarta(unittest.TestCase):
         self.assertTrue(publicada.endswith(propia.strip()))
         self.assertNotIn('{{', publicada)
 
+    def test_la_portada_anuncia_el_cambio_que_viene_y_nada_mas(self):
+        portada = SITIO.lee(carta.PORTADA)
+        self.assertEqual(carta.en_la_portada(portada, dato('carta').get('cambio')), portada)
+        cambio = {'desde': '2027-01-07', 'por_que': 'Porque sí.', 'antes': 'Lo de antes.', 'ahora': 'Lo nuevo.'}
+        anunciada = carta.en_la_portada(portada, cambio)
+        for dicho in ('cambia el 7 de enero', 'Porque sí.', '«Lo de antes.»', '«Lo nuevo.»'):
+            self.assertEqual(anunciada.count(dicho), 1)
+        self.assertNotIn('cambio-de-la-carta', carta.en_la_portada(anunciada, None))
+
     def test_en_acerca_no_se_repite(self):
         acerca = SITIO.lee(carta.ACERCA)
         self.assertEqual(carta.en_acerca(acerca), acerca)
