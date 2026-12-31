@@ -38,6 +38,7 @@ const PERMITIDAS = [
   { donde: /div\.modelo>img/, pagina: /hoja=estilo/, porque: 'en celular, las otras cinco poses van en el renglón de abajo' },
   { donde: /span\.juntas/, porque: 'los dos Mitpets que se llevan bien van muy juntos' },
   { donde: /svg\.olla-/, porque: 'el caldero de la Botica son dos capas: por en medio caen los ingredientes y se mueve el cucharón' },
+  { donde: /ts-(campo|carta-arriba|medalla)/, pagina: /hoja=estelar/, porque: 'es el tablero de un duelo en vivo: las cartas van sobre el campo y giran mientras se mide' },
   { donde: /span\.tz-cuerda/, porque: 'es la trenza que recorre toda la página: cada tramo sigue en el de abajo' },
 ];
 

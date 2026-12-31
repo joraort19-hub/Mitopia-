@@ -126,8 +126,10 @@ def revisa_los_archivos() -> None:
 
 MENUS_ABIERTOS = '''() => [...document.querySelectorAll('#tira > div')]
   .filter(menu => getComputedStyle(menu.querySelector('.mega')).display !== 'none').map(menu => menu.querySelector('button').textContent.trim())'''
+# Las que se pueden tocar hoy: el adviento fuera de su temporada y lo social en pausa se quedan escondidos.
 OPCIONES_DE_LOS_MENUS = '''() => [...document.querySelectorAll('#tira > div')].map(menu =>
-  [...menu.querySelectorAll('.mega a, .mega button')].map(opcion => opcion.getAttribute('href') || ''))'''
+  [...menu.querySelectorAll('.mega a, .mega button')].filter(opcion => getComputedStyle(opcion).display !== 'none')
+    .map(opcion => opcion.getAttribute('href') || ''))'''
 # El panel cabe, nada lo tapa y, con él abierto, la página no se ensancha (en un celular eso la encoge o la deja deslizarse de lado).
 PANEL_A_LA_VISTA = '''ancho => { const panel = document.querySelector('#tira > div.abierto > .mega'); if (!panel) return false;
   const caja = panel.getBoundingClientRect(), arriba = document.elementFromPoint(caja.left + caja.width / 2, caja.top + 12);
@@ -212,7 +214,7 @@ async def _elige(aparato: Aparato, menu: int, opcion: int, destino: str) -> str:
     await _toca_el_menu(aparato, menu)
     try:
         async with pagina.expect_navigation(wait_until='domcontentloaded', timeout=8000):
-            await pagina.locator('#tira > div.abierto .mega a, #tira > div.abierto .mega button').nth(opcion).tap(timeout=5000)
+            await pagina.locator('#tira > div.abierto .mega :is(a, button):visible').nth(opcion).tap(timeout=5000)
     except Exception as error:                                               # no se pudo tocar o no navegó
         return 'no llevó a ningún lado (%s)' % str(error).split('\n')[0][:90]
     llego = _pagina_de(pagina.url)
@@ -294,7 +296,7 @@ async def revisa_los_menus_con_raton(taller: Chrome) -> None:
 HOJA_DEL_MENU = '#menu-total'
 SECCIONES_ABIERTAS = """() => [...document.querySelectorAll('#menu-total details[open] > summary')].map(titulo => titulo.textContent.trim())"""
 OPCIONES_DE_LA_HOJA = """() => [...document.querySelectorAll('#menu-total details > .panel')].map(panel =>
-  [...panel.querySelectorAll('a, button')].map(opcion => opcion.getAttribute('href') || ''))"""
+  [...panel.querySelectorAll('a, button')].filter(opcion => getComputedStyle(opcion).display !== 'none').map(opcion => opcion.getAttribute('href') || ''))"""
 # La sección abierta cabe a lo ancho, su nombre queda entre la cabecera de la hoja y la barra de abajo, nada tapa lo que
 # sigue y la página no se ensancha (en un celular eso la encoge o la deja deslizarse de lado).
 SECCION_A_LA_VISTA = """ancho => { const seccion = document.querySelector('#menu-total details[open]'); if (!seccion) return false;

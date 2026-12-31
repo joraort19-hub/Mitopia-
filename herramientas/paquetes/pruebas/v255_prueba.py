@@ -25,7 +25,7 @@ PAQUETES = AQUI.parent
 HERRAMIENTAS = PAQUETES.parent
 sys.path.insert(0, str(PAQUETES))
 
-from comun import parches                                          # noqa: E402  (después de ajustar sys.path)
+from comun import hojas, parches                                   # noqa: E402  (después de ajustar sys.path)
 
 _modulo = importlib.util.spec_from_file_location('sitio_de_pruebas', str(HERRAMIENTAS / 'site.py'))
 servidor = importlib.util.module_from_spec(_modulo)
@@ -79,7 +79,7 @@ def revisa_lugares() -> None:
     faltan = [clave + sufijo for clave in nuevos for sufijo in ('-640.avif', '-640.webp', '-1280.avif', '-1280.webp', '-1920.avif', '-1920.webp', '-2688.avif')
               if not (SITIO / 'img/interiores' / ('int-' + clave + sufijo)).is_file()]
     revisa('lugares: los 12 nuevos tienen sus 7 tamaños de imagen', len(nuevos) == 12 and not faltan, faltan[:5])
-    sin_letrero = [clave for clave in nuevos if '%s?en=%s"' % (lugares[clave][0], clave) not in lee(tierras[clave.split('-')[0]][1])]
+    sin_letrero = [clave for clave in nuevos if '"%s"' % hojas.con_el_lugar(lugares[clave][0], clave) not in lee(tierras[clave.split('-')[0]][1])]
     revisa('lugares: cada lugar nuevo tiene su letrero en el mapa de su tierra', not sin_letrero, sin_letrero)
 
 
@@ -91,8 +91,9 @@ def revisa_portadas() -> list[str]:
              if not (SITIO / 'img/juegos' / (juego + sufijo + '.webp')).is_file()
              or medida('img/juegos/%s%s.webp' % (juego, sufijo)) != (ancho, ancho * 9 // 16)]
     revisa('portadas: 27 juegos del Salón, y cada portada en 5 tamaños de 16:9', len(del_salon) == 27 and not malas, malas[:5] or len(del_salon))
+    paginas = hojas.hojas_de(lee('juego.html'))
     sin_inicio = [juego for juego in con_portada
-                  if not re.search(r'<div class="portada-juego"><img src="img/juegos/%s-2x\.webp" srcset="[^"]*-6x\.webp 1920w"' % juego, lee('juego.html?hoja=%s' % juego))]
+                  if not re.search(r'<div class="portada-juego"><img src="img/juegos/%s-2x\.webp" srcset="[^"]*-6x\.webp 1920w"' % juego, paginas.get(juego, ''))]
     revisa('portadas: cada juego abre con su portada antes de «¡Jugar!»', not sin_inicio, sin_inicio)
     tarjetas = re.findall(r'<div class="marco-obj portada"><img src="img/juegos/([a-z0-9-]+)\.webp"', lee('juegos.html'))
     revisa('portadas: el Salón de juegos muestra los 27 en tarjetas con portada', sorted(set(tarjetas)) == del_salon, len(set(tarjetas)))
