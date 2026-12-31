@@ -1,15 +1,11 @@
 {
  "porRetocar": [
-  {"nombre": "Centro de Mitopía", "archivos": ["img/isla.webp", "img/isla-*.webp"], "conEl": ["img/vivo/isla-*.webp"]},
   {"nombre": "Mapa del mundo", "archivos": ["img/mapa-central*.webp"], "conEl": ["img/fondo/central-*", "img/vivo/mundo-*.webp"]},
   {"nombre": "Ciudad Coralina", "archivos": ["img/ciudad-coralina*.webp"], "conEl": ["img/vivo/coralina-*.webp"]},
   {"nombre": "Aldea Aurora", "archivos": ["img/ciudad-aurora*.webp"], "conEl": ["img/vivo/aurora-*.webp"]},
   {"nombre": "Caldera de Engranes", "archivos": ["img/ciudad-caldera*.webp"], "conEl": ["img/vivo/caldera-*.webp"]},
-  {"nombre": "Isla Draco", "archivos": ["img/ciudad-draco*.webp"], "conEl": ["img/vivo/draco-*.webp"]},
   {"nombre": "Ciudad de los Héroes", "archivos": ["img/ciudad-heroes*.webp"], "conEl": ["img/vivo/heroes-*.webp"]},
-  {"nombre": "Pueblo Cempasúchil", "archivos": ["img/ciudad-cempasuchil*.webp"], "conEl": ["img/vivo/cempasuchil-*.webp"]},
-  {"nombre": "Villa Dulce", "archivos": ["img/ciudad-dulce*.webp"], "conEl": ["img/vivo/dulce-*.webp"]},
-  {"nombre": "Oasis Espejismo", "archivos": ["img/ciudad-oasis*.webp"], "conEl": ["img/vivo/oasis-*.webp"]}
+  {"nombre": "Pueblo Cempasúchil", "archivos": ["img/ciudad-cempasuchil*.webp"], "conEl": ["img/vivo/cempasuchil-*.webp"]}
  ],
  "revisados": {},
  "carpetas": {

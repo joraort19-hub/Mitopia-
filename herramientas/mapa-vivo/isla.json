@@ -40,8 +40,7 @@
     ]
   },
   "mecida": [
-    { "elipse": [437, 262, 108, 86], "fuerza": 1, "color": { "tono": [60, 170], "saturacion": 0.25 } },
-    { "caja": [278, 398, 336, 428], "fuerza": 1 }
+    { "elipse": [437, 262, 108, 86], "fuerza": 1, "color": { "tono": [60, 170], "saturacion": 0.25 } }
   ],
   "flota": [
     { "elipse": [203, 46, 24, 32] },

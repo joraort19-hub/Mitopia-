@@ -114,10 +114,8 @@ class EsteSitio(unittest.TestCase):
     def test_pasa_el_control(self):
         self.assertEqual(revisa.fallas_de(SITIO), [])
 
-    def test_los_diez_mapas_estan_por_retocar_y_existen(self):
-        por_retocar = registro.por_retocar()
-        self.assertEqual(len(por_retocar), 10)
-        for uno in por_retocar:
+    def test_los_que_estan_por_retocar_existen(self):
+        for uno in registro.por_retocar():
             for patron in (*uno.archivos, *uno.con_el):
                 with self.subTest(patron):
                     self.assertTrue(SITIO.archivos(patron))

@@ -1,4 +1,4 @@
-"""Mitopía propia y original (v31.1): aplica al sitio lo que la hace suya.
+"""Mitopía propia y original (v31.1 y v32.1): aplica al sitio lo que la hace suya.
 Un paso por tema; ver LEEME.md.
 
 Uso:  python3 aplica.py <paso> [--sitio <raíz del sitio>] [opciones del paso]
@@ -18,7 +18,8 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 
 # En el orden en que se corren.
 PASOS = {
-    'mapas': 'los mapas del Centro y de Coralina sin la multitud ni el pez, con sus letreros nuevos',
+    'zonas': 'lo que se toca en el mapa del Centro, en el lugar nuevo de cada edificio',
+    'mapas': 'los ocho mapas retocados en todos sus tamaños, y el Centro también de noche',
     'lema': 'un solo lema en las páginas, en la pestaña y en lo que se ve al compartir',
     'estandartes': 'el lema en los seis estandartes que traían pintado otro',
     'letreros': 'los letreros pintados de los veinte interiores más viejos, sin la palabra «Interior», y los que llevan nombre nuevo',

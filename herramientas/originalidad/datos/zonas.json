@@ -1,0 +1,26 @@
+{
+ "isla.html": {
+  "cielo.html": {"caja": [797, 32, 831, 65]},
+  "diarias.html?hoja=encargos": {"caja": [130, 146, 176, 204]},
+  "album.html": {"caja": [698, 286, 766, 372]},
+  "juegos.html": {"caja": [44, 271, 180, 412], "letrero": [36.2, 235, 103.7, 28, 14]},
+  "subastas.html": {"caja": [774, 489, 938, 648], "letrero": [847.7, 637.5, 90.7, 47, 19]},
+  "banco.html": {"caja": [426, 446, 546, 559], "letrero": [411.9, 547, 69.3, 28, 14]},
+  "comedor.html": {"caja": [193, 144, 339, 276], "letrero": [207.7, 101.5, 96.5, 47, 19]},
+  "biblioteca.html": {"caja": [144, 583, 288, 710], "letrero": [95.6, 634, 80.8, 28, 14]},
+  "tiendas.html?hoja=mercado": {"caja": [304, 100, 420, 217], "letrero": [296.7, 69, 130.7, 28, 14]},
+  "tiendas.html?hoja=bazar": {"caja": [182, 283, 248, 396], "letrero": [244.2, 339, 67.6, 28, 14]},
+  "adoptar.html": {"caja": [33, 91, 179, 237], "letrero": [44.7, 40.5, 96.5, 47, 19]},
+  "fuente.html": {"caja": [512, 338, 672, 432]},
+  "noticias.html": {"caja": [288, 554, 412, 678], "letrero": [404.9, 658.5, 74.2, 28, 14]},
+  "plaza.html?hoja=jugadores": {"caja": [432, 106, 550, 204], "letrero": [454.3, 72, 74.4, 28, 14]},
+  "tiendas.html?hoja=boutique": {"caja": [560, 79, 656, 186], "letrero": [559.2, 25, 96.5, 47, 19]},
+  "tiendas.html?hoja=farmacia": {"caja": [664, 94, 788, 206], "letrero": [680, 62, 92, 28, 14]},
+  "criaturas.html": {"caja": [210, 389, 336, 561], "letrero": [313.2, 435, 63.5, 28, 14]}
+ },
+ "ciudad-cempasuchil.html": {
+  "puesto.html?en=cempasuchil-botica-de-pociones": {"letrero": [214, 280, 107, 46, 4]},
+  "juegos.html?en=cempasuchil-mariachi-del-mas-alla": {"letrero": [288, 332, 128, 45, 4]},
+  "juegos.html?en=cempasuchil-casa-chueca": {"letrero": [671, 529, 94, 46, 4]}
+ }
+}

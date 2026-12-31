@@ -1,4 +1,4 @@
-"""Los cambios de la 31.1, un módulo por paso. Cada uno tiene ``configura(argumentos)`` y ``ejecuta(opciones)``."""
+"""Los cambios de la 31.1 y la 32.1, un módulo por paso. Cada uno tiene ``configura(argumentos)`` y ``ejecuta(opciones)``."""
 import os
 
 from comun.version import CarpetaDeVersion

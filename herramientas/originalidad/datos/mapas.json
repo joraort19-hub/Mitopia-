@@ -1,23 +1,10 @@
 {
- "isla": {
-  "retoque": {"parche": "plaza", "esquina": [0, 1058]},
-  "letreros": [
-   {"renglones": ["La Rama", "que Regala"], "centro": 739, "apoyo": 695, "limpia": [647, 661, 832, 742], "radio": 33},
-   {"renglones": ["Poza de", "los Tintes"], "cuerpo": 29, "centro": 1218.5, "apoyo": 809, "limpia": [1145, 774, 1292, 855], "radio": 33}
-  ],
-  "a_tres_medios": true
- },
- "isla-n": {
-  "retoque": {"parche": "plaza-de-noche", "esquina": [0, 1058]},
-  "letreros": [
-   {"renglones": ["La Rama", "que Regala"], "centro": 739, "apoyo": 695, "limpia": [647, 661, 832, 742], "radio": 33},
-   {"renglones": ["Poza de", "los Tintes"], "cuerpo": 29, "centro": 1218.5, "apoyo": 809, "limpia": [1145, 774, 1292, 855], "radio": 33}
-  ]
- },
- "ciudad-coralina": {
-  "retoque": {"parche": "arrecife", "esquina": [284, 1018]},
-  "letreros": [
-   {"renglones": ["Caracolario"], "estilo": "arrecife", "centro": 455, "apoyo": 794, "limpia": [294, 760, 617, 804]}
-  ]
- }
+ "isla": {"parche": "centro", "esquina": [37, 44], "aTresMedios": true, "deNoche": {"mapa": "isla-n", "pagina": "isla.html"}},
+ "ciudad-aurora": {"parche": "aurora", "esquina": [72, 148]},
+ "ciudad-coralina": {"parche": "coralina", "esquina": [0, 20]},
+ "ciudad-caldera": {"parche": "caldera", "esquina": [152, 0]},
+ "ciudad-draco": {"parche": "draco", "esquina": [340, 384]},
+ "ciudad-heroes": {"parche": "heroes", "esquina": [466, 98]},
+ "ciudad-cempasuchil": {"parche": "cempasuchil", "esquina": [155, 550]},
+ "ciudad-dulce": {"parche": "dulce", "esquina": [1238, 724]}
 }
