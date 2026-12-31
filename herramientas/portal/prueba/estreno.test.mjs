@@ -18,13 +18,21 @@ beforeEach(() => {
   llega(async () => {});
 });
 
-test('se ve la escena del tema con su nombre en el listón, y la página ya cambió', async () => {
+const loQueEstrena = () => [...enPantalla().querySelectorAll('img')].map(cada => cada.src.split('/temas/')[1]);
+
+test('se abre el telón del tema con su nombre en el emblema, y la página ya cambió', async () => {
   conEstreno('cine', 'Noche de cine', cambia);
   await unMomento();
   assert.equal(cambios, 1);
-  assert.match(enPantalla().querySelector('img').src, /img\/temas\/cine\/escena\.webp$/);
+  assert.deepEqual(loQueEstrena(), ['cine/telon.webp', 'cine/emblema.webp']);
   assert.equal(enPantalla().querySelector('b').textContent, 'Noche de cine');
-  assert.match(enPantalla().style.getPropertyValue('--liston'), /img\/temas\/cine\/liston\.webp/);
+});
+
+test('un tema sin telón estrena su escena, con el nombre en el listón', async () => {
+  conEstreno('retazos', 'Retazos', cambia);
+  await unMomento();
+  assert.deepEqual(loQueEstrena(), ['retazos/escena.webp', 'retazos/liston.webp']);
+  assert.equal(enPantalla().querySelector('b').textContent, 'Retazos');
 });
 
 test('se quita sola', async t => {

@@ -335,9 +335,9 @@ test('la próxima expedición sale con lo que le toca, y el tónico de un viaje 
 
 test('Pásele, Marchante cobra la mitad una vez, y con una rebaja que tiene tope', async t => {
   const { ventana } = await abre(t, 'tiendas.html?hoja=mercado');
-  const { reglas } = ventana.MITOPIA_SURTIDO;
-  const id = Object.keys(ventana.MDAT.com).find(cual => !reglas.impide('mercado', 'com', cual));
-  const precio = reglas.precio('com', id);
+  /* cuántas quedan de cada cosa cambia con la hora: sirve cualquiera que hoy no esté agotada */
+  const { id } = ventana.document.querySelector('[data-t="com"][data-tienda="mercado"]:not(.agotado)').dataset;
+  const precio = ventana.MITOPIA_SURTIDO.reglas.precio('com', id);
   const compra = await abre(t, `tiendas.html?hoja=mercado&accion=comprar&t=com&id=${id}&tienda=mercado`, {
     clasico: encendida('brebaje', 'marchante'),
   });
