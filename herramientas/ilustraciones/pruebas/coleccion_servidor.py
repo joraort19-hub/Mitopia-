@@ -1,6 +1,6 @@
 """Revisión del servidor · la Gran Colección cuenta los mismos accesorios que vende el sitio.
 
-Cuatro versiones le sumaron accesorios a su lista; cada una se revisa sobre la base como estaba antes de ella. Corre las reglas
+Las versiones de abajo le sumaron accesorios a su lista; cada una se revisa sobre la base como estaba antes de ella. Corre las reglas
 SQL del repositorio (``supabase/``) en un Postgres local. Necesita psycopg2 y un Postgres donde dice
 ``../../prueba-nube/servidor.py`` (ver LEEME.md de v256). La base de pruebas se crea de nuevo para cada versión.
 

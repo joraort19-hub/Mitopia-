@@ -5,6 +5,7 @@ import unittest
 
 import numpy as np
 
+from comun import portal
 from comun.sitio import Sitio
 
 import costuras
@@ -16,9 +17,17 @@ RAIZ = os.path.dirname(os.path.dirname(temas.AQUI))
 SITIO = Sitio(RAIZ)
 TEMAS = temas.temas()
 MONTAJE = recurso('temas/montaje.css')
+ACABADOS = recurso('temas/acabados.css')
+ESTRENO = portal.lee_el_modulo('marco/estreno.js')
 PIELES = SITIO.lee('pieles.css')
 PREF = SITIO.lee('pref.js')
 LISTA = re.findall(r'^ +\["([a-z]+)", "', PREF.split('/* temas */')[1].split('/* fin temas */')[0], re.M)
+
+
+def del_estreno(tema: str) -> set[str]:
+    """Las dos piezas con las que se estrena: el telón y el emblema en los que tienen; en los demás, la escena y el listón."""
+    con_telon = re.search(r'CON_TELON = \[([^\]]*)\]', ESTRENO).group(1)
+    return {'telon', 'emblema'} if "'%s'" % tema in con_telon else {'escena', 'liston'}
 
 
 def dibujos(datos: dict) -> set[str]:
@@ -45,8 +54,9 @@ class EnElSitio(unittest.TestCase):
     def test_todas_sus_piezas_se_usan(self):
         for tema, datos in TEMAS.items():
             propio = recurso('temas/%s.css' % tema)
-            usadas = set(re.findall(r'var\(--[bz]-([a-z0-9-]+)', MONTAJE + propio))
-            directas = {pieza for pieza in dibujos(datos) if temas.direccion(tema, pieza) in PIELES or '/%s.webp' % pieza in SITIO.lee('portal.js')}
+            acabados = ACABADOS if 'escenario' in datos['fondos'] else ''
+            usadas = set(re.findall(r'var\(--[bz]-([a-z0-9-]+)', MONTAJE + acabados + propio))
+            directas = del_estreno(tema) | {pieza for pieza in dibujos(datos) if temas.direccion(tema, pieza) in PIELES}
             with self.subTest(tema):
                 self.assertFalse(dibujos(datos) - usadas - directas)
 
