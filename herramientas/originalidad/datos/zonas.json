@@ -18,6 +18,20 @@
   "tiendas.html?hoja=farmacia": {"caja": [664, 94, 788, 206], "letrero": [680, 62, 92, 28, 14]},
   "criaturas.html": {"caja": [210, 389, 336, 561], "letrero": [313.2, 435, 63.5, 28, 14]}
  },
+ "ciudad-aurora.html": {
+  "puesto.html?en=aurora-raspados-del-polo": {"caja": [316, 80, 446, 220], "letrero": [326.5, 219, 89, 46, 8]},
+  "especies.html?en=aurora-criaturas-del-frio": {"caja": [438, 92, 626, 240], "letrero": [456, 207, 88, 46, 8]},
+  "puesto.html?en=aurora-neveria-copo-dulce": {"caja": [222, 160, 342, 298], "letrero": [145, 220, 102, 46, 8]},
+  "diarias.html?hoja=pinata&en=aurora-pinata-del-dia": {"caja": [444, 252, 562, 354], "letrero": [387, 322, 67.5, 46, 8]},
+  "diarias.html?hoja=regalo&en=aurora-taller-de-regalos": {"caja": [710, 250, 854, 404], "letrero": [679, 273, 83.5, 46, 8]},
+  "diarias.html?hoja=adviento&en=aurora-calendario-de-adviento": {"caja": [750, 434, 950, 602], "letrero": [645, 479, 106, 46, 8]},
+  "juego.html?hoja=juguetes": {"caja": [628, 194, 724, 244]}
+ },
+ "ciudad-coralina.html": {
+  "comedor.html?hoja=sopa&en=coralina-fonda-de-las-algas": {"caja": [720, 384, 932, 550], "letrero": [773, 358, 148, 28, 14]},
+  "album.html?en=coralina-caracoles-de-coleccion": {"caja": [392, 262, 574, 418], "letrero": [380, 235, 189, 28, 14]},
+  "juego.html?hoja=rebotelago": {"caja": [34, 372, 154, 522], "letrero": [150, 376, 154, 29, 14.5]}
+ },
  "ciudad-cempasuchil.html": {
   "puesto.html?en=cempasuchil-botica-de-pociones": {"letrero": [214, 280, 107, 46, 4]},
   "juegos.html?en=cempasuchil-mariachi-del-mas-alla": {"letrero": [288, 332, 128, 45, 4]},

@@ -147,8 +147,14 @@ corre('duelo', async (navegador, pantalla) => {
   // Un duelo completo.
   const antes = await partida(pagina);
   // Desde la v27.4, en el celular va en la barra de abajo, en su pestaña; en computadora, en el rincón.
-  const companera = pagina.locator(pantalla === 'celular' ? '#abajo .ab-cara' : '#comp');
-  assert.ok(await companera.isVisible(), 'en la sala, tu criatura te acompaña como en el resto del sitio');
+  // En la sala, tu criatura te acompaña como en el resto del sitio. Desde la v33.0 se quita, a propósito, de lo que se
+  // lee o se toca: en computadora puede estar escondida, pero solo por eso.
+  const teAcompana = () => pagina.waitForFunction((pieza) => {
+    const criatura = document.querySelector(pieza);
+    return !!criatura && criatura.getClientRects().length > 0
+      && (getComputedStyle(criatura).visibility === 'visible' || !!criatura.closest('.ra-base.sin-lugar-mitpet'));
+  }, pantalla === 'celular' ? '#abajo .ab-cara' : '#comp', { timeout: 5000 });
+  await teAcompana();
   await zona.locator('.ts-reta[data-rival="floristeria"]').click();
   await pagina.waitForSelector('.ts-mesa[data-fase="elige"]');
   assert.equal(await zona.locator('.ts-mano .ts-naipe').count(), 3);
@@ -185,10 +191,7 @@ corre('duelo', async (navegador, pantalla) => {
   await pagina.waitForSelector('.ts-mesa[data-fase="elige"]');
   await zona.locator('.ts-sale').click();
   assert.equal(await zona.locator('.ts-liga').count(), 4, 'dejar el duelo regresa a la sala');
-  // De vuelta en la sala, tu criatura regresa cuando la página se aquieta. Desde arriba, como al llegar: más abajo puede
-  // tocarle quedar encima de un rival, y entonces se esconde a propósito.
-  await pagina.evaluate(() => window.scrollTo(0, 0));
-  await companera.waitFor({ state: 'visible', timeout: 5000 });
+  await teAcompana();                                                // de vuelta en la sala, regresa
   assert.equal((await partida(pagina)).clasico.tesoros.duelo.jugados, 1, 'un duelo que se deja no cuenta');
   await cierra();
 

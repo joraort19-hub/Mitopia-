@@ -1,5 +1,5 @@
-"""Los mapas que se retocan. La ilustración es la misma: salen o cambian los detalles que podían recordar a otros sitios y, en el Centro,
-trece edificios van a otro lugar con su mismo dibujo.
+"""Los mapas que se retocan. La ilustración es la misma: salen o cambian los detalles que podían recordar a otros sitios. En el Centro,
+trece edificios van a otro lugar con su mismo dibujo; en Aldea Aurora y Ciudad Coralina, nueve lugares estrenan sitio y casa.
 
 Pega en el mapa al doble el pedazo retocado (recursos/mapas/, ver saca-parches.py) y vuelve a sacar los demás tamaños. No quita calidad de
 más: si el mapa del sitio ya está retocado, no se vuelve a guardar.
@@ -29,7 +29,8 @@ class Medida(NamedTuple):
 AL_DOBLE = '-2x'
 TAMANOS = (Medida(AL_DOBLE, 1920, 84), Medida('', 960, 86), Medida('-480', 480, 82))
 A_TRES_MEDIOS = (Medida('-3x2', 960, 86), Medida('-3x2-480', 480, 82))
-YA_RETOCADO = 6                       # diferencia media con el parche, de 255, por debajo de la cual el mapa ya lo tiene
+CUADRO = 16                           # el parche se compara por cuadros de estos puntos: así un retoque chico sobre otro grande no se pierde
+YA_RETOCADO = 15                      # diferencia media con el parche, de 255, que puede tener el peor cuadro de un mapa ya retocado
 
 
 def configura(argumentos) -> None:
@@ -41,11 +42,21 @@ def _abre(ruta: str, modo: str = 'RGB') -> Image.Image:
         return imagen.convert(modo)
 
 
+def _por_cuadros(valores: np.ndarray) -> np.ndarray:
+    """La suma de cada cuadro."""
+    alto, ancho = (-lado % CUADRO for lado in valores.shape)
+    valores = np.pad(valores.astype(float), ((0, alto), (0, ancho)))
+    return valores.reshape(valores.shape[0] // CUADRO, CUADRO, -1, CUADRO).sum(axis=(1, 3))
+
+
 def ya_esta(mapa: Image.Image, parche: Image.Image, esquina: tuple[int, int]) -> bool:
-    """Si el mapa ya se ve como lo deja el parche."""
-    puesto = np.asarray(mapa.crop((*esquina, esquina[0] + parche.width, esquina[1] + parche.height))).astype(int)
-    puntos = np.asarray(parche).astype(int)
-    return np.abs(puesto - puntos[..., :3])[puntos[..., 3] > 0].mean() < YA_RETOCADO
+    """Si el mapa ya se ve como lo deja el parche, cuadro por cuadro."""
+    puesto = np.asarray(mapa.crop((*esquina, esquina[0] + parche.width, esquina[1] + parche.height))).astype(float)
+    puntos = np.asarray(parche).astype(float)
+    pintado = puntos[..., 3] > 0
+    diferencia, cuantos = _por_cuadros(np.abs(puesto - puntos[..., :3]).mean(axis=2) * pintado), _por_cuadros(pintado)
+    con_pintura = cuantos >= min(CUADRO * CUADRO / 4, cuantos.max())        # las esquinas con dos o tres puntos no dicen nada
+    return (diferencia[con_pintura] / cuantos[con_pintura]).max() < YA_RETOCADO
 
 
 def _guarda(sitio: Sitio, relativa: str, imagen: Image.Image, calidad: int) -> None:
