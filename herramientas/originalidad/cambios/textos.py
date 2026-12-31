@@ -1,7 +1,7 @@
 """Los textos que decían que todo en Mitopía es original: el pie de cada página, los Términos de uso y los créditos.
 
 Mientras un dibujo esté «por retocar» en datos/registro.json, eso no se puede decir. Los textos nuevos dicen lo que sí es cierto: que
-lo que se hizo para Mitopía tiene dueño y todos los derechos reservados, y que los mapas de las nueve tierras se están retocando.
+lo que se hizo para Mitopía tiene dueño y todos los derechos reservados, y que algunos mapas se están retocando.
 
 Cambia la página publicada y la plantilla de herramientas/confianza de donde salió. El paso «revisa» cuida que la frase no regrese.
 """
@@ -17,7 +17,7 @@ _CREDITOS = (
     ('Mitopía es un proyecto original: los Mitpets, las tierras, los accesorios, los juegos y las ilustraciones se dibujaron para este mundo, '
      'inspirados en mitos y leyendas de muchas culturas y presentados con respeto.',
      'Mitopía es un proyecto de JROV. Los Mitpets, los accesorios, los juegos y las historias se hicieron para este mundo, inspirados en mitos y '
-     'leyendas de muchas culturas y presentados con respeto. Los mapas de las nueve tierras se están retocando.'),
+     'leyendas de muchas culturas y presentados con respeto. Algunos mapas de las nueve tierras se están retocando.'),
     ('<b>Los dibujos, los personajes, la música, las historias y los nombres son obra de JROV y todos los derechos están reservados.</b>',
      '<b>Los dibujos, los personajes, la música, las historias y los nombres que se hicieron para Mitopía son de JROV y todos los derechos están '
      'reservados.</b>'),
