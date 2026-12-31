@@ -25,4 +25,4 @@ export const ABRE = {
  "p6": "2027-01-18"
 };
 
-export const NUEVO = {"v": "33.0", "f": "2026-12-30", "t": "Mitopía dejó la puerta abierta"};
+export const NUEVO = {"v": "33.1", "f": "2026-12-30", "t": "La Carta de Mitopía va a cambiar una frase"};

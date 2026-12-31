@@ -6,11 +6,13 @@ se cierra y aquí se ve cuál, dónde y cómo se arregla. Las reglas están en `
 ``datos/vendidos.json`` recuerda todo lo que se ha vendido en Mitopía: contra esa lista se mira si algo desapareció. Lo nuevo
 se le suma con el paso ``inventario``, y el revisor avisa si falta sumarlo.
 """
+from datetime import date
+
 from comun import portal, productos
 from comun.productos import ACCESORIO, Clave
 from comun.sitio import Sitio
 
-from cambios import dato
+from cambios import dato, recurso
 from reglas import promesas
 
 DEL_SITIO = ('*.html', '*.js')
@@ -43,6 +45,7 @@ def fallas_de(sitio: Sitio) -> list[promesas.Falla]:
         *promesas.cobran(_contenidos(sitio, DEL_SITIO)),
         *promesas.desaparecidos(anotados, hay, set(portal.lee_los_datos(CON_DEVOLUCION))),
         *promesas.sin_anotar(anotados, hay),
+        *promesas.mal_anunciado(dato('carta').get('cambio'), recurso('carta.html'), date.today()),
     ]
 
 

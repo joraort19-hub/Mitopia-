@@ -4,16 +4,20 @@
  dinero   nada en el sitio cobra ni se conecta con una cartera digital
  objetos  todo lo que se ha vendido sigue en el catálogo o, si se fue, el portal sabe devolver lo que costó
 
+Y lo que la Carta promete de sí misma: un cambio se anuncia con lo que dice y lo que va a decir, y se hace el día anunciado.
+
 Que cada objeto tenga una función lo cuida el revisor de coherencia (``herramientas/surtido``), que corre en el mismo cierre.
 Cada regla recibe el contenido de los archivos, no los busca, y devuelve lo que falla con cómo se arregla.
 """
 import re
 from collections.abc import Mapping, Set
+from datetime import date
 from typing import NamedTuple
 
 from comun.productos import ACCESORIO, Clave
 
 PARTIDA, DINERO, OBJETOS = 'tu partida no se borra', 'ni NFT ni venta de Mitopuntos', 'ningún objeto pierde su función'
+AVISO = 'un cambio de la Carta se avisa antes'
 
 # Donde vive una cuenta con lo suyo. De la suspensión de una cuenta o de sus copias viejas no depende la partida.
 _TABLAS_DE_LA_PARTIDA = r'(?:public\.)?(?:perfiles|partidas)|auth\.users'
@@ -57,3 +61,14 @@ def sin_anotar(vendidos: Set[Clave], en_el_catalogo: Set[Clave]) -> list[Falla]:
     """Lo nuevo que todavía no está en la lista de lo vendido: sin anotarlo, nadie notaría que un día desaparece."""
     nuevos = sorted(id_ for _, id_ in en_el_catalogo - vendidos)
     return [Falla(OBJETOS, ', '.join(nuevos), 'no está en datos/vendidos.json: corre el paso «inventario»')] if nuevos else []
+
+
+def mal_anunciado(cambio: Mapping[str, str] | None, carta: str, hoy: date) -> list[Falla]:
+    """El cambio que la portada anuncia y no cita bien a la Carta, o cuyo día ya llegó sin hacerse."""
+    if not cambio:
+        return []
+    if cambio['antes'] not in carta:
+        return [Falla(AVISO, 'datos/carta.json', 'anuncia que cambia «%s», y la Carta no dice eso' % cambio['antes'])]
+    if date.fromisoformat(cambio['desde']) <= hoy:
+        return [Falla(AVISO, 'datos/carta.json', 'ya llegó el %s: haz el cambio como dice «La Carta» en herramientas/cimientos/LEEME.md' % cambio['desde'])]
+    return []

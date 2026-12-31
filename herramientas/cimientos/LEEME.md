@@ -16,6 +16,11 @@ De paso se corrigió lo que no se leía de noche con el tema principal, que ven�
 `acerca.html?hoja=carta` son promesas en nombre de JROV: **su texto se cambia solo si él lo pide**, y la Carta misma promete que un cambio se avisa
 antes en la portada, con lo que decía y lo que va a decir. El texto está en `recursos/carta.html` y la fecha, en `datos/carta.json`.
 
+**Para cambiarla** se publica dos veces. Primero, el aviso: en `datos/carta.json` va `cambio`, con el día (`desde`, una semana después o
+más), `por_que`, la frase de `antes` tal como está y la de `ahora`; el paso `carta` lo pone en la portada. Llegado el día, el cambio: se
+cambia la frase en `recursos/carta.html`, `vigente_desde` pasa a ser ese día, se borra `cambio` y se corre `carta` otra vez, que quita
+el aviso. Si el día llega y no se ha hecho, `revisa` no deja cerrar ninguna versión.
+
 | Promesa | Quién la cuida |
 |---|---|
 | Tu partida no se borra | `revisa`: ningún SQL borra cuentas ni partidas más que de una en una |

@@ -1,5 +1,5 @@
 {
- "version": "33.0",
+ "version": "33.1",
  "noticias_en_la_portada": 3,
  "al_manifiesto": ["mando-prueba.js", "juegos3d/*", "fuentes/*", "img/portada/*", "img/especies/chicos/*.webp", "img/especies/medianos/*.webp", "img/criaturas/*.webp", "img/puestos/chicos/*.webp", "img/*-1200.webp"]
 }
