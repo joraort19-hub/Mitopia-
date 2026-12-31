@@ -1,0 +1,83 @@
+{
+  "isla": {
+    "hilo": "raiz",
+    "soloAqui": {
+      "que": "entrar al Gran Árbol",
+      "dice": "Es el único árbol con puerta. Adentro están los Anillos, tu rama y el salón de la Copa.",
+      "enlace": "arbol.html",
+      "boton": "Entrar al árbol"
+    }
+  },
+  "coralina": {
+    "hilo": "raiz",
+    "soloAqui": {
+      "que": "echar una botella al mar",
+      "dice": "Metes un objeto, la sueltas y pescas la de alguien más. El mar decide de quién.",
+      "enlace": "botellas.html",
+      "boton": "Ir por una botella"
+    }
+  },
+  "oasis": {
+    "hilo": "raiz",
+    "soloAqui": {
+      "que": "salir en caravana",
+      "dice": "De aquí parten las expediciones. Tu Mitpet se va con la maleta y vuelve con algo del camino.",
+      "enlace": "expediciones.html",
+      "boton": "Preparar la salida"
+    }
+  },
+  "draco": {
+    "hilo": "chispa",
+    "soloAqui": {
+      "que": "pintar en el Estudio del Pintor",
+      "dice": "Hay una hoja con el contorno de cada especie. Los colores los pones tú.",
+      "enlace": "colorear.html?en=draco-estudio-del-pintor",
+      "boton": "Elegir una hoja"
+    }
+  },
+  "aurora": {
+    "hilo": "chispa",
+    "soloAqui": {
+      "que": "bajar la cumbre en trineo",
+      "dice": "Ninguna otra montaña tiene tanta nieve ni tan pocas ganas de frenar.",
+      "enlace": "juego-trineo.html",
+      "boton": "Subirse al trineo"
+    }
+  },
+  "cempasuchil": {
+    "hilo": "chispa",
+    "soloAqui": {
+      "que": "encender el Caldero",
+      "dice": "Doña Ruda lo tiene en la Botica. Un agua, un fruto, un tesoro prestado y a remover.",
+      "enlace": "pociones.html",
+      "boton": "Encender el Caldero"
+    }
+  },
+  "caldera": {
+    "hilo": "engrane",
+    "soloAqui": {
+      "que": "guardar algo en las Grutas de cuarzo",
+      "dice": "La caja fuerte está tan abajo que ni el calor la encuentra.",
+      "enlace": "caja-fuerte.html?en=caldera-grutas-de-cuarzo",
+      "boton": "Abrir la caja fuerte"
+    }
+  },
+  "heroes": {
+    "hilo": "engrane",
+    "soloAqui": {
+      "que": "grabar tu nombre en el Palacio",
+      "dice": "Los mejores récords de Mitopía quedan en sus paredes. Todavía hay lugar.",
+      "enlace": "records.html?en=heroes-palacio-de-los-heroes",
+      "boton": "Ver los récords"
+    }
+  },
+  "dulce": {
+    "hilo": "engrane",
+    "soloAqui": {
+      "que": "servirte de la gelatina gigante",
+      "dice": "Te toca un pedazo al día. Nunca deja de temblar.",
+      "enlace": "gelatina.html?en=dulce-museo-de-gelatina",
+      "boton": "Tomar un pedazo"
+    }
+  }
+}

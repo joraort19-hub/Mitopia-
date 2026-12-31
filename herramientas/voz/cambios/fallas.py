@@ -22,7 +22,7 @@ from cambios import CARPETA, recurso
 BALDOSA, CARPETA_DE_LA_BALDOSA = 'baldosa-fiestas.webp', 'img/web'          # la hace dibujos.py
 SOBRA = 'qrcode-*.whl'
 
-NOMBRE_DE_LA_PORTADA = 'Mitopía · Mundo virtual de criaturas míticas kawaii'
+NOMBRE_DE_LA_PORTADA = 'Mitopía · Cuida a un Mitpet y descubre su mundo'
 _ADVIENTO = ('href="adviento.html" style="background-image:url(img/web/baldosa-adviento.webp)">'
              '<span>Calendario de adviento<small>hasta el 24 dic</small></span></a>')
 EN_LA_PORTADA: tuple[parches.Cambio, ...] = (

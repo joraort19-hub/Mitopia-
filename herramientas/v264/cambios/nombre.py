@@ -90,8 +90,8 @@ def pendientes(texto: str) -> list[str]:
 CAMBIOS_A_MANO = (
     # Cada mitad va junta (.junto, en recursos/textos.css): en un celular el renglón se parte solo entre las dos.
     ('isla.html', 'la cabecera lleva el subtítulo',
-     '<h1>Centro de Mitopía</h1><p>Toca un edificio para entrar</p>',
-     '<h1>Centro de Mitopía</h1><p><span class="junto">Lugar del Gran Árbol ·</span> '
+     'Toca un edificio para entrar</p>',
+     '<span class="junto">Lugar del Gran Árbol ·</span> '
      '<span class="junto">toca un edificio para entrar</span></p>', 1),
     ('isla.html', 'la descripción de la página dice qué lugar es',
      'content="Toca un edificio para entrar"',
@@ -106,8 +106,8 @@ CAMBIOS_A_MANO = (
      'alt="Centro de Mitopía · el corazón de Mitopía"',
      'alt="Centro de Mitopía · el lugar del Gran Árbol"', 2),
     ('mapa.html', 'la tarjeta del centro lleva el subtítulo',
-     '>El corazón de Mitopía: tiendas, juegos y la Piscina Arcoíris</small>',
-     '>Lugar del Gran Árbol: tiendas, juegos y la Piscina Arcoíris</small>', 1),
+     '>El corazón de Mitopía: tiendas, juegos y la Poza de los Tintes</small>',
+     '>Lugar del Gran Árbol: tiendas, juegos y la Poza de los Tintes</small>', 1),
     ('index.html', 'la baldosa del regalo diario: el nombre entero no cabe en un renglón y taparía el dibujo',
      'Regalo diario<small>en el Centro de Mitopía</small>', 'Regalo diario<small>de Monedita</small>', 1),
     ('arbol.html', 'la puerta del árbol sale al Centro de Mitopía',

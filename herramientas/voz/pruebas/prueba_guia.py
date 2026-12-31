@@ -19,7 +19,7 @@ RAIZ_DEL_SITIO = os.path.dirname(os.path.dirname(cambios.CARPETA))
 
 # regla: (lo que marca, lo que deja pasar)
 CASOS = {
-    'Quien vive contigo es un Mitpet': (('Tu criatura duerme', 'Dos criaturas'), ('Tu Mitpet duerme', 'Mundo virtual de criaturas míticas kawaii')),
+    'Quien vive contigo es un Mitpet': (('Tu criatura duerme', 'Dos criaturas'), ('Tu Mitpet duerme', 'Cuida a un Mitpet y descubre su mundo')),
     '«Mitpet» es masculino': (('La Mitpet', 'nuestras Mitpets'), ('El Mitpet', 'La casa de tu Mitpet')),
     'El mismo saludo para todas las personas': (('¡Bienvenida a mi tienda!', 'Bienvenido, amigo'), ('Te damos la bienvenida', 'El regalo de bienvenida', 'Bienvenida')),
     'De tú, nunca de usted': (('Pase usted', 'Siéntese'), ('Siéntate', 'Pásale')),

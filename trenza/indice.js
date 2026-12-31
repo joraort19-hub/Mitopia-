@@ -56,8 +56,8 @@ export const LUGARES = {
  },
  "donaciones": {
   "tierra": "isla",
-  "nombre": "Árbol del Dinero",
-  "enFrase": "el Árbol del Dinero",
+  "nombre": "La Rama que Regala",
+  "enFrase": "la Rama que Regala",
   "pagina": "donaciones.html",
   "escena": "arbol"
  },
@@ -161,8 +161,8 @@ export const LUGARES = {
  },
  "fuente": {
   "tierra": "isla",
-  "nombre": "Piscina Arcoíris",
-  "enFrase": "la Piscina Arcoíris",
+  "nombre": "Poza de los Tintes",
+  "enFrase": "la Poza de los Tintes",
   "pagina": "fuente.html",
   "escena": "piscina"
  },
@@ -469,8 +469,8 @@ export const LUGARES = {
  },
  "coralina-caracoles-de-coleccion": {
   "tierra": "coralina",
-  "nombre": "Sala de los Caracoles de colección",
-  "enFrase": "la sala de los Caracoles de colección",
+  "nombre": "Caracolario",
+  "enFrase": "el Caracolario",
   "pagina": "album.html?en=coralina-caracoles-de-coleccion",
   "escena": "int-coralina-caracoles-de-coleccion"
  },

@@ -29,7 +29,7 @@ export function escribeEnElDiario(frase) {
 const FRASES_DEL_DIARIO = {
   comprar: 'Fuimos de compras.',
   comer: 'Comí algo rico.',
-  pintar: 'Estrené color en la Piscina Arcoíris.',
+  pintar: 'Estrené color en la Poza de los Tintes.',
   adoptar: 'Llegué a mi nuevo hogar.',
   huevo: () => `¡Encontramos una sorpresa escondida ${conLugar('en', TIERRA)}!`,
 };

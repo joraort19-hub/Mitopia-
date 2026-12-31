@@ -58,7 +58,7 @@ EN_EL_MARCO: tuple[parches.Cambio, ...] = (
     ('el renglón de derechos del pie',
      'Todas las criaturas, tierras, personajes y objetos son originales. Tus cuentas y partidas se guardan solo en este '
      'dispositivo: sin anuncios ni rastreo.',
-     'Los dibujos, los personajes, la música y las historias son originales y todos los derechos están reservados. '
+     'Los dibujos, los personajes, la música y las historias que se hicieron para Mitopía tienen todos los derechos reservados. '
      'Sin anuncios.'),
 )
 EN_LAS_PAGINAS: dict[str, tuple[parches.Cambio, ...]] = {
