@@ -23,7 +23,7 @@ const MAPAS = {
   aurora: { vivo: [390, 300, 430, 390], lejos: [180, 14, 240, 60], edificio: 'cielo.html?en=aurora-mirador-de-auroras' },
   caldera: { vivo: [700, 470, 742, 520], lejos: [430, 40, 478, 90], edificio: 'comedor.html?en=caldera-cafe-de-lava' },
   cempasuchil: { vivo: [420, 130, 540, 210], lejos: [560, 24, 618, 82], edificio: 'comedor.html?hoja=pan&en=cempasuchil-panaderia-calabaza' },
-  coralina: { vivo: [500, 440, 560, 560], lejos: [490, 60, 560, 106], edificio: 'comedor.html?hoja=sopa&en=coralina-fonda-de-las-algas' },
+  coralina: { vivo: [240, 470, 300, 570], lejos: [490, 60, 560, 106], edificio: 'comedor.html?hoja=sopa&en=coralina-fonda-de-las-algas' },
   draco: { vivo: [452, 330, 486, 396], lejos: [220, 50, 345, 172], edificio: 'puesto.html?en=draco-forja-de-cristales' },
   dulce: { vivo: [400, 440, 470, 500], lejos: [555, 24, 680, 70], edificio: 'comedor.html?hoja=gelatina&en=dulce-museo-de-gelatina' },
   heroes: { vivo: [185, 155, 240, 195], lejos: [250, 24, 300, 90], edificio: 'biblioteca.html?en=heroes-templo-de-las-musas' },
