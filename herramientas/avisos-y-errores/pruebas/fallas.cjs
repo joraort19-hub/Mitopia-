@@ -12,7 +12,7 @@ const A_LA_VEZ = 4;
 const SEGUNDOS = 1000;
 const SIN_INTERNET = 'TypeError: Failed to fetch';         // como lo dice el navegador
 const DEL_SERVIDOR = 'El torneo está descansando. Vuelve en un momento.';
-const CON_NUBE = { gente: ['Luna', 'Beto'] };
+const CON_NUBE = { gente: ['Luna', 'Beto'], todoAbierto: true };
 const PORTAL = import('../../portal/build.mjs');
 
 // ---------- maneras de fallar: cada una prepara el contexto y dice cómo se arregla ----------

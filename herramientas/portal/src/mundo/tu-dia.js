@@ -72,7 +72,7 @@ export function lasCincoDeHoy() {
     {
       que: 'Un cuidado',
       texto: 'Atiende a uno de tus Mitpets',
-      detalle: 'Dale de comer, báñalo, juega con él o déjalo descansar.',
+      detalle: 'Comida, baño, juego o descanso.',
       icono: 'corazon',
       pagina: partida.pets.length ? 'criatura.html' : 'adoptar.html',
       hecha: cuidados > 0,
@@ -80,7 +80,7 @@ export function lasCincoDeHoy() {
     {
       que: 'Una partida',
       texto: 'Juega una partida del juego que quieras',
-      detalle: 'La que más te guste del Salón de juegos o de una Aventura.',
+      detalle: 'La que más te guste.',
       icono: 'control',
       pagina: 'juegos.html',
       hecha: partidas > 0,

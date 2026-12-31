@@ -119,8 +119,7 @@
    ["caja", "Caja", "tienda-caja.html"],
    ["ventas", "Ventas", "tienda-ventas.html"],
    ["editar", "Editar", "tienda-editar.html"]
-  ],
-  "ademas": [["tiendas.html", "Todas las tiendas"]]
+  ]
  },
  "copa.html": {
   "nombre": "Copa del Gran Árbol", "tema": "isla", "emblema": "estrella",
@@ -143,7 +142,7 @@
    ["pinata", "Piñata", "pinata.html"],
    ["adviento", "Adviento", "adviento.html", {"cuando": "adviento"}]
   ],
-  "ademas": [["rueda.html", "Rueda del Gran Árbol"], ["comedor.html", "Comedor de los Gigantes"]]
+  "ademas": [["rueda.html", "Rueda del Gran Árbol"]]
  },
  "mundo.html": {
   "nombre": "Mundo vivo", "tema": "isla", "emblema": "estrella",

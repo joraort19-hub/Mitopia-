@@ -24,7 +24,7 @@ TERMINA_LA_PARTIDA = "premio => parent.postMessage({ tipo: 'fin', juego: 'trineo
 
 
 async def el_banco(e: Escenario, luna: Dispositivo) -> None:
-    await e.abre(luna, 'calculadora.html')
+    await e.abre(luna, 'banco.html')
     revisa('la calculadora dice el interés de JROV', await dice(luna, '#interes-hoy', '2 % diario, hasta 30,000 Mitopuntos'), await luna.ve('#interes-hoy'))
     await luna.pagina.evaluate("""() => {
         const uid = sessionStorage.getItem('mitopia_sesion_tmp') || localStorage.getItem('mitopia_sesion'), partida = MITOPIA_CLASICA.lee(uid);
@@ -65,7 +65,7 @@ async def la_rueda(e: Escenario, luna: Dispositivo, por: int, vueltas: int) -> i
 
 async def un_juego(e: Escenario, luna: Dispositivo) -> int:
     """Una partida normal y otra que termina con un día doble que JROV enciende a media partida. Devuelve lo pagado."""
-    await e.abre(luna, 'juego-trineo.html')
+    await e.abre(luna, 'juego.html?hoja=trineo')
     revisa('el medidor de los juegos usa el tope de JROV', await dice(luna, '#medidor-dia', '0 de 80,000 MP'), await luna.ve('#medidor-dia'))
     antes = (await luna.partida())['monedas']
     await luna.pagina.click('#jugar')

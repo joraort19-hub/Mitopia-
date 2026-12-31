@@ -66,7 +66,10 @@ export function atiendeAlMundo() {
   addEventListener('mitopia-mundo', () => {
     if (!cuentaId) return;
     const delBanco = busca('#interes-del-banco');
-    if (delBanco) delBanco.textContent = interesDeHoy();
+    if (delBanco) {
+      delBanco.textContent = interesDeHoy();
+      busca('#interes-hoy').textContent = diceElInteres();
+    }
     if (!busca('#medidor-dia')) return; /* solo lo hay en el Salón y en cada juego */
     const elMedidor = medidor();
     const recuadro = busca('#applet');

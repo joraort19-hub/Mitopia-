@@ -382,16 +382,6 @@ export function anotaLaMordida(respuesta, datos) {
   almacen.set('mitopia_mordidas', mordidas);
 }
 
-export function ponLaCasitaDeAdviento() {
-  const adviento = busca('#adviento-dyn .adviento');
-  if (adviento) {
-    const recuadro = document.createElement('div');
-    recuadro.className = 'casita';
-    adviento.parentNode.insertBefore(recuadro, adviento);
-    recuadro.appendChild(adviento);
-  }
-}
-
 /* Dónde sale cada mordida del platillo, en porcentaje de su dibujo. */
 const MORDIDAS = [
   [86, 30],

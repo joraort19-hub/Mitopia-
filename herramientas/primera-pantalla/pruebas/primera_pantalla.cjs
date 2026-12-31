@@ -334,7 +334,6 @@ async function revisaLaPortada(navegador) {
       arribaDelHeraldo: caja.compareDocumentPosition(document.querySelector('#heraldo-tuyo')) & Node.DOCUMENT_POSITION_FOLLOWING,
       destacados: (() => { const hueco = document.querySelector('#destacados-hoy'); return hueco && [hueco.hidden, hueco.previousElementSibling && hueco.previousElementSibling.id]; })(),
       sonido: !!caja.querySelector('.hoy-cab .sonidos'),
-      mision: window.MITOPIA_PRUEBAS.misiones().filter((una) => !una.hecha)[0] || null,
       nombre: window.MITOPIA_CLASICA.lee(localStorage.getItem('mitopia_sesion')).pets[0].name,
     };
   });
@@ -347,13 +346,13 @@ async function revisaLaPortada(navegador) {
   revisa(!!hoy.arribaDelHeraldo, 'el Heraldo queda un escalón abajo de «Hoy en Mitopía»');
   revisa(hoy.destacados && hoy.destacados[0] === true && hoy.destacados[1] === 'hoy', `el hueco de los destacados del Centro de mando va debajo y escondido mientras nadie lo llene: ${JSON.stringify(hoy.destacados)}`);
   revisa(hoy.sonido, 'los botones de sonido de la portada van en el encabezado de «Hoy», sin renglón propio');
-  if (hoy.mision) {
-    const espera = hoy.tarjetas[1];
-    revisa(espera.titulo === hoy.mision.texto && espera.va === hoy.mision.pagina, `«lo que te espera» es la misión que sigue: ${JSON.stringify(espera)} / ${JSON.stringify(hoy.mision)}`);
-  }
   revisa(!(await pagina.$('.hoy-avisos')), 'donde el aparato no puede avisar, la portada no ofrece avisos');
   revisa(await sinDesbordar(pagina), 'la portada no se desborda en celular');
   await captura(pagina, 'portada-celular');
+  await va(pagina, 'diarias.html');
+  const sigue = await pagina.$eval('.tu-dia li:not(.hecha)', (una) => ({ titulo: una.querySelector('b').textContent, va: una.querySelector('a').getAttribute('href') }));
+  const espera = hoy.tarjetas[1];
+  revisa(espera.titulo === sigue.titulo && espera.va === sigue.va, `«lo que te espera» es la primera de las cinco que falta: ${JSON.stringify(espera)} / ${JSON.stringify(sigue)}`);
 
   // la partida mueve las tarjetas: una expedición en camino, ventas en la caja y una Aventura a medias
   await cambiaLaPartida(pagina, 'c.pets[1].exp={tie:"aurora",fin:Date.now()+dato*2,ini:Date.now()};c.tienda=c.tienda||{stock:{},caja:0,ventas:[],ultima:Date.now(),creada:Date.now(),nombre:"Tienda de prueba",saludo:"Pásale",desc:"",lista:"",diseno:"clasica",tendero:0};c.tienda.caja=12500;c.clasico.aventuras={aurora:[3,2]};c.clasico.hoy={aventura:"aurora"};', UNA_HORA);
@@ -366,7 +365,7 @@ async function revisaLaPortada(navegador) {
   const enCamino = await pagina.evaluate(() => { const tarjeta = document.querySelector('#hoy .hoy-tarjeta'); return [tarjeta.getAttribute('href'), tarjeta.querySelector('em').textContent, tarjeta.querySelector('small').textContent]; });
   revisa(enCamino[0] === 'expediciones.html' && enCamino[1] === 'En camino' && /Vuelve de Aldea Aurora en (2 h|1 h \d+ min)/.test(enCamino[2]), `sin nada en las manos, dice quién viene en camino y cuánto falta: ${JSON.stringify(enCamino)}`);
   await pagina.tap('#hoy .hoy-tarjeta[data-que="sigue"]');
-  await pagina.waitForURL(/aventura-aurora\.html/);
+  await pagina.waitForURL(/aventura\.html\?hoja=aurora/);
   revisa(true, 'la tarjeta lleva a su página');
 
   // Ajustes, donde el aparato no puede avisar
@@ -617,7 +616,7 @@ async function revisaElInstante(navegador) {
   await va(pagina, 'criatura.html');
   revisa(await marcoGuardado(pagina), 'con la página quieta, el marco (barra del jugador, retratos, barra de abajo) queda guardado para la siguiente');
   const guardado = await pagina.evaluate(() => { const marco = JSON.parse(sessionStorage.getItem('mitopia_marco')); return { de: marco.de === localStorage.getItem('mitopia_sesion'), partes: Object.keys(marco.partes), barra: !!marco.barra && marco.barra.noVa, pesa: sessionStorage.getItem('mitopia_marco').length }; });
-  revisa(guardado.de && guardado.partes.includes('#jugador') && iguales(guardado.barra, { direccion: 'juego-', tipo: 'entrar' }), `el marco guardado dice de quién es y dónde no va la barra: ${JSON.stringify(guardado)}`);
+  revisa(guardado.de && guardado.partes.includes('#jugador') && iguales(guardado.barra, ['juego', 'entrar']), `el marco guardado dice de quién es y dónde no va la barra: ${JSON.stringify(guardado)}`);
   revisa(guardado.pesa < 400e3, `y pesa poco (${Math.round(guardado.pesa / 1024)} KB)`);
 
   // el dedo toca el enlace: la página siguiente se pide antes de soltarlo

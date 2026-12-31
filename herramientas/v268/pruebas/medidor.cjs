@@ -207,9 +207,9 @@ async function unaPartidaPaga(navegador, pantalla, nombre) {
   revisaLaTira(await leeLaTira(pagina), pagado, `Salón (${nombre}), tras dos partidas`);
   revisa((await texto(pagina, `.premio-juego[data-j="${JUEGO}"]`)) === `+${conComas(pagado)} MP hoy`, `Salón (${nombre}): la tarjeta del juego dice lo que pagó hoy`);
   await pagina.goto(`${ORIGEN}/diarias.html`);
-  await pagina.waitForSelector('#diarias-dyn table');
-  const renglon = await pagina.$$eval('#diarias-dyn tr', (renglones) => (renglones.find((r) => /Medidor de los juegos/.test(r.textContent)) || { textContent: '' }).textContent);
-  revisa(renglon.includes(`${conComas(pagado)} de ${conComas(TOPE)} Mitopuntos ganados hoy`) && /Pendiente/.test(renglon), `diarias (${nombre}): el renglón del medidor dice lo ganado y sigue pendiente («${renglon}»)`);
+  await pagina.waitForSelector('#diarias-dyn .lo-demas');
+  const renglon = await pagina.$$eval('#diarias-dyn .lo-demas li', (renglones) => (renglones.find((r) => /Medidor de los juegos/.test(r.textContent)) || { textContent: '' }).textContent);
+  revisa(renglon.includes(`${conComas(pagado)} de ${conComas(TOPE)} Mitopuntos ganados hoy`) && !/Ya lo hiciste/.test(renglon), `diarias (${nombre}): el renglón del medidor dice lo ganado y sigue pendiente («${renglon}»)`);
   revisa(!/partidas con premio/.test(await texto(pagina, '#diarias-dyn')), `diarias (${nombre}): ya no se cuentan partidas con premio`);
   await juego.cierra();
 }
@@ -260,9 +260,9 @@ async function elMedidorSeLlena(navegador) {
   revisa(juego.errores.length === 0, 'medidor lleno sin errores: ' + juego.errores.join(' | '));
 
   await pagina.goto(`${ORIGEN}/diarias.html`);
-  await pagina.waitForSelector('#diarias-dyn table');
-  const renglon = await pagina.$$eval('#diarias-dyn tr', (renglones) => (renglones.find((r) => /Medidor de los juegos/.test(r.textContent)) || { textContent: '' }).textContent);
-  revisa(/Hecho/.test(renglon), `diarias: con el medidor lleno el renglón queda hecho («${renglon}»)`);
+  await pagina.waitForSelector('#diarias-dyn .lo-demas');
+  const renglon = await pagina.$$eval('#diarias-dyn .lo-demas li', (renglones) => (renglones.find((r) => /Medidor de los juegos/.test(r.textContent)) || { textContent: '' }).textContent);
+  revisa(/Ya lo hiciste hoy/.test(renglon), `diarias: con el medidor lleno el renglón queda hecho («${renglon}»)`);
   await juego.cierra();
 }
 

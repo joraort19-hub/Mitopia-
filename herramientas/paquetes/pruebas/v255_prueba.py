@@ -92,7 +92,7 @@ def revisa_portadas() -> list[str]:
              or medida('img/juegos/%s%s.webp' % (juego, sufijo)) != (ancho, ancho * 9 // 16)]
     revisa('portadas: 27 juegos del Salón, y cada portada en 5 tamaños de 16:9', len(del_salon) == 27 and not malas, malas[:5] or len(del_salon))
     sin_inicio = [juego for juego in con_portada
-                  if not re.search(r'<div class="portada-juego"><img src="img/juegos/%s-2x\.webp" srcset="[^"]*-6x\.webp 1920w"' % juego, lee('juego-%s.html' % juego))]
+                  if not re.search(r'<div class="portada-juego"><img src="img/juegos/%s-2x\.webp" srcset="[^"]*-6x\.webp 1920w"' % juego, lee('juego.html?hoja=%s' % juego))]
     revisa('portadas: cada juego abre con su portada antes de «¡Jugar!»', not sin_inicio, sin_inicio)
     tarjetas = re.findall(r'<div class="marco-obj portada"><img src="img/juegos/([a-z0-9-]+)\.webp"', lee('juegos.html'))
     revisa('portadas: el Salón de juegos muestra los 27 en tarjetas con portada', sorted(set(tarjetas)) == del_salon, len(set(tarjetas)))
@@ -238,12 +238,12 @@ async def revisa_las_paginas(navegador: Navegador, ancho: int, juego: str) -> No
     escudos = await pagina.evaluate(IMAGENES, 'img.escudo')
     revisa('mapa del mundo%s: su escudo y el de las 9 tierras' % en, escudos['cuantas'] >= 10 and not escudos['rotas'], escudos)
 
-    await abre(pagina, 'pasaporte.html')
+    await abre(pagina, 'album.html?hoja=pasaporte')
     sellos = await pagina.evaluate(IMAGENES, '.pasaporte .sello img.escudo')
     revisa('pasaporte%s: cada sello de tierra lleva su escudo' % en, sellos['cuantas'] >= 9 and not sellos['rotas'], sellos)
     revisa('pasaporte%s: sin desbordar a lo ancho' % en, await pagina.evaluate(DESBORDE) <= 1)
 
-    await abre(pagina, 'juego-%s.html' % juego)
+    await abre(pagina, 'juego.html?hoja=%s' % juego)
     inicio = await pagina.evaluate('''() => { const portada = document.querySelector('.portada-juego img'), jugar = document.querySelector('#jugar');
       return { portada: !!portada && portada.naturalWidth >= 320, jugar: !!jugar && jugar.offsetParent !== null }; }''')
     revisa('juego%s: la portada se ve antes de empezar y el botón «¡Jugar!» está a la vista' % en, inicio['portada'] and inicio['jugar'], inicio)

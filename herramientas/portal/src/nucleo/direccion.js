@@ -119,7 +119,6 @@ function marcaElFormulario(elemento) {
   if (!elemento || !elemento.querySelector) {
     return;
   }
-  llevaSuHoja(elemento);
   const campo = elemento.querySelector('[name="accion"]');
   if (!campo) {
     return;
@@ -162,11 +161,15 @@ export function ponElPaseAlTocar() {
     },
     true,
   );
+  document.addEventListener('submit', evento => {
+    if (!evento.defaultPrevented) llevaSuHoja(evento.target);
+  });
   document.addEventListener(
     'change',
     evento => {
       const tocado = evento.target;
       if (tocado && tocado.classList && tocado.classList.contains('auto-envio')) {
+        llevaSuHoja(tocado.form);
         marcaElFormulario(tocado.form);
       }
     },

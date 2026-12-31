@@ -20,26 +20,26 @@ def envejece_el_reporte(e: Escenario, horas: int) -> None:
 
 async def el_reglamento_sin_cuenta(e: Escenario) -> None:
     visita = await e.aparato(390, 844, celular=True)
-    await visita.abre('reglamento.html', 2500)
-    revisa('sin cuenta se puede leer el Reglamento', visita.pagina.url.endswith('/reglamento.html'), visita.pagina.url)
+    await visita.abre('ayuda.html?hoja=reglamento', 2500)
+    revisa('sin cuenta se puede leer el Reglamento', visita.pagina.url.endswith('/ayuda.html?hoja=reglamento'), visita.pagina.url)
     revisa('son diez reglas', await visita.pagina.locator('.regl-tronco li').count() == 10)
     revisa('«Tus reportes» explica qué saldrá ahí', await dice(visita, '#tus-reportes-dyn', 'la respuesta de cada reporte', 'Entrar o crear cuenta'), await visita.ve('#tus-reportes-dyn'))
     sobra = await visita.pagina.evaluate(SOBRA_A_LO_ANCHO)
     revisa('en el celular nada se sale de la pantalla', sobra <= 0, sobra)
     await visita.abre('buscar.html?q=reportar', 2500)
-    revisa('el buscador lo encuentra con «reportar»', await visita.pagina.locator('main a[href="reglamento.html"]').count() > 0)
+    revisa('el buscador lo encuentra con «reportar»', await visita.pagina.locator('main a[href="ayuda.html?hoja=reglamento"]').count() > 0)
     for pagina, donde in (('entrar.html', '#form-crear'), ('ayuda.html', 'main'), ('sitio.html', 'main')):
         await visita.abre(pagina, 900)
-        enlaces = await visita.pagina.locator(donde + ' a[href="reglamento.html"]').count()
+        enlaces = await visita.pagina.locator(donde + ' a[href="ayuda.html?hoja=reglamento"]').count()
         revisa('hay un enlace al Reglamento en %s' % pagina, enlaces > 0)
-        revisa('y otro en el pie', await visita.pagina.locator('#pie a[href="reglamento.html"]').count() == 1)
+        revisa('y otro en el pie', await visita.pagina.locator('#pie a[href="ayuda.html?hoja=reglamento"]').count() == 1)
     await visita.contexto.close()
 
 
 async def luna_reporta(e: Escenario, luna: Dispositivo) -> None:
-    pagina, perfil = luna.pagina, 'jugadores.html?j=' + e.id_de('Sol')
+    pagina, perfil = luna.pagina, 'plaza.html?hoja=jugadores&j=' + e.id_de('Sol')
     await e.abre(luna, 'arbol.html')
-    revisa('el Reglamento está dentro del Gran Árbol', await pagina.locator('#reglamento a[href="reglamento.html"]').count() == 1)
+    revisa('el Reglamento está dentro del Gran Árbol', await pagina.locator('#reglamento a[href="ayuda.html?hoja=reglamento"]').count() == 1)
     await e.abre(luna, perfil)
     await pagina.click('summary:has-text("Reportar a Sol")')
     revisa('el formulario dice que nadie sabrá quién avisó', 'Nunca le decimos a nadie quién avisó' in await luna.ve('details.plz-reglas'))
@@ -59,7 +59,7 @@ async def luna_reporta(e: Escenario, luna: Dispositivo) -> None:
     revisa('al reportar se promete respuesta', 'te contestaremos' in await luna.ve('#aviso'), await luna.ve('#aviso'))
     guardado = e.nube.sql('select motivo, texto, sobre_nick, atendido from reportes')
     revisa('el reporte queda en el servidor', guardado == [('acoso', 'Me dice cosas feas en mi muro', 'Sol', False)], guardado)
-    await e.abre(luna, 'reglamento.html')
+    await e.abre(luna, 'ayuda.html?hoja=reglamento')
     revisa('en el Reglamento sale «En revisión»', 'En revisión' in await luna.ve('.regl-reportes') and 'Sol' in await luna.ve('.regl-reportes'), await luna.ve('#tus-reportes-dyn'))
 
 
@@ -137,16 +137,16 @@ async def nadie_escribe(e: Escenario, luna: Dispositivo, sol: Dispositivo) -> No
 
     await en(sol, 'plaza.html', '.plz-form input, .plz-form button, .plz-chip', 'la Plaza', 6000)
     await captura(sol, '09-plaza-en-silencio-cel')
-    await en(sol, 'jugadores.html?j=' + e.id_de('Luna'), '.plz-form input', 'el muro')
+    await en(sol, 'plaza.html?hoja=jugadores&j=' + e.id_de('Luna'), '.plz-form input', 'el muro')
     await captura(sol, '10-muro-en-silencio-cel')
-    await en(luna, 'jugadores.html?j=' + e.id_de('Luna'), '.jug-perfil .plz-form input', 'el lema')
-    await en(luna, 'jugadores.html?j=' + e.id_de('Sol'), '.jug-regalo input[placeholder^=Nota]', 'la nota de un regalo')
+    await en(luna, 'plaza.html?hoja=jugadores&j=' + e.id_de('Luna'), '.jug-perfil .plz-form input', 'el lema')
+    await en(luna, 'plaza.html?hoja=jugadores&j=' + e.id_de('Sol'), '.jug-regalo input[placeholder^=Nota]', 'la nota de un regalo')
     regalo = await luna.pagina.evaluate('() => [...document.querySelectorAll(".jug-regalo select, .jug-regalo button")].some(x => x.closest("[inert]"))')
     revisa('pero el regalo sí se puede mandar', regalo is False, regalo)
-    await en(luna, 'clubes.html', '.chat-form input, .chat-form button', 'el chat del club', 6000)
+    await en(luna, 'plaza.html?hoja=clubes', '.chat-form input, .chat-form button', 'el chat del club', 6000)
     await captura(luna, '11-club-en-silencio-pc')
     revisa('un club sin mensajes lo dice y no se queda cargando', 'Todavía no hay mensajes' in await luna.ve('.chat-lista'), await luna.ve('.chat-lista'))
-    await en(luna, 'trueques.html', '.tq-nota', 'la nota de un trueque')
+    await en(luna, 'plaza.html?hoja=trueques', '.tq-nota', 'la nota de un trueque')
     revisa('pero el trueque sí se puede proponer', await luna.pagina.evaluate('() => !document.querySelector(".tq-form button[type=submit]").closest("[inert]")'))
     await captura(luna, '12-trueque-en-silencio-pc')
 
@@ -160,7 +160,7 @@ async def nadie_escribe(e: Escenario, luna: Dispositivo, sol: Dispositivo) -> No
 
 
 async def jrov_quita_el_silencio(e: Escenario, jrov: Dispositivo, sol: Dispositivo) -> None:
-    await e.abre(jrov, 'jugadores.html?j=' + e.id_de('Sol'))
+    await e.abre(jrov, 'plaza.html?hoja=jugadores&j=' + e.id_de('Sol'))
     revisa('a quien administra no lo calla', await jrov.pagina.evaluate('() => !document.querySelector(".plz-form").closest("[inert]") && !document.querySelector(".nube-silencio")'))
     await jrov.pagina.go_back()
     await jrov.pagina.wait_for_timeout(500)
@@ -169,7 +169,7 @@ async def jrov_quita_el_silencio(e: Escenario, jrov: Dispositivo, sol: Dispositi
     await jrov.pagina.wait_for_timeout(1500)
     revisa('al quitarlo, el Centro lo dice', 'Todos pueden escribir' in await jrov.ve('.mn-silencio'), await jrov.ve('.mn-silencio'))
     await sol.pagina.evaluate(OLVIDA_LO_PREGUNTADO)
-    await e.abre(sol, 'jugadores.html?j=' + e.id_de('Luna'))
+    await e.abre(sol, 'plaza.html?hoja=jugadores&j=' + e.id_de('Luna'))
     muro = '.plz-form input[placeholder^="Déjale"]'
     await sol.pagina.fill(muro, '¡Qué linda criatura!')
     await sol.pagina.press(muro, 'Enter')
@@ -193,6 +193,7 @@ async def recorrido(e: Escenario) -> None:
     await e.nube.crea_la_cuenta(sol, 'Sol', 'draco', 'Chispa')
     await luna.abre('mapa.html')
     await sol.abre('mapa.html')
+    e.nube.enciende_lo_social()
     e.como('Luna', 'select club_crear(1, 1, 1, 1, 1)')
     e.nube.sql("insert into club_miembros(jugador, club) select '%s', min(id) from clubes returning club" % e.id_de('Sol'))
     await luna_reporta(e, luna)

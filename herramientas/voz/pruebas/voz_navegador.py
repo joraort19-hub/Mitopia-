@@ -110,7 +110,7 @@ async def cosas(lanzado: Chrome, sitio: Sitio, capturas: pathlib.Path | None) ->
         aparato = await lanzado.aparato(ancho)
         await aparato.abre('ayuda.html')
         await aparato.cambia_la_partida(CON_HISTORIA)
-        await aparato.abre('estilo.html')
+        await aparato.abre('acerca.html?hoja=estilo')
         revisa(en + 'la Guía de estilo enseña diez reglas con su ejemplo', await aparato.pagina.locator('.como-habla > li:has(b):has(p):has(q)').count() == 10)
         encimadas = await aparato.pagina.locator('.como-habla > li').evaluate_all('''tarjetas => tarjetas.filter(una => {
             const cajas = [...una.children].map(parte => parte.getBoundingClientRect()), suya = una.getBoundingClientRect();
@@ -126,7 +126,7 @@ async def cosas(lanzado: Chrome, sitio: Sitio, capturas: pathlib.Path | None) ->
         await _cabe(aparato, 'el Mapa del sitio')
         await _captura(aparato, capturas, 'mapa-del-sitio')
 
-        await aparato.abre('hallazgos.html')
+        await aparato.abre('cuaderno.html?hoja=hallazgos')
         titulos = await aparato.pagina.locator('.hz237 h2').evaluate_all('titulos => titulos.map(uno => [uno, uno.querySelector("a")].map(parte => getComputedStyle(parte).color))')
         revisa(en + 'los títulos del Libro de hallazgos se leen como los demás', titulos and all(franja == enlace for franja, enlace in titulos), titulos[:1])
         await _captura(aparato, capturas, 'hallazgos')

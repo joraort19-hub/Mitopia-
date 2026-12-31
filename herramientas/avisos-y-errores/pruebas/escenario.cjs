@@ -21,7 +21,8 @@ const NUBE_FALSA = fs.readFileSync(path.resolve(__dirname, '..', '..', 'prueba-n
 /**
  * Corre en la página antes que el sitio: contesta lo que en-linea.js le pregunta a Supabase. `nube` dice qué contesta y,
  * para probar fallas, qué función o tabla contesta con un error (`fallan`: { nombre: mensaje }, o «tabla:select» para
- * que falle solo al leer, o «*» para que falle todo), cuál no contesta nunca (`cuelgan`: [nombre]) o que la cuenta no esté conectada (`sinSesion`).
+ * que falle solo al leer, o «*» para que falle todo), cuál no contesta nunca (`cuelgan`: [nombre]), que la cuenta no esté conectada (`sinSesion`)
+ * o que JROV ya encendió clubes, trueques, retos y metas, que de fábrica están en pausa (`todoAbierto`).
  * Lo que falla deja de fallar cuando la prueba vacía `window.__fallan`.
  */
 function ponLaNube(nube) {
@@ -29,6 +30,7 @@ function ponLaNube(nube) {
   const gente = (nube.gente || []).map((nick, i) => ({ id: `22222222-2222-4222-8222-${String(i).padStart(12, '0')}`, nick }));
   const usuario = { id: YO_ID, user_metadata: { nick: nube.yo } };
   if (!nube.sinSesion) localStorage.setItem('mitopia_nube', JSON.stringify({ access_token: 'x', user: usuario }));
+  if (nube.todoAbierto) localStorage.setItem('mitopia_mundo', JSON.stringify({ t: Date.now(), m: { hora: new Date().toISOString(), apagados: [] } }));
   const funciones = {
     mis_premios: () => nube.premio || [],
     mis_reportes: () => nube.respuestas || [],

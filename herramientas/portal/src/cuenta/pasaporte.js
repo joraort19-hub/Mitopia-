@@ -30,8 +30,10 @@ export function pintaPasaporte() {
     const lista = medallas();
     pasaporteDyn.innerHTML = `<div class="pasaporte"><div class="pas-cab">${estampa('pasaporte/portada', 84, 132, 'pas-portada')}${medallonDeAvatar(avance.avatar, 64, avance.marco) || signo('isla', 'g')}<div><b>${escapa((cuentas()[cuentaId] || {}).nick || '')}</b><br><small>${escapa(tituloDeNivel())} · nivel ${partida.level}</small></div></div><h2>Sellos de tierras <small>(${tierras} de ${claves.length})</small></h2><div class="sellos">${claves
       .map((clave, indice) => {
-        if (visTie[clave]) {
-          return `<a class="sello" href="${paginaDeTierra(clave)}" style="--g:${((indice * 37) % 21) - 10}deg;--c:var(--p-${['rosa', 'cielo', 'menta', 'mandarina', 'uva', 'turquesa', 'coral'][indice % 7]})">${escudo(clave, 56)}<b>${escapa(TIERRAS[clave])}</b><small>${escapa(visTieF[clave] || '')} · ${visTie[clave]}${visTie[clave] > 1 ? ' visitas' : ' visita'}</small></a>`;
+        const visitas = visTie[clave];
+        if (visitas) {
+          const cuando = [MITOPIA_VOZ.diaCorto(visTieF[clave]), `${visitas} visita${visitas > 1 ? 's' : ''}`];
+          return `<a class="sello" href="${paginaDeTierra(clave)}" style="--g:${((indice * 37) % 21) - 10}deg;--c:var(--p-${['rosa', 'cielo', 'menta', 'mandarina', 'uva', 'turquesa', 'coral'][indice % 7]})">${escudo(clave, 56)}<b>${escapa(TIERRAS[clave])}</b><small>${cuando.filter(Boolean).join(' · ')}</small></a>`;
         } else {
           return `<span class="sello vacio-s">${escudo(clave, 56)}<b>?</b><small>sin visitar</small></span>`;
         }

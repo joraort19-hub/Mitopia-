@@ -53,6 +53,7 @@ async def el_selector(e: Escenario, luna: Dispositivo) -> None:
     revisa('cada tema enseña su vista', await pagina.evaluate(DIBUJOS_ROTOS, '.piel-modal') == [], await pagina.evaluate(DIBUJOS_ROTOS, '.piel-modal'))
     await captura(luna, 'selector', entera=False)
     await pagina.click('.piel-modal [data-p=globos]')
+    await pagina.wait_for_selector('html[data-piel=globos]', timeout=15000)     # un tema de piezas se estrena antes de quedar puesto
     revisa('al tocar otro se ve y queda marcado', await pintado(luna) == 'globos' and await pagina.evaluate(MARCADO) == 'globos')
     await pagina.check('.piel-modal [data-o=auto]')
     revisa('por temporada no deja ninguno marcado', await pagina.evaluate(MARCADO) == '')

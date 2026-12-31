@@ -50,7 +50,7 @@ async def de_vuelta_a_fabrica(e: Escenario, jrov: Dispositivo, luna: Dispositivo
     await jrov.pagina.click('#pm-economia button:has-text("Volver a lo de fábrica")')
     await jrov.pagina.wait_for_timeout(900)
     revisa('las palancas vuelven a lo de fábrica', await jrov.pagina.input_value('#pm-economia label:has-text("Tope del día") input') == '150000', await jrov.ve('#aviso'))
-    await e.abre(luna, 'calculadora.html')
+    await e.abre(luna, 'banco.html')
     revisa('y a los jugadores también les llega', await dice(luna, '#interes-hoy', '1 % diario, hasta 50,000 Mitopuntos'), await luna.ve('#interes-hoy'))
 
 
@@ -67,8 +67,9 @@ async def recorrido(e: Escenario) -> None:
     jrov = await e.entra_jrov()
     await el_tablero(e, jrov)
     await mueve_las_palancas(e, jrov)
-    await e.abre(luna, 'calculadora.html')
-    revisa('de visita, la calculadora ya dice el interés de JROV', await dice(luna, '#interes-hoy', '2 % diario, hasta 30,000 Mitopuntos'), await luna.ve('#interes-hoy'))
+    await e.nube.crea_la_cuenta(luna, 'Luna', 'pelusi', 'Mishi')
+    await e.abre(luna, 'banco.html')
+    revisa('el banco ya dice el interés de JROV', await dice(luna, '#interes-hoy', '2 % diario, hasta 30,000 Mitopuntos'), await luna.ve('#interes-hoy'))
     await de_vuelta_a_fabrica(e, jrov, luna)
     await en_celular(jrov)
 

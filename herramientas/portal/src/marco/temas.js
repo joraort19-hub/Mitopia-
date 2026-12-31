@@ -177,7 +177,8 @@ export function temas() {
             marca();
             busca('[data-o=auto]', recuadro).checked = false;
           };
-          if (TEMAS.dePiezas(cercano.dataset.p) && cercano.dataset.p !== act) {
+          const seVera = !TEMAS.evento() && cercano.dataset.p !== act;
+          if (seVera && TEMAS.dePiezas(cercano.dataset.p)) {
             conEstreno(cercano.dataset.p, TEMAS.nombre(cercano.dataset.p), elige);
           } else {
             elige();

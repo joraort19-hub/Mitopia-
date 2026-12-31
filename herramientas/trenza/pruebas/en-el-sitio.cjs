@@ -38,14 +38,15 @@ async function conLaLupa(navegador, pantalla, { NUDOS }) {
   return errores;
 }
 
-/** Las Diarias y las Misiones cuentan lo que se hace en la Trenza. */
+/** «Tu día» lleva a los cabos sueltos y, con uno recogido, da por hecho el hallazgo. */
 async function cadaDia(navegador, pantalla) {
-  const trenza = { cabos: { d: HOY, r: 'qc', n: 2 } };
-  const { pagina, errores, cierra } = await abre(navegador, 'diarias.html', pantalla, { trenza });
-  await pagina.waitForSelector('a[href="cuaderno.html?hoja=trenza#hoy"]');
-  assert.ok((await pagina.locator('main').textContent()).includes('2/3 cabos recogidos'));
-  await cierra();
-  return errores;
+  const sinCabos = await abre(navegador, 'diarias.html', pantalla, {});
+  await sinCabos.pagina.waitForSelector('.tu-dia a[href="cuaderno.html?hoja=trenza#hoy"]');
+  await sinCabos.cierra();
+  const conUno = await abre(navegador, 'diarias.html', pantalla, { trenza: { cabos: { d: HOY, r: 'q', n: 1 } } });
+  assert.ok((await conUno.pagina.locator('.tu-dia li.hecha').allTextContents()).some((una) => una.includes('Un hallazgo')), 'con un cabo recogido, el hallazgo queda hecho');
+  await conUno.cierra();
+  return [...sinCabos.errores, ...conUno.errores];
 }
 
 /** De visita: el primer nudo se juega entero y nada queda guardado; los demás piden una cuenta. */

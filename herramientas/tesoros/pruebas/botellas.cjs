@@ -13,6 +13,7 @@ const hoy = () => new Date().toLocaleDateString('sv-SE');
 
 /** Corre en la página antes que el sitio: pone un Mundo en línea que contesta lo que diga `localStorage.prueba_mundo`. */
 function mundoDePrueba() {
+  localStorage.setItem('mitopia_mundo', JSON.stringify({ t: Date.now(), m: { hora: new Date().toISOString(), apagados: [] } }));   // con los trueques abiertos
   const lee = () => JSON.parse(localStorage.getItem('prueba_mundo') || '{}');
   const anota = (cambia) => { const estado = lee(); cambia(estado); localStorage.setItem('prueba_mundo', JSON.stringify(estado)); };
   // Lo que el portal le pida a este mundo y la prueba no dictó: una respuesta vacía, sin error.

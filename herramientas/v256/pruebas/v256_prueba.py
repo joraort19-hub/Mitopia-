@@ -47,7 +47,7 @@ from chrome_de_pruebas import ORIGEN, Aparato, Chrome  # noqa: E402
 VERSION = dato('version')['version']
 CELULARES, COMPUTADORA = (390, 360), 1280
 TABLETAS = (834, 912)                              # con el dedo y con el listón de menús, que en el celular ya no va (v27.0)
-MENUS = ('Ayuda', 'Eventos', 'Lugares', 'Mitpets', 'Juegos', 'Tiendas', 'Comunidad', 'Mi cuenta')
+MENUS = ('Hoy', 'Lugares', 'Mitpets', 'Juegos', 'Tiendas', 'Colecciones', 'Comunidad', 'Ayuda')
 RECUADROS_DE_LA_MOCHILA = ['Tu comida', 'Tu mochila', 'Tu Botiquín', 'Pinceles mágicos', 'Accesorios']      # el Botiquín, desde la v29.0
 PAGINA_SIN_MENU_PROPIO = 'acerca.html'            # desde aquí se elige una opción que lleva a la página en que ya se está
 PAGINAS_SIN_JUGADOR = ('mando.html', 'sin-conexion.html', '404.html')

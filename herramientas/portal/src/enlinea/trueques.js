@@ -1,5 +1,5 @@
 /* Trueques entre jugadores y retos de puntos. */
-import { enPausa, estaAbierto, ponLaPausa } from './en-pausa.js';
+import { abrenDespues, enPausa, estaAbierto, ponLaPausa } from './en-pausa.js';
 import { refrescaLaFamilia } from './familia.js';
 import { aplicaLoDelServidor, conectaConLaNube, enPalabras, llamaAlServidor, subeLaPartida } from './nube.js';
 import { NOMBRES_DE_JUEGOS } from './torneo.js';
@@ -142,7 +142,7 @@ export function pintaTrueques() {
           html += `${cajaAbierta(`Trueques para ti${rec.length ? ` (${rec.length})` : ''}`, 'regalo') + (rec.length ? `<ul class="lista239">${rec.map(cada => `<li data-id="${cada.id}"><p><b>${escapa(cada.otro)}</b> te ofrece <b>${escapa(cosasEnFrase(cada.da))}</b> a cambio de <b>${escapa(cosasEnFrase(cada.pide))}</b>${cada.nota ? ` · «${escapa(cada.nota)}»` : ''} <small>(${horasQueQuedan(cada.vence)})</small></p><p><button type="button" class="btn chico verde-b tq-si">Aceptar</button> <button type="button" class="btn chico gris tq-no">No, gracias</button></p></li>`).join('')}</ul>` : '<p class="vacio">No tienes trueques esperando respuesta.</p>')}</div></div>`;
         }
         if (!hayTrueques) {
-          /* en pausa no se propone nada nuevo */
+          if (hayRetos) html += abrenDespues('trueques');
         } else if (tabla.activo && tabla.sin_trueques) {
           html += `${cajaAbierta('Proponer un trueque', 'regalo')}<p class="aviso-fam">Los trueques están apagados por la cuenta familiar.</p></div></div>`;
         } else {
@@ -180,6 +180,7 @@ export function pintaTrueques() {
               : '')
           }</div></div>`;
         }
+        if (hayTrueques && !hayRetos) html += abrenDespues('retos');
         truequesDyn.innerHTML = html;
         function ocupa(boton, hace) {
           boton.disabled = true;

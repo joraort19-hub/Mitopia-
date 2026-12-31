@@ -25,7 +25,7 @@ from nube_de_pruebas import Dispositivo, Nube, base_nueva  # noqa: E402  (va des
 JUEGO = 'escalada'
 # Lo que el portal le pasa al juego: sin sonido y por WebGL2. Dentro del portal la Escalada no acepta atajos de
 # demostración, así que los letreros duran lo de verdad.
-PAGINA_DEL_JUEGO = 'juego-%s.html?j3d=mudo%%26gl' % JUEGO
+PAGINA_DEL_JUEGO = 'juego.html?hoja=%s&j3d=mudo%%26gl' % JUEGO
 DIBUJA_SIN_TARJETA_GRAFICA = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
 ESPERA_DE_UN_PISO_MS = 120_000
 APARTA_LOS_AVISOS = 'document.querySelectorAll(".dlg, .avisos236").forEach(aviso => aviso.remove())'
@@ -175,7 +175,7 @@ async def main() -> None:
         revisa('en el celular la página no se sale de la pantalla', ancho <= 1, ancho)
 
         # La Escalada en los dos Salones de la fama.
-        await compu.abre('jugadores.html', 4000)
+        await compu.abre('plaza.html?hoja=jugadores', 4000)
         juego = compu.pagina.locator('select[aria-label="Juego"]')
         await juego.select_option(JUEGO)
         await compu.pagina.wait_for_timeout(1500)

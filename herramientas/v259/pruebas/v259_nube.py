@@ -2,7 +2,7 @@
 
 Un jugador con cuenta en la nube juega Carrera de lava con una criatura de Zancada: primero con el talento activo y
 después con «Entrar sin talento». Se revisa lo que quedó en la base y lo que enseñan las tablas de la semana
-(torneo.html) y el Salón de la fama mundial (jugadores.html). El Supabase es de mentira, sobre Postgres real.
+(records.html?hoja=torneo) y el Salón de la fama mundial (plaza.html?hoja=jugadores). El Supabase es de mentira, sobre Postgres real.
 
 Necesita un Postgres local (ver LEEME.md de v256); la base de pruebas se crea de nuevo en cada corrida.
 Uso:  python3 v259_nube.py        CHROME=<ejecutable> si Chrome no está en /usr/bin/google-chrome
@@ -22,7 +22,7 @@ JUEGO, TALENTO = 'lava', 'zancada'
 ESPECIE_DE_ZANCADA = 'zig'
 VINCULO_DE_NIVEL_3 = 120                 # puntos de vínculo: el nivel 2 pide 30 y el 3 pide 100
 # Lo que el portal le pasa al juego: sin cuenta atrás, sin sonido, por WebGL2 y con partidas de 5 segundos.
-PAGINA_DEL_JUEGO = 'juego-%s.html?j3d=rapido%%26mudo%%26gl%%26dur%%3D5' % JUEGO
+PAGINA_DEL_JUEGO = 'juego.html?hoja=%s&j3d=rapido%%26mudo%%26gl%%26dur%%3D5' % JUEGO
 DIBUJA_SIN_TARJETA_GRAFICA = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
 ESPERA_DEL_JUEGO_MS = 120_000
 MARCAS_RECONOCIBLES = (1111, 2222)       # (sin talento, con talento): más altas que cualquier partida de 5 segundos
@@ -100,8 +100,8 @@ async def main() -> None:
         # Para que las tablas no puedan confundirse, cada categoría queda con una marca distinta y reconocible.
         for tabla in ('records', 'records_semana'):
             nube.sql("update %s set puntos = case when talento = '' then %d else %d end returning 1" % ((tabla,) + MARCAS_RECONOCIBLES))
-        for pagina, lee_la_tabla, que_es in (('torneo.html', tabla_de_la_semana, 'tablas de la semana'),
-                                             ('jugadores.html', fama_mundial, 'Salón de la fama mundial')):
+        for pagina, lee_la_tabla, que_es in (('records.html?hoja=torneo', tabla_de_la_semana, 'tablas de la semana'),
+                                             ('plaza.html?hoja=jugadores', fama_mundial, 'Salón de la fama mundial')):
             await compu.abre(pagina, 4000)
             for con_talento, categoria in ((False, 'sin talento'), (True, 'con talento')):
                 tabla = await lee_la_tabla(compu, con_talento)

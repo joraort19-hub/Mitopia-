@@ -16,8 +16,9 @@ import time
 
 from playwright.async_api import async_playwright
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'v256' / 'pruebas'))
+sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[2] / de / 'pruebas') for de in ('v256', 'centro')]
 
+from escenario import Escenario  # noqa: E402  (va después de poner la ruta)
 from nube_de_pruebas import Dispositivo, Nube, base_nueva  # noqa: E402  (va después de poner la ruta)
 
 ESPECIE = 'zig'
@@ -54,7 +55,7 @@ def revisa(que: str, cumple, detalle='') -> None:
 
 
 async def al_muelle(aparato: Dispositivo) -> None:
-    await aparato.abre('botellas.html', ESPERA_A_LA_NUBE_MS)
+    await aparato.abre('tesoros.html?hoja=botellas', ESPERA_A_LA_NUBE_MS)
     await aparato.pagina.evaluate(APARTA_LOS_AVISOS)
 
 
@@ -114,7 +115,9 @@ async def main() -> None:
     async with async_playwright() as playwright:
         chrome = await playwright.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'))
         nube = Nube(chrome)
-        de_luna, de_beto = await nube.dispositivo(1280, 850), await nube.dispositivo(390, 780, celular=True)
+        nube.enciende_lo_social()      # el mar lleva las botellas a otros jugadores solo con los trueques abiertos
+        escenario = Escenario(nube)
+        de_luna, de_beto = await escenario.aparato(1280, 850), await escenario.aparato(390, 780, celular=True)
         await nube.crea_la_cuenta(de_luna, 'Luna', ESPECIE, 'Ziggy')
         await nube.crea_la_cuenta(de_beto, 'Beto', ESPECIE, 'Rayo')
         await de_luna.abre('mapa.html')

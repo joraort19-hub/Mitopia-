@@ -169,3 +169,10 @@ form.fila.centro{margin-bottom:14px}
  .cal-c .cal-e{height:7px;margin:3px 0;padding:0;font-size:0}
  .cal-agenda{grid-template-columns:1fr}
 }
+
+/* Libro de sabores: lo que falta por probar se lee también sobre su tarjeta clara */
+html:not(.noche) .sabor236.no :is(b,small){color:#6a6184}
+
+/* De noche, la letra que va sobre algo que se queda claro no se aclara: el número de cada paso de la guía. */
+html.noche .paso-n{color:#3b2416}
+:is(html.noche,button) .disco-estado{color:inherit}      /* el estado de un disco: su gris es para papel claro */

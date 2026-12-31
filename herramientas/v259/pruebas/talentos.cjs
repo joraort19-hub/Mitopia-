@@ -81,7 +81,7 @@ async function eligeConQuienEntrar(pagina) {
 }
 
 async function juegaConTalento(pagina) {
-  await pagina.goto(pagina.url().split('?')[0] + '?' + PARA_EL_JUEGO);
+  await pagina.goto(new URL(PAGINA_DEL_JUEGO, pagina.url()).href);
   await apartaLosAvisos(pagina);
   const marco = await empiezaAJugar(pagina);
   const entro = await comoEntro(marco);

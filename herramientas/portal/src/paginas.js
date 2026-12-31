@@ -93,7 +93,6 @@ import {
   pintaPinata,
   pintaPlatillo,
   pintaRegalo,
-  ponLaCasitaDeAdviento,
 } from './paginas/diarias.js';
 import { pintaCuaderno } from './paginas/cuaderno.js';
 import { pintaColorear, pintaFondos, pintaFoto, ponLaPoseSentada, ponLasVistas } from './paginas/foto.js';
@@ -125,7 +124,7 @@ export const PAGINAS = {
   rueda: [pintaRueda, ponLosSignosDeLaRueda],
   comedor: [pintaComedor],
   platillo: [pintaPlatillo, pintaLasMordidas],
-  adviento: [pintaAdviento, ponLaCasitaDeAdviento],
+  adviento: [pintaAdviento],
   avatares: [pintaAvatares],
   records: [pintaRecords, pintaElSalon, pintaLosRetratosDelSalon],
   tiendas: [pintaTiendas],

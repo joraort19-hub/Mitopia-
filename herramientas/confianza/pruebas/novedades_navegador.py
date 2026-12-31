@@ -85,8 +85,8 @@ async def revisa_en(navegador, nombre: str, opciones: dict) -> None:
     aviso = await pagina.evaluate('document.querySelector("#aviso").innerText')
     revisa(nombre + ': «Me gusta» responde (sin cuenta, invita a entrar)', 'ntra' in aviso or await gusta.inner_text() != antes, aviso)
 
-    await abre('novedades.html')
-    await cabe('novedades.html')
+    await abre('noticias.html?hoja=novedades')
+    await cabe('noticias.html?hoja=novedades')
     await captura('novedades')
     grupos = pagina.locator('.epocas details')
     abiertos = await pagina.evaluate('[...document.querySelectorAll(".epocas details")].map(d => d.open)')
@@ -95,7 +95,8 @@ async def revisa_en(navegador, nombre: str, opciones: dict) -> None:
     enlace = grupos.nth(1).locator('ol a').first
     destino = await enlace.get_attribute('href')
     await enlace.click()
-    await pagina.wait_for_timeout(900)
+    await pagina.wait_for_url('**/' + destino)
+    await pagina.wait_for_load_state()
     revisa(nombre + ': cada versión lleva a su noticia, abierta', pagina.url.endswith(destino) and await pagina.evaluate(
         'document.getElementById(location.hash.slice(1)).querySelector("details").open'), pagina.url)
     revisa(nombre + ': sin errores de JavaScript', not errores, errores)

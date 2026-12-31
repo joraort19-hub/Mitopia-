@@ -6,10 +6,10 @@ html[data-piel=nevada]{--i-orilla:#b3302b;--i-orilla2:#efcd78;--i-papel:#fffaf0;
 html.noche[data-piel=bosque]{--i-orilla:#4c7d57;--i-orilla2:#6d6a41;--i-papel:#1a2a20;--i-suave:#22362a;--i-titulo:#f3e3b4;--i-acento:#f0b35e;--i-enlace:#a9e0b4;--i-fondo:#121e17;--i-tarjeta:#263d2f}
 html.noche[data-piel=nevada]{--i-orilla:#b3403a;--i-orilla2:#7b6a45;--i-papel:#1b2636;--i-suave:#23324a;--i-titulo:#ffe6ae;--i-acento:#8fd49a;--i-enlace:#ffb3a8;--i-fondo:#131c2a;--i-tarjeta:#28395a}
 html:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) :is(body,.noticia){--borde:var(--i-orilla);--borde2:var(--i-orilla2);--tinte1:var(--i-papel);--tinte2:var(--i-suave);--titulo:var(--i-titulo);--acento:var(--i-acento);--emb:none}
-html:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #contenido :is(p,li,td,dd,small) a:not(.btn,[class]){color:var(--i-enlace)}
 html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]){--papel:var(--i-papel);--tarjeta:var(--i-tarjeta)}
 html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) :is(#sitio,.jugador){background:var(--i-fondo)}
 html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) :is(#sitio a,.dice b,.titulo-pag p b){--borde:var(--i-enlace)}      /* los enlaces leen su color de «--borde» */
+html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) :is(.nube-regalo,.camino236 li.aqui span,.m238-it .m238-n,.mp245-filtros button[aria-pressed=true]){color:#2b1a05}      /* de noche el acento es claro: su letra va oscura */
 html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #lateral :is(.pl-botones,.elige-piel,.pl-activa){background:var(--i-suave)}
 html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #lateral .pl-activa .pl-retr{background:radial-gradient(var(--i-tarjeta),var(--i-papel))}
 html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) :is(:where(#contenido) :is(input,select,textarea),.sonidos button:not(.on),.lugar22,.lugar254,.mudanza,.hoy,.hoy-tarjeta,.baldosa,.maquina,.cielo282,.lo-mas-raro,.fogon,.tarjeta-estado,.por-aqui li,.puesto243 .btn){background:var(--i-suave);border-color:var(--i-orilla2);box-shadow:none}

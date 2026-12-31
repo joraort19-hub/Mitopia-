@@ -18,6 +18,9 @@ export function ponLaPausa(hueco, que) {
   return true;
 }
 
+/** El renglón de lo que sigue en pausa en una página donde lo demás ya abrió. */
+export const abrenDespues = que => `<p class="nota centro">Los ${que} abren cuando haya más gente en Mitopía.</p>`;
+
 /** El recuadro de lo que está en pausa. */
 export function enPausa(que) {
   return vacioDibujado(
