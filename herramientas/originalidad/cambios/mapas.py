@@ -1,5 +1,6 @@
 """Los mapas que se retocan. La ilustración es la misma: salen o cambian los detalles que podían recordar a otros sitios. En el Centro,
-trece edificios van a otro lugar con su mismo dibujo; en Aldea Aurora y Ciudad Coralina, nueve lugares estrenan sitio y casa.
+trece edificios van a otro lugar con su mismo dibujo; en Aldea Aurora y Ciudad Coralina, nueve lugares estrenan sitio y casa. El mapa del
+mundo los enseña en chico, en el mismo acomodo.
 
 Pega en el mapa al doble el pedazo retocado (recursos/mapas/, ver saca-parches.py) y vuelve a sacar los demás tamaños. No quita calidad de
 más: si el mapa del sitio ya está retocado, no se vuelve a guardar.
@@ -30,7 +31,8 @@ AL_DOBLE = '-2x'
 TAMANOS = (Medida(AL_DOBLE, 1920, 84), Medida('', 960, 86), Medida('-480', 480, 82))
 A_TRES_MEDIOS = (Medida('-3x2', 960, 86), Medida('-3x2-480', 480, 82))
 CUADRO = 16                           # el parche se compara por cuadros de estos puntos: así un retoque chico sobre otro grande no se pierde
-YA_RETOCADO = 15                      # diferencia media con el parche, de 255, que puede tener el peor cuadro de un mapa ya retocado
+YA_RETOCADO = 22                      # diferencia media con el parche, de 255, que puede tener el peor cuadro de un mapa ya retocado: el WebP
+                                      # le quita color a lo chico y encendido (en el mapa del mundo, el sombrero de la Tienda de Magia)
 
 
 def configura(argumentos) -> None:

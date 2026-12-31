@@ -25,4 +25,4 @@ export const ABRE = {
  "p6": "2027-01-18"
 };
 
-export const NUEVO = {"v": "33.2", "f": "2026-12-30", "t": "Aldea Aurora y Ciudad Coralina estrenan mapa"};
+export const NUEVO = {"v": "33.3", "f": "2026-12-30", "t": "El mapa del mundo ya sabe quién se mudó"};

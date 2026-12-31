@@ -2,10 +2,15 @@
 import argparse
 import collections
 import glob
+import hashlib
 import os
 import shutil
 import tempfile
 import unittest
+from unittest import mock
+
+import numpy as np
+from PIL import Image
 
 from comun import parches
 from comun.sitio import Sitio
@@ -13,6 +18,7 @@ from pasos import cierre
 
 import cambios
 from cambios import nombre
+from placa import INTERIOR
 
 _HERRAMIENTAS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITIO = Sitio(os.path.dirname(_HERRAMIENTAS))
@@ -76,6 +82,9 @@ class LoQueQueda(unittest.TestCase):
         self.assertEqual(nombre.pendientes('isla.html, ?t=isla, la isla flota'), [])
 
 
+MAPA_DE_ANTES = b'el mapa de antes'
+
+
 def sitio_de_muestra(carpeta: str) -> Sitio:
     """Un sitio con lo justo: lo que cada cambio a mano espera encontrar, el nombre viejo, el mapa y una hoja."""
     textos = collections.defaultdict(str)
@@ -89,9 +98,9 @@ def sitio_de_muestra(carpeta: str) -> Sitio:
     for archivo, texto in textos.items():
         sitio.escribe(archivo, texto)
     sitio.carpeta('img')
-    for mapa in nombre.MAPA_ROTULADO:
+    for mapa in nombre.MAPA_SIN_ROTULAR:
         with open(sitio.ruta('img/' + mapa), 'wb') as imagen:
-            imagen.write(b'el mapa de antes')
+            imagen.write(MAPA_DE_ANTES)
     return sitio
 
 
@@ -111,7 +120,9 @@ class ElPaso(unittest.TestCase):
         cls.carpeta = tempfile.TemporaryDirectory()
         cls.sitio = sitio_de_muestra(cls.carpeta.name)
         cls.opciones = argparse.Namespace(sitio=cls.carpeta.name)
-        nombre.ejecuta(cls.opciones)
+        huella = hashlib.sha256(MAPA_DE_ANTES).hexdigest()
+        with mock.patch.dict(nombre.MAPA_SIN_ROTULAR, dict.fromkeys(nombre.MAPA_SIN_ROTULAR, huella)):
+            nombre.ejecuta(cls.opciones)
 
     @classmethod
     def tearDownClass(cls):
@@ -133,7 +144,7 @@ class ElPaso(unittest.TestCase):
         self.assertIn('.titulo-pag .junto{white-space:nowrap}', self.sitio.lee(self.sitio.unico('portal.*.css')))
 
     def test_copia_el_mapa_rotulado(self):
-        for mapa in nombre.MAPA_ROTULADO:
+        for mapa in nombre.MAPA_SIN_ROTULAR:
             with open(self.sitio.ruta('img/' + mapa), 'rb') as copiado, open(os.path.join(nombre.CARPETA, 'recursos', 'mapa', mapa), 'rb') as rotulado:
                 self.assertEqual(copiado.read(), rotulado.read(), mapa)
 
@@ -181,10 +192,13 @@ class ElSitio(unittest.TestCase):
             if viejo not in nuevo:
                 self.assertNotIn(viejo, texto, que_es)
 
-    def test_el_mapa_del_mundo_es_el_rotulado(self):
-        for mapa in nombre.MAPA_ROTULADO:
-            with open(SITIO.ruta('img/' + mapa), 'rb') as del_sitio, open(os.path.join(nombre.CARPETA, 'recursos', 'mapa', mapa), 'rb') as rotulado:
-                self.assertEqual(del_sitio.read(), rotulado.read(), mapa)
+    def test_el_mapa_del_mundo_lleva_la_placa_rotulada(self):
+        """El resto del mapa se ha retocado después; la placa del centro sigue siendo la misma."""
+        for mapa in nombre.MAPA_SIN_ROTULAR:
+            with Image.open(SITIO.ruta('img/' + mapa)) as del_sitio, Image.open(os.path.join(nombre.CARPETA, 'recursos', 'mapa', mapa)) as rotulado:
+                caja = tuple(lado * del_sitio.width // 1920 for lado in INTERIOR)
+                puesta, esperada = (np.asarray(imagen.convert('RGB').crop(caja)).astype(float) for imagen in (del_sitio, rotulado))
+            self.assertLess(np.abs(puesta - esperada).mean(), 10, mapa)
 
     def test_las_fuentes_de_las_herramientas_tampoco_lo_traen(self):
         herramientas = Sitio(_HERRAMIENTAS)
