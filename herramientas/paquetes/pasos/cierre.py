@@ -2,7 +2,8 @@
 
  0. Los revisores: el de coherencia (herramientas/surtido, paso «revisa»), que no haya nada sin dibujo, sin uso o en una
     tienda que no le corresponde; el de la voz (herramientas/voz, paso «revisa»), que los textos y la noticia nueva sigan la
-    guía de cómo habla Mitopía, y el de la Carta (herramientas/cimientos, paso «revisa»), que se cumplan sus promesas. Si alguno
+    guía de cómo habla Mitopía; el de la Carta (herramientas/cimientos, paso «revisa»), que se cumplan sus promesas, y el de
+    originalidad (herramientas/originalidad, paso «revisa»), que cada dibujo diga de dónde salió y esté comparado. Si alguno
     encuentra algo, la versión no se cierra y no se escribe nada.
  1. Noticia de la versión (recursos/noticia.html) en noticias.html y en la portada, que conserva las más nuevas. Desde la
     v27.5, además, El Heraldo queda ordenado (pasos/heraldo.py): la noticia entra a la página de su mes y a «Qué hay de nuevo».
@@ -36,6 +37,7 @@ REVISORES = (
     (os.path.join(_HERRAMIENTAS, 'surtido', 'aplica.py'), 'revisa'),
     (os.path.join(_HERRAMIENTAS, 'voz', 'aplica.py'), 'revisa', '--con-noticia'),
     (os.path.join(_HERRAMIENTAS, 'cimientos', 'aplica.py'), 'revisa'),
+    (os.path.join(_HERRAMIENTAS, 'originalidad', 'aplica.py'), 'revisa'),
 )
 
 _ARTICULO = re.compile(r'<article class="noticia[^>]*\bid="(n[\d-]+)".*?</article>', re.S)

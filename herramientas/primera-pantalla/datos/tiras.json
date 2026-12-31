@@ -9,7 +9,7 @@
   },
   {
    "lugar": "Tus Mitpets",
-   "tira": [["criaturas.html", "Mis Mitpets"], ["criatura.html", "Perfil"], ["mochila.html", "Mochila"], ["tesoros.html", "Tus tesoros"], ["fuente.html", "Piscina Arcoíris"]],
+   "tira": [["criaturas.html", "Mis Mitpets"], ["criatura.html", "Perfil"], ["mochila.html", "Mochila"], ["tesoros.html", "Tus tesoros"], ["fuente.html", "Poza de los Tintes"]],
    "paginas": ["criaturas.html", "criatura.html", "mochila.html", "fuente.html", "adoptar.html", "especies.html", "jardin.html", "cocina.html"]
   },
   {

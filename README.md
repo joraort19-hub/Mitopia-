@@ -1,6 +1,6 @@
 # Mitopía
 
-Mundo virtual de criaturas míticas kawaii, los Mitpets, al estilo de los portales clásicos de mascotas: páginas completas, tiendas con quien las atiende, mapas para tocar y juegos, varios en 3D. Se juega en https://joraort19-hub.github.io/Mitopia-/.
+Cuida a un Mitpet y descubre su mundo. Mitopía es un mundo virtual de nueve tierras con páginas completas, tiendas con quien las atiende, mapas para tocar y juegos, varios en 3D. Se juega en https://joraort19-hub.github.io/Mitopia-/.
 
 Es un sitio estático: se publica tal cual en GitHub Pages, sin compilar nada. La versión publicada está en `version.json` y al pie de cada página; lo que trajo cada una, en `novedades.html`.
 

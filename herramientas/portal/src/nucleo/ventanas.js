@@ -184,7 +184,7 @@ function loQueEnsena({ html, pieza, icono, nombre, precio }) {
 export function ventanaDeCompra(tipo, id) {
   const objeto = (DATOS[tipo] || {})[id];
   if (objeto) {
-    const lista = tipo === 'pin' ? ['Ir a la Piscina Arcoíris', 'fuente.html'] : ['Ir a la mochila', 'mochila.html'];
+    const lista = tipo === 'pin' ? ['Ir a la Poza de los Tintes', 'fuente.html'] : ['Ir a la mochila', 'mochila.html'];
     const recuadro = ventana({
       titulo: '¡Comprado!',
       pieza: [tipo, id],

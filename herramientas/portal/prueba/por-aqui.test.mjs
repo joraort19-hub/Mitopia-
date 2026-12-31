@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import HALLAZGOS from '../src/datos/hallazgos.json' with { type: 'json' };
+import TIERRAS from '../src/datos/tierras-y-hilos.json' with { type: 'json' };
 import { abreUnaPagina, laPartidaGuardada as guardada } from './navegador.mjs';
 
 const MAPAS = {
@@ -134,8 +135,19 @@ test('a los viajeros de hoy se les saluda desde su tarjeta, una vez', async t =>
   assert.equal(saludados, 3);
 });
 
-test('de visita están quien pasea hoy y el nudo flojo de la tierra: lo demás se guarda en una cuenta', async t => {
+test('cada tierra empieza por lo que solo hay ahí, y el mapa del mundo no lo repite', async t => {
+  await Promise.all(
+    Object.entries(MAPAS).map(async ([mapa, pagina]) => {
+      const { ventana } = await abreUnaPagina(t, pagina, conCuenta());
+      assert.equal(enlaceDe(ventana, 'solo-aqui'), TIERRAS[mapa]?.soloAqui.enlace, pagina);
+      if (TIERRAS[mapa])
+        assert.equal(ventana.document.querySelector('.por-aqui [data-cual]').dataset.cual, 'solo-aqui', pagina);
+    }),
+  );
+});
+
+test('de visita están lo que solo hay ahí, quien pasea hoy y el nudo flojo de la tierra: lo demás se guarda en una cuenta', async t => {
   const { ventana } = await abreUnaPagina(t, 'ciudad-dulce.html', {});
   const cuales = [...ventana.document.querySelectorAll('.por-aqui [data-cual]')].map(({ dataset }) => dataset.cual);
-  assert.deepEqual(cuales, ['personaje', 'nudo']);
+  assert.deepEqual(cuales, ['solo-aqui', 'personaje', 'nudo']);
 });

@@ -26,9 +26,10 @@ cuida quien escribe.
 
 Con mayúscula y en masculino: el Mitpet, un Mitpet, los Mitpets, tu Mitpet está contento. Si tiene nombre, mejor su nombre.
 
+El lema es uno y se escribe siempre igual: «Cuida a un Mitpet y descubre su mundo» (`../originalidad/datos/identidad.json`).
+
 «Criatura» se queda solo donde no habla de tu Mitpet:
 
-- el lema: «Mundo virtual de criaturas míticas kawaii»;
 - cuando se le explica a alguien de fuera: «cuidar criaturas, los Mitpets»;
 - nombres propios: Criaturas del frío, Refugio de las Criaturas del frío, Carrusel de criaturas en caja de música;
 - seres que no son Mitpets, en una historia o en un dibujo.
@@ -36,7 +37,7 @@ Con mayúscula y en masculino: el Mitpet, un Mitpet, los Mitpets, tu Mitpet est�
 ## 3. Mitopuntos y números
 
 - En una frase, **Mitopuntos**. Después de una cifra, **MP**: «1,500 MP». Nunca «M». Las monedas son
-  solo las que se dibujan (el pozo de monedas del Árbol del Dinero).
+  solo las que se dibujan (el pozo de monedas de la Rama que Regala).
 - Los miles llevan coma: 10,000. Los porcentajes, espacio: 5 %.
 - Ordinales con punto: 1.º, 2.ª, 1.er lugar.
 

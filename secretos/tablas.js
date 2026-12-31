@@ -158,8 +158,8 @@ export const LUGARES = {
  },
  "donaciones": {
   "tierra": "isla",
-  "nombre": "Árbol del Dinero",
-  "enFrase": "el Árbol del Dinero",
+  "nombre": "La Rama que Regala",
+  "enFrase": "la Rama que Regala",
   "pagina": "donaciones.html"
  },
  "pinceles": {
@@ -248,8 +248,8 @@ export const LUGARES = {
  },
  "fuente": {
   "tierra": "isla",
-  "nombre": "Piscina Arcoíris",
-  "enFrase": "la Piscina Arcoíris",
+  "nombre": "Poza de los Tintes",
+  "enFrase": "la Poza de los Tintes",
   "pagina": "fuente.html"
  },
  "plaza": {
@@ -512,8 +512,8 @@ export const LUGARES = {
  },
  "coralina-caracoles-de-coleccion": {
   "tierra": "coralina",
-  "nombre": "Sala de los Caracoles de colección",
-  "enFrase": "la sala de los Caracoles de colección",
+  "nombre": "Caracolario",
+  "enFrase": "el Caracolario",
   "pagina": "album.html?en=coralina-caracoles-de-coleccion"
  },
  "coralina-casitas-de-concha": {
@@ -544,7 +544,7 @@ export const LUGARES = {
   "tierra": "draco",
   "nombre": "Barrio de las Gárgolas",
   "enFrase": "el Barrio de las Gárgolas",
-  "pagina": "expediciones.html?en=draco-barrio-de-las-gargolas"
+  "pagina": "tesoros.html?hoja=prestamos&en=draco-barrio-de-las-gargolas"
  },
  "draco-biblioteca-arcana": {
   "tierra": "draco",

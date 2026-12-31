@@ -154,7 +154,7 @@ export const LUGARES = {
  "draco-barrio-de-las-gargolas": {
   "tierra": "draco",
   "nombre": "Barrio de las Gárgolas",
-  "pagina": "expediciones.html?en=draco-barrio-de-las-gargolas"
+  "pagina": "tesoros.html?hoja=prestamos&en=draco-barrio-de-las-gargolas"
  },
  "draco-capilla-de-los-vitrales": {
   "tierra": "draco",

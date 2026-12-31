@@ -25,4 +25,4 @@ export const ABRE = {
  "p6": "2027-01-18"
 };
 
-export const NUEVO = {"v": "31.0", "f": "2026-12-30", "t": "El tronco del Gran Árbol es una trenza"};
+export const NUEVO = {"v": "31.1", "f": "2026-12-30", "t": "Cada tierra cuida un hilo"};

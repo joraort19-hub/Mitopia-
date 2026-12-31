@@ -1,7 +1,7 @@
 {
  "isla-casitas-de-los-vecinos": ["diarias.html?hoja=encargos", "encargos"],
  "coralina-casitas-de-concha": ["tesoros.html?hoja=botellas", "botellas al mar"],
- "draco-barrio-de-las-gargolas": ["expediciones.html", "expediciones"],
+ "draco-barrio-de-las-gargolas": ["tesoros.html?hoja=prestamos", "se presta"],
  "dulce-casa-barquillo": ["album.html?hoja=sabores", "libro de sabores"],
  "dulce-torre-dona": ["records.html?hoja=torneo", "torneo de la semana"],
  "aurora-carrito-de-la-suerte": ["tiendas.html?hoja=ambulante", "el vendedor"]

@@ -45,9 +45,10 @@ export default {
   ]
  },
  "donaciones": {
-  "lugar": "el Árbol del Dinero",
+  "lugar": "la Rama que Regala",
+  "nombre": "La Rama que Regala",
   "escena": "arbol",
-  "leyenda": "El Árbol del Dinero no le da monedas a quien las pide: se las da a quien regala. Cada regalo que alguien hace aquí se vuelve una hoja dorada. Alguien las cuenta todas desde el primer día, pero casi nadie sube la escalera para saber quién.",
+  "leyenda": "La Rama que Regala no le da monedas a quien las pide: se las da a quien regala. Cada regalo que alguien hace aquí se vuelve una hoja dorada. Alguien las cuenta todas desde el primer día, pero casi nadie sube la escalera para saber quién.",
   "acertijo": [
    "Subes por una escalera",
    "que da vueltas como un rizo;",
@@ -600,9 +601,9 @@ export default {
   ]
  },
  "fuente": {
-  "lugar": "la Piscina Arcoíris",
+  "lugar": "la Poza de los Tintes",
   "escena": "piscina",
-  "leyenda": "La Piscina Arcoíris no tiene llave de agua: la llena un arcoíris que entra por el hueco del techo. Bajó un día de lluvia a consolar a Aria, que lloraba porque no podía nadar, y se quedó a vivir. De noche, cuando se cansa de caer, se guarda a dormir en un rincón que casi nadie mira.",
+  "leyenda": "La Poza de los Tintes no tiene llave de agua: la llena un arcoíris que entra por el hueco del techo. Bajó un día de lluvia a consolar a Aria, que lloraba porque no podía nadar, y se quedó a vivir. De noche, cuando se cansa de caer, se guarda a dormir en un rincón que casi nadie mira.",
   "acertijo": [
    "Siete escalones de piedra",
    "suben a un hueco dormido;",

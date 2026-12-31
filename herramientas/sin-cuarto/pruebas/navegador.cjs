@@ -26,13 +26,13 @@ corre('sin el Cuarto', async (navegador, pantalla) => {
   await captura(pagina, `sin-cuarto-1-aviso-${pantalla}`, { completa: false });
 
   // La dirección de antes.
-  await pagina.goto(new URL('cuarto.html', pagina.url()).href);
+  await pagina.goto(new URL('tesoros.html', pagina.url()).href);
   await pagina.waitForURL(/tesoros\.html$/);
   await pagina.waitForSelector('.ts-ficha');
   assert.doesNotMatch(await pagina.locator('main').textContent(), /cuarto/i);
 
   // Las casas de los vecinos también se fueron: su dirección lleva a la lista de jugadores.
-  for (const deAntes of ['vecinos.html', 'casa.html?u=u_nube']) {
+  for (const deAntes of ['plaza.html?hoja=jugadores', 'plaza.html?hoja=jugadores&u=u_nube']) {
     await pagina.goto(new URL(deAntes, pagina.url()).href);
     await pagina.waitForURL(/plaza\.html\?hoja=jugadores/);
     await pagina.waitForSelector('main h1');

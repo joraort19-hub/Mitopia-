@@ -8,7 +8,7 @@
    ["diarias.html?hoja=pinata", "pastel", "Piñata del día"],
    ["rueda.html", "rueda", "Rueda del Gran Árbol"],
    ["comedor.html", "comida", "Comedor de los Gigantes"],
-   ["donaciones.html", "corazon", "Árbol de donaciones"],
+   ["donaciones.html", "corazon", "La Rama que Regala"],
    ["diarias.html?hoja=adviento", "casa", "Calendario de adviento", {"cuando": "adviento"}]
   ]},
   {"titulo": "Qué pasa hoy", "icono": "periodico", "enlaces": [
@@ -54,7 +54,7 @@
    ["foto.html", "cuadro", "Modo foto"]
   ]},
   {"titulo": "Para cuidarlos", "icono": "corazon", "enlaces": [
-   ["fuente.html", "gota", "Piscina Arcoíris"],
+   ["fuente.html", "gota", "Poza de los Tintes"],
    ["pociones.html", "gota", "El Caldero"],
    ["pociones.html?hoja=botiquin", "gota", "Tu Botiquín"],
    ["cocina.html", "comida", "Cocina"],

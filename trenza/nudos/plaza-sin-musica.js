@@ -65,9 +65,9 @@ export default {
   "m24_gran_automata_mago_de_las_estr": "Adivinó que la canción iba a volver. Falló por diez minutos.",
   "n25_diadema_de_confeti": "Peco no se la quitó en todo el día, por si la fiesta regresaba sin avisar.",
   "n25_teatrino_de_pogu": "Esa tarde los títeres hicieron la función en mímica. Fue la mejor.",
-  "n301_pelota_de_colores": "Rodó desde la Piscina hasta la señora de las zanahorias. Por eso volteó.",
+  "n301_pelota_de_colores": "Rodó desde la Poza hasta la señora de las zanahorias. Por eso volteó.",
   "m24_pinata_de_estrella": "Era para esa fiesta. El primer golpe sonó en do.",
-  "n25_goggles_de_aria": "Aria buscó la canción hasta en el fondo de la Piscina.",
+  "n25_goggles_de_aria": "Aria buscó la canción hasta en el fondo de la Poza.",
   "m24_casa_de_munecas_torre_dona": "En el cuarto piso alguien dejó encendido un radio del tamaño de un botón."
  }
 };

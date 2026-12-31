@@ -1,4 +1,4 @@
-/* Lo de todos los días: regalo, comedor, platillos gigantes, adviento, árbol de donaciones, piñata y calendario. */
+/* Lo de todos los días: regalo, comedor, platillos gigantes, adviento, donaciones, piñata y calendario. */
 import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia, marcasDeHoy } from '../cuenta/progreso.js';
 import { cuentaId, nombreDeCuenta } from '../cuenta/sesion.js';
@@ -126,7 +126,7 @@ export function dona(datos) {
   });
   almacen.set('mitopia_arbol', arbol.slice(0, 200));
   partida.clasico.donados = (partida.clasico.donados | 0) + 1;
-  return [`Colgaste ${nombreDe(texto)} en el Árbol de donaciones. ¡Qué generosidad!`];
+  return [`Colgaste ${nombreDe(texto)} en la Rama que Regala. ¡Qué generosidad!`];
 }
 
 export function tomaDelArbol(datos) {
@@ -252,7 +252,7 @@ function loDemasDeHoy() {
     ],
     ['diarias.html?hoja=pinata', 'La piñata del día', 'estrella', yaRompisteLaPinata()],
     ['comedor.html', 'El Comedor de los Gigantes', 'plato', pedazosDeHoy() >= 4, `${pedazosDeHoy()} de 4 pedazos`],
-    ['donaciones.html', 'El Árbol de donaciones', 'corazon', tomados >= 5, `${tomados} de 5 regalos`],
+    ['donaciones.html', 'La Rama que Regala', 'corazon', tomados >= 5, `${tomados} de 5 regalos`],
     partida.banco.boveda >= 10000 && [
       'banco.html',
       'Los intereses del banco',

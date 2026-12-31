@@ -84,7 +84,7 @@ function ensenaElPremio({ lugar, objeto, mp, texto }) {
     botones.push(
       bolsa === 'com'
         ? { txt: 'Ir a la mochila', cls: 'verde-b', href: 'mochila.html' }
-        : { txt: 'Ir a la Piscina Arcoíris', cls: 'verde-b', href: 'fuente.html' },
+        : { txt: 'Ir a la Poza de los Tintes', cls: 'verde-b', href: 'fuente.html' },
     );
   }
   if (quedanVueltas() > 0) {
