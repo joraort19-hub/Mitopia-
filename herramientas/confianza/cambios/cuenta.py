@@ -6,8 +6,9 @@ Qué deja este paso en el sitio:
     supabase/v27.5.1-borrar-cuenta.sql), y un mensaje claro para quien abre en otro dispositivo una cuenta borrada.
  3. El portal: el bloque «cuenta» (``MITOPIA_CUENTA``): comprobar la contraseña, olvidar la cuenta en el dispositivo y
     qué versión de los textos aceptó cada quien. La portada avisa una vez a quien ya tenía cuenta.
- 4. entrar.html: para crear una cuenta hay que marcar que se es mayor de edad o se tiene permiso, y que se aceptan los
-    Términos y el Aviso. La cuenta guarda qué versión de los textos aceptó.
+
+La casilla del permiso está escrita en entrar.html: para crear una cuenta hay que marcar que se es mayor de edad o se tiene permiso, y
+que se aceptan los Términos y el Aviso. La cuenta guarda qué versión de los textos aceptó.
 
 La versión de los textos es su fecha, ``datos/textos.json``: al cambiarlos se cambia ahí y la portada vuelve a avisar.
 
@@ -32,14 +33,6 @@ EN_EN_LINEA: tuple[parches.Cambio, ...] = (
      '? "Ese nombre ya lo usa otra persona en el mundo en línea." : /foreign key/i.test(e && e.message || "") ? "Esta cuenta se '
      'borró del mundo en línea. Lo que ves solo está en este dispositivo; para quitarlo también de aquí, ve a Ajustes." : texto('),
 )
-_LAS_REGLAS = ' <a href="reglamento.html" target="_blank">Leer el Reglamento</a></p>'
-EN_ENTRAR: tuple[parches.Cambio, ...] = (
-    ('la casilla del permiso', _LAS_REGLAS,
-     _LAS_REGLAS + '<p><label><input type="checkbox" name="permiso"> Soy mayor de edad o tengo permiso de mi mamá, mi papá o quien me '
-     'cuida, y acepto los Términos y el Aviso de privacidad.</label> <a href="terminos.html" target="_blank">Leer los Términos</a> · '
-     '<a href="privacidad.html" target="_blank">Leer el Aviso</a></p>'),
-)
-
 
 def configura(argumentos) -> None:
     """Este paso no tiene opciones propias."""
@@ -62,7 +55,6 @@ def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
     sitio.escribe(GUION, recurso(GUION))
     sitio.cambia('ajustes.html', en_ajustes)
-    sitio.cambia('entrar.html', lambda pagina: parches.aplica_cambios(pagina, EN_ENTRAR))
     sitio.cambia('en-linea.js', en_en_linea)
     sitio.cambia('pieles.css', lambda hoja: parches.pon_bloque(hoja, 'cuenta', recurso('cuenta.portal.css')))
     print('cuenta: borrar la cuenta, permiso y textos vigentes desde %s' % dato('textos')['vigentes_desde'])

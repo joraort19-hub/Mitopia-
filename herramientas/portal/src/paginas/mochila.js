@@ -74,13 +74,13 @@ export function pintaMochila() {
     } else {
       html += vacioDibujado(
         'mochila',
-        'No tienes comida. Visita el <a href="mercado.html">Supermercado</a> o la <a href="pastel.html">Panadería</a>.',
+        'No tienes comida. Visita el <a href="tiendas.html?hoja=mercado">Supermercado</a> o la <a href="tiendas.html?hoja=pastel">Panadería</a>.',
       );
     }
     html += '</div></div>';
     html += `<div class="caja"><h2>Tu Botiquín</h2><div class="in">${frascosEnLaMochila()}</div></div>`;
     const pinceles = Object.keys(partida.brushes).filter(clave => DATOS.pin[clave] && partida.brushes[clave] > 0);
-    html += `<div class="caja"><h2>Pinceles mágicos</h2><div class="in">${pinceles.length ? `<div class="tarjetas">${pinceles.map(clave => `<a class="tarjeta de-objeto" href="fuente.html">${pieza('pin', clave)}<b>${escapa(DATOS.pin[clave][0])}</b><small>× ${partida.brushes[clave]}</small></a>`).join('')}</div>` : '<p>No tienes pinceles. Mira la <a href="pinceles.html">tienda del Centro de Arte</a>.</p>'}</div></div>`;
+    html += `<div class="caja"><h2>Pinceles mágicos</h2><div class="in">${pinceles.length ? `<div class="tarjetas">${pinceles.map(clave => `<a class="tarjeta de-objeto" href="fuente.html">${pieza('pin', clave)}<b>${escapa(DATOS.pin[clave][0])}</b><small>× ${partida.brushes[clave]}</small></a>`).join('')}</div>` : '<p>No tienes pinceles. Mira la <a href="tiendas.html?hoja=pinceles">tienda del Centro de Arte</a>.</p>'}</div></div>`;
     html += `<div class="caja"><h2>Accesorios (${partida.owned.length})</h2><div class="in"><p class="nota">Son piezas de colección: van en la maleta de las expediciones, pelean en el Duelo de tesoros, despiertan en su rincón de Mitopía y se le prestan al caldero de Doña Ruda. También puedes venderlas en tu tienda o cambiarlas en un trueque. <a href="tesoros.html">Ver tus tesoros</a></p><div class="tarjetas">${partida.owned
       .map(accesorio => {
         const suAccesorio = (DATOS.acc || {})[accesorio];
@@ -92,7 +92,7 @@ export function pintaMochila() {
       })
       .join(
         '',
-      )}</div><p class="fila"><a class="btn" href="tienda-almacen.html">Almacén rápido</a><a class="btn azul" href="caja-fuerte.html">Caja fuerte</a><a class="btn rosa" href="donaciones.html">Donar</a></p></div></div>`;
+      )}</div><p class="fila"><a class="btn" href="tienda.html?hoja=almacen">Almacén rápido</a><a class="btn azul" href="banco.html?hoja=caja-fuerte">Caja fuerte</a><a class="btn rosa" href="donaciones.html">Donar</a></p></div></div>`;
     mochilaDyn.innerHTML = html;
     const selComida = busca('#sel-comida');
     if (selComida) {

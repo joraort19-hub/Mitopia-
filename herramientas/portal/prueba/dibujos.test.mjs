@@ -67,9 +67,9 @@ const conDeTodo = () => ({
 
 test('cada fiesta, nivel de fama, copa, viajero y cielo tiene su dibujo en el sitio', () => {
   FIESTAS.forEach(fiesta => {
-    const letrero = letreroDeFiesta(fiesta, '100vw');
-    noFalta(letrero, fiesta[1]);
-    assert.ok(letrero.includes(`<b>${fiesta[1]}</b>`), 'el nombre va en su placa');
+    const letrero = letreroDeFiesta(fiesta);
+    noFalta(letrero, fiesta.nombre);
+    assert.ok(letrero.includes(`<b>${fiesta.nombre}</b>`), 'el nombre va en su placa');
   });
   NIVELES_DE_FAMA.forEach((nivel, clave) => noFalta(estampaDeFama(clave, 48), nivel[1]));
   [1, 2, 3, 4, 11].forEach(lugar => noFalta(copaDelLugar(lugar, 48), `lugar ${lugar}`));
@@ -101,12 +101,12 @@ test('cada noche especial del año tiene su escena', () => {
 test('las páginas del mundo se dibujan completas con una partida que tiene de todo', async t => {
   const paginas = [
     'mundo.html',
-    'hallazgos.html',
-    'coleccion.html',
+    'cuaderno.html?hoja=hallazgos',
+    'album.html',
     'criatura.html',
     'expediciones.html',
-    'curiosidades.html?en=coralina-baul-de-las-mareas&ver=rec',
-    'pasaporte.html',
+    'tiendas.html?hoja=curiosidades&en=coralina-baul-de-las-mareas&ver=rec',
+    'album.html?hoja=pasaporte',
     'isla.html',
     'mapa.html',
   ];
@@ -121,7 +121,11 @@ test('el mapa del tesoro enseña los pedazos que tienes, y los que faltan no', a
   const pedazos = async mapa => {
     const partida = conDeTodo();
     partida.clasico.mapa = mapa;
-    const { ventana } = await abreUnaPagina(t, 'curiosidades.html?en=coralina-baul-de-las-mareas&ver=rec', { partida });
+    const { ventana } = await abreUnaPagina(
+      t,
+      'tiendas.html?hoja=curiosidades&en=coralina-baul-de-las-mareas&ver=rec',
+      { partida },
+    );
     return ventana.document.querySelectorAll('.mapa-tesoro img').length;
   };
   assert.equal(await pedazos(1), 1);

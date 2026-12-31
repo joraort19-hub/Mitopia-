@@ -7,16 +7,16 @@ from unittest import mock
 
 from PIL import Image
 
-from comun import parches
+from comun import hojas, parches
 from pasos import cierre as cierre_de_todas, heraldo, mapa_del_sitio
 
-from cambios import cierre, dato, fallas, letrero, sitio as paso_sitio
+from cambios import cierre, dato, estilo, fallas, letrero
 from cambios.revisa import APARTE
 from cambios.textos import DEL_SITIO
 
 from pruebas.copia_del_sitio import ConLosPasos
 
-ENLACE = re.compile(r'href=\\?"([\w-]+\.html)(?:\?[^"#\\]*)?(?:#([\w-]+))?\\?"')
+ENLACE = re.compile(r'href=\\?"([\w-]+\.html[^"#$\\]*)(?:#([\w-]+))?\\?"')
 
 
 class LosPasos(ConLosPasos):
@@ -32,34 +32,15 @@ class LosPasos(ConLosPasos):
     def test_ningun_enlace_lleva_a_una_pagina_que_no_existe(self):
         for archivo in [*self.sitio.archivos('*.html'), 'portal.js', self.sitio.unico('marco.*.js')]:
             for destino, _ in set(ENLACE.findall(self.sitio.lee(archivo))):
-                self.assertTrue(self.sitio.existe(destino), '%s enlaza a %s' % (archivo, destino))
+                self.assertTrue(hojas.existe(self.sitio, destino), '%s enlaza a %s' % (archivo, destino))
 
     def test_los_enlaces_a_una_parte_de_otra_pagina_la_encuentran(self):
         lo_que_se_pinta = ''.join(self.sitio.lee(guion) for guion in ('portal.js', *self.sitio.archivos('secretos/*.js'), *self.sitio.archivos('tesoros/*.js')))
         for archivo in self.sitio.archivos('*.html'):
             for destino, ancla in set(ENLACE.findall(self.sitio.lee(archivo))):
                 if ancla and not destino.startswith(('noticias', 'heraldo')):       # esas las reparte heraldo-archivo.js
-                    self.assertTrue(re.search(r'\bid ?= ?\\?["\']?%s\b' % re.escape(ancla), self.sitio.lee(destino) + lo_que_se_pinta),
+                    self.assertTrue(re.search(r'\bid ?= ?\\?["\']?%s\b' % re.escape(ancla), hojas.vista(self.sitio, hojas.sin_lugar(destino)).contenido + lo_que_se_pinta),
                                     '%s lleva a %s#%s' % (archivo, destino, ancla))
-
-
-class ElMapaDelSitio(ConLosPasos):
-    def test_en_los_temas_estan_todas_y_cada_una_una_sola_vez(self):
-        mapa = self.sitio.lee(mapa_del_sitio.PAGINA)
-        cuerpo = mapa[mapa.index('Todas las páginas de Mitopía ('):mapa.index('</main>')]
-        temas = re.sub('<!--lugares-de-las-tierras-->.*<!--/lugares-de-las-tierras-->', '', cuerpo, flags=re.S)      # esos repiten los letreros de cada mapa
-        self.assertEqual(sorted(re.findall('<li><a href="([^"]+)">', temas)), sorted(mapa_del_sitio.las_que_se_visitan(self.sitio)))
-
-    def test_los_juegos_del_menu_se_llaman_como_su_pagina(self):
-        marco = self.sitio.lee(self.sitio.unico('marco.*.js'))
-        juegos = dict(re.findall(r'<a href=\\"(juego-\w+\.html)\\"><i class=\\"ic ic-control\\" aria-hidden=\\"true\\"></i>([^<]*)</a>', marco))
-        self.assertEqual(set(juegos), set(self.sitio.archivos('juego-*.html')))
-        for archivo, nombre in juegos.items():
-            self.assertEqual(nombre, mapa_del_sitio.nombre_de(self.sitio, archivo))
-
-    def test_sin_el_vecino_no_adivina_donde_va_un_juego(self):
-        with self.assertRaises(parches.ParcheNoAplica):
-            paso_sitio.con_los_juegos('<nav></nav>', lambda archivo: 'Dunas')
 
 
 class LasFallas(ConLosPasos):
@@ -73,10 +54,9 @@ class LasFallas(ConLosPasos):
             fallas.con_la_cuenta_de_fichas(ficha % 'real')
 
     def test_la_guia_de_estilo_ensena_como_se_habla_antes_de_como_se_ve(self):
-        pagina = self.sitio.lee('estilo.html')
+        pagina = hojas.vista(self.sitio, estilo.PAGINA).contenido
         self.assertEqual(pagina.count('id="como-habla"'), 1)
         self.assertLess(pagina.index('id="como-habla"'), pagina.index('Paleta maestra'))
-        self.assertNotIn('<span title=', pagina)
 
     def test_cada_rareza_se_llama_igual_en_la_tarjeta_y_en_la_mochila(self):
         del_portal = self.sitio.lee('portal.js')

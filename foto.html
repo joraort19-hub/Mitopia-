@@ -5,6 +5,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://ntzaoynxuwxyavcnwwal.supabase.co; style-src 'self' 'unsafe-inline'; script-src 'self' 'inline-speculation-rules'; font-src 'self' data:; frame-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co http://127.0.0.1:* http://localhost:*; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="same-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modo foto · Mitopía</title>
+<meta name="hoja" content="foto" data-titulo="Modo foto" data-cuerpo="tema-criaturas tema-emb-flor" data-pagina="foto">
+<meta name="hoja" content="fondos" data-titulo="Fondos de pantalla" data-cuerpo="tema-criaturas tema-emb-flor" data-pagina="fondos">
+<meta name="hoja" content="colorear" data-titulo="Páginas para colorear" data-cuerpo="tema-criaturas tema-emb-flor" data-pagina="colorear">
 <meta name="description" content="Elige escenario, gesto y pose, y guarda la imagen">
 <meta name="theme-color" content="#3a7e5f">
 <meta property="og:title" content="Modo foto · Mitopía"><meta property="og:description" content="Elige escenario, gesto y pose, y guarda la imagen"><meta property="og:image" content="compartir.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
@@ -13,7 +16,7 @@
 <style>body{margin:0;background-color:#b5edd4}.tema-criaturas{--borde:#3a7e5f;--borde2:#b5edd4;--tinte1:#f3fef9;--tinte2:#fce8f0;--acento:#ff6fa5;--titulo:#1b5f40}#sitio{max-width:1040px;margin:16px auto;background:#fff;min-height:100vh}.estandarte{height:250px}</style>
 <link rel="preload" href="fuentes/fredoka-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fuentes/fredoka-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fuentes/fredoka-700.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fuentes/comic-neue-700.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fuentes/vt323.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="portal.401d75d6.css">
-<link rel="stylesheet" href="extras.31bf2e05.css"><link rel="stylesheet" id="css-tema" href="t-criaturas.8fe1c889.css"><link rel="stylesheet" href="pieles.css">
+<link rel="stylesheet" href="nuevo.7a740463.css"><link rel="stylesheet" href="extras.31bf2e05.css"><link rel="stylesheet" id="css-tema" href="t-criaturas.8fe1c889.css"><link rel="stylesheet" href="pieles.css">
 <script src="pref.js"></script>
 </head>
 <body class="tema-criaturas tema-emb-flor" data-pagina="foto" data-id="">
@@ -23,11 +26,27 @@
 <div class="jugador" id="jugador"></div>
 <aside id="lateral" aria-label="Accesos y tu Mitpet"></aside>
 <main id="contenido" tabindex="-1">
+<template data-hoja="foto">
 <div id="aviso-general" class="aviso" hidden></div>
 <div id="aviso" class="aviso" role="status" hidden></div>
-<nav class="migas" aria-label="Dónde estás"><a href="index.html">Inicio</a><i></i><a href="mapa.html">Mapa del mundo</a><i></i><a href="isla.html">Centro de Mitopía</a><i></i><a href="criaturas.html">Mis Mitpets</a><i></i><span aria-current="page">Modo foto</span></nav><div class="titulo-pag"><a class="volver" href="criaturas.html" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>Modo foto</h1><p>Elige escenario, gesto y pose, y guarda la imagen</p></div><span></span></div><nav class="ir-a" aria-label="Ir a"><span>IR A:</span><a href="criaturas.html">Mis Mitpets</a><a href="criatura.html">Perfil</a><a href="mochila.html">Mochila</a><a href="tesoros.html">Tus tesoros</a><a href="fuente.html">Poza de los Tintes</a><a href="foto.html" aria-current="page">Modo foto</a></nav>
+<nav class="migas" aria-label="Dónde estás"><a href="index.html">Inicio</a><i></i><a href="mapa.html">Mapa del mundo</a><i></i><a href="isla.html">Centro de Mitopía</a><i></i><a href="criaturas.html">Mis Mitpets</a><i></i><span aria-current="page">Modo foto</span></nav><div class="titulo-pag"><a class="volver" href="criaturas.html" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>Modo foto</h1><p>Elige escenario, gesto y pose, y guarda la imagen</p></div><span></span></div><nav class="ir-a hojas" aria-label="Modo foto"><span>AQUÍ:</span><a href="foto.html" aria-current="page">Modo foto</a><a href="foto.html?hoja=fondos">Fondos de pantalla</a><a href="foto.html?hoja=colorear">Para colorear</a><a class="sale" href="criaturas.html">Mis Mitpets</a></nav>
 <div id="foto-dyn"></div>
+</template>
+<template data-hoja="fondos">
+<div id="aviso-general" class="aviso" hidden></div>
+<div id="aviso" class="aviso" role="status" hidden></div>
+<nav class="migas" aria-label="Dónde estás"><a href="index.html">Inicio</a><i></i><a href="criatura.html">Perfil de tu Mitpet</a><i></i><span aria-current="page">Fondos de pantalla</span></nav><div class="titulo-pag"><a class="volver" href="criatura.html" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>Fondos de pantalla</h1><p>Tu Mitpet en su tierra, para tu celular o tu computadora</p></div><span></span></div><nav class="ir-a hojas" aria-label="Modo foto"><span>AQUÍ:</span><a href="foto.html">Modo foto</a><a href="foto.html?hoja=fondos" aria-current="page">Fondos de pantalla</a><a href="foto.html?hoja=colorear">Para colorear</a><a class="sale" href="criaturas.html">Mis Mitpets</a></nav>
+<div id="fondos-dyn"></div>
+<section class="caja escenas-pantalla"><h2>Escenas para tu computadora</h2><div class="in"><p>Descárgalas enteras, sin marcas ni letreros. Son los lugares de los temas Noche de cine, Maquinitas y Cielo de globos, que se ponen en <a href="ajustes.html#pieles-dyn">Ajustes</a>.</p><ul><li><img src="img/fondos/cine-900.webp" width="900" height="386" alt="Leoncio con su megáfono, Bombón con lentes y palomitas, Cosmo volando y Avellana en el proyector" loading="lazy" decoding="async"><b>Noche de cine</b><small>Para una pantalla · 2986 × 1280</small><a class="btn chico azul" href="img/fondos/cine.jpg" download="mitopia-cine.jpg" aria-label="Descargar Noche de cine, para una pantalla">Descargar</a></li><li><img src="img/fondos/cine-ancho-900.webp" width="900" height="225" alt="La sala de cine completa, de telón a telón, con el carrito de las palomitas" loading="lazy" decoding="async"><b>Noche de cine</b><small>Para dos pantallas · 4096 × 1024</small><a class="btn chico azul" href="img/fondos/cine-ancho.jpg" download="mitopia-cine-ancho.jpg" aria-label="Descargar Noche de cine, para dos pantallas">Descargar</a></li><li><img src="img/fondos/maquinitas-900.webp" width="900" height="386" alt="Brasita y Ventisca en una maquinita, Mechas en la pista de baile y Cosmo en la máquina de peluches, con Remiendo adentro" loading="lazy" decoding="async"><b>Maquinitas</b><small>Para una pantalla · 2986 × 1280</small><a class="btn chico azul" href="img/fondos/maquinitas.jpg" download="mitopia-maquinitas.jpg" aria-label="Descargar Maquinitas, para una pantalla">Descargar</a></li><li><img src="img/fondos/maquinitas-ancho-900.webp" width="900" height="225" alt="El salón de maquinitas completo, con sus luces de colores y su piso de cuadros" loading="lazy" decoding="async"><b>Maquinitas</b><small>Para dos pantallas · 4096 × 1024</small><a class="btn chico azul" href="img/fondos/maquinitas-ancho.jpg" download="mitopia-maquinitas-ancho.jpg" aria-label="Descargar Maquinitas, para dos pantallas">Descargar</a></li><li><img src="img/fondos/globos-900.webp" width="900" height="386" alt="Torito y Colmillo en globo, Avellana de día de campo en una nube, Mechas dormido en otra y Ventisca volando" loading="lazy" decoding="async"><b>Cielo de globos</b><small>Para una pantalla · 2986 × 1280</small><a class="btn chico azul" href="img/fondos/globos.jpg" download="mitopia-globos.jpg" aria-label="Descargar Cielo de globos, para una pantalla">Descargar</a></li><li><img src="img/fondos/globos-ancho-900.webp" width="900" height="225" alt="El cielo de globos completo, con papalotes, banderines y dos arcoíris" loading="lazy" decoding="async"><b>Cielo de globos</b><small>Para dos pantallas · 4096 × 1024</small><a class="btn chico azul" href="img/fondos/globos-ancho.jpg" download="mitopia-globos-ancho.jpg" aria-label="Descargar Cielo de globos, para dos pantallas">Descargar</a></li></ul></div></section><!--/escenas-pantalla-->
+</template>
+<template data-hoja="colorear">
+<div id="aviso-general" class="aviso" hidden></div>
+<div id="aviso" class="aviso" role="status" hidden></div>
+<nav class="migas" aria-label="Dónde estás"><a href="index.html">Inicio</a><i></i><a href="especies.html">Enciclopedia de Mitpets</a><i></i><span aria-current="page">Páginas para colorear</span></nav><div class="titulo-pag"><a class="volver" href="especies.html" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>Páginas para colorear</h1><p>El contorno de cada especie, listo para imprimir</p></div><span></span></div><nav class="ir-a hojas" aria-label="Modo foto"><span>AQUÍ:</span><a href="foto.html">Modo foto</a><a href="foto.html?hoja=fondos">Fondos de pantalla</a><a href="foto.html?hoja=colorear" aria-current="page">Para colorear</a><a class="sale" href="criaturas.html">Mis Mitpets</a></nav>
+<div id="colorear-dyn"></div>
+</template>
 </main>
+<script src="hojas.js"></script>
 <footer id="pie"></footer>
 </div>
 <script src="marco.71c11f13.js"></script>

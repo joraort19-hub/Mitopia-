@@ -41,7 +41,7 @@ export function alPasarAlgo(elemento, repinta) {
 export function pintaLaFranja(portal, { elemento, tierra }) {
   const pinta = () => {
     const suceso = loUltimoAhi(enMitopia(), SUCESOS, NUEVO, (lugar) => !tierra || LUGARES[lugar].tierra === tierra);
-    if (suceso) elemento.innerHTML = `${ic('hoja')} <span>${elSuceso(suceso, portal.escapa)}</span> <a class="mas" href="anillos.html">Los Anillos »</a>`;
+    if (suceso) elemento.innerHTML = `${ic('hoja')} <span>${elSuceso(suceso, portal.escapa)}</span> <a class="mas" href="cuaderno.html?hoja=anillos">Los Anillos »</a>`;
   };
   pinta();
   alPasarAlgo(elemento, pinta);

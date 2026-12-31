@@ -30,7 +30,7 @@ test('cada avatar tiene su dibujo y ninguno se repite', () => {
 test('las tierras dan sus retratos según las visitas, y las obras, al cumplir su meta', async t => {
   const { ventana } = await abreUnaPagina(
     t,
-    'avatares.html',
+    'album.html?hoja=avatares',
     conCuenta({ visTie: { oasis: 4, dulce: 1 }, cosechas: 3, diario: [] }),
   );
   const { logros } = guardada(ventana);
@@ -42,7 +42,7 @@ test('las tierras dan sus retratos según las visitas, y las obras, al cumplir s
 
 test('se usa un avatar ganado o de bienvenida, y nunca uno que falta', async t => {
   const usa = async id => {
-    const { ventana } = await abreUnaPagina(t, `avatares.html?accion=avatar&id=${id}`, {
+    const { ventana } = await abreUnaPagina(t, `album.html?hoja=avatares&accion=avatar&id=${id}`, {
       ...conCuenta({ logros: { 'g-draco': 1 }, avatar: 'g-draco' }),
       vieneDe: 'https://mitopia.test/avatares.html',
     });
@@ -56,7 +56,7 @@ test('se usa un avatar ganado o de bienvenida, y nunca uno que falta', async t =
 });
 
 test('de visita se ve la galería completa, sin botones para usarla', async t => {
-  const { ventana, errores } = await abreUnaPagina(t, 'avatares.html');
+  const { ventana, errores } = await abreUnaPagina(t, 'album.html?hoja=avatares');
   assert.deepEqual(errores, []);
   assert.equal(ventana.document.querySelectorAll('.av-racimo li').length, RETRATOS.length);
   assert.equal(ventana.document.querySelectorAll('[href*="accion=avatar"]').length, 0);

@@ -34,13 +34,21 @@ function cuentaDePrueba() {
 // atajar, ni a quien juega le pasa nada).
 const DEL_NAVEGADOR = /^AbortError: Transition was skipped/;
 
+/** ¿Es la dirección de una página que cambió de lugar? A quien la abre, 404.html lo lleva a la de hoy: no es una falla. */
+const seMudo = (() => {
+  const yo = {};
+  new Function('self', fs.readFileSync(path.join(SITIO, 'direcciones.js'), 'utf8'))(yo);
+  return (direccion) => Boolean(yo.MITOPIA_MUDADA(direccion));
+})();
+
 // Los sucesos sorpresa llegan cuando quieren y taparían lo que una prueba está tocando.
 const SIN_SUCESOS = { 'sucesos/sorpresa.js': () => 'export const empieza = () => {};' };
 
 /**
- * Contesta cada petición con el archivo del sitio; `compilado` reemplaza la carpeta juegos3d/ (para probar sin publicar)
- * y `retoca` cambia el texto de un archivo antes de servirlo (puede devolver una promesa). La prueba puede quitar o poner
- * retoques a media corrida; `deFabrica` son los que valen mientras ella no diga otra cosa.
+ * Contesta cada petición con el archivo del sitio y, si la página no está, con 404.html, igual que el servidor;
+ * `compilado` reemplaza la carpeta juegos3d/ (para probar sin publicar) y `retoca` cambia el texto de un archivo antes de
+ * servirlo (puede devolver una promesa). La prueba puede quitar o poner retoques a media corrida; `deFabrica` son los que
+ * valen mientras ella no diga otra cosa.
  */
 function sirve(compilado, retoca, deFabrica = {}) {
   return async (ruta) => {
@@ -48,7 +56,7 @@ function sirve(compilado, retoca, deFabrica = {}) {
     const enCompilado = compilado && relativa.startsWith('juegos3d/');
     const archivo = enCompilado ? path.join(compilado, relativa.slice('juegos3d/'.length)) : path.join(SITIO, relativa);
     if (!archivo.startsWith(enCompilado ? compilado : SITIO) || !fs.existsSync(archivo) || !fs.statSync(archivo).isFile()) {
-      return ruta.fulfill({ status: 404, body: '' });
+      return ruta.fulfill({ status: 404, ...(relativa.endsWith('.html') ? { path: path.join(SITIO, '404.html') } : { body: '' }) });
     }
     const cambia = retoca[relativa] || deFabrica[relativa];
     const cuerpo = cambia ? await cambia(fs.readFileSync(archivo, 'utf8')) : fs.readFileSync(archivo);
@@ -82,7 +90,7 @@ async function abrePagina(navegador, ruta, { compilado = null, ancho = 800, alto
   const errores = [];
   pagina.on('console', (mensaje) => {
     const origen = mensaje.location().url;      // de una petición que no salió a la red no hay nada que anotar
-    if (mensaje.type() === 'error' && !(origen && esDeAfuera(new URL(origen)))) errores.push(mensaje.text().slice(0, 300));
+    if (mensaje.type() === 'error' && !(origen && (esDeAfuera(new URL(origen)) || seMudo(origen)))) errores.push(mensaje.text().slice(0, 300));
   });
   pagina.on('pageerror', (error) => { if (!DEL_NAVEGADOR.test(String(error))) errores.push('ERROR DE PÁGINA ' + String(error).slice(0, 400)); });
   await pagina.goto(`${ORIGEN}/${ruta}`, { waitUntil: hasta });
@@ -277,6 +285,23 @@ const enElDia = (momento) => `(() => {
   };
 })()`;
 
+/**
+ * Todo lo que se puede visitar: cada página y, si vive con otras en un archivo, cada una de sus hojas (herramientas/hojas).
+ * @returns {string[]} «rueda.html», «comedor.html», «comedor.html?hoja=sopa»…
+ */
+const lasPaginas = () => fs.readdirSync(SITIO).filter((archivo) => archivo.endsWith('.html')).sort().flatMap((archivo) => {
+  const pagina = fs.readFileSync(path.join(SITIO, archivo), 'utf8');
+  const hojas = [...pagina.matchAll(/<meta name="hoja" content="([\w-]+)"/g)].map(([, clave]) => clave);
+  const conPortada = !pagina.includes('<meta name="sin-portada"');
+  return hojas.length ? hojas.map((clave, lugar) => (lugar === 0 && conPortada ? archivo : `${archivo}?hoja=${clave}`)) : [archivo];
+});
+
+/** Lo que abre cada lugar de los mapas (`lugares.js`): «tiendas.html?hoja=pastel&en=dulce-villa-dulce». */
+function losLugares() {
+  const tabla = JSON.parse(/LUGARES = (\{.*?\});\s/.exec(fs.readFileSync(path.join(SITIO, 'lugares.js'), 'utf8'))[1]);
+  return Object.entries(tabla).filter(([, [abre]]) => abre).map(([lugar, [abre]]) => `${abre}${abre.includes('?') ? '&' : '?'}en=${lugar}`);
+}
+
 /** Los 27 juegos, tal como los conoce el motor. El Gran Tablero se prueba aparte (tablero.cjs). */
 const JUEGOS = [
   'vuelohada', 'memoplaza', 'rebotecoco', 'trineo', 'patinaje', 'juguetes', 'lava', 'vagoneta', 'meteoritos', 'nado', 'coro', 'rebotelago',
@@ -285,6 +310,6 @@ const JUEGOS = [
 ];
 
 module.exports = {
-  ORIGEN, SITIO, JUEGOS, SIN_BOT, abreNavegador, abrePagina, abreJuego, esperaElJuego, soloGuardaLaPrueba, juegaElBot, cuentaDePrueba, apartaLosAvisos, enElDia,
+  ORIGEN, SITIO, JUEGOS, SIN_BOT, lasPaginas, losLugares, abreNavegador, abrePagina, abreJuego, esperaElJuego, soloGuardaLaPrueba, juegaElBot, cuentaDePrueba, apartaLosAvisos, enElDia,
   ponElOido, escucha, juegaSinDibujar,
 };

@@ -5,7 +5,7 @@ const { abre, cambiaLaPartida, partida, captura, sinDesborde, botonesAlDedo, cab
 
 corre('la Flota', async (navegador, pantalla) => {
   // Sin vehículo: dice cuáles hay y dónde se consiguen.
-  let abierta = await abre(navegador, 'flota.html', pantalla, { modulo: 'flota' });
+  let abierta = await abre(navegador, 'expediciones.html?hoja=flota', pantalla, { modulo: 'flota' });
   assert.equal(await abierta.pagina.locator('.ts-postal').count(), 9, 'nueve destinos');
   assert.equal(await abierta.pagina.locator('.ts-mi-flota .ts-donde li').count(), 22, 'los veintidós vehículos que hay');
   await abierta.pagina.locator('.ts-ve[data-destino="templo"]').click();
@@ -17,7 +17,7 @@ corre('la Flota', async (navegador, pantalla) => {
   await abierta.cierra();
 
   // Un viaje: solo se ofrecen los vehículos de ese camino.
-  abierta = await abre(navegador, 'flota.html', pantalla, { modulo: 'flota', prepara: (laPartida) => {
+  abierta = await abre(navegador, 'expediciones.html?hoja=flota', pantalla, { modulo: 'flota', prepara: (laPartida) => {
     laPartida.owned.push('m24_globo_aerostatico', 'm24_bote_de_remos', 'n246_velero_volador_de_nubes');
     laPartida.clasico.tesoros.flota = { sellos: { globos: 1000, mesa: 1000 }, caminos: {} };
   } });

@@ -13,8 +13,8 @@ ahí. Con todos los de una tierra se cuenta el final de su historia y se gana su
 |---|---|---|
 | Cada interior, y las postales del Río y la Orilla | «Aquí hay un secreto» sobre la ilustración | `entrada.js` |
 | El mirador, a pantalla completa | historia, acertijo, pistas, curiosidades y hallazgo | `mirador.js` |
-| `secretos.html`, el Álbum de secretos | los recuerdos por tierra, los que faltan y los finales | `album.js` |
-| El principio del álbum (`secretos.html#tesoros`) | la repisa de los tesoros | `repisa.js` |
+| `cuaderno.html?hoja=secretos`, el Álbum de secretos | los recuerdos por tierra, los que faltan y los finales | `album.js` |
+| El principio del álbum (`cuaderno.html?hoja=secretos#tesoros`) | la repisa de los tesoros | `repisa.js` |
 | Mundo vivo | diez títulos nuevos para elegir | el bloque del portal |
 
 ## Cómo está ordenado
@@ -28,7 +28,7 @@ datos/
   epilogo.json, version.json
 recursos/
   secretos/          los módulos y su hoja de estilos: se copian tal cual a la carpeta secretos/ del sitio
-  pagina.html, entrada-ayuda.html, noticia.html
+  noticia.html
 pruebas/
 eslint.config.mjs
 ```
@@ -43,7 +43,6 @@ mirador y las historias de esa tierra, hasta que alguien toca la invitación.
 ```
 python3 -I aplica.py dibujos     # los medallones (recortes de las ilustraciones), a img/secretos/
 python3 -I aplica.py modulos     # la carpeta secretos/ del sitio
-python3 -I aplica.py paginas     # el Álbum, las entradas a él, la Ayuda, el Mapa del sitio y el buscador
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
 

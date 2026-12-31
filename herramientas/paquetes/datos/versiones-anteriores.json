@@ -13,7 +13,7 @@
   "Los minijuegos ya no se reinician solos a los 15 segundos."
  ],
  "21.0": [
-  "Llegó el <a href=\"jugadores.html\">Mundo en línea</a>: mira quién está conectado y en qué rincón de Mitopía anda.",
+  "Llegó el <a href=\"plaza.html?hoja=jugadores\">Mundo en línea</a>: mira quién está conectado y en qué rincón de Mitopía anda.",
   "En cada página, un aviso abajo a la izquierda te dice cuántas personas hay en línea y quién está contigo en ese mismo lugar.",
   "Cada jugador tiene perfil público con su criatura, nivel, lema y un muro donde los demás pueden dejarle mensajes.",
   "Puedes enviar regalos de tu mochila a otros jugadores; llegan a su buzón.",

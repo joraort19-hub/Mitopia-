@@ -65,7 +65,7 @@ test('sin calcomanías, la hoja dice cómo conseguirlas', async t => {
   ventana.document.body.append(formulario);
   ventana.MITOPIA_CLASICA.calcomanias.pon(formulario, formulario.querySelector('input'));
   formulario.querySelector('.calco-abre').click();
-  assert.ok(ventana.document.querySelector('.calco-hoja a[href="avatares.html#personajes"]'));
+  assert.ok(ventana.document.querySelector('.calco-hoja a[href="album.html?hoja=avatares#personajes"]'));
 });
 
 test('una carta de tu Mitpet se responde una vez, y su vínculo crece', async t => {

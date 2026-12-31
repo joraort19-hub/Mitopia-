@@ -1,4 +1,4 @@
-// Mitopía · pociones: la Consulta de Doña Ruda (página consulta.html).
+// Mitopía · pociones: la Consulta de Doña Ruda (página pociones.html?hoja=consulta).
 //
 // Tres vecinos al día llegan a la Botica y cuentan qué les pasa. Entre los frascos que ya se saben hacer hay que dar con el que les sirve: si el
 // primero no es, Doña Ruda dice de qué clase buscar y queda otro intento. La Botica pone las pociones; quien atiende gana

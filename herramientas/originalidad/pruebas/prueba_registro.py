@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from unittest import mock
 
+from comun.hojas import plantilla_de
 from comun.sitio import Sitio
 
 import cambios
@@ -70,6 +71,13 @@ class ElControl(unittest.TestCase):
         self.assertFalse(uno.incluye('img/otro.webp'))
 
 
+def pagina(*hojas: str) -> str:
+    """Una página vacía, con esas hojas si se piden."""
+    metas = ''.join('<meta name="hoja" content="%s" data-titulo="%s" data-cuerpo="" data-pagina="%s">' % (hoja, hoja, hoja) for hoja in hojas)
+    contenido = ''.join(plantilla_de(hoja, '<h1>%s</h1>' % hoja) for hoja in hojas)
+    return '<title>Página · Mitopía</title>%s<body data-pagina=""><main id="contenido" tabindex="-1">\n%s</main></body>' % (metas, contenido)
+
+
 class LasTierras(unittest.TestCase):
     def setUp(self):
         carpeta = tempfile.TemporaryDirectory()
@@ -78,8 +86,8 @@ class LasTierras(unittest.TestCase):
         self.sitio.carpeta(os.path.dirname(LAS_TIERRAS))
         self.sitio.escribe(LAS_TIERRAS, json.dumps({'isla': {'soloAqui': {'que': 'volar', 'enlace': 'volar.html?en=isla'}},
                                                     'draco': {'soloAqui': {'que': 'pintar', 'enlace': 'pintar.html'}}}))
-        self.sitio.escribe('volar.html', '')
-        self.sitio.escribe('pintar.html', '')
+        self.sitio.escribe('volar.html', pagina())
+        self.sitio.escribe('pintar.html', pagina())
         self.sitio.escribe(pagina_de('isla'), '<area href="volar.html?en=isla">')
         self.sitio.escribe(pagina_de('draco'), '<area href="pintar.html">')
 
@@ -88,6 +96,13 @@ class LasTierras(unittest.TestCase):
 
     def test_si_otra_tambien_lleva_ahi_ya_no_es_solo_de_ahi(self):
         self.sitio.escribe(pagina_de('draco'), '<area href="volar.html?en=otra-puerta">')
+        self.assertEqual(revisa.de_las_tierras(self.sitio), ['isla: «volar» ya no es solo de ahí, ciudad-draco.html también lleva a volar.html'])
+
+    def test_otra_hoja_de_la_misma_pagina_es_otro_lugar(self):
+        self.sitio.escribe('volar.html', pagina('alto', 'bajo'))
+        self.sitio.escribe(pagina_de('draco'), '<area href="volar.html?hoja=bajo&amp;en=otra-puerta">')
+        self.assertEqual(revisa.de_las_tierras(self.sitio), [])
+        self.sitio.escribe(pagina_de('draco'), '<area href="volar.html?accion=sube">')
         self.assertEqual(revisa.de_las_tierras(self.sitio), ['isla: «volar» ya no es solo de ahí, ciudad-draco.html también lleva a volar.html'])
 
     def test_si_la_pagina_no_existe(self):

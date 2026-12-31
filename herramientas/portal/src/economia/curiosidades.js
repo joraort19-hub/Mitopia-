@@ -100,7 +100,7 @@ export function abreUnCofre(datos) {
 function enLaTienda(cual, familia) {
   const tengo = misCuriosidades()[cual.id] | 0;
   const seColecciona = familia === 'rec';
-  const enlace = accion => `curiosidades.html?ver=${familia}&accion=${accion}&k=${cual.id}`;
+  const enlace = accion => `tiendas.html?hoja=curiosidades&ver=${familia}&accion=${accion}&k=${cual.id}`;
   const botones = [];
   if (tengo && !seColecciona) botones.push(`<a class="btn chico verde-b" href="${enlace('cosa_usa')}">Abrir</a>`);
   if (!tengo || !seColecciona) {
@@ -113,7 +113,7 @@ function enLaTienda(cual, familia) {
 
 function botonDeFamilia(familia, activa) {
   const aqui = familia === activa;
-  return `<a class="btn chico${aqui ? ' activo' : ' gris'}" href="curiosidades.html?ver=${familia}"${aqui ? ' aria-current="true"' : ''}>${FAMILIAS[familia].nombre}</a>`;
+  return `<a class="btn chico${aqui ? ' activo' : ' gris'}" href="tiendas.html?hoja=curiosidades&ver=${familia}"${aqui ? ' aria-current="true"' : ''}>${FAMILIAS[familia].nombre}</a>`;
 }
 
 const COFRE_ABIERTO =
@@ -154,7 +154,7 @@ export function ponRecuerdosEnElPasaporte() {
     .filter(postal => mias[postal.id])
     .map(postal => `<i title="${escapa(postal.nombre)}">${postal.dibujo}</i>`);
   const vacia =
-    '<span class="mini">Aquí van las postales de las tierras que visitas. Se consiguen con el Capitán Ancla, en el <a href="curiosidades.html?en=coralina-baul-de-las-mareas&ver=rec">Baúl de las mareas</a>.</span>';
+    '<span class="mini">Aquí van las postales de las tierras que visitas. Se consiguen con el Capitán Ancla, en el <a href="tiendas.html?hoja=curiosidades&en=coralina-baul-de-las-mareas&ver=rec">Baúl de las mareas</a>.</span>';
   lugar.insertAdjacentHTML(
     'beforeend',
     `<div class="caja"><h2>Repisa de viajes</h2><div class="in"><div class="repisa">${postales.join('') || vacia}</div><p class="mini">${postales.length} de ${tierras.length} recuerdos.</p></div></div>`,

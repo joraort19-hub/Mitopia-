@@ -26,7 +26,7 @@
     d.appendChild(el("p", null, texto(r.respuesta, 200)));
     if (otras) d.appendChild(el("p", null, "Y hay " + otras + (otras === 1 ? " respuesta más." : " respuestas más.")));
     var botones = el("p", "nube-respuesta-botones"), ya = el("button", "btn chico verde-b", "Entendido"), ver = el("a", null, "Ver mis reportes");
-    ya.type = "button"; ver.href = "reglamento.html#tus-reportes"; botones.appendChild(ya); botones.appendChild(ver); d.appendChild(botones);
+    ya.type = "button"; ver.href = "ayuda.html?hoja=reglamento#tus-reportes"; botones.appendChild(ya); botones.appendChild(ver); d.appendChild(botones);
     ya.addEventListener("click", function () { leiMisRespuestas(); window.MITOPIA_AVISOS.quita(c); });
     window.MITOPIA_AVISOS.mensaje(c);
   }

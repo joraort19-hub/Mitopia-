@@ -26,7 +26,7 @@ test('se ganan con medallas, guardianes y vínculo, una sola vez', async t => {
   const clasico = { m236: { log: medallas }, aventuras: { dulce: [3, 3, 2, 1], draco: [3, 3, 2, 0] } };
   const { ventana } = await abreUnaPagina(
     t,
-    'avatares.html',
+    'album.html?hoja=avatares',
     conCuenta(clasico, [{ id: 'm1', name: 'Uno', vin: 620 }]),
   );
   assert.deepEqual(Object.keys(guardada(ventana).marcos).sort(), ['amistad', 'bronce', 'dulce']);
@@ -34,7 +34,7 @@ test('se ganan con medallas, guardianes y vínculo, una sola vez', async t => {
 
 test('se usa un marco ganado o el de bienvenida, y nunca uno que falta', async t => {
   const usa = async id => {
-    const { ventana } = await abreUnaPagina(t, `avatares.html?accion=marco&id=${id}`, {
+    const { ventana } = await abreUnaPagina(t, `album.html?hoja=avatares&accion=marco&id=${id}`, {
       ...conCuenta({ marcos: { oro: 1 }, marco: 'oro' }),
       vieneDe: 'https://mitopia.test/avatares.html',
     });
@@ -49,7 +49,7 @@ test('se usa un marco ganado o el de bienvenida, y nunca uno que falta', async t
 test('el marco elegido rodea el avatar de la barra de arriba y del pasaporte', async t => {
   const { ventana, errores } = await abreUnaPagina(
     t,
-    'pasaporte.html',
+    'album.html?hoja=pasaporte',
     conCuenta({ avatar: 'r-azulin', marcos: { oro: 1 }, marco: 'oro' }),
   );
   assert.deepEqual(errores, []);
@@ -59,7 +59,7 @@ test('el marco elegido rodea el avatar de la barra de arriba y del pasaporte', a
 });
 
 test('lo que falta ganar lleva a una página que existe', async t => {
-  const { ventana, errores } = await abreUnaPagina(t, 'avatares.html');
+  const { ventana, errores } = await abreUnaPagina(t, 'album.html?hoja=avatares');
   assert.deepEqual(errores, []);
   const enlaces = [...ventana.document.querySelectorAll('.av-marcos .por-ganar a')].map(enlace =>
     enlace.getAttribute('href'),

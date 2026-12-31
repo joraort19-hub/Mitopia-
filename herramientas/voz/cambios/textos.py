@@ -1,7 +1,7 @@
 """La tabla de correcciones (``datos/correcciones.json``) en todo el sitio y en lo que lo arma.
 
 Corrige lo que se lee en las páginas y los guiones, y también en los recursos y las tablas de las herramientas con las que
-se vuelven a armar, para que correr otra vez uno de sus pasos no regrese el texto de antes. Al final, novedades.html repite lo
+se vuelven a armar, para que correr otra vez uno de sus pasos no regrese el texto de antes. Al final, «Qué hay de nuevo» repite lo
 que ahora dicen las noticias. Cómo se separa lo que se lee del código: ``reglas/textos.py``. Se puede correr las veces que haga
 falta: lo corregido ya no cambia.
 
@@ -47,6 +47,6 @@ def ejecuta(opciones) -> None:
     cambiados = [archivo for archivo in los_archivos(sitio) if sitio.cambia(
         archivo, lambda contenido, archivo=archivo: corregido(archivo, contenido, tabla))]
     sitio.cambia(sitio.unico('datos.[0-9a-f]*.js'), lambda datos: catalogo.con_la_clave_de_la_copia(datos, dato('version')['version']))
-    if sitio.existe(heraldo.NOVEDADES):
+    if heraldo.lo_tiene(sitio):
         heraldo.al_dia(sitio)
     print('textos: %d correcciones · %s' % (len(tabla), 'archivos cambiados: ' + ', '.join(cambiados) if cambiados else 'todo estaba al día'))

@@ -21,9 +21,9 @@ corre('tus tesoros', async (navegador, pantalla) => {
   };
   const { pagina, errores, cierra } = await abre(navegador, 'tesoros.html', pantalla, { modulo: 'cofre', prepara });
   const zona = pagina.locator('#tesoros-dyn');
-  assert.equal(await zona.locator('.ts-uso').count(), 12, 'los doce usos, cada uno con su enlace');
+  assert.equal(await zona.locator('.ts-uso').count(), 13, 'los trece usos, cada uno con su enlace');
   for (const enlace of await zona.locator('.ts-uso').evaluateAll((usos) => usos.map((uso) => uso.getAttribute('href').split('#')[0]))) {
-    assert.ok(fs.existsSync(path.join(SITIO, enlace)), `${enlace} existe`);
+    assert.ok(fs.existsSync(path.join(SITIO, enlace.split('?')[0])), `${enlace} existe`);
   }
   assert.match(await zona.locator('.ts-usos').textContent(), /Grifito sueña con «Catalejo»/);
   assert.match(await zona.locator('.ts-usos').textContent(), new RegExp(`Has despertado 1 de ${cuantasPiezas()}`));

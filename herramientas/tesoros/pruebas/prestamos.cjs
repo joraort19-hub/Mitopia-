@@ -16,7 +16,7 @@ const unaQueLeQuede = (pagina, lugar, como) => pagina.evaluate(([elLugar, queda]
 }, [lugar, como]);
 
 corre('se presta', async (navegador, pantalla) => {
-  const { pagina, errores, cierra } = await abre(navegador, 'prestamos.html', pantalla, {
+  const { pagina, errores, cierra } = await abre(navegador, 'tesoros.html?hoja=prestamos', pantalla, {
     modulo: 'prestamos', dato: lasPiezas, prepara: (laPartida, ids) => { laPartida.owned = ids; laPartida.xp = 0; },
   });
   const antes = await partida(pagina);

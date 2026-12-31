@@ -18,7 +18,7 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 # En el orden en que se corren.
 PASOS = {
     'reparto': 'la tabla de qué vende cada tienda y lo que el portal hace con ella: pintar, comprar, buscar y encargar',
-    'paginas': 'las páginas de las tiendas: huecos, mostradores, la Farmacia, el Baúl de las mareas, mapas y enlaces',
+    'letreros': 'los letreros de los mapas y los enlaces de las noticias llevan a cada tienda y dicen qué vende',
     'codice': 'el Códice de Mitopía: una ficha de cada objeto, comida, tienda y lugar (después de «paquetes/integra.py lugares»)',
     'dibujos': 'los dibujos que se veían borrados, rehechos con el arte de JROV (recursos/dibujos)',
     'revisa': 'el revisor de coherencia: no cambia nada, dice qué falta. El cierre de cualquier versión pasa por él',

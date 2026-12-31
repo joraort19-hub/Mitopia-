@@ -3,25 +3,27 @@
   "index.html": "Portada"
  },
  "antes_de_los_lugares": [
-  {"titulo": "Para empezar", "paginas": ["index.html", "entrar.html", "guia.html", "ayuda.html", "buscar.html", "codice.html", "ajustes.html", "instalar.html", "sitio.html"]},
-  {"titulo": "Tus Mitpets", "paginas": ["criaturas.html", "criatura.html", "adoptar.html", "especies.html", "fuente.html", "foto.html"]},
-  {"titulo": "Cada día", "paginas": ["diarias.html", "misiones.html", "encargos.html", "regalo.html", "rueda.html", "pinata.html", "adviento.html", "calendario.html"]},
-  {"titulo": "Comida gigante", "paginas": ["comedor.html", "omelette.html", "gelatina.html", "sopa.html", "pan.html"]},
-  {"titulo": "Mochila y colecciones", "paginas": ["mochila.html", "coleccion.html", "album.html", "galeria.html", "avatares.html", "logros.html", "pasaporte.html", "sabores.html", "hallazgos.html", "secretos.html"]},
-  {"titulo": "Expediciones y tesoros", "paginas": ["expediciones.html", "flota.html", "tesoros.html", "prestamos.html", "orquesta.html", "resonancias.html", "duelo.html", "botellas.html"]},
-  {"titulo": "La Copa del Gran Árbol", "paginas": ["estadio.html", "copa.html", "estelar.html", "los-diez.html", "campeones.html"]},
-  {"titulo": "Pociones", "paginas": ["pociones.html", "pocionario.html", "botiquin.html", "consulta.html"]},
-  {"titulo": "Mitopuntos y tiendas", "paginas": ["banco.html", "calculadora.html", "reabastecimiento.html", "mercado.html", "pastel.html", "boutique.html", "farmacia.html", "curiosidades.html", "pinceles.html", "bazar.html", "puesto.html"]},
-  {"titulo": "Casa de Subastas y tu tienda", "paginas": ["subastas.html", "tienda.html", "tienda-editar.html", "tienda-existencias.html", "tienda-almacen.html", "tienda-caja.html", "tienda-ventas.html", "caja-fuerte.html", "tiendas.html"]},
-  {"titulo": "Rincones para visitar", "paginas": ["arbol.html", "trenza.html", "misterio.html", "anillos.html", "mirador.html", "cielo.html", "mundo.html", "biblioteca.html", "cocina.html", "jardin.html", "donaciones.html"]},
-  {"titulo": "Con otras personas", "paginas": ["plaza.html", "jugadores.html", "vecinos.html", "casa.html", "visitas.html", "clubes.html", "trueques.html", "torneo.html", "records.html"]},
-  {"titulo": "El Heraldo", "paginas": ["noticias.html", "novedades.html"], "y_los_demas": "heraldo-*.html", "por": "fecha"},
-  {"titulo": "Acerca de Mitopía", "paginas": ["acerca.html", "carta.html", "familias.html", "familia.html", "reglamento.html", "privacidad.html", "terminos.html"]},
-  {"titulo": "Para llevar", "paginas": ["fondos.html", "colorear.html", "estilo.html"]},
+  {"titulo": "Para empezar", "paginas": ["index.html", "entrar.html", "ayuda.html?hoja=guia", "buscar.html", "sitio.html"]},
+  {"titulo": "Cada día", "paginas": ["diarias.html", "diarias.html?hoja=misiones", "diarias.html?hoja=encargos", "diarias.html?hoja=regalo", "diarias.html?hoja=pinata", "diarias.html?hoja=adviento", "rueda.html", "donaciones.html"]},
+  {"titulo": "Comida gigante", "paginas": ["comedor.html", "comedor.html?hoja=omelette", "comedor.html?hoja=gelatina", "comedor.html?hoja=sopa", "comedor.html?hoja=pan"]},
+  {"titulo": "Qué pasa en Mitopía", "paginas": ["noticias.html", "noticias.html?hoja=novedades", "mundo.html", "mundo.html?hoja=calendario"], "y_los_demas": "heraldo-*.html", "por": "fecha"},
+  {"titulo": "Tus Mitpets", "paginas": ["criaturas.html", "criatura.html", "adoptar.html", "especies.html", "fuente.html", "cocina.html", "jardin.html", "foto.html"]},
+  {"titulo": "Expediciones", "paginas": ["expediciones.html", "expediciones.html?hoja=flota"]},
+  {"titulo": "Pociones", "paginas": ["pociones.html", "pociones.html?hoja=botiquin", "pociones.html?hoja=consulta"]},
+  {"titulo": "Cuaderno de misterios", "paginas": ["cuaderno.html", "cuaderno.html?hoja=trenza", "cuaderno.html?hoja=misterio", "cuaderno.html?hoja=anillos", "cuaderno.html?hoja=secretos", "cuaderno.html?hoja=hallazgos", "cuaderno.html?hoja=bitacora"]},
+  {"titulo": "Tu Álbum", "paginas": ["album.html", "album.html?hoja=estampas", "album.html?hoja=pasaporte", "album.html?hoja=logros", "album.html?hoja=sabores", "album.html?hoja=pocionario", "album.html?hoja=resonancias", "album.html?hoja=avatares", "album.html?hoja=galeria"]},
+  {"titulo": "Tus tesoros", "paginas": ["tesoros.html", "tesoros.html?hoja=prestamos", "tesoros.html?hoja=botellas", "tesoros.html?hoja=orquesta", "duelo.html"]},
+  {"titulo": "Tiendas", "paginas": ["tiendas.html", "tiendas.html?hoja=mercado", "tiendas.html?hoja=pastel", "tiendas.html?hoja=boutique", "tiendas.html?hoja=farmacia", "tiendas.html?hoja=pinceles", "tiendas.html?hoja=bazar", "tiendas.html?hoja=curiosidades", "tiendas.html?hoja=ambulante", "puesto.html", "subastas.html"]},
+  {"titulo": "Lo tuyo", "paginas": ["mochila.html", "banco.html", "banco.html?hoja=caja-fuerte", "tienda.html", "tienda.html?hoja=editar", "tienda.html?hoja=existencias", "tienda.html?hoja=almacen", "tienda.html?hoja=caja", "tienda.html?hoja=ventas"]},
+  {"titulo": "Copa del Gran Árbol", "paginas": ["copa.html", "copa.html?hoja=estadio", "copa.html?hoja=estelar", "copa.html?hoja=los-diez", "copa.html?hoja=campeones"]},
+  {"titulo": "Con otras personas", "paginas": ["plaza.html", "plaza.html?hoja=jugadores", "plaza.html?hoja=clubes", "plaza.html?hoja=trueques", "records.html", "records.html?hoja=torneo"]},
+  {"titulo": "Para leer y mirar", "paginas": ["arbol.html", "arbol.html?hoja=mirador", "biblioteca.html", "cielo.html", "codice.html", "foto.html?hoja=fondos", "foto.html?hoja=colorear"]},
+  {"titulo": "Ayuda y tu cuenta", "paginas": ["ayuda.html", "ayuda.html?hoja=reglamento", "ayuda.html?hoja=familias", "ajustes.html", "ajustes.html?hoja=familia", "ajustes.html?hoja=instalar"]},
+  {"titulo": "Acerca de Mitopía", "paginas": ["acerca.html", "acerca.html?hoja=carta", "acerca.html?hoja=estilo", "privacidad.html", "terminos.html"]},
   {"titulo": "Tierras", "paginas": ["mapa.html", "isla.html"], "y_los_demas": "ciudad-*.html", "por": "nombre"}
  ],
  "despues_de_los_lugares": [
-  {"titulo": "Juegos", "paginas": ["juegos.html"], "y_los_demas": "juego-*.html", "por": "nombre"},
-  {"titulo": "Aventuras", "paginas": ["aventura-isla.html"], "y_los_demas": "aventura-*.html", "por": "nombre"}
+  {"titulo": "Juegos", "paginas": ["juegos.html"], "y_los_demas": "juego.html[?]hoja=*", "por": "nombre"},
+  {"titulo": "Aventuras", "paginas": ["aventura.html?hoja=isla"], "y_los_demas": "aventura.html[?]hoja=*", "por": "nombre"}
  ]
 }

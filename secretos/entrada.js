@@ -1,7 +1,7 @@
 // Mitopía · secretos de los interiores: lo que pide cada página.
 //
 // En un interior pone sobre la ilustración la invitación a explorarla; lo demás (el mirador y la historia del lugar)
-// se descarga hasta que alguien la toca. En el álbum pinta lo suyo.
+// se descarga hasta que alguien la toca. En el libro pinta lo suyo.
 import { guardadoDe } from './reglas.js';
 import { elMedallon, ic } from './piezas.js';
 

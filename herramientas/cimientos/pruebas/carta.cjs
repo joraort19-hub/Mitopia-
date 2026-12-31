@@ -9,11 +9,11 @@ const titulos = (pagina) => pagina.locator('.pacto-promesas h2').allTextContents
 
 corre('la Carta de Mitopía', async (navegador, pantalla) => {
   const abierta = await abre(navegador, 'acerca.html', pantalla), { pagina, errores, cierra } = abierta;
-  const ve = async (enlace) => { await enlace.click(); await pagina.waitForURL(/carta\.html/); await pagina.waitForSelector('.pacto', { state: 'visible' }); };
+  const ve = async (enlace) => { await enlace.click(); await pagina.waitForURL(/hoja=carta/); await pagina.waitForSelector('.pacto', { state: 'visible' }); };
 
   // Desde Acerca de, cada promesa lleva a la suya.
   assert.deepEqual((await pagina.locator('#carta a[href*="#"]').allTextContents()).map((texto) => texto.replace(/\.$/, '')), PROMESAS);
-  await ve(pagina.locator('#carta a[href="carta.html#tus-objetos"]'));
+  await ve(pagina.locator('#carta a[href="acerca.html?hoja=carta#tus-objetos"]'));
   assert.deepEqual(await titulos(pagina), PROMESAS);
   assert.ok(await pagina.locator('#tus-objetos h2').evaluate((titulo) => { const { top, bottom } = titulo.getBoundingClientRect(); return top >= 0 && bottom <= innerHeight; }), 'el enlace no llega a su promesa');
   await sinDesborde(pagina, 'la Carta');
@@ -30,11 +30,11 @@ corre('la Carta de Mitopía', async (navegador, pantalla) => {
 
   // Desde el pie de cualquier página.
   await pagina.goto(new URL('mapa.html', pagina.url()).href);
-  await ve(pagina.locator('#pie a[href="carta.html"]').first());
+  await ve(pagina.locator('#pie a[href="acerca.html?hoja=carta"]').first());
 
   // Desde el buscador.
   await pagina.goto(new URL('buscar.html?q=promesas', pagina.url()).href);
-  await ve(pagina.locator('#contenido a[href="carta.html"]').first());
+  await ve(pagina.locator('#contenido a[href="acerca.html?hoja=carta"]').first());
 
   // Y de la Carta al Buzón, con su tema.
   await pagina.locator('.pacto a[href="noticias.html#buzon"]').click();

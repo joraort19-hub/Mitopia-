@@ -13,7 +13,7 @@ export async function ponElPapel(portal, { id, hueco }) {
     return;
   }
   const { nudo, hilo } = suyo, { escapa } = portal, historia = (await import(`./nudos/${nudo.id}.js`)).default;
-  const enlace = `<a href="trenza.html#${nudo.id}">«${escapa(nudo.titulo)}»</a>`, tuyo = portal.tiene(id);
+  const enlace = `<a href="cuaderno.html?hoja=trenza#${nudo.id}">«${escapa(nudo.titulo)}»</a>`, tuyo = portal.tiene(id);
 
   function pintalo(hecho) {
     const oido = tuyo && yaConto(guardadoDe(portal.partida()), id);
@@ -30,5 +30,5 @@ export async function ponElPapel(portal, { id, hueco }) {
 /** Recoge el cabo escondido en un lugar y dice en `hueco` lo que se ganó. */
 export function recogeElEscondido(portal, hueco) {
   const hecho = recogeElCabo(portal, guardadoDe(portal.partida()), 'donde');
-  hueco.innerHTML = `${loGanado(portal, hecho, hecho.hilito ? 'y un hilito' : '')}<p><b>Recogiste el cabo suelto.</b> ${hecho.hilito ? 'Con los tres de hoy hiciste un hilito.' : 'Los otros dos de hoy te esperan en la Trenza.'} <a href="trenza.html#hoy">Ver los cabos de hoy</a></p>`;
+  hueco.innerHTML = `${loGanado(portal, hecho, hecho.hilito ? 'y un hilito' : '')}<p><b>Recogiste el cabo suelto.</b> ${hecho.hilito ? 'Con los tres de hoy hiciste un hilito.' : 'Los otros dos de hoy te esperan en la Trenza.'} <a href="cuaderno.html?hoja=trenza#hoy">Ver los cabos de hoy</a></p>`;
 }

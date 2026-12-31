@@ -25,13 +25,16 @@
   "isla-rio": "manantial",
   "isla-orilla-del-rio": "playa"
  },
- "paginas_con_mapa": ["mapa.html", "gelatina.html", "sopa.html", "pan.html"],
- "con_su_nombre": ["puesto.html", "cocina.html", "comedor.html", "juegos.html", "pan.html", "sopa.html", "gelatina.html", "pastel.html", "curiosidades.html"],
- "sin_nombre_propio": ["puesto.html", "pastel.html"],
+ "paginas_con_mapa": ["mapa.html", "comedor.html?hoja=gelatina", "comedor.html?hoja=sopa", "comedor.html?hoja=pan"],
+ "con_su_nombre": ["puesto.html", "cocina.html", "comedor.html", "juegos.html", "comedor.html?hoja=pan", "comedor.html?hoja=sopa", "comedor.html?hoja=gelatina", "tiendas.html?hoja=pastel", "tiendas.html?hoja=curiosidades", "tiendas.html?hoja=ambulante"],
+ "sin_nombre_propio": ["puesto.html", "tiendas.html?hoja=pastel"],
  "lugar_de_la_pagina": {
-  "curiosidades.html": "coralina-baul-de-las-mareas"
+  "tiendas.html?hoja=curiosidades": "coralina-baul-de-las-mareas",
+  "tiendas.html?hoja=ambulante": "aurora-carrito-de-la-suerte"
  },
  "alias": {
-  "rueda.html": {"aurora": "aurora-carrito-de-la-suerte", "dulce": "dulce-torre-dona"}
+  "rueda.html": {"aurora": "aurora-carrito-de-la-suerte", "dulce": "dulce-torre-dona"},
+  "tiendas.html?hoja=ambulante": {"aurora": "aurora-carrito-de-la-suerte"},
+  "records.html?hoja=torneo": {"dulce": "dulce-torre-dona"}
  }
 }

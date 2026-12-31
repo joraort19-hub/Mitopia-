@@ -14,13 +14,13 @@ por coherencia y por lógica tendría que vender ese producto». Después aprob�
 
 ```
 python3 -I aplica.py reparto                          # la tabla en datos.*.js y lo que el portal hace con ella
-python3 -I aplica.py paginas                          # las páginas de las tiendas, los letreros de los mapas y los enlaces
+python3 -I aplica.py letreros                         # los letreros de los mapas y los enlaces de las noticias
 (cd ../paquetes && python3 -I integra.py lugares)     # las escenas de cada lugar: lee los mapas
 python3 -I aplica.py codice                           # el Códice: lee los mapas y lugares.js
 python3 -I aplica.py dibujos                          # los dibujos que se veían borrados
 (cd ../primera-pantalla && python3 -I aplica.py moverse)
 (cd ../centro && python3 -I aplica.py mundo && python3 -I aplica.py economia && python3 -I aplica.py conteos)
-(cd ../tesoros && python3 -I aplica.py modulos && python3 -I aplica.py paginas)
+(cd ../tesoros && python3 -I aplica.py modulos)
 (cd ../v265 && python3 -I aplica.py paisaje)
 python3 -I aplica.py revisa                           # no cambia nada: dice qué falta
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM
@@ -48,7 +48,6 @@ Nada se adivina: si las tablas no reconocen un producto, el reparto se detiene y
 | `tiendas.json` | las 44 tiendas: nombre, tierra, página, de qué se ocupan |
 | `giros.json` | los 34 giros, cómo se dice uno («un helado») y cuál es su casa |
 | `comidas.json`, `accesorios.json`, `pinceles.json` | cómo se reconoce cada clase de producto |
-| `paginas.json` | qué páginas cambian y cuáles se mudaron |
 | `codice.json` | qué es y para qué sirve cada lugar, cuando no está escrito en otra parte |
 | `coherencia.json` | qué tiene que vender un lugar por su nombre, y de qué familia puede ser cada clase de objeto |
 

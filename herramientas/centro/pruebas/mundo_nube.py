@@ -28,15 +28,15 @@ async def interruptores(e: Escenario, jrov: Dispositivo, luna: Dispositivo, visi
     await e.abre(luna, 'plaza.html', 4500)
     revisa('la Plaza dice que está cerrada', await dice(luna, 'main', 'La Plaza está cerrada por ahora.', 'los juegos y las tierras siguen abiertos'))
     await captura(luna, 'jugador-plaza-cerrada')
-    await e.abre(luna, 'jugadores.html?j=' + e.id_de('Trueno'), 4500)
+    await e.abre(luna, 'plaza.html?hoja=jugadores&j=' + e.id_de('Trueno'), 4500)
     revisa('los regalos dicen que están en pausa', await dice(luna, 'main', 'Los regalos están en pausa por ahora.'))
     _, error = e.como('Luna', "insert into plaza(sala, tipo, texto) values ('plaza', 'hola', '')")
     revisa('y el servidor tampoco deja entrar a la Plaza', error and 'cerrada' in error['message'], error)
     await e.abre(luna, 'juegos.html')
-    revisa('en el Salón el juego cerrado trae su letrero', await dice(luna, 'a.tarjeta[href="juego-trineo.html"]', 'Cerrado por ahora'))
+    revisa('en el Salón el juego cerrado trae su letrero', await dice(luna, 'a.tarjeta[href="juego.html?hoja=trineo"]', 'Cerrado por ahora'))
     revisa('y los demás no', await luna.pagina.locator('.cerrado-hoy').count() == 1)
 
-    await e.abre(visita, 'juego-trineo.html')
+    await e.abre(visita, 'juego.html?hoja=trineo')
     revisa('de visita, el juego cerrado no arranca y dice qué hacer', await visita.pagina.evaluate(ESTAN_QUIETOS, '#jugar') and await dice(visita, 'main', 'Este juego está cerrado por ahora.', 'Hay muchos más'))
     await captura(visita, 'visita-juego-cerrado')
     await e.abre(visita, 'entrar.html')
@@ -58,17 +58,17 @@ async def interruptores(e: Escenario, jrov: Dispositivo, luna: Dispositivo, visi
 
 async def trueques_y_botellas(e: Escenario, jrov: Dispositivo, luna: Dispositivo) -> None:
     """Una botella al mar es un trueque a ciegas: con los trueques en pausa, el mar es solo de los habitantes."""
-    await e.abre(luna, 'botellas.html', 4500)
+    await e.abre(luna, 'tesoros.html?hoja=botellas', 4500)
     revisa('el mar está conectado con los demás jugadores', await dice(luna, '#ts-estado-mar', 'conectado con el Mundo en línea'), await luna.ve('#ts-estado-mar'))
     await en_la_pestana(jrov, 'mundo')
     await mueve_la_llave(jrov, 'Los trueques')
     await luna.pagina.evaluate('MitopiaNube.mundo(true)')
     await luna.pagina.wait_for_timeout(500)
     revisa('con los trueques en pausa, la página abierta ya solo cuenta con los habitantes', await dice(luna, '#ts-estado-mar', 'une a los habitantes de Mitopía'), await luna.ve('#ts-estado-mar'))
-    await e.abre(luna, 'trueques.html', 4500)
-    revisa('los trueques dicen que están en pausa', await dice(luna, 'main', 'Los trueques están en pausa por ahora.'))
+    await e.abre(luna, 'plaza.html?hoja=trueques', 4500)
+    revisa('los trueques dicen que están en pausa', await dice(luna, 'main', 'Los trueques abren cuando haya más gente en Mitopía.'))
     await mueve_la_llave(jrov, 'Los trueques')
-    await e.abre(luna, 'botellas.html', 4500)
+    await e.abre(luna, 'tesoros.html?hoja=botellas', 4500)
     revisa('al abrirlos, el mar vuelve a conectarse', await dice(luna, '#ts-estado-mar', 'conectado con el Mundo en línea'), await luna.ve('#ts-estado-mar'))
 
 
@@ -99,6 +99,7 @@ async def recorrido(e: Escenario) -> None:
     luna, visita = await e.aparato(1280, 850), await e.aparato(390, 844, celular=True)
     await e.nube.crea_la_cuenta(luna, 'Luna', 'pelusi', 'Mishi')
     siembra.vecinos(e)
+    e.nube.enciende_lo_social()
     jrov = await e.entra_jrov()
     await interruptores(e, jrov, luna, visita)
     await trueques_y_botellas(e, jrov, luna)

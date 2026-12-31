@@ -7,7 +7,8 @@
  3. Pone en el portal el bloque ``secretos`` (``portal/src/tesoros/secretos.js``) y suma los títulos de los secretos a la
     lista de títulos del jugador.
 
-La página de cada lugar se lee de ``lugares.js``: si un lugar se muda de página, basta volver a correr este paso.
+La página de cada lugar se lee de ``lugares.js`` y la de cada edificio del Centro, de las hojas del sitio: si uno se muda de
+página, basta volver a correr este paso.
 Se puede volver a correr: no duplica nada.
 
 Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demás del sitio.
@@ -16,7 +17,7 @@ import json
 import os
 import re
 
-from comun import parches
+from comun import hojas, parches
 from comun.sitio import Sitio
 
 from cambios import CARPETA, CARPETA_EN_EL_SITIO, dato, las_historias
@@ -45,17 +46,18 @@ def nombre_de(en_frase: str) -> str:
     return nombre[0].upper() + nombre[1:]
 
 
-def paginas_de_los_lugares(lugares_js: str) -> dict[str, str]:
-    """La dirección de cada lugar que no es la página de su nombre: los vestidos con «?en=…» (lugares.js), las postales y los edificios."""
-    lugares = parches.lee_tabla(lugares_js, '  var LUGARES = ')
-    return {clave: '%s?en=%s' % (fila[0], clave) for clave, fila in lugares.items()} | POSTALES | EDIFICIOS
+def paginas_de_los_lugares(sitio: Sitio) -> dict[str, str]:
+    """La dirección de cada lugar: los edificios del Centro (la página o la hoja de su nombre), los vestidos con «?en=…» y las postales."""
+    edificios = {hojas.clave_de(vista.direccion): vista.direccion for vista in hojas.vistas(sitio)}
+    lugares = parches.lee_tabla(sitio.lee('lugares.js'), '  var LUGARES = ')
+    return edificios | {clave: hojas.con_el_lugar(fila[0], clave) for clave, fila in lugares.items()} | POSTALES | EDIFICIOS
 
 
 def las_tablas(paginas: dict[str, str]) -> str:
     """El contenido de secretos/tablas.js."""
     lugares = {
         clave: {'tierra': tierra, 'nombre': historia.get('nombre') or nombre_de(historia['lugar']), 'enFrase': historia['lugar'],
-                'pagina': paginas.get(clave, clave + '.html')}
+                'pagina': paginas[clave]}
         for tierra, historias in las_historias().items() for clave, historia in historias.items()}
     return (GENERADO + '\n// Cada tierra: el hilo de su historia, cómo termina, el tesoro que deja y el título que se gana.\n'
             'export const TIERRAS = %s;\n\n// Los lugares con secreto. `enFrase` es el nombre con su artículo.\nexport const LUGARES = %s;\n\n'
@@ -74,7 +76,7 @@ def _los_archivos(sitio: Sitio) -> dict[str, str]:
     for nombre in sorted(os.listdir(FUENTE_DE_LOS_MODULOS)):
         with open(os.path.join(FUENTE_DE_LOS_MODULOS, nombre), encoding='utf-8') as fuente:
             archivos[nombre] = fuente.read()
-    archivos['tablas.js'] = las_tablas(paginas_de_los_lugares(sitio.lee('lugares.js')))
+    archivos['tablas.js'] = las_tablas(paginas_de_los_lugares(sitio))
     for tierra, historias in las_historias().items():
         archivos['historias/%s.js' % tierra] = la_historia(historias)
     return archivos

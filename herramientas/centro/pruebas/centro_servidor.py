@@ -28,6 +28,8 @@ PIEZAS_INTERNAS = ('mitopia_ajuste', 'mitopia_revisa_ajuste', 'mitopia_reparte_e
                    'mitopia_riqueza', 'mitopia_encuesta_votos', 'mitopia_doble', 'mitopia_torneo_tabla')
 MEXICO = datetime.timezone(datetime.timedelta(hours=-6))
 EN_REVISION = 'Tu partida está en revisión'
+TRUEQUES_EN_PAUSA = 'Los trueques abren cuando haya más gente'
+LO_SOCIAL = ['clubes', 'trueques', 'retos', 'metas']      # sale en pausa hasta que haya con quién (v32.0)
 
 
 def hora_de_mexico(horas: float = 0) -> str:
@@ -47,6 +49,7 @@ class ConServidor(unittest.TestCase):
     def setUp(self):
         self.servidor.vacia()
         self.servidor.raiz('truncate %s cascade' % ', '.join('public.' + tabla for tabla in TABLAS))
+        self.servidor.enciende_lo_social()
         self.luna, self.sol = (self.servidor.jugador(nombre) for nombre in ('Luna', 'Sol'))
         self.jrov = self.servidor.jugador('Quien cuida')
         self.servidor.raiz('insert into admins(id) values (%s)', self.jrov)
@@ -101,9 +104,10 @@ class ConServidor(unittest.TestCase):
 
 class Ajustes(ConServidor):
     def test_sin_tocar_nada_valen_los_de_fabrica(self):
+        self.servidor.raiz('truncate public.centro_ajustes')
         mundo = self.mundo()
         self.assertEqual(mundo['palancas'], {'tope': 150000, 'interes': 1, 'interes_max': 50000, 'rueda': [5000, 10000, 25000, 50000, 100000]})
-        self.assertEqual((mundo['apagados'], mundo['destacados'], mundo['mantenimiento'], mundo['doble']), ([], {}, None, None))
+        self.assertEqual((mundo['apagados'], mundo['destacados'], mundo['mantenimiento'], mundo['doble']), (LO_SOCIAL, {}, None, None))
 
     def test_mover_una_palanca_deja_las_demas_como_estaban(self):
         self.ajusta('palancas', {'tope': 90000})
@@ -155,9 +159,10 @@ class Calendario(ConServidor):
         self.assertEqual(self.mundo()['aviso']['texto'], 'El urgente')
 
     def test_un_tema_programado(self):
-        self.programa('tema', {'piel': 'aurora', 'modo': 'forzar'})
-        self.assertEqual(self.mundo()['tema']['piel'], 'aurora')
-        self.no_deja('Tema desconocido', self.programa, 'tema', {'piel': 'inventado'})
+        self.programa('tema', {'piel': 'cine', 'modo': 'forzar'})
+        self.assertEqual(self.mundo()['tema']['piel'], 'cine')
+        for ya_no in ('inventado', 'aurora', 'real', 'clasico', 'nochebuena', 'jengibre', 'principal'):
+            self.no_deja('Tema desconocido', self.programa, 'tema', {'piel': ya_no})
 
     def test_el_premio_llega_una_vez_a_quien_entra(self):
         self.programa('premio', {'mitopuntos': 5000, 'tipo': 'com', 'objeto': 'taco', 'cantidad': 2}, titulo='Día del Mitpet')
@@ -222,8 +227,8 @@ class Interruptores(ConServidor):
     def test_los_trueques(self):
         abierto = self.propone(self.luna, self.sol)
         self.ajusta('apagados', ['trueques'])
-        self.no_deja('trueques están en pausa', self.propone, self.luna, self.sol)
-        self.no_deja('trueques están en pausa', self.responde, self.sol, abierto)
+        self.no_deja(TRUEQUES_EN_PAUSA, self.propone, self.luna, self.sol)
+        self.no_deja(TRUEQUES_EN_PAUSA, self.responde, self.sol, abierto)
         self.assertEqual(self.partida(self.sol)['inv'], {'taco': 9})
         self.servidor.como(self.luna, 'select trueque_cancelar(%s)', abierto)      # cancelar siempre se puede
 
@@ -232,8 +237,8 @@ class Interruptores(ConServidor):
             self.guarda(quien, nombre, self.partida(quien)['version'], owned=[objeto, 'reloj_' + nombre.lower()])
             self.lanza_una_botella(quien, objeto)
         self.ajusta('apagados', ['trueques'])
-        self.no_deja('trueques están en pausa', self.lanza_una_botella, self.luna, 'reloj_luna')
-        self.no_deja('trueques están en pausa', self.servidor.como, self.luna, 'select botella_pescar(5)')
+        self.no_deja(TRUEQUES_EN_PAUSA, self.lanza_una_botella, self.luna, 'reloj_luna')
+        self.no_deja(TRUEQUES_EN_PAUSA, self.servidor.como, self.luna, 'select botella_pescar(5)')
         self.assertEqual(self.partida(self.luna)['owned'], ['reloj_luna'])          # no perdió nada
         self.ajusta('apagados', [])
         self.assertEqual(self.servidor.como(self.luna, 'select botella_pescar(5)')['botella']['objeto'], 'brujula')

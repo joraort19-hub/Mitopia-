@@ -121,7 +121,7 @@ test('al conocer a los cuatro de una tierra hay un regalo más', async t => {
 test('en Avatares se releen las historias de quienes ya conoces', async t => {
   const { ventana, errores } = await abreUnaPagina(
     t,
-    'avatares.html',
+    'album.html?hoja=avatares',
     conCuenta({ personajes: { 'r-lucero': '2026-12-01' } }),
   );
   const album = ventana.document.querySelector('.pj-album');

@@ -1,8 +1,9 @@
 /* Las direcciones de Mitopía y la puerta de las acciones: solo cuentan las que se piden desde Mitopía misma. */
+import { busca, escapa } from './dom.js';
 import { cambiaLaConsulta, consulta } from './pagina.js';
 
 /* Lo único de la dirección que dice qué se está viendo; lo demás son acciones y avisos de una sola vez. */
-export const SE_CONSERVAN = ['i', 'r', 'p', 'u', 'ver', 'volver', 'q', 'en'];
+export const SE_CONSERVAN = ['hoja', 'i', 'r', 'p', 'u', 'ver', 'volver', 'q', 'en'];
 
 export function vuelveA(pagina, aviso, esMalo, mas) {
   if (aviso) {
@@ -82,6 +83,7 @@ export function puertaDeAcciones() {
   }
   const busqueda = new URLSearchParams();
   const NAV = {
+    hoja: 1,
     i: 1,
     r: 1,
     p: 1,
@@ -104,6 +106,13 @@ export function puertaDeAcciones() {
     );
   } catch (error) {}
   quedoFuera = accion ? 1 : 0;
+}
+
+/* Al mandar un formulario, el navegador cambia lo que pedía su dirección por sus campos: la hoja se manda como uno más. */
+function llevaSuHoja(formulario) {
+  if (formulario.method !== 'get' || busca('[name="hoja"]', formulario)) return;
+  const hoja = new URL(formulario.getAttribute('action') || location.href, location.href).searchParams.get('hoja');
+  if (hoja) formulario.insertAdjacentHTML('afterbegin', `<input type="hidden" name="hoja" value="${escapa(hoja)}">`);
 }
 
 function marcaElFormulario(elemento) {
@@ -152,11 +161,15 @@ export function ponElPaseAlTocar() {
     },
     true,
   );
+  document.addEventListener('submit', evento => {
+    if (!evento.defaultPrevented) llevaSuHoja(evento.target);
+  });
   document.addEventListener(
     'change',
     evento => {
       const tocado = evento.target;
       if (tocado && tocado.classList && tocado.classList.contains('auto-envio')) {
+        llevaSuHoja(tocado.form);
         marcaElFormulario(tocado.form);
       }
     },

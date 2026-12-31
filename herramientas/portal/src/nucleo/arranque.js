@@ -7,7 +7,8 @@ import { ajustesDelSitio, surtido } from '../economia/surtido.js';
 import { preparaLasTarjetas } from '../economia/tarjetas.js';
 import { hablaElTendero } from '../economia/tiendas.js';
 import { revisaSiEstaBloqueada } from '../enlinea/nube.js';
-import { meGustas, puenteConLaApp } from '../marco/adornos.js';
+import { puenteConLaApp } from '../marco/adornos.js';
+import { meGustas } from '../marco/me-gusta.js';
 import { pintaLaBarra, ponElReloj } from '../marco/barra.js';
 import { menus } from '../marco/menus.js';
 import { vuelve, vuelveALaPosicion } from '../marco/posicion.js';
@@ -22,7 +23,17 @@ import { consultaConAviso, puertaDeAcciones, quedoFuera, vuelveA } from './direc
 import { busca, todos } from './dom.js';
 import { laPaginaFallo } from './errores.js';
 import { intenta } from './intenta.js';
-import { cambiaLaConsulta, conLugar, consulta, cuerpo, DATOS, estampaNueva, PAGINA, TIERRA } from './pagina.js';
+import {
+  cambiaLaConsulta,
+  conLugar,
+  consulta,
+  cuerpo,
+  DATOS,
+  estampaNueva,
+  estaPagina,
+  PAGINA,
+  TIERRA,
+} from './pagina.js';
 import { DE_MANDO, SIN_CUENTA } from '../acciones.js';
 import { EN_TODAS } from '../paginas.js';
 import { existeLaAccion, hazAccion, PAGINAS_SIN_CUENTA, pintaLaPagina } from './registro.js';
@@ -177,7 +188,7 @@ function noEntraSinCuenta() {
   if (cuentaId || PAGINAS_SIN_CUENTA[PAGINA]) {
     return false;
   }
-  location.replace(`entrar.html?volver=${encodeURIComponent(location.pathname.split('/').pop() || 'index.html')}`);
+  location.replace(`entrar.html?volver=${encodeURIComponent(estaPagina())}`);
   return true;
 }
 

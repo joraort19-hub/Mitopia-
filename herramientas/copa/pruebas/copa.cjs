@@ -6,10 +6,12 @@ const { abre, cambiaLaPartida, idsDelCatalogo, partida, captura, sinDesborde, bo
 const { aLaHora, MOMENTOS } = require('./tiempo.cjs');
 const COPA = require('../datos/copa.json');
 
+// Cada página de la Copa, con el módulo que la pinta. La llave es la página; las otras cuatro, sus hojas.
 const PAGINAS = { estadio: 'estadio', copa: 'torneo', estelar: 'envivo', 'los-diez': 'fichas', campeones: 'campeones' };
+const direccion = (pagina) => (pagina === 'copa' ? 'copa.html' : `copa.html?hoja=${pagina}`);
 const DUELOS_A_LO_MAS = 25;        // los que se dan para ganar uno: el reparto de las cartas es al azar
 
-const enLaCopa = (navegador, pagina, pantalla, momento, opciones = {}) => abre(navegador, `${pagina}.html`, pantalla, { modulo: PAGINAS[pagina.split('.')[0].split('?')[0]], antes: aLaHora(momento), ...opciones });
+const enLaCopa = (navegador, pagina, pantalla, momento, opciones = {}) => abre(navegador, direccion(pagina), pantalla, { modulo: PAGINAS[pagina], antes: aLaHora(momento), ...opciones });
 const lee = (pagina, selector) => pagina.locator(selector).first().textContent();
 
 /** Juega el duelo de la mesa con la carta más fuerte de la mano en cada ronda. Devuelve el título de la tarjeta final. */
@@ -127,7 +129,7 @@ async function laFinal(navegador, pantalla, errores) {
   assert.match(await lee(pagina, '.co-torneo .ts-nota'), /Esta copa ya es tuya/);
   assert.equal(await pagina.locator('.co-copa.ganada').count(), 3);
 
-  await pagina.goto(new URL('campeones.html', pagina.url()).href);
+  await pagina.goto(new URL('copa.html?hoja=campeones', pagina.url()).href);
   assert.equal(await pagina.locator('.co-vitrina li:not(.falta)').count(), 5, 'la vitrina está completa');
   assert.ok(await pagina.locator('#hueco-del-muro').count());
   await captura(pagina, `copa-vitrina-${pantalla}`);

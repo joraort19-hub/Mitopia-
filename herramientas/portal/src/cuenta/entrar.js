@@ -18,7 +18,7 @@ import TEXTOS_LEGALES from '../tablas/textos-legales.js';
 
 export function pintaEntrar() {
   let volver = consulta.get('volver') || 'index.html';
-  if (!/^[\w.-]+\.html(\?en=[a-z0-9-]+)?$/.test(volver)) {
+  if (!/^[\w.-]+\.html(\?(en|hoja)=[\w-]+(&en=[\w-]+)?)?$/.test(volver)) {
     volver = 'index.html';
   }
   function volverA(selector, pagina) {

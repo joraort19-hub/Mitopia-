@@ -178,7 +178,7 @@ export function pintaMisterio() {
       return `<div class="caja cap240 cerrado">${cab}<div class="in">${vineta(`cap-${indice + 1}`, 'velo')}<p class="nota">Resuelve el capítulo anterior para abrir este.</p></div></div>`;
     }
     if (!listo) {
-      return `<div class="caja cap240 cerrado">${cab}<div class="in">${vineta(`cap-${indice + 1}`, 'velo')}<p>Para abrir este capítulo necesitas estas pistas del <a href="hallazgos.html">libro de hallazgos</a>:</p><ul class="req240">${capitulo[1].map(req).join('')}${
+      return `<div class="caja cap240 cerrado">${cab}<div class="in">${vineta(`cap-${indice + 1}`, 'velo')}<p>Para abrir este capítulo necesitas estas pistas del <a href="cuaderno.html?hoja=hallazgos">libro de hallazgos</a>:</p><ul class="req240">${capitulo[1].map(req).join('')}${
         indice === 3
           ? `<li class="${todasVisitadas() ? 'ok' : 'no'}">${todasVisitadas() ? '✦ ' : ''}Visitar las nueve tierras${
               todasVisitadas()
@@ -191,7 +191,7 @@ export function pintaMisterio() {
           : ''
       }</ul></div></div>`;
     }
-    return `<div class="caja cap240 abierto">${cab}<div class="in">${vineta(`cap-${indice + 1}`, '', `Ilustración del capítulo: ${capitulo[0]}`)}<p>${escapa(capitulo[2])}</p><p class="preg240"><b>${escapa(capitulo[3])}</b></p><div class="ops240">${capitulo[4].map((texto, opcion) => `<a class="btn" href="misterio.html?accion=misterio240&cap=${indice}&r=${opcion}">${escapa(texto)}</a>`).join('')}</div></div></div>`;
+    return `<div class="caja cap240 abierto">${cab}<div class="in">${vineta(`cap-${indice + 1}`, '', `Ilustración del capítulo: ${capitulo[0]}`)}<p>${escapa(capitulo[2])}</p><p class="preg240"><b>${escapa(capitulo[3])}</b></p><div class="ops240">${capitulo[4].map((texto, opcion) => `<a class="btn" href="cuaderno.html?hoja=misterio&accion=misterio240&cap=${indice}&r=${opcion}">${escapa(texto)}</a>`).join('')}</div></div></div>`;
   }).join('');
   const fin = mundo.mis.fin
     ? `${caja('El Gran Árbol florece', 'arbol', 'cap240 final') + vineta('final', '', 'El Gran Árbol florece con flores doradas')}<p>Plantaste la semilla dorada el ${escapa(fechaEnFrase(mundo.mis.fin))}. Desde entonces, las nueve tierras vuelven a visitarse y el Gran Árbol tiene flores doradas todo el año. Gracias, <b>Guardián del Gran Árbol</b>.</p></div></div>`

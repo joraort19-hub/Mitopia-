@@ -12,7 +12,7 @@ const A_LA_VEZ = 4;
 const SEGUNDOS = 1000;
 const SIN_INTERNET = 'TypeError: Failed to fetch';         // como lo dice el navegador
 const DEL_SERVIDOR = 'El torneo está descansando. Vuelve en un momento.';
-const CON_NUBE = { gente: ['Luna', 'Beto'] };
+const CON_NUBE = { gente: ['Luna', 'Beto'], todoAbierto: true };
 const PORTAL = import('../../portal/build.mjs');
 
 // ---------- maneras de fallar: cada una prepara el contexto y dice cómo se arregla ----------
@@ -91,7 +91,7 @@ const SE_ABRE_EL_JUEGO = '#applet iframe[style*="visible"]';
    o una prueba propia en vez de la revisión de la tarjeta (`guion`). */
 const FALLAS = [
   // --- toda la página
-  { nombre: 'pagina-portal', que: 'portal.js no llega', ruta: 'torneo.html', ...corta('**/portal.js'), estado: 'falla', despues: '#jugador b' },
+  { nombre: 'pagina-portal', que: 'portal.js no llega', ruta: 'records.html?hoja=torneo', ...corta('**/portal.js'), estado: 'falla', despues: '#jugador b' },
   { nombre: 'pagina-datos', que: 'los datos no llegan', ruta: 'mochila.html', ...corta('**/datos.*.js'), estado: 'falla', despues: '#jugador b' },
   { nombre: 'pagina-marco', que: 'el marco no llega', ruta: 'criatura.html', ...corta('**/marco.*.js'), estado: null, despues: null },
   { nombre: 'pagina-hoja', que: 'la hoja de estilo no llega', ruta: 'diarias.html', ...corta('**/portal.*.css'), estado: 'falla', sinHoja: true, despues: '#jugador b' },
@@ -100,46 +100,46 @@ const FALLAS = [
   { nombre: 'pintor', que: 'una página falla al dibujarse', ruta: 'jardin.html', ...noDibuja('paginas/jardin.js', 'pintaJardin'), estado: 'falla' },
   { nombre: 'mapa', que: 'el mapa falla: «Volver al mapa» no serviría', ruta: 'mapa.html', ...corta('**/portal.js'), estado: 'falla', salida: 'Ir al inicio' },
   { nombre: 'tesoros', que: 'no llega el código de un juego de objetos', ruta: 'duelo.html', ...corta('**/tesoros/duelo.js'), estado: 'falla', despues: '#duelo-dyn .caja' },
-  { nombre: 'secretos', que: 'no llega el Álbum de secretos', ruta: 'secretos.html', ...corta('**/secretos/entrada.js'), estado: 'falla' },
+  { nombre: 'secretos', que: 'no llega el Álbum de secretos', ruta: 'cuaderno.html?hoja=secretos', ...corta('**/secretos/entrada.js'), estado: 'falla' },
   { nombre: 'codice', que: 'no llega el código del Códice', ruta: 'codice.html', ...corta('**/codice.js'), estado: 'falla', despues: '#codice-dyn input' },
   { nombre: 'codice-datos', que: 'no llega lo que el Códice cuenta', ruta: 'codice.html?ver=tiendas', ...corta('**/codice.datos.js'), estado: 'falla', despues: '#codice-dyn .caja' },
   { nombre: 'codice-tesoros', que: 'no llega para qué sirve cada objeto', ruta: 'codice.html?ver=com', ...corta('**/tesoros/cartas.js'), estado: 'falla', despues: '#codice-dyn .caja' },
-  { nombre: 'farmacia', que: 'una tienda falla al dibujarse', ruta: 'farmacia.html', ...noDibuja('economia/surtido.js', 'pintaLaTienda'), estado: 'falla' },
-  { nombre: 'colorear', que: 'no llega el dibujo para colorear', ruta: 'colorear.html', ...noExiste('**/img/colorear/*.svg'), estado: 'falla', chica: true, despues: '.col-caja svg' },
+  { nombre: 'farmacia', que: 'una tienda falla al dibujarse', ruta: 'tiendas.html?hoja=farmacia', ...noDibuja('economia/surtido.js', 'pintaLaTienda'), estado: 'falla' },
+  { nombre: 'colorear', que: 'no llega el dibujo para colorear', ruta: 'foto.html?hoja=colorear', ...noExiste('**/img/colorear/*.svg'), estado: 'falla', chica: true, despues: '.col-caja svg' },
   { nombre: 'perdida', que: 'la página no existe', ruta: '404.html', estado: '404' },
   { nombre: 'sin-conexion', que: 'la página «Sin conexión»', ruta: 'sin-conexion.html', estado: 'sin-senal' },
-  { nombre: 'sin-dibujo', que: 'ni el dibujo llega: queda el texto con sus salidas', ruta: 'torneo.html', prepara: async (contexto) => { await contexto.route('**/portal.js', (ruta) => ruta.abort()); await contexto.route('**/img/estados/*', (ruta) => ruta.abort()); }, estado: 'falla', sinDibujo: true },
+  { nombre: 'sin-dibujo', que: 'ni el dibujo llega: queda el texto con sus salidas', ruta: 'records.html?hoja=torneo', prepara: async (contexto) => { await contexto.route('**/portal.js', (ruta) => ruta.abort()); await contexto.route('**/img/estados/*', (ruta) => ruta.abort()); }, estado: 'falla', sinDibujo: true },
   // --- los juegos
-  { nombre: 'juego', que: 'un juego que no carga', ruta: 'juego-memorama.html', ...noExiste('**/juegos3d/mj-*.js'), hace: pulsaJugar, estado: 'falla', en: '#applet', despues: SE_ABRE_EL_JUEGO },
-  { nombre: 'juego-visita', que: 'un juego que no carga, de visita', ruta: 'juego-trineo.html', visita: true, ...corta('**/juegos3d/juego.html*'), hace: pulsaJugar, estado: 'falla', en: '#applet', despues: SE_ABRE_EL_JUEGO },
-  { nombre: 'juego-lento', que: 'un juego que tarda', ruta: 'juego-memorama.html', ...tarda('**/juegos3d/mj-*.js', 60 * SEGUNDOS), hace: pulsaJugar, espera: 9.5 * SEGUNDOS, estado: 'espera', tarda: true, en: '#applet' },
-  { nombre: 'juego-cargando', que: 'un juego que empieza a cargar', ruta: 'juego-memorama.html', ...tarda('**/juegos3d/mj-*.js', 60 * SEGUNDOS), hace: pulsaJugar, espera: 1.5 * SEGUNDOS, estado: 'espera', en: '#applet' },
-  { nombre: 'juego-sin-3d', que: 'un aparato sin gráficos 3D', ruta: 'juego-memorama.html', ...SIN_GRAFICOS, hace: pulsaJugar, espera: 3 * SEGUNDOS, estado: 'falla', en: '#applet', dice: /gráficos 3D/ },
-  { nombre: 'aventura', que: 'un nivel de Aventura que no carga', ruta: 'aventura-isla.html', ...noExiste('**/juegos3d/mj-*.js'), hace: pulsaJugar, estado: 'falla', en: '#applet', despues: SE_ABRE_EL_JUEGO },
+  { nombre: 'juego', que: 'un juego que no carga', ruta: 'juego.html?hoja=memorama', ...noExiste('**/juegos3d/mj-*.js'), hace: pulsaJugar, estado: 'falla', en: '#applet', despues: SE_ABRE_EL_JUEGO },
+  { nombre: 'juego-visita', que: 'un juego que no carga, de visita', ruta: 'juego.html?hoja=trineo', visita: true, ...corta('**/juegos3d/juego.html*'), hace: pulsaJugar, estado: 'falla', en: '#applet', despues: SE_ABRE_EL_JUEGO },
+  { nombre: 'juego-lento', que: 'un juego que tarda', ruta: 'juego.html?hoja=memorama', ...tarda('**/juegos3d/mj-*.js', 60 * SEGUNDOS), hace: pulsaJugar, espera: 9.5 * SEGUNDOS, estado: 'espera', tarda: true, en: '#applet' },
+  { nombre: 'juego-cargando', que: 'un juego que empieza a cargar', ruta: 'juego.html?hoja=memorama', ...tarda('**/juegos3d/mj-*.js', 60 * SEGUNDOS), hace: pulsaJugar, espera: 1.5 * SEGUNDOS, estado: 'espera', en: '#applet' },
+  { nombre: 'juego-sin-3d', que: 'un aparato sin gráficos 3D', ruta: 'juego.html?hoja=memorama', ...SIN_GRAFICOS, hace: pulsaJugar, espera: 3 * SEGUNDOS, estado: 'falla', en: '#applet', dice: /gráficos 3D/ },
+  { nombre: 'aventura', que: 'un nivel de Aventura que no carga', ruta: 'aventura.html?hoja=isla', ...noExiste('**/juegos3d/mj-*.js'), hace: pulsaJugar, estado: 'falla', en: '#applet', despues: SE_ABRE_EL_JUEGO },
   // --- el Mundo en línea
-  ...['torneo', 'trueques', 'familia', 'clubes', 'jugadores'].map((pagina) =>
-    ({ nombre: `${pagina}-sin-senal`, que: 'sin internet', ruta: `${pagina}.html`, ...sinInternet(), estado: 'sin-senal' })),
-  { nombre: 'reconecta', que: '«Reintentar» vuelve a conectar sin abrir otra vez la página', ruta: 'familia.html', ...sinInternet(), estado: 'sin-senal', despues: '.fam-form' },
-  { nombre: 'torneo-falla', que: 'el servidor contesta con un aviso', ruta: 'torneo.html', ...contesta({ torneo_semana: DEL_SERVIDOR }), estado: 'falla', dice: /está descansando/ },
-  { nombre: 'torneo-tripas', que: 'el servidor contesta en inglés', ruta: 'torneo.html', ...contesta({ torneo_semana: 'permission denied for function torneo_semana' }), estado: 'falla', dice: /no pudo contestar/ },
-  { nombre: 'torneo-colgado', que: 'el servidor no contesta', ruta: 'torneo.html', ...noContesta('torneo_semana'), espera: 9 * SEGUNDOS, estado: 'espera', tarda: true },
-  { nombre: 'trueques-falla', que: 'los trueques no llegan (se quedaba en «Cargando…»)', ruta: 'trueques.html', ...contesta({ mis_trueques: SIN_INTERNET }), estado: 'sin-senal', despues: '.rt-form' },
-  { nombre: 'familia-falla', que: 'la cuenta familiar no llega (salía como apagada)', ruta: 'familia.html', ...contesta({ familiar_estado: SIN_INTERNET }), estado: 'sin-senal', despues: '.fam-form' },
-  { nombre: 'clubes-falla', que: 'los clubes no llegan', ruta: 'clubes.html', ...contesta({ mi_club: SIN_INTERNET }), estado: 'sin-senal' },
-  { nombre: 'perfil-falla', que: 'el perfil de alguien no llega (decía que no existe)', ruta: 'jugadores.html?j=22222222-2222-4222-8222-000000000000', ...contesta({ 'perfiles:select': SIN_INTERNET }), estado: 'sin-senal', chica: true },
-  { nombre: 'buzon-falla', que: 'el buzón no llega (decía que no hay regalos)', ruta: 'jugadores.html', ...contesta({ regalos: SIN_INTERNET, records: SIN_INTERNET }), estado: 'sin-senal', chica: true, cuantas: 2, despues: '#buzon .plz-nota' },
+  ...Object.entries({ torneo: 'records.html?hoja=torneo', trueques: 'plaza.html?hoja=trueques', familia: 'ajustes.html?hoja=familia', clubes: 'plaza.html?hoja=clubes', jugadores: 'plaza.html?hoja=jugadores' }).map(([pagina, ruta]) =>
+    ({ nombre: `${pagina}-sin-senal`, que: 'sin internet', ruta, ...sinInternet(), estado: 'sin-senal' })),
+  { nombre: 'reconecta', que: '«Reintentar» vuelve a conectar sin abrir otra vez la página', ruta: 'ajustes.html?hoja=familia', ...sinInternet(), estado: 'sin-senal', despues: '.fam-form' },
+  { nombre: 'torneo-falla', que: 'el servidor contesta con un aviso', ruta: 'records.html?hoja=torneo', ...contesta({ torneo_semana: DEL_SERVIDOR }), estado: 'falla', dice: /está descansando/ },
+  { nombre: 'torneo-tripas', que: 'el servidor contesta en inglés', ruta: 'records.html?hoja=torneo', ...contesta({ torneo_semana: 'permission denied for function torneo_semana' }), estado: 'falla', dice: /no pudo contestar/ },
+  { nombre: 'torneo-colgado', que: 'el servidor no contesta', ruta: 'records.html?hoja=torneo', ...noContesta('torneo_semana'), espera: 9 * SEGUNDOS, estado: 'espera', tarda: true },
+  { nombre: 'trueques-falla', que: 'los trueques no llegan (se quedaba en «Cargando…»)', ruta: 'plaza.html?hoja=trueques', ...contesta({ mis_trueques: SIN_INTERNET }), estado: 'sin-senal', despues: '.rt-form' },
+  { nombre: 'familia-falla', que: 'la cuenta familiar no llega (salía como apagada)', ruta: 'ajustes.html?hoja=familia', ...contesta({ familiar_estado: SIN_INTERNET }), estado: 'sin-senal', despues: '.fam-form' },
+  { nombre: 'clubes-falla', que: 'los clubes no llegan', ruta: 'plaza.html?hoja=clubes', ...contesta({ mi_club: SIN_INTERNET }), estado: 'sin-senal' },
+  { nombre: 'perfil-falla', que: 'el perfil de alguien no llega (decía que no existe)', ruta: 'plaza.html?hoja=jugadores&j=22222222-2222-4222-8222-000000000000', ...contesta({ 'perfiles:select': SIN_INTERNET }), estado: 'sin-senal', chica: true },
+  { nombre: 'buzon-falla', que: 'el buzón no llega (decía que no hay regalos)', ruta: 'plaza.html?hoja=jugadores', ...contesta({ regalos: SIN_INTERNET, records: SIN_INTERNET }), estado: 'sin-senal', chica: true, cuantas: 2, despues: '#buzon .plz-nota' },
   { nombre: 'plaza', que: 'la Plaza sin conexión', ruta: 'plaza.html', ...sinInternet(), estado: 'sin-senal', chica: true },
-  { nombre: 'reglamento', que: 'tus reportes no llegan', ruta: 'reglamento.html', ...contesta({ mis_reportes: SIN_INTERNET }), estado: 'sin-senal', chica: true },
-  { nombre: 'escalada', que: 'la tabla de la Escalada no llega', ruta: 'juego-escalada.html', ...contesta({ escalada_tabla: SIN_INTERNET }), estado: 'sin-senal', chica: true },
+  { nombre: 'reglamento', que: 'tus reportes no llegan', ruta: 'ayuda.html?hoja=reglamento', ...contesta({ mis_reportes: SIN_INTERNET }), estado: 'sin-senal', chica: true },
+  { nombre: 'escalada', que: 'la tabla de la Escalada no llega', ruta: 'juego.html?hoja=escalada', ...contesta({ escalada_tabla: SIN_INTERNET }), estado: 'sin-senal', chica: true },
   { nombre: 'mando', que: 'el Centro de mando sin servidor', ...centroDeMando({ '*': SIN_INTERNET }), estado: 'sin-senal', chica: true },
   { nombre: 'mando-panel', que: 'un panel del Centro de mando que no llega', ...centroDeMando({ adm_resumen: DEL_SERVIDOR }), estado: 'falla', chica: true },
   { nombre: 'va-y-vuelve', que: 'la señal se va y vuelve', ruta: 'mochila.html', guion: vaYVuelve },
   { nombre: 'va-y-vuelve-visita', que: 'la señal se va y vuelve, de visita', ruta: 'juegos.html', visita: true, guion: vaYVuelve },
-  { nombre: 'conecta', que: 'la cuenta no está conectada', ruta: 'torneo.html', nube: { ...CON_NUBE, sinSesion: true }, estado: 'cuenta', dice: /contraseña/ },
+  { nombre: 'conecta', que: 'la cuenta no está conectada', ruta: 'records.html?hoja=torneo', nube: { ...CON_NUBE, sinSesion: true }, estado: 'cuenta', dice: /contraseña/ },
   // --- de visita: las páginas que piden cuenta llevan a Entrar y recuerdan a dónde se iba
-  { nombre: 'reglamento-visita', que: 'tus reportes, de visita', ruta: 'reglamento.html', visita: true, estado: 'cuenta', chica: true, dice: /la respuesta de cada reporte/ },
-  ...['jardin', 'torneo', 'tesoros', 'plaza', 'jugadores'].map((pagina) =>
-    ({ nombre: `${pagina}-visita`, que: 'sin cuenta lleva a Entrar', ruta: `${pagina}.html`, visita: true, estado: null, lleva: `entrar.html?volver=${pagina}.html` })),
+  { nombre: 'reglamento-visita', que: 'tus reportes, de visita', ruta: 'ayuda.html?hoja=reglamento', visita: true, estado: 'cuenta', chica: true, dice: /la respuesta de cada reporte/ },
+  ...Object.entries({ jardin: 'jardin.html', torneo: 'records.html?hoja=torneo', tesoros: 'tesoros.html', plaza: 'plaza.html', jugadores: 'plaza.html?hoja=jugadores' }).map(([pagina, ruta]) =>
+    ({ nombre: `${pagina}-visita`, que: 'sin cuenta lleva a Entrar', ruta, visita: true, estado: null, lleva: `entrar.html?volver=${encodeURIComponent(ruta)}` })),
 ];
 
 /** Lo que se ve de la tarjeta y lo que le falta. Corre en la página. */

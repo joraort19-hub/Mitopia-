@@ -10,7 +10,7 @@ Ahora cada pieza sirve por lo que ya trae escrito: su **familia** (qué clase de
 | O2 Los sueños del Mitpet | la página de cada criatura y un aviso al empezar el día | `suenos.js` |
 | O4 Cada objeto despierta en un lugar | cada lugar de Mitopía y el Libro de resonancias | `ecos.js`, `resonancias.js` |
 | O6 Duelo de tesoros | `duelo.html`, con entrada en el Salón de juegos | `rivales.js`, `duelo.js` |
-| O8 Botellas al mar | `botellas.html`, con entrada en Ciudad Coralina | `botellas.js` y `supabase/v26.9-botellas.sql` |
+| O8 Botellas al mar | `tesoros.html?hoja=botellas`, con entrada en Ciudad Coralina | `botellas.js` y `supabase/v26.9-botellas.sql` |
 | O8 Cápsulas del tiempo | el Jardín | `capsulas.js` |
 | O9 Objetos con historia | «Tus tesoros» (`tesoros.html`) | `cofre.js` y el bloque del portal |
 
@@ -20,9 +20,9 @@ por una, en `papeles.js`:
 | Uso | Dónde se juega | Módulo |
 |---|---|---|
 | Casa de Subastas | `subastas.html`, el letrero del Centro de Mitopía | `subastas.js` |
-| Se presta | `prestamos.html` | `prestamos.js` |
-| La Orquesta | `orquesta.html`, con los discos | `orquesta.js` y `../paisaje-sonoro/src/orquesta.js` |
-| La Flota | `flota.html`, con entrada en Expediciones | `flota.js` y `img/flota` |
+| Se presta | `tesoros.html?hoja=prestamos` | `prestamos.js` |
+| La Orquesta | `tesoros.html?hoja=orquesta`, con los discos | `orquesta.js` y `../paisaje-sonoro/src/orquesta.js` |
+| La Flota | `expediciones.html?hoja=flota`, con entrada en Expediciones | `flota.js` y `img/flota` |
 | Ayudantes de cuerda | el Jardín | `ayudantes.js` |
 | Amuleto de la semana | la página de cada Mitpet | `amuletos.js` |
 
@@ -35,8 +35,8 @@ aplica.py         único punto de entrada: python3 -I aplica.py <paso> [--sitio 
 cambios/          un módulo por paso; cada uno explica arriba qué cambia
 recursos/
   tesoros/        los módulos y su hoja de estilos: se copian tal cual a la carpeta tesoros/ del sitio
-  pagina.html, entrada-*.html, noticia.html
-datos/            paginas.json: las páginas nuevas; version.json: la versión que se cierra
+  noticia.html
+datos/            version.json: la versión que se cierra
 pruebas/          de unidad (Python y Node), de navegador y de servidor
 eslint.config.mjs
 ```
@@ -51,12 +51,10 @@ las marcas de las piezas que ya no son del jugador y quién pide qué.
 ```
 python3 -I aplica.py modulos     # la carpeta tesoros/ del sitio
 python3 -I aplica.py postales    # las postales de la Flota, recortadas de los mapas (img/flota)
-python3 -I aplica.py paginas     # las páginas nuevas, las entradas a ellas y la Ayuda
 python3 -I aplica.py cierre --fecha AAAA-MM-DD --hora HH:MM    # noticia, versión, copia sin conexión (siempre al final)
 ```
 
-Correr un paso dos veces deja lo mismo que correrlo una. Si el texto de una entrada o de un módulo cambia, volver a
-correr el paso lo renueva en su lugar.
+Correr un paso dos veces deja lo mismo que correrlo una. El texto de sus páginas se cambia en ellas.
 
 Esta versión va **encima de la v26.8** (el medidor del día): el bloque usa `$medidorCuentas` y `$topeDelDia`.
 

@@ -5,7 +5,7 @@ import { cuentaId, soyAdmin } from '../cuenta/sesion.js';
 import { almacen, almacenDePestana } from '../nucleo/almacen.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
-import { archivoDeLaPagina, cuerpo, QUIETO, raiz } from '../nucleo/pagina.js';
+import { cuerpo, QUIETO, raiz } from '../nucleo/pagina.js';
 import { pieza } from '../partida/objetos.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
 
@@ -101,7 +101,7 @@ function pasaDePestanaConElDedo() {
   const NO_DESLIZA = '.mapa,.pano-v,.tabla-rueda,input,select,textarea,canvas,#applet';
   const pestanas = todos('#abajo a').map(enlace => enlace.getAttribute('href'));
   if (!pestanas.length) return;
-  const actual = pestanas.indexOf(archivoDeLaPagina());
+  const actual = pestanas.indexOf(MITOPIA_HOJA.archivo);
   let empezo = null;
   addEventListener(
     'touchstart',

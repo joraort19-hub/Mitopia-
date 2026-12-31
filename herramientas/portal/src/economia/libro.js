@@ -62,11 +62,14 @@ export function interesDeHoy() {
 
 export function atiendeAlMundo() {
   /* Si JROV mueve algo o empieza un día de premio doble con la página abierta: el banco se corrige, el medidor de los juegos se
-     vuelve a pintar y el juego que esté corriendo se entera. La calculadora y la rueda se escuchan solas. */
+     vuelve a pintar y el juego que esté corriendo se entera. La rueda se escucha sola. */
   addEventListener('mitopia-mundo', () => {
     if (!cuentaId) return;
     const delBanco = busca('#interes-del-banco');
-    if (delBanco) delBanco.textContent = interesDeHoy();
+    if (delBanco) {
+      delBanco.textContent = interesDeHoy();
+      busca('#interes-hoy').textContent = diceElInteres();
+    }
     if (!busca('#medidor-dia')) return; /* solo lo hay en el Salón y en cada juego */
     const elMedidor = medidor();
     const recuadro = busca('#applet');

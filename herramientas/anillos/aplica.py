@@ -20,7 +20,6 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 PASOS = {
     'revisa': 'los textos: que cada misterio se pueda resolver, cada letra se aprenda y cada rumor tenga una sola verdad',
     'modulos': 'la carpeta anillos/ del sitio (historias, módulos y hoja de estilos)',
-    'paginas': 'la página de los Anillos y las entradas a ella (menú, «Ir a», Ayuda, buscador y mapa del sitio)',
     'cierre': 'noticia, versión y manifiesto sin conexión',
 }
 

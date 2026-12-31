@@ -1,5 +1,5 @@
 {
  "version": "29.0",
  "noticias_en_la_portada": 3,
- "al_manifiesto": ["pociones.html", "pocionario.html", "botiquin.html", "consulta.html", "tesoros/pociones/*.js", "tesoros/pociones/*.css", "img/pociones/*.webp", "img/ui/log-pociones.webp"]
+ "al_manifiesto": ["pociones.html", "tesoros/pociones/*.js", "tesoros/pociones/*.css", "img/pociones/*.webp", "img/ui/log-pociones.webp"]
 }

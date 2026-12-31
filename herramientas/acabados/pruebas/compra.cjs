@@ -6,12 +6,12 @@ const { esperaLaPagina } = require('../../avisos-y-errores/pruebas/escenario.cjs
 
 const TIENDAS = [
   { nombre: 'comedor', ruta: 'comedor.html', tipo: 'com' },
-  { nombre: 'boutique', ruta: 'boutique.html', tipo: 'acc' },
-  { nombre: 'pinceles', ruta: 'pinceles.html', tipo: 'pin' },
+  { nombre: 'boutique', ruta: 'tiendas.html?hoja=boutique', tipo: 'acc' },
+  { nombre: 'pinceles', ruta: 'tiendas.html?hoja=pinceles', tipo: 'pin' },
   { nombre: 'puesto de Draco', ruta: 'puesto.html?t=draco', tipo: 'acc' },
-  { nombre: 'bazar', ruta: 'bazar.html', tipo: 'acc' },
+  { nombre: 'bazar', ruta: 'tiendas.html?hoja=bazar', tipo: 'acc' },
   { nombre: 'nevería', ruta: 'puesto.html?en=aurora-neveria-copo-dulce', tipo: 'com' },
-  { nombre: 'mercado', ruta: 'mercado.html', tipo: 'com' },
+  { nombre: 'mercado', ruta: 'tiendas.html?hoja=mercado', tipo: 'com' },
 ];
 const MODOS = [
   { pantalla: 'laptop', lado: 190 },

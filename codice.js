@@ -325,11 +325,11 @@
           texto: 'Una noche puede soñar con esta pieza. Si se la consigues, crece el vínculo entre ustedes.',
         },
         {
-          dibujo: ic('mapa'), titulo: 'En un rincón de Mitopía', enlace: 'resonancias.html', ir: 'Rincones',
+          dibujo: ic('mapa'), titulo: 'En un rincón de Mitopía', enlace: 'album.html?hoja=resonancias', ir: 'Rincones',
           texto: 'Despierta en un solo lugar del mundo y ahí te da un regalo. Cuál es, lo descubres tú: tenla en la mochila cuando pasees.',
         },
         {
-          dibujo: ic('gota'), titulo: 'En una botella o en una cápsula', enlace: 'botellas.html', ir: 'Botellas',
+          dibujo: ic('gota'), titulo: 'En una botella o en una cápsula', enlace: 'tesoros.html?hoja=botellas', ir: 'Botellas',
           texto: 'Puedes mandarla al mar para cambiarla por otra, o enterrarla en una cápsula del tiempo.',
         },
       ];
@@ -367,10 +367,10 @@
 
     function quienLoVende(tipo, id) {
       const venden = surtido.donde(tipo, id), platillo = tipo === 'com' && portal.platillo(id);
-      if (platillo) return `<p>No se vende: se gana. Sale al tomar tu pedazo del platillo gigante, uno al día.</p>${boton(`${platillo.clave}.html`, platillo.nombre, 'verde-b')}`;
+      if (platillo) return `<p>No se vende: se gana. Sale al tomar tu pedazo del platillo gigante, uno al día.</p>${boton(`comedor.html?hoja=${platillo.clave}`, platillo.nombre, 'verde-b')}`;
       if (!venden.length) {
         return `<p>No se vende: se gana. Sale en la Rueda de la suerte, en los cofres y en el Gran Tablero.</p>
-          <p class="fila">${boton('rueda.html', 'Rueda de la suerte')}${boton('juego-tablero.html', 'Gran Tablero')}</p>`;
+          <p class="fila">${boton('rueda.html', 'Rueda de la suerte')}${boton('juego.html?hoja=tablero', 'Gran Tablero')}</p>`;
       }
       const filas = venden.map((tienda) => {
         const { anfitrion, imagen, tierra } = lugares[tienda], hoy = reglas.hoyEn(tienda, tipo, id);

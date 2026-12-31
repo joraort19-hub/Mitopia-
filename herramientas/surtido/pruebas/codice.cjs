@@ -131,7 +131,7 @@ corre('codice', async (navegador, pantalla) => {
     await pagina.locator('.bib-ventas .btn[href*="jugueteria"]').click();
     await pagina.waitForURL(/en=draco-jugueteria-del-dragon/);
     assert.equal(await pagina.locator('h1').textContent(), 'Juguetería del Dragón');
-    await pagina.locator('.surt-juego a[href="juego-ascenso.html"]').waitFor();
+    await pagina.locator('.surt-juego a[href="juego.html?hoja=ascenso"]').waitFor();
   });
 
   // Y desde el buscador del sitio.

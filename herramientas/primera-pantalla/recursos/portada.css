@@ -17,7 +17,7 @@ html:not(.quieto) .hoy-mitpet img{animation:hoy-respira 3.6s ease-in-out infinit
 .hoy-mitpet.sin-mitpet:before{content:"";position:absolute;z-index:1;left:27%;right:27%;top:16%;bottom:12%;border:3px solid #3b2416;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
  background:radial-gradient(circle at 34% 30%,#fff 0 9%,#fff0 10%),radial-gradient(circle at 66% 58%,var(--acento) 0 11%,#fff0 12%),radial-gradient(circle at 30% 68%,var(--borde2) 0 8%,#fff0 9%),linear-gradient(#fff8e4,#ffe2b8)}
 /* El encabezado: «Hoy en Mitopía», la fecha y, si hay, la fiesta del día como pastilla; a la derecha, la música. */
-.hoy-cab{display:flex;align-items:center;gap:8px;min-height:30px;margin:0 0 6px}
+.hoy-cab{display:flex;align-items:center;gap:8px;min-height:30px;margin:0 0 4px}
 .hoy-cab .sonidos{flex:none;margin:0 0 0 auto}
 .hoy-rotulo{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:0;font:600 .78rem/1.4 var(--sans);color:color-mix(in srgb,var(--borde) 78%,#000)}
 .hoy-rotulo b{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}

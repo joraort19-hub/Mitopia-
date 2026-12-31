@@ -128,14 +128,18 @@
     function paginas(todo) {
       var caja = h("div"); dentro.appendChild(caja);
       return fetch("sitio.html").then(function (r) { return r.text(); }).then(function (texto) {
-        var nombre = {};
-        new DOMParser().parseFromString(texto, "text/html").querySelectorAll("#contenido .caja a[href$='.html']").forEach(function (a) { nombre[a.getAttribute("href").replace(/\.html$/, "")] = a.textContent; });
+        var nombre = {}, direccion = {};
+        new DOMParser().parseFromString(texto, "text/html").querySelectorAll("#contenido .caja a[href*='.html']").forEach(function (a) {
+          var va = a.getAttribute("href"), suyo = va.replace("?hoja=", "-").replace(".html", "");
+          nombre[suyo] = a.textContent;
+          direccion[suyo] = va;
+        });
         var r = reparte(nombre, todo.pagina || {});
         caja.appendChild(h("h4", { text: "Las páginas más abiertas" }));
         if (!r.usadas.length) { caja.appendChild(nadie(r.solas, r.usadas)); return; }
         caja.appendChild(u.barras(r.usadas.slice(0, 10).map(function (f) { return [f[1], f[2]]; })));
         if (!r.solas.length) { caja.appendChild(h("p", { class: "nota", text: "En esos días se abrieron todas." })); return; }
-        caja.appendChild(h("details", null, [h("summary", { text: "Páginas que nadie abrió (" + r.solas.length + " de " + (r.solas.length + r.usadas.length) + ")" }), h("ul", { class: "mn-mini" }, r.solas.map(function (f) { return h("li", null, [h("a", { href: f[0] + ".html", text: f[1] })]); }))]));
+        caja.appendChild(h("details", null, [h("summary", { text: "Páginas que nadie abrió (" + r.solas.length + " de " + (r.solas.length + r.usadas.length) + ")" }), h("ul", { class: "mn-mini" }, r.solas.map(function (f) { return h("li", null, [h("a", { href: direccion[f[0]], text: f[1] })]); }))]));
       });
     }
     function pide(dias) {

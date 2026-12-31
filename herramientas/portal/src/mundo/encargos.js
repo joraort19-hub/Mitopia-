@@ -305,7 +305,7 @@ export function pintaEncargos() {
         if (indice === estado.p && !estado.fin) {
           const tope = Math.max(0, llevas(paso, estado));
           const meta = metaDelPaso(paso);
-          det = `${barraDeAvance(tope, meta)}<small class="nota">${miles(Math.min(tope, meta))} de ${miles(meta)}</small>${paso[1] === 'dar' ? (tope >= meta ? ` <a class="btn chico verde-b" href="encargos.html?accion=cadena&t=${cadena[0]}">Entregar</a>` : ` <small class="nota">Se vende en ${surtido.enlaces('com', paso[2])}; mira también en tu <a href="mochila.html">mochila</a>.</small>`) : ''}`;
+          det = `${barraDeAvance(tope, meta)}<small class="nota">${miles(Math.min(tope, meta))} de ${miles(meta)}</small>${paso[1] === 'dar' ? (tope >= meta ? ` <a class="btn chico verde-b" href="diarias.html?hoja=encargos&accion=cadena&t=${cadena[0]}">Entregar</a>` : ` <small class="nota">Se vende en ${surtido.enlaces('com', paso[2])}; mira también en tu <a href="mochila.html">mochila</a>.</small>`) : ''}`;
         }
         return `<li class="${texto}">${escapa(paso[0])}${det}</li>`;
       })

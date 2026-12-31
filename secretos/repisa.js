@@ -1,4 +1,4 @@
-// Mitopía · secretos de los interiores: la repisa de los tesoros, al principio del álbum.
+// Mitopía · secretos de los interiores: la repisa de los tesoros, al principio del libro.
 //
 // Cada historia completa deja un tesoro. Una vez al día, cada uno le hace un bien al Mitpet que te acompaña.
 import { BIEN_DEL_TESORO, apunta, yaHizoBienHoy } from './reglas.js';
@@ -7,7 +7,7 @@ import { TIERRAS } from './tablas.js';
 
 const NECESIDAD = { h: 'Hambre', e: 'Energía', f: 'Felicidad', l: 'Limpieza' };
 
-/** La caja con los nueve lugares de la repisa, lista para ponerse en el álbum. `mio` salió de `guardadoDe`. */
+/** La caja con los nueve lugares de la repisa, lista para ponerse en el libro. `mio` salió de `guardadoDe`. */
 export function laRepisa(portal, mio) {
   const caja = document.createElement('div'), { escapa } = portal;
   let dice = '';

@@ -31,7 +31,7 @@ pide `--modelos`) y `manchas` (los números de guía de un acomodo, que `remiend
 Vitrales conserva el dragón tallado de su atril, porque ahí se abre su secreto. Los acertijos señalan cosas por su sitio: hay que revisar
 que ahí sigan (`datos` de `../secretos`) y volver a sacar su recuerdo (`../secretos/aplica.py dibujos`).
 
-**Una escena para fondo de pantalla** va entera a `fondos.html`: se anota en `datos/fondos.json` y se corre el paso `fondos --jrov <su carpeta>`.
+**Una escena para fondo de pantalla** va entera a `foto.html?hoja=fondos`: se anota en `datos/fondos.json` y se corre el paso `fondos --jrov <su carpeta>`.
 
 ## Cómo se pinta
 

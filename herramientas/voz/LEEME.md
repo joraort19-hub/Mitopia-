@@ -6,7 +6,7 @@ estilo para que todo el sitio hable igual, y P8, la revisión de todas las pági
 | Dónde | Qué hay |
 |---|---|
 | `GUIA.md` | la guía completa: cómo se dice cada cosa, cómo no, y por qué |
-| `estilo.html#como-habla` | la misma guía en diez reglas, para quien juega |
+| `acerca.html?hoja=estilo#como-habla` | la misma guía en diez reglas, para quien juega |
 | `datos/guia.json` | lo que el revisor cuida: el patrón que no va, qué va en su lugar y sus excepciones, cada una con su porqué |
 | `datos/correcciones.json` | la tabla de lo que se corrigió: `[decía, dice]`, por tema |
 | `MITOPIA_VOZ` (pref.js) | fechas, horas y lugares dichos igual en todas las páginas |
@@ -18,7 +18,6 @@ python3 aplica.py fechas     # «27 de diciembre, 7:12 a. m.» en todas las pág
 python3 aplica.py lugares    # «del Centro de Mitopía», «en la Caldera de Engranes»
 python3 aplica.py fallas     # el adviento, las cuentas y las rarezas que no coincidían
 python3 aplica.py letrero    # los fondos de página dicen «Centro de Mitopía»
-python3 aplica.py sitio      # el Mapa del sitio por temas y el menú con los nombres de hoy
 python3 aplica.py estilo     # «Cómo habla Mitopía» en la Guía de estilo
 python3 aplica.py textos     # la tabla de correcciones, en el sitio y en lo que lo arma
 python3 aplica.py revisa     # no cambia nada: dice qué se sale de la guía
@@ -42,16 +41,7 @@ viejo regresa una frase de antes, `textos` la vuelve a corregir.
 
 ## Quien monte otra versión encima
 
-Quedarse con los archivos del sitio de la versión nueva donde choquen y volver a correr los pasos de arriba. Para comprobar
-que ninguna herramienta anterior regresa un texto viejo, se corren sus pasos en este orden y después otra vez los de aquí; la
-segunda vuelta no debe cambiar nada:
-
-pastel-gigante `quita` · surtido `reparto` y `paginas` · paquetes `integra.py lugares` · surtido `codice` y `dibujos` ·
-primera-pantalla `cabecera`, `moverse`, `portada` e `instante` · centro `mundo` y `economia` · tesoros `modulos` y `paginas` ·
-v265 `paisaje` · secretos `modulos` y `paginas` · avisos-y-errores `avisos` y `errores` · pieles `temas` · confianza `paginas`.
-
-**No correr** centro `conteos` (regresa el texto de la privacidad anterior a la 27.5), centro `reglamento` (repite una caja en
-ayuda.html) ni primera-pantalla `mudanza`. Venía así de antes.
+Quedarse con los archivos del sitio de la versión nueva donde choquen y volver a correr los pasos de arriba.
 
 Los textos de los juegos en 3D están en `../juegos3d/src`: después de cambiarlos hay que compilar con `../juegos3d/build.py`.
 

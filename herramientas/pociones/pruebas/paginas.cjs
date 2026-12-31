@@ -16,10 +16,10 @@ const conPociones = (laPartida, { SABE: sabe, ANTES: antes }) => {
     rep: 34, bienvenida: 1, aguas: {},
   };
 };
-const laPagina = (navegador, pantalla, direccion) => abre(navegador, direccion, pantalla, { modulo: direccion.split('.')[0], prepara: conPociones, dato: { SABE, ANTES } });
+const laPagina = (navegador, pantalla, direccion) => abre(navegador, direccion, pantalla, { modulo: new URLSearchParams(direccion.split('?')[1]).get('hoja'), prepara: conPociones, dato: { SABE, ANTES } });
 
 async function elPocionario(navegador, pantalla) {
-  const { pagina, errores, cierra } = await laPagina(navegador, pantalla, 'pocionario.html');
+  const { pagina, errores, cierra } = await laPagina(navegador, pantalla, 'album.html?hoja=pocionario');
   await sinDesborde(pagina, 'el Pocionario');
   assert.equal(await pagina.locator('.po-repisa').count(), 10);
   assert.equal(await pagina.locator('.po-lugar').count(), 50);
@@ -46,14 +46,14 @@ async function elPocionario(navegador, pantalla) {
 }
 
 async function elBotiquin(navegador, pantalla) {
-  const { pagina, errores, cierra } = await laPagina(navegador, pantalla, 'botiquin.html?ver=eclipse');
+  const { pagina, errores, cierra } = await laPagina(navegador, pantalla, 'pociones.html?hoja=botiquin&ver=eclipse');
   await sinDesborde(pagina, 'el Botiquín');
   assert.equal(await pagina.locator('.po-dosis-lista').count(), SABE.length);
   assert.ok(await pagina.locator('.po-dosis-lista.pedida[data-id="eclipse"]').isVisible());
   if (pantalla === 'celular') await botonesAlDedo(pagina, '#botiquin-dyn button', 'el Botiquín');
   const usa = (id) => pagina.locator(`.po-dosis-lista[data-id="${id}"] .po-usa`).click();
   const listo = async (selector) => {
-    await pagina.waitForURL(/aviso=|botiquin\.html/);
+    await pagina.waitForURL(/aviso=|hoja=botiquin/);
     await pagina.waitForSelector(selector, { timeout: 15000 });
   };
   const elige = (valor) => pagina.locator(`.ts-ventana[open] .po-fila[data-valor="${valor}"]`).click();
@@ -94,7 +94,7 @@ async function elBotiquin(navegador, pantalla) {
 }
 
 async function laConsulta(navegador, pantalla) {
-  const { pagina, errores, cierra } = await laPagina(navegador, pantalla, 'consulta.html');
+  const { pagina, errores, cierra } = await laPagina(navegador, pantalla, 'pociones.html?hoja=consulta');
   await sinDesborde(pagina, 'la Consulta');
   await captura(pagina, `consulta-1-${pantalla}`);
   assert.equal(await pagina.locator('.po-espera-turno li').count(), 3);

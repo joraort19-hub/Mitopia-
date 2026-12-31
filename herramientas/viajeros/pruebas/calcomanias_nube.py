@@ -37,10 +37,11 @@ async def recorrido(e: Escenario) -> None:
     await luna.pagina.evaluate(CONOCE, ['r-azulin'])
     await sol.pagina.evaluate(CONOCE, LAS_DE_SOL)
     e.nube.sql("update perfiles set creado = now() - interval '30 days', nivel = 9 returning nick")
+    e.nube.enciende_lo_social()
     e.como('Luna', 'select club_crear(1, 1, 1, 1, 1)')
     e.nube.sql("insert into club_miembros(jugador, club) select '%s', min(id) from clubes returning club" % e.id_de('Sol'))
 
-    await e.abre(sol, 'clubes.html', 6000)
+    await e.abre(sol, 'plaza.html?hoja=clubes', 6000)
     await abre_la_hoja(sol, '.chat-form')
     revisa('la hoja enseña las calcomanías ganadas', await sol.pagina.locator('.calco-hoja [data-calco]').count() == len(LAS_DE_SOL))
     await cabe(sol, 'celular, club')
@@ -55,11 +56,11 @@ async def recorrido(e: Escenario) -> None:
     await sol.pagina.wait_for_timeout(2500)
     await captura(sol, 'calcomanias-club-celular', entera=False)
 
-    await e.abre(luna, 'clubes.html', 6000)
+    await e.abre(luna, 'plaza.html?hoja=clubes', 6000)
     revisa('quien las recibe las ve', await luna.pagina.locator('.chat-m .calco').count() == 2, await luna.ve('.chat-lista'))
     await captura(luna, 'calcomanias-club-computadora', entera=False)
 
-    await e.abre(luna, 'jugadores.html?j=' + e.id_de('Sol'), 5000)
+    await e.abre(luna, 'plaza.html?hoja=jugadores&j=' + e.id_de('Sol'), 5000)
     await abre_la_hoja(luna, '.plz-form')
     await luna.pagina.click('.calco-hoja [data-calco="r-azulin"]')
     await luna.pagina.wait_for_selector('.jug-muro .calcos [src*="r-azulin"]', timeout=9000)

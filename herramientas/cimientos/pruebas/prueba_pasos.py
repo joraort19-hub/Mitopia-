@@ -3,37 +3,38 @@ import os
 import re
 import unittest
 
-from comun import catalogo, parches
+from comun import catalogo, hojas, parches
 from comun.sitio import Sitio
 
 from cambios import CARPETA, carta, dato, recurso
 
+_IR_A = re.compile(r'<nav class="ir-a.*?</nav>', re.S)
 SITIO = Sitio(os.path.dirname(os.path.dirname(CARPETA)))
 
 
 class LaCarta(unittest.TestCase):
-    def test_la_pagina_publicada_es_la_de_la_plantilla(self):
-        publicada = SITIO.lee(carta.PAGINA)
-        self.assertEqual(publicada, carta.la_carta(SITIO.lee(carta.MOLDE), dato('carta')['vigente_desde']))
+    def test_la_publicada_es_la_de_esta_carpeta(self):
+        """Todo menos el renglón «IR A»: en su lugar van las pestañas de Acerca de."""
+        publicada, propia = (_IR_A.sub('', texto) for texto in (hojas.vista(SITIO, carta.PAGINA).contenido, carta.la_carta(dato('carta')['vigente_desde'])))
+        self.assertTrue(publicada.endswith(propia.strip()))
         self.assertNotIn('{{', publicada)
 
     def test_en_acerca_no_se_repite(self):
-        acerca = SITIO.lee(carta.MOLDE)
+        acerca = SITIO.lee(carta.ACERCA)
         self.assertEqual(carta.en_acerca(acerca), acerca)
         self.assertEqual(acerca.count('id=carta'), 1)
 
     def test_el_resumen_dice_las_mismas_tres_promesas(self):
         promesas = re.findall(r'<li id="([\w-]+)">.*?<h2>(.*?)</h2>', recurso('carta.html'))
         self.assertEqual(len(promesas), 3)
-        self.assertEqual(re.findall(r'href="carta\.html#([\w-]+)">(.*?)\.</a>', recurso('acerca-carta.html')), promesas)
+        self.assertEqual(re.findall(r'href="acerca\.html\?hoja=carta#([\w-]+)">(.*?)\.</a>', recurso('acerca-carta.html')), promesas)
 
     def test_los_enlaces_llevan_a_algo_que_existe(self):
-        for direccion in set(re.findall(r'href="([\w-]+\.html)(?:#([\w-]+))?"', recurso('carta.html') + recurso('acerca-carta.html') + recurso('noticia.html'))):
-            pagina, ancla = direccion
+        for pagina, ancla in set(re.findall(r'href="([\w-]+\.html[^"#]*)(?:#([\w-]+))?"', recurso('carta.html') + recurso('acerca-carta.html') + recurso('noticia.html'))):
             with self.subTest(pagina=pagina, ancla=ancla):
-                self.assertTrue(SITIO.existe(pagina))
+                self.assertTrue(hojas.existe(SITIO, pagina))
                 if ancla:
-                    self.assertRegex(SITIO.lee(pagina), r'\bid="?%s\b' % ancla)
+                    self.assertRegex(hojas.vista(SITIO, pagina).contenido, r'\bid="?%s\b' % ancla)
 
     def test_se_llega_desde_el_pie_el_mapa_y_el_buscador(self):
         for archivo in (SITIO.unico('marco.*.js'), 'sitio.html'):

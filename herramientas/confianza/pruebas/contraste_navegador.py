@@ -15,8 +15,8 @@ from playwright.async_api import async_playwright
 
 from novedades_navegador import APARATOS, ORIGEN, fallos, revisa, sirve
 
-PAGINAS = ('index.html', 'privacidad.html', 'terminos.html', 'familias.html', 'novedades.html', 'noticias.html',
-           'heraldo-2026-12.html', 'entrar.html', 'ajustes.html', 'ayuda.html', 'reglamento.html')
+PAGINAS = ('index.html', 'privacidad.html', 'terminos.html', 'ayuda.html?hoja=familias', 'noticias.html?hoja=novedades', 'noticias.html',
+           'heraldo-2026-12.html', 'entrar.html', 'ajustes.html', 'ayuda.html', 'ayuda.html?hoja=reglamento')
 MODOS = {'de día': ['contraste'], 'de noche': ['contraste', 'noche']}
 
 LO_QUE_NO_SE_LEE = '''() => {

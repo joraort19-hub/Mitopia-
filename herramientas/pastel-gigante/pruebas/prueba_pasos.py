@@ -1,46 +1,19 @@
-"""El paso «quita» sobre textos de muestra, y lo que el sitio ya cambiado no puede volver a tener."""
+"""Lo que el sitio ya no puede volver a tener, y lo que tiene que conservar."""
 import os
 import re
 import unittest
 
-from comun import catalogo, parches
+from comun import catalogo, hojas, parches
 from comun.sitio import Sitio
 
-from cambios import CARPETA, quita
+from cambios import CARPETA
 
 SITIO = Sitio(os.path.dirname(os.path.dirname(CARPETA)))
 LO_MAS_CARO_QUE_DABA = 4000                            # el pastel daba al azar cualquier comida de hasta este precio
 PRECIO = 5                                             # lugar del precio en los datos de una comida
-OTROS_GIGANTES = ('omelette.html', 'gelatina.html', 'sopa.html', 'pan.html')
+OTROS_GIGANTES = ('omelette', 'gelatina', 'sopa', 'pan')
 # Páginas que cuentan lo que hubo: ahí el nombre se queda.
 HISTORIA = re.compile(r'^(heraldo-|noticias|novedades|index)')
-
-
-class Quita(unittest.TestCase):
-    PANADERIA = ('<h1>Pastel gigante</h1><p>Una rebanada gratis al día</p><nav><a aria-current="page">Pastel gigante</a></nav>'
-                 '<span class="frase">%s</span>%s<div id="surtido-dyn"></div>' % (quita.FRASE_DE_LA_REBANADA, quita.RECUADRO_DE_LA_REBANADA))
-    COMEDOR = '<a href="pan.html">Pan</a>%s…%s<a href="sopa.html">Sopa</a>' % quita.TARJETA_DEL_COMEDOR
-
-    def test_cada_cambio_se_puede_correr_dos_veces(self):
-        for archivo, cambia, texto in (('pastel.html', quita.cambia_la_panaderia, self.PANADERIA),
-                                       ('comedor.html', quita.cambia_el_comedor, self.COMEDOR),
-                                       ('marco.js', quita.cambia_el_menu, quita.EN_DIARIAS + quita.SUPERMERCADO)):
-            with self.subTest(archivo):
-                una_vez = cambia(texto)
-                self.assertNotEqual(una_vez, texto)
-                self.assertEqual(cambia(una_vez), una_vez)
-                self.assertNotIn('Pastel gigante', una_vez)
-
-    def test_en_la_panaderia_la_tira_usa_el_nombre_corto_y_el_titulo_el_completo(self):
-        self.assertEqual(quita.cambia_la_panaderia(self.PANADERIA),
-                         '<h1>Panadería de Pompón Dulce</h1><p>Todo recién salido del horno</p><nav><a aria-current="page">Panadería</a></nav>'
-                         '<span class="frase">Pasteles, galletas y pan: todo calientito.</span><div id="surtido-dyn"></div>')
-
-    def test_del_comedor_solo_sale_su_tarjeta(self):
-        self.assertEqual(quita.cambia_el_comedor(self.COMEDOR), '<a href="pan.html">Pan</a><a href="sopa.html">Sopa</a>')
-
-    def test_en_el_menu_la_panaderia_queda_junto_al_supermercado(self):
-        self.assertEqual(quita.cambia_el_menu(quita.EN_DIARIAS + quita.SUPERMERCADO), quita.SUPERMERCADO + quita.EN_TIENDAS)
 
 
 class EnElSitio(unittest.TestCase):
@@ -66,7 +39,7 @@ class EnElSitio(unittest.TestCase):
 
     def test_el_buscador_encuentra_la_panaderia_por_su_nombre(self):
         paginas = catalogo.lee(SITIO.lee(SITIO.unico('catalogo.*.js')))['pags']
-        self.assertEqual([titulo for archivo, titulo, *_ in paginas if archivo == 'pastel.html'], [quita.PANADERIA])
+        self.assertEqual([titulo for archivo, titulo, *_ in paginas if archivo == 'tiendas.html?hoja=pastel'], ['Panadería de Pompón Dulce'])
 
     def test_nada_pide_ya_la_rebanada(self):
         for archivo in ['portal.js', *SITIO.archivos('*.html')]:
@@ -74,11 +47,9 @@ class EnElSitio(unittest.TestCase):
                 self.assertNotRegex(SITIO.lee(archivo), r'accion=pastel\b|pastel-dyn|clasico\.pastel\b|M\.pastel=')
 
     def test_los_otros_platillos_gigantes_siguen_en_el_comedor(self):
-        comedor = SITIO.lee('comedor.html')
-        for pagina in OTROS_GIGANTES:
-            with self.subTest(pagina):
-                self.assertIn('href="%s"' % pagina, comedor)
-        self.assertNotIn('class="tarjeta" href="pastel.html"', comedor)
+        comedor = hojas.hojas_de(SITIO.lee('comedor.html'))
+        self.assertLessEqual(set(OTROS_GIGANTES), set(comedor))
+        self.assertNotIn('hoja=pastel', comedor['comedor'])
 
 
 if __name__ == '__main__':

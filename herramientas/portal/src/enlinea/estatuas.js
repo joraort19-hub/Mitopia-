@@ -19,7 +19,7 @@ function figuraDeEstatua(estatua, esMia) {
   const texto = /^[a-z0-9_-]{1,40}$/.test(pet.species || '') ? especieDeHoy(pet.species) : 'pelusi';
   const nom = laNube() ? laNube().texto(pet.name, 16) : String(pet.name || '').slice(0, 16);
   const tope = Math.max(0, Math.min(3, estatua.nivel_col | 0));
-  return `<a class="est241${esMia ? ' yo' : ''}" href="jugadores.html?j=${encodeURIComponent(estatua.id)}" aria-label="Estatua de ${escapa(nom || 'Mitpet')}, de ${escapa(estatua.nick)}. Abrir su perfil."><figure class="estatua240 t-${NIVELES_DE_ESTATUA[tope]}"><div class="est-fig"><img src="img/especies/${texto}.webp" alt="" width="120" height="120" loading="lazy" data-i="${escapa(estatua.id)}"></div><div class="est-base"></div><figcaption><b>${escapa(estatua.nick)}</b>${enSuCinta(estatua.titulo || `Coleccionista de ${NIVELES_DE_ESTATUA[tope]}`)}<small class="nota">${escapa(nom || '')}</small></figcaption></figure></a>`;
+  return `<a class="est241${esMia ? ' yo' : ''}" href="plaza.html?hoja=jugadores&j=${encodeURIComponent(estatua.id)}" aria-label="Estatua de ${escapa(nom || 'Mitpet')}, de ${escapa(estatua.nick)}. Abrir su perfil."><figure class="estatua240 t-${NIVELES_DE_ESTATUA[tope]}"><div class="est-fig"><img src="img/especies/${texto}.webp" alt="" width="120" height="120" loading="lazy" data-i="${escapa(estatua.id)}"></div><div class="est-base"></div><figcaption><b>${escapa(estatua.nick)}</b>${enSuCinta(estatua.titulo || `Coleccionista de ${NIVELES_DE_ESTATUA[tope]}`)}<small class="nota">${escapa(nom || '')}</small></figcaption></figure></a>`;
 }
 
 export function estatuasDeLaPlaza() {
@@ -42,7 +42,7 @@ export function estatuasDeLaPlaza() {
         }
         interior.insertAdjacentHTML(
           'afterend',
-          `${caja('Estatuas de la Plaza', 'trofeo', 'estatuas241') + (lista.length ? `<p class="mini">Cada estatua es de alguien que llegó al bronce de su <a href="coleccion.html">Gran Colección</a>. Toca una para ver su perfil.</p><div class="ests241">${lista.map(uno => figuraDeEstatua(uno, uno.id === ctx.yo.id)).join('')}</div>` : '<p class="nota">Todavía no hay estatuas. Llega al bronce de tu <a href="coleccion.html">Gran Colección</a> y la tuya será la primera.</p>')}</div></div>`,
+          `${caja('Estatuas de la Plaza', 'trofeo', 'estatuas241') + (lista.length ? `<p class="mini">Cada estatua es de alguien que llegó al bronce de su <a href="album.html">Gran Colección</a>. Toca una para ver su perfil.</p><div class="ests241">${lista.map(uno => figuraDeEstatua(uno, uno.id === ctx.yo.id)).join('')}</div>` : '<p class="nota">Todavía no hay estatuas. Llega al bronce de tu <a href="album.html">Gran Colección</a> y la tuya será la primera.</p>')}</div></div>`,
         );
         const retrato = laNube().retrato;
         if (retrato) {
@@ -119,13 +119,13 @@ export function ponLaEstatuaPublica() {
     return;
   }
   const mundo = elMundo();
-  const coleccionDyn = busca('#coleccion-dyn');
-  if (!coleccionDyn || !mundo.col[0]) {
+  const albumDyn = busca('#album-dyn');
+  if (!albumDyn || !mundo.col[0]) {
     return;
   }
   let cuenta = 0;
   function mira() {
-    const estatua = busca('.estatua240', coleccionDyn);
+    const estatua = busca('.estatua240', albumDyn);
     if (!estatua) {
       if (cuenta++ < 40) {
         setTimeout(mira, 250);
@@ -134,7 +134,7 @@ export function ponLaEstatuaPublica() {
     }
     const pMini = estatua.parentNode.querySelector('p.mini');
     if (pMini) {
-      pMini.innerHTML = `Tu Mitpet activo posa en la <a href="plaza.html">Plaza</a> y <b>todos los jugadores lo pueden ver</b>, con tu nombre y tu título. ${mundo.estatua === false ? 'Ahora está guardada. <a class="btn verde-b" href="coleccion.html?accion=estatua241&v=1">Volver a mostrarla</a>' : '<a class="btn" href="coleccion.html?accion=estatua241&v=0">Guardarla (que no salga)</a>'}`;
+      pMini.innerHTML = `Tu Mitpet activo posa en la <a href="plaza.html">Plaza</a> y <b>todos los jugadores lo pueden ver</b>, con tu nombre y tu título. ${mundo.estatua === false ? 'Ahora está guardada. <a class="btn verde-b" href="album.html?accion=estatua241&v=1">Volver a mostrarla</a>' : '<a class="btn" href="album.html?accion=estatua241&v=0">Guardarla (que no salga)</a>'}`;
     }
   }
   mira();

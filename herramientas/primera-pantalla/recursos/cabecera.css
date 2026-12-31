@@ -48,13 +48,6 @@
  html.menu-completo #abajo a[aria-current=page]:not([aria-expanded=true]){color:inherit}
  html.menu-completo #abajo a[aria-current=page]:not([aria-expanded=true]):before{content:none}
 
- /* El vendedor ambulante llega arriba de todo: en el celular ocupa la mitad de alto, con «Comprar» en el renglón
-    del reloj, para no empujar la página fuera de la primera pantalla. */
- #ambulante{align-items:flex-start;gap:8px;margin-bottom:10px;padding:6px 34px 6px 10px}
- #ambulante>:is(img,i,span):first-of-type{flex:none;width:40px;height:40px}
- #ambulante p{font-size:.84rem;line-height:1.35}
- #ambulante p small{display:block;line-height:36px}
- #ambulante>a.btn{position:absolute;right:8px;bottom:6px}
 }
 /* Quien prefiere menos movimiento no ve girar la flecha de cada sección. */
 .quieto .menu-seccion>summary:after{transition:none}

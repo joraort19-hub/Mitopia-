@@ -92,7 +92,7 @@ function loQueSeAnuncia() {
       corto: 'Empieza en',
       dice,
       hasta: cambia,
-      pagina: 'estadio.html',
+      pagina: 'copa.html?hoja=estadio',
       boton: 'Entrar al Estadio',
     };
   }
@@ -102,14 +102,14 @@ function loQueSeAnuncia() {
       titulo: 'La primera Copa ya es historia',
       corto: 'Mira quién ganó',
       dice,
-      pagina: 'campeones.html',
+      pagina: 'copa.html?hoja=campeones',
       boton: 'Ver el Muro de Campeones',
     };
   }
   if (vivo) {
     const dice = `Se juega ${losQueJuegan(vivo)} en la Mesa Raíz.`;
     const titulo = 'Duelo en vivo';
-    return { titulo, corto: titulo, dice, pagina: 'estelar.html', boton: 'Entrar a verlo', vivo: true };
+    return { titulo, corto: titulo, dice, pagina: 'copa.html?hoja=estelar', boton: 'Entrar a verlo', vivo: true };
   }
   const ultima = torneo === COPA.torneos[COPA.torneos.length - 1];
   const titulo = ultima ? 'La Copa cierra en' : 'La siguiente copa abre en';
@@ -126,14 +126,14 @@ const boton = ({ pagina, boton: texto, vivo }, clase) =>
 const INVITACION = `<details class="copa-invitacion"><summary>Leer la invitación de Don Sabio</summary><div><p>Hola:</p><p>Llevo el libro de los duelos desde que tengo memoria, y nunca habíamos hecho una Copa. Este año la raíz amaneció llena de hojas doradas y entendí que ya tocaba.</p><p>Trae lo que tengas en la mochila. Una escoba de paja le ha ganado a una corona; lo vi yo. En esta mesa cada tesoro cuenta.</p><p>Hay once asientos y diez rivales. No preguntes por el otro: ven a jugar.</p><p class="copa-firma">Don Sabio, juez de la Copa</p></div></details>`;
 
 const losDiez = () =>
-  `<ul class="copa-diez">${COPA.diez.map(({ clave }) => `<li><a href="los-diez.html#${clave}"><img src="img/personajes/r-${clave}-c.webp" width="52" height="52" alt="${nombre(clave)}" decoding="async"></a></li>`).join('')}</ul>`;
+  `<ul class="copa-diez">${COPA.diez.map(({ clave }) => `<li><a href="copa.html?hoja=los-diez#${clave}"><img src="img/personajes/r-${clave}-c.webp" width="52" height="52" alt="${nombre(clave)}" decoding="async"></a></li>`).join('')}</ul>`;
 
 const TAMANOS_DEL_CARTEL = '(max-width:700px) 124px, 236px'; /* los de copa/en-todas.css */
 const enAnchos = tipo => [480, 960].map(ancho => `img/duelo/cartel-${ancho}.${tipo} ${ancho}w`).join(', ');
 
 /* El cartel no trae letras: su listón de madera viene liso y aquí se escribe el nombre de la Copa. */
 const elCartel = () =>
-  `<a class="copa-cartel" href="estadio.html" aria-label="Cartel de la Copa: entrar al Estadio"><picture><source type="image/avif" srcset="${enAnchos('avif')}" sizes="${TAMANOS_DEL_CARTEL}"><img src="img/duelo/cartel-480.webp" srcset="${enAnchos('webp')}" sizes="${TAMANOS_DEL_CARTEL}" width="480" height="640" alt="" decoding="async"></picture><b aria-hidden="true">Copa del Gran Árbol</b></a>`;
+  `<a class="copa-cartel" href="copa.html?hoja=estadio" aria-label="Cartel de la Copa: entrar al Estadio"><picture><source type="image/avif" srcset="${enAnchos('avif')}" sizes="${TAMANOS_DEL_CARTEL}"><img src="img/duelo/cartel-480.webp" srcset="${enAnchos('webp')}" sizes="${TAMANOS_DEL_CARTEL}" width="480" height="640" alt="" decoding="async"></picture><b aria-hidden="true">Copa del Gran Árbol</b></a>`;
 
 /* El anuncio grande: en la portada y en la sala del Duelo (`donde`). */
 export function anuncioDeLaCopa(donde) {
@@ -141,7 +141,7 @@ export function anuncioDeLaCopa(donde) {
   const dicho = loQueSeAnuncia();
   /* La sala del Duelo ya trae el emblema en su cabecera: ahí va la copa que se juega. */
   const dibujo = donde === 'portada' ? 'img/duelo/emblema.webp' : (enQueVa().torneo || COPA.torneos[0]).trofeo.dibujo;
-  return `<section class="copa-anuncio" data-donde="${donde}" aria-label="Copa del Gran Árbol"><img class="copa-emblema" src="${dibujo}" width="120" height="120" alt=""><div><p class="copa-rotulo">Copa del Gran Árbol · 29, 30 y 31 de diciembre</p><h2>${dicho.vivo ? '<i class="copa-punto" aria-hidden="true"></i>' : ''}${dicho.titulo}</h2>${dicho.hasta ? relojDeLaCopa(dicho.hasta) : ''}<p>${dicho.dice}</p><p class="copa-botones">${boton(dicho, '')}${dicho.pagina === 'estadio.html' ? '' : ' <a class="btn gris" href="estadio.html">El Estadio</a>'}</p></div>${donde === 'portada' ? `${elCartel()}${losDiez()}${INVITACION}` : ''}</section>`;
+  return `<section class="copa-anuncio" data-donde="${donde}" aria-label="Copa del Gran Árbol"><img class="copa-emblema" src="${dibujo}" width="120" height="120" alt=""><div><p class="copa-rotulo">Copa del Gran Árbol · 29, 30 y 31 de diciembre</p><h2>${dicho.vivo ? '<i class="copa-punto" aria-hidden="true"></i>' : ''}${dicho.titulo}</h2>${dicho.hasta ? relojDeLaCopa(dicho.hasta) : ''}<p>${dicho.dice}</p><p class="copa-botones">${boton(dicho, '')}${dicho.pagina === 'copa.html?hoja=estadio' ? '' : ' <a class="btn gris" href="copa.html?hoja=estadio">El Estadio</a>'}</p></div>${donde === 'portada' ? `${elCartel()}${losDiez()}${INVITACION}` : ''}</section>`;
 }
 
 function ponEnLaPortada() {
@@ -190,7 +190,7 @@ export function tarjetaDelEstadio(mapa) {
     dibujo: '<img src="img/duelo/estadio-por-fuera.webp" width="400" height="361" alt="" decoding="async">',
     titulo: 'El Estadio de la Raíz',
     dice: 'Se levantó junto al río para la Copa del Gran Árbol.',
-    botones: [{ txt: 'Entrar al Estadio', cls: 'verde-b', href: 'estadio.html' }],
+    botones: [{ txt: 'Entrar al Estadio', cls: 'verde-b', href: 'copa.html?hoja=estadio' }],
   };
 }
 

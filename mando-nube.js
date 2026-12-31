@@ -30,7 +30,7 @@
   }
   function fecha(t) { return MITOPIA_VOZ.enTabla(t) || "—"; }
   function nombreObj(t, k) { var x = t === "acc" ? (D.acc || {})[k] : t === "pin" ? (D.pin || {})[k] : (D.com || {})[k]; return x ? x[0] : k; }
-  function nombreJuego(j) { var a = document.querySelector('a[href="juego-' + j + '.html"]'); return a ? a.textContent.trim() : j; }
+  function nombreJuego(j) { var a = document.querySelector('a[href="juego.html?hoja=' + j + '"]'); return a ? a.textContent.trim() : j; }
   function aviso(t, mal) { var a = document.getElementById("aviso"); if (!a) return; a.textContent = t; a.hidden = false; a.classList.toggle("mal", !!mal); }
   function rpc(n, args) {
     return C.rpc(n, args || {}).then(function (r) {
@@ -602,7 +602,7 @@
     var elegido = null, estado = h("p", { class: "mn-aviso-actual mn-tema-actual", text: "Revisando el tema actual…" });
     var rejilla = h("div", { class: "mn-temas", role: "radiogroup", "aria-label": "Tema" });
     TEMAS.forEach(function (x) {
-      var vista = x[0] === "clasico" ? h("span", { class: "mn-tema-vista clasica", "aria-hidden": "true" }) : x[0] === "auto" ? h("span", { class: "mn-tema-vista auto", "aria-hidden": "true", text: "🗓️" }) :
+      var vista = x[0] === "auto" ? h("span", { class: "mn-tema-vista auto", "aria-hidden": "true", text: "🗓️" }) :
         h("img", { class: "mn-tema-vista", src: "img/pieles/vista-" + x[0] + ".webp", srcset: "img/pieles/vista-" + x[0] + ".webp 480w, img/pieles/vista-" + x[0] + "-2x.webp 960w", sizes: "180px", width: "480", height: "270", alt: "", loading: "lazy" });
       var b = h("button", { type: "button", role: "radio", "aria-checked": "false", "data-tema": x[0], onclick: function () { elegido = x[0]; Array.prototype.forEach.call(rejilla.children, function (o) { o.setAttribute("aria-checked", o === b ? "true" : "false"); }); } }, [vista, h("b", { text: x[1] })]);
       rejilla.appendChild(b);

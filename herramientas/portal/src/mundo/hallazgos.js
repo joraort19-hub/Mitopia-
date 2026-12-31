@@ -34,7 +34,7 @@ export function paginaDelMapa(mapa) {
   }
 }
 
-function cuantosHallazgos() {
+export function cuantosHallazgos() {
   let cuenta = 0;
   for (const hallazgo in HALLAZGOS) {
     cuenta += HALLAZGOS[hallazgo].length;

@@ -1,16 +1,16 @@
 /* «Hoy en Mitopía», lo primero de la portada: lo que tu partida tiene para ti en este momento. */
 import { senalDeLaCopa } from '../copa/en-el-mundo.js';
 import { preferencias } from '../cuenta/preferencias.js';
-import { cuantoFaltaHoy, loMirado } from '../cuenta/progreso.js';
+import { loMirado } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { expresion, imagenDe, pintaLosRetratos, quejas } from '../mitpet/retrato.js';
-import { fiestasDeLaFecha } from '../mundo/fiestas.js';
+import { fiestaDeHoy } from '../mundo/fiestas.js';
+import { lasCincoDeHoy } from '../mundo/tu-dia.js';
 import { almacen } from '../nucleo/almacen.js';
 import { enUnRato } from '../nucleo/arranque.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { CUAL, PAGINA, TIERRAS } from '../nucleo/pagina.js';
 import { loQueTarda } from '../paginas/jardin-piezas.js';
-import { misionesDeHoy } from '../paginas/misiones.js';
 import { guardaLaPartida, mitpetActivo, partida } from '../partida/partida.js';
 import { yaSeEnfrioElCaldero } from '../pociones/en-el-mundo.js';
 
@@ -62,9 +62,8 @@ function hoyEnLista(cosas) {
      macetas      [cuándo madura | null, …]              las macetas del jardín
      caja         Mitopuntos en la caja de tu tienda
      caldero      ¿se acaba de enfriar tu caldero en la Botica?
-     misiones     [{ texto, icono, pagina, va, meta, premio, hecha }]
-     diarias      cuántas diarias faltan hoy
-     fiestas      [nombre de cada fiesta de hoy]
+     cinco        las cinco de hoy: [{ que, texto, detalle, icono, pagina, hecha }] (mundo/tu-dia.js)
+     fiesta       el nombre de la fiesta de hoy, si hay
      aventuras    { tierra: [estrellas de cada nivel] }
      ultimaAventura   la tierra de la última Aventura que abriste, o ""
      tierras      { tierra: nombre }
@@ -121,7 +120,7 @@ export function hoyTarjetas(partida, ahora) {
         'Ventas',
         'Tu tienda vendió',
         `${hoyMiles(partida.caja)} Mitopuntos te esperan en la caja.`,
-        'tienda-caja.html',
+        'tienda.html?hoja=caja',
       );
     }
     if (partida.caldero) {
@@ -166,37 +165,28 @@ export function hoyTarjetas(partida, ahora) {
     );
   }
 
-  /* Lo que te espera: la misión que sigue; sin misiones, las diarias; y si ya no queda nada, la fiesta o el descanso. */
+  /* Lo que te espera: la que sigue de las cinco de hoy; y si ya no queda ninguna, la fiesta o el descanso. */
   function espera() {
-    const mision = partida.misiones.filter(una => !una.hecha)[0];
-    if (mision) {
+    const sigue = partida.cinco.filter(una => !una.hecha)[0];
+    if (sigue) {
+      const llevas = partida.cinco.filter(una => una.hecha).length;
       return tarjeta(
         'espera',
-        mision.icono,
-        'Misión de hoy',
-        mision.texto,
-        `Vas ${mision.va} de ${mision.meta} · premio ${hoyMiles(mision.premio)} MP`,
-        mision.pagina,
+        sigue.icono,
+        `Tu día: ${llevas} de ${partida.cinco.length}`,
+        sigue.texto,
+        sigue.detalle,
+        sigue.pagina,
       );
     }
-    if (partida.diarias > 0) {
-      return tarjeta(
-        'espera',
-        'calendario',
-        'Para hoy',
-        partida.diarias === 1 ? 'Te queda 1 diaria' : `Te quedan ${partida.diarias} diarias`,
-        'Regalo, ruedas y platillos: pasa antes de que acabe el día.',
-        'diarias.html',
-      );
-    }
-    if (partida.fiestas.length) {
+    if (partida.fiesta) {
       return tarjeta(
         'espera',
         'regalo',
         'Fiesta de hoy',
-        partida.fiestas[0],
-        'Mitopía está de fiesta: mira qué hay.',
-        'noticias.html#fiestas',
+        partida.fiesta,
+        'Mitopía está de fiesta: recibe tu regalo.',
+        'mundo.html',
       );
     }
     return tarjeta(
@@ -204,8 +194,8 @@ export function hoyTarjetas(partida, ahora) {
       'estrella',
       'Para mañana',
       '¡Día completo!',
-      'Cumpliste tus misiones y tus diarias. Mañana hay nuevas.',
-      'misiones.html',
+      'Ya hiciste las cinco cosas de hoy. Mañana hay otras.',
+      'diarias.html',
     );
   }
 
@@ -236,7 +226,7 @@ export function hoyTarjetas(partida, ahora) {
         'Tu Aventura',
         `Aventura ${hoyDe(nombreDe(tierra))}`,
         `${sinJugar < 0 ? `Te faltan ${todas - estrellas(tierra)} estrellas para completarla` : `Sigue el nivel ${sinJugar + 1}`} · llevas ${estrellas(tierra)} de ${todas} ★`,
-        `aventura-${tierra}.html`,
+        `aventura.html?hoja=${tierra}`,
       );
     }
     if (empezadas.length && empezadas.length === Object.keys(partida.tierras).length) {
@@ -259,7 +249,7 @@ export function hoyTarjetas(partida, ahora) {
         ? `Te espera la Aventura ${hoyDe(nombreDe(primera))}`
         : 'Tu Aventura empieza en el Centro de Mitopía',
       `${TARJETAS_DE_HOY.NIVELES_POR_AVENTURA} niveles y un duelo con su guardián.`,
-      `aventura-${primera}.html`,
+      `aventura.html?hoja=${primera}`,
     );
   }
   return {
@@ -339,15 +329,11 @@ export function hoyEnMitopia() {
     return nombres;
   }
 
+  const nombreDeLaFiesta = () => fiestaDeHoy()?.nombre || '';
+
   /* Lo que la portada sabe de tu partida (ver hoyTarjetas). */
   function leeLaPartida(ahora) {
     const expediciones = partida.clasico.m237 || {};
-    let misiones = [];
-    try {
-      misiones = misionesDeHoy();
-    } catch (error) {
-      console.error(error);
-    }
     return {
       viajes: partida.pets
         .filter(criatura => criatura.exp && criatura.exp.fin > ahora)
@@ -365,9 +351,8 @@ export function hoyEnMitopia() {
       macetas: (partida.clasico.jardin || []).map(maceta => (maceta ? maceta.t + loQueTarda() : null)),
       caja: partida.tienda ? partida.tienda.caja | 0 : 0,
       caldero: yaSeEnfrioElCaldero(ahora),
-      misiones: misiones,
-      diarias: Math.max(0, cuantoFaltaHoy() - misiones.filter(una => !una.hecha).length),
-      fiestas: fiestasDeLaFecha().map(fiesta => fiesta[1]),
+      cinco: lasCincoDeHoy(),
+      fiesta: nombreDeLaFiesta(),
       aventuras: partida.clasico.aventuras || {},
       ultimaAventura: loMirado(partida).aventura || '',
       tierras: tierras(),
@@ -379,10 +364,10 @@ export function hoyEnMitopia() {
   }
 
   /* El encabezado del recuadro: «Hoy en Mitopía», la Copa mientras se anuncia, la fecha y, si hay, la fiesta del día. */
-  function escribeElEncabezado(fiestas) {
+  function escribeElEncabezado(fiesta) {
     const hoy = new Date();
     const fecha = `${DIAS[hoy.getDay()]} ${hoy.getDate()} de ${MESES[hoy.getMonth()]}`;
-    return `<div class="hoy-cab"><p class="hoy-rotulo"><b>Hoy en Mitopía</b>${senalDeLaCopa()}<span>${fecha}</span>${fiestas.length ? `<a href="noticias.html#fiestas">${escapa(fiestas[0])}</a>` : ''}</p></div>`;
+    return `<div class="hoy-cab"><p class="hoy-rotulo"><b>Hoy en Mitopía</b>${senalDeLaCopa()}<span>${fecha}</span>${fiesta ? `<a href="mundo.html">${escapa(fiesta)}</a>` : ''}</p></div>`;
   }
 
   /* Tu Mitpet en grande y cómo está. Si anda de expedición, su retrato sale desvanecido. */
@@ -414,11 +399,11 @@ export function hoyEnMitopia() {
     let laPartida;
     let tarjetas;
     if (!partida.pets.length) {
-      caja.innerHTML = escribeElEncabezado(fiestasDeLaFecha().map(fiesta => fiesta[1])) + escribeLaInvitacion();
+      caja.innerHTML = escribeElEncabezado(nombreDeLaFiesta()) + escribeLaInvitacion();
     } else {
       laPartida = leeLaPartida(ahora);
       tarjetas = hoyTarjetas(laPartida, ahora);
-      caja.innerHTML = `${escribeElEncabezado(laPartida.fiestas) + escribeLaEscena(laPartida, ahora)}<div class="hoy-tarjetas">${escribeLaTarjeta(tarjetas.volvio)}${escribeLaTarjeta(tarjetas.espera)}${escribeLaTarjeta(tarjetas.sigue)}</div>`;
+      caja.innerHTML = `${escribeElEncabezado(laPartida.fiesta) + escribeLaEscena(laPartida, ahora)}<div class="hoy-tarjetas">${escribeLaTarjeta(tarjetas.volvio)}${escribeLaTarjeta(tarjetas.espera)}${escribeLaTarjeta(tarjetas.sigue)}</div>`;
     }
     caja.setAttribute('aria-labelledby', 'hoy-titulo');
     caja.hidden = false;
@@ -593,7 +578,7 @@ export function avisosDeHoy(portada) {
   function pintaLosAjustes(recuadro) {
     const si = encendidos();
     if (!sePuede()) {
-      recuadro.innerHTML = `<legend>Avisos de la app</legend><p>Mitopía puede avisarte ${QUE_AVISA}. Por ahora solo funciona en la app instalada en un celular Android. <a href="instalar.html">Cómo instalar Mitopía</a>.</p>`;
+      recuadro.innerHTML = `<legend>Avisos de la app</legend><p>Mitopía puede avisarte ${QUE_AVISA}. Por ahora solo funciona en la app instalada en un celular Android. <a href="ajustes.html?hoja=instalar">Cómo instalar Mitopía</a>.</p>`;
       return;
     }
     recuadro.innerHTML = `<legend>Avisos de la app</legend><p>Ahora están <b>${si ? 'encendidos' : 'apagados'}</b>. ${si ? 'Te avisamos ' : 'Si los enciendes, te avisamos '}${QUE_AVISA}. Llegan cuando tu celular revisa, no al minuto.</p><button type="button" class="${si ? 'gris' : 'verde-b'}">${si ? 'Apagar avisos' : 'Encender avisos'}</button><p class="nota" role="status"></p>`;

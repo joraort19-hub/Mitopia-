@@ -5,6 +5,7 @@ html.contraste :is(.btn,button):is(.azul,.verde-b,.naranja,.rosa){background:#0b
 html.contraste .noticia-cab :is(small,b,time){color:#fff}
 html.contraste.noche body{color:#fff}
 html.contraste.noche :is(.nota,small){color:#eee}
+html.contraste.noche :is(.copa-reloj,.tz-nudos) small{color:#222}      /* van sobre papel claro también de noche */
 html.contraste.noche :is(.btn,button){border-color:#fff}
 html.contraste.noche .elige-piel{color:#fff}
 html.contraste.noche .salto{background:#000;color:#fff}

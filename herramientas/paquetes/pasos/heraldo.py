@@ -1,8 +1,8 @@
 """El Heraldo ordenado: las noticias repartidas por meses y las novedades de cada versión en una lista.
 
- · ``noticias.html`` enseña solo las noticias más nuevas y lleva a cada mes.
+ · ``noticias.html`` enseña en su primera hoja solo las noticias más nuevas, y lleva a cada mes. La otra, «Qué hay de nuevo»,
+   dice qué trajo cada versión, en un renglón, con enlace a su noticia.
  · ``heraldo-AAAA-MM.html`` guarda las de un mes, por día y plegadas: es el archivo, y nada se borra de ahí.
- · ``novedades.html`` dice qué trajo cada versión, en un renglón, con enlace a su noticia.
 
 ``al_dia`` deja las tres al corriente a partir de lo que haya en el sitio, y dice las fechas como en todo Mitopía
 («27 de diciembre, 2:55 p. m.»). La corre el cierre de cada versión, después de
@@ -16,13 +16,15 @@ import itertools
 import re
 from typing import NamedTuple
 
-from comun import datos, fechas, parches
+from comun import datos, fechas, hojas, parches
 from comun.sitio import Sitio
 from pasos import paginas
 
-NOTICIAS, NOVEDADES, PORTADA = 'noticias.html', 'novedades.html', 'index.html'
+NOTICIAS, PORTADA = 'noticias.html', 'index.html'
+LO_MAS_NUEVO, LAS_NOVEDADES = 'noticias', 'novedades'    # las dos hojas de noticias.html
+NOVEDADES = hojas.direccion(NOTICIAS, LAS_NOVEDADES, es_la_portada=False)
 MESES = 'heraldo-*.html'
-AL_MANIFIESTO = (NOVEDADES, MESES)
+AL_MANIFIESTO = (MESES,)
 EN_NOTICIAS = 6                                     # las que se leen completas en noticias.html
 PRIMERA_CON_NOTICIA = (22, 1)                       # desde esta versión, cada una tiene su noticia
 ETAPAS_JUNTAS = 17                                  # hasta esta, las versiones van juntas en un solo grupo
@@ -48,6 +50,7 @@ _ETIQUETA = re.compile(r'<[^>]+>')
 
 _ABRE_LOS_MESES, _CIERRA_LOS_MESES = '<!--heraldo-por-meses-->', '<!--/heraldo-por-meses-->'
 _LAS_FIESTAS = '<div class="caja" id=fiestas>'
+_ABRE_LAS_VERSIONES = '<section class="de-hoy"'
 
 
 class Noticia(NamedTuple):
@@ -77,7 +80,7 @@ class Noticia(NamedTuple):
 
 
 class Entrega(NamedTuple):
-    """Un renglón de novedades.html. Las que tienen noticia llevan resumen y enlace; las anteriores, su lista de cambios."""
+    """Un renglón de «Qué hay de nuevo». Las que tienen noticia llevan resumen y enlace; las anteriores, su lista de cambios."""
     version: tuple[int, int]
     titulo: str
     resumen: str = ''
@@ -151,7 +154,7 @@ def _los_dias(noticias: list[Noticia]) -> str:
 
 
 def pagina_del_mes(molde: str, mes: str, noticias: list[Noticia], meses: list[str]) -> str:
-    """La página de un mes, con noticias.html de molde."""
+    """La página de un mes, con las noticias más nuevas de molde."""
     titulo = 'El Heraldo · ' + nombre_del_mes(mes)
     cuantas = _cuantas(len(noticias), 'noticia', 'noticias')
     enlaces = ''.join('<a href="%s"%s>%s</a>' % (archivo_del_mes(uno), ' aria-current="page"' if uno == mes else '', nombre_del_mes(uno))
@@ -160,12 +163,8 @@ def pagina_del_mes(molde: str, mes: str, noticias: list[Noticia], meses: list[st
                                                          dias=_los_dias(noticias))
     pagina = paginas.con_titulo(molde, titulo, '%s de Mitopía, día por día' % cuantas.capitalize())
     pagina = paginas.con_identidad(pagina, 'heraldo', mes)
-    return _sin_participar(paginas.con_contenido(pagina, contenido))
-
-
-def _sin_participar(pagina: str) -> str:
-    """Sin el guion de la encuesta, el buzón y las noticias de JROV, que solo van en noticias.html."""
-    return parches.quita(pagina, '<script src="heraldo.js"></script>\n')
+    # La encuesta, el buzón y las noticias de JROV solo van en noticias.html.
+    return parches.quita(paginas.con_contenido(pagina, contenido), '<script src="heraldo.js"></script>\n')
 
 
 # ---------- noticias.html ----------
@@ -189,7 +188,7 @@ def con_las_mas_nuevas(pagina: str, nuevas: set[str], por_mes: dict[str, list[No
     return parches.reemplaza(pagina, _LAS_FIESTAS, _caja_de_los_meses(por_mes) + _LAS_FIESTAS)
 
 
-# ---------- novedades.html ----------
+# ---------- «Qué hay de nuevo» ----------
 def las_entregas(noticias: list[Noticia]) -> list[Entrega]:
     """Todas las versiones, de la más nueva a la primera."""
     escritas = datos.lee('novedades')
@@ -230,25 +229,32 @@ def _las_etapas(entregas: list[Entrega]) -> str:
     return '\n'.join(grupos)
 
 
-def pagina_de_novedades(molde: str, entregas: list[Entrega]) -> str:
-    """novedades.html, con noticias.html de molde."""
+def con_las_entregas(hoja: str, entregas: list[Entrega]) -> str:
+    """«Qué hay de nuevo» con esas versiones. Lo de arriba (el título y las pestañas) se queda como está."""
+    arriba, abre, _ = hoja.partition(_ABRE_LAS_VERSIONES)
+    if not abre:
+        raise parches.ParcheNoAplica('«Qué hay de nuevo» no tiene dónde poner las versiones')
     ultima = entregas[0]
-    contenido = datos.recurso('novedades.html').format(version=ultima.numero, titulo=ultima.titulo, resumen=ultima.resumen,
-                                                       enlace=ultima.enlace, epocas=_las_etapas(entregas))
-    pagina = paginas.con_titulo(molde, 'Qué hay de nuevo', 'Lo que trajo cada versión de Mitopía, en un renglón')
-    pagina = paginas.con_identidad(pagina, 'novedades', '')
-    return _sin_participar(paginas.con_contenido(pagina, contenido))
+    return arriba + datos.recurso('novedades.html').format(version=ultima.numero, titulo=ultima.titulo, resumen=ultima.resumen,
+                                                           enlace=ultima.enlace, epocas=_las_etapas(entregas))
+
+
+# ---------- lo que corre el cierre ----------
+def lo_tiene(sitio: Sitio) -> bool:
+    """Si el sitio ya tiene El Heraldo por meses."""
+    return sitio.existe(NOTICIAS) and hojas.tiene_hojas(sitio.lee(NOTICIAS))
 
 
 def al_dia(sitio: Sitio) -> int:
-    """Reparte las noticias en sus meses y rehace novedades.html. Devuelve cuántas noticias hay en total."""
+    """Reparte las noticias en sus meses y rehace «Qué hay de nuevo». Devuelve cuántas noticias hay en total."""
     for pagina in filter(sitio.existe, (NOTICIAS, PORTADA)):
         sitio.cambia(pagina, con_las_fechas_dichas)
     noticias = todas(sitio)
     por_mes = {mes: list(del_mes) for mes, del_mes in itertools.groupby(noticias, key=lambda noticia: noticia.mes)}
     sitio.cambia(NOTICIAS, lambda pagina: con_las_mas_nuevas(pagina, {una.id for una in noticias[:EN_NOTICIAS]}, por_mes))
-    molde = sitio.lee(NOTICIAS)
+    sitio.cambia(NOTICIAS, lambda pagina: hojas.cambia_la_hoja(
+        pagina, LAS_NOVEDADES, lambda hoja: con_las_entregas(hoja, las_entregas(noticias))))
+    molde = hojas.sola(sitio.lee(NOTICIAS), LO_MAS_NUEVO)
     for mes, del_mes in por_mes.items():
         sitio.escribe(archivo_del_mes(mes), pagina_del_mes(molde, mes, del_mes, list(por_mes)))
-    sitio.escribe(NOVEDADES, pagina_de_novedades(molde, las_entregas(noticias)))
     return len(noticias)

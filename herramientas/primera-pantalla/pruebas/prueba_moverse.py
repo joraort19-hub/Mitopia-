@@ -12,6 +12,7 @@ from cambios.moverse import Enlace, Lugar
 PAGINA = ('<main><nav class="ir-a" aria-label="Ir a"><span>IR A:</span><a href="criaturas.html">Mis criaturas</a>'
           '<a href="jardin.html" aria-current="page">Jardín</a><a class="cel" href="aventura-isla.html">★ Aventura</a></nav>'
           '<h1>Jardín</h1></main>')
+SOLA = '<title>Jardín · Mitopía</title><body data-pagina="jardin">' + PAGINA.replace('<main>', '<main id="contenido" tabindex="-1">')
 ESENCIALES = [Enlace('criaturas.html', 'Mis criaturas'), Enlace('mochila.html', 'Mochila')]
 
 TIERRA = ('<h1>Aldea Aurora</h1><p class="aventura-de-la-tierra"><a class="btn" href="aventura-aurora.html">Aventura</a></p>'
@@ -124,7 +125,7 @@ class LaTablaDeTiras(unittest.TestCase):
         self.addCleanup(self.carpeta.cleanup)
         self.sitio = Sitio(self.carpeta.name)
         for pagina in ('a.html', 'b.html', 'c.html', 'ciudad-aurora.html'):
-            self.sitio.escribe(pagina, PAGINA)
+            self.sitio.escribe(pagina, SOLA)
 
     def tabla(self, **cambios):
         tabla = {'maximo_de_destinos': 2,

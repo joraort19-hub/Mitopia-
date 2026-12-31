@@ -1,7 +1,5 @@
 /* Mitopía · estilos de páginas concretas (pasaporte, álbum, jardín, cocina, foto, piñata, cielo, enciclopedia, guía, criatura, récords, banco) */
 
-.casita{max-width:520px;margin:0 auto 16px;padding:0 16px 16px;background:#c0392b;border:4px solid #7a1f14;border-top:0;position:relative;margin-top:96px}
-.casita:before{content:"";position:absolute;left:-28px;right:-28px;top:-92px;height:92px;background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 3px 0 #a9d8ff)}
 /* --- 17, 19, 34 · pasaporte, vitrina y medallas --- */
 .pasaporte{background:#fbf3e3;border:3px solid #7a4a1e;border-radius:8px 16px 16px 8px;padding:16px;box-shadow:inset 12px 0 0 #7a4a1e22,var(--sombra-b)}
 .pas-cab{display:flex;align-items:center;gap:12px;font:600 1.15rem var(--red);border-bottom:2px dashed #7a4a1e55;padding-bottom:8px}.pas-cab .ic{width:40px;height:40px}
@@ -54,8 +52,6 @@ a.sello small{font:600 .72rem var(--sans);display:block;margin-top:4px;color:#5a
 body[data-pagina=guia] main ol{list-style:none;padding:0;margin:0}body[data-pagina=guia] main ol>li{display:block;position:relative;min-height:72px;margin:0 0 12px;padding:8px 12px 8px 92px;background:#fffaf0;border:2px solid var(--borde2);border-radius:16px 12px 16px 12px;box-shadow:var(--sombra)}.vin{position:absolute;left:8px;top:4px;width:72px;height:64px}.vin .paso-n{position:absolute;right:0;bottom:0}.paso-n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--titulo);font:700 .95rem var(--red);border:2px solid #3b2416}
 
 /* --- séptima capa --- */
-.casita .fachada{display:block;width:64px;height:56px;background:linear-gradient(#0000 0 22px,#ffe8cc 22px),linear-gradient(90deg,#0000 0 26px,#8a5528 26px 38px,#0000 38px) 0 30px/100% 100% no-repeat;border-bottom:4px solid #7a4a1e;position:relative}
-.casita .fachada:before{content:"";position:absolute;left:-6px;top:-6px;border:38px solid #0000;border-top:0;border-bottom:30px solid #e8590c}
 .buzon{margin:0;padding-left:20px;font-family:var(--comic)}.buzon li{margin:0 0 4px}
 .pinata-zona.act-faroles #pinata:after{border-radius:40% 40% 46% 46%;background:radial-gradient(circle at 50% 55%,#fff6c9,#ffb84d 62%,#e8590c);box-shadow:0 0 30px 10px #ffcf7066}.pinata-zona.act-faroles #pinata i{display:none}
 .pinata-zona.act-huevos #pinata:after{border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:repeating-linear-gradient(#ffd6e0 0 12px,#fff 12px 16px,#a5d8ff 16px 28px,#fff 28px 32px)}.pinata-zona.act-huevos #pinata i{display:none}.pinata-zona.act-huevos #pinata:before{display:none}

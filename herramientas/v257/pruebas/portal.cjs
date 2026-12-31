@@ -8,7 +8,7 @@ const { ORIGEN, abreNavegador, abrePagina, esperaElJuego, cuentaDePrueba, aparta
 
 const JUEGO = 'trineo';
 // Lo que el portal le pasa al juego (?j3d=…): sin cuenta atrás, sin sonido, por WebGL2 y con partidas de 5 segundos.
-const PAGINA_DEL_JUEGO = `juego-${JUEGO}.html?j3d=${encodeURIComponent('rapido&mudo&gl&dur=5')}`;
+const PAGINA_DEL_JUEGO = `juego.html?hoja=${JUEGO}&j3d=${encodeURIComponent('rapido&mudo&gl&dur=5')}`;
 const ESPERA_DEL_FIN = 120000;
 
 const fallas = [];
@@ -53,9 +53,9 @@ async function deVisita(navegador) {
   revisa(juego.errores.length === 0, 'juego de visita sin errores: ' + juego.errores.join(' | '));
   await juego.cierra();
 
-  const tablero = await abrePagina(navegador, 'juego-tablero.html');
+  const tablero = await abrePagina(navegador, 'juego.html?hoja=tablero');
   await tablero.pagina.waitForSelector('.invita-visita');
-  await Promise.all([tablero.pagina.waitForURL('**/entrar.html?volver=juego-tablero.html'), tablero.pagina.click('#jugar')]);
+  await Promise.all([tablero.pagina.waitForURL('**/entrar.html?volver=juego.html%3Fhoja%3Dtablero'), tablero.pagina.click('#jugar')]);
   await tablero.cierra();
 }
 

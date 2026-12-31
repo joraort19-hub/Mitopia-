@@ -262,8 +262,6 @@ body{color:var(--texto)}
 .logo-svg{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 0 #0000001f)}
 .logo small{font:600 var(--t2)/1.4 var(--comic);margin:-8px auto 0;transform:rotate(-3deg)}
 .logo:hover .logo-svg{transform:scale(1.03)}
-.fiesta-hoy{position:absolute;left:50%;transform:translateX(-50%);bottom:40px;z-index:5;font:600 var(--t1) var(--red);background:#fff;color:var(--titulo);border:2px solid var(--borde);border-radius:16px;padding:0 12px;white-space:nowrap}
-.guirnalda{position:absolute;left:0;right:0;top:0;height:28px;z-index:3;pointer-events:none;background:var(--g1) 0 0/48px 28px repeat-x;-webkit-mask:linear-gradient(#000,#000);opacity:.95}
 /* listón de menús: tela con costura */
 .tira{background:repeating-linear-gradient(45deg,#ffffff00 0 6px,#00000008 6px 8px),#fffffff2;outline:2px dashed var(--borde2);outline-offset:-7px}
 .tira>div>button{display:flex;align-items:center;gap:4px}
@@ -389,7 +387,6 @@ img[data-criatura]:not([data-listo2]){background:radial-gradient(closest-side,#f
 .mapa .clima{position:absolute;inset:0;pointer-events:none;overflow:hidden}.clima i{position:absolute;top:-8%;width:8px;height:8px;border-radius:50%;background:var(--pc,#fff);opacity:.85;animation:cae var(--d,6s) linear infinite;animation-delay:var(--r,0s)}
 @keyframes cae{to{transform:translate(var(--vx,24px),480px) rotate(360deg)}}
 .clima.sube i{top:auto;bottom:-6%;animation-name:sube}@keyframes sube{to{transform:translate(var(--vx,12px),-460px)}}
-.mapa .fest{position:absolute;left:0;right:0;top:0;height:32px;background:var(--g1) 0 0/48px 28px repeat-x;pointer-events:none}
 /* guía de estilo y página perdida */
 .muestra{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.muestra div{border-radius:8px;padding:24px 4px 4px;font:var(--t1) var(--sans);text-align:center;border:1px solid #0002;color:#fff;text-shadow:0 1px 0 #0006}
 /* ---------- modo noche (paleta propia de cada tema) ---------- */
@@ -408,7 +405,7 @@ html.noche .mordida{background:var(--tinte1)}html.noche .interior{--pared:#2a245
 @media print{#sitio{border:0;box-shadow:none;max-width:none}.jugador,.ir-a,.tira,.busca,.sup,.esq,.btn,button,.volver{display:none!important}body{background:#fff!important}main{background:#fff!important;padding:0}
  table.tabla tr{break-inside:avoid;display:inline-block;width:48%;vertical-align:top;border:2px dashed #999;border-radius:12px;margin:1%}table.tabla td{background:#fff!important;display:block;border:0}.modelo img,.modelo .rot{min-width:0}.titulo-pag h1:after{content:" · Álbum de Mitopía"}}
 @media (max-width:820px){.estandarte{border-radius:0}.logo{width:190px;left:8px;top:36px;transform:none}.cr.c3{left:auto}#sitio>.esq{display:none}.interior{min-height:0}.boveda{right:8px;width:80px;height:80px}.pila{left:8px;width:56px}
- .libro-abierto{columns:1}.mesa-gigante{height:220px}.fiesta-hoy{bottom:48px}.int-boutique:before,.int-boutique:after{width:32px}.podio div{width:96px}}
+ .libro-abierto{columns:1}.mesa-gigante{height:220px}.int-boutique:before,.int-boutique:after{width:32px}.podio div{width:96px}}
 /* ---------- añadidos v19: pie con criaturas dormidas, tarjetas ligeras, sueño ---------- */
 .duermen{display:flex;justify-content:center;gap:24px;margin:-48px 0 0;pointer-events:none}.duermen .mo{filter:drop-shadow(0 3px 0 #0002)}
 .tarjetas>.tarjeta{content-visibility:auto;contain-intrinsic-size:auto 176px}
@@ -417,7 +414,7 @@ details.modelo summary{cursor:pointer;font:600 var(--t2) var(--red);color:var(--
 .retrato-vivo{position:relative;display:inline-block}.retrato-vivo .parpadeo{position:absolute;inset:0;opacity:0;animation:parpadea 5s steps(1) infinite}
 @keyframes parpadea{0%,94%{opacity:0}95%,98%{opacity:1}}
 .pags{flex-wrap:wrap;max-width:100%}
-@media (max-width:820px){.casita:before{left:-4px;right:-4px}.casita{margin-left:4px;margin-right:4px}.pags{justify-content:center}}
+@media (max-width:820px){.pags{justify-content:center}}
 html.noche .ir-a a{color:#3b2416}html.noche .sup a{color:#fff}html.noche .logo-svg{filter:drop-shadow(0 3px 0 #0006)}
 /* v19.1 · bebés asomándose en las cunas del Refugio */
 .bb{display:block;width:96px;aspect-ratio:1;margin:0 auto;background:var(--hoja) 0 0/300% 100% no-repeat;transition:transform .2s}
@@ -593,12 +590,10 @@ body[data-pagina=juegos] .tarjeta{border-top:10px solid #3b2416;border-radius:16
 body[data-pagina=juegos] .tarjeta:after{content:"";position:absolute;top:-8px;left:50%;width:36px;height:6px;margin-left:-20px;border-radius:3px;background:repeating-linear-gradient(90deg,#ff6b6b 0 8px,#ffd43b 8px 16px,#69db7c 16px 24px,#4dabf7 24px 36px)}
 @keyframes luces{50%{filter:hue-rotate(90deg)}}html:not(.quieto) body[data-pagina=juegos] .tarjeta:hover:after{animation:luces .5s steps(2) infinite}
 
-/* --- cuarta capa: encargo, ambulante, recorrido, cielo, gráfica, trucos, secreto, cuento --- */
+/* --- cuarta capa: encargo, recorrido, cielo, gráfica, trucos, secreto, cuento --- */
 .encargo{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:8px 12px;background:#fff8e6;border:2px dashed #c9a227;border-radius:12px}.encargo p{flex:1;margin:0;font-family:var(--comic)}.encargo.hecho{opacity:.75}
-html.noche .encargo,html.noche #ambulante,html.noche .rec-caja{background:#2c2850;color:#efeaff}
-#ambulante{position:relative;display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:8px 36px 8px 12px;background:#fff3bf;border:3px solid #3b2416;border-radius:12px 16px 12px 16px;box-shadow:var(--sombra-b)}
-#ambulante p{flex:1;margin:0;font-size:.95rem}#ambulante>button{position:absolute;right:4px;top:4px;min-width:28px;min-height:28px;padding:0;border-radius:50%}
-@keyframes llega{from{transform:translateX(-24px);opacity:0}}html:not(.quieto) #ambulante{animation:llega .4s both}
+html.noche .encargo,html.noche .rec-caja{background:#2c2850;color:#efeaff}
+@keyframes llega{from{transform:translateX(-24px);opacity:0}}
 #recorrido{margin:0 0 16px}.rec-caja{display:flex;gap:16px;align-items:center;background:#e7f5ff;border:3px solid #1c7ed6;border-radius:16px;padding:12px 16px;box-shadow:var(--sombra-b)}
 .rec-caja h3{margin:0 0 4px;font:700 1.15rem var(--red)}.rec-caja h3 .ic{width:20px;height:20px;vertical-align:-3px}.rec-caja p{margin:0 0 8px}
 .rec-pasos i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#a5d8ff;margin-right:8px}.rec-pasos i.aqui{background:#1c7ed6;transform:scale(1.3)}
@@ -670,8 +665,6 @@ html.quieto .come .ico{animation:none;opacity:0}html.quieto .come .migas-c{anima
 #cuento li.abierto{display:flow-root}#cuento li.abierto img{float:left;margin:0 12px 4px 0;border:3px solid #fff;outline:2px solid #3b2416;border-radius:4px;transform:rotate(-2deg);box-shadow:var(--sombra)}
 .conviven .juntas{display:inline-flex;vertical-align:middle;margin-right:8px}.conviven .juntas img+img{margin-left:-20px;transform:scaleX(-1)}
 @keyframes cae-estrella{from{transform:translate(0,0);opacity:0}15%{opacity:1}to{transform:translate(-220px,170px);opacity:0}}
-.suceso-luz{position:absolute;right:8%;top:6%;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #fff8,60px 20px 0 0 #fff,-140px 10px 0 0 #ffe9a0,-320px 34px 0 0 #fff,-520px 6px 0 0 #ffe9a0;z-index:2;pointer-events:none;animation:cae-estrella 2.6s linear infinite}
-body[data-suceso] .estandarte .cielo{filter:saturate(1.15) brightness(.96)}
 /* 64 · colores para daltonismo: el verde y el rojo de «bien / mal» pasan a azul y naranja, y además se distinguen por forma */
 html.dalton .btn.verde-b,html.dalton button.verde-b{background-color:#1c6fd6;border-color:#0b3d91}html.dalton .aviso.mal{background:#fff0d9;border-color:#d9730d;border-style:dashed;border-width:3px}
 html.dalton .verde{background:#e3efff;border-color:#1c6fd6}html.dalton .rz1{background:#1c6fd6}html.dalton .medalla.ganada{border-style:double;border-width:4px}
@@ -850,7 +843,6 @@ html.noche .caja>h2,html.noche table.tabla th,html.noche .noticia-cab,html.noche
 .ir-a a[aria-current="page"],html.noche .ir-a a[aria-current="page"]{color:#fff!important;background:#5b3d00}
 html.noche .ir-a a{color:#3d2a00}
 .sup a{background:rgba(26,16,54,.66)}
-html.noche a.fiesta-hoy{color:#2b2350}
 footer{background:#575168}
 footer a,html.noche footer a{color:#fff}
 footer .copy{color:#efedf6}
@@ -1466,7 +1458,7 @@ html.cargando245 .barra-piel{height:55px;overflow:hidden;box-sizing:border-box}
 @media (max-width:760px){html.cargando245 .barra-piel{height:51px}}
 /* v24.6 · sin saltos: mientras la página llega a medias, las filas de la cuadrícula se estiraban para llenar la pantalla
    (el estandarte bajaba y crecía) y al llegar el resto se encogían. El espacio que sobre va solo a la fila del contenido. */
-@media (min-width:1100px){html[data-piel]:not([data-piel=clasico]) #sitio{grid-template-rows:auto auto auto 1fr auto}}
+@media (min-width:1100px){html[data-piel]:root #sitio{grid-template-rows:auto auto auto 1fr auto}}
 /* v24.6 · el margen superior de #sitio ya no «atraviesa» el body: si algo se agregaba al principio del body, el body brincaba 16 px */
 body{display:flow-root}
 /* fin v24.6 */
@@ -1608,8 +1600,6 @@ html.noche .med247 .hue247{background:radial-gradient(circle at 40% 35%,#4b4470,
 /* todas las medallas de logros con el mismo alto (el marco de oro es más ancho por los laureles) */
 .med247{width:auto}
 .med247 .capa247{height:var(--m247,62px);width:auto}
-/* botón de cerrar del vendedor ambulante con el dibujo de JROV (antes la × casi no se veía de noche) */
-#ambulante>button{font-size:0!important;background:#fff url(img/ic/cerrar.webp) center/64% no-repeat!important}
 /* mismo alto para todos los escudos: las cifras de abajo quedan alineadas */
 .sellos236 li.esc247 span.capa247{height:78px;width:auto}
 /* fin v24.7 */
@@ -2042,13 +2032,6 @@ button .disco-estado{font-weight:700}
  html.menu-completo #abajo a[aria-current=page]:not([aria-expanded=true]){color:inherit}
  html.menu-completo #abajo a[aria-current=page]:not([aria-expanded=true]):before{content:none}
 
- /* El vendedor ambulante llega arriba de todo: en el celular ocupa la mitad de alto, con «Comprar» en el renglón
-    del reloj, para no empujar la página fuera de la primera pantalla. */
- #ambulante{align-items:flex-start;gap:8px;margin-bottom:10px;padding:6px 34px 6px 10px}
- #ambulante>:is(img,i,span):first-of-type{flex:none;width:40px;height:40px}
- #ambulante p{font-size:.84rem;line-height:1.35}
- #ambulante p small{display:block;line-height:36px}
- #ambulante>a.btn{position:absolute;right:8px;bottom:6px}
 }
 /* Quien prefiere menos movimiento no ve girar la flecha de cada sección. */
 .quieto .menu-seccion>summary:after{transition:none}
@@ -2127,7 +2110,7 @@ html:not(.quieto) .hoy-mitpet img{animation:hoy-respira 3.6s ease-in-out infinit
 .hoy-mitpet.sin-mitpet:before{content:"";position:absolute;z-index:1;left:27%;right:27%;top:16%;bottom:12%;border:3px solid #3b2416;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
  background:radial-gradient(circle at 34% 30%,#fff 0 9%,#fff0 10%),radial-gradient(circle at 66% 58%,var(--acento) 0 11%,#fff0 12%),radial-gradient(circle at 30% 68%,var(--borde2) 0 8%,#fff0 9%),linear-gradient(#fff8e4,#ffe2b8)}
 /* El encabezado: «Hoy en Mitopía», la fecha y, si hay, la fiesta del día como pastilla; a la derecha, la música. */
-.hoy-cab{display:flex;align-items:center;gap:8px;min-height:30px;margin:0 0 6px}
+.hoy-cab{display:flex;align-items:center;gap:8px;min-height:30px;margin:0 0 4px}
 .hoy-cab .sonidos{flex:none;margin:0 0 0 auto}
 .hoy-rotulo{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:0;font:600 .78rem/1.4 var(--sans);color:color-mix(in srgb,var(--borde) 78%,#000)}
 .hoy-rotulo b{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
@@ -2251,7 +2234,7 @@ html.noche .mud-mitpet{background:radial-gradient(circle at 50% 46%,#4a4580 0 46
 html.cargando245 :is(.barra-piel,#tira,#jugador,#lateral)[data-marco-puesto]{visibility:visible}
 /* El buscador espera escondido a que el portal lo pase del estandarte a la barra de la cuenta: antes se asomaba un
    instante sobre el estandarte. En el tema clásico vive en el estandarte y no se esconde. */
-html.cargando245:not([data-piel=clasico]) .estandarte>.busca{visibility:hidden}
+html.cargando245:root .estandarte>.busca{visibility:hidden}
 /* Entre una página y otra, la anterior se queda a la vista hasta que la nueva está dibujada, y entonces una se
    funde en la otra; antes la hoja se veía en blanco mientras el portal dibujaba. La transición entera espera en
    pausa lo que dura «cargando245» (pref.js lo quita a los 3.2 s pase lo que pase) y corre al quitarse. */
@@ -2680,18 +2663,7 @@ html:not(.quieto) .av-ganados .avatar:nth-child(5){animation-delay:.32s}
 .de-cerca.con-luz img{max-width:calc(var(--lado)*.78);max-height:calc(var(--lado)*.78)}
 .de-cerca.con-luz .luz{position:absolute;z-index:-1;max-width:none;max-height:none;pointer-events:none;animation:brillo244 3.4s ease-in-out infinite}
 
-/* La visita a un vecino: su Mitpet sale al camino de piedra de la calle de las Casitas, que se ve completa. */
-.calle-de-los-vecinos{position:relative}
-.calle-de-los-vecinos .quien-recibe{position:absolute;left:42%;bottom:3%;width:23%;translate:-50%}
-.calle-de-los-vecinos .quien-recibe::before{content:"";position:absolute;left:16%;right:16%;bottom:2%;height:12%;border-radius:50%;background:radial-gradient(closest-side,#2b1a0a99,#2b1a0a00)}
-.calle-de-los-vecinos .quien-recibe img{position:relative}
-#casa-dyn .marco-obj .ic{width:56px;height:56px}
-html:not(.quieto) .calle-de-los-vecinos .quien-recibe{animation:sale-a-recibirte .5s ease-out both}
-@keyframes sale-a-recibirte{from{opacity:0;transform:translateY(-14%) scale(.86)}}
-@media (prefers-reduced-motion:reduce){
-  .de-cerca.con-luz .luz{animation:none;opacity:.8}
-  html:not(.quieto) .calle-de-los-vecinos .quien-recibe{animation:none}
-}
+@media (prefers-reduced-motion:reduce){.de-cerca.con-luz .luz{animation:none;opacity:.8}}
 /* fin sin cuarto */
 /* dibujos del mundo */
 /* Los dibujos de JROV en los mapas, los cielos, las sorpresas, los puestos, el adviento y las páginas que están vacías. */
@@ -3210,6 +3182,7 @@ html.noche table.tabla td{border-top-color:#ffffff1f}
 .fama240 .nota{display:block}
 
 /* Calendario: el día de hoy y la agenda del mes. */
+.cal-c .cal-e.e-fiesta{white-space:normal;line-height:1.2}
 .cal-agenda{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:0 0 14px;padding:0;list-style:none}
 .cal-agenda .cal-e{padding:7px 12px;border-radius:10px;font:500 var(--t2)/1.35 var(--sans);white-space:normal}
 .cal-agenda b{margin-right:6px;font-family:var(--red)}
@@ -3251,7 +3224,7 @@ html.noche table.tabla td{border-top-color:#ffffff1f}
 .const-si>:nth-child(3n) img{animation-delay:-2.7s}
 
 /* El pie llega hasta el final de la página: debajo se asomaba una tira del fondo. */
-@media (max-width:1320px){html[data-piel]:not([data-piel=clasico]) :is(#sitio,#pie){margin-bottom:0;border-radius:0}}
+@media (max-width:1320px){html[data-piel]:root :is(#sitio,#pie){margin-bottom:0;border-radius:0}}
 @media (max-width:820px){
  body:has(#pie){padding-bottom:0}
  html #sitio>#pie{padding-bottom:76px}
@@ -3321,6 +3294,13 @@ form.fila.centro{margin-bottom:14px}
  .cal-c .cal-e{height:7px;margin:3px 0;padding:0;font-size:0}
  .cal-agenda{grid-template-columns:1fr}
 }
+
+/* Libro de sabores: lo que falta por probar se lee también sobre su tarjeta clara */
+html:not(.noche) .sabor236.no :is(b,small){color:#6a6184}
+
+/* De noche, la letra que va sobre algo que se queda claro no se aclara: el número de cada paso de la guía. */
+html.noche .paso-n{color:#3b2416}
+:is(html.noche,button) .disco-estado{color:inherit}      /* el estado de un disco: su gris es para papel claro */
 /* fin paginas */
 /* pociones */
 /* El frasquito de agua que brota al día en cada mapa. */
@@ -3693,6 +3673,76 @@ p.tz-memoria,.tz-hueco .tz-memoria{padding:8px 14px;border-left:4px solid #e0b64
 @media (prefers-reduced-motion:reduce){.tz-ganado{animation:none}}
 html.quieto .tz-ganado{animation:none}
 /* fin la Trenza */
+/* hojas */
+/* Las pestañas de una página con hojas van en la barra «IR A»; las que salen a otra página, al final y más calladas. */
+.ir-a.hojas a:not(.sale)+.sale{margin-left:14px}
+.ir-a.hojas .sale{background:#fff7e0b0;border-style:dashed}
+.ir-a.hojas .sale:hover{background:#fff4cf}
+@media (max-width:700px){
+ .ir-a.hojas a:not(.sale)+.sale{margin-left:6px}
+}
+
+/* Lo que solo sale en su temporada y lo que está en pausa hasta que haya más gente. pref.js dice en <html> qué toca; la página que
+   se está viendo conserva su pestaña. */
+html:not([data-temporada~="adviento"]) [data-cuando="adviento"]:not([aria-current]),
+html:not([data-abierto~="clubes"]) [data-social="clubes"]:not([aria-current]),
+html:not([data-abierto~="trueques"]):not([data-abierto~="retos"]) [data-social="trueques"]:not([aria-current]),
+html:not([data-abierto~="metas"]) [data-social="metas"],
+html[data-abierto~="clubes"] [data-en-pausa="clubes"]{display:none!important}
+
+/* «Tu día»: las cinco cosas y, aparte, lo que se hace por gusto. */
+.tu-dia{list-style:none;padding:0}
+.tu-dia .m236-tx small:first-child{display:block;font-weight:700;letter-spacing:.02em}
+.tu-dia .m236-tx b{display:block}
+.lo-demas>summary{padding:12px 16px;font:600 var(--t4) var(--comic);color:var(--titulo);cursor:pointer}
+.lo-demas ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.lo-demas a{display:flex;align-items:center;gap:10px;height:100%;padding:8px 12px;border:2px solid var(--borde2);border-radius:14px;background:var(--papel,#fff);color:inherit;text-decoration:none}
+.lo-demas a:hover{background:var(--tinte1)}
+.lo-demas .ic{flex:none;width:28px;height:28px;color:var(--borde)}
+.lo-demas b,.lo-demas small{display:block}
+
+/* El vendedor en su carrito: lo que trae y lo que dice, lado a lado; en el celular, uno debajo del otro. */
+.ambulante .in{display:flex;align-items:center;gap:20px}
+.ambulante .tarjeta{flex:0 0 190px}
+.ambulante-dice{flex:1;min-width:0}
+
+/* Las portadas del Cuaderno y del Álbum. */
+#cuaderno-dyn .col240{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.cp240 li{flex-wrap:nowrap}
+.cp240 li>img{flex:none}
+.cp240 li>span:not(.ok240){flex:1}
+.col240-f small{grid-column:2;opacity:.8}
+.col240-f.completa{border-color:#8fdcaa}
+.cuaderno-trenza .in{display:flex;align-items:center;gap:20px}
+.cuaderno-trenza .in>img{flex:none}
+.cuaderno-trenza .in>div{flex:1;min-width:0}
+
+@media (max-width:700px){
+ .ambulante .in{flex-direction:column}
+ .ambulante .tarjeta{flex:none;width:190px}
+ .cuaderno-trenza .in{align-items:flex-start;gap:12px}
+ .cuaderno-trenza .in>img{width:56px;height:56px}
+}
+/* Las doce fiestas. La cinta de papel picado cuelga por fuera del mapa, nunca encima; los recortes dejan ver lo de atrás. */
+.cinta-fiesta{display:block;height:44px;margin:0 6px -1px;background:var(--cinta) 50% 0/auto 44px repeat-x;filter:drop-shadow(0 2px 1px #0003)}
+body[data-fiesta] .mapa{border-color:var(--fiesta1);box-shadow:0 0 0 3px var(--fiesta2),0 0 0 6px var(--fiesta3);margin-top:7px;margin-bottom:18px}
+body[data-fiesta] .fiesta-aqui{border-color:var(--fiesta1)}
+.fiesta-aqui .in{display:grid;grid-template-columns:200px 1fr;gap:8px 22px;align-items:start}
+.cuento-fiesta p{margin:0 0 .7em}
+.objeto-fiesta{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left}
+.objeto-fiesta img{flex:none;object-fit:contain}
+.objeto-fiesta p{margin:0;display:grid;line-height:1.3}
+.objeto-fiesta small{opacity:.8}
+.doce-fiestas{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;align-items:start}
+.doce-fiestas>li{border:2px solid var(--borde2);border-radius:14px;padding:0 14px 12px;background:var(--papel);overflow:hidden}
+.doce-fiestas>li.ahora{border-color:var(--acento)}
+.doce-fiestas .cinta-fiesta{height:36px;margin:0 -14px 8px;background-size:auto 36px}
+.doce-fiestas .letrero-fiesta img{width:130px}
+.doce-fiestas p{margin:0 0 .6em}
+.doce-fiestas .cuando-fiesta{text-align:center}
+.doce-fiestas summary{cursor:pointer;font-weight:700;margin:8px 0 4px;min-height:28px}
+@media(max-width:620px){.fiesta-aqui .in{grid-template-columns:1fr}.cinta-fiesta{height:34px;background-size:auto 34px}}
+/* fin hojas */
 /* los tres hilos */
 /* Tres hilos, nueve tierras: el hilo de cada tierra, en su encabezado y en las tarjetas del mapa del mundo. */
 .del-hilo{--del-hilo:#2f7d43;display:inline-flex;align-items:center;gap:5px;margin-right:6px;padding:1px 10px 1px 6px;border-radius:999px;background:var(--del-hilo);color:#fff;font:600 var(--t3)/1.5 var(--red);white-space:nowrap;vertical-align:middle}

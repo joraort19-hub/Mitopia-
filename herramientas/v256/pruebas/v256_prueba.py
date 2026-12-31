@@ -47,11 +47,11 @@ from chrome_de_pruebas import ORIGEN, Aparato, Chrome  # noqa: E402
 VERSION = dato('version')['version']
 CELULARES, COMPUTADORA = (390, 360), 1280
 TABLETAS = (834, 912)                              # con el dedo y con el listón de menús, que en el celular ya no va (v27.0)
-MENUS = ('Ayuda', 'Eventos', 'Lugares', 'Mitpets', 'Juegos', 'Tiendas', 'Comunidad', 'Mi cuenta')
+MENUS = ('Hoy', 'Lugares', 'Mitpets', 'Juegos', 'Tiendas', 'Colecciones', 'Comunidad', 'Ayuda')
 RECUADROS_DE_LA_MOCHILA = ['Tu comida', 'Tu mochila', 'Tu Botiquín', 'Pinceles mágicos', 'Accesorios']      # el Botiquín, desde la v29.0
 PAGINA_SIN_MENU_PROPIO = 'acerca.html'            # desde aquí se elige una opción que lleva a la página en que ya se está
 PAGINAS_SIN_JUGADOR = ('mando.html', 'sin-conexion.html', '404.html')
-LUGARES_DE_MUESTRA = ('isla.html', 'ciudad-aurora.html', 'mapa.html', 'mercado.html?en=isla-mercado-de-la-isla')
+LUGARES_DE_MUESTRA = ('isla.html', 'ciudad-aurora.html', 'mapa.html', 'tiendas.html?hoja=mercado&en=isla-mercado-de-la-isla')
 NOCHE, MEDIODIA = 22, 12
 DIFERENCIA_DE_LUZ_TOLERADA = 0.03                 # la misma ilustración con sus animaciones en otro instante
 CELULAR_CHICO = (360, 640)
@@ -126,8 +126,10 @@ def revisa_los_archivos() -> None:
 
 MENUS_ABIERTOS = '''() => [...document.querySelectorAll('#tira > div')]
   .filter(menu => getComputedStyle(menu.querySelector('.mega')).display !== 'none').map(menu => menu.querySelector('button').textContent.trim())'''
+# Las que se pueden tocar hoy: el adviento fuera de su temporada y lo social en pausa se quedan escondidos.
 OPCIONES_DE_LOS_MENUS = '''() => [...document.querySelectorAll('#tira > div')].map(menu =>
-  [...menu.querySelectorAll('.mega a, .mega button')].map(opcion => opcion.getAttribute('href') || ''))'''
+  [...menu.querySelectorAll('.mega a, .mega button')].filter(opcion => getComputedStyle(opcion).display !== 'none')
+    .map(opcion => opcion.getAttribute('href') || ''))'''
 # El panel cabe, nada lo tapa y, con él abierto, la página no se ensancha (en un celular eso la encoge o la deja deslizarse de lado).
 PANEL_A_LA_VISTA = '''ancho => { const panel = document.querySelector('#tira > div.abierto > .mega'); if (!panel) return false;
   const caja = panel.getBoundingClientRect(), arriba = document.elementFromPoint(caja.left + caja.width / 2, caja.top + 12);
@@ -212,7 +214,7 @@ async def _elige(aparato: Aparato, menu: int, opcion: int, destino: str) -> str:
     await _toca_el_menu(aparato, menu)
     try:
         async with pagina.expect_navigation(wait_until='domcontentloaded', timeout=8000):
-            await pagina.locator('#tira > div.abierto .mega a, #tira > div.abierto .mega button').nth(opcion).tap(timeout=5000)
+            await pagina.locator('#tira > div.abierto .mega :is(a, button):visible').nth(opcion).tap(timeout=5000)
     except Exception as error:                                               # no se pudo tocar o no navegó
         return 'no llevó a ningún lado (%s)' % str(error).split('\n')[0][:90]
     llego = _pagina_de(pagina.url)
@@ -294,7 +296,7 @@ async def revisa_los_menus_con_raton(taller: Chrome) -> None:
 HOJA_DEL_MENU = '#menu-total'
 SECCIONES_ABIERTAS = """() => [...document.querySelectorAll('#menu-total details[open] > summary')].map(titulo => titulo.textContent.trim())"""
 OPCIONES_DE_LA_HOJA = """() => [...document.querySelectorAll('#menu-total details > .panel')].map(panel =>
-  [...panel.querySelectorAll('a, button')].map(opcion => opcion.getAttribute('href') || ''))"""
+  [...panel.querySelectorAll('a, button')].filter(opcion => getComputedStyle(opcion).display !== 'none').map(opcion => opcion.getAttribute('href') || ''))"""
 # La sección abierta cabe a lo ancho, su nombre queda entre la cabecera de la hoja y la barra de abajo, nada tapa lo que
 # sigue y la página no se ensancha (en un celular eso la encoge o la deja deslizarse de lado).
 SECCION_A_LA_VISTA = """ancho => { const seccion = document.querySelector('#menu-total details[open]'); if (!seccion) return false;
@@ -493,7 +495,7 @@ async def revisa_las_ventanas(taller: Chrome) -> None:
     await aparato.se_asienta(1500)
     await aparato.toca('#abre-menu')
     await anota('menú de abajo')
-    await aparato.abre('mercado.html', 1500)
+    await aparato.abre('tiendas.html?hoja=mercado', 1500)
     await aparato.toca('.tarjeta.comprable:not(.agotado)')
     await anota('confirmar una compra')
     await pagina.goto(ORIGEN + '/isla.html?accion=manantial')
@@ -555,18 +557,18 @@ async def revisa_los_atuendos(taller: Chrome, ancho: int) -> None:
     recuadro = await pagina.evaluate(RECUADRO_DE_ACCESORIOS)
     revisa('atuendos%s: la mochila muestra las %d piezas, también las que estaban puestas, y dice para qué sirven' % (en, len(PIEZAS)),
            bool(recuadro) and recuadro['piezas'] == len(PIEZAS) and not recuadro['enlazadas'] and 'trueque' in recuadro['nota'], recuadro)
-    await aparato.abre('tienda-almacen.html', 1500)
+    await aparato.abre('tienda.html?hoja=almacen', 1500)
     almacen = await pagina.evaluate("document.querySelector('main').innerText")
     revisa('atuendos%s: el Almacén rápido deja mover las %d piezas a la tienda' % (en, len(PIEZAS)),
            all(pieza in almacen for pieza in ('Sombrero de mago', 'Corona de flores', 'Corona real', 'Peineta floral')))
 
-    await aparato.abre('encargos.html', 1500)
+    await aparato.abre('diarias.html?hoja=encargos', 1500)
     encargo = await pagina.evaluate(ENCARGO_DE_PELUSI)
     revisa('atuendos%s: el encargo de Pelusi pide reunir piezas (ya no vestir) y avanza con las que se tienen' % en,
            'El escaparate de Pelusi' in encargo and 'Reúne 3 accesorios en tu colección' in encargo
            and 'Paso 1 de 4' not in encargo and not re.search(r'vist|ponle|póngale', encargo, re.I), encargo)
 
-    await aparato.abre('boutique-varios-1.html', 1800)
+    await aparato.abre('tiendas.html?hoja=boutique', 1800)
     await aparato.toca('main .tarjeta.comprable:not(.agotado)')
     await aparato.toca('.dlg a', 'Comprar')
     await pagina.wait_for_timeout(1800)
@@ -600,7 +602,7 @@ async def revisa_el_buscador(taller: Chrome, ancho: int) -> None:
     rotos = {palabra: _enlaces_rotos(enlaces) for palabra, enlaces in hallados.items() if _enlaces_rotos(enlaces)}
     revisa('buscador a %d px: los resultados de %s llevan a páginas que existen' % (ancho, ', '.join(BUSQUEDAS)), not rotos, rotos)
     revisa('buscador a %d px: «boutique» e «isla» siguen encontrando sus páginas' % ancho,
-           'boutique.html' in hallados['boutique'] and 'isla.html' in hallados['isla'], hallados)
+           'tiendas.html?hoja=boutique' in hallados['boutique'] and 'isla.html' in hallados['isla'], hallados)
     revisa('buscador a %d px: sin errores de JavaScript' % ancho, not aparato.errores, aparato.errores[:3])
     await aparato.cierra()
 

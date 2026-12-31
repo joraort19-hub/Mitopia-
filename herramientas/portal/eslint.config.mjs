@@ -59,7 +59,15 @@ const DEL_NAVEGADOR = [
   'window',
 ];
 // Lo que ponen otros archivos del sitio: pref.js, estados.js, conteos.js, la app de Android y las ruedas.
-const DEL_SITIO = ['MITOPIA_CLASICA', 'MITOPIA_ESTADO', 'MITOPIA_MUNDO', 'MITOPIA_VOZ', 'MitopiaApp', 'Rueda22'];
+const DEL_SITIO = [
+  'MITOPIA_CLASICA',
+  'MITOPIA_ESTADO',
+  'MITOPIA_HOJA',
+  'MITOPIA_MUNDO',
+  'MITOPIA_VOZ',
+  'MitopiaApp',
+  'Rueda22',
+];
 const DE_LAS_PRUEBAS = [
   'Buffer',
   'Response',

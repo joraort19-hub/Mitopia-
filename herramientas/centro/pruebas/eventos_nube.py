@@ -49,11 +49,11 @@ async def calendario(e: Escenario, jrov: Dispositivo, luna: Dispositivo) -> None
     revisa('el que viene sale en «Próximos» con su premio', await dice(jrov, '.mn-eventos', 'Próximos', 'Regalo de Reyes', '5,000 MP'), await jrov.ve('.mn-eventos'))
     await captura(jrov, 'mundo-calendario')
 
-    for pagina, donde in (('juego-trineo.html', 'en los juegos'), ('duelo.html', 'en los juegos'), ('rueda.html', 'en las ruedas'), ('index.html', 'en los juegos y en las ruedas')):
+    for pagina, donde in (('juego.html?hoja=trineo', 'en los juegos'), ('duelo.html', 'en los juegos'), ('rueda.html', 'en las ruedas'), ('index.html', 'en los juegos y en las ruedas')):
         await e.abre(luna, pagina)
         revisa('%s anuncia el premio doble y el aviso' % pagina, await dice(luna, '#aviso-general', '¡Premio doble ' + donde, 'Hoy hay fiesta en la Plaza'), await luna.ve('#aviso-general'))
     await captura(luna, 'jugador-avisos', entera=False)
-    await e.abre(luna, 'mercado.html')
+    await e.abre(luna, 'tiendas.html?hoja=mercado')
     revisa('en una tienda solo sale el aviso', await dice(luna, '#aviso-general', 'Hoy hay fiesta') and 'doble' not in await luna.ve('#aviso-general'))
 
     await jrov.pagina.click('.mn-eventos li:has-text("Fiesta doble") button:has-text("Terminar ahora")')
@@ -80,7 +80,7 @@ async def destacados(e: Escenario, jrov: Dispositivo, luna: Dispositivo, visita:
     for aparato, nombre in ((luna, 'pc'), (visita, 'celular')):
         await e.abre(aparato, 'index.html')
         enlaces = await aparato.pagina.eval_on_selector_all('#destacados-hoy a', 'todos => todos.map(a => a.getAttribute("href"))')
-        revisa('la portada (%s) enseña los tres destacados' % nombre, enlaces == ['juego-trineo.html', 'ciudad-aurora.html', 'bazar.html'], enlaces)
+        revisa('la portada (%s) enseña los tres destacados' % nombre, enlaces == ['juego.html?hoja=trineo', 'ciudad-aurora.html', 'tiendas.html?hoja=bazar'], enlaces)
         rotas = await aparato.pagina.eval_on_selector_all('#destacados-hoy img', 'todas => todas.filter(i => !i.naturalWidth).map(i => i.src)')
         revisa('con sus dibujos (%s)' % nombre, not rotas, rotas)
         revisa('nada se sale de la pantalla (%s)' % nombre, await aparato.pagina.evaluate(SOBRA_A_LO_ANCHO) <= 0)

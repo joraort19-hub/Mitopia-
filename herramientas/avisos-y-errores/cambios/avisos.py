@@ -95,9 +95,8 @@ CAMBIOS_EN_LA_HOJA: tuple[parches.Cambio, ...] = (
 # Lo que salió al mirar las 40 revisiones y no es de los avisos.
 CAMBIOS_EN_LOS_TEMAS: tuple[parches.Cambio, ...] = (
     ('el botón «Tema» de la columna se lee sobre los paneles oscuros',
-     'html[data-piel=nevada] #lateral .pl-botones,html[data-piel=nochebuena] #lateral .pl-botones{color:#fff}',
-     'html[data-piel=nevada] #lateral .pl-botones,html[data-piel=nochebuena] #lateral .pl-botones,'
-     'html[data-piel=nevada] #lateral .elige-piel,html[data-piel=nochebuena] #lateral .elige-piel{color:#fff}'),
+     'html[data-piel=nevada] #lateral .pl-botones{color:#fff}',
+     'html[data-piel=nevada] #lateral .pl-botones,html[data-piel=nevada] #lateral .elige-piel{color:#fff}'),
 )
 
 # Lo que no puede quedar en ninguna hoja: si aparece, otra versión cambió una regla que este paso debía retirar.

@@ -1,7 +1,7 @@
 # Cómo habla Mitopía
 
 La guía de voz de todo lo que se lee en el sitio: páginas, avisos, noticias, nombres de objetos y textos para lectores de
-pantalla. La versión corta, para quien juega, está en la página **Guía de estilo** (`estilo.html#como-habla`).
+pantalla. La versión corta, para quien juega, está en la página **Guía de estilo** (`acerca.html?hoja=estilo#como-habla`).
 
 El revisor (`python3 aplica.py revisa`) cuida lo que una máquina puede ver; esas reglas están en `datos/guia.json`, cada una
 con sus excepciones y su porqué. El cierre de cada versión lo corre solo. El tono, la claridad y que algo sea verdad los

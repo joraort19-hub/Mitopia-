@@ -1,4 +1,4 @@
-"""El Mapa del sitio (sitio.html): todas las páginas que se pueden visitar, por temas y con el nombre que dice cada una.
+"""El Mapa del sitio (sitio.html): todo lo que se puede visitar, páginas y hojas, por temas y con el nombre que dice cada una.
 
 Los temas y su orden viven en ``datos/mapa-del-sitio.json``. El mapa se arma completo cada vez, así que ninguna herramienta
 le suma renglones: quien crea una página la anota en la tabla y llama a ``al_dia``. También lo llama el cierre de cada
@@ -6,46 +6,46 @@ versión. Una página que no está en ningún tema lo detiene, para que el mapa 
 """
 import html as escapes
 import re
+from fnmatch import fnmatchcase
 
-from comun import datos, parches
+from comun import datos, hojas, parches
 from comun.sitio import Sitio
 from comun.texto import sin_acentos
 
 PAGINA = 'sitio.html'
-_CUANTAS_PAGINAS = re.compile(r'(?<=Todas las páginas de Mitopía \()\d+(?=\)\.)')
-_TERMINA_LA_CUENTA = ').</p>'
+_CUANTAS = re.compile(r'(?<=Todas las páginas de Mitopía \()\d+(?=\), con lo que hay en cada una\.)')
+_TERMINA_LA_CUENTA = ' en cada una.</p>'
 # Los lugares de cada tierra los pone herramientas/primera-pantalla (paso «moverse»), entre los temas y los juegos.
 _ABRE_LOS_LUGARES, _CIERRA_LOS_LUGARES = '<!--lugares-de-las-tierras-->', '<!--/lugares-de-las-tierras-->'
 _TERMINA_EL_MAPA = '\n</main>'
-_TITULO = re.compile(r'<title>(.*?) · Mitopía</title>')
 # Las de error, la de «sin conexión» y el Centro de mando no son lugares a los que se vaya.
 _NO_SE_VISITAN = {'404.html', 'sin-conexion.html', 'mando.html'}
-# Una dirección vieja que solo lleva a la de hoy tampoco cuenta (herramientas/surtido, «mudadas»).
-_SOLO_LLEVA_A_OTRA = '<script src="mudada.js">'
 
 
 class PaginaSinTema(Exception):
     """Hay páginas que se visitan y que la tabla no nombra, o que nombra dos veces."""
 
 
+def nombres_de_todas(sitio: Sitio) -> dict[str, str]:
+    """La dirección de cada página y de cada hoja que se visita, con el nombre que dice su pestaña."""
+    return {una.direccion: una.titulo for una in hojas.vistas(sitio) if una.archivo not in _NO_SE_VISITAN}
+
+
 def las_que_se_visitan(sitio: Sitio) -> list[str]:
-    return [archivo for archivo in sitio.archivos('*.html') if archivo not in _NO_SE_VISITAN and _SOLO_LLEVA_A_OTRA not in sitio.lee(archivo)]
+    return list(nombres_de_todas(sitio))
 
 
-def nombre_de(sitio: Sitio, archivo: str) -> str:
-    """Cómo se llama una página: lo que dice su pestaña, sin « · Mitopía»."""
-    titulo = _TITULO.search(sitio.lee(archivo))
-    if not titulo:
-        raise parches.ParcheNoAplica('%s no dice su nombre en <title>' % archivo)
-    return escapes.unescape(titulo.group(1))
+def nombre_de(sitio: Sitio, direccion: str) -> str:
+    """Cómo se llama una página o una hoja: lo que dice su pestaña, sin « · Mitopía»."""
+    return hojas.vista(sitio, direccion).titulo
 
 
-def _del_tema(sitio: Sitio, tema: dict, nombres: dict[str, str]) -> list[str]:
-    """Las páginas de un tema: las que nombra la tabla, en su orden, y después las que comparten nombre de archivo."""
+def _del_tema(tema: dict, nombres: dict[str, str]) -> list[str]:
+    """Las páginas de un tema: las que nombra la tabla, en su orden, y después las que se parecen a «y_los_demas»."""
     primero = [pagina for pagina in tema['paginas'] if pagina in nombres]
     if 'y_los_demas' not in tema:
         return primero
-    demas = [pagina for pagina in sitio.archivos(tema['y_los_demas']) if pagina in nombres and pagina not in primero]
+    demas = [pagina for pagina in nombres if fnmatchcase(pagina, tema['y_los_demas']) and pagina not in primero]
     if tema['por'] == 'fecha':
         return primero + sorted(demas, reverse=True)
     return primero + sorted(demas, key=lambda pagina: sin_acentos(nombres[pagina]))
@@ -57,17 +57,17 @@ def _la_caja(titulo: str, paginas: list[str], nombres: dict[str, str]) -> str:
 
 
 def con_los_temas(mapa: str, sitio: Sitio, tabla: dict) -> str:
-    """El mapa con cada página en su tema y la cuenta de cuántas hay."""
-    paginas = las_que_se_visitan(sitio)
-    nombres = {pagina: tabla['nombres'].get(pagina) or nombre_de(sitio, pagina) for pagina in paginas}
-    antes, despues = ([(tema['titulo'], _del_tema(sitio, tema, nombres)) for tema in tabla[lugar]]
+    """El mapa con cada página y cada hoja en su tema, y la cuenta de cuántas hay."""
+    nombres = {**nombres_de_todas(sitio), **tabla['nombres']}
+    antes, despues = ([(tema['titulo'], _del_tema(tema, nombres)) for tema in tabla[lugar]]
                       for lugar in ('antes_de_los_lugares', 'despues_de_los_lugares'))
     puestas = [pagina for _, del_tema in antes + despues for pagina in del_tema]
-    mal_puestas = sorted(pagina for pagina in paginas if puestas.count(pagina) != 1)
+    mal_puestas = sorted(pagina for pagina in nombres if puestas.count(pagina) != 1)
     if mal_puestas:
         raise PaginaSinTema('en datos/mapa-del-sitio.json debe haber un tema, y solo uno, para: ' + ', '.join(mal_puestas))
     cajas_antes, cajas_despues = ('\n'.join(_la_caja(*tema, nombres) for tema in temas if tema[1]) for temas in (antes, despues))
-    mapa, cuentas = _CUANTAS_PAGINAS.subn(str(len(paginas)), mapa)
+    cuantas = len({pagina.split('?')[0] for pagina in nombres})
+    mapa, cuentas = _CUANTAS.subn(str(cuantas), mapa)
     if cuentas != 1:
         raise parches.ParcheNoAplica('la cuenta de páginas del Mapa del sitio aparece %d veces y se esperaba 1' % cuentas)
     mapa = parches.sustituye_entre(mapa, _TERMINA_LA_CUENTA, _ABRE_LOS_LUGARES, cajas_antes)

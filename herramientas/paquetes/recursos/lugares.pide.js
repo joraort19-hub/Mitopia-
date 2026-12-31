@@ -21,7 +21,7 @@
 
   try {
     var consulta = new URLSearchParams(location.search);
-    var pagina = location.pathname.split("/").pop() || "index.html";
+    var pagina = MITOPIA_HOJA.direccion;
     var lugar = consulta.get("en") || "";
     if (!lugar) {
       lugar = lugarRecordado(pagina);

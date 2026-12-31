@@ -1,36 +1,14 @@
 /* Detalles de todas las páginas: globos con explicación, «me gusta», contadores que suben, tablas que se deslizan, el
    puente con la app y lo que mide cuánto tardan en cargar y en responder. */
-import { cuantoFaltaHoy } from '../cuenta/progreso.js';
+import { cuantoFaltaHoy } from '../mundo/tu-dia.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { claveDeRetrato, mascotaDePapel, retrato } from '../mitpet/retrato.js';
 import { almacen } from '../nucleo/almacen.js';
-import { avisoDeLaPagina, versionNueva } from '../nucleo/avisos.js';
-import { marcaElPase } from '../nucleo/direccion.js';
+import { versionNueva } from '../nucleo/avisos.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
-import { azarDe } from '../nucleo/numeros.js';
 import { consulta, cuerpo, DATOS, PAGINA, QUIETO } from '../nucleo/pagina.js';
 import { icono } from '../partida/objetos.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
-
-export function meGustas() {
-  todos('.meg[data-post]').forEach(elemento => {
-    const post = elemento.dataset.post;
-    const texto = 2 + Math.floor(azarDe(`mg${post}`)() * 8);
-    const leGusta = cuentaId && partida.clasico.megusta[post];
-    busca('span', elemento).textContent = texto + (leGusta ? 1 : 0);
-    if (leGusta) {
-      elemento.classList.add('si');
-    }
-    elemento.addEventListener('click', () => {
-      if (!cuentaId) {
-        avisoDeLaPagina('Entra con tu cuenta para dar «me gusta».', true);
-        return;
-      }
-      marcaElPase(location.pathname, 'megusta');
-      location.href = `${location.pathname.split('/').pop()}?accion=megusta&post=${encodeURIComponent(post)}`;
-    });
-  });
-}
 
 export function puenteConLaApp() {
   const app = window.MitopiaApp;
@@ -175,9 +153,7 @@ export function mideLaCarga() {
       if (!yaEsta && !!cuenta) {
         yaEsta = true;
         const vit = almacen.get('mitopia_vit', {}) || {};
-        const texto = (location.pathname.split('/').pop() || 'index.html')
-          .replace(/-(\d+|[a-z]+-\d+)\.html$/, '-*.html')
-          .replace(/^(region|juego)-.*$/, '$1-*.html');
+        const texto = MITOPIA_HOJA.archivo;
         const lista = vit[texto] || [0, 0, 0];
         lista[0]++;
         lista[1] += cuenta;
@@ -292,10 +268,7 @@ export function mideLaRespuesta() {
     function revisa() {
       if (cuenta) {
         const inp = almacen.get('mitopia_inp', {}) || {};
-        const texto = (location.pathname.split('/').pop() || 'index.html').replace(
-          /^(region|juego|boutique)-.*$/,
-          '$1-*.html',
-        );
+        const texto = MITOPIA_HOJA.archivo;
         const lista = inp[texto] || [0, 0, 0];
         lista[0]++;
         lista[1] += cuenta;

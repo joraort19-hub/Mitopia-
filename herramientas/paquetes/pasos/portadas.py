@@ -14,7 +14,7 @@ Lo del portal se escribe en ``herramientas/portal/src``; este paso deja lo demá
 import os
 import re
 
-from comun import datos, imagenes, parches
+from comun import datos, hojas, imagenes, parches
 from comun.sitio import Sitio
 
 PROPORCION = 16 / 9
@@ -68,6 +68,10 @@ def pon_las_tarjetas(sitio: Sitio, juegos_con_portada: set[str]) -> int:
 
 # ---------------------------------------------------------------- 3. pantalla de inicio
 
+def pagina_de(juego: str) -> str:
+    return 'juego.html?hoja=%s' % juego
+
+
 def inicio_de_juego(juego: str, nombre: str, boton: str) -> str:
     return ('<div class="portada-juego"><img src="img/juegos/%s-2x.webp" srcset="%s" sizes="%s" width="640" height="360" '
             'alt="Portada de %s" fetchpriority="high">%s</div>' % (juego, _srcset(juego, TAMANOS), MEDIDA_AL_INICIO, nombre, boton))
@@ -80,9 +84,9 @@ def pon_los_inicios(sitio: Sitio, juegos_con_portada: set[str]) -> int:
             nuevo, hallados = _INICIO_DE_JUEGO.subn(
                 lambda inicio: inicio_de_juego(juego, inicio.group(1), inicio.group(2)), html)
             if hallados != 1:
-                raise parches.ParcheNoAplica('juego-%s.html: no se encontró su pantalla de inicio' % juego)
+                raise parches.ParcheNoAplica('%s: no se encontró su pantalla de inicio' % pagina_de(juego))
             return nuevo
-        cambiados += sitio.cambia('juego-%s.html' % juego, cambio)
+        cambiados += hojas.cambia(sitio, pagina_de(juego), cambio)
     return cambiados
 
 
@@ -97,7 +101,7 @@ def pon_los_estilos(sitio: Sitio) -> None:
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
     portadas = datos.fichas_de('jue-')
-    sin_pagina = [juego for juego in portadas if not sitio.existe('juego-%s.html' % juego)]
+    sin_pagina = [juego for juego in portadas if not hojas.existe(sitio, pagina_de(juego))]
     if sin_pagina:
         raise FileNotFoundError('portadas de juegos que no existen: ' + ', '.join(sin_pagina))
     if opciones.arte:

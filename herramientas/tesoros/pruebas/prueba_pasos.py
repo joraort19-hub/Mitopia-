@@ -1,41 +1,22 @@
-"""Los pasos de la herramienta de los tesoros sobre textos de muestra: los módulos, las páginas, las entradas
-y el cierre. Lo que debe coincidir entre archivos (qué módulos pide cada página, qué páginas existen, qué versión se
-cierra) se revisa aquí contra los archivos de verdad."""
+"""Lo que debe coincidir entre archivos: qué módulos pide cada página, qué páginas existen, qué dicen sus entradas y qué versión se
+cierra. Se revisa contra los archivos de verdad."""
 import os
 import re
 import unittest
 
-from comun import parches, portal
+from comun import hojas, parches, portal
+from comun.sitio import Sitio
 from pasos import cierre
 
 import cambios
-from cambios import modulos, paginas
+from cambios import modulos
 
 RAIZ_DEL_SITIO = os.path.dirname(os.path.dirname(cambios.CARPETA))
-CATALOGO = 'datos-obj.b6dae286.js'
-
-
-# Una página como las del sitio: de ella las páginas nuevas toman el marco y los archivos con huella.
-MOLDE = (
-    '<!DOCTYPE html>\n<html lang="es-MX">\n<head>\n<title>Expediciones · Mitopía</title>\n'
-    '<meta name="description" content="Manda a tu Mitpet de viaje">\n'
-    '<meta property="og:title" content="Expediciones · Mitopía"><meta property="og:description" content="Manda a tu Mitpet de viaje">\n'
-    '<link rel="stylesheet" href="portal.401d75d6.css">\n<link rel="stylesheet" href="pieles.css">\n</head>\n'
-    '<body class="tema-isla" data-pagina="expediciones" data-id="">\n<main id="contenido" tabindex="-1">\n'
-    '<div id="aviso" class="aviso" role="status" hidden></div>\n'
-    '<div class="titulo-pag"><h1>Expediciones</h1></div><div id="exp-dyn">los viajes</div>\n'
-    '</main>\n<footer id="pie"></footer>\n<script src="datos.62d30c79.js"></script>\n<script src="portal.js"></script>\n</body>\n</html>\n')
-
-SALON = ('<div class="caja destacado-escalada"><h2>Escalada</h2></div><!--/escalada260-->'
-         '<div class="caja destacado-aventura" id="aventuras"><h2>Aventuras</h2></div>')
-ENTRADA_DE_MUESTRA = ('<div class="caja ts-destacado" id="duelo-de-tesoros">', '<!--/tesoros-duelo-->')
-
-AYUDA = ('<div class="caja" id="medidor-de-hoy"><p>Es la cuenta de los Mitopuntos que los juegos te dan en un día, '
-         'entre los 27 juegos del Salón y la Escalada del Gran Árbol. Lo ves, con su tope, en el Salón.</p>'
-         '<p>El Cofre del Gran Tablero y las estrellas de las Aventuras se premian aparte: no lo llenan.</p></div><!--/medidor268-->')
-
-DE_LAS_PAGINAS = cambios.dato('paginas')
-NUEVAS = [pagina['archivo'] for pagina in DE_LAS_PAGINAS['paginas']]
+SITIO = Sitio(RAIZ_DEL_SITIO)
+# Las páginas y las hojas que pintan los módulos de los tesoros.
+LAS_SUYAS = ('tesoros.html', 'tesoros.html?hoja=prestamos', 'tesoros.html?hoja=botellas', 'tesoros.html?hoja=orquesta', 'album.html?hoja=resonancias',
+             'expediciones.html?hoja=flota', 'duelo.html', 'subastas.html')
+CON_LOS_TESOROS = ('expediciones.html', 'criatura.html', 'jardin.html')      # tienen otro quehacer y además los usan
 
 
 def modulos_que_pide_el_portal() -> dict[str, list[str]]:
@@ -50,10 +31,6 @@ def modulos_que_pide_el_portal() -> dict[str, list[str]]:
 
     tabla = re.search(r'const DE_LA_PAGINA = \{(.*?)\};', fuente, re.S).group(1)
     return {tipo: modulos_de(lista) for tipo, lista in re.findall(r'(\w+): \[([^\]]*)\]', tabla)}
-
-
-def existe_en_el_sitio(archivo: str) -> bool:
-    return archivo in NUEVAS or os.path.isfile(os.path.join(RAIZ_DEL_SITIO, archivo))
 
 
 def enlaces_de(texto: str) -> set[str]:
@@ -80,145 +57,33 @@ class LosModulos(unittest.TestCase):
         self.assertEqual(self.archivos - pedidos, {'base.js', 'tesoros.css', 'duelo.css'})
 
 
-class LasPaginasNuevas(unittest.TestCase):
-    def arma(self, de_la_pagina: dict) -> str:
-        return paginas.arma_la_pagina(MOLDE, cambios.recurso('pagina.html'), de_la_pagina, DE_LAS_PAGINAS['ir_a'], CATALOGO)
-
-    def test_son_ocho_y_cada_una_tiene_quien_la_pinte(self):
-        self.assertEqual(NUEVAS, ['tesoros.html', 'resonancias.html', 'duelo.html', 'botellas.html', 'subastas.html', 'prestamos.html', 'orquesta.html', 'flota.html'])
+class LasPaginas(unittest.TestCase):
+    def test_cada_una_tiene_el_hueco_que_llena_su_modulo(self):
         pedidos = modulos_que_pide_el_portal()
-        for pagina in DE_LAS_PAGINAS['paginas']:
-            self.assertIn(pagina['tipo'], pedidos, 'ningún módulo pinta «%s»' % pagina['archivo'])
-            self.assertEqual(pagina['archivo'], pagina['tipo'] + '.html')
+        for direccion in LAS_SUYAS:
+            with self.subTest(direccion):
+                pagina = hojas.vista(SITIO, direccion)
+                self.assertIn(pagina.pagina, pedidos)
+                self.assertEqual(pagina.contenido.count('<div id="%s-dyn">' % pagina.pagina), 1)
 
-    def test_cada_una_lleva_su_titulo_su_tipo_y_el_hueco_que_llena_su_modulo(self):
-        for de_la_pagina in DE_LAS_PAGINAS['paginas']:
-            with self.subTest(de_la_pagina['archivo']):
-                pagina = self.arma(de_la_pagina)
-                self.assertIn('<title>%s · Mitopía</title>' % de_la_pagina['titulo'], pagina)
-                self.assertIn('<meta name="description" content="%s">' % de_la_pagina['descripcion'], pagina)
-                self.assertIn('data-pagina="%s" data-id=""' % de_la_pagina['tipo'], pagina)
-                self.assertIn('<h1>%s</h1>' % de_la_pagina['titulo'], pagina)
-                self.assertEqual(pagina.count('<div id="%s-dyn">' % de_la_pagina['tipo']), 1)
-                self.assertIsNone(re.search(r'\{\w+\}', pagina), 'quedó un hueco sin llenar')
+    def test_traen_los_estilos_de_los_tesoros_y_el_catalogo_antes_del_portal(self):
+        catalogo, portal_js = '<script src="%s"></script>' % SITIO.unico(modulos.PATRON_DEL_CATALOGO), '<script src="portal.js"></script>'
+        for archivo in {direccion.split('?')[0] for direccion in LAS_SUYAS} | set(CON_LOS_TESOROS):
+            with self.subTest(archivo):
+                pagina = SITIO.lee(archivo)
+                self.assertEqual(pagina.count('href="%s/tesoros.css"' % modulos.CARPETA_EN_EL_SITIO), 1)
+                self.assertLess(pagina.index(catalogo), pagina.index(portal_js))
 
-    def test_no_se_traen_el_contenido_de_la_pagina_que_sirvio_de_molde(self):
-        pagina = self.arma(DE_LAS_PAGINAS['paginas'][0])
-        self.assertNotIn('exp-dyn', pagina)
-        self.assertNotIn('Expediciones · Mitopía', pagina)
+    def test_la_ayuda_dice_para_que_sirven_los_objetos_y_que_llena_el_medidor(self):
+        ayuda = SITIO.lee('ayuda.html')
+        self.assertEqual(ayuda.count('id="objetos-de-coleccion"'), 1)
+        self.assertIn('la Escalada del Gran Árbol y las victorias repetidas del Duelo de tesoros. Lo ves', ayuda)
 
-    def test_conservan_el_marco_del_molde_y_suman_la_hoja_y_el_catalogo(self):
-        pagina = self.arma(DE_LAS_PAGINAS['paginas'][0])
-        self.assertIn('<link rel="stylesheet" href="portal.401d75d6.css">', pagina)
-        self.assertLess(pagina.index('href="pieles.css"'), pagina.index(paginas.HOJA))
-        self.assertLess(pagina.index('<script src="%s"></script>' % CATALOGO), pagina.index(paginas.GUION_DEL_PORTAL))
-        self.assertTrue(pagina.endswith('</body>\n</html>\n'))
-
-    def test_el_ir_a_marca_la_pagina_en_la_que_estas(self):
-        pagina = self.arma(DE_LAS_PAGINAS['paginas'][2])
-        self.assertIn('<a href="duelo.html" aria-current="page">Duelo de tesoros</a>', pagina)
-        self.assertEqual(pagina.count('aria-current="page"'), 2, 'la del «Ir a» y la de las migas')
-
-    def test_todo_a_lo_que_llevan_existe(self):
-        for de_la_pagina in DE_LAS_PAGINAS['paginas']:
-            for enlace in enlaces_de(self.arma(de_la_pagina).split('<div id="aviso"')[1]):
-                self.assertTrue(existe_en_el_sitio(enlace), '%s lleva a %s, que no existe' % (de_la_pagina['archivo'], enlace))
-
-    def test_las_paginas_que_ya_existian_y_usan_los_tesoros_existen(self):
-        for archivo in DE_LAS_PAGINAS['con_hoja'] + DE_LAS_PAGINAS['con_catalogo'] + [DE_LAS_PAGINAS['molde']]:
-            self.assertTrue(os.path.isfile(os.path.join(RAIZ_DEL_SITIO, archivo)), archivo)
-
-
-class LaHojaYElCatalogo(unittest.TestCase):
-    def test_la_hoja_va_despues_de_las_pieles_y_una_sola_vez(self):
-        pagina = paginas.con_hoja(MOLDE)
-        self.assertIn(paginas.ANTES_DE_LA_HOJA + paginas.HOJA, pagina)
-        self.assertEqual(paginas.con_hoja(pagina), pagina)
-
-    def test_el_catalogo_va_antes_del_portal_y_una_sola_vez(self):
-        pagina = paginas.con_catalogo(MOLDE, CATALOGO)
-        self.assertIn('<script src="%s"></script>\n%s' % (CATALOGO, paginas.GUION_DEL_PORTAL), pagina)
-        self.assertEqual(paginas.con_catalogo(pagina, CATALOGO), pagina)
-
-    def test_si_el_catalogo_cambio_de_nombre_la_pagina_pide_el_de_hoy(self):
-        pagina = paginas.con_catalogo(paginas.con_catalogo(MOLDE, 'datos-obj.0a1b2c3d.js'), CATALOGO)
-        self.assertEqual(pagina.count('<script src="datos-obj.'), 1)
-        self.assertIn('<script src="%s"></script>' % CATALOGO, pagina)
-
-    def test_el_guion_de_los_datos_generales_no_se_confunde_con_el_catalogo(self):
-        self.assertIn('<script src="datos.62d30c79.js"></script>', paginas.con_catalogo(MOLDE, CATALOGO))
-
-
-class LasEntradas(unittest.TestCase):
-    ANCLA = '<div class="caja destacado-aventura" id="aventuras">'
-
-    def pon(self, pagina: str, texto: str) -> str:
-        abre, cierra = ENTRADA_DE_MUESTRA
-        return paginas.con_entrada(pagina, paginas.ANTES, self.ANCLA, abre + texto + cierra, abre, cierra)
-
-    def test_la_entrada_queda_pegada_antes_de_su_ancla(self):
-        salon = self.pon(SALON, 'Duelo')
-        self.assertIn('<!--/escalada260-->%sDuelo%s%s' % (ENTRADA_DE_MUESTRA[0], ENTRADA_DE_MUESTRA[1], self.ANCLA), salon)
-
-    def test_volver_a_correr_el_paso_deja_una_sola(self):
-        salon = self.pon(SALON, 'Duelo')
-        self.assertEqual(self.pon(salon, 'Duelo'), salon)
-
-    def test_si_el_texto_cambio_la_entrada_se_renueva_en_su_lugar(self):
-        salon = self.pon(self.pon(SALON, 'Duelo de ayer'), 'Duelo de hoy')
-        self.assertEqual(salon.count(ENTRADA_DE_MUESTRA[0]), 1)
-        self.assertNotIn('Duelo de ayer', salon)
-        self.assertLess(salon.index('Duelo de hoy'), salon.index(self.ANCLA))
-
-    def test_una_entrada_sin_sus_marcas_no_se_pone(self):
-        with self.assertRaises(parches.ParcheNoAplica):
-            paginas.con_entrada(SALON, paginas.ANTES, self.ANCLA, '<p>sin marcas</p>', *ENTRADA_DE_MUESTRA)
-
-    def test_las_entradas_de_verdad_traen_sus_marcas_y_llevan_a_paginas_que_existen(self):
-        for archivo, que_es, _, _, de_recurso, abre, cierra in paginas.ENTRADAS:
-            with self.subTest(que_es):
-                entrada = cambios.recurso(de_recurso).strip('\n')
-                self.assertTrue(entrada.startswith(abre) and entrada.endswith(cierra))
-                self.assertTrue(existe_en_el_sitio(archivo))
-                for enlace in enlaces_de(entrada):
-                    self.assertTrue(existe_en_el_sitio(enlace), '%s lleva a %s, que no existe' % (de_recurso, enlace))
-
-    def test_la_entrada_del_salon_dice_de_cuantas_cartas_es_el_mazo(self):
+    def test_el_salon_dice_de_cuantas_cartas_es_el_mazo(self):
         """El texto se escribe a mano: si el mazo cambia de tamaño en cartas.js, tiene que cambiar con él."""
         mazo = int(re.search(r'const MAZO = (\d+)', modulos._los_modulos()['cartas.js']).group(1))
         self.assertEqual(mazo, 6)
-        self.assertIn('Arma un mazo de seis', cambios.recurso('entrada-juegos.html'))
-        self.assertIn('Arma un mazo de seis', cambios.recurso('noticia.html'))
-
-    def test_los_enlaces_sueltos_se_ponen_una_vez_y_llevan_a_paginas_que_existen(self):
-        for archivo, que_es, donde, ancla, nuevo in paginas.ENLACES:
-            with self.subTest(que_es):
-                pagina = paginas._pon_junto('<ul>%s</ul>' % ancla, donde, ancla, nuevo)
-                self.assertEqual(pagina, '<ul>%s%s</ul>' % (ancla, nuevo))
-                self.assertEqual(paginas._pon_junto(pagina, donde, ancla, nuevo), pagina)
-                self.assertTrue(existe_en_el_sitio(archivo))
-                for enlace in enlaces_de(nuevo):
-                    self.assertTrue(existe_en_el_sitio(enlace), '%s lleva a %s, que no existe' % (que_es, enlace))
-
-
-class LaAyudaDelMedidor(unittest.TestCase):
-    def setUp(self):
-        self.ayuda = parches.aplica_cambios(AYUDA, paginas.EN_LA_AYUDA_DEL_MEDIDOR)
-
-    def test_dice_que_las_victorias_repetidas_del_duelo_llenan_el_medidor(self):
-        self.assertIn('la Escalada del Gran Árbol y las victorias repetidas del Duelo de tesoros. Lo ves', self.ayuda)
-
-    def test_dice_que_el_premio_de_la_primera_vez_se_paga_aparte(self):
-        self.assertIn('y el premio por vencer por primera vez a cada rival del Duelo de tesoros se premian aparte: no lo llenan.', self.ayuda)
-
-    def test_volver_a_correr_el_paso_no_cambia_nada(self):
-        self.assertEqual(parches.aplica_cambios(self.ayuda, paginas.EN_LA_AYUDA_DEL_MEDIDOR), self.ayuda)
-
-    def test_parte_del_texto_que_la_v268_pone_en_la_ayuda(self):
-        with open(os.path.join(os.path.dirname(cambios.CARPETA), 'v268', 'recursos', 'ayuda.html'), encoding='utf-8') as fuente:
-            de_la_v268 = fuente.read()
-        for _, viejo, _ in paginas.EN_LA_AYUDA_DEL_MEDIDOR:
-            self.assertEqual(de_la_v268.count(viejo), 1, viejo)
+        self.assertIn('Arma un mazo de seis', SITIO.lee('juegos.html'))
 
 
 class ElCierre(unittest.TestCase):
@@ -232,11 +97,10 @@ class ElCierre(unittest.TestCase):
     def test_las_reglas_del_servidor_llevan_el_numero_de_la_version(self):
         self.assertTrue(os.path.isfile(os.path.join(RAIZ_DEL_SITIO, 'supabase', 'v%s-botellas.sql' % self.de_la_version['version'])))
 
-    def test_la_copia_sin_conexion_guarda_los_modulos_y_las_paginas_nuevas(self):
-        al_manifiesto = self.de_la_version['al_manifiesto']
-        self.assertIn(modulos.CARPETA_EN_EL_SITIO + '/*', al_manifiesto)
-        for archivo in NUEVAS:
-            self.assertIn(archivo, al_manifiesto)
+    def test_la_copia_sin_conexion_guarda_los_modulos_y_las_paginas(self):
+        copia = parches.lee_tabla(SITIO.lee('sw.js'), 'const MAN=')
+        for archivo in {direccion.split('?')[0] for direccion in LAS_SUYAS} | set(SITIO.archivos(modulos.CARPETA_EN_EL_SITIO + '/*.js')):
+            self.assertIn(archivo, copia)
 
     def test_la_noticia_se_llena_con_la_version_la_fecha_y_la_hora(self):
         llena = cierre.llena_la_noticia(self.noticia, self.de_la_version['version'], '2026-12-28', '09:30')
@@ -249,7 +113,7 @@ class ElCierre(unittest.TestCase):
                     'Botellas al mar y cápsulas del tiempo', 'Objetos con historia'):
             self.assertIn('<b>%s.</b>' % uso, self.noticia)
         for enlace in enlaces_de(self.noticia):
-            self.assertTrue(existe_en_el_sitio(enlace), 'la noticia lleva a %s, que no existe' % enlace)
+            self.assertTrue(hojas.existe(SITIO, enlace), 'la noticia lleva a %s, que no existe' % enlace)
 
     def test_el_retrato_de_la_noticia_existe(self):
         retrato = re.search(r'--hoja:url\(([^)]+)\)', self.noticia).group(1)

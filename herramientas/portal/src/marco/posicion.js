@@ -1,6 +1,7 @@
 /* Quedarse donde estabas: al volver, al recargar y después de una acción, la página regresa a la misma altura. */
 import { mismoSalvoLaCuenta } from './instante.js';
 import { avisoDeAccion } from '../nucleo/avisos.js';
+import { estaPagina } from '../nucleo/pagina.js';
 
 /* ---------- acciones en la misma página: no saltar arriba ---------- */
 const LLAVE_DE_ALTURA = 'mitopia_scroll245';
@@ -10,7 +11,7 @@ function anotaLaAltura() {
     sessionStorage.setItem(
       LLAVE_DE_ALTURA,
       JSON.stringify({
-        p: location.pathname,
+        p: estaPagina(),
         y: Math.round(scrollY),
         t: Date.now(),
       }),
@@ -40,11 +41,7 @@ export function recuerdaLaAlturaAlActuar() {
     } catch (error) {
       return;
     }
-    if (
-      direccion.origin === location.origin &&
-      direccion.pathname === location.pathname &&
-      direccion.searchParams.get('accion')
-    ) {
+    if (MITOPIA_HOJA.es(direccion) && direccion.searchParams.get('accion')) {
       anotaLaAltura();
     }
   });
@@ -86,13 +83,13 @@ export function vuelve() {
     datos = JSON.parse(sessionStorage.getItem(LLAVE_DE_ALTURA) || 'null');
     sessionStorage.removeItem(LLAVE_DE_ALTURA);
   } catch (error) {}
-  if (!datos || datos.p !== location.pathname || Date.now() - datos.t > 20000 || !(datos.y > 40)) {
+  if (!datos || datos.p !== estaPagina() || Date.now() - datos.t > 20000 || !(datos.y > 40)) {
     return;
   }
   /* Si hay ancla (el botón que tocaste), la posición la pone restaura() al revelar, por elemento y no por píxeles */
   try {
     const ultima = JSON.parse(sessionStorage.getItem(LLAVE_DE_POSICION) || '{}').__ult;
-    if (ultima && ultima.p === location.pathname && Date.now() - ultima.ts < 20000 && ultima.v && ultima.v.r) {
+    if (ultima && ultima.p === estaPagina() && Date.now() - ultima.ts < 20000 && ultima.v && ultima.v.r) {
       vuelveAEsta = 1;
       return;
     }
@@ -169,7 +166,7 @@ export function recuerdaLaPosicion() {
       if (!document.documentElement.classList.contains('cargando245')) {
         delete datos.__ult;
         datos.__ult = {
-          p: location.pathname,
+          p: estaPagina(),
           v: queGuarda,
           ts: Date.now(),
         };
@@ -305,7 +302,7 @@ export function vuelveALaPosicion() {
     if (
       (!busqueda.has('aviso') && !vuelveAEsta) ||
       !ultima ||
-      ultima.p !== location.pathname ||
+      ultima.p !== estaPagina() ||
       !(Date.now() - ultima.ts < 20000) ||
       !ultima.v
     ) {

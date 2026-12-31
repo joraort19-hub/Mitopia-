@@ -12,6 +12,7 @@ import html
 import json
 import re
 
+from comun import hojas
 from comun.sitio import Sitio
 
 from cambios import dato, lema, nombres, registro
@@ -21,7 +22,7 @@ DICE_TODO_ORIGINAL = re.compile(r'(?:100\s?%|totalmente|completamente|proyecto|a
                                 re.I)
 SE_RETOCAN = 'se están retocando'
 CREDITOS = 'acerca.html'
-_ENLACE = re.compile(r'\bhref="([^"?#]+)')
+_ENLACE = re.compile(r'\bhref="([^"#]+)')
 
 
 def configura(argumentos) -> None:
@@ -62,10 +63,11 @@ def de_los_nombres(sitio: Sitio) -> list[str]:
 
 def de_las_tierras(sitio: Sitio) -> list[str]:
     tierras, fallas = json.loads(sitio.lee(LAS_TIERRAS)), []
-    lleva = {tierra: set(_ENLACE.findall(sitio.lee(pagina_de(tierra)))) for tierra in tierras}
+    # Dos hojas de un mismo archivo son dos páginas: la sopa gigante no es la gelatina gigante.
+    lleva = {tierra: {hojas.sin_lugar(html.unescape(enlace)) for enlace in _ENLACE.findall(sitio.lee(pagina_de(tierra)))} for tierra in tierras}
     for tierra, suya in tierras.items():
-        que, pagina = suya['soloAqui']['que'], suya['soloAqui']['enlace'].split('?')[0]
-        if not sitio.existe(pagina):
+        que, pagina = suya['soloAqui']['que'], hojas.sin_lugar(suya['soloAqui']['enlace'])
+        if not hojas.existe(sitio, pagina):
             fallas.append('%s: «%s» lleva a %s, que no existe' % (tierra, que, pagina))
         fallas += ['%s: «%s» ya no es solo de ahí, %s también lleva a %s' % (tierra, que, pagina_de(otra), pagina)
                    for otra, paginas in lleva.items() if otra != tierra and pagina in paginas]

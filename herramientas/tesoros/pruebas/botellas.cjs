@@ -13,6 +13,7 @@ const hoy = () => new Date().toLocaleDateString('sv-SE');
 
 /** Corre en la página antes que el sitio: pone un Mundo en línea que contesta lo que diga `localStorage.prueba_mundo`. */
 function mundoDePrueba() {
+  localStorage.setItem('mitopia_mundo', JSON.stringify({ t: Date.now(), m: { hora: new Date().toISOString(), apagados: [] } }));   // con los trueques abiertos
   const lee = () => JSON.parse(localStorage.getItem('prueba_mundo') || '{}');
   const anota = (cambia) => { const estado = lee(); cambia(estado); localStorage.setItem('prueba_mundo', JSON.stringify(estado)); };
   // Lo que el portal le pida a este mundo y la prueba no dictó: una respuesta vacía, sin error.
@@ -67,7 +68,7 @@ async function lanza(pagina, id, nota = 0) {
 }
 
 corre('botellas con los habitantes', async (navegador, pantalla) => {
-  const { pagina, errores, cierra } = await abre(navegador, 'botellas.html', pantalla, {
+  const { pagina, errores, cierra } = await abre(navegador, 'tesoros.html?hoja=botellas', pantalla, {
     modulo: 'botellas',
     prepara: (laPartida) => {
       laPartida.pets[0].tesoros = ['mago'];
@@ -179,7 +180,7 @@ corre('botellas con los habitantes', async (navegador, pantalla) => {
   return errores;
 }).then(() => corre('botellas con el Mundo en línea', async (navegador, pantalla) => {
   const bitacoraDelMago = { desde: '2026-12-01', u: 2, v: 3, g: 2, s: 1, n: [['2026-12-20', 'eco', 'la Tienda de Magia'], ['2026-12-21', 'duelo', 'Pétalo'], ['2026-12-22', 'sueno', 'Grifito'], ['2026-12-23', 'mar', 'Luna']] };
-  const { pagina, errores, cierra } = await abre(navegador, 'botellas.html', pantalla, {
+  const { pagina, errores, cierra } = await abre(navegador, 'tesoros.html?hoja=botellas', pantalla, {
     antes: mundoDePrueba,
     prepara: (laPartida, bitacora) => {
       laPartida.clasico.tesoros = { bitacora: { mago: bitacora }, anejo: { mago: { a: 2026, d: 30 } } };
@@ -252,7 +253,7 @@ corre('botellas con los habitantes', async (navegador, pantalla) => {
   await captura(pagina, `botellas-8-su-historia-${pantalla}`, { completa: false });
 
   // Si en el agua no hay botella para ti, llega la de un habitante.
-  await pagina.goto(new URL('botellas.html', pagina.url()).href);
+  await pagina.goto(new URL('tesoros.html?hoja=botellas', pagina.url()).href);
   await esperaLosTesoros(pagina, 'botellas');
   await cambiaLaPartida(pagina, (laPartida) => { laPartida.clasico.tesoros.mar.enCamino = [{ id: 'o24_regadera', nivel: 2, llega: Date.now() - 1000 }]; });
   await dicta(pagina, { llamadas: [], versiones: [], responde: { botella_pescar: { datos: { ok: true, vacia: true } } } });

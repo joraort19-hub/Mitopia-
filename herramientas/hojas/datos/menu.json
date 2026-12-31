@@ -1,0 +1,149 @@
+[
+ {"nombre": "Hoy", "icono": "calendario", "columnas": [
+  {"titulo": "Cada día", "icono": "calendario", "enlaces": [
+   ["diarias.html", "estrella", "Tus cinco de hoy"],
+   ["diarias.html?hoja=misiones", "trofeo", "Misiones del día"],
+   ["diarias.html?hoja=encargos", "pluma", "Encargos de los tenderos"],
+   ["diarias.html?hoja=regalo", "regalo", "Regalo diario"],
+   ["diarias.html?hoja=pinata", "pastel", "Piñata del día"],
+   ["rueda.html", "rueda", "Rueda del Gran Árbol"],
+   ["comedor.html", "comida", "Comedor de los Gigantes"],
+   ["donaciones.html", "corazon", "La Rama que Regala"],
+   ["diarias.html?hoja=adviento", "casa", "Calendario de adviento", {"cuando": "adviento"}]
+  ]},
+  {"titulo": "Qué pasa hoy", "icono": "periodico", "enlaces": [
+   ["noticias.html", "periodico", "El Heraldo"],
+   ["mundo.html", "mapa", "Mundo vivo"],
+   ["mundo.html?hoja=calendario", "calendario", "Fiestas y calendario"],
+   ["noticias.html?hoja=novedades", "estrella", "Qué hay de nuevo"]
+  ]}
+ ]},
+ {"nombre": "Lugares", "icono": "mapa", "columnas": [
+  {"titulo": "Las tierras", "icono": "mapa", "enlaces": [
+   ["mapa.html", "mapa", "Mapa del mundo"],
+   ["isla.html", "arbol", "Centro de Mitopía"],
+   ["ciudad-aurora.html", "luna", "Aldea Aurora"],
+   ["ciudad-caldera.html", "engrane", "Caldera de Engranes"],
+   ["ciudad-coralina.html", "gota", "Ciudad Coralina"],
+   ["ciudad-cempasuchil.html", "hoja", "Pueblo Cempasúchil"],
+   ["ciudad-oasis.html", "sol", "Oasis Espejismo"],
+   ["ciudad-draco.html", "rayo", "Isla Draco"],
+   ["ciudad-dulce.html", "pastel", "Villa Dulce"],
+   ["ciudad-heroes.html", "trofeo", "Ciudad de los Héroes"]
+  ]},
+  {"titulo": "Misterios", "icono": "lupa", "enlaces": [
+   ["cuaderno.html", "libro", "Cuaderno de misterios"],
+   ["cuaderno.html?hoja=trenza", "trenza", "La Trenza de Mitopía"],
+   ["cuaderno.html?hoja=misterio", "arbol", "Misterio del Gran Árbol"],
+   ["cuaderno.html?hoja=anillos", "arbol", "Los Anillos"],
+   ["cuaderno.html?hoja=secretos", "lupa", "Secretos de los lugares"],
+   ["cuaderno.html?hoja=hallazgos", "estrella", "Hallazgos en los mapas"]
+  ]},
+  {"titulo": "Para leer y mirar", "icono": "libro", "enlaces": [
+   ["arbol.html", "arbol", "Dentro del Gran Árbol"],
+   ["biblioteca.html", "libro", "Biblioteca"],
+   ["cielo.html", "luna", "El cielo"],
+   ["codice.html", "libro", "Códice de Mitopía"]
+  ]}
+ ]},
+ {"nombre": "Mitpets", "icono": "huella", "columnas": [
+  {"titulo": "Tus Mitpets", "icono": "huella", "enlaces": [
+   ["criaturas.html", "huella", "Mis Mitpets"],
+   ["criatura.html", "feliz", "Perfil"],
+   ["expediciones.html", "mapa", "Expediciones"],
+   ["foto.html", "cuadro", "Modo foto"]
+  ]},
+  {"titulo": "Para cuidarlos", "icono": "corazon", "enlaces": [
+   ["fuente.html", "gota", "Poza de los Tintes"],
+   ["pociones.html", "gota", "El Caldero"],
+   ["pociones.html?hoja=botiquin", "gota", "Tu Botiquín"],
+   ["cocina.html", "comida", "Cocina"],
+   ["jardin.html", "hoja", "Jardín"]
+  ]},
+  {"titulo": "Conoce", "icono": "libro", "enlaces": [
+   ["adoptar.html", "corazon", "Refugio · adoptar"],
+   ["especies.html", "libro", "Enciclopedia"]
+  ]}
+ ]},
+ {"nombre": "Juegos", "icono": "control", "columnas": [
+  {"titulo": "Para jugar", "icono": "control", "enlaces": [
+   ["juegos.html", "control", "Salón de juegos"],
+   ["juego.html?hoja=tablero", "jtablero", "El Gran Tablero"],
+   ["juego.html?hoja=escalada", "arbol", "La Escalada del Gran Árbol"],
+   ["duelo.html", "trofeo", "Duelo de tesoros"]
+  ]},
+  {"titulo": "Copa del Gran Árbol", "icono": "trofeo", "enlaces": [
+   ["copa.html", "trofeo", "Las tres copas"],
+   ["copa.html?hoja=estadio", "trofeo", "Estadio de la Raíz"],
+   ["copa.html?hoja=estelar", "estrella", "Duelos en vivo"],
+   ["copa.html?hoja=campeones", "trofeo", "Muro de Campeones"]
+  ]},
+  {"titulo": "Marcas", "icono": "trofeo", "enlaces": [
+   ["records.html", "trofeo", "Salón de la fama"],
+   ["records.html?hoja=torneo", "estrella", "Torneo de la semana"]
+  ]}
+ ]},
+ {"nombre": "Tiendas", "icono": "tienda", "columnas": [
+  {"titulo": "De compras", "icono": "tienda", "enlaces": [
+   ["tiendas.html", "tienda", "Todas las tiendas"],
+   ["tiendas.html?hoja=mercado", "comida", "Supermercado"],
+   ["tiendas.html?hoja=pastel", "pastel", "Panadería"],
+   ["tiendas.html?hoja=boutique", "estrella", "Tienda de Magia"],
+   ["tiendas.html?hoja=pinceles", "pincel", "Centro de Arte"],
+   ["tiendas.html?hoja=bazar", "carpa", "Bazar"],
+   ["tiendas.html?hoja=ambulante", "caja", "El vendedor ambulante"],
+   ["subastas.html", "trofeo", "Casa de Subastas"]
+  ]},
+  {"titulo": "Lo tuyo", "icono": "bolsa", "enlaces": [
+   ["mochila.html", "mochila", "Mochila"],
+   ["banco.html", "banco", "Banco"],
+   ["banco.html?hoja=caja-fuerte", "caja", "Caja fuerte"],
+   ["tienda.html", "tienda", "Mi tienda"]
+  ]}
+ ]},
+ {"nombre": "Colecciones", "icono": "libro", "columnas": [
+  {"titulo": "Tu Álbum", "icono": "libro", "enlaces": [
+   ["album.html", "libro", "Todas tus colecciones"],
+   ["album.html?hoja=estampas", "cuadro", "Estampas"],
+   ["album.html?hoja=pasaporte", "libro", "Pasaporte y medallas"],
+   ["album.html?hoja=logros", "trofeo", "Logros y niveles"],
+   ["album.html?hoja=sabores", "comida", "Libro de sabores"],
+   ["album.html?hoja=pocionario", "gota", "Pocionario"],
+   ["album.html?hoja=resonancias", "estrella", "Resonancias"],
+   ["album.html?hoja=avatares", "feliz", "Avatares"],
+   ["album.html?hoja=galeria", "cuadro", "Galería"]
+  ]},
+  {"titulo": "Tus tesoros", "icono": "estrella", "enlaces": [
+   ["tesoros.html", "estrella", "Tus tesoros"],
+   ["tesoros.html?hoja=prestamos", "regalo", "Se presta"],
+   ["tesoros.html?hoja=botellas", "gota", "Botellas al mar"],
+   ["tesoros.html?hoja=orquesta", "campana", "La Orquesta"],
+   ["cuaderno.html?hoja=bitacora", "pluma", "Bitácora de objetos"]
+  ]}
+ ]},
+ {"nombre": "Comunidad", "icono": "personas", "columnas": [
+  {"titulo": "Con los demás", "icono": "personas", "enlaces": [
+   ["plaza.html", "personas", "Plaza en vivo"],
+   ["plaza.html?hoja=jugadores", "mapa", "Mundo en línea"],
+   ["plaza.html?hoja=clubes", "casa", "Clubes del barrio", {"social": "clubes"}],
+   ["plaza.html?hoja=trueques", "regalo", "Trueques y retos", {"social": "trueques"}]
+  ]}
+ ]},
+ {"nombre": "Ayuda", "icono": "ayuda", "columnas": [
+  {"titulo": "Ayuda", "icono": "ayuda", "enlaces": [
+   ["ayuda.html", "ayuda", "Preguntas frecuentes"],
+   ["ayuda.html?hoja=guia", "libro", "Primeros pasos"],
+   ["ayuda.html?hoja=reglamento", "trofeo", "Reglamento"],
+   ["ayuda.html?hoja=familias", "personas", "Para familias"],
+   ["buscar.html", "lupa", "Buscar en Mitopía"],
+   ["sitio.html", "mapa", "Mapa del sitio"]
+  ]},
+  {"titulo": "Tu cuenta", "icono": "engrane", "enlaces": [
+   ["ajustes.html", "engrane", "Ajustes"],
+   ["ajustes.html?hoja=familia", "personas", "Cuenta familiar"],
+   ["ajustes.html?hoja=instalar", "estrella", "Instalar Mitopía"],
+   ["ajustes.html#copia", "nube", "Copia en línea"],
+   ["ajustes.html?accion=salir", "salir", "Salir"]
+  ]}
+ ]}
+]

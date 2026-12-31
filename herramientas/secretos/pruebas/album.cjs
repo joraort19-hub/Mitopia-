@@ -5,7 +5,7 @@ const { HISTORIAS, TIERRAS, abre, botonesAlDedo, captura, conTierras, corre, lug
 
 corre('álbum', async (navegador, pantalla) => {
   // Con una partida nueva, el álbum enseña todo por encontrar y el camino a cada lugar.
-  const nuevo = await abre(navegador, 'secretos.html', pantalla);
+  const nuevo = await abre(navegador, 'cuaderno.html?hoja=secretos', pantalla);
   await nuevo.pagina.waitForSelector('.sc-tierra');
   assert.match(await nuevo.pagina.locator('#secretos-dyn').textContent(), /Has encontrado 0 de 89 secretos/);
   assert.equal(await nuevo.pagina.locator('.sc-tierra a.sc-casilla').count(), 89);
@@ -16,7 +16,7 @@ corre('álbum', async (navegador, pantalla) => {
   // Con Aurora completa y dos lugares del Centro.
   const guardado = conTierras(['aurora']);
   Object.assign(guardado.hallados, { banco: '2026-01-01', cocina: '2026-01-01' });
-  const { pagina, errores, cierra } = await abre(navegador, 'secretos.html', pantalla, guardado);
+  const { pagina, errores, cierra } = await abre(navegador, 'cuaderno.html?hoja=secretos', pantalla, guardado);
   await pagina.waitForSelector('.sc-llena');
   const van = lugaresDe('aurora').length + 2;
   assert.match(await pagina.locator('#secretos-dyn').textContent(), new RegExp(`Has encontrado ${van} de 89 secretos`));
@@ -40,7 +40,7 @@ corre('álbum', async (navegador, pantalla) => {
   }, cambia);
   const { necesidad } = TIERRAS.aurora.tesoro;
   await alMitpet(40);
-  await va(pagina, 'secretos.html', '.sc-repisa');
+  await va(pagina, 'cuaderno.html?hoja=secretos', '.sc-repisa');
   const suma = async () => (await alMitpet(null)).reduce((total, needs) => total + needs[necesidad], 0);
   const antes = await suma();
   await pagina.click('[data-tesoro="aurora"]');
@@ -56,7 +56,7 @@ corre('álbum', async (navegador, pantalla) => {
   assert.equal(await pagina.locator('.sc-repisa a[href="#secretos-isla"]').count(), 1);
   await sinDesborde(pagina, 'la repisa');
   if (pantalla === 'celular') await botonesAlDedo(pagina, '.sc-repisa button, .sc-repisa a', 'la repisa');
-  await va(pagina, 'secretos.html#tesoros', '.sc-repisa');
+  await va(pagina, 'cuaderno.html?hoja=secretos#tesoros', '.sc-repisa');
   assert.match(await pagina.locator('[data-tesoro="aurora"]').textContent(), /Vuelve mañana/, 'sigue descansando al volver');
   await captura(pagina, `album-2-repisa-${pantalla}`);
 
@@ -65,7 +65,7 @@ corre('álbum', async (navegador, pantalla) => {
   await pagina.waitForFunction((titulo) => document.querySelector('main').textContent.includes(titulo), TIERRAS.aurora.titulo);
 
   // El Río no tiene página: del álbum se llega a su postal, sobre el mapa del Centro, y desde ella se explora.
-  await va(pagina, 'secretos.html', '.sc-tierra a.sc-casilla');
+  await va(pagina, 'cuaderno.html?hoja=secretos', '.sc-tierra a.sc-casilla');
   await Promise.all([pagina.waitForURL(/isla\.html/), pagina.click('a.sc-casilla[href*="accion=manantial"]')]);
   await pagina.waitForSelector('dialog.postal254 .sc-invita');
   await pagina.click('dialog.postal254 .sc-invita');

@@ -48,11 +48,11 @@ async def quien_llega(e: Escenario) -> Dispositivo:
     guardado = e.nube.sql("select string_agg(column_name, ',' order by ordinal_position) from information_schema.columns where table_name = 'conteos'")[0][0]
     revisa('el servidor no tiene dónde anotar de quién es cada conteo', guardado == 'dia,clave,n', guardado)
     await e.nube.crea_la_cuenta(nuevo, 'Luna', 'pelusi', 'Mishi')
-    for pagina in ('ciudad-aurora.html', 'mercado.html', 'isla.html', 'ciudad-aurora.html'):
+    for pagina in ('ciudad-aurora.html', 'tiendas.html?hoja=mercado', 'isla.html', 'ciudad-aurora.html'):
         await nuevo.abre(pagina, 1000)
     lugares = conteos(e, 'lugar', 'tienda')
     revisa('cada lugar cuenta una vez al día por dispositivo', lugares == {'lugar:aurora': 1, 'lugar:isla': 1, 'tienda:mercado': 1}, lugares)
-    await nuevo.abre('juego-trineo.html', 1500)
+    await nuevo.abre('juego.html?hoja=trineo', 1500)
     revisa('crear la cuenta y adoptar suman al embudo', conteos(e, 'embudo') == {'embudo:llega': 1, 'embudo:cuenta': 1, 'embudo:adopta': 1, 'embudo:mudanza1': 1}, conteos(e, 'embudo'))
     revisa('las páginas abiertas se cuentan por su nombre', conteos(e, 'pagina').get('pagina:ciudad-aurora') == 1, conteos(e, 'pagina'))
     revisa('abrir la página de un juego todavía no es jugarlo', 'juego:trineo' not in conteos(e))
@@ -87,14 +87,14 @@ async def quien_no_se_cuenta(e: Escenario) -> None:
     await veterano.contexto.add_init_script("if (!localStorage.getItem('mitopia_ya')) localStorage.setItem('mitopia_ya', '1')")
     await veterano.abre('index.html', 1500)
     revisa('quien ya conocía Mitopía no cuenta como llegada', conteos(e, 'embudo') == llegadas, conteos(e))
-    await veterano.abre('juego-lava.html', 1000)
+    await veterano.abre('juego.html?hoja=lava', 1000)
     await empieza_a_jugar(veterano)
     revisa('pero sí cuenta lo que juega, aun de visita', conteos(e, 'embudo', 'juego') == {**llegadas, **juegos, 'juego:lava': 1}, conteos(e))
     antes = conteos(e)
     reservado = await e.aparato(1280, 850)
     await reservado.contexto.add_init_script("Object.defineProperty(navigator, 'globalPrivacyControl', { value: true })")
     await reservado.abre('index.html', 1500)
-    await reservado.abre('juego-nado.html', 1000)
+    await reservado.abre('juego.html?hoja=nado', 1000)
     await empieza_a_jugar(reservado)
     revisa('a quien pide no ser medido no se le cuenta nada', conteos(e) == antes and await reservado.pagina.evaluate("localStorage.getItem('mitopia_conteos')") is None, conteos(e))
 

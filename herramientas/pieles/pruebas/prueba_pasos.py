@@ -23,7 +23,6 @@ class Pasos(unittest.TestCase):
                 una_vez = cambia(texto)
                 self.assertNotEqual(una_vez, texto)
                 self.assertEqual(cambia(una_vez), una_vez)
-                self.assertNotIn(temas.RETIRADO + '"', una_vez.replace('.principal', ''))
 
     def test_en_pref_se_quita_lo_de_antes_y_nada_mas(self):
         nuevo = temas.cambia_pref(self.PREF)
@@ -31,8 +30,13 @@ class Pasos(unittest.TestCase):
         self.assertTrue(nuevo.endswith('/* fin temas */\n/* lugares */\nz\n'))
         self.assertNotIn('v23.0', nuevo)
 
-    def test_de_la_hoja_solo_salen_los_colores_del_retirado(self):
-        self.assertTrue(temas.cambia_pieles('a{}\nhtml[data-piel=principal]{--p-r:7}\nb{}\n').startswith('a{}\nb{}\n/* piezas */\n'))
+    def test_de_la_hoja_solo_salen_los_colores_de_los_retirados(self):
+        for antes, queda in (('a{}\nhtml[data-piel=principal]{--p-r:7}\nb{}\n', 'a{}\nb{}\n'),
+                             ('html[data-piel=nevada] i,html[data-piel=jengibre] :is(i,b){color:red}\n', 'html[data-piel=nevada] i{color:red}\n'),
+                             ('@media print{html[data-piel=real] i{color:red}b{}}\n', '@media print{b{}}\n'),
+                             ('html:not([data-piel=clasico]) i{}\n', 'html:root i{}\n')):
+            with self.subTest(antes):
+                self.assertEqual(temas.sin_los_retirados(antes), queda)
 
     def test_si_falta_el_texto_de_partida_dice_que_cambio_fue(self):
         with self.assertRaisesRegex(parches.ParcheNoAplica, re.escape(temas.CAMBIOS_EN_EL_MANDO[0][0])):
@@ -40,7 +44,7 @@ class Pasos(unittest.TestCase):
 
 
 class EnElSitio(unittest.TestCase):
-    """Cada tema de la lista está completo, y del retirado no queda nada que algo pueda pedir."""
+    """Cada tema de la lista está completo, y de los retirados no queda nada que algo pueda pedir."""
 
     def test_cada_tema_tiene_sus_colores(self):
         hoja = SITIO.lee('pieles.css')
@@ -55,17 +59,17 @@ class EnElSitio(unittest.TestCase):
 
     def test_cada_tema_tiene_su_vista_en_el_selector(self):
         for clave in CLAVES:
-            if clave != 'clasico':                    # su vista es el mapa de Mitopía Central, puesto en pieles.css
-                for vista in ('img/pieles/vista-%s.webp', 'img/pieles/vista-%s-2x.webp'):
-                    self.assertTrue(SITIO.existe(vista % clave), vista % clave)
+            for vista in ('img/pieles/vista-%s.webp', 'img/pieles/vista-%s-2x.webp'):
+                self.assertTrue(SITIO.existe(vista % clave), vista % clave)
 
-    def test_no_queda_nada_del_retirado(self):
-        self.assertNotIn(temas.RETIRADO, CLAVES)
-        self.assertEqual(SITIO.archivos('img/pieles/*%s*' % temas.RETIRADO), [])
-        self.assertNotIn('data-piel=' + temas.RETIRADO, SITIO.lee('pieles.css'))
-        for archivo in ('pref.js', 'portal.js', 'mando-nube.js', 'sw.js'):
+    def test_no_queda_nada_de_los_retirados(self):
+        alguno = '|'.join(temas.RETIRADOS)
+        self.assertEqual(set(temas.RETIRADOS) & set(CLAVES), set())
+        for tema in temas.RETIRADOS:
+            self.assertEqual(SITIO.archivos('img/pieles/*%s*' % tema), [])
+        for archivo in ('pieles.css', SITIO.unico('portal.*.css'), 'pref.js', 'portal.js', 'mando-nube.js', 'sw.js'):
             with self.subTest(archivo):
-                self.assertEqual(re.findall(r'["\']%s["\']|pieles/(?:vista-)?%s' % ((temas.RETIRADO,) * 2), SITIO.lee(archivo)), [])
+                self.assertEqual(re.findall(r'data-piel=(?:%s)|pieles/(?:vista-)?(?:%s)-' % (alguno, alguno), SITIO.lee(archivo)), [])
 
     def test_la_copia_sin_conexion_lleva_el_estandarte_del_principal(self):
         manifiesto = parches.lee_tabla(SITIO.lee('sw.js'), 'const MAN=')

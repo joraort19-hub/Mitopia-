@@ -42,12 +42,12 @@
   var DATOS = window.MDAT || {};
   function tarjeta(que, cual) {
     var datos = window.MDAT || DATOS, x, t;
-    if (que === "juego") { x = (datos.juegos || {})[cual.id]; t = x && ["juego-" + cual.id, "juegos/" + cual.id, x[0], "Juego en 3D"]; }
-    if (que === "tierra") { x = (datos.tierras || {})[cual.id]; t = x && (cual.id === "isla" ? ["isla", "isla-480", x, "Una tierra por visitar"] : ["ciudad-" + cual.id, "ciudad-" + cual.id + "-480", x, "Una tierra por visitar"]); }
-    if (que === "tienda") { x = (datos.tiendas || {})[cual.id]; t = x && [cual.id, x[1], x[0], "Una tienda por visitar"]; }
+    if (que === "juego") { x = (datos.juegos || {})[cual.id]; t = x && ["juego.html?hoja=" + cual.id, "juegos/" + cual.id, x[0], "Juego en 3D"]; }
+    if (que === "tierra") { x = (datos.tierras || {})[cual.id]; t = x && (cual.id === "isla" ? ["isla.html", "isla-480", x, "Una tierra por visitar"] : ["ciudad-" + cual.id + ".html", "ciudad-" + cual.id + "-480", x, "Una tierra por visitar"]); }
+    if (que === "tienda") { x = (datos.tiendas || {})[cual.id]; t = x && ["tiendas.html?hoja=" + cual.id, x[1], x[0], "Una tienda por visitar"]; }
     if (!t) return null;
     var enlace = crea("a", "hoy-tarjeta"), dibujo = crea("img"), letras = crea("span");
-    enlace.href = t[0] + ".html";
+    enlace.href = t[0];
     dibujo.src = "img/" + t[1] + ".webp"; dibujo.width = 40; dibujo.height = 40; dibujo.alt = "";
     letras.appendChild(crea("b", null, t[2])); letras.appendChild(crea("small", null, cual.frase || t[3]));
     enlace.appendChild(dibujo); enlace.appendChild(letras);
@@ -66,8 +66,8 @@
   /* ---------- los juegos cerrados, en el Salón ---------- */
   function juegosCerrados() {
     if (pagina().pagina !== "juegos") return;
-    Array.prototype.forEach.call(document.querySelectorAll('a.tarjeta[href^="juego-"]'), function (t) {
-      var cerrado = MUNDO.cerrado("juego:" + t.getAttribute("href").replace(/^juego-|\.html.*$/g, "")), letrero = t.querySelector(".cerrado-hoy");
+    Array.prototype.forEach.call(document.querySelectorAll('a.tarjeta[href^="juego.html?hoja="]'), function (t) {
+      var cerrado = MUNDO.cerrado("juego:" + new URL(t.href).searchParams.get("hoja")), letrero = t.querySelector(".cerrado-hoy");
       t.classList.toggle("cerrada-hoy", cerrado);
       if (cerrado && !letrero) t.querySelector(".marco-obj").appendChild(crea("span", "cerrado-hoy", "Cerrado por ahora"));
       if (!cerrado && letrero) letrero.remove();

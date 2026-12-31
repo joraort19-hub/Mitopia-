@@ -82,7 +82,7 @@ class ElRecuadroDelSalon(unittest.TestCase):
         self.assertLess(recuadro, leyenda)
 
     def test_lleva_a_la_pagina_de_la_escalada(self):
-        self.assertIn('href="juego-escalada.html"', self.salon)
+        self.assertIn('href="juego.html?hoja=escalada"', self.salon)
 
     def test_volver_a_correr_el_paso_deja_un_solo_recuadro(self):
         otra_vez = escalada.pon_el_recuadro_del_salon(self.salon, cambios.recurso('salon.html'))

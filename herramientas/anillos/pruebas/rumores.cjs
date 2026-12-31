@@ -27,12 +27,12 @@ async function oye(pagina, pantalla, tierra) {
 }
 
 corre('rumores', async (navegador, pantalla) => {
-  const { pagina, errores, cierra } = await abre(navegador, 'anillos.html', pantalla, { dias: CUANDO_TODO_ABRIO });
+  const { pagina, errores, cierra } = await abre(navegador, 'cuaderno.html?hoja=anillos', pantalla, { dias: CUANDO_TODO_ABRIO });
   let oidos = 0;
   for (const tierra of TIERRAS) oidos += await oye(pagina, pantalla, tierra);
   assert.equal(oidos, RUMORES.reduce((suma, { versiones }) => suma + versiones.length, 0), 'no se pudo oír todo lo que se cuenta');
 
-  await va(pagina, 'anillos.html#rumores', '.an-rumores');
+  await va(pagina, 'cuaderno.html?hoja=anillos#rumores', '.an-rumores');
   await captura(pagina, `${pantalla}-rumores`);
   const antes = await mitopuntos(pagina);
   for (const { id, cierta, opciones } of RUMORES) {

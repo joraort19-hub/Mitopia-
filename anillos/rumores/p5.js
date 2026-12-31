@@ -121,7 +121,7 @@ export default {
    "cierta": 2,
    "verdad": "Esta era difícil. Castillo, tesoro, escalera, orquesta: no hay una sola cosa que se repita. Cuando nada se repite, nadie vio nada. Eso sí, qué bonito mienten.",
    "enlace": [
-    "anillos.html#rumores",
+    "cuaderno.html?hoja=anillos#rumores",
     "Oír otro rumor"
    ]
   },

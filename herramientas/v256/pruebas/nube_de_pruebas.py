@@ -169,6 +169,10 @@ class Nube:
         pagina.on('close', lambda _pagina: self.servidor.limpia_pagina(pagina))
         return aparato
 
+    def enciende_lo_social(self) -> None:
+        """Clubes, trueques, retos y metas salen en pausa de fábrica (v32.0): los abre como si JROV ya los hubiera encendido."""
+        self.sql("insert into centro_ajustes(clave, valor) values ('apagados', '[]') on conflict (clave) do update set valor = excluded.valor returning clave")
+
     async def crea_la_cuenta(self, aparato: Dispositivo, nombre: str, especie: str, criatura: str) -> None:
         pagina = aparato.pagina
         await aparato.abre('entrar.html', 800)

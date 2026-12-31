@@ -31,7 +31,7 @@
   var MEMORIA = "mitopia_lugar";   /* pref.js la lee para dejarte en el mismo lugar tras una acción o un formulario */
 
   var documento = document, raiz = documento.documentElement;
-  var pagina = location.pathname.split("/").pop() || "index.html";
+  var pagina = MITOPIA_HOJA.direccion;
 
   /* ---------- qué lugar se pidió ---------- */
   var pedido = raiz.getAttribute("data-lq") || "";
@@ -50,9 +50,16 @@
     try { if (sesion) sesion.setItem(MEMORIA, JSON.stringify({ p: pagina, k: pedido })); } catch (e) { /* sin espacio */ }
   }
 
+  /* La dirección de otra página con lo que se pidió en esta, menos la hoja: cada página tiene las suyas. */
+  function direccionDe(otra) {
+    var pedido = new URLSearchParams(location.search);
+    pedido.delete("hoja");
+    return otra + (otra.indexOf("?") < 0 ? "?" : "&") + pedido + location.hash;
+  }
+
   if (!fila) { olvidaElLugar(); return; }
   /* El lugar abre en otra página (se mudó, o alguien guardó la dirección de antes): se va allá con todo lo que se pidió. */
-  if (fila[0] !== pagina) { olvidaElLugar(); location.replace(fila[0] + location.search + location.hash); return; }
+  if (fila[0] !== pagina) { olvidaElLugar(); location.replace(direccionDe(fila[0])); return; }
 
   var lugar = { nombre: fila[1], descripcion: fila[2], anfitrion: fila[3] || null, tamano: fila[4] || "" };
   var idDeTierra = clave.split("-")[0];

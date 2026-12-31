@@ -80,8 +80,14 @@ export function sinMovimiento() {
   return QUIETO || matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-export function archivoDeLaPagina() {
-  return location.pathname.split('/').pop() || 'index.html';
+/* La dirección de esta página, con su hoja si la tiene: «comedor.html?hoja=sopa». */
+export function estaPagina() {
+  return MITOPIA_HOJA.direccion;
+}
+
+/* La misma con algo más: enEstaPagina('accion=agua') */
+export function enEstaPagina(consulta) {
+  return MITOPIA_HOJA.con(consulta);
 }
 
 export function clavesDeTierras() {

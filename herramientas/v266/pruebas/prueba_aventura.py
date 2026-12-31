@@ -3,7 +3,7 @@ import os
 import re
 import unittest
 
-from comun import parches, portal
+from comun import hojas, parches, portal
 from comun.sitio import Sitio
 
 import cambios
@@ -14,19 +14,6 @@ SITIO = Sitio(os.path.dirname(cambios.HERRAMIENTAS))
 AVENTURAS = aventura.lee_las_aventuras()
 SENDEROS = {tierra: sendero for tierra, sendero in cambios.dato('senderos').items() if tierra != 'nota'}
 
-
-# Una página de juego como las del sitio: de ella la Aventura toma el marco y los archivos con huella.
-MOLDE = (
-    '<!DOCTYPE html>\n<html lang="es-MX">\n<head>\n<title>Vuelo de hadas · Mitopía</title>\n'
-    '<meta name="description" content="Juego de Centro de Mitopía">\n'
-    '<meta property="og:title" content="Vuelo de hadas · Mitopía"><meta property="og:description" content="Juego de Centro de Mitopía">'
-    '<meta property="og:image" content="compartir.jpg">\n'
-    '<link rel="stylesheet" href="portal.401d75d6.css">\n</head>\n'
-    '<body class="tema-isla tema-emb-estrella" data-pagina="juego" data-id="vuelohada">\n<main id="contenido" tabindex="-1">\n'
-    '<div id="aviso" class="aviso" role="status" hidden></div>\n'
-    '<nav class="migas"><span aria-current="page">Vuelo de hadas</span></nav>\n'
-    '<div class="applet"><div id="applet"><div class="portada-juego"><img src="img/juegos/vuelohada-2x.webp"></div></div></div>\n'
-    '</main>\n<footer id="pie"></footer>\n<script src="portal.js"></script>\n</body>\n</html>\n')
 
 MAPA = ('<nav class="ir-a"><a href="arbol.html">Dentro del árbol</a></nav><p class="puesto243"><a class="btn verde-b" href="puesto.html?t=isla">'
         'Puesto de Centro de Mitopía</a></p>\n<div class="mapa isla-m" data-vivo="isla"></div>')
@@ -40,7 +27,7 @@ NIVELES = [{'juego': 'vuelohada', 'titulo': 'Nivel "%d" & más' % numero, 'di': 
 AVENTURA = {'guardian': {'nombre': 'Monedita', 'retrato': 'img/retrato.webp'}, 'niveles': NIVELES}
 PREMIOS = {'porEstrella': 1000, 'porGuardian': 10000}
 SENDERO = {
-    'pagina': 'aventura-isla.html', 'molde': 'juego-vuelohada.html', 'nombre': 'Aventura del Centro de Mitopía', 'descripcion': 'Diez niveles por el Centro de Mitopía',
+    'pagina': 'aventura.html?hoja=isla', 'nombre': 'Aventura del Centro de Mitopía',
     'tierra': 'Centro de Mitopía', 'enElMapa': 'isla.html',
     'mapa': {'imagen': 'img/isla.webp', 'tamanos': 'img/isla-480.webp 480w, img/isla.webp 960w', 'chico': 'img/isla-480.webp', 'ancho': 960, 'alto': 720},
     'paradas': [[96 * numero, 72 * numero] for numero in range(1, 11)],
@@ -183,24 +170,10 @@ class ElSendero(unittest.TestCase):
 
 class LaPaginaDeLaAventura(unittest.TestCase):
     def setUp(self):
-        self.pagina = aventura.arma_la_pagina(MOLDE, cambios.recurso('pagina.html'), 'isla', AVENTURA, PREMIOS, SENDERO, DE_CADA_NIVEL)
+        self.pagina = aventura.arma_la_pagina(cambios.recurso('pagina.html'), AVENTURA, PREMIOS, SENDERO, DE_CADA_NIVEL)
 
-    def test_lleva_su_titulo_y_su_descripcion(self):
-        self.assertIn('<title>Aventura del Centro de Mitopía · Mitopía</title>', self.pagina)
-        self.assertIn('<meta name="description" content="Diez niveles por el Centro de Mitopía">', self.pagina)
+    def test_lleva_su_titulo(self):
         self.assertIn('<h1>Aventura del Centro de Mitopía</h1>', self.pagina)
-
-    def test_el_portal_la_reconoce_como_la_aventura_de_esa_tierra(self):
-        self.assertIn('<body class="tema-isla tema-emb-estrella" data-pagina="aventura" data-id="isla">', self.pagina)
-
-    def test_conserva_el_marco_y_los_archivos_con_huella_del_molde(self):
-        for parte in ('<link rel="stylesheet" href="portal.401d75d6.css">', '<div id="aviso" class="aviso" role="status" hidden></div>',
-                      '<footer id="pie"></footer>', '<script src="portal.js"></script>'):
-            self.assertIn(parte, self.pagina)
-
-    def test_no_se_trae_el_contenido_del_juego_que_sirvio_de_molde(self):
-        self.assertNotIn('portada-juego', self.pagina)
-        self.assertNotIn('<span aria-current="page">Vuelo de hadas</span>', self.pagina)
 
     def test_no_queda_ningun_hueco_sin_llenar(self):
         self.assertIsNone(re.search(r'<!--[a-z0-9-]+-->', self.pagina))
@@ -230,12 +203,12 @@ class LaPaginaDeLaAventura(unittest.TestCase):
         self.assertIn('<div class="applet" id="av-marco" hidden>', self.pagina)
 
     def test_queda_bien_cerrada(self):
-        for etiqueta in ('div', 'p', 'button', 'nav', 'svg', 'main'):
+        for etiqueta in ('div', 'p', 'button', 'nav', 'svg'):
             self.assertEqual(len(re.findall(r'<%s[\s>]' % etiqueta, self.pagina)), self.pagina.count('</%s>' % etiqueta), etiqueta)
 
 
 class LasEntradas(unittest.TestCase):
-    HUECOS = {'nombre': 'Aventura del Centro de Mitopía', 'guardian': 'Monedita', 'cuantos': '10', 'pagina': 'aventura-isla.html'}
+    HUECOS = {'nombre': 'Aventura del Centro de Mitopía', 'guardian': 'Monedita', 'cuantos': '10', 'pagina': 'aventura.html?hoja=isla'}
 
     def setUp(self):
         self.entrada = aventura.llena(cambios.recurso('entrada.html'), self.HUECOS)
@@ -244,8 +217,8 @@ class LasEntradas(unittest.TestCase):
 
     def test_el_boton_del_mapa_queda_arriba_del_de_su_puesto(self):
         mapa = aventura.pon_la_entrada_del_mapa(MAPA, self.entrada)
-        self.assertLess(mapa.index('</nav>'), mapa.index('href="aventura-isla.html"'))
-        self.assertLess(mapa.index('href="aventura-isla.html"'), mapa.index('<p class="puesto243">'))
+        self.assertLess(mapa.index('</nav>'), mapa.index('href="aventura.html?hoja=isla"'))
+        self.assertLess(mapa.index('href="aventura.html?hoja=isla"'), mapa.index('<p class="puesto243">'))
         self.assertIn('<div class="mapa isla-m" data-vivo="isla"></div>', mapa)
 
     def test_volver_a_correr_el_paso_deja_un_solo_boton_en_el_mapa(self):
@@ -257,7 +230,7 @@ class LasEntradas(unittest.TestCase):
         salon = aventura.pon_el_recuadro_del_salon(SALON, self.recuadro)
         self.assertLess(salon.index('<!--/escalada260-->'), salon.index('destacado-aventura'))
         self.assertLess(salon.index('destacado-aventura'), salon.index('tal-leyenda'))
-        self.assertEqual(salon.count('href="aventura-isla.html"'), 1)
+        self.assertEqual(salon.count('href="aventura.html?hoja=isla"'), 1)
 
     def test_volver_a_correr_el_paso_deja_un_solo_recuadro(self):
         una_vez = aventura.pon_el_recuadro_del_salon(SALON, self.recuadro)
@@ -271,7 +244,7 @@ class LasEntradas(unittest.TestCase):
         self.assertEqual(aventura.pon_el_recuadro_del_salon(con_el_viejo, self.recuadro), aventura.pon_el_recuadro_del_salon(SALON, self.recuadro))
 
     def test_cada_tarjeta_lleva_a_su_aventura_y_dice_la_tierra_y_el_guardian(self):
-        self.assertTrue(self.tarjeta.startswith('<a class="av-tierra" href="aventura-isla.html">'))
+        self.assertTrue(self.tarjeta.startswith('<a class="av-tierra" href="aventura.html?hoja=isla">'))
         for parte in ('src="img/isla-480.webp"', 'src="img/cara.webp"', '<b>Centro de Mitopía</b>', 'Duelo con Monedita'):
             self.assertIn(parte, self.tarjeta)
 
@@ -336,12 +309,13 @@ class LosSenderosDelSitio(unittest.TestCase):
             imagenes = [sendero['mapa']['imagen'], sendero['mapa']['chico'], sendero['mapa']['grande'], sendero['portadaDelDuelo']['imagen'],
                         sendero['caraDelGuardian'], AVENTURAS['tierras'][tierra]['guardian']['retrato']]
             imagenes += [parte.split()[0] for tamanos in (sendero['mapa']['tamanos'], sendero['portadaDelDuelo']['tamanos']) for parte in tamanos.split(', ')]
-            for archivo in imagenes + [sendero['molde'], sendero['enElMapa']]:
+            for archivo in imagenes + [sendero['enElMapa']]:
                 self.assertTrue(SITIO.existe(archivo), (tierra, archivo))
 
-    def test_el_molde_es_una_pagina_de_juego_de_esa_tierra(self):
+    def test_cada_tierra_tiene_su_hoja_con_el_contenido_de_hoy(self):
         for tierra, sendero in SENDEROS.items():
-            self.assertIn(sendero['molde'], ['juego-%s.html' % nivel['juego'] for nivel in AVENTURAS['tierras'][tierra]['niveles']], tierra)
+            hoja = hojas.vista(SITIO, sendero['pagina'])
+            self.assertEqual((hoja.pagina, hoja.cuerpo['data-id'], hoja.titulo), ('aventura', tierra, sendero['nombre']))
 
 
 class LasEstrellas(unittest.TestCase):

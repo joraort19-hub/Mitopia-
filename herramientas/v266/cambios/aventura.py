@@ -6,11 +6,9 @@ meta, y al final el duelo con su guardián. Los niveles viven en ``herramientas/
 guarda las estrellas, abre los niveles y da los Mitopuntos.
 
 Qué deja este paso en el sitio, por cada tierra con Aventura (``datos/senderos.json``):
- 1. ``aventura-<tierra>.html``: una página de juego de esa tierra sirve de molde (de ahí salen el marco, las hojas
-    de estilo y los guiones, con sus huellas) y el contenido es ``recursos/pagina.html`` con el sendero: el mapa de
-    la tierra que ya está en el sitio y, encima, el camino y una parada por nivel. Cada parada lleva escrito lo que
-    el portal necesita de su nivel (juego, meta, estrellas que pide), copiado de la tabla de niveles: el portal no
-    repite ningún número.
+ 1. Su hoja de ``aventura.html``, con ``recursos/pagina.html`` y el sendero: el mapa de la tierra que ya está en el sitio
+    y, encima, el camino y una parada por nivel. Cada parada lleva escrito lo que el portal necesita de su nivel (juego,
+    meta, estrellas que pide), copiado de la tabla de niveles: el portal no repite ningún número.
  2. La entrada en el mapa de la tierra (``recursos/entrada.html``).
 
 Y una sola vez:
@@ -33,7 +31,7 @@ import json
 import os
 import re
 
-from comun import parches
+from comun import hojas, parches
 from comun.sitio import Sitio
 from pasos import paginas, portadas
 
@@ -43,11 +41,6 @@ TABLA_DE_AVENTURAS = os.path.join(HERRAMIENTAS, 'juegos3d', 'src', 'datos', 'ave
 
 ESTRELLAS_POR_NIVEL = 3          # juegos3d/src/aventura/reglas.js; aquí solo sirve para decir cuántas hay en total
 ANCHO_MAXIMO_DE_PORTADA = 1280   # la ficha del nivel no pasa de 340 px: las portadas más anchas no hacen falta
-
-# ---------- la página ----------
-
-TIPO_DE_PAGINA = 'aventura'
-_TITULO_DE_UN_JUEGO = re.compile(r'<h1>(.*?)</h1>')
 
 # ---------- las entradas ----------
 
@@ -153,9 +146,8 @@ def _portada_de(juego: str, sitio: Sitio, sendero: dict) -> tuple[str, str]:
 
 def _nombre_de(juego: str, sitio: Sitio) -> str:
     """Cómo se llama ese juego en el sitio (el título de su página); '' si no tiene página, como el duelo."""
-    pagina = 'juego-%s.html' % juego
-    titulo = _TITULO_DE_UN_JUEGO.search(sitio.lee(pagina)) if sitio.existe(pagina) else None
-    return html.unescape(titulo.group(1)) if titulo else ''
+    pagina = 'juego.html?hoja=%s' % juego
+    return hojas.vista(sitio, pagina).titulo if hojas.existe(sitio, pagina) else ''
 
 
 def arma_el_sendero(aventura: dict, sendero: dict, de_cada_nivel: list[dict]) -> str:
@@ -196,10 +188,10 @@ def _huecos_comunes(aventura: dict, sendero: dict) -> dict[str, str]:
             'cuantos': str(len(aventura['niveles']))}
 
 
-def arma_la_pagina(molde: str, plantilla: str, tierra: str, aventura: dict, premios: dict, sendero: dict, de_cada_nivel: list[dict]) -> str:
-    """La página de la Aventura de una tierra: el molde con su título, su tipo y su contenido."""
+def arma_la_pagina(plantilla: str, aventura: dict, premios: dict, sendero: dict, de_cada_nivel: list[dict]) -> str:
+    """Lo que lleva dentro la página de la Aventura de una tierra."""
     niveles, guardian = aventura['niveles'], aventura['guardian']['nombre']
-    contenido = llena(plantilla, {
+    return llena(plantilla, {
         **_huecos_comunes(aventura, sendero),
         'tierra': html.escape(sendero['tierra']),
         'mapa': sendero['enElMapa'],
@@ -214,8 +206,6 @@ def arma_la_pagina(molde: str, plantilla: str, tierra: str, aventura: dict, prem
         'primera-portada': 'src="%s" srcset="%s"' % (de_cada_nivel[0]['portada'], de_cada_nivel[0]['tamanos']),
         'sendero': arma_el_sendero(aventura, sendero, de_cada_nivel),
     })
-    pagina = paginas.con_titulo(molde, sendero['nombre'], sendero['descripcion'])
-    return paginas.con_contenido(paginas.con_identidad(pagina, TIPO_DE_PAGINA, tierra), contenido)
 
 
 # ---------- las entradas ----------
@@ -256,8 +246,7 @@ def ejecuta(opciones) -> None:
         for nivel in aventura['niveles']:
             portada, tamanos = _portada_de(nivel['juego'], sitio, sendero)
             de_cada_nivel.append({'nombre': _nombre_de(nivel['juego'], sitio), 'portada': portada, 'tamanos': tamanos})
-        pagina = arma_la_pagina(sitio.lee(sendero['molde']), recurso('pagina.html'), tierra, aventura, aventuras['premios'], sendero, de_cada_nivel)
-        if sitio.escribe(sendero['pagina'], pagina):
+        if paginas.pon(sitio, sendero['pagina'], arma_la_pagina(recurso('pagina.html'), aventura, aventuras['premios'], sendero, de_cada_nivel)):
             cambiados.append(sendero['pagina'])
         de_la_entrada = {**_huecos_comunes(aventura, sendero), 'pagina': sendero['pagina']}
         cambia(sendero['enElMapa'], lambda mapa, huecos=de_la_entrada: pon_la_entrada_del_mapa(mapa, llena(recurso('entrada.html'), huecos)))

@@ -43,7 +43,7 @@ async function lasPestanas(pagina, pantalla, cuando) {
 }
 
 corre('pagina', async (navegador, pantalla) => {
-  const conCuenta = await abre(navegador, 'anillos.html', pantalla, { anillos: A_MEDIAS, dias: 45 });
+  const conCuenta = await abre(navegador, 'cuaderno.html?hoja=anillos', pantalla, { anillos: A_MEDIAS, dias: 45 });
   await conCuenta.pagina.waitForSelector('.an-temas');
   await elTronco(conCuenta.pagina, pantalla);
   assert.equal(await conCuenta.pagina.locator('.an-vivo li').count(), 7);
@@ -54,7 +54,7 @@ corre('pagina', async (navegador, pantalla) => {
   assert.match(await elAnillo(conCuenta.pagina), /^Anillo 5 de/, 'tocar una palabra no abre su anillo');
   await conCuenta.cierra();
 
-  const deNoche = await abre(navegador, 'anillos.html', pantalla, { anillos: A_MEDIAS, dias: 45, preferencias: { noche: 'si' } });
+  const deNoche = await abre(navegador, 'cuaderno.html?hoja=anillos', pantalla, { anillos: A_MEDIAS, dias: 45, preferencias: { noche: 'si' } });
   await deNoche.pagina.waitForSelector('.an-temas');
   await lasPestanas(deNoche.pagina, pantalla, 'de noche');
   await deNoche.pagina.locator('[data-pestana="leyendas"]').click();
@@ -62,12 +62,12 @@ corre('pagina', async (navegador, pantalla) => {
   await captura(deNoche.pagina, `${pantalla}-leyenda-de-noche`, { completa: false });
   await deNoche.cierra();
 
-  const deVisita = await abreDeVisita(navegador, 'anillos.html#leyendas', pantalla, CUANDO_TODO_ABRIO);
+  const deVisita = await abreDeVisita(navegador, 'cuaderno.html?hoja=anillos#leyendas', pantalla, CUANDO_TODO_ABRIO);
   await deVisita.pagina.locator('[data-leyenda="l1"]').click();
   await deVisita.pagina.locator('.an-ventana [data-opcion="0"]').click();
   await deVisita.pagina.locator('.an-ventana a[href="entrar.html"]').waitFor();
   await captura(deVisita.pagina, `${pantalla}-de-visita`, { completa: false });
-  await va(deVisita.pagina, 'anillos.html#misterios', '#capitulo');
+  await va(deVisita.pagina, 'cuaderno.html?hoja=anillos#misterios', '#capitulo');
   assert.ok((await deVisita.pagina.locator('#capitulo h2').textContent()).includes(CAPITULOS[0].titulo));
   await va(deVisita.pagina, 'index.html', '.an-franja small');
   await sinDesborde(deVisita.pagina, `la portada de visita en ${pantalla}`);

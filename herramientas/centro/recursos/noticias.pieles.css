@@ -2,5 +2,5 @@
    marco ocupa toda la ventana y no hay hacia dónde asomar, así que la página se ensanchaba: ahí llega justo a las orillas.
    Fuente: herramientas/centro/recursos/noticias.pieles.css */
 @media (min-width:821px) and (max-width:1099px){
- html[data-piel]:not([data-piel=clasico]) .noticia{margin-inline:-18px}
+ html[data-piel]:root .noticia{margin-inline:-18px}
 }

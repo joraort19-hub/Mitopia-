@@ -1,4 +1,4 @@
-// Mitopía · tesoros: las botellas al mar (página botellas.html, en el muelle de Ciudad Coralina).
+// Mitopía · tesoros: las botellas al mar (página tesoros.html?hoja=botellas, en el muelle de Ciudad Coralina).
 //
 // Se lanza al mar un objeto de colección dentro de una botella, para que otro lo pesque. Por cada botella lanzada,
 // la marea trae otra unas horas después. Con el Mundo en línea conectado, la botella va a otros jugadores y la que
@@ -287,7 +287,7 @@
       const fichas = base.mias().sort((una, otra) => una.precio - otra.precio || una.nombre.localeCompare(otra.nombre, 'es'));
       if (!fichas.length) {
         base.ventana('Lanzar una botella', '<p class="ts-vacio">Todavía no tienes objetos de colección. Los consigues en la Tienda de Magia, en las tiendas de cada tierra y en las expediciones.</p>' +
-          '<div class="ts-pie"><span></span><a class="btn verde-b" href="boutique.html">Ir a la Tienda de Magia</a></div>');
+          '<div class="ts-pie"><span></span><a class="btn verde-b" href="tiendas.html?hoja=boutique">Ir a la Tienda de Magia</a></div>');
         return;
       }
       base.elige({

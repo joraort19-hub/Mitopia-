@@ -9,9 +9,9 @@
   const RECETAS = tesoros.libro().RECETAS;
   const LAS_PAGINAS = [
     { enlace: EL_CALDERO, titulo: 'El Caldero', texto: 'Un agua, un fruto y un tesoro prestado: resuelve el acertijo y remueve hasta que salga.', ir: AL_CALDERO },
-    { enlace: 'pocionario.html', titulo: 'Pocionario', texto: `Las ${RECETAS.length} pociones, lo que hace cada una y los cuentos de Doña Ruda.`, ir: 'Abrirlo' },
-    { enlace: 'botiquin.html', titulo: 'Tu Botiquín', texto: 'Las dosis que tienes listas para usar y las que están haciendo efecto.', ir: 'Abrirlo' },
-    { enlace: 'consulta.html', titulo: 'La Consulta', texto: 'Tres vecinos al día llegan con algo que se cura con una poción.', ir: 'Atender' },
+    { enlace: 'album.html?hoja=pocionario', titulo: 'Pocionario', texto: `Las ${RECETAS.length} pociones, lo que hace cada una y los cuentos de Doña Ruda.`, ir: 'Abrirlo' },
+    { enlace: 'pociones.html?hoja=botiquin', titulo: 'Tu Botiquín', texto: 'Las dosis que tienes listas para usar y las que están haciendo efecto.', ir: 'Abrirlo' },
+    { enlace: 'pociones.html?hoja=consulta', titulo: 'La Consulta', texto: 'Tres vecinos al día llegan con algo que se cura con una poción.', ir: 'Atender' },
   ];
 
   /** Un renglón, con la forma de los de «Para qué sirve»: `texto` es HTML ya escapado. */
@@ -45,7 +45,7 @@
       const suyas = RECETAS.filter(({ tierra }) => tierra === id), sabidas = suyas.filter((receta) => pociones.sabe(receta.id)).length;
       return [
         renglon({ titulo: escapa(pociones.aguas()[id].nombre), texto: `Brota en el mapa: puedes llenar un frasco al día y es el agua de las pociones ${escapa(voz.lugar('de', nombre))}.`, enlace: EL_CALDERO, ir: AL_CALDERO }),
-        renglon({ dibujo: '<i class="ic ic-libro" aria-hidden="true"></i>', titulo: 'Sus pociones', texto: `Sabes hacer ${sabidas} de ${suyas.length}.`, enlace: `pocionario.html#po-r-${id}`, ir: 'Verlas' }),
+        renglon({ dibujo: '<i class="ic ic-libro" aria-hidden="true"></i>', titulo: 'Sus pociones', texto: `Sabes hacer ${sabidas} de ${suyas.length}.`, enlace: `album.html?hoja=pocionario#po-r-${id}`, ir: 'Verlas' }),
       ];
     },
     lugar: () => LAS_PAGINAS.map(renglon),

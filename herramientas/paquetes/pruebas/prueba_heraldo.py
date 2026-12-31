@@ -3,7 +3,7 @@ import re
 import tempfile
 import unittest
 
-from comun import datos, parches
+from comun import datos, hojas, parches
 from comun.sitio import Sitio
 from pasos import heraldo
 
@@ -15,10 +15,13 @@ def noticia(id_, fecha, hora='10:00', titulo='Titular', cuerpo='<div class="verd
 
 
 def pagina(noticias):
-    return ('<title>El Heraldo</title><meta name="description" content="x"><meta property="og:title" content="x">'
-            '<meta property="og:description" content="x"><body data-pagina="noticias" data-id=""><main>'
-            '<div id="aviso" class="aviso" role="status" hidden></div>\n<h1>El Heraldo</h1>%s<div class="caja" id=fiestas></div>\n</main>'
-            '<script src="heraldo.js"></script>\n</body>' % ''.join(noticias))
+    aviso = '<div id="aviso" class="aviso" role="status" hidden></div>\n'
+    las_dos = (hojas.plantilla_de('noticias', aviso + '<h1>El Heraldo</h1>%s<div class="caja" id=fiestas></div>' % ''.join(noticias))
+               + hojas.plantilla_de('novedades', aviso + '<h1>Qué hay de nuevo</h1>\n<section class="de-hoy"></section>'))
+    return ('<title>El Heraldo · Mitopía</title><meta name="hoja" content="noticias" data-titulo="El Heraldo">\n'
+            '<meta name="hoja" content="novedades" data-titulo="Qué hay de nuevo">\n<meta name="description" content="x">'
+            '<meta property="og:title" content="x"><meta property="og:description" content="x"><body data-pagina="noticias" data-id="">'
+            '<main id="contenido" tabindex="-1">\n%s</main>\n%s\n<script src="heraldo.js"></script>\n</body>' % (las_dos, hojas.PONE_LA_HOJA))
 
 
 ENERO = [noticia('n28-0', '2027-01-02', titulo='Año nuevo')]
@@ -54,7 +57,7 @@ class PorMeses(ConUnSitio):
         heraldo.al_dia(self.sitio)
         self.assertEqual(self.ids('heraldo-2027-01.html'), ['n28-1', 'n28-0'])
         self.assertEqual(len(self.ids('noticias.html')), heraldo.EN_NOTICIAS)
-        self.assertIn('<a href="heraldo-2027-01.html#n28-1">La de hoy</a><p>La entrada.</p>', self.sitio.lee('novedades.html'))
+        self.assertIn('<a href="heraldo-2027-01.html#n28-1">La de hoy</a><p>La entrada.</p>', hojas.hojas_de(self.sitio.lee('noticias.html'))['novedades'])
 
     def test_una_noticia_corregida_en_noticias_se_corrige_en_su_mes(self):
         self.sitio.cambia('noticias.html', lambda html: html.replace('Año nuevo', 'Feliz año'))
@@ -66,9 +69,10 @@ class PorMeses(ConUnSitio):
         enlaces = dict(re.findall(r'<a href="([^"]+)" data-notas="([^"]+)"', self.sitio.lee('noticias.html')))
         self.assertIn('n27-0', enlaces['heraldo-2026-12.html'].split())
 
-    def test_las_paginas_de_mes_no_traen_la_encuesta_ni_el_buzon(self):
+    def test_las_paginas_de_mes_no_traen_pestanas_ni_la_encuesta_ni_el_buzon(self):
         self.assertIn('heraldo.js', self.sitio.lee('noticias.html'))
-        self.assertNotIn('heraldo.js', self.sitio.lee('heraldo-2026-12.html'))
+        for no_va in ('heraldo.js', 'hojas.js', '<template', 'name="hoja"'):
+            self.assertNotIn(no_va, self.sitio.lee('heraldo-2026-12.html'))
         self.assertIn('data-pagina="heraldo" data-id="2026-12"', self.sitio.lee('heraldo-2026-12.html'))
 
     def test_la_fecha_y_la_hora_se_leen_como_en_todo_el_sitio(self):

@@ -1,7 +1,7 @@
 /* La tarjeta de viajero: al tocar el nombre de alguien se ve su avatar, su Mitpet, sus medallas y su tierra favorita.
    Quien juega en línea la comparte en su perfil (columna `tarjeta`); la de los vecinos del dispositivo sale de su partida.
 
-   La abren los enlaces a un perfil («jugadores.html?j=…») y los nombres de `nombreQueSeToca`. */
+   La abren los enlaces a un perfil («plaza.html?hoja=jugadores&j=…») y los nombres de `nombreQueSeToca`. */
 import { cuentas } from '../cuenta/cuentas.js';
 import { medallonDeAvatar } from '../cuenta/avatares.js';
 import { conMarco } from '../cuenta/marcos.js';
@@ -22,7 +22,7 @@ import { especieDeHoy } from '../partida/retirados.js';
 
 const LADO = 84;
 const MEDALLAS_A_LA_VISTA = 6;
-const DE_PERFIL = /(?:^|\/)jugadores\.html\?j=([0-9a-f-]{36})(?:$|[&#])/i;
+const DE_PERFIL = /(?:^|\/)plaza\.html\?hoja=jugadores&j=([0-9a-f-]{36})(?:$|[&#])/i;
 const COLUMNAS = 'id,nick,nivel,criatura,criaturas,lema,tarjeta';
 
 /* ------------------------------------------------------------ lo que se comparte */
@@ -71,8 +71,10 @@ function deUnVecino(clave) {
     ...deUnaPartida(suPartida, nick),
     propia,
     caminos: propia
-      ? [{ txt: 'Cambiar mi avatar', cls: 'azul', href: 'avatares.html' }]
-      : [{ txt: 'Visitar su casa', cls: 'verde-b', href: `casa.html?u=${encodeURIComponent(clave)}` }],
+      ? [{ txt: 'Cambiar mi avatar', cls: 'azul', href: 'album.html?hoja=avatares' }]
+      : suPartida.tienda
+        ? [{ txt: 'Ver su tienda', cls: 'verde-b', href: `tienda.html?u=${encodeURIComponent(clave)}` }]
+        : [],
   };
 }
 
@@ -80,7 +82,7 @@ function deUnVecino(clave) {
 function deUnPerfil(perfil, nube) {
   const enLinea = nube.gente()[perfil.id];
   const propia = perfil.id === nube.yo().id;
-  const caminos = [{ txt: 'Ver su perfil', cls: 'azul', href: `jugadores.html?j=${perfil.id}` }];
+  const caminos = [{ txt: 'Ver su perfil', cls: 'azul', href: `plaza.html?hoja=jugadores&j=${perfil.id}` }];
   if (enLinea && !propia) caminos.unshift({ txt: 'Ir a donde está', cls: 'verde-b', href: enLinea.u });
   if (propia) caminos[0].txt = 'Ver mi perfil';
   return {
@@ -188,7 +190,8 @@ export function atiendeLosNombres() {
   document.addEventListener('click', evento => {
     if (evento.defaultPrevented || evento.button || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
     const tocado =
-      evento.target.closest && evento.target.closest('[data-vecino],[data-viajero],a[href*="jugadores.html?j="]');
+      evento.target.closest &&
+      evento.target.closest('[data-vecino],[data-viajero],a[href*="plaza.html?hoja=jugadores&j="]');
     if (!tocado || tocado.closest('.viajero')) return; /* desde la tarjeta sí se va al perfil */
     const { vecino, viajero } = tocado.dataset;
     const [, id] = (tocado.matches('a') && DE_PERFIL.exec(tocado.getAttribute('href'))) || [];

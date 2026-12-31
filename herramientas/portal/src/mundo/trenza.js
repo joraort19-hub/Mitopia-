@@ -4,14 +4,7 @@
    ilustración de un lugar, en «Hoy por aquí» de cada tierra, en la ventana de un personaje, en la lupa y en el Códice. Lo que se
    abre y se gana vive en trenza/ (fuente: herramientas/trenza/recursos/trenza/) y se descarga solo donde hace falta. */
 import { elCaboEscondido } from '../../../trenza/recursos/trenza/dia.js';
-import {
-  CABOS,
-  estaApretado,
-  guardadoDe,
-  HILOS,
-  losRecogidos,
-  yaSeOyo,
-} from '../../../trenza/recursos/trenza/reglas.js';
+import { estaApretado, guardadoDe, HILOS, losRecogidos, yaSeOyo } from '../../../trenza/recursos/trenza/reglas.js';
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
@@ -81,7 +74,7 @@ const pide = (parte, dato) => import('./trenza/entrada.js').then(({ empieza }) =
 
 /* ------------------------------------------------------------ en qué nudos estuvo cada quien */
 
-const enlace = ({ id, titulo }) => `<a href="trenza.html#${id}">«${escapa(titulo)}»</a>`;
+const enlace = ({ id, titulo }) => `<a href="cuaderno.html?hoja=trenza#${id}">«${escapa(titulo)}»</a>`;
 
 /* Los tres hilos de un nudo, encendidos los que ya oíste. */
 const losHilos = (mio, nudo) =>
@@ -91,7 +84,7 @@ const losHilos = (mio, nudo) =>
 function losNudos(lista) {
   const mio = loGuardado();
   const unNudo = nudo =>
-    `<li><a href="trenza.html#${nudo.id}">${losHilos(mio, nudo)}<span><b>${escapa(nudo.titulo)}</b><small>${escapa(nudo.gancho)}</small></span></a></li>`;
+    `<li><a href="cuaderno.html?hoja=trenza#${nudo.id}">${losHilos(mio, nudo)}<span><b>${escapa(nudo.titulo)}</b><small>${escapa(nudo.gancho)}</small></span></a></li>`;
   return `<ul class="tz-nudos">${lista.map(unNudo).join('')}</ul>`;
 }
 
@@ -116,7 +109,7 @@ export function tarjetaDelNudo(mapa) {
       dibujo: estampa('ic/trenza', 96),
       titulo: `Un nudo flojo: ${flojo.titulo}`,
       dice: flojo.gancho,
-      botones: [{ txt: 'Oír qué pasó', cls: 'azul', href: `trenza.html#${flojo.id}` }],
+      botones: [{ txt: 'Oír qué pasó', cls: 'azul', href: `cuaderno.html?hoja=trenza#${flojo.id}` }],
     }
   );
 }
@@ -129,17 +122,6 @@ const recogidosHoy = () => losRecogidos(loGuardado(), claveDelDia());
 export function cabosDeHoy() {
   return Object.values(recogidosHoy()).filter(Boolean).length;
 }
-
-export const faltanCabos = () => cabosDeHoy() < CABOS.length;
-
-/** Su renglón en las Diarias. */
-export const diariaDeLaTrenza = () => [
-  'trenza.html#hoy',
-  'Cabos sueltos de la Trenza',
-  'trenza',
-  !faltanCabos(),
-  `${cabosDeHoy()}/${CABOS.length} cabos recogidos`,
-];
 
 /* El de «¿En dónde quedó?»: lo que se dice en los lugares donde pudo quedar. */
 function elCaboDeAqui(clave) {
@@ -154,6 +136,14 @@ function elCaboDeAqui(clave) {
 
 export function nudosApretados() {
   return Object.keys(loGuardado().nudos).length;
+}
+
+export const CUANTOS_NUDOS = NUDOS.length;
+
+/** El nudo más viejo que falta por apretar. Sin cuenta, el primero. */
+export function elNudoQueSigue() {
+  const mio = loGuardado();
+  return NUDOS.find(nudo => !estaApretado(mio, nudo));
 }
 
 export function memoriasOidas() {

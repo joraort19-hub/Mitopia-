@@ -9,16 +9,11 @@
   var DE_NAVIDAD = "nevada";
   var LISTA = [                                /* clave, nombre y descripción; en este orden salen */
     ["bosque", "Bosque dorado", "Pergamino, hojas y filigrana"],
-    ["aurora", "Aurora", "Perla, nácar y cielo de aurora"],
-    ["real", "Real", "Azul marino y oro"],
-    ["nevada", "Navidad nevada", "Nieve, luces y listones rojos"],
-    ["nochebuena", "Nochebuena", "Noche azul, faroles y muérdago"],
-    ["jengibre", "Casita de jengibre", "Galleta, glaseado y bastones"],
     ["retazos", "Retazos", "Mezclilla, botones y puntadas"],
     ["cine", "Noche de cine", "Focos, terciopelo y palomitas"],
     ["maquinitas", "Maquinitas", "Neón, fichas y palancas"],
     ["globos", "Cielo de globos", "Mimbre, nubes y moños"],
-    ["clasico", "Clásico", "El portal de antes de que hubiera temas"]
+    ["nevada", "Navidad nevada", "Nieve, luces y listones rojos"]
   ];
   var PIEZAS = ["retazos", "cine", "maquinitas", "globos"];     /* herramientas/ilustrador, paso «temas» */
 

@@ -18,7 +18,7 @@ export function ponLasMigas() {
         'index.html': 'Inicio',
         'mapa.html': 'Mapa',
         'isla.html': 'Centro de Mitopía',
-        'boutique.html': 'Tienda de Magia',
+        'tiendas.html?hoja=boutique': 'Tienda de Magia',
         'juegos.html': 'Juegos',
         'comedor.html': 'Comedor',
       }[atributo] || '';
@@ -29,7 +29,8 @@ export function ponLasMigas() {
   }
 }
 
-/* Menús desplegables del listón (Ayuda, Eventos, Lugares, Criaturas, Juegos, Tiendas, Comunidad, Mi cuenta).
+/* Menús desplegables del listón (Hoy, Lugares, Mitpets, Juegos, Tiendas, Colecciones, Comunidad y Ayuda; los arma
+   herramientas/hojas con datos/menu.json).
    Un toque o un clic en el botón abre su panel y lo deja abierto; el siguiente toque elige una opción. Se cierra
    con el mismo botón, con la tecla Escape, al tocar fuera o al llevar el foco a otra parte. Al tocar, el panel
    nunca se abre por «pasar encima»: así no aparece bajo el dedo ni se elige una opción sin querer.
@@ -188,17 +189,6 @@ export function pestanasDeAbajo(hayCuenta) {
 function menuCompleto(tira, boton, hayCuenta) {
   const HOJA = 'menu-total'; /* id de la hoja */
   const ABIERTO = 'menu-completo'; /* clase de <html> mientras está abierta: la página de atrás no se desliza */
-  const ICONOS = {
-    Ayuda: 'ayuda',
-    Eventos: 'calendario',
-    Lugares: 'mapa',
-    Mitpets: 'huella',
-    Juegos: 'control',
-    Tiendas: 'tienda',
-    Comunidad: 'personas',
-    'Mi cuenta': 'engrane',
-  };
-  const ICONO_SI_NO_HAY = 'estrella';
   const raiz = document.documentElement;
   function hoja() {
     return document.getElementById(HOJA);
@@ -208,8 +198,8 @@ function menuCompleto(tira, boton, hayCuenta) {
     const paneles = todos(':scope > div > .mega', tira);
     return paneles
       .map((panel, indice) => {
-        const nombre = nombres[indice] ? nombres[indice].textContent.trim() : '';
-        return `<details class="menu-seccion" name="menu-seccion"><summary>${signo(ICONOS[nombre] || ICONO_SI_NO_HAY, 'g')}${escapa(nombre)}</summary><div class="panel">${panel.innerHTML}</div></details>`;
+        const { textContent, dataset } = nombres[indice];
+        return `<details class="menu-seccion" name="menu-seccion"><summary>${signo(dataset.icono, 'g')}${escapa(textContent)}</summary><div class="panel">${panel.innerHTML}</div></details>`;
       })
       .join('');
   }
@@ -281,13 +271,10 @@ function menuCompleto(tira, boton, hayCuenta) {
   });
 }
 
-/* Dónde no va la barra de abajo: en una página de juego (por su dirección), donde el juego ocupa la pantalla, y al
-   entrar o crear la cuenta (por su tipo), donde taparía el formulario al abrirse el teclado. */
+/* En qué páginas (por su `data-pagina`) no va la barra de abajo: en un juego, que ocupa la pantalla, y al entrar o crear la
+   cuenta, donde taparía el formulario al abrirse el teclado. */
 export function barraDeAbajoNoVa() {
-  return {
-    direccion: 'juego-',
-    tipo: 'entrar',
-  };
+  return ['juego', 'entrar'];
 }
 
 /* Pone la barra de abajo en la página. La hoja de estilo solo la muestra en pantallas angostas. Si pref.js ya la
@@ -295,10 +282,9 @@ export function barraDeAbajoNoVa() {
 function barraDeAbajo() {
   const BARRA = 'abajo';
   const ADELANTADA = 'data-adelantada'; /* la marca que le pone pref.js */
-  const noVa = barraDeAbajoNoVa();
   let barra = document.getElementById(BARRA);
   if (barra && !barra.hasAttribute(ADELANTADA)) return;
-  if (location.pathname.indexOf(noVa.direccion) >= 0 || PAGINA === noVa.tipo) {
+  if (barraDeAbajoNoVa().includes(PAGINA)) {
     if (barra) barra.remove();
     return;
   }

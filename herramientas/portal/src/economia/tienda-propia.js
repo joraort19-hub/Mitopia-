@@ -131,7 +131,7 @@ export function guardaLaTienda(datos) {
   return [
     si ? '¡Abriste tu tienda! Ahora llénala con el Almacén rápido.' : 'Tu tienda quedó como nueva.',
     0,
-    si ? 'tienda-almacen.html' : 'tienda.html',
+    si ? 'tienda.html?hoja=almacen' : 'tienda.html',
   ];
 }
 
@@ -328,6 +328,14 @@ export function compraleAUnJugador(datos) {
   ];
 }
 
+/** De visita en la tienda de alguien más no van las pestañas de la tuya: queda cómo volver. */
+function sinMisPestanas() {
+  const barra = busca('.ir-a.hojas');
+  barra.setAttribute('aria-label', 'Ir a');
+  barra.innerHTML =
+    '<span>IR A:</span><a href="tiendas.html">Todas las tiendas</a><a href="tienda.html">Mi tienda</a><a href="mochila.html">Mochila</a>';
+}
+
 export function pintaTienda() {
   const tiendaDyn = busca('#tienda-dyn');
   if (tiendaDyn) {
@@ -340,6 +348,7 @@ export function pintaTienda() {
       tiendaDyn.innerHTML = dueno === cuentaId ? sinTienda() : '<p class="centro">Esa tienda no existe.</p>';
       return;
     }
+    if (dueno !== cuentaId) sinMisPestanas();
     const diseno = visteLaTienda(tienda.diseno || 'clasica');
     const mitpet = suPartida.pets[tienda.tendero] || suPartida.pets[0];
     const titulo = busca('.titulo-pag h1');
@@ -379,7 +388,7 @@ export function pintaTienda() {
       : '<p class="centro">Esta tienda está vacía por ahora.</p>';
     if (dueno === cuentaId) {
       html +=
-        '<p class="centro fila" style="justify-content:center"><a class="btn" href="tienda-editar.html">Editar tienda</a><a class="btn azul" href="tienda-existencias.html">Existencias</a><a class="btn verde-b" href="tienda-almacen.html">Agregar objetos</a></p>';
+        '<p class="centro fila" style="justify-content:center"><a class="btn" href="tienda.html?hoja=editar">Editar tienda</a><a class="btn azul" href="tienda.html?hoja=existencias">Existencias</a><a class="btn verde-b" href="tienda.html?hoja=almacen">Agregar objetos</a></p>';
     }
     tiendaDyn.innerHTML = html;
   }
@@ -400,7 +409,7 @@ export function pintaTiendaEditar() {
           .join('')}</small></label>`;
       })
       .join('');
-    tiendaEditarDyn.innerHTML = `<form action="tienda-editar.html" method="get"><input type="hidden" name="accion" value="tienda_guardar"><div class="dos"><fieldset><legend>Tu tienda</legend><p><label for="tn">Nombre:</label><br><input id="tn" type="text" name="nombre" maxlength="40" value="${escapa(tienda.nombre || `Tienda de ${nombreDeCuenta}`)}" style="width:100%"></p><p><label for="ts">Saludo del tendero:</label><br><input id="ts" type="text" name="saludo" maxlength="160" value="${escapa(tienda.saludo || '¡Hola! Qué gusto verte en mi tienda. Pásale a ver.')}" style="width:100%"></p><p><label for="tt">Tendero:</label> <select id="tt" name="tendero">${partida.pets.length ? opcionesDeMitpets(tienda.tendero | 0) : '<option value="0">(adopta un Mitpet)</option>'}</select></p></fieldset><fieldset><legend>Galería y deseos</legend><p><label for="td">Mi galería:</label><textarea id="td" name="desc" maxlength="400">${escapa(tienda.desc || '')}</textarea></p><p><label for="tl">Lista de deseos:</label><input id="tl" type="text" name="lista" maxlength="200" value="${escapa(tienda.lista || '')}" style="width:100%"></p></fieldset></div><fieldset><legend>Diseño de la tienda</legend><div class="tarjetas">${texto}</div></fieldset><p class="centro"><button class="verde-b grande">${partida.tienda ? 'Guardar cambios' : '¡Abrir mi tienda!'}</button></p></form>${partida.tienda ? `<div class="caja"><h2>Ampliar la tienda</h2><div class="in"><p>Ahora caben <b>${espaciosDeTienda(partida.tienda)}</b> objetos distintos. Ampliarla 5 espacios cuesta <b>${miles((1 + (partida.tienda.ampliaciones | 0)) * 20000)} MP</b>.</p><a class="btn" data-confirma="¿Ampliar tu tienda?" href="tienda-editar.html?accion=tienda_ampliar">Ampliar</a> <a class="btn azul" href="tienda.html">Ver mi tienda</a></div></div>` : ''}`;
+    tiendaEditarDyn.innerHTML = `<form action="tienda.html?hoja=editar" method="get"><input type="hidden" name="accion" value="tienda_guardar"><div class="dos"><fieldset><legend>Tu tienda</legend><p><label for="tn">Nombre:</label><br><input id="tn" type="text" name="nombre" maxlength="40" value="${escapa(tienda.nombre || `Tienda de ${nombreDeCuenta}`)}" style="width:100%"></p><p><label for="ts">Saludo del tendero:</label><br><input id="ts" type="text" name="saludo" maxlength="160" value="${escapa(tienda.saludo || '¡Hola! Qué gusto verte en mi tienda. Pásale a ver.')}" style="width:100%"></p><p><label for="tt">Tendero:</label> <select id="tt" name="tendero">${partida.pets.length ? opcionesDeMitpets(tienda.tendero | 0) : '<option value="0">(adopta un Mitpet)</option>'}</select></p></fieldset><fieldset><legend>Galería y deseos</legend><p><label for="td">Mi galería:</label><textarea id="td" name="desc" maxlength="400">${escapa(tienda.desc || '')}</textarea></p><p><label for="tl">Lista de deseos:</label><input id="tl" type="text" name="lista" maxlength="200" value="${escapa(tienda.lista || '')}" style="width:100%"></p></fieldset></div><fieldset><legend>Diseño de la tienda</legend><div class="tarjetas">${texto}</div></fieldset><p class="centro"><button class="verde-b grande">${partida.tienda ? 'Guardar cambios' : '¡Abrir mi tienda!'}</button></p></form>${partida.tienda ? `<div class="caja"><h2>Ampliar la tienda</h2><div class="in"><p>Ahora caben <b>${espaciosDeTienda(partida.tienda)}</b> objetos distintos. Ampliarla 5 espacios cuesta <b>${miles((1 + (partida.tienda.ampliaciones | 0)) * 20000)} MP</b>.</p><a class="btn" data-confirma="¿Ampliar tu tienda?" href="tienda.html?hoja=editar&accion=tienda_ampliar">Ampliar</a> <a class="btn azul" href="tienda.html">Ver mi tienda</a></div></div>` : ''}`;
   }
 }
 
@@ -415,13 +424,13 @@ export function pintaTiendaExistencias() {
     const claves = Object.keys(tienda.stock).filter(clave => queEs(clave).r);
     tiendaExistenciasDyn.innerHTML = `<p class="centro">${claves.length} de ${espaciosDeTienda(tienda)} espacios usados. Los habitantes compran más rápido si el precio está cerca del valor de la tienda.</p>${
       claves.length
-        ? `<form action="tienda-existencias.html" method="get"><input type="hidden" name="accion" value="tienda_precios"><table class="tabla"><tr><th></th><th>Objeto</th><th>Cant.</th><th>Valor</th><th>Tu precio</th><th></th></tr>${claves
+        ? `<form action="tienda.html?hoja=existencias" method="get"><input type="hidden" name="accion" value="tienda_precios"><table class="tabla"><tr><th></th><th>Objeto</th><th>Cant.</th><th>Valor</th><th>Tu precio</th><th></th></tr>${claves
             .map(clave => {
               const puesto = tienda.stock[clave];
-              return `<tr><td class="c">${iconoDe(clave, 40)}</td><td>${escapa(nombreDe(clave))}</td><td class="n">${puesto.n}</td><td class="n">${miles(valorDe(clave))}</td><td><input type="number" name="p_${escapa(clave)}" min="0" max="99999999" value="${puesto.p}" style="width:110px" aria-label="Precio de ${escapa(nombreDe(clave))}"></td><td><a class="btn chico gris" href="tienda-existencias.html?accion=tienda_sacar&k=${encodeURIComponent(clave)}">Sacar 1</a></td></tr>`;
+              return `<tr><td class="c">${iconoDe(clave, 40)}</td><td>${escapa(nombreDe(clave))}</td><td class="n">${puesto.n}</td><td class="n">${miles(valorDe(clave))}</td><td><input type="number" name="p_${escapa(clave)}" min="0" max="99999999" value="${puesto.p}" style="width:110px" aria-label="Precio de ${escapa(nombreDe(clave))}"></td><td><a class="btn chico gris" href="tienda.html?hoja=existencias&accion=tienda_sacar&k=${encodeURIComponent(clave)}">Sacar 1</a></td></tr>`;
             })
             .join('')}</table><p class="centro"><button class="verde-b">Guardar precios</button></p></form>`
-        : '<p class="centro">Tu tienda está vacía. Usa el <a href="tienda-almacen.html">Almacén rápido</a>.</p>'
+        : '<p class="centro">Tu tienda está vacía. Usa el <a href="tienda.html?hoja=almacen">Almacén rápido</a>.</p>'
     }`;
   }
 }
@@ -434,7 +443,7 @@ export function pintaTiendaCaja() {
       tiendaCajaDyn.innerHTML = sinTienda();
       return;
     }
-    tiendaCajaDyn.innerHTML = `<p class="centro" style="font:700 2.2rem var(--red)"><span class="moneda" style="width:30px;height:30px"></span> ${miles(tienda.caja | 0)} MP</p><p class="centro">${tienda.caja > 0 ? '<a class="btn grande verde-b" href="tienda-caja.html?accion=tienda_retirar">Sacar todo</a>' : 'La caja está vacía por ahora.'}</p>`;
+    tiendaCajaDyn.innerHTML = `<p class="centro" style="font:700 2.2rem var(--red)"><span class="moneda" style="width:30px;height:30px"></span> ${miles(tienda.caja | 0)} MP</p><p class="centro">${tienda.caja > 0 ? '<a class="btn grande verde-b" href="tienda.html?hoja=caja&accion=tienda_retirar">Sacar todo</a>' : 'La caja está vacía por ahora.'}</p>`;
   }
 }
 
@@ -465,7 +474,7 @@ export function pintaTiendaAlmacen() {
     tiendaAlmacenDyn.innerHTML =
       (partida.tienda ? '' : sinTienda()) +
       (lista.length
-        ? `<form action="tienda-almacen.html" method="get"><input type="hidden" name="accion" value="almacen"><table class="tabla"><tr><th></th><th>Objeto</th><th>Quedarse</th><th>Tienda</th><th>Caja fuerte</th><th>Donar</th></tr>${lista
+        ? `<form action="tienda.html?hoja=almacen" method="get"><input type="hidden" name="accion" value="almacen"><table class="tabla"><tr><th></th><th>Objeto</th><th>Quedarse</th><th>Tienda</th><th>Caja fuerte</th><th>Donar</th></tr>${lista
             .map(uno => {
               const texto = `m_${escapa(uno[0])}`;
               return `<tr><td class="c">${iconoDe(uno[0], 36)}</td><td>${escapa(nombreDe(uno[0]))}${uno[1] > 1 ? ` <small>× ${uno[1]}</small>` : ''}</td>${['quedar', 'tienda', 'caja', 'donar'].map(cada => `<td class="c"><input type="radio" name="${texto}" value="${cada}"${cada === 'quedar' ? ' checked' : ''} aria-label="${cada}"></td>`).join('')}</tr>`;
@@ -482,8 +491,8 @@ export function pintaCajaFuerte() {
   if (cajaFuerteDyn) {
     const claves = Object.keys(partida.cajaFuerte).filter(clave => partida.cajaFuerte[clave] > 0 && queEs(clave).r);
     cajaFuerteDyn.innerHTML = claves.length
-      ? `<div class="tarjetas">${claves.map(clave => `<div class="tarjeta de-objeto">${piezaDe(clave)}<b>${escapa(nombreDe(clave))}</b><small>× ${partida.cajaFuerte[clave]}</small><a class="btn chico" href="caja-fuerte.html?accion=cf_sacar&k=${encodeURIComponent(clave)}">Sacar 1</a></div>`).join('')}</div>`
-      : '<p class="centro">Tu caja fuerte está vacía. Guarda objetos con el <a href="tienda-almacen.html">Almacén rápido</a>.</p>';
+      ? `<div class="tarjetas">${claves.map(clave => `<div class="tarjeta de-objeto">${piezaDe(clave)}<b>${escapa(nombreDe(clave))}</b><small>× ${partida.cajaFuerte[clave]}</small><a class="btn chico" href="banco.html?hoja=caja-fuerte&accion=cf_sacar&k=${encodeURIComponent(clave)}">Sacar 1</a></div>`).join('')}</div>`
+      : '<p class="centro">Tu caja fuerte está vacía. Guarda objetos con el <a href="tienda.html?hoja=almacen">Almacén rápido</a>.</p>';
   }
 }
 
@@ -494,7 +503,7 @@ export function pintaGaleria() {
       .filter(accesorio => (DATOS.acc || {})[accesorio])
       .map(accesorio => {
         const cumple = partida.galeria.indexOf(accesorio) >= 0;
-        return `<div class="tarjeta de-objeto">${pieza('acc', accesorio)}<b>${escapa(DATOS.acc[accesorio][0])}</b>${cumple ? `<span class="etiq">En galería</span><a class="btn chico gris" href="galeria.html?accion=galeria&id=${encodeURIComponent(accesorio)}">Quitar</a>` : `<a class="btn chico" href="galeria.html?accion=galeria&id=${encodeURIComponent(accesorio)}">Agregar</a>`}</div>`;
+        return `<div class="tarjeta de-objeto">${pieza('acc', accesorio)}<b>${escapa(DATOS.acc[accesorio][0])}</b>${cumple ? `<span class="etiq">En galería</span><a class="btn chico gris" href="album.html?hoja=galeria&accion=galeria&id=${encodeURIComponent(accesorio)}">Quitar</a>` : `<a class="btn chico" href="album.html?hoja=galeria&accion=galeria&id=${encodeURIComponent(accesorio)}">Agregar</a>`}</div>`;
       })
       .join('')}</div>`;
   }
@@ -504,7 +513,7 @@ function sinTienda() {
   return vacioDibujado(
     'cerrada',
     'Tu local todavía está cerrado y con las luces apagadas.',
-    '<a class="btn verde-b" href="tienda-editar.html">Abrir mi tienda</a>',
+    '<a class="btn verde-b" href="tienda.html?hoja=editar">Abrir mi tienda</a>',
   );
 }
 

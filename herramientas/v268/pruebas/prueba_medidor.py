@@ -3,7 +3,7 @@ import os
 import re
 import unittest
 
-from comun import parches, portal
+from comun import hojas, parches, portal
 from comun.sitio import Sitio
 
 import cambios
@@ -126,14 +126,14 @@ class ElSitio(unittest.TestCase):
         con_medidor = medidor.paginas_con_medidor(SITIO)
         self.assertEqual(len(con_medidor), 28, 'los 27 juegos del Salón y la Escalada')
         for pagina in con_medidor:
-            texto = SITIO.lee(pagina)
+            texto = hojas.vista(SITIO, pagina).contenido
             self.assertEqual(texto.count(medidor.ABRE_LA_TIRA), 1, pagina)
             self.assertRegex(texto, r'<div class="pie-applet">(?:<span>[^<]*</span>)+</div></div>' + re.escape(TIRA), pagina)
         self.assertIn(TIRA + medidor.ANTES_EN_EL_SALON, SITIO.lee(medidor.SALON))
 
     def test_el_gran_tablero_no_lleva_tira(self):
         for pagina in medidor.SIN_MEDIDOR:
-            self.assertNotIn(medidor.ABRE_LA_TIRA, SITIO.lee(pagina))
+            self.assertNotIn(medidor.ABRE_LA_TIRA, hojas.vista(SITIO, pagina).contenido)
 
     def test_ninguna_pagina_cuenta_la_regla_anterior(self):
         viejas = [vieja for _, (_, vieja, _) in FRASES]

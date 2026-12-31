@@ -1,4 +1,4 @@
-// Mitopía · la Copa del Gran Árbol: el Muro de Campeones (página campeones.html), tu vitrina y el Heraldo Deportivo.
+// Mitopía · la Copa del Gran Árbol: el Muro de Campeones (página copa.html?hoja=campeones), tu vitrina y el Heraldo Deportivo.
 //
 // El Muro lo guarda el servidor: una placa numerada por cada copa ganada. Si no contesta, se ve tu placa y se dice por qué
 // faltan las demás. La numeración empieza en el 1 y antes hay un hueco (#hueco-del-muro): ver estadio.js.
@@ -41,7 +41,7 @@
       const cuantas = Object.keys(estampas).length;
       return comun.caja('trofeo', 'Tu vitrina', `<ul class="co-vitrina">${lasCopas}${repisa(corona, trofeo(datos.corona.trofeo, 96), { nombre: datos.corona.trofeo.nombre, lograda: `Tuya desde el ${voz.dia(corona)}`, como: 'Las tres copas' })}` +
         `${repisa(jugo, trofeo({ dibujo: 'img/duelo/banderin.webp', nombre: 'Banderín de la Primera Copa' }, 96), { nombre: 'Banderín', lograda: 'Estuviste en la primera edición', como: 'Entra a una llave' })}</ul>` +
-        `<p class="ts-nota">Llevas <a href="los-diez.html">${cuantas} de ${combatientes.DIEZ.length} estampas</a>.${copa.enQueVa().fase === 'despues' ? '' : ' Todo esto solo se gana en la primera edición.'}</p>`);
+        `<p class="ts-nota">Llevas <a href="copa.html?hoja=los-diez">${cuantas} de ${combatientes.DIEZ.length} estampas</a>.${copa.enQueVa().fase === 'despues' ? '' : ' Todo esto solo se gana en la primera edición.'}</p>`);
     }
 
     // --- el Muro
@@ -74,7 +74,7 @@
     function elHeraldo() {
       const { fueron } = copa.duelos();
       if (!fueron.length) return comun.caja('periodico', 'Heraldo Deportivo', `<p>La primera crónica sale con el primer duelo en vivo, ${comun.cuando(copa.programa[0].empieza)}. Azulín dice que ya la tiene escrita.</p>`);
-      return comun.caja('periodico', 'Heraldo Deportivo', `<ul class="co-cronicas">${[...fueron].reverse().slice(0, CRONICAS_A_LA_VISTA).map(cronica).join('')}</ul><p class="centro"><a href="estelar.html">Ver las repeticiones</a></p>`);
+      return comun.caja('periodico', 'Heraldo Deportivo', `<ul class="co-cronicas">${[...fueron].reverse().slice(0, CRONICAS_A_LA_VISTA).map(cronica).join('')}</ul><p class="centro"><a href="copa.html?hoja=estelar">Ver las repeticiones</a></p>`);
     }
 
     function pinta() {

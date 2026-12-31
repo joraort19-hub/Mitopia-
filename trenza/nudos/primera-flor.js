@@ -35,7 +35,7 @@ export default {
   ]
  ],
  "ley": "La Raíz hace la flor, la Chispa las ganas de volver y el Engrane los siete pasos. Con uno solo te pierdes.",
- "secreto": "Siguieron el camino al revés, a ver dónde empezaba. Las flores se terminan en un lugar cualquiera del campo, y ahí solo hay unas huellas de zapato y un hoyito recién tapado. Está recién tapado siempre, vayas el año que vayas. En el Álbum de secretos de este pueblo hay quien sabe de quién son esos zapatos.",
+ "secreto": "Siguieron el camino al revés, a ver dónde empezaba. Las flores se terminan en un lugar cualquiera del campo, y ahí solo hay unas huellas de zapato y un hoyito recién tapado. Está recién tapado siempre, vayas el año que vayas. En el Libro de secretos de este pueblo hay quien sabe de quién son esos zapatos.",
  "cabo": [
   "noche-de-tormenta",
   "Una luz para que nadie se pierda al volver. En un puerto también hizo falta una."

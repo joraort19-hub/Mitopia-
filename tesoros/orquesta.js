@@ -1,4 +1,4 @@
-// Mitopía · tesoros: la Orquesta (página orquesta.html).
+// Mitopía · tesoros: la Orquesta (página tesoros.html?hoja=orquesta).
 //
 // La banda tiene cinco sillas y cada instrumento de la colección toca su parte del tema de una tierra: la melodía, el
 // acompañamiento, el bajo, el ritmo y los adornos. Ensayar es libre. Una vez al día se da el concierto, en la tierra que
@@ -197,7 +197,7 @@
         const [tienda] = papeles.timbreDe(ficha) ? portal.tiendasDe(id) : [];
         if (tienda && !tienda.deVezEnCuando) return tienda;
       }
-      return { nombre: 'Tienda de Magia', enlace: 'boutique.html' };
+      return { nombre: 'Tienda de Magia', enlace: 'tiendas.html?hoja=boutique' };
     }
 
     function acomodaATodos() {

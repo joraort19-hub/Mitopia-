@@ -5,7 +5,7 @@ import unicodedata
 import unittest
 from unittest import mock
 
-from comun import catalogo, parches, portal
+from comun import catalogo, hojas, parches, portal
 from comun.sitio import Sitio
 from pasos import cierre as cierre_de_todas, heraldo, mapa_del_sitio
 
@@ -14,7 +14,8 @@ from cambios.paginas import PAGINAS
 
 from pruebas.copia_del_sitio import RAIZ_DEL_SITIO, ConLosPasos
 
-LAS_NUEVAS = [pagina.archivo for pagina in PAGINAS] + [heraldo.NOVEDADES]
+LAS_SUYAS = [*PAGINAS, heraldo.NOVEDADES]
+TITULOS = {'privacidad.html': 'Aviso de privacidad', 'terminos.html': 'Términos de uso', 'ayuda.html?hoja=familias': 'Mitopía para familias', heraldo.NOVEDADES: 'Qué hay de nuevo'}
 
 
 def sin_acentos(texto: str) -> str:
@@ -33,24 +34,22 @@ class LosPasos(ConLosPasos):
         distintos = [nombre for nombre, texto in self.archivos().items() if repositorio.lee(nombre) != texto]
         self.assertEqual(distintos, [], 'falta correr los pasos en el repositorio')
 
-    def test_los_enlaces_de_las_paginas_nuevas_existen(self):
+    def test_sus_enlaces_existen(self):
         lo_que_pinta_el_portal = self.sitio.lee('portal.js')
-        for archivo in LAS_NUEVAS + self.sitio.archivos(heraldo.MESES) + [heraldo.NOTICIAS]:
-            pagina = self.sitio.lee(archivo)
-            for destino, ancla in set(re.findall(r'href="([\w-]+\.html)?(?:#([\w-]+))?"', pagina)):
-                self.assertTrue(not destino or self.sitio.existe(destino), '%s lleva a %s' % (archivo, destino))
+        for direccion in LAS_SUYAS + self.sitio.archivos(heraldo.MESES) + [heraldo.NOTICIAS]:
+            contenido = hojas.vista(self.sitio, direccion).contenido
+            for destino, ancla in set(re.findall(r'href="([\w-]+\.html[^"#]*)?(?:#([\w-]+))?"', contenido)):
+                self.assertTrue(not destino or hojas.existe(self.sitio, destino), '%s lleva a %s' % (direccion, destino))
                 if ancla:
-                    donde = (self.sitio.lee(destino) if destino else pagina) + lo_que_pinta_el_portal
-                    self.assertTrue(re.search(r'\bid="?%s\b' % re.escape(ancla), donde), '%s lleva a %s#%s' % (archivo, destino, ancla))
+                    donde = (hojas.vista(self.sitio, destino).contenido if destino else contenido) + lo_que_pinta_el_portal
+                    self.assertTrue(re.search(r'\bid="?%s\b' % re.escape(ancla), donde), '%s lleva a %s#%s' % (direccion, destino, ancla))
 
-    def test_cada_pagina_nueva_tiene_un_titulo_y_no_deja_nada_del_molde(self):
-        for archivo in LAS_NUEVAS:
-            pagina = self.sitio.lee(archivo)
-            self.assertEqual(pagina.count('<h1>'), 1, archivo)
-            self.assertIn('data-pagina="%s"' % archivo.removesuffix('.html'), pagina)
-            self.assertNotRegex(pagina, r'\{\{?\w+\}?\}', archivo)
-        self.assertEqual(len({re.search('<title>(.*?)</title>', self.sitio.lee(archivo)).group(1) for archivo in LAS_NUEVAS}),
-                         len(LAS_NUEVAS))
+    def test_cada_una_dice_su_titulo_y_no_deja_ningun_hueco(self):
+        for direccion, titulo in TITULOS.items():
+            pagina = hojas.vista(self.sitio, direccion)
+            self.assertEqual(pagina.titulo, titulo)
+            self.assertEqual(pagina.contenido.count('<h1>'), 1, direccion)
+            self.assertNotRegex(pagina.contenido, r'\{\{?\w+\}?\}', direccion)
 
     def test_se_leen_sin_cuenta(self):
         sin_cuenta = re.search(r'const PAGINAS_SIN_CUENTA = \{(.*?)\};', portal.lee_el_modulo('nucleo/registro.js'), re.S).group(1)
@@ -60,11 +59,11 @@ class LosPasos(ConLosPasos):
     def test_el_buscador_y_el_mapa_del_sitio_las_tienen(self):
         busca = catalogo.lee(self.sitio.lee(self.sitio.unico('catalogo.*.js')))
         mapa = self.sitio.lee(mapa_del_sitio.PAGINA)
-        for archivo in LAS_NUEVAS:
+        for archivo in LAS_SUYAS:
             numero, titulo = next((numero, pagina[1]) for numero, pagina in enumerate(busca['pags']) if pagina[0] == archivo)
             palabras = next(palabras for de_la_pagina, palabras in busca['idx']['pag'] if de_la_pagina == numero)
             self.assertTrue(palabras.startswith(sin_acentos(titulo)), 'el buscador espera primero el título: ' + palabras)
-            self.assertEqual(mapa.count('<li><a href="%s">' % archivo), 1, archivo)
+            self.assertEqual(mapa.count('href="%s"' % archivo), 1, archivo)
 
     def test_ninguna_pagina_sigue_diciendo_que_todo_vive_en_el_dispositivo(self):
         for archivo in self.sitio.archivos('*.html') + ['portal.js', self.sitio.unico('marco.*.js')]:
@@ -75,9 +74,9 @@ class LosPasos(ConLosPasos):
 
 class LaTiraDeCadaPagina(ConLosPasos):
     def test_ninguna_pasa_de_seis_lugares(self):
-        for archivo in LAS_NUEVAS + ['noticias.html', 'ayuda.html', 'familia.html']:
-            tira = re.search(r'<nav class="ir-a".*?</nav>', self.sitio.lee(archivo), re.S).group(0)
-            self.assertLessEqual(tira.count('<a '), 6, archivo)
+        for direccion in LAS_SUYAS + ['noticias.html', 'ayuda.html', 'ajustes.html?hoja=familia']:
+            tira = re.search(r'<nav class="ir-a.*?</nav>', hojas.vista(self.sitio, direccion).contenido, re.S).group(0)
+            self.assertLessEqual(tira.count('<a '), 6, direccion)
 
 
 class YaCerrada(ConLosPasos):
@@ -92,13 +91,13 @@ class YaCerrada(ConLosPasos):
         id_ = 'n' + numero.replace('.', '-')
         for archivo in ('index.html', heraldo.NOTICIAS, 'heraldo-2099-12.html'):
             self.assertEqual(self.sitio.lee(archivo).count('id="%s"' % id_), 1, archivo)
-        novedades = self.sitio.lee(heraldo.NOVEDADES)
+        novedades = hojas.vista(self.sitio, heraldo.NOVEDADES).contenido
         self.assertIn('<b class="version">%s</b>' % numero, novedades)            # la de arriba puede ser una versión posterior
         self.assertIn('href="heraldo-2099-12.html#%s"' % id_, novedades)
 
     def test_todo_lo_nuevo_se_puede_leer_sin_conexion(self):
         copia = parches.lee_tabla(self.sitio.lee('sw.js'), 'const MAN=')
-        for archivo in LAS_NUEVAS + self.sitio.archivos(heraldo.MESES) + dato('version')['al_manifiesto']:
+        for archivo in {direccion.split('?')[0] for direccion in LAS_SUYAS} | {*self.sitio.archivos(heraldo.MESES), *dato('version')['al_manifiesto']}:
             self.assertIn(archivo, copia)
 
 

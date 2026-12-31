@@ -111,7 +111,7 @@ test('el agua, el fruto, los rumores y el tesoro tienen su tarjeta', async t => 
   assert.equal(enlaceDe(ventana, 'agua'), 'isla.html?accion=agua');
   assert.equal(enlaceDe(ventana, 'fruto'), 'isla.html?accion=fruto');
   assert.ok(tarjeta(ventana, 'corrillo'));
-  assert.equal(enlaceDe(ventana, 'hoja'), 'anillos.html#misterios');
+  assert.equal(enlaceDe(ventana, 'hoja'), 'cuaderno.html?hoja=anillos#misterios');
   assert.equal(enlaceDe(ventana, 'tesoro'), 'isla.html?accion=excavar');
   const { ventana: despues } = await abreUnaPagina(t, 'isla.html?accion=fruto', conCuenta());
   assert.equal(tarjeta(despues, 'fruto'), null);

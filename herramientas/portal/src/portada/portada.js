@@ -1,15 +1,16 @@
 /* La portada: tu resumen, el Heraldo y lo destacado. */
 import { clasico } from '../cuenta/diario.js';
-import { cuantoFaltaHoy } from '../cuenta/progreso.js';
+import { cuantoFaltaHoy } from '../mundo/tu-dia.js';
 import { cuentaId, nombreDeCuenta } from '../cuenta/sesion.js';
 import { juegosDelSalonCon } from '../juegos/puente.js';
 import { sinMitpets } from '../mitpet/fichas.js';
 import { etapa, expresion, quejas } from '../mitpet/retrato.js';
-import { diaEspecialDeHoy, FECHAS_DEL_ANO } from '../mundo/fiestas.js';
+import { especieDelDia } from '../mitpet/su-dia.js';
+import { fiestaDeHoy, proximaFiesta } from '../mundo/fiestas.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { cuantasTierras, DATOS, PAGINA, TIERRAS } from '../nucleo/pagina.js';
-import { claveDelDia, estacion, HOY, MES } from '../nucleo/tiempo.js';
+import { claveDelDia, estacion } from '../nucleo/tiempo.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
 
 function noticia(clave, especie, firma, titulo, texto) {
@@ -20,7 +21,7 @@ export function pintaPortada() {
   const noticiasHoy = busca('#noticias-hoy');
   if (noticiasHoy) {
     let html = '';
-    const clave = diaEspecialDeHoy();
+    const clave = especieDelDia();
     const fecha = new Date();
     if (clave) {
       html += noticia(
@@ -38,14 +39,14 @@ export function pintaPortada() {
         mitpetActivo() ? mitpetActivo().species : 'plumas',
         'El Gran Árbol',
         `¡Hola de nuevo, ${nombreDeCuenta}!`,
-        `<p>Tienes <b>${miles(partida.coins)}</b> Mitopuntos, ${partida.pets.length} Mitpet${partida.pets.length === 1 ? '' : 's'} y ${partida.owned.length} accesorios. ${falta ? `Te quedan <b>${falta}</b> diarias pendientes: <a href="diarias.html">revísalas</a>.` : '¡Ya hiciste todas tus diarias de hoy!'}</p>${partida.pets.length ? '' : sinMitpets()}${partida.tienda && partida.tienda.caja > 0 ? `<p>💰 Tu tienda tiene <b>${miles(partida.tienda.caja)}</b> Mitopuntos en la caja. <a href="tienda-caja.html">Recógelos</a>.</p>` : ''}`,
+        `<p>Tienes <b>${miles(partida.coins)}</b> Mitopuntos, ${partida.pets.length} Mitpet${partida.pets.length === 1 ? '' : 's'} y ${partida.owned.length} accesorios. ${falta ? `De las cinco cosas de <a href="diarias.html">tu día</a>, te ${falta === 1 ? 'queda' : 'quedan'} <b>${falta}</b>.` : 'Ya hiciste las cinco cosas de tu día.'}</p>${partida.pets.length ? '' : sinMitpets()}${partida.tienda && partida.tienda.caja > 0 ? `<p>💰 Tu tienda tiene <b>${miles(partida.tienda.caja)}</b> Mitopuntos en la caja. <a href="tienda.html?hoja=caja">Recógelos</a>.</p>` : ''}`,
       );
     } else {
       html +=
         '<div class="verde"><b>¡Te damos la bienvenida a Mitopía!</b> Cuida a un Mitpet y descubre su mundo. <a class="btn verde-b chico" href="entrar.html">Crea tu cuenta gratis</a> <a class="btn azul chico" href="juegos.html">Prueba un juego</a></div>';
     }
     if (fecha.getMonth() === 11 && fecha.getDate() <= 24) {
-      html += `<div class="azulito"><img src="img/especies/brinco.svg" width="56" height="56" alt=""><span>🎄 Hoy se abre la puertita <b>${fecha.getDate()}</b> del <a href="adviento.html">Calendario de adviento</a>.</span></div>`;
+      html += `<div class="azulito"><img src="img/especies/brinco.svg" width="56" height="56" alt=""><span>🎄 Hoy se abre la puertita <b>${fecha.getDate()}</b> del <a href="diarias.html?hoja=adviento">Calendario de adviento</a>.</span></div>`;
     }
     noticiasHoy.innerHTML = html;
   }
@@ -58,7 +59,6 @@ export function heraldoTuyo() {
       const avance = clasico();
       const mitpet = mitpetActivo();
       const lista = [];
-      const texto = `${`0${MES + 1}`.slice(-2)}-${`0${HOY.getDate()}`.slice(-2)}`;
       lista.push(
         `En Mitopía es <b>${
           {
@@ -89,17 +89,14 @@ export function heraldoTuyo() {
       }
       const sorpresas = cuantasTierras(avance.huevos);
       lista.push(
-        `Sorpresas encontradas: <b>${sorpresas}</b> de ${Object.keys(TIERRAS).length}. <a href="pasaporte.html">Ver tu pasaporte</a>.`,
+        `Sorpresas encontradas: <b>${sorpresas}</b> de ${Object.keys(TIERRAS).length}. <a href="album.html?hoja=pasaporte">Ver tu pasaporte</a>.`,
       );
-      const fiestas = FECHAS_DEL_ANO.map(fecha => {
-        const cuando = new Date(HOY.getFullYear(), +fecha[0].slice(0, 2) - 1, +fecha[0].slice(3));
-        if (fecha[0] < texto) {
-          cuando.setFullYear(cuando.getFullYear() + 1);
-        }
-        return [Math.round((cuando - new Date(HOY.getFullYear(), MES, HOY.getDate())) / 86400000), fecha[1]];
-      }).sort((una, otra) => una[0] - otra[0])[0];
+      const hoyHay = fiestaDeHoy();
+      const sigue = proximaFiesta();
       lista.push(
-        fiestas[0] === 0 ? `¡Hoy es <b>${fiestas[1]}</b>!` : `Faltan <b>${fiestas[0]}</b> días para ${fiestas[1]}.`,
+        hoyHay
+          ? `¡Hoy es <b>${escapa(hoyHay.nombre)}</b>! <a href="mundo.html">Recibe tu regalo</a>.`
+          : `${sigue.dias === 1 ? 'Falta <b>1</b> día' : `Faltan <b>${sigue.dias}</b> días`} para la fiesta que sigue: <a href="mundo.html?hoja=calendario">${escapa(sigue.fiesta.nombre)}</a>.`,
       );
       deTuHeraldo.innerHTML = `<ul>${lista.map(uno => `<li>${uno}</li>`).join('')}</ul>`;
     }

@@ -1,0 +1,121 @@
+{
+ "diarias.html": [
+  [
+   "Tu lista de pendientes diarios</p>",
+   "Cinco cosas para hoy, unos diez minutos</p>"
+  ],
+  [
+   "content=\"Tu lista de pendientes diarios\"",
+   "content=\"Cinco cosas para hoy, unos diez minutos\"",
+   2
+  ],
+  [
+   "<p class=\"centro\">Todo lo que puedes hacer <b>cada día</b> en Mitopía. Las marcas verdes se reinician a medianoche, hora de Mitopía. Mira también tus <a href=\"diarias.html?hoja=misiones\">misiones del día</a>.</p>",
+   ""
+  ]
+ ],
+ "records.html": [
+  [
+   "<p>¡Supera a tus vecinos!</p>",
+   "<p>Los mejores récords de Mitopía</p>"
+  ],
+  [
+   "content=\"¡Supera a tus vecinos!\"",
+   "content=\"Los mejores récords de Mitopía\"",
+   2
+  ],
+  [
+   "Cada semana una tierra, tres juegos y una meta para toda la comunidad",
+   "Cada semana, una tierra y tres juegos"
+  ]
+ ],
+ "tiendas.html": [
+  [
+   "data-titulo=\"Tiendas de jugadores\"",
+   "data-titulo=\"Tiendas\""
+  ],
+  [
+   "content=\"Tiendas de jugadores · Mitopía\"",
+   "content=\"Tiendas de Mitopía\""
+  ],
+  [
+   "<span aria-current=\"page\">Tiendas de jugadores</span>",
+   "<span aria-current=\"page\">Tiendas de Mitopía</span>"
+  ],
+  [
+   "<h1>Tiendas de jugadores</h1><p>Visita las tiendas de quienes juegan en este dispositivo</p>",
+   "<h1>Tiendas de Mitopía</h1><p>Las de los tenderos y las de otros jugadores</p>"
+  ],
+  [
+   "content=\"Visita las tiendas de quienes juegan en este dispositivo\"",
+   "content=\"Las de los tenderos y las de otros jugadores\"",
+   2
+  ],
+  [
+   "alt=\"Barnaby te atiende en Tiendas de jugadores\"",
+   "alt=\"Barnaby te atiende en la Casa de Subastas\""
+  ]
+ ],
+ "cuaderno.html": [
+  [
+   "data-titulo=\"Álbum de secretos\"",
+   "data-titulo=\"Libro de secretos\""
+  ],
+  [
+   "<span aria-current=\"page\">Álbum de secretos</span>",
+   "<span aria-current=\"page\">Libro de secretos</span>"
+  ],
+  [
+   "<h1>Álbum de secretos</h1>",
+   "<h1>Libro de secretos</h1>"
+  ]
+ ],
+ "ayuda.html": [
+  [
+   "y revisa tus <a href=\"diarias.html\">Diarias</a>.</p>",
+   "y mira <a href=\"diarias.html\">Tu día</a>: cinco cosas para hoy.</p>"
+  ],
+  [
+   "Revisa tus <a href=\"diarias.html\">Diarias</a> cada día.",
+   "Haz las cinco cosas de <a href=\"diarias.html\">Tu día</a>."
+  ],
+  [
+   "<div class=\"caja\" id=\"hoy-por-aqui\">",
+   "<div class=\"caja\"><h2>¿Qué hay en Tu día?</h2><div class=\"in\"><p>Cinco cosas para hoy, unos diez minutos: un cuidado, una partida, un hallazgo, un encargo y una sorpresa. Están en <a href=\"diarias.html\">Diarias</a> y cambian a medianoche, hora de Mitopía.</p><p>Lo demás sigue abierto para cuando se te antoje. Si un día no vienes, no pierdes nada de lo tuyo.</p></div></div><div class=\"caja\"><h2>¿Dónde veo todo lo que llevo?</h2><div class=\"in\"><p>El <a href=\"cuaderno.html\">Cuaderno de misterios</a> junta lo que has averiguado: la Trenza, el misterio del Gran Árbol, los Anillos, los secretos, los hallazgos y la bitácora de tus objetos.</p><p>El <a href=\"album.html\">Álbum</a> junta tus colecciones y dice cuánto le falta a cada una.</p></div></div><div class=\"caja\" id=\"hoy-por-aqui\">"
+  ],
+  [
+   ">Álbum de secretos</a>",
+   ">Libro de secretos</a>"
+  ],
+  [
+   ">repisa del álbum</a>",
+   ">repisa del libro</a>"
+  ],
+  [
+   "<div class=\"caja\"><h2>¿Qué hago si alguien me molesta?</h2>",
+   "<div data-en-pausa=\"clubes\"><div class=\"caja\"><h2>¿Por qué los clubes y los trueques están en pausa?</h2><div class=\"in\"><p>Porque un club con tres personas se queda callado. Los clubes, los trueques, los retos y la meta de la comunidad abren cuando haya más gente en Mitopía.</p><p>Mientras, puedes entrar al <a href=\"records.html?hoja=torneo\">torneo de la semana</a>, platicar en la <a href=\"plaza.html\">Plaza</a> y mandar <a href=\"tesoros.html?hoja=botellas\">botellas al mar</a>.</p></div></div></div><div class=\"caja\"><h2>¿Qué hago si alguien me molesta?</h2>"
+  ],
+  [
+   "Repórtalo: en el chat de tu club, con «Reportar» debajo del mensaje; en la Plaza y los muros, desde el perfil de esa persona.",
+   "Repórtalo desde el perfil de esa persona o, si fue en el chat de tu club, con «Reportar» debajo del mensaje."
+  ],
+  [
+   "<li><b>En el chat de tu club:</b>",
+   "<li data-social=\"clubes\"><b>En el chat de tu club:</b>"
+  ],
+  [
+   "<li><b>Los clubes:</b> un chat",
+   "<li data-social=\"clubes\"><b>Los clubes:</b> un chat"
+  ],
+  [
+   "Sí: ruedas de la suerte gratuitas, con un número fijo de vueltas al día.",
+   "Sí: la Rueda del Gran Árbol, gratis y con tres vueltas al día."
+  ]
+ ],
+ "sitio.html": [
+  [
+   ").</p><div class=\"caja\"><h2>Para empezar",
+   "), con lo que hay en cada una.</p><div class=\"caja\"><h2>Para empezar"
+  ]
+ ]
+}

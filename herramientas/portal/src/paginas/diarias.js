@@ -3,15 +3,15 @@ import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia, marcasDeHoy } from '../cuenta/progreso.js';
 import { cuentaId, nombreDeCuenta } from '../cuenta/sesion.js';
 import { medidor } from '../economia/medidor.js';
-import { VUELTAS_AL_DIA, vueltasDeHoy } from '../economia/ruedas.js';
+import { quedanVueltas } from '../economia/rueda.js';
 import { ajustesDelSitio, hayBazar } from '../economia/surtido.js';
 import { vacio } from '../mitpet/fichas.js';
 import { almacen } from '../nucleo/almacen.js';
-import { archivoDe, marcaElPase } from '../nucleo/direccion.js';
+import { marcaElPase } from '../nucleo/direccion.js';
 import { lanzaConfeti } from '../nucleo/confeti.js';
-import { busca, escapa, signo, todos } from '../nucleo/dom.js';
+import { barraDeAvance, busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { azarDe, enteroAlAzar, miles, unoDe } from '../nucleo/numeros.js';
-import { consulta, CUAL, DATOS, nombresDeTierras, sinMovimiento } from '../nucleo/pagina.js';
+import { consulta, CUAL, DATOS, enEstaPagina, nombresDeTierras, sinMovimiento } from '../nucleo/pagina.js';
 import { claveDelDia, MES } from '../nucleo/tiempo.js';
 import { vacioDibujado } from '../nucleo/vacios.js';
 import {
@@ -29,9 +29,12 @@ import {
   todoLoQueTiene,
 } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
-import { diariaDeLaTrenza } from '../mundo/trenza.js';
+import { lasDoceFiestas } from '../mundo/fiesta-aqui.js';
+import { fiestaDelDia } from '../mundo/fiestas.js';
+import { lasCincoDeHoy, yaRompisteLaPinata } from '../mundo/tu-dia.js';
 import { diariaDeLaBotica } from '../pociones/en-el-mundo.js';
 import { loQueTarda } from './jardin-piezas.js';
+import { misionesDeHoy } from './misiones.js';
 import { sonido } from '../sonido/efectos.js';
 
 export function pedazosDeHoy() {
@@ -219,88 +222,75 @@ export function pintaRegalo() {
     regaloDyn.innerHTML =
       cuentaId && partida.clasico.regalo === claveDelDia()
         ? `${tarjeta('regalo-abierto', 'Regalo abierto, lleno de confeti y monedas', 341, consulta.has('abierto') ? 'abre22' : '')}<p class="centro">Ya abriste tu regalo de hoy. ¡Vuelve mañana por otra sorpresa!</p>`
-        : `${tarjeta('regalo-cerrado', 'Regalo cerrado con moño dorado', 413, 'flota22')}<p class="centro">${cuentaId ? '<a class="btn grande verde-b" href="regalo.html?accion=regalo">¡Abrir mi regalo!</a>' : '<a href="entrar.html">Entra</a> para abrir tu regalo.'}</p>`;
+        : `${tarjeta('regalo-cerrado', 'Regalo cerrado con moño dorado', 413, 'flota22')}<p class="centro">${cuentaId ? '<a class="btn grande verde-b" href="diarias.html?hoja=regalo&accion=regalo">¡Abrir mi regalo!</a>' : '<a href="entrar.html">Entra</a> para abrir tu regalo.'}</p>`;
   }
 }
 
+/* Lo demás de cada día, por gusto: [página, nombre, icono, ¿ya está?, detalle]. Nada de esto cuenta como pendiente. */
+function loDemasDeHoy() {
+  const avance = partida.clasico;
+  const hoy = claveDelDia();
+  const cumplidas = misionesDeHoy().filter(({ hecha }) => hecha).length;
+  const tomados = (avance.donTomadas[hoy] || {}).n | 0;
+  const vueltas = quedanVueltas();
+  const deLaTienda = partida.tienda && partida.tienda.caja > 0;
+  return [
+    [
+      'diarias.html?hoja=misiones',
+      'Las tres misiones del día',
+      'estrella',
+      cumplidas > 2,
+      `${cumplidas} de 3 y un cofre`,
+    ],
+    ajustesDelSitio().regalo && ['diarias.html?hoja=regalo', 'El regalo de Monedita', 'regalo', avance.regalo === hoy],
+    [
+      'rueda.html',
+      'La Rueda del Gran Árbol',
+      'rueda',
+      vueltas < 1,
+      `${vueltas} ${vueltas === 1 ? 'vuelta' : 'vueltas'}`,
+    ],
+    ['diarias.html?hoja=pinata', 'La piñata del día', 'estrella', yaRompisteLaPinata()],
+    ['comedor.html', 'El Comedor de los Gigantes', 'plato', pedazosDeHoy() >= 4, `${pedazosDeHoy()} de 4 pedazos`],
+    ['donaciones.html', 'La Rama que Regala', 'corazon', tomados >= 5, `${tomados} de 5 regalos`],
+    partida.banco.boveda >= 10000 && [
+      'banco.html',
+      'Los intereses del banco',
+      'banco',
+      partida.banco.interesClasico === hoy,
+    ],
+    deLaTienda && ['tienda.html?hoja=caja', 'La caja de tu tienda', 'bolsa', false, `${miles(partida.tienda.caja)} MP`],
+    medidor().diaria(),
+    diariaDeLaBotica(),
+    hayBazar() && ['tiendas.html?hoja=bazar', 'El Bazar de Kiko', 'carpa', false, 'Abre hoy'],
+  ].filter(Boolean);
+}
+
+function unaDeLasCinco({ que, texto, detalle, icono, pagina, hecha }) {
+  const boton = hecha ? '<span class="etiq">✔ Hecho</span>' : `<a class="btn chico" href="${pagina}">Ir</a>`;
+  return `<li class="mision236${hecha ? ' hecha' : ''}"><span class="m236-ic">${signo(icono)}</span><div class="m236-tx"><small>${que}</small><b>${escapa(texto)}</b>${hecha ? '' : `<small>${escapa(detalle)}</small>`}</div><span class="m236-acc">${boton}</span></li>`;
+}
+
 export function pintaDiarias() {
-  const diariasDyn = busca('#diarias-dyn');
-  if (diariasDyn) {
-    if (!cuentaId) {
-      MITOPIA_ESTADO.faltaCuenta(diariasDyn, 'ver tus diarias');
-      return;
-    }
-    const avance = partida.clasico;
-    const hoy = claveDelDia();
-    const fecha = new Date();
-    const cuantos = Object.keys(avance.explora[hoy] || {}).length;
-    const lista = [
-      ['regalo.html', 'Regalo diario', 'regalo', avance.regalo === hoy],
-      ['rueda.html', 'Rueda del Gran Árbol (3 vueltas)', 'estrella', vueltasDeHoy('arbol') >= VUELTAS_AL_DIA],
-      [
-        'rueda.html?en=dulce',
-        'Rueda de la Torre Dona (3 vueltas)',
-        'estrella',
-        vueltasDeHoy('dulce') >= VUELTAS_AL_DIA,
-      ],
-      [
-        'rueda.html?en=aurora',
-        'Rueda del Carrito de la suerte (3 vueltas)',
-        'estrella',
-        vueltasDeHoy('aurora') >= VUELTAS_AL_DIA,
-      ],
-      [
-        'comedor.html',
-        'Comedor de los Gigantes',
-        'corazon',
-        pedazosDeHoy() >= 4,
-        `${pedazosDeHoy()}/4 platillos gigantes`,
-      ],
-      [
-        'banco.html',
-        'Intereses del banco',
-        'banco',
-        partida.banco.interesClasico === hoy,
-        partida.banco.boveda < 10000 ? 'necesitas 10,000 MP en la bóveda' : '',
-      ],
-      [
-        'adviento.html',
-        'Calendario de adviento',
-        'regalo',
-        !!avance.adviento[fecha.getDate()],
-        fecha.getMonth() !== 11 || fecha.getDate() > 24 ? 'solo del 1 al 24 de diciembre' : '',
-      ],
-      [
-        'donaciones.html',
-        'La Rama que Regala',
-        'corazon',
-        ((avance.donTomadas[hoy] || {}).n | 0) >= 5,
-        `${(avance.donTomadas[hoy] || {}).n | 0}/5 tomados`,
-      ],
-      medidor().diaria(),
-      diariaDeLaBotica(),
-      diariaDeLaTrenza(),
-      ['mapa.html', 'Visitar las tierras', 'mapa', false, `${cuantos} lugares revisados hoy`],
-      ['bazar.html', 'Bazar de Kiko', 'carpa', !hayBazar(), hayBazar() ? '¡abierto hoy!' : 'cerrado hoy'],
-      [
-        'criatura.html',
-        'Cuidar a tus Mitpets',
-        'huella',
-        ((avance.cuidados[hoy] || {}).n | 0) >= 15,
-        `${(avance.cuidados[hoy] || {}).n | 0}/15 cuidados con experiencia`,
-      ],
-    ];
-    if (partida.tienda) {
-      lista.push([
-        'tienda-caja.html',
-        'Caja de tu tienda',
-        'bolsa',
-        !(partida.tienda.caja > 0),
-        partida.tienda.caja > 0 ? `${miles(partida.tienda.caja)} MP por recoger` : 'vacía',
-      ]);
-    }
-    diariasDyn.innerHTML = `<table class="tabla"><tr><th></th><th>Diaria</th><th>Estado</th></tr>${lista.map(uno => `<tr><td class="c"><i class="ic ic-${uno[2]}" aria-hidden="true"></i></td><td><a href="${uno[0]}">${escapa(uno[1])}</a>${uno[4] ? `<br><small class="nota">${escapa(uno[4])}</small>` : ''}</td><td class="c">${uno[3] ? '<span class="etiq">✔ Hecho</span>' : '<span class="etiq rosa">Pendiente</span>'}</td></tr>`).join('')}</table>`;
+  const hueco = busca('#diarias-dyn');
+  if (!hueco) return;
+  if (!cuentaId) {
+    MITOPIA_ESTADO.faltaCuenta(hueco, 'ver tu día');
+    return;
   }
+  const cinco = lasCincoDeHoy();
+  const hechas = cinco.filter(({ hecha }) => hecha).length;
+  const dice =
+    hechas === cinco.length
+      ? '<b>¡Día completo!</b> Ya hiciste las cinco. Lo que quieras hacer ahora es por gusto.'
+      : `Cinco cosas y unos diez minutos. Llevas <b>${hechas} de ${cinco.length}</b>.`;
+  hueco.innerHTML = `<p class="centro">${dice}</p>${barraDeAvance(hechas, cinco.length)}<ol class="mis236 tu-dia">${cinco.map(unaDeLasCinco).join('')}</ol>
+<details class="caja lo-demas"><summary>Si te quedas otro rato</summary><div class="in"><p>Esto también cambia cada día. Hazlo cuando se te antoje: si hoy no pasas, no pierdes nada de lo tuyo.</p><ul>${loDemasDeHoy()
+    .map(
+      ([pagina, nombre, icono, hecho, detalle]) =>
+        `<li><a href="${pagina}">${signo(icono)}<span><b>${escapa(nombre)}</b>${hecho ? '<small>Ya lo hiciste hoy</small>' : detalle ? `<small>${escapa(detalle)}</small>` : ''}</span></a></li>`,
+    )
+    .join('')}</ul></div></details>`;
 }
 
 export function pintaComedor() {
@@ -338,7 +328,7 @@ export function pintaPlatillo() {
         return `<div class="tarjeta de-objeto${plato ? '' : ' silueta'}">${pieza('com', cada[0])}<b>${plato ? escapa(DATOS.com[cada[0]][0]) : '???'}</b><span class="rz rz${cada[1]}">${RAREZAS[cada[1]]}</span><small>${plato ? `Encontrado × ${plato}` : 'Sin encontrar'}</small></div>`;
       })
       .join('');
-    platilloDyn.innerHTML = `<p class="centro">${cuentaId ? (mordidas ? '<b>Ya tomaste tu pedazo de hoy.</b> Vuelve mañana por otro.' : `<a class="btn grande verde-b" href="${CUAL}.html?accion=platillo&p=${CUAL}">Tomar un pedazo al azar</a>`) : '<a href="entrar.html">Entra</a> para tomar tu pedazo.'}</p><div class="caja"><h2>Colección de pedazos (${cuenta} de ${plato[1].length})</h2><div class="in"><div class="tarjetas">${texto}</div><p class="centro nota">Los pedazos más raros alimentan más y valen más en tu tienda. <a href="comedor.html">Ver las probabilidades</a>.</p></div></div>`;
+    platilloDyn.innerHTML = `<p class="centro">${cuentaId ? (mordidas ? '<b>Ya tomaste tu pedazo de hoy.</b> Vuelve mañana por otro.' : `<a class="btn grande verde-b" href="${enEstaPagina(`accion=platillo&p=${CUAL}`)}">Tomar un pedazo al azar</a>`) : '<a href="entrar.html">Entra</a> para tomar tu pedazo.'}</p><div class="caja"><h2>Colección de pedazos (${cuenta} de ${plato[1].length})</h2><div class="in"><div class="tarjetas">${texto}</div><p class="centro nota">Los pedazos más raros alimentan más y valen más en tu tienda. <a href="comedor.html">Ver las probabilidades</a>.</p></div></div>`;
   }
 }
 
@@ -361,7 +351,7 @@ function puertaDeAdviento(numero, dia, enDiciembre, yaAbierta) {
     return `<span class="puerta ya${recien}" title="Puerta ${numero}, abierta">${hojaDeLaPuerta('abierta')}${loQueHabia(numero)}${recien ? hojaDeLaPuerta('cerrada') : ''}${numerito}</span>`;
   }
   if (enDiciembre && numero === dia && cuentaId) {
-    return `<a class="puerta hoy" href="adviento.html?accion=adviento" aria-label="Abrir la puerta ${numero}">${hojaDeLaPuerta('cerrada')}${numerito}</a>`;
+    return `<a class="puerta hoy" href="diarias.html?hoja=adviento&accion=adviento" aria-label="Abrir la puerta ${numero}">${hojaDeLaPuerta('cerrada')}${numerito}</a>`;
   }
   return `<span class="puerta${enDiciembre && numero < dia ? ' paso' : ' pronto'}">${hojaDeLaPuerta('cerrada')}${numerito}</span>`;
 }
@@ -390,16 +380,6 @@ export function anotaLaMordida(respuesta, datos) {
   mordidas[hoy] = mordidas[hoy] || {};
   mordidas[hoy][datos.get('p')] = (mordidas[hoy][datos.get('p')] | 0) + 1;
   almacen.set('mitopia_mordidas', mordidas);
-}
-
-export function ponLaCasitaDeAdviento() {
-  const adviento = busca('#adviento-dyn .adviento');
-  if (adviento) {
-    const recuadro = document.createElement('div');
-    recuadro.className = 'casita';
-    adviento.parentNode.insertBefore(recuadro, adviento);
-    recuadro.appendChild(adviento);
-  }
 }
 
 /* Dónde sale cada mordida del platillo, en porcentaje de su dibujo. */
@@ -556,9 +536,9 @@ function escuchaLosGolpes(boton, zona, enElPatio) {
     if (golpes < GOLPES) {
       return;
     }
-    marcaElPase(`${archivoDe()}pinata.html`, 'pinata');
+    marcaElPase(location.pathname, 'pinata');
     const sigue = () => {
-      location.href = `pinata.html?accion=pinata&g=${golpes}`;
+      location.href = `diarias.html?hoja=pinata&accion=pinata&g=${golpes}`;
     };
     if (enElPatio && !sinMovimiento()) {
       zona.classList.add('se-rompe');
@@ -579,7 +559,7 @@ export function pintaPinata() {
     MITOPIA_ESTADO.faltaCuenta(pinataDyn, 'romper la piñata');
     return;
   }
-  const rota = !!(partida.clasico.premios[claveDelDia()] || {}).pinata;
+  const rota = yaRompisteLaPinata();
   const epoca = epocaDeHoy();
   const enElPatio = epoca === 'pinata';
   const picos = '<i></i>'.repeat(GOLPES);
@@ -632,13 +612,12 @@ export function pintaCalendario() {
       return `0${mes}`.slice(-2);
     }
     const suFiestas = fiestasDelMes(primerDia.getMonth() + 1);
-    const fiestas = DATOS.fiestas || [];
     const hoy = `${fecha.getFullYear()}-${fecha.getMonth()}-${fecha.getDate()}`;
     const nombreDelMes = primerDia.toLocaleDateString('es-MX', {
       month: 'long',
       year: 'numeric',
     });
-    html += `<p class="fila centro cal-nav"><a class="btn chico gris" href="calendario.html?m=${(+consulta.get('m') || 0) - 1}">‹ Mes anterior</a><b class="cal-mes">${escapa(nombreDelMes.charAt(0).toUpperCase() + nombreDelMes.slice(1))}</b><a class="btn chico gris" href="calendario.html?m=${(+consulta.get('m') || 0) + 1}">Mes siguiente ›</a></p><div class="cal-g" role="table" aria-label="Calendario de ${escapa(nombreDelMes)}"><div class="cal-s" role="row">${['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map(cada => `<b role="columnheader">${cada}</b>`).join('')}</div><div class="cal-d">`;
+    html += `<p class="fila centro cal-nav"><a class="btn chico gris" href="mundo.html?hoja=calendario&m=${(+consulta.get('m') || 0) - 1}">‹ Mes anterior</a><b class="cal-mes">${escapa(nombreDelMes.charAt(0).toUpperCase() + nombreDelMes.slice(1))}</b><a class="btn chico gris" href="mundo.html?hoja=calendario&m=${(+consulta.get('m') || 0) + 1}">Mes siguiente ›</a></p><div class="cal-g" role="table" aria-label="Calendario de ${escapa(nombreDelMes)}"><div class="cal-s" role="row">${['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map(cada => `<b role="columnheader">${cada}</b>`).join('')}</div><div class="cal-d">`;
     for (let cuenta = 0; cuenta < (primerDia.getDay() + 6) % 7; cuenta++) {
       html += '<span class="cal-c vacio"></span>';
     }
@@ -647,15 +626,8 @@ export function pintaCalendario() {
       const mesYDia = `${suFiestas}-${fiestasDelMes(dia)}`;
       const lista = [];
       const esteDia = new Date(primerDia.getFullYear(), primerDia.getMonth(), dia);
-      fiestas.forEach(fiesta => {
-        if (
-          fiesta[2] <= fiesta[3]
-            ? mesYDia >= fiesta[2] && mesYDia <= fiesta[3]
-            : mesYDia >= fiesta[2] || mesYDia <= fiesta[3]
-        ) {
-          lista.push(['fiesta', fiesta[1]]);
-        }
-      });
+      const fiesta = fiestaDelDia(mesYDia);
+      if (fiesta) lista.push(['fiesta', fiesta.nombre]);
       if (cuentaId) {
         (partida.pets || []).forEach(mitpet => {
           if (mitpet.born) {
@@ -690,6 +662,6 @@ export function pintaCalendario() {
       porDia.push({ dia, sucesos: lista });
       html += `<div class="cal-c${`${esteDia.getFullYear()}-${esteDia.getMonth()}-${dia}` === hoy ? ' cal-hoy' : ''}${lista.some(uno => uno[0] === 'fiesta') ? ' con-fiesta' : ''}" role="cell"><b>${dia}</b>${lista.map(uno => `<span class="cal-e e-${uno[0]}" title="${escapa(uno[1])}">${escapa(uno[1])}</span>`).join('')}</div>`;
     }
-    calendarioDyn.innerHTML = `${html}</div></div>${agendaDelMes(porDia)}<p class="cal-ley mini centro"><span class="cal-e e-fiesta">Fiesta</span> <span class="cal-e e-cumple">Cumpleaños</span> <span class="cal-e e-cosecha">Cosecha</span> <span class="cal-e e-puesto">Puestos de fin de semana</span></p>`;
+    calendarioDyn.innerHTML = `${html}</div></div>${agendaDelMes(porDia)}<p class="cal-ley mini centro"><span class="cal-e e-fiesta">Fiesta</span> <span class="cal-e e-cumple">Cumpleaños</span> <span class="cal-e e-cosecha">Cosecha</span> <span class="cal-e e-puesto">Puestos de fin de semana</span></p>${lasDoceFiestas()}`;
   }
 }

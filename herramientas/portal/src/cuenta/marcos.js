@@ -23,17 +23,17 @@ const METAS = {
   bienvenida: {
     dice: () => 'Es de todas las cuentas',
     lleva: () => 0,
-    pagina: () => 'avatares.html',
+    pagina: () => 'album.html?hoja=avatares',
   },
   medallas: {
     dice: ({ meta }) => `Gana ${meta} medallas en tus logros`,
     lleva: avance => cuantos((avance.m236 || {}).log),
-    pagina: () => 'logros.html',
+    pagina: () => 'album.html?hoja=logros',
   },
   guardian: {
     dice: ({ tierra }) => `Vence al guardián de la Aventura ${conLugar('de', tierra)}`,
     lleva: (avance, { tierra }) => vencioAlGuardian(avance, tierra),
-    pagina: ({ tierra }) => `aventura-${tierra}.html`,
+    pagina: ({ tierra }) => `aventura.html?hoja=${tierra}`,
   },
   tierras: {
     dice: ({ meta }) => `Visita las ${meta} tierras`,
@@ -43,22 +43,22 @@ const METAS = {
   vinculo: {
     dice: ({ meta }) => `Llega a ${meta} puntos de vínculo con un Mitpet`,
     lleva: () => partida.pets.reduce((mayor, mitpet) => Math.max(mayor, mitpet.vin | 0), 0),
-    pagina: () => 'familia.html',
+    pagina: () => 'ajustes.html?hoja=familia',
   },
   secretos: {
     dice: ({ meta }) => `Encuentra ${meta} secretos de los interiores`,
     lleva: avance => cuantos((avance.secretos || {}).hallados),
-    pagina: () => 'secretos.html',
+    pagina: () => 'cuaderno.html?hoja=secretos',
   },
   escalada: {
     dice: ({ meta }) => `Junta ${miles(meta)} puntos en una sola Escalada`,
     lleva: avance => ((avance.records || {}).escalada || {}).p | 0,
-    pagina: () => 'juego-escalada.html',
+    pagina: () => 'juego.html?hoja=escalada',
   },
   misterio: {
     dice: ({ meta }) => `Resuelve los ${meta} capítulos del misterio del Gran Árbol`,
     lleva: () => capitulosResueltos(),
-    pagina: () => 'misterio.html',
+    pagina: () => 'cuaderno.html?hoja=misterio',
   },
   copa: {
     dice: () => 'Gana un torneo de la primera Copa del Gran Árbol',
@@ -117,7 +117,7 @@ export function cambiaElMarco(datos) {
   return [id ? `Tu avatar ya lleva «${marco.nombre}».` : 'Tu avatar se quedó sin marco.', 0, null, { h: 'marcos' }];
 }
 
-const direccionPara = id => `avatares.html?accion=marco&id=${id}`;
+const direccionPara = id => `album.html?hoja=avatares&accion=marco&id=${id}`;
 
 /* `avatar`: el HTML del retrato que se está usando, para verlo dentro de cada marco. */
 function unMarco(marco, avatar) {

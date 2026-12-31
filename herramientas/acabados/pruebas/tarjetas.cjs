@@ -4,9 +4,9 @@
 const { corre, esperaQuieta, mezcla } = require('./comun.cjs');
 
 const LUGARES = [
-  ...['comedor.html', 'mercado.html', 'boutique.html', 'pinceles.html', 'bazar.html', 'puesto.html?t=draco'].map((ruta) => ({ nombre: ruta.split('.')[0], ruta })),
+  ...['comedor.html', 'tiendas.html?hoja=mercado', 'tiendas.html?hoja=boutique', 'tiendas.html?hoja=pinceles', 'tiendas.html?hoja=bazar', 'puesto.html?t=draco'].map((ruta) => ({ nombre: ruta.split('.')[0], ruta })),
   { nombre: 'codice', ruta: 'codice.html?ver=acc' },
-  { nombre: 'cofres', ruta: 'curiosidades.html?ver=cof' },
+  { nombre: 'cofres', ruta: 'tiendas.html?hoja=curiosidades&ver=cof' },
 ];
 const MODOS = [
   { pantalla: 'laptop', lado: 96 },

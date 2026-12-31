@@ -26,28 +26,33 @@ const cabe = ({ dice, x0, x1, y0, y1 }, { x, y }, donde) =>
 const TODO = { x: [0, 1], y: [0, 1] };
 
 /** Cada fiesta trae su emblema, cuadrado y ya cargado, y su nombre debajo sin taparlo. */
-async function susEmblemas(pagina, donde) {
+async function susEmblemas(pagina, donde, anchoMinimo = 140) {
   await pagina.$$eval(`${donde} img`, (dibujos) => Promise.all(dibujos.map((uno) => { uno.loading = 'eager'; return uno.decode(); })));
   const letreros = await pagina.$$eval(donde, (todos) => todos.map((uno) => {
     const dibujo = uno.querySelector('img').getBoundingClientRect(), nombre = uno.querySelector('b').getBoundingClientRect();
     return { dice: uno.textContent, ancho: dibujo.width, alto: dibujo.height, separa: nombre.top - dibujo.bottom, cabe: nombre.width <= uno.clientWidth };
   }));
   letreros.forEach(({ dice, ancho, alto, separa, cabe: entra }) => {
-    assert.ok(ancho >= 140 && Math.abs(ancho - alto) < 1, `el emblema de «${dice}» mide ${ancho} × ${alto}`);
+    assert.ok(ancho >= anchoMinimo && Math.abs(ancho - alto) < 1, `el emblema de «${dice}» mide ${ancho} × ${alto}`);
     assert.ok(separa >= 0 && entra, `el nombre «${dice}» no queda debajo de su emblema`);
   });
   return letreros.length;
 }
 
-/** Las once fiestas del calendario y la de hoy, también en la tarjeta de su tierra. */
+/** Las doce fiestas del calendario y la de hoy: en el Mundo vivo y en la tarjeta de su tierra. */
 async function lasFiestas(navegador, pantalla) {
-  const { pagina, errores, cierra } = await abre(navegador, 'mundo.html', pantalla, { antes: DE_DIA });
-  assert.equal(await susEmblemas(pagina, '.letrero-fiesta'), 12, 'las once del calendario y la de hoy');
+  const { pagina, errores, cierra } = await abre(navegador, 'mundo.html?hoja=calendario', pantalla, { antes: DE_DIA });
+  assert.equal(await susEmblemas(pagina, '.letrero-fiesta', 110), 12, 'las doce del calendario');
+  await sinDesborde(pagina, 'calendario');
+  await captura(pagina, `calendario-${pantalla}`);
+  await pagina.goto(new URL('mundo.html', pagina.url()).href);
+  await pagina.waitForSelector('.letrero-fiesta b');
+  assert.equal(await susEmblemas(pagina, '.letrero-fiesta'), 1, 'la de hoy, en el Mundo vivo');
   await sinDesborde(pagina, 'mundo');
   await captura(pagina, `mundo-${pantalla}`);
-  await pagina.goto(new URL('isla.html', pagina.url()).href);
-  await pagina.waitForSelector('.tierra240 .letrero-fiesta b');
-  assert.equal(await susEmblemas(pagina, '.tierra240 .letrero-fiesta'), 1, 'la de hoy, en su tierra');
+  await pagina.goto(new URL('ciudad-dulce.html', pagina.url()).href);
+  await pagina.waitForSelector('.fiesta-aqui .letrero-fiesta b');
+  assert.equal(await susEmblemas(pagina, '.fiesta-aqui .letrero-fiesta'), 1, 'la de hoy, en su tierra');
   await cierra();
   return errores;
 }
@@ -96,7 +101,7 @@ async function losSecretos(navegador, pantalla) {
   }
   (await dentroDe(pagina, '[data-cual="explorar"] .pa-dibujo', '[data-cual="explorar"]')).forEach((secreto) => cabe(secreto, TODO, 'el secreto'));
   await captura(pagina, `secreto-${pantalla}`);
-  await pagina.goto(new URL('hallazgos.html', pagina.url()).href);
+  await pagina.goto(new URL('cuaderno.html?hoja=hallazgos', pagina.url()).href);
   assert.deepEqual(await pagina.evaluate(() => [document.querySelectorAll('.hz237 li').length, document.querySelectorAll('.hz237 li img').length, document.querySelectorAll('.hz237 li.ok').length]), [30, 30, 1]);
   await sinDesborde(pagina, 'hallazgos');
   await cierra();

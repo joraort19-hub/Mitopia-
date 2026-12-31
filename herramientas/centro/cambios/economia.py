@@ -6,7 +6,6 @@ Qué deja este paso en el sitio:
  2. El libro del día: al guardar una partida se anota cuánto ganó y gastó, y en qué parte de Mitopía
     (``datos/origenes.json``). De ahí sale el tablero de la pestaña Economía.
  3. en-linea.js: los premios de JROV se anotan aparte en el libro, y el libro por sí solo no hace subir la partida.
- 4. calculadora.html y rueda.html dicen los números que valen hoy.
 
 ``datos/palancas.json`` son los números de fábrica, los mismos que ``mitopia_ajuste`` en el servidor
 (``pruebas/prueba_datos.py`` revisa que coincidan). El tope diario de los juegos y su premio doble viven en el medidor
@@ -24,7 +23,6 @@ EN_LINEA: tuple[parches.Cambio, ...] = (
     ('el libro solo no hace que la partida suba', 'hambre, hora del último guardado) */', 'hambre, hora del último guardado, libro del día) */'),
     ('el libro queda fuera de la huella', 'delete c.last; delete c.firma; delete c._f;', 'delete c.last; delete c.firma; delete c._f; delete c.libro;'),
 )
-EN_LA_CALCULADORA = ('El banco paga 1 % diario, hasta 50,000 Mitopuntos por día.', 'El banco paga <span id="interes-hoy">1 % diario, hasta 50,000 Mitopuntos por día</span>.')
 
 
 def configura(argumentos) -> None:
@@ -34,5 +32,4 @@ def configura(argumentos) -> None:
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
     sitio.cambia('en-linea.js', lambda texto: parches.aplica_cambios(texto, EN_LINEA))
-    sitio.cambia('calculadora.html', lambda pagina: parches.reemplaza(pagina, *EN_LA_CALCULADORA))
     print('economía: palancas, premio doble en las ruedas y libro del día')

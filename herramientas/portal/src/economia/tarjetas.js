@@ -4,7 +4,7 @@ import { cuentaId } from '../cuenta/sesion.js';
 import { piezasEnVenta, surtido } from './surtido.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
-import { DATOS, nombreDeRango } from '../nucleo/pagina.js';
+import { DATOS, enEstaPagina, estaPagina, nombreDeRango } from '../nucleo/pagina.js';
 import { enHorasYMinutos, faltaParaElTurno } from '../nucleo/tiempo.js';
 import { ventana } from '../nucleo/ventanas.js';
 import { icono, nivelPorNombre, pieza } from '../partida/objetos.js';
@@ -93,7 +93,7 @@ function pideConfirmarLaCompra(tarjeta, tipo, id, precio) {
         {
           txt: 'Entrar',
           cls: 'verde-b',
-          href: `entrar.html?volver=${encodeURIComponent(location.pathname.split('/').pop() + surtido.regreso().replace('&', '?'))}`,
+          href: `entrar.html?volver=${encodeURIComponent(surtido.regreso() ? enEstaPagina(surtido.regreso()) : estaPagina())}`,
         },
       ],
     });
@@ -112,7 +112,9 @@ function pideConfirmarLaCompra(tarjeta, tipo, id, precio) {
   const texto =
     precio.indexOf('u:') === 0
       ? `tienda.html?u=${encodeURIComponent(precio.slice(2))}&accion=comprar_jugador&k=${encodeURIComponent(`${tipo}:${id}`)}`
-      : `${location.pathname.split('/').pop()}?accion=comprar&t=${tipo}&id=${encodeURIComponent(id)}&tienda=${encodeURIComponent(precio)}${surtido.regreso()}`;
+      : enEstaPagina(
+          `accion=comprar&t=${tipo}&id=${encodeURIComponent(id)}&tienda=${encodeURIComponent(precio)}&${surtido.regreso()}`,
+        );
   ventana({
     titulo: 'Confirmar compra',
     pieza: [tipo, id],

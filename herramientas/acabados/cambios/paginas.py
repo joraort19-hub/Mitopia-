@@ -4,7 +4,6 @@ El HTML de casi todo lo hace el portal; aquí van los estilos, se jubilan los ad
 dibujo, el chorro sobre la Piscina, el tintero sin forma del libro de visitas, las rayas de las tablas) y se corrigen las otras hojas.
 """
 import os
-import re
 
 from comun.parches import aplica_cambios, pon_bloque, reemplaza, sin_lineas
 from comun.sitio import Sitio
@@ -47,15 +46,12 @@ EXTRAS = ('.regla{', '.regla span{', '.regla span i{', '.regla .ya i{', '.cielo-
 
 # Cuentan o entregan objetos de colección nada más abrir, y el catálogo les llegaba después: la Gran Colección decía «Accesorios
 # 0 de 0», la estatua de la Plaza salía de un nivel menos y las puertas de adviento con objeto daban siempre comida.
-CON_CATALOGO = ('coleccion.html', 'mundo.html', 'plaza.html', 'adviento.html')
+CON_CATALOGO = ('album.html', 'mundo.html', 'plaza.html', 'diarias.html')
 GUION_DEL_PORTAL = '<script src="portal.js"></script>'
 
 # De noche, el calendario de fiestas y la Gran Colección se quedaban en tarjetas blancas. Ya son oscuras como las demás, y la tinta
 # de día que llevaban salió del bloque de los cimientos.
 LO_LEGIBLE_DE_NOCHE = CarpetaDeVersion(os.path.join(os.path.dirname(CARPETA), 'cimientos')).recurso('noche.pieles.css')
-
-# En la Guía de estilo, cada color de la paleta lleva su nombre en una etiqueta.
-_MUESTRA = re.compile(r'(<div style="background:(#[0-9a-f]{6})">)([^<]+<br>\2)(</div>)')
 
 DEL_CALENDARIO = (
     ('el día de hoy', '.cal-c.hoy{background:#fff3b0;box-shadow:inset 0 0 0 3px #3b2416}',
@@ -80,7 +76,6 @@ def ejecuta(opciones) -> None:
         (sitio.unico(HOJA), _principal),
         (sitio.unico('extras.[0-9a-f]*.css'), lambda hoja: sin_lineas(hoja, EXTRAS)),
         (sitio.unico('nuevo.[0-9a-f]*.css'), lambda hoja: aplica_cambios(sin_lineas(hoja, ('.cal-c.hoy.con-fiesta{',)), DEL_CALENDARIO)),
-        ('estilo.html', lambda pagina: _MUESTRA.sub(r'\1<span>\3</span>\4', pagina)),
         ('pieles.css', lambda hoja: pon_bloque(hoja, 'noche legible', LO_LEGIBLE_DE_NOCHE)),
         *((pagina, lambda texto: _con_catalogo(texto, catalogo)) for pagina in CON_CATALOGO),
     )

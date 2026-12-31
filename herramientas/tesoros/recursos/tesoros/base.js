@@ -125,7 +125,7 @@
    */
   function dondeSeConsigueCon([tienda], ficha) {
     if (tienda) return { texto: `${tienda.nombre}, en ${tienda.tierra}${tienda.deVezEnCuando ? ', el día que llegue a su vitrina' : ''}`, enlace: tienda.enlace };
-    if (ficha.fuente === 'g:arbol') return { texto: 'el misterio del Gran Árbol', enlace: 'misterio.html' };
+    if (ficha.fuente === 'g:arbol') return { texto: 'el misterio del Gran Árbol', enlace: 'cuaderno.html?hoja=misterio' };
     return { texto: 'los premios de explorar, del adviento y de la rueda', enlace: '' };
   }
 

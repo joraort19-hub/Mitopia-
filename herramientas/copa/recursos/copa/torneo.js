@@ -40,7 +40,7 @@
 
     const losPremios = (torneo) => `<ul class="co-premios"><li>${comun.trofeo(torneo.trofeo, 56)}<span><b>${escapa(torneo.trofeo.nombre)}</b>, que también es una carta de fuerza ${torneo.trofeo.nivel} para tus mazos</span></li>` +
       `<li><i class="ts-puntos"><img src="img/duelo/hoja.webp" width="30" height="30" alt=""></i><span><b>${portal.numero(torneo.premio)} MP</b>, fuera de tu medidor del día</span></li>` +
-      `<li><img src="img/duelo/emblema.webp" width="56" height="56" alt=""><span>El título <b>${escapa(datos.titulos.copa)}</b>, un marco para tu retrato y tu placa en el <a href="campeones.html">Muro de Campeones</a></span></li></ul>`;
+      `<li><img src="img/duelo/emblema.webp" width="56" height="56" alt=""><span>El título <b>${escapa(datos.titulos.copa)}</b>, un marco para tu retrato y tu placa en el <a href="copa.html?hoja=campeones">Muro de Campeones</a></span></li></ul>`;
 
     const laCorona = () => `<p class="co-corona">${comun.trofeo(datos.corona.trofeo, 64)}<span>Con las tres copas ganas la <b>${escapa(datos.corona.trofeo.nombre)}</b>: una carta de fuerza ${datos.corona.trofeo.nivel}, ${portal.numero(datos.corona.premio)} MP más, su marco y el título <b>${escapa(datos.titulos.corona)}</b>. ` +
       `${copa.lee().corona ? 'Ya la tienes.' : `Llevas ${copa.ganadas()} de ${datos.torneos.length}.`}</span></p>`;
@@ -103,7 +103,7 @@
     function losBotones(torneo, resultado) {
       if (resultado === 'empate') return '<button type="button" class="chico verde-b co-juega">Jugarlo otra vez</button>';
       if (resultado === 'el') return '<button type="button" class="chico gris ts-sale">Ver la copa</button><button type="button" class="chico verde-b co-entrar">Volver a la llave</button>';
-      return estado(torneo).llave ? '<button type="button" class="chico verde-b ts-sale">Seguir en la llave</button>' : '<button type="button" class="chico gris ts-sale">Ver la copa</button><a class="btn chico verde-b" href="campeones.html">Ir al Muro de Campeones</a>';
+      return estado(torneo).llave ? '<button type="button" class="chico verde-b ts-sale">Seguir en la llave</button>' : '<button type="button" class="chico gris ts-sale">Ver la copa</button><a class="btn chico verde-b" href="copa.html?hoja=campeones">Ir al Muro de Campeones</a>';
     }
 
     /** Lo que se dice al ganar la final. */
@@ -124,7 +124,7 @@
         mio.llave = null;
         renglones.push(`Hasta aquí llegó esta llave. Vuelve a entrar cuando quieras: la Fronda te va a echar ${mio.intentos >= datos.porra_a_lo_mas ? 'todas las porras' : 'más porras'}.`);
       } else {
-        if (copa.estampa(rival.clave, true)) renglones.push(`Ganaste la estampa dorada de <a href="los-diez.html#${rival.clave}">${escapa(rival.nombre)}</a>.`);
+        if (copa.estampa(rival.clave, true)) renglones.push(`Ganaste la estampa dorada de <a href="copa.html?hoja=los-diez#${rival.clave}">${escapa(rival.nombre)}</a>.`);
         mio.llave.ronda++;
         if (mio.llave.ronda < RONDAS.length) renglones.unshift(`¡Pasas a ${DONDE_SE_JUEGA[RONDAS[mio.llave.ronda]]}!`);
         else {

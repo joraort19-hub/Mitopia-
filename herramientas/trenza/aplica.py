@@ -22,7 +22,6 @@ PASOS = {
     'modulos': 'la carpeta trenza/ del sitio: historias, módulos y hoja de estilos',
     'dibujos': 'su icono y lo que llevan sus medallas',
     'estilos': 'los estilos de lo que la Trenza pone en los lugares, en la lupa y con los personajes',
-    'paginas': 'la página de la Trenza y las entradas a ella (menú, «Ir a», Ayuda, buscador y mapa del sitio)',
     'cierre': 'noticia, versión y copia sin conexión (siempre al final)',
 }
 

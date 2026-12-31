@@ -1,5 +1,66 @@
 /* v25.1 · Mitopía no se deja incrustar en páginas de otros sitios (así nadie puede taparla con botones falsos) */
 (function(){try{if(window.top!==window.self){var mio=!1;try{mio=window.top.location.origin===location.origin}catch(e){}if(!mio){document.documentElement.style.display="none";try{window.top.location=location.href}catch(e){}}}}catch(e){}})();
+/* hojas */
+/* Qué página es esta. Varias viven juntas en un archivo, cada una en su hoja: «comedor.html» es el Comedor y
+   «comedor.html?hoja=sopa», el Valle de la Sopa. Cada hoja trae sus datos en un <meta name="hoja">: su nombre, lo que va en
+   el <body> (de ahí sabe el portal qué pintar) y, si no es el de toda la página, su tema. Aquí se elige la que pide la
+   dirección; hojas.js pone su contenido.
+
+   window.MITOPIA_HOJA:
+     clave                 la hoja: «sopa»; vacía si la página no tiene hojas
+     archivo               «comedor.html»
+     direccion             «comedor.html?hoja=sopa»; la primera hoja se queda con el puro archivo
+     con("accion=probar")  esa dirección con algo más: «comedor.html?hoja=sopa&accion=probar»
+     es(direccion)         ¿esa dirección, con lo que además pida, es de esta misma página?
+     nombre                «comedor-sopa», como la conocen los conteos
+   Es el primer bloque de pref.js porque los demás preguntan en qué página están.
+   Fuente: herramientas/hojas/recursos/hojas.pref.js */
+window.MITOPIA_HOJA = (function () {
+  var archivo = location.pathname.split("/").pop() || "index.html";
+  var hojas = [].slice.call(document.querySelectorAll('meta[name="hoja"]'));
+  var pedida = new URLSearchParams(location.search).get("hoja");
+  var sinPortada = document.querySelector('meta[name="sin-portada"]');      /* a los juegos se llega por su salón */
+  var suya = hojas.filter(function (hoja) { return hoja.content === pedida; })[0];
+  if (!suya && sinPortada) location.replace(sinPortada.content);
+  suya = suya || hojas[0];
+  var clave = suya ? suya.content : "";
+  var direccion = suya && (sinPortada || suya !== hojas[0]) ? archivo + "?hoja=" + clave : archivo;
+
+  function visteElCuerpo(cuerpo) {
+    cuerpo.className = suya.getAttribute("data-cuerpo");
+    ["data-pagina", "data-id", "data-clima"].forEach(function (cual) {
+      var valor = suya.getAttribute(cual);
+      if (valor || cual !== "data-clima") cuerpo.setAttribute(cual, valor || "");
+    });
+  }
+  /* <html data-temporada="adviento">: los enlaces con data-cuando solo se ven en su temporada (hojas.css) */
+  var hoy = new Date(), esAdviento = hoy.getMonth() === 11 && hoy.getDate() < 25;
+  document.documentElement.setAttribute("data-temporada", esAdviento ? "adviento" : "");
+
+  if (suya) {
+    document.title = suya.getAttribute("data-titulo") + " · Mitopía";
+    if (suya.hasAttribute("data-tema")) document.write('<link rel="stylesheet" id="css-tema" href="' + suya.getAttribute("data-tema") + '">');
+    /* el <body> todavía no llega: se viste en cuanto aparece, antes de que se pinte */
+    var vigia = new MutationObserver(function () {
+      if (!document.body) return;
+      vigia.disconnect();
+      visteElCuerpo(document.body);
+    });
+    vigia.observe(document.documentElement, { childList: true });
+  }
+  return {
+    clave: clave,
+    archivo: archivo,
+    direccion: direccion,
+    nombre: direccion.replace("?hoja=", "-").replace(".html", ""),
+    es: function (otra) {
+      var va = new URL(otra, location.href), hoja = va.searchParams.get("hoja") || (hojas[0] ? hojas[0].content : "");
+      return va.origin === location.origin && va.pathname === location.pathname && hoja === clave;
+    },
+    con: function (consulta) { return direccion + (direccion.indexOf("?") < 0 ? "?" : "&") + consulta; }
+  };
+})();
+/* fin hojas */
 /* estados */
 /* Esperas y fallas con salida: cuando algo tarda o falla, un dibujo dice qué pasa y hay por dónde seguir («Reintentar»
    o «Volver al mapa»). Va en pref.js porque tiene que funcionar aunque el resto de la página no haya llegado.
@@ -19,7 +80,7 @@ window.MITOPIA_ESTADO = (function () {
   var raiz = document.documentElement;
   var LA_PAGINA_SE_VE = 3200, TARDA_DE_MAS = 8000;      /* milisegundos */
   var REINTENTAR = { texto: "Reintentar" };
-  var EN_EL_MAPA = /(^|\/)mapa\.html$/.test(location.pathname);
+  var EN_EL_MAPA = MITOPIA_HOJA.archivo === "mapa.html";
   var AL_MAPA = EN_EL_MAPA ? { texto: "Ir al inicio", va: "index.html" } : { texto: "Volver al mapa", va: "mapa.html" };
   var SIN_RED = "No se pudo conectar. Revisa tu internet y vuelve a intentarlo.";
   var ESTADOS = {
@@ -37,11 +98,9 @@ window.MITOPIA_ESTADO = (function () {
     },
     cuenta: {
       titulo: "Aquí hace falta tu cuenta", texto: "Entra con tu nombre y contraseña y vuelves a este mismo lugar.",
-      dibujo: "Mono saluda junto a la llave de Mitopía", salidas: [{ texto: "Entrar o crear cuenta", va: "entrar.html?volver=" + estaPagina() }, AL_MAPA]
+      dibujo: "Mono saluda junto a la llave de Mitopía", salidas: [{ texto: "Entrar o crear cuenta", va: "entrar.html?volver=" + encodeURIComponent(MITOPIA_HOJA.direccion) }, AL_MAPA]
     }
   };
-
-  function estaPagina() { return location.pathname.split("/").pop() || "index.html"; }
 
   function hazlo(etiqueta, clase, texto) {
     var elemento = document.createElement(etiqueta);
@@ -159,7 +218,7 @@ window.MITOPIA_ESTADO = (function () {
     if (como && como.estado === "falta-clave") {
       return pon(lugar, "cuenta", con(opciones, {
         titulo: "Conecta tu cuenta", texto: como.detalle || "Escribe una vez tu contraseña en Mundo en línea y vuelve aquí.",
-        salidas: [{ texto: "Conectar mi cuenta", va: "jugadores.html" }, AL_MAPA]
+        salidas: [{ texto: "Conectar mi cuenta", va: "plaza.html?hoja=jugadores" }, AL_MAPA]
       }));
     }
     if (como && como.estado === "error" && como.detalle) return fallo(lugar, como.detalle, opciones);
@@ -249,16 +308,11 @@ window.MITOPIA_ESTADO = (function () {
   var DE_NAVIDAD = "nevada";
   var LISTA = [                                /* clave, nombre y descripción; en este orden salen */
     ["bosque", "Bosque dorado", "Pergamino, hojas y filigrana"],
-    ["aurora", "Aurora", "Perla, nácar y cielo de aurora"],
-    ["real", "Real", "Azul marino y oro"],
-    ["nevada", "Navidad nevada", "Nieve, luces y listones rojos"],
-    ["nochebuena", "Nochebuena", "Noche azul, faroles y muérdago"],
-    ["jengibre", "Casita de jengibre", "Galleta, glaseado y bastones"],
     ["retazos", "Retazos", "Mezclilla, botones y puntadas"],
     ["cine", "Noche de cine", "Focos, terciopelo y palomitas"],
     ["maquinitas", "Maquinitas", "Neón, fichas y palancas"],
     ["globos", "Cielo de globos", "Mimbre, nubes y moños"],
-    ["clasico", "Clásico", "El portal de antes de que hubiera temas"]
+    ["nevada", "Navidad nevada", "Nieve, luces y listones rojos"]
   ];
   var PIEZAS = ["retazos", "cine", "maquinitas", "globos"];     /* herramientas/ilustrador, paso «temas» */
 
@@ -407,7 +461,7 @@ window.MITOPIA_VOZ = (function () {
    Va en pref.js porque se decide antes de que la página se pinte. Fuente: herramientas/paquetes/recursos/lugares.pide.js */
 (function () {
   var POSTAL_DE_LA_ACCION = {"isla.html":{"manantial":"isla-rio","playa":"isla-orilla-del-rio"}};      /* { página: { acción: lugar } } */
-  var LUGAR_DE_LA_PAGINA = {"curiosidades.html":"coralina-baul-de-las-mareas"};   /* { página: el lugar donde está siempre, aunque no se pida } */
+  var LUGAR_DE_LA_PAGINA = {"tiendas.html?hoja=curiosidades":"coralina-baul-de-las-mareas","tiendas.html?hoja=ambulante":"aurora-carrito-de-la-suerte"};   /* { página: el lugar donde está siempre, aunque no se pida } */
   var PAGINAS_SIN_LUGARES = ["buscar.html"];   /* ahí «en» es un filtro de la búsqueda */
   var CLAVE_VALIDA = /^[a-z0-9-]{3,48}$/;
   var MEMORIA = "mitopia_lugar";               /* la escribe lugares.js */
@@ -425,7 +479,7 @@ window.MITOPIA_VOZ = (function () {
 
   try {
     var consulta = new URLSearchParams(location.search);
-    var pagina = location.pathname.split("/").pop() || "index.html";
+    var pagina = MITOPIA_HOJA.direccion;
     var lugar = consulta.get("en") || "";
     if (!lugar) {
       lugar = lugarRecordado(pagina);
@@ -474,8 +528,8 @@ window.MITOPIA_VOZ = (function () {
 
   /* La barra de abajo, con encendida la pestaña de esta página. No va en las páginas que el portal le dijo. */
   function ponLaBarra(cuerpo) {
-    var tipo = cuerpo.getAttribute("data-pagina") || "", noVa = marco.barra.noVa || {};
-    if (tipo === noVa.tipo || (noVa.direccion && location.pathname.indexOf(noVa.direccion) >= 0)) return;
+    var tipo = cuerpo.getAttribute("data-pagina") || "";
+    if ([].concat(marco.barra.noVa || []).indexOf(tipo) >= 0) return;
     var barra = document.createElement("nav");
     barra.id = BARRA;
     barra.setAttribute(ADELANTADA, "");
@@ -512,10 +566,12 @@ window.MITOPIA_VOZ = (function () {
 /* El mundo de hoy: lo que JROV decide en el Centro de mando y vale para todos (silencio, aviso, tema, mantenimiento,
    lo que está cerrado, las palancas de la economía, los destacados y los días de premio doble). en-linea.js lo trae del
    servidor cada minuto y lo deja en este dispositivo; aquí se lee, porque pref.js corre antes que todo lo demás.
-   Si nunca ha llegado o ya es viejo, no hay nada cerrado ni doble y las palancas son las de fábrica (las sabe quien las usa).
+   Si nunca ha llegado o ya es viejo vale lo de fábrica: nada doble, las palancas de siempre (las sabe quien las usa) y en pausa lo
+   que necesita gente (supabase/v32.0-social.sql).
    Fuente: herramientas/centro/recursos/mundo.pref.js */
 (function () {
   var CLAVE = "mitopia_mundo", MINUTO = 6e4, SE_FIA = 720 * MINUTO, SE_FIA_DEL_MANTENIMIENTO = 60 * MINUTO;
+  var EN_PAUSA_DE_FABRICA = ["clubes", "trueques", "retos", "metas"];
   var SIN_MANTENIMIENTO = /^(entrar|mando)$/;      /* por aquí entra la administración */
 
   function nota() {
@@ -530,15 +586,21 @@ window.MITOPIA_VOZ = (function () {
     return x && sigue(n, x.hasta) ? x : null;
   }
 
+  function apagados() { var a = lee("apagados"); return Array.isArray(a) ? a : EN_PAUSA_DE_FABRICA; }
+
   var MUNDO = window.MITOPIA_MUNDO = {
     /* `nube`: la dirección del servidor que lo mandó; de ahí salen también los dibujos aprobados (MITOPIA_DIBUJOS) */
     guarda: function (m, nube) { m.nube = nube; try { localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), m: m })); } catch (e) { /* sin espacio: se vuelve a preguntar */ } },
     edad: function () { return edad(nota()); },
     lee: function (que, tope) { return lee(que, tope); },
-    cerrado: function (que) { var a = lee("apagados"); return Array.isArray(a) && a.indexOf(que) >= 0; },
+    cerrado: function (que) { return apagados().indexOf(que) >= 0; },
+    /* <html data-abierto="clubes trueques">: con eso la hoja de estilo esconde los enlaces a lo que está en pausa (data-social) */
+    marca: function () {
+      document.documentElement.setAttribute("data-abierto", EN_PAUSA_DE_FABRICA.filter(function (que) { return !MUNDO.cerrado(que); }).join(" "));
+    },
     /* el mantenimiento que le toca a esta página, o null */
     mantenimiento: function () {
-      var pagina = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
+      var pagina = MITOPIA_HOJA.nombre;
       try { if (sessionStorage.getItem("mitopia_adm") || SIN_MANTENIMIENTO.test(pagina)) return null; } catch (e) { return null; }
       return lee("mantenimiento", SE_FIA_DEL_MANTENIMIENTO);
     },
@@ -550,10 +612,11 @@ window.MITOPIA_VOZ = (function () {
     },
     /* ¿hay algo para mundo.js? */
     hayQueVer: function () {
-      var cerrados = lee("apagados"), destacados = lee("destacados");
-      return !!(MUNDO.mantenimiento() || lee("aviso") || lee("doble") || cerrados && cerrados.length || destacados && Object.keys(destacados).length);
+      var hayJuegoCerrado = apagados().some(function (que) { return que.indexOf("juego:") === 0; }), destacados = lee("destacados");
+      return !!(MUNDO.mantenimiento() || lee("aviso") || lee("doble") || hayJuegoCerrado || destacados && Object.keys(destacados).length);
     }
   };
+  MUNDO.marca();
   /* si ya se sabe que hay algo que enseñar, se pinta junto con la página: así nada brinca al llegar */
   if (MUNDO.hayQueVer()) document.write('<script src="mundo.js"><\/script>');
 })();

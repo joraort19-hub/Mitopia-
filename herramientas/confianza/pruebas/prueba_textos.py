@@ -2,9 +2,13 @@
 import re
 import unittest
 
+from comun.sitio import Sitio
+
 import cambios
 from cambios import responsable
 from cambios.paginas import PAGINAS
+
+from pruebas.copia_del_sitio import RAIZ_DEL_SITIO
 
 COMPLETO = {'nombre': 'Persona de Prueba', 'correo': 'contacto@ejemplo.invalid', 'domicilio': 'Calle <Uno> 1'}
 
@@ -38,25 +42,25 @@ class ElResponsable(unittest.TestCase):
 
 class LosTextos(unittest.TestCase):
     def test_se_leen_completos_con_y_sin_los_datos(self):
-        for pagina in PAGINAS:
+        for archivo in PAGINAS.values():
             for datos in (COMPLETO, SIN_NADA):
-                texto = responsable.con_sus_datos(cambios.recurso(pagina.archivo), datos, '2026-12-27')
-                self.assertNotRegex(texto, r'\{\{|\}\}|mailto:"|<b></b>|<p>\s*</p>| \.|\.\.', pagina.archivo)
+                texto = responsable.con_sus_datos(cambios.recurso(archivo), datos, '2026-12-27')
+                self.assertNotRegex(texto, r'\{\{|\}\}|mailto:"|<b></b>|<p>\s*</p>| \.|\.\.', archivo)
 
     def test_sin_correo_nadie_promete_contestar(self):
-        for pagina in PAGINAS:
-            texto = responsable.con_sus_datos(cambios.recurso(pagina.archivo), SIN_NADA, '2026-12-27')
-            self.assertNotRegex(texto, r'(?i)mailto|escr[ií]be(nos)? a|escríbenos|contestamos en', pagina.archivo)
+        for archivo in PAGINAS.values():
+            texto = responsable.con_sus_datos(cambios.recurso(archivo), SIN_NADA, '2026-12-27')
+            self.assertNotRegex(texto, r'(?i)mailto|escr[ií]be(nos)? a|escríbenos|contestamos en', archivo)
 
     def test_ninguno_nombra_a_jrov_como_responsable_con_datos_que_no_dio(self):
         """El correo de su cuenta es privado: en los textos solo puede ir el que escriba en responsable.json."""
-        for pagina in PAGINAS:
-            self.assertEqual(re.findall(r'[\w.+-]+@[\w-]+\.\w+', cambios.recurso(pagina.archivo)), [], pagina.archivo)
+        for archivo in PAGINAS.values():
+            self.assertEqual(re.findall(r'[\w.+-]+@[\w-]+\.\w+', cambios.recurso(archivo)), [], archivo)
 
     def test_las_casillas_enlazan_a_los_mismos_textos(self):
-        from cambios.cuenta import EN_ENTRAR
+        casilla = re.search(r'<input type="checkbox" name="permiso">.*?</p>', Sitio(RAIZ_DEL_SITIO).lee('entrar.html'), re.S).group(0)
         for archivo in ('terminos.html', 'privacidad.html'):
-            self.assertIn('href="%s"' % archivo, EN_ENTRAR[0][2])
+            self.assertIn('href="%s"' % archivo, casilla)
 
 
 if __name__ == '__main__':

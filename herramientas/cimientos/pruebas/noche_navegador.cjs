@@ -1,11 +1,8 @@
 // Abre todas las páginas con el tema principal y dice qué texto no se distingue del fondo que de verdad tiene detrás.
 //   node herramientas/cimientos/pruebas/noche_navegador.cjs [--dia] [--ancho 390] [--parte 1/4] [página.html …]
 // Con --parte se reparte entre varios procesos (cada uno tarda alrededor de un minuto).
-const fs = require('node:fs');
-const path = require('node:path');
-const { abreNavegador, abrePagina, cuentaDePrueba } = require('../../juegos3d/prueba/arnes.cjs');
+const { abreNavegador, abrePagina, cuentaDePrueba, lasPaginas } = require('../../juegos3d/prueba/arnes.cjs');
 
-const SITIO = path.resolve(__dirname, '..', '..', '..');
 const MINIMO = 2.6;                                   // contraste con el que un letrero grande todavía se lee; menos es no verlo
 const A_LA_VEZ = 3;
 const SIN_PORTAL = /^(404|sin-conexion|mando)/;       // la noche la pone el portal
@@ -16,7 +13,7 @@ const argumento = (nombre, siFalta) => {
 };
 const deDia = process.argv.includes('--dia'), ancho = Number(argumento('--ancho', 1280));
 const [parte, partes] = argumento('--parte', '1/1').split('/').map(Number);
-const pedidas = process.argv.slice(2).filter((uno) => uno.endsWith('.html'));
+const pedidas = process.argv.slice(2).filter((uno) => uno.includes('.html'));
 
 /** Corre en la página: [{ donde, dice, contraste }] de los textos que quedan por debajo de `minimo`. */
 function loQueNoSeLee(minimo) {
@@ -84,7 +81,7 @@ const ponLaHora = `(() => { try {
 } catch { /* un marco sin memoria propia */ } })()`;
 
 (async () => {
-  const todas = pedidas.length ? pedidas : fs.readdirSync(SITIO).filter((archivo) => archivo.endsWith('.html') && !SIN_PORTAL.test(archivo));
+  const todas = pedidas.length ? pedidas : lasPaginas().filter((pagina) => !SIN_PORTAL.test(pagina));
   const pendientes = todas.filter((_, lugar) => lugar % partes === parte - 1), revisadas = pendientes.length;
   const navegador = await abreNavegador(), fallas = new Map();
   const sinDibujos = (contexto) => contexto.route(/\.(webp|png|jpg)$/, (peticion) => peticion.abort());

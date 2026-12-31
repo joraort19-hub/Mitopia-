@@ -27,10 +27,10 @@ async function lee(pagina, pantalla, leyenda) {
 }
 
 corre('leyendas', async (navegador, pantalla) => {
-  const { pagina, errores, cierra } = await abre(navegador, 'anillos.html', pantalla, { dias: CUANDO_TODO_ABRIO, anillos: { ...conCapitulos('c1'), escritos: {} } });
+  const { pagina, errores, cierra } = await abre(navegador, 'cuaderno.html?hoja=anillos', pantalla, { dias: CUANDO_TODO_ABRIO, anillos: { ...conCapitulos('c1'), escritos: {} } });
 
   // Sin saber ninguna letra se puede deducir la frase del primer capítulo, y Rulito ayuda.
-  await va(pagina, 'anillos.html#misterios', '[data-capitulo="c1"]');
+  await va(pagina, 'cuaderno.html?hoja=anillos#misterios', '[data-capitulo="c1"]');
   await pagina.locator('[data-capitulo="c1"] summary').first().click();
   const escrito = pagina.locator('[data-capitulo="c1"] .an-escrito'), { texto, dice } = CAPITULOS[0].inscripcion;
   await escrito.locator('[data-sopla]').click();
@@ -58,7 +58,7 @@ corre('leyendas', async (navegador, pantalla) => {
   assert.equal(await escrito.locator('.an-traducido').textContent(), `«${dice}»`);
   assert.equal(await mitopuntos(pagina), antes + PREMIO.escrito);
 
-  await va(pagina, 'anillos.html#leyendas', '.an-leyendas');
+  await va(pagina, 'cuaderno.html?hoja=anillos#leyendas', '.an-leyendas');
   await captura(pagina, `${pantalla}-leyendas`);
   assert.equal(await pagina.locator('.an-la-oculta').count(), 0, 'la última leyenda salió antes de tiempo');
   for (const leyenda of A_LA_VISTA) await lee(pagina, pantalla, leyenda);

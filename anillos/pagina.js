@@ -1,4 +1,4 @@
-// Mitopía · Los Anillos del Gran Árbol: la página (anillos.html).
+// Mitopía · Los Anillos del Gran Árbol: la página (cuaderno.html?hoja=anillos).
 //
 // Arriba, el tronco: un anillo por versión de Mitopía, que se toca o se recorre. Abajo, las pestañas; cada una vive en su
 // módulo y se descarga al abrirla. La pestaña va en la dirección (#rumores), así que se puede enlazar.

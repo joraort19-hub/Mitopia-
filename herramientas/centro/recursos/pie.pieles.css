@@ -1,7 +1,7 @@
 /* El pie de cada página se lee con cualquier tema: sus títulos y su aviso legal toman el color de texto que el tema
    eligió para el pie (--p-pie-t), y el buscador, tinta oscura sobre blanco o clara sobre oscuro. Antes se quedaban en
    blanco aunque el pie fuera claro. Fuente: herramientas/centro/recursos/pie.pieles.css */
-html[data-piel]:not([data-piel=clasico]) #pie :is(h4,.copy){color:inherit}
+html[data-piel]:root #pie :is(h4,.copy){color:inherit}
 #pie :is(input,select){background:#fff;color:#2b2140}
 #pie input::placeholder{color:#6d6488}
 html.noche #pie :is(input,select){background:#2a2450;color:#fff}

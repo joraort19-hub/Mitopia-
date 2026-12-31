@@ -50,7 +50,7 @@ async def recorrido(e: Escenario) -> None:
         _, error = e.como('Luna', "update perfiles set tarjeta = '%s'::jsonb where id = auth.uid()" % mala)
         revisa('el servidor no guarda %s' % mala, error is not None and 'tarjeta_valida' in str(error), error)
 
-    await e.abre(nube, 'jugadores.html', 5000)
+    await e.abre(nube, 'plaza.html?hoja=jugadores', 5000)
     await se_abre(nube, 'celular, En línea ahora', '.jug-tar:has-text("Luna")')
     revisa('dice que está en línea y lleva a donde está', await dice(nube, '.viajero', 'En línea', 'Ir a donde está', 'Ver su perfil'))
     await captura(nube, 'tarjeta-celular', entera=False)
@@ -61,7 +61,7 @@ async def recorrido(e: Escenario) -> None:
     await captura(nube, 'perfil-celular', entera=False)
 
     e.nube.sql("update perfiles set tarjeta = null where nick = 'Nube'; select 1")
-    await e.abre(luna, 'jugadores.html', 5000)
+    await e.abre(luna, 'plaza.html?hoja=jugadores', 5000)
     await luna.pagina.locator('.jug-tar:has-text("Nube")').first.click()
     await luna.pagina.wait_for_selector(TARJETA)
     await luna.pagina.wait_for_timeout(900)

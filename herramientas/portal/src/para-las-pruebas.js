@@ -1,6 +1,6 @@
 /* Lo que las pruebas del navegador consultan del portal. El sitio no lo usa: lo que sí usan otros archivos va en publico.js. */
 import { cuentaId } from './cuenta/sesion.js';
-import { premiosDe } from './economia/ruedas.js';
+import { premiosDeLaRueda } from './economia/rueda.js';
 import { relojDeHoy } from './enlinea/familia.js';
 import { gustosDe } from './mitpet/vinculo.js';
 import { albumesDeLaColeccion, porCientoDe, titulosGanados } from './mundo/coleccion.js';
@@ -25,7 +25,7 @@ export function seDejaProbar() {
     noche: nocheDe,
     fiesta: fiestaDeHoy,
     horaDorada,
-    premiosDeLaRueda: premiosDe,
+    premiosDeLaRueda,
     rareza: nivelDeRareza,
     relojDeFamilia: relojDeHoy,
   };

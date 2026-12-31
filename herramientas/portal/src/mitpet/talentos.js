@@ -102,7 +102,7 @@ export function talentos() {
       .map(otra => {
         const suyo = talentoDe(otra.criatura);
         const cuenta = grado(otra.criatura, juego) > GRADO.dormido;
-        return `<a class="tal-opc${cuenta ? ' cuenta' : ''}" href="juego-${escapa(juego)}.html?accion=activa&i=${otra.i}">${imagenDe(otra.i, 48, `Retrato de ${otra.criatura.name}`)}<span><b>${escapa(otra.criatura.name)}</b>${suyo ? etiqueta(suyo) : ''}<small>${escapa(comoLeVa(otra.criatura, juego))}</small></span></a>`;
+        return `<a class="tal-opc${cuenta ? ' cuenta' : ''}" href="juego.html?hoja=${escapa(juego)}&accion=activa&i=${otra.i}">${imagenDe(otra.i, 48, `Retrato de ${otra.criatura.name}`)}<span><b>${escapa(otra.criatura.name)}</b>${suyo ? etiqueta(suyo) : ''}<small>${escapa(comoLeVa(otra.criatura, juego))}</small></span></a>`;
       })
       .join('')}</div>`;
   }
@@ -153,7 +153,7 @@ export function talentos() {
           : nivel >= NIVELES.activa
             ? `activo; mejora con el vínculo en nivel ${NIVELES.mejora}`
             : `dormido; despierta con el vínculo en nivel ${NIVELES.activa}`;
-      return `<p class="tal-ficha"><b>Talento:</b> ${etiqueta(talento)} ${escapa(TABLA.talentos[talento].lema)} <span class="nota">(${estado}${graciasA(criatura)})</span><br><b>Le conviene:</b> ${juegos.map(juego => `<a href="juego-${escapa(juego)}.html">${escapa((DATOS.juegos[juego] || [juego])[0])}</a>`).join(', ')}.</p>`;
+      return `<p class="tal-ficha"><b>Talento:</b> ${etiqueta(talento)} ${escapa(TABLA.talentos[talento].lema)} <span class="nota">(${estado}${graciasA(criatura)})</span><br><b>Le conviene:</b> ${juegos.map(juego => `<a href="juego.html?hoja=${escapa(juego)}">${escapa((DATOS.juegos[juego] || [juego])[0])}</a>`).join(', ')}.</p>`;
     },
     /* Los récords del jugador en la categoría de la partida que acaba de terminar (`talento` es '' si no contó). */
     marcasDeLaPartida: function (talento) {

@@ -11,8 +11,8 @@ const deAntes = {
   dato: LO_QUE_LE_DIO,
 };
 const TIENDAS = [
-  { ruta: 'pastel.html', clave: 'pastel', nombre: 'Panadería de Pompón Dulce', enLaTira: 'Panadería' },
-  { ruta: 'pastel.html?en=dulce-villa-dulce', clave: 'dulce-villa-dulce', nombre: 'Pastelería de Villa Dulce', enLaTira: 'Pastelería de Villa Dulce' },
+  { ruta: 'tiendas.html?hoja=pastel', clave: 'pastel', nombre: 'Panadería de Pompón Dulce', enLaTira: 'Panadería' },
+  { ruta: 'tiendas.html?hoja=pastel&en=dulce-villa-dulce', clave: 'dulce-villa-dulce', nombre: 'Pastelería de Villa Dulce', enLaTira: 'Pastelería de Villa Dulce' },
 ];
 
 corre('sin pastel gigante', async (navegador, pantalla) => {
@@ -34,11 +34,11 @@ corre('sin pastel gigante', async (navegador, pantalla) => {
       for (const comida of Object.keys(LO_QUE_LE_DIO)) assert.ok(paraElegir.includes(comida), `no deja elegir «${comida}»`);
     }),
 
-    // Las diarias no lo piden, y la cuenta de pendientes es la de los renglones.
+    // Las diarias no lo piden.
     con('diarias.html', async (pagina) => {
-      const direcciones = await pagina.$$eval('#diarias-dyn td a', (enlaces) => enlaces.map((uno) => uno.getAttribute('href')));
+      const direcciones = await pagina.$$eval('#diarias-dyn a', (enlaces) => enlaces.map((uno) => uno.getAttribute('href')));
       assert.ok(direcciones.includes('comedor.html'), 'falta el Comedor de los Gigantes');
-      assert.ok(!direcciones.some((una) => una.startsWith('pastel.html')), 'el pastel sigue en las diarias');
+      assert.ok(!direcciones.some((una) => /hoja=pastel/.test(una)), 'el pastel sigue en las diarias');
       await sinDesborde(pagina, 'diarias');
       await captura(pagina, `diarias-${pantalla}`);
     }),
@@ -46,22 +46,22 @@ corre('sin pastel gigante', async (navegador, pantalla) => {
     con('comedor.html', async (pagina) => {
       const gigantes = await pagina.$$eval('.tarjeta[data-plato]', (tarjetas) => tarjetas.map((una) => una.dataset.plato));
       assert.deepEqual(gigantes, ['omelette', 'gelatina', 'sopa', 'pan']);
-      assert.equal(await pagina.locator('.tarjeta[href="pastel.html"]').count(), 0);
+      assert.equal(await pagina.locator('.tarjeta[href*="hoja=pastel"]').count(), 0);
       await pagina.locator('.tarjeta[data-plato]').first().scrollIntoViewIfNeeded();
       await captura(pagina, `comedor-${pantalla}`);
     }),
 
     // Un gigante de los que se quedan sigue dando su pedazo.
-    con('omelette.html', async (pagina) => {
+    con('comedor.html?hoja=omelette', async (pagina) => {
       const pedazos = async () => Object.entries((await partida(pagina)).inv).filter(([comida]) => comida.startsWith('pz_')).reduce((suma, [, cuantos]) => suma + cuantos, 0);
       const antes = await pedazos();
-      await Promise.all([pagina.waitForNavigation(), pagina.evaluate(() => { location.href = 'omelette.html?accion=platillo&p=omelette'; })]);
+      await Promise.all([pagina.waitForNavigation(), pagina.evaluate(() => { location.href = 'comedor.html?hoja=omelette&accion=platillo&p=omelette'; })]);
       await pagina.waitForFunction(() => document.querySelector('#aviso, .avisos236')?.textContent.includes('pedazo'));
       assert.equal(await pedazos(), antes + 1);
     }),
 
     // Un enlace viejo a la rebanada ya no da nada.
-    con('pastel.html?accion=pastel', async (pagina) => assert.deepEqual((await partida(pagina)).inv, LO_QUE_LE_DIO)),
+    con('tiendas.html?hoja=pastel&accion=pastel', async (pagina) => assert.deepEqual((await partida(pagina)).inv, LO_QUE_LE_DIO)),
 
     con('buscar.html?q=pastel', async (pagina) => {
       const resultados = pagina.locator('#buscar-dyn');

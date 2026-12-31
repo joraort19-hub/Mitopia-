@@ -56,7 +56,7 @@ funcionando igual. Antes de aplicarlo conviene comparar las dos funciones que re
 | Tema | Qué se hizo |
 |---|---|
 | Un motivo para volver cada día | La Escalada: los 27 juegos en pisos de segundos, mejoras cada 3 pisos y una tabla que empieza de cero cada mañana |
-| Dónde se encuentra | Recuadro destacado arriba del Salón de juegos y su propia página, `juego-escalada.html`, hecha con el molde de las demás |
+| Dónde se encuentra | Recuadro destacado arriba del Salón de juegos y su propia página, `juego.html?hoja=escalada`, hecha con el molde de las demás |
 | Tabla del día | En la página del juego: los 20 mejores de hoy, el lugar de quien mira y cuántos han subido. Se vuelve a pintar sola al terminar una escalada |
 | Puntaje | El juego manda qué pasó en cada piso y qué mejoras se eligieron; el servidor repite la escalada con las mismas reglas y saca él los puntos |
 | Ilustración | Ningún dibujo nuevo: la portada y el telón entre pisos son la ilustración del interior del árbol que ya estaba en el sitio, y la etiqueta usa el icono del árbol |

@@ -16,7 +16,7 @@ const LUGAR = { pagina: 'cocina.html?en=aurora-chocolateria-alpina', musica: { t
 const ESTACION = { pagina: 'mapa.html?en=caldera-estacion-de-vapor', musica: { tierra: 'caldera', sitio: 'lugar' }, ambiente: { cual: 'maquinas', tierra: 'caldera', sitio: 'lugar' } };
 const SIN_LUGAR = { pagina: 'mochila.html', musica: { tierra: 'caldera', sitio: 'lugar' }, ambiente: null };      // sigue la última tierra
 const MUNDO = { pagina: 'mapa.html', musica: { tierra: 'central', sitio: 'mapa' }, ambiente: { cual: 'mar', tierra: 'central', sitio: 'mapa' } };
-const JUEGO = 'juego-trineo.html', ORQUESTA = 'orquesta.html';
+const JUEGO = 'juego.html?hoja=trineo', ORQUESTA = 'tesoros.html?hoja=orquesta';
 const DE_AURORA = ['trineo', 'patinaje', 'juguetes'];
 const NOMBRES = { musica: ['♪ Música', '♪ Música (apagada)'], ambiente: ['≈ Ambiente', '≈ Ambiente (apagado)'] };
 const GUION = 'script[src="paisaje-sonoro.js"]';

@@ -3,7 +3,7 @@
 html.cargando245 :is(.barra-piel,#tira,#jugador,#lateral)[data-marco-puesto]{visibility:visible}
 /* El buscador espera escondido a que el portal lo pase del estandarte a la barra de la cuenta: antes se asomaba un
    instante sobre el estandarte. En el tema clásico vive en el estandarte y no se esconde. */
-html.cargando245:not([data-piel=clasico]) .estandarte>.busca{visibility:hidden}
+html.cargando245:root .estandarte>.busca{visibility:hidden}
 /* Entre una página y otra, la anterior se queda a la vista hasta que la nueva está dibujada, y entonces una se
    funde en la otra; antes la hoja se veía en blanco mientras el portal dibujaba. La transición entera espera en
    pausa lo que dura «cargando245» (pref.js lo quita a los 3.2 s pase lo que pase) y corre al quitarse. */

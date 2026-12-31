@@ -1,0 +1,19 @@
+{
+ "coleccion.html": "album.html",
+ "calculadora.html": "banco.html",
+ "reabastecimiento.html": "tiendas.html?hoja=mercado",
+ "vecinos.html": "plaza.html?hoja=jugadores",
+ "casa.html": "plaza.html?hoja=jugadores",
+ "visitas.html": "plaza.html",
+ "biblia.html": "codice.html",
+ "boutique-espalda-1.html": "tiendas.html?hoja=boutique",
+ "boutique-espalda-2.html": "tiendas.html?hoja=boutique",
+ "boutique-espalda-3.html": "tiendas.html?hoja=boutique",
+ "boutique-espalda-4.html": "tiendas.html?hoja=boutique",
+ "boutique-mano-1.html": "tiendas.html?hoja=boutique",
+ "boutique-mano-2.html": "tiendas.html?hoja=boutique",
+ "boutique-varios-1.html": "tiendas.html?hoja=boutique",
+ "cuarto.html": "tesoros.html",
+ "mercado-2.html": "tiendas.html?hoja=mercado",
+ "mercado-3.html": "tiendas.html?hoja=mercado"
+}

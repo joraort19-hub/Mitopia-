@@ -20,7 +20,6 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 PASOS = {
     'modulos': 'la carpeta tesoros/ del sitio (los módulos y su hoja de estilos) y su bloque en portal.js',
     'postales': 'las postales de la Flota, recortadas de los mapas (img/flota/)',
-    'paginas': 'las páginas nuevas (Tus tesoros, Duelo, Orquesta, Flota, Se presta, Casa de Subastas…) y las entradas a ellas',
     'cierre': 'noticia, versión y manifiesto sin conexión',
 }
 

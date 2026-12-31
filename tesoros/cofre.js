@@ -1,27 +1,23 @@
-// Mitopía · tesoros: «Tus tesoros» (página tesoros.html) y la bitácora de las piezas legendarias.
+// Mitopía · tesoros: «Tus tesoros» (página tesoros.html).
 //
 // Es la página que explica y reúne todo lo que hacen los objetos de colección: cómo va cada uso (maleta, flota, sueños,
-// amuletos, ayudantes, préstamos, orquesta, subastas, rincones, duelo, cápsulas y botellas), la colección del jugador con la ficha de cada pieza, lo que sabe hacer cada
-// familia y la rueda de las tierras. La ficha de una pieza legendaria enseña su BITÁCORA: lo que ha vivido (viajes,
-// duelos ganados, su rincón, el sueño de un Mitpet, cápsulas, dueños), los puntos de historia que eso le da y el
-// grado que alcanzó, que la hace valer más. Los puntos y los grados los lleva el portal, que calcula el valor.
+// amuletos, ayudantes, préstamos, orquesta, subastas, rincones, bitácora, duelo, cápsulas y botellas), la colección del jugador
+// con la ficha de cada pieza, lo que sabe hacer cada familia y la rueda de las tierras.
 //
 // Esta página no cambia la partida: solo la lee. Usa lo que publican maleta.js, duelo.js, orquesta.js y flota.js (sus
-// reglas), papeles.js (para qué sirve cada pieza) y resonancias.js (los rincones).
+// reglas), papeles.js (para qué sirve cada pieza), resonancias.js (los rincones) y bitacora.js (lo que ha vivido).
 //
-// Usa de `portal`: partida, consulta, valor, historia, anejo, grados, puntosDeHistoria, icono, deCerca, escapa, numero, uno,
+// Usa de `portal`: partida, consulta, valor, historia, anejo, icono, deCerca, escapa, numero, uno,
 // datos y tierras. De `base`: casi todo.
 (function (tesoros) {
   'use strict';
-
-  const DUENOS_SIN_TI = 1;           // la bitácora cuenta dueños desde 1 (tú); los anteriores son los que pasan de ahí
 
   tesoros.cofre = function (portal, base, publicado) {
     const zona = portal.uno('#tesoros-dyn');
     if (!zona) return null;
     const escapa = portal.escapa, tierras = portal.tierras, numero = portal.numero;
     const { EFECTOS, CABEN } = tesoros.maleta.reglas, { HABILIDADES, MAZO, VENTAJA, POR_TESORO } = tesoros.cartas.reglas;
-    const { DESTINOS } = tesoros.flota.reglas, { tierraDelDia } = tesoros.orquesta.reglas, papeles = publicado.papeles;
+    const { DESTINOS } = tesoros.flota.reglas, { tierraDelDia } = tesoros.orquesta.reglas, { papeles, bitacora } = publicado;
     const rincones = publicado.resonancias.reglas;
     const mio = base.guardado();
     let familiaVista = '';           // la familia que filtra la colección; '' las enseña todas
@@ -51,6 +47,11 @@
     function deLosRincones() {
       const despiertas = Object.keys(mio.ecos).length, esperan = base.mias().filter((ficha) => !mio.ecos[ficha.id]).length;
       return `Has despertado ${despiertas} de ${Object.keys(portal.datos.acc).length}.${esperan ? ` ${plural(esperan, 'pieza tuya espera', 'piezas tuyas esperan')} su rincón.` : ''}`;
+    }
+
+    function deLaBitacora() {
+      const legendarias = base.mias().filter((ficha) => ficha.conHistoria).length;
+      return legendarias ? `${plural(legendarias, 'objeto legendario guarda', 'objetos legendarios guardan')} lo que vive contigo.` : 'Un objeto legendario guarda lo que vive contigo, y por eso vale más.';
     }
 
     function delDuelo() {
@@ -110,17 +111,18 @@
 
     const USOS = [
       ['mochila', 'La maleta de expedición', 'expediciones.html', deLaMaleta],
-      ['mapa', 'La Flota', 'flota.html', deLaFlota],
+      ['mapa', 'La Flota', 'expediciones.html?hoja=flota', deLaFlota],
       ['luna', 'Los sueños del Mitpet', 'criatura.html', deLosSuenos],
       ['corazon', 'Amuleto de la semana', 'criatura.html#amuleto', deLosAmuletos],
       ['engrane', 'Ayudantes de cuerda', 'jardin.html#ayudantes', deLosAyudantes],
-      ['personas', 'Se presta', 'prestamos.html', deLosPrestamos],
-      ['campana', 'La Orquesta', 'orquesta.html', deLaOrquesta],
+      ['personas', 'Se presta', 'tesoros.html?hoja=prestamos', deLosPrestamos],
+      ['campana', 'La Orquesta', 'tesoros.html?hoja=orquesta', deLaOrquesta],
       ['tienda', 'Casa de Subastas', 'subastas.html', deLasSubastas],
-      ['libro', 'Libro de resonancias', 'resonancias.html', deLosRincones],
+      ['libro', 'Libro de resonancias', 'album.html?hoja=resonancias', deLosRincones],
+      ['pluma', 'Bitácora', 'cuaderno.html?hoja=bitacora', deLaBitacora],
       ['trofeo', 'Duelo de tesoros', 'duelo.html', delDuelo],
       ['calendario', 'Cápsulas del tiempo', 'jardin.html#capsulas', deLasCapsulas],
-      ['gota', 'Botellas al mar', 'botellas.html', delMar],
+      ['gota', 'Botellas al mar', 'tesoros.html?hoja=botellas', delMar],
     ];
 
     const usos = () => `<ul class="ts-usos">${USOS.map(([icono, titulo, enlace, estado]) => `<li><a class="ts-uso" href="${enlace}">${base.ic(icono)}<b>${titulo}</b><span>${estado()}</span></a></li>`).join('')}</ul>`;
@@ -143,7 +145,7 @@
       const todas = base.mias().sort((una, otra) => otra.nivel - una.nivel || una.nombre.localeCompare(otra.nombre, 'es'));
       if (!todas.length) {
         return '<div class="caja" id="coleccion"><h2>Tu colección</h2><div class="in"><p class="ts-vacio">Todavía no tienes objetos de colección. Los consigues en la Tienda de Magia, en las tiendas de cada tierra, ' +
-          'en el Bazar y como premio de las expediciones.</p><p class="centro"><a class="btn verde-b" href="boutique.html">Ir a la Tienda de Magia</a></p></div></div>';
+          'en el Bazar y como premio de las expediciones.</p><p class="centro"><a class="btn verde-b" href="tiendas.html?hoja=boutique">Ir a la Tienda de Magia</a></p></div></div>';
       }
       const porFamilia = {};
       for (const ficha of todas) porFamilia[ficha.familia] = (porFamilia[ficha.familia] | 0) + 1;
@@ -188,28 +190,12 @@
       const lugar = rincones.rinconDe(ficha), eco = mio.ecos[ficha.id], seSabe = mio.pistas[ficha.id] && mio.pistas[ficha.id] <= Date.now();
       if (eco) return `<b>Su rincón:</b> despertó en ${escapa(rincones.nombreDe(lugar))}.`;
       if (seSabe) return `<b>Su rincón:</b> despierta en ${escapa(rincones.nombreDe(lugar))}. <a href="${rincones.direccionDe(lugar)}">Ir allá</a>`;
-      return `<b>Su rincón:</b> despierta en algún lugar ${escapa(portal.enFrase('de', rincones.tierraDe(lugar)))}. <a href="resonancias.html">Ver el Libro de resonancias</a>`;
+      return `<b>Su rincón:</b> despierta en algún lugar ${escapa(portal.enFrase('de', rincones.tierraDe(lugar)))}. <a href="album.html?hoja=resonancias">Ver el Libro de resonancias</a>`;
     }
 
     function enCapsula(ficha) {
       const marca = mio.anejo[ficha.id];
       return marca ? `<b>Añeja de ${marca.a}:</b> pasó ${marca.d} días en una cápsula del tiempo.` : '<b>En una cápsula del tiempo:</b> todavía no ha pasado por una. <a href="jardin.html#capsulas">Ir al Jardín</a>';
-    }
-
-    /** La bitácora de una pieza legendaria: sus cuentas, su grado y los renglones, del más nuevo al más viejo. */
-    function bitacora(ficha) {
-      if (!ficha.conHistoria) return '<p class="nota">Solo los objetos legendarios guardan una bitácora de lo que viven.</p>';
-      const hoja = mio.bitacora[ficha.id], historia = portal.historia(ficha.id), grados = [...portal.grados].reverse();
-      const siguiente = grados.find(([puntos]) => puntos > historia.puntos);
-      const anteriores = hoja ? Math.max(0, (hoja.u | 0) - DUENOS_SIN_TI) : 0;
-      const cuentas = hoja ? [`contigo desde el ${base.fechaLarga(hoja.desde)}`, anteriores ? plural(anteriores, 'dueño antes que tú', 'dueños antes que tú') : '',
-        hoja.v ? plural(hoja.v, 'viaje', 'viajes') : '', hoja.g ? plural(hoja.g, 'duelo ganado', 'duelos ganados') : ''].filter(Boolean).join(' · ') : '';
-      const grado = `<p class="ts-grado"><b>${plural(historia.puntos, 'punto', 'puntos')} de historia</b>${historia.grado ? `: es una pieza <b>${historia.grado}</b> y vale ${historia.porHistoria} % más` : ''}. ` +
-        (siguiente ? `Con ${siguiente[0]} será «${siguiente[2]}» (+${siguiente[1]} %).` : 'Ya no hay grado más alto.') + '</p>';
-      const renglones = hoja && hoja.n.length ? `<ol class="ts-bitacora">${[...hoja.n].reverse().map(([dia, tipo, dato]) => `<li><time datetime="${escapa(dia)}">${base.fechaLarga(dia)}</time>` +
-        `<span>${escapa(base.SUCESOS[tipo] ? portal.conArticulos(base.SUCESOS[tipo].cuenta(dato, tierras)) : '')}</span></li>`).join('')}</ol>` :
-        '<p class="nota">Todavía no ha vivido nada contigo. Llévala de expedición, gana un duelo con ella o despiértala en su rincón.</p>';
-      return `${cuentas ? `<p class="ts-nota">${base.conMayuscula(cuentas)}.</p>` : ''}${grado}${renglones}`;
     }
 
     function abreLaFicha(id) {
@@ -220,10 +206,10 @@
         `<div class="ts-ficha-cab">${base.conLupa(ficha, 112)}<div><p>${base.rareza(ficha)} ${base.dibujo(ficha.familia, 16)} ${escapa(familia.nombre)}` +
         `${ficha.tierra ? ` · ${escudo(ficha.tierra)} ${escapa(tierras[ficha.tierra])}` : ''}</p><p class="ts-valor">${loQueVale(ficha)}</p><p class="ts-senas">${senas(ficha)}</p></div></div>` +
         `<h3>Lo que sabe hacer</h3><ul class="ts-sabe">${susPapeles(ficha)}<li>${enLaMaleta(ficha)}</li><li>${enElDuelo(ficha)}</li><li>${suRincon(ficha)}</li><li>${enCapsula(ficha)}</li></ul>` +
-        `<h3>Lo que ha vivido</h3>${bitacora(ficha)}`, 'ts-ventana-ficha');
+        `<h3>Lo que ha vivido</h3>${bitacora.deLaPieza(ficha)}`, 'ts-ventana-ficha');
     }
 
-    // ------------------------------------------------------------ lo que sabe cada familia, la rueda y los grados
+    // ------------------------------------------------------------ lo que sabe cada familia y la rueda
 
     function familias() {
       const tengo = {};
@@ -251,20 +237,10 @@
         `<div><p class="ts-nota">La tierra de un objeto es su elemento. En el duelo, una carta suma ${VENTAJA} si su tierra vence a la de la carta rival.</p><ol class="ts-rueda-lista">${renglones}</ol></div></div></div>`;
     }
 
-    function grados() {
-      const puntos = portal.puntosDeHistoria;
-      const escalones = [...portal.grados].reverse().map(([pide, sube, nombre]) => `<li><b>${base.conMayuscula(nombre)}</b>: ${pide} puntos, vale ${sube} % más.</li>`).join('');
-      const legendarias = Object.keys(portal.datos.acc).map(base.pieza).filter((ficha) => ficha.conHistoria).length;
-      return `<div class="caja" id="historia"><h2>${base.ic('pluma')} Objetos con historia</h2><div class="in">` +
-        `<p class="ts-nota">Los ${legendarias} objetos legendarios del catálogo guardan una bitácora de lo que viven contigo, y valen más por lo vivido. Suman puntos de historia: ` +
-        `cada expedición (${puntos.viaje}), cada duelo ganado (${puntos.duelo}), cada dueño anterior (${puntos.dueno}) y, una sola vez, despertar en su rincón, ser el tesoro de un Mitpet y salir de una cápsula del tiempo (${puntos.hito} cada uno).</p>` +
-        `<ul class="ts-grados">${escalones}</ul><p class="nota">La bitácora es de ese ejemplar: si lo vendes o lo lanzas al mar, su historia se va con él.</p></div></div>`;
-    }
-
     // ------------------------------------------------------------ la página
 
     function pinta() {
-      zona.innerHTML = `${usos()}${coleccion()}${familias()}${rueda()}${grados()}`;
+      zona.innerHTML = `${usos()}${coleccion()}${familias()}${rueda()}`;
     }
 
     zona.addEventListener('click', (toque) => {

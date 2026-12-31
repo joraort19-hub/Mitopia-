@@ -26,9 +26,9 @@ class SinRastro(unittest.TestCase):
                     self.assertEqual(_CUARTO.findall(_ETIQUETA.sub(' ', SITIO.lee(archivo))), [])
 
     def test_su_direccion_lleva_a_tus_tesoros_y_nadie_la_enlaza(self):
-        self.assertIn('data-va="tesoros.html"', SITIO.lee('cuarto.html'))
+        self.assertIn('"cuarto.html": "tesoros.html"', SITIO.lee('direcciones.js'))
         for archivo in (*SITIO.archivos('*.html'), *SITIO.archivos('*.js'), *SITIO.archivos('tesoros/*.js'), *SITIO.archivos('secretos/*.js')):
-            if archivo != 'sw.js':
+            if archivo not in ('sw.js', 'direcciones.js'):
                 with self.subTest(archivo):
                     self.assertNotIn('cuarto.html', SITIO.lee(archivo))
 

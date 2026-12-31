@@ -29,12 +29,29 @@
   function losJuegos(u) { var j = u.datos.juegos || {}; return Object.keys(j).map(function (id) { return [id, j[id][0]]; }).sort(porNombre); }
 
   /* ---------- interruptores ---------- */
+  /* Lo que abre por etapas: con cuántas personas activas en siete días vale la pena encenderlo. */
+  var ETAPAS = [
+    [25, ["trueques", "retos"], "los trueques y los retos"],
+    [100, ["clubes"], "los clubes"],
+    [300, ["metas"], "la meta de la comunidad"]
+  ];
   var QUE_SE_APAGA = [
     ["plaza", "La Plaza en vivo", "Cerrada, nadie platica ni manda gestos ahí."],
     ["trueques", "Los trueques", "En pausa, nadie propone ni acepta. Los que esperan no se pierden, y las botellas al mar van solo con los habitantes."],
+    ["retos", "Los retos", "En pausa, nadie reta. Los que ya se mandaron se pueden jugar y cobrar."],
+    ["clubes", "Los clubes", "En pausa, nadie funda uno, entra ni platica en el suyo. Los que hay no se borran."],
+    ["metas", "La meta de la comunidad", "En pausa no sale en el torneo de la semana. Quien ya ganó un premio lo puede cobrar."],
     ["regalos", "Los regalos entre jugadores", "En pausa, nadie manda. Los ya mandados se pueden abrir."],
     ["registro", "Las cuentas nuevas", "Cerradas, nadie nuevo se registra. Quien ya tiene cuenta entra igual."]
   ];
+  /* «Esta semana entraron 31 personas. Ya puedes abrir los trueques y los retos.» */
+  function enQueEtapa(personas, cerrados) {
+    var enPausa = ETAPAS.filter(function (etapa) { return etapa[1].some(function (que) { return cerrados.indexOf(que) >= 0; }); });
+    var listas = enPausa.filter(function (etapa) { return personas >= etapa[0]; }), espera = enPausa.filter(function (etapa) { return personas < etapa[0]; })[0];
+    return "Esta semana " + (personas === 1 ? "entró 1 persona." : "entraron " + personas + " personas.") +
+      (listas.length ? " Ya puedes abrir " + listas.map(function (etapa) { return etapa[2]; }).join(" y ") + "." : "") +
+      (espera ? " Con " + espera[0] + " conviene abrir " + espera[2] + "." : "");
+  }
   function interruptores(u, ajustes) {
     var h = u.h, c = u.caja("Abrir y cerrar"), cerrados = ajustes.apagados.valor.slice();
     var lista = h("div", { class: "mn-interruptores" }), juegos = h("ul", { class: "mn-mini" }), nombres = losJuegos(u);
@@ -58,9 +75,12 @@
       });
       if (!juegos.children.length) juegos.appendChild(h("li", { text: "Todos los juegos están abiertos." }));
     }
-    var cual = elige(u, "Juego que se cierra", nombres);
+    var cual = elige(u, "Juego que se cierra", nombres), etapa = h("p", { class: "nota", role: "status", text: "Contando cuánta gente hubo esta semana…" });
     pintaLosJuegos();
+    u.rpc("adm_resumen").then(function (resumen) { etapa.textContent = enQueEtapa(resumen.semana, cerrados); })
+      .catch(function () { etapa.textContent = "No se pudo contar la gente de esta semana."; });
     c.cuerpo.appendChild(h("p", { class: "nota", text: "Apaga una llave para cerrar esa parte del mundo sin tocar lo demás. Quien esté a media partida la termina." }));
+    c.cuerpo.appendChild(etapa);
     c.cuerpo.appendChild(lista);
     c.cuerpo.appendChild(h("h3", { text: "Un juego en particular" }));
     c.cuerpo.appendChild(h("p", { class: "fila mn-form" }, [cual, u.boton("Cerrar este juego", "naranja", function () {

@@ -35,7 +35,7 @@ export default {
   ]
  ],
  "ley": "La Raíz se junta, el Engrane espera sesenta años y la Chispa es no soltar. Con eso llegan once barcos.",
- "secreto": "Canelo sí sabe quién fue: le olió las manos, a hierro y a aceituna. Por eso va todos los días al muelle. No espera a su dueño. Cuida que nadie moleste a cierta persona que pasa muy de prisa a la hora de la cena. En el Álbum de secretos de esta ciudad se puede averiguar lo demás. Prométele a Canelo que vas a hablar bajito.",
+ "secreto": "Canelo sí sabe quién fue: le olió las manos, a hierro y a aceituna. Por eso va todos los días al muelle. No espera a su dueño. Cuida que nadie moleste a cierta persona que pasa muy de prisa a la hora de la cena. En el Libro de secretos de esta ciudad se puede averiguar lo demás. Prométele a Canelo que vas a hablar bajito.",
  "cabo": [
   "segundo-lugar",
   "Desde esa noche la ciudad empezó a dudar de cómo escogía a sus héroes."

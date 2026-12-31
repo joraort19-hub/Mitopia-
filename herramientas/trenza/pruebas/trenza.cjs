@@ -16,7 +16,7 @@ const vaA = async (pagina, destino, selector) => {
 
 /** El primer nudo se puede jugar sin tener ningún objeto: los tres vienen prestados. */
 async function elPrimero(navegador, pantalla, { NUDOS, reglas }) {
-  const { pagina, errores, cierra } = await abre(navegador, 'trenza.html', pantalla), [primero] = NUDOS, historia = await historiaDe(primero.id);
+  const { pagina, errores, cierra } = await abre(navegador, 'cuaderno.html?hoja=trenza', pantalla), [primero] = NUDOS, historia = await historiaDe(primero.id);
   await pagina.waitForSelector('.tz-telar');
   assert.equal(await pagina.locator('.tz-renglon').count(), NUDOS.length, 'la trenza no tiene todos los nudos');
   await sinDesborde(pagina, 'la trenza');
@@ -60,7 +60,7 @@ async function elPrimero(navegador, pantalla, { NUDOS, reglas }) {
 /** Con objetos: uno abre su versión, un hilito abre la que falta, tres de cada hilo leen el secreto y cada uno cuenta lo suyo. */
 async function conObjetos(navegador, pantalla, { NUDOS, reglas }) {
   const [, nudo] = NUDOS, historia = await historiaDe(nudo.id), { raiz, chispa, engrane } = nudo.objetos;
-  const { pagina, errores, cierra } = await abre(navegador, `trenza.html#${nudo.id}`, pantalla, { objetos: [...raiz.slice(0, 3), ...chispa.slice(0, 3)], trenza: { hilitos: 1 } });
+  const { pagina, errores, cierra } = await abre(navegador, `cuaderno.html?hoja=trenza#${nudo.id}`, pantalla, { objetos: [...raiz.slice(0, 3), ...chispa.slice(0, 3)], trenza: { hilitos: 1 } });
   await pagina.waitForSelector('.tz-versiones');
   await pagina.click('[data-abre="raiz"]');
   await pagina.click('[data-abre="chispa"]');
@@ -78,7 +78,7 @@ async function conObjetos(navegador, pantalla, { NUDOS, reglas }) {
   assert.deepEqual((await trenzaDe(pagina)).memorias, [raiz[0]]);
   await cierra();
 
-  const segunda = await abre(navegador, `trenza.html#${nudo.id}`, pantalla, { objetos: [raiz, chispa, engrane].flatMap((lista) => lista.slice(0, 3)), trenza: conApretados([nudo]) });
+  const segunda = await abre(navegador, `cuaderno.html?hoja=trenza#${nudo.id}`, pantalla, { objetos: [raiz, chispa, engrane].flatMap((lista) => lista.slice(0, 3)), trenza: conApretados([nudo]) });
   await segunda.pagina.click('[data-secreto]');
   await segunda.pagina.waitForSelector('.tz-secreto');
   assert.equal(await segunda.pagina.locator('.tz-secreto').textContent(), historia.secreto);
@@ -99,7 +99,7 @@ async function conObjetos(navegador, pantalla, { NUDOS, reglas }) {
 /** Los tres cabos de hoy: dos se contestan en la página y el otro se recoge en su lugar. Juntos hacen un hilito. */
 async function losCabos(navegador, pantalla, { NUDOS, LUGARES, dia, reglas }) {
   const quien = dia.elCaboDeQuien(HOY, NUDOS), cual = dia.elCaboDeCual(HOY, NUDOS), donde = dia.elCaboEscondido(HOY, NUDOS);
-  const { pagina, errores, cierra } = await abre(navegador, 'trenza.html#hoy', pantalla);
+  const { pagina, errores, cierra } = await abre(navegador, 'cuaderno.html?hoja=trenza#hoy', pantalla);
   await pagina.waitForSelector('.tz-cabos');
   const otro = quien.entre.find((id) => id !== quien.quien);
   await pagina.click(`[data-cabo="quien"] [data-es="${otro}"]`);
@@ -132,12 +132,12 @@ async function losCabos(navegador, pantalla, { NUDOS, LUGARES, dia, reglas }) {
 /** La punta: cerrada mientras falte un nudo, y al amarrarla la trenza queda entera y da su título. */
 async function laPunta(navegador, pantalla, { NUDOS, reglas }) {
   const punta = NUDOS.at(-1), demas = NUDOS.slice(0, -1), historia = await historiaDe(punta.id), objetos = HILOS.map((hilo) => punta.objetos[hilo][0]);
-  const casi = await abre(navegador, `trenza.html#${punta.id}`, pantalla, { objetos, trenza: conApretados(demas.slice(1)) });
+  const casi = await abre(navegador, `cuaderno.html?hoja=trenza#${punta.id}`, pantalla, { objetos, trenza: conApretados(demas.slice(1)) });
   await casi.pagina.waitForSelector('.tz-se-acuerdan');
   assert.equal(await casi.pagina.locator('.tz-versiones').count(), 0, 'la punta se abre antes de tiempo');
   await casi.cierra();
 
-  const { pagina, errores, cierra } = await abre(navegador, `trenza.html#${punta.id}`, pantalla, { objetos, trenza: conApretados(demas) });
+  const { pagina, errores, cierra } = await abre(navegador, `cuaderno.html?hoja=trenza#${punta.id}`, pantalla, { objetos, trenza: conApretados(demas) });
   for (const hilo of HILOS) await pagina.click(`[data-abre="${hilo}"]`);
   const antes = await mitopuntos(pagina);
   await contesta(pagina, historia.preguntas);

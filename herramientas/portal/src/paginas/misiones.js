@@ -2,7 +2,7 @@
 import { daExperiencia, experienciaQuePide, tituloDeNivel, TITULOS_POR_NIVEL } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { regala } from '../economia/libro.js';
-import { RUEDAS, vueltasDeHoy } from '../economia/ruedas.js';
+import { vueltasDeHoy } from '../economia/rueda.js';
 import { surtido } from '../economia/surtido.js';
 import { cabosDeHoy, cabosRecogidos, memoriasOidas, nudosApretados, quedanMemorias } from '../mundo/trenza.js';
 import { apuntaElAviso } from '../nucleo/avisos.js';
@@ -58,14 +58,6 @@ function cuantosSabores() {
 
 function cuantasComidas() {
   return Object.keys(DATOS.com).length;
-}
-
-function ruedasDeHoy() {
-  let cuenta = 0;
-  for (const rueda in RUEDAS) {
-    cuenta += vueltasDeHoy(rueda);
-  }
-  return cuenta;
 }
 
 function tierrasDeHoy() {
@@ -151,16 +143,7 @@ const MISIONES = [
       return tierrasDeHoy();
     },
   ],
-  [
-    'rueda',
-    'Gira {n} veces las ruedas de la suerte',
-    'rueda',
-    'rueda.html',
-    [2, 3],
-    function () {
-      return ruedasDeHoy();
-    },
-  ],
+  ['rueda', 'Gira {n} veces la Rueda del Gran Árbol', 'rueda', 'rueda.html', [2, 3], vueltasDeHoy],
   [
     'cocinar',
     'Cocina una receta en la Cocina del Centro de Mitopía',
@@ -175,7 +158,7 @@ const MISIONES = [
     'probar',
     'Prueba un sabor que nunca habías probado',
     'libro',
-    'sabores.html',
+    'album.html?hoja=sabores',
     [1],
     function (base) {
       return cuantosSabores() - base.sab;
@@ -231,19 +214,19 @@ const MISIONES = [
     'curar',
     'Cura a un vecino en la Consulta de Doña Ruda',
     'corazon',
-    'consulta.html',
+    'pociones.html?hoja=consulta',
     [1],
     function (base) {
       return vecinosCurados() - base.cur;
     },
     hayConsulta,
   ],
-  ['cabos', 'Recoge {n} cabos sueltos de la Trenza', 'trenza', 'trenza.html#hoy', [2, 3], cabosDeHoy],
+  ['cabos', 'Recoge {n} cabos sueltos de la Trenza', 'trenza', 'cuaderno.html?hoja=trenza#hoy', [2, 3], cabosDeHoy],
   [
     'memorias',
     'Oye lo que recuerdan {n} de tus objetos',
     'trenza',
-    'trenza.html#memorias',
+    'cuaderno.html?hoja=trenza#memorias',
     [2, 3],
     function (base) {
       return memoriasOidas() - base.mem;
@@ -412,7 +395,7 @@ export const LOGROS_POR_NIVEL = [
   [
     'suerte',
     'Buena suerte',
-    'Vueltas a las ruedas de la suerte',
+    'Vueltas a la Rueda del Gran Árbol',
     'rueda',
     function () {
       return partida.clasico.m236.ruedasTot | 0;
@@ -444,7 +427,7 @@ const PASOS_DE_DON_SABIO = [
     return (partida.stats.games | 0) > 0;
   },
   function () {
-    return (partida.clasico.m236.ruedasTot | 0) > 0 || ruedasDeHoy() > 0;
+    return (partida.clasico.m236.ruedasTot | 0) > 0 || vueltasDeHoy() > 0;
   },
   function () {
     return (partida.clasico.m236.misTot | 0) > 0;
@@ -515,7 +498,7 @@ export function revisaElProgreso() {
     avance.rsd = hoy;
     avance.rs = 0;
   }
-  const ruedas = ruedasDeHoy();
+  const ruedas = vueltasDeHoy();
   if (ruedas > avance.rs) {
     avance.ruedasTot += ruedas - avance.rs;
     avance.rs = ruedas;
@@ -657,7 +640,7 @@ export function pintaMisiones() {
   ).join('')}</ol></div></div>`;
   const guia = avance.guia;
   const trozo = `<div class="caja"><h2>${signo('libro')} La mudanza de tu Mitpet</h2><div class="in fila-sabio">${SABIO}<div>${guia.fin ? `<p>${guia.vet ? 'Ya conoces Mitopía de sobra, así que Don Sabio te deja explorar a tu ritmo.' : '¡Terminaron la mudanza! Tu Mitpet ya vive en Mitopía.'}</p>` : `<p>Vas en el paso <b>${guia.p + 1} de ${PASOS_DE_DON_SABIO.length}</b>: ${escapa(PASOS_DE_DON_SABIO[guia.p][0])}.</p>${guia.oculta ? '<p><button type="button" class="chico verde-b" id="guia236">Seguir con la mudanza</button></p>' : ''}`}<ol class="pasos236">${PASOS_DE_DON_SABIO.map((paso, indice) => `<li class="${guia.fin || indice < guia.p ? 'ok' : ''}">${escapa(paso[0])}</li>`).join('')}</ol></div></div></div>`;
-  misionesDyn.innerHTML = `<p class="centro">${hechas === 3 ? '¡Cumpliste todas las misiones de hoy! ' : 'Tres misiones nuevas cada día. '}Cada una da Mitopuntos y experiencia.</p>${html}${cof}<p class="centro fila"><a class="btn" href="logros.html">${signo('trofeo')} Mis logros</a> <a class="btn" href="sabores.html">${signo('libro')} Libro de sabores</a></p>${sel}${trozo}`;
+  misionesDyn.innerHTML = `<p class="centro">${hechas === 3 ? '¡Cumpliste todas las misiones de hoy! ' : 'Tres misiones nuevas cada día. '}Cada una da Mitopuntos y experiencia.</p>${html}${cof}<p class="centro fila"><a class="btn" href="album.html?hoja=logros">${signo('trofeo')} Mis logros</a> <a class="btn" href="album.html?hoja=sabores">${signo('libro')} Libro de sabores</a></p>${sel}${trozo}`;
   const laGuia = busca('#guia236');
   if (laGuia) {
     laGuia.addEventListener('click', () => {
@@ -667,6 +650,9 @@ export function pintaMisiones() {
     });
   }
 }
+
+/** Cuántas medallas de logro tienes y cuántas hay, para el Álbum. */
+export const cuantasMedallas = () => [Object.keys(progreso().log).length, LOGROS_POR_NIVEL.length * NIVELES.length];
 
 export function pintaLogros() {
   const logrosDyn = busca('#logros-dyn');
@@ -721,7 +707,7 @@ export function pintaLogros() {
     .join(
       '',
     )}</ol><small class="nota">Ganas experiencia cuidando, comiendo, jugando y cumpliendo misiones. Cada nivel da Mitopuntos y cada 5 niveles hay un cofre.</small></div></div>`;
-  logrosDyn.innerHTML = `${top + cam}<h2 class="centro">Medallas</h2>${lst}<p class="centro"><a class="btn" href="avatares.html">${signo('feliz')} Ver mis avatares</a> <a class="btn" href="misiones.html">${signo('calendario')} Misiones del día</a></p>`;
+  logrosDyn.innerHTML = `${top + cam}<h2 class="centro">Medallas</h2>${lst}<p class="centro"><a class="btn" href="album.html?hoja=avatares">${signo('feliz')} Ver mis avatares</a> <a class="btn" href="diarias.html?hoja=misiones">${signo('calendario')} Misiones del día</a></p>`;
 }
 
 function pistaDeCocina() {
@@ -784,7 +770,7 @@ export function pintaSabores() {
               .join('. ')}</small>`
       }</p></div></div></div>`
     : '';
-  saboresDyn.innerHTML = `<p class="centro">Cada comida que le das a tu Mitpet queda anotada aquí. Llevas <b>${valor}</b> de ${cuantos} sabores y <b>${cuantasRecetas()}</b> recetas descubiertas en la Cocina.</p>${barraDeAvance(valor, cuantos)}${trozo}<p class="centro filtros236" role="group" aria-label="Filtrar"><button type="button" class="chico azul" data-f="">Todos</button><button type="button" class="chico gris" data-f="1">Probados (${valor})</button><button type="button" class="chico gris" data-f="0">Por probar (${cuantos - valor})</button></p>${html}<p class="centro"><a class="btn" href="cocina.html">${signo('plato')} Ir a la Cocina</a> <a class="btn" href="mercado.html">${signo('bolsa')} Ir al Supermercado</a></p>`;
+  saboresDyn.innerHTML = `<p class="centro">Cada comida que le das a tu Mitpet queda anotada aquí. Llevas <b>${valor}</b> de ${cuantos} sabores y <b>${cuantasRecetas()}</b> recetas descubiertas en la Cocina.</p>${barraDeAvance(valor, cuantos)}${trozo}<p class="centro filtros236" role="group" aria-label="Filtrar"><button type="button" class="chico azul" data-f="">Todos</button><button type="button" class="chico gris" data-f="1">Probados (${valor})</button><button type="button" class="chico gris" data-f="0">Por probar (${cuantos - valor})</button></p>${html}<p class="centro"><a class="btn" href="cocina.html">${signo('plato')} Ir a la Cocina</a> <a class="btn" href="tiendas.html?hoja=mercado">${signo('bolsa')} Ir al Supermercado</a></p>`;
   todos('.filtros236 button', saboresDyn).forEach(elemento => {
     elemento.addEventListener('click', () => {
       todos('.filtros236 button', saboresDyn).forEach(cadaUno => {
@@ -820,19 +806,6 @@ export function anotaLoComprado() {
   progreso().ev.comprar = (progreso().ev.comprar | 0) + 1;
 }
 
-export function ponLasMisionesEnDiarias() {
-  const renglon = busca('#diarias-dyn table tr');
-  if (cuentaId && partida && renglon) {
-    const avance = progreso();
-    const cuantos = avance.mis.l.filter(cada => cada[3]).length;
-    const cumplidas = cuantos >= avance.mis.l.length;
-    renglon.insertAdjacentHTML(
-      'afterend',
-      `<tr class="fila236"><td class="c">${signo('estrella')}</td><td><a href="misiones.html">Misiones del día</a><br><small class="nota">${cuantos} de ${avance.mis.l.length} cumplidas${avance.mis.cofre ? ' · cofre abierto' : ' · cumple las 3 y abre el cofre'}</small></td><td class="c">${cumplidas ? '<span class="etiq">✔ Hecho</span>' : '<span class="etiq rosa">Pendiente</span>'}</td></tr>`,
-    );
-  }
-}
-
 export function misionesDeHoy() {
   const avance = progreso();
   const mis = avance.mis;
@@ -841,6 +814,7 @@ export function misionesDeHoy() {
       const mision = misionPorClave(cada[0]);
       if (mision) {
         return {
+          id: cada[0],
           texto: textoDeMision(mision, cada[1]),
           icono: mision[2],
           pagina: mision[3],

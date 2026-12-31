@@ -115,7 +115,7 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
   /** `ganado` trae lo que se acaba de ganar; sin él, es una visita a un secreto ya encontrado. */
   function hojaHallada(ganado = null) {
     const { comida, porque } = historia.obsequio;
-    const regalos = ganado ? `<ul class="sc-regalos"><li>${elMedallon(clave, 44)}<span><b>Un recuerdo que solo existe aquí</b>Quedó en tu Álbum de secretos.</span></li>` +
+    const regalos = ganado ? `<ul class="sc-regalos"><li>${elMedallon(clave, 44)}<span><b>Un recuerdo que solo existe aquí</b>Quedó en tu Libro de secretos.</span></li>` +
       `<li>${portal.iconoDeComida(comida, 44)}<span><b>${escapa(portal.nombreDeComida(comida))}</b>${escapa(porque)}</span></li>` +
       `<li><i class="sc-moneda" aria-hidden="true"></i><span><b>+${portal.numero(PREMIO.lugar)} MP</b>Por tener buen ojo.</span></li></ul>` +
       (ganado.avisos.length ? `<p class="nota">${escapa(ganado.avisos.join(' '))}</p>` : '') : '';
@@ -124,7 +124,7 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
       `<div class="sc-hallado">${elMedallon(clave, 132, 'sc-grande')}<h3 tabindex="-1">${escapa(secreto.recuerdo)}</h3><p>${escapa(secreto.relato)}</p></div>${regalos}` +
       `<p class="sc-avance">${lineaDeLaTierra()}</p>` +
       `<p class="sc-botones">${elFinal ? '<button type="button" class="sc-final verde-b">Leer el final de la historia</button>' : ''}` +
-      `${portal.pagina === 'secretos' ? '' : '<a class="btn azul" href="secretos.html">Ver mi álbum</a>'}</p>` +
+      `${portal.pagina === 'secretos' ? '' : '<a class="btn azul" href="cuaderno.html?hoja=secretos">Ver mi libro</a>'}</p>` +
       `<details class="sc-otra-vez"><summary>La historia del lugar</summary><p>${escapa(historia.leyenda)}</p></details>${lasCuriosidades()}`;
     hoja.scrollTop = 0;
   }
@@ -137,7 +137,7 @@ export async function abreElMirador(portal, clave, alCambiar = () => {}) {
       `<ul class="sc-regalos"><li>${elTesoro(lugar.tierra, 44)}<span><b>${escapa(tesoro.nombre)}</b>${escapa(tesoro.descripcion)} Una vez al día le hace un bien a tu Mitpet.</span></li>` +
       `<li>${ic('trofeo')}<span><b>Título: ${escapa(titulo)}</b>Póntelo en <a href="mundo.html">Mundo vivo</a>.</span></li>` +
       `<li><i class="sc-moneda" aria-hidden="true"></i><span><b>+${portal.numero(PREMIO.tierra)} MP</b>De parte de toda la tierra.</span></li></ul>` +
-      `<p class="sc-botones">${mio.fin ? '<button type="button" class="sc-epilogo verde-b">Leer el último secreto</button>' : ''}${portal.pagina === 'secretos' ? '' : '<a class="btn azul" href="secretos.html#tesoros">Ver mis tesoros</a>'}</p>`;
+      `<p class="sc-botones">${mio.fin ? '<button type="button" class="sc-epilogo verde-b">Leer el último secreto</button>' : ''}${portal.pagina === 'secretos' ? '' : '<a class="btn azul" href="cuaderno.html?hoja=secretos#tesoros">Ver mis tesoros</a>'}</p>`;
     hoja.scrollTop = 0;
     uno('.sc-hallado h3').focus({ preventScroll: true });
   }

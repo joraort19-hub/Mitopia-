@@ -1,4 +1,4 @@
-// Mitopía · secretos de los interiores: los dibujos que comparten el mirador, el álbum y la repisa de los tesoros.
+// Mitopía · secretos de los interiores: los dibujos que comparten el mirador, el libro y la repisa de los tesoros.
 
 const ANCHOS = { avif: { edificio: [640, 1280, 1920, 2720], lugar: [640, 1280, 1920, 2688] }, webp: { edificio: [640, 1280, 1920, 2720], lugar: [640, 1280, 1920] } };
 

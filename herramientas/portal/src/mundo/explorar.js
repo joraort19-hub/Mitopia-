@@ -6,7 +6,7 @@ import { cuentaId } from '../cuenta/sesion.js';
 import { vida } from '../mitpet/vinculo.js';
 import { estampa } from '../nucleo/dibujos.js';
 import { huellaFnv } from '../nucleo/numeros.js';
-import { archivoDeLaPagina, consulta, TIERRAS } from '../nucleo/pagina.js';
+import { consulta, enEstaPagina, TIERRAS } from '../nucleo/pagina.js';
 import { vigente } from '../pociones/estado.js';
 import { estampaDelSecreto } from './hallazgos.js';
 import { RINCONES } from './isla.js';
@@ -34,7 +34,7 @@ function loEscondido(mapa) {
   ];
 }
 
-const enlace = ({ accion }) => `${archivoDeLaPagina()}?accion=${accion}`;
+const enlace = ({ accion }) => enEstaPagina(`accion=${accion}`);
 
 /* El secreto que acabas de encontrar (?secreto=isla-1) se asoma en la tarjeta. */
 function loRecienHallado(mapa) {
@@ -59,7 +59,7 @@ export function tarjetaDeExplorar(mapa) {
       ...tarjeta,
       titulo: 'Ya no queda nada escondido',
       dice: `Encontraste las ${todo.length} cosas que guardaba este mapa.`,
-      botones: [{ txt: 'Ver mis hallazgos', href: 'hallazgos.html', cls: 'azul' }],
+      botones: [{ txt: 'Ver mis hallazgos', href: 'cuaderno.html?hoja=hallazgos', cls: 'azul' }],
     };
   if (vigente('antifaz'))
     return {

@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import * as MUSICA from '../../paisaje-sonoro/src/orquesta.js';
-import { MDAT, SITIO, TESOROS, azarFijo, baseCon, igual } from './sitio_de_mentira.mjs';
+import { MDAT, SITIO, TESOROS, azarFijo, baseCon, existeLaPagina, igual } from './sitio_de_mentira.mjs';
 
 const BASE = baseCon(), TIERRAS = Object.keys(MDAT.tierras);
 const FICHAS = Object.keys(MDAT.acc).map((id) => BASE.pieza(id));
@@ -43,7 +43,7 @@ test('el Códice cuenta los usos de cada pieza, con enlaces a páginas que exist
     for (const uso of PAPELES.usosDe(ficha)) {
       assert.ok(uso.titulo && uso.texto && uso.ir && uso.ic, `${ficha.id}: ${uso.titulo}`);
       assert.doesNotMatch(uso.texto, /undefined|\{/, `${ficha.id}: ${uso.texto}`);
-      assert.ok(existsSync(new URL(uso.enlace.split(/[#?]/)[0], SITIO)), `${uso.enlace} no existe`);
+      assert.ok(existeLaPagina(uso.enlace), `${uso.enlace} no existe`);
     }
   }
 });

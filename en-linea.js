@@ -207,9 +207,9 @@
     }).catch(function (e) { ponEstado("error", /duplicate|unique/i.test(e && e.message || "") ? "Ese nombre ya lo usa otra persona en el mundo en línea." : /foreign key/i.test(e && e.message || "") ? "Esta cuenta se borró del mundo en línea. Lo que ves solo está en este dispositivo; para quitarlo también de aquí, ve a Ajustes." : texto(MITOPIA_ESTADO.dicho(e), 120)); return null; });
   }
   function pagina() {
-    var p = (document.body && document.body.dataset.pagina) || (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
+    var p = (document.body && document.body.dataset.pagina) || MITOPIA_HOJA.nombre;
     var t = p === "index" ? "Inicio" : (document.querySelector(".titulo-pag h1") || {}).textContent || document.title.split("·")[0];
-    return { p: texto(p, 40), t: texto(t, 40), u: texto(location.pathname.split("/").pop() || "index.html", 60) };
+    return { p: texto(p, 40), t: texto(t, 40), u: texto(MITOPIA_HOJA.direccion, 60) };
   }
   var conocidos251 = {};
   function conoce251(ids, luego) {
@@ -231,7 +231,7 @@
       Object.keys(st).forEach(function (k) {
         var m = st[k] && st[k][st[k].length - 1]; if (!m || typeof m !== "object") return;
         if (k !== yo.id) { if (!/^[0-9a-f-]{36}$/i.test(k)) return; if (!conocidos251[k]) { if (!(k in conocidos251)) faltan.push(k); return; } }
-        n[k] = { id: k, nick: texto(k === yo.id ? m.nick : conocidos251[k].nick, 20) || "Jugador", nivel: Math.max(1, Math.min(999, +m.nivel || 1)), pet: limpiaPet(m.pet), p: texto(m.p, 40), t: texto(m.t, 40), u: /^[a-z0-9_-]+\.html$/i.test(String(m.u || "").split("?")[0]) ? String(m.u).split("?")[0] : "index.html", yo: k === yo.id };
+        n[k] = { id: k, nick: texto(k === yo.id ? m.nick : conocidos251[k].nick, 20) || "Jugador", nivel: Math.max(1, Math.min(999, +m.nivel || 1)), pet: limpiaPet(m.pet), p: texto(m.p, 40), t: texto(m.t, 40), u: /^[a-z0-9_-]+\.html(\?hoja=[a-z0-9_-]+)?$/i.test(String(m.u || "").split("?")[0]) ? String(m.u).split("?")[0] : "index.html", yo: k === yo.id };
       });
       gente = n; emite("gente", gente); pinta();
       if (faltan.length) conoce251(faltan, alSync);
@@ -399,8 +399,8 @@
   }
   /* minijuegos: el servidor cronometra cada partida y valida el récord */
   function vigilaJuegos() {
-    var m = /^juego-([a-z0-9_-]+)\.html$/.exec(location.pathname.split("/").pop() || ""); if (!m) return;
-    var juego = m[1], sesion = null;
+    if (document.body.dataset.pagina !== "juego") return;
+    var juego = document.body.dataset.id, sesion = null;
     addEventListener("message", function (ev) {
       var d = ev.data || {}, fr = Array.prototype.filter.call(document.querySelectorAll('iframe[src*="modo=juego"], iframe[src*="juegos3d/"]'), function (x) { return x.contentWindow === ev.source; })[0];
       if (!fr) return;
@@ -450,8 +450,7 @@
           if (Array.isArray(x.data.owned)) S.owned = x.data.owned;
           M().anota(S, "premios"); S.last = Date.now(); M().escribe(L.uid, S);
           guarda(metaK(), { v: x.data.version, last: S.last, h: huella(S) });
-          var u = location.pathname.split("/").pop() || "index.html";
-          try { sessionStorage.setItem("mitopia_paso251a", JSON.stringify({ t: Date.now() })); } catch (e) {} location.replace(u + "?aviso=" + encodeURIComponent("¡Recibiste el premio de JROV! Ya está en tu partida."));
+          try { sessionStorage.setItem("mitopia_paso251a", JSON.stringify({ t: Date.now() })); } catch (e) {} location.replace(MITOPIA_HOJA.con("aviso=" + encodeURIComponent("¡Recibiste el premio de JROV! Ya está en tu partida.")));
         }).catch(function () { msg.textContent = "No se pudo conectar. Intenta de nuevo."; b.disabled = l.disabled = false; });
       });
       premioEnFila = true;
@@ -479,7 +478,7 @@
     return preguntando;
   }
   function ponElMundo() {
-    ponElTema(); revisaLosLetreros();
+    ponElTema(); MUNDO.marca(); revisaLosLetreros();
     if (MUNDO.hayQueVer() && !document.querySelector('script[src="mundo.js"]')) {
       var s = document.createElement("script"); s.src = "mundo.js"; document.head.appendChild(s);
     }
@@ -497,9 +496,10 @@
      `respeta(que, lugar, controles, mientras)`: mientras `que` esté en pausa, un letrero antes de `lugar` dice por qué y
      termina con `mientras`, lo que sí se puede hacer; los `controles` se quedan quietos. `que` es "silencio" (nadie
      escribe), "congelado" (la partida de quien mira está en revisión) o un interruptor del Centro de mando: "plaza",
-     "trueques", "regalos", "registro" o "juego:<id>". A quien administra no lo detiene nada. */
+     "trueques", "retos", "clubes", "regalos", "registro" o "juego:<id>". A quien administra no lo detiene nada. */
   var EN_PAUSA = {
-    plaza: "La Plaza está cerrada por ahora.", trueques: "Los trueques están en pausa por ahora.", regalos: "Los regalos están en pausa por ahora.",
+    plaza: "La Plaza está cerrada por ahora.", trueques: "Los trueques abren cuando haya más gente en Mitopía.", regalos: "Los regalos están en pausa por ahora.",
+    clubes: "Los clubes abren cuando haya más gente en Mitopía.", retos: "Los retos abren cuando haya más gente en Mitopía.",
     registro: "Por ahora no se pueden crear cuentas nuevas.", juego: "Este juego está cerrado por ahora.",
     congelado: "Tu partida está en revisión: puedes seguir jugando, pero por ahora no puedes regalar, hacer trueques ni lanzar botellas."
   };
@@ -577,7 +577,7 @@
     d.appendChild(el("p", null, texto(r.respuesta, 200)));
     if (otras) d.appendChild(el("p", null, "Y hay " + otras + (otras === 1 ? " respuesta más." : " respuestas más.")));
     var botones = el("p", "nube-respuesta-botones"), ya = el("button", "btn chico verde-b", "Entendido"), ver = el("a", null, "Ver mis reportes");
-    ya.type = "button"; ver.href = "reglamento.html#tus-reportes"; botones.appendChild(ya); botones.appendChild(ver); d.appendChild(botones);
+    ya.type = "button"; ver.href = "ayuda.html?hoja=reglamento#tus-reportes"; botones.appendChild(ya); botones.appendChild(ver); d.appendChild(botones);
     ya.addEventListener("click", function () { leiMisRespuestas(); window.MITOPIA_AVISOS.quita(c); });
     window.MITOPIA_AVISOS.mensaje(c);
   }
@@ -636,7 +636,7 @@
     if (pendientes <= dichos || !window.MITOPIA_AVISOS || pagina().p === "jugadores") return;
     try { sessionStorage.setItem(YA_LO_DIJE, pendientes); } catch (e) { /* sin memoria: se vuelve a decir */ }
     var tarjeta = el("a", "ra-tarjeta aviso236");
-    tarjeta.href = "jugadores.html#buzon";
+    tarjeta.href = "plaza.html?hoja=jugadores#buzon";
     tarjeta.setAttribute("role", "status");
     tarjeta.appendChild(el("span", "a236-ic", "🎁"));
     tarjeta.appendChild(el("b", null, pendientes === 1 ? "Tienes un regalo esperando" : "Tienes " + pendientes + " regalos esperando"));
@@ -674,15 +674,15 @@
     if (estado === "conectado") {
       pan.appendChild(el("b", null, aqui.length ? "Aquí contigo" : "Nadie más en esta página"));
       var ul = el("ul", "nube-lista");
-      aqui.slice(0, 12).forEach(function (k) { var g = gente[k], li = el("li"), a = el("a"); a.href = "jugadores.html?j=" + encodeURIComponent(k); var im = el("img"); im.alt = ""; im.width = 34; im.height = 34; retrato(g.pet, im); a.appendChild(im); a.appendChild(el("span", null, g.nick + " · Nv " + g.nivel)); li.appendChild(a); ul.appendChild(li); });
+      aqui.slice(0, 12).forEach(function (k) { var g = gente[k], li = el("li"), a = el("a"); a.href = "plaza.html?hoja=jugadores&j=" + encodeURIComponent(k); var im = el("img"); im.alt = ""; im.width = 34; im.height = 34; retrato(g.pet, im); a.appendChild(im); a.appendChild(el("span", null, g.nick + " · Nv " + g.nivel)); li.appendChild(a); ul.appendChild(li); });
       if (aqui.length) pan.appendChild(ul);
       var otros = ids.length - aqui.length - 1;
       if (otros > 0) pan.appendChild(el("p", null, otros + (otros === 1 ? " persona más está" : " personas más están") + " en otros rincones de Mitopía."));
-      if (pendientes) { var rg = el("a", "nube-enlace", "🎁 Tienes " + pendientes + (pendientes === 1 ? " regalo" : " regalos") + " esperando"); rg.href = "jugadores.html#buzon"; pan.appendChild(rg); }
+      if (pendientes) { var rg = el("a", "nube-enlace", "🎁 Tienes " + pendientes + (pendientes === 1 ? " regalo" : " regalos") + " esperando"); rg.href = "plaza.html?hoja=jugadores#buzon"; pan.appendChild(rg); }
     } else {
       pan.appendChild(el("p", null, detalle || (estado === "falta-clave" ? "Conecta tu cuenta para ver y platicar con otros jugadores." : "Conectando con el mundo en línea…")));
     }
-    var a1 = el("a", "nube-enlace", "🌍 Mundo en línea"); a1.href = "jugadores.html"; pan.appendChild(a1);
+    var a1 = el("a", "nube-enlace", "🌍 Mundo en línea"); a1.href = "plaza.html?hoja=jugadores"; pan.appendChild(a1);
     var a2 = el("a", "nube-enlace", "💬 Plaza en vivo"); a2.href = "plaza.html"; pan.appendChild(a2);
     caja.appendChild(pan);
   }

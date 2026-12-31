@@ -195,7 +195,7 @@ async function revisaLaCabecera(navegador) {
   await va(pagina, 'index.html');
   revisa((await mide(pagina, '.estandarte')).alto >= 120, `la portada conserva su estandarte grande: ${JSON.stringify(await mide(pagina, '.estandarte'))}`);
   revisa(iguales((await laBarra(pagina)).encendidas, ['Inicio']), 'en la portada queda encendida «Inicio»');
-  await va(pagina, 'juego-trineo.html');
+  await va(pagina, 'juego.html?hoja=trineo');
   revisa((await laBarra(pagina)) === null, 'una página de juego va sin barra de abajo: el juego ocupa la pantalla');
   revisa(errores.length === 0, 'cabecera en celular sin errores: ' + errores.join(' | '));
   await cierra();
@@ -243,7 +243,7 @@ async function revisaLaCabecera(navegador) {
 /** Ciudad Coralina trae un botón grande más que las otras tierras (las botellas al mar): dónde quedó. */
 async function abreLaTierraConBotonExtra(pagina) {
   await va(pagina, 'ciudad-coralina.html');
-  return { tira: await laTira(pagina), enLaTira: (await laTira(pagina)).includes('Botellas al mar'), botonGrande: await seVe(pagina, 'p.puesto243 a[href="botellas.html"]') };
+  return { tira: await laTira(pagina), enLaTira: (await laTira(pagina)).includes('Botellas al mar'), botonGrande: await seVe(pagina, 'p.puesto243 a[href="tesoros.html?hoja=botellas"]') };
 }
 
 async function revisaElMoverse(navegador) {
@@ -334,7 +334,6 @@ async function revisaLaPortada(navegador) {
       arribaDelHeraldo: caja.compareDocumentPosition(document.querySelector('#heraldo-tuyo')) & Node.DOCUMENT_POSITION_FOLLOWING,
       destacados: (() => { const hueco = document.querySelector('#destacados-hoy'); return hueco && [hueco.hidden, hueco.previousElementSibling && hueco.previousElementSibling.id]; })(),
       sonido: !!caja.querySelector('.hoy-cab .sonidos'),
-      mision: window.MITOPIA_PRUEBAS.misiones().filter((una) => !una.hecha)[0] || null,
       nombre: window.MITOPIA_CLASICA.lee(localStorage.getItem('mitopia_sesion')).pets[0].name,
     };
   });
@@ -347,31 +346,31 @@ async function revisaLaPortada(navegador) {
   revisa(!!hoy.arribaDelHeraldo, 'el Heraldo queda un escalón abajo de «Hoy en Mitopía»');
   revisa(hoy.destacados && hoy.destacados[0] === true && hoy.destacados[1] === 'hoy', `el hueco de los destacados del Centro de mando va debajo y escondido mientras nadie lo llene: ${JSON.stringify(hoy.destacados)}`);
   revisa(hoy.sonido, 'los botones de sonido de la portada van en el encabezado de «Hoy», sin renglón propio');
-  if (hoy.mision) {
-    const espera = hoy.tarjetas[1];
-    revisa(espera.titulo === hoy.mision.texto && espera.va === hoy.mision.pagina, `«lo que te espera» es la misión que sigue: ${JSON.stringify(espera)} / ${JSON.stringify(hoy.mision)}`);
-  }
   revisa(!(await pagina.$('.hoy-avisos')), 'donde el aparato no puede avisar, la portada no ofrece avisos');
   revisa(await sinDesbordar(pagina), 'la portada no se desborda en celular');
   await captura(pagina, 'portada-celular');
+  await va(pagina, 'diarias.html');
+  const sigue = await pagina.$eval('.tu-dia li:not(.hecha)', (una) => ({ titulo: una.querySelector('b').textContent, va: una.querySelector('a').getAttribute('href') }));
+  const espera = hoy.tarjetas[1];
+  revisa(espera.titulo === sigue.titulo && espera.va === sigue.va, `«lo que te espera» es la primera de las cinco que falta: ${JSON.stringify(espera)} / ${JSON.stringify(sigue)}`);
 
   // la partida mueve las tarjetas: una expedición en camino, ventas en la caja y una Aventura a medias
   await cambiaLaPartida(pagina, 'c.pets[1].exp={tie:"aurora",fin:Date.now()+dato*2,ini:Date.now()};c.tienda=c.tienda||{stock:{},caja:0,ventas:[],ultima:Date.now(),creada:Date.now(),nombre:"Tienda de prueba",saludo:"Pásale",desc:"",lista:"",diseno:"clasica",tendero:0};c.tienda.caja=12500;c.clasico.aventuras={aurora:[3,2]};c.clasico.hoy={aventura:"aurora"};', UNA_HORA);
   await va(pagina, 'index.html');
   const movidas = await pagina.evaluate(() => [...document.querySelectorAll('#hoy .hoy-tarjeta')].map((tarjeta) => [tarjeta.getAttribute('href'), tarjeta.querySelector('b').textContent, tarjeta.querySelector('small').textContent]));
-  revisa(movidas[0][0] === 'tienda-caja.html' && /12,500 Mitopuntos/.test(movidas[0][2]), `las ventas de tu tienda salen en «lo que volvió»: ${JSON.stringify(movidas[0])}`);
-  revisa(movidas[2][0] === 'aventura-aurora.html' && /Sigue el nivel 3 · llevas 5 de 30/.test(movidas[2][2]), `«dónde te quedaste» es la Aventura que dejaste a medias: ${JSON.stringify(movidas[2])}`);
+  revisa(movidas[0][0] === 'tienda.html?hoja=caja' && /12,500 Mitopuntos/.test(movidas[0][2]), `las ventas de tu tienda salen en «lo que volvió»: ${JSON.stringify(movidas[0])}`);
+  revisa(movidas[2][0] === 'aventura.html?hoja=aurora' && /Sigue el nivel 3 · llevas 5 de 30/.test(movidas[2][2]), `«dónde te quedaste» es la Aventura que dejaste a medias: ${JSON.stringify(movidas[2])}`);
   await cambiaLaPartida(pagina, 'c.tienda.caja=0;');
   await va(pagina, 'index.html');
   const enCamino = await pagina.evaluate(() => { const tarjeta = document.querySelector('#hoy .hoy-tarjeta'); return [tarjeta.getAttribute('href'), tarjeta.querySelector('em').textContent, tarjeta.querySelector('small').textContent]; });
   revisa(enCamino[0] === 'expediciones.html' && enCamino[1] === 'En camino' && /Vuelve de Aldea Aurora en (2 h|1 h \d+ min)/.test(enCamino[2]), `sin nada en las manos, dice quién viene en camino y cuánto falta: ${JSON.stringify(enCamino)}`);
   await pagina.tap('#hoy .hoy-tarjeta[data-que="sigue"]');
-  await pagina.waitForURL(/aventura-aurora\.html/);
+  await pagina.waitForURL(/aventura\.html\?hoja=aurora/);
   revisa(true, 'la tarjeta lleva a su página');
 
   // Ajustes, donde el aparato no puede avisar
   await va(pagina, 'ajustes.html');
-  const recuadro = await pagina.evaluate(() => { const suyo = document.querySelector('fieldset#avisos-de-hoy'); return suyo && { dice: suyo.textContent, boton: !!suyo.querySelector('button'), instalar: !!suyo.querySelector('a[href="instalar.html"]') }; });
+  const recuadro = await pagina.evaluate(() => { const suyo = document.querySelector('fieldset#avisos-de-hoy'); return suyo && { dice: suyo.textContent, boton: !!suyo.querySelector('button'), instalar: !!suyo.querySelector('a[href="ajustes.html?hoja=instalar"]') }; });
   revisa(recuadro && !recuadro.boton && recuadro.instalar && /solo funciona en la app instalada en un celular Android/.test(recuadro.dice), `Ajustes dice la verdad: los avisos solo existen en la app instalada en Android: ${JSON.stringify(recuadro)}`);
   revisa(errores.length === 0, 'portada con cuenta sin errores: ' + errores.join(' | '));
   await cierra();
@@ -490,7 +489,7 @@ async function revisaLaMudanza(navegador) {
   revisa(!(await pagina.$('aside.mudanza')) && (await laGuia(pagina)).guia.oculta === 1, 'la × la guarda para después');
   await va(pagina, 'criatura.html', { conAvisos: true });
   revisa(!(await pagina.$('aside.mudanza')), 'guardada, no vuelve a salir en las páginas');
-  await va(pagina, 'misiones.html', { conAvisos: true });
+  await va(pagina, 'diarias.html?hoja=misiones', { conAvisos: true });
   const recuadro = await pagina.evaluate(() => { const boton = document.querySelector('#guia236'); return boton && [boton.textContent.trim(), boton.closest('.caja').querySelector('h2').textContent.trim()]; });
   revisa(recuadro && recuadro[0] === 'Seguir con la mudanza' && /La mudanza de tu Mitpet$/.test(recuadro[1]), `Misiones del día la ofrece otra vez: ${JSON.stringify(recuadro)}`);
   await Promise.all([pagina.waitForNavigation(), pagina.tap('#guia236')]);
@@ -534,7 +533,7 @@ async function revisaLaMudanza(navegador) {
   // el final: el regalo es una mochila para la maleta de expedición
   const alFinal = await abreConCuenta(navegador, CELULAR, RECIEN_LLEGADA + 'c.stats.comidas=1;c.stats.games=1;c.clasico.visTie={isla:1};c.clasico.m236.ruedasTot=1;c.clasico.m236.misTot=1;c.owned=c.owned.filter(function(o){return o!=="e24_hoja_menta"});', { ini: 1, p: 5 });
   const alEmpezar = await laGuia(alFinal.pagina);
-  await va(alFinal.pagina, 'misiones.html', { conAvisos: true });
+  await va(alFinal.pagina, 'diarias.html?hoja=misiones', { conAvisos: true });
   const final = await laMudanza(alFinal.pagina), alTerminar = await laGuia(alFinal.pagina);
   revisa(final && final.clase === 'mud-escena mud-final' && /terminada$/.test(final.encabezado) && /ya vive en Mitopía/.test(final.titulo), `al cumplir el sexto paso sale el final de la mudanza: ${JSON.stringify(final)}`);
   revisa(alTerminar.guia.fin === 1 && alTerminar.guia.mud === 1 && alTerminar.guia.regalo === 'mochila' && alTerminar.mochila, `queda anotada y llega la mochila ${MOCHILA_DE_REGALO}: ${JSON.stringify(alTerminar)}`);
@@ -617,7 +616,7 @@ async function revisaElInstante(navegador) {
   await va(pagina, 'criatura.html');
   revisa(await marcoGuardado(pagina), 'con la página quieta, el marco (barra del jugador, retratos, barra de abajo) queda guardado para la siguiente');
   const guardado = await pagina.evaluate(() => { const marco = JSON.parse(sessionStorage.getItem('mitopia_marco')); return { de: marco.de === localStorage.getItem('mitopia_sesion'), partes: Object.keys(marco.partes), barra: !!marco.barra && marco.barra.noVa, pesa: sessionStorage.getItem('mitopia_marco').length }; });
-  revisa(guardado.de && guardado.partes.includes('#jugador') && iguales(guardado.barra, { direccion: 'juego-', tipo: 'entrar' }), `el marco guardado dice de quién es y dónde no va la barra: ${JSON.stringify(guardado)}`);
+  revisa(guardado.de && guardado.partes.includes('#jugador') && iguales(guardado.barra, ['juego', 'entrar']), `el marco guardado dice de quién es y dónde no va la barra: ${JSON.stringify(guardado)}`);
   revisa(guardado.pesa < 400e3, `y pesa poco (${Math.round(guardado.pesa / 1024)} KB)`);
 
   // el dedo toca el enlace: la página siguiente se pide antes de soltarlo

@@ -6,9 +6,9 @@
     originalidad (herramientas/originalidad, paso «revisa»), que cada dibujo diga de dónde salió y esté comparado. Si alguno
     encuentra algo, la versión no se cierra y no se escribe nada.
  1. Noticia de la versión (recursos/noticia.html) en noticias.html y en la portada, que conserva las más nuevas. Desde la
-    v27.5, además, El Heraldo queda ordenado (pasos/heraldo.py): la noticia entra a la página de su mes y a novedades.html.
+    v27.5, además, El Heraldo queda ordenado (pasos/heraldo.py): la noticia entra a la página de su mes y a «Qué hay de nuevo».
     Al Gran Árbol le sale un anillo y se abre un tema nuevo (pasos/anillos.py). El Mapa del sitio se vuelve a armar
-    (pasos/mapa_del_sitio.py), con la página del mes si es nueva.
+    (pasos/mapa_del_sitio.py), con la página del mes si es nueva, y el buscador queda con las páginas de hoy (pasos/buscador.py).
  2. El portal: se arma otra vez desde herramientas/portal/src, con la versión nueva en el pie y, si hay dibujos nuevos con
     los que se hacen los retratos, otra clave para los que cada navegador tiene guardados: los viejos ya no valen.
  3. sw.js: huella de cada archivo del manifiesto sin conexión, los archivos nuevos que entran a él
@@ -28,7 +28,7 @@ import sys
 
 from comun import catalogo, datos, parches, portal
 from comun.sitio import Sitio
-from pasos import anillos, heraldo, mapa_del_sitio
+from pasos import anillos, buscador, heraldo, mapa_del_sitio
 
 _HERRAMIENTAS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # Cada uno es una orden que recibe la noticia por la entrada estándar y termina mal si encuentra algo. Van en su propio
@@ -141,14 +141,15 @@ def cierra(sitio: Sitio, de_la_version: dict, noticia: str, retratos_nuevos: boo
     sitio.cambia('noticias.html', lambda html: pon_la_noticia(html, noticia))
     sitio.cambia('index.html', lambda html: pon_la_noticia(html, noticia, de_la_version['noticias_en_la_portada']))
     al_manifiesto = list(de_la_version['al_manifiesto'])
-    if sitio.existe(heraldo.NOVEDADES):
+    if heraldo.lo_tiene(sitio):
         heraldo.al_dia(sitio)
         al_manifiesto += heraldo.AL_MANIFIESTO
-    if sitio.existe(anillos.PAGINA):
+    if sitio.existe(anillos.ANILLOS):
         print(anillos.dilo(anillos.al_dia(sitio)))
         al_manifiesto += anillos.AL_MANIFIESTO
     if sitio.existe(mapa_del_sitio.PAGINA):
         mapa_del_sitio.al_dia(sitio)
+        buscador.al_dia(sitio)
     # Una versión puede traer objetos o páginas nuevas: quien ya usó el buscador tiene que bajar el catálogo de hoy.
     sitio.cambia(sitio.unico('datos.[0-9a-f]*.js'), lambda guion: catalogo.con_la_clave_de_la_copia(guion, del_sitio))
     portal.pon_la_version(del_sitio, retratos_nuevos)

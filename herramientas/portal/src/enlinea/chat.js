@@ -20,7 +20,7 @@ export function chatDelClub(box, ctx) {
   let vivo = true;
   let espera = null;
   const ids = {};
-  box.innerHTML = `<h3>${signo('nube')} Chat del club</h3><div class="chat-reglas"><b>Antes de escribir:</b> sé amable. No compartas tu nombre completo, teléfono, dirección, escuela, redes ni contraseñas, y no quedes de verte en persona. Si algo te incomoda, repórtalo y cuéntale a un adulto. <a href="reglamento.html">Leer el Reglamento</a></div><ol class="chat-lista" aria-live="polite" aria-label="Mensajes del club"><li class="chat-vacio">Cargando mensajes…</li></ol><form class="chat-form"><label class="vh" for="chat241-t">Tu mensaje</label><input id="chat241-t" name="t" maxlength="200" autocomplete="off" placeholder="Escribe algo amable…"><span class="chat-cuenta" aria-hidden="true">0/200</span><button class="btn verde-b">Enviar</button></form><p class="chat-msg" role="status"></p>`;
+  box.innerHTML = `<h3>${signo('nube')} Chat del club</h3><div class="chat-reglas"><b>Antes de escribir:</b> sé amable. No compartas tu nombre completo, teléfono, dirección, escuela, redes ni contraseñas, y no quedes de verte en persona. Si algo te incomoda, repórtalo y cuéntale a un adulto. <a href="ayuda.html?hoja=reglamento">Leer el Reglamento</a></div><ol class="chat-lista" aria-live="polite" aria-label="Mensajes del club"><li class="chat-vacio">Cargando mensajes…</li></ol><form class="chat-form"><label class="vh" for="chat241-t">Tu mensaje</label><input id="chat241-t" name="t" maxlength="200" autocomplete="off" placeholder="Escribe algo amable…"><span class="chat-cuenta" aria-hidden="true">0/200</span><button class="btn verde-b">Enviar</button></form><p class="chat-msg" role="status"></p>`;
   const chatLista = busca('.chat-lista', box);
   const chatForm = busca('.chat-form', box);
   const elemento = chatForm.elements.t;
@@ -37,6 +37,7 @@ export function chatDelClub(box, ctx) {
     [chatForm],
     'Por ahora nadie puede escribir, pero puedes leer y seguir jugando.',
   );
+  laNube().respeta('clubes', chatForm, [chatForm], 'El tuyo sigue aquí, y puedes leer lo que platicaron.');
   function pinta(lista) {
     let chatVacio = busca('.chat-vacio', chatLista);
     lista.forEach(uno => {
@@ -78,7 +79,7 @@ export function chatDelClub(box, ctx) {
       .then(respuesta => {
         if (!respuesta.ok) {
           vivo = false;
-          box.innerHTML = `<h3>${signo('nube')} Chat del club</h3><p class="nota">${respuesta.motivo === 'familiar' ? 'El chat de los clubes está apagado por la cuenta familiar. Un adulto lo puede prender en <a href="familia.html">Cuenta familiar</a>.' : 'Únete a un club para platicar con tu barrio.'}</p>`;
+          box.innerHTML = `<h3>${signo('nube')} Chat del club</h3><p class="nota">${respuesta.motivo === 'familiar' ? 'El chat de los clubes está apagado por la cuenta familiar. Un adulto lo puede prender en <a href="ajustes.html?hoja=familia">Cuenta familiar</a>.' : 'Únete a un club para platicar con tu barrio.'}</p>`;
           return;
         }
         if (respuesta.pausa) {

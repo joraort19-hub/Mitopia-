@@ -5,6 +5,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://ntzaoynxuwxyavcnwwal.supabase.co; style-src 'self' 'unsafe-inline'; script-src 'self' 'inline-speculation-rules'; font-src 'self' data:; frame-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co http://127.0.0.1:* http://localhost:*; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="same-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ajustes · Mitopía</title>
+<meta name="hoja" content="ajustes" data-titulo="Ajustes" data-cuerpo="tema-isla tema-emb-estrella" data-pagina="ajustes">
+<meta name="hoja" content="familia" data-titulo="Cuenta familiar" data-cuerpo="tema-isla tema-emb-estrella" data-pagina="familia">
+<meta name="hoja" content="instalar" data-titulo="Instalar Mitopía" data-cuerpo="tema-isla tema-emb-estrella" data-pagina="instalar">
 <meta name="description" content="Sonido, letra, copias de tu partida y sesión">
 <meta name="theme-color" content="#3c4ac3">
 <meta property="og:title" content="Ajustes · Mitopía"><meta property="og:description" content="Sonido, letra, copias de tu partida y sesión"><meta property="og:image" content="compartir.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
@@ -23,11 +26,26 @@
 <div class="jugador" id="jugador"></div>
 <aside id="lateral" aria-label="Accesos y tu Mitpet"></aside>
 <main id="contenido" tabindex="-1">
+<template data-hoja="ajustes">
 <div id="aviso-general" class="aviso" hidden></div>
 <div id="aviso" class="aviso" role="status" hidden></div>
-<nav class="migas" aria-label="Dónde estás"><a href="index.html">Inicio</a><i></i><span aria-current="page">Ajustes</span></nav><div class="titulo-pag"><a class="volver" href="index.html" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>Ajustes</h1><p>Sonido, letra, copias de tu partida y sesión</p></div><span></span></div><nav class="ir-a" aria-label="Ir a"><span>IR A:</span><a href="ajustes.html" aria-current="page">Ajustes</a><a href="familia.html">Cuenta familiar</a><a href="instalar.html">Instalar Mitopía</a><a href="ayuda.html">Ayuda</a><a href="sitio.html">Mapa del sitio</a></nav>
+<nav class="migas" aria-label="Dónde estás"><a href="index.html">Inicio</a><i></i><span aria-current="page">Ajustes</span></nav><div class="titulo-pag"><a class="volver" href="index.html" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>Ajustes</h1><p>Sonido, letra, copias de tu partida y sesión</p></div><span></span></div><nav class="ir-a hojas" aria-label="Ajustes"><span>AQUÍ:</span><a href="ajustes.html" aria-current="page">Ajustes</a><a href="ajustes.html?hoja=familia">Cuenta familiar</a><a href="ajustes.html?hoja=instalar">Instalar</a></nav>
 <div class="caja" id="tema-portal"><h2><i class="ic ic-pincel" aria-hidden="true"></i> Tema del portal</h2><div class="in" id="pieles-dyn"></div></div><div id="ajustes-dyn"></div><!--borrar-cuenta--><div class="caja" id="borrar-cuenta"><h2>Borrar mi cuenta</h2><div class="in"><p>Puedes irte cuando quieras. Tu cuenta se borra en ese momento y <b>no se puede deshacer</b>.</p><div class="dos"><div><h3>Se borra</h3><ul><li>Tu perfil, tus Mitpets y tu partida, con sus copias.</li><li>Tus mensajes, regalos, trueques, retos y récords.</li><li>Tu lugar en el club.</li></ul></div><div><h3>Se queda</h3><ul><li>Los reportes que mandaste, sin tu nombre.</li><li>Las partidas que descargaste en archivos.</li><li>La copia que haya en otro dispositivo donde abriste tu cuenta: bórrala también desde ahí.</li></ul></div></div></div></div><!--/borrar-cuenta-->
+</template>
+<template data-hoja="familia">
+<div id="aviso-general" class="aviso" hidden></div>
+<div id="aviso" class="aviso" role="status" hidden></div>
+<nav class="migas" aria-label="Dónde estás"><a href="index.html">Inicio</a><i></i><a href="ajustes.html">Ajustes</a><i></i><span aria-current="page">Cuenta familiar</span></nav><div class="titulo-pag"><a class="volver" href="ajustes.html" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>Cuenta familiar</h1><p>Un adulto decide, con un PIN, qué se puede hacer en línea</p></div><span></span></div><nav class="ir-a hojas" aria-label="Ajustes"><span>AQUÍ:</span><a href="ajustes.html">Ajustes</a><a href="ajustes.html?hoja=familia" aria-current="page">Cuenta familiar</a><a href="ajustes.html?hoja=instalar">Instalar</a></nav>
+<div id="familia-dyn"><div data-espera></div></div>
+</template>
+<template data-hoja="instalar">
+<div id="aviso-general" class="aviso" hidden></div>
+<div id="aviso" class="aviso" role="status" hidden></div>
+<nav class="migas" aria-label="Dónde estás"><a href="index.html">Inicio</a><i></i><a href="ajustes.html">Ajustes</a><i></i><span aria-current="page">Instalar Mitopía</span></nav><div class="titulo-pag"><a class="volver" href="ajustes.html" aria-label="Volver"><i class="ic ic-volver" aria-hidden="true"></i></a><div><h1>Instalar Mitopía</h1><p>Mitopía como app en tu celular, con su código QR</p></div><span></span></div><nav class="ir-a hojas" aria-label="Ajustes"><span>AQUÍ:</span><a href="ajustes.html">Ajustes</a><a href="ajustes.html?hoja=familia">Cuenta familiar</a><a href="ajustes.html?hoja=instalar" aria-current="page">Instalar</a></nav>
+<div id="instalar-dyn"><div data-espera></div></div>
+</template>
 </main>
+<script src="hojas.js"></script>
 <footer id="pie"></footer>
 </div>
 <script src="marco.71c11f13.js"></script>

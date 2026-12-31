@@ -174,7 +174,7 @@ function loQueDejaAbierto(comun) {
 
 function loQueFalta({ mio, hoy }) {
   const sigue = elQueSigue({ mio, hoy });
-  if (!sigue) return '<p><a href="estadio.html">El undécimo asiento</a> ya tiene dueño. Rulito cerró el cuaderno, lo volvió a abrir y le puso páginas nuevas.</p>';
+  if (!sigue) return '<p><a href="copa.html?hoja=estadio">El undécimo asiento</a> ya tiene dueño. Rulito cerró el cuaderno, lo volvió a abrir y le puso páginas nuevas.</p>';
   if (comoVa(mio, LOS_CAPITULOS, ABRE, sigue.id, hoy) !== 'lejos') return '';
   const faltan = diasEntre(hoy, ABRE[sigue.id]);
   return `<p><b>${sigue.titulo}.</b> ${sigue.gancho}</p><p>Este capítulo abre ${cuando(ABRE[sigue.id], hoy)}${faltan > 1 ? ', o antes, si al árbol le sale otro anillo' : ''}.</p>`;

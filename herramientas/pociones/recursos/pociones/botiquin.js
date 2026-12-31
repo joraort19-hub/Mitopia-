@@ -1,4 +1,4 @@
-// Mitopía · pociones: tu Botiquín (página botiquin.html).
+// Mitopía · pociones: tu Botiquín (página pociones.html?hoja=botiquin).
 //
 // Arriba, las pociones que están haciendo efecto y cuánto les queda; abajo, las dosis listas. Para usar una se elige, paso a
 // paso, lo que haga falta (a qué Mitpet, en qué tierra, qué misión…). Si ya hay otra de su clase, pregunta antes de cambiarla.

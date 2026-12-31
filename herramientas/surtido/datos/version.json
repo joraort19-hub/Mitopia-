@@ -1,5 +1,10 @@
 {
  "version": "27.2",
  "noticias_en_la_portada": 3,
- "al_manifiesto": ["farmacia.html", "codice.html", "codice.js", "codice.datos.js", "codice.css", "mudada.js"]
+ "al_manifiesto": [
+  "codice.html",
+  "codice.js",
+  "codice.datos.js",
+  "codice.css"
+ ]
 }

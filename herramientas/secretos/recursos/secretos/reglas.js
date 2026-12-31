@@ -41,7 +41,7 @@ export function guardadoDe(partida) {
   const guardado = esTabla(partida.clasico.secretos) ? partida.clasico.secretos : {}, mio = { ...guardado };
   for (const parte of ['hallados', 'vistas', 'pistas', 'tesoros', 'gestos']) if (!esTabla(mio[parte])) mio[parte] = {};
   for (const parte of ['hallados', 'vistas', 'pistas']) mio[parte] = conClavesDeHoy(mio[parte]);
-  delete mio.pared;      // cuáles colgaban en el Cuarto, que se retiró en la v28.3; los recuerdos siguen en el álbum
+  delete mio.pared;      // cuáles colgaban en el Cuarto, que se retiró en la v28.3; los recuerdos siguen en el libro
   return mio;
 }
 
@@ -98,7 +98,7 @@ export function curiosidadesVistas(mio, clave) {
 }
 
 /**
- * Anota un secreto encontrado y da todo lo que toca, una sola vez: el recuerdo (queda en el álbum), la comida, los
+ * Anota un secreto encontrado y da todo lo que toca, una sola vez: el recuerdo (queda en el libro), la comida, los
  * Mitopuntos y, si con él se completa la tierra, su tesoro; y si con ella se completan las nueve, el final de todo.
  * `mio` es lo guardado (de `guardadoDe`). Devuelve { nuevo, tierraCompleta, todo, avisos }: los avisos son los de subir de nivel.
  */
