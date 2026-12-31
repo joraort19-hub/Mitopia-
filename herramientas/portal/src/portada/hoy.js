@@ -259,6 +259,9 @@ export function hoyTarjetas(partida, ahora) {
   };
 }
 
+/* El dibujo que acompaña al saludo en los temas que traen los suyos (herramientas/ilustrador), por ánimo. */
+const ANIMO_QUE_SE_VE = { happy: 'jugar', eat: 'comida', sleep: 'zzz', sad: 'triste' };
+
 /* Cómo saluda tu Mitpet según su ánimo: { titulo, dice, boton, pagina }. `falta` es lo que le hace falta, en palabras. */
 export function hoySaludo(nombre, animo, falta, deViaje) {
   if (deViaje) {
@@ -380,7 +383,8 @@ export function hoyEnMitopia() {
       quejas(criatura).map(necesidad => necesidad[1]),
       viaje ? `${hoyDe(nombreDeLaTierra(viaje.tierra))} en ${hoyFalta(viaje.vuelve - ahora)}` : '',
     );
-    return `<div class="hoy-escena"><a class="hoy-mitpet${viaje ? ' de-viaje' : ''}" href="criatura.html" aria-label="Ver a ${escapa(criatura.name)}">${imagenDe('activa', RETRATO, `Retrato de ${criatura.name}`, ' fetchpriority="high"')}</a><div class="hoy-dice"><h2 id="hoy-titulo">${escapa(saludo.titulo)}</h2><p>${escapa(saludo.dice)}</p><a class="btn chico verde-b" href="${saludo.pagina}">${escapa(saludo.boton)}</a></div></div>`;
+    const seVe = viaje ? '' : ANIMO_QUE_SE_VE[expresion(criatura)];
+    return `<div class="hoy-escena"><a class="hoy-mitpet${viaje ? ' de-viaje' : ''}" href="criatura.html" aria-label="Ver a ${escapa(criatura.name)}">${imagenDe('activa', RETRATO, `Retrato de ${criatura.name}`, ' fetchpriority="high"')}</a><div class="hoy-dice"><h2 id="hoy-titulo">${escapa(saludo.titulo)}</h2><p${seVe ? ` data-animo="${seVe}"` : ''}>${escapa(saludo.dice)}</p><a class="btn chico verde-b" href="${saludo.pagina}">${escapa(saludo.boton)}</a></div></div>`;
   }
 
   /* Los botones de sonido de la portada, que van sueltos arriba de la página, pasan al encabezado del recuadro:

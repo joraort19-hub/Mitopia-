@@ -22,7 +22,7 @@ window.MITOPIA_ESTADO = (function () {
   var ESTADOS = {
     espera: {
       titulo: "Un momento…", texto: "Ya casi está.", siTarda: "Está tardando más de lo normal.",
-      dibujo: "Un Mitpet con cuernitos corre tras una brújula dorada", salidas: [REINTENTAR, AL_MAPA]
+      dibujo: "Un reloj de arena dorado con estrellas que dan vueltas", salidas: [REINTENTAR, AL_MAPA]
     },
     falla: {
       titulo: "Algo se atoró aquí", texto: "Vuelve a intentarlo. Lo que ya tenías guardado sigue en su lugar.",
@@ -30,7 +30,7 @@ window.MITOPIA_ESTADO = (function () {
     },
     "sin-senal": {
       titulo: "Se fue la señal", texto: "Revisa tu conexión a internet y vuelve a intentarlo. Lo que ya tenías guardado sigue en su lugar.",
-      dibujo: "Un Mitpet con alas, sentado en una nube, sostiene un cable desconectado", salidas: [REINTENTAR, AL_MAPA]
+      dibujo: "Un farol dormido entre cojines, con el cable desconectado", salidas: [REINTENTAR, AL_MAPA]
     },
     cuenta: {
       titulo: "Aquí hace falta tu cuenta", texto: "Entra con tu nombre y contraseña y vuelves a este mismo lugar.",

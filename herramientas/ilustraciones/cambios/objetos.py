@@ -1,12 +1,12 @@
 """Los objetos de las tierras: las 61 fichas n25 que JROV ya ilustró, sus quince instrumentos y dos tesoros más.
 
 ``datos/objetos.json`` dice, por objeto, qué dibujo es el suyo, cómo se llama, de qué tierra viene, qué tan raro es y por
-qué existe; el precio sale de la rareza. «redibujadas» son piezas que ya estaban y estrenan dibujo.
+qué existe; el precio sale de la rareza. «redibujadas» son piezas que ya estaban y estrenan dibujo; «redibujados», accesorios.
 
 Con eso este paso deja:
 
  1. Los dibujos en ``img/objetos/arte/``, el resplandor de cada pieza en ``img/objetos/fx/`` y el icono de cada accesorio
-    en la hoja 3 de su ranura (``accesorios-<ranura>-3.webp``): las hojas que ya había no se tocan.
+    en la hoja 3 de su ranura (``accesorios-<ranura>-3.webp``). De las hojas que ya había solo cambia la celda de lo redibujado.
  2. Los accesorios en las tres copias del catálogo: ``catalogo``, ``datos-obj`` y ``obj-<ranura>``.
  3. La historia de cada objeto se queda en ``datos/objetos.json``: de ahí la toma ``../viajeros`` (paso «historias»).
 
@@ -22,7 +22,7 @@ from PIL import Image
 from comun import catalogo, coleccion, imagenes, parches, portal
 from comun.resplandor import CALIDAD_DEL_DIBUJO, CALIDAD_DEL_HALO, LADO, resplandor
 from comun.sitio import Sitio
-from pasos.accesorios import LADO_DEL_DIBUJO
+from pasos.accesorios import CALIDAD, LADO_DEL_DIBUJO, catalogo as donde_esta, icono, pon_el_icono
 
 from cambios import dato, recurso
 
@@ -65,6 +65,20 @@ def exporta(sitio: Sitio, carpeta_arte: str, piezas: dict, accesorios: dict, por
         return dict(pieza.result() for pieza in de_piezas)
 
 
+def redibuja(sitio: Sitio, carpeta_arte: str, accesorios: dict, solo: list[str] | None) -> None:
+    """Los accesorios que ya estaban y estrenan dibujo: el suyo en grande y su celda en la hoja de iconos donde ya vivían."""
+    lugares, hojas = donde_esta(sitio), {}
+    for id_ in (id_ for id_ in accesorios if solo is None or id_ in solo):
+        exporta_un_accesorio(sitio.raiz, carpeta_arte, id_, accesorios[id_])
+        lugar = lugares[id_]
+        hojas.setdefault(coleccion.HOJA_DE_ICONOS % (lugar['ranura'], lugar['hoja']), {})[id_] = (lugar['columna'], lugar['fila'])
+    for archivo, suyos in hojas.items():
+        hoja = imagenes.abre(sitio.ruta(archivo), 'RGBA')
+        cambios = [pon_el_icono(hoja, *celda, icono(imagenes.abre(sitio.ruta(coleccion.ARTE % id_), 'RGBA'))) for id_, celda in suyos.items()]
+        if any(cambios):
+            imagenes.guarda_webp(hoja, sitio.ruta(archivo), CALIDAD)
+
+
 # ---- las tablas
 
 def ejecuta(opciones) -> None:
@@ -76,6 +90,7 @@ def ejecuta(opciones) -> None:
 
     if opciones.arte:
         cajas = exporta(sitio, opciones.arte, piezas | objetos['redibujadas'], accesorios, por_ranura, opciones.solo)
+        redibuja(sitio, opciones.arte, objetos['redibujados'], opciones.solo)
         portal.cambia_los_datos('resplandores', lambda tabla: tabla.update(cajas))
     portal.cambia_los_datos('dibujo-propio', lambda tabla: tabla.update(dict.fromkeys(accesorios, 1)))
 

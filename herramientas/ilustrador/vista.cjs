@@ -7,13 +7,10 @@ const { abreNavegador, abrePagina, apartaLosAvisos, cuentaDePrueba, enElDia } = 
 
 const ANCHO = 1420, ALTO = 799;
 const UN_DIA_CUALQUIERA = '2027-02-14T12:00:00';      /* sin fiestas ni adornos de temporada en la página */
-/* Lo que cabe en una miniatura: la barra, el estandarte, el menú, el Mitpet y el mapa. */
+/* Lo que cabe en una miniatura: el estandarte, lo que se tiene, el menú, el Mitpet y el mapa. */
 const EN_MINIATURA = `
- #sitio{grid-template-areas:"barra barra" "est est" "lat main"!important}
- #jugador,#pie,.tira,.elige-piel,#contenido>:not(.mapa){display:none!important}
- #contenido{padding:14px!important;margin-top:4px!important}
- .estandarte{margin:8px 200px 0!important}
- #lateral .pl-botones{gap:2px!important}
+ .tira,.busca,.elige-piel,.copa-tira,#contenido>:not(.mapa){display:none!important}
+ #contenido{padding:14px!important}
  #comp,.nube-pildora,.nube238{display:none!important}`;
 
 async function retrata(navegador, tema, carpeta) {

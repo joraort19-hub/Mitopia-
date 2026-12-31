@@ -155,7 +155,8 @@
   "n303_el_puente_del_sauce": {"nombre": "El puente del sauce", "precio": 10000, "rareza": "Raro", "tierra": "draco"},
   "n303_el_barco_y_la_luz": {"nombre": "El barco y la luz", "precio": 15000, "rareza": "Muy raro", "tierra": "coralina"},
   "n303_el_arbol_de_las_hojas_de_oro": {"nombre": "El árbol de las hojas de oro", "precio": 24500, "rareza": "Súper raro", "tierra": "isla"},
-  "n304_cuatro_estrellas_fugaces": {"nombre": "Cuatro estrellas fugaces", "precio": 200000, "rareza": "Ultra raro", "tierra": "oasis"}
+  "n304_cuatro_estrellas_fugaces": {"nombre": "Cuatro estrellas fugaces", "precio": 200000, "rareza": "Ultra raro", "tierra": "oasis"},
+  "n340_frasco_del_astrolabio": {"nombre": "Frasco estelar del astrolabio", "precio": 65000, "rareza": "Mágico", "tierra": "oasis"}
  },
  "instrumentos": {
   "n246_campana_de_resonancia_natural": {"nombre": "Campana de resonancia natural", "precio": 120000, "rareza": "Legendario", "tierra": "isla"},
@@ -203,7 +204,8 @@
   "n25_organillo_de_vapor": {"nombre": "Organillo de tubos de vapor", "precio": 65000, "rareza": "Mágico", "tierra": "caldera"},
   "n301_sonaja_de_semillas": {"nombre": "Sonaja de semillas", "precio": 10000, "rareza": "Raro", "tierra": "cempasuchil"},
   "n303_tambor_de_carnaval": {"nombre": "Tambor de carnaval", "precio": 65000, "rareza": "Mágico", "tierra": "heroes"},
-  "n304_copo_de_los_cascabeles": {"nombre": "Copo de los cascabeles", "precio": 24500, "rareza": "Súper raro", "tierra": "aurora"}
+  "n304_copo_de_los_cascabeles": {"nombre": "Copo de los cascabeles", "precio": 24500, "rareza": "Súper raro", "tierra": "aurora"},
+  "n340_gramofono_de_campana_dorada": {"nombre": "Gramófono de campana dorada", "precio": 40000, "rareza": "Mega raro", "tierra": "caldera"}
  },
  "defensas": {
   "n24_espantapajaros_de_paja_feliz": {"nombre": "Espantapájaros de paja feliz", "precio": 65000, "rareza": "Mágico", "tierra": "isla"},
@@ -399,7 +401,9 @@
   "n303_pastel_de_la_gran_merienda": {"nombre": "Pastel de la gran merienda", "precio": 40000, "rareza": "Mega raro", "tierra": "dulce"},
   "n303_papel_para_felicitar": {"nombre": "Papel para felicitar", "precio": 6500, "rareza": "Poco común", "tierra": "dulce"},
   "n303_puesto_de_costura": {"nombre": "Puesto de costura", "precio": 65000, "rareza": "Mágico", "tierra": "isla"},
-  "n303_corazon_alfiletero": {"nombre": "Corazón alfiletero", "precio": 10000, "rareza": "Raro", "tierra": "isla"}
+  "n303_corazon_alfiletero": {"nombre": "Corazón alfiletero", "precio": 10000, "rareza": "Raro", "tierra": "isla"},
+  "n340_estampilla_de_la_estrella": {"nombre": "Estampilla de la estrella risueña", "precio": 10000, "rareza": "Raro", "tierra": "isla"},
+  "n340_mesa_de_raiz_viva": {"nombre": "Mesa de raíz viva", "precio": 40000, "rareza": "Mega raro", "tierra": "isla"}
  },
  "joyas": {
   "n24_fuente_de_agua_fluorescente": {"nombre": "Fuente de agua fluorescente", "precio": 200000, "rareza": "Ultra raro", "tierra": "aurora"},

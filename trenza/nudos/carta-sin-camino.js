@@ -63,6 +63,7 @@ export default {
   "e24_trebol_cielo": "Llevaba cartas río arriba, a pie, contando tréboles para no aburrirse.",
   "e24_huellita_menta": "El Mitpet que la llenó de huellas entregó once cartas ese día. Todas babeadas.",
   "n25_alfombra_mapa": "Tiene bordado el camino que hizo a pie Pipo Primero la primera semana.",
-  "cal190": "Guiaba de noche a las cartas que no conocían la calle."
+  "cal190": "Guiaba de noche a las cartas que no conocían la calle.",
+  "n340_estampilla_de_la_estrella": "La primera se la pusieron a la respuesta de la abuela. Desde entonces ninguna carta suya se ha perdido."
  }
 };

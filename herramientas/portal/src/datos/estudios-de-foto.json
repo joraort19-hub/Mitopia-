@@ -2,5 +2,12 @@
   ["estudio-madera", "Estudio de madera"],
   ["estudio-bosque", "Estudio del bosque"],
   ["estudio-nubes", "Estudio de nubes"],
-  ["estudio-dulce", "Estudio de pastel"]
+  ["estudio-dulce", "Estudio de pastel"],
+  ["cuartito-bosque", "Cuartito del bosque"],
+  ["cuartito-madera", "Cuartito de madera"],
+  ["cuartito-nubes", "Cuartito de nubes"],
+  ["cuartito-dulce", "Cuartito de caramelo"],
+  ["escenario-cine", "Escenario de cine"],
+  ["escenario-maquinitas", "Pista de las maquinitas"],
+  ["escenario-globos", "Día de campo en las nubes"]
 ]

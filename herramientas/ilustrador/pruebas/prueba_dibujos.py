@@ -87,10 +87,14 @@ class LosPasos(unittest.TestCase):
 
     def test_cada_dibujo_que_se_recorta_llega_a_algun_lado(self):
         with open(SITIO.ruta('herramientas/ilustraciones/datos/objetos.json'), encoding='utf-8') as archivo:
-            de_las_tiendas = {pieza['archivo'] + '.png' for pieza in json.load(archivo)['piezas'].values()}
+            objetos = json.load(archivo)
+        grupos = [objetos[grupo] for grupo in ('piezas', 'accesorios', 'redibujadas', 'redibujados')]
+        with open(SITIO.ruta('herramientas/ilustraciones/datos/dibujos.json'), encoding='utf-8') as archivo:
+            grupos.append({donde: receta for donde, receta in json.load(archivo).items() if donde != '_'})
+        de_las_ilustraciones = {pieza['archivo'] + '.png' for grupo in grupos for pieza in grupo.values()}
         with open(SITIO.ruta('herramientas/pociones/datos/dibujos.json'), encoding='utf-8') as archivo:
             de_las_pociones = {receta['gala'] for receta in json.load(archivo).values() if 'gala' in receta}
-        self.assertFalse({*DE_JROV} - {receta['original'] for receta in DIBUJOS.values()} - de_las_tiendas - de_las_pociones)
+        self.assertFalse({*DE_JROV} - {receta['original'] for receta in DIBUJOS.values()} - de_las_ilustraciones - de_las_pociones)
 
     def test_los_objetos_de_las_tierras_tienen_quien_los_pinte_y_estan_en_el_catalogo(self):
         with open(SITIO.ruta('herramientas/ilustraciones/datos/objetos.json'), encoding='utf-8') as archivo:
@@ -101,7 +105,9 @@ class LosPasos(unittest.TestCase):
                 self.assertEqual(piezas[nombre.removeprefix('objeto-')]['archivo'], 'objetos/' + nombre.removeprefix('objeto-'))
 
     def test_se_sabe_de_donde_sale_cada_dibujo_de_jrov_que_se_usa(self):
-        usados = {clave for *_, cuales in pinta.DE_JROV.values() for clave in cuales}
+        with open(SITIO.ruta('herramientas/portal/src/datos/estudios-de-foto.json'), encoding='utf-8') as archivo:
+            del_modo_foto = {clave for clave, _ in json.load(archivo) if clave.startswith(('cuartito-', 'escenario-'))}
+        usados = {clave for *_, cuales in pinta.DE_JROV.values() for clave in cuales} | del_modo_foto
         self.assertEqual(usados, {*dato('personajes'), *dato('fichas'), *dato('tal-cual')} - {'_'})
 
     def test_del_original_salen_los_tamanos_del_sitio(self):

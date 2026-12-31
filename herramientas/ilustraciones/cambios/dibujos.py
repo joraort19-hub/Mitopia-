@@ -48,16 +48,18 @@ JUBILADOS_DE_EXTRAS = ('.casita .adviento', '.vitrina-s')
 PUESTOS = (('isla.html', 'puesto.html?en=puesto-isla', 'isla', 195), ('ciudad-oasis.html', 'puesto.html?en=oasis-bazar-del-oasis', 'oasis', 170),
            ('ciudad-dulce.html', 'puesto.html?en=puesto-dulce', 'dulce', 166), ('ciudad-aurora.html', 'puesto.html?en=puesto-aurora', 'aurora', 173),
            ('ciudad-coralina.html', 'puesto.html?en=puesto-coralina', 'coralina', 166), ('ciudad-draco.html', 'puesto.html?en=puesto-draco', 'draco', 179),
-           ('ciudad-heroes.html', 'puesto.html?en=puesto-heroes', 'heroes', 164))
+           ('ciudad-heroes.html', 'puesto.html?en=puesto-heroes', 'heroes', 164),
+           ('ciudad-caldera.html', 'puesto.html?en=caldera-taller-del-hojalatero', 'caldera', 173),
+           ('ciudad-cempasuchil.html', 'puesto.html?en=cempasuchil-tianguis-de-la-ofrenda', 'cempasuchil', 181))
 
 # La página perdida, con el dibujo nuevo: lo que decía de él y lo que dice ahora.
-PERDIDA = ('<img class="te-dibujo" src="img/estados/perdida.webp" width="240" height="180" alt="Nebulo busca en un mapa que se acaba antes de llegar">',
-           '<img class="te-dibujo" src="img/estados/perdida.webp" width="320" height="240" alt="Un Mitpet con un farol mira un poste lleno de flechas que apuntan a todos lados">')
+PERDIDA = ('<img class="te-dibujo" src="img/estados/perdida.webp" width="320" height="240" alt="Un Mitpet con un farol mira un poste lleno de flechas que apuntan a todos lados">',
+           '<img class="te-dibujo" src="img/estados/perdida.webp" width="320" height="240" alt="Una brújula despistada se rasca la cabeza entre pedazos de mapa que vuelan">')
 
 
 def configura(argumentos) -> None:
     argumentos.add_argument('--solo', nargs='+', metavar='<destino>',
-                            help='solo los de datos/dibujos.json que empiecen así, p. ej. img/mirador/ (por omisión, todo el paso)')
+                            help='solo los de datos/dibujos.json y los estudios enteros que empiecen así, p. ej. img/mirador/ (por omisión, todo el paso)')
 
 
 def _abre(carpeta_arte: str, archivo: str) -> Image.Image:
@@ -154,10 +156,13 @@ def exporta_el_marco(raiz: str, carpeta_arte: str, clave: str, marco: dict) -> N
 def dibuja_solo(sitio: Sitio, arte: str, comienzos: list[str]) -> int:
     """Escribe los dibujos cuyo destino empieza como se pide y devuelve cuántos son."""
     dibujos = {destino: ficha for destino, ficha in dato('dibujos').items() if destino.startswith(tuple(comienzos))}
+    enteros = [nombre for nombre in estudios.ENTEROS if ('img/foto/' + nombre).startswith(tuple(comienzos))]
     with ProcessPoolExecutor() as varios:
-        for hecho in [varios.submit(exporta_uno, sitio.raiz, arte, destino, ficha) for destino, ficha in dibujos.items()]:
+        hechos = [varios.submit(exporta_uno, sitio.raiz, arte, destino, ficha) for destino, ficha in dibujos.items()]
+        hechos += [varios.submit(estudios.exporta_entero, sitio.raiz, arte, nombre) for nombre in enteros]
+        for hecho in hechos:
             hecho.result()
-    return len(dibujos)
+    return len(hechos)
 
 
 def dibuja(sitio: Sitio, arte: str) -> int:
@@ -169,6 +174,7 @@ def dibuja(sitio: Sitio, arte: str) -> int:
         hechos += [varios.submit(exporta_el_marco, sitio.raiz, arte, clave, marco) for clave, marco in marcos.items()]
         hechos += [varios.submit(parte, sitio.raiz, arte) for parte in (exporta_la_puerta, exporta_el_papel, pinata.exporta, barandal.exporta, farolito.exporta)]
         hechos += [varios.submit(estudios.exporta, sitio.raiz, arte, estilo) for estilo in estudios.ESTILOS]
+        hechos += [varios.submit(estudios.exporta_entero, sitio.raiz, arte, nombre) for nombre in estudios.ENTEROS]
         for hecho in hechos:
             hecho.result()
     return len(hechos)
@@ -182,7 +188,8 @@ def ejecuta(opciones) -> None:
     sitio.cambia(sitio.unico('extras.*.css'), lambda hoja: parches.pon_bloque(parches.sin_lineas(hoja, JUBILADOS_DE_EXTRAS), 'fiestas y foto', recurso('fiestas.css')))
     for pagina, direccion, dibujo, alto in PUESTOS:
         enlace = '<a class="btn verde-b" href="%s">' % direccion
-        imagen = '<img src="img/puestos/%s.webp" width="190" height="%d" alt="" decoding="async">' % (dibujo, alto)
-        sitio.cambia(pagina, lambda texto: parches.reemplaza(texto, enlace, enlace + imagen))
+        if enlace + '<img src="img/puestos/' not in sitio.lee(pagina):          # «peso» (../puertas-abiertas) lo cambia después por el chico
+            imagen = '<img src="img/puestos/%s.webp" width="190" height="%d" alt="" decoding="async">' % (dibujo, alto)
+            sitio.cambia(pagina, lambda texto: parches.reemplaza(texto, enlace, enlace + imagen))
     sitio.cambia('404.html', lambda texto: parches.reemplaza(texto, *PERDIDA))
     print('dibujos: estilos y páginas al día')

@@ -2,10 +2,13 @@
 
 Cada estilo endereza sus planos (``planos.py``) y arma una pared y un piso de 1600 × 800, la forma de la foto apaisada: el
 Mitpet se para a la mitad del piso.
+
+Los cuartitos y los escenarios (v34.0) salen enteros, sin tocarles nada. Como no son tan anchos como la foto, lo que falta a los
+lados se llena con ellos mismos: el cuartito, con sus colores fuera de foco; el escenario, con su orilla en espejo.
 """
 import os
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps, ImageStat
 
 from comun import imagenes
 from comun.sitio import Sitio
@@ -153,5 +156,53 @@ def dulce(carpeta_arte: str) -> Image.Image:
 ESTILOS = {'madera': madera, 'bosque': bosque, 'nubes': nubes, 'dulce': dulce}
 
 
+# ---- los que van enteros
+
+ENTEROS = ('cuartito-bosque', 'cuartito-madera', 'cuartito-nubes', 'cuartito-dulce', 'escenario-cine', 'escenario-maquinitas', 'escenario-globos')
+AIRE = 15                                             # lo que queda libre arriba y abajo de un cuartito
+CREMA_DE_LEJOS = (255, 250, 238, 255)
+FUERA_DE_FOCO, CON_CREMA = 70, .5                     # cuánto se desenfocan los colores de un cuartito y cuánta crema llevan
+EN_ESPEJO = 5                                         # lo que se suaviza la orilla de un escenario
+
+
+def _color_de(dibujo: Image.Image) -> tuple[int, ...]:
+    """El color que más se ve en lo pintado: con él se rellena lo transparente antes de desenfocar."""
+    chico = dibujo.resize((64, 64), Image.BOX)
+    return tuple(ImageStat.Stat(canal, chico.getchannel('A').point(lambda valor: 255 * (valor > 200))).median[0] for canal in chico.split()[:3]) + (255,)
+
+
+def _cuartito(dibujo: Image.Image) -> Image.Image:
+    dibujo = imagenes.sin_orilla_transparente(dibujo)
+    de_lejos = Image.new('RGBA', dibujo.size, _color_de(dibujo))
+    de_lejos.alpha_composite(dibujo)
+    de_lejos = ImageOps.fit(de_lejos, (ANCHO, ALTO), Image.BICUBIC).filter(ImageFilter.GaussianBlur(FUERA_DE_FOCO))
+    estudio = Image.blend(de_lejos, Image.new('RGBA', (ANCHO, ALTO), CREMA_DE_LEJOS), CON_CREMA)
+    chico = ImageOps.contain(dibujo, (ANCHO, ALTO - 2 * AIRE), Image.LANCZOS)
+    estudio.alpha_composite(chico, ((ANCHO - chico.width) // 2, (ALTO - chico.height) // 2))
+    return estudio
+
+
+def _escenario(escena: Image.Image) -> Image.Image:
+    escena = ImageOps.contain(escena.convert('RGB'), (ANCHO, ALTO), Image.LANCZOS)
+    izquierda = (ANCHO - escena.width) // 2
+    derecha = ANCHO - escena.width - izquierda
+    estudio = Image.new('RGB', (ANCHO, ALTO))
+    estudio.paste(escena, (izquierda, 0))
+    estudio.paste(ImageOps.mirror(escena.crop((0, 0, izquierda, ALTO))), (0, 0))
+    estudio.paste(ImageOps.mirror(escena.crop((escena.width - derecha, 0, escena.width, ALTO))), (ANCHO - derecha, 0))
+    suave = estudio.filter(ImageFilter.GaussianBlur(EN_ESPEJO))
+    suave.paste(escena, (izquierda, 0))
+    return suave
+
+
+def entero(carpeta_arte: str, nombre: str) -> Image.Image:
+    dibujo = imagenes.abre(os.path.join(carpeta_arte, 'originales', nombre + '.png'), 'RGBA')
+    return _cuartito(dibujo) if nombre.startswith('cuartito') else _escenario(dibujo)
+
+
 def exporta(raiz: str, carpeta_arte: str, estilo: str) -> None:
     imagenes.guarda_webp(ESTILOS[estilo](carpeta_arte).convert('RGB'), Sitio(raiz).ruta('img/foto/estudio-%s.webp' % estilo), CALIDAD)
+
+
+def exporta_entero(raiz: str, carpeta_arte: str, nombre: str) -> None:
+    imagenes.guarda_webp(entero(carpeta_arte, nombre).convert('RGB'), Sitio(raiz).ruta('img/foto/%s.webp' % nombre), CALIDAD)

@@ -474,6 +474,10 @@
     n304_copo_de_los_cascabeles: 'frio musica brilla',
     n304_alas_del_taller_de_vapor: 'vuela viento solo',
     n304_estadio_en_miniatura: 'juega fiesta recuerda',
+    n340_estampilla_de_la_estrella: 'carta cielo',
+    n340_mesa_de_raiz_viva: 'sirve planta recuerda',
+    n340_gramofono_de_campana_dorada: 'musica solo fiesta',
+    n340_frasco_del_astrolabio: 'cielo rumbo magia',
   };
 
   // Las demás piezas del catálogo se reconocen por cómo empieza su nombre. El orden importa: gana la primera que encaja.

@@ -64,6 +64,7 @@ export default {
   "e24_rayo_limon": "Se veía desde el fondo del túnel. Topacio la colgó en la entrada de su atajo.",
   "e24_rayo_chocolate": "Llevaba los letreros de «Atajo», el martillo y una galleta para el camino.",
   "cal669": "Marcaron el camino a la salida mientras los cuarzos no alumbraban.",
-  "cal654": "Se copiaron de la sombra que hizo la primera luz al volver."
+  "cal654": "Se copiaron de la sombra que hizo la primera luz al volver.",
+  "n340_gramofono_de_campana_dorada": "Tocó en las grutas para que se animaran los demás cuarzos. El último en cantar todavía le debe un vals."
  }
 };

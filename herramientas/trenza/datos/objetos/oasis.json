@@ -72,6 +72,7 @@
   "n25_caja_de_la_estrella_fugaz": ["engrane", "Es la caja. Busca el seguro: verás que alguien lo limó."],
   "n25_caravana_mecanica": ["engrane", "El astrónomo la hizo después, sin una sola tapa."],
   "n246_bonsai_de_cristal_estelar": ["chispa", "Tintinea cuando la estrella pasa por la ventana."],
-  "n304_amuleto_del_ojo_solar": ["chispa", "Vio entrar a Antifaz y parpadeó hacia otro lado."]
+  "n304_amuleto_del_ojo_solar": ["chispa", "Vio entrar a Antifaz y parpadeó hacia otro lado."],
+  "n340_frasco_del_astrolabio": ["engrane", "Es lo que el astrónomo construyó en lugar de otra caja. El corcho se quita con un suspiro."]
  }
 }

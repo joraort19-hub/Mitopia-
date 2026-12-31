@@ -2,10 +2,11 @@
  "isla": {"parche": "centro", "esquina": [37, 44], "aTresMedios": true, "deNoche": {"mapa": "isla-n", "pagina": "isla.html"}},
  "ciudad-aurora": {"parche": "aurora", "esquina": [0, 97]},
  "ciudad-coralina": {"parche": "coralina", "esquina": [0, 20]},
- "ciudad-caldera": {"parche": "caldera", "esquina": [152, 0]},
- "ciudad-draco": {"parche": "draco", "esquina": [340, 384]},
- "ciudad-heroes": {"parche": "heroes", "esquina": [466, 98]},
- "ciudad-cempasuchil": {"parche": "cempasuchil", "esquina": [155, 550]},
+ "ciudad-caldera": {"parche": "caldera", "esquina": [69, 0]},
+ "ciudad-draco": {"parche": "draco", "esquina": [21, 114]},
+ "ciudad-heroes": {"parche": "heroes", "esquina": [41, 42]},
+ "ciudad-oasis": {"parche": "oasis", "esquina": [977, 396]},
+ "ciudad-cempasuchil": {"parche": "cempasuchil", "esquina": [37, 242]},
  "ciudad-dulce": {"parche": "dulce", "esquina": [1238, 724]},
- "mapa-central": {"parche": "mundo", "esquina": [722, 85]}
+ "mapa-central": {"parche": "mundo", "esquina": [78, 85]}
 }
