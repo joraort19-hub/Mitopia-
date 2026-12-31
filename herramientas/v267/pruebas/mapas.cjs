@@ -26,7 +26,7 @@ const MAPAS = {
   coralina: { vivo: [202, 556, 254, 632], lejos: [490, 60, 560, 106], edificio: 'comedor.html?hoja=sopa&en=coralina-fonda-de-las-algas' },
   draco: { vivo: [452, 330, 486, 396], lejos: [220, 50, 345, 172], edificio: 'puesto.html?en=draco-forja-de-cristales' },
   dulce: { vivo: [400, 440, 470, 500], lejos: [555, 24, 680, 70], edificio: 'comedor.html?hoja=gelatina&en=dulce-museo-de-gelatina' },
-  heroes: { vivo: [185, 155, 240, 195], lejos: [250, 24, 300, 90], edificio: 'biblioteca.html?en=heroes-templo-de-las-musas' },
+  heroes: { vivo: [668, 183, 710, 225], lejos: [250, 24, 300, 90], edificio: 'biblioteca.html?en=heroes-templo-de-las-musas' },
   oasis: { vivo: [860, 430, 940, 490], lejos: [150, 20, 246, 90], edificio: 'puesto.html?en=oasis-bazar-del-oasis' },
 };
 const CENTRO = [240, 180, 720, 540];               // un trozo grande de la isla: ahí un pixel de desplazamiento casi no pesa

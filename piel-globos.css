@@ -88,7 +88,7 @@ html[data-piel=globos]{
  --t-reloj-ancho:94px;--t-reloj-alto:78px;--t-reloj-aire:0;--t-mitopuntos-ancho:128px;--t-mitopuntos-alto:77px;--t-mitopuntos-aire:0 0 4px;--t-placa:#5a3a22;--t-visitas-ancho:176px;--t-visitas-alto:111px;
  --t-nivel-parte:.11;--t-hoy-ancho:.833;--t-hoy-parte:calc(-6.7cqw/.833);--t-separa:20px;--t-animo-icono:inline-block;--t-visitas-aire:10px 0 0;
  --t-duermen:-.3;--t-avatar:58%;--t-retrato-aire:.25;--t-retrato-fondo:20%;--t-retrato-curva:46%;
- --t-ventana:#5a3a22;--t-alta:26px;--t-cuelga:46px;--t-pie-tira:60px;--t-celular-velo:linear-gradient(#fdf3e4bf,#f6dfc2cc);}
+ --t-ventana:#5a3a22;--t-alta:20px;--t-bajo-menu:4px;--t-cuelga:46px;--t-pie-tira:60px;--t-celular-velo:linear-gradient(#fdf3e4bf,#f6dfc2cc);}
 html.noche[data-piel=globos]{--t-enlace:#ffd0a6;--t-papel:#1e2846;--t-hoja:#283457;--t-suave:#32406a;--t-titulo:#ffe0c2;--t-acento:#ffb0a6}
 html.piezas:not(.contraste)[data-piel=globos] #lateral .pl-activa:not(.pl-vacia){margin-bottom:38px}
 html.piezas:not(.contraste)[data-piel=globos] #lateral .pl-activa:not(.pl-vacia) .pl-b{border:2px solid var(--t-orilla2)}
@@ -320,12 +320,18 @@ html.piezas:not(.contraste) .tu-dia .hecha .m236-ic{border:0;background:var(--z-
 html.piezas:not(.contraste) .tu-dia .hecha .m236-ic .ic{visibility:hidden}
 
 /* las tiras: una arriba del todo, la que cuelga del menú, la que separa el título, la de las ventanas y la orilla del pie */
-html.piezas:not(.contraste) .estandarte{padding-block:calc(var(--t-alta,0px) + 12px) var(--t-cuelga,12px);border-bottom:var(--t-orilla-de-puntos,0);background:var(--z-tira-alta,none) 0 0/auto var(--t-alta) repeat-x,var(--z-tira-cuelga,none) 0 100%/auto var(--t-cuelga) repeat-x}
+html.piezas:not(.contraste) .estandarte{padding-block:calc(var(--t-alta,6px) + 6px) var(--t-bajo-menu,12px);border-bottom:var(--t-orilla-de-puntos,0);background:var(--z-tira-alta,none) 0 0/auto var(--t-alta) repeat-x}
 html.piezas:not(.contraste) .titulo-pag:after{content:"";grid-column:1/-1;justify-self:center;width:min(420px,72%);height:var(--t-separa,0);margin-top:8px;background:var(--z-tira-separa,none) center/auto 100% repeat-x;mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000)}
 html.piezas:not(.contraste) .dlg-caja .dlg-cab{background:var(--z-tira-ventana,none) 0 0/auto 100% repeat-x var(--t-orilla);color:var(--t-ventana,var(--t-sobre-orilla))}
 html.piezas:not(.contraste):is([data-piel=maquinitas],[data-piel=globos]) #pie{margin-top:calc(var(--t-pie-tira) + 8px);border-top:0}
 html.piezas:not(.contraste):is([data-piel=maquinitas],[data-piel=globos]) #pie:before{content:"";position:absolute;inset:auto 0 100%;height:var(--t-pie-tira);margin:0 0 -1px;background:var(--z-tira-pie) 0 0/auto 100% repeat-x}
 html.piezas:not(.contraste):is([data-piel=maquinitas],[data-piel=globos]) .duermen{position:relative;translate:0 calc(var(--t-pie-tira)*var(--t-duermen))}
+
+/* la que cuelga del menú cae en el hueco que hay antes de la página: así la cabecera mide lo mismo que en los demás temas */
+@media (min-width:821px){
+ html.piezas:not(.contraste):is([data-piel=maquinitas],[data-piel=globos]) .estandarte{margin-bottom:32px}
+ html.piezas:not(.contraste):is([data-piel=maquinitas],[data-piel=globos]) .estandarte:after{content:"";position:absolute;z-index:-1;inset:calc(100% - 6px) 0 auto;height:var(--t-cuelga);background:var(--z-tira-cuelga) 0 0/auto 100% repeat-x;pointer-events:none}
+}
 
 /* celular */
 @media (max-width:820px){

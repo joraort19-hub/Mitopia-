@@ -17,7 +17,7 @@ html[data-piel=maquinitas]{
  --t-reloj-ancho:137px;--t-reloj-alto:54px;--t-reloj-aire:0 8px 0 40px;--t-mitopuntos-ancho:136px;--t-mitopuntos-alto:54px;--t-mitopuntos-aire:0 8px 0 40px;--t-placa:#d9f7ff;--t-visitas-ancho:196px;--t-visitas-alto:78px;
  --t-nivel-parte:.035;--t-hoy-ancho:.666;--t-hoy-parte:calc(-11.4cqw/.666);--t-hoy-antes:calc(8.4cqw/.666);--t-separa:20px;--t-visitas-aire:0 14px 0 54px;--t-visitas-zurdo:48px;
  --t-moneda:none;--t-avatar:60%;--t-animo:70px;--t-retrato-aire:.225;--t-retrato-fondo:18%;--t-retrato-curva:4px;
- --t-ventana:#d9f7ff;--t-alta:26px;--t-cuelga:46px;--t-pie-tira:48px;--t-celular-velo:linear-gradient(#35206ad9,#1f1045e6);}
+ --t-ventana:#d9f7ff;--t-alta:20px;--t-bajo-menu:4px;--t-cuelga:46px;--t-pie-tira:48px;--t-celular-velo:linear-gradient(#35206ad9,#1f1045e6);}
 html.noche[data-piel=maquinitas]{--t-enlace:#8fe9ff;--t-papel:#1c1238;--t-hoja:#271a4c;--t-suave:#33225f;--t-titulo:#ffb3ec;--t-acento:#6ff3ff}
 html.piezas:not(.contraste)[data-piel=maquinitas] .btn.azul:hover{--boton:var(--b-boton-ir-encendido);--letra:#0b2350;--sombra:none}
 html.piezas:not(.contraste)[data-piel=maquinitas] .btn:is(.rosa,.rojo):hover{--boton:var(--b-boton-mimar-encendido);--letra:#4a0638;--sombra:none}

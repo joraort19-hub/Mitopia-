@@ -31,7 +31,7 @@ const PERMITIDAS = [
   { donde: /puesto282-tierra/, porque: 'el mapa desenfocado es el fondo del puesto, que va encima y entero' },
   { donde: /fx244|capa247|img\.luz/, porque: 'son capas de un mismo dibujo: su brillo o su placa, y encima la pieza' },
   { donde: /img\.patio/, porque: 'la piñata cuelga delante del patio' },
-  { donde: /img\.cerrada/, porque: 'cada puerta lleva pintado su número' },
+  { donde: /img\.(cerrada|guardada)/, porque: 'cada puerta lleva pintado su número' },
   { donde: /pj282\.maceta282/, porque: 'las macetas se acomodan en hileras y la de adelante roza a la de atrás' },
   { donde: /av-tierra-mapa/, porque: 'el guardián se asoma por la esquina del mapa de su tierra' },
   { donde: /\.mir-(tierra|vista|baranda)/, porque: 'son las capas del Mirador: el barandal va delante y es transparente donde no hay madera' },

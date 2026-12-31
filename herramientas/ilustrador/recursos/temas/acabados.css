@@ -84,12 +84,18 @@ html.piezas:not(.contraste) .tu-dia .hecha .m236-ic{border:0;background:var(--z-
 html.piezas:not(.contraste) .tu-dia .hecha .m236-ic .ic{visibility:hidden}
 
 /* las tiras: una arriba del todo, la que cuelga del menú, la que separa el título, la de las ventanas y la orilla del pie */
-html.piezas:not(.contraste) .estandarte{padding-block:calc(var(--t-alta,0px) + 12px) var(--t-cuelga,12px);border-bottom:var(--t-orilla-de-puntos,0);background:var(--z-tira-alta,none) 0 0/auto var(--t-alta) repeat-x,var(--z-tira-cuelga,none) 0 100%/auto var(--t-cuelga) repeat-x}
+html.piezas:not(.contraste) .estandarte{padding-block:calc(var(--t-alta,6px) + 6px) var(--t-bajo-menu,12px);border-bottom:var(--t-orilla-de-puntos,0);background:var(--z-tira-alta,none) 0 0/auto var(--t-alta) repeat-x}
 html.piezas:not(.contraste) .titulo-pag:after{content:"";grid-column:1/-1;justify-self:center;width:min(420px,72%);height:var(--t-separa,0);margin-top:8px;background:var(--z-tira-separa,none) center/auto 100% repeat-x;mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000)}
 html.piezas:not(.contraste) .dlg-caja .dlg-cab{background:var(--z-tira-ventana,none) 0 0/auto 100% repeat-x var(--t-orilla);color:var(--t-ventana,var(--t-sobre-orilla))}
 html.piezas:not(.contraste):is([data-piel=maquinitas],[data-piel=globos]) #pie{margin-top:calc(var(--t-pie-tira) + 8px);border-top:0}
 html.piezas:not(.contraste):is([data-piel=maquinitas],[data-piel=globos]) #pie:before{content:"";position:absolute;inset:auto 0 100%;height:var(--t-pie-tira);margin:0 0 -1px;background:var(--z-tira-pie) 0 0/auto 100% repeat-x}
 html.piezas:not(.contraste):is([data-piel=maquinitas],[data-piel=globos]) .duermen{position:relative;translate:0 calc(var(--t-pie-tira)*var(--t-duermen))}
+
+/* la que cuelga del menú cae en el hueco que hay antes de la página: así la cabecera mide lo mismo que en los demás temas */
+@media (min-width:821px){
+ html.piezas:not(.contraste):is([data-piel=maquinitas],[data-piel=globos]) .estandarte{margin-bottom:32px}
+ html.piezas:not(.contraste):is([data-piel=maquinitas],[data-piel=globos]) .estandarte:after{content:"";position:absolute;z-index:-1;inset:calc(100% - 6px) 0 auto;height:var(--t-cuelga);background:var(--z-tira-cuelga) 0 0/auto 100% repeat-x;pointer-events:none}
+}
 
 /* celular */
 @media (max-width:820px){
