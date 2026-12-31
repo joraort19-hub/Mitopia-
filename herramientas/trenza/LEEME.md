@@ -34,9 +34,9 @@ títulos, dos misiones y una diaria.
 
 | Dónde | Qué hay | Archivo |
 |---|---|---|
-| `trenza.html` | la trenza entera, dibujada con lo que ya se sabe de cada nudo | `recursos/trenza/telar.js`, `dibujo.js` |
-| `trenza.html#<nudo>` | un nudo por dentro | `recursos/trenza/nudo.js` |
-| `trenza.html#hoy`, `#memorias` | los cabos del día y las memorias | `cabos.js`, `memorias.js` |
+| `cuaderno.html?hoja=trenza` | la trenza entera, dibujada con lo que ya se sabe de cada nudo | `recursos/trenza/telar.js`, `dibujo.js` |
+| `cuaderno.html?hoja=trenza#<nudo>` | un nudo por dentro | `recursos/trenza/nudo.js` |
+| `cuaderno.html?hoja=trenza#hoy`, `#memorias` | los cabos del día y las memorias | `cabos.js`, `memorias.js` |
 | cada lugar | «Lo que pasó aquí», debajo de la ilustración (nunca encima) | `../portal/src/mundo/trenza.js` |
 | los nueve mapas | «Un nudo flojo», en «Hoy por aquí» | el mismo |
 | la ventana de cada personaje, la lupa y el Códice | en qué nudo estuvo y qué recuerda | el mismo, y `recursos/trenza/papel.js` |

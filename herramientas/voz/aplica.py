@@ -21,7 +21,6 @@ PASOS = {
     'lugares': 'los nombres de las tierras con su artículo en las frases que se arman solas',
     'fallas': 'el anuncio del adviento que no se quitaba, las cuentas y rarezas que no coincidían y lo que sobraba en la raíz',
     'letrero': 'los fondos de página con el letrero «Centro de Mitopía»',
-    'sitio': 'el Mapa del sitio y el menú, con los nombres de verdad y sin páginas de menos',
     'estilo': '«Cómo habla Mitopía» en la página Guía de estilo',
     'textos': 'la tabla de correcciones, en todo el sitio y en lo que lo arma',
     'revisa': 'dice qué texto se sale de la guía; no cambia nada',

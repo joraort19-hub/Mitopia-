@@ -10,11 +10,11 @@ Cómo se ve, cómo habla y de qué colores es: [IDENTIDAD.md](IDENTIDAD.md).
 
 | Página | Qué es | Módulo (`recursos/copa/`) |
 |---|---|---|
-| `estadio.html` | El Estadio de la Raíz: caminos, duelo de la hora, los once asientos, rumores, tabla, la Fronda y la leyenda | `estadio.js` |
+| `copa.html?hoja=estadio` | El Estadio de la Raíz: caminos, duelo de la hora, los once asientos, rumores, tabla, la Fronda y la leyenda | `estadio.js` |
 | `copa.html` | Las tres copas y tu llave | `torneo.js`, con `llave.js` |
-| `estelar.html` | Los duelos en vivo entre Los Diez, las repeticiones y los pronósticos | `envivo.js`, con `transmision.js`, `partidos.js` y `tabla.js` |
-| `los-diez.html` | Las fichas y el álbum de estampas | `fichas.js`, con `combatientes.js` |
-| `campeones.html` | El Muro de Campeones, tu vitrina y el Heraldo Deportivo | `campeones.js` |
+| `copa.html?hoja=estelar` | Los duelos en vivo entre Los Diez, las repeticiones y los pronósticos | `envivo.js`, con `transmision.js`, `partidos.js` y `tabla.js` |
+| `copa.html?hoja=los-diez` | Las fichas y el álbum de estampas | `fichas.js`, con `combatientes.js` |
+| `copa.html?hoja=campeones` | El Muro de Campeones, tu vitrina y el Heraldo Deportivo | `campeones.js` |
 
 `comun.js` es lo que comparten. El tablero (cartas, firmas, campos, mazos y mesa) es de `herramientas/tesoros`. En el portal,
 `herramientas/portal/src/copa/` tiene el calendario, lo que guarda la partida (`clasico.copa`), los regalos y los anuncios: la

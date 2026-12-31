@@ -5,7 +5,7 @@ reforzar el Centro de mando, la 14 a la 27 y la 29.
 
 | Opción | Qué es | Dónde se ve |
 |---|---|---|
-| Mejora 30 | Reglamento, respuesta a quien reporta, cola de reportes y silencio general | `reglamento.html` · Moderación |
+| Mejora 30 | Reglamento, respuesta a quien reporta, cola de reportes y silencio general | `ayuda.html?hoja=reglamento` · Moderación |
 | 14, 15 | Tablero de la economía y sus palancas (tope diario, interés del Banco, premios de las ruedas) | Economía |
 | 16, 17, 18 | Alertas con medidas propias, partida congelada y copias de cada día | Moderación · ficha del jugador |
 | 19, 20, 21, 22 | Calendario de eventos, interruptores, mantenimiento y destacados | Mundo |

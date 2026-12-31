@@ -6,9 +6,9 @@ Son 45 (cinco por tierra, una de cada clase) y 5 Grandes Elixires. Se hacen en l
 | Qué es | Dónde se ve | Dónde está |
 |---|---|---|
 | El Caldero | `pociones.html` | `recursos/pociones/caldero.js`, `olla.js`, `remover.js` |
-| El Pocionario y los cuentos | `pocionario.html` | `pocionario.js`, `cuentos.js`, `datos/cuentos.json` |
-| Tu Botiquín | `botiquin.html` | `botiquin.js` |
-| La Consulta | `consulta.html` | `consulta.js` |
+| El Pocionario y los cuentos | `album.html?hoja=pocionario` | `pocionario.js`, `cuentos.js`, `datos/cuentos.json` |
+| Tu Botiquín | `pociones.html?hoja=botiquin` | `botiquin.js` |
+| La Consulta | `pociones.html?hoja=consulta` | `consulta.js` |
 | La trastienda de la Botica | `puesto.html?en=cempasuchil-botica-de-pociones` | `trastienda.js` |
 | «En el caldero», en el Códice | `codice.html` | `en-el-codice.js` |
 | Lo que hace cada una | todo el sitio | `../portal/src/pociones/` (`efectos.js`, `estado.js`, `usa.js`…) |

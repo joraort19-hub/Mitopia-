@@ -14,7 +14,7 @@ abre solo, porque ya tiene fecha. Y a toda hora pasa algo, a la misma hora para 
 
 | Dónde | Qué hay | Módulo (`recursos/anillos/`) |
 |---|---|---|
-| `anillos.html`, arriba | el tronco: un anillo por versión, que se toca, se recorre y habla | `disco.js`, `pagina.js` |
+| `cuaderno.html?hoja=anillos`, arriba | el tronco: un anillo por versión, que se toca, se recorre y habla | `disco.js`, `pagina.js` |
 | pestaña Hoy | lo que está pasando, lo que falta por averiguar y cuándo llega más | `hoy.js`, `vida.js` |
 | pestaña Misterios | «El undécimo asiento», en siete capítulos | `misterios.js`, `ramas.js` |
 | pestaña Leyendas | diez, una por tierra y la que aparece al final | `leyendas-pestana.js` |
@@ -24,7 +24,7 @@ abre solo, porque ya tiene fecha. Y a toda hora pasa algo, a la misma hora para 
 | los lugares de cada capítulo | una hoja dorada debajo de la ilustración; al tocarla, una lente enseña el detalle | `rastro.js` |
 | debajo de los nueve mapas | la tarjeta «¿Ya supiste?» de «Hoy por aquí» (la pone el portal, `mundo/anillos.js`) | `corrillo.js` |
 | la portada y los mapas | el renglón «Ahora mismo» | `franja.js` |
-| `estadio.html` y `campeones.html` | lo que cambia cuando se resuelve el último capítulo | `regreso.js` |
+| `copa.html?hoja=estadio` y `copa.html?hoja=campeones` | lo que cambia cuando se resuelve el último capítulo | `regreso.js` |
 
 Las reglas y lo que se guarda (`clasico.anillos`) están en `reglas.js`, que no toca la página. No hay nada nuevo en Supabase.
 El portal solo lleva la puerta (`../portal/src/mundo/anillos.js`) y dónde va cada cosa (`../portal/src/tablas/anillos.js`).

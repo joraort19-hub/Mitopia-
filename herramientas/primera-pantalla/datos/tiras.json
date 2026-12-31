@@ -1,66 +1,31 @@
 {
- "_": "La tira corta «Ir a» de cada página (mejora 2). Las páginas de un grupo comparten los destinos esenciales de su lugar; la página donde estás, si no es uno de ellos, se suma al final con el nombre que ya tenía en su tira. Las páginas que no aparecen aquí conservan su tira, que ya era corta.",
+ "_": "La tira corta «Ir a» de las páginas que están solas (mejora 2). Las de un grupo comparten los destinos esenciales de su lugar; la página donde estás, si no es uno de ellos, se suma al final con el nombre que ya tenía en su tira. Una página con hojas no va aquí: en ese lugar lleva sus pestañas (herramientas/hojas). Las que no aparecen conservan su tira, que ya era corta.",
  "maximo_de_destinos": 5,
  "grupos": [
   {
-   "lugar": "La página de Ayuda",
-   "tira": [["ayuda.html", "Ayuda"], ["ayuda.html?hoja=guia", "Primeros pasos"], ["sitio.html", "Mapa del sitio"], ["ajustes.html", "Ajustes"], ["ayuda.html?hoja=familias", "Para familias"]],
-   "paginas": ["ayuda.html"]
-  },
-  {
-   "lugar": "El Heraldo",
-   "tira": [["noticias.html", "El Heraldo"], ["noticias.html?hoja=novedades", "Qué hay de nuevo"], ["plaza.html?hoja=jugadores", "Mundo en línea"], ["plaza.html", "Plaza en vivo"], ["records.html", "Salón de la fama"]],
-   "paginas": ["noticias.html"]
-  },
-  {
    "lugar": "Ayuda",
    "tira": [["ayuda.html", "Ayuda"], ["ayuda.html?hoja=guia", "Primeros pasos"], ["sitio.html", "Mapa del sitio"], ["buscar.html", "Base de datos"], ["ajustes.html", "Ajustes"]],
-   "paginas": ["ayuda.html?hoja=guia", "sitio.html", "buscar.html", "acerca.html", "acerca.html?hoja=estilo", "tiendas.html?hoja=mercado", "banco.html"]
-  },
-  {
-   "lugar": "Ajustes",
-   "tira": [["ajustes.html", "Ajustes"], ["ajustes.html?hoja=familia", "Cuenta familiar"], ["ajustes.html?hoja=instalar", "Instalar Mitopía"], ["ayuda.html", "Ayuda"], ["sitio.html", "Mapa del sitio"]],
-   "paginas": ["ajustes.html"]
+   "paginas": ["sitio.html", "buscar.html"]
   },
   {
    "lugar": "Tus Mitpets",
    "tira": [["criaturas.html", "Mis Mitpets"], ["criatura.html", "Perfil"], ["mochila.html", "Mochila"], ["tesoros.html", "Tus tesoros"], ["fuente.html", "Piscina Arcoíris"]],
-   "paginas": ["criaturas.html", "criatura.html", "mochila.html", "fuente.html", "adoptar.html", "especies.html", "jardin.html", "cocina.html", "foto.html?hoja=fondos", "foto.html?hoja=colorear", "foto.html"]
+   "paginas": ["criaturas.html", "criatura.html", "mochila.html", "fuente.html", "adoptar.html", "especies.html", "jardin.html", "cocina.html"]
   },
   {
    "lugar": "Cada día",
    "tira": [["diarias.html", "Diarias"], ["diarias.html?hoja=regalo", "Regalo diario"], ["rueda.html", "Rueda del Gran Árbol"], ["diarias.html?hoja=misiones", "Misiones del día"], ["comedor.html", "Comedor de los Gigantes"]],
-   "paginas": ["diarias.html", "diarias.html?hoja=regalo", "rueda.html", "comedor.html", "donaciones.html", "diarias.html?hoja=adviento", "comedor.html?hoja=gelatina", "comedor.html?hoja=omelette", "comedor.html?hoja=pan", "comedor.html?hoja=sopa", "diarias.html?hoja=pinata"]
-  },
-  {
-   "lugar": "Misiones y logros",
-   "tira": [["diarias.html?hoja=misiones", "Misiones del día"], ["album.html?hoja=logros", "Logros"], ["album.html?hoja=sabores", "Libro de sabores"], ["diarias.html", "Diarias"], ["cocina.html", "Cocina"]],
-   "paginas": ["diarias.html?hoja=misiones", "album.html?hoja=logros", "album.html?hoja=sabores"]
+   "paginas": ["rueda.html", "donaciones.html"]
   },
   {
    "lugar": "Lugares del Centro",
    "tira": [["mapa.html", "Mapa del mundo"], ["isla.html", "Centro de Mitopía"], ["album.html?hoja=pasaporte", "Pasaporte"], ["album.html", "Álbum"], ["arbol.html", "Dentro del árbol"]],
-   "paginas": ["album.html?hoja=pasaporte", "album.html", "arbol.html", "cielo.html", "arbol.html?hoja=mirador", "biblioteca.html", "mundo.html?hoja=calendario"]
+   "paginas": ["cielo.html", "biblioteca.html"]
   },
   {
    "lugar": "Mapa del mundo",
    "tira": [["mapa.html", "Mapa del mundo"], ["isla.html", "Centro de Mitopía"], ["album.html?hoja=pasaporte", "Pasaporte"], ["album.html", "Álbum"], ["arbol.html?hoja=mirador", "Mirador"]],
    "paginas": ["mapa.html"]
-  },
-  {
-   "lugar": "Comunidad",
-   "tira": [["noticias.html", "El Heraldo"], ["plaza.html?hoja=jugadores", "Mundo en línea"], ["plaza.html", "Plaza en vivo"], ["plaza.html?hoja=jugadores", "Vecinos"], ["records.html", "Salón de la fama"]],
-   "paginas": ["plaza.html?hoja=jugadores", "plaza.html", "plaza.html?hoja=jugadores", "plaza.html", "plaza.html?hoja=jugadores", "album.html?hoja=avatares"]
-  },
-  {
-   "lugar": "Tiendas del Centro",
-   "tira": [["tiendas.html?hoja=mercado", "Supermercado"], ["tiendas.html?hoja=boutique", "Tienda de Magia"], ["tiendas.html?hoja=pinceles", "Centro de Arte"], ["tiendas.html?hoja=bazar", "Bazar"], ["banco.html", "Banco"]],
-   "paginas": ["tiendas.html?hoja=mercado", "tiendas.html?hoja=pastel", "tiendas.html?hoja=boutique", "tiendas.html?hoja=pinceles", "tiendas.html?hoja=farmacia", "tiendas.html?hoja=bazar", "banco.html"]
-  },
-  {
-   "lugar": "Tu tienda",
-   "tira": [["tiendas.html", "Explorar tiendas"], ["tienda.html", "Frente de mi tienda"], ["tienda.html?hoja=existencias", "Existencias"], ["tienda.html?hoja=caja", "Caja"], ["tienda.html?hoja=almacen", "Almacén rápido"]],
-   "paginas": ["tiendas.html", "tienda.html", "tienda.html?hoja=existencias", "tienda.html?hoja=caja", "tienda.html?hoja=almacen", "tienda.html?hoja=editar", "tienda.html?hoja=ventas", "banco.html?hoja=caja-fuerte", "album.html?hoja=galeria"]
   }
  ],
  "tierras": {

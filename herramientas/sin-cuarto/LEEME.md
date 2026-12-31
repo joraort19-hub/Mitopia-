@@ -6,10 +6,10 @@ siete. Aquí está lo que salió y a dónde fue cada cosa; los usos nuevos viven
 | Uso elegido | Dónde se juega | Dónde está |
 |---|---|---|
 | 1 Subastas de Barnaby | `subastas.html` | `../tesoros/recursos/tesoros/subastas.js` |
-| 2 Se presta | `prestamos.html` | `prestamos.js` |
-| 13 La Orquesta | `orquesta.html` | `orquesta.js` y `../paisaje-sonoro/src/orquesta.js` |
+| 2 Se presta | `tesoros.html?hoja=prestamos` | `prestamos.js` |
+| 13 La Orquesta | `tesoros.html?hoja=orquesta` | `orquesta.js` y `../paisaje-sonoro/src/orquesta.js` |
 | 16 Ayudantes de cuerda | el Jardín | `ayudantes.js` |
-| 17 La Flota | `flota.html` | `flota.js` |
+| 17 La Flota | `expediciones.html?hoja=flota` | `flota.js` |
 | 18 Amuletos | la página de cada Mitpet | `amuletos.js` |
 | 20 Utensilios de pociones | el Caldero de la Botica (v29.0) | las reglas, en `papeles.js`; el caldero, en `../pociones` |
 
@@ -23,7 +23,7 @@ Lo que hacen el ayudante y el amuleto mientras la página está cerrada lo calcu
 - **La Mueblería** cerró y cada pieza se vende en la tienda que le toca (`../surtido/datos/giros.json`).
 - **Los discos** están en la Orquesta; **los tesoros de los secretos**, arriba del Álbum de secretos (`../secretos`). Los recuerdos ya
   no se cuelgan en la pared: siguen en el álbum.
-- **`cuarto.html`** ya no existe; `direcciones.js` (`../hojas`) lleva a Tus tesoros a quien guardó su dirección.
+- **La página del Cuarto** ya no existe; `direcciones.js` (`../hojas`) lleva a Tus tesoros a quien guardó su dirección.
 - **La luz que JROV pintó detrás de 183 piezas** se ve cuando se miran de cerca (`dibujoDeCerca`, en el portal).
 
 La Carta de Mitopía pide darle función nueva a un objeto en el mismo cambio en que se le quita la que tenía. Por eso todo esto va en

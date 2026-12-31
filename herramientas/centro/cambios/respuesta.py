@@ -32,7 +32,7 @@ EN_LOS_PERFILES: tuple[parches.Cambio, ...] = (
      '[s, t, b].forEach(function (x) { f.appendChild(x); }); i.appendChild(f);\n',
      '[s, t, b].forEach(function (x) { f.appendChild(x); }); i.appendChild(f);\n'
      '    var nota = el("p", "plz-nota", "Nunca le decimos a nadie quién avisó. Las reglas y tus reportes están en el "), re = el("a", null, "Reglamento");\n'
-     '    re.href = "reglamento.html"; nota.appendChild(re); nota.appendChild(document.createTextNode(".")); i.appendChild(nota);\n'),
+     '    re.href = "ayuda.html?hoja=reglamento"; nota.appendChild(re); nota.appendChild(document.createTextNode(".")); i.appendChild(nota);\n'),
     ('si el reporte falla, el botón se vuelve a encender',
      '.then(function (x) { aviso(x.error ? x.error.message : "Gracias. La administración revisará el reporte.", !!x.error); d.open = false; }); });\n',
      '.then(function (x) {\n'

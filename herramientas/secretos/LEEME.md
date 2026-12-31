@@ -13,8 +13,8 @@ ahí. Con todos los de una tierra se cuenta el final de su historia y se gana su
 |---|---|---|
 | Cada interior, y las postales del Río y la Orilla | «Aquí hay un secreto» sobre la ilustración | `entrada.js` |
 | El mirador, a pantalla completa | historia, acertijo, pistas, curiosidades y hallazgo | `mirador.js` |
-| `secretos.html`, el Álbum de secretos | los recuerdos por tierra, los que faltan y los finales | `album.js` |
-| El principio del álbum (`secretos.html#tesoros`) | la repisa de los tesoros | `repisa.js` |
+| `cuaderno.html?hoja=secretos`, el Álbum de secretos | los recuerdos por tierra, los que faltan y los finales | `album.js` |
+| El principio del álbum (`cuaderno.html?hoja=secretos#tesoros`) | la repisa de los tesoros | `repisa.js` |
 | Mundo vivo | diez títulos nuevos para elegir | el bloque del portal |
 
 ## Cómo está ordenado

@@ -13,7 +13,7 @@
    {"texto": "vitrinas con dibujos de criaturas", "porque": "son láminas de naturalista"},
    {"texto": "Carrusel de criaturas en caja de música", "porque": "es el nombre de un objeto de JROV"},
    {"texto": "Nuestras criaturas ya tienen nombre oficial", "porque": "es la noticia en la que cambiaron de nombre"},
-   {"en": "^portal\\.js$", "texto": "img\\[data-pet\\].*|adviento casa criaturas", "porque": "es código"}
+   {"en": "^portal\\.js$", "texto": "img\\[data-pet\\].*|adviento criaturas", "porque": "es código"}
   ]
  },
  {
@@ -27,8 +27,7 @@
   "patron": "(?<!\\bla )(?<!\\bde )\\b[Bb]ienvenid[oa]s?\\b",
   "en_vez": "«¡Hola!» o «Te damos la bienvenida»",
   "permitido": [
-   {"texto": "\\ABienvenida\\Z|Salón de juegos y Bienvenida", "porque": "es el nombre de una sala de la Plaza"},
-   {"texto": "todas las personas son bienvenidas", "porque": "incluye a cualquiera"}
+   {"texto": "\\ABienvenida\\Z|Salón de juegos y Bienvenida", "porque": "es el nombre de una sala de la Plaza"}
   ]
  },
  {

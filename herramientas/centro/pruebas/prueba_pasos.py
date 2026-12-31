@@ -9,8 +9,6 @@ import cambios
 from pruebas.copia_del_sitio import RAIZ_DEL_SITIO, ConLosPasos
 
 NUEVOS = ('mundo.js', 'heraldo.js', 'conteos.js', 'reglamento.js', 'mando-mundo.js', 'mando-heraldo.js', 'mando-economia.js', 'mando-salud.js', 'mando-celular.js')
-# Lo que otra versión volvió a escribir después: la 27.5 (herramientas/confianza) cambió los textos de estas páginas.
-REESCRITOS_DESPUES = {'acerca.html', 'ayuda.html', 'noticias.html', 'sitio.html'}
 # Dependen de la versión que se cierre: el buscador (sus páginas) y la clave con la que cada navegador lo guarda.
 DE_CADA_VERSION = ('catalogo.', 'datos.')
 
@@ -24,7 +22,7 @@ class LosPasos(ConLosPasos):
     def test_el_sitio_ya_los_tiene_puestos(self):
         distintos = []
         for nombre, texto in self.archivos().items():
-            if nombre in REESCRITOS_DESPUES or nombre.startswith(DE_CADA_VERSION):
+            if nombre.startswith(DE_CADA_VERSION):
                 continue
             with open(os.path.join(RAIZ_DEL_SITIO, nombre), encoding='utf8') as publicado:
                 if publicado.read() != texto:
@@ -58,7 +56,7 @@ class LosPasos(ConLosPasos):
 
     def test_la_copia_sin_conexion_guarda_lo_que_cargan_los_jugadores(self):
         entran = cambios.dato('version')['al_manifiesto']
-        for nombre in ('reglamento.html', 'reglamento.css', *(nuevo for nuevo in NUEVOS if not nuevo.startswith('mando-'))):
+        for nombre in ('ayuda.html', 'reglamento.css', *(nuevo for nuevo in NUEVOS if not nuevo.startswith('mando-'))):
             self.assertIn(nombre, entran)
 
     def test_la_cola_sustituye_a_la_lista_de_antes(self):

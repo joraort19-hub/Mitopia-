@@ -10,8 +10,8 @@ from cambios import CARPETA, HOJA, paginas, recurso, tarjetas, ventanas
 
 SITIO = Sitio(os.path.dirname(os.path.dirname(CARPETA)))
 PORTAL = SITIO.lee(SITIO.unico(HOJA))
-# El retrato de quien atiende, el diseño de una tienda propia y quien vive en una casa; gestos.js es el vuelo de la imagen al cambiar de página.
-CON_MARCO = {'surtido.js', 'tienda-propia.js', 'vecinos.js', 'gestos.js'}
+# El retrato de quien atiende y el diseño de una tienda propia; gestos.js es el vuelo de la imagen al cambiar de página.
+CON_MARCO = {'surtido.js', 'tienda-propia.js', 'gestos.js'}
 HOJAS = (HOJA, 'extras.[0-9a-f]*.css', 'nuevo.[0-9a-f]*.css', 'pieles.css')
 
 
@@ -39,7 +39,7 @@ class LasHojas(unittest.TestCase):
             self.assertNotRegex(SITIO.lee(SITIO.unico(hoja)), r'(?<!\.mpm245)\.bolsa[ {:.,]', hoja)
 
     def test_los_objetos_no_llevan_marco(self):
-        """El marco cuadrado queda para portadas, tiendas y casas; ningún objeto ni ventana lo usa."""
+        """El marco cuadrado queda para portadas y tiendas; ningún objeto ni ventana lo usa."""
         self.assertNotIn('marco-obj', SITIO.lee('codice.js'))
         fuentes = os.path.join(SITIO.raiz, 'herramientas', 'portal', 'src')
         con_marco = {archivo for carpeta, _, archivos in os.walk(fuentes) for archivo in archivos

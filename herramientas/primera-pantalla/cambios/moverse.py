@@ -3,7 +3,7 @@
 Antes convivían los ocho menús, la tira «Ir a» (hasta 18 destinos), la barra de abajo y una nube de enlaces bajo
 cada mapa. Quedan la barra de abajo (paso «cabecera») y una tira corta:
 
-1. Tiras: cada página de un grupo de ``datos/tiras.json`` lleva los destinos esenciales de su lugar y, si hace
+1. Tiras: cada página de un grupo de ``datos/tiras.json`` (las que no tienen hojas) lleva los destinos esenciales de su lugar y, si hace
    falta, la página donde estás. Las tiras que ya eran cortas no se tocan.
 2. Tierras: la tira de cada mapa empieza con su Aventura y su puesto, que en el celular toman el lugar de los
    botones grandes de arriba del mapa. Si otro módulo suma un botón grande con esas mismas clases (las botellas al
@@ -19,7 +19,7 @@ import html
 import re
 from typing import NamedTuple
 
-from comun import parches
+from comun import hojas, parches
 from comun.lugares import con_articulo
 from comun.sitio import Sitio
 
@@ -138,7 +138,7 @@ def revisa_la_tabla(tabla: dict, sitio: Sitio) -> None:
         if len(tira) > maximo:
             raise TablaMalHecha('la tira de «%s» tiene %d destinos y el máximo es %d' % (lugar, len(tira), maximo))
         for pagina in [direccion for direccion, _ in tira] + paginas:
-            if not sitio.existe(pagina):
+            if not hojas.existe(sitio, pagina):
                 raise TablaMalHecha('«%s» nombra una página que no existe: %s' % (lugar, pagina))
         repetidas = vistas.intersection(paginas)
         if repetidas:

@@ -8,11 +8,11 @@ familias y P17 Novedades ordenadas. Aquí está cómo quedaron y cómo se cambia
 |---|---|
 | `privacidad.html` | qué se guarda, para qué, quién lo ve, cuánto dura y cómo se borra |
 | `terminos.html` | el trato: edades, cuenta, lo que se escribe, los dibujos, cambios y cierre |
-| `familias.html` | lo que una persona adulta quiere saber antes de decir que sí |
+| `ayuda.html?hoja=familias` | lo que una persona adulta quiere saber antes de decir que sí |
 | Ajustes, al final | «Borrar mi cuenta» |
 | Crear cuenta | la casilla de edad o permiso, con los Términos y el Aviso |
 | Portada | una cinta que avisa, una sola vez, que hay textos nuevos (solo a quien ya tenía cuenta) |
-| `noticias.html`, `heraldo-AAAA-MM.html`, `novedades.html` | El Heraldo por meses y lo que trajo cada versión en un renglón |
+| `noticias.html`, `heraldo-AAAA-MM.html`, `noticias.html?hoja=novedades` | El Heraldo por meses y lo que trajo cada versión en un renglón |
 | `LICENSE`, `README.md`, `creditos` en Acerca de | el código, con licencia MIT; los dibujos, personajes, música, historias y nombres, con todos los derechos reservados |
 
 ## Los pasos, en el orden en que se corren

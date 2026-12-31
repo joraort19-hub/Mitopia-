@@ -10,7 +10,7 @@ Ahora cada pieza sirve por lo que ya trae escrito: su **familia** (qué clase de
 | O2 Los sueños del Mitpet | la página de cada criatura y un aviso al empezar el día | `suenos.js` |
 | O4 Cada objeto despierta en un lugar | cada lugar de Mitopía y el Libro de resonancias | `ecos.js`, `resonancias.js` |
 | O6 Duelo de tesoros | `duelo.html`, con entrada en el Salón de juegos | `rivales.js`, `duelo.js` |
-| O8 Botellas al mar | `botellas.html`, con entrada en Ciudad Coralina | `botellas.js` y `supabase/v26.9-botellas.sql` |
+| O8 Botellas al mar | `tesoros.html?hoja=botellas`, con entrada en Ciudad Coralina | `botellas.js` y `supabase/v26.9-botellas.sql` |
 | O8 Cápsulas del tiempo | el Jardín | `capsulas.js` |
 | O9 Objetos con historia | «Tus tesoros» (`tesoros.html`) | `cofre.js` y el bloque del portal |
 
@@ -20,9 +20,9 @@ por una, en `papeles.js`:
 | Uso | Dónde se juega | Módulo |
 |---|---|---|
 | Casa de Subastas | `subastas.html`, el letrero del Centro de Mitopía | `subastas.js` |
-| Se presta | `prestamos.html` | `prestamos.js` |
-| La Orquesta | `orquesta.html`, con los discos | `orquesta.js` y `../paisaje-sonoro/src/orquesta.js` |
-| La Flota | `flota.html`, con entrada en Expediciones | `flota.js` y `img/flota` |
+| Se presta | `tesoros.html?hoja=prestamos` | `prestamos.js` |
+| La Orquesta | `tesoros.html?hoja=orquesta`, con los discos | `orquesta.js` y `../paisaje-sonoro/src/orquesta.js` |
+| La Flota | `expediciones.html?hoja=flota`, con entrada en Expediciones | `flota.js` y `img/flota` |
 | Ayudantes de cuerda | el Jardín | `ayudantes.js` |
 | Amuleto de la semana | la página de cada Mitpet | `amuletos.js` |
 

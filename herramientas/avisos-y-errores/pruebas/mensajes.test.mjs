@@ -10,8 +10,8 @@ function estados(senal = true) {
   const nada = () => {};
   const ventana = {};
   const documento = { documentElement: { classList: { add: nada, remove: nada } }, addEventListener: nada, querySelector: () => null, getElementById: () => null };
-  new Function('window', 'document', 'location', 'navigator', 'localStorage', 'setTimeout', 'addEventListener', recurso('errores.pref.js'))(
-    ventana, documento, { pathname: '/torneo.html' }, { onLine: senal }, { getItem: () => null }, nada, nada);
+  new Function('window', 'document', 'location', 'navigator', 'localStorage', 'setTimeout', 'addEventListener', 'MITOPIA_HOJA', recurso('errores.pref.js'))(
+    ventana, documento, { pathname: '/torneo.html' }, { onLine: senal }, { getItem: () => null }, nada, nada, { nombre: 'records-torneo' });
   return ventana.MITOPIA_ESTADO;
 }
 

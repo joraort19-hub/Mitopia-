@@ -13,7 +13,7 @@ De paso se corrigió lo que no se leía de noche con el tema principal, que ven�
 
 ## La Carta
 
-`carta.html` son promesas en nombre de JROV: **su texto se cambia solo si él lo pide**, y la Carta misma promete que un cambio se avisa
+`acerca.html?hoja=carta` son promesas en nombre de JROV: **su texto se cambia solo si él lo pide**, y la Carta misma promete que un cambio se avisa
 antes en la portada, con lo que decía y lo que va a decir. El texto está en `recursos/carta.html` y la fecha, en `datos/carta.json`.
 
 | Promesa | Quién la cuida |

@@ -62,7 +62,7 @@ class EnElSitio(unittest.TestCase):
                 self.assertFalse(faltan)
 
     def test_los_mismos_temas_en_el_servidor(self):
-        funcion = SITIO.lee('supabase/v30.3-temas.sql').split('language sql')[1].split('$$;')[0]
+        funcion = SITIO.lee('supabase/v32.0-temas.sql').split('language sql')[1].split('$$;')[0]
         self.assertEqual(set(re.findall(r"'([a-z]+)'", funcion)) - {'principal', 'auto'}, set(LISTA))
 
     def test_sus_letras_estan_en_el_sitio_con_su_licencia(self):

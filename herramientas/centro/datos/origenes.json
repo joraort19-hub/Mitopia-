@@ -1,9 +1,9 @@
 {
- "juegos": ["juego", "juegos", "aventura", "duelo", "orquesta", "records"],
+ "juegos": ["aventura", "campeones", "copa", "duelo", "estadio", "estelar", "juego", "juegos", "los-diez", "orquesta", "records"],
  "ruedas": ["rueda"],
  "banco": ["banco", "caja-fuerte"],
- "tiendas": ["mercado", "pastel", "boutique", "bazar", "pinceles", "farmacia", "curiosidades", "puesto", "subastas", "tienda", "tienda-almacen", "tienda-caja", "tienda-editar", "tienda-existencias", "tienda-ventas", "tiendas"],
- "regalos": ["regalo", "adviento", "arbol", "botellas", "calendario", "ciudad", "cielo", "coleccion", "diarias", "donaciones", "encargos", "expediciones", "flota", "fuente", "hallazgos", "isla", "logros", "mirador", "misiones", "misterio", "mundo", "pasaporte", "pinata", "prestamos", "resonancias", "tesoros"],
- "comunidad": ["clubes", "jugadores", "plaza", "torneo", "trueques", "vecinos", "visitas"],
- "cuarto": ["casa", "cocina", "comedor", "fondos", "jardin", "platillo", "sabores"]
+ "tiendas": ["ambulante", "bazar", "boutique", "curiosidades", "farmacia", "mercado", "pastel", "pinceles", "puesto", "subastas", "tienda", "tienda-almacen", "tienda-caja", "tienda-editar", "tienda-existencias", "tienda-ventas", "tiendas"],
+ "regalos": ["adviento", "album", "anillos", "arbol", "avatares", "bitacora", "botellas", "calendario", "cielo", "ciudad", "cuaderno", "diarias", "donaciones", "encargos", "estampas", "expediciones", "flota", "fuente", "galeria", "hallazgos", "isla", "logros", "mirador", "misiones", "misterio", "mundo", "pasaporte", "pinata", "pocionario", "prestamos", "regalo", "resonancias", "secretos", "tesoros", "trenza"],
+ "comunidad": ["clubes", "jugadores", "plaza", "torneo", "trueques"],
+ "cuarto": ["cocina", "comedor", "fondos", "jardin", "platillo", "sabores"]
 }

@@ -80,8 +80,8 @@
    "Haz las cinco cosas de <a href=\"diarias.html\">Tu día</a>."
   ],
   [
-   "<div class=\"caja\"><h2>¿Qué son las existencias?</h2>",
-   "<div class=\"caja\"><h2>¿Qué hay en Tu día?</h2><div class=\"in\"><p>Cinco cosas para hoy, unos diez minutos: un cuidado, una partida, un hallazgo, un encargo y una sorpresa. Están en <a href=\"diarias.html\">Diarias</a> y cambian a medianoche, hora de Mitopía.</p><p>Lo demás sigue abierto para cuando se te antoje. Si un día no vienes, no pierdes nada de lo tuyo.</p></div></div><div class=\"caja\"><h2>¿Dónde veo todo lo que llevo?</h2><div class=\"in\"><p>El <a href=\"cuaderno.html\">Cuaderno de misterios</a> junta lo que has averiguado: la Trenza, el misterio del Gran Árbol, los Anillos, los secretos, los hallazgos y la bitácora de tus objetos.</p><p>El <a href=\"album.html\">Álbum</a> junta tus colecciones y dice cuánto le falta a cada una.</p></div></div><div class=\"caja\"><h2>¿Qué son las existencias?</h2>"
+   "<div class=\"caja\" id=\"hoy-por-aqui\">",
+   "<div class=\"caja\"><h2>¿Qué hay en Tu día?</h2><div class=\"in\"><p>Cinco cosas para hoy, unos diez minutos: un cuidado, una partida, un hallazgo, un encargo y una sorpresa. Están en <a href=\"diarias.html\">Diarias</a> y cambian a medianoche, hora de Mitopía.</p><p>Lo demás sigue abierto para cuando se te antoje. Si un día no vienes, no pierdes nada de lo tuyo.</p></div></div><div class=\"caja\"><h2>¿Dónde veo todo lo que llevo?</h2><div class=\"in\"><p>El <a href=\"cuaderno.html\">Cuaderno de misterios</a> junta lo que has averiguado: la Trenza, el misterio del Gran Árbol, los Anillos, los secretos, los hallazgos y la bitácora de tus objetos.</p><p>El <a href=\"album.html\">Álbum</a> junta tus colecciones y dice cuánto le falta a cada una.</p></div></div><div class=\"caja\" id=\"hoy-por-aqui\">"
   ],
   [
    ">Álbum de secretos</a>",

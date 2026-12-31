@@ -5,6 +5,9 @@ import os
 import re
 import unittest
 
+from comun import hojas
+from comun.sitio import Sitio
+
 import cambios
 
 from pruebas.copia_del_sitio import RAIZ_DEL_SITIO
@@ -31,8 +34,7 @@ class LosOrigenes(unittest.TestCase):
     def test_cada_pagina_va_en_un_solo_origen_y_existe(self):
         paginas = [pagina for grupo in cambios.dato('origenes').values() for pagina in grupo]
         self.assertEqual(len(paginas), len(set(paginas)))
-        existen = {pagina for ruta in glob.glob(os.path.join(RAIZ_DEL_SITIO, '*.html')) for pagina in re.findall(r'data-pagina="?([\w-]+)', lee(os.path.basename(ruta)))}
-        self.assertEqual(set(paginas) - existen, set())
+        self.assertEqual(set(paginas) - {una.pagina for una in hojas.vistas(Sitio(RAIZ_DEL_SITIO))}, set())
 
     def test_el_servidor_acepta_todos(self):
         aceptados = re.search(r'origen\s+text\s+not null check \(origen in \((.*?)\)\)', reglas('centro')).group(1)
@@ -46,8 +48,9 @@ class LasListas(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(RAIZ_DEL_SITIO, retrato)), retrato)
 
     def test_las_tiendas_existen(self):
+        existen = {hojas.clave_de(una.direccion) for una in hojas.vistas(Sitio(RAIZ_DEL_SITIO))}
         for clave in cambios.dato('tiendas'):
-            self.assertTrue(os.path.exists(os.path.join(RAIZ_DEL_SITIO, clave + '.html')), clave)
+            self.assertIn(clave, existen)
 
     def test_los_pasos_del_embudo_son_los_del_servidor(self):
         del_servidor = re.findall(r"'(\w+)'", re.search(r'mitopia_pasos_de_quien_llega\(\).*?\$\$;', reglas('cimientos'), re.S).group(0))

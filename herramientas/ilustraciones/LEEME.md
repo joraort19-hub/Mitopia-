@@ -6,10 +6,10 @@ recortada: «se necesita acomodar, de manera estética y con un acomodo totalmen
 
 | Qué | Cuánto | Dónde se ve |
 |---|---|---|
-| Avatares | 12 obras de autor y 41 retratos de bolsillo | `avatares.html`, el retrato de arriba y el pasaporte |
+| Avatares | 12 obras de autor y 41 retratos de bolsillo | `album.html?hoja=avatares`, el retrato de arriba y el pasaporte |
 | Objetos | 275 piezas y 32 accesorios (seis llegaron con la v29.4; de `../ilustrador` llegaron 133 con la v29.9, 19 con la v30.1, 34 con la v30.3 y 12 con la v30.4), más un órgano de burbujas redibujado | las tiendas de cada tierra y su ficha en el Códice |
 | Jardín | la escena del claro, la maceta, el brote, la flor y 17 piezas que hacen algo | `jardin.html` |
-| Lugares | el Gran Árbol por dentro, con su farolito, y el Mirador con sus nueve tierras y su barandal (v29.4) | `arbol.html`, `mirador.html` |
+| Lugares | el Gran Árbol por dentro, con su farolito, y el Mirador con sus nueve tierras y su barandal (v29.4) | `arbol.html`, `arbol.html?hoja=mirador` |
 | Constelaciones | las 23 que dibujó JROV; las otras 18 son de `../ilustrador` (v29.4) | `cielo.html` y la Enciclopedia |
 | Mundo | partículas, cielo de hoy, puestos, sorpresas, adviento, piñata, Modo foto, cartas y pantallas vacías | mapas y páginas de cada cosa |
 | Completados | 207 objetos de la espalda y 5 Mitpets faraónicos | donde ya estaban |
