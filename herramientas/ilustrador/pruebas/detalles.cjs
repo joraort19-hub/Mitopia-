@@ -39,10 +39,15 @@ async function susEmblemas(pagina, donde) {
   return letreros.length;
 }
 
-/** Las once fiestas del calendario y la de hoy, también en la tarjeta de su tierra. */
+/** Las doce fiestas del calendario y la de hoy: en el Mundo vivo y en la tarjeta de su tierra. */
 async function lasFiestas(navegador, pantalla) {
-  const { pagina, errores, cierra } = await abre(navegador, 'mundo.html', pantalla, { antes: DE_DIA });
-  assert.equal(await susEmblemas(pagina, '.letrero-fiesta'), 12, 'las once del calendario y la de hoy');
+  const { pagina, errores, cierra } = await abre(navegador, 'mundo.html?hoja=calendario', pantalla, { antes: DE_DIA });
+  assert.equal(await susEmblemas(pagina, '.letrero-fiesta'), 12, 'las doce del calendario');
+  await sinDesborde(pagina, 'calendario');
+  await captura(pagina, `calendario-${pantalla}`);
+  await pagina.goto(new URL('mundo.html', pagina.url()).href);
+  await pagina.waitForSelector('.letrero-fiesta b');
+  assert.equal(await susEmblemas(pagina, '.letrero-fiesta'), 1, 'la de hoy, en el Mundo vivo');
   await sinDesborde(pagina, 'mundo');
   await captura(pagina, `mundo-${pantalla}`);
   await pagina.goto(new URL('isla.html', pagina.url()).href);

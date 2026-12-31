@@ -14,7 +14,7 @@ const ZIGGY = 1;
 const VINCULO_DE_NIVEL_3 = 120;                    // puntos de vínculo: el nivel 2 pide 30 y el 3 pide 100
 // Lo que el portal le pasa al juego (?j3d=…): sin cuenta atrás, sin sonido, por WebGL2 y con partidas de 5 segundos.
 const PARA_EL_JUEGO = `j3d=${encodeURIComponent('rapido&mudo&gl&dur=5')}`;
-const PAGINA_DEL_JUEGO = `juego-${JUEGO}.html?${PARA_EL_JUEGO}`;
+const PAGINA_DEL_JUEGO = `juego.html?hoja=${JUEGO}&${PARA_EL_JUEGO}`;
 const ESPERA_DEL_FIN = 120000;
 const JUEGOS_DE_ZANCADA = Object.keys(TABLA.juegos).filter((juego) => TABLA.juegos[juego].talento === 'zancada').sort();
 
@@ -69,7 +69,7 @@ async function eligeConQuienEntrar(pagina) {
   revisa(/su talento no cuenta en este juego/.test(await texto(pagina, '.tal-entra')), 'a Grifito (Suerte) su talento no le cuenta en un juego de Zancada');
   revisa((await pagina.locator('#entra-sin-talento').count()) === 0, 'sin talento que cuente no se ofrece «Entrar sin talento»');
   const otras = await pagina.$$eval('.tal-opc', (opciones) => opciones.map((opcion) => opcion.getAttribute('href')));
-  revisa(JSON.stringify(otras) === JSON.stringify([`juego-${JUEGO}.html?accion=activa&i=1`, `juego-${JUEGO}.html?accion=activa&i=2`]), 'ofrece entrar con las otras dos criaturas: ' + otras);
+  revisa(JSON.stringify(otras) === JSON.stringify([`juego.html?hoja=${JUEGO}&accion=activa&i=1`, `juego.html?hoja=${JUEGO}&accion=activa&i=2`]), 'ofrece entrar con las otras dos criaturas: ' + otras);
   revisa(/despierta con el vínculo en nivel 2 \(va en el 1\)/.test(await texto(pagina, `.tal-opc[href$="i=${ZIGGY}"]`)), 'a Ziggy, recién llegado, el talento todavía le duerme');
 
   await ponVinculo(pagina, ZIGGY, VINCULO_DE_NIVEL_3);
@@ -121,7 +121,7 @@ async function lasDemasPaginas(pagina) {
 
   for (const [direccion, categoria] of [['records.html', 'sin talento'], ['records.html?talento=1', 'con talento']]) {
     await pagina.goto(new URL(direccion, pagina.url()).href);
-    const campeon = await pagina.$eval(`#records-dyn a[href="juego-${JUEGO}.html"]`, (enlace) => enlace.closest('tr').children[1].textContent);
+    const campeon = await pagina.$eval(`#records-dyn a[href="juego.html?hoja=${JUEGO}"]`, (enlace) => enlace.closest('tr').children[1].textContent);
     revisa(campeon === 'Prueba224', `el Salón de la fama ${categoria} tiene la marca de esa categoría: ${campeon}`);
     revisa((await texto(pagina, '.tal-pestanas [aria-current="page"]')).toLowerCase() === categoria, `la pestaña marcada es «${categoria}»`);
   }

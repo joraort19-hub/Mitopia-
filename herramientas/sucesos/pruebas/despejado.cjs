@@ -1,12 +1,9 @@
 // Que encima de la ilustración de un mapa o de un lugar no haya nada: ni personajes, ni objetos, ni lo que flota en el
 // rincón. Recorre las páginas del sitio y los lugares de cada tierra, con cuenta.
 //   NODE_PATH=/opt/node-tools/node_modules node sucesos/pruebas/despejado.cjs [--modo compu|celular] [--parte i/n] [página…]
-const fs = require('node:fs');
-const path = require('node:path');
-const { abreNavegador } = require('../../juegos3d/prueba/arnes.cjs');
+const { abreNavegador, lasPaginas, losLugares } = require('../../juegos3d/prueba/arnes.cjs');
 const { abre, esperaLaPagina } = require('../../avisos-y-errores/pruebas/escenario.cjs');
 
-const SITIO = path.resolve(__dirname, '..', '..', '..');
 const A_LA_VEZ = 3;
 
 /** Lo que sí va sobre una ilustración, con su porqué. */
@@ -32,11 +29,9 @@ for (let i = 2; i < process.argv.length; i++) {
 /** Todas las páginas donde se pasea y los lugares que se abren con «?en=». */
 function direcciones() {
   if (pedidas.length) return pedidas;
-  const lugares = JSON.parse(/LUGARES = (\{.*?\});\s/.exec(fs.readFileSync(path.join(SITIO, 'lugares.js'), 'utf8'))[1]);
   const [parte, partes] = opciones.parte.split('/').map(Number);
-  const paginas = fs.readdirSync(SITIO).filter((archivo) => archivo.endsWith('.html') && !/^(sin-conexion|mando|heraldo|juego-|terminos|privacidad|404)/.test(archivo));
-  return [...paginas, ...Object.keys(lugares).filter((clave) => lugares[clave][0]).map((clave) => `${lugares[clave][0].split('?')[0]}?en=${clave}`)]
-    .filter((_, cual) => cual % partes === parte);
+  const donde = lasPaginas().filter((pagina) => !/^(sin-conexion|mando|heraldo|juego\.|terminos|privacidad|404)/.test(pagina));
+  return [...donde, ...losLugares()].filter((_, cual) => cual % partes === parte);
 }
 
 /** Las cartas y los avisos con los que saluda la página: con una carta abierta, el rincón entero se esconde. */

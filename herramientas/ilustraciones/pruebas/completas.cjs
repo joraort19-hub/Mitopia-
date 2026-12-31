@@ -15,7 +15,7 @@ for (let i = 2; i < process.argv.length; i++) {
   if (process.argv[i].startsWith('--') && nombre in opciones) opciones[nombre] = process.argv[++i];
   else pedidas.push(process.argv[i]);
 }
-const { abreNavegador, abrePagina, cuentaDePrueba, soloGuardaLaPrueba, apartaLosAvisos } = require(
+const { abreNavegador, abrePagina, cuentaDePrueba, soloGuardaLaPrueba, apartaLosAvisos, lasPaginas, losLugares } = require(
   path.join(opciones.raiz, 'herramientas/juegos3d/prueba/arnes.cjs')
 );
 
@@ -35,26 +35,16 @@ const PERMITIDAS = [
   { donde: /pj282\.maceta282/, porque: 'las macetas se acomodan en hileras y la de adelante roza a la de atrás' },
   { donde: /av-tierra-mapa/, porque: 'el guardián se asoma por la esquina del mapa de su tierra' },
   { donde: /\.mir-(tierra|vista|baranda)/, porque: 'son las capas del Mirador: el barandal va delante y es transparente donde no hay madera' },
-  { donde: /div\.modelo>img/, pagina: /^estilo/, porque: 'en celular, las otras cinco poses van en el renglón de abajo' },
+  { donde: /div\.modelo>img/, pagina: /hoja=estilo/, porque: 'en celular, las otras cinco poses van en el renglón de abajo' },
   { donde: /span\.juntas/, porque: 'los dos Mitpets que se llevan bien van muy juntos' },
   { donde: /svg\.olla-/, porque: 'el caldero de la Botica son dos capas: por en medio caen los ingredientes y se mueve el cucharón' },
   { donde: /span\.tz-cuerda/, porque: 'es la trenza que recorre toda la página: cada tramo sigue en el de abajo' },
 ];
 
-/** Los lugares que se abren con `?en=`, leídos de `lugares.js`. */
-function lugares(raiz) {
-  const js = fs.readFileSync(path.join(raiz, 'lugares.js'), 'utf8');
-  const tabla = JSON.parse(/LUGARES = (\{.*?\});\s/.exec(js)[1]);
-  return Object.keys(tabla)
-    .filter(clave => tabla[clave][0])
-    .map(clave => tabla[clave][0].split('?')[0] + '?en=' + clave);
-}
-
 function direcciones() {
   if (pedidas.length) return pedidas;
-  const paginas = fs.readdirSync(opciones.raiz).filter(f => f.endsWith('.html') && !/^(offline|sin-conexion)/.test(f));
   const [parte, total] = opciones.parte.split('/').map(Number);
-  return [...paginas, ...lugares(opciones.raiz)].filter((_, i) => i % total === parte);
+  return [...lasPaginas().filter((pagina) => pagina !== 'sin-conexion.html'), ...losLugares()].filter((_, i) => i % total === parte);
 }
 
 /** Corre dentro de la página. Devuelve lo que le falta a cada dibujo visible, como fracción de su tamaño. */

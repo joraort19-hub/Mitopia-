@@ -8,7 +8,7 @@
   var CFG = window.MITOPIA_SOCIAL || {};
   var SALAS = [
     { id: "plaza", n: "Plaza central", d: "Para saludar y platicar de todo" },
-    { id: "mercado", n: "Rincón del mercado", d: "Tiendas, trueques y hallazgos" },
+    { id: "mercado", n: "Rincón del mercado", d: "Tiendas, precios y hallazgos" },
     { id: "juegos", n: "Salón de juegos", d: "Récords, trucos y retos" },
     { id: "nuevos", n: "Bienvenida", d: "Dudas de quienes acaban de llegar" }
   ];

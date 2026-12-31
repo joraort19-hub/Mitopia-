@@ -6,8 +6,8 @@
 
   var MAS_RESPUESTAS = 6;
   /* las páginas a las que suele llevar una noticia; los juegos y las tierras salen de los datos del sitio */
-  var PAGINAS = [["", "Sin enlace"], ["juegos.html", "Salón de juegos"], ["mapa.html", "Mapa del mundo"], ["mundo.html?hoja=calendario", "Calendario"], ["rueda.html", "Ruedas"], ["plaza.html", "Plaza en vivo"],
-    ["plaza.html?hoja=clubes", "Clubes"], ["records.html?hoja=torneo", "Torneo"], ["diarias.html?hoja=regalo", "Regalo diario"], ["adoptar.html", "Adoptar"], ["tiendas.html?hoja=mercado", "Supermercado de Nutro"], ["ayuda.html?hoja=reglamento", "Reglamento"], ["noticias.html", "Encuesta y buzón"]];
+  var PAGINAS = [["", "Sin enlace"], ["juegos.html", "Salón de juegos"], ["mapa.html", "Mapa del mundo"], ["mundo.html?hoja=calendario", "Calendario"], ["rueda.html", "Rueda del Gran Árbol"], ["plaza.html", "Plaza en vivo"],
+    ["diarias.html", "Tu día"], ["cuaderno.html", "Cuaderno de misterios"], ["album.html", "Álbum"], ["records.html?hoja=torneo", "Torneo"], ["diarias.html?hoja=regalo", "Regalo diario"], ["adoptar.html", "Adoptar"], ["tiendas.html?hoja=mercado", "Supermercado de Nutro"], ["ayuda.html?hoja=reglamento", "Reglamento"], ["noticias.html", "Encuesta y buzón"]];
 
   function carga(u, panel) {
     panel.innerHTML = "";
@@ -20,7 +20,8 @@
     c.cuerpo.appendChild(formulario); c.cuerpo.appendChild(lista);
     function paginas(puesta) {
       var juegos = u.datos.juegos || {}, tierras = u.datos.tierras || {};
-      var todas = PAGINAS.concat(Object.keys(tierras).map(function (t) { return [t === "isla" ? "isla.html" : "ciudad-" + t + ".html", tierras[t]]; }), Object.keys(juegos).map(function (j) { return ["juego.html?hoja=" + j, "Juego: " + juegos[j][0]]; }));
+      var clubes = MITOPIA_MUNDO.cerrado("clubes") ? [] : [["plaza.html?hoja=clubes", "Clubes"]];
+      var todas = PAGINAS.concat(clubes, Object.keys(tierras).map(function (t) { return [t === "isla" ? "isla.html" : "ciudad-" + t + ".html", tierras[t]]; }), Object.keys(juegos).map(function (j) { return ["juego.html?hoja=" + j, "Juego: " + juegos[j][0]]; }));
       if (puesta && !todas.some(function (p) { return p[0] === puesta; })) todas.push([puesta, puesta]);
       return h("select", { "aria-label": "Botón que lleva a" }, todas.map(function (p) { return h("option", { value: p[0], text: p[1], selected: p[0] === puesta }); }));
     }

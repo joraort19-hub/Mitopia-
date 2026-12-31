@@ -9,7 +9,7 @@ const titulos = (pagina) => pagina.locator('.pacto-promesas h2').allTextContents
 
 corre('la Carta de Mitopía', async (navegador, pantalla) => {
   const abierta = await abre(navegador, 'acerca.html', pantalla), { pagina, errores, cierra } = abierta;
-  const ve = async (enlace) => { await enlace.click(); await pagina.waitForURL(/carta\.html/); await pagina.waitForSelector('.pacto', { state: 'visible' }); };
+  const ve = async (enlace) => { await enlace.click(); await pagina.waitForURL(/hoja=carta/); await pagina.waitForSelector('.pacto', { state: 'visible' }); };
 
   // Desde Acerca de, cada promesa lleva a la suya.
   assert.deepEqual((await pagina.locator('#carta a[href*="#"]').allTextContents()).map((texto) => texto.replace(/\.$/, '')), PROMESAS);

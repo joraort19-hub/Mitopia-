@@ -117,8 +117,8 @@ const FALLAS = [
   { nombre: 'juego-sin-3d', que: 'un aparato sin gráficos 3D', ruta: 'juego.html?hoja=memorama', ...SIN_GRAFICOS, hace: pulsaJugar, espera: 3 * SEGUNDOS, estado: 'falla', en: '#applet', dice: /gráficos 3D/ },
   { nombre: 'aventura', que: 'un nivel de Aventura que no carga', ruta: 'aventura.html?hoja=isla', ...noExiste('**/juegos3d/mj-*.js'), hace: pulsaJugar, estado: 'falla', en: '#applet', despues: SE_ABRE_EL_JUEGO },
   // --- el Mundo en línea
-  ...['torneo', 'trueques', 'familia', 'clubes', 'jugadores'].map((pagina) =>
-    ({ nombre: `${pagina}-sin-senal`, que: 'sin internet', ruta: `${pagina}.html`, ...sinInternet(), estado: 'sin-senal' })),
+  ...Object.entries({ torneo: 'records.html?hoja=torneo', trueques: 'plaza.html?hoja=trueques', familia: 'ajustes.html?hoja=familia', clubes: 'plaza.html?hoja=clubes', jugadores: 'plaza.html?hoja=jugadores' }).map(([pagina, ruta]) =>
+    ({ nombre: `${pagina}-sin-senal`, que: 'sin internet', ruta, ...sinInternet(), estado: 'sin-senal' })),
   { nombre: 'reconecta', que: '«Reintentar» vuelve a conectar sin abrir otra vez la página', ruta: 'ajustes.html?hoja=familia', ...sinInternet(), estado: 'sin-senal', despues: '.fam-form' },
   { nombre: 'torneo-falla', que: 'el servidor contesta con un aviso', ruta: 'records.html?hoja=torneo', ...contesta({ torneo_semana: DEL_SERVIDOR }), estado: 'falla', dice: /está descansando/ },
   { nombre: 'torneo-tripas', que: 'el servidor contesta en inglés', ruta: 'records.html?hoja=torneo', ...contesta({ torneo_semana: 'permission denied for function torneo_semana' }), estado: 'falla', dice: /no pudo contestar/ },
@@ -138,8 +138,8 @@ const FALLAS = [
   { nombre: 'conecta', que: 'la cuenta no está conectada', ruta: 'records.html?hoja=torneo', nube: { ...CON_NUBE, sinSesion: true }, estado: 'cuenta', dice: /contraseña/ },
   // --- de visita: las páginas que piden cuenta llevan a Entrar y recuerdan a dónde se iba
   { nombre: 'reglamento-visita', que: 'tus reportes, de visita', ruta: 'ayuda.html?hoja=reglamento', visita: true, estado: 'cuenta', chica: true, dice: /la respuesta de cada reporte/ },
-  ...['jardin', 'torneo', 'tesoros', 'plaza', 'jugadores'].map((pagina) =>
-    ({ nombre: `${pagina}-visita`, que: 'sin cuenta lleva a Entrar', ruta: `${pagina}.html`, visita: true, estado: null, lleva: `entrar.html?volver=${pagina}.html` })),
+  ...Object.entries({ jardin: 'jardin.html', torneo: 'records.html?hoja=torneo', tesoros: 'tesoros.html', plaza: 'plaza.html', jugadores: 'plaza.html?hoja=jugadores' }).map(([pagina, ruta]) =>
+    ({ nombre: `${pagina}-visita`, que: 'sin cuenta lleva a Entrar', ruta, visita: true, estado: null, lleva: `entrar.html?volver=${encodeURIComponent(ruta)}` })),
 ];
 
 /** Lo que se ve de la tarjeta y lo que le falta. Corre en la página. */

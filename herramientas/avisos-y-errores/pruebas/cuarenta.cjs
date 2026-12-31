@@ -73,7 +73,7 @@ const REVISIONES = [
   // --- lo que JROV señaló: en computadora tapaban el panel de tu criatura
   { que: 'Perfil de tu criatura', ruta: 'criatura.html', pantalla: 'laptop', hace: recorrido },
   { que: 'Perfil de tu criatura', ruta: 'criatura.html', pantalla: 'computadora', preferencias: { piel: 'bosque' }, nube: { gente: GENTE }, hace: recorrido },
-  { que: 'Perfil de tu criatura, con la lista de conectados abierta', ruta: 'criatura.html', pantalla: 'pantalla ancha', preferencias: { piel: 'real' }, nube: { gente: GENTE, regalos: 3 }, hace: despuesDe(abreLaConexion) },
+  { que: 'Perfil de tu criatura, con la lista de conectados abierta', ruta: 'criatura.html', pantalla: 'pantalla ancha', preferencias: { piel: 'cine' }, nube: { gente: GENTE, regalos: 3 }, hace: despuesDe(abreLaConexion) },
   { que: 'Perfil de tu criatura', ruta: 'criatura.html', pantalla: 'celular', hace: recorrido },
   { que: 'Perfil de tu criatura, letra enorme', ruta: 'criatura.html', pantalla: 'celular chico', preferencias: { letra: 'enorme' }, hace: recorrido },
   // --- la portada
@@ -82,9 +82,9 @@ const REVISIONES = [
   { que: 'Portada de visita', ruta: 'index.html', pantalla: 'celular chico', visita: true, hace: recorrido },
   { que: 'Portada de visita', ruta: 'index.html', pantalla: 'pantalla ancha', visita: true, preferencias: { piel: 'nevada' }, hace: recorrido },
   // --- mapas y tierras
-  { que: 'Mapa del mundo', ruta: 'mapa.html', pantalla: 'laptop', preferencias: { piel: 'aurora' }, nube: { gente: GENTE }, hace: recorrido },
+  { que: 'Mapa del mundo', ruta: 'mapa.html', pantalla: 'laptop', preferencias: { piel: 'globos' }, nube: { gente: GENTE }, hace: recorrido },
   { que: 'Centro de Mitopía', ruta: 'isla.html', pantalla: 'celular acostado', hace: recorrido },
-  { que: 'Centro de Mitopía, de noche', ruta: 'isla.html', pantalla: 'tableta', preferencias: { noche: 'si', piel: 'aurora' }, hace: recorrido },
+  { que: 'Centro de Mitopía, de noche', ruta: 'isla.html', pantalla: 'tableta', preferencias: { noche: 'si', piel: 'globos' }, hace: recorrido },
   { que: 'Mapa del mundo de visita', ruta: 'mapa.html', pantalla: 'celular', visita: true, hace: recorrido },
   // --- lo que acabas de hacer
   { que: 'Mochila: resultado de una acción', ruta: 'mochila.html', pantalla: 'celular', hace: despuesDe(async (pagina, mira) => {
@@ -100,7 +100,7 @@ const REVISIONES = [
     await pagina.waitForTimeout(350);
     await mira('con el resultado');
   }) },
-  { que: 'Banco: depósito de verdad', ruta: 'banco.html', pantalla: 'laptop', preferencias: { piel: 'clasico' }, hace: despuesDe(async (pagina, mira) => {
+  { que: 'Banco: depósito de verdad', ruta: 'banco.html', pantalla: 'laptop', preferencias: { piel: 'retazos' }, hace: despuesDe(async (pagina, mira) => {
     await pagina.locator('main form input[type=number]:visible').first().fill('100');
     await pagina.locator('main form:has(input[type=number]) button:visible').first().click();
     await E.esperaLaPagina(pagina);
@@ -129,7 +129,7 @@ const REVISIONES = [
     await recorrido(pagina, mira);
   } },
   { que: 'Respuesta a un reporte y dos regalos en el buzón', ruta: 'tiendas.html', pantalla: 'laptop', nube: { gente: GENTE, respuestas: RESPUESTA, regalos: 2 }, hace: recorrido },
-  { que: 'Respuesta a un reporte y un regalo en el buzón', ruta: 'tiendas.html', pantalla: 'celular chico', preferencias: { piel: 'jengibre' }, nube: { gente: GENTE, respuestas: RESPUESTA, regalos: 1 }, hace: async (pagina, mira) => {
+  { que: 'Respuesta a un reporte y un regalo en el buzón', ruta: 'tiendas.html', pantalla: 'celular chico', preferencias: { piel: 'maquinitas' }, nube: { gente: GENTE, respuestas: RESPUESTA, regalos: 1 }, hace: async (pagina, mira) => {
     await E.cierraLasVentanas(pagina);
     await pagina.waitForTimeout(400);
     for (let turno = 1; turno <= 4 && await pagina.locator('.ra-lista > *').count(); turno++) {
@@ -177,12 +177,12 @@ const REVISIONES = [
     await mira('con el cursor en la caja de texto');
   }) },
   { que: 'Plaza en vivo', ruta: 'plaza.html', pantalla: 'laptop', nube: { gente: GENTE }, hace: recorrido },
-  { que: 'Clubes', ruta: 'plaza.html?hoja=clubes', pantalla: 'tableta acostada', preferencias: { piel: 'aurora' }, hace: recorrido },
-  { que: 'Trueques', ruta: 'plaza.html?hoja=trueques', pantalla: 'computadora', preferencias: { noche: 'si', piel: 'real' }, hace: recorrido },
+  { que: 'Clubes', ruta: 'plaza.html?hoja=clubes', pantalla: 'tableta acostada', preferencias: { piel: 'globos' }, hace: recorrido },
+  { que: 'Trueques', ruta: 'plaza.html?hoja=trueques', pantalla: 'computadora', preferencias: { noche: 'si', piel: 'cine' }, hace: recorrido },
   // --- tiendas y listas largas
   { que: 'Supermercado: lo que vende y sus vecinas', ruta: 'tiendas.html?hoja=mercado', pantalla: 'laptop', nube: { gente: GENTE }, hace: recorrido },
   { que: 'Códice de Mitopía: todas las tiendas, letra grande', ruta: 'codice.html?ver=tiendas', pantalla: 'celular', preferencias: { letra: 'grande', piel: 'nevada' }, hace: recorrido },
-  { que: 'Especies: la lista completa', ruta: 'especies.html', pantalla: 'tableta', visita: true, preferencias: { piel: 'jengibre' }, hace: recorrido },
+  { que: 'Especies: la lista completa', ruta: 'especies.html', pantalla: 'tableta', visita: true, preferencias: { piel: 'maquinitas' }, hace: recorrido },
   { que: 'Juegos', ruta: 'juegos.html', pantalla: 'celular acostado', visita: true, preferencias: { noche: 'si' }, hace: recorrido },
   { que: 'El Heraldo', ruta: 'noticias.html', pantalla: 'laptop', preferencias: { letra: 'enorme' }, hace: recorrido },
   // --- jugar y entrar: ahí tu Mitpet no sale

@@ -11,8 +11,8 @@ const deAntes = {
   dato: LO_QUE_LE_DIO,
 };
 const TIENDAS = [
-  { ruta: 'pastel.html', clave: 'pastel', nombre: 'Panadería de Pompón Dulce', enLaTira: 'Panadería' },
-  { ruta: 'pastel.html?en=dulce-villa-dulce', clave: 'dulce-villa-dulce', nombre: 'Pastelería de Villa Dulce', enLaTira: 'Pastelería de Villa Dulce' },
+  { ruta: 'tiendas.html?hoja=pastel', clave: 'pastel', nombre: 'Panadería de Pompón Dulce', enLaTira: 'Panadería' },
+  { ruta: 'tiendas.html?hoja=pastel&en=dulce-villa-dulce', clave: 'dulce-villa-dulce', nombre: 'Pastelería de Villa Dulce', enLaTira: 'Pastelería de Villa Dulce' },
 ];
 
 corre('sin pastel gigante', async (navegador, pantalla) => {
@@ -52,16 +52,16 @@ corre('sin pastel gigante', async (navegador, pantalla) => {
     }),
 
     // Un gigante de los que se quedan sigue dando su pedazo.
-    con('omelette.html', async (pagina) => {
+    con('comedor.html?hoja=omelette', async (pagina) => {
       const pedazos = async () => Object.entries((await partida(pagina)).inv).filter(([comida]) => comida.startsWith('pz_')).reduce((suma, [, cuantos]) => suma + cuantos, 0);
       const antes = await pedazos();
-      await Promise.all([pagina.waitForNavigation(), pagina.evaluate(() => { location.href = 'omelette.html?accion=platillo&p=omelette'; })]);
+      await Promise.all([pagina.waitForNavigation(), pagina.evaluate(() => { location.href = 'comedor.html?hoja=omelette&accion=platillo&p=omelette'; })]);
       await pagina.waitForFunction(() => document.querySelector('#aviso, .avisos236')?.textContent.includes('pedazo'));
       assert.equal(await pedazos(), antes + 1);
     }),
 
     // Un enlace viejo a la rebanada ya no da nada.
-    con('pastel.html?accion=pastel', async (pagina) => assert.deepEqual((await partida(pagina)).inv, LO_QUE_LE_DIO)),
+    con('tiendas.html?hoja=pastel&accion=pastel', async (pagina) => assert.deepEqual((await partida(pagina)).inv, LO_QUE_LE_DIO)),
 
     con('buscar.html?q=pastel', async (pagina) => {
       const resultados = pagina.locator('#buscar-dyn');

@@ -328,6 +328,14 @@ export function compraleAUnJugador(datos) {
   ];
 }
 
+/** De visita en la tienda de alguien más no van las pestañas de la tuya: queda cómo volver. */
+function sinMisPestanas() {
+  const barra = busca('.ir-a.hojas');
+  barra.setAttribute('aria-label', 'Ir a');
+  barra.innerHTML =
+    '<span>IR A:</span><a href="tiendas.html">Todas las tiendas</a><a href="tienda.html">Mi tienda</a><a href="mochila.html">Mochila</a>';
+}
+
 export function pintaTienda() {
   const tiendaDyn = busca('#tienda-dyn');
   if (tiendaDyn) {
@@ -340,6 +348,7 @@ export function pintaTienda() {
       tiendaDyn.innerHTML = dueno === cuentaId ? sinTienda() : '<p class="centro">Esa tienda no existe.</p>';
       return;
     }
+    if (dueno !== cuentaId) sinMisPestanas();
     const diseno = visteLaTienda(tienda.diseno || 'clasica');
     const mitpet = suPartida.pets[tienda.tendero] || suPartida.pets[0];
     const titulo = busca('.titulo-pag h1');

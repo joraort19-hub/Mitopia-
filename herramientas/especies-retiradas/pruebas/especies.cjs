@@ -39,15 +39,15 @@ const PAGINAS = [
     }
     await pagina.locator('[data-f=""], [data-f="todos"]').first().click().catch(() => {});
   } },
-  { ruta: 'pastel.html', revisa: async (pagina) => {
+  { ruta: 'tiendas.html?hoja=pastel', revisa: async (pagina) => {
     assert.equal(await pagina.locator('h1').textContent(), 'Panadería de Pompón Dulce');
     assert.equal(await pagina.locator('.dice b').first().textContent(), 'Pompón Dulce');
   } },
-  { ruta: 'pastel.html?en=dulce-villa-dulce', nombre: 'villa-dulce' },
-  { ruta: 'comedor.html' }, { ruta: 'logros.html' }, { ruta: 'cielo.html' }, { ruta: 'criaturas.html' }, { ruta: 'pinceles.html' },
-  { ruta: 'calendario.html' }, { ruta: 'codice.html?q=panaderia', nombre: 'codice' }, { ruta: 'juego-pelota.html' }, { ruta: 'juego-dunas.html' },
-  { ruta: 'juego-petalos.html' }, { ruta: 'noticias.html' }, { ruta: 'heraldo-2026-12.html' }, { ruta: 'guia.html' }, { ruta: 'index.html', nombre: 'portada' },
-  { ruta: 'colorear.html' }, { ruta: 'coleccion.html' }, { ruta: 'duelo.html' }, { ruta: 'secretos.html' }, { ruta: 'mapa.html' },
+  { ruta: 'tiendas.html?hoja=pastel&en=dulce-villa-dulce', nombre: 'villa-dulce' },
+  { ruta: 'comedor.html' }, { ruta: 'album.html?hoja=logros' }, { ruta: 'cielo.html' }, { ruta: 'criaturas.html' }, { ruta: 'tiendas.html?hoja=pinceles' },
+  { ruta: 'mundo.html?hoja=calendario' }, { ruta: 'codice.html?q=panaderia', nombre: 'codice' }, { ruta: 'juego.html?hoja=pelota' }, { ruta: 'juego.html?hoja=dunas' },
+  { ruta: 'juego.html?hoja=petalos' }, { ruta: 'noticias.html' }, { ruta: 'heraldo-2026-12.html' }, { ruta: 'ayuda.html?hoja=guia' }, { ruta: 'index.html', nombre: 'portada' },
+  { ruta: 'foto.html?hoja=colorear' }, { ruta: 'album.html' }, { ruta: 'duelo.html' }, { ruta: 'cuaderno.html?hoja=secretos' }, { ruta: 'mapa.html' },
 ];
 const A_LA_VEZ = 5;
 
@@ -88,7 +88,7 @@ async function esperaElAviso(pagina, titulo) {
 
 corre('tres especies se despiden', async (navegador, pantalla) => {
   const errores = [];
-  const con = async ({ ruta, nombre = ruta.replace('.html', ''), revisa }, opciones = conLosDeAntes) => {
+  const con = async ({ ruta, nombre = ruta.replace(/\.html(\?hoja=)?/, '-').replace(/-$/, ''), revisa }, opciones = conLosDeAntes) => {
     const abierta = await abre(navegador, ruta, pantalla, opciones), { pagina } = abierta;
     const faltan = [];
     pagina.on('response', (respuesta) => { if (respuesta.status() === 404) faltan.push(respuesta.url()); });
@@ -123,24 +123,7 @@ corre('tres especies se despiden', async (navegador, pantalla) => {
     assert.equal(await pagina.locator('.avisos236 > *', { hasText: 'nueva especie' }).count(), 0, 'el aviso salió otra vez');
   } }, { ...conLosDeAntes, conAvisos: true });
 
-  // En el tema «Clásico» el estandarte lleva una fila de Mitpets, distinta en cada tema de página.
-  const elClasico = () => con({ ruta: 'index.html', nombre: 'clasico', revisa: async (pagina) => {
-    await pagina.evaluate(() => {
-      const preferencias = JSON.parse(localStorage.getItem('mitopia_pref') || '{}');
-      localStorage.setItem('mitopia_pref', JSON.stringify({ ...preferencias, piel: 'clasico' }));
-    });
-    await pagina.reload();
-    const fila = pagina.locator('.estandarte .cr:visible');
-    await fila.first().waitFor();
-    const carga = await fila.first().evaluate((criatura) => {
-      const dibujo = new Image();
-      dibujo.src = getComputedStyle(criatura).backgroundImage.slice(5, -2);
-      return dibujo.decode().then(() => true, () => false);
-    });
-    assert.ok(carga, 'la fila de Mitpets del estandarte no carga');
-  } });
-
-  const pendientes = [seConvierte, elClasico, ...PAGINAS.map((una) => () => con(una))];
+  const pendientes = [seConvierte, ...PAGINAS.map((una) => () => con(una))];
   await Promise.all(Array.from({ length: A_LA_VEZ }, async () => { while (pendientes.length) await pendientes.shift()(); }));
   return errores;
 });

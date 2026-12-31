@@ -55,10 +55,10 @@ def en_la_nube(nube: Nube) -> dict:
 
 
 async def abrir_una_aventura_no_sube_nada(nube: Nube, celular: Dispositivo) -> None:
-    for pagina in ('aventura-isla.html', 'aventura-aurora.html'):       # la primera visita a cada una sí deja huella
+    for pagina in ('aventura.html?hoja=isla', 'aventura.html?hoja=aurora'):       # la primera visita a cada una sí deja huella
         await celular.abre(pagina, LA_NUBE_TERMINA_MS)
     antes = en_la_nube(nube)
-    await celular.abre('aventura-isla.html', LA_NUBE_TERMINA_MS)
+    await celular.abre('aventura.html?hoja=isla', LA_NUBE_TERMINA_MS)
     revisa('la portada anota la última Aventura que abriste', (await lo_mirado(celular)).get('aventura') == 'isla', await lo_mirado(celular))
     revisa('…y volver a abrir una Aventura no sube la partida', en_la_nube(nube)['version'] == antes['version'], (antes, en_la_nube(nube)))
     await celular.abre('index.html', LA_NUBE_TERMINA_MS)

@@ -18,9 +18,9 @@ const PANTALLAS = [
 // Las páginas donde el nombre llega de un lugar distinto: escrito en la página, puesto por portal.js, por
 // lugares.js, por el menú (marco.*.js) o por las tablas de datos.
 const PAGINAS = [
-  'isla.html', 'aventura-isla.html', 'mapa.html', 'juegos.html', 'juego-vuelohada.html', 'juego-escalada.html', 'arbol.html', 'mirador.html',
-  'puesto.html?t=isla', 'pasaporte.html', 'album.html', 'encargos.html', 'expediciones.html', 'foto.html', 'fondos.html', 'coleccion.html',
-  'boutique-espalda-1.html', 'mercado.html', 'cocina.html', 'banco.html?en=isla-banco', 'noticias.html', 'ajustes.html', 'index.html',
+  'isla.html', 'aventura.html?hoja=isla', 'mapa.html', 'juegos.html', 'juego.html?hoja=vuelohada', 'juego.html?hoja=escalada', 'arbol.html', 'arbol.html?hoja=mirador',
+  'puesto.html?t=isla', 'album.html?hoja=pasaporte', 'album.html', 'diarias.html?hoja=encargos', 'expediciones.html', 'foto.html', 'foto.html?hoja=fondos', 'album.html',
+  'tiendas.html?hoja=boutique', 'tiendas.html?hoja=mercado', 'cocina.html', 'banco.html?en=isla-banco', 'noticias.html', 'ajustes.html', 'index.html',
 ];
 
 /** Abre una página con la cuenta de prueba y espera a que se vea: el portal la muestra cuando terminó de armarla. */

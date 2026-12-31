@@ -51,7 +51,7 @@ MENUS = ('Ayuda', 'Eventos', 'Lugares', 'Mitpets', 'Juegos', 'Tiendas', 'Comunid
 RECUADROS_DE_LA_MOCHILA = ['Tu comida', 'Tu mochila', 'Tu Botiquín', 'Pinceles mágicos', 'Accesorios']      # el Botiquín, desde la v29.0
 PAGINA_SIN_MENU_PROPIO = 'acerca.html'            # desde aquí se elige una opción que lleva a la página en que ya se está
 PAGINAS_SIN_JUGADOR = ('mando.html', 'sin-conexion.html', '404.html')
-LUGARES_DE_MUESTRA = ('isla.html', 'ciudad-aurora.html', 'mapa.html', 'mercado.html?en=isla-mercado-de-la-isla')
+LUGARES_DE_MUESTRA = ('isla.html', 'ciudad-aurora.html', 'mapa.html', 'tiendas.html?hoja=mercado&en=isla-mercado-de-la-isla')
 NOCHE, MEDIODIA = 22, 12
 DIFERENCIA_DE_LUZ_TOLERADA = 0.03                 # la misma ilustración con sus animaciones en otro instante
 CELULAR_CHICO = (360, 640)
@@ -493,7 +493,7 @@ async def revisa_las_ventanas(taller: Chrome) -> None:
     await aparato.se_asienta(1500)
     await aparato.toca('#abre-menu')
     await anota('menú de abajo')
-    await aparato.abre('mercado.html', 1500)
+    await aparato.abre('tiendas.html?hoja=mercado', 1500)
     await aparato.toca('.tarjeta.comprable:not(.agotado)')
     await anota('confirmar una compra')
     await pagina.goto(ORIGEN + '/isla.html?accion=manantial')
@@ -555,18 +555,18 @@ async def revisa_los_atuendos(taller: Chrome, ancho: int) -> None:
     recuadro = await pagina.evaluate(RECUADRO_DE_ACCESORIOS)
     revisa('atuendos%s: la mochila muestra las %d piezas, también las que estaban puestas, y dice para qué sirven' % (en, len(PIEZAS)),
            bool(recuadro) and recuadro['piezas'] == len(PIEZAS) and not recuadro['enlazadas'] and 'trueque' in recuadro['nota'], recuadro)
-    await aparato.abre('tienda-almacen.html', 1500)
+    await aparato.abre('tienda.html?hoja=almacen', 1500)
     almacen = await pagina.evaluate("document.querySelector('main').innerText")
     revisa('atuendos%s: el Almacén rápido deja mover las %d piezas a la tienda' % (en, len(PIEZAS)),
            all(pieza in almacen for pieza in ('Sombrero de mago', 'Corona de flores', 'Corona real', 'Peineta floral')))
 
-    await aparato.abre('encargos.html', 1500)
+    await aparato.abre('diarias.html?hoja=encargos', 1500)
     encargo = await pagina.evaluate(ENCARGO_DE_PELUSI)
     revisa('atuendos%s: el encargo de Pelusi pide reunir piezas (ya no vestir) y avanza con las que se tienen' % en,
            'El escaparate de Pelusi' in encargo and 'Reúne 3 accesorios en tu colección' in encargo
            and 'Paso 1 de 4' not in encargo and not re.search(r'vist|ponle|póngale', encargo, re.I), encargo)
 
-    await aparato.abre('boutique-varios-1.html', 1800)
+    await aparato.abre('tiendas.html?hoja=boutique', 1800)
     await aparato.toca('main .tarjeta.comprable:not(.agotado)')
     await aparato.toca('.dlg a', 'Comprar')
     await pagina.wait_for_timeout(1800)
@@ -600,7 +600,7 @@ async def revisa_el_buscador(taller: Chrome, ancho: int) -> None:
     rotos = {palabra: _enlaces_rotos(enlaces) for palabra, enlaces in hallados.items() if _enlaces_rotos(enlaces)}
     revisa('buscador a %d px: los resultados de %s llevan a páginas que existen' % (ancho, ', '.join(BUSQUEDAS)), not rotos, rotos)
     revisa('buscador a %d px: «boutique» e «isla» siguen encontrando sus páginas' % ancho,
-           'boutique.html' in hallados['boutique'] and 'isla.html' in hallados['isla'], hallados)
+           'tiendas.html?hoja=boutique' in hallados['boutique'] and 'isla.html' in hallados['isla'], hallados)
     revisa('buscador a %d px: sin errores de JavaScript' % ancho, not aparato.errores, aparato.errores[:3])
     await aparato.cierra()
 

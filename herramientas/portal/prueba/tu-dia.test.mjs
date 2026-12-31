@@ -5,8 +5,9 @@ import { abreUnaPagina, ponLaPagina } from './navegador.mjs';
 
 ponLaPagina();
 const { esAdviento, sorpresaDe } = await import('../src/mundo/tu-dia.js');
+const { claveDelDia } = await import('../src/nucleo/tiempo.js');
 
-const HOY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date());
+const HOY = claveDelDia();
 const conPartida = (partida = {}) => ({
   partida: { pets: [], clasico: {}, ...partida },
   vieneDe: 'https://mitopia.test/index.html',

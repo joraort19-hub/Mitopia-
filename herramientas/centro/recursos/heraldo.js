@@ -98,7 +98,7 @@
       var s = crea("select"); s.name = nombre; s.setAttribute("aria-label", etiqueta);
       opciones.forEach(function (o) { var x = crea("option", null, o[1]); x.value = o[0]; s.appendChild(x); }); f.appendChild(s);
     }
-    lista("tipo", "Tu recado", RECADOS); lista("tema", "Sobre qué", TEMAS); f.appendChild(manda);
+    lista("tipo", "Tu recado", RECADOS); lista("tema", "Sobre qué", TEMAS.filter(function (t) { return !MITOPIA_MUNDO.cerrado(t[0]); })); f.appendChild(manda);
     f.addEventListener("submit", function (ev) {
       ev.preventDefault(); manda.disabled = true;
       llama("buzon_enviar", { p_tipo: f.elements.tipo.value, p_tema: f.elements.tema.value })

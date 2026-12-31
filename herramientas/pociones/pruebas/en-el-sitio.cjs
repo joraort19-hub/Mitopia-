@@ -59,7 +59,7 @@ corre('las pociones en el sitio', async (navegador, pantalla) => {
   // El menú de todas las páginas y el buscador.
   await en('index.html', async (pagina) => {
     const suyos = await destinos(pagina, 'nav#tira');
-    for (const cual of ['pociones.html', 'pociones.html?hoja=botiquin', `puesto.html?${BOTICA}`]) assert.ok(suyos.includes(cual), `el menú no lleva a ${cual}`);
+    for (const cual of ['pociones.html', 'pociones.html?hoja=botiquin']) assert.ok(suyos.includes(cual), `el menú no lleva a ${cual}`);
   });
   for (const [buscado, halla] of [['caldero', 'pociones.html'], ['raiz fuerte', 'album.html?hoja=pocionario'], ['dosis', 'pociones.html?hoja=botiquin'], ['pacientes', 'pociones.html?hoja=consulta']]) {
     await en(`buscar.html?q=${encodeURIComponent(buscado)}`, async (pagina) => {

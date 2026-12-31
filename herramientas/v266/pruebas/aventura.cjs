@@ -14,7 +14,7 @@ const SENDEROS = require('../datos/senderos.json');
 
 const PREMIOS = AVENTURAS.premios;
 // Lo que el portal le pasa al juego (?j3d=…): sin cuenta atrás, sin sonido y por WebGL2.
-const AL_JUEGO = `?j3d=${encodeURIComponent('rapido&mudo&gl')}`;
+const AL_JUEGO = `&j3d=${encodeURIComponent('rapido&mudo&gl')}`;
 const ESPERA_DEL_FIN = 300000;
 const ESPERA_DE_LA_ENTRADA = 5000;
 const INTENTOS = 3;               // el bot casi siempre logra el nivel 1 a la primera; se le dan tres
@@ -87,7 +87,7 @@ async function deVisita(navegador, aventura) {
   const { pagina } = abierta;
   await pagina.waitForSelector('.av-parada.elegida');
   revisa(pagina.url().startsWith(`${ORIGEN}/${aventura.pagina}`), 'de visita, la página de la Aventura se queda abierta');
-  revisa((await pagina.getAttribute('.invita-visita a.btn', 'href')) === `entrar.html?volver=${aventura.pagina}`, 'la página invita a crear cuenta y volver a ella');
+  revisa((await pagina.getAttribute('.invita-visita a.btn', 'href')) === `entrar.html?volver=${encodeURIComponent(aventura.pagina)}`, 'la página invita a crear cuenta y volver a ella');
 
   const alLlegar = await sendero(pagina);
   const sinPedir = niveles.map((nivel, i) => (nivel.pide === 0 ? i + 1 : 0)).filter(Boolean);

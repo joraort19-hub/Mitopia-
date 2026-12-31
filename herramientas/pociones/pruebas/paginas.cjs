@@ -16,7 +16,7 @@ const conPociones = (laPartida, { SABE: sabe, ANTES: antes }) => {
     rep: 34, bienvenida: 1, aguas: {},
   };
 };
-const laPagina = (navegador, pantalla, direccion) => abre(navegador, direccion, pantalla, { modulo: direccion.split('.')[0], prepara: conPociones, dato: { SABE, ANTES } });
+const laPagina = (navegador, pantalla, direccion) => abre(navegador, direccion, pantalla, { modulo: new URLSearchParams(direccion.split('?')[1]).get('hoja'), prepara: conPociones, dato: { SABE, ANTES } });
 
 async function elPocionario(navegador, pantalla) {
   const { pagina, errores, cierra } = await laPagina(navegador, pantalla, 'album.html?hoja=pocionario');
@@ -53,7 +53,7 @@ async function elBotiquin(navegador, pantalla) {
   if (pantalla === 'celular') await botonesAlDedo(pagina, '#botiquin-dyn button', 'el Botiquín');
   const usa = (id) => pagina.locator(`.po-dosis-lista[data-id="${id}"] .po-usa`).click();
   const listo = async (selector) => {
-    await pagina.waitForURL(/aviso=|botiquin\.html/);
+    await pagina.waitForURL(/aviso=|hoja=botiquin/);
     await pagina.waitForSelector(selector, { timeout: 15000 });
   };
   const elige = (valor) => pagina.locator(`.ts-ventana[open] .po-fila[data-valor="${valor}"]`).click();

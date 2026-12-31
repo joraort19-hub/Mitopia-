@@ -6,7 +6,7 @@ todas estas propuestas de manera lógica y muy ordenada». El sitio pasó de 172
 | Propuesta | Qué quedó | Dónde se cambia |
 |---|---|---|
 | 16 Cuaderno de misterios | la Trenza, el misterio, los Anillos, los secretos, los hallazgos y la bitácora, en `cuaderno.html` | `datos/paginas.json`, `recursos/propias` |
-| 17 Álbum | las colecciones, en `album.html`, con cuánto le falta a cada una | `../portal/src/tablas/colecciones.js` |
+| 17 Álbum | las colecciones, en `album.html`, con cuánto le falta a cada una | `../portal/src/mundo/coleccion.js` |
 | 18 Tu día en cinco | un cuidado, una partida, un hallazgo, un encargo y una sorpresa, en `diarias.html` | `../portal/src/mundo/tu-dia.js` |
 | 19 Lo social por etapas | trueques y retos, con 25 activos a la semana; clubes, con 100; la meta de la comunidad, con 300. Los enciende JROV | `../centro/recursos/mando-mundo.js`, `supabase/v32.0-social.sql` |
 | 20 Menos páginas | las hojas (abajo) | esta carpeta |
