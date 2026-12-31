@@ -13,7 +13,16 @@
   "letreros": "mas ilustraciones/Gemini_Generated_Image_71116b9867c3b3de_7.png",
   "mas-botones": "mas ilustraciones/Gemini_Generated_Image_65288b915905048b_1.png",
   "mas-menu": "mas ilustraciones/Gemini_Generated_Image_65288b915905048b_4.png",
-  "mas-letreros": "mas ilustraciones/Gemini_Generated_Image_65288b915905048b_10.png"
+  "mas-letreros": "mas ilustraciones/Gemini_Generated_Image_65288b915905048b_10.png",
+  "noche": "Nuevas ilustraciones/para mitopía (12).jpeg",
+  "escenario": "Nuevas ilustraciones/para mitopía (2).jpeg",
+  "emblema": "Nuevas ilustraciones/para mitopía (25).png",
+  "marco-retrato": "Nuevas ilustraciones/para mitopía (5).png",
+  "estampado": "Nuevas ilustraciones/para mitopía (5).jpeg",
+  "medidores": "Nuevas ilustraciones/para mitopía (9).png",
+  "tiras": "Nuevas ilustraciones/para mitopía (12).png",
+  "iconos": "Nuevas ilustraciones/para mitopía (22).png",
+  "animos": "Nuevas ilustraciones/para mitopía (2).png"
  },
  "bandas": {
   "boton-mimar": {"hoja": "botones", "caja": [204, 130, 1050, 349], "puntas": [270, 270], "alto": "2.6em", "liso": true},
@@ -31,7 +40,11 @@
   "arriba-encendido": {"hoja": "menu", "caja": [1386, 1067, 767, 328], "puntas": [130, 150], "alto": "2.5em", "sin_velo": true, "liso": true},
   "barra": {"hoja": "mas-menu", "caja": [105, 215, 1439, 414], "puntas": [220, 250], "alto": "62px", "liso": true},
   "titulo": {"hoja": "menu", "caja": [98, 1047, 1206, 365], "puntas": [240, 250], "alto": "2.7em", "em": 30, "sin_velo": true, "liso": true},
-  "encabezado": {"hoja": "letreros", "caja": [549, 935, 1590, 213], "puntas": [412, 379], "alto": "46px", "liso": true}
+  "encabezado": {"hoja": "letreros", "caja": [549, 935, 1590, 213], "puntas": [412, 379], "alto": "46px", "liso": true},
+  "tubo": {"hoja": "medidores", "caja": [72, 376, 655, 151], "puntas": [190, 90], "alto": "40px", "liso": true},
+  "lleno-felicidad": {"hoja": "medidores", "caja": [224, 622, 307, 70], "puntas": [70, 80], "alto": "19px", "redondo": [0, 30], "liso": true},
+  "lleno-llenita": {"hoja": "medidores", "caja": [224, 827, 241, 69], "puntas": [70, 75], "alto": "19px", "redondo": [0, 30], "liso": true},
+  "lleno-energia": {"hoja": "medidores", "caja": [224, 1031, 335, 70], "puntas": [90, 60], "alto": "19px", "redondo": [0, 30], "liso": true}
  },
  "marcos": {
   "marco-grande": {"hoja": "marco-grande", "cortes": [950, 942, 922, 967], "lado": 270, "fuera": 10, "borde": 28},
@@ -44,39 +57,48 @@
   "volver-encendido": {"hoja": "mas-menu", "caja": [1989, 792, 574, 560], "alto": 52, "sin_velo": true},
   "tarjeta": {"hoja": "tarjeta", "caja": [167, 107, 1394, 2090], "alto": 378},
   "precio": {"hoja": "letreros", "caja": [1059, 1180, 569, 293], "alto": 46, "sueltos": 0.5},
-  "liston": {"hoja": "letreros", "caja": [566, 593, 1556, 295], "alto": 110},
   "signo": {"hoja": "mas-letreros", "caja": [1137, 518, 959, 590], "alto": 150, "sueltos": 0.5},
   "letrero": {"hoja": "letreros", "caja": [414, 70, 1860, 468], "alto": 150},
   "palomita": {"hoja": "mas-botones", "caja": [345, 1057, 329, 342], "alto": 28},
-  "tache": {"hoja": "mas-botones", "caja": [783, 1057, 329, 342], "alto": 40}
+  "tache": {"hoja": "mas-botones", "caja": [783, 1057, 329, 342], "alto": 40},
+  "nivel-vacio": {"hoja": "medidores", "caja": [795, 390, 687, 122], "alto": 22},
+  "nivel-lleno": {"hoja": "medidores", "caja": [795, 596, 687, 122], "alto": 22},
+  "hoy-vacio": {"hoja": "medidores", "caja": [796, 788, 697, 146], "alto": 76},
+  "hoy-lleno": {"hoja": "medidores", "caja": [796, 992, 697, 146], "alto": 76},
+  "placa-reloj": {"hoja": "medidores", "caja": [1557, 382, 527, 208], "alto": 54},
+  "placa-mitopuntos": {"hoja": "medidores", "caja": [1565, 653, 519, 207], "alto": 54},
+  "placa-visitas": {"hoja": "medidores", "caja": [1564, 924, 522, 207], "alto": 78},
+  "marco-avatar": {"hoja": "medidores", "caja": [2152, 380, 211, 212], "alto": 62},
+  "hecho": {"hoja": "medidores", "caja": [2154, 924, 208, 207], "alto": 44},
+  "menu-adoptar": {"hoja": "iconos", "caja": [240, 808, 572, 572], "alto": 44},
+  "menu-explorar": {"hoja": "iconos", "caja": [1876, 808, 572, 572], "alto": 44},
+  "menu-juegos": {"hoja": "iconos", "caja": [240, 133, 572, 572], "alto": 44},
+  "menu-tiendas": {"hoja": "iconos", "caja": [1058, 808, 572, 572], "alto": 44},
+  "menu-banco": {"hoja": "iconos", "caja": [1058, 133, 572, 572], "alto": 44},
+  "menu-comunidad": {"hoja": "iconos", "caja": [1876, 133, 572, 572], "alto": 44},
+  "animo-feliz": {"hoja": "animos", "caja": [270, 110, 601, 601], "alto": 64},
+  "animo-sueno": {"hoja": "animos", "caja": [1817, 110, 601, 601], "alto": 64},
+  "animo-hambre": {"hoja": "animos", "caja": [270, 803, 601, 601], "alto": 64},
+  "animo-triste": {"hoja": "animos", "caja": [1043, 110, 601, 601], "alto": 64},
+  "animo-jugar": {"hoja": "animos", "caja": [1043, 803, 601, 601], "alto": 64},
+  "animo-logro": {"hoja": "animos", "caja": [1817, 803, 601, 601], "alto": 64},
+  "tira-ventana": {"hoja": "tiras", "caja": [0, 73, 1344, 183], "alto": 58},
+  "tira-alta": {"hoja": "tiras", "caja": [0, 333, 1344, 183], "alto": 26},
+  "tira-separa": {"hoja": "tiras", "caja": [0, 598, 1344, 116], "alto": 20},
+  "tira-cuelga": {"hoja": "tiras", "caja": [0, 776, 1344, 185], "alto": 46},
+  "tira-pie": {"hoja": "tiras", "caja": [0, 1006, 1344, 184], "alto": 48},
+  "tira-celular": {"hoja": "tiras", "caja": [0, 1259, 1344, 184], "alto": 76},
+  "emblema": {"hoja": "emblema", "caja": [155, 164, 1738, 1717], "alto": 560},
+  "marco-retrato": {"hoja": "marco-retrato", "caja": [93, 106, 1862, 1840], "alto": 350},
+  "emblema-chico": {"hoja": "emblema", "caja": [155, 164, 1738, 1717], "alto": 200}
  },
  "fondos": {
-  "fondo": {
-   "hoja": "fondo",
-   "altos": {
-    "fondo": 1080,
-    "fondo-2x": 1512
-   }
-  },
-  "textura": {
-   "hoja": "textura",
-   "altos": {
-    "textura": 1024
-   },
-   "funde": 96,
-   "calidad": 70
-  },
-  "escena": {
-   "hoja": "escena",
-   "altos": {
-    "escena": 900
-   }
-  },
-  "estandarte": {
-   "hoja": "estandarte",
-   "altos": {
-    "estandarte": 330
-   }
-  }
+  "fondo": {"hoja": "fondo", "altos": {"fondo": 1080, "fondo-2x": 1512}},
+  "textura": {"hoja": "textura", "altos": {"textura": 1024}, "funde": 96, "calidad": 70},
+  "escena": {"hoja": "escena", "altos": {"escena": 900}},
+  "estandarte": {"hoja": "estandarte", "altos": {"estandarte": 330}},
+  "noche": {"hoja": "noche", "altos": {"fondo-noche": 1080, "fondo-noche-2x": 1512}},
+  "escenario": {"hoja": "escenario", "altos": {"telon": 1080, "escenario": 480}},
+  "estampado": {"hoja": "estampado", "altos": {"estampado": 560}, "calidad": 80}
  }
 }

@@ -280,7 +280,7 @@ export function pintaDiarias() {
     hechas === cinco.length
       ? '<b>¡Día completo!</b> Ya hiciste las cinco. Lo que quieras hacer ahora es por gusto.'
       : `Cinco cosas y unos diez minutos. Llevas <b>${hechas} de ${cinco.length}</b>.`;
-  hueco.innerHTML = `<p class="centro">${dice}</p>${barraDeAvance(hechas, cinco.length)}<ol class="mis236 tu-dia">${cinco.map(unaDeLasCinco).join('')}</ol>
+  hueco.innerHTML = `<p class="centro"${hechas === cinco.length ? ' data-animo="logro"' : ''}>${dice}</p>${barraDeAvance(hechas, cinco.length)}<ol class="mis236 tu-dia">${cinco.map(unaDeLasCinco).join('')}</ol>
 <details class="caja lo-demas"><summary>Si te quedas otro rato</summary><div class="in"><p>Esto también cambia cada día. Hazlo cuando se te antoje: si hoy no pasas, no pierdes nada de lo tuyo.</p><ul>${loDemasDeHoy()
     .map(
       ([pagina, nombre, icono, hecho, detalle]) =>

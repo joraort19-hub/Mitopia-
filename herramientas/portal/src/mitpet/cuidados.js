@@ -108,7 +108,7 @@ export function panelDeCuidados() {
   pan.innerHTML = `<h2><i class="ic ic-corazon" aria-hidden="true"></i> Cuidados</h2><div class="in">${lleno ? `<p class="lleno245"><span aria-hidden="true">✦</span> Comió algo especial: todo al 100 % hasta el <b>${diaDeLaSemanaEnFrase(otroMitpet.lleno245)}</b>.</p>` : ''}<div class="nec245">${NECESIDADES.map(
     necesidad => {
       const entero = Math.round(acota(otroMitpet.needs[necesidad[0]], 0, 100));
-      return `<div class="n245${entero < 35 ? ' bajo' : ''}" style="--c:${necesidad[2]}"><i class="ic ic-${SIGNO_DE_NECESIDAD[necesidad[0]]}" aria-hidden="true"></i><span>${necesidad[1]}</span><div class="barra" role="meter" aria-label="${necesidad[1]}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${entero}"><i style="width:${entero}%;--c:${necesidad[2]}"></i></div><b>${entero}</b></div>`;
+      return `<div class="n245${entero < 35 ? ' bajo' : ''}" data-necesidad="${necesidad[0]}" style="--c:${necesidad[2]}"><i class="ic ic-${SIGNO_DE_NECESIDAD[necesidad[0]]}" aria-hidden="true"></i><span>${necesidad[1]}</span><div class="barra" role="meter" aria-label="${necesidad[1]}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${entero}"><i style="width:${entero}%;--c:${necesidad[2]}"></i></div><b>${entero}</b></div>`;
     },
   ).join('')}</div></div>`;
   if (bot) {

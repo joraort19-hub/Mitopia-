@@ -48,7 +48,7 @@
     { "elipse": [432, 140, 12, 9], "color": { "tono": [60, 170], "saturacion": 0.18 } },
     { "elipse": [598, 204, 16, 13], "color": { "tono": [60, 170], "saturacion": 0.18 } },
     { "elipse": [545, 250, 17, 14], "color": { "tono": [60, 170], "saturacion": 0.18 } },
-    { "elipse": [718, 245, 17, 14], "color": { "tono": [60, 170], "saturacion": 0.18 } },
+    { "elipse": [735, 218, 22, 17], "color": { "tono": [60, 170], "saturacion": 0.18 } },
     { "elipse": [682, 98, 22, 20], "color": { "tono": [60, 170], "saturacion": 0.18 } },
     { "elipse": [650, 118, 20, 14], "color": { "tono": [60, 170], "saturacion": 0.18 } },
     { "elipse": [790, 66, 18, 14], "color": { "tono": [60, 170], "saturacion": 0.18 } },
@@ -72,7 +72,7 @@
     { "elipse": [937, 582, 30, 22], "color": { "tono": [60, 170], "saturacion": 0.18 } },
     { "elipse": [915, 364, 20, 16], "color": { "tono": [60, 170], "saturacion": 0.18 } },
     { "elipse": [945, 378, 18, 16], "color": { "tono": [60, 170], "saturacion": 0.18 } },
-    { "elipse": [632, 240, 14, 12], "color": { "tono": [60, 170], "saturacion": 0.18 } }
+    { "elipse": [628, 228, 14, 12], "color": { "tono": [60, 170], "saturacion": 0.18 } }
   ],
   "flota": []
 }

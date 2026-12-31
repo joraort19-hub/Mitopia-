@@ -1,7 +1,8 @@
 """Los temas pintados pieza por pieza: la hoja de estilos de cada uno.
 
-``piel-<tema>.css`` lleva tres partes: sus piezas con sus medidas, que se escriben solas de ``datos/temas/<tema>.json``; los colores y
-lo que solo tiene ese tema (``recursos/temas/<tema>.css``), y el montaje, igual para todos (``recursos/temas/montaje.css``). ``pref.js``
+``piel-<tema>.css`` lleva sus piezas con sus medidas, que se escriben solas de ``datos/temas/<tema>.json``; los colores y lo que solo
+tiene ese tema (``recursos/temas/<tema>.css``); el montaje, igual para todos (``recursos/temas/montaje.css``), y, si trae sus piezas
+nuevas (escenario, medidores, emblema…), los acabados (``recursos/temas/acabados.css``). ``pref.js``
 pide la hoja solo cuando ese tema está puesto (``herramientas/pieles``). Los dibujos los corta antes ``cose.py``.
 """
 import os
@@ -24,8 +25,9 @@ def piezas(tema: str, datos: dict) -> list[str]:
 
 
 def hoja(tema: str, datos: dict) -> str:
+    partes = ['montaje', 'acabados'] if 'escenario' in datos['fondos'] else ['montaje']
     return '/* Tema %s. Lo arma herramientas/ilustrador (paso «temas»): no se edita aquí. */\nhtml[data-piel=%s]{\n %s}\n%s%s' % (
-        datos['nombre'], tema, ';\n '.join(piezas(tema, datos)), recurso('temas/%s.css' % tema), recurso('temas/montaje.css'))
+        datos['nombre'], tema, ';\n '.join(piezas(tema, datos)), recurso('temas/%s.css' % tema), ''.join(recurso('temas/%s.css' % parte) for parte in partes))
 
 
 def ejecuta(opciones) -> None:

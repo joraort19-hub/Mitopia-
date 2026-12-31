@@ -32,7 +32,23 @@ def abre(ruta: str, pieza: dict) -> np.ndarray:
         x, y, ancho, alto = pieza['caja']
         dibujo = dibujo[y:y + alto, x:x + ancho]
     limpieza = {nombre: pieza[nombre] for nombre in ('sin_velo', 'sueltos') if nombre in pieza}
-    return escoge(dibujo, **limpieza) if limpieza else dibujo
+    if limpieza:
+        dibujo = escoge(dibujo, **limpieza)
+    return redondea(dibujo, *pieza['redondo']) if 'redondo' in pieza else dibujo
+
+
+def redondea(dibujo: np.ndarray, izquierda: int, derecha: int) -> np.ndarray:
+    """Lo que llena un medidor sale de adentro de su tubo: se le redondean las dos puntas."""
+    alto, ancho = dibujo.shape[:2]
+    fila, columna = np.mgrid[:alto, :ancho].astype(np.float32) + .5
+    alfa = np.ones((alto, ancho), np.float32)
+    for radio, distancia in ((izquierda, columna), (derecha, ancho - columna)):
+        if radio:
+            adentro, orilla = np.maximum(radio - distancia, 0), np.maximum(np.maximum(radio - fila, radio - (alto - fila)), 0)
+            alfa *= np.clip(radio - np.hypot(adentro, orilla) + .5, 0, 1)
+    redondo = dibujo.copy()
+    redondo[..., 3] = np.round(redondo[..., 3] * alfa)
+    return redondo
 
 
 def achica(dibujo: np.ndarray, ancho: int, alto: int) -> np.ndarray:

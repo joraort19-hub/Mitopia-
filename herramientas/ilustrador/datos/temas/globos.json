@@ -13,7 +13,15 @@
   "letreros": "mas ilustraciones/Gemini_Generated_Image_71116b9867c3b3de_8.png",
   "mas-botones": "mas ilustraciones/Gemini_Generated_Image_65288b915905048b_2.png",
   "mas-menu": "mas ilustraciones/Gemini_Generated_Image_65288b915905048b_5.png",
-  "mas-letreros": "mas ilustraciones/Gemini_Generated_Image_65288b915905048b_9.png"
+  "mas-letreros": "mas ilustraciones/Gemini_Generated_Image_65288b915905048b_9.png",
+  "noche": "Nuevas ilustraciones/para mitopía (13).jpeg",
+  "escenario": "Nuevas ilustraciones/para mitopía (1).jpeg",
+  "emblema": "Nuevas ilustraciones/para mitopía (26).png",
+  "marco-retrato": "Nuevas ilustraciones/para mitopía (4).png",
+  "estampado": "Nuevas ilustraciones/para mitopía (4).jpeg",
+  "medidores": "Nuevas ilustraciones/para mitopía (8).png",
+  "tiras": "Nuevas ilustraciones/para mitopía (11).png",
+  "iconos": "Nuevas ilustraciones/para mitopía (23).png"
  },
  "bandas": {
   "boton-mimar": {"hoja": "botones", "caja": [187, 89, 1094, 413], "puntas": [280, 290], "alto": "2.6em"},
@@ -31,7 +39,11 @@
   "arriba-encendido": {"hoja": "menu", "caja": [1320, 1066, 788, 308], "puntas": [230, 215], "alto": "2.5em", "liso": true},
   "barra": {"hoja": "mas-menu", "caja": [114, 174, 1407, 528], "puntas": [345, 345], "alto": "62px"},
   "titulo": {"hoja": "menu", "caja": [107, 1018, 1123, 404], "puntas": [255, 245], "alto": "2.9em", "em": 30, "liso": true},
-  "encabezado": {"hoja": "letreros", "caja": [584, 915, 1498, 221], "puntas": [467, 445], "alto": "50px", "sueltos": 0.9, "liso": true}
+  "encabezado": {"hoja": "letreros", "caja": [584, 915, 1498, 221], "puntas": [467, 445], "alto": "50px", "sueltos": 0.9, "liso": true},
+  "tubo": {"hoja": "medidores", "caja": [65, 98, 605, 233], "puntas": [180, 140], "alto": "58px"},
+  "lleno-felicidad": {"hoja": "medidores", "caja": [786, 188, 352, 71], "puntas": [90, 120], "alto": "18px", "redondo": [35, 35], "liso": true},
+  "lleno-llenita": {"hoja": "medidores", "caja": [1438, 187, 328, 72], "puntas": [90, 150], "alto": "18px", "redondo": [35, 35], "liso": true},
+  "lleno-energia": {"hoja": "medidores", "caja": [2089, 188, 352, 71], "puntas": [90, 90], "alto": "18px", "redondo": [35, 35], "liso": true}
  },
  "marcos": {
   "marco-grande": {"hoja": "marco-grande", "cortes": [911, 891, 870, 891], "lado": 270, "fuera": 10, "borde": 28},
@@ -44,39 +56,42 @@
   "volver-encendido": {"hoja": "mas-menu", "caja": [1959, 816, 564, 572], "alto": 52, "sin_velo": true},
   "tarjeta": {"hoja": "tarjeta", "caja": [47, 66, 1634, 2203], "alto": 353},
   "precio": {"hoja": "letreros", "caja": [1000, 1148, 710, 336], "alto": 48, "sueltos": 0.5},
-  "liston": {"hoja": "letreros", "caja": [556, 557, 1575, 301], "alto": 110},
   "signo": {"hoja": "mas-letreros", "caja": [538, 460, 1013, 658], "alto": 170},
   "letrero": {"hoja": "letreros", "caja": [406, 49, 1879, 487], "alto": 150},
   "palomita": {"hoja": "mas-botones", "caja": [268, 1053, 418, 359], "alto": 28},
-  "tache": {"hoja": "mas-botones", "caja": [777, 1053, 418, 359], "alto": 40}
+  "tache": {"hoja": "mas-botones", "caja": [777, 1053, 418, 359], "alto": 40},
+  "nivel-vacio": {"hoja": "medidores", "caja": [65, 453, 603, 181], "alto": 38},
+  "nivel-lleno": {"hoja": "medidores", "caja": [718, 453, 603, 181], "alto": 38},
+  "hoy-vacio": {"hoja": "medidores", "caja": [1369, 412, 601, 244], "alto": 122},
+  "hoy-lleno": {"hoja": "medidores", "caja": [2020, 412, 601, 244], "alto": 122},
+  "placa-reloj": {"hoja": "medidores", "caja": [499, 730, 460, 383], "alto": 78},
+  "placa-mitopuntos": {"hoja": "medidores", "caja": [1065, 750, 555, 334], "alto": 72},
+  "placa-visitas": {"hoja": "medidores", "caja": [1698, 756, 521, 328], "alto": 110},
+  "marco-avatar": {"hoja": "medidores", "caja": [340, 1187, 261, 262], "alto": 66},
+  "hecho": {"hoja": "medidores", "caja": [1747, 1194, 249, 246], "alto": 44},
+  "menu-adoptar": {"hoja": "iconos", "caja": [1780, 805, 593, 589], "alto": 46},
+  "menu-explorar": {"hoja": "iconos", "caja": [316, 127, 593, 589], "alto": 46},
+  "menu-juegos": {"hoja": "iconos", "caja": [1780, 127, 593, 589], "alto": 46},
+  "menu-tiendas": {"hoja": "iconos", "caja": [1047, 127, 593, 589], "alto": 46},
+  "menu-banco": {"hoja": "iconos", "caja": [316, 805, 593, 589], "alto": 46},
+  "menu-comunidad": {"hoja": "iconos", "caja": [1047, 805, 593, 589], "alto": 46},
+  "tira-ventana": {"hoja": "tiras", "caja": [0, 68, 1344, 217], "alto": 58},
+  "tira-alta": {"hoja": "tiras", "caja": [0, 350, 1344, 197], "alto": 26},
+  "tira-separa": {"hoja": "tiras", "caja": [0, 610, 1344, 133], "alto": 20},
+  "tira-cuelga": {"hoja": "tiras", "caja": [0, 812, 1344, 171], "alto": 46},
+  "tira-pie": {"hoja": "tiras", "caja": [0, 1036, 1344, 180], "alto": 60},
+  "tira-celular": {"hoja": "tiras", "caja": [0, 1286, 1344, 155], "alto": 76},
+  "emblema": {"hoja": "emblema", "caja": [131, 177, 1788, 1723], "alto": 560},
+  "marco-retrato": {"hoja": "marco-retrato", "caja": [131, 177, 1788, 1682], "alto": 350},
+  "emblema-chico": {"hoja": "emblema", "caja": [131, 177, 1788, 1723], "alto": 200}
  },
  "fondos": {
-  "fondo": {
-   "hoja": "fondo",
-   "altos": {
-    "fondo": 1080,
-    "fondo-2x": 1512
-   }
-  },
-  "textura": {
-   "hoja": "textura",
-   "altos": {
-    "textura": 1024
-   },
-   "funde": 96,
-   "calidad": 70
-  },
-  "escena": {
-   "hoja": "escena",
-   "altos": {
-    "escena": 900
-   }
-  },
-  "estandarte": {
-   "hoja": "estandarte",
-   "altos": {
-    "estandarte": 330
-   }
-  }
+  "fondo": {"hoja": "fondo", "altos": {"fondo": 1080, "fondo-2x": 1512}},
+  "textura": {"hoja": "textura", "altos": {"textura": 1024}, "funde": 96, "calidad": 70},
+  "escena": {"hoja": "escena", "altos": {"escena": 900}},
+  "estandarte": {"hoja": "estandarte", "altos": {"estandarte": 330}},
+  "noche": {"hoja": "noche", "altos": {"fondo-noche": 1080, "fondo-noche-2x": 1512}},
+  "escenario": {"hoja": "escenario", "altos": {"telon": 1080, "escenario": 480}},
+  "estampado": {"hoja": "estampado", "altos": {"estampado": 560}, "calidad": 80}
  }
 }

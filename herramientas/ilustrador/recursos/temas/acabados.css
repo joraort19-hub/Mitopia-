@@ -1,0 +1,107 @@
+/* ---- los acabados: lo que JROV dibujó después para Noche de cine, Maquinitas y Cielo de globos. Va detrás del montaje y solo en ellos ----
+   Una pieza que un tema no trae («--z-…» sin definir) deja las cosas como las dejó el montaje. */
+
+/* de noche, su fondo de noche */
+html.piezas.noche:not(.contraste)::before{background:var(--t-fondo) image-set(var(--z-fondo-noche) 1x,var(--z-fondo-noche-2x) 2x) center top/cover no-repeat!important;filter:none}
+
+/* su estampado, apenas visible debajo del color de los encabezados y del pie */
+html.piezas:not(.contraste) :is(.noticia-cab,.dlg-pie,.caja>summary){background:linear-gradient(var(--t-velo) 0 0),var(--z-estampado) 0 0/260px}
+html.piezas:not(.contraste) #pie{background:var(--t-pie-velo),var(--z-estampado) 0 0/300px}
+
+/* menú de la izquierda: cada botón con su dibujo, y el emblema con el nombre del tema para cambiarlo */
+html.piezas:not(.contraste) #lateral .pl-botones a .ic{width:42px;height:42px;margin-block:-4px;background:var(--dibujo) center/contain no-repeat!important;-webkit-mask:none;mask:none;filter:none}
+html.piezas:not(.contraste) #lateral .pl-botones a:nth-child(1){--dibujo:var(--z-menu-adoptar)}
+html.piezas:not(.contraste) #lateral .pl-botones a:nth-child(2){--dibujo:var(--z-menu-explorar)}
+html.piezas:not(.contraste) #lateral .pl-botones a:nth-child(3){--dibujo:var(--z-menu-juegos)}
+html.piezas:not(.contraste) #lateral .pl-botones a:nth-child(4){--dibujo:var(--z-menu-tiendas)}
+html.piezas:not(.contraste) #lateral .pl-botones a:nth-child(5){--dibujo:var(--z-menu-banco)}
+html.piezas:not(.contraste) #lateral .pl-botones a:nth-child(6){--dibujo:var(--z-menu-comunidad)}
+html.piezas:not(.contraste) #lateral .elige-piel{position:relative;display:block;width:208px;height:200px;margin-inline:auto;padding:0;border-image:none;background:var(--z-emblema-chico) center/contain no-repeat!important;font-size:0;transition:scale .2s}
+html.piezas:not(.contraste) #lateral .elige-piel:hover{scale:1.03}
+html.piezas:not(.contraste) #lateral .elige-piel b{position:absolute;inset:var(--t-emblema-placa);display:grid;place-items:center;text-align:center;text-wrap:balance;color:var(--t-emblema);font:700 var(--tam-2)/1.05 var(--t-letra)}
+html.piezas:not(.contraste) #lateral .elige-piel .ic{position:absolute;right:8px;bottom:8px;width:20px;height:20px;padding:6px;border-radius:50%;box-shadow:0 0 0 2px var(--t-orilla2)}
+
+/* quien juega: su marco, su nivel, la hora y sus Mitopuntos en sus placas */
+html.piezas:not(.contraste) .jugador .nivel{flex:none;box-sizing:border-box;width:var(--t-nivel-ancho);height:var(--t-nivel-alto);padding:0 var(--t-nivel-aire);border:0;border-radius:0;background:var(--z-nivel-vacio) center/100% 100% no-repeat}
+html.piezas:not(.contraste) .jugador .nivel i{border-radius:0;background:var(--z-nivel-lleno) calc(-1*var(--t-nivel-ancho)*var(--t-nivel-parte)) 0/var(--t-nivel-ancho) var(--t-nivel-alto) no-repeat}
+html.piezas:not(.contraste) .jugador .nivel i:after{display:none}
+@container (max-width:310px){html.piezas:not(.contraste) .jugador .quien>small{flex-wrap:wrap;gap:0 10px}}
+@media (min-width:1100px){
+ html.piezas:not(.contraste) .jugador .avatar{display:grid;place-items:center;width:62px;height:62px;border:0;border-radius:0;background:var(--z-marco-avatar) center/100% 100% no-repeat;box-shadow:none;overflow:visible}
+ html.piezas:not(.contraste) .jugador .avatar img{width:var(--t-avatar);height:var(--t-avatar);border-radius:50%}
+ html.piezas:not(.contraste) .jugador .reloj{justify-content:center;box-sizing:border-box;width:var(--t-reloj-ancho);height:var(--t-reloj-alto);padding:var(--t-reloj-aire);border-image:none;background:var(--z-placa-reloj) center/100% 100% no-repeat;color:var(--t-placa);line-height:1.1;text-align:center}
+ html.piezas:not(.contraste) .jugador .reloj .ic{display:none}
+ html.piezas:not(.contraste) .jugador .reloj .mitad{display:block;font-size:.8em}
+ html.piezas:not(.contraste) .jugador .pildora[href^=banco]{justify-content:center;min-width:var(--t-mitopuntos-ancho);height:var(--t-mitopuntos-alto);padding:var(--t-mitopuntos-aire);border-image:none;background:var(--z-placa-mitopuntos) center/100% 100% no-repeat;color:var(--t-placa)}
+ html.piezas:not(.contraste) .jugador .pildora[href^=banco] .moneda{display:var(--t-moneda,inline-block)}
+}
+
+/* en el pie, las visitas en su placa */
+html.piezas:not(.contraste) #pie .contador{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:var(--t-visitas-ancho);height:var(--t-visitas-alto);margin-top:4px;padding:var(--t-visitas-aire,0);border-radius:0;background:var(--z-placa-visitas) center/100% 100% no-repeat}
+
+/* «Hoy en Mitopía»: tu Mitpet en su escenario */
+html.piezas:not(.contraste) .hoy-escena{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:18px}
+html.piezas:not(.contraste) .hoy-mitpet{width:auto;height:auto;aspect-ratio:16/9;border-radius:12px;background:var(--z-escenario) center/100% 100% no-repeat;box-shadow:0 0 0 2px var(--t-orilla2)}
+html.piezas:not(.contraste) .hoy-mitpet img{position:absolute;inset:auto 0 9%;width:auto;height:58%;margin-inline:auto}
+html.piezas:not(.contraste) .hoy-mitpet:after{left:41%;right:41%;bottom:8%;height:6%}
+
+/* el ánimo de tu Mitpet, dibujado */
+html.piezas:not(.contraste) [data-animo=feliz]{--animo:var(--z-animo-feliz)}
+html.piezas:not(.contraste) [data-animo=jugar]{--animo:var(--z-animo-jugar)}
+html.piezas:not(.contraste) [data-animo=comida]{--animo:var(--z-animo-hambre)}
+html.piezas:not(.contraste) [data-animo=zzz]{--animo:var(--z-animo-sueno)}
+html.piezas:not(.contraste) [data-animo=triste]{--animo:var(--z-animo-triste)}
+html.piezas:not(.contraste) [data-animo=logro]{--animo:var(--z-animo-logro)}
+html.piezas:not(.contraste) p[data-animo]{display:flex;align-items:center;min-height:var(--t-animo,0);padding-left:calc(var(--t-animo,0px)*1.12);background:var(--animo,none) left center/var(--t-animo,0) no-repeat}
+html.piezas:not(.contraste) p.centro[data-animo]{display:block;min-height:0;padding:calc(var(--t-animo,0px)*1.35) 0 0;background:var(--animo,none) center top/calc(var(--t-animo,0px)*1.25) no-repeat}
+html.piezas:not(.contraste) .estado[data-animo]{min-height:calc(var(--t-animo,0px)*.8);padding:2px 14px 2px calc(var(--t-animo,0px)*.86 + 6px);border-radius:14px;background-image:var(--animo,none);background-position:2px center;background-size:calc(var(--t-animo,0px)*.8);background-repeat:no-repeat}
+html.piezas:not(.contraste) .estado[data-animo]:not([data-animo=jabon]) .ic{display:var(--t-animo-icono,none)}
+
+/* su retrato, en su marco y sobre el estampado */
+html.piezas:not(.contraste) .retrato-vivo{--marco:380px;box-sizing:border-box;width:min(var(--marco),100%);margin-top:8px;padding:calc(min(var(--marco),100%)*var(--t-retrato-aire));background:var(--z-marco-retrato) center/100% 100% no-repeat;isolation:isolate}
+html.piezas:not(.contraste) .retrato-vivo:before{content:"";position:absolute;inset:var(--t-retrato-fondo);z-index:-1;border-radius:var(--t-retrato-curva);background:var(--z-estampado) center/220px;opacity:.55}
+html.piezas.noche:not(.contraste) .retrato-vivo:before{opacity:1;filter:brightness(.72)}
+html.piezas:not(.contraste) .retrato-vivo img{width:100%;height:auto}
+html.piezas:not(.contraste) .retrato-vivo .parpadeo{inset:calc(100%*var(--t-retrato-aire)) auto auto calc(100%*var(--t-retrato-aire));width:calc(100% - 200%*var(--t-retrato-aire))}
+
+/* los medidores de sus cuidados: el tubo vacío y lo que lo llena */
+html.piezas:not(.contraste) .n245 .barra{box-sizing:border-box;height:var(--t-tubo-alto);padding:var(--t-tubo-aire);border:0 solid;border-radius:0;border-image:var(--b-tubo);background:none;overflow:visible}
+html.piezas:not(.contraste) .n245 .barra i{border:0 solid;border-radius:0;border-image:var(--lleno);background:none}
+html.piezas:not(.contraste) [data-necesidad=f]{--lleno:var(--b-lleno-felicidad)}
+html.piezas:not(.contraste) [data-necesidad=h]{--lleno:var(--b-lleno-llenita)}
+html.piezas:not(.contraste) [data-necesidad=e]{--lleno:var(--b-lleno-energia)}
+html.piezas:not(.contraste) [data-necesidad=l]{--lleno:var(--b-lleno-llenita)}
+html.piezas:not(.contraste) [data-necesidad=l] .barra i{filter:var(--t-limpieza)}
+
+/* «Tu día»: su medidor y la palomita de lo que ya hiciste */
+html.piezas:not(.contraste) #diarias-dyn>.barra236{container-type:inline-size;box-sizing:border-box;width:min(400px,100%);height:auto;aspect-ratio:var(--t-hoy);margin:0 auto 12px;padding:var(--t-hoy-aire);border:0;border-radius:0;background:var(--z-hoy-vacio) center/100% 100% no-repeat}
+html.piezas:not(.contraste) #diarias-dyn>.barra236 i{border-radius:0;background:var(--z-hoy-lleno) var(--t-hoy-parte) 0/calc(100cqw/var(--t-hoy-ancho)) 100% no-repeat}
+html.piezas:not(.contraste) #diarias-dyn>.barra236:not([aria-valuenow="0"]) i{position:relative;overflow:visible}
+html.piezas:not(.contraste) #diarias-dyn>.barra236:not([aria-valuenow="0"]) i:before{content:"";position:absolute;inset:0 100% 0 auto;width:var(--t-hoy-antes,0);background:var(--z-hoy-lleno) 0 0/calc(100cqw/var(--t-hoy-ancho)) 100% no-repeat;background-position-x:calc(var(--t-hoy-parte) + var(--t-hoy-antes,0px))}
+html.piezas:not(.contraste) #diarias-dyn>.barra236[aria-valuenow="5"]{background-image:var(--z-hoy-lleno)}
+html.piezas:not(.contraste) #diarias-dyn>.barra236[aria-valuenow="5"] i,html.piezas:not(.contraste) #diarias-dyn>.barra236[aria-valuenow="5"] i:before{background:none}
+html.piezas:not(.contraste) .tu-dia .hecha .m236-ic{border:0;background:var(--z-hecho) center/contain no-repeat;box-shadow:none}
+html.piezas:not(.contraste) .tu-dia .hecha .m236-ic .ic{visibility:hidden}
+
+/* las tiras: una arriba del todo, la que cuelga del menú, la que separa el título, la de las ventanas y la orilla del pie */
+html.piezas:not(.contraste) .estandarte{padding-block:calc(var(--t-alta,0px) + 12px) var(--t-cuelga,12px);border-bottom:var(--t-orilla-de-puntos,0);background:var(--z-tira-alta,none) 0 0/auto var(--t-alta) repeat-x,var(--z-tira-cuelga,none) 0 100%/auto var(--t-cuelga) repeat-x}
+html.piezas:not(.contraste) .titulo-pag:after{content:"";grid-column:1/-1;justify-self:center;width:min(420px,72%);height:var(--t-separa,0);margin-top:8px;background:var(--z-tira-separa,none) center/auto 100% repeat-x;mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000)}
+html.piezas:not(.contraste) .dlg-caja .dlg-cab{background:var(--z-tira-ventana,none) 0 0/auto 100% repeat-x var(--t-orilla);color:var(--t-ventana,var(--t-sobre-orilla))}
+html.piezas:not(.contraste):is([data-piel=maquinitas],[data-piel=globos]) #pie{margin-top:calc(var(--t-pie-tira) + 8px);border-top:0}
+html.piezas:not(.contraste):is([data-piel=maquinitas],[data-piel=globos]) #pie:before{content:"";position:absolute;inset:auto 0 100%;height:var(--t-pie-tira);margin:0 0 -1px;background:var(--z-tira-pie) 0 0/auto 100% repeat-x}
+html.piezas:not(.contraste):is([data-piel=maquinitas],[data-piel=globos]) .duermen{position:relative;translate:0 calc(var(--t-pie-tira)*var(--t-duermen))}
+
+/* celular */
+@media (max-width:820px){
+ html.piezas:not(.contraste) .hoy-escena{grid-template-columns:minmax(0,1fr);gap:10px}
+ html.piezas:not(.contraste) .hoy-dice{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px}
+ html.piezas:not(.contraste) .hoy-dice :is(h2,p){grid-column:1/-1}
+ html.piezas:not(.contraste) .hoy-dice .btn{justify-self:start}
+ html.piezas:not(.contraste) .retrato-vivo{--marco:330px}
+ html.piezas:not(.contraste) #pie .contador{width:calc(var(--t-visitas-ancho)*.8);height:calc(var(--t-visitas-alto)*.8);padding:0 0 0 calc(var(--t-visitas-zurdo,0px)*.8)}
+ html.piezas:not(.contraste) #pie .contador i{width:14px}
+ html.piezas:not(.contraste) #abajo{background:var(--t-celular-velo,var(--t-pie-velo)),var(--z-tira-celular,var(--z-estampado)) 0 50%/auto 100%,var(--t-pie-fondo)}
+ html.piezas:not(.contraste):is([data-piel=maquinitas],[data-piel=globos]) .estandarte .jugador{border-bottom:0}
+ html.piezas:not(.contraste):is([data-piel=maquinitas],[data-piel=globos]) #contenido{position:relative;margin-top:40px}
+ html.piezas:not(.contraste):is([data-piel=maquinitas],[data-piel=globos]) #contenido:before{content:"";position:absolute;inset:auto -12px calc(100% + var(--g-marco-grande) - 2px);height:30px;background:var(--z-tira-cuelga) 0 0/auto 100% repeat-x;pointer-events:none}
+}

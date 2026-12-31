@@ -4,7 +4,7 @@ Cada tema es un archivo de ``datos/temas/``. ``hojas`` dice qué archivos de JRO
 el navegador las pone; ``caja`` (x, y, ancho y alto) es su lugar en la hoja, y todas las medidas de la hoja van en sus pixeles:
 
 - ``bandas``: botones, letreros y listones, que se estiran a lo ancho. ``puntas``: cuánto mide cada punta, que nunca se deforma.
-  ``liso``: entre las puntas no hay nada que se repita.
+  ``liso``: entre las puntas no hay nada que se repita. ``redondo``: el radio de cada punta de lo que llena un medidor.
 - ``marcos``: se estiran a los dos lados. ``cortes``: sus esquinas (arriba, derecha, abajo, izquierda). ``lado``: cuánto mediría en
   la página el dibujo entero, y de ahí sale su grueso. ``fuera``: cuánto se asoma de su caja. ``borde``: hasta dónde lo tapa el marco.
 - ``sueltos``: van enteros.
