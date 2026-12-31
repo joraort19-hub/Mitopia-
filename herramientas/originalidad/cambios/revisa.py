@@ -4,7 +4,7 @@ El cierre de cada versión lo corre solo (herramientas/paquetes/pasos/cierre.py)
 
  1. una imagen está en una carpeta que datos/registro.json no conoce, o la carpeta no dice de dónde salieron sus dibujos;
  2. un dibujo entró o cambió y no se ha comparado con las referencias (compara.py --anota);
- 3. algo sigue por redibujar y un texto dice que todo es original, o ya no queda nada y el sitio sigue diciendo que los mapas se dibujan de nuevo;
+ 3. algo sigue por retocar y un texto dice que todo es original, o ya no queda nada y el sitio sigue diciendo que los mapas se están retocando;
  4. vuelve un nombre viejo o un lema viejo;
  5. una tierra dejó de tener algo solo suyo: la página de otra tierra lleva también ahí.
 """
@@ -19,7 +19,7 @@ from cambios.hilos import LAS_TIERRAS, pagina_de
 
 DICE_TODO_ORIGINAL = re.compile(r'(?:100\s?%|totalmente|completamente|proyecto|arte|mundo|es todo|son todos)\s+original(?:es)?\b|historias (?:y los nombres )?(?:de Mitopía )?son originales',
                                 re.I)
-SE_DIBUJAN_DE_NUEVO = 'se están dibujando de nuevo'
+SE_RETOCAN = 'se están retocando'
 CREDITOS = 'acerca.html'
 _ENLACE = re.compile(r'\bhref="([^"?#]+)')
 
@@ -44,14 +44,14 @@ def de_los_dibujos(sitio: Sitio) -> list[str]:
 
 
 def de_los_textos(sitio: Sitio) -> list[str]:
-    quedan = registro.por_redibujar()
+    quedan = registro.por_retocar()
     textos = {archivo: sitio.lee(archivo) for patron in ('*.html', '*.js') for archivo in sitio.archivos(patron)}
     fallas = []
     if quedan:
-        fallas += ['%s: «%s» no se puede decir mientras haya %d dibujos por redibujar' % (archivo, hallazgo.group(), len(quedan))
+        fallas += ['%s: «%s» no se puede decir mientras haya %d dibujos por retocar' % (archivo, hallazgo.group(), len(quedan))
                    for archivo, texto in textos.items() for hallazgo in DICE_TODO_ORIGINAL.finditer(html.unescape(texto))]
-    if bool(quedan) != (SE_DIBUJAN_DE_NUEVO in textos[CREDITOS]):
-        fallas.append('%s %s que los mapas %s' % (CREDITOS, 'no dice' if quedan else 'todavía dice', SE_DIBUJAN_DE_NUEVO))
+    if bool(quedan) != (SE_RETOCAN in textos[CREDITOS]):
+        fallas.append('%s %s que los mapas %s' % (CREDITOS, 'no dice' if quedan else 'todavía dice', SE_RETOCAN))
     return fallas
 
 
@@ -81,4 +81,4 @@ def ejecuta(opciones) -> None:
     if fallas:
         print('\n'.join('✗ ' + falla for falla in fallas))
         raise SystemExit('revisa: %d cosas por arreglar en el control de originalidad. Así no se puede cerrar la versión.' % len(fallas))
-    print('revisa: cada dibujo tiene origen y está comparado; %d siguen por redibujar.' % len(registro.por_redibujar()))
+    print('revisa: cada dibujo tiene origen y está comparado; %d siguen por retocar.' % len(registro.por_retocar()))

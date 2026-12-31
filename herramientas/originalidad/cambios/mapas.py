@@ -1,4 +1,4 @@
-"""Los dos mapas que se retocan mientras llegan los nuevos: sale la multitud de la Plaza y sale el pez de Coralina.
+"""Los mapas que se retocan, sin cambiar la ilustración: sale la multitud de la Plaza y sale el pez de Coralina.
 
 Pega en el mapa al doble el pedazo retocado (recursos/mapas/, ver saca-parches.py), escribe los letreros que cambian de nombre y vuelve
 a sacar los demás tamaños. No quita calidad de más: si el mapa del sitio ya está retocado, no se vuelve a guardar.

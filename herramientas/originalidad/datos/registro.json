@@ -1,5 +1,5 @@
 {
- "porRedibujar": [
+ "porRetocar": [
   {"nombre": "Centro de Mitopía", "archivos": ["img/isla.webp", "img/isla-*.webp"], "conEl": ["img/vivo/isla-*.webp"]},
   {"nombre": "Mapa del mundo", "archivos": ["img/mapa-central*.webp"], "conEl": ["img/fondo/central-*", "img/vivo/mundo-*.webp"]},
   {"nombre": "Ciudad Coralina", "archivos": ["img/ciudad-coralina*.webp"], "conEl": ["img/vivo/coralina-*.webp"]},

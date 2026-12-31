@@ -1,6 +1,6 @@
 # Mitopía propia y original (v31.1)
 
-El 30 de diciembre de 2026 JROV aprobó que Mitopía se vea y se llame como nada más: mapas con composición propia, nombres propios, una sola
+El 30 de diciembre de 2026 JROV aprobó que Mitopía se vea y se llame como nada más: mapas con detalles propios, nombres propios, una sola
 identidad y nueve tierras repartidas en tres hilos. Aquí está lo que no necesitaba dibujos nuevos y el control que se queda para siempre.
 
 ## Los pasos
@@ -35,7 +35,7 @@ Todos se pueden volver a correr: si ya está hecho, no tocan nada.
 Todo dibujo que se publica dice de dónde salió y pasó por una comparación. Son dos listas:
 
 - `datos/registro.json`, a mano: por cada carpeta de imágenes, de dónde salieron sus dibujos (`jrov`, `codigo`, `deriva` o `sin-anotar`); los que
-  están `porRedibujar`, con lo que hay que rehacer cuando cambien (`conEl`), y los `revisados` a ojo que la comparación señaló sin razón.
+  están `porRetocar`, con lo que hay que rehacer cuando cambien (`conEl`), y los `revisados` a ojo que la comparación señaló sin razón.
 - `datos/comparados.json`, lo escribe `compara.py --anota`: la huella de cada archivo ya comparado.
 
 **Al sumar o cambiar un dibujo:**
@@ -46,12 +46,13 @@ Todo dibujo que se publica dice de dónde salió y pasó por una comparación. S
 3. Si algo se parece, no se publica: se rehace, o se mira a ojo y se anota en `revisados` por qué no se parece.
 
 La comparación busca los mismos rasgos acomodados igual, aunque estén volteados, así que encuentra un calco pero no una idea copiada: que un
-lugar tenga lo mismo en el mismo orden se mira a ojo. Por eso los diez mapas están `porRedibujar` aunque algunos salieran por debajo del
+lugar tenga lo mismo en el mismo orden se mira a ojo. Por eso los diez mapas están `porRetocar` aunque algunos salieran por debajo del
 límite.
 
-**Al llegar un mapa nuevo:** se cambia en todos sus tamaños, se rehace lo de `conEl` (`../mapa-vivo` para el relieve y las zonas,
-`../nitidez/fondo.py` para el fondo de las páginas), se ajustan las zonas y los letreros, y se quita de `porRedibujar`. Cuando no quede
-ninguno, `revisa` pide quitar de `acerca.html` la frase de que los mapas se están dibujando de nuevo.
+**Los mapas se conservan.** El 30 de diciembre JROV decidió que las ilustraciones de los mapas se quedan y que solo se editan o se quitan los
+detalles que se parezcan a otros sitios. Cada retoque es una receta de `datos/mapas.json` y lo aplica el paso `mapas`, en todos los tamaños y
+en lo de `conEl` (`../mapa-vivo` para el relieve y las zonas, `../nitidez/fondo.py` para el fondo de las páginas). Al terminar un mapa se quita
+de `porRetocar`; cuando no quede ninguno, `revisa` pide quitar de `acerca.html` la frase de que los mapas se están retocando.
 
 ## Tres hilos, nueve tierras
 

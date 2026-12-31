@@ -7,7 +7,7 @@ dibujo volteado en espejo.
 Las referencias no se guardan en este repositorio, porque no son nuestras: se pasan en una carpeta. Hace falta ``requirements.txt``.
 
 Con ``--anota`` compara solo lo que entró o cambió desde la última vez y guarda en datos/comparados.json lo que salió bien: lo que no se
-parece a nada, lo que ya está ``porRedibujar`` y lo que una persona miró y anotó en ``revisados`` (datos/registro.json). Lo demás se queda
+parece a nada, lo que ya está ``porRetocar`` y lo que una persona miró y anotó en ``revisados`` (datos/registro.json). Lo demás se queda
 sin anotar, y el paso «revisa» no deja cerrar la versión.
 
 Uso:  python3 compara.py <carpeta de referencias> --anota
@@ -131,9 +131,9 @@ def compara(sitio: Sitio, archivos: list[str], referencias: list[Rasgos], detect
 
 def anota(sitio: Sitio, dibujos: list[list[str]], encontrados: list[Parecido]) -> list[str]:
     """Guarda como comparados los dibujos que salieron bien. Devuelve los que no: se parecen a algo y nadie ha dicho qué hacer con ellos."""
-    por_redibujar, revisados = registro.por_redibujar(), registro.revisados()
+    por_retocar, revisados = registro.por_retocar(), registro.revisados()
     dudosos = {parecido.dibujo for parecido in encontrados} - set(revisados)
-    dudosos = {dudoso for dudoso in dudosos if not any(uno.incluye(dudoso) for uno in por_redibujar)}
+    dudosos = {dudoso for dudoso in dudosos if not any(uno.incluye(dudoso) for uno in por_retocar)}
     registro.anota(sitio, [archivo for archivos in dibujos if not dudosos & set(archivos) for archivo in archivos])
     return sorted(dudosos)
 

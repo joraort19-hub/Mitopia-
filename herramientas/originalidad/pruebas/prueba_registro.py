@@ -13,7 +13,7 @@ from cambios.hilos import LAS_TIERRAS, pagina_de
 
 SITIO = Sitio(os.path.dirname(os.path.dirname(cambios.CARPETA)))
 REGISTRO = {
-    'porRedibujar': [{'nombre': 'Un mapa', 'archivos': ['img/mapa*.webp'], 'conEl': ['img/fondo/*']}],
+    'porRetocar': [{'nombre': 'Un mapa', 'archivos': ['img/mapa*.webp'], 'conEl': ['img/fondo/*']}],
     'revisados': {},
     'carpetas': {'img': {'de': ['jrov']}, 'img/fondo': {'de': ['deriva']}},
 }
@@ -27,7 +27,7 @@ class ElControl(unittest.TestCase):
         self.sitio.carpeta('img/fondo')
         self.sitio.escribe_bytes('img/mapa.webp', b'uno')
         self.sitio.escribe_bytes('img/fondo/mapa.webp', b'dos')
-        self.sitio.escribe('acerca.html', 'Los mapas se están dibujando de nuevo.')
+        self.sitio.escribe('acerca.html', 'Los mapas se están retocando.')
         self.registro = json.loads(json.dumps(REGISTRO))
         parches = (mock.patch.object(registro, 'COMPARADOS', self.sitio.ruta('comparados.json')),
                    mock.patch.object(registro, 'dato', lambda nombre: self.registro), mock.patch.object(revisa, 'dato', lambda nombre: self.registro))
@@ -58,14 +58,14 @@ class ElControl(unittest.TestCase):
         self.assertIn('no dice de dónde salieron los dibujos de img/fondo', fallas)
         self.assertIn('«internet»', fallas)
 
-    def test_no_se_dice_que_todo_es_original_mientras_algo_se_redibuja(self):
+    def test_no_se_dice_que_todo_es_original_mientras_algo_se_retoca(self):
         self.sitio.escribe('terminos.html', 'Mitopía es un proyecto original.')
         self.assertEqual(len(revisa.de_los_textos(self.sitio)), 1)
-        self.registro['porRedibujar'] = []
-        self.assertEqual(revisa.de_los_textos(self.sitio), ['acerca.html todavía dice que los mapas se están dibujando de nuevo'])
+        self.registro['porRetocar'] = []
+        self.assertEqual(revisa.de_los_textos(self.sitio), ['acerca.html todavía dice que los mapas se están retocando'])
 
     def test_lo_que_sale_de_un_dibujo_tambien_se_rehace(self):
-        uno, = registro.por_redibujar()
+        uno, = registro.por_retocar()
         self.assertTrue(uno.incluye('img/mapa-480.webp') and uno.incluye('img/fondo/mapa.webp'))
         self.assertFalse(uno.incluye('img/otro.webp'))
 
@@ -99,10 +99,10 @@ class EsteSitio(unittest.TestCase):
     def test_pasa_el_control(self):
         self.assertEqual(revisa.fallas_de(SITIO), [])
 
-    def test_los_diez_mapas_estan_por_redibujar_y_existen(self):
-        por_redibujar = registro.por_redibujar()
-        self.assertEqual(len(por_redibujar), 10)
-        for uno in por_redibujar:
+    def test_los_diez_mapas_estan_por_retocar_y_existen(self):
+        por_retocar = registro.por_retocar()
+        self.assertEqual(len(por_retocar), 10)
+        for uno in por_retocar:
             for patron in (*uno.archivos, *uno.con_el):
                 with self.subTest(patron):
                     self.assertTrue(SITIO.archivos(patron))

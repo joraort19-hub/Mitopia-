@@ -1,7 +1,7 @@
-"""El registro de los dibujos: de dónde salió cada uno, si ya se comparó y cuáles se están dibujando de nuevo.
+"""El registro de los dibujos: de dónde salió cada uno, si ya se comparó y cuáles se están retocando.
 
  - datos/registro.json lo escribe una persona. Por cada carpeta de imágenes, de dónde salieron sus dibujos (``ORIGENES``); los que están
-   ``porRedibujar``, con todo lo que se hace con ellos, y los ``revisados`` a ojo que la comparación señaló sin razón.
+   ``porRetocar``, con todo lo que se hace con ellos, y los ``revisados`` a ojo que la comparación señaló sin razón.
  - datos/comparados.json lo escribe compara.py con ``--anota``: la huella de cada archivo ya comparado. Si un dibujo entra o cambia, su huella
    no está ahí y el paso «revisa» lo dice.
 """
@@ -25,7 +25,7 @@ ORIGENES = {
 COMPARADOS = os.path.join(CARPETA, 'datos', 'comparados.json')
 
 
-class PorRedibujar(NamedTuple):
+class PorRetocar(NamedTuple):
     nombre: str
     archivos: list[str]          # patrones: el dibujo en todos sus tamaños
     con_el: list[str]            # patrones: lo que sale de él y hay que rehacer cuando cambie
@@ -44,8 +44,8 @@ def huella(sitio: Sitio, archivo: str) -> str:
         return hashlib.sha256(contenido.read()).hexdigest()[:8]
 
 
-def por_redibujar() -> list[PorRedibujar]:
-    return [PorRedibujar(uno['nombre'], uno['archivos'], uno['conEl']) for uno in dato('registro')['porRedibujar']]
+def por_retocar() -> list[PorRetocar]:
+    return [PorRetocar(uno['nombre'], uno['archivos'], uno['conEl']) for uno in dato('registro')['porRetocar']]
 
 
 def revisados() -> dict[str, str]:
