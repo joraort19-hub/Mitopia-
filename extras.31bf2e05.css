@@ -2,46 +2,46 @@
 
 /* --- 17, 19, 34 · pasaporte, vitrina y medallas --- */
 .pasaporte{background:#fbf3e3;border:3px solid #7a4a1e;border-radius:8px 16px 16px 8px;padding:16px;box-shadow:inset 12px 0 0 #7a4a1e22,var(--sombra-b)}
-.pas-cab{display:flex;align-items:center;gap:12px;font:600 1.15rem var(--red);border-bottom:2px dashed #7a4a1e55;padding-bottom:8px}.pas-cab .ic{width:40px;height:40px}
-.pasaporte h2{font:700 1.15rem var(--red);margin:16px 0 8px;color:var(--titulo)}
+.pas-cab{display:flex;align-items:center;gap:12px;font:600 var(--tam-3) var(--red);border-bottom:2px dashed #7a4a1e55;padding-bottom:8px}.pas-cab .ic{width:40px;height:40px}
+.pasaporte h2{font:700 var(--tam-3) var(--red);margin:16px 0 8px;color:var(--titulo)}
 .sellos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
-.sello{display:grid;place-content:center;text-align:center;aspect-ratio:1;border-radius:50%;text-decoration:none;font:700 .82rem/1.15 var(--red);padding:8px}
+.sello{display:grid;place-content:center;text-align:center;aspect-ratio:1;border-radius:50%;text-decoration:none;font:700 var(--tam-2)/1.15 var(--red);padding:8px}
 a.sello{color:var(--c,#c2255c);border:3px double currentColor;outline:2px dashed currentColor;outline-offset:-10px;transform:rotate(var(--g,0deg));opacity:.92;background:radial-gradient(#fff0 55%,color-mix(in srgb,currentColor 12%,#0000))}
-a.sello small{font:600 .72rem var(--sans);display:block;margin-top:4px;color:#5a4a3a}
-.sello.vacio-s{border:2px dashed #b9a98a;color:#b9a98a}.sello.vacio-s small{font:.72rem var(--sans)}
+a.sello small{font:600 var(--tam-1) var(--sans);display:block;margin-top:4px;color:#5a4a3a}
+.sello.vacio-s{border:2px dashed #b9a98a;color:#b9a98a}.sello.vacio-s small{font:var(--tam-1) var(--sans)}
 .medallas{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
 .medalla{text-align:center;padding:12px 8px;border:2px dashed #b9a98a;border-radius:12px;color:#8a7a66;display:grid;justify-items:center;gap:4px}
 .medalla .ic{width:44px;height:44px;padding:8px;border-radius:50%;background:#b9a98a;box-sizing:content-box;-webkit-mask:none;mask:none;position:relative}
 .medalla .ic:after{content:"";position:absolute;inset:8px;background:#fff;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
-.medalla b{font:700 .95rem var(--red)}.medalla small{font-size:.72rem}
+.medalla b{font:700 var(--tam-2) var(--red)}.medalla small{font-size:var(--tam-1)}
 .medalla.ganada{border:2px solid #c9a227;background:#fff6d4;color:#3b2416}.medalla.ganada .ic{background:radial-gradient(circle at 34% 30%,#fff3b0,#f0b400 60%,#b8860b);box-shadow:0 0 0 3px #fff,0 0 0 5px #c9a227,var(--sombra-b)}
 /* --- 10, 25, 160 · diario, cumpleaños y regla de crecimiento --- */
-.diario p{margin:0 0 8px;padding:0 0 8px 12px;border-left:3px solid var(--borde2);font-family:var(--comic)}.diario b{font:600 .72rem var(--red);color:var(--titulo);display:block}
+.diario p{margin:0 0 8px;padding:0 0 8px 12px;border-left:3px solid var(--borde2);font-family:var(--sans)}.diario b{font:600 var(--tam-1) var(--red);color:var(--titulo);display:block}
 /* --- 199 · enciclopedia como biblioteca --- */
 .lomos{display:flex;align-items:flex-end;gap:2px;overflow-x:auto;padding:16px 8px 0;margin:0 0 16px;border-bottom:10px solid #8a5528;box-shadow:0 4px 0 #5a3414;background:linear-gradient(#0000 0 70%,#3b24160f)}
 .lomos a{flex:0 0 26px;height:var(--h);background:var(--c);border:2px solid #3b241655;border-radius:4px 4px 0 0;display:grid;place-items:center;text-decoration:none;box-shadow:inset 3px 0 0 #ffffff40,inset -3px 0 0 #0000001f;transition:transform .15s}
 .lomos a:hover,.lomos a:focus-visible{transform:translateY(-8px)}
-.lomos a span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 .72rem var(--red);color:#3b2416;white-space:nowrap;max-height:calc(var(--h) - 12px);overflow:hidden}
+.lomos a span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 var(--tam-1) var(--red);color:#3b2416;white-space:nowrap;max-height:calc(var(--h) - 12px);overflow:hidden}
 /* --- 192 · salón de la fama con retratos enmarcados --- */
 .galeria-fama{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;background:repeating-linear-gradient(90deg,#f3e3c4 0 32px,#eed9b2 32px 64px);padding:16px!important}
 .marco-fama{margin:0;padding:8px;background:#fff8e6;border:8px solid #b8860b;border-image:linear-gradient(135deg,#f6d365,#b8860b 45%,#f6d365 60%,#8a6508) 8;box-shadow:var(--sombra-b);text-align:center}
-.marco-fama figcaption{font:700 .72rem var(--red);background:#b8860b;color:#fff;border-radius:3px;margin-top:4px;padding:0 8px}
+.marco-fama figcaption{font:700 var(--tam-1) var(--red);background:#b8860b;color:#fff;border-radius:3px;margin-top:4px;padding:0 8px}
 .crayon{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
 
 /* --- quinta capa: álbum, jardín, cocina, marcas, clima, marco natural, ventana, empaque --- */
 .hoja-album{background:#fbf3e3;border:2px solid #cdbd9c;border-radius:4px 12px 12px 4px;padding:8px 12px 12px;margin:0 0 12px;box-shadow:inset 8px 0 0 #3b24160f,var(--sombra)}
-.hoja-album h3{margin:0 0 8px;font:700 .95rem var(--red)}.hoja-album h3 small{font:600 .72rem var(--sans);color:#8a7a66}
+.hoja-album h3{margin:0 0 8px;font:700 var(--tam-2) var(--red)}.hoja-album h3 small{font:600 var(--tam-1) var(--sans);color:#8a7a66}
 .estampas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:560px}
 .estampa{position:relative;aspect-ratio:4/3;background-size:200% 200%;border:5px solid #fff;outline:2px dotted #b9a98a;box-shadow:var(--sombra-b);display:grid;place-items:center}
-.estampa i{position:absolute;right:2px;bottom:2px;font:700 .72rem var(--red);font-style:normal;background:#fff;color:#3b2416;border-radius:50%;width:18px;height:18px;display:grid;place-items:center}
-.estampa.falta{background:repeating-linear-gradient(45deg,#0000 0 6px,#3b241612 6px 8px);border-color:#0000;outline-style:dashed;box-shadow:none;color:#b9a98a;font:700 1.15rem var(--red)}
-.fogon{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:center;background:#fff3e0;border:3px solid #3b2416;border-radius:16px;padding:16px;margin:0 0 16px;box-shadow:var(--sombra-b)}.fogon .mas{font:700 1.5rem var(--red);padding-bottom:4px}.fogon label{font:600 .82rem var(--red)}.fogon select{max-width:220px}
+.estampa i{position:absolute;right:2px;bottom:2px;font:700 var(--tam-1) var(--red);font-style:normal;background:#fff;color:#3b2416;border-radius:50%;width:18px;height:18px;display:grid;place-items:center}
+.estampa.falta{background:repeating-linear-gradient(45deg,#0000 0 6px,#3b241612 6px 8px);border-color:#0000;outline-style:dashed;box-shadow:none;color:#b9a98a;font:700 var(--tam-3) var(--red)}
+.fogon{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:center;background:#fff3e0;border:3px solid #3b2416;border-radius:16px;padding:16px;margin:0 0 16px;box-shadow:var(--sombra-b)}.fogon .mas{font:700 var(--tam-4) var(--red);padding-bottom:4px}.fogon label{font:600 var(--tam-2) var(--red)}.fogon select{max-width:220px}
 .recetario{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
-.recetario li{display:grid;grid-template-columns:44px 1fr;gap:0 8px;align-items:center;border-bottom:1px dashed var(--borde2);padding-bottom:4px}.recetario li .ico{grid-row:1/3}.recetario li span{font-size:.72rem;color:#6a5a50}
+.recetario li{display:grid;grid-template-columns:44px 1fr;gap:0 8px;align-items:center;border-bottom:1px dashed var(--borde2);padding-bottom:4px}.recetario li .ico{grid-row:1/3}.recetario li span{font-size:var(--tam-1);color:#6a5a50}
 
 /* --- sexta capa: foto, piñata, avisos con dibujo, guía, enciclopedia en cartas, bazar, Gran Árbol --- */
 .foto-lienzo{display:block;width:100%;max-width:860px;height:auto;margin:12px auto;border:8px solid #fff;outline:3px solid #3b2416;box-shadow:var(--sombra-b);background:#cfeeff}
-#foto-dyn label{font:600 .82rem var(--red)}
+#foto-dyn label{font:600 var(--tam-2) var(--red)}
 .pinata-zona{text-align:center;padding:16px;border-radius:16px;background:repeating-linear-gradient(90deg,#ff6b6b22 0 24px,#ffd43b22 24px 48px,#69db7c22 48px 72px,#4dabf722 72px 96px);border:3px dashed var(--borde)}
 #pinata{position:relative;width:150px;height:150px;border:0;background:none;box-shadow:none;cursor:pointer;transform-origin:50% -40px}
 #pinata:before{content:"";position:absolute;left:50%;top:-44px;width:3px;height:64px;background:#3b2416}
@@ -49,10 +49,10 @@ a.sello small{font:600 .72rem var(--sans);display:block;margin-top:4px;color:#5a
 #pinata i{position:absolute;left:63px;top:0;width:24px;height:54px;transform-origin:12px 75px;background:linear-gradient(#f783ac,#ffd43b);clip-path:polygon(50% 0,100% 100%,0 100%);border-bottom:3px solid #3b2416}
 #pinata i:nth-child(2){transform:rotate(51deg)}#pinata i:nth-child(3){transform:rotate(103deg)}#pinata i:nth-child(4){transform:rotate(154deg)}#pinata i:nth-child(5){transform:rotate(206deg)}#pinata i:nth-child(6){transform:rotate(257deg)}#pinata i:nth-child(7){transform:rotate(309deg)}#pinata.golpe{animation:golpe .45s}
 .pinata-zona.rota #pinata{opacity:.35;filter:grayscale(.6)}
-body[data-pagina=guia] main ol{list-style:none;padding:0;margin:0}body[data-pagina=guia] main ol>li{display:block;position:relative;min-height:72px;margin:0 0 12px;padding:8px 12px 8px 92px;background:#fffaf0;border:2px solid var(--borde2);border-radius:16px 12px 16px 12px;box-shadow:var(--sombra)}.vin{position:absolute;left:8px;top:4px;width:72px;height:64px}.vin .paso-n{position:absolute;right:0;bottom:0}.paso-n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--titulo);font:700 .95rem var(--red);border:2px solid #3b2416}
+body[data-pagina=guia] main ol{list-style:none;padding:0;margin:0}body[data-pagina=guia] main ol>li{display:block;position:relative;min-height:72px;margin:0 0 12px;padding:8px 12px 8px 92px;background:#fffaf0;border:2px solid var(--borde2);border-radius:16px 12px 16px 12px;box-shadow:var(--sombra)}.vin{position:absolute;left:8px;top:4px;width:72px;height:64px}.vin .paso-n{position:absolute;right:0;bottom:0}.paso-n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--titulo);font:700 var(--tam-2) var(--red);border:2px solid #3b2416}
 
 /* --- séptima capa --- */
-.buzon{margin:0;padding-left:20px;font-family:var(--comic)}.buzon li{margin:0 0 4px}
+.buzon{margin:0;padding-left:20px;font-family:var(--sans)}.buzon li{margin:0 0 4px}
 .pinata-zona.act-faroles #pinata:after{border-radius:40% 40% 46% 46%;background:radial-gradient(circle at 50% 55%,#fff6c9,#ffb84d 62%,#e8590c);box-shadow:0 0 30px 10px #ffcf7066}.pinata-zona.act-faroles #pinata i{display:none}
 .pinata-zona.act-huevos #pinata:after{border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:repeating-linear-gradient(#ffd6e0 0 12px,#fff 12px 16px,#a5d8ff 16px 28px,#fff 28px 32px)}.pinata-zona.act-huevos #pinata i{display:none}.pinata-zona.act-huevos #pinata:before{display:none}
 .pinata-zona.act-ofrenda #pinata:after{border-radius:8px 8px 0 0;background:linear-gradient(#0000 0 30%,#e8590c 30% 34%,#0000 34% 62%,#e8590c 62% 66%,#0000 66%),#7a4a1e;box-shadow:inset 0 0 0 4px #ffd43b}.pinata-zona.act-ofrenda #pinata i{width:10px;height:14px;left:70px;top:26px;clip-path:none;border-radius:50% 50% 20% 20%;background:#ffd43b;border:0;transform-origin:5px 49px}.pinata-zona.act-ofrenda #pinata:before{display:none}
@@ -67,8 +67,8 @@ html:not(.quieto) .maceta282.e2,html:not(.quieto) .maceta282.e3{animation:mece28
 .fichas282 li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 10px;text-align:center;background:#fffdf4;border:2px solid var(--borde2);border-radius:14px}
 .fichas282 img{height:76px;width:100%;object-fit:contain}
 .fichas282 div{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;width:100%}
-.fichas282 b{font:600 var(--t3)/1.15 var(--red)}
-.fichas282 span,.fichas282 small{font-size:var(--t2);line-height:1.3}
+.fichas282 b{font:600 var(--tam-2)/1.15 var(--red)}
+.fichas282 span,.fichas282 small{font-size:var(--tam-2);line-height:1.3}
 .fichas282 .btn,.fichas282 small{margin-top:auto}
 .piezas282{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
 .piezas282 li{flex-direction:row;text-align:left;gap:12px}
@@ -111,10 +111,10 @@ html:not(.quieto) .act-pinata.se-rompe .colgada{animation:se-rompe .9s cubic-bez
 @keyframes papel282{0%{transform:translate(0,0) scale(.3)}45%{transform:translate(var(--x),var(--y)) rotate(var(--g))}100%{transform:translate(calc(var(--x)*1.25),calc(var(--y) + 260px)) rotate(calc(var(--g)*2));opacity:0}}
 
 .foto-fichas{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:6px 8px 10px;border:2px solid var(--borde2);border-radius:14px}
-.foto-fichas legend{padding:0 8px;font:600 var(--t3) var(--red);color:var(--titulo)}
+.foto-fichas legend{padding:0 8px;font:600 var(--tam-2) var(--red);color:var(--titulo)}
 .foto-fichas label{position:relative;cursor:pointer}
 .foto-fichas input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
-.foto-fichas span{display:grid;place-items:center;width:72px;height:72px;padding:4px;border:3px solid var(--borde2);border-radius:14px;background:#fffdf4;font:600 var(--t2)/1.15 var(--red);text-align:center;transition:transform .15s}
+.foto-fichas span{display:grid;place-items:center;width:72px;height:72px;padding:4px;border:3px solid var(--borde2);border-radius:14px;background:#fffdf4;font:600 var(--tam-2)/1.15 var(--red);text-align:center;transition:transform .15s}
 .foto-fichas img{width:100%;height:100%;object-fit:contain}
 .foto-fichas label:hover span{transform:translateY(-2px)}
 .foto-fichas input:checked+span{border-color:var(--borde);background:#fff1b8;box-shadow:0 0 0 2px var(--borde)}
@@ -125,8 +125,8 @@ html.noche .foto-fichas input:checked+span{background:#4a3f86}
 @media (prefers-reduced-motion:reduce){.act-pinata .colgada{animation:none!important}}
 
 /* Las cartas, cada una en el papel de su personalidad: cada renglón del texto cae en un renglón del papel. Medidas en anchos de hoja. */
-.carta237.en-papel{--a:min(420px,84vw);--alto:1.25;--arriba:.316;--izquierda:.155;--derecha:.125;--letra:.0395;--renglon:.0807;box-sizing:border-box;width:var(--a);height:calc(var(--a)*var(--alto));margin:10px auto 14px;padding:calc(var(--a)*var(--arriba)) calc(var(--a)*var(--derecha)) 0 calc(var(--a)*var(--izquierda));border:0;border-radius:0;background:url(img/cartas/juguetona.webp) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 6px 6px #0003);color:#4a3322;font-size:calc(var(--a)*var(--letra));line-height:calc(var(--a)*var(--renglon))}
-.carta237.en-papel small{font-size:.92em;color:#8a4a2a}
+.carta237.en-papel{--a:min(420px,84vw);--alto:1.25;--arriba:.316;--izquierda:.155;--derecha:.125;--letra:.0395;--renglon:.0807;box-sizing:border-box;width:var(--a);height:calc(var(--a)*var(--alto));margin:10px auto 14px;padding:calc(var(--a)*var(--arriba)) calc(var(--a)*var(--derecha)) 0 calc(var(--a)*var(--izquierda));border:0;border-radius:0;background:url(img/cartas/juguetona.webp) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 6px 6px #0003);color:#4a3322;font-size:max(var(--tam-1),var(--a)*var(--letra));line-height:calc(var(--a)*var(--renglon))}
+.carta237.en-papel small{font-size:var(--tam-1);color:#8a4a2a}
 .carta237.papel-dormilona{--alto:1.419;--arriba:.3;--izquierda:.142;--derecha:.138;--letra:.042;--renglon:.0519;background-image:url(img/cartas/dormilona.webp);color:#43306b}
 .carta237.papel-dormilona small{color:#6b4a9c}
 .carta237.papel-glotona{--alto:1.326;--arriba:.276;--izquierda:.168;--derecha:.165;--letra:.0425;--renglon:.0658;background-image:url(img/cartas/glotona.webp)}

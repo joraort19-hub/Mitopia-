@@ -1,6 +1,5 @@
 /* Las aguas de las nueve tierras: cada día brota un frasco en cada tierra y sirve para el caldero de la Botica. */
 import AGUAS from '../datos/aguas.json' with { type: 'json' };
-import { cuentaId } from '../cuenta/sesion.js';
 import { conLugar, enEstaPagina, TIERRA } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { cuaderno, loGuardado } from './estado.js';
@@ -39,7 +38,7 @@ const FRASQUITO = `<svg viewBox="0 0 48 66" aria-hidden="true"><ellipse class="a
 
 /** El frasco de esta tierra, para «Hoy por aquí»: solo está mientras hoy se pueda llenar. */
 export function tarjetaDelAgua(tierra) {
-  if (!cuentaId || !AGUAS[tierra] || porQueNoSeLlena(tierra)) return null;
+  if (!AGUAS[tierra] || porQueNoSeLlena(tierra)) return null;
   const { nombre, color } = AGUAS[tierra];
   return {
     cual: 'agua',

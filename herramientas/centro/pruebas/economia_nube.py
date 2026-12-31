@@ -67,7 +67,7 @@ async def recorrido(e: Escenario) -> None:
     jrov = await e.entra_jrov()
     await el_tablero(e, jrov)
     await mueve_las_palancas(e, jrov)
-    await e.nube.crea_la_cuenta(luna, 'Luna', 'pelusi', 'Mishi')
+    await e.nube.crea_la_cuenta(luna, 'Luna', 'pipin', 'Mishi')
     await e.abre(luna, 'banco.html')
     revisa('el banco ya dice el interés de JROV', await dice(luna, '#interes-hoy', '2 % diario, hasta 30,000 Mitopuntos'), await luna.ve('#interes-hoy'))
     await de_vuelta_a_fabrica(e, jrov, luna)

@@ -1,5 +1,5 @@
 /* La cuenta familiar: el PIN del adulto y el reloj de cuánto se juega al día. */
-import { cuentaId } from '../cuenta/sesion.js';
+import { cuentaId, tieneCuenta } from '../cuenta/sesion.js';
 import { conectaConLaNube, enPalabras, llamaAlServidor, tieneSesion } from './nube.js';
 import { giraSiLoPidio } from '../economia/rueda-que-gira.js';
 import { alineaLasVueltas } from './rueda.js';
@@ -121,7 +121,7 @@ let relojAndando = false;
 
 function vigilaElReloj() {
   const familia = leeLaFamilia();
-  if (relojAndando || !cuentaId || !familia || !familia.activo || !(familia.minutos > 0) || PAGINA === 'familia') {
+  if (relojAndando || !tieneCuenta() || !familia || !familia.activo || !(familia.minutos > 0) || PAGINA === 'familia') {
     return;
   }
   function tope() {
@@ -272,15 +272,12 @@ export function pintaFamilia() {
 
 /* ---------- arranque ---------- */
 export function atiendeALaFamilia() {
-  if (!cuentaId) {
-    return;
-  }
   if (PAGINA === 'rueda') {
     if (!giraSiLoPidio(consulta) && tieneSesion()) {
       alineaLasVueltas();
     }
   }
-  if (PAGINA === 'plaza') {
+  if (PAGINA === 'plaza' && tieneCuenta()) {
     const familia = leeLaFamilia();
     if (familia && familia.activo && familia.sin_plaza) {
       const tituloPag = busca('main .titulo-pag');

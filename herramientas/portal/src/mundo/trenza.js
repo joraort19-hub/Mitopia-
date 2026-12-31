@@ -7,7 +7,6 @@ import { elCaboEscondido } from '../../../trenza/recursos/trenza/dia.js';
 import { estaApretado, guardadoDe, HILOS, losRecogidos, yaSeOyo } from '../../../trenza/recursos/trenza/reglas.js';
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { surtido } from '../economia/surtido.js';
 import { ponLaBarraAlDia } from '../marco/barra.js';
 import { cualMitpet } from '../mitpet/fichas.js';
@@ -25,13 +24,13 @@ import NUDOS from '../tablas/trenza.js';
 
 const ICONO_DEL_HILO = { raiz: 'hoja', chispa: 'estrella', engrane: 'engrane' };
 
-const laPartida = () => (cuentaId ? partida : null);
+const laPartida = () => partida;
 const loGuardado = () => guardadoDe(laPartida());
 const elMitpet = () => (partida && partida.pets[cualMitpet()]) || null;
 
 /* ------------------------------------------------------------ la puerta */
 
-/* Lo único del portal que ven los módulos de trenza/. De visita, `partida()` es null: casi todo se puede leer así. */
+/* Lo único del portal que ven los módulos de trenza/. */
 const puerta = () => ({
   partida: laPartida,
   guarda: guardaLaPartida,
@@ -56,7 +55,7 @@ const puerta = () => ({
   nota(frecuencia, dura) {
     if (sonido.ok()) sonido.nota(frecuencia, 0, dura, 'triangle', 0.08);
   },
-  tiene: id => !!cuentaId && tiene(partida, `acc:${id}`),
+  tiene: id => tiene(partida, `acc:${id}`),
   nombre: id => DATOS.acc[id][0],
   icono: (id, lado) => icono('acc', id, lado),
   pieza: id => pieza('acc', id),
@@ -126,7 +125,7 @@ export function cabosDeHoy() {
 /* El de «¿En dónde quedó?»: lo que se dice en los lugares donde pudo quedar. */
 function elCaboDeAqui(clave) {
   const cabo = elCaboEscondido(claveDelDia(), NUDOS);
-  if (!cuentaId || recogidosHoy().donde || !cabo.entre.includes(clave)) return '';
+  if (recogidosHoy().donde || !cabo.entre.includes(clave)) return '';
   return cabo.lugar === clave
     ? '<div class="tz-suelto" aria-live="polite"><p><b>Aquí se atoró un cabo de la Trenza.</b></p><button type="button" class="chico verde-b">Recogerlo</button></div>'
     : '<p class="tz-nota">Buscaste bien, pero el cabo de hoy no quedó aquí.</p>';

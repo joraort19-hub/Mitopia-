@@ -1,6 +1,5 @@
 /* La personalidad de cada Mitpet, sus gustos y el vínculo que crece al cuidarlo. */
 import { escribeEnElDiario } from '../cuenta/diario.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { regala } from '../economia/libro.js';
 import { atiendeLasCartas, cajaDeCartas } from './cartas.js';
 import { VIAJES } from './expediciones.js';
@@ -214,7 +213,7 @@ function cajaDelVinculo(clave) {
 
 export function pintaElVinculo() {
   const criaturaDyn = busca('#criatura-dyn');
-  if (!criaturaDyn || !cuentaId || !partida.pets.length) {
+  if (!criaturaDyn || !partida.pets.length) {
     return;
   }
   const mitpet = cualMitpet();

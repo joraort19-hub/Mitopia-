@@ -9,7 +9,7 @@ html[data-piel=cine]{
  --t-barra:#ffe9bf;--t-barra-fondo:linear-gradient(#8e1f24,#6b141a);--t-pie:#ffe9bf;--t-pie-fondo:linear-gradient(#7d1a22,#55101a);--t-abajo1:#ffe9bf;--t-tubo:#e6d3ae;
  --t-precio:#4a2606;--t-precio-aire:9px 20px 10px;--t-aviso:#ffe9bf;--t-aviso-aire:18px 28px 20px 58px;
  --t-tarjeta-forma:1592/2208;--t-tarjeta:#4a2606;--t-tarjeta-tinta:#4a1d16;--t-tarjeta-lado:21.5%;--t-tarjeta-nombre:26.5% 27% 64.5%;--t-tarjeta-retrato:36.5% 26% 41%;--t-tarjeta-barras:60%;--t-tarjeta-botones:91% 6% 2%;--t-chicos:#4a2606;--t-chicos-fondo:linear-gradient(#f2cf7c,#c98f2c);
- --t-logo:#7d1a22;--t-logo-forma:980/484;--t-logo-ancho:20%;--t-logo-donde:-6% 0;--t-logo-aire:.143;--t-logo-ancho-celular:34%}
+ --t-logo:#7d1a22;--t-logo-forma:980/484;--t-logo-donde:-6% 0;--t-logo-aire:.143}
 html.noche[data-piel=cine]{--t-enlace:#ffcf7a;--t-papel:#2b1519;--t-hoja:#3a1d21;--t-suave:#4a272b;--t-titulo:#ffe2a8;--t-acento:#ffb648}
 html.piezas:not(.contraste)[data-piel=cine] .btn.azul:hover{--boton:var(--b-boton-ir-encendido)}
 html.piezas:not(.contraste)[data-piel=cine] .btn.naranja:hover{--boton:var(--b-boton-lugar-encendido)}

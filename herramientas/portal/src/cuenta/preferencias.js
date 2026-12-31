@@ -8,7 +8,7 @@ import { partida } from '../partida/partida.js';
 import { restauraDesdeTexto } from './copia-en-archivo.js';
 import { COLORES_DE_EMBLEMA, emblemaDe, FORMAS_DE_EMBLEMA, SIGNOS_DE_EMBLEMA } from './cuentas.js';
 import { clasico } from './diario.js';
-import { cuentaId, nombreDeCuenta } from './sesion.js';
+import { nombreDeCuenta, tieneCuenta } from './sesion.js';
 
 export function preferencias() {
   return almacen.get('mitopia_pref', {}) || {};
@@ -53,11 +53,19 @@ export function guardaLasPreferencias(datos) {
   return ['Preferencias guardadas en este dispositivo.'];
 }
 
+/* Con cuenta, la nube y la sesión; de visita, dónde está guardado lo que llevas, cómo conservarlo y cómo borrarlo. */
+function dondeViveTuPartida() {
+  if (tieneCuenta()) {
+    return '<fieldset id="copia"><legend>Copia en línea</legend><p>Con tu cuenta conectada, tu partida se guarda sola en la nube de Mitopía mientras juegas.</p></fieldset><fieldset><legend>Sesión</legend><a class="btn gris" href="ajustes.html?accion=salir">Cerrar sesión</a></fieldset>';
+  }
+  return '<fieldset id="copia"><legend>Tu partida de visita</legend><p>Todo lo que llevas se guarda solo en este dispositivo. Con una cuenta te lo llevas completo y lo abres en cualquiera.</p><p class="fila"><a class="btn verde-b" href="entrar.html#form-crear">Crear cuenta</a><a class="btn gris" href="ajustes.html?accion=olvida" data-confirma="Se borran de este dispositivo tus Mitpets, tus Mitopuntos y tus objetos de visita. No se puede deshacer.">Borrar mi partida de visita</a></p></fieldset>';
+}
+
 export function pintaAjustes() {
   const ajustesDyn = busca('#ajustes-dyn');
   if (ajustesDyn) {
     const gustos = preferencias();
-    ajustesDyn.innerHTML = `<div class="dos"><fieldset><legend>Sonido de los juegos</legend><p>Ahora está <b>${partida.sound !== false ? 'encendido' : 'apagado'}</b>.</p><a class="btn ${partida.sound !== false ? 'gris' : 'verde-b'}" href="ajustes.html?accion=sonido&v=${partida.sound !== false ? '0' : '1'}">${partida.sound !== false ? 'Apagar sonido' : 'Encender sonido'}</a></fieldset><fieldset><legend>Letra y movimiento</legend><form action="ajustes.html" method="get"><input type="hidden" name="accion" value="pref"><p class="fila"><label><input type="radio" name="letra" value="normal"${!gustos.letra || gustos.letra === 'normal' ? ' checked' : ''}> Normal</label><label><input type="radio" name="letra" value="grande"${gustos.letra === 'grande' ? ' checked' : ''}> Grande</label><label><input type="radio" name="letra" value="enorme"${gustos.letra === 'enorme' ? ' checked' : ''}> Enorme</label></p><p><label><input type="checkbox" name="quieto" value="1"${gustos.quieto ? ' checked' : ''}> Menos movimiento (sin marquesinas ni brincos)</label><input type="hidden" name="quieto" value="0"></p><button class="chico azul">Guardar</button></form></fieldset></div><fieldset><legend>Copia de tu partida en un archivo</legend><p class="fila"><button class="azul" id="exportar">Descargar mi partida</button> <label for="importar">o cargar una copia (.json):</label> <input type="file" id="importar" accept="application/json,.json"></p><p class="nota">Cargar una copia reemplaza la partida actual de <b>${escapa(nombreDeCuenta)}</b>.</p></fieldset><fieldset id="copia"><legend>Copia en línea</legend><div id="copia-dyn"><p class="nota">Las copias en línea ahora viajan por la nube de Mitopía: con tu cuenta conectada, tu partida se guarda sola mientras juegas.</p></div></fieldset><fieldset><legend>Sesión</legend><a class="btn gris" href="ajustes.html?accion=salir">Cerrar sesión</a></fieldset>`;
+    ajustesDyn.innerHTML = `<div class="dos"><fieldset><legend>Sonido de los juegos</legend><p>Ahora está <b>${partida.sound !== false ? 'encendido' : 'apagado'}</b>.</p><a class="btn ${partida.sound !== false ? 'gris' : 'verde-b'}" href="ajustes.html?accion=sonido&v=${partida.sound !== false ? '0' : '1'}">${partida.sound !== false ? 'Apagar sonido' : 'Encender sonido'}</a></fieldset><fieldset><legend>Letra y movimiento</legend><form action="ajustes.html" method="get"><input type="hidden" name="accion" value="pref"><p class="fila"><label><input type="radio" name="letra" value="normal"${!gustos.letra || gustos.letra === 'normal' ? ' checked' : ''}> Normal</label><label><input type="radio" name="letra" value="grande"${gustos.letra === 'grande' ? ' checked' : ''}> Grande</label><label><input type="radio" name="letra" value="enorme"${gustos.letra === 'enorme' ? ' checked' : ''}> Enorme</label></p><p><label><input type="checkbox" name="quieto" value="1"${gustos.quieto ? ' checked' : ''}> Menos movimiento (sin marquesinas ni brincos)</label><input type="hidden" name="quieto" value="0"></p><button class="chico azul">Guardar</button></form></fieldset></div><fieldset><legend>Copia de tu partida en un archivo</legend><p class="fila"><button class="azul" id="exportar">Descargar mi partida</button> <label for="importar">o cargar una copia (.json):</label> <input type="file" id="importar" accept="application/json,.json"></p><p class="nota">Cargar una copia reemplaza la partida actual de <b>${escapa(nombreDeCuenta)}</b>.</p></fieldset>${dondeViveTuPartida()}`;
     busca('#exportar').addEventListener('click', () => {
       const texto = `mitopia-${nombreDeCuenta.replace(/[^\w-]+/g, '_')}-${claveDelDia()}.json`;
       const contenido = JSON.stringify(
@@ -179,7 +187,7 @@ export function ponAjustesDeComodidad() {
         prende('acento', 'Acento del color de mi Mitpet'),
     );
   }
-  if (ajustesDyn && cuentaId && !busca('#emblema-ed')) {
+  if (ajustesDyn && !busca('#emblema-ed')) {
     const emblema = clasico().emblema || {
       f: 'escudo',
       c: COLORES_DE_EMBLEMA[0],

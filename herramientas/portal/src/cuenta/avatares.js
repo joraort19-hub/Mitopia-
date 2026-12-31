@@ -1,12 +1,13 @@
 /* Los avatares: cuáles hay, cómo se gana cada uno, cuál lleva la cuenta y dónde se ve. */
 import { conMarco, laSeccionDeMarcos } from './marcos.js';
 import { LOGROS, logrosNuevos } from './progreso.js';
-import { cuentaId } from './sesion.js';
 import AVATARES from '../datos/avatares.json' with { type: 'json' };
 import { juegosDelSalonCon } from '../juegos/puente.js';
 import { escudo } from '../mundo/tierras.js';
+import { avisaYEspera } from '../nucleo/avisos.js';
 import { barraDeAvance, busca, escapa, todos } from '../nucleo/dom.js';
 import { DATOS, paginaDeTierra, TIERRAS } from '../nucleo/pagina.js';
+import { pideLaPalabra } from '../nucleo/turnos.js';
 import { ventana } from '../nucleo/ventanas.js';
 import { cuantasEstampas } from '../paginas/misiones.js';
 import { partida } from '../partida/partida.js';
@@ -100,7 +101,7 @@ export function avatarPorId(id) {
 
 /* Los de bienvenida son de todas las cuentas; los demás se anotan en clasico.logros el día en que se ganan. */
 const esDeBienvenida = avatar => avatar.tierra === 'bienvenida';
-const loTiene = avatar => !!cuentaId && (esDeBienvenida(avatar) || !!partida.clasico.logros[avatar.id]);
+const loTiene = avatar => esDeBienvenida(avatar) || !!partida.clasico.logros[avatar.id];
 
 /** Cuántos tienes y cuántos hay, para el Álbum. */
 export const cuantosAvatares = () => [todosLosAvatares().filter(loTiene).length, todosLosAvatares().length];
@@ -133,7 +134,7 @@ export function dibujoDeAvatar(avatar, lado = 46) {
 }
 
 export function avatarElegido() {
-  return cuentaId ? avatarPorId(partida.clasico.avatar) : undefined;
+  return avatarPorId(partida.clasico.avatar);
 }
 
 /** El círculo con un avatar y su marco (si trae), para ponerlo junto a un nombre. */
@@ -165,8 +166,20 @@ export function cambiaElAvatar(datos) {
   return [id ? `Ahora te acompaña ${avatar.nombre}.` : 'Ahora se muestra el retrato de tu Mitpet.'];
 }
 
-/** La ventana de los avatares que se acaban de ganar: uno solo se ve en grande; varios, juntos. */
+/** Avisa de los avatares que se acaban de ganar; la ventana con ellos se abre si la tocas. */
 export function presentaLosAvatares(ganados) {
+  if (!pideLaPalabra()) return;
+  avisaYEspera({
+    dibujo: medallonDeAvatar(ganados[0].id, 56),
+    titulo: ganados.length === 1 ? 'Ganaste un avatar' : `Ganaste ${ganados.length} avatares`,
+    texto: 'Puede acompañar a tu nombre en todo Mitopía.',
+    boton: ganados.length === 1 ? 'Verlo' : 'Verlos',
+    alTocar: () => ventanaDeAvatares(ganados),
+  });
+}
+
+/* Uno solo se ve en grande; varios, juntos. */
+function ventanaDeAvatares(ganados) {
   const [primero] = ganados;
   const uno = ganados.length === 1;
   const alaVista = ganados.slice(0, 5);
@@ -196,9 +209,6 @@ function botonDeUso(avatar) {
 }
 
 function cabeceraDeAvatares() {
-  if (!cuentaId) {
-    return '<p class="centro"><a class="btn verde-b" href="entrar.html#form-crear">Crear cuenta</a> y llévate cinco avatares de bienvenida.</p>';
-  }
   const elegido = avatarElegido();
   const { length: total } = todosLosAvatares();
   const tengo = todosLosAvatares().filter(loTiene).length;
@@ -208,14 +218,14 @@ function cabeceraDeAvatares() {
 function cuadroDeLaGaleria(obra) {
   const { dice, lleva, pagina } = METAS[obra.cuenta];
   const mio = loTiene(obra);
-  const van = cuentaId ? Math.min(lleva(partida.clasico), obra.meta) : 0;
+  const van = Math.min(lleva(partida.clasico), obra.meta);
   const pide = dice(obra.meta);
   return `<li class="av-obra${mio ? '' : ' por-ganar'}"><button type="button" class="av-marco" data-obra="${obra.id}" aria-label="Ver «${escapa(obra.nombre)}» en grande"><img src="img/avatares/${obra.id}-m.webp" width="220" height="220" alt="" loading="lazy" decoding="async"></button><div class="av-placa"><b>${escapa(obra.nombre)}</b><i>${escapa(obra.tecnica)}</i></div>${mio ? `<p>${botonDeUso(obra)}</p>` : `<p><a class="av-meta" href="${pagina}">${pide}</a></p>${barraDeAvance(van, obra.meta)}<small>${van} de ${obra.meta}</small>`}</li>`;
 }
 
 function retratoDeBolsillo(avatar) {
   const mio = loTiene(avatar);
-  const van = cuentaId ? (partida.clasico.visTie || {})[avatar.tierra] | 0 : 0;
+  const van = (partida.clasico.visTie || {})[avatar.tierra] | 0;
   const faltan = esDeBienvenida(avatar) ? 0 : visitasQuePide(avatar.lugar) - van;
   const pista = mio ? '' : faltan === 1 ? 'Falta 1 visita' : faltan > 1 ? `Faltan ${faltan} visitas` : 'Con tu cuenta';
   const usado = mio && partida.clasico.avatar === avatar.id;

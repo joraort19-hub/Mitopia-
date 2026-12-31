@@ -1,7 +1,7 @@
 /* Lo de todos los días: regalo, comedor, platillos gigantes, adviento, donaciones, piñata y calendario. */
 import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia, marcasDeHoy } from '../cuenta/progreso.js';
-import { cuentaId, nombreDeCuenta } from '../cuenta/sesion.js';
+import { nombreDeCuenta } from '../cuenta/sesion.js';
 import { medidor } from '../economia/medidor.js';
 import { quedanVueltas } from '../economia/rueda.js';
 import { ajustesDelSitio, hayBazar } from '../economia/surtido.js';
@@ -220,9 +220,9 @@ export function pintaRegalo() {
       return `<div class="premio22"><img class="${clase}" src="img/premios/${titulo}.webp" srcset="img/premios/${titulo}.webp 400w, img/premios/${titulo}-2x.webp 800w" sizes="(max-width:520px) 70vw, 280px" width="400" height="${texto}" alt="${alterno}" decoding="async"></div>`;
     }
     regaloDyn.innerHTML =
-      cuentaId && partida.clasico.regalo === claveDelDia()
+      partida.clasico.regalo === claveDelDia()
         ? `${tarjeta('regalo-abierto', 'Regalo abierto, lleno de confeti y monedas', 341, consulta.has('abierto') ? 'abre22' : '')}<p class="centro">Ya abriste tu regalo de hoy. ¡Vuelve mañana por otra sorpresa!</p>`
-        : `${tarjeta('regalo-cerrado', 'Regalo cerrado con moño dorado', 413, 'flota22')}<p class="centro">${cuentaId ? '<a class="btn grande verde-b" href="diarias.html?hoja=regalo&accion=regalo">¡Abrir mi regalo!</a>' : '<a href="entrar.html">Entra</a> para abrir tu regalo.'}</p>`;
+        : `${tarjeta('regalo-cerrado', 'Regalo cerrado con moño dorado', 413, 'flota22')}<p class="centro"><a class="btn grande verde-b" href="diarias.html?hoja=regalo&accion=regalo">¡Abrir mi regalo!</a></p>`;
   }
 }
 
@@ -274,10 +274,6 @@ function unaDeLasCinco({ que, texto, detalle, icono, pagina, hecha }) {
 export function pintaDiarias() {
   const hueco = busca('#diarias-dyn');
   if (!hueco) return;
-  if (!cuentaId) {
-    MITOPIA_ESTADO.faltaCuenta(hueco, 'ver tu día');
-    return;
-  }
   const cinco = lasCincoDeHoy();
   const hechas = cinco.filter(({ hecha }) => hecha).length;
   const dice =
@@ -294,29 +290,22 @@ export function pintaDiarias() {
 }
 
 export function pintaComedor() {
-  if (cuentaId) {
-    const plato = partida.clasico.platosDia[claveDelDia()] || {};
-    todos('[data-plato]').forEach(elemento => {
-      elemento.insertAdjacentHTML(
-        'beforeend',
-        plato[elemento.dataset.plato]
-          ? '<span class="etiq">✔ Hecho hoy</span>'
-          : '<span class="etiq rosa">¡Toma tu pedazo!</span>',
-      );
-    });
-  }
+  const plato = partida.clasico.platosDia[claveDelDia()] || {};
+  todos('[data-plato]').forEach(elemento => {
+    elemento.insertAdjacentHTML(
+      'beforeend',
+      plato[elemento.dataset.plato]
+        ? '<span class="etiq">✔ Hecho hoy</span>'
+        : '<span class="etiq rosa">¡Toma tu pedazo!</span>',
+    );
+  });
 }
 
 export function pintaPlatillo() {
   const platilloDyn = busca('#platillo-dyn');
   const plato = DATOS.platos[CUAL];
   if (!!platilloDyn && !!plato) {
-    const avance = cuentaId
-      ? partida.clasico
-      : {
-          platos: {},
-          platosDia: {},
-        };
+    const avance = partida.clasico;
     const mordidas = (avance.platosDia[claveDelDia()] || {})[CUAL];
     let cuenta = 0;
     const texto = plato[1]
@@ -328,7 +317,7 @@ export function pintaPlatillo() {
         return `<div class="tarjeta de-objeto${plato ? '' : ' silueta'}">${pieza('com', cada[0])}<b>${plato ? escapa(DATOS.com[cada[0]][0]) : '???'}</b><span class="rz rz${cada[1]}">${RAREZAS[cada[1]]}</span><small>${plato ? `Encontrado × ${plato}` : 'Sin encontrar'}</small></div>`;
       })
       .join('');
-    platilloDyn.innerHTML = `<p class="centro">${cuentaId ? (mordidas ? '<b>Ya tomaste tu pedazo de hoy.</b> Vuelve mañana por otro.' : `<a class="btn grande verde-b" href="${enEstaPagina(`accion=platillo&p=${CUAL}`)}">Tomar un pedazo al azar</a>`) : '<a href="entrar.html">Entra</a> para tomar tu pedazo.'}</p><div class="caja"><h2>Colección de pedazos (${cuenta} de ${plato[1].length})</h2><div class="in"><div class="tarjetas">${texto}</div><p class="centro nota">Los pedazos más raros alimentan más y valen más en tu tienda. <a href="comedor.html">Ver las probabilidades</a>.</p></div></div>`;
+    platilloDyn.innerHTML = `<p class="centro">${mordidas ? '<b>Ya tomaste tu pedazo de hoy.</b> Vuelve mañana por otro.' : `<a class="btn grande verde-b" href="${enEstaPagina(`accion=platillo&p=${CUAL}`)}">Tomar un pedazo al azar</a>`}</p><div class="caja"><h2>Colección de pedazos (${cuenta} de ${plato[1].length})</h2><div class="in"><div class="tarjetas">${texto}</div><p class="centro nota">Los pedazos más raros alimentan más y valen más en tu tienda. <a href="comedor.html">Ver las probabilidades</a>.</p></div></div>`;
   }
 }
 
@@ -340,7 +329,7 @@ function hojaDeLaPuerta(como) {
 
 /* Lo que había detrás de una puerta que ya se abrió: su regalo, o un moño si se abrió antes de que se anotara. */
 function loQueHabia(dia) {
-  const trajo = cuentaId && partida.clasico.advientoTrajo[dia];
+  const trajo = partida.clasico.advientoTrajo[dia];
   return `<span class="puerta-regalo">${trajo && queEs(trajo).r ? iconoDe(trajo, 44) : signo('regalo')}</span>`;
 }
 
@@ -350,7 +339,7 @@ function puertaDeAdviento(numero, dia, enDiciembre, yaAbierta) {
     const recien = +consulta.get('puerta') === numero ? ' recien' : '';
     return `<span class="puerta ya${recien}" title="Puerta ${numero}, abierta">${hojaDeLaPuerta('abierta')}${loQueHabia(numero)}${recien ? hojaDeLaPuerta('cerrada') : ''}${numerito}</span>`;
   }
-  if (enDiciembre && numero === dia && cuentaId) {
+  if (enDiciembre && numero === dia) {
     return `<a class="puerta hoy" href="diarias.html?hoja=adviento&accion=adviento" aria-label="Abrir la puerta ${numero}">${hojaDeLaPuerta('cerrada')}${numerito}</a>`;
   }
   return `<span class="puerta${enDiciembre && numero < dia ? ' paso' : ' pronto'}">${hojaDeLaPuerta('cerrada')}${numerito}</span>`;
@@ -362,7 +351,7 @@ export function pintaAdviento() {
     const fecha = new Date();
     const cumple = fecha.getMonth() === 11;
     const dia = fecha.getDate();
-    const adviento = cuentaId ? partida.clasico.adviento : {};
+    const adviento = partida.clasico.adviento;
     const puertas = [];
     for (let numero = 1; numero <= PUERTAS; numero++) {
       puertas.push(puertaDeAdviento(numero, dia, cumple, !!adviento[numero]));
@@ -555,10 +544,6 @@ export function pintaPinata() {
   if (!pinataDyn) {
     return;
   }
-  if (!cuentaId) {
-    MITOPIA_ESTADO.faltaCuenta(pinataDyn, 'romper la piñata');
-    return;
-  }
   const rota = yaRompisteLaPinata();
   const epoca = epocaDeHoy();
   const enElPatio = epoca === 'pinata';
@@ -606,7 +591,7 @@ export function pintaCalendario() {
     const texto = fecha.getMonth() + (+consulta.get('m') || 0);
     const primerDia = new Date(anio, texto, 1);
     const diasDelMes = new Date(primerDia.getFullYear(), primerDia.getMonth() + 1, 0).getDate();
-    const avance = cuentaId ? clasico() : {};
+    const avance = clasico();
     let html = '';
     function fiestasDelMes(mes) {
       return `0${mes}`.slice(-2);
@@ -628,34 +613,30 @@ export function pintaCalendario() {
       const esteDia = new Date(primerDia.getFullYear(), primerDia.getMonth(), dia);
       const fiesta = fiestaDelDia(mesYDia);
       if (fiesta) lista.push(['fiesta', fiesta.nombre]);
-      if (cuentaId) {
-        (partida.pets || []).forEach(mitpet => {
-          if (mitpet.born) {
-            const fecha = new Date(mitpet.born);
-            if (
-              fecha.getMonth() === esteDia.getMonth() &&
-              fecha.getDate() === dia &&
-              fecha.getFullYear() < esteDia.getFullYear()
-            ) {
-              lista.push(['cumple', `Cumpleaños de ${mitpet.name}`]);
-            }
+      (partida.pets || []).forEach(mitpet => {
+        if (mitpet.born) {
+          const fecha = new Date(mitpet.born);
+          if (
+            fecha.getMonth() === esteDia.getMonth() &&
+            fecha.getDate() === dia &&
+            fecha.getFullYear() < esteDia.getFullYear()
+          ) {
+            lista.push(['cumple', `Cumpleaños de ${mitpet.name}`]);
           }
-        });
-      }
-      if (cuentaId) {
-        (avance.jardin || []).forEach(cada => {
-          if (cada) {
-            const fecha = new Date(cada.t + loQueTarda());
-            if (
-              fecha.getMonth() === esteDia.getMonth() &&
-              fecha.getDate() === dia &&
-              fecha.getFullYear() === esteDia.getFullYear()
-            ) {
-              lista.push(['cosecha', 'Cosecha del jardín']);
-            }
+        }
+      });
+      (avance.jardin || []).forEach(cada => {
+        if (cada) {
+          const fecha = new Date(cada.t + loQueTarda());
+          if (
+            fecha.getMonth() === esteDia.getMonth() &&
+            fecha.getDate() === dia &&
+            fecha.getFullYear() === esteDia.getFullYear()
+          ) {
+            lista.push(['cosecha', 'Cosecha del jardín']);
           }
-        });
-      }
+        }
+      });
       if (esteDia.getDay() === 0 || esteDia.getDay() === 6) {
         lista.push(['puesto', 'Puestos en la plaza']);
       }

@@ -59,9 +59,10 @@
     if (guarda(n)) manda("anota_conteos", { p_claves: nuevas, p_llegada: nuevas.some(delCamino) && n.llegada || null }).catch(function () { /* se perdió uno */ });
   }
 
+  var VISITA = "visita";      /* la partida de quien juega sin cuenta (portal, cuenta/sesion.js) */
+  function cuentaDeAqui() { try { return sessionStorage.getItem("mitopia_sesion_tmp") || localStorage.getItem("mitopia_sesion") || ""; } catch (e) { return ""; } }
   function partida() {
-    var uid = null; try { uid = sessionStorage.getItem("mitopia_sesion_tmp") || localStorage.getItem("mitopia_sesion"); } catch (e) { /* sin sesión */ }
-    try { return uid && MITOPIA_CLASICA.lee(uid) || null; } catch (e) { return null; }
+    try { return MITOPIA_CLASICA.lee(cuentaDeAqui() || VISITA) || null; } catch (e) { return null; }
   }
   /* lo que esta página cuenta: que alguien la abrió y, si es una tierra o una tienda, cuál */
   function deLaPagina() {
@@ -75,7 +76,7 @@
     var llegada = nota().llegada, p = partida();
     if (!llegada) return [];
     var dias = diasDesde(llegada), guia = p && p.clasico && (p.clasico.m236 || {}).guia || {}, mudanza = guia.vet ? 0 : guia.p | 0;
-    var pasos = [["llega", true], ["cuenta", !!p], ["adopta", !!(p && (p.pets || []).length)], ["juega", !!(p && (p.stats || {}).games)], ["regresa", dias > 0], ["semana", dias >= 7]];
+    var pasos = [["llega", true], ["cuenta", !!cuentaDeAqui()], ["adopta", !!(p && (p.pets || []).length)], ["juega", !!(p && (p.stats || {}).games)], ["regresa", dias > 0], ["semana", dias >= 7]];
     for (var paso = 1; paso <= 6; paso++) pasos.push(["mudanza" + paso, paso <= mudanza]);
     return pasos.filter(function (x) { return x[1]; }).map(function (x) { return "embudo:" + x[0]; });
   }

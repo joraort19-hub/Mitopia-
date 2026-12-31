@@ -1,6 +1,5 @@
 /* Los marcos de avatar: el aro que rodea tu retrato en todo el sitio. Se ganan con medallas y logros.
    Los dibujos (img/marcos/) salen de herramientas/viajeros/dibujos/marcos.py. */
-import { cuentaId } from './sesion.js';
 import MARCOS from '../datos/marcos-de-avatar.json' with { type: 'json' };
 import { copasGanadas, miCopa } from '../copa/estado.js';
 import { capitulosResueltos } from '../mundo/misterio.js';
@@ -77,11 +76,11 @@ export function marcoPorId(id) {
 }
 
 const esDeBienvenida = marco => marco.cuenta === 'bienvenida';
-const loTiene = marco => !!cuentaId && (esDeBienvenida(marco) || !!(partida.clasico.marcos || {})[marco.id]);
+const loTiene = marco => esDeBienvenida(marco) || !!(partida.clasico.marcos || {})[marco.id];
 const cuantoLleva = marco => METAS[marco.cuenta].lleva(partida.clasico, marco);
 
 export function marcoElegido() {
-  return cuentaId ? marcoPorId(partida.clasico.marco) : undefined;
+  return marcoPorId(partida.clasico.marco);
 }
 
 /** Un avatar (su HTML) con el marco alrededor. Sin marco, el avatar solo. */
@@ -124,12 +123,12 @@ function unMarco(marco, avatar) {
   const meta = METAS[marco.cuenta];
   const mio = loTiene(marco);
   const enUso = mio && partida.clasico.marco === marco.id;
-  const van = cuentaId ? Math.min(cuantoLleva(marco), marco.meta) : 0;
+  const van = Math.min(cuantoLleva(marco), marco.meta);
   const pie = mio
     ? enUso
       ? '<span class="etiq">En uso</span>'
       : `<a class="btn chico azul" href="${direccionPara(marco.id)}">Usar</a>`
-    : `<small><a href="${meta.pagina(marco)}">${meta.dice(marco)}</a></small>${cuentaId && marco.meta > 1 ? `${barraDeAvance(van, marco.meta)}<small>${miles(van)} de ${miles(marco.meta)}</small>` : ''}`;
+    : `<small><a href="${meta.pagina(marco)}">${meta.dice(marco)}</a></small>${marco.meta > 1 ? `${barraDeAvance(van, marco.meta)}<small>${miles(van)} de ${miles(marco.meta)}</small>` : ''}`;
   return `<li class="${mio ? (enUso ? 'usado' : '') : 'por-ganar'}">${conMarco(avatar, marco.id)}<b>${escapa(marco.nombre)}</b>${pie}</li>`;
 }
 
@@ -139,5 +138,5 @@ export function laSeccionDeMarcos(avatar) {
   const quitar = marcoElegido()
     ? `<p class="centro"><a class="btn gris chico" href="${direccionPara('')}">Quitar el marco</a></p>`
     : '';
-  return `<section class="av-marcos" id="marcos"><h2>${signo('trofeo')} Marcos</h2><p class="centro">Rodean tu avatar en todo Mitopía. Se ganan con medallas y logros.${cuentaId ? ` Tienes <b>${tengo}</b> de ${MARCOS.length}.` : ''}</p>${quitar}<ul>${MARCOS.map(marco => unMarco(marco, avatar)).join('')}</ul></section>`;
+  return `<section class="av-marcos" id="marcos"><h2>${signo('trofeo')} Marcos</h2><p class="centro">Rodean tu avatar en todo Mitopía. Se ganan con medallas y logros. Tienes <b>${tengo}</b> de ${MARCOS.length}.</p>${quitar}<ul>${MARCOS.map(marco => unMarco(marco, avatar)).join('')}</ul></section>`;
 }

@@ -20,7 +20,6 @@ PASOS = {
     'fechas': 'fechas y horas dichas igual en todas las páginas («27 de diciembre, 7:12 a. m.»)',
     'lugares': 'los nombres de las tierras con su artículo en las frases que se arman solas',
     'fallas': 'el anuncio del adviento que no se quitaba, las cuentas y rarezas que no coincidían y lo que sobraba en la raíz',
-    'letrero': 'los fondos de página con el letrero «Centro de Mitopía»',
     'estilo': '«Cómo habla Mitopía» en la página Guía de estilo',
     'textos': 'la tabla de correcciones, en todo el sitio y en lo que lo arma',
     'revisa': 'dice qué texto se sale de la guía; no cambia nada',

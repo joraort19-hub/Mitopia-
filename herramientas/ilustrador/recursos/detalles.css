@@ -13,7 +13,7 @@ html.noche .hz237 li.no img{filter:brightness(0) invert(1);opacity:.24}
 /* Las fiestas: el emblema de cada una y, debajo, su nombre. */
 .letrero-fiesta{display:grid;justify-items:center;gap:4px;margin:0 auto 8px!important;text-align:center}
 .letrero-fiesta img{width:min(100%,190px);height:auto;aspect-ratio:1;object-fit:contain}
-.letrero-fiesta b{font:700 var(--t3)/1.15 var(--red)}
+.letrero-fiesta b{font:700 var(--tam-2)/1.15 var(--red)}
 .cal240 li{text-align:center}
 html.noche .hoy240 .fiesta240{background:linear-gradient(90deg,#4a2342,transparent)}
 
@@ -31,7 +31,7 @@ html.noche .hoy240 .fiesta240{background:linear-gradient(90deg,#4a2342,transpare
 
 /* El vínculo, paso a paso. */
 .vin237{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0;padding:0;list-style:none}
-.vin237 li{display:grid;justify-items:center;align-content:start;gap:4px;padding:8px 2px 6px;border-radius:14px;font:500 12px/1.2 var(--red);text-align:center}
+.vin237 li{display:grid;justify-items:center;align-content:start;gap:4px;padding:8px 2px 6px;border-radius:14px;font:500 var(--tam-1)/1.2 var(--red);text-align:center}
 .vin237 li img{width:min(72px,100%);height:auto}
 .vin237 li:not(.ok) img{filter:grayscale(1);opacity:.4}
 .vin237 li.ok{background:#ffe1ee;color:#8a1f4a;font-weight:700}
@@ -52,14 +52,14 @@ html.noche .hoy240 .fiesta240{background:linear-gradient(90deg,#4a2342,transpare
 
 /* Los títulos, escritos en su cinta. */
 .titulo-cinta{display:block;margin:4px 0;text-wrap:balance}
-.titulo-cinta[class*=" cinta-"]{width:fit-content;max-width:100%;box-sizing:border-box;margin:6px auto;padding:.5em 2.7em .85em;border:0 solid;border-image:url(img/titulos/leyenda.webp) 0 200 fill/0 2.8em;color:#173f22;font:700 var(--t2)/1.15 var(--red);text-align:center}
+.titulo-cinta[class*=" cinta-"]{width:fit-content;max-width:100%;box-sizing:border-box;margin:6px auto;padding:.5em 2.7em .85em;border:0 solid;border-image:url(img/titulos/leyenda.webp) 0 200 fill/0 2.8em;color:#173f22;font:700 var(--tam-2)/1.15 var(--red);text-align:center}
 .titulo-cinta.cinta-guardian{border-image-source:url(img/titulos/guardian.webp);color:#5a3a06}
 .titulo-cinta.cinta-coleccionista{border-image-source:url(img/titulos/coleccionista.webp);color:#35206b}
 
 /* El podio del Salón: cada quien encima de su escalón, con su copa. El dibujo está en perspectiva: las columnas y el pie de cada
    una salen de dónde queda su tablado, en partes del ancho. */
 .podio{container-type:inline-size;display:grid;grid-template-columns:6.5% 29% 28% 6% 28.5%;align-items:end;width:min(100%,600px);margin:0 auto 24px;background:url(img/premios/podio.webp) bottom/100% auto no-repeat}
-.podio div{grid-row:1;display:grid;width:auto;justify-items:center;gap:2px;min-width:0;padding:0 2px;font:600 var(--t3)/1.2 var(--red);text-align:center;overflow-wrap:anywhere}
+.podio div{grid-row:1;display:grid;width:auto;justify-items:center;gap:2px;min-width:0;padding:0 2px;font:600 var(--tam-2)/1.2 var(--red);text-align:center;overflow-wrap:anywhere}
 .podio .p1{grid-column:3;padding-bottom:44.5cqi}
 .podio .p2{grid-column:2;padding-bottom:36.5cqi}
 .podio .p3{grid-column:5;padding-bottom:26.5cqi}
@@ -87,9 +87,9 @@ html.noche .hoy240 .fiesta240{background:linear-gradient(90deg,#4a2342,transpare
 
 /* Las expediciones: qué tan lejos van y, mientras viajan, dónde andan. */
 .viajes-tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:640px;margin:14px auto;padding:0;list-style:none;text-align:center}
-.viajes-tipos li{display:grid;justify-items:center;align-content:start;gap:2px;font:600 var(--t3)/1.2 var(--red)}
+.viajes-tipos li{display:grid;justify-items:center;align-content:start;gap:2px;font:600 var(--tam-2)/1.2 var(--red)}
 .viajes-tipos img{width:min(120px,100%);height:auto}
-.viajes-tipos small{font:500 var(--t2)/1.35 var(--sans)}
+.viajes-tipos small{font:500 var(--tam-2)/1.35 var(--sans)}
 .exp-lejos{position:relative;flex:0 0 280px}
 .exp-lejos picture img{display:block;width:100%;height:auto;border-radius:12px}
 .exp-lejos>span{position:absolute;width:31%;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 3px #0005)}
@@ -105,8 +105,8 @@ html.noche .hoy240 .fiesta240{background:linear-gradient(90deg,#4a2342,transpare
 .escenas-pantalla ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
 .escenas-pantalla li{display:grid;justify-items:center;align-content:center;gap:4px;text-align:center}
 .escenas-pantalla li img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 2px 8px #0003}
-.escenas-pantalla li b{margin-top:4px;font:600 var(--t3)/1.2 var(--red)}
-.escenas-pantalla li small{font:500 var(--t2)/1.3 var(--sans)}
+.escenas-pantalla li b{margin-top:4px;font:600 var(--tam-2)/1.2 var(--red)}
+.escenas-pantalla li small{font:500 var(--tam-2)/1.3 var(--sans)}
 
 @media (max-width:620px){
   .escenas-pantalla ul{grid-template-columns:1fr}

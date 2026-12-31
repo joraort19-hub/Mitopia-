@@ -96,7 +96,7 @@ del Muro (`#hueco-del-muro`). Allá se ven y no se explican.
   leyenda, 2,000 por frase leída y 1,500 por rumor.
 - **Los capítulos van en orden**: uno abre cuando llega su fecha y se resolvió el de antes. Quien llega tarde no se pierde nada.
 - **La página no adelanta nada**: el índice trae títulos y ganchos; el texto se descarga al abrir.
-- **Todo se puede leer sin cuenta**; para guardar hace falta una. Los corrillos y las huellas solo salen con cuenta.
+- **De visita se juega igual**: lo que se averigua se guarda en la partida de este dispositivo y se va a la cuenta el día que se crea.
 - **El reloj es el del Centro de México** para todo el mundo, sin horario de verano.
 - **Leer no cuenta como avance**: `guardadoDe` no toca la partida.
 - **Rulito** cuenta el misterio porque ya era el cuentacuentos de Mitopía. Don Sabio no publica esta noticia: le toca de cerca.

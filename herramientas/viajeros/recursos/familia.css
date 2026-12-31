@@ -11,7 +11,7 @@
 .rf.revela canvas{opacity:.45}
 .rf-form{justify-content:center}
 .rf .rf-marcos{background:none;box-shadow:none;flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;padding:6px 8px 10px;border:0}
-.rf-marcos legend{width:100%;padding:0;text-align:center;font:600 1rem var(--red)}
+.rf-marcos legend{width:100%;padding:0;text-align:center;font:600 var(--tam-2) var(--red)}
 .rf-marcos label{position:relative;cursor:pointer}
 .rf-marcos input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .rf-marcos span{display:block;padding:6px;border:3px solid #0000;border-radius:14px;line-height:0;transition:border-color .15s}

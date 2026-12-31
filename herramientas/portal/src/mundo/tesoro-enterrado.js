@@ -1,7 +1,6 @@
 /* El mapa del tesoro del Centro de Mitopía: lo que se explora en el mapa suelta de vez en cuando un pedazo, y con los
    cuatro se puede excavar donde marca la equis. También lo que cada paseo da de más. */
 import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { estampa } from '../nucleo/dibujos.js';
 import { DATOS, PAGINA } from '../nucleo/pagina.js';
 import { ganaUnaComida } from '../partida/objetos.js';
@@ -49,7 +48,7 @@ const estaCompleto = () => (clasico().mapa | 0) >= PEDAZOS;
 
 /** Con los cuatro pedazos se excava desde «Hoy por aquí», en el Centro. */
 export function tarjetaDelTesoro(mapa) {
-  if (mapa !== 'isla' || !cuentaId || !estaCompleto()) return null;
+  if (mapa !== 'isla' || !estaCompleto()) return null;
   return {
     cual: 'tesoro',
     dibujo: estampa('mapa-del-tesoro/completo', 96),
@@ -76,5 +75,5 @@ export function excava() {
 
 /** Los pedazos que llevas, en el Centro, hasta que el mapa se completa. */
 export function ponElMapaDelTesoro() {
-  if (cuentaId && !estaCompleto()) alPieDelMapa().insertAdjacentHTML('afterend', elMapaDelTesoro());
+  if (!estaCompleto()) alPieDelMapa().insertAdjacentHTML('afterend', elMapaDelTesoro());
 }

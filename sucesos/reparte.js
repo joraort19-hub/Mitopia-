@@ -6,8 +6,8 @@
 //   horas    [desde, hasta), en horas del dispositivo; [19, 6] es de noche
 
 const SEGUNDO = 1000;
-const AL_LLEGAR = [5 * SEGUNDO, 12 * SEGUNDO];
-const ENTRE_UNO_Y_OTRO = [100 * SEGUNDO, 220 * SEGUNDO];
+const AL_LLEGAR = [12 * SEGUNDO, 25 * SEGUNDO];
+const ENTRE_UNO_Y_OTRO = [360 * SEGUNDO, 600 * SEGUNDO];
 const GANAS_DE_LO_LOCAL = 0.65;
 const DEL_MITPET = '{mitpet}';
 

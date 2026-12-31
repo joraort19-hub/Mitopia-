@@ -10,15 +10,15 @@
 .av-aro:has(.con-marco){padding:0;background:none;box-shadow:none}
 .av-aro .con-marco{margin:34px}
 .av-marcos{margin:0 0 28px;scroll-margin-top:90px}
-.av-marcos h2{margin:0 0 6px;padding:0;border:0;background:none;text-align:center;font:700 var(--t5)/1.2 var(--red)}
+.av-marcos h2{margin:0 0 6px;padding:0;border:0;background:none;text-align:center;font:700 var(--tam-4)/1.2 var(--red)}
 .av-marcos ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 .av-marcos li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px;border-radius:16px;border:2px solid color-mix(in srgb,var(--borde2) 60%,transparent);background:color-mix(in srgb,var(--borde2) 14%,var(--papel));color:var(--texto);text-align:center}
 .av-marcos li.usado{border-color:#ffb703;background:color-mix(in srgb,#ffd23f 26%,var(--papel))}
 .av-marcos .con-marco{margin:20px 20px 22px}
 .av-marcos .con-marco .avatar{width:76px;height:76px}
 .av-marcos .por-ganar .con-marco .avatar{filter:grayscale(1) opacity(.35)}
-.av-marcos li b{font:600 1rem/1.2 var(--red)}
-.av-marcos li small{font-size:.86rem;line-height:1.3}
+.av-marcos li b{font:600 var(--tam-2)/1.2 var(--red)}
+.av-marcos li small{font-size:var(--tam-2);line-height:1.3}
 .av-marcos li small a{color:inherit;font:inherit}
 .av-marcos .barra236{width:100%;margin-top:2px}
 .libro-abierto .con-marco{margin:12px 14px 12px 12px}

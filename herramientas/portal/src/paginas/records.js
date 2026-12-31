@@ -1,6 +1,5 @@
 /* Los récords y el Salón de la Fama. */
 import { cuentas } from '../cuenta/cuentas.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { vacio } from '../mitpet/fichas.js';
 import { imagenDe, pintaLosRetratos } from '../mitpet/retrato.js';
 import { talentos } from '../mitpet/talentos.js';
@@ -79,7 +78,7 @@ export function pintaElSalon() {
 
 export function pintaLosRetratosDelSalon() {
   const recordsDyn = busca('#records-dyn');
-  if (!!recordsDyn && !!cuentaId && !!partida.pets.length) {
+  if (!!recordsDyn && !!partida.pets.length) {
     recordsDyn.insertAdjacentHTML(
       'beforeend',
       `<div class="caja"><h2>Retratos del salón</h2><div class="in galeria-fama">${partida.pets.map((mitpet, indice) => `<figure class="marco-fama">${imagenDe(indice, 96, `Retrato de ${mitpet.name}`, ' data-expr="happy"')}<figcaption>${escapa(mitpet.name)}</figcaption></figure>`).join('')}</div></div>`,

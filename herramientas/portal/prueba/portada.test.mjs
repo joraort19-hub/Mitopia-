@@ -25,16 +25,16 @@ test('con cuenta, la barra lleva a Inicio, Mitpet, Mochila, Mapa y Menú', () =>
   );
 });
 
-test('de visita, la barra cambia la criatura y la mochila por Juegos y Entrar', () => {
+test('antes de adoptar, la barra cambia la criatura y la mochila por Adoptar y Juegos', () => {
   assert.deepEqual(
     pestanasDeAbajo(false).map(pestana => pestana.nombre),
-    ['Inicio', 'Mapa', 'Juegos', 'Entrar', 'Menú'],
+    ['Inicio', 'Mapa', 'Adoptar', 'Juegos', 'Menú'],
   );
 });
 
 test('ningún tipo de página enciende dos pestañas a la vez', () => {
-  for (const hayCuenta of [true, false]) {
-    const tipos = pestanasDeAbajo(hayCuenta).flatMap(pestana => pestana.paginas);
+  for (const hayMitpet of [true, false]) {
+    const tipos = pestanasDeAbajo(hayMitpet).flatMap(pestana => pestana.paginas);
     assert.equal(new Set(tipos).size, tipos.length);
   }
 });
@@ -271,7 +271,7 @@ test('el regalo es la mochila para la maleta de expedición, una sola vez', () =
 test('terminar la mudanza la deja anotada, entrega el regalo y lo dice en la tarjetita', () => {
   estrena();
   const guia = { ini: 1, p: 6, fin: 1 };
-  const tarjetita = mudanzaTermina(guia, '+10,000 MP');
+  const tarjetita = mudanzaTermina(guia);
   assert.equal(guia.mud, 1);
   assert.equal(guia.regalo, 'mochila');
   assert.equal(tarjetita[1], '¡Mudanza terminada!');
@@ -280,7 +280,7 @@ test('terminar la mudanza la deja anotada, entrega el regalo y lo dice en la tar
 });
 
 test('la tarjetita de premio de un paso dice cuál fue y va primero', () => {
-  const tarjetita = mudanzaPremio(1, '+2,000 MP');
+  const tarjetita = mudanzaPremio(1);
   assert.equal(tarjetita[1], 'La mudanza: paso 2 de 6');
   assert.equal(tarjetita[2], 'Su primera comida en casa.');
   assert.deepEqual(tarjetita.slice(3), ['+2,000 MP', 1]);

@@ -405,7 +405,7 @@ export function pintaTiendaEditar() {
           `d-${diseno}`
         ].cr
           .slice(0, 3)
-          .map(cada => `<img src="img/especies/${cada}.webp" width="34" height="34" alt="" loading="lazy">`)
+          .map(cada => `<img src="img/especies/chicos/${cada}.webp" width="34" height="34" alt="" loading="lazy">`)
           .join('')}</small></label>`;
       })
       .join('');
@@ -443,7 +443,7 @@ export function pintaTiendaCaja() {
       tiendaCajaDyn.innerHTML = sinTienda();
       return;
     }
-    tiendaCajaDyn.innerHTML = `<p class="centro" style="font:700 2.2rem var(--red)"><span class="moneda" style="width:30px;height:30px"></span> ${miles(tienda.caja | 0)} MP</p><p class="centro">${tienda.caja > 0 ? '<a class="btn grande verde-b" href="tienda.html?hoja=caja&accion=tienda_retirar">Sacar todo</a>' : 'La caja está vacía por ahora.'}</p>`;
+    tiendaCajaDyn.innerHTML = `<p class="centro" style="font:700 var(--tam-5) var(--red)"><span class="moneda" style="width:30px;height:30px"></span> ${miles(tienda.caja | 0)} MP</p><p class="centro">${tienda.caja > 0 ? '<a class="btn grande verde-b" href="tienda.html?hoja=caja&accion=tienda_retirar">Sacar todo</a>' : 'La caja está vacía por ahora.'}</p>`;
   }
 }
 
@@ -537,9 +537,6 @@ function visteLaTienda(guardado) {
   if (hoja) {
     hoja.href = (DATOS.arch && DATOS.arch[`t-d-${diseno}.css`]) || `t-d-${diseno}.css`;
   }
-  todos('.estandarte .cr').forEach(mitpet => {
-    mitpet.hidden = !tema.b;
-  });
   if (enPrueba) {
     avisoDeLaPagina(`Vista previa del diseño «${nombreDelDiseno(diseno)}». Todavía no está guardado.`);
   }

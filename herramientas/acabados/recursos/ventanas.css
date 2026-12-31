@@ -26,8 +26,8 @@ html.noche .pieza-luz{background:radial-gradient(circle,color-mix(in srgb,var(--
 .dlg-dibujo .mpm245 .moneda{width:128px;height:128px}
 .dlg-dibujo .nada245 .ic{width:104px;height:104px}
 
-.dlg-nombre{display:block;font:600 var(--t4) var(--red)}
-.dlg-precio{font:700 var(--t3) var(--red);color:#7a5b00}
+.dlg-nombre{display:block;font:600 var(--tam-3) var(--red)}
+.dlg-precio{font:700 var(--tam-2) var(--red);color:#7a5b00}
 html.noche .dlg-precio{color:#ffd97a}
 
 /* Un celular acostado no tiene altura para tanto. */

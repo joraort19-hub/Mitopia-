@@ -55,7 +55,7 @@ Correr un paso dos veces deja lo mismo que correrlo una. **El servidor no cambia
 | Lo que se guarda | Las mejores estrellas de cada nivel, en la partida guardada (`clasico.aventuras`). Repetir un nivel nunca las baja |
 | Premios | 1,000 Mitopuntos por cada estrella nueva y 10,000 por vencer al guardián la primera vez: 40,000 en total por tierra, una sola vez |
 | Dónde se encuentra | Un botón arriba del mapa del Centro de Mitopía y un recuadro en el Salón de juegos, después de la Escalada |
-| De visita | La página se abre sin cuenta y los niveles se juegan con el Mitpet de muestra; las estrellas duran mientras la página siga abierta |
+| De visita | La página se abre sin cuenta y los niveles se juegan con el Mitpet de muestra; las estrellas se guardan en el dispositivo (desde la 33.0; antes, solo mientras la página siguiera abierta) |
 | Ilustración | Ningún dibujo nuevo: el sendero va sobre el mapa del Centro de Mitopía, el guardián usa el retrato de Monedita y la ficha del duelo, su ilustración del Árbol del Dinero |
 
 Quién decide qué, para que ninguna regla esté escrita dos veces:

@@ -12,7 +12,7 @@ La **v32.0** dejó seis: Bosque dorado, esos cuatro y **Navidad nevada**. Salier
 | La lista de temas, cuál es el principal y cuál le toca a cada quien (`window.MITOPIA_TEMAS`) | `recursos/temas.pref.js` → bloque `temas` de `pref.js`, que corre antes de pintar la página |
 | Los colores de cada tema | `pieles.css`, en `html[data-piel=<clave>]` con variables `--p-*` |
 | Los colores de las cajas, los títulos y los enlaces de cada página con Bosque dorado y Navidad nevada, de día y de noche | `recursos/interior.pieles.css` → bloque `por dentro` de `pieles.css`, con variables `--i-*` |
-| Los dibujos | `img/pieles/<clave>-1320` y `-2640` (computadora), `-m800` y `-m1200` (celular), `vista-<clave>` y `-2x` (selector) |
+| Los dibujos | `img/pieles/<clave>-1320` (el estandarte, el mismo en computadora y en celular), `vista-<clave>` y `-2x` (selector) |
 | Los temas de piezas (`PIEZAS` en `temas.pref.js`) | sus colores para «Alto contraste», en `recursos/piezas.pieles.css`; todo lo demás, en `../ilustrador/` (paso `temas`) |
 | La escena que se ve al elegir uno de piezas | `../portal/src/marco/estreno.js`; se toca para quitarla y con «Menos movimiento» no sale |
 | El selector, la barra de arriba y el menú lateral | módulo de temas de `portal.js` (`window.MITOPIA_PIEL`) |
@@ -46,7 +46,7 @@ con *sus* archivos del sitio donde choquen y volver a correr los dos.
 ## Sumar un tema
 
 1. **Dibujos.** `banners.py` recorta el estandarte de la maqueta, Real-ESRGAN (`realesr-animevideov3 -s 2`) lo amplía,
-   `tamanos.py` saca los cuatro tamaños y `recorte.py` las vistas del selector.
+   `tamanos.py` lo deja a su medida y `recorte.py` las vistas del selector.
 2. **Colores.** Su bloque `html[data-piel=<clave>]` en `pieles.css`, con las mismas variables que los demás, y los de adentro en
    `recursos/interior.pieles.css`.
 3. **Lista.** Su renglón en `LISTA`. El selector y el Centro de mando lo toman de ahí.

@@ -7,11 +7,9 @@
    Los niveles los trae la página: cada parada del sendero dice su juego, su meta y cuántas estrellas pide (los
    escribe herramientas/v266/cambios/aventura.py a partir de la tabla de niveles del juego).
 
-   Con cuenta, las estrellas van en la partida guardada (clasico.aventuras). De visita se juega igual, pero las
-   estrellas duran lo que dure abierta la página. */
+   Las estrellas van en la partida guardada (clasico.aventuras). */
 import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
-import { visita } from '../cuenta/visita.js';
+import { invitaAAdoptar, quienJuega } from '../cuenta/visita.js';
 import { paginaDelJuego, saludaAlJuego } from './puente.js';
 import { pintaLaBarra, ponElReloj } from '../marco/barra.js';
 import { pintaLosRetratos } from '../mitpet/retrato.js';
@@ -21,7 +19,7 @@ import { busca, todos } from '../nucleo/dom.js';
 import { marcoDelJuego } from '../nucleo/errores.js';
 import { miles } from '../nucleo/numeros.js';
 import { CUAL } from '../nucleo/pagina.js';
-import { guardaLaPartida, leeLaPartida, mitpetActivo, partida } from '../partida/partida.js';
+import { guardaLaPartida, leeLaPartida, partida } from '../partida/partida.js';
 
 export function pintaAventura() {
   aventura().pagina(CUAL);
@@ -94,27 +92,19 @@ export function aventuraAvance(niveles, premios) {
 
 function aventura() {
   const EXPERIENCIA_POR_NIVEL = 6; /* la misma que da una partida con premio en el Salón de juegos */
-  const SIN_CRIATURA = 'Necesitas un Mitpet para jugar. Adopta uno en el Refugio.';
-  const INVITACION =
-    '<b>Estás de visita.</b> Puedes jugar los niveles; con tu cuenta se guardan tus estrellas y ganas Mitopuntos por cada una.';
   let tierra = ''; /* la tierra de esta página */
   let caja = null; /* el recuadro de la Aventura */
   let niveles = []; /* los que trae la página, en orden */
   let avance = null; /* las reglas de lo guardado, para estos niveles */
   let elegido = null; /* el nivel que muestra la ficha */
   let enJuego = null; /* { nivel, criatura, ventana }: el nivel abierto en su marco, o nada */
-  let deVisita = []; /* las estrellas de quien juega sin cuenta */
 
   /* ---------- lo guardado ---------- */
 
   function ganadas() {
-    return avance.ordena(cuentaId ? (partida.clasico.aventuras || {})[tierra] : deVisita);
+    return avance.ordena((partida.clasico.aventuras || {})[tierra]);
   }
   function guarda(lista) {
-    if (!cuentaId) {
-      deVisita = lista;
-      return;
-    }
     partida.clasico.aventuras = partida.clasico.aventuras || {};
     partida.clasico.aventuras[tierra] = lista;
   }
@@ -232,14 +222,9 @@ function aventura() {
     pinta();
   }
 
-  /* Abre el nivel elegido en su marco. Con cuenta se juega con la criatura que acompaña; de visita, con la de muestra. */
+  /* Abre el nivel elegido en su marco. */
   function abre() {
     const nivel = elegido;
-    const criatura = cuentaId ? mitpetActivo() : visita().mitpet();
-    if (!criatura) {
-      avisoDeLaPagina(SIN_CRIATURA, true);
-      return;
-    }
     const marco = busca('#av-marco', caja);
     const ventana = marcoDelJuego.abre(
       busca('#applet', caja),
@@ -254,7 +239,7 @@ function aventura() {
     });
     enJuego = {
       nivel: nivel,
-      criatura: criatura,
+      criatura: quienJuega(),
       ventana: ventana,
     };
   }
@@ -273,28 +258,18 @@ function aventura() {
       },
     };
     marcoDelJuego.ensena(ventana);
-    if (cuentaId)
-      saludaAlJuego(
-        ventana.contentWindow,
-        enJuego.criatura,
-        Object.assign(
-          mensaje,
-          {
-            sonido: partida.sound !== false,
-            musica: partida.music !== false,
-          },
-          talentos().alJugar(enJuego.criatura),
-        ),
-      );
-    else
-      ventana.contentWindow.postMessage(
-        Object.assign(mensaje, {
-          sonido: true,
-          musica: true,
-          visita: true,
-        }),
-        location.origin,
-      );
+    saludaAlJuego(
+      ventana.contentWindow,
+      enJuego.criatura,
+      Object.assign(
+        mensaje,
+        {
+          sonido: partida.sound !== false,
+          musica: partida.music !== false,
+        },
+        talentos().alJugar(enJuego.criatura),
+      ),
+    );
     ventana.focus();
   }
 
@@ -306,7 +281,7 @@ function aventura() {
     const dice = [
       `${anotado.vencioAlGuardian ? `¡Venciste a ${guardian}! ` : `¡Nivel ${nivel.numero} superado! `}Ganaste ${cuantas(estrellas)}.`,
     ];
-    if (anotado.nuevas && cuentaId)
+    if (anotado.nuevas)
       dice.push(
         `${anotado.nuevas === 1 ? '1 es nueva' : `${anotado.nuevas} son nuevas`}: +${miles(anotado.mitopuntos)} Mitopuntos.`,
       );
@@ -321,7 +296,6 @@ function aventura() {
             : `Se abrieron los niveles ${anotado.seAbrieron[0]} a ${anotado.seAbrieron[anotado.seAbrieron.length - 1]}.`,
       );
     }
-    if (!cuentaId) dice.push('Con tu cuenta se guardan tus estrellas.');
     return dice;
   }
 
@@ -329,19 +303,17 @@ function aventura() {
      no se paga dos veces. */
   function termina(estrellas) {
     const nivel = enJuego.nivel;
-    if (cuentaId) leeLaPartida();
+    leeLaPartida();
     const anotado = avance.anota(nivel.numero, ganadas(), estrellas);
     const dice = cuenta(nivel, anotado);
     guarda(anotado.ganadas);
-    if (cuentaId) {
-      partida.stats.games = (partida.stats.games | 0) + 1;
-      partida.coins += anotado.mitopuntos;
-      if (anotado.nuevas) daExperiencia(EXPERIENCIA_POR_NIVEL, dice);
-      guardaLaPartida();
-      pintaLaBarra();
-      ponElReloj();
-      pintaLosRetratos();
-    }
+    partida.stats.games = (partida.stats.games | 0) + 1;
+    partida.coins += anotado.mitopuntos;
+    if (anotado.nuevas) daExperiencia(EXPERIENCIA_POR_NIVEL, dice);
+    guardaLaPartida();
+    pintaLaBarra();
+    ponElReloj();
+    pintaLosRetratos();
     avisoDeLaPagina(dice.join(' '));
     pinta();
   }
@@ -370,7 +342,7 @@ function aventura() {
         porGuardian: +caja.dataset.porGuardian,
       });
       elegido = niveles[avance.elQueSigue(ganadas()) - 1];
-      if (!cuentaId) visita().invita(INVITACION, `aventura.html?hoja=${tierra}`);
+      invitaAAdoptar();
       niveles.forEach(nivel => {
         nivel.parada.addEventListener('click', () => {
           elige(nivel);

@@ -3,7 +3,7 @@
 // Una ficha por combatiente: su figura entera, su jugada, un consejo para ganarle y su porra. Su estampa se gana viendo un duelo
 // suyo hasta el final, y la dorada, venciéndole en la llave de la Copa.
 //
-// Usa de `portal`: copa, escapa, tierras y uno. Funciona también sin cuenta.
+// Usa de `portal`: copa, escapa, tierras y uno.
 (function (tesoros) {
   'use strict';
 
@@ -36,7 +36,7 @@
         `<p class="co-botones"><button type="button" class="chico gris ts-ve-mazo" data-rival="${quien.clave}">Ver su mazo</button> <a class="btn chico verde-b" href="duelo.html?rival=${quien.clave}">Retar en la Liga Nacional</a></p></div></article>`;
     }
 
-    zona.innerHTML = `${copa.conCuenta() ? elAlbum() : ''}<div class="co-fichas">${DIEZ.map(ficha).join('')}</div>`;
+    zona.innerHTML = `${elAlbum()}<div class="co-fichas">${DIEZ.map(ficha).join('')}</div>`;
     zona.addEventListener('click', (toque) => {
       const boton = toque.target.closest('.ts-ve-mazo'), rival = boton && combatientes.por(boton.dataset.rival), { NACIONAL } = publicado.rivales;
       if (rival) mazos.ve(rival.nombre, combatientes.mazo(rival.clave, NACIONAL.peso, NACIONAL.ronda), { tierra: rival.tierra, alReves: !rival.tierra });

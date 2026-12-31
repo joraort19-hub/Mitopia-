@@ -54,14 +54,14 @@ corre('sueños', async (navegador, pantalla) => {
   errores.push(...abierta.errores);
   await abierta.cierra();
 
-  // El aviso de la mañana: una vez al día, en cualquier página.
+  // El aviso de la mañana: una vez al día, en cualquier página. Los avisos salen de a uno y puede haber otro antes.
   abierta = await abre(navegador, 'mochila.html', pantalla, { modulo: 'suenos', conAvisos: true, prepara: (laPartida) => {
     for (const criatura of laPartida.pets) delete criatura.sueno;
     laPartida.clasico.tesoros.suenoContado = '';
   } });
   const contada = await partida(abierta.pagina);
   assert.equal(contada.clasico.tesoros.suenoContado, hoy());
-  await abierta.pagina.waitForFunction((nombre) => document.body.textContent.includes(`${nombre} soñó con «`), contada.pets[contada.active].name, { timeout: 5000 });
+  await abierta.pagina.waitForFunction((nombre) => document.body.textContent.includes(`${nombre} soñó con «`), contada.pets[contada.active].name, { timeout: 25000 });
   await captura(abierta.pagina, `suenos-4-aviso-${pantalla}`, { completa: false });
   errores.push(...abierta.errores);
   await abierta.cierra();

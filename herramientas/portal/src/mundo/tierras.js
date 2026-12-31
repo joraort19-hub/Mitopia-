@@ -1,7 +1,6 @@
 /* Lo que cada tierra lleva: visitas, estampas, secreto del día y escudo. */
 import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { busca, signo } from '../nucleo/dom.js';
 import { azarDe } from '../nucleo/numeros.js';
 import {
@@ -121,7 +120,7 @@ function secretoDeAqui() {
 
 export function ponElSecretoDelDia() {
   const secreto = secretoDeAqui();
-  if (cuentaId && secreto && busca('.mapa') && !(partida.clasico.secretos || {})[secreto[0]]) {
+  if (secreto && busca('.mapa') && !(partida.clasico.secretos || {})[secreto[0]]) {
     alPieDelMapa().insertAdjacentHTML(
       'afterend',
       `<p class="centro"><a class="secreto" href="isla.html?accion=secreto" aria-label="Algo brilla por aquí">${signo('estrella')}</a></p>`,

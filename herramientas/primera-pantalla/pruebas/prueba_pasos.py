@@ -92,7 +92,7 @@ class LosBloques(unittest.TestCase):
         self.assertNotIn("addEventListener('push'", trabajador)
 
     def test_las_hojas_de_estilo_no_dejan_reglas_a_medias(self):
-        for hoja in ('cabecera.css', 'cabecera.pieles.css', 'moverse.css', 'portada.css', 'mudanza.css', 'instante.css'):
+        for hoja in ('cabecera.css', 'moverse.css', 'portada.css', 'mudanza.css', 'instante.css'):
             texto = recurso(hoja)
             self.assertEqual(texto.count('{'), texto.count('}'), hoja)
 

@@ -1,10 +1,9 @@
 /* Los secretos escondidos en los mapas y el libro donde se guardan. */
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { vida } from '../mitpet/vinculo.js';
 import { estampa } from '../nucleo/dibujos.js';
-import { barraDeAvance, busca, escapa, pideCuenta } from '../nucleo/dom.js';
+import { barraDeAvance, busca, escapa } from '../nucleo/dom.js';
 import { conLugar, elMapaDe, PAGINA, paginaDeTierra, TIERRA, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { partida } from '../partida/partida.js';
@@ -86,9 +85,6 @@ export function pintaHallazgos() {
   const hallazgosDyn = busca('#hallazgos-dyn');
   if (!hallazgosDyn) {
     return;
-  }
-  if (!cuentaId) {
-    return pideCuenta(hallazgosDyn, 'tu libro de hallazgos');
   }
   const suVida = vida();
   const cuantos = Object.keys(suVida.hz).length;

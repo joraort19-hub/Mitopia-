@@ -1,7 +1,6 @@
 /* El Baúl de las mareas, la tienda del Capitán Ancla: cofres del tesoro, que se abren cuando ya visitaste su tierra, y
    recuerdos, una postal por cada tierra visitada que se coloca en la repisa del pasaporte. */
 import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { elMapaDelTesoro } from '../mundo/tesoro-enterrado.js';
 import { estampa } from '../nucleo/dibujos.js';
 import { busca, escapa } from '../nucleo/dom.js';
@@ -128,10 +127,6 @@ const SIN_VIAJES = vacioDibujado(
 export function pintaCuriosidades() {
   const lugar = busca('#curiosidades-dyn');
   if (!lugar) return;
-  if (!cuentaId) {
-    MITOPIA_ESTADO.faltaCuenta(lugar, 'ver las curiosidades');
-    return;
-  }
   const familia = tieneLaClave(FAMILIAS, consulta.get('ver')) ? consulta.get('ver') : 'rec';
   const { nombre, explica } = FAMILIAS[familia];
   const enVenta = familia === 'cof' ? COFRES : Object.keys(TIERRAS).filter(yaVisite).map(recuerdo);
@@ -146,7 +141,7 @@ export function pintaCuriosidades() {
 
 export function ponRecuerdosEnElPasaporte() {
   const lugar = busca('#pasaporte-dyn');
-  if (!lugar || !cuentaId || busca('.repisa', lugar)) return;
+  if (!lugar || busca('.repisa', lugar)) return;
   const mias = misCuriosidades();
   const tierras = Object.keys(TIERRAS);
   const postales = tierras

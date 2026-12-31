@@ -3,7 +3,7 @@
 Había tres: «Mundo virtual de criaturas míticas kawaii» en la pestaña y en lo que se ve al compartir, «criaturas míticas kawaii» junto al
 logo de cada página, y otro pintado en los estandartes (ese lo cambia el paso «estandartes»). El lema dice qué se hace aquí.
 
-Cambia las páginas, la portada del portal (portal.js se compila después) y el README. La guía de la voz (herramientas/voz) ya lo tiene.
+Cambia la portada y el README. Junto al logo lo pone la cabecera (herramientas/puertas-abiertas), y la guía de la voz (herramientas/voz) ya lo tiene.
 Al terminar revisa que no quede ninguno de los lemas viejos en lo que se publica.
 """
 import re
@@ -15,7 +15,6 @@ from cambios import dato
 
 _VIEJOS = re.compile(r'criaturas míticas kawaii|[Mm]undo de criaturas digitales')
 _PUBLICADO = ('*.html', '*.js', '*.css', '*.webmanifest', '*.md', '*.txt', 'herramientas/portal/src/**/*.js')
-_PORTAL = 'herramientas/portal/src/portada/portada.js'
 
 
 def configura(argumentos) -> None:
@@ -30,14 +29,12 @@ def con_otro_lema(sitio: Sitio) -> list[str]:
 def ejecuta(opciones) -> None:
     sitio, lema = Sitio(opciones.sitio), dato('identidad')['lema']
     que_ofrece = '%s: nueve tierras, juegos e historias, gratis y sin anuncios.' % lema
-    junto_al_logo = ('<small>criaturas míticas kawaii</small></a>', '<small>%s</small></a>' % lema)
-    cambiados = sum(sitio.cambia(pagina, lambda html: html.replace(*junto_al_logo)) for pagina in sitio.archivos('*.html'))
+    cambiados = 0
     a_mano = {
         'index.html': (
             ('el nombre en la pestaña y al compartirla', 'Mitopía · Mundo virtual de criaturas míticas kawaii', 'Mitopía · ' + lema, 2),
             ('lo que dice al compartirla', 'content="Mitopía: mundo virtual de criaturas míticas kawaii"', 'content="%s"' % que_ofrece, 2),
         ),
-        _PORTAL: (('la bienvenida a quien llega sin cuenta', '</b> Un mundo virtual de criaturas míticas kawaii. <a', '</b> %s. <a' % lema, 1),),
         'README.md': (
             ('de qué trata', 'Mundo virtual de criaturas míticas kawaii, los Mitpets, al estilo de los portales clásicos de mascotas: páginas completas,',
              '%s. Mitopía es un mundo virtual de nueve tierras con páginas completas,' % lema, 1),),

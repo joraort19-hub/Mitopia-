@@ -65,7 +65,8 @@ corre('pagina', async (navegador, pantalla) => {
   const deVisita = await abreDeVisita(navegador, 'cuaderno.html?hoja=anillos#leyendas', pantalla, CUANDO_TODO_ABRIO);
   await deVisita.pagina.locator('[data-leyenda="l1"]').click();
   await deVisita.pagina.locator('.an-ventana [data-opcion="0"]').click();
-  await deVisita.pagina.locator('.an-ventana a[href="entrar.html"]').waitFor();
+  await deVisita.pagina.locator('.an-ventana .an-cabo').waitFor();
+  assert.equal(await deVisita.pagina.locator('.an-ventana a[href^="entrar.html"]').count(), 0, 'la leyenda pide una cuenta');
   await captura(deVisita.pagina, `${pantalla}-de-visita`, { completa: false });
   await va(deVisita.pagina, 'cuaderno.html?hoja=anillos#misterios', '#capitulo');
   assert.ok((await deVisita.pagina.locator('#capitulo h2').textContent()).includes(CAPITULOS[0].titulo));

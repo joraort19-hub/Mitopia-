@@ -112,9 +112,10 @@ class LosPasos(unittest.TestCase):
             Image.new('RGB', (2688, 1536), '#345').save(os.path.join(arte, DIBUJOS['estadio']['original']))
             dibujos.ejecuta(argparse.Namespace(sitio=raiz, arte=arte, solo=['emblema', 'estadio']))
             with Image.open(os.path.join(raiz, DIBUJOS['emblema']['va_a'])) as imagen:
-                self.assertEqual(imagen.size, (512, 512))
+                lado = DIBUJOS['emblema']['lado']
+                self.assertEqual(imagen.size, (lado, lado))
                 _, arriba, _, abajo = imagen.getbbox()
-                self.assertAlmostEqual(arriba, 512 - abajo, delta=2, msg='centrado en su cuadro')
+                self.assertAlmostEqual(arriba, lado - abajo, delta=2, msg='centrado en su cuadro')
             self.assertEqual(sorted(os.listdir(os.path.join(raiz, 'img/duelo'))),
                              ['emblema.webp', *sorted('estadio-%d.%s' % (ancho, tipo) for ancho in (1280, 1920, 640) for tipo in ('avif', 'webp'))])
 

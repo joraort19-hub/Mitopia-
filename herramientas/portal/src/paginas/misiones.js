@@ -6,14 +6,14 @@ import { vueltasDeHoy } from '../economia/rueda.js';
 import { surtido } from '../economia/surtido.js';
 import { cabosDeHoy, cabosRecogidos, memoriasOidas, nudosApretados, quedanMemorias } from '../mundo/trenza.js';
 import { apuntaElAviso } from '../nucleo/avisos.js';
-import { barraDeAvance, busca, escapa, pideCuenta, signo, todos } from '../nucleo/dom.js';
+import { barraDeAvance, busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { azarDe, masMitopuntos, miles, unoDe } from '../nucleo/numeros.js';
 import { cuantasTierras, DATOS, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { comidaAlAzar, guardaEnLaMochila, icono } from '../partida/objetos.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
 import { MUDANZA } from '../portada/guion-de-la-mudanza.js';
-import { mudanzaPremio, mudanzaTermina } from '../portada/mudanza.js';
+import { conSuTarjeta, mudanzaPremio, mudanzaTermina } from '../portada/mudanza.js';
 import { hayConsulta, pocionesDescubiertas, pocionesPreparadas, vecinosCurados } from '../pociones/en-el-mundo.js';
 import { pedazosDeHoy } from './diarias.js';
 
@@ -247,7 +247,7 @@ function misionPorClave(id) {
 }
 
 function nuevasMisiones(guardado) {
-  const azar = azarDe(`mis236${claveDelDia()}${cuentaId || ''}`);
+  const azar = azarDe(`mis236${claveDelDia()}${cuentaId}`);
   const posibles = MISIONES.filter(mision => !mision[6] || mision[6]());
   const lista = [];
   for (let vuelta = 0; vuelta < 3 && posibles.length; vuelta++) {
@@ -592,14 +592,15 @@ export function revisaElProgreso() {
   if (!guia.fin) {
     while (guia.p < PASOS_DE_DON_SABIO.length && PASOS_DE_DON_SABIO[guia.p][4]()) {
       guia.p++;
-      regala(2000);
+      regala(MUDANZA.PREMIO);
       daExperiencia(3, msg);
-      apuntaElAviso.apply(null, mudanzaPremio(guia.p - 1, masMitopuntos(2000)));
+      if (guia.oculta || !conSuTarjeta()) apuntaElAviso(...mudanzaPremio(guia.p - 1));
     }
     if (guia.p >= PASOS_DE_DON_SABIO.length) {
       guia.fin = 1;
-      regala(10000);
-      apuntaElAviso.apply(null, mudanzaTermina(guia, masMitopuntos(10000)));
+      regala(MUDANZA.PREMIO_FINAL);
+      const dice = mudanzaTermina(guia);
+      if (!conSuTarjeta()) apuntaElAviso(...dice);
     }
   }
   msg.forEach(texto => {
@@ -611,9 +612,6 @@ export function pintaMisiones() {
   const misionesDyn = busca('#misiones-dyn');
   if (!misionesDyn) {
     return;
-  }
-  if (!cuentaId) {
-    return pideCuenta(misionesDyn, 'tus misiones');
   }
   const avance = progreso();
   const mis = avance.mis;
@@ -658,9 +656,6 @@ export function pintaLogros() {
   const logrosDyn = busca('#logros-dyn');
   if (!logrosDyn) {
     return;
-  }
-  if (!cuentaId) {
-    return pideCuenta(logrosDyn, 'tus logros');
   }
   const avance = progreso();
   const lista = [0, 0, 0];
@@ -712,7 +707,7 @@ export function pintaLogros() {
 
 function pistaDeCocina() {
   const rec = partida.clasico.recetas || {};
-  const azar = azarDe(`pista236${claveDelDia()}${cuentaId || ''}`);
+  const azar = azarDe(`pista236${claveDelDia()}${cuentaId}`);
   const tengo = Object.keys(partida.inv).filter(
     clave => partida.inv[clave] > 0 && DATOS.com[clave] && (!DATOS.platoDe || !DATOS.platoDe[clave]),
   );
@@ -738,9 +733,6 @@ export function pintaSabores() {
   const saboresDyn = busca('#sabores-dyn');
   if (!saboresDyn) {
     return;
-  }
-  if (!cuentaId) {
-    return pideCuenta(saboresDyn, 'tu libro de sabores');
   }
   const avance = progreso();
   const ids = Object.keys(DATOS.com).sort((una, otra) => {

@@ -159,7 +159,7 @@ async def main() -> None:
 
         # Sol, en otro dispositivo: ve a Luna antes de subir, y después queda detrás de ella.
         celular = await nube.dispositivo(412, 880, celular=True)
-        await nube.crea_la_cuenta(celular, 'Sol', 'aeris', 'Brisa')
+        await nube.crea_la_cuenta(celular, 'Sol', 'draco', 'Brisa')
         marco_de_sol = await abre_el_juego(celular)
         antes_de_subir = await celular.ve('#escalada-dyn')
         revisa('quien no ha subido ve la tabla de los demás y que le falta subir',

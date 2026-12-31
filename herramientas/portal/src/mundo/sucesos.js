@@ -1,6 +1,6 @@
 /* Los sucesos sorpresa: en qué páginas salen y la puerta de la carpeta sucesos/ del sitio, que los reparte y los pinta. */
 import { preferencias } from '../cuenta/preferencias.js';
-import { cuentaId } from '../cuenta/sesion.js';
+import { tieneCuenta } from '../cuenta/sesion.js';
 import { ponLaBarraAlDia } from '../marco/barra.js';
 import { imagenDe } from '../mitpet/retrato.js';
 import { enUnRato } from '../nucleo/arranque.js';
@@ -9,6 +9,7 @@ import { escapa } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { DATOS, lugarDeHoy, PAGINA, TIERRA, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
+import { esElPrimerDia } from '../nucleo/turnos.js';
 import { da, icono } from '../partida/objetos.js';
 import { guardaLaPartida, mitpetActivo, partida } from '../partida/partida.js';
 
@@ -44,7 +45,7 @@ export function regalosDeHoy() {
   return dia === claveDelDia() ? cuantos : 0;
 }
 
-const quedanRegalos = () => Boolean(cuentaId && partida) && regalosDeHoy() < REGALOS_AL_DIA;
+const quedanRegalos = () => regalosDeHoy() < REGALOS_AL_DIA;
 
 /* 'mp:500' son Mitopuntos; 'com:mango', una comida. Devuelve si se pudo dar. */
 function entrega(regalo) {
@@ -62,11 +63,11 @@ function recoge(regalo) {
 
 /** La puerta: lo único del portal que ven los módulos de sucesos/. */
 export function puertaDeLosSucesos() {
-  const mitpet = cuentaId ? mitpetActivo() : null;
+  const mitpet = mitpetActivo();
   return {
     direccion: MITOPIA_HOJA.archivo + location.search,
     tierra: tierraDeAqui(),
-    conCuenta: Boolean(cuentaId),
+    conCuenta: tieneCuenta(),
     mitpet: mitpet ? mitpet.name : '',
     retrato: lado => imagenDe('activa', lado, '', ' data-expr="happy"'),
     icono,
@@ -81,7 +82,7 @@ export function puertaDeLosSucesos() {
 }
 
 export function esperaLosSucesos() {
-  if (!salenSucesosEn(PAGINA, preferencias())) return;
+  if (esElPrimerDia() || !salenSucesosEn(PAGINA, preferencias())) return;
   enUnRato()
     .then(() => import('./sucesos/sorpresa.js'))
     .then(({ empieza }) => empieza(puertaDeLosSucesos()))

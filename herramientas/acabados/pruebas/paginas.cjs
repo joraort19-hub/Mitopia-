@@ -78,7 +78,7 @@ function loDeTodas() {
     }
   }
   for (const insignia of document.querySelectorAll('main :is(.rz,.etiq)')) if (insignia.offsetHeight > 34) males.push(`la insignia ${dice(insignia)} se parte en dos renglones`);
-  const buscador = document.querySelector('.barra-piel .busca input');
+  const buscador = document.querySelector('.estandarte .busca input');
   if (buscador && buscador.offsetWidth && parseFloat(getComputedStyle(buscador).borderTopWidth)) males.push('el buscador es una caja dentro de otra');
   const pie = document.querySelector('#pie');
   if (pie && document.documentElement.scrollHeight - (pie.getBoundingClientRect().bottom + scrollY) > 2) males.push('debajo del pie se asoma el fondo');

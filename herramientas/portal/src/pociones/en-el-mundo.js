@@ -1,6 +1,5 @@
 /* La Botica de Doña Ruda en el resto de Mitopía: la consulta en las diarias, el caldero en la portada, los frascos en la
    mochila y los títulos que da su rango. */
-import { cuentaId } from '../cuenta/sesion.js';
 import { claveDelDia, DIA } from '../nucleo/tiempo.js';
 import { piezaCon } from '../partida/objetos.js';
 import { cuantasDosis, laPocion, loGuardado, todasLasPociones } from './estado.js';
@@ -56,7 +55,6 @@ export function yaSeEnfrioElCaldero(ahora = Date.now()) {
 }
 
 export function titulosDeLaBotica() {
-  if (!cuentaId) return [];
   const { rep = 0 } = loGuardado();
   return TITULOS_DE_LA_BOTICA.filter(([desde]) => rep >= desde).map(([, titulo]) => titulo);
 }

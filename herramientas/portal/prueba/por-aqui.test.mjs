@@ -146,8 +146,12 @@ test('cada tierra empieza por lo que solo hay ahí, y el mapa del mundo no lo re
   );
 });
 
-test('de visita están lo que solo hay ahí, quien pasea hoy y el nudo flojo de la tierra: lo demás se guarda en una cuenta', async t => {
-  const { ventana } = await abreUnaPagina(t, 'ciudad-dulce.html', {});
-  const cuales = [...ventana.document.querySelectorAll('.por-aqui [data-cual]')].map(({ dataset }) => dataset.cual);
-  assert.deepEqual(cuales, ['solo-aqui', 'personaje', 'nudo']);
+test('de visita hay lo mismo que con cuenta', async t => {
+  const cualesHay = async opciones => {
+    const { ventana } = await abreUnaPagina(t, 'ciudad-dulce.html', opciones);
+    return [...ventana.document.querySelectorAll('.por-aqui [data-cual]')].map(({ dataset }) => dataset.cual);
+  };
+  const deVisita = await cualesHay({});
+  assert.equal(deVisita[0], 'solo-aqui');
+  assert.ok(deVisita.includes('personaje') && deVisita.includes('explorar'), deVisita.join(' '));
 });

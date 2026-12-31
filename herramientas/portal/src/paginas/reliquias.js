@@ -1,5 +1,4 @@
 /* Las reliquias del misterio del Gran Árbol. */
-import { cuentaId } from '../cuenta/sesion.js';
 import { albumesDeLaColeccion, porCientoDe } from '../mundo/coleccion.js';
 import { mundoVivo } from '../mundo/vivo.js';
 import { avisaJunto } from '../nucleo/avisos.js';
@@ -52,7 +51,7 @@ const COMO_SE_GANAN = {
 };
 
 export function revisaLasReliquias() {
-  if (!cuentaId || !partida || !partida.owned || !DATOS.acc) {
+  if (!partida || !partida.owned || !DATOS.acc) {
     return;
   }
   const nuevos = [];

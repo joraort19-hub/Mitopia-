@@ -203,9 +203,10 @@ async function enComputadora(navegador) {
   const abierta = await abrePagina(navegador, MAPA.pagina, { ancho: 1000, alto: 800, estado: cuentaConElDiscoDeAurora(), antes: ponElOido });
   const { pagina } = abierta;
   const aviso = await pagina.waitForFunction(() => {
-    document.querySelectorAll('.dlg').forEach((ventana) => ventana.remove());        // con una carta abierta, los avisos esperan
-    const suyo = [...document.querySelectorAll('.aviso236')].find((a) => /Ganaste un disco/.test(a.textContent));
-    return suyo && suyo.textContent;
+    // los premios del mismo día salen uno completo y los demás en un renglón: todos quedan apuntados por leer
+    const { lista = [] } = JSON.parse(sessionStorage.getItem('mitopia_por_leer')) || {};
+    const suyo = lista.find((uno) => /Ganaste un disco/.test(uno.t));
+    return suyo && `${suyo.t} ${suyo.x}`;
   }, null, { timeout: 20000 }).then((dicho) => dicho.jsonValue(), () => '');
   revisa(/Campanas sobre la nieve/.test(aviso) && /Aldea Aurora/.test(aviso), `el disco ya ganado se anuncia al llegar: ${aviso}`);
   await pagina.waitForTimeout(2300);                                        // con dos segundos a la vista ya cuenta como leído
@@ -248,9 +249,10 @@ async function revisaEnCelular(pagina, ruta, cuantos) {
 }
 
 async function enCelular(navegador) {
-  // De visita se ven la portada y el mapa del mundo; las tierras y sus lugares piden cuenta.
+  // De visita. La portada de quien todavía no tiene Mitpet no ofrece música: ahí solo se habla de adoptar.
   const deVisita = await abrePagina(navegador, MUNDO.pagina, { ...CELULAR, antes: ponElOido });
-  await revisaEnCelular(deVisita.pagina, 'index.html', 1);
+  await va(deVisita.pagina, 'index.html');
+  revisa((await deVisita.pagina.locator('.sonidos button:visible').count()) === 0, 'la portada de quien llega no trae botones de sonido');
   await revisaEnCelular(deVisita.pagina, MUNDO.pagina, 2);
   await boton(deVisita.pagina, 'ambiente').tap();
   await boton(deVisita.pagina, 'musica').tap();
@@ -259,7 +261,7 @@ async function enCelular(navegador) {
   revisa(iguales(tocan, { musica: MUNDO.musica, ambiente: MUNDO.ambiente }), `de visita también se encienden, con lo del mapa del mundo: ${JSON.stringify(tocan)}`);
   revisa(pico > SE_OYE, `y salen a las bocinas (pico ${pico.toFixed(4)})`);
   await va(deVisita.pagina, ORQUESTA);
-  revisa((await deVisita.pagina.locator('#discos').count()) === 0, 'de visita la Orquesta no tiene estante de discos');
+  revisa((await deVisita.pagina.locator('#discos').count()) === 1, 'de visita la Orquesta también tiene su estante de discos');
   revisa(deVisita.errores.length === 0, 'paisaje sonoro de visita y en celular sin errores: ' + deVisita.errores.join(' | '));
   await deVisita.cierra();
 

@@ -1,10 +1,9 @@
 /* El misterio del Gran Árbol: capítulos, pistas y respuestas. */
 import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { paginaDelMapa } from './hallazgos.js';
 import { mundoVivo } from './vivo.js';
 import { avisaJunto } from '../nucleo/avisos.js';
-import { barraDeAvance, busca, caja, escapa, pideCuenta, signo } from '../nucleo/dom.js';
+import { barraDeAvance, busca, caja, escapa, signo } from '../nucleo/dom.js';
 import { masMitopuntos } from '../nucleo/numeros.js';
 import { clavesDeTierras, elMapaDe, PAGINA, paginaDeTierra, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia, fechaEnFrase } from '../nucleo/tiempo.js';
@@ -152,9 +151,6 @@ export function pintaMisterio() {
   if (!misterioDyn) {
     return;
   }
-  if (!cuentaId) {
-    return pideCuenta(misterioDyn, 'el misterio del Gran Árbol');
-  }
   const mundo = mundoVivo();
   const pistas = pistasHalladas();
   const valor = capitulosResueltos();
@@ -202,7 +198,7 @@ export function pintaMisterio() {
 }
 
 export function floreceElArbol() {
-  if (PAGINA !== 'isla' || !cuentaId) {
+  if (PAGINA !== 'isla') {
     return;
   }
   const mundo = mundoVivo();

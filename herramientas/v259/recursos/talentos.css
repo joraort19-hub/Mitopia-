@@ -3,7 +3,7 @@
 /* La etiqueta de un talento: icono y nombre, con el color del talento en --tal. */
 .tal-ico{flex:none;vertical-align:-4px}
 .tal-chip{display:inline-flex;align-items:center;gap:4px;padding:0 8px 0 3px;border:2px solid var(--tal,#9775fa);border-radius:16px;
-  background:#fff;background:color-mix(in srgb,var(--tal,#9775fa) 14%,#fff);font:600 .72rem/1.5 var(--red);color:#3a2a4a;white-space:nowrap;vertical-align:middle}
+  background:#fff;background:color-mix(in srgb,var(--tal,#9775fa) 14%,#fff);font:600 var(--tam-1)/1.5 var(--red);color:#3a2a4a;white-space:nowrap;vertical-align:middle}
 .tal-chip .tal-ico{vertical-align:0}
 .tal-leyenda{margin:0 0 12px}
 
@@ -34,8 +34,8 @@
 .tal-opc:hover,.tal-opc:focus-visible{transform:translateY(-2px)}
 .tal-opc>img{flex:none}
 .tal-opc>span{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
-.tal-opc b{font:600 .82rem/1.2 var(--red);color:#333}
-.tal-opc small{font-size:.72rem;color:#666}
+.tal-opc b{font:600 var(--tam-2)/1.2 var(--red);color:#333}
+.tal-opc small{font-size:var(--tam-1);color:#666}
 html.noche .tal-opc b,html.noche .tal-opc small{color:var(--texto)}
 
 /* La ficha de la criatura y las pestañas del Salón de la fama. */

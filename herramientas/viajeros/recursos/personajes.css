@@ -9,10 +9,10 @@
 .pj-escena img{display:block;width:100%;height:auto}
 .pj-saludo{position:relative;display:flex;align-items:flex-end;gap:16px;margin:-84px 0 10px 6px;pointer-events:none}
 .pj-saludo img{flex:none;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 5px 6px #1a123059)}
-.pj .pj-dice{position:relative;margin:0 0 6px;padding:10px 16px;background:#fffdf6;color:#4a2f16;border:2px solid #4a2f16;border-radius:18px;font:600 1.12rem/1.35 var(--red)}
+.pj .pj-dice{position:relative;margin:0 0 6px;padding:10px 16px;background:#fffdf6;color:#4a2f16;border:2px solid #4a2f16;border-radius:18px;font:600 var(--tam-3)/1.35 var(--red)}
 .pj-dice:before{content:"";position:absolute;left:-8px;bottom:18px;width:12px;height:12px;background:inherit;border:solid #4a2f16;border-width:0 0 2px 2px;transform:rotate(45deg)}
 .pj .pj-donde{font-weight:700;color:var(--borde)}
-.pj .pj-historia{margin:4px 0 10px;font-size:1.06rem;line-height:1.6;text-wrap:pretty}
+.pj .pj-historia{margin:4px 0 10px;font-size:var(--tam-3);line-height:1.6;text-wrap:pretty}
 .pj .pj-regalo{display:flex;align-items:center;gap:12px;padding:8px 14px;background:#fff3c9;color:#4a3505;border-radius:12px;font-weight:600}
 .pj-regalo img{flex:none;filter:drop-shadow(0 2px 2px #0004)}
 
@@ -21,11 +21,11 @@
 .pj-album li>button{cursor:pointer}
 .pj-album li>button:hover,.pj-album li>button:focus-visible{background:#fff;border-color:var(--borde);transform:none;filter:none}
 .pj-album img{max-width:96px;height:88px;object-fit:contain}
-.pj-album b{margin-top:6px;font:600 1rem/1.2 var(--red)}
-.pj-album small{font-size:.88rem}
+.pj-album b{margin-top:6px;font:600 var(--tam-2)/1.2 var(--red)}
+.pj-album small{font-size:var(--tam-2)}
 .pj-album .falta>*{background:none;border:2px dashed #0000002e}
 .pj-album .falta img{filter:brightness(0);opacity:.22}
-.pj-album .falta b{font-weight:500;font-size:.92rem}
+.pj-album .falta b{font-weight:500;font-size:var(--tam-2)}
 html.noche .pj-album li>*{background:#ffffff14}
 html.noche .pj-album li>button:hover,html.noche .pj-album li>button:focus-visible{background:#ffffff29}
 html.noche .pj-album .falta>*{background:none;border-color:#ffffff40}
@@ -33,7 +33,7 @@ html.noche .pj-album .falta img{filter:brightness(0) invert(1);opacity:.3}
 @media(max-width:600px){
 .pj-saludo{margin:-46px 0 8px -4px;gap:12px}
 .pj-saludo img{width:auto;max-width:136px;max-height:128px}
-.pj .pj-dice{padding:8px 12px;font-size:1rem}
+.pj .pj-dice{padding:8px 12px;font-size:var(--tam-2)}
 .pj-album ul{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
 .pj-album img{max-width:80px;height:72px}
 }

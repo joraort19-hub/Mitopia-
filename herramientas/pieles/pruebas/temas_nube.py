@@ -65,7 +65,7 @@ async def el_selector(e: Escenario, luna: Dispositivo) -> None:
 
 async def recorrido(e: Escenario) -> None:
     luna, sol, visita = await e.aparato(1366, 900), await e.aparato(1366, 900), await e.aparato(390, 844, celular=True)
-    await e.nube.crea_la_cuenta(luna, 'Luna', 'pelusi', 'Mishi')
+    await e.nube.crea_la_cuenta(luna, 'Luna', 'pipin', 'Mishi')
     await luna.pagina.evaluate(ELIGE, RETIRADO)
     await sol.abre('index.html', 1500)
     await sol.pagina.evaluate(ELIGE, 'retazos')

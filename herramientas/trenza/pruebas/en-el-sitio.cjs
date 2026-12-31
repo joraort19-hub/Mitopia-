@@ -1,5 +1,5 @@
 // Lo que la Trenza pone en las demás páginas: los lugares, los mapas, la ventana de un personaje, la lupa, el Códice, las Diarias y
-// las Misiones. Y de visita, sin cuenta: todo se puede leer y nada se guarda.
+// las Misiones. Y de visita, sin cuenta: se juega igual y se guarda en el dispositivo.
 //
 //   node herramientas/trenza/pruebas/en-el-sitio.cjs [--capturas <carpeta>] [--pantalla computadora|celular]
 const assert = require('node:assert/strict');
@@ -49,7 +49,7 @@ async function cadaDia(navegador, pantalla) {
   return [...sinCabos.errores, ...conUno.errores];
 }
 
-/** De visita: el primer nudo se juega entero y nada queda guardado; los demás piden una cuenta. */
+/** De visita: el primer nudo se juega entero, paga y se queda guardado en el dispositivo; nada pide una cuenta. */
 async function deVisita(navegador, pantalla, { NUDOS }) {
   const { pagina, errores, cierra } = await abrePagina(navegador, 'cuaderno.html?hoja=trenza', { ...PANTALLAS[pantalla], antes: [enElDia(`${HOY}T12:00:00`)] });
   await pagina.waitForSelector('.tz-telar');
@@ -61,9 +61,11 @@ async function deVisita(navegador, pantalla, { NUDOS }) {
   await captura(pagina, `visita-${pantalla}`);
   await pagina.evaluate((id) => { location.hash = id; }, segundo.id);
   await pagina.waitForFunction((titulo) => document.querySelector('.tz-de-un-nudo h2')?.textContent === titulo, segundo.titulo);
-  assert.equal(await pagina.locator('[data-abre]').count(), 0, 'de visita se abre una versión que no se puede guardar');
   await pagina.evaluate(() => { location.hash = 'memorias'; });
-  await pagina.waitForSelector('#tz-vista a[href="entrar.html#form-crear"]');
+  await pagina.waitForSelector('#tz-vista .tz-carta');
+  assert.equal(await pagina.locator('#tz-vista a[href^="entrar.html"]').count(), 0, 'la Trenza pide una cuenta');
+  const guardada = await partida(pagina);
+  assert.deepEqual(Object.keys(guardada.clasico.trenza.nudos), [primero.id]);
   await sinDesborde(pagina, 'de visita');
   await cierra();
   return errores;

@@ -45,8 +45,8 @@ prueba/              las pruebas y navegador.mjs, el navegador de mentira en el 
 
 ## Cómo se cambia
 
-- **Una página nueva:** su `data-pagina` en `src/paginas.js`, con las funciones que la pintan, en orden. Si se puede ver
-  sin cuenta, también en `PAGINAS_SIN_CUENTA` (`src/nucleo/registro.js`).
+- **Una página nueva:** su `data-pagina` en `src/paginas.js`, con las funciones que la pintan, en orden. Se abre sin cuenta;
+  lo que trata con otras personas enseña la tarjeta de «falta tu cuenta» (`MITOPIA_ESTADO`, en `pref.js`).
 - **Una acción nueva:** su renglón en `src/acciones.js`. Una acción que no está ahí no existe, aunque alguien la escriba en
   la dirección. Las que cambian la partida pasan por la puerta de `src/nucleo/direccion.js`.
 - **Un aviso o una tarjeta de error:** `src/nucleo/avisos.js` y `src/nucleo/errores.js`; no se escribe en la página a mano.

@@ -1,7 +1,6 @@
 /* Tu día en cinco: un cuidado, una partida, un hallazgo, un encargo y una sorpresa. Son unos diez minutos y es lo único que
    Mitopía cuenta como pendiente: la campana, la portada y la app leen de aquí. Todo lo demás de cada día sigue en su página y se
    hace por gusto (paginas/diarias.js). */
-import { cuentaId } from '../cuenta/sesion.js';
 import { quedanVueltas } from '../economia/rueda.js';
 import { ajustesDelSitio } from '../economia/surtido.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
@@ -113,4 +112,4 @@ export function lasCincoDeHoy() {
 }
 
 /** Cuántas de las cinco faltan hoy. */
-export const cuantoFaltaHoy = () => (cuentaId ? lasCincoDeHoy().filter(({ hecha }) => !hecha).length : 0);
+export const cuantoFaltaHoy = () => lasCincoDeHoy().filter(({ hecha }) => !hecha).length;

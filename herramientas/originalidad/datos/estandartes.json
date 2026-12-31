@@ -1,8 +1,4 @@
 {
- "aurora":     {"letra": "fira-sans-500", "tinta": [97, 62, 33], "curva": [[1047, 247], [1319, 260], [1590, 246]], "ancho": 556, "alto": [34, 11]},
  "bosque":     {"letra": "lora-600", "tinta": [58, 34, 20], "curva": [[1021, 371], [1319, 371], [1616, 371]], "ancho": 616, "alto": [36, 12]},
- "jengibre":   {"letra": "fira-sans-500", "tinta": [255, 246, 230], "contorno": [118, 62, 28], "lisa": true, "curva": [[1107, 242], [1319, 242], [1533, 242]], "ancho": 452, "alto": [27, 9]},
- "nevada":     {"letra": "fira-sans-500", "tinta": [102, 56, 16], "curva": [[1034, 326], [1320, 308], [1605, 324]], "ancho": 586, "alto": [34, 12]},
- "nochebuena": {"letra": "fira-sans-500", "tinta": [74, 44, 22], "curva": [[1122, 241], [1320, 226], [1518, 240]], "ancho": 406, "alto": [27, 9]},
- "real":       {"letra": "fira-sans-500", "tinta": [98, 56, 14], "curva": [[1034, 332], [1320, 314], [1603, 330]], "ancho": 584, "alto": [33, 11]}
+ "nevada":     {"letra": "fira-sans-500", "tinta": [102, 56, 16], "curva": [[1034, 326], [1320, 308], [1605, 324]], "ancho": 586, "alto": [34, 12]}
 }

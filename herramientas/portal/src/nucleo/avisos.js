@@ -3,9 +3,10 @@ import { preferencias } from '../cuenta/preferencias.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { loQuePiensa } from '../mitpet/fichas.js';
 import { expresion, imagenDe, pintaLosRetratos } from '../mitpet/retrato.js';
-import { busca, escapa, signo } from './dom.js';
+import { busca, escapa, signo, todos } from './dom.js';
 import { consulta, cuerpo, PAGINA } from './pagina.js';
 import { mitpetActivo, partida } from '../partida/partida.js';
+import { esElPrimerDia } from './turnos.js';
 
 export function avisoDeLaPagina(texto, esMalo) {
   const aviso = busca('#aviso');
@@ -24,13 +25,14 @@ export function apuntaElAviso(icono, titulo, texto, regalo, pri, sola) {
     t: titulo,
     x: texto,
     r: regalo || '',
+    pri: pri,
     sola: sola,
   });
 }
 
 /* Tarjetitas de premio, abajo a la derecha (o abajo en el celular). No bloquean nada. */
 export function muestraLosAvisos() {
-  premios(porAvisar.splice(0));
+  premios(porAvisar.splice(0).filter(({ pri }) => pri || !esElPrimerDia()));
 }
 
 export function avisaJunto(icono, titulo, texto, regalo, pri) {
@@ -40,7 +42,7 @@ export function avisaJunto(icono, titulo, texto, regalo, pri) {
 let avisoPendiente = 0;
 
 export function avisaYa(icono, titulo, texto) {
-  avisaJunto(signo(icono), titulo, texto || '');
+  avisaJunto(signo(icono), titulo, texto || '', '', 1);
   clearTimeout(avisoPendiente);
   avisoPendiente = setTimeout(muestraLosAvisos, 60);
 }
@@ -76,11 +78,6 @@ export function tiempoDeLectura(texto) {
 export function rincon() {
   if (rincon.unico) return rincon.unico;
   const texto = 'rincon-avisos';
-  const CELULAR = '(max-width:820px)'; /* el mismo corte que la hoja de estilo */
-  const A_LA_VEZ = {
-    celular: 2,
-    computadora: 3,
-  };
   /* Lo que pide toda la atención: lo que cubre la página entera y un duelo a la mitad. Mientras tanto, los avisos esperan. */
   const VENTANAS = '[aria-modal="true"]:not([hidden]),dialog[open],.manta-mundo,.ts-mesa:not([data-fase="final"])';
   const ALTO_MAXIMO = 0.55; /* parte de la pantalla que puede ocupar la lista */
@@ -173,20 +170,9 @@ export function rincon() {
     return true;
   }
 
-  /* Pasa de la fila a la vista los avisos que quepan. */
+  /* Un aviso a la vez: el que sigue sale cuando se va el que está. */
   function atiende() {
-    if (hayVentana()) return;
-    const maximo = matchMedia(CELULAR).matches ? A_LA_VEZ.celular : A_LA_VEZ.computadora;
-    while (enFila.length && aLaVista.length < maximo) {
-      const uno = enFila.shift();
-      pon(uno);
-      if (esDemasiadoAlta()) {
-        aLaVista.pop();
-        uno.elemento.remove();
-        enFila.unshift(uno);
-        return;
-      }
-    }
+    if (!hayVentana() && enFila.length && !aLaVista.length) pon(enFila.shift());
   }
 
   /* Muestra un aviso. `elemento` es su tarjeta, ya armada. Opciones:
@@ -488,22 +474,16 @@ export function repartePremios(lista, cuantas) {
 
 /* Las tarjetitas de premio. */
 function premios(nuevos) {
-  const EN_EL_CELULAR = 1;
-  const EN_COMPUTADORA = 2;
-  const UNA_TRAS_OTRA = 600;
-  const reparto = repartePremios(
-    porLeer().suma(nuevos),
-    matchMedia('(max-width:820px)').matches ? EN_EL_CELULAR : EN_COMPUTADORA,
-  );
-  function muestra(tarjeta, turno, cuales) {
+  const reparto = repartePremios(porLeer().suma(nuevos), 1);
+  function muestra(tarjeta, cuales) {
     rincon().mensaje(tarjeta, {
-      dura: tiempoDeLectura(tarjeta.textContent) + turno * UNA_TRAS_OTRA,
+      dura: tiempoDeLectura(tarjeta.textContent),
       alLeerse: function () {
         porLeer().leidos(cuales);
       },
     });
   }
-  reparto.completas.forEach((premio, turno) => {
+  reparto.completas.forEach(premio => {
     const tarjeta = document.createElement('div');
     tarjeta.className = 'ra-tarjeta aviso236';
     tarjeta.setAttribute('role', 'status');
@@ -511,7 +491,7 @@ function premios(nuevos) {
     busca('.ra-cierra', tarjeta).addEventListener('click', () => {
       rincon().quita(tarjeta);
     });
-    muestra(tarjeta, turno, [premio]);
+    muestra(tarjeta, [premio]);
   });
   if (!reparto.juntas.length) return;
   const mas = document.createElement('a');
@@ -521,7 +501,22 @@ function premios(nuevos) {
   mas.addEventListener('click', () => {
     porLeer().leidos(reparto.juntas);
   });
-  muestra(mas, reparto.completas.length, reparto.juntas);
+  muestra(mas, reparto.juntas);
+}
+
+/* Cuenta que hay algo y lo abre solo si lo tocas: así nada cubre la página sin que lo pidas. */
+export function avisaYEspera({ dibujo, titulo, texto, boton, alTocar }) {
+  const tarjeta = document.createElement('div');
+  tarjeta.className = 'ra-tarjeta aviso236';
+  tarjeta.setAttribute('role', 'status');
+  tarjeta.innerHTML = `<span class="a236-ic">${dibujo}</span><b>${escapa(titulo)}</b><small>${escapa(texto)}</small><button type="button" class="chico azul">${escapa(boton)}</button><button type="button" class="ra-cierra" aria-label="Cerrar">×</button>`;
+  const [abre, cierra] = todos('button', tarjeta);
+  abre.addEventListener('click', () => {
+    rincon().quita(tarjeta);
+    alTocar();
+  });
+  cierra.addEventListener('click', () => rincon().quita(tarjeta));
+  rincon().mensaje(tarjeta, { dura: tiempoDeLectura(tarjeta.textContent) });
 }
 
 /* El aviso de lo que acabas de hacer (#aviso). Si llegas a la página con él, está arriba, en su lugar. Si llega con la

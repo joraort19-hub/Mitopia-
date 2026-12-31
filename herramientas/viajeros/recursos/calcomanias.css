@@ -5,7 +5,7 @@
 .calcos .calco{width:96px;height:96px;filter:drop-shadow(0 3px 3px #0000004d);animation:calco-pega .32s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes calco-pega{from{transform:scale(1.5) rotate(-12deg);opacity:0}}
 .plz-bur .calcos .calco{width:72px;height:72px}
-.calco-abre{flex:none;display:grid;place-items:center;width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;border:2px solid #b9add9;border-radius:50%;background:#fff;box-shadow:none;color:#4a3a78;font-size:22px}
+.calco-abre{flex:none;display:grid;place-items:center;width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;border:2px solid #b9add9;border-radius:50%;background:#fff;box-shadow:none;color:#4a3a78;font-size:var(--tam-4)}
 .calco-abre:hover,.calco-abre:focus-visible,.calco-abre[aria-expanded="true"]{background:#fff3c9;border-color:#b98a1c;transform:none;filter:none}
 .calco-hoja{margin:8px 0;padding:8px;background:#fffdf6;color:#3b2b1a;border:2px solid #d9c9a5;border-radius:14px}
 .calco-hoja ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:4px;max-height:236px;margin:0;padding:0;overflow-y:auto;overscroll-behavior:contain}
@@ -14,7 +14,7 @@
 .calco-hoja button:hover,.calco-hoja button:focus-visible{background:#ffeec0;transform:none;filter:none}
 .calco-hoja button .calco{width:64px;height:64px;vertical-align:0;transition:transform .15s}
 .calco-hoja button:hover .calco{transform:scale(1.08) rotate(-4deg)}
-.calco-hoja p{margin:6px 6px 2px;font-size:.92rem}
+.calco-hoja p{margin:6px 6px 2px;font-size:var(--tam-2)}
 .calco-hoja p a,html.noche .calco-hoja p a{color:#7a3d00}
 .cartas237 .carta-calco{display:flex;align-items:center;gap:12px;margin:0 0 14px}
 .carta-calco .calco{flex:none;width:72px;height:72px;transform:rotate(-6deg);filter:drop-shadow(0 2px 2px #0000004d)}

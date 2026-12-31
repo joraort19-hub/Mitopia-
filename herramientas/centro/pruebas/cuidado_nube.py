@@ -88,7 +88,7 @@ async def en_celular(jrov: Dispositivo) -> None:
 
 async def recorrido(e: Escenario) -> None:
     luna = await e.aparato(1280, 850)
-    await e.nube.crea_la_cuenta(luna, 'Luna', 'pelusi', 'Mishi')
+    await e.nube.crea_la_cuenta(luna, 'Luna', 'pipin', 'Mishi')
     siembra.vecinos(e)
     siembra.alertas(e, e.id_de('Luna'))
     jrov = await e.entra_jrov()

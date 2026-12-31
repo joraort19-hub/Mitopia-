@@ -5,13 +5,12 @@ jugador ocupaban los primeros 370 px de todas las páginas. El mapa del Centro d
 quedaba fuera de la primera pantalla.
 
 Qué se cambia, solo en pantallas angostas (hasta 820 px):
- 1. Fuera de la portada el estandarte es una franja delgada: la misma ilustración que cada tema ya trae para
-    pantallas anchas. La portada conserva su estandarte grande.
- 2. Los ocho menús, el buscador y la cuenta pasan al botón «Menú» de la barra de abajo, que ahora abre una hoja con
+ 1. Los ocho menús, el buscador y la cuenta pasan al botón «Menú» de la barra de abajo, que ahora abre una hoja con
     las secciones plegadas (``$menuCompleto``, herramientas/portal/src/marco/menus.js).
- 3. La barra de abajo sale también de visita y deja encendida la pestaña de donde estás (``$barraDeAbajo``).
+ 2. La barra de abajo sale también de visita y deja encendida la pestaña de donde estás (``$barraDeAbajo``).
 
-En pantallas anchas no cambia nada: el listón de menús sigue arriba.
+En pantallas anchas no cambia nada: el listón de menús sigue arriba. El estandarte y la barra de quien juega son de
+herramientas/puertas-abiertas (paso ``cabecera``).
 """
 from comun import parches
 from comun.sitio import Sitio
@@ -44,5 +43,4 @@ def cambia_la_hoja(hoja: str) -> str:
 def ejecuta(opciones) -> None:
     sitio = Sitio(opciones.sitio)
     sitio.cambia(sitio.unico('portal.*.css'), cambia_la_hoja)
-    sitio.cambia('pieles.css', lambda hoja: parches.pon_bloque(hoja, BLOQUE, recurso('cabecera.pieles.css')))
     print('cabecera: listo')

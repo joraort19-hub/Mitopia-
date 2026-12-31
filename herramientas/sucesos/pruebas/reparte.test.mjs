@@ -6,6 +6,7 @@ import test from 'node:test';
 import { conElNombre, elige, esperaEnLaPagina, loContado, siguienteVez } from '../recursos/sucesos/reparte.js';
 
 const MAZO = JSON.parse(readFileSync(new URL('../datos/sucesos.json', import.meta.url), 'utf8'));
+const MINUTO = 60000;
 const TODO = { mazo: MAZO, vistos: [], aqui: '', hora: 12, mitpet: 'Bruma', hayRegalos: true, azar: () => 0.5 };
 
 /** Un azar que recorre de 0 a 1, para que salga de todo. */
@@ -76,15 +77,15 @@ test('el nombre del Mitpet va en su lugar', () => {
 test('al abrir una página tarda unos segundos, y nunca sale antes de tiempo', () => {
   for (const azar of [() => 0, () => 0.999]) {
     const espera = esperaEnLaPagina({ ahora: 1000, sigue: 0, azar });
-    assert.ok(espera >= 5000 && espera <= 12000, `${espera}`);
+    assert.ok(espera >= 12000 && espera <= 25000, `${espera}`);
     assert.ok(esperaEnLaPagina({ ahora: 1000, sigue: 61000, azar }) >= 60000);
     const cadaCuanto = siguienteVez({ ahora: 0, azar });
-    assert.ok(cadaCuanto >= 90000 && cadaCuanto <= 240000, `${cadaCuanto}`);
+    assert.ok(cadaCuanto >= 6 * MINUTO && cadaCuanto <= 10 * MINUTO, `${cadaCuanto}`);
   }
 });
 
 test('si el reloj del dispositivo se movió, no se queda esperando horas', () => {
-  assert.ok(esperaEnLaPagina({ ahora: 0, sigue: 9e12, azar: () => 0.5 }) <= 240000);
+  assert.ok(esperaEnLaPagina({ ahora: 0, sigue: 9e12, azar: () => 0.5 }) <= 10 * MINUTO);
 });
 
 test('lo que se cuenta en Mitopía sale con su lugar, su dibujo y hace cuánto', () => {

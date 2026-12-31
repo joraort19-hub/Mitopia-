@@ -36,9 +36,8 @@ export function guardadoDe(partida) {
   return mio;
 }
 
-/** Pone en la partida lo que cambió y la guarda. De visita no hay dónde: lo leído dura mientras la página esté abierta. */
+/** Pone en la partida lo que cambió y la guarda. */
 function apunta(portal, mio) {
-  if (!portal.partida()) return;
   portal.partida().clasico.trenza = mio;
   portal.guarda();
 }
@@ -47,7 +46,6 @@ const NADA = { mitopuntos: 0, avisos: [] };
 
 /** Da los Mitopuntos y la experiencia de esos premios. Devuelve { mitopuntos, avisos }: los avisos son los de subir de nivel. */
 function premia(portal, ...cuales) {
-  if (!portal.partida()) return NADA;
   const suma = (tabla) => cuales.reduce((total, cual) => total + (tabla[cual] || 0), 0), puntos = suma(EXPERIENCIA);
   portal.paga(suma(PREMIO));
   return { mitopuntos: suma(PREMIO), avisos: puntos ? portal.experiencia(puntos) : [] };
@@ -93,7 +91,7 @@ export function aprieta(portal, mio, nudo, nudos) {
   mio.nudos[nudo.id] = portal.hoy();
   const fin = Boolean(nudo.ultimo), tierra = !fin && nudos.every((otro) => otro.tierra !== nudo.tierra || estaApretado(mio, otro));
   const premio = premia(portal, 'nudo', ...(tierra ? ['tierra'] : []), ...(fin ? ['fin'] : []));
-  if (portal.partida()) portal.diario(fin ? 'Amarramos la punta de la Trenza de Mitopía.' : `Apretamos un nudo de la Trenza: «${nudo.titulo}».`);
+  portal.diario(fin ? 'Amarramos la punta de la Trenza de Mitopía.' : `Apretamos un nudo de la Trenza: «${nudo.titulo}».`);
   apunta(portal, mio);
   return { nuevo: true, tierra, fin, ...premio };
 }
@@ -158,7 +156,7 @@ export function losRecogidos(mio, hoy) {
 /** Recoge un cabo de hoy y da su premio. Con los tres se hace un hilito. Devuelve { nuevo, hilito, mitopuntos, avisos }. */
 export function recogeElCabo(portal, mio, cabo) {
   const hoy = portal.hoy(), recogidos = losRecogidos(mio, hoy);
-  if (recogidos[cabo] || !portal.partida()) return { nuevo: false, hilito: false, ...NADA };
+  if (recogidos[cabo]) return { nuevo: false, hilito: false, ...NADA };
   const r = (mio.cabos.d === hoy ? mio.cabos.r : '') + LETRA[cabo], hilito = r.length === CABOS.length;
   mio.cabos = { d: hoy, r, n: mio.cabos.n + 1 };
   if (hilito) mio.hilitos += 1;

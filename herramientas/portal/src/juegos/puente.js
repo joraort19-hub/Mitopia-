@@ -1,7 +1,6 @@
 /* El trato entre las páginas y los juegos 3D: abrirlos, decirles con quién se juega y anotar el resultado. */
 import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
-import { visita } from '../cuenta/visita.js';
+import { invitaAAdoptar, quienJuega } from '../cuenta/visita.js';
 import { medidor } from '../economia/medidor.js';
 import { pintaLaBarra, ponElReloj } from '../marco/barra.js';
 import { catalogoCompleto } from '../marco/buscador.js';
@@ -15,13 +14,11 @@ import { acota, miles, unoDe } from '../nucleo/numeros.js';
 import { consulta, CUAL, cuerpo, DATOS } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { da, RAREZAS } from '../partida/objetos.js';
-import { guardaLaPartida, leeLaPartida, mitpetActivo, partida } from '../partida/partida.js';
+import { guardaLaPartida, leeLaPartida, partida } from '../partida/partida.js';
 import { escalada } from './escalada.js';
 
 export function pintaJuegos() {
-  if (!cuentaId) {
-    visita().salon();
-  }
+  invitaAAdoptar();
   talentos().salon();
   medidor().salon();
 }
@@ -38,10 +35,7 @@ export function pintaJuego() {
   const clave = CUAL;
   if (applet) {
     escalada().pagina(clave);
-    if (!cuentaId) {
-      visita().juego(applet, clave);
-      return;
-    }
+    invitaAAdoptar();
     talentos().juego(clave);
     const elMedidor = medidor();
     function pinta() {
@@ -56,11 +50,7 @@ export function pintaJuego() {
     const jugar = busca('#jugar');
     if (jugar) {
       jugar.addEventListener('click', function abre() {
-        const mitpet = mitpetActivo();
-        if (!mitpet) {
-          avisoDeLaPagina('Necesitas un Mitpet para jugar. Adopta uno en el Refugio.', true);
-          return;
-        }
+        const mitpet = quienJuega();
         const elemento = marcoDelJuego.abre(applet, paginaDelJuego(clave), 'Juego', abre);
         const ahora = performance.now();
         addEventListener('message', evento => {
@@ -143,6 +133,10 @@ export function saludaAlJuego(juego, pet, msg) {
     try {
       juego.postMessage(msg, '*');
     } catch (error) {}
+  }
+  if (pet.muestra) {
+    manda(null);
+    return;
   }
   setTimeout(() => {
     manda(null);

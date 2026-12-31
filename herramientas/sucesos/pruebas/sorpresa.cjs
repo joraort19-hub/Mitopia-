@@ -33,19 +33,26 @@ async function seVeBien(pagina) {
 }
 
 corre({
-  'de visita sale uno solo, completo, y se cierra con su botón': async (navegador, pantalla) => {
-    const { pagina, errores, cierra } = await abre(navegador, 'especies.html', pantalla);
-    await pagina.waitForSelector(SUCESO, { timeout: 15000 });
+  'de visita, el primer día no sale ninguno; después sale uno solo, completo, y se cierra con su botón': async (navegador, pantalla) => {
+    const { pagina, errores, cierra } = await abre(navegador, 'especies.html', pantalla, { conCuenta: false });
+    await pagina.waitForTimeout(3500);
+    assert.equal(await pagina.locator(SUCESO).count(), 0);
+    await pagina.evaluate(() => {
+      const partida = window.MITOPIA_CLASICA.lee('visita');
+      partida.clasico.primerDia = '2026-01-01';
+      window.MITOPIA_CLASICA.escribe('visita', partida);
+    });
+    await pagina.reload();
+    await esperaElSuceso(pagina);
     await seVeBien(pagina);
     assert.equal(await pagina.locator(SUCESO).count(), 1);
-    assert.ok(!await pagina.locator(`${SUCESO} .su-recoge`).count(), 'de visita ofrece un regalo que no se puede guardar');
     await pagina.locator(`${SUCESO} .ra-cierra`).click();
     await pagina.waitForSelector(SUCESO, { state: 'detached' });
     assert.deepEqual(errores, []);
     await cierra();
   },
   'los Mitopuntos se recogen una vez y se ven en la barra': async (navegador, pantalla) => {
-    const { pagina, errores, cierra } = await abre(navegador, 'ayuda.html', pantalla, { mazo: [REGALO], conCuenta: true });
+    const { pagina, errores, cierra } = await abre(navegador, 'ayuda.html', pantalla, { mazo: [REGALO] });
     await esperaElSuceso(pagina);
     await seVeBien(pagina);
     const antes = await monedas(pagina);
@@ -58,7 +65,7 @@ corre({
     await cierra();
   },
   'la comida va a la Mochila': async (navegador, pantalla) => {
-    const { pagina, cierra } = await abre(navegador, 'ayuda.html', pantalla, { mazo: [COMIDA], conCuenta: true });
+    const { pagina, cierra } = await abre(navegador, 'ayuda.html', pantalla, { mazo: [COMIDA] });
     await esperaElSuceso(pagina);
     const antes = (await mochila(pagina)).mango || 0;
     await pagina.locator(`${SUCESO} .su-recoge`).click();
@@ -66,26 +73,27 @@ corre({
     await cierra();
   },
   'su enlace lleva a donde dice, y no se ofrece si ya estás ahí': async (navegador, pantalla) => {
-    const { pagina, cierra } = await abre(navegador, 'ayuda.html', pantalla, { mazo: [CON_ENLACE], conCuenta: true });
+    const { pagina, cierra } = await abre(navegador, 'ayuda.html', pantalla, { mazo: [CON_ENLACE] });
     await esperaElSuceso(pagina);
     await pagina.locator(`${SUCESO} a`).click({ timeout: 15000 });
     await pagina.waitForURL(/jardin\.html/);
     await cierra();
-    const otra = await abre(navegador, 'jardin.html', pantalla, { mazo: [CON_ENLACE], conCuenta: true });
+    const otra = await abre(navegador, 'jardin.html', pantalla, { mazo: [CON_ENLACE] });
     await esperaElSuceso(otra.pagina);
     assert.equal(await otra.pagina.locator(`${SUCESO} a`).count(), 0);
     await otra.cierra();
   },
   'cuenta lo que acaba de pasar en un lugar, con su ilustración': async (navegador, pantalla) => {
     const { pagina, cierra } = await abre(navegador, 'ayuda.html', pantalla, { azar: 0 });
-    await pagina.waitForSelector(`${SUCESO}.su-lugar`, { timeout: 15000 });
+    await esperaElSuceso(pagina);
+    assert.ok(await pagina.locator(`${SUCESO}.su-lugar`).count(), 'no es la noticia de un lugar');
     await seVeBien(pagina);
     assert.match(await pagina.locator(`${SUCESO} .su-cinta`).textContent(), /^(Ahorita|Hace|Ayer)/);
     await cierra();
   },
   'después de uno, la página siguiente no trae otro enseguida': async (navegador, pantalla) => {
     const { pagina, cierra } = await abre(navegador, 'ayuda.html', pantalla);
-    await pagina.waitForSelector(SUCESO, { timeout: 15000 });
+    await esperaElSuceso(pagina);
     await pagina.goto(pagina.url().replace('ayuda', 'mapa'));
     await pagina.waitForTimeout(3500);
     assert.equal(await pagina.locator(SUCESO).count(), 0);
@@ -95,7 +103,7 @@ corre({
     // Con el azar en 0.99 toca primero el último del mazo.
     const { pagina, errores, cierra } = await abre(navegador, 'ayuda.html', pantalla, { mazo: [SUELTO, SIN_DIBUJO], pausa: 1500 });
     const pedido = pagina.waitForRequest(/no-existe/, { timeout: 15000 });
-    await pagina.waitForSelector(SUCESO, { timeout: 15000 });
+    await esperaElSuceso(pagina);
     await pedido;
     assert.match(await pagina.locator(SUCESO).textContent(), /Salió un arcoíris/);
     assert.ok(!errores.some((error) => /decode|EncodingError/i.test(error)), errores.join('\n'));
@@ -112,11 +120,11 @@ corre({
     await pagina.waitForTimeout(4500);
     assert.equal(await pagina.locator(SUCESO).count(), 0);
     await pagina.evaluate(() => document.activeElement.blur());
-    await pagina.waitForSelector(SUCESO, { timeout: 9000 });
+    await esperaElSuceso(pagina);
     await cierra();
   },
   'jugando no salen, y apagados en Ajustes tampoco': async (navegador, pantalla) => {
-    for (const [ruta, opciones] of [['duelo.html', { conCuenta: true }], ['isla.html', { conCuenta: true, gustos: { sucesos: false } }]]) {
+    for (const [ruta, opciones] of [['duelo.html', {}], ['isla.html', { conCuenta: true, gustos: { sucesos: false } }]]) {
       const pedidos = [];
       const { pagina, cierra } = await abre(navegador, ruta, pantalla, { ...opciones, prepara: (contexto) => contexto.on('request', (pedido) => pedidos.push(pedido.url())) });
       await pagina.waitForTimeout(2500);

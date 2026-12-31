@@ -11,7 +11,7 @@ identidad y nueve tierras repartidas en tres hilos. Aquí está lo que no necesi
 | `zonas` | lo que se toca en los mapas, donde quedó cada edificio del Centro y los tres letreros de Pueblo Cempasúchil que se encimaban |
 | `mapas` | los ocho mapas retocados, en todos sus tamaños; el Centro, también de noche |
 | `lema` | «Cuida a un Mitpet y descubre su mundo» (`datos/identidad.json`), igual en todas partes |
-| `estandartes` | el lema en los seis estandartes que traían otro pintado |
+| `estandartes` | el lema en los estandartes que traían otro pintado |
 | `letreros` | los letreros pintados de los veinte interiores más viejos, sin la palabra «Interior»; la Rama que Regala y la Poza de los Tintes estrenan el suyo |
 | `nombres` | la Poza de los Tintes, la Rama que Regala y el Caracolario, en el sitio y en sus fuentes |
 | `hilos` | Raíz, Chispa y Engrane: tres tierras cada uno, y lo que solo hay en cada tierra |

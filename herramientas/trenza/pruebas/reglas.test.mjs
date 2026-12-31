@@ -11,13 +11,13 @@ const { HILOS, PREMIO, EXPERIENCIA } = reglas, HOY = '2027-01-10';
 const [PRIMERO, SEGUNDO] = NUDOS, PUNTA = NUDOS.at(-1), DEMAS = NUDOS.slice(0, -1);
 
 /** Un portal de mentira: tiene esos objetos y apunta lo que le piden. */
-function portalCon(objetos = [], trenza = null, conCuenta = true) {
+function portalCon(objetos = [], trenza = null) {
   const partida = { clasico: trenza ? { trenza } : {} }, hecho = { mitopuntos: 0, experiencia: 0, diario: [], guardados: 0 };
   return {
     hecho,
     objetos,
     dia: HOY,
-    partida: () => (conCuenta ? partida : null),
+    partida: () => partida,
     hoy() { return this.dia; },
     tiene: (id) => objetos.includes(id),
     guarda: () => { hecho.guardados++; },
@@ -128,14 +128,6 @@ test('los tres cabos de un día hacen un hilito, y al otro día hay otros tres',
   assert.deepEqual(reglas.losRecogidos(mio, portal.hoy()), { quien: false, donde: false, cual: false });
   assert.ok(reglas.recogeElCabo(portal, mio, 'quien').nuevo);
   assert.deepEqual([mio.hilitos, mio.cabos.n, mio.cabos.r, portal.hecho.mitopuntos], [1, 4, 'q', 4 * PREMIO.cabo]);
-});
-
-test('de visita se juega y no se guarda ni se paga nada', () => {
-  const portal = portalCon([], null, false), mio = reglas.guardadoDe(null);
-  for (const hilo of HILOS) assert.ok(reglas.abreLaVersion(portal, mio, PRIMERO, hilo).nueva);
-  assert.ok(reglas.aprieta(portal, mio, PRIMERO, NUDOS).nuevo);
-  assert.ok(!reglas.recogeElCabo(portal, mio, 'quien').nuevo);
-  assert.deepEqual([portal.hecho.mitopuntos, portal.hecho.guardados, portal.hecho.diario.length], [0, 0, 0]);
 });
 
 test('los cabos de cualquier día de dos años se pueden contestar, y con una sola respuesta', () => {

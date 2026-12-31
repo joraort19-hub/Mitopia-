@@ -1,6 +1,6 @@
 /* Las cuentas guardadas en este dispositivo: crearlas, entrar, cambiar la contraseña y borrarlas. */
 import { clasico } from './diario.js';
-import { cierraLaCuenta, cuentaId, soyAdmin } from './sesion.js';
+import { cierraLaCuenta, cuentaId, soyAdmin, tieneCuenta } from './sesion.js';
 import { derivaLaClave } from './sha256.js';
 import { almacen } from '../nucleo/almacen.js';
 import { marcaElAviso } from '../nucleo/direccion.js';
@@ -207,7 +207,7 @@ export const CUENTA = {
 export function cierraSiLaBorraron() {
   /* si la cuenta se borró en otra pestaña, ésta deja de guardar y regresa a la portada */
   addEventListener('storage', evento => {
-    if (evento.key === LLAVE_DE_CUENTAS && cuentaId && !soyAdmin && !cuentas()[cuentaId]) {
+    if (evento.key === LLAVE_DE_CUENTAS && tieneCuenta() && !soyAdmin && !cuentas()[cuentaId]) {
       cierraLaCuenta(null);
       location.replace('index.html');
     }

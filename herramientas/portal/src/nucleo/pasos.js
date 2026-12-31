@@ -1,6 +1,5 @@
 /* Los pasos que se dan en todas las páginas después de pintarlas. */
 import { preferencias } from '../cuenta/preferencias.js';
-import { tituloDeNivel } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { ponLoMasRaro, ponLosTrazos } from '../economia/tarjetas.js';
 import { pintaElEncargo } from '../economia/tiendas.js';
@@ -27,14 +26,14 @@ import { heraldoTuyo } from '../portada/portada.js';
 import { sonido } from '../sonido/efectos.js';
 import { enUnRato } from './arranque.js';
 import { companera, muestraLosAvisos } from './avisos.js';
-import { busca, escapa } from './dom.js';
+import { busca } from './dom.js';
 import { consulta, cuerpo, DE_NOCHE, PAGINA, raiz } from './pagina.js';
 import { estacion } from './tiempo.js';
 import { confeti } from './ventanas.js';
 
 export function animaLaPagina() {
   enUnRato().then(() => {
-    ponElContador(cuentaId && partida ? partida.clasico.visitas : 0);
+    ponElContador(partida.clasico.visitas);
   });
   preparaLaSiguiente();
   if (/tema-(mercado|boutique|bazar|pinceles|banco)/.test(cuerpo.className) || PAGINA === 'tienda') {
@@ -48,17 +47,13 @@ export function animaLaPagina() {
   sonido.inicia();
   if (navigator.serviceWorker && navigator.serviceWorker.controller) {
     enUnRato().then(() => {
-      navigator.serviceWorker.controller.postMessage('llena');
+      navigator.serviceWorker.controller.postMessage('ponte-al-dia');
     });
   }
 }
 
 export function ambientaLaPagina() {
   raiz.classList.add(`est-${estacion()}`);
-  const small = busca('#jugador .quien small');
-  if (small && cuentaId && partida) {
-    small.insertAdjacentHTML('afterbegin', `<span class="titulo-j">${escapa(tituloDeNivel())}</span> · `);
-  }
   if (DE_NOCHE) {
     const link = document.querySelector('link[rel=icon]');
     if (link) {

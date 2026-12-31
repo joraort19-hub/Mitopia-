@@ -1,7 +1,6 @@
 /* Los secretos de los interiores: lo que hace falta en todas las páginas y la puerta de la carpeta secretos/ del sitio. */
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { ponLaBarraAlDia } from '../marco/barra.js';
 import { cualMitpet } from '../mitpet/fichas.js';
 import { avisoDeLaPagina } from '../nucleo/avisos.js';
@@ -109,7 +108,7 @@ export function secretos() {
   return {
     empieza: function () {
       const clave = lugar();
-      if (!cuentaId || !partida || (!clave && !OTRAS_PAGINAS[PAGINA])) return;
+      if (!partida || (!clave && !OTRAS_PAGINAS[PAGINA])) return;
       /* El pie donde irá la invitación se aparta desde ahora, para que nada se mueva cuando llegue. */
       if (clave) document.documentElement.classList.add('con-secreto');
       Promise.all([import('./secretos/entrada.js'), pideHoja()])

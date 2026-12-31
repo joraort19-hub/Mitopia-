@@ -122,7 +122,7 @@ async def main() -> None:
         nube = Nube(chrome)
         compu = await nube.dispositivo(1280, 850)
         celular = await nube.dispositivo(390, 844, celular=True)
-        await nube.crea_la_cuenta(compu, 'Luna', 'gato', 'Mishi')
+        await nube.crea_la_cuenta(compu, 'Luna', 'kipo', 'Mishi')
         await compu.abre('mapa.html')
         await nube.entra_con_la_cuenta(celular, 'Luna')
         revisa('la cuenta creada en la compu entra en el celular con su partida',

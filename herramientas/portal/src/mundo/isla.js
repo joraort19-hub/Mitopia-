@@ -1,7 +1,6 @@
 /* El Centro de Mitopía: el Gran Árbol, su fruto, el manantial, la playa, los rincones, los listones de deseo y su mapa de cerca. */
 import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
 import { marcasDeHoy, medallas } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { estampa } from '../nucleo/dibujos.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { azarDe, miles } from '../nucleo/numeros.js';
@@ -288,7 +287,7 @@ export function descuelgaElListon(datos) {
 
 /** El fruto de hoy del Gran Árbol, para «Hoy por aquí» en el Centro, mientras no lo hayas recogido. */
 export function tarjetaDelFruto(mapa) {
-  if (mapa !== 'isla' || !cuentaId || marcasDeHoy('explora')['isla:fruto']) return null;
+  if (mapa !== 'isla' || marcasDeHoy('explora')['isla:fruto']) return null;
   return {
     cual: 'fruto',
     dibujo: icono('com', 'mango', 84),
@@ -304,7 +303,7 @@ export function tarjetaDelCapitan(mapa) {
   if (mapa !== 'isla' || !esFinDeSemana) return null;
   return {
     cual: 'capitan',
-    dibujo: estampa('puestos/coralina', 96),
+    dibujo: estampa('puestos/chicos/coralina', 96),
     titulo: 'El baúl del Capitán Ancla',
     dice: 'Vino de Ciudad Coralina con sus curiosidades. Se queda solo el fin de semana.',
     botones: [
@@ -391,11 +390,9 @@ export function pintaElDiaEnElCentro() {
       verano: 'Verano: el árbol está cargado de frutos',
       otono: 'Otoño: el árbol suelta sus primeras hojas',
     };
-    const marcas = cuentaId ? marcasDeHoy('explora') : {};
-    if (cuentaId) {
-      cumpleDeseos();
-    }
-    islaDyn.innerHTML = `<p class="fila isla-barra"><button type="button" class="btn chico" id="isla-zoom" aria-pressed="false">Acercar</button><a class="btn chico verde-b" href="arbol.html">${signo('arbol')} Entrar al árbol</a><a class="btn chico azul" href="arbol.html?hoja=mirador">${signo('mapa')} Mirador</a><a class="btn chico" href="tiendas.html">${signo('bolsa')} Tiendas</a>${cuentaId ? `<a class="btn chico azul${marcas['pesca:isla'] ? ' hecho' : ''}" href="isla.html?accion=manantial">${signo('gota')} Manantial${marcas['pesca:isla'] ? ' (mañana)' : ''}</a><a class="btn chico${marcas['isla:playa'] ? ' hecho' : ''}" href="isla.html?accion=playa">${signo('estrella')} Playa${marcas['isla:playa'] ? ' (mañana)' : ''}</a>` : ''}</p><p class="isla-susurro"><b>El árbol susurra:</b> «${escapa(susurroDeHoy())}»</p><p class="isla-nota">${escapa(datos[clave])}${cuentaId ? ` · tu rama tiene ${frutosDelArbol()}${frutosDelArbol() === 1 ? ' farolito' : ' farolitos'}` : ''}</p>`;
+    const marcas = marcasDeHoy('explora');
+    cumpleDeseos();
+    islaDyn.innerHTML = `<p class="fila isla-barra"><button type="button" class="btn chico" id="isla-zoom" aria-pressed="false">Acercar</button><a class="btn chico verde-b" href="arbol.html">${signo('arbol')} Entrar al árbol</a><a class="btn chico azul" href="arbol.html?hoja=mirador">${signo('mapa')} Mirador</a><a class="btn chico" href="tiendas.html">${signo('bolsa')} Tiendas</a>${`<a class="btn chico azul${marcas['pesca:isla'] ? ' hecho' : ''}" href="isla.html?accion=manantial">${signo('gota')} Manantial${marcas['pesca:isla'] ? ' (mañana)' : ''}</a><a class="btn chico${marcas['isla:playa'] ? ' hecho' : ''}" href="isla.html?accion=playa">${signo('estrella')} Playa${marcas['isla:playa'] ? ' (mañana)' : ''}</a>`}</p><p class="isla-susurro"><b>El árbol susurra:</b> «${escapa(susurroDeHoy())}»</p><p class="isla-nota">${escapa(datos[clave])}${` · tu rama tiene ${frutosDelArbol()}${frutosDelArbol() === 1 ? ' farolito' : ' farolitos'}`}</p>`;
   }
 }
 
@@ -403,35 +400,31 @@ export function pintaArbol() {
   const arbolDyn = busca('#arbol-dyn');
   if (arbolDyn) {
     const avance = clasico() || {};
-    const marcas = cuentaId ? marcasDeHoy('explora') : {};
-    const cuenta = cuentaId ? frutosDelArbol() : 0;
-    const listones = cuentaId ? avance.listones || [] : [];
+    const marcas = marcasDeHoy('explora');
+    const cuenta = frutosDelArbol();
+    const listones = avance.listones || [];
     let html = '';
-    if (cuentaId) {
-      cumpleDeseos();
-    }
+    cumpleDeseos();
     html += `<div class="caja" id="susurro"><h2>El susurro de hoy</h2><div class="in"><p class="arbol-susurro">«${escapa(susurroDeHoy())}»</p><p class="mini">El corazón del árbol dice algo distinto cada día.</p></div></div>`;
-    if (cuentaId) {
-      html += `<div class="caja" id="rama"><h2>Tu rama</h2><div class="in"><p>Tu rama tiene <b>${cuenta}</b> ${cuenta === 1 ? 'farolito' : 'farolitos'}: uno por cada medalla ganada y por cada deseo cumplido. Cuelgan ahí arriba.</p><p class="arbol-rama">${new Array(Math.min(cuenta, 24) + 1).join('<i class="farolito fijo"></i>')}${cuenta ? '' : '<span class="mini">Aún no hay farolitos. Gana tu primera medalla en el <a href="album.html?hoja=pasaporte">Pasaporte</a>.</span>'}</p><h3>Listones de deseos</h3>${
-        listones.length
-          ? `<ul class="arbol-listones">${listones
-              .map((liston, indice) => {
-                const deseo = deseoPorClave(liston.k);
-                if (deseo) {
-                  return `<li class="${liston.ok ? 'ok' : ''}"><i class="liston l${indice % 6}${liston.ok ? ' ok' : ''} fijo"></i> ${escapa(deseo[1])}${liston.ok ? ` <b>· cumplido el ${escapa(liston.ok)}</b>` : ` <a class="btn chico gris" href="arbol.html?accion=liston_quita&k=${liston.k}">Descolgar</a>`}</li>`;
-                } else {
-                  return '';
-                }
-              })
-              .join('')}</ul>`
-          : '<p class="mini">Cuelga una meta tuya. Cuando la cumplas, el árbol la marca y te da 3,000 Mitopuntos.</p>'
-      }<form action="arbol.html" method="get" class="fila"><input type="hidden" name="accion" value="liston"><label for="ls-k">Nuevo deseo:</label> <select id="ls-k" name="k">${DESEOS_DEL_ARBOL.filter(
-        deseo => !listones.some(liston => liston.k === deseo[0]),
-      )
-        .map(deseo => `<option value="${deseo[0]}">${escapa(deseo[1])}</option>`)
-        .join('')}</select> <button class="btn chico" type="submit">Colgar listón</button></form></div></div>`;
-      html += `<div class="caja"><h2>El fruto de hoy</h2><div class="in"><p>${marcas['isla:fruto'] ? 'Hoy ya recogiste tu fruto. Mañana madura otro.' : 'Hay un fruto maduro en la copa. <a class="btn chico verde-b" href="arbol.html?accion=fruto">Sacudir la rama</a>'} Llevas ${avance.frutos | 0} frutos.</p></div></div>`;
-    }
+    html += `<div class="caja" id="rama"><h2>Tu rama</h2><div class="in"><p>Tu rama tiene <b>${cuenta}</b> ${cuenta === 1 ? 'farolito' : 'farolitos'}: uno por cada medalla ganada y por cada deseo cumplido. Cuelgan ahí arriba.</p><p class="arbol-rama">${new Array(Math.min(cuenta, 24) + 1).join('<i class="farolito fijo"></i>')}${cuenta ? '' : '<span class="mini">Aún no hay farolitos. Gana tu primera medalla en el <a href="album.html?hoja=pasaporte">Pasaporte</a>.</span>'}</p><h3>Listones de deseos</h3>${
+      listones.length
+        ? `<ul class="arbol-listones">${listones
+            .map((liston, indice) => {
+              const deseo = deseoPorClave(liston.k);
+              if (deseo) {
+                return `<li class="${liston.ok ? 'ok' : ''}"><i class="liston l${indice % 6}${liston.ok ? ' ok' : ''} fijo"></i> ${escapa(deseo[1])}${liston.ok ? ` <b>· cumplido el ${escapa(liston.ok)}</b>` : ` <a class="btn chico gris" href="arbol.html?accion=liston_quita&k=${liston.k}">Descolgar</a>`}</li>`;
+              } else {
+                return '';
+              }
+            })
+            .join('')}</ul>`
+        : '<p class="mini">Cuelga una meta tuya. Cuando la cumplas, el árbol la marca y te da 3,000 Mitopuntos.</p>'
+    }<form action="arbol.html" method="get" class="fila"><input type="hidden" name="accion" value="liston"><label for="ls-k">Nuevo deseo:</label> <select id="ls-k" name="k">${DESEOS_DEL_ARBOL.filter(
+      deseo => !listones.some(liston => liston.k === deseo[0]),
+    )
+      .map(deseo => `<option value="${deseo[0]}">${escapa(deseo[1])}</option>`)
+      .join('')}</select> <button class="btn chico" type="submit">Colgar listón</button></form></div></div>`;
+    html += `<div class="caja"><h2>El fruto de hoy</h2><div class="in"><p>${marcas['isla:fruto'] ? 'Hoy ya recogiste tu fruto. Mañana madura otro.' : 'Hay un fruto maduro en la copa. <a class="btn chico verde-b" href="arbol.html?accion=fruto">Sacudir la rama</a>'} Llevas ${avance.frutos | 0} frutos.</p></div></div>`;
     html += `<p class="fila"><a class="btn" href="diarias.html?hoja=regalo">${signo('regalo')} Regalo diario</a><a class="btn azul" href="arbol.html?hoja=mirador">${signo('mapa')} Subir al mirador</a><a class="btn gris" href="isla.html">Salir al Centro de Mitopía</a></p>`;
     arbolDyn.innerHTML = html;
   }

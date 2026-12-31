@@ -22,7 +22,8 @@ Varias páginas viven juntas en un archivo, cada una en su hoja: `comedor.html` 
 - `MITOPIA_HOJA` (primer bloque de `pref.js`) dice en qué página estás. Nadie más lee la dirección para saberlo: `MITOPIA_HOJA.es(otra)`
   compara y `MITOPIA_HOJA.con('accion=x')` arma un enlace a la misma.
 - `hojas.js` pone el contenido antes de que nada se pinte; las demás hojas no bajan ni sus imágenes.
-- `data-cuando="adviento"` en un enlace: solo se ve en esa temporada. `data-social="clubes"`: solo si esa parte está encendida.
+- `data-cuando="adviento"` en un enlace: solo se ve en esa temporada. `data-cuando="cuenta"`, en el menú: no sale de visita.
+  `data-social="clubes"`: solo si esa parte está encendida.
 - **Las direcciones de antes se siguen abriendo** (`direcciones.js`): las contesta `sw.js` sin preguntar a la red y, si no está, `404.html`. Por
   ese camino pasa lo que dice qué se quiere ver, nunca una acción.
 

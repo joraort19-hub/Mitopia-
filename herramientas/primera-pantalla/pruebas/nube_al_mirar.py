@@ -93,7 +93,7 @@ async def main() -> None:
         chrome = await playwright.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'))
         nube = Nube(chrome)
         celular = await nube.dispositivo(390, 844, celular=True)
-        await nube.crea_la_cuenta(celular, 'Luna', 'gato', 'Mishi')
+        await nube.crea_la_cuenta(celular, 'Luna', 'kipo', 'Mishi')
         for pagina in ('index.html', 'mochila.html'):          # el primer día deja sus misiones y su primer festejo
             await celular.abre(pagina, LA_NUBE_TERMINA_MS)
 

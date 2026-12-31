@@ -1,10 +1,9 @@
 /* Cómo se ven los objetos en las tiendas: su tarjeta, su rareza y cuántos quedan. */
 import { atiendeLasLupas, ponLasLupas } from './lupa.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { piezasEnVenta, surtido } from './surtido.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
-import { DATOS, enEstaPagina, estaPagina, nombreDeRango } from '../nucleo/pagina.js';
+import { DATOS, enEstaPagina, nombreDeRango } from '../nucleo/pagina.js';
 import { enHorasYMinutos, faltaParaElTurno } from '../nucleo/tiempo.js';
 import { ventana } from '../nucleo/ventanas.js';
 import { icono, nivelPorNombre, pieza } from '../partida/objetos.js';
@@ -81,24 +80,6 @@ function atiendeLosClicsDeLasTarjetas() {
 }
 
 function pideConfirmarLaCompra(tarjeta, tipo, id, precio) {
-  if (!cuentaId) {
-    ventana({
-      titulo: 'Necesitas una cuenta',
-      texto: 'Entra o crea tu cuenta para comprar.',
-      botones: [
-        {
-          txt: 'Cancelar',
-          cls: '',
-        },
-        {
-          txt: 'Entrar',
-          cls: 'verde-b',
-          href: `entrar.html?volver=${encodeURIComponent(surtido.regreso() ? enEstaPagina(surtido.regreso()) : estaPagina())}`,
-        },
-      ],
-    });
-    return;
-  }
   if (tarjeta.classList.contains('agotado')) {
     ventana({
       titulo: '¡Lo sentimos!',
@@ -157,7 +138,7 @@ function preparaLaTarjeta(elemento) {
   if (numero <= 0) {
     elemento.classList.add('agotado');
   }
-  if (cuentaId && tipo === 'acc' && partida.owned.indexOf(id) >= 0) {
+  if (tipo === 'acc' && partida.owned.indexOf(id) >= 0) {
     elemento.insertAdjacentHTML('afterbegin', '<span class="sello">Tuyo</span>');
     elemento.classList.remove('comprable');
     elemento.removeAttribute('role');

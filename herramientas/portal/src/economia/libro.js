@@ -1,7 +1,6 @@
 /* Las palancas que JROV mueve en el Centro de mando, el premio doble y el libro del día.
    Las palancas y el doble llegan en MITOPIA_MUNDO (pref.js), que no los cree para siempre: sin noticias del servidor, o si
    lo guardado no tiene la forma esperada, vale el número de fábrica que dé quien pregunta. */
-import { cuentaId } from '../cuenta/sesion.js';
 import { medidor } from './medidor.js';
 import { busca } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
@@ -64,7 +63,6 @@ export function atiendeAlMundo() {
   /* Si JROV mueve algo o empieza un día de premio doble con la página abierta: el banco se corrige, el medidor de los juegos se
      vuelve a pintar y el juego que esté corriendo se entera. La rueda se escucha sola. */
   addEventListener('mitopia-mundo', () => {
-    if (!cuentaId) return;
     const delBanco = busca('#interes-del-banco');
     if (delBanco) {
       delBanco.textContent = interesDeHoy();

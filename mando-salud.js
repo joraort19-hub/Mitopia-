@@ -1,5 +1,5 @@
-/* Centro de mando · pestaña «Salud»: el semáforo del sitio, los avisos al celular (mando-celular.js), el embudo de
-   quienes llegan y qué se usa de verdad: juegos, tierras, tiendas y páginas.
+/* Centro de mando · pestaña «Salud»: el semáforo del sitio, la prueba con personas (mando-prueba.js), el
+   embudo de quienes llegan, qué se usa de verdad (juegos, tierras, tiendas y páginas) y los avisos al celular (mando-celular.js).
    Los conteos son anónimos (conteos.js): suman visitas por día, sin saber de quién. mando-nube.js le da sus piezas en `u`
    (ver mando-mundo.js). Fuente: herramientas/centro/recursos/mando-salud.js */
 (function () {
@@ -8,7 +8,7 @@
 
   function carga(u, panel) {
     panel.innerHTML = "";
-    [semaforo, window.MITOPIA_EN_TU_CELULAR, embudo, uso].forEach(function (seccion) { panel.appendChild(seccion(u)); });
+    [semaforo, window.MITOPIA_LA_PRUEBA, embudo, uso, window.MITOPIA_EN_TU_CELULAR].forEach(function (seccion) { panel.appendChild(seccion(u)); });
   }
   function selector(u, opciones, puesto, alCambiar) {
     return u.h("select", { "aria-label": "De cuándo", onchange: function () { alCambiar(+this.value); } }, opciones.map(function (x) { return u.h("option", { value: x[0], text: x[1], selected: x[0] === puesto }); }));
@@ -67,15 +67,16 @@
   /* Dos recorridos: los primeros días y la primera hora (la mudanza). `quedan`: entre qué pasos se busca dónde se van más;
      regresar no se compara, porque quien llegó hoy todavía no ha podido. */
   var RECORRIDOS = [
-    { titulo: "Los primeros días", pasos: ["llega", "cuenta", "adopta", "juega", "regresa", "semana"], quedan: 4 },
-    { titulo: "La primera hora: la mudanza", pasos: ["cuenta", "mudanza1", "mudanza2", "mudanza3", "mudanza4", "mudanza5", "mudanza6"], quedan: 7 }];
+    { titulo: "Los primeros días", pasos: ["llega", "adopta", "juega", "cuenta", "regresa", "semana"], quedan: 4 },
+    { titulo: "La primera hora: la mudanza", pasos: ["llega", "mudanza1", "mudanza2", "mudanza3", "mudanza4", "mudanza5", "mudanza6"], quedan: 7 }];
+  function dentroDeUnaFrase(paso) { return paso.charAt(0).toLowerCase() + paso.slice(1); }
   function parte(n, de) { return Math.round(n / de * 100) + " %"; }
   function recorrido(u, r, n) {
     var h = u.h, primero = n[r.pasos[0]] || 0, caida = null, dentro = [h("h4", { text: r.titulo })];          /* caida: [el paso donde más se quedan, cuántos] */
     if (!primero) return dentro.concat(h("p", { class: "nota", text: "Todavía nadie ha dado el primer paso en esos días." }));
     r.pasos.slice(1, r.quedan).forEach(function (paso, i) { var seVan = n[r.pasos[i]] - (n[paso] || 0); if (seVan > 0 && (!caida || seVan > caida[1])) caida = [i, seVan]; });
     dentro.push(u.barras(r.pasos.map(function (paso) { return [PASOS[paso], n[paso] || 0, u.num(n[paso] || 0) + " · " + parte(n[paso] || 0, primero)]; })));
-    if (caida) dentro.push(h("p", null, ["Donde más se quedan: entre «", h("b", { text: PASOS[r.pasos[caida[0]]].toLowerCase() }), "» y «", h("b", { text: PASOS[r.pasos[caida[0] + 1]].toLowerCase() }), "» (" + u.num(caida[1]) + " de " + u.num(n[r.pasos[caida[0]]]) + ")."]));
+    if (caida) dentro.push(h("p", null, ["Donde más se quedan: entre «", h("b", { text: dentroDeUnaFrase(PASOS[r.pasos[caida[0]]]) }), "» y «", h("b", { text: dentroDeUnaFrase(PASOS[r.pasos[caida[0] + 1]]) }), "» (" + u.num(caida[1]) + " de " + u.num(n[r.pasos[caida[0]]]) + ")."]));
     return dentro;
   }
   function embudo(u) {

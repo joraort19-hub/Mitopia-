@@ -1,0 +1,29 @@
+/* Con quién puedes vivir: las dos listas del Refugio y la barra que dice cuánto falta para que un Mitpet sea tu amigo.
+   Fuente: herramientas/puertas-abiertas/recursos/refugio.css */
+.refugio>h2{margin:18px 0 2px;font:700 var(--tam-4)/1.2 var(--red);color:var(--titulo);text-align:center}
+.refugio .tarjetas{margin-top:12px}
+.refugio .marco-obj{aspect-ratio:1;content-visibility:auto}      /* el dibujo de un Mitpet se baja cuando su tarjeta está por verse */
+.refugio .elegida{outline:4px solid var(--acento);outline-offset:-1px}
+#te-esperan .cuna .bb{width:min(100%,150px)}
+/* Los nueve de quien empieza caben en cinco y cuatro, o en tres por renglón en el celular. */
+#te-esperan .tarjetas{--fila:5;--aire:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--aire)}
+#te-esperan .tarjeta{flex:0 1 calc((100% - (var(--fila) - 1)*var(--aire))/var(--fila))}
+#te-esperan .am-barra,#te-esperan .am-barra+small{display:none}
+.am-barra{display:block;width:100%;max-width:150px;height:10px;margin:4px auto 0;border-radius:6px;background:#00000018;box-shadow:inset 0 1px 2px #0002;overflow:hidden}
+.am-barra i{display:block;height:100%;min-width:0;border-radius:6px;background:linear-gradient(#7fd66a,#3f9d3a)}
+html.noche .am-barra{background:#ffffff24}
+.mpv-amistad{display:block;margin-bottom:10px}
+.mpv-amistad .am-barra{display:inline-block;width:110px;margin:0 6px;vertical-align:middle}
+.adopcion{scroll-margin:80px}
+.adopcion .in{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;align-items:center}
+.adopcion img{object-fit:contain}
+.adopcion .campos{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end}
+.adopcion label{display:grid;gap:5px;font:600 var(--tam-2)/1.3 var(--red)}
+.adopcion label input{width:230px;max-width:100%}
+.adopcion .campos button{flex:0 0 auto}
+@media (max-width:700px){
+ #te-esperan .tarjetas{--fila:3;--aire:8px}
+ .adopcion .in{grid-template-columns:1fr;justify-items:center}
+ .adopcion img{width:150px;height:150px}
+ .adopcion .campos,.adopcion label,.adopcion label input,.adopcion .campos button{width:100%}
+}

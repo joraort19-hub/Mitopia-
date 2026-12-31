@@ -13,7 +13,7 @@ export async function pintaLaPagina(portal, zona) {
   const { escapa, numero } = portal;
   let cual = '';
 
-  /** Lo que comparten las vistas. De visita, `mio` dura mientras la página esté abierta. */
+  /** Lo que comparten las vistas. */
   const comun = { portal, mio: guardadoDe(portal.partida()), alCambiar: pintaLaCabeza };
 
   zona.innerHTML = `
@@ -29,7 +29,7 @@ export async function pintaLaPagina(portal, zona) {
       <div class="tz-avance"><div class="tz-barra" role="img" aria-label="${van} de ${NUDOS.length} nudos apretados"><i style="width:${(van / NUDOS.length) * 100}%"></i></div>
       <p><b>${numero(van)}</b> de ${NUDOS.length} nudos apretados${mio.hilitos ? ` · tienes <b>${mio.hilitos}</b> ${mio.hilitos === 1 ? 'hilito' : 'hilitos'}` : ''}</p></div>
       ${sigue ? `<a class="btn verde-b tz-sigue" href="#${sigue.id}">${van ? 'Seguir con' : 'Empezar por'} «${escapa(sigue.titulo)}»</a>` : '<p class="tz-completa">La trenza está entera. La sostienes tú.</p>'}`;
-    const faltan = portal.partida() ? { hoy: Object.values(losRecogidos(mio, portal.hoy())).filter((ya) => !ya).length, memorias: porContar(portal, mio, NUDOS).length } : {};
+    const faltan = { hoy: Object.values(losRecogidos(mio, portal.hoy())).filter((ya) => !ya).length, memorias: porContar(portal, mio, NUDOS).length };
     pestanas.innerHTML = Object.entries(PESTANAS).map(([clave, [nombre]]) =>
       `<a href="#${clave}"${clave === cual ? ' aria-current="page"' : ''}>${nombre}${faltan[clave] ? ` <b class="tz-faltan" aria-label="${faltan[clave]} por hacer">${numero(faltan[clave])}</b>` : ''}</a>`).join('');
   }

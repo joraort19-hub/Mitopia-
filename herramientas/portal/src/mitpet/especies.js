@@ -1,5 +1,5 @@
 /* La Enciclopedia de Mitpets: filtros, fichas y las especies que ya viste. */
-import { cuentaId } from '../cuenta/sesion.js';
+import { botonDeAmistad } from './amistades.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { cuerpo, DATOS, PAGINA } from '../nucleo/pagina.js';
 import { constelacion } from '../paginas/cielo.js';
@@ -51,20 +51,18 @@ export function especiesConocidas() {
 }
 
 export function anotaLaEspecieVista() {
-  if (cuentaId) {
-    function pinta() {
-      const parte = location.hash.slice(1);
-      if (DATOS.esp[parte]) {
-        const conocidas = especiesConocidas();
-        if (!conocidas[parte]) {
-          conocidas[parte] = 1;
-          guardaEnUnRato();
-        }
+  function pinta() {
+    const parte = location.hash.slice(1);
+    if (DATOS.esp[parte]) {
+      const conocidas = especiesConocidas();
+      if (!conocidas[parte]) {
+        conocidas[parte] = 1;
+        guardaEnUnRato();
       }
     }
-    pinta();
-    addEventListener('hashchange', pinta);
   }
+  pinta();
+  addEventListener('hashchange', pinta);
 }
 
 /* ---------- Enciclopedia de Mitpets ---------- */
@@ -78,8 +76,7 @@ export function enciclopedia() {
   const cnt = busca('.mp245-cuenta', raiz);
   let fil = '';
   let html = '';
-  raiz.classList.toggle('con-cuenta', !!cuentaId);
-  const conoce = cuentaId ? especiesConocidas() : {};
+  const conoce = especiesConocidas();
   cards.forEach(elemento => {
     if (conoce[elemento.id]) {
       elemento.classList.add('conocida');
@@ -89,9 +86,7 @@ export function enciclopedia() {
   const con = cards.filter(cada => conoce[cada.id]).length;
   const mp245Conoces = busca('.mp245-conoces', raiz);
   if (mp245Conoces) {
-    mp245Conoces.innerHTML = cuentaId
-      ? `Conoces <b>${con}</b> de ${tot} Mitpets`
-      : 'Entra para llevar la cuenta de los Mitpets que conoces';
+    mp245Conoces.innerHTML = `Conoces <b>${con}</b> de ${tot} Mitpets`;
   }
   function norm(texto) {
     return String(texto || '')
@@ -142,8 +137,7 @@ export function enciclopedia() {
     const marcas = elemento.dataset;
     const especie = DATOS.esp[id];
     const pin = (marcas.pint || '').split(',').filter(parte => parte && DATOS.pin[parte]);
-    const si = !!conoce[id];
-    if (cuentaId && !conoce[id]) {
+    if (!conoce[id]) {
       conoce[id] = 1;
       especiesConocidas()[id] = 1;
       guardaEnUnRato();
@@ -154,7 +148,7 @@ export function enciclopedia() {
       .map(texto => `<i style="background:${escapa(texto)}" title="${escapa(texto)}"></i>`)
       .join(
         '',
-      )}</div>${typeof constelacion === 'function' ? `<div class="mpv-const"><span>Su constelación${si || cuentaId ? '' : ' (entra para encenderla)'}</span>${constelacion(id, !!conoce[id])}</div>` : ''}${pin.length ? `<div class="mpv-pint"><span>Con pinceles de JROV</span><div>${pin.map(clave => `<figure><img src="img/especies/pintados/${id}-${clave}.webp" alt="${escapa(especie[0])} con ${escapa(DATOS.pin[clave][0])}" loading="lazy" width="96" height="96"><figcaption>${escapa(DATOS.pin[clave][0])}</figcaption></figure>`).join('')}</div></div>` : ''}<p class="mpv-bots"><a class="btn verde-b" href="adoptar.html?especie=${id}#adoptar-form"><i class="ic ic-huella" aria-hidden="true"></i> Adoptar ${escapa(especie[0])}</a></p></div>`;
+      )}</div>${typeof constelacion === 'function' ? `<div class="mpv-const"><span>Su constelación</span>${constelacion(id, !!conoce[id])}</div>` : ''}${pin.length ? `<div class="mpv-pint"><span>Con pinceles de JROV</span><div>${pin.map(clave => `<figure><img src="img/especies/pintados/${id}-${clave}.webp" alt="${escapa(especie[0])} con ${escapa(DATOS.pin[clave][0])}" loading="lazy" width="96" height="96"><figcaption>${escapa(DATOS.pin[clave][0])}</figcaption></figure>`).join('')}</div></div>` : ''}<p class="mpv-bots">${botonDeAmistad(id)}</p></div>`;
     if (!dlg) {
       dlg = document.createElement('div');
       dlg.className = 'mpv245';

@@ -46,35 +46,26 @@ export function valorDe(clave) {
 /* El dibujo grande de un objeto de colección. */
 const archivoDe = id => `img/objetos/arte/${id}.webp`;
 
-/* Un objeto en chico: su casilla en la hoja de dibujos o, si JROV aprobó uno nuevo, ese. */
+/* Un objeto en chico: su icono o, si JROV aprobó un dibujo nuevo, ese. */
 export function icono(tipo, id, ancho = 48) {
-  return casilla(tipo, id, veces => `${veces * ancho}px`);
+  return casilla(tipo, id, `${ancho}px`);
 }
 
-/* La casilla de un objeto, al tamaño que diga ``por``: recibe cuántas casillas y contesta la medida para la hoja de estilos. */
-function casilla(tipo, id, por) {
-  const hoja = DATOS.hojas && DATOS.hojas[tipo];
+/* El icono de un objeto, del tamaño que diga ``medida`` en la hoja de estilos. Cada uno es un archivo: la página baja solo los que enseña. */
+function casilla(tipo, id, medida) {
   const objeto = (tipo === 'acc' ? DATOS.acc || {} : DATOS[tipo] || {})[id];
-  const medida = `width:${por(1)};height:${por(1)}`;
-  if (!hoja || !objeto) {
-    return `<span class="ico" style="${medida}"></span>`;
+  const tamano = `width:${medida};height:${medida}`;
+  if (!objeto) {
+    return `<span class="ico" style="${tamano}"></span>`;
   }
-  const caja = `<span class="ico" role="img" aria-label="${escapa(objeto[0])}" data-de="${tipo}:${escapa(id)}" style="${medida};`;
   const nuevo = tipo === 'acc' && dibujoNuevo(archivoDe(id));
-  if (nuevo) {
-    return `${caja}background:url(${nuevo}) center/contain no-repeat"></span>`;
-  }
-  const cuantos = objeto.length;
-  const suHoja = objeto[cuantos - 3];
-  const columna = objeto[cuantos - 2];
-  const fila = objeto[cuantos - 1];
-  return `${caja}background-image:url(img/objetos/${hoja.pre}-${suHoja}.webp);background-size:${por(hoja.cols)} auto;background-position:${por(-columna)} ${por(-fila)}"></span>`;
+  return `<span class="ico" role="img" aria-label="${escapa(objeto[0])}" data-de="${tipo}:${escapa(id)}" style="${tamano};background:url(${nuevo || `img/objetos/chicos/${tipo}-${id}.webp`}) center/contain no-repeat"></span>`;
 }
 
 /* Un objeto sin marco, con la luz de su rareza detrás: así se ve en las tarjetas. Mide lo que diga --lado en la hoja de estilos,
    de modo que cada pantalla y cada densidad lo acomoda sin volver a pintarlo. */
 export function pieza(tipo, id) {
-  return conSuLuz(tipo, id, casilla(tipo, id, porLado));
+  return conSuLuz(tipo, id, casilla(tipo, id, SU_LADO));
 }
 
 /* El mismo objeto para las ventanas: si tiene dibujo propio, ese, que es el que aguanta verse en grande. */
@@ -87,7 +78,7 @@ export function piezaDe(cosa) {
   return pieza(objeto.t, objeto.id);
 }
 
-const porLado = veces => `calc(var(--lado)*${veces})`;
+const SU_LADO = 'var(--lado)';
 
 function conSuLuz(tipo, id, dibujo) {
   return piezaCon(dibujo, nivelDeRareza(tipo, id));
@@ -103,7 +94,7 @@ export function piezaCon(dibujo, rareza = 0) {
 export function dibujoDeCerca(id, lado) {
   const nuevo = dibujoNuevo(archivoDe(id));
   if (!CON_DIBUJO_PROPIO[id] && !nuevo) {
-    return casilla('acc', id, lado ? veces => `${veces * lado}px` : porLado);
+    return casilla('acc', id, lado ? `${lado}px` : SU_LADO);
   }
   /* la luz se pintó con la silueta del dibujo de antes: con uno nuevo no coincide */
   const [izquierda, arriba, ancho, alto] = (!nuevo && RESPLANDORES[id]) || [];

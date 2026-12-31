@@ -97,7 +97,7 @@ async def llega_al_tablero(e: Escenario, luna: Dispositivo, juegos: int, ruedas:
 
 async def recorrido(e: Escenario) -> None:
     luna = await e.aparato(1280, 850)
-    await e.nube.crea_la_cuenta(luna, 'Luna', 'pelusi', 'Mishi')
+    await e.nube.crea_la_cuenta(luna, 'Luna', 'pipin', 'Mishi')
     e.nombra_a_jrov()
     e.manda('adm_ajustar', p_clave='palancas', p_valor=PALANCAS)
     await el_banco(e, luna)

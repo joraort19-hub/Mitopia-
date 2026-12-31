@@ -20,10 +20,10 @@
 .lupa-vidrio:after{content:"";position:absolute;inset:0;border-radius:50%;border:7px solid #e8b04b;box-shadow:0 0 0 2px #3b2416,inset 0 0 0 2px #3b2416,inset 5px 6px 9px #fff6,0 7px 12px #0004}
 .lupa-dentro{position:absolute;left:0;top:0;transform-origin:0 0}
 .lupa-lente{position:absolute;inset:0;border-radius:50%;overflow:hidden}
-.lupa-ir{flex:none;width:40px;height:44px;padding:0 0 4px;border-radius:12px;font:700 1.7rem/1 var(--red)}
-.lupa-ficha h3{margin:0 0 4px;font:600 1.02rem var(--red);color:var(--borde)}
-.lupa-historia{min-height:3em;margin:0 0 12px;font:1.02rem/1.5 var(--comic)}
-.lupa-ficha dl{margin:0;display:grid;gap:0;font-size:.93rem}
+.lupa-ir{flex:none;width:40px;height:44px;padding:0 0 4px;border-radius:12px;font:700 var(--tam-4)/1 var(--red)}
+.lupa-ficha h3{margin:0 0 4px;font:600 var(--tam-2) var(--red);color:var(--borde)}
+.lupa-historia{min-height:3em;margin:0 0 12px;font:var(--tam-2)/1.5 var(--sans)}
+.lupa-ficha dl{margin:0;display:grid;gap:0;font-size:var(--tam-2)}
 .lupa-ficha dl>div{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--borde2)}
 .lupa-ficha dt{font-weight:700;opacity:.75}
 .lupa-ficha dd{margin:0;overflow-wrap:anywhere}

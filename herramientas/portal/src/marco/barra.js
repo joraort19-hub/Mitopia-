@@ -2,9 +2,9 @@
 import { emblemaDe } from '../cuenta/cuentas.js';
 import { avatarElegido, dibujoDeAvatar } from '../cuenta/avatares.js';
 import { conMarco } from '../cuenta/marcos.js';
-import { experienciaQuePide } from '../cuenta/progreso.js';
+import { experienciaQuePide, tituloDeNivel } from '../cuenta/progreso.js';
 import { cuantoFaltaHoy } from '../mundo/tu-dia.js';
-import { cuentaId, nombreDeCuenta, soyAdmin } from '../cuenta/sesion.js';
+import { cuentaId, nombreDeCuenta, soyAdmin, tieneCuenta } from '../cuenta/sesion.js';
 import { NECESIDADES } from '../mitpet/fichas.js';
 import { imagenDe } from '../mitpet/retrato.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
@@ -21,74 +21,45 @@ export function cambiaElSonido(datos) {
 
 export function pintaLaBarra() {
   const jugador = busca('#jugador');
-  if (!jugador) {
-    return;
-  }
-  jugador.classList.toggle('visita', !cuentaId);
-  jugador.innerHTML = cuentaId ? barraConCuenta() : barraDeVisita();
-  const supCuenta = cuentaId && busca('#sup-cuenta');
-  if (supCuenta) {
-    supCuenta.textContent = nombreDeCuenta;
+  if (jugador) {
+    jugador.classList.toggle('visita', !tieneCuenta());
+    jugador.innerHTML = laBarra();
   }
 }
 
 /* Vuelve a pintar la barra a media página, después de pagar o de cobrar. `pintaLaBarra` la hace desde cero y cuenta con que
-   la página se recargue: aquí se le devuelven el retrato, el reloj que ya andaba y el título del jugador, y se corrige la
-   barra de hasta arriba, que se pinta una sola vez. */
+   la página se recargue: aquí se le devuelven el retrato y el reloj que ya andaba. */
 export function ponLaBarraAlDia() {
   const jugador = busca('#jugador');
-  const titulo = busca('.titulo-j', jugador);
-  const arriba = busca('.enlaces a[href="banco.html"] b');
   const seQuedan = ['.avatar', '#reloj'].map(cual => [cual, busca(cual, jugador)]);
   pintaLaBarra();
   seQuedan.forEach(([cual, elDeAntes]) => {
     busca(cual, jugador).replaceWith(elDeAntes);
   });
-  if (titulo) busca('.quien small', jugador).prepend(titulo, ' · ');
-  if (arriba) arriba.textContent = `${miles(partida.coins)} MP`;
 }
 
+/* La hora de la barra: se corrige sola. */
 export function ponElReloj() {
   const reloj = busca('#reloj');
-  if (reloj) {
-    const horaYMinuto = busca('.hm', reloj);
-    const segundos = busca('.ss', reloj);
-    const icono = busca('.ic', reloj);
-    let html = '';
-    let trozo = '';
-    let renglones = '';
-    if (horaYMinuto) {
-      function actualiza() {
-        const fecha = new Date();
-        const horas = fecha.getHours();
-        const texto = `${horas % 12 || 12}:${`0${fecha.getMinutes()}`.slice(-2)}`;
-        const cola = `:${`0${fecha.getSeconds()}`.slice(-2)}${MITOPIA_VOZ.mitadDelDia(horas)}`;
-        const astro = horas >= 6 && horas < 19 ? 'sol' : 'luna';
-        if (texto !== html) {
-          horaYMinuto.textContent = html = texto;
-        }
-        if (cola !== trozo) {
-          segundos.textContent = trozo = cola;
-        }
-        if (astro !== renglones && icono) {
-          icono.className = `ic ic-${astro}`;
-          renglones = astro;
-        }
-      }
-      actualiza();
-      window.__reloj ||= setInterval(() => {
-        if (!document.hidden) {
-          actualiza();
-        }
-      }, 1000);
-    }
+  if (!reloj) return;
+  function actualiza() {
+    const fecha = new Date();
+    const horas = fecha.getHours();
+    const esDeDia = horas >= 6 && horas < 19;
+    busca('.ic', reloj).className = `ic ic-${esDeDia ? 'sol' : 'luna'}`;
+    busca('.hm', reloj).textContent = `${horas % 12 || 12}:${`0${fecha.getMinutes()}`.slice(-2)}`;
+    busca('.mitad', reloj).textContent = MITOPIA_VOZ.mitadDelDia(horas);
   }
+  actualiza();
+  window.__reloj ||= setInterval(() => {
+    if (!document.hidden) ponElReloj();
+  }, 5000);
 }
 
 export function cuentaLasMonedas() {
   const aPildora = busca('#jugador a.pildora[href="banco.html"]');
   const lastChild = aPildora && aPildora.lastChild;
-  if (!!lastChild && lastChild.nodeType === 3 && !QUIETO && !!cuentaId) {
+  if (!!lastChild && lastChild.nodeType === 3 && !QUIETO) {
     const numero = +sessionStorage.getItem(`mitopia_mon_${cuentaId}`);
     const bolsa = partida.coins;
     sessionStorage.setItem(`mitopia_mon_${cuentaId}`, bolsa);
@@ -111,13 +82,8 @@ export function cuentaLasMonedas() {
   }
 }
 
-function barraDeVisita() {
-  return `<span class="avatar"><img src="img/especies/plumas.svg" alt=""></span><span class="quien"><b>¡Hola, visitante!</b><br><small>Entra para guardar tu partida</small></span><span class="esp"></span><a class="btn azul chico" href="entrar.html">Entrar</a><a class="btn verde-b chico" href="entrar.html#form-crear">Crear cuenta</a>${relojDeLaBarra()}`;
-}
-
-function relojDeLaBarra() {
-  return `<span class="reloj" id="reloj" title="Hora de Mitopía">${signo('sol')}<span class="hm"></span><span class="ss"></span></span>`;
-}
+const relojDeLaBarra = () =>
+  `<span class="reloj" id="reloj" title="Hora de Mitopía">${signo('sol')}<span><span class="hm"></span><span class="mitad"></span></span></span>`;
 
 function avatarDeLaBarra(mitpet) {
   const elegido = avatarElegido();
@@ -142,8 +108,29 @@ function necesidadDeLaBarra(mitpet) {
   return `<a class="necesidad" href="${necesidad[4]}${necesidad[4].slice(-2) === 'i=' ? partida.active : ''}">${signo('ayuda')} ${escapa(mitpet.name)} ${necesidad[3]}</a>`;
 }
 
-function barraConCuenta() {
-  const mitpet = mitpetActivo();
+function quienEs() {
+  const nombre = tieneCuenta() ? nombreQueSeToca(nombreDeCuenta, cuentaId) : 'Visitante';
+  const avance = Math.round((partida.xp / experienciaQuePide()) * 100);
+  return `<span class="quien">${tieneCuenta() ? emblemaDe() : ''}<b>${nombre}</b>${soyAdmin ? ' <span class="etiq rosa">JROV</span>' : ''}<small>${escapa(tituloDeNivel())} · Nivel ${partida.level} <span class="nivel"><i style="width:${avance}%"></i></span></small></span>`;
+}
+
+/* Lo que solo tiene sentido con cuenta: sus diarias pendientes, su mochila y sus ajustes. */
+function accesosDeLaCuenta() {
   const falta = cuantoFaltaHoy();
-  return `${avatarDeLaBarra(mitpet)}<span class="quien">${emblemaDe()}<b>${nombreQueSeToca(nombreDeCuenta, cuentaId)}</b>${soyAdmin ? ' <span class="etiq rosa">JROV</span>' : ''}<br><small>Nivel ${partida.level} <span class="nivel"><i style="width:${Math.round((partida.xp / experienciaQuePide()) * 100)}%"></i></span></small></span>${necesidadDeLaBarra(mitpet)}<span class="esp"></span><a class="campana" href="diarias.html" title="Tu día" aria-label="Tu día: ${falta ? `te ${falta === 1 ? 'queda' : 'quedan'} ${falta} de cinco` : 'ya hiciste las cinco'}">${signo('campana', 'g')}${falta ? `<b>${falta}</b>` : ''}</a>${relojDeLaBarra()}<a class="pildora" href="banco.html" title="Tus Mitopuntos"><span class="moneda"></span>${miles(partida.coins)}</a><a class="pildora" href="mochila.html" title="Mochila" aria-label="Mochila">${signo('mochila')}</a><a class="btn gris chico" href="ajustes.html?accion=salir">Salir</a>`;
+  return {
+    campana: `<a class="campana" href="diarias.html" title="Diarias pendientes" aria-label="Diarias pendientes: ${falta}">${signo('campana', 'g')}${falta ? `<b>${falta}</b>` : ''}</a>`,
+    alFinal: `<a class="pildora sola" href="mochila.html" title="Mochila" aria-label="Mochila">${signo('mochila')}</a><a class="pildora sola" href="ajustes.html" title="Mi cuenta" aria-label="Mi cuenta">${signo('engrane')}</a>`,
+  };
+}
+
+/* Quien está de visita ve lo suyo igual que con cuenta; en vez de sus accesos, cómo guardarlo. */
+function accesosDeLaVisita(mitpet) {
+  const crear = `<a class="btn verde-b chico de-ancha" href="entrar.html#form-crear">${mitpet ? `Guardar a ${escapa(mitpet.name)}` : 'Crear cuenta'}</a>`;
+  return { campana: '', alFinal: `${crear}<a class="btn azul chico" href="entrar.html">Entrar</a>` };
+}
+
+function laBarra() {
+  const mitpet = mitpetActivo();
+  const { campana, alFinal } = tieneCuenta() ? accesosDeLaCuenta() : accesosDeLaVisita(mitpet);
+  return `${avatarDeLaBarra(mitpet)}${quienEs()}${necesidadDeLaBarra(mitpet)}${campana}${relojDeLaBarra()}<a class="pildora" href="banco.html" title="Tus Mitopuntos"><span class="moneda"></span>${miles(partida.coins)}</a>${alFinal}`;
 }

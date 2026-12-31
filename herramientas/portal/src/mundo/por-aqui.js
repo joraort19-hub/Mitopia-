@@ -8,6 +8,7 @@
 import { tarjetaDelEstadio } from '../copa/en-el-mundo.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { conLugar } from '../nucleo/pagina.js';
+import { tarjetaDeLaAmistad } from '../mitpet/amistades.js';
 import { tarjetaDelAgua } from '../pociones/aguas.js';
 import { tarjetaDelPersonaje } from '../viajeros/personajes.js';
 import { alPieDelMapa } from './al-pie.js';
@@ -26,6 +27,7 @@ const TARJETAS = [
   tarjetaDeLaEstrella,
   tarjetaDelTesoro,
   tarjetaDelPersonaje,
+  tarjetaDeLaAmistad,
   tarjetaDelNudo,
   tarjetaDelViajero,
   tarjetaDelCorrillo,

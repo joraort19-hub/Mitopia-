@@ -25,7 +25,6 @@ export const JUEGOS_DE_LA_ESCALADA = Object.keys(PISOS).sort();
 // Milisegundos de cada letrero. Con `rapido` (las pruebas) todo dura un instante.
 const TIEMPOS = { portada: 3400, letrero: 1300, telonAbierto: 1300, ya: 450, resultado: 1500 };
 const INSTANTE = 120;
-const NOTA_DE_VISITA = 'Juegas de visita. Crea tu cuenta gratis para ganar Mitopuntos y entrar a la tabla del día.';
 const superados = (n) => (n === 1 ? 'Superaste 1 piso' : 'Superaste ' + n + ' pisos');
 
 /** El punto del mundo donde está el pecho de una criatura: ahí salta el confeti y ahí mira la cámara al final. */
@@ -188,7 +187,6 @@ export function dirige(c) {
   /** La tarjeta final, sobre el último piso, y el aviso al portal con el registro que valida el servidor. */
   function termina(J) {
     const puntos = escalada.puntos, mitopuntos = premioPorPuntos(puntos, meta);
-    const deVisita = c.datos.visita === true;   // el portal lo dice cuando quien juega no tiene cuenta
     publico.fin = { puntos, mitopuntos, pisos: escalada.logrados };
     estado('fin');
     const estrella = J.protagonista;
@@ -198,9 +196,9 @@ export function dirige(c) {
       titulo: '¡Fin de la escalada!',
       detalle: superados(escalada.logrados),
       puntos,
-      mitopuntos: deVisita ? 0 : premio.mitopuntos,
+      mitopuntos: premio.mitopuntos,
       hasta: premio.hasta,
-      nota: deVisita ? NOTA_DE_VISITA : c.enPortal ? premio.nota : '',
+      nota: c.enPortal ? premio.nota : '',
       foto: null,
     }, () => director.nueva());
     c.avisaAlPortal({ tipo: 'fin', juego: 'escalada', puntos, mitopuntos, talento: '', escalada: { dia, pisos: escalada.logrados, registro: escalada.registro } });

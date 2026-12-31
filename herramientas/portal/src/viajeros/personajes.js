@@ -7,7 +7,6 @@ import FIGURAS from '../datos/figuras.json' with { type: 'json' };
 import PERSONAJES from '../datos/personajes.json' with { type: 'json' };
 import { COPA, esDiaDeLaCopa } from '../copa/calendario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { ponLaBarraAlDia } from '../marco/barra.js';
 import { paginaDelMapa } from '../mundo/hallazgos.js';
 import { dondeEstuvo } from '../mundo/trenza.js';
@@ -70,7 +69,7 @@ function faltanDias({ mapa, turno }) {
 
 /* ------------------------------------------------------------ a quién ya conoces */
 
-const conocidos = () => (cuentaId && partida.clasico.personajes) || {};
+const conocidos = () => partida.clasico.personajes || {};
 
 export const loConoces = id => !!conocidos()[id];
 
@@ -79,7 +78,7 @@ export const personajesConocidos = () => LOS_PERSONAJES.filter(({ id }) => loCon
 
 /* El primer encuentro. Devuelve lo que se dice de él, o nada si ya se conocían o no hay cuenta. */
 function seConocen(personaje) {
-  if (!cuentaId || loConoces(personaje.id)) return '';
+  if (loConoces(personaje.id)) return '';
   partida.clasico.personajes = { ...conocidos(), [personaje.id]: claveDelDia() };
   const vecinos = LOS_PERSONAJES.filter(({ mapa }) => mapa === personaje.mapa);
   const conoceATodos = vecinos.every(({ id }) => loConoces(id));
@@ -114,15 +113,13 @@ export function cuentaSuHistoria(personaje) {
   const compite = DE_LOS_DIEZ.includes(personaje.id);
   const recuadro = ventana({
     titulo: personaje.nombre,
-    html: `<div class="pj"><div class="pj-escena">${escena(`interiores/${personaje.escena}`, '(max-width:700px) 92vw, 640px')}</div><div class="pj-saludo">${laFigura(personaje, 256)}<p class="pj-dice">${escapa(personaje.dice)}</p></div><p class="pj-donde">${escapa(`Vive en ${personaje.lugar}`)}</p><p class="pj-historia">${escapa(personaje.historia)}</p>${dondeEstuvo(personaje.id)}${regalo ? `<p class="pj-regalo"><img src="img/personajes/${personaje.id}-c.webp" width="64" height="64" alt="">${escapa(regalo)}</p>` : ''}${cuentaId ? '' : '<p class="pj-regalo">Con una cuenta, su calcomanía se queda contigo.</p>'}</div>`,
+    html: `<div class="pj"><div class="pj-escena">${escena(`interiores/${personaje.escena}`, '(max-width:700px) 92vw, 640px')}</div><div class="pj-saludo">${laFigura(personaje, 256)}<p class="pj-dice">${escapa(personaje.dice)}</p></div><p class="pj-donde">${escapa(`Vive en ${personaje.lugar}`)}</p><p class="pj-historia">${escapa(personaje.historia)}</p>${dondeEstuvo(personaje.id)}${regalo ? `<p class="pj-regalo"><img src="img/personajes/${personaje.id}-c.webp" width="64" height="64" alt="">${escapa(regalo)}</p>` : ''}</div>`,
     botones: [
       { txt: `Ir ${alLugar(personaje.lugar)}`, cls: 'azul', href: personaje.pagina },
       ...(compite
         ? [{ txt: 'Su ficha en la Copa', cls: 'verde-b', href: `copa.html?hoja=los-diez#${personaje.id.slice(2)}` }]
         : []),
-      cuentaId
-        ? { txt: 'Cerrar', cls: 'gris' }
-        : { txt: 'Crear cuenta', cls: 'verde-b', href: 'entrar.html#form-crear' },
+      { txt: 'Cerrar', cls: 'gris' },
     ],
   });
   recuadro.classList.add('personaje');

@@ -1,5 +1,4 @@
 /* La mochila, con su cuadrícula y sus filtros. */
-import { cuentaId } from '../cuenta/sesion.js';
 import { cualMitpet, eligeMitpet } from '../mitpet/fichas.js';
 import { gustosDelMitpet } from '../mitpet/vinculo.js';
 import { busca, escapa, signo, todos } from '../nucleo/dom.js';
@@ -115,7 +114,7 @@ export function pintaMochila() {
 export function pintaLaMochilaConFiltros() {
   const mochilaDyn = busca('#mochila-dyn');
   const sel = mochilaDyn && busca('select[name=comida]', mochilaDyn);
-  if (!mochilaDyn || !sel || !cuentaId) {
+  if (!mochilaDyn || !sel) {
     return;
   }
   const ids = Object.keys(partida.inv)

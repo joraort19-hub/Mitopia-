@@ -1,5 +1,5 @@
 /* Hablar con la nube (en-linea.js): esperarla, llamar a sus funciones y saber si la cuenta está bloqueada. */
-import { cuentaId } from '../cuenta/sesion.js';
+import { tieneCuenta } from '../cuenta/sesion.js';
 import { busca, escapa } from '../nucleo/dom.js';
 import { cuerpo, PAGINA } from '../nucleo/pagina.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
@@ -8,8 +8,9 @@ export function laNube() {
   return window.MitopiaNube;
 }
 
-/* hay sesión del Mundo en línea guardada en este navegador (se sabe sin esperar a la red) */
+/* hay sesión del Mundo en línea guardada en este navegador (se sabe sin esperar a la red); la de una cuenta que ya salió no cuenta */
 export function tieneSesion() {
+  if (!tieneCuenta()) return false;
   try {
     return !!localStorage.getItem('mitopia_nube') || !!sessionStorage.getItem('mitopia_nube');
   } catch (error) {
@@ -113,7 +114,7 @@ export function enPalabras(error) {
 
 /* ---------- cuenta bloqueada por la administración ---------- */
 export function revisaSiEstaBloqueada() {
-  if (!cuentaId || !tieneSesion() || PAGINA === 'entrar') {
+  if (!tieneSesion() || PAGINA === 'entrar') {
     return;
   }
   const texto = 'mitopia_bloq245';

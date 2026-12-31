@@ -5,7 +5,6 @@
   "escena": "mas ilustraciones/Gemini_Generated_Image_7e0fdbd00a6fa494_1.jpeg",
   "marco-grande": "mas ilustraciones/Gemini_Generated_Image_7e0fdbd00a6fa494.png",
   "estandarte": "mas ilustraciones/Gemini_Generated_Image_3af8c93cc7f410d5.jpeg",
-  "estandarte-de-celular": "mas ilustraciones/Gemini_Generated_Image_3af8c93cc7f410d5_1.jpeg",
   "textura": "mas ilustraciones/Gemini_Generated_Image_37e0dab3c3022cca.jpeg",
   "marco-chico": "mas ilustraciones/Gemini_Generated_Image_37e0dab3c3022cca.png",
   "tarjeta": "mas ilustraciones/Gemini_Generated_Image_37e0dab3c3022cca_3.png",
@@ -76,15 +75,7 @@
   "estandarte": {
    "hoja": "estandarte",
    "altos": {
-    "estandarte": 330,
-    "estandarte-2x": 660
-   }
-  },
-  "estandarte-de-celular": {
-   "hoja": "estandarte-de-celular",
-   "altos": {
-    "estandarte-de-celular": 343,
-    "estandarte-de-celular-2x": 514
+    "estandarte": 330
    }
   }
  }

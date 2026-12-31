@@ -1,6 +1,5 @@
 /* Las noches especiales: luna llena, lluvias de estrellas y solsticios. */
 import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { mundoVivo } from './vivo.js';
 import { estampa } from '../nucleo/dibujos.js';
 import { dosCifras } from '../nucleo/numeros.js';
@@ -101,7 +100,7 @@ export function proximaNoche() {
 /** La estrella fugaz, para «Hoy por aquí»: sale las noches especiales, en el mapa del mundo y en el Centro. */
 export function tarjetaDeLaEstrella(mapa) {
   const noche = nocheDeHoy();
-  if (!noche || !cuentaId || (mapa !== 'central' && mapa !== 'isla')) return null;
+  if (!noche || (mapa !== 'central' && mapa !== 'isla')) return null;
   const tarjeta = { cual: 'estrella', dibujo: estampa('noches/estrella-fugaz', 96), titulo: 'Una estrella fugaz' };
   if (mundoVivo().noche !== claveDelDia(fechaDeLaNoche()))
     return {

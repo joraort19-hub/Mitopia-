@@ -39,9 +39,7 @@ export function pinta(comun, zona) {
 
   function pintaElHilito() {
     const recogidos = Object.values(losRecogidos(comun.mio, hoy)).filter(Boolean).length;
-    zona.querySelector('.tz-hilito').innerHTML = portal.partida()
-      ? `<p>${recogidos === 3 ? '<b>Hiciste el hilito de hoy.</b>' : `Llevas <b>${recogidos}</b> de 3 cabos.`} Tienes ${comun.mio.hilitos === 1 ? '<b>1</b> hilito' : `<b>${comun.mio.hilitos}</b> hilitos`} para gastar.</p>`
-      : '<p>De visita puedes intentarlo. Para guardar los hilitos hace falta <a href="entrar.html">una cuenta</a>.</p>';
+    zona.querySelector('.tz-hilito').innerHTML = `<p>${recogidos === 3 ? '<b>Hiciste el hilito de hoy.</b>' : `Llevas <b>${recogidos}</b> de 3 cabos.`} Tienes ${comun.mio.hilitos === 1 ? '<b>1</b> hilito' : `<b>${comun.mio.hilitos}</b> hilitos`} para gastar.</p>`;
   }
 
   function contesta(cabo, boton, correcta) {
@@ -52,7 +50,7 @@ export function pinta(comun, zona) {
       return;
     }
     boton.classList.add('tz-es');
-    comun.mio = portal.partida() ? guardadoDe(portal.partida()) : comun.mio;
+    comun.mio = guardadoDe(portal.partida());
     const hecho = recogeElCabo(portal, comun.mio, cabo);
     yaEsta(cabo, loGanado(portal, hecho, hecho.hilito ? 'y un hilito' : ''));
     suena(portal, hecho.hilito);

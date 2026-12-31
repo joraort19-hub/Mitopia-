@@ -75,7 +75,7 @@ export function preparaLosMapas() {
         if (!escala || !cual._b) {
           return;
         }
-        cual.style.fontSize = `${Math.max(8.5, Math.min(14.5, escala * 15))}px`;
+        cual.style.fontSize = 'var(--tam-1)';
         cual.style.padding = `${Math.max(1, escala * 2 * 1.4)}px ${Math.max(5, escala * 10)}px`;
         const caja = cual._b;
         const ancho = cual.offsetWidth / escala;

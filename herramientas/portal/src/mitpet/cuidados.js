@@ -1,5 +1,4 @@
 /* Cuidar al Mitpet: el panel de su página y las comidas especiales, que lo dejan al cien por varios días. */
-import { cuentaId } from '../cuenta/sesion.js';
 import { cualMitpet, NECESIDADES } from './fichas.js';
 import { busca, todos } from '../nucleo/dom.js';
 import { acota } from '../nucleo/numeros.js';
@@ -22,7 +21,7 @@ function estaLleno(mitpet) {
 }
 
 export function llenaALosDeComidaEspecial() {
-  if (!cuentaId || !partida || !partida.pets) {
+  if (!partida || !partida.pets) {
     return;
   }
   partida.pets.forEach(mitpet => {

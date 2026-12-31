@@ -1,0 +1,17 @@
+/* La letra de Mitopía viene con el sitio y es la misma en todos los dispositivos: Fredoka para títulos y botones, Nunito para
+   leer. Cada archivo trae todos sus gruesos. Hay cinco tamaños y no se usa otro: nota (14 px, el menor), texto, subtítulo,
+   título y portada. Fuente: herramientas/puertas-abiertas/recursos/letra.css */
+@font-face{font-family:Fredoka;src:url(fuentes/fredoka.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Nunito;src:url(fuentes/nunito.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--red:Fredoka,"Trebuchet MS",sans-serif;--sans:Nunito,"Trebuchet MS",Arial,sans-serif;
+ --tam-1:.875rem;--tam-2:1rem;--tam-3:1.1875rem;--tam-4:1.5rem;--tam-5:clamp(1.875rem,1.5rem + 1.3vw,2.5rem)}
+small{font-size:var(--tam-1)}
+h3{font-size:var(--tam-3)}
+/* con la letra más grande: el camino de migas acorta la página donde estás, que ya dice su título, y no la de donde vienes */
+.migas a{flex-shrink:0}
+.cal-c .cal-e{white-space:normal;line-height:1.25}
+/* en un celular angosto nada ensancha la página: el camino de migas se acorta entero y los enlaces del pie van a todo lo ancho */
+@media (max-width:380px){
+ .migas a{flex-shrink:1}
+ footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}footer .cols>:first-child{grid-column:1/-1}
+}

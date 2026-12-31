@@ -13,8 +13,8 @@ import cambios
 
 RAIZ_DEL_SITIO = os.path.dirname(os.path.dirname(cambios.CARPETA))
 LO_QUE_TOCAN = ('*.html', '*.js', '*.css', 'LEEME.txt', 'version.json', 'tesoros/*.js', 'secretos/*.js', 'secretos/historias/*.js', 'anillos/*.js',
-                'img/fondo/central-*', 'img/web/baldosa-fiestas.webp', 'fuentes/fredoka-600.woff2')
-EN_SU_ORDEN = ('fechas', 'lugares', 'fallas', 'letrero', 'estilo', 'textos')
+                'img/web/baldosa-fiestas.webp')
+EN_SU_ORDEN = ('fechas', 'lugares', 'fallas', 'estilo', 'textos')
 
 
 class ConLosPasos(unittest.TestCase):

@@ -31,13 +31,10 @@ class LosPasos(ConLosPasos):
 
     def test_ningun_paso_se_lleva_un_bloque_de_otra_version(self):
         """Dos bloques con el mismo nombre en un archivo son uno solo: el segundo borraría al primero sin avisar."""
-        ajenos = {self.sitio.unico('portal.*.css'): ('v256/recursos/menus.css', 'primera-pantalla/recursos/cabecera.css'),
-                  'pieles.css': ('primera-pantalla/recursos/cabecera.pieles.css',)}
-        for nombre, recursos in ajenos.items():
-            texto = self.sitio.lee(nombre)
-            for recurso in recursos:
-                with self.subTest(recurso), open(os.path.join(RAIZ_DEL_SITIO, 'herramientas', recurso), encoding='utf8') as fuente:
-                    self.assertIn(fuente.read().strip('\n'), texto)
+        texto = self.sitio.lee(self.sitio.unico('portal.*.css'))
+        for recurso in ('v256/recursos/menus.css', 'primera-pantalla/recursos/cabecera.css'):
+            with self.subTest(recurso), open(os.path.join(RAIZ_DEL_SITIO, 'herramientas', recurso), encoding='utf8') as fuente:
+                self.assertIn(fuente.read().strip('\n'), texto)
 
     def test_todo_el_javascript_que_queda_se_puede_leer(self):
         for nombre in ('portal.js', 'pref.js', 'en-linea.js', 'mando-nube.js', 'plaza.js', 'jugadores.js', 'sw.js', *NUEVOS):
@@ -47,7 +44,7 @@ class LosPasos(ConLosPasos):
 
     def test_el_centro_carga_sus_pestanas_antes_de_armarse(self):
         guiones = re.findall(r'<script src="(mando-[\w-]+\.js)"></script>', self.sitio.lee('mando.html'))
-        self.assertEqual(guiones, ['mando-arte-mesa.js', 'mando-arte.js', 'mando-mundo.js', 'mando-heraldo.js', 'mando-economia.js', 'mando-celular.js', 'mando-salud.js', 'mando-nube.js'])
+        self.assertEqual(guiones, ['mando-arte-mesa.js', 'mando-arte.js', 'mando-prueba.js', 'mando-mundo.js', 'mando-heraldo.js', 'mando-economia.js', 'mando-celular.js', 'mando-salud.js', 'mando-nube.js'])
 
     def test_los_guiones_que_piden_las_paginas_existen(self):
         for pagina in (nombre for nombre in self.archivos() if nombre.endswith('.html')):

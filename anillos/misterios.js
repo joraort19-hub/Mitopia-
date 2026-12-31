@@ -126,7 +126,6 @@ function pintaElAbierto(comun, capitulo, caja) {
 
   const rompecabezas = caja.querySelector('.an-lo-que-paso');
   const resuelto = () => {
-    if (!comun.puedeGuardar()) return;
     const premio = resuelveElCapitulo(portal, mio, capitulo, capitulo.id === LOS_CAPITULOS[LOS_CAPITULOS.length - 1]);
     const comida = `${portal.iconoDeComida(capitulo.comida, 28)} ${escapa(portal.nombreDeComida(capitulo.comida))}`;
     pintaElResuelto(comun, capitulo, caja, loGanado(portal, premio, ` y ${comida}`));

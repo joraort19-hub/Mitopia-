@@ -1,7 +1,7 @@
 /* Cómo se abre una página: quién entra, qué acción se pidió, qué se pinta y cuándo se muestra. */
 import { avataresNuevos, presentaLosAvatares } from '../cuenta/avatares.js';
 import { marcosNuevos } from '../cuenta/marcos.js';
-import { cuentaId, soyAdmin, tieneLlaveDeMando } from '../cuenta/sesion.js';
+import { soyAdmin, tieneLlaveDeMando } from '../cuenta/sesion.js';
 import { escuchaElBoton } from '../economia/rueda-que-gira.js';
 import { ajustesDelSitio, surtido } from '../economia/surtido.js';
 import { preparaLasTarjetas } from '../economia/tarjetas.js';
@@ -16,27 +16,20 @@ import { marcaLasEspeciales, panelDeCuidados } from '../mitpet/cuidados.js';
 import { enciclopedia } from '../mitpet/especies.js';
 import { pintaLosRetratos } from '../mitpet/retrato.js';
 import { preparaLosMapas } from '../mundo/mapas.js';
+import { anotaALosAmigos } from '../mitpet/amistades.js';
+import { dejaTuHuella } from '../mundo/huellas.js';
 import { cuentaLaVisita } from '../mundo/tierras.js';
 import { almacenDePestana } from './almacen.js';
 import { avisoDeLaPagina } from './avisos.js';
 import { consultaConAviso, puertaDeAcciones, quedoFuera, vuelveA } from './direccion.js';
+import { anotaElPrimerDia } from './turnos.js';
 import { busca, todos } from './dom.js';
 import { laPaginaFallo } from './errores.js';
 import { intenta } from './intenta.js';
-import {
-  cambiaLaConsulta,
-  conLugar,
-  consulta,
-  cuerpo,
-  DATOS,
-  estampaNueva,
-  estaPagina,
-  PAGINA,
-  TIERRA,
-} from './pagina.js';
-import { DE_MANDO, SIN_CUENTA } from '../acciones.js';
+import { cambiaLaConsulta, conLugar, consulta, cuerpo, DATOS, estampaNueva, PAGINA, raiz, TIERRA } from './pagina.js';
+import { DE_MANDO, SIN_PARTIDA } from '../acciones.js';
 import { EN_TODAS } from '../paginas.js';
-import { existeLaAccion, hazAccion, PAGINAS_SIN_CUENTA, pintaLaPagina } from './registro.js';
+import { existeLaAccion, hazAccion, pintaLaPagina } from './registro.js';
 import { pideConfirmacion, ventanaDeCompra, ventanaDePedazo } from './ventanas.js';
 import { guardaLaPartida, leeLaPartida, partida } from '../partida/partida.js';
 import { tesorosYaPintaron } from '../tesoros/tesoros.js';
@@ -110,7 +103,7 @@ export function sirveSinConexion() {
   }
 }
 
-/* se muestra cuando ya está todo: las letras (Fredoka, Comic Neue) y el catálogo de objetos (puestos, tiendas), que llega después */
+/* se muestra cuando ya está todo: las letras y el catálogo de objetos (puestos, tiendas), que llega después */
 function muestraLaPagina() {
   let hecho = 0;
   function fin() {
@@ -184,19 +177,7 @@ function noEntraAlMando() {
   return true;
 }
 
-function noEntraSinCuenta() {
-  if (cuentaId || PAGINAS_SIN_CUENTA[PAGINA]) {
-    return false;
-  }
-  location.replace(`entrar.html?volver=${encodeURIComponent(estaPagina())}`);
-  return true;
-}
-
 function hazLaAccion(nombre) {
-  if (!cuentaId) {
-    vuelveA('entrar.html', 'Primero entra con tu cuenta.', 1);
-    return true;
-  }
   const hace = existeLaAccion(nombre) ? hazAccion : tieneLlaveDeMando() && DE_MANDO[nombre];
   if (!hace) {
     vuelveA(null, 'Esa acción no existe.', 1);
@@ -204,11 +185,9 @@ function hazLaAccion(nombre) {
   }
   const mensajes = [];
   const lista = (hace === hazAccion ? hazAccion(nombre, consulta, mensajes) : hace(consulta, mensajes)) || ['Listo.'];
-  if (cuentaId) {
-    guardaLaPartida();
-  }
+  guardaLaPartida();
   const dicho = [lista[0]].concat(mensajes).join(' ');
-  if (!lista[2] && cuentaId && existeLaAccion(nombre) && !CAMBIAN_DE_PAGINA.test(nombre)) {
+  if (!lista[2] && existeLaAccion(nombre) && !CAMBIAN_DE_PAGINA.test(nombre)) {
     try {
       const valor = consultaConAviso(consulta, dicho, lista[1], lista[3]);
       history.replaceState(null, '', `${location.pathname}?${valor.toString()}${location.hash}`);
@@ -238,34 +217,27 @@ function avisaAlLlegar() {
 }
 
 function abreLaPagina() {
+  leeLaPartida();
   if (noEntraAlMando()) {
     return;
   }
   const accion = consulta.get('accion');
-  if (accion && SIN_CUENTA[accion]) {
-    if (cuentaId) {
-      leeLaPartida();
-    }
-    vuelveA(null, SIN_CUENTA[accion](consulta)[0]);
+  if (accion && SIN_PARTIDA[accion]) {
+    vuelveA(null, SIN_PARTIDA[accion](consulta)[0]);
     return;
-  }
-  if (noEntraSinCuenta()) {
-    return;
-  }
-  if (cuentaId) {
-    leeLaPartida();
   }
   if (accion && hazLaAccion(accion)) {
     return;
   }
-  let lista = [];
-  if (cuentaId) {
-    cuentaLaVisita();
-    partida.clasico.visitas++;
-    lista = avataresNuevos();
-    marcosNuevos();
-    guardaLaPartida();
-  }
+  cuentaLaVisita();
+  dejaTuHuella();
+  raiz.classList.toggle('sin-mitpet', !partida.pets.length);
+  anotaALosAmigos();
+  anotaElPrimerDia();
+  partida.clasico.visitas++;
+  const lista = avataresNuevos();
+  marcosNuevos();
+  guardaLaPartida();
   avisaAlLlegar();
   pintaLaBarra();
   menus(busca('#tira'));
@@ -290,7 +262,7 @@ function abreLaPagina() {
   });
   const contador = busca('#contador');
   if (contador) {
-    contador.textContent = `000000${cuentaId ? partida.clasico.visitas : 0}`.slice(-6);
+    contador.textContent = `000000${partida.clasico.visitas}`.slice(-6);
   }
   if (consulta.get('dlg') === 'ok') {
     ventanaDeCompra(consulta.get('t'), consulta.get('id'));

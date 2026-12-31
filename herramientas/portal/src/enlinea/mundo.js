@@ -1,7 +1,6 @@
 /* Con cuenta del Mundo en línea, el servidor decide los premios del mundo vivo; aquí se piden y se copian en la partida
    para que todo se pinte igual que sin conexión. */
 import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import TIERRA_DE_JUEGO from '../datos/tierra-de-juego.json' with { type: 'json' };
 import { estatuaDelPerfil, estatuasDeLaPlaza } from './estatuas.js';
 import {
@@ -137,7 +136,7 @@ function avisosDelServidor(respuesta) {
 
 /* al cargar: migración única, estado del servidor y la fama del día */
 function arrancaElMundo() {
-  if (!tieneSesion() || !cuentaId) {
+  if (!tieneSesion()) {
     return;
   }
   const mundo = elMundo();
@@ -448,9 +447,7 @@ export function hallazgoEnElServidor(mapa) {
 
 /* ---------- enganches ---------- */
 export function conectaElMundo() {
-  if (cuentaId && partida) {
-    arrancaElMundo();
-    estatuasDeLaPlaza();
-    estatuaDelPerfil();
-  }
+  arrancaElMundo();
+  estatuasDeLaPlaza();
+  estatuaDelPerfil();
 }

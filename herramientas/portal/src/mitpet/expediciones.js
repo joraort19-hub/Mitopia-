@@ -1,13 +1,12 @@
 /* Las expediciones: mandar a un Mitpet de viaje y recibirlo con lo que trajo. */
 import { escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia } from '../cuenta/progreso.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { regala } from '../economia/libro.js';
 import DESTINOS from '../datos/destinos.json' with { type: 'json' };
 import { CADENAS, empiezaElPaso, estadoDeCadena, pasoListo, terminaElPaso } from '../mundo/encargos.js';
 import { avisaJunto } from '../nucleo/avisos.js';
 import { escena, estampa } from '../nucleo/dibujos.js';
-import { barraDeAvance, busca, escapa, pideCuenta, signo, todos } from '../nucleo/dom.js';
+import { barraDeAvance, busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { acota, azarDe, miles } from '../nucleo/numeros.js';
 import { conLugar, DATOS, estaPagina, TIERRAS } from '../nucleo/pagina.js';
 import { claveDelDia, cuantoFalta, HORA, MINUTO } from '../nucleo/tiempo.js';
@@ -251,9 +250,6 @@ export function pintaExpediciones() {
   const expedicionesDyn = busca('#expediciones-dyn');
   if (!expedicionesDyn) {
     return;
-  }
-  if (!cuentaId) {
-    return pideCuenta(expedicionesDyn, 'tus expediciones');
   }
   const suVida = vida();
   if (!partida.pets.length) {

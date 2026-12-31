@@ -4,7 +4,7 @@
 // empiece se puede decir a quién le vas; si le atinas, son Mitopuntos (gratis: no se apuesta nada). Lo que ya pasó se puede
 // ver otra vez, más aprisa. Ver un duelo hasta el final da las estampas de quienes lo jugaron.
 //
-// Usa de `portal`: copa, consulta, guarda, cobraDelDia, escapa, numero, uno, quieto y tarjeta. Funciona también sin cuenta.
+// Usa de `portal`: copa, consulta, guarda, cobraDelDia, escapa, numero, uno, quieto y tarjeta.
 (function (tesoros) {
   'use strict';
 
@@ -18,7 +18,7 @@
     const zona = portal.uno('#estelar-dyn');
     if (!zona) return null;
     const { copa, escapa } = portal, { datos } = copa, { comun, combatientes, partidos, tabla, campos, mesa, transmision } = publicado;
-    const { DURA } = transmision, conCuenta = copa.conCuenta();
+    const { DURA } = transmision;
     let puesto = null;             // el duelo que está en pantalla: { duelo, partido, desde, aprisa, pausa, llevaba, visto }
 
     // --- el tablero
@@ -73,7 +73,7 @@
     /** Las estampas de quienes jugaron, por ver su duelo hasta el final mientras dura la Copa. */
     function yaLoViste() {
       const { yo, el } = puesto.duelo;
-      if (!conCuenta || copa.enQueVa().fase !== 'abierta') return;
+      if (copa.enQueVa().fase !== 'abierta') return;
       const nuevas = [yo, el].filter((clave) => copa.estampa(clave, false)).map((clave) => combatientes.por(clave).nombre);
       if (!nuevas.length) return;
       portal.guarda();
@@ -84,7 +84,6 @@
 
     /** Los pronósticos de duelos que ya terminaron: se cuentan una vez y se pagan los que atinaron. */
     function cobraLosPronosticos() {
-      if (!conCuenta) return;
       const { pronosticos, cobrados } = copa.lee(), porContar = copa.duelos().fueron.filter(({ numero }) => pronosticos[numero] && !cobrados[numero]);
       if (!porContar.length) return;
       const mio = copa.apunta();
@@ -102,7 +101,6 @@
     }
 
     function tuPronostico({ numero, yo, el }) {
-      if (!conCuenta) return '<small><a href="entrar.html">Entra a tu cuenta</a> para decir a quién le vas.</small>';
       const mio = copa.lee().pronosticos[numero];
       return `<span class="co-le-voy" role="group" aria-label="¿A quién le vas?">${[yo, el].map((clave) => `<button type="button" class="chico ${mio === clave ? 'verde-b' : 'gris'} co-pronostica" data-duelo="${numero}" data-clave="${clave}" aria-pressed="${mio === clave}">Le voy a ${escapa(combatientes.por(clave).nombre)}</button>`).join('')}</span>`;
     }

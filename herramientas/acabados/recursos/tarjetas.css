@@ -2,6 +2,8 @@
    misma altura en la fila, el precio o su botón. Fuente: herramientas/acabados/recursos/tarjetas.css */
 .de-objeto{display:flex;flex-direction:column;align-items:center;contain-intrinsic-size:auto 232px}
 .de-objeto>.pieza{flex:none;--lado:96px;margin:8px auto}
+/* Un nombre con una palabra larga se parte con guion; si no hay cómo, donde quepa. */
+.de-objeto>b{max-width:100%;overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:10 4 4}
 .de-objeto small:empty{display:none}
 .de-objeto small.ultima{color:#a8321a;font-weight:700}
 html.noche .de-objeto small.ultima{color:#ffb199}
@@ -35,12 +37,12 @@ html.dens-lista .cosa-haz{grid-column:3;grid-row:1/4;margin:0}
 
 @media (max-width:820px){
  .de-objeto>.pieza{--lado:84px}
- .de-objeto>.precio{padding:2px 7px 2px 14px;font-size:.8rem}
+ .de-objeto>.precio{padding:2px 7px 2px 14px;font-size:var(--tam-1)}
  .de-objeto>.precio:before{left:4px}
 }
 html.dens-compacta .de-objeto{contain-intrinsic-size:auto 170px}
 html.dens-compacta .de-objeto>.pieza{--lado:64px;margin:4px auto}
-html.dens-compacta .de-objeto>.precio{padding:1px 6px 1px 13px;font-size:.76rem}
+html.dens-compacta .de-objeto>.precio{padding:1px 6px 1px 13px;font-size:var(--tam-1)}
 html.dens-lista .de-objeto{display:grid;grid-template-columns:52px minmax(0,1fr) auto;padding-right:44px;contain-intrinsic-size:auto 68px}
 html.dens-lista .de-objeto>.pieza{--lado:52px;margin:0;grid-row:1/4}
 html.dens-lista .de-objeto>:is(b,small){grid-column:2;margin-bottom:0}
@@ -48,7 +50,7 @@ html.dens-lista .de-objeto>:is(.precio,.btn){grid-column:3;grid-row:1/4;margin:0
 html.dens-lista .de-objeto>.precio:after{content:none}
 html.dens-lista .de-objeto>.ver,html.dens-lista #surtido-dyn .de-objeto>.ver{top:50%;right:10px;margin:0;transform:translateY(-50%)}
 html.dens-lista .de-objeto:before{left:-30px;top:3px;height:12px}
-html.dens-lista .de-objeto.agotado:after{left:36px;top:18px;font-size:.62rem;padding:0 4px;letter-spacing:0}
+html.dens-lista .de-objeto.agotado:after{left:36px;top:18px;font-size:var(--tam-1);padding:0 4px;letter-spacing:0}
 html.dens-lista body[data-pagina=mercado] .de-objeto{padding-top:18px}
 /* En lista todo va de arriba abajo: también los mostradores, que en las otras vistas son una fila que se desliza, y los platillos gigantes. */
 html.dens-lista .surt-fila{overflow-x:visible}

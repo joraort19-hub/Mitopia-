@@ -6,7 +6,6 @@
    (vistos) y cuál puso (suena).
 
    En la Orquesta hay un estante con los diez. Tocar uno lo pone y enciende la música; tocar el que suena lo quita. */
-import { cuentaId } from '../cuenta/sesion.js';
 import { escudo } from '../mundo/tierras.js';
 import { avisaJunto, muestraLosAvisos } from '../nucleo/avisos.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
@@ -126,7 +125,7 @@ export function discos(paisaje) {
     /* Al cargar una página, después de que paisaje empezó. */
     empieza: function () {
       const hueco = busca('#discos-dyn');
-      if (!cuentaId || !partida || !partida.clasico) return;
+      if (!partida || !partida.clasico) return;
       discos = discosDe(DATOS.juegos, Object.assign({}, partida.clasico.records, partida.clasico.recordsTalento)); // con talento o sin él
       anuncia();
       if (!hueco) return;

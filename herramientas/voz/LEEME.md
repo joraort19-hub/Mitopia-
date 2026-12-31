@@ -17,7 +17,6 @@ estilo para que todo el sitio hable igual, y P8, la revisión de todas las pági
 python3 aplica.py fechas     # «27 de diciembre, 7:12 a. m.» en todas las páginas
 python3 aplica.py lugares    # «del Centro de Mitopía», «en la Caldera de Engranes»
 python3 aplica.py fallas     # el adviento, las cuentas y las rarezas que no coincidían
-python3 aplica.py letrero    # los fondos de página dicen «Centro de Mitopía»
 python3 aplica.py estilo     # «Cómo habla Mitopía» en la Guía de estilo
 python3 aplica.py textos     # la tabla de correcciones, en el sitio y en lo que lo arma
 python3 aplica.py revisa     # no cambia nada: dice qué se sale de la guía
@@ -53,7 +52,6 @@ Los textos de los juegos en 3D están en `../juegos3d/src`: después de cambiarl
 - **Nada cambió en la base de datos.** Los títulos guardados con el nombre de antes se corrigen al mostrarse.
 - **`baldosa-fiestas.webp` es un recorte** del mapa de Pueblo Cempasúchil, de JROV. Si dibuja una baldosa para el Calendario de
   Mitopía, se guarda en `recursos/dibujos/` con el mismo nombre y se corre `fallas`.
-- **`letrero` solo repinta los fondos que conoce** (su huella está en `datos/fondos.json`). Si JROV manda otros, no los toca.
 
 ## Cómo se prueba
 

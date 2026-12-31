@@ -1,4 +1,4 @@
 .nube-respuesta img{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;background:#fff3d6;border:2px solid var(--borde,#666)}
-.nube-respuesta p{margin:4px 0 0;line-height:1.4;font-size:.92rem}
+.nube-respuesta p{margin:4px 0 0;line-height:1.4;font-size:var(--tam-2)}
 .nube-respuesta .nube-respuesta-botones{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:8px}
 .nube-respuesta .btn{margin:0;min-height:40px}

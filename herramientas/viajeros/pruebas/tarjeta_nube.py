@@ -39,7 +39,7 @@ async def se_abre(aparato: Dispositivo, donde: str, toca: str) -> None:
 async def recorrido(e: Escenario) -> None:
     luna, nube = await e.aparato(1280, 850), await e.aparato(390, 844, celular=True)
     await e.nube.crea_la_cuenta(luna, 'Luna', 'pompon', 'Copo')
-    await e.nube.crea_la_cuenta(nube, 'Nube', 'rulito', 'Trueno')
+    await e.nube.crea_la_cuenta(nube, 'Nube', 'chispita', 'Trueno')
     await luna.pagina.evaluate(LO_DE_LUNA)
     e.nube.sql("update perfiles set visto = now() - interval '1 hour'; select 1")
     await e.abre(luna, 'index.html', 6000)

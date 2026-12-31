@@ -4,7 +4,7 @@
   prueba_pasos.py       de unidad: los pasos de la herramienta y que el sitio de esta rama los tenga aplicados
   reglas.test.mjs       de unidad, con Node: cómo se abre, se aprieta y se premia; las memorias y los cabos de cada día
   trenza.cjs            la página, jugada de principio a fin en computadora y en celular
-  en-el-sitio.cjs       lo que pone en los lugares, en el Códice y en las Diarias, y todo de visita
+  en-el-sitio.cjs       lo que pone en los lugares, en el Códice y en las Diarias, y el primer nudo de visita
   trenza_servidor.py    los tres títulos en el servidor (pide un Postgres local)
 
 Correr las de unidad (desde herramientas/trenza):

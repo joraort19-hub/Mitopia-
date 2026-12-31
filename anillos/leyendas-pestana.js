@@ -30,7 +30,7 @@ function cuentala(comun, leyenda) {
   vestida();
   ventana.addEventListener('click', (toque) => {
     const opcion = toque.target.closest('[data-opcion]');
-    if (!opcion || !comun.puedeGuardar()) return;
+    if (!opcion) return;
     premio = loGanado(portal, leeLaLeyenda(portal, mio, leyenda, Number(opcion.dataset.opcion))) || premio;
     cambio = true;
     dentro.innerHTML = cuerpo();

@@ -1,18 +1,19 @@
 /* Un solo sistema para moverse: la tira «Ir a» corta de cada lugar, los accesos de cada tierra y sus lugares en
    el Mapa del sitio. Fuente: herramientas/primera-pantalla/recursos/moverse.css */
 
-/* La Aventura y el puesto de una tierra van en su tira solo en el celular: en pantallas anchas siguen siendo los
-   botones grandes de arriba del mapa. */
-.ir-a a.cel{display:none}
+/* Mapas de las tierras: la Aventura y el puesto son los dos primeros destinos de la tira. */
+.ir-a a.cel{background:#1f7a3d;border-color:#14532a;color:#fff}
+html.noche .ir-a a.cel{color:#fff}
+html.dalton .ir-a a.cel{background:#1c5fb8;border-color:#0b3d91}
 
 /* Bajo cada mapa, el enlace a la lista de sus lugares. */
-.mas-lugares{margin:8px 0 14px;text-align:center;font-size:.82rem}
+.mas-lugares{margin:8px 0 14px;text-align:center;font-size:var(--tam-2)}
 
 /* Mapa del sitio: una caja por tierra con los letreros de su mapa. */
 .lugares-de{scroll-margin-top:72px}
 .lugares-de ul{columns:15rem;column-gap:24px;margin:0;padding:0 0 0 1.2em}
 .lugares-de li{break-inside:avoid;margin:0 0 6px}
-.lugares-de li small{display:block;color:#5d5d5d;font-size:.78rem}
+.lugares-de li small{display:block;color:#5d5d5d;font-size:var(--tam-1)}
 html.noche .lugares-de li small{color:inherit;opacity:.8}
 .lugares-de:target{outline:3px solid var(--acento);outline-offset:3px}
 
@@ -28,7 +29,7 @@ html.noche .lugares-de li small{color:inherit;opacity:.8}
     va cruzado con una raya roja. El nombre completo sigue en el botón para los lectores de pantalla. */
  .sonidos{flex:none;flex-wrap:nowrap}
  .sonidos button{display:grid;place-items:center;width:38px;min-height:30px;padding:0;font-size:0}
- .sonidos button::before{content:"≈";font:700 1.2rem/1 var(--red)}
+ .sonidos button::before{content:"≈";font:700 var(--tam-3)/1 var(--red)}
  .sonidos button:last-child::before{content:"♪"}
  .sonidos button:not(.on){background-image:linear-gradient(to top right,#0000 calc(50% - 1px),#b4321f calc(50% - 1px) calc(50% + 1px),#0000 calc(50% + 1px));
   background-size:22px 22px;background-position:center;background-repeat:no-repeat}
@@ -39,12 +40,6 @@ html.noche .lugares-de li small{color:inherit;opacity:.8}
  .titulo-pag{margin:2px 0 8px}
  .ir-a{margin-bottom:10px}
  .ir-a>span{display:none}
-
- /* Mapas de las tierras: la Aventura y el puesto son los dos primeros destinos de la tira. */
- .av-entrada,.puesto243{display:none}
- .ir-a a.cel{display:inline-flex;background:#1f7a3d;border-color:#14532a;color:#fff}
- html.noche .ir-a a.cel{color:#fff}
- html.dalton .ir-a a.cel{background:#1c5fb8;border-color:#0b3d91}
 
  /* Mapa del sitio: sus listas largas van a dos columnas (en la página vienen a tres). */
  body[data-pagina=sitio] .caja ul{columns:2!important;column-gap:16px}

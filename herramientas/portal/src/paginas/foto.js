@@ -1,5 +1,4 @@
 /* El Modo foto, las páginas para colorear y los fondos de pantalla. */
-import { cuentaId } from '../cuenta/sesion.js';
 import ESTUDIOS from '../datos/estudios-de-foto.json' with { type: 'json' };
 import { pideDibujo } from '../mitpet/dibujante.js';
 import { sinMitpets } from '../mitpet/fichas.js';
@@ -61,10 +60,6 @@ function fichas(rotulo, nombre, tipo, opciones) {
 export function pintaFoto() {
   const fotoDyn = busca('#foto-dyn');
   if (!fotoDyn) {
-    return;
-  }
-  if (!cuentaId) {
-    MITOPIA_ESTADO.faltaCuenta(fotoDyn, 'tomarle fotos a tu Mitpet');
     return;
   }
   if (!partida.pets.length) {
@@ -217,10 +212,6 @@ function ponElLetrero(pincel, nombre, centroX, centroY, letra) {
 export function pintaFondos() {
   const fondosDyn = busca('#fondos-dyn');
   if (fondosDyn) {
-    if (!cuentaId) {
-      MITOPIA_ESTADO.faltaCuenta(fondosDyn, 'hacer tu fondo de pantalla');
-      return;
-    }
     if (!partida.pets.length) {
       fondosDyn.innerHTML = sinMitpets();
       return;

@@ -1,6 +1,5 @@
 /* La cocina: mezclar dos comidas y el recetario. */
 import { escribeEnElDiario } from '../cuenta/diario.js';
-import { cuentaId } from '../cuenta/sesion.js';
 import { vacio } from '../mitpet/fichas.js';
 import { busca, escapa, signo } from '../nucleo/dom.js';
 import { azarDe } from '../nucleo/numeros.js';
@@ -91,10 +90,6 @@ export function apuntaLaReceta([, [clave, plato]]) {
 export function pintaCocina() {
   const cocinaDyn = busca('#cocina-dyn');
   if (cocinaDyn) {
-    if (!cuentaId) {
-      MITOPIA_ESTADO.faltaCuenta(cocinaDyn, 'cocinar');
-      return;
-    }
     const claves = Object.keys(partida.inv)
       .filter(clave => partida.inv[clave] > 0 && DATOS.com[clave] && (!DATOS.platoDe || !DATOS.platoDe[clave]))
       .sort((una, otra) => {
@@ -139,7 +134,7 @@ export function eligeLosIngredientes() {
     }
   }
   const cocinaDyn = busca('#cocina-dyn');
-  if (cocinaDyn && cuentaId) {
+  if (cocinaDyn) {
     cocinaDyn.insertAdjacentHTML(
       'beforeend',
       `<p class="centro"><a class="btn" href="album.html?hoja=sabores">${signo('libro')} Libro de sabores y pista del día</a></p>`,

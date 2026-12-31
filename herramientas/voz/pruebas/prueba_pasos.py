@@ -10,7 +10,7 @@ from PIL import Image
 from comun import hojas, parches
 from pasos import cierre as cierre_de_todas, heraldo, mapa_del_sitio
 
-from cambios import cierre, dato, estilo, fallas, letrero
+from cambios import cierre, dato, estilo, fallas
 from cambios.revisa import APARTE
 from cambios.textos import DEL_SITIO
 
@@ -62,23 +62,6 @@ class LasFallas(ConLosPasos):
         del_portal = self.sitio.lee('portal.js')
         self.assertNotIn('"Común"', del_portal)
         self.assertIn('["Normal","Poco común","Raro","Muy raro","Legendario"]', del_portal)
-
-
-class ElLetrero(unittest.TestCase):
-    def test_encuadra_igual_que_como_se_recorto_el_mapa(self):
-        self.assertEqual(letrero.encuadre(1360, 765), (0, 0.5))
-        parado = letrero.encuadre(1080, 1920)
-        x, _ = parado.punto(letrero.ANCHO_DEL_MAPA / 2, 0)
-        self.assertAlmostEqual(x, 540)
-
-    def test_cambia_solo_el_letrero(self):
-        import numpy as np
-        from pruebas.copia_del_sitio import RAIZ_DEL_SITIO
-        papel = Image.new('RGB', (1360, 765), (240, 220, 180))
-        antes, ahora = np.asarray(papel), np.asarray(letrero.rotulada(papel, '%s/%s' % (RAIZ_DEL_SITIO, letrero.FUENTE)))
-        filas, columnas = np.nonzero((antes != ahora).any(axis=2))
-        medio, alto = 1366.5 / 2, 961 / 2
-        self.assertTrue(abs(columnas - medio).max() <= 326 / 4 + 1 and abs(filas - alto).max() <= 50 / 4 + 1)
 
 
 class YaCerrada(ConLosPasos):

@@ -295,11 +295,12 @@ async function unDiaDoble(navegador) {
   await abierta.cierra();
 }
 
-async function dondeNoSale(navegador) {
+/** El Gran Tablero no lleva la tira; quien llega sin cuenta y la Escalada, sí. */
+async function dondeSaleYDondeNo(navegador) {
   for (const ruta of ['juegos.html', `juego.html?hoja=${JUEGO}`]) {
-    const deVisita = await abrePagina(navegador, ruta);
+    const deVisita = await abrePagina(navegador, ruta, { antes: anotaComoLlega });
     await deVisita.pagina.waitForSelector('.invita-visita');
-    revisa((await leeLaTira(deVisita.pagina)) === null, `de visita, ${ruta} no muestra el medidor`);
+    revisaLaTira(await leeLaTira(deVisita.pagina), 0, `de visita, ${ruta}`);
     revisa(deVisita.errores.length === 0, `de visita, ${ruta} sin errores: ` + deVisita.errores.join(' | '));
     await deVisita.cierra();
   }
@@ -320,7 +321,7 @@ async function dondeNoSale(navegador) {
   try {
     // Cada recorrido lleva su propio navegador limpio: van a la vez para que la prueba tarde lo que tarda el más largo.
     await Promise.all([
-      elSalon(navegador, {}, 'computadora').then(() => elSalon(navegador, CELULAR, 'celular')).then(() => dondeNoSale(navegador)).then(() => elDiaSiguiente(navegador)),
+      elSalon(navegador, {}, 'computadora').then(() => elSalon(navegador, CELULAR, 'celular')).then(() => dondeSaleYDondeNo(navegador)).then(() => elDiaSiguiente(navegador)),
       unaPartidaPaga(navegador, { ancho: 1280, alto: 900 }, 'computadora'),
       unaPartidaPaga(navegador, CELULAR, 'celular'),
       elMedidorSeLlena(navegador).then(() => unDiaDoble(navegador)),

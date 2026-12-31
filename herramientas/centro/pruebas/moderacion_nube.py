@@ -189,7 +189,7 @@ async def el_centro_en_celular(jrov: Dispositivo) -> None:
 async def recorrido(e: Escenario) -> None:
     await el_reglamento_sin_cuenta(e)
     luna, sol = await e.aparato(1280, 850), await e.aparato(390, 844, celular=True)
-    await e.nube.crea_la_cuenta(luna, 'Luna', 'pelusi', 'Mishi')
+    await e.nube.crea_la_cuenta(luna, 'Luna', 'pipin', 'Mishi')
     await e.nube.crea_la_cuenta(sol, 'Sol', 'draco', 'Chispa')
     await luna.abre('mapa.html')
     await sol.abre('mapa.html')

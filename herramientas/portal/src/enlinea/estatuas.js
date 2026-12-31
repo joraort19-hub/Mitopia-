@@ -1,5 +1,4 @@
 /* Las estatuas de la Plaza: pedir la tuya y ver las de los demás. */
-import { cuentaId } from '../cuenta/sesion.js';
 import { elMundo, mundoActivo } from './mundo.js';
 import { conectaConLaNube, laNube, llamaAlServidor, tieneSesion } from './nube.js';
 import { enSuCinta } from '../mundo/coleccion.js';
@@ -19,11 +18,11 @@ function figuraDeEstatua(estatua, esMia) {
   const texto = /^[a-z0-9_-]{1,40}$/.test(pet.species || '') ? especieDeHoy(pet.species) : 'pelusi';
   const nom = laNube() ? laNube().texto(pet.name, 16) : String(pet.name || '').slice(0, 16);
   const tope = Math.max(0, Math.min(3, estatua.nivel_col | 0));
-  return `<a class="est241${esMia ? ' yo' : ''}" href="plaza.html?hoja=jugadores&j=${encodeURIComponent(estatua.id)}" aria-label="Estatua de ${escapa(nom || 'Mitpet')}, de ${escapa(estatua.nick)}. Abrir su perfil."><figure class="estatua240 t-${NIVELES_DE_ESTATUA[tope]}"><div class="est-fig"><img src="img/especies/${texto}.webp" alt="" width="120" height="120" loading="lazy" data-i="${escapa(estatua.id)}"></div><div class="est-base"></div><figcaption><b>${escapa(estatua.nick)}</b>${enSuCinta(estatua.titulo || `Coleccionista de ${NIVELES_DE_ESTATUA[tope]}`)}<small class="nota">${escapa(nom || '')}</small></figcaption></figure></a>`;
+  return `<a class="est241${esMia ? ' yo' : ''}" href="plaza.html?hoja=jugadores&j=${encodeURIComponent(estatua.id)}" aria-label="Estatua de ${escapa(nom || 'Mitpet')}, de ${escapa(estatua.nick)}. Abrir su perfil."><figure class="estatua240 t-${NIVELES_DE_ESTATUA[tope]}"><div class="est-fig"><img src="img/especies/chicos/${texto}.webp" alt="" width="120" height="120" loading="lazy" data-i="${escapa(estatua.id)}"></div><div class="est-base"></div><figcaption><b>${escapa(estatua.nick)}</b>${enSuCinta(estatua.titulo || `Coleccionista de ${NIVELES_DE_ESTATUA[tope]}`)}<small class="nota">${escapa(nom || '')}</small></figcaption></figure></a>`;
 }
 
 export function estatuasDeLaPlaza() {
-  if (PAGINA !== 'plaza' || !cuentaId || !tieneSesion()) {
+  if (PAGINA !== 'plaza' || !tieneSesion()) {
     return;
   }
   conectaConLaNube(9000)

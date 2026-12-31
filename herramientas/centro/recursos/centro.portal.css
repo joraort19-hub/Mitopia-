@@ -29,9 +29,9 @@ html body .btn.naranja{background:linear-gradient(#ffa94d,#e8590c);border-color:
 .mn-pares{display:flex;align-items:flex-end;height:170px;margin-bottom:24px;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
 .mn-par{flex:1;position:relative;display:flex;gap:2px;justify-content:center;align-items:flex-end;height:100%;outline:0}
 .mn-par i{width:min(38%,12px);height:calc(var(--v)*1%);border-radius:4px 4px 0 0;background:var(--mn-serie-1)}.mn-par i.gasta{background:var(--mn-serie-2)}
-.mn-par small{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);color:#5d5275;font-size:.72rem;white-space:nowrap}
+.mn-par small{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);color:#5d5275;font-size:var(--tam-1);white-space:nowrap}
 .mn-par:hover,.mn-par:focus-visible{background:color-mix(in srgb,currentColor 8%,transparent)}
-.mn-par:hover::after,.mn-par:focus-visible::after{content:attr(data-tip);position:absolute;z-index:2;top:0;left:50%;transform:translateX(-50%);width:max-content;max-width:220px;padding:6px 10px;border-radius:8px;background:#2b2140;color:#fff;font-size:.8rem;line-height:1.35}
+.mn-par:hover::after,.mn-par:focus-visible::after{content:attr(data-tip);position:absolute;z-index:2;top:0;left:50%;transform:translateX(-50%);width:max-content;max-width:220px;padding:6px 10px;border-radius:8px;background:#2b2140;color:#fff;font-size:var(--tam-1);line-height:1.35}
 .mn-par.izq::after{left:0!important;transform:none!important}.mn-par.der::after{left:auto!important;right:0;transform:none!important}
 .mn-quienes>li{display:flex;gap:10px;align-items:flex-start}.mn-quienes>li>div{flex:1;min-width:0}
 .mn-quienes ul{margin:4px 0;padding-left:18px}.mn-quienes ul li{padding:1px 0;border:0}.mn-quienes ul small{display:inline}

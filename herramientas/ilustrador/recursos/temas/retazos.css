@@ -12,15 +12,9 @@ html[data-piel=retazos]{
 html.noche[data-piel=retazos]{--t-enlace:#a9c4f5;--t-papel:#2b2146;--t-hoja:#332852;--t-suave:#3d3160;--t-titulo:#ffe3d3;--t-acento:#ff9d86;--t-fondo:#1c1838}
 html.piezas.noche[data-piel=retazos]:not(.contraste)::before{background-image:var(--z-noche)!important}
 /* su estandarte: el nombre ya viene bordado en el bastidor, entre la casita y el puesto de telas, que se paran en la barra del menú */
-html.piezas[data-piel=retazos][data-piel] .estandarte:before{aspect-ratio:5;border-radius:0;box-shadow:none;background:var(--z-logo) center 30%/auto 92% no-repeat,var(--z-casita) 7% 100%/auto 88% no-repeat,var(--z-puesto) 93% 100%/auto 88% no-repeat}
-html.piezas[data-piel=retazos][data-piel] .estandarte .logo{opacity:0}
-html.piezas:not(.contraste)[data-piel=retazos] .estandarte .tira{margin-top:0}
+html.piezas[data-piel=retazos] .estandarte .logo{aspect-ratio:5;border-radius:0;box-shadow:none;background:var(--z-logo) center 30%/auto 96% no-repeat,var(--z-casita) 0 100%/auto 84% no-repeat,var(--z-puesto) 100% 100%/auto 84% no-repeat}
+html.piezas[data-piel=retazos] .estandarte .logo:before{display:none}
 /* las hojas, los corazones, los botones y la flecha de sus botones van a los lados del texto, no debajo */
 html.piezas:not(.contraste)[data-piel=retazos] :is(.btn,button):is(.verde-b,.rosa,.rojo,.naranja):not(:disabled){padding-inline:2.15em}
 html.piezas:not(.contraste)[data-piel=retazos] :is(.btn,button).azul:not(:disabled){padding-right:2em}
 html.piezas:not(.contraste)[data-piel=retazos] #lateral .pl-activa:not(.pl-vacia) .pl-acc{gap:8px}
-@media (max-width:820px){
- html.piezas[data-piel=retazos][data-piel] .estandarte:before{aspect-ratio:2400/1060;margin:0;background:var(--z-logo-de-celular) center/contain no-repeat}
- /* fuera de la portada, la franja: el mismo bastidor entre la casita y el puesto */
- html.piezas[data-piel=retazos][data-piel] body:not([data-pagina=portada]) .estandarte:before{aspect-ratio:4.6;background:var(--z-logo) center/auto 94% no-repeat,var(--z-casita) 3% 100%/auto 80% no-repeat,var(--z-puesto) 97% 100%/auto 80% no-repeat}
-}

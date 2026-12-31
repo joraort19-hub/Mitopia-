@@ -8,7 +8,6 @@
    La tabla sale de la de los juegos (tablas/talentos.js), para que el portal y los juegos lean lo mismo. Lo que es igual
    para todos ya va escrito en las páginas (el recuadro «Talento que conviene» de cada juego y las etiquetas del Salón y
    del Refugio): las etiquetas de aquí se escriben igual que esas. */
-import { cuentaId } from '../cuenta/sesion.js';
 import { imagenDe } from './retrato.js';
 import { nivelDelVinculo } from './vinculo.js';
 import { busca, escapa, todos } from '../nucleo/dom.js';
@@ -125,15 +124,15 @@ export function talentos() {
         sinTalento: !!(casilla && casilla.checked),
       };
     },
-    /* Página de un juego, con cuenta: quién entra y con quién más se podría entrar. */
+    /* Página de un juego: quién entra y con quién más se podría entrar. */
     juego: function (juego) {
       const lugar = busca('#talento-dyn');
-      const acompana = cuentaId ? mitpetActivo() : null;
+      const acompana = mitpetActivo();
       if (lugar && acompana) lugar.innerHTML = quienEntra(acompana, juego) + otrasCriaturas(juego);
     },
     /* Salón de juegos: resalta los juegos donde cuenta el talento de la criatura que acompaña. */
     salon: function () {
-      const acompana = cuentaId ? mitpetActivo() : null;
+      const acompana = mitpetActivo();
       if (!acompana) return;
       todos('.tal-linea[data-j]').forEach(linea => {
         if (grado(acompana, linea.dataset.j) === GRADO.dormido) return;
