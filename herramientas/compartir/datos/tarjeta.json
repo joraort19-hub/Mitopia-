@@ -1,0 +1,15 @@
+{
+ "archivo": "compartir.jpg",
+ "sitio": "https://joraort19-hub.github.io/Mitopia-/",
+ "descripcion": "El letrero de Mitopía en el claro de un bosque, con Trompo, Zarpón, Flamas, Nebulo y Celeste",
+ "medidas": [1200, 630],
+ "escena": "img/jardin/claro.webp",
+ "letrero": {"ancho": 940, "arriba": 14, "nombre": [255, 1008]},
+ "mitpets": [
+  {"especie": "trompo", "alto": 240, "centro": 160, "suelo": 590},
+  {"especie": "celeste", "alto": 274, "centro": 1052, "suelo": 590},
+  {"especie": "zarpon", "alto": 258, "centro": 380, "suelo": 606},
+  {"especie": "nebulo", "alto": 218, "centro": 824, "suelo": 606},
+  {"especie": "flamas", "alto": 258, "centro": 598, "suelo": 616}
+ ]
+}

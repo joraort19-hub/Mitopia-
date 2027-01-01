@@ -2,7 +2,7 @@
 
 ## Gráficos (carpeta `ui247/`)
 - `corta.py` recorta las 50 hojas de «objetos-premium-y-faltantes» (repo privado de arte) en 145 piezas: 84 iconos a color, 14 escudos de antigüedad, marcos y medallas de logros, 5 rangos (con versión gris), 8 medallas del pasaporte, icono de la app y moneda MP. Hojas de 10 en cuadrícula 5×2; las de 4 y 7 por componentes.
-- `assets.py` las deja en tamaño web (`img/ic/*.webp` 160 px, `img/ui/*.webp`, iconos 192/512/maskable/iPhone, `compartir.jpg`) y escribe `caja247.json` (dónde va el efecto y el listón dentro de cada pieza).
+- `assets.py` las deja en tamaño web (`img/ic/*.webp` 160 px, `img/ui/*.webp`, iconos 192/512/maskable/iPhone, `compartir.jpg`, que desde la v34.2 se arma en `../compartir`) y escribe `caja247.json` (dónde va el efecto y el listón dentro de cada pieza).
 - `rev.py` arma hojas de revisión; `foto.py ancho 'pagina.html#selector'` toma capturas y lista errores de JS.
 - `mejoras/v247.js|css|py`, `cierre247.py`; `tierras.py` paso 23.
 
