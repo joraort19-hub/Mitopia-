@@ -63,6 +63,7 @@ export function confeti() {
     const ancho = (lienzo.width = innerWidth);
     const alto = (lienzo.height = innerHeight);
     const pincel = lienzo.getContext('2d');
+    if (!pincel) return; /* a un celular sin memoria no se le puede pedir un lienzo más: se queda sin confeti */
     const esperan = [];
     const ahora = performance.now();
     lienzo.id = 'confeti-l';

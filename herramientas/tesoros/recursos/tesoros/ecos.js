@@ -16,7 +16,7 @@
   const LUGARES = {
     // ---------- Centro de Mitopía ----------
     arbol: ['arbol.html', 'el Gran Árbol', ['instrumentos', 'joyas', 'luces'], ['Las hojas del Gran Árbol caen en espiral y una trae una pista escrita con savia.', 'Una raíz se mueve apenas y deja ver una puertita que nadie había notado.']],
-    donaciones: ['donaciones.html', 'la Rama que Regala', ['mochilas', 'joyas'], ['Una moneda de hoja dorada baja flotando de una rama y se te queda en la mano.', 'Los regalos colgados tintinean todos a la vez, como si aplaudieran.']],
+    donaciones: ['donaciones.html', 'la Rama que Regala', ['mochilas', 'joyas'], ['Una moneda de hoja dorada baja flotando de una rama y se te queda en la mano.', 'Los sacos de monedas tintinean todos a la vez, como si aplaudieran.']],
     pinceles: ['tiendas.html?hoja=pinceles', 'el Centro de Arte', ['oficios', 'juguetes'], ['Un pincel se moja solo y pinta en el aire una flecha de colores.', 'Las manchas del piso se juntan y forman, por un momento, el mapa de un tesoro.']],
     juegos: ['juegos.html', 'la Juguetería', ['juguetes', 'relojes'], ['Todos los juguetes del estante giran la cabeza hacia ti y uno guiña un ojo.', 'Una caja sorpresa se abre sola y adentro hay una ficha con tu nombre.']],
     tiendas: ['subastas.html', 'la Casa de Subastas', ['joyas', 'defensas', 'relojes'], ['El mazo de las subastas golpea tres veces sin que nadie lo sostenga: «¡Adjudicado!».', 'Una vitrina vacía se enciende y muestra el lugar exacto donde iría tu pieza.']],

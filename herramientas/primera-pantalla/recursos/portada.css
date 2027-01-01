@@ -23,7 +23,7 @@ html:not(.quieto) .hoy-mitpet img{animation:hoy-respira 3.6s ease-in-out infinit
 .hoy-rotulo b{font-size:var(--tam-1);letter-spacing:.06em;text-transform:uppercase}
 /* La fiesta de hoy: una pastilla con sus propios colores, para que se lea igual en cualquier tema y de noche. */
 #hoy .hoy-rotulo a{padding:0 8px;border-radius:999px;background:#ffd3e6;color:#7a1746;font-weight:700;text-decoration:none}
-.hoy-dice h2{margin:0 0 4px;font:700 var(--tam-4)/1.12 var(--red);color:var(--titulo);text-wrap:balance}
+.hoy-dice h1{margin:0 0 4px;font:700 var(--tam-4)/1.12 var(--red);color:var(--titulo);text-wrap:balance}
 .hoy-dice p{margin:0 0 10px;font-size:var(--tam-2);line-height:1.35}
 
 /* Las tarjetas: icono, rótulo, título y un renglón de detalle. */
@@ -58,7 +58,7 @@ html.noche .hoy-tarjeta{background:#2c2850;color:#efeaff;border-color:#4a4580;bo
  .hoy{padding:12px;margin-bottom:12px}
  .hoy-escena{gap:10px}
  .hoy-mitpet{width:128px;height:128px}
- .hoy-dice h2{font-size:var(--tam-3)}
+ .hoy-dice h1{font-size:var(--tam-3)}
  .hoy-dice p{margin-bottom:8px;font-size:var(--tam-2)}
  /* En el celular las tarjetas van una bajo la otra, con la flecha que invita a tocarlas. */
  .hoy-tarjetas{grid-template-columns:minmax(0,1fr);gap:8px}
