@@ -6,7 +6,7 @@ import { tieneLaClave } from '../nucleo/tablas.js';
 const DE_SIEMPRE = 'clasica';
 const NOMBRE_Y_DIBUJO = {
   clasica: ['Clásica Mitopía', 'img/isla-3x2-480.webp'],
-  marea: ['Ciudad Coralina', 'img/ciudad-coralina-480.webp'],
+  marea: ['Ciudad Coralina', 'img/ciudad-coralina-3x2-480.webp'],
   corsaria: ['Valle de la Sopa', 'img/aldeas/sopa-480.webp'],
   sombras: ['Colina del Omurice', 'img/aldeas/omelette-480.webp'],
   peluche: ['Villa Dulce', 'img/ciudad-dulce-480.webp'],

@@ -1,7 +1,7 @@
 {
- "isla": {"parche": "centro", "esquina": [37, 44], "aTresMedios": true, "deNoche": {"mapa": "isla-n", "pagina": "isla.html"}},
+ "isla": {"original": "NUEVO MAPA DE MITOPÍA CENTRAL.jpeg", "aTresMedios": true, "deNoche": {"mapa": "isla-n", "pagina": "isla.html"}},
  "ciudad-aurora": {"parche": "aurora", "esquina": [0, 97]},
- "ciudad-coralina": {"parche": "coralina", "esquina": [0, 20]},
+ "ciudad-coralina": {"original": "Nueva Ciudad Coralina.jpeg", "parche": "coralina", "esquina": [1016, 4], "aTresMedios": true},
  "ciudad-caldera": {"parche": "caldera", "esquina": [69, 0]},
  "ciudad-draco": {"parche": "draco", "esquina": [21, 114]},
  "ciudad-heroes": {"parche": "heroes", "esquina": [41, 42]},

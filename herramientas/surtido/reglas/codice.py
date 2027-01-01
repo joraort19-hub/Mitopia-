@@ -23,6 +23,7 @@ _QUIEN_ATIENDE = re.compile(r'<img src="img/tenderos22/([\w-]+)-\d+\.webp".*?<p 
 
 CON_OTRO_QUEHACER = ('mostrador', 'plegado')          # formas de una tienda que va dentro de otra página
 ESCENA_DE_UN_LUGAR = 'img/interiores/int-%s-640.webp'
+CON_COPIA_EN_3_2 = (CENTRO, 'coralina')                 # sus mapas miden otra cosa: 4:3 y 16:9
 RETRATO_DE_TENDERO, TENDERO_EN_SU_PUERTA, RETRATO_DE_ESPECIE = 'img/tenderos22/%s-retrato.webp', 'img/tenderos22/%s-800.webp', 'img/especies/%s.svg'   # las aldeas gigantes solo tienen el de la puerta
 SE_JUEGA = 'Aquí se juega «%s». Paga Mitopuntos hasta llenar tu medidor del día.'
 UN_PUESTO = 'El puesto de artesanías %s. Aquí la gente vende lo que hace con sus manos.'
@@ -179,4 +180,5 @@ def mapa_de(tierra: str) -> str:
 
 
 def imagen_de(tierra: str) -> str:
-    return 'img/isla-3x2-480.webp' if tierra == CENTRO else 'img/ciudad-%s-480.webp' % tierra
+    nombre = 'isla' if tierra == CENTRO else 'ciudad-' + tierra
+    return 'img/%s%s-480.webp' % (nombre, '-3x2' if tierra in CON_COPIA_EN_3_2 else '')

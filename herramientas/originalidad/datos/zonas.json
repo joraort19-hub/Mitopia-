@@ -28,10 +28,17 @@
   "juego.html?hoja=juguetes": {"caja": [628, 194, 724, 244]}
  },
  "ciudad-coralina.html": {
-  "comedor.html?hoja=sopa&en=coralina-fonda-de-las-algas": {"caja": [742, 386, 938, 562], "letrero": [773, 358, 148, 28, 14]},
-  "album.html?en=coralina-caracoles-de-coleccion": {"caja": [392, 262, 574, 418], "letrero": [380, 235, 189, 28, 14]},
-  "juego.html?hoja=rebotelago": {"caja": [34, 372, 154, 522], "letrero": [150, 376, 154, 29, 14.5]},
-  "juego.html?hoja=nado": {"caja": [632, 458, 740, 556]}
+  "album.html?hoja=galeria&en=coralina-acuario-de-perlas": {"caja": [86, 62, 240, 196], "letrero": [86, 26.5, 142.5, 27.5, 13.7]},
+  "biblioteca.html?en=coralina-biblioteca-coralina": {"caja": [245, 72, 390, 214], "letrero": [289, 49, 150, 28.5, 14]},
+  "adoptar.html?en=coralina-refugio-del-arrecife": {"caja": [408, 14, 572, 162], "letrero": [513, 7, 156, 28, 14]},
+  "juego.html?hoja=coro": {"caja": [678, 27, 740, 172], "letrero": [722, 26.5, 143.5, 28, 14]},
+  "puesto.html?en=coralina-taller-submarino": {"caja": [712, 108, 922, 244], "letrero": [789, 75, 136.5, 28, 14]},
+  "tiendas.html?hoja=curiosidades&en=coralina-baul-de-las-mareas": {"caja": [60, 207, 236, 344], "letrero": [59, 159.5, 127.5, 50.5, 20]},
+  "album.html?en=coralina-caracoles-de-coleccion": {"caja": [392, 262, 543, 390], "letrero": [380, 234, 189, 28.5, 14]},
+  "tesoros.html?hoja=botellas&en=coralina-casitas-de-concha": {"caja": [643, 258, 772, 384], "letrero": [699.5, 271.5, 174.5, 28, 14]},
+  "comedor.html?hoja=sopa&en=coralina-fonda-de-las-algas": {"caja": [720, 384, 930, 540], "letrero": [773, 356, 147.5, 29, 14]},
+  "juego.html?hoja=rebotelago": {"caja": [46, 386, 150, 516], "letrero": [150, 374, 154, 29, 14.5]},
+  "juego.html?hoja=nado": {"caja": [500, 327, 692, 508], "letrero": [539, 450, 149.5, 28.5, 14]}
  },
  "ciudad-cempasuchil.html": {
   "puesto.html?en=cempasuchil-botica-de-pociones": {"letrero": [214, 280, 107, 46, 4]},

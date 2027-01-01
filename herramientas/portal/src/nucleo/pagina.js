@@ -42,9 +42,13 @@ export function dibujoDeTierra(tierra) {
   }
 }
 
-/* El mapa en 3:2, para los marcos que comparten todas las tierras: el del Centro es el único que mide 4:3. */
+/* El mapa en 3:2, para los marcos que comparten todas las tierras. El del Centro mide 4:3 y el de Ciudad Coralina 16:9:
+   de esos dos hay una copia entera a esa medida. */
+const CON_COPIA_EN_3_2 = ['isla', 'coralina'];
+
 export function vistaDeTierra(tierra) {
-  return tierra === 'isla' ? 'img/isla-3x2-480.webp' : dibujoDeTierra(tierra);
+  const dibujo = dibujoDeTierra(tierra);
+  return CON_COPIA_EN_3_2.includes(tierra) ? dibujo.replace('-480', '-3x2-480') : dibujo;
 }
 
 export function cuantasTierras(visitas) {

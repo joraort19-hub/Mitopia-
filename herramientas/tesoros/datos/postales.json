@@ -1,6 +1,7 @@
 {
  "ancho": 800,
  "alto": 500,
+ "seConservan": ["templo", "palacio", "hongos"],
  "recortes": {
   "globos": {"mapa": "isla", "izquierda": 0.165, "arriba": 0.0, "ancho": 0.135},
   "islotes": {"mapa": "ciudad-draco", "izquierda": 0.045, "arriba": 0.775, "ancho": 0.165},
