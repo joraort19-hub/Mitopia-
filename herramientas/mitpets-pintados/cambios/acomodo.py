@@ -44,12 +44,15 @@ def _cuerpo(puntos: np.ndarray) -> tuple[int, int, int, int]:
 def _por_rasgos(pintado: np.ndarray, de_siempre: np.ndarray) -> Acomodo | None:
     buscador = cv2.SIFT_create(6000)
     (suyos, senas), (otros, otras_senas) = (buscador.detectAndCompute(_en_gris(dibujo), None) for dibujo in (pintado, de_siempre))
-    parejas = [mejor for mejor, segundo in cv2.BFMatcher().knnMatch(senas, otras_senas, k=2) if mejor.distance < PARECIDOS * segundo.distance]
+    vecinas = cv2.BFMatcher().knnMatch(senas, otras_senas, k=2)
+    parejas = [mejor for mejor, segundo in vecinas if mejor.distance < PARECIDOS * segundo.distance]
     if len(parejas) < RASGOS:
         return None
     desde = np.float32([suyos[pareja.queryIdx].pt for pareja in parejas])
     hasta = np.float32([otros[pareja.trainIdx].pt for pareja in parejas])
-    matriz, de_acuerdo = cv2.estimateAffinePartial2D(desde, hasta, method=cv2.RANSAC, ransacReprojThreshold=8, maxIters=10000, confidence=.999)
+    matriz, de_acuerdo = cv2.estimateAffinePartial2D(
+        desde, hasta, method=cv2.RANSAC, ransacReprojThreshold=8, maxIters=10000, confidence=.999
+    )
     if matriz is None or de_acuerdo.sum() < RASGOS or abs(np.degrees(np.arctan2(matriz[1, 0], matriz[0, 0]))) > GIRO:
         return None
     escala = float(np.hypot(matriz[0, 0], matriz[1, 0]))

@@ -25,4 +25,4 @@ export const ABRE = {
  "p6": "2027-01-18"
 };
 
-export const NUEVO = {"v": "34.0", "f": "2026-12-31", "t": "Veintidós lugares estrenan casa"};
+export const NUEVO = {"v": "34.1", "f": "2026-12-31", "t": "Ciento veintitrés Mitpets estrenan pintura"};

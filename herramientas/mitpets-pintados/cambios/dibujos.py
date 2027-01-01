@@ -67,11 +67,15 @@ def con_cajas(motor: str, cajas: dict[str, list]) -> str:
     return parches.cambia_tabla(motor, TABLA, pon)
 
 
+def _sumados(los_de_hoy: str, nuevos: set[str]) -> str:
+    return ','.join(sorted(nuevos | set(filter(None, los_de_hoy.split(',')))))
+
+
 def con_pinceles(pagina: str, pinceles: dict[str, set[str]]) -> str:
     """La Enciclopedia con los pinceles nuevos de cada especie en su ficha."""
     for especie, nuevos in pinceles.items():
         ficha = re.compile(r'(<a class="mp245" id="%s"[^>]*? data-pint=")([^"]*)(")' % re.escape(especie))
-        pagina, veces = ficha.subn(lambda hallada: hallada[1] + ','.join(sorted(nuevos | set(filter(None, hallada[2].split(','))))) + hallada[3], pagina)
+        pagina, veces = ficha.subn(lambda hallada: hallada[1] + _sumados(hallada[2], nuevos) + hallada[3], pagina)
         if veces != 1:
             raise parches.ParcheNoAplica('la ficha de «%s» aparece %d veces y se esperaba 1' % (especie, veces))
     return pagina
