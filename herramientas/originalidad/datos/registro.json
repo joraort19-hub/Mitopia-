@@ -6,7 +6,7 @@
  ],
  "revisados": {},
  "carpetas": {
-  ".": {"de": ["sin-anotar"], "nota": "El icono y la tarjeta para compartir: se rehacen con el logo nuevo."},
+  ".": {"de": ["jrov", "sin-anotar"], "nota": "La tarjeta para compartir se arma con dibujos de JROV (herramientas/compartir); el icono se rehace con el logo nuevo."},
   "img": {"de": ["jrov", "codigo", "sin-anotar"], "nota": "Los mapas son de las primeras versiones; el Gran Árbol por dentro y las copas del árbol son de JROV; el código QR se hizo con código."},
   "img/aldeas": {"de": ["sin-anotar"]},
   "img/avatares": {"de": ["jrov", "deriva"], "nota": "Doce obras de JROV; los retratos de bolsillo salen de img/personajes."},
