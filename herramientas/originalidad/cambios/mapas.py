@@ -34,7 +34,7 @@ class Medida(NamedTuple):
 
 AL_DOBLE = '-2x'
 TAMANOS = (Medida(AL_DOBLE, 1920, 84), Medida('', 960, 86), Medida('-480', 480, 82))
-A_TRES_MEDIOS = (Medida('-3x2', 960, 86), Medida('-3x2-480', 480, 82))
+A_TRES_MEDIOS = (Medida('-3x2', 960, 86), Medida('-3x2-480', 480, 72))         # la chica sale en la portada, que cuida su peso
 DESENFOQUE = .02                      # el del relleno de esas copias, en partes de su ancho
 CUADRO = 16                           # el parche se compara por cuadros de estos puntos: así un retoque chico sobre otro grande no se pierde
 YA_RETOCADO = 22                      # diferencia media con el parche, de 255, que puede tener el peor cuadro de un mapa ya retocado: el WebP
@@ -113,11 +113,14 @@ def _mapa_al_dia(sitio: Sitio, nombre: str, retoque: dict, carpeta_de_jrov: str 
 def pon(sitio: Sitio, nombre: str, retoque: dict, carpeta_de_jrov: str | None = None) -> bool:
     """Deja un mapa al día en todos sus tamaños. Devuelve si hizo falta."""
     mapa = _mapa_al_dia(sitio, nombre, retoque, carpeta_de_jrov)
-    if mapa is None or not _en_sus_tamanos(sitio, nombre, mapa):
+    if mapa is None:
         return False
+    cambio = _en_sus_tamanos(sitio, nombre, mapa)
     if retoque.get('aTresMedios'):
         for sufijo, ancho, calidad in A_TRES_MEDIOS:
-            _guarda(sitio, 'img/%s%s.webp' % (nombre, sufijo), a_tres_medios(mapa, ancho), calidad)
+            cambio |= _guarda(sitio, 'img/%s%s.webp' % (nombre, sufijo), a_tres_medios(mapa, ancho), calidad)
+    if not cambio:
+        return False
     if 'deNoche' in retoque:
         placas = zonas.letreros_de(sitio.lee(retoque['deNoche']['pagina']))
         _en_sus_tamanos(sitio, retoque['deNoche']['mapa'], noche.de_noche(mapa, placas, escala=mapa.width / zonas.ANCHO))
