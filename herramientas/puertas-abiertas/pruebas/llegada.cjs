@@ -1,10 +1,11 @@
 // El camino de quien llega por primera vez, sin cuenta: la portada se entiende sin deslizar, adopta, sigue la guía y su partida
 // lo espera al volver. En ese primer día nadie más le habla, aunque la Copa, las cartas y los sucesos estén a la orden.
 //   node llegada.cjs [--fotos <carpeta>]
-const { abreNavegador, abrePagina, ORIGEN } = require('../../juegos3d/prueba/arnes.cjs');
+const { abreNavegador, abrePagina, enElDia, ORIGEN } = require('../../juegos3d/prueba/arnes.cjs');
 const { esperaLaPagina, PANTALLAS: MEDIDAS } = require('../../avisos-y-errores/pruebas/escenario.cjs');
 
 const PANTALLAS = ['laptop', 'celular'];
+const UN_DIA_DE_COPA = enElDia('2026-12-30T12:00:00');   // y que no es el día de ninguna especie: ese día hay una más en el Refugio
 const HABLAN = '.mudanza, .ra-tarjeta, .dlg';       // la guía, las tarjetas del rincón (premios, sucesos, avisos) y las cartas
 const LOS_SUCESOS_YA = { 'sucesos/reparte.js': (codigo) => codigo.replace(/AL_LLEGAR = \[[^\]]*\]/, 'AL_LLEGAR = [50, 60]') };
 const fotos = process.argv[2] === '--fotos' ? process.argv[3] : '';
@@ -21,7 +22,9 @@ const estaALaVista = (pagina, selector) => pagina.evaluate((cual) => {
 async function recorre(navegador, pantalla) {
   const fallas = [];
   const falla = (bien, que) => { if (!bien) fallas.push(`${pantalla}: ${que}`); };
-  const { pagina, errores, cierra } = await abrePagina(navegador, 'index.html', { ...MEDIDAS[pantalla], sucesos: true, retoca: LOS_SUCESOS_YA });
+  const { pagina, errores, cierra } = await abrePagina(navegador, 'index.html', {
+    ...MEDIDAS[pantalla], sucesos: true, retoca: LOS_SUCESOS_YA, antes: UN_DIA_DE_COPA,
+  });
   const foto = async (nombre) => { if (fotos) await pagina.screenshot({ path: `${fotos}/${pantalla}-${nombre}.png` }); };
   const solaLaGuia = async (donde) => {
     const hablan = await quienesHablan(pagina);

@@ -102,21 +102,21 @@
    "imagen": "img/ciudad-coralina.webp",
    "tamanos": "img/ciudad-coralina-480.webp 480w, img/ciudad-coralina.webp 960w, img/ciudad-coralina-2x.webp 1920w",
    "ancho": 960,
-   "alto": 640,
-   "chico": "img/ciudad-coralina-480.webp",
+   "alto": 540,
+   "chico": "img/ciudad-coralina-3x2-480.webp",
    "grande": "img/ciudad-coralina-2x.webp"
   },
   "paradas": [
-   [834, 560],
-   [689, 415],
-   [545, 449],
-   [399, 455],
-   [213, 477],
-   [95, 349],
-   [329, 299],
-   [421, 161],
-   [635, 237],
-   [829, 179]
+   [748, 460],
+   [700, 337],
+   [500, 420],
+   [350, 440],
+   [215, 455],
+   [85, 440],
+   [140, 300],
+   [335, 170],
+   [612, 180],
+   [850, 178]
   ],
   "caraDelGuardian": "img/guardianes/keta-cara.webp",
   "portadaDelDuelo": {

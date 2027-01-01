@@ -1,4 +1,4 @@
-# Mitopía propia y original (v31.1, v32.1, v33.2, v33.3 y v34.0)
+# Mitopía propia y original (v31.1, v32.1, v33.2, v33.3, v34.0 y v34.1)
 
 El 30 de diciembre de 2026 JROV aprobó que Mitopía se vea y se llame como nada más: mapas con detalles propios, nombres propios, una sola
 identidad y nueve tierras repartidas en tres hilos. Aquí está lo que no necesitaba dibujos nuevos y el control que se queda para siempre. La
@@ -9,12 +9,16 @@ En la v34.0 los mapas estrenaron veintidós edificios que dibujó JROV: veinte r
 la Fonda de las algas y el arco de Ruinas sumergidas en Ciudad Coralina. Con ellos bajó otra vez el parecido de los tres que siguen en
 `porRetocar` (los rasgos que coinciden pasaron de 240 a 51 en Héroes, de 350 a 24 en Cempasúchil y de 250 a 20 en Caldera).
 
+En la v34.1 JROV mandó dibujados de nuevo los mapas del Centro y de Ciudad Coralina: reemplazan a los anteriores enteros. En el Centro cada
+edificio y cada letrero sigue en su sitio. En Ciudad Coralina cambió todo de lugar, el mapa pasó a medir 16 a 9 y el castillo del fondo es
+ahora el Refugio del arrecife: su letrero no venía pintado y se tomó del mapa anterior.
+
 ## Los pasos
 
 | Paso | Qué hace |
 |---|---|
 | `zonas` | lo que se toca en los mapas, donde quedó cada edificio que se mudó y los tres letreros de Pueblo Cempasúchil que se encimaban |
-| `mapas` | los nueve mapas retocados (ocho tierras y el del mundo), en todos sus tamaños; el Centro, también de noche |
+| `mapas` | los dos mapas que JROV dibujó de nuevo (con `--jrov`) y los ocho retocados (siete tierras y el del mundo), en todos sus tamaños; el Centro, también de noche |
 | `lema` | «Cuida a un Mitpet y descubre su mundo» (`datos/identidad.json`), igual en todas partes |
 | `estandartes` | el lema en los estandartes que traían otro pintado |
 | `letreros` | los letreros pintados de los veinte interiores más viejos, sin la palabra «Interior»; la Rama que Regala y la Poza de los Tintes estrenan el suyo |
@@ -27,7 +31,7 @@ la Fonda de las algas y el arco de Ruinas sumergidas en Ciudad Coralina. Con ell
 ```
 pip install -r requirements.txt                     # numpy, Pillow y OpenCV: para mapas, estandartes, letreros y compara.py
 python3 -I aplica.py zonas
-python3 aplica.py mapas
+python3 aplica.py mapas                              # con --jrov <carpeta> también los que JROV dibujó de nuevo
 (cd ../mapa-vivo && for mapa in mundo isla aurora coralina caldera draco heroes cempasuchil dulce; do python3 -I arma.py $mapa; done)
 python3 -I ../v266/aplica.py aventura                # si cambió el camino de una Aventura (../v266/datos/senderos.json)
 python3 ../puertas-abiertas/aplica.py peso           # las copias de 1200 px; antes se borran las de los mapas que cambiaron
@@ -66,6 +70,11 @@ otros sitios. En el Centro pidió, además, cambiar de lugar los edificios y sac
 cambiar nueve casas. Los mapas que la comparación ya no señala salieron de `porRetocar`: el del mundo, el Centro, Aldea Aurora, Ciudad
 Coralina, Isla Draco, Villa Dulce y el Oasis. Cuando no quede ninguno, `revisa` pide quitar de `acerca.html` la
 frase de que algunos mapas se están retocando.
+
+**Cuando JROV manda un mapa nuevo:** en `datos/mapas.json` se anota el nombre de su archivo en `original` (sale `parche`, a menos que le
+falte algún letrero) y, si no mide 3 a 2, `aTresMedios`: de ahí sale la copia `-3x2`, con el mapa entero, para los marcos que comparten todas
+las tierras (`CON_COPIA_EN_3_2` en `../portal/src/nucleo/pagina.js`, en `../surtido/recursos/codice.js` y en `../surtido/reglas/codice.py`).
+Luego se sigue desde el paso 3 de abajo.
 
 **Para retocar un mapa:**
 

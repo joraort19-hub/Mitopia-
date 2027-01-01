@@ -1,4 +1,4 @@
-"""El retoque de los mapas: el parche se reconoce, la noche sale del día y cada zona queda en su lugar nuevo."""
+"""Los mapas: el parche se reconoce, el que JROV dibujó de nuevo queda entero, la noche sale del día y cada zona queda en su lugar nuevo."""
 import os
 import unittest
 
@@ -42,6 +42,31 @@ class ElParche(unittest.TestCase):
         self.assertTrue(mapas.ya_esta(mapa, parche, (0, 0)))
 
 
+class ElMapaNuevo(unittest.TestCase):
+    """Uno que JROV dibujó de nuevo y no mide 3 a 2."""
+
+    def test_en_el_marco_de_tres_a_dos_se_ve_entero_y_sin_franjas_lisas(self):
+        mapa = Image.new('RGB', (1600, 900), (40, 120, 200))
+        mapa.paste((250, 60, 60), (0, 0, 80, 900))               # lo que está en sus dos orillas no se corta
+        mapa.paste((60, 250, 60), (1520, 0, 1600, 900))
+        copia = mapas.a_tres_medios(mapa, 960)
+        self.assertEqual(copia.size, (960, 640))
+        self.assertGreater(copia.getpixel((10, 320))[0], 200)
+        self.assertGreater(copia.getpixel((950, 320))[1], 200)
+        self.assertGreater(copia.getpixel((480, 5))[2], 150, 'arriba va el mismo mapa, no una franja negra')
+
+    def test_la_pagina_le_guarda_su_alto(self):
+        pagina = '<img src="img/ciudad-x.webp" srcset="img/ciudad-x-480.webp 480w" width="960" height="640" alt="X"><img src="img/otra.webp" width="960" height="640">'
+        nueva = mapas.con_su_alto(pagina, 'ciudad-x', Image.new('RGB', (1920, 1080)))
+        self.assertIn('width="960" height="540" alt="X"', nueva)
+        self.assertIn('img/otra.webp" width="960" height="640"', nueva)
+
+    def test_sin_la_carpeta_de_jrov_no_se_toca(self):
+        for nombre, retoque in dato('mapas').items():
+            if 'original' in retoque:
+                self.assertFalse(mapas.pon(SITIO, nombre, retoque), nombre)
+
+
 class LaNoche(unittest.TestCase):
     def test_oscurece_el_dia_enciende_las_luces_y_deja_los_letreros(self):
         dia = np.full((60, 120, 3), (150, 190, 110), np.uint8)
@@ -74,9 +99,26 @@ class LasZonas(unittest.TestCase):
 class EsteSitio(unittest.TestCase):
     def test_cada_mapa_ya_tiene_su_retoque(self):
         for nombre, retoque in dato('mapas').items():
+            if 'parche' not in retoque:
+                continue
             with self.subTest(nombre):
                 parche = Image.open(os.path.join(cambios.CARPETA, 'recursos', 'mapas', retoque['parche'] + '.webp')).convert('RGBA')
                 self.assertTrue(mapas.ya_esta(_abre('img/%s-2x.webp' % nombre), parche, tuple(retoque['esquina'])))
+
+    def test_cada_mapa_mide_en_su_pagina_lo_que_mide_de_verdad(self):
+        for nombre in dato('mapas'):
+            with self.subTest(nombre):
+                ancho, alto = _abre('img/%s.webp' % nombre).size
+                pagina = SITIO.lee({'mapa-central': 'mapa'}.get(nombre, nombre) + '.html')
+                self.assertRegex(pagina, r'<img src="img/%s\.webp"[^>]* width="%d" height="%d"' % (nombre, ancho, alto))
+
+    def test_los_que_no_miden_tres_a_dos_tienen_su_copia(self):
+        for nombre in dato('mapas'):
+            if nombre == 'mapa-central':
+                continue
+            ancho, alto = _abre('img/%s.webp' % nombre).size
+            with self.subTest(nombre):
+                self.assertEqual(abs(ancho / alto - 3 / 2) > .01, os.path.exists(SITIO.ruta('img/%s-3x2.webp' % nombre)))
 
     def test_las_zonas_estan_al_dia_y_ningun_letrero_tapa_a_otro(self):
         for pagina, lugares in dato('zonas').items():

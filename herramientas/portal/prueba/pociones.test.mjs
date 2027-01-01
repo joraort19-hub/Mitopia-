@@ -9,17 +9,14 @@ import { abreUnaPagina, laPartidaGuardada, ponLaPagina } from './navegador.mjs';
 
 ponLaPagina();
 const BOTICA = await import('../src/pociones/en-el-mundo.js');
+const { claveDelDia } = await import('../src/nucleo/tiempo.js');
 
 const HORA = 3600000;
 const DE_LA_HERRAMIENTA = JSON.parse(
   readFileSync(new URL('../../pociones/datos/pociones.json', import.meta.url), 'utf8'),
 );
 
-/* jsdom no dibuja en lienzos: el confeti de un premio se queja de eso. */
-const SIN_LIENZO = /reading 'clearRect'/;
-
-const dia = fecha => `${fecha.getFullYear()}-${fecha.getMonth() + 1}-${fecha.getDate()}`;
-const HOY = dia(new Date());
+const HOY = claveDelDia();
 const mitpet = mas => ({
   name: 'Nube',
   species: 'pompon',
@@ -38,10 +35,7 @@ async function abre(t, direccion, { clasico = {}, pets = [mitpet()], dosis = {},
     partida: { pets, active: 0, coins: 100000, ...mas, clasico: { ...clasico, pociones } },
     vieneDe: 'https://mitopia.test/mochila.html',
   });
-  assert.deepEqual(
-    errores.filter(error => !SIN_LIENZO.test(error)),
-    [],
-  );
+  assert.deepEqual(errores, []);
   const direccionFinal = new URL(ventana.location.href).searchParams;
   return {
     ventana,
@@ -411,7 +405,7 @@ test('lo que el portal repite de la Botica es lo mismo que dicen sus reglas', ()
   BOTICA.TITULOS_DE_LA_BOTICA.forEach(([, titulo], lugar) => assert.ok(titulo.startsWith(conTitulo[lugar].nombre)));
 });
 
-const AYER = dia(new Date(Date.now() - 24 * HORA));
+const AYER = claveDelDia(new Date(Date.now() - 24 * HORA));
 const TRES = { raiz: AYER, cuerda: AYER, bano: AYER };
 const cuentaDe = ({ document }) =>
   +/(\d+) de/.exec(document.querySelector('.titulo-pag p, .medidor')?.textContent)?.[1];

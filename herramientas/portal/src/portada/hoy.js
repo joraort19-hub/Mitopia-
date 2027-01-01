@@ -384,7 +384,7 @@ export function hoyEnMitopia() {
       viaje ? `${hoyDe(nombreDeLaTierra(viaje.tierra))} en ${hoyFalta(viaje.vuelve - ahora)}` : '',
     );
     const seVe = viaje ? '' : ANIMO_QUE_SE_VE[expresion(criatura)];
-    return `<div class="hoy-escena"><a class="hoy-mitpet${viaje ? ' de-viaje' : ''}" href="criatura.html" aria-label="Ver a ${escapa(criatura.name)}">${imagenDe('activa', RETRATO, `Retrato de ${criatura.name}`, ' fetchpriority="high"')}</a><div class="hoy-dice"><h2 id="hoy-titulo">${escapa(saludo.titulo)}</h2><p${seVe ? ` data-animo="${seVe}"` : ''}>${escapa(saludo.dice)}</p><a class="btn chico verde-b" href="${saludo.pagina}">${escapa(saludo.boton)}</a></div></div>`;
+    return `<div class="hoy-escena"><a class="hoy-mitpet${viaje ? ' de-viaje' : ''}" href="criatura.html" aria-label="Ver a ${escapa(criatura.name)}">${imagenDe('activa', RETRATO, `Retrato de ${criatura.name}`, ' fetchpriority="high"')}</a><div class="hoy-dice"><h1 id="hoy-titulo">${escapa(saludo.titulo)}</h1><p${seVe ? ` data-animo="${seVe}"` : ''}>${escapa(saludo.dice)}</p><a class="btn chico verde-b" href="${saludo.pagina}">${escapa(saludo.boton)}</a></div></div>`;
   }
 
   /* Los botones de sonido de la portada, que van sueltos arriba de la página, pasan al encabezado del recuadro:

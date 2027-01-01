@@ -4,7 +4,8 @@ Cada una es un recorte del mapa de su tierra (``img/<mapa>-2x.webp``), sin letre
 rincón es cada una está en ``datos/postales.json``: el lado izquierdo, el de arriba y el ancho del recorte, en partes del
 mapa; el alto sale de la proporción de la postal. Las claves son las de ``DESTINOS`` en ``recursos/tesoros/flota.js``.
 
-Cuando JROV dibuje una postal propia, se guarda en ``recursos/postales/<clave>.png`` y gana sobre el recorte.
+Cuando JROV dibuje una postal propia, se guarda en ``recursos/postales/<clave>.png`` y gana sobre el recorte. Las de
+``seConservan`` ya no cambian: su rincón salió del mapa cuando JROV lo volvió a dibujar, y la postal lo recuerda.
 """
 import io
 import os
@@ -47,6 +48,8 @@ def ejecuta(opciones) -> None:
         propio = os.path.join(DIBUJOS_PROPIOS, clave + '.png')
         if os.path.exists(propio):
             postal = Image.open(propio).convert('RGB').resize(medida, Image.LANCZOS)
+        elif clave in postales['seConservan']:
+            continue
         else:
             with Image.open(sitio.ruta('img/%s-2x.webp' % rincon['mapa'])) as mapa:
                 postal = recorta(mapa.convert('RGB'), rincon['izquierda'], rincon['arriba'], rincon['ancho'], medida)

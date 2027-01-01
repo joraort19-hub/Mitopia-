@@ -109,7 +109,10 @@ class CadaMarcoConSuForma(unittest.TestCase):
                 self.assertAlmostEqual(ancho / alto, 16 / 9, delta=.01)
 
     def test_los_mapas_de_los_marcos_compartidos_miden_3_2(self):
-        for ruta in ('img/isla-3x2-480.webp', 'img/isla-3x2.webp', *SITIO.archivos('img/ciudad-*-480.webp')):
+        """El Centro mide 4:3 y Ciudad Coralina 16:9: para esos marcos tienen su copia «-3x2»."""
+        con_copia = ('img/isla', 'img/ciudad-coralina')
+        de_siempre = [ruta for ruta in SITIO.archivos('img/ciudad-*-480.webp') if not ruta.startswith(con_copia)]
+        for ruta in [*de_siempre, *(mapa + medida for mapa in con_copia for medida in ('-3x2-480.webp', '-3x2.webp'))]:
             with self.subTest(ruta):
                 ancho, alto = medidas(ruta)
                 self.assertAlmostEqual(ancho / alto, 3 / 2, delta=.01)
