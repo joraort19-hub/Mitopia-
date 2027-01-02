@@ -455,8 +455,9 @@ export function pintaTiendaVentas() {
       tiendaVentasDyn.innerHTML = sinTienda();
       return;
     }
-    tiendaVentasDyn.innerHTML = tienda.ventas.length
-      ? `<table class="tabla"><tr><th>Fecha</th><th>Objeto</th><th>Comprador</th><th>Precio</th></tr>${tienda.ventas
+    const ventas = tienda.ventas.filter(venta => venta && venta.k);
+    tiendaVentasDyn.innerHTML = ventas.length
+      ? `<table class="tabla"><tr><th>Fecha</th><th>Objeto</th><th>Comprador</th><th>Precio</th></tr>${ventas
           .slice(0, 60)
           .map(
             venta =>

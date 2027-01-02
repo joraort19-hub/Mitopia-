@@ -3,6 +3,8 @@
 - **Un Mitpet en su pose.** Las hojas `img/criaturas/m-<especie>.webp` traen diez cuadros y una página enseña uno: por los tres que duermen
   al pie se bajaban 187 KB en cada página. De aquí sale cada pose en su propio archivo, `img/criaturas/cuadros/<talla>-<especie>-<pose>.webp`:
   «c» para los que miden 80 px o menos y «m» para los demás. El portal las pide en `mascotaDePapel` (src/mitpet/retrato.js).
+- **Los bebés del Refugio.** Eran el fondo de una caja, que se bajaba cuando la tarjeta ya estaba a la vista: al deslizar salían en blanco.
+  Ahora cada uno es una imagen que se pide antes de llegar a ella, pesa menos y enseña uno de sus tres cuadros con `object-position`.
 - **El encabezado, los iconos y los dibujos de «no hay nada».** Además del WebP llevan su AVIF, que pesa cerca de la mitad. Solo lo pide el
   navegador que sabe abrirlo. El encabezado mide 390 px en un celular y 550 en una computadora: con 880 le basta, y el de 1320 queda para las
   computadoras de pantalla doble.
@@ -29,12 +31,19 @@ ENCABEZADOS = 'pieles/*-1320.webp', 60   # qué archivos y con qué calidad de A
 ENCABEZADO_CHICO, SU_CALIDAD = 880, 55
 ICONOS = 'ic/*.webp', 62
 VACIOS = 'estados/*.webp', 60            # lo que se ve donde todavía no hay nada (src/nucleo/vacios.js)
+BEBES = 'criaturas/b-*.webp', 60
 
 _SABE_ABRIR = '@supports (background:image-set(url(a) type("image/avif"))){\n%s}\n'      # quien no, se queda con el WebP
 _MITPET = re.compile(r'<span class=(\\?")mo\1 style=\1--hoja:url\(img/criaturas/[cm]-(\w+)\.webp\);--k:(\d);width:(\d+)px\1 '
                      r'role=\1img\1 aria-label=\1([^"\\]*)\1></span>')
+_BEBE = re.compile(r'<span class="bb" style="--hoja:url\((img/criaturas/b-\w+)\.webp\)" role="img" aria-label="([^"]*)"></span>')
 _ENCABEZADO = re.compile(r'(html\[data-piel=\w+\])\{--p-ban:url\((img/pieles/[\w-]+)-1320\.webp\)')
 _LA_HOJA_COMO_FONDO = (';background:var(--hoja) 0 0/1000% 100% no-repeat;background-position:calc(var(--k,0)*11.111%) 0}', '}')    # regla de .mo
+_EL_BEBE_COMO_FONDO = (                     # reglas de .bb
+    ('.bb{display:block;width:96px;aspect-ratio:1;margin:0 auto;background:var(--hoja) 0 0/300% 100% no-repeat;transition:transform .2s}',
+     '.bb{display:block;width:96px;height:auto;aspect-ratio:1;margin:0 auto;object-position:0 0;transition:transform .2s}'),
+    ('.cuna:nth-child(3n) .bb{background-position:50% 0}', '.cuna:nth-child(3n) .bb{object-position:50% 0}'),
+)
 _ICONO = re.compile(r'(?:^|(?<=[}\n]))([^{}@/\n]*)\{--ic247:url\((img/ic/[\w-]+)\.webp\)')
 
 
@@ -83,7 +92,7 @@ def copias(sitio: Sitio, de_nuevo: bool) -> int:
     imagenes = Path(sitio.raiz) / 'img'
     hojas = sorted((imagenes / 'criaturas').glob('m-*.webp'))
     poses = [(hoja, [una for una in _poses_de(hoja) if de_nuevo or not una[2].exists()]) for hoja in hojas]
-    en_avif = [(dibujo, dibujo.with_suffix('.avif'), 0, calidad) for patron, calidad in (ENCABEZADOS, ICONOS, VACIOS)
+    en_avif = [(dibujo, dibujo.with_suffix('.avif'), 0, calidad) for patron, calidad in (ENCABEZADOS, ICONOS, VACIOS, BEBES)
                for dibujo in sorted(imagenes.glob(patron))]
     en_avif += [(dibujo, dibujo.with_name(dibujo.name.replace('1320.webp', '%d.avif' % ENCABEZADO_CHICO)), ENCABEZADO_CHICO, SU_CALIDAD)
                 for dibujo in sorted(imagenes.glob(ENCABEZADOS[0]))]
@@ -108,6 +117,8 @@ def _en_su_pose(hallado: re.Match) -> str:
 
 def con_las_poses(texto: str) -> str:
     """Una página, o el guion del marco (donde las comillas van escapadas), con cada Mitpet en su pose."""
+    texto = _BEBE.sub(r'<picture><source type="image/avif" srcset="\1.avif"><img class="bb" src="\1.webp" width="300" height="300" alt="\2" '
+                      r'loading="lazy" decoding="async"></picture>', texto)
     return _MITPET.sub(_en_su_pose, texto).replace('<img src="img/criaturas/m-%s.webp"' % MODELO[0],
                                                    '<img src="img/criaturas/cuadros/hoja-%s.webp"' % MODELO[0])
 
@@ -121,7 +132,8 @@ def encabezados_en_avif(hoja: str) -> str:
 
 def la_hoja_del_portal(hoja: str) -> str:
     """Un Mitpet en su pose ya es una imagen, no un trozo de su hoja; y los iconos, en AVIF."""
-    hoja = hoja.replace(*_LA_HOJA_COMO_FONDO)
+    for de_antes, de_hoy in (_LA_HOJA_COMO_FONDO, *_EL_BEBE_COMO_FONDO):
+        hoja = hoja.replace(de_antes, de_hoy)
     reglas = ''.join('%s{--ic247:url(%s.avif)}\n' % regla for regla in _ICONO.findall(hoja))
     return pon_bloque(hoja, 'iconos-en-avif', _SABE_ABRIR % reglas)
 

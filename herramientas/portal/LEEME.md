@@ -6,13 +6,20 @@ compactado que se cambiaba con parches).
 
 ```
 npm ci              # una vez, en esta carpeta
-npm run arma        # src/ → portal.js, en la raíz del sitio
+npm run arma        # src/ → portal.js y lo demás que sale de aquí (abajo), en la raíz del sitio
 npm run coincide    # no escribe nada: falla si portal.js no es lo que sale de src/
 npm run revisa      # el revisor de código y el formato
 npm run prueba      # las pruebas
 ```
 
 El cierre de cada versión (`../paquetes/pasos/cierre.py`) pone la versión en `src/version.js` y lo arma él mismo.
+
+`arma` escribe seis archivos, y ninguno se edita a mano:
+
+- `portal.js`, el que cargan todas las páginas.
+- `portal-historias.js` y `portal-retirados.js`, de `src/aparte/`: tablas largas que solo se piden en la página que las usa.
+- `portal-min.css`, `pieles-min.css` y `pref-min.js`: las copias sin comentarios ni espacios de `portal.401d75d6.css`, `pieles.css` y
+  `pref.js`. Las páginas cargan las copias; se edita el original y se vuelve a armar.
 
 ## Qué hay
 
@@ -37,6 +44,7 @@ src/tesoros/         la puerta a las carpetas tesoros/ y secretos/ del sitio
 src/sonido/          efectos, música de cada tierra, ambientes y discos
 src/enlinea/         lo que necesita el Mundo en línea
 
+src/aparte/          las tablas largas que viajan en su propio archivo
 src/datos/           tablas del portal, en JSON
 src/tablas/          lo que se toma de los datos de otras herramientas, ya recortado: se calcula al armar
 src/para-las-pruebas.js   lo que las pruebas en navegador pueden pedir (window.MITOPIA_PRUEBAS)
@@ -70,6 +78,8 @@ escribir, pero no agrega funciones que falten: nada de `Object.hasOwn`, `.at()` 
   con `NODE_OPTIONS=--max-old-space-size=8192 npm run prueba`.
 - Una prueba que necesita un portal distinto (una página que falla al dibujarse, por ejemplo) lo arma con un módulo cambiado:
   `arma({ 'paginas/jardin.js': codigo => … })`. Si el cambio no encuentra lo que busca, falla y lo dice.
+- `al-azar.test.mjs` manda a cada acción direcciones inventadas (números enormes, nombres reservados, letras donde va un número) y
+  falla si alguna tira un error, deja Mitopuntos negativos o toca lo que no es suyo.
 - Las demás cuidan las cuentas: el medidor del día, las Aventuras, qué hay en cada tienda, cuánto vale una pieza, qué dice
   la portada, qué música suena en cada lugar, y que la partida se guarde y se lea igual.
 

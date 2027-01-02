@@ -1,8 +1,8 @@
 /* Páginas que abren al instante (mejora 5). Fuente: herramientas/primera-pantalla/recursos/instante.css */
 /* Entre una página y otra, la anterior se queda a la vista hasta que la nueva está dibujada, y entonces una se
    funde en la otra; antes la hoja se veía en blanco mientras el portal dibujaba. La transición entera espera en
-   pausa lo que dura «cargando245» (pref.js lo quita a los 3.2 s pase lo que pase) y corre al quitarse. */
-html.cargando245::view-transition-group(*),html.cargando245::view-transition-old(*),html.cargando245::view-transition-new(*){animation-play-state:paused}
+   pausa mientras la página se dibuja («cargando245») y corre al terminar, o a los 3.2 s si hay que enseñar la espera. */
+html.cargando245:not(.en-espera)::view-transition-group(*),html.cargando245:not(.en-espera)::view-transition-old(*),html.cargando245:not(.en-espera)::view-transition-new(*){animation-play-state:paused}
 /* El estandarte, la barra del jugador y la de abajo pasan de una página a la otra por su cuenta: quietos si no
    cambian de sitio, deslizándose si cambian. Con algo que cubre la pantalla (el menú completo, un diálogo, el
    selector de temas, un aviso a pantalla completa) viajan con la página, para no pintarse encima de eso. */

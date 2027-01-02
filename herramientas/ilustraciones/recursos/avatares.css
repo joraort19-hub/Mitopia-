@@ -44,7 +44,7 @@ span.avatar{display:inline-block;vertical-align:middle}
 .av-racimo.t-dulce{--tinta:#ff6fa5}.av-racimo.t-heroes{--tinta:#3a6fd8}.av-racimo.t-oasis{--tinta:#d9a640}
 .av-bienvenida{grid-column:1/-1}
 .av-racimo h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:600 var(--tam-3)/1.2 var(--red)}
-.av-racimo h3 a{color:inherit}
+.av-racimo h3 a{padding:4px 0;color:inherit}
 .av-racimo ul{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 @media (max-width:360px){.av-racimo ul{grid-template-columns:repeat(3,1fr);row-gap:10px}}
 .av-bienvenida ul{grid-template-columns:repeat(5,1fr)}

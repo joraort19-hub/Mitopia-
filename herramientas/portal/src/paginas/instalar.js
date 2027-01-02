@@ -56,6 +56,8 @@ export function pintaInstalar() {
       });
     });
   }
+  /* si el navegador no deja copiar, el enlace se ve para copiarlo a mano */
+  const loEnsena = () => avisoDeLaPagina(`Comparte este enlace: ${url}`);
   const instComparte = busca('.inst-comparte', instalarDyn);
   instComparte.addEventListener('click', () => {
     if (navigator.share) {
@@ -67,11 +69,12 @@ export function pintaInstalar() {
         })
         .catch(() => {});
     } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(url).then(() => {
-        avisoDeLaPagina('Copié el enlace de Mitopía.');
-      });
+      navigator.clipboard
+        .writeText(url)
+        .then(() => avisoDeLaPagina('Copié el enlace de Mitopía.'))
+        .catch(loEnsena);
     } else {
-      avisoDeLaPagina(url);
+      loEnsena();
     }
   });
 }

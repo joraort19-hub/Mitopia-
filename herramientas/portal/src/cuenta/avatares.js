@@ -172,7 +172,7 @@ export function presentaLosAvatares(ganados) {
   avisaYEspera({
     dibujo: medallonDeAvatar(ganados[0].id, 56),
     titulo: ganados.length === 1 ? 'Ganaste un avatar' : `Ganaste ${ganados.length} avatares`,
-    texto: 'Puede acompañar a tu nombre en todo Mitopía.',
+    texto: `${ganados.length === 1 ? 'Puede' : 'Pueden'} acompañar a tu nombre en todo Mitopía.`,
     boton: ganados.length === 1 ? 'Verlo' : 'Verlos',
     alTocar: () => ventanaDeAvatares(ganados),
   });

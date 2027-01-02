@@ -50,7 +50,7 @@ TIERRAS = ('isla.html', 'ciudad-*.html')
 FRASE_DEL_SALON: parches.Cambio = (
     'Salón de juegos: el subtítulo',
     '<p>27 juegos en 3D · 3 partidas con premio en cada uno al día · y el Gran Tablero</p>',
-    '<p>27 juegos en 3D que llenan tu medidor de hoy · y el Gran Tablero, con su Cofre aparte</p>')
+    '<p>27 juegos en 3D llenan tu medidor de hoy. El Gran Tablero tiene su propio Cofre.</p>')
 FRASE_DE_LA_ESCALADA: parches.Cambio = (
     'la Escalada: cómo premia',
     'Tus puntos se vuelven Mitopuntos en tus partidas con premio del día, igual que en los demás juegos.',

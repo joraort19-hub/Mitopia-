@@ -10,7 +10,7 @@ a.sello{color:var(--c,#c2255c);border:3px double currentColor;outline:2px dashed
 a.sello small{font:600 var(--tam-1) var(--sans);display:block;margin-top:4px;color:#5a4a3a}
 .sello.vacio-s{border:2px dashed #b9a98a;color:#b9a98a}.sello.vacio-s small{font:var(--tam-1) var(--sans)}
 .medallas{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
-.medalla{text-align:center;padding:12px 8px;border:2px dashed #b9a98a;border-radius:12px;color:#8a7a66;display:grid;justify-items:center;gap:4px}
+.medalla{text-align:center;padding:12px 8px;border:2px dashed #b9a98a;border-radius:12px;color:#6f6150;display:grid;justify-items:center;gap:4px}
 .medalla .ic{width:44px;height:44px;padding:8px;border-radius:50%;background:#b9a98a;box-sizing:content-box;-webkit-mask:none;mask:none;position:relative}
 .medalla .ic:after{content:"";position:absolute;inset:8px;background:#fff;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 .medalla b{font:700 var(--tam-2) var(--red)}.medalla small{font-size:var(--tam-1)}
@@ -30,7 +30,7 @@ a.sello small{font:600 var(--tam-1) var(--sans);display:block;margin-top:4px;col
 
 /* --- quinta capa: álbum, jardín, cocina, marcas, clima, marco natural, ventana, empaque --- */
 .hoja-album{background:#fbf3e3;border:2px solid #cdbd9c;border-radius:4px 12px 12px 4px;padding:8px 12px 12px;margin:0 0 12px;box-shadow:inset 8px 0 0 #3b24160f,var(--sombra)}
-.hoja-album h3{margin:0 0 8px;font:700 var(--tam-2) var(--red)}.hoja-album h3 small{font:600 var(--tam-1) var(--sans);color:#8a7a66}
+.hoja-album h3{margin:0 0 8px;font:700 var(--tam-2) var(--red)}.hoja-album h3 small{font:600 var(--tam-1) var(--sans);color:#6f6150}
 .estampas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:560px}
 .estampa{position:relative;aspect-ratio:4/3;background-size:200% 200%;border:5px solid #fff;outline:2px dotted #b9a98a;box-shadow:var(--sombra-b);display:grid;place-items:center}
 .estampa i{position:absolute;right:2px;bottom:2px;font:700 var(--tam-1) var(--red);font-style:normal;background:#fff;color:#3b2416;border-radius:50%;width:18px;height:18px;display:grid;place-items:center}

@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import AVATARES from '../src/datos/avatares.json' with { type: 'json' };
 import FIGURAS from '../src/datos/figuras.json' with { type: 'json' };
 import PERSONAJES from '../src/datos/personajes.json' with { type: 'json' };
-import { abreUnaPagina, laPartidaGuardada, VISITA } from './navegador.mjs';
+import { abreUnaPagina, cuandoHaya, laPartidaGuardada, VISITA } from './navegador.mjs';
 
 const SITIO = new URL('../../../', import.meta.url);
 const MAPAS = {
@@ -68,13 +68,18 @@ test('el lugar al que mandan está en el mapa de su tierra', () => {
 
 const elBoton = ({ document }) => document.querySelector('.por-aqui [data-cual="personaje"] button');
 
+/** Toca el botón y entrega su historia, que llega en un archivo aparte. */
+function oye(ventana, boton = elBoton(ventana)) {
+  boton.click();
+  return cuandoHaya(ventana.document, '.personaje .pj-historia');
+}
+
 test('debajo de cada mapa anda uno, y de visita también se conoce y da su calcomanía', async t => {
   await Promise.all(
     Object.entries(MAPAS).map(async ([mapa, pagina]) => {
       const { ventana, errores } = await abreUnaPagina(t, pagina, {});
       assert.deepEqual(errores, [], pagina);
-      elBoton(ventana).click();
-      const texto = ventana.document.querySelector('.personaje .pj-historia').textContent;
+      const { textContent: texto } = await oye(ventana);
       assert.ok(
         PERSONAJES[mapa].some(({ historia }) => historia === texto),
         pagina,
@@ -89,14 +94,14 @@ test('conocer a un personaje se anota y se premia una sola vez', async t => {
   const { ventana, errores } = await abreUnaPagina(t, 'ciudad-dulce.html', conCuenta());
   const antes = guardada(ventana).coins;
   const marca = elBoton(ventana);
-  marca.click();
+  await oye(ventana, marca);
   const despues = guardada(ventana);
   const [conocido, ...otros] = Object.keys(despues.clasico.personajes);
   assert.ok(PERSONAJES.dulce.some(({ id }) => id === conocido));
   assert.deepEqual(otros, []);
   assert.equal(despues.coins - antes, 2000);
   ventana.document.querySelector('.personaje .dlg-pie button').click();
-  marca.click();
+  await oye(ventana, marca);
   assert.equal(guardada(ventana).coins, despues.coins);
   assert.equal(ventana.document.querySelector('.personaje .pj-regalo'), null);
   assert.deepEqual(errores, []);
@@ -109,7 +114,7 @@ test('al conocer a los cuatro de una tierra hay un regalo más', async t => {
     );
     const { ventana } = await abreUnaPagina(t, 'ciudad-dulce.html', conCuenta({ personajes: conocidos }));
     const antes = guardada(ventana).coins;
-    elBoton(ventana).click();
+    await oye(ventana);
     return guardada(ventana).coins - antes;
   };
   const regalos = await Promise.all([0, 1, 2, 3].map(faltaUno));
@@ -128,7 +133,7 @@ test('en Avatares se releen las historias de quienes ya conoces', async t => {
   const album = ventana.document.querySelector('.pj-album');
   assert.equal(album.querySelectorAll('li').length, 41);
   assert.equal(album.querySelectorAll('li.falta').length, 40);
-  album.querySelector('[data-personaje="r-lucero"]').click();
-  assert.match(ventana.document.querySelector('.personaje .pj-historia').textContent, /velita/);
+  const { textContent: historia } = await oye(ventana, album.querySelector('[data-personaje="r-lucero"]'));
+  assert.match(historia, /velita/);
   assert.deepEqual(errores, []);
 });

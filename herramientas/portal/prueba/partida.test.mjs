@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import CURIOSIDADES_RETIRADAS from '../src/datos/curiosidades-retiradas.json' with { type: 'json' };
 import OBJETOS_RETIRADOS from '../src/datos/objetos-retirados.json' with { type: 'json' };
-import { ponLaPagina } from './navegador.mjs';
+import { delSitio, ponLaPagina } from './navegador.mjs';
 
 ponLaPagina();
+new Function(delSitio('portal-retirados.js'))(); // la tabla de lo retirado, que el portal pide al encontrar algo así
 globalThis.MITOPIA_MUNDO = { lee: () => undefined };
 const { almacen } = await import('../src/nucleo/almacen.js');
 const { cierraLaCuenta } = await import('../src/cuenta/sesion.js');
@@ -77,7 +78,7 @@ test('una partida de cuando los premios valían cien veces menos se pone al día
 
 // ------------------------------------------------------------ lo que ya no existe
 
-test('los accesorios retirados se devuelven a su precio, estén donde estén, y lo demás se queda', () => {
+test('los accesorios retirados se devuelven a su precio, estén donde estén, y lo demás se queda', async () => {
   const [retirado, otro] = Object.keys(OBJETOS_RETIRADOS);
   const partida = carga({
     coins: 1000,
@@ -85,19 +86,19 @@ test('los accesorios retirados se devuelven a su precio, estén donde estén, y 
     cajaFuerte: { [`acc:${retirado}`]: 2, 'com:manzana': 3 },
     galeria: [otro, 'mago'],
   });
-  cambiaObjetosRetirados();
+  await cambiaObjetosRetirados();
   assert.equal(partida.coins, 1000 + 3 * OBJETOS_RETIRADOS[retirado]);
   assert.deepEqual(partida.owned, ['mago']);
   assert.deepEqual(partida.cajaFuerte, { 'com:manzana': 3 });
   assert.deepEqual(partida.galeria, ['mago']);
-  cambiaObjetosRetirados();
+  await cambiaObjetosRetirados();
   assert.equal(partida.coins, 1000 + 3 * OBJETOS_RETIRADOS[retirado], 'se devuelve una sola vez');
 });
 
-test('las curiosidades retiradas también', () => {
+test('las curiosidades retiradas también', async () => {
   const [retirada] = Object.keys(CURIOSIDADES_RETIRADAS);
   const partida = carga({ coins: 0, clasico: { cosas: { [retirada]: 2 } } });
-  cambiaObjetosRetirados();
+  await cambiaObjetosRetirados();
   assert.equal(partida.coins, 2 * CURIOSIDADES_RETIRADAS[retirada]);
   assert.deepEqual(partida.clasico.cosas, {});
 });

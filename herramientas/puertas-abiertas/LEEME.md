@@ -34,7 +34,7 @@ conserva, y su especie cuenta como amiga.
 
 - **Un objeto**: además de `img/objetos/acc-<id>.webp` necesita su copia chica en `img/objetos/chicos/`. La hace `peso`.
 - **Un puesto**: su copia chica, en `img/puestos/chicos/`, también la hace `peso`.
-- **Un mapa, un fondo, un puesto o un Mitpet que cambia de dibujo**: `peso --de-nuevo` rehace las copias. Sin eso se sigue viendo el de antes.
+- **Un mapa, un fondo, un puesto o un Mitpet que cambia de dibujo**: `peso --de-nuevo` rehace las copias, y `../velocidad/aplica.py imagenes --de-nuevo`, las ligeras (`.avif`). Sin eso se sigue viendo el de antes.
 - **Un estilo**: los tamaños de letra salen de `--tam-1` a `--tam-5`. Correr `letra` convierte cualquier otro al más cercano.
 - **Un aviso**: se apunta con `apuntaElAviso` y espera su turno. Nada se abre solo.
 
