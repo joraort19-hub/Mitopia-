@@ -36,7 +36,7 @@ language sql security definer set search_path = public as $$
 $$;
 
 create or replace function public.mitopia_total_inv(d jsonb) returns bigint
-language sql immutable as $$
+language sql immutable set search_path = public as $$
   select coalesce(sum(mitopia_cantidad(v)), 0)::bigint
   from jsonb_each(case when jsonb_typeof(d->'inv') = 'object' then d->'inv' else '{}'::jsonb end) as t(k, v);
 $$;
