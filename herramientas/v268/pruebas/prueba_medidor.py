@@ -101,7 +101,7 @@ class LosTextos(unittest.TestCase):
     def test_el_salon_dice_que_el_gran_tablero_no_llena_el_medidor(self):
         _, _, subtitulo = medidor.FRASE_DEL_SALON
         self.assertLess(subtitulo.index('llenan tu medidor'), subtitulo.index('Gran Tablero'))
-        self.assertIn('el Gran Tablero, con su Cofre aparte', subtitulo)
+        self.assertIn('El Gran Tablero tiene su propio Cofre', subtitulo)
 
     def test_si_la_pagina_no_trae_la_frase_el_paso_dice_cual_fallo(self):
         with self.assertRaisesRegex(parches.ParcheNoAplica, 'la Escalada: cómo premia'):

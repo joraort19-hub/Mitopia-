@@ -8,7 +8,7 @@ falta: lo corregido ya no cambia.
 Cambian nombres del catálogo, así que cambia también la clave de la copia que cada navegador guarda de él.
 """
 from comun import catalogo
-from comun.sitio import Sitio
+from comun.sitio import SE_COMPILAN, Sitio
 from pasos import heraldo
 
 from cambios import dato
@@ -22,9 +22,9 @@ DE_LAS_HERRAMIENTAS = tuple(
     for herramienta in ('avisos-y-errores', 'centro', 'confianza', 'paquetes', 'pieles', 'primera-pantalla', 'secretos', 'surtido', 'tesoros', 'v265',
                         'v256', 'v257', 'v259', 'v260', 'v266', 'v268', 'pastel-gigante', 'paisaje-sonoro', 'juegos3d')
     for archivos in ('recursos/**/*.js', 'recursos/**/*.html', 'datos/**/*.json', 'src/**/*.js')) + ('portal/src/**/*.js', 'portal/src/**/*.json')
-# portal.js se compila de herramientas/portal/src, que sí se corrige; novedades.html se arma con las noticias y los datos de
+# Lo que se arma solo sale de su fuente, que sí se corrige; novedades.html se arma con las noticias y los datos de
 # herramientas/paquetes; cruce.json dice qué dibujo es cada archivo que entregó JROV, con el nombre que traía.
-APARTE = ('sw.js', 'portal.js', 'novedades.html', 'herramientas/paquetes/datos/cruce.json')
+APARTE = (*SE_COMPILAN, 'sw.js', 'novedades.html', 'herramientas/paquetes/datos/cruce.json')
 # Lo que cuenta la historia del sitio, y hasta qué versión: conserva los nombres de entonces.
 HISTORIA = {'herramientas/paquetes/datos/versiones-anteriores.json': (22, 1)}
 

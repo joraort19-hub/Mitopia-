@@ -15,6 +15,7 @@
   "img/colorear": {"de": ["deriva"], "nota": "El contorno de cada especie."},
   "img/constelaciones": {"de": ["jrov", "codigo"], "nota": "herramientas/ilustrador/datos/constelaciones.json"},
   "img/criaturas": {"de": ["deriva"], "nota": "Salen de img/especies."},
+  "img/criaturas/cuadros": {"de": ["deriva"], "nota": "Cada pose de las hojas de img/criaturas, del tamaño en que se ve (herramientas/velocidad)."},
   "img/duelo": {"de": ["jrov", "codigo"], "nota": "herramientas/ilustrador/datos/dibujos.json y de-jrov.json"},
   "img/escudos": {"de": ["jrov"]},
   "img/especies": {"de": ["jrov", "sin-anotar"]},

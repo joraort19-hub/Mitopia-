@@ -9,7 +9,7 @@ Al terminar revisa que no quede ninguno de los lemas viejos en lo que se publica
 import re
 
 from comun import parches
-from comun.sitio import Sitio
+from comun.sitio import SE_COMPILAN, Sitio
 
 from cambios import dato
 
@@ -23,7 +23,7 @@ def configura(argumentos) -> None:
 
 def con_otro_lema(sitio: Sitio) -> list[str]:
     """Lo que se publica y todavía dice uno de los lemas viejos."""
-    return [archivo for patron in _PUBLICADO for archivo in sitio.archivos(patron) if archivo != 'portal.js' and _VIEJOS.search(sitio.lee(archivo))]
+    return [archivo for patron in _PUBLICADO for archivo in sitio.archivos(patron) if archivo not in SE_COMPILAN and _VIEJOS.search(sitio.lee(archivo))]
 
 
 def ejecuta(opciones) -> None:

@@ -18,11 +18,10 @@ import re
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+from comun.anuncios import PANTALLA_DOBLE
 from comun.parches import pon_bloque
 from comun.sitio import Sitio
 from PIL import Image
-
-from cambios.orden import PANTALLA_DOBLE
 
 LADO_DE_LA_HOJA = 480                    # cada cuadro de una hoja «m»
 POSES = range(5)                         # las que enseñan las páginas; las otras cinco eran de los juegos de antes

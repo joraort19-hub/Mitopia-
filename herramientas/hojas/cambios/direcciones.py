@@ -13,13 +13,13 @@ import os
 import re
 
 from comun import hojas
-from comun.sitio import Sitio
+from comun.sitio import SE_COMPILAN, Sitio
 
 from cambios import CARPETA, dato, recurso
 
-# Donde hay direcciones que alguien puede abrir. Lo que se arma solo (portal.js) no está: sale de su fuente.
+# Donde hay direcciones que alguien puede abrir. Lo que se arma solo no está: sale de su fuente.
 _DEL_SITIO = ('*.html', '*.js', 'manifest.json', 'trenza/**/*.js', 'tesoros/**/*.js', 'secretos/**/*.js', 'anillos/**/*.js', 'sucesos/**/*.js')
-_NO_SE_TOCAN = {'portal.js', 'sw.js', 'direcciones.js'}
+_NO_SE_TOCAN = {*SE_COMPILAN, 'sw.js', 'direcciones.js'}
 # Las herramientas que siguen trabajando: su fuente, sus recursos y sus datos. Las de versiones viejas ya cumplieron y son historia.
 VIGENTES = ('acabados', 'anillos', 'avisos-y-errores', 'centro', 'cimientos', 'coherencia', 'confianza', 'copa', 'ilustraciones', 'ilustrador',
             'juegos3d', 'mapa-vivo', 'paisaje-sonoro', 'paquetes', 'pieles', 'pociones', 'portal', 'primera-pantalla', 'secretos', 'sin-cuarto',
