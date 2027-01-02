@@ -21,7 +21,7 @@ from servidor_de_pruebas import Servidor  # noqa: E402
 
 ESTAS_REGLAS = ('v32.0-social.sql', 'v32.0-temas.sql', 'v32.0-fiestas.sql')
 FIESTAS = json.loads((AQUI.parents[1] / 'portal' / 'src' / 'datos' / 'fiestas.json').read_text('utf-8'))
-PARTIDA = json.dumps({'coins': 90000, 'inv': {'manzana': 3, 'taco': 3}, 'owned': [], 'sem': {}})
+PARTIDA = json.dumps({'coins': 90000, 'inv': {'manzana': 3, 'taco': 3}, 'owned': [], 'pets': [], 'sem': {}})
 FUNDA_UN_CLUB = 'select club_crear(%s, 1, 1, 1, 1)'
 RETA = "select reto_lanzar(%s, 'nado')"
 PROPONE = 'select trueque_proponer(%s, %s, %s, null)'

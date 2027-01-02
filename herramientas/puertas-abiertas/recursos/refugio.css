@@ -2,7 +2,7 @@
    Fuente: herramientas/puertas-abiertas/recursos/refugio.css */
 .refugio>h2{margin:18px 0 2px;font:700 var(--tam-4)/1.2 var(--red);color:var(--titulo);text-align:center}
 .refugio .tarjetas{margin-top:12px}
-.refugio .marco-obj{aspect-ratio:1;content-visibility:auto}      /* el dibujo de un Mitpet se baja cuando su tarjeta está por verse */
+.refugio .marco-obj{aspect-ratio:1}
 .refugio .elegida{outline:4px solid var(--acento);outline-offset:-1px}
 #te-esperan .cuna .bb{width:min(100%,150px)}
 /* Los nueve de quien empieza caben en cinco y cuatro, o en tres por renglón en el celular. */

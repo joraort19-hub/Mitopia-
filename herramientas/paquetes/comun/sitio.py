@@ -3,7 +3,11 @@ import glob
 import os
 from typing import Callable
 
-SE_COMPILAN = {'portal.js': 'herramientas/portal/src'}    # lo que se arma desde su fuente: aquí no se escribe
+_FUENTE = 'herramientas/portal/src'
+SE_COMPILAN = {                          # lo que se arma desde su fuente (herramientas/portal, build.mjs): aquí no se escribe
+    'portal.js': _FUENTE, 'portal-historias.js': _FUENTE, 'portal-retirados.js': _FUENTE,
+    'portal-min.css': 'portal.*.css', 'pieles-min.css': 'pieles.css', 'pref-min.js': 'pref.js',
+}
 
 
 class SeCompila(Exception):

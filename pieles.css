@@ -13,7 +13,9 @@ html.piel-fondo[data-piel]:root::before{background:var(--p-fondo)!important}
 /* lateral */
 #lateral{display:none}
 @media (min-width:1100px){
- html[data-piel]:root #lateral{grid-area:lat;display:flex;flex-direction:column;gap:14px;padding:14px 0 18px 18px;align-self:start;position:sticky;top:8px}
+ html[data-piel]:root #lateral{grid-area:lat;display:block;padding:14px 0 18px 18px}
+ /* acompaña al contenido y se detiene donde empieza el pie; quien se queda fija es la caja de dentro: la columna llegaría hasta el final de la página */
+ #lateral .pl-todo{position:sticky;top:8px;display:flex;flex-direction:column;gap:14px}
  html[data-piel]:root #contenido{grid-area:main;min-width:0;margin:14px 18px 18px 0}
  html[data-piel]:root #pie{grid-area:pie}
 }
@@ -120,8 +122,9 @@ html.noche .mn-temas button{background:#241b3d;color:#f4eeff}
    blanco aunque el pie fuera claro. Fuente: herramientas/centro/recursos/pie.pieles.css */
 html[data-piel]:root #pie :is(h4,.copy){color:inherit}
 #pie :is(input,select){background:#fff;color:#2b2140}
+#pie :is(input,select){border:1px solid #cfc6b4;border-radius:8px}
 #pie input::placeholder{color:#6d6488}
-html.noche #pie :is(input,select){background:#2a2450;color:#fff}
+html.noche #pie :is(input,select){background-color:#2a2450;border-color:#4a4380;color:#fff}
 html.noche #pie input::placeholder{color:#cfc6e8}
 /* fin pie */
 /* noticias */
@@ -179,8 +182,16 @@ html.contraste.noche :is(.btn,button).chico:not(.azul):not(.verde-b):not(.naranj
 html:not(.noche) .sello.vacio-s :is(b,small){color:#7a6843}
 :where(html.noche) button,:where(html.noche) .btn{background-color:#f6c21c}
 html.noche a.mir-isla{color:#3b2416}
-html.noche .sellos236 .esc247:not(.ok):not(.sig) .tx247{color:#efeaff}
+html.noche .sellos236 .esc247:not(.ok):not(.sig) .tx247{color:#fff;text-shadow:0 0 2px #000,0 0 3px #000,0 0 4px #000,0 1px 4px #000}
 html.noche .surt-giro>h2 small{color:#1c1830}
+html.noche .salto{background:#fff;color:#1c1830}
+html.noche .hoja-album h3 small,html.noche .sabor236.no :is(b,small){color:#c9c2dc}
+html.noche :is(.pasos236,.pasos237) li.ok,html.noche .sabor236:not(.no) small{color:#8fe0ab}
+html.noche .tendero p b{color:var(--titulo)}
+html.noche #contenido input[type=range]{background:none;border-color:#0000}
+html.noche.piezas:not(.contraste) .camino236 li.aqui span{color:#2b1a05}
+button.ts-sienta .ts-elige-uno{color:#1f5a3a}
+html.noche.piezas:not(.contraste)[data-piel]:root #lateral .pl-botones{background:none}
 /* fin noche legible */
 /* piezas */
 /* Los temas pintados pieza por pieza. Sus dibujos y su montaje van aparte, en piel-<clave>.css (herramientas/ilustrador). Aquí queda lo que
@@ -239,7 +250,7 @@ html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #lateral .p
 html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) :is(:where(#contenido) :is(input,select,textarea),.sonidos button:not(.on),.lugar22,.lugar254,.mudanza,.hoy,.hoy-tarjeta,.baldosa,.maquina,.cielo282,.lo-mas-raro,.fogon,.tarjeta-estado,.por-aqui li,.puesto243 .btn){background:var(--i-suave);border-color:var(--i-orilla2);box-shadow:none}
 html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) :is(.hoy,.mudanza){background:linear-gradient(160deg,var(--i-suave),var(--i-papel))}
 html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) :is(.mud-mitpet,.hoy-mitpet){background:radial-gradient(var(--i-tarjeta),var(--i-papel))}
-html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #pie :is(input,select){background:#fffdf5;border-color:#cdb27a;color:#3a2c18}      /* el pie queda claro en estos dos temas */
+html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #pie :is(input,select){background-color:#fffdf5;border-color:#cdb27a;color:#3a2c18}      /* el pie queda claro en estos dos temas */
 html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #pie input::placeholder{color:#6d6488}
 /* fin por dentro */
 /* columnas del portal */
@@ -250,3 +261,13 @@ html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #pie input:
  html[data-piel] .estandarte{grid-area:est}
 }
 /* fin columnas del portal */
+/* encabezados-en-avif */
+@supports (background:image-set(url(a) type("image/avif"))){
+html[data-piel=bosque]{--p-ban:url(img/pieles/bosque-880.avif)}
+html[data-piel=nevada]{--p-ban:url(img/pieles/nevada-880.avif)}
+@media (min-width:821px) and (min-resolution:1.5dppx){
+html[data-piel=bosque]{--p-ban:url(img/pieles/bosque-1320.avif)}
+html[data-piel=nevada]{--p-ban:url(img/pieles/nevada-1320.avif)}
+}
+}
+/* fin encabezados-en-avif */

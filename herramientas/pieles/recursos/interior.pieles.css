@@ -15,5 +15,5 @@ html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #lateral .p
 html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) :is(:where(#contenido) :is(input,select,textarea),.sonidos button:not(.on),.lugar22,.lugar254,.mudanza,.hoy,.hoy-tarjeta,.baldosa,.maquina,.cielo282,.lo-mas-raro,.fogon,.tarjeta-estado,.por-aqui li,.puesto243 .btn){background:var(--i-suave);border-color:var(--i-orilla2);box-shadow:none}
 html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) :is(.hoy,.mudanza){background:linear-gradient(160deg,var(--i-suave),var(--i-papel))}
 html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) :is(.mud-mitpet,.hoy-mitpet){background:radial-gradient(var(--i-tarjeta),var(--i-papel))}
-html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #pie :is(input,select){background:#fffdf5;border-color:#cdb27a;color:#3a2c18}      /* el pie queda claro en estos dos temas */
+html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #pie :is(input,select){background-color:#fffdf5;border-color:#cdb27a;color:#3a2c18}      /* el pie queda claro en estos dos temas */
 html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #pie input::placeholder{color:#6d6488}

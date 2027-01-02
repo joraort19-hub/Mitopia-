@@ -18,7 +18,7 @@ const BANDERAS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--i
 const BANDERAS_DE_WEBGPU = ['--enable-unsafe-webgpu', '--enable-features=Vulkan,WebGPU', '--use-vulkan=swiftshader', '--disable-vulkan-surface'];
 
 /** @param {{webgpu?: boolean}} opciones con `webgpu`, el navegador ofrece WebGPU; sin él, los juegos caen a WebGL2 */
-const abreNavegador = ({ webgpu = false } = {}) => chromium.launch({ args: webgpu ? [...BANDERAS, ...BANDERAS_DE_WEBGPU] : BANDERAS });
+const abreNavegador = ({ webgpu = false, banderas = [] } = {}) => chromium.launch({ args: [...BANDERAS, ...(webgpu ? BANDERAS_DE_WEBGPU : []), ...banderas] });
 
 /** Una petición que saldría del sitio (la nube, por ejemplo): las pruebas no salen a la red. */
 const esDeAfuera = (direccion) => /^(https?|wss?):/.test(direccion.protocol) && direccion.origin !== ORIGEN;

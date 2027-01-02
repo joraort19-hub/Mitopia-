@@ -93,8 +93,8 @@ lista sobre el sitio ya terminado no cambia nada.
 - «Tienes un regalo esperando» sale una vez por visita; la cuenta sigue en la pastilla de conexión.
 
 **Errores (P15)**
-- Una espera no enseña su dibujo al instante (parpadearía): la página en blanco se cubre a los 3.2 segundos y las
-  salidas aparecen a los 8.
+- Una espera no enseña su dibujo al instante (parpadearía): la página en blanco se cubre a los 3.2 segundos y las salidas
+  aparecen a los 8. Mientras, solo se ve la tarjeta: lo demás sale ya dibujado, para que nada brinque (v35.0).
 - Los dibujos son de JROV. Espera, sin señal y página perdida son escenas completas suyas (v28.2). En las otras dos va un
   Mitpet suyo con lo que explica la situación al lado: Rulito encuentra unos engranes trabados y Mono pide la llave; los
   dos llevan blanco detrás de los ojos, porque en su dibujo son transparentes.

@@ -20,6 +20,7 @@
 .aviso236 .a236-ic .sabio-cara{width:48px;height:48px}
 .aviso236 .a236-ic .cofre236{transform:scale(.62)}
 .aviso236 .a236-ic .disco-vinilo{width:40px;height:40px}
+.aviso236 .a236-ic .avatar{width:100%!important;height:100%!important}      /* su medida viene escrita en la etiqueta */
 .aviso236 b{grid-column:2;padding-right:28px;align-self:end;color:var(--titulo,#204c6f);font-size:var(--tam-2);overflow-wrap:anywhere}
 .aviso236 small{grid-column:2;align-self:start;font-size:var(--tam-2);line-height:1.55;color:#4c4560;overflow-wrap:anywhere}
 .aviso236 .a236-r{padding:1px 8px;border:2px solid #9fe0b4;border-radius:999px;background:#e7f9ec;color:#14693a;font-size:var(--tam-2);font-weight:700;white-space:nowrap}

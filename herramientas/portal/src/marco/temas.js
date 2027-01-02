@@ -95,12 +95,12 @@ export function temas() {
       return TEMAS.nombre(TEMAS.puesto()) + (TEMAS.evento() ? ' · evento' : '');
     }
     function pinta() {
-      lateral.innerHTML = `<nav class="pl-botones">${BOT.map(cada => {
+      lateral.innerHTML = `<div class="pl-todo"><nav class="pl-botones">${BOT.map(cada => {
         const cumple = MITOPIA_HOJA.direccion === cada[0] || MITOPIA_HOJA.archivo === cada[0];
         return `<a href="${cada[0]}"${cumple ? ' aria-current="page"' : ''}><i class="ic ic-${cada[1]}" aria-hidden="true"></i>${cada[2]}</a>`;
       }).join(
         '',
-      )}</nav>${tarjeta()}<button type="button" class="elige-piel"><i class="ic ic-pincel" aria-hidden="true"></i>Tema: <b>${escapa(nombre())}</b></button>`;
+      )}</nav>${tarjeta()}<button type="button" class="elige-piel"><i class="ic ic-pincel" aria-hidden="true"></i>Tema: <b>${escapa(nombre())}</b></button></div>`;
       if (pintaLosRetratos) {
         pintaLosRetratos();
       }

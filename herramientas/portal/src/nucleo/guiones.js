@@ -6,6 +6,8 @@ export function pideGuion(direccion) {
     pedidos[direccion] = new Promise((listo, falla) => {
       const guion = document.createElement('script');
       guion.src = direccion;
+      guion.fetchPriority =
+        'high'; /* si no, el navegador lo deja para después de las imágenes, y la página lo espera */
       guion.onload = () => {
         listo();
       };

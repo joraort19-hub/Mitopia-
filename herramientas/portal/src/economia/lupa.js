@@ -8,9 +8,9 @@ import { miles } from '../nucleo/numeros.js';
 import { DATOS, nombreDeRango } from '../nucleo/pagina.js';
 import { ponElPapelDe } from '../mundo/trenza.js';
 import { ventana } from '../nucleo/ventanas.js';
-import CON_DIBUJO_PROPIO from '../datos/dibujo-propio.json' with { type: 'json' };
 import { dibujoDeCerca, icono, rarezaDe, tiene } from '../partida/objetos.js';
 import { partida } from '../partida/partida.js';
+import SIN_DIBUJO_PROPIO from '../tablas/sin-dibujo-propio.js';
 import { tesorosEjemplares, tesorosHistoria } from '../tesoros/tesoros.js';
 
 const LLENA = 0.88; /* cuánto de la mesa ocupa el dibujo */
@@ -83,7 +83,7 @@ export function abreLaLupa(cosa, vecinas) {
     preparaElVidrio(mesa);
     cuentaSuHistoria(tipo, id, busca('.lupa-historia', hueco));
     if (tipo === 'acc') ponElPapelDe(id, busca('.tz-hueco', hueco));
-    if (tipo === 'acc' && !CON_DIBUJO_PROPIO[id]) dibujaloEnGrande(tipo, id, mesa);
+    if (tipo === 'acc' && SIN_DIBUJO_PROPIO[id]) dibujaloEnGrande(tipo, id, mesa);
     todos('[data-hacia]', hueco).forEach(boton => {
       boton.addEventListener('click', () => {
         const hacia = +boton.dataset.hacia;

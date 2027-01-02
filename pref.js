@@ -242,7 +242,7 @@ window.MITOPIA_ESTADO = (function () {
   /* La hoja de estilo del portal deja esta seña (errores.css). */
   function llegoLaHoja() { return getComputedStyle(raiz).getPropertyValue("--llego-la-hoja").trim() === "si"; }
 
-  function seVe() { raiz.classList.remove("cargando245"); }
+  function seVe() { raiz.classList.remove("cargando245", "en-espera"); }
 
   function noLlego(hueco) {
     pon(hueco, navigator.onLine === false ? "sin-senal" : "falla", { texto: "Una parte de esta página no llegó. Vuelve a intentarlo: lo que ya tenías guardado sigue en su lugar." });
@@ -277,13 +277,16 @@ window.MITOPIA_ESTADO = (function () {
     seVe();
   }
 
-  /* El contenido espera invisible hasta que el portal lo dibuja (así no brinca); a los 3.2 s se ve, llegue o no. */
+  /* El contenido espera invisible hasta que el portal lo dibuja: así no brinca. Si a los 3.2 s el portal no ha llegado se ve solo la
+     tarjeta de espera, y a los 8, la página como esté. */
   raiz.classList.add("cargando245");
   setTimeout(function () {
     var hueco = window.MITOPIA_CLASICA ? null : enLaPagina();
-    if (hueco && !hueco.firstChild) pon(hueco, "espera");
-    seVe();
+    if (!hueco) { seVe(); return; }
+    if (!hueco.firstChild) pon(hueco, "espera");
+    raiz.classList.add("en-espera");
   }, LA_PAGINA_SE_VE);
+  setTimeout(seVe, TARDA_DE_MAS);
   document.addEventListener("DOMContentLoaded", function () { setTimeout(alTerminarDeLlegar, 0); });      /* después de que el portal dibuje */
 
   /* Al volver la señal, lo que se quedó sin ella se intenta otra vez solo. */
@@ -562,6 +565,20 @@ window.MITOPIA_VOZ = (function () {
   document.addEventListener("DOMContentLoaded", function () { vigia.disconnect(); });
 })();
 /* fin instante */
+/* llegada */
+/* Quien está de visita y todavía no tiene Mitpet ve la bienvenida, que ya viene escrita en la portada: no hay que esperar al portal
+   para enseñarla, ni bajar los dibujos de lo que no le toca. Se sabe antes de pintar por lo que este aparato guarda de su partida.
+   La seña es la misma que después pone el portal (abreLaPagina). Fuente: herramientas/velocidad/recursos/llegada.pref.js */
+(function () {
+  var PARTIDA = "mitopia_v1:visita", SIN_NINGUNO = '{"pets":[]';      /* así empieza la parte donde van sus Mitpets */
+  try {
+    if (localStorage.getItem("mitopia_sesion") || sessionStorage.getItem("mitopia_sesion_tmp")) return;
+    var suyos = localStorage.getItem(PARTIDA + ":pets");
+    var ninguno = suyos ? suyos.indexOf(SIN_NINGUNO) === 0 : !localStorage.getItem(PARTIDA);
+    if (ninguno) document.documentElement.classList.add("sin-mitpet", "de-visita");
+  } catch (e) { /* sin memoria, lo dice el portal */ }
+})();
+/* fin llegada */
 /* mundo */
 /* El mundo de hoy: lo que JROV decide en el Centro de mando y vale para todos (silencio, aviso, tema, mantenimiento,
    lo que está cerrado, las palancas de la economía, los destacados y los días de premio doble). en-linea.js lo trae del

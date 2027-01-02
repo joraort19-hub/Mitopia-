@@ -3,6 +3,7 @@
    blanco aunque el pie fuera claro. Fuente: herramientas/centro/recursos/pie.pieles.css */
 html[data-piel]:root #pie :is(h4,.copy){color:inherit}
 #pie :is(input,select){background:#fff;color:#2b2140}
+#pie :is(input,select){border:1px solid #cfc6b4;border-radius:8px}
 #pie input::placeholder{color:#6d6488}
-html.noche #pie :is(input,select){background:#2a2450;color:#fff}
+html.noche #pie :is(input,select){background-color:#2a2450;border-color:#4a4380;color:#fff}
 html.noche #pie input::placeholder{color:#cfc6e8}

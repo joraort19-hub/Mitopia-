@@ -27,7 +27,7 @@ html.con-secreto main .escena22{padding-bottom:64px;background:linear-gradient(#
 .diseno282 small img{flex:0 1 34px;min-width:0;width:34px;height:34px;object-fit:contain}
 
 /* Los cuatro platillos gigantes: enteros, del mismo alto y sobre la misma línea */
-.platos282{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.platos282{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
 .tarjeta[data-plato] .marco-obj{position:relative;overflow:visible}
 .tarjeta[data-plato] .marco-obj:before{content:none}
 .tarjeta[data-plato] .marco-obj img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:50% 100%}

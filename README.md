@@ -29,7 +29,7 @@ Los cambios van en una rama y entran a `main` con una petición de cambios (*pul
 
 ## Otros alojamientos
 
-- **Cloudflare Pages o Netlify:** conecta el repositorio, sin comando de compilación y con la raíz como carpeta de salida. `_headers` ya trae las reglas de caché.
+- **Cloudflare Pages o Netlify:** conecta el repositorio, sin comando de compilación y con la raíz como carpeta de salida. `_headers` ya trae las reglas de caché y de seguridad.
 - **nginx:** hay un ejemplo en `nginx-ejemplo.conf`.
 
 ## Qué hay en el repositorio
@@ -37,7 +37,8 @@ Los cambios van en una rama y entran a `main` con una petición de cambios (*pul
 | Ruta | Contenido |
 |---|---|
 | `*.html` | Las páginas del portal. Todas, por temas, en `sitio.html` |
-| `portal.js`, `pref.js`, `marco.*.js`, `datos*.js`, `catalogo.*.js`, `obj-*.js` | Lógica del portal, datos y catálogo de objetos |
+| `portal.js`, `pref.js`, `marco.*.js`, `datos*.js`, `catalogo.*.js` | Lógica del portal, datos y catálogo de objetos |
+| `portal-*.js`, `*-min.css`, `pref-min.js` | Lo que se arma desde `herramientas/portal/`: partes que se piden aparte y copias ligeras. No se editan |
 | `secretos/`, `tesoros/` | Las historias y los acertijos de cada interior, y los usos de los objetos |
 | `juegos3d/` | Los juegos en 3D, ya compilados; su código está en `herramientas/juegos3d/` |
 | `*.css` | Estilos del portal y temas de tiendas |

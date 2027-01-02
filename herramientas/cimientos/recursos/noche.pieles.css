@@ -4,5 +4,13 @@
 html:not(.noche) .sello.vacio-s :is(b,small){color:#7a6843}
 :where(html.noche) button,:where(html.noche) .btn{background-color:#f6c21c}
 html.noche a.mir-isla{color:#3b2416}
-html.noche .sellos236 .esc247:not(.ok):not(.sig) .tx247{color:#efeaff}
+html.noche .sellos236 .esc247:not(.ok):not(.sig) .tx247{color:#fff;text-shadow:0 0 2px #000,0 0 3px #000,0 0 4px #000,0 1px 4px #000}
 html.noche .surt-giro>h2 small{color:#1c1830}
+html.noche .salto{background:#fff;color:#1c1830}
+html.noche .hoja-album h3 small,html.noche .sabor236.no :is(b,small){color:#c9c2dc}
+html.noche :is(.pasos236,.pasos237) li.ok,html.noche .sabor236:not(.no) small{color:#8fe0ab}
+html.noche .tendero p b{color:var(--titulo)}
+html.noche #contenido input[type=range]{background:none;border-color:#0000}
+html.noche.piezas:not(.contraste) .camino236 li.aqui span{color:#2b1a05}
+button.ts-sienta .ts-elige-uno{color:#1f5a3a}
+html.noche.piezas:not(.contraste)[data-piel]:root #lateral .pl-botones{background:none}

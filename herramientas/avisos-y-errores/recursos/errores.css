@@ -10,6 +10,7 @@
 .te-salidas .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0}
 
 /* la espera no es una alarma: va sin marco, aparece solo si dura y enseña la salida cuando se alarga */
+html.en-espera #contenido [data-espera]{visibility:visible}      /* lo demás de la página sigue invisible hasta que el portal lo dibuje */
 .te-espera{border-color:transparent;background:none;animation:te-llega .3s .25s ease-out both}
 .te-espera .te-dibujo{transform-origin:50% 92%;animation:te-respira 3.6s ease-in-out infinite}
 /* aparta el lugar de lo que puede seguir, los botones y un texto más largo: al cambiar de tarjeta no se mueve la página */

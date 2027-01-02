@@ -22,8 +22,9 @@ from comun.sitio import Sitio
 from cambios import dato, recurso
 
 _IR_A = re.compile(r'<nav class="ir-a[^"]*"[^>]*>.*?</nav>', re.S)
-_EXTRAS = re.compile(r'<link rel="stylesheet" href="(?!portal\.|pieles\.)([^"]+)">')
+_EXTRAS = re.compile(r'<link rel="stylesheet" href="(?!portal[.-]|pieles[.-])([^"]+)">')
 _CSS_DEL_TEMA = re.compile(r'<link rel="stylesheet" id="css-tema" href="([^"]+)">')
+_LA_DE_LOS_TEMAS = re.compile(r'<link rel="stylesheet" href="pieles(?:-min)?\.css">')      # o su copia ligera (herramientas/velocidad)
 _GUION = re.compile(r'<script src="([^"]+)"></script>')
 _CUERPO = re.compile(r'<body [^>]*>')
 _TITULO = re.compile(r'<title>.*?</title>\n?')
@@ -133,7 +134,7 @@ def junta(sitio: Sitio, desde: Sitio, pagina: str, tabla: dict) -> int:
         html = html.replace('</main>\n', '</main>\n%s\n' % hojas.PONE_LA_HOJA, 1)
 
     estilos = _en_orden([_EXTRAS.findall(molde), *(suelta.estilos for suelta in sueltas.values())])
-    guiones = [guion for guion in _en_orden([_GUION.findall(molde), *(suelta.guiones for suelta in sueltas.values())]) if guion not in ('pref.js', 'hojas.js')]
+    guiones = [guion for guion in _en_orden([_GUION.findall(molde), *(suelta.guiones for suelta in sueltas.values())]) if guion not in ('pref.js', 'pref-min.js', 'hojas.js')]
     html = _con_los_estilos(html, estilos, '' if not un_solo_tema else sitio.unico('t-%s.*.css' % tabla['tema']))
     html = _con_los_guiones(html, guiones)
     sitio.escribe(pagina, html)
@@ -146,10 +147,10 @@ def _con_los_estilos(html: str, estilos: list[str], css_del_tema: str) -> str:
     suyos = ''.join('<link rel="stylesheet" href="%s">' % hoja for hoja in estilos)
     tema = '<link rel="stylesheet" id="css-tema" href="%s">' % css_del_tema if css_del_tema else ''
     html = _CSS_DEL_TEMA.sub('', html)
-    ancla = '<link rel="stylesheet" href="pieles.css">'
-    if html.count(ancla) != 1:
-        raise parches.ParcheNoAplica('la página no trae una vez pieles.css')
-    return html.replace(ancla, suyos + tema + ancla)
+    html, cuantas = _LA_DE_LOS_TEMAS.subn(lambda ancla: suyos + tema + ancla[0], html)
+    if cuantas != 1:
+        raise parches.ParcheNoAplica('la página no trae una vez la hoja de los temas')
+    return html
 
 
 def _con_los_guiones(html: str, guiones: list[str]) -> str:

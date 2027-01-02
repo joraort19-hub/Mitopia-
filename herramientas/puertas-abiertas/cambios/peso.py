@@ -15,8 +15,6 @@ from PIL import Image
 from cambios import recurso
 
 LADO_DEL_OBJETO = 192       # los objetos se ven a 96 px o menos
-CUADRO_CHICO, HASTA = 160, 80      # un Mitpet que camina, cuando mide 80 px o menos
-CUADROS = 10                # los que tiene la hoja de un Mitpet que camina
 ALTO_DE_RETRATO = 512       # un Mitpet a media página
 ALTO_DEL_PUESTO = 280       # el botón del puesto de cada tierra, bajo su mapa
 ANCHO_DE_MAPA = 1200        # un celular de 390 px con pantalla triple
@@ -27,7 +25,6 @@ SE_VEN_CHICOS = {           # se ven de un solo tamaño: el archivo queda al dob
 }
 FONDOS = {1920: 46, 2560: 40}    # ancho y calidad: solo asoma a los lados, detrás de un velo
 
-_CHICO = re.compile(r'criaturas/m-(\w+\.webp\);--k:[^;]+;width:(\d+)px)')
 _LISTA = re.compile(r'MDAT\.mete\("(\w+)",(\[\[.*?\]\])\)', re.S)
 _MAPA = re.compile(r'(img/([\w/-]+)\.webp 960w, )(img/\2-2x\.webp 1920w)')
 _LO_QUE_MIDE = '" sizes="(max-width:520px) 480px, 960px"', '" sizes="(max-width:820px) 96vw, 930px"'     # antes decía 480 px en cualquier celular
@@ -131,8 +128,6 @@ def _copias(sitio: Sitio, de_nuevo: bool) -> tuple[list, list]:
                   if de_nuevo or not (chicos / (objeto + '.webp')).exists()]
         if faltan:
             recorta.append((dibujos, faltan, 16))
-    for camina in sorted((imagenes / 'criaturas').glob('m-*.webp')):
-        copia(camina, camina.with_name('c-' + camina.name[2:]), CUADRO_CHICO * CUADROS, 80)
     for especie in _especies(sitio):
         retrato = imagenes / ('especies/%s.webp' % especie)
         copia(retrato, retrato.with_name('medianos') / retrato.name, _ancho_para(retrato, ALTO_DE_RETRATO), 84)
@@ -152,7 +147,6 @@ def _copias(sitio: Sitio, de_nuevo: bool) -> tuple[list, list]:
 # ---------- quién usa cada una ----------
 
 def _con_chicos(texto: str) -> str:
-    texto = _CHICO.sub(lambda hallado: 'criaturas/%s-%s' % ('c' if int(hallado[2]) <= HASTA else 'm', hallado[1]), texto)
     texto = _RETRATO.sub(r'\1medianos/\2', texto)
     texto = _PUESTO.sub(r'\1chicos/\2\3 loading="lazy"\4', texto)
     return _MAPA.sub(r'\1img/\2-1200.webp 1200w, \3', texto).replace(*_LO_QUE_MIDE)

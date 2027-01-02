@@ -16,7 +16,7 @@ Se puede volver a correr. Al terminar revisa que los nombres viejos no queden en
 import re
 
 from comun import parches
-from comun.sitio import Sitio
+from comun.sitio import SE_COMPILAN, Sitio
 
 # Qué nombre era, con qué artículo llegaba, cuál es ahora y con qué artículo se queda. «suelto» es como se escribe sin artículo.
 _EL, _LA = 'el', 'la'
@@ -64,7 +64,7 @@ CAMBIOS_A_MANO = (
 
 # Los textos del sitio: las páginas y los guiones de la raíz, y las carpetas que se arman desde herramientas/.
 TEXTOS = ('*.html', '*.js', 'secretos/**/*.js', 'tesoros/*.js', 'sucesos/*.js', 'trenza/**/*.js')
-COMPILADOS = ('portal.js', 'paisaje-sonoro.js')
+COMPILADOS = (*SE_COMPILAN, 'paisaje-sonoro.js')
 # De dónde salen: si solo cambiara el sitio, el nombre viejo volvería la próxima vez que se arme.
 FUENTES = tuple('herramientas/' + patron for patron in (
     'portal/src/**/*.js', 'portal/src/**/*.json', 'primera-pantalla/datos/tiras.json', 'tesoros/recursos/tesoros/*.js', 'surtido/recursos/*.js',

@@ -2,7 +2,7 @@
 import { ACCIONES } from '../acciones.js';
 import { PAGINAS } from '../paginas.js';
 import { intenta } from './intenta.js';
-import { tieneLaClave } from './tablas.js';
+import { esDeCualquierObjeto, tieneLaClave } from './tablas.js';
 
 export function hayPagina(pagina) {
   return tieneLaClave(PAGINAS, pagina);
@@ -19,6 +19,7 @@ export function existeLaAccion(nombre) {
 /* Lo que va antes puede impedir la acción: si contesta algo, esa es la respuesta. Lo que va después solo corre si salió bien. */
 export function hazAccion(nombre, consulta, mensajes) {
   const { antes = [], hace, siSaleBien = [] } = ACCIONES[nombre];
+  if ([...consulta.values()].some(esDeCualquierObjeto)) return ['Eso no existe en Mitopía.', 1];
   for (const paso of antes) {
     const alto = paso(consulta, mensajes, nombre);
     if (alto) return alto;

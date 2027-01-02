@@ -97,7 +97,7 @@ class ElSitioYaCambiado(unittest.TestCase):
             self.assertFalse(errores_paginas.CARGANDO in SITIO.lee(pagina), pagina)
 
     def test_cada_estado_tiene_su_dibujo_y_su_original(self):
-        self.assertEqual(tuple(SITIO.archivos('img/estados/*')), tuple('img/estados/%s.webp' % estado for estado in ESTADOS))
+        self.assertEqual(tuple(SITIO.archivos('img/estados/*.webp')), tuple('img/estados/%s.webp' % estado for estado in ESTADOS))
         for estado in DE_AQUI:
             self.assertTrue(os.path.exists(os.path.join(CARPETA, 'dibujos', estado + '.svg')), estado)
 

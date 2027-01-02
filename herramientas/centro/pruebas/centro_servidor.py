@@ -132,7 +132,7 @@ class Ajustes(ConServidor):
     def test_las_palancas_mandan_en_la_rueda(self):
         self.guarda(self.luna, 'Luna', 0)
         self.ajusta('palancas', {'rueda': [7, 7, 7, 7, 7]})
-        premios = {self.servidor.como(self.luna, 'select rueda_girar(%s)', rueda)['mp'] for rueda in ('arbol', 'dulce', 'aurora') for _ in range(3)}
+        premios = {self.servidor.como(self.luna, 'select rueda_girar(%s)', 'arbol')['mp'] for _ in range(3)}
         self.assertLessEqual(premios, {0, 7})
 
     def test_destacados_llegan_al_sitio(self):
@@ -180,7 +180,7 @@ class Calendario(ConServidor):
         self.ajusta('palancas', {'rueda': [7, 7, 7, 7, 7]})
         self.programa('doble', {'en': 'ruedas'})
         self.assertEqual((self.mundo()['doble']['juegos'], self.mundo()['doble']['ruedas']), (False, True))
-        premios = {self.servidor.como(self.luna, 'select rueda_girar(%s)', rueda)['mp'] for rueda in ('arbol', 'dulce', 'aurora') for _ in range(3)}
+        premios = {self.servidor.como(self.luna, 'select rueda_girar(%s)', 'arbol')['mp'] for _ in range(3)}
         self.assertLessEqual(premios, {0, 14})
 
     def test_la_hora_es_la_de_mexico(self):

@@ -19,11 +19,14 @@ import TEXTOS_LEGALES from '../tablas/textos-legales.js';
 
 const PARA_SABER_SI_ESTA_LIBRE = 4000; /* lo que se espera al servidor; sin respuesta, la cuenta se crea igual */
 
-/* Si alguien más ya se llama así en el Mundo en línea, mejor saberlo antes de crear la cuenta. */
+/* Lo van a leer los demás: si alguien más ya se llama así, o si no es un nombre para Mitopía, mejor saberlo antes de
+   crear la cuenta. */
 function elNombreEstaLibre(nombre) {
-  const pregunta = esperaALaNube().then(nube =>
-    nube && nube.activo ? nube.consulta('nombre_libre', { p_nick: nombre }) : true,
-  );
+  const pregunta = esperaALaNube().then(nube => {
+    if (!nube) return true;
+    if (nube.amable(nombre) !== nombre) return false;
+    return nube.activo ? nube.consulta('nombre_libre', { p_nick: nombre }) : true;
+  });
   const seTarda = new Promise(listo => setTimeout(() => listo(true), PARA_SABER_SI_ESTA_LIBRE));
   return Promise.race([pregunta, seTarda])
     .then(libre => libre !== false)
@@ -241,7 +244,7 @@ export function pintaEntrar() {
       elNombreEstaLibre(texto).then(libre => {
         falla(formCrear, false);
         if (!libre) {
-          return volverA('#msg-crear', 'Alguien más ya se llama así en Mitopía. Prueba con otro nombre.');
+          return volverA('#msg-crear', 'Ese nombre no está libre en Mitopía. Prueba con otro.');
         }
         if (!creaLaCuenta(texto, valor)) {
           return volverA('#msg-crear', 'No se pudo guardar la cuenta: el almacenamiento está lleno.');

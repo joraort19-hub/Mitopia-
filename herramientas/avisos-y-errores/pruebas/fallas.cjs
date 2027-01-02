@@ -94,7 +94,7 @@ const FALLAS = [
   { nombre: 'pagina-portal', que: 'portal.js no llega', ruta: 'records.html?hoja=torneo', ...corta('**/portal.js'), estado: 'falla', despues: '#jugador b' },
   { nombre: 'pagina-datos', que: 'los datos no llegan', ruta: 'mochila.html', ...corta('**/datos.*.js'), estado: 'falla', despues: '#jugador b' },
   { nombre: 'pagina-marco', que: 'el marco no llega', ruta: 'criatura.html', ...corta('**/marco.*.js'), estado: null, despues: null },
-  { nombre: 'pagina-hoja', que: 'la hoja de estilo no llega', ruta: 'diarias.html', ...corta('**/portal.*.css'), estado: 'falla', sinHoja: true, despues: '#jugador b' },
+  { nombre: 'pagina-hoja', que: 'la hoja de estilo no llega', ruta: 'diarias.html', ...corta('**/portal-min.css'), estado: 'falla', sinHoja: true, despues: '#jugador b' },
   { nombre: 'pagina-lenta', que: 'portal.js tarda 7 s: espera, y luego se quita sola', ruta: 'mochila.html', ...tarda('**/portal.js', 7 * SEGUNDOS), alVuelo: true, espera: 4 * SEGUNDOS, estado: 'espera', luegoSeQuita: 9 * SEGUNDOS },
   { nombre: 'pagina-muy-lenta', que: 'portal.js tarda 14 s: la espera enseña la salida', ruta: 'jardin.html', ...tarda('**/portal.js', 14 * SEGUNDOS), alVuelo: true, espera: 12 * SEGUNDOS, estado: 'espera', tarda: true },
   { nombre: 'pintor', que: 'una página falla al dibujarse', ruta: 'jardin.html', ...noDibuja('paginas/jardin.js', 'pintaJardin'), estado: 'falla' },

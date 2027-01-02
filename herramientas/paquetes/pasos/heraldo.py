@@ -16,7 +16,7 @@ import itertools
 import re
 from typing import NamedTuple
 
-from comun import datos, fechas, hojas, parches
+from comun import anuncios, datos, fechas, hojas, parches
 from comun.sitio import Sitio
 from pasos import paginas
 
@@ -164,7 +164,7 @@ def pagina_del_mes(molde: str, mes: str, noticias: list[Noticia], meses: list[st
     pagina = paginas.con_titulo(molde, titulo, '%s de Mitopía, día por día' % cuantas.capitalize())
     pagina = paginas.con_identidad(pagina, 'heraldo', mes)
     # La encuesta, el buzón y las noticias de JROV solo van en noticias.html.
-    return parches.quita(paginas.con_contenido(pagina, contenido), '<script src="heraldo.js"></script>\n')
+    return anuncios.al_dia(parches.quita(paginas.con_contenido(pagina, contenido), '<script src="heraldo.js"></script>\n'))
 
 
 # ---------- noticias.html ----------

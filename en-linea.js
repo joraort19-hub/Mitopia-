@@ -31,7 +31,7 @@
   function texto(s, n) { return String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f<>&"'`​-‏‪-‮]/g, "").replace(/\s+/g, " ").trim().slice(0, n); }
   function limpiaPet(p) {
     if (!p || typeof p !== "object" || !RE_ID.test(p.species || "")) return null;
-    var o = { species: p.species, name: texto(p.name, 16) || "Mitpet", acc: {}, needs: { h: 80, e: 80, f: 80, l: 80 }, born: 0 };
+    var o = { species: p.species, name: amable(texto(p.name, 16), 16) || "Mitpet", acc: {}, needs: { h: 80, e: 80, f: 80, l: 80 }, born: 0 };
     ["c1", "c2", "c3", "eye"].forEach(function (k) { if (RE_COL.test(p[k] || "")) o[k] = p[k]; });
     ["pattern", "eyes", "mouth", "persona"].forEach(function (k) { if (RE_ID.test(p[k] || "")) o[k] = p[k]; });
     o.cheeks = !!p.cheeks; o.size = Math.min(1.4, Math.max(.6, +p.size || 1)); o.build = Math.min(1.4, Math.max(.6, +p.build || 1));

@@ -15,7 +15,7 @@ configura = sin_opciones
 GUIONES = ('mando-arte-mesa.js', 'mando-arte.js')
 HOJA = 'mando-arte.css'
 PRIMERO_DEL_CENTRO = '<script src="mando-mundo.js"></script>'
-HOJA_DE_PIELES = '<link rel="stylesheet" href="pieles.css">'
+HOJA_DE_PIELES = '<link rel="stylesheet" href="pieles-min.css">'
 
 
 def con_la_pestana(pagina: str) -> str:
