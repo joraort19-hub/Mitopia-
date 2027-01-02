@@ -5,8 +5,8 @@ import { escapa } from '../nucleo/dom.js';
 import { DATOS } from '../nucleo/pagina.js';
 import { partida } from './partida.js';
 import { tesorosEjemplares, tesorosHistoria } from '../tesoros/tesoros.js';
-import CON_DIBUJO_PROPIO from '../datos/dibujo-propio.json' with { type: 'json' };
 import RESPLANDORES from '../datos/resplandores.json' with { type: 'json' };
+import SIN_DIBUJO_PROPIO from '../tablas/sin-dibujo-propio.js';
 
 export function queEs(cosa) {
   const parte = cosa.slice(0, 3);
@@ -93,7 +93,7 @@ export function piezaCon(dibujo, rareza = 0) {
    diga --lado donde se ponga. */
 export function dibujoDeCerca(id, lado) {
   const nuevo = dibujoNuevo(archivoDe(id));
-  if (!CON_DIBUJO_PROPIO[id] && !nuevo) {
+  if (SIN_DIBUJO_PROPIO[id] && !nuevo) {
     return casilla('acc', id, lado ? `${lado}px` : SU_LADO);
   }
   /* la luz se pintó con la silueta del dibujo de antes: con uno nuevo no coincide */

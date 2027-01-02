@@ -100,7 +100,9 @@ export function pintaCocina() {
         }
       });
     const recetas = partida.clasico.recetas || {};
-    const conocidas = Object.keys(recetas);
+    const conocidas = Object.keys(recetas).filter(
+      par => DATOS.com[recetas[par]],
+    ); /* un platillo que ya salió de Mitopía no se enseña */
     function opciones() {
       return claves
         .map(clave => `<option value="${clave}">${escapa(DATOS.com[clave][0])} (×${partida.inv[clave]})</option>`)

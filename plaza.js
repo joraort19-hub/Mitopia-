@@ -33,25 +33,9 @@
   var YO = Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-4);
   var silenciados = lee("mitopia_plaza_sil") || {};
 
-  /* ---------- limpieza de lo que llega y de lo que sale ---------- */
-  var RE_ID = /^[a-z0-9_-]{1,40}$/, RE_COL = /^#[0-9a-fA-F]{3,8}$/;
-  function nombre(s, n) { return String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f<>&"'`]/g, "").replace(/\s+/g, " ").trim().slice(0, n); }
-  function limpiaPet(p) {
-    if (!p || typeof p !== "object" || !RE_ID.test(p.species || "")) return null;
-    var o = { species: p.species, name: nombre(p.name, 16) || "Mitpet", acc: {}, needs: { h: 80, e: 80, f: 80, l: 80 }, born: 0 };
-    ["c1", "c2", "c3", "eye"].forEach(function (k) { if (RE_COL.test(p[k] || "")) o[k] = p[k]; });
-    ["pattern", "eyes", "mouth", "persona"].forEach(function (k) { if (RE_ID.test(p[k] || "")) o[k] = p[k]; });
-    o.cheeks = !!p.cheeks;
-    o.size = Math.min(1.4, Math.max(.6, +p.size || 1)); o.build = Math.min(1.4, Math.max(.6, +p.build || 1));
-    /* v25.6: los Mitpets ya no llevan nada puesto; «acc» viaja siempre vacío */
-    return o;
-  }
-  var FEO = /\b(put[oa]s?|pendej[oa]s?|cabr[oó]n(?:es)?|ching\w*|verga\w*|mierda\w*|culer[oa]s?|maric\w*|zorra|perra|idiota|est[uú]pid[oa]s?|imb[eé]cil(?:es)?|fuck\w*|shit\w*|bitch\w*|asshole\w*|nigg\w*|porn\w*|sexo)\b/gi;
-  function limpiaTexto(s) {
-    s = String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f​-‏‪-‮]/g, " ").replace(/\s+/g, " ").trim().slice(0, MAX_TXT);
-    s = s.replace(/(?:https?:\/\/|www\.)\S+/gi, "✿✿✿").replace(/\S+@\S+\.\S+/g, "✿✿✿").replace(/(?:\d[\s.-]?){7,}/g, "✿✿✿ ");
-    return s.replace(FEO, function (m) { return "✿".repeat(Math.min(6, m.length)); }).trim();
-  }
+  /* ---------- limpieza de lo que llega y de lo que sale: la misma que en todo el Mundo en línea ---------- */
+  var NUBE = window.MitopiaNube, nombre = NUBE.texto, limpiaPet = NUBE.limpiaPet;
+  function limpiaTexto(s) { return NUBE.amable(s, MAX_TXT); }
 
   /* ---------- dibujo ---------- */
   function retrato(pet, img) {
@@ -71,7 +55,7 @@
   var YO_DATOS = { n: nombre(cuenta.nick, 20) || "Jugador", l: Math.max(1, Math.min(999, +datos.level || 1)), p: limpiaPet(miPet) };
 
   /* ---------- transporte: Supabase Realtime o modo de prueba ---------- */
-  var NUBE = window.MitopiaNube, enLinea = !!(NUBE && NUBE.activo);
+  var enLinea = !!NUBE.activo;
   var cliente = null, canal = null, salaAct = null, estado = "conectando";
   function abre(sala, alRecibir, alEstado) {
     cierra();

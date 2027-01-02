@@ -4,10 +4,10 @@ import { avisaJunto, muestraLosAvisos } from '../nucleo/avisos.js';
 import { signo } from '../nucleo/dom.js';
 import { miles } from '../nucleo/numeros.js';
 import { DATOS } from '../nucleo/pagina.js';
+import { traeLaTabla } from '../nucleo/tabla-aparte.js';
 import { tieneLaClave } from '../nucleo/tablas.js';
 import { guardaLaPartida, partida } from './partida.js';
 import CURIOSIDADES_RETIRADAS from '../datos/curiosidades-retiradas.json' with { type: 'json' };
-import OBJETOS_RETIRADOS from '../datos/objetos-retirados.json' with { type: 'json' };
 
 /* Las tres primeras que se fueron. A su partida el cambio se lo hizo una versión anterior, que dejó la especie vieja en «antes». */
 const PRIMERAS_RETIRADAS = ['aria', 'lanitas', 'tilo'];
@@ -19,18 +19,30 @@ const ESPECIES_RETIRADAS = ['boti', 'ardita', 'melenas', 'pogu', 'velo', 'zafir'
 const DE_LAS_CURIOSIDADES = 5000; /* lo que se devuelve por una que no está en la lista de precios */
 const DE_LOS_FRUTALES = 16000;
 
-/* Quita de la partida los accesorios que ya no existen, estén donde estén, y dice cuántos eran y cuánto costaron. */
-function sacaLosAccesorios() {
-  const retirado = id => tieneLaClave(OBJETOS_RETIRADOS, id);
+/* Todo lugar de la partida donde puede haber accesorios, aparte de la lista de los que tiene. */
+const susCajones = () => [partida.cajaFuerte || {}, (partida.tienda && partida.tienda.stock) || {}];
+const idDelAccesorio = clave => clave.startsWith('acc:') && clave.slice(4);
+
+/* Si trae algún accesorio que el catálogo de esta página no conoce: quizá ya no existe. Sin catálogo no se sabe, y lo revisa otra página. */
+function traeDesconocidos() {
+  if (!DATOS.acc) return false;
+  const enCajones = susCajones().flatMap(cajon => Object.keys(cajon).map(idDelAccesorio).filter(Boolean));
+  return [...partida.owned, ...(partida.galeria || []), ...enCajones].some(id => !DATOS.acc[id]);
+}
+
+/* Quita de la partida los accesorios que ya no existen, estén donde estén, y dice cuántos eran y cuánto costaron. `precios` es lo
+   que se devuelve por cada uno. */
+function sacaLosAccesorios(precios) {
+  const retirado = id => tieneLaClave(precios, id);
   let cuantos = 0;
   let costaron = 0;
   function devuelve(id, piezas) {
     cuantos += piezas;
-    costaron += OBJETOS_RETIRADOS[id] * piezas;
+    costaron += precios[id] * piezas;
   }
   function vacia(cajon, piezasDe) {
     for (const clave in cajon) {
-      const id = clave.startsWith('acc:') && clave.slice(4);
+      const id = idDelAccesorio(clave);
       if (id && retirado(id)) {
         devuelve(id, piezasDe(cajon[clave]) | 0);
         delete cajon[clave];
@@ -40,8 +52,9 @@ function sacaLosAccesorios() {
   partida.owned.filter(retirado).forEach(id => devuelve(id, 1));
   partida.owned = partida.owned.filter(id => !retirado(id));
   if (Array.isArray(partida.galeria)) partida.galeria = partida.galeria.filter(id => !retirado(id));
-  vacia(partida.cajaFuerte || {}, piezas => piezas);
-  vacia((partida.tienda && partida.tienda.stock) || {}, renglon => (renglon || {}).n);
+  const [cajaFuerte, stock] = susCajones();
+  vacia(cajaFuerte, piezas => piezas);
+  vacia(stock, renglon => (renglon || {}).n);
   return { cuantos, costaron };
 }
 
@@ -69,8 +82,8 @@ function sacaLasCuriosidades(avance) {
   return { cuantos, costaron };
 }
 
-function devuelveLoQueCostaron() {
-  const accesorios = sacaLosAccesorios();
+function devuelveLoQueCostaron(precios) {
+  const accesorios = sacaLosAccesorios(precios);
   const curiosidades = sacaLasCuriosidades(partida.clasico);
   const total = accesorios.costaron + curiosidades.costaron;
   if (!total) return;
@@ -139,9 +152,10 @@ function cuentaLasPrimerasRetiradas() {
   if (cambiados.length) cuentaElCambioDeEspecie(cambiados, 'Las especies Aria, Lanitas y Tilo se retiraron de Mitopía');
 }
 
-export function cambiaObjetosRetirados() {
+export async function cambiaObjetosRetirados() {
   if (!partida || !partida.clasico || !partida.owned) return;
-  devuelveLoQueCostaron();
+  /* si la tabla no llega, lo retirado se queda donde está hasta la próxima página */
+  devuelveLoQueCostaron(traeDesconocidos() ? await traeLaTabla('retirados').catch(() => ({})) : {});
   cuentaLasPrimerasRetiradas();
   muestraLosAvisos();
 }

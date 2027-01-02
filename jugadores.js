@@ -122,7 +122,7 @@
   function perfil(C, YO, id) {
     if (!/^[0-9a-f-]{36}$/i.test(id)) { raiz.appendChild(el("p", null, "Ese jugador no existe.")); return; }
     C.from("perfiles").select("id,nick,nivel,criatura,criaturas,lema,visto,creado,tarjeta").eq("id", id).maybeSingle().then(oFalla(raiz, empieza)).then(function (r) {
-      var p = r.data; if (!p) { caja("No encontré a ese jugador").appendChild(el("p", null, "Puede que haya cerrado su cuenta.")); return; }
+      var p = r.data; if (p) p.criatura = N.limpiaPet(p.criatura); else { caja("No encontré a ese jugador").appendChild(el("p", null, "Puede que haya cerrado su cuenta.")); return; }
       var soy = p.id === YO.id, enl = N.gente()[p.id];
       document.title = p.nick + " · Mitopía";
       var h1 = document.querySelector(".titulo-pag h1"); if (h1) h1.textContent = p.nick;
