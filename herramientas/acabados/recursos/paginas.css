@@ -38,6 +38,7 @@ html.noche .baldosa small{color:#d9cff2}
 .etapas li{display:grid;justify-items:center;gap:6px;text-align:center}
 .etapas b{padding:2px 12px;border-radius:99px;font:600 var(--tam-2)/1.4 var(--red);color:#5c4a3a;background:#0000000d}
 .etapas .aqui b{background:var(--borde);color:var(--sobre)}
+.etapas img{object-fit:contain}
 .etapas .falta img{filter:grayscale(1) opacity(.45)}
 html.noche .etapas b{color:#e6defa;background:#ffffff1a}
 html.noche .etapas .aqui b{background:#efeaff;color:#2a2450}
@@ -137,6 +138,8 @@ form.fila.centro{margin-bottom:14px}
 
 /* Nada de letra que no se alcanza a leer. */
 .btn.chico>small,.ramas-sitio a>small,.nota small,small>.ts-nivel{font-size:var(--tam-1)}
+/* La flecha de una lista se ve con cualquier fondo que le ponga su caja o su tema. */
+:is(#contenido,#pie,.dlg) select:not([multiple]){padding-right:28px;background-image:linear-gradient(45deg,#0000 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,#0000 50%);background-position:calc(100% - 14px) 55%,calc(100% - 8px) 55%;background-size:6px 6px;background-repeat:no-repeat}
 .a236-ic>img{object-fit:contain}
 .tarjeta>.etiq{max-width:100%;margin:2px 0 0;padding-inline:4px;letter-spacing:0;text-transform:none}
 

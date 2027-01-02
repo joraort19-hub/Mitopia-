@@ -1,5 +1,5 @@
 // Mira cada página como la mira una persona: que nada salga roto, estirado, encimado, cortado o con una letra que no es de Mitopía.
-//   node mirada.cjs [--pantalla celular|laptop] [--noche] [--visita] [--parte 1/3] [--solo mapa,banco] [--dice fallas.json]
+//   node mirada.cjs [--pantalla celular|laptop] [--noche] [--visita] [--piel cine] [--parte 1/3] [--solo mapa,banco] [--dice fallas.json]
 const fs = require('node:fs'), path = require('node:path');
 const arnes = require('../../juegos3d/prueba/arnes.cjs');
 const { conDeTodo } = require('./cuenta_con_de_todo.cjs');
@@ -7,17 +7,18 @@ const { conDeTodo } = require('./cuenta_con_de_todo.cjs');
 const PANTALLAS = { celular: { ancho: 390, alto: 844, celular: true }, laptop: { ancho: 1366, alto: 768 } };
 const A_LA_VEZ = 3, SE_ACOMODA = 900;
 const REGLAS = {
-  letras: ['fredoka', 'nunito'],                         // las dos de Mitopía: títulos y lectura
+  letras: ['fredoka', 'nunito', 'righteous', 'bagel fat one', 'oxanium', 'grandstander'],      // las dos de Mitopía y las de los temas
   tamanos: [14, 16, 19, 24], grande: [30, 40.1],         // los cinco de --tam-1 a --tam-5
   contraste: 4.5, contrasteGrande: 3, dedo: 24,          // WCAG 2.2 AA
-  deUnDibujo: '.copa-cartel, .co-tablero, .emblema, .contador, svg, canvas',      // letra que es parte de un dibujo y crece con él
+  seAcorta: '.migas *, .nombre-v',                       // con puntos suspensivos, a propósito
+  deUnDibujo: '.copa-cartel, .co-tablero, .emblema, .contador, .esc247, svg, canvas',      // letra que es parte de un dibujo y crece con él
 };
 
 const opciones = {};
 process.argv.slice(2).forEach((una, i, todas) => { if (una.startsWith('--')) opciones[una.slice(2)] = todas[i + 1] && !todas[i + 1].startsWith('--') ? todas[i + 1] : true; });
 
 /** Corre en la página: todo lo que se ve mal, como «qué: dónde». */
-function loQueSeVeMal({ letras, tamanos, grande, contraste, contrasteGrande, dedo, deUnDibujo }, esCelular) {
+function loQueSeVeMal({ letras, tamanos, grande, contraste, contrasteGrande, dedo, seAcorta, deUnDibujo }, esCelular) {
   const fallas = new Map();
   const quien = (uno) => {
     const con = uno.closest('[id]'), clases = [...uno.classList].slice(0, 2).join('.');
@@ -37,7 +38,7 @@ function loQueSeVeMal({ letras, tamanos, grande, contraste, contrasteGrande, ded
     const capas = [];
     for (let caja = uno; caja; caja = caja.parentElement) {
       const estilo = getComputedStyle(caja);
-      if (estilo.backgroundImage !== 'none' || (caja !== uno && estilo.position === 'absolute' && color(estilo.backgroundColor)[3] === 0)) return null;
+      if (estilo.backgroundImage !== 'none' || estilo.borderImageSource !== 'none' || (caja !== uno && estilo.position === 'absolute' && color(estilo.backgroundColor)[3] === 0)) return null;
       const suyo = color(estilo.backgroundColor);
       if (suyo[3] > 0) { capas.push(suyo); if (suyo[3] === 1) break; }
     }
@@ -66,7 +67,7 @@ function loQueSeVeMal({ letras, tamanos, grande, contraste, contrasteGrande, ded
     for (let caja_ = uno; caja_ && caja_ !== document.body; caja_ = caja_.parentElement) {
       const suyo = getComputedStyle(caja_);
       if (suyo.overflowX === 'visible' && suyo.overflowY === 'visible') continue;
-      if (/auto|scroll/.test(suyo.overflowX + suyo.overflowY) || (suyo.textOverflow === 'ellipsis' && caja_.matches('.migas *'))) break;      // las migas se acortan a propósito
+      if (/auto|scroll/.test(suyo.overflowX + suyo.overflowY) || (suyo.textOverflow === 'ellipsis' && caja_.matches(seAcorta))) break;
       const rango = document.createRange(); rango.selectNodeContents(nodo);
       const t = rango.getBoundingClientRect(), c = caja(caja_);
       if (t.width && (t.right > c.right + 2 || t.left < c.left - 2 || t.bottom > c.bottom + 4) && c.width > 4 && c.height > 4) anota('texto cortado', uno, donde);
@@ -93,7 +94,7 @@ function loQueSeVeMal({ letras, tamanos, grande, contraste, contrasteGrande, ded
     if (!suya.width || !suya.height) continue;
     const nombre = uno.getAttribute('aria-label') || uno.getAttribute('title') || uno.textContent.trim() || uno.value || [...uno.querySelectorAll('img')].map((i) => i.alt).join('') || uno.labels?.[0]?.textContent || uno.getAttribute('aria-labelledby') || uno.getAttribute('placeholder');
     if (!nombre) anota('sin nombre para quien no ve', uno, uno.outerHTML.slice(0, 90));
-    if (uno.matches('button, .btn') && uno.scrollWidth > uno.clientWidth + 2 && getComputedStyle(uno).overflowX !== 'visible') anota('el texto no cabe en el botón', uno, `«${uno.textContent.trim().slice(0, 30)}»`);
+    if (uno.matches('button, .btn') && !uno.matches(seAcorta) && uno.scrollWidth > uno.clientWidth + 2 && getComputedStyle(uno).overflowX !== 'visible') anota('el texto no cabe en el botón', uno, `«${uno.textContent.trim().slice(0, 30)}»`);
     const enLinea = getComputedStyle(uno).display === 'inline';
     if (esCelular && !enLinea && !uno.matches('input') && (suya.width < dedo || suya.height < dedo)) anota(`chico para el dedo (${Math.round(suya.width)}×${Math.round(suya.height)})`, uno, `«${uno.textContent.trim().slice(0, 30)}»`);
   }

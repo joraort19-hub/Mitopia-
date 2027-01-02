@@ -123,7 +123,6 @@ html.noche .mn-temas button{background:#241b3d;color:#f4eeff}
 html[data-piel]:root #pie :is(h4,.copy){color:inherit}
 #pie :is(input,select){background:#fff;color:#2b2140}
 #pie :is(input,select){border:1px solid #cfc6b4;border-radius:8px}
-#pie select{padding-right:28px;background-image:linear-gradient(45deg,#0000 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,#0000 50%);background-position:calc(100% - 14px) 55%,calc(100% - 8px) 55%;background-size:6px 6px;background-repeat:no-repeat}
 #pie input::placeholder{color:#6d6488}
 html.noche #pie :is(input,select){background-color:#2a2450;border-color:#4a4380;color:#fff}
 html.noche #pie input::placeholder{color:#cfc6e8}
@@ -189,7 +188,9 @@ html.noche .salto{background:#fff;color:#1c1830}
 html.noche .hoja-album h3 small,html.noche .sabor236.no :is(b,small){color:#c9c2dc}
 html.noche :is(.pasos236,.pasos237) li.ok,html.noche .sabor236:not(.no) small{color:#8fe0ab}
 html.noche .tendero p b{color:var(--titulo)}
+html.noche.piezas:not(.contraste) .camino236 li.aqui span{color:#2b1a05}
 button.ts-sienta .ts-elige-uno{color:#1f5a3a}
+html.noche.piezas:not(.contraste)[data-piel]:root #lateral .pl-botones{background:none}
 /* fin noche legible */
 /* piezas */
 /* Los temas pintados pieza por pieza. Sus dibujos y su montaje van aparte, en piel-<clave>.css (herramientas/ilustrador). Aquí queda lo que

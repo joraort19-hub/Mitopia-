@@ -31,7 +31,7 @@ html.piezas:not(.contraste) .jugador .nivel i:after{display:none}
  html.piezas:not(.contraste) .jugador .avatar img{width:var(--t-avatar);height:var(--t-avatar);border-radius:50%}
  html.piezas:not(.contraste) .jugador .reloj{justify-content:center;box-sizing:border-box;width:var(--t-reloj-ancho);height:var(--t-reloj-alto);padding:var(--t-reloj-aire);border-image:none;background:var(--z-placa-reloj) center/100% 100% no-repeat;color:var(--t-placa);line-height:1.1;text-align:center}
  html.piezas:not(.contraste) .jugador .reloj .ic{display:none}
- html.piezas:not(.contraste) .jugador .reloj .mitad{display:block;font-size:.8em}
+ html.piezas:not(.contraste) .jugador .reloj .mitad{display:block;font-size:var(--tam-1)}
  html.piezas:not(.contraste) .jugador .pildora[href^=banco]{justify-content:center;min-width:var(--t-mitopuntos-ancho);height:var(--t-mitopuntos-alto);padding:var(--t-mitopuntos-aire);border-image:none;background:var(--z-placa-mitopuntos) center/100% 100% no-repeat;color:var(--t-placa)}
  html.piezas:not(.contraste) .jugador .pildora[href^=banco] .moneda{display:var(--t-moneda,inline-block)}
 }

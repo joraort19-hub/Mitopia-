@@ -153,6 +153,7 @@ html.piezas:not(.contraste) #contenido .noticia{margin-inline:0;overflow:hidden}
 html.piezas:not(.contraste) :is(.noticia-cab,.dlg-cab,.dlg-pie,.caja>summary){background:var(--t-orilla);color:var(--t-sobre-orilla)}
 html.piezas:not(.contraste) .noticia-cab{padding:8px 20px}
 html.piezas:not(.contraste) .noticia-cab:before,html.piezas:not(.contraste) .noticia-cab:after{display:none}
+html.piezas:not(.contraste) .caja>h2>a{padding-block:5px}
 html.piezas:not(.contraste) .caja>h2{border:0 solid;border-radius:0;min-height:50px;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:var(--t-cab-aire);line-height:1.15;background:none;border-image:var(--b-encabezado);color:var(--t-cab);font-family:var(--t-letra);text-shadow:none}
 html.piezas:not(.contraste) :is(.noticia-cuerpo,.caja) :is(h3,h4){font-family:var(--t-letra)}
 
@@ -216,7 +217,6 @@ html.piezas:not(.contraste) .piel-modal .pieles button[aria-pressed=true]{border
  html.piezas:not(.contraste) :is(.pildora,.jugador .reloj){padding:8px 12px 9px}
  html.piezas:not(.contraste) #contenido{padding:calc(var(--t-contenido-aire,48px)*.62) 3px;margin:12px 0;border-width:var(--g-marco-grande)}
  html.piezas:not(.contraste) .titulo-pag h1{font-size:var(--tam-3)}
- html.piezas:not(.contraste) .titulo-pag p{margin-inline:40px}
  html.piezas:not(.contraste) .volver{width:46px;height:46px}
  html.piezas:not(.contraste) .caja>h2{flex-wrap:wrap;gap:0 6px;font-size:var(--tam-2)}
  html.piezas:not(.contraste):not([data-piel=retazos]) .piel-modal>.caja>h2{height:92px;font-size:var(--tam-2)}
@@ -261,7 +261,7 @@ html.piezas:not(.contraste) .jugador .nivel i:after{display:none}
  html.piezas:not(.contraste) .jugador .avatar img{width:var(--t-avatar);height:var(--t-avatar);border-radius:50%}
  html.piezas:not(.contraste) .jugador .reloj{justify-content:center;box-sizing:border-box;width:var(--t-reloj-ancho);height:var(--t-reloj-alto);padding:var(--t-reloj-aire);border-image:none;background:var(--z-placa-reloj) center/100% 100% no-repeat;color:var(--t-placa);line-height:1.1;text-align:center}
  html.piezas:not(.contraste) .jugador .reloj .ic{display:none}
- html.piezas:not(.contraste) .jugador .reloj .mitad{display:block;font-size:.8em}
+ html.piezas:not(.contraste) .jugador .reloj .mitad{display:block;font-size:var(--tam-1)}
  html.piezas:not(.contraste) .jugador .pildora[href^=banco]{justify-content:center;min-width:var(--t-mitopuntos-ancho);height:var(--t-mitopuntos-alto);padding:var(--t-mitopuntos-aire);border-image:none;background:var(--z-placa-mitopuntos) center/100% 100% no-repeat;color:var(--t-placa)}
  html.piezas:not(.contraste) .jugador .pildora[href^=banco] .moneda{display:var(--t-moneda,inline-block)}
 }
