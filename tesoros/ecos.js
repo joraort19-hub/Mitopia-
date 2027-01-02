@@ -45,7 +45,7 @@
 
     // ---------- Aldea Aurora ----------
     'aurora-calendario-de-adviento': ['diarias.html?hoja=adviento', 'el Calendario de adviento', ['relojes', 'mochilas', 'juguetes'], ['Una puertita que todavía no tocaba se abre sola; adentro hay un copo que no se derrite.', 'Los números de las puertitas brillan en orden, del 1 al 24, como una ola.']],
-    'aurora-carrito-de-la-suerte': ['tiendas.html?hoja=ambulante', 'el Carrito de la suerte', ['joyas', 'juguetes'], ['Las ruedas del carrito dan una vuelta solas y se detienen frente a algo que no estaba.', 'Las campanitas del carrito suenan tres veces: suerte, suerte, suerte.']],
+    'aurora-carrito-de-la-suerte': ['rueda.html', 'el Carrito de la suerte', ['joyas', 'juguetes'], ['Las ruedas del carrito dan una vuelta solas y se detienen frente a algo que no estaba.', 'Las campanitas del carrito suenan tres veces: suerte, suerte, suerte.']],
     'aurora-chocolateria-alpina': ['cocina.html', 'la Chocolatería alpina', ['abrigos', 'oficios'], ['El chocolate de la olla dibuja un remolino con forma de copo de nieve.', 'Una taza humeante aparece en la barra con un malvavisco que sonríe.']],
     'aurora-criaturas-del-frio': ['especies.html', 'el refugio de las Criaturas del frío', ['abrigos', 'juguetes'], ['Las criaturas del frío dejan huellas en la nieve que forman una flecha.', 'Un cachorro de nieve estornuda y de su estornudo sale una chispa azul.']],
     'aurora-grutas-de-hielo': ['juegos.html', 'las Grutas de hielo', ['luces', 'defensas', 'guias'], ['Las estalactitas suenan como campanas de cristal y el eco repite tu nombre.', 'Dentro del hielo se enciende una luz y deja ver algo guardado hace mucho.']],
@@ -103,7 +103,7 @@
     'dulce-heladeria-nube': ['comedor.html', 'la Heladería Nube', ['mochilas', 'abrigos'], ['Una bola de helado flota un momento sobre su cono, ligera como nube.', 'El letrero de sabores parpadea y anuncia: «Sabor sorpresa, solo por hoy».']],
     'dulce-montana-de-gomitas': ['diarias.html?hoja=pinata', 'la Montaña de gomitas', ['juguetes', 'alas'], ['Una gomita rueda desde la cima, rebota tres veces y cae en tu mano.', 'La montaña entera tiembla como gelatina y suelta risitas.']],
     'dulce-museo-de-gelatina': ['comedor.html?hoja=gelatina', 'el Museo de gelatina', ['joyas', 'luces', 'guias'], ['Una gelatina transparente se ilumina y deja ver algo guardado en su centro.', 'Las gelatinas de la vitrina tiemblan al mismo ritmo, como si bailaran.']],
-    'dulce-torre-dona': ['records.html?hoja=torneo', 'la Torre Dona', ['relojes', 'juguetes', 'instrumentos'], ['La dona de arriba gira como rueda de la fortuna y deja caer chispitas.', 'El glaseado de la torre cambia de color de abajo hacia arriba.']],
+    'dulce-torre-dona': ['rueda.html', 'la Torre Dona', ['relojes', 'juguetes', 'instrumentos'], ['La dona de arriba gira como rueda de la fortuna y deja caer chispitas.', 'El glaseado de la torre cambia de color de abajo hacia arriba.']],
     'dulce-villa-dulce': ['tiendas.html?hoja=pastel', 'la Pastelería de Villa Dulce', ['mochilas', 'oficios', 'luces'], ['Las velitas de la lámpara se encienden solas, una por cada deseo.', 'Un pastelito se parte apenas y deja ver un relleno que brilla.']],
 
     // ---------- Ciudad de los Héroes ----------

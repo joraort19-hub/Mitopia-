@@ -58,8 +58,10 @@
   }
 
   if (!fila) { olvidaElLugar(); return; }
-  /* El lugar abre en otra página (se mudó, o alguien guardó la dirección de antes): se va allá con todo lo que se pidió. */
-  if (fila[0] !== pagina) { olvidaElLugar(); location.replace(direccionDe(fila[0])); return; }
+  /* La dirección pide un lugar que abre en otra página (se mudó, o alguien guardó la de antes): se va allá con todo lo que se pidió.
+     Si no lo pide, la página está siempre en ese lugar: el vendedor atiende en el Carrito, que abre su rueda. */
+  var esSuPagina = fila[0] === pagina;
+  if (!esSuPagina && new URLSearchParams(location.search).has("en")) { olvidaElLugar(); location.replace(direccionDe(fila[0])); return; }
 
   var lugar = { nombre: fila[1], descripcion: fila[2], anfitrion: fila[3] || null, tamano: fila[4] || "" };
   var idDeTierra = clave.split("-")[0];
@@ -158,7 +160,7 @@
   /* ---------- lugar: la página se viste mientras se va leyendo ---------- */
   raiz.setAttribute("data-lugar", clave);
   raiz.setAttribute("data-lugar-t", tierra.id);
-  recuerdaElLugar();
+  if (esSuPagina) recuerdaElLugar(); else olvidaElLugar();
 
   var hecho = { cuerpo: false, migas: false, titulo: false, escena: false };
   var vigia = null;

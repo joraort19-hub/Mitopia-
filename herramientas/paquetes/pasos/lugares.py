@@ -25,7 +25,10 @@ from comun.texto import clave
 
 ANCHOS_WEBP = (640, 1280, 1920)
 # Lugares que cambiaron de nombre en su letrero y conservan su clave: {clave del letrero: clave del lugar}.
-RENOMBRADOS = {'draco-sala-de-los-vitrales': 'draco-capilla-de-los-vitrales'}
+RENOMBRADOS = {
+    'coralina-caracolario': 'coralina-caracoles-de-coleccion',
+    'draco-sala-de-los-vitrales': 'draco-capilla-de-los-vitrales',
+}
 
 
 def configura(argumentos) -> None:

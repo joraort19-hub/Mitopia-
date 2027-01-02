@@ -1,9 +1,9 @@
-/* La Rueda del Gran Árbol: qué premia, cuántas vueltas quedan hoy y cómo se pinta su página.
-   Hasta la v31 hubo tres; la partida y el servidor todavía llaman «arbol» a esta. */
+/* Las ruedas de la suerte: qué premia cada una, cuántas vueltas quedan hoy y cómo se pinta su página.
+   Las tres se giran en rueda.html: la del Gran Árbol sin pedir lugar y las otras dos en el suyo («?en=<lugar>»). */
 import { daExperiencia } from '../cuenta/progreso.js';
 import { palanca, porDoble } from './libro.js';
 import { CASILLAS, laRueda, pintaElBoton, ponLaRueda } from './rueda-que-gira.js';
-import { busca, signo, todos } from '../nucleo/dom.js';
+import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { miles, unoDe } from '../nucleo/numeros.js';
 import { consulta, DATOS, PAGINA } from '../nucleo/pagina.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
@@ -12,49 +12,90 @@ import { partida } from '../partida/partida.js';
 import DE_FABRICA from '../../../centro/datos/palancas.json' with { type: 'json' };
 
 export const VUELTAS_AL_DIA = 3;
-export const CLAVE_DE_LA_RUEDA = 'arbol';
+export const GRAN_ARBOL = 'arbol';
 
-/* Cada lugar de la rueda: lo que dice, cuánto pesa en el sorteo (suman 100) y qué da. */
+/* Los ocho lugares de una rueda: cuatro montos, algo de comer, nada, un pincel y el premio mayor. */
 const COMIDA = 2;
 const NADA = 4;
 const PINCEL = 5;
 const PREMIO_MAYOR = 7;
-const PESOS = [22, 18, 18, 10, 14, 10, 6, 2];
 
-export function vueltasDeHoy() {
-  const { ruedas, rueda } = (partida && partida.clasico) || {};
-  if (ruedas && ruedas.d === claveDelDia()) return ruedas.n[CLAVE_DE_LA_RUEDA] | 0;
-  return rueda === claveDelDia() ? 1 : 0;
+/* Cada rueda: dónde está, su dibujo (ver ruedas.js), qué da más seguido y cuánto pesa cada lugar en el sorteo (suman 100).
+   Con cuenta en línea sortea el servidor, con estos mismos pesos (`rueda_girar`). */
+export const RUEDAS = {
+  arbol: {
+    nombre: 'Rueda del Gran Árbol',
+    dibujo: 'fantasia',
+    da: 'Da más Mitopuntos.',
+    pesos: [22, 18, 18, 10, 14, 10, 6, 2],
+  },
+  dulce: {
+    nombre: 'Rueda de la Torre Dona',
+    en: 'dulce-torre-dona',
+    dibujo: 'dulce',
+    da: 'Da comida más seguido.',
+    pesos: [18, 12, 34, 8, 12, 8, 6, 2],
+  },
+  aurora: {
+    nombre: 'Rueda del Carrito de la suerte',
+    en: 'aurora-carrito-de-la-suerte',
+    dibujo: 'neon',
+    da: 'Da pinceles más seguido.',
+    pesos: [20, 14, 12, 10, 12, 24, 6, 2],
+  },
+};
+
+/** Cuál de las tres pide una dirección: su «en» trae el lugar o, en las de antes, solo la tierra («dulce»). */
+export function ruedaDe(datos) {
+  const [tierra] = (datos.get('en') || '').split('-');
+  return Object.keys(RUEDAS).includes(tierra) ? tierra : GRAN_ARBOL;
 }
 
-export const quedanVueltas = () => VUELTAS_AL_DIA - vueltasDeHoy();
+/** Lo que una dirección lleva para abrir esta rueda y no otra. */
+export const conSuLugar = rueda => (RUEDAS[rueda].en ? { en: RUEDAS[rueda].en } : {});
 
-/** Deja anotado que hoy van `cuantas` vueltas. */
-export function anotaLasVueltas(cuantas) {
+export function vueltasDeHoy(rueda) {
+  const { ruedas, rueda: ultimoDia } = (partida && partida.clasico) || {};
+  if (ruedas && ruedas.d === claveDelDia()) return ruedas.n[rueda] | 0;
+  return rueda === GRAN_ARBOL && ultimoDia === claveDelDia() ? 1 : 0;
+}
+
+export const quedanVueltas = rueda => VUELTAS_AL_DIA - vueltasDeHoy(rueda);
+
+/** Las vueltas de hoy, sumadas las tres ruedas. */
+export function vueltasEnTodas() {
+  return Object.keys(RUEDAS).reduce((suma, rueda) => suma + vueltasDeHoy(rueda), 0);
+}
+
+/** Deja anotado que hoy van `cuantas` vueltas en una rueda. */
+export function anotaLasVueltas(rueda, cuantas) {
   const avance = partida.clasico;
-  avance.ruedas = { d: claveDelDia(), n: { [CLAVE_DE_LA_RUEDA]: cuantas } };
-  if (cuantas >= VUELTAS_AL_DIA) avance.rueda = claveDelDia();
+  const deHoy = Object.fromEntries(Object.keys(RUEDAS).map(cada => [cada, vueltasDeHoy(cada)]));
+  avance.ruedas = { d: claveDelDia(), n: { ...deHoy, [rueda]: cuantas } };
+  if (rueda === GRAN_ARBOL && cuantas >= VUELTAS_AL_DIA) avance.rueda = claveDelDia();
 }
 
 export function cuantasLeQuedan(quedan) {
   return quedan > 0
-    ? ` Te quedan ${quedan} de ${VUELTAS_AL_DIA} vueltas hoy.`
-    : ` Ya usaste tus ${VUELTAS_AL_DIA} vueltas de hoy.`;
+    ? ` Te quedan ${quedan} de ${VUELTAS_AL_DIA} vueltas hoy en esta rueda.`
+    : ` Ya usaste tus ${VUELTAS_AL_DIA} vueltas de hoy en esta rueda.`;
 }
 
-function sortea() {
-  let queda = Math.random() * PESOS.reduce((suma, peso) => suma + peso, 0);
-  const lugar = PESOS.findIndex(peso => (queda -= peso) < 0);
+function sortea(pesos) {
+  let queda = Math.random() * pesos.reduce((suma, peso) => suma + peso, 0);
+  const lugar = pesos.findIndex(peso => (queda -= peso) < 0);
   return lugar < 0 ? 0 : lugar;
 }
 
 export function giraLaRueda(datos, mensajes) {
-  if (quedanVueltas() <= 0) {
-    return [`Ya diste tus ${VUELTAS_AL_DIA} vueltas de hoy en la Rueda del Gran Árbol. ¡Vuelve mañana!`, 1];
+  const rueda = ruedaDe(datos);
+  const { nombre, pesos } = RUEDAS[rueda];
+  if (quedanVueltas(rueda) <= 0) {
+    return [`Ya diste tus ${VUELTAS_AL_DIA} vueltas de hoy en la ${nombre}. ¡Vuelve mañana!`, 1];
   }
   const avance = partida.clasico;
-  anotaLasVueltas(vueltasDeHoy() + 1);
-  const lugar = sortea();
+  anotaLasVueltas(rueda, vueltasDeHoy(rueda) + 1);
+  const lugar = sortea(pesos);
   const premio = premiosDeLaRueda()[lugar];
   let objeto;
   partida.coins += premio;
@@ -69,7 +110,8 @@ export function giraLaRueda(datos, mensajes) {
   if (lugar === PREMIO_MAYOR) avance.ruedaGrande = 1;
   avance.ruedaRes = lugar;
   daExperiencia(2, mensajes);
-  return [dichoDeLaRueda(lugar, premio, objeto) + cuantasLeQuedan(quedanVueltas()), 0, null, { gira: lugar }];
+  const dicho = dichoDeLaRueda(lugar, premio, objeto) + cuantasLeQuedan(quedanVueltas(rueda));
+  return [dicho, 0, null, { gira: lugar, ...conSuLugar(rueda) }];
 }
 
 /** Quien llega con «?gira=<lugar>» ya giró: la rueda se detiene ahí y luego sale el aviso. */
@@ -100,7 +142,7 @@ export function pintaRueda() {
     '<i class="ic ic-trofeo"></i>',
   ];
   const rebanadas = CASILLAS.map(lugar => `<b></b>${SIGNOS[lugar]}`);
-  ponLaRueda(window.Rueda22 && Rueda22.crea(rueda, 'fantasia', rebanadas));
+  ponLaRueda(window.Rueda22 && Rueda22.crea(rueda, RUEDAS[ruedaDe(consulta)].dibujo, rebanadas));
   const rotula = () => rotulaLaRueda(rueda);
   rotula();
   addEventListener('mitopia-mundo', rotula);
@@ -118,10 +160,11 @@ export function ponLosSignosDeLaRueda() {
 export function pintaLosPremios() {
   const ruedaDyn = PAGINA === 'rueda' && busca('#rueda-dyn');
   if (!ruedaDyn || busca('.premios240')) return;
-  const renglones = PESOS.map((peso, lugar) => `<li><b>${listaDePremios()[lugar]}</b> <span>${peso} %</span></li>`);
+  const { nombre, da, pesos } = RUEDAS[ruedaDe(consulta)];
+  const renglones = pesos.map((peso, lugar) => `<li><b>${listaDePremios()[lugar]}</b> <span>${peso} %</span></li>`);
   ruedaDyn.insertAdjacentHTML(
     'afterend',
-    `<details class="caja premios240"><summary>${signo('rueda')} Premios de la rueda</summary><div class="in"><ul>${renglones.join('')}</ul><p class="mini nota">La rueda se gira ${VUELTAS_AL_DIA} veces al día.</p></div></details>`,
+    `<details class="caja premios240"><summary>${signo('rueda')} Premios de la ${escapa(nombre)}</summary><div class="in"><ul>${renglones.join('')}</ul><p class="mini nota">${da} Cada rueda se gira ${VUELTAS_AL_DIA} veces al día.</p></div></details>`,
   );
 }
 

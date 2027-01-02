@@ -411,7 +411,7 @@ html.noche .migas a,html.noche .migas span{background:#2c2850;border-color:#4a45
  /* 79 · tablas que se vuelven fichas */
  table.fichas,table.fichas tbody,table.fichas tr{display:block;width:auto}
  table.fichas tr{display:grid;grid-template-columns:48px 1fr auto;gap:2px 8px;align-items:center;padding:8px;border-bottom:1px dashed var(--borde2)}
- table.fichas td{display:block;border:0;padding:0;background:none!important}html.noche table.tabla.fichas{background:var(--papel)}table.fichas td:nth-child(4){grid-column:2/4;font-size:var(--tam-2)}
+ table.fichas td{display:block;border:0;padding:0;background:none!important}html.noche table.tabla.fichas{background:var(--papel)}table.fichas td:nth-child(4){grid-column:2/4;font-size:var(--tam-2)}table.fichas td[colspan]{grid-column:1/-1}
 }
 /* --- 68 · tabletas: dos columnas reales --- */
 @media (min-width:700px) and (max-width:1023px){.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.dos>.caja{margin:0 0 16px}}

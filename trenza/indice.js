@@ -254,7 +254,7 @@ export const LUGARES = {
   "tierra": "aurora",
   "nombre": "Carrito de la suerte",
   "enFrase": "el Carrito de la suerte",
-  "pagina": "tiendas.html?hoja=ambulante&en=aurora-carrito-de-la-suerte",
+  "pagina": "rueda.html?en=aurora-carrito-de-la-suerte",
   "escena": "int-aurora-carrito-de-la-suerte"
  },
  "aurora-chocolateria-alpina": {
@@ -590,7 +590,7 @@ export const LUGARES = {
   "tierra": "dulce",
   "nombre": "Torre Dona",
   "enFrase": "la Torre Dona",
-  "pagina": "records.html?hoja=torneo&en=dulce-torre-dona",
+  "pagina": "rueda.html?en=dulce-torre-dona",
   "escena": "int-dulce-torre-dona"
  },
  "dulce-villa-dulce": {

@@ -47,5 +47,5 @@ export function pintaAmbulante() {
     ? '<p class="nota">Ya le compraste esta vez. ¡Gracias!</p>'
     : `<a class="btn verde-b" href="tiendas.html?hoja=ambulante&accion=ambulante&v=${turno}">Comprar por ${miles(precio)} MP</a>`;
   hueco.innerHTML = `<div class="caja ambulante"><h2>Lo que trae hoy en el carrito</h2><div class="in"><div class="tarjeta de-objeto">${pieza('com', comida)}<b>${escapa(nombre)}</b><small><s>${miles(normal)} MP</s> ${miles(precio)} MP</small></div><div class="ambulante-dice"><p>«${escapa(dicho)}»</p>${boton}<p class="mini">Cambia de mercancía en <b>${enHorasYMinutos(faltaParaElTurno())}</b>.</p></div></div></div>
-<p class="centro nota">Al carrito le pintaron una rueda de la suerte. Para girarla, ve a la <a href="rueda.html">Rueda del Gran Árbol</a>: da tres vueltas al día.</p>`;
+<p class="centro nota">Al carrito le pintaron una rueda de la suerte. <a href="rueda.html?en=aurora-carrito-de-la-suerte">Ve a girarla</a>: da tres vueltas al día.</p>`;
 }

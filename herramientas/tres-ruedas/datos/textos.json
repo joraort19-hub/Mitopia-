@@ -1,0 +1,14 @@
+{
+ "ayuda.html": [
+  [
+   "los premios al azar, en la hoja para familias",
+   "Sí: la Rueda del Gran Árbol, gratis y con tres vueltas al día.",
+   "Sí: las ruedas de la suerte, gratis y con tres vueltas al día cada una."
+  ],
+  [
+   "cómo se ganan Mitopuntos",
+   "con el regalo diario, la Rueda del Gran Árbol, los intereses del banco",
+   "con el regalo diario, las <a href=\"rueda.html\">ruedas de la suerte</a>, los intereses del banco"
+  ]
+ ]
+}

@@ -469,7 +469,7 @@ window.MITOPIA_VOZ = (function () {
   var CLAVE_VALIDA = /^[a-z0-9-]{3,48}$/;
   var MEMORIA = "mitopia_lugar";               /* la escribe lugares.js */
 
-  /* El lugar donde estabas, solo si vienes de esta misma página (una acción o un formulario). */
+  /* El lugar donde estabas, solo si vienes de esta misma página. */
   function lugarRecordado(pagina) {
     var nota = null, origen = null;
     try { nota = JSON.parse(sessionStorage.getItem(MEMORIA) || "null"); } catch (e) { /* nota ilegible */ }
@@ -484,7 +484,9 @@ window.MITOPIA_VOZ = (function () {
     var consulta = new URLSearchParams(location.search);
     var pagina = MITOPIA_HOJA.direccion;
     var lugar = consulta.get("en") || "";
-    if (!lugar) {
+    /* Una acción o un formulario traen algo más que la página; un enlace del menú no, y lleva a la de siempre. */
+    var traeAlgo = Array.from(consulta.keys()).some(function (dato) { return dato !== "hoja"; });
+    if (!lugar && traeAlgo) {
       lugar = lugarRecordado(pagina);
       if (lugar) {                             /* la dirección vuelve a decir dónde estás */
         consulta.set("en", lugar);
