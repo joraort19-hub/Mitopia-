@@ -2,7 +2,7 @@
 //   node carga.cjs [--aparato celular|bueno|laptop] [--cuenta] [--otra-vez] [--sitio <carpeta>] [--dice <archivo.json>] [mapa.html banco.html …]
 //     --otra-vez   también la segunda visita, con todo lo guardado
 //     --sitio      otra copia del sitio, para comparar antes y después
-// Sin páginas, las cinco de todos los días. Falla si alguna pasa de su tope en el celular lento. En una máquina ocupada los tiempos suben.
+// Sin páginas, las cinco de todos los días. Falla si alguna pasa de su tope en el celular lento. Los topes son para una máquina sin otra carga.
 const fs = require('node:fs'), path = require('node:path');
 const { abreNavegador, cuentaDePrueba } = require('../../juegos3d/prueba/arnes.cjs');
 const { sirve } = require('./como_en_linea.cjs');
@@ -39,32 +39,41 @@ function cronometro() {
   }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
 }
 
-async function visita(contexto, direccion, aparato) {
+async function visita(contexto, direccion, aparato, salio) {
   const pagina = await contexto.newPage(), red = await contexto.newCDPSession(pagina);
-  let bytes = 0, pedidos = 0;
-  red.on('Network.loadingFinished', ({ encodedDataLength }) => { bytes += encodedDataLength; pedidos += 1; });
-  await red.send('Network.enable');
-  await red.send('Network.emulateNetworkConditions', { offline: false, latency: aparato.retraso, downloadThroughput: aparato.baja, uploadThroughput: aparato.baja / 2 });
+  Object.assign(salio, { bytes: 0, pedidos: 0 });
   await red.send('Emulation.setCPUThrottlingRate', { rate: aparato.lento });
   await pagina.goto(direccion, { waitUntil: 'load', timeout: 90000 });
   await pagina.waitForFunction(() => window.medido.completa, null, { timeout: 20000 });
   await pagina.waitForTimeout(1200);                      // lo que llegue tarde también cuenta para los brincos
   const medido = await pagina.evaluate(() => ({ ...window.medido, termina: performance.getEntriesByType('navigation')[0].loadEventEnd }));
   await pagina.close();
-  return { ...medido, kb: Math.round(bytes / 1024), pedidos };
+  return { ...medido, kb: Math.round(salio.bytes / 1024), pedidos: salio.pedidos };
 }
 
-async function mide(navegador, origen, ruta, aparato) {
+/** El ayudante sin conexión guarda lo suyo con calma después de la primera visita: se le espera. */
+async function guardaLaCopia(contexto, origen) {
+  const pagina = await contexto.newPage();
+  await pagina.goto(`${origen}/acerca.html`);
+  await pagina.evaluate(() => Promise.race([navigator.serviceWorker.ready, new Promise((listo) => { setTimeout(listo, 15000); })]));
+  await pagina.waitForTimeout(500);
+  await pagina.close();
+}
+
+async function mide(navegador, { origen, salio }, ruta, aparato) {
   const estado = opciones.cuenta ? cuentaDePrueba() : undefined;
   estado?.origins.forEach((uno) => { uno.origin = origen; });
   const contexto = await navegador.newContext({
-    ignoreHTTPSErrors: true, viewport: { width: aparato.ancho, height: aparato.alto }, deviceScaleFactor: aparato.densidad, isMobile: aparato.movil, hasTouch: aparato.movil,
-    storageState: estado, serviceWorkers: 'block',
+    viewport: { width: aparato.ancho, height: aparato.alto }, deviceScaleFactor: aparato.densidad, isMobile: aparato.movil, hasTouch: aparato.movil,
+    storageState: estado, serviceWorkers: opciones['otra-vez'] ? 'allow' : 'block',
   });
   await contexto.route(/supabase\.co/, (pedido) => pedido.abort());        // la nube tarda distinto cada vez: no se mide aquí
   await contexto.addInitScript(cronometro);
-  const veces = [await visita(contexto, `${origen}/${ruta}`, aparato)];
-  if (opciones['otra-vez']) veces.push(await visita(contexto, `${origen}/${ruta}`, aparato));
+  const veces = [await visita(contexto, `${origen}/${ruta}`, aparato, salio)];
+  if (opciones['otra-vez']) {
+    await guardaLaCopia(contexto, origen);
+    veces.push(await visita(contexto, `${origen}/${ruta}`, aparato, salio));
+  }
   await contexto.close();
   return veces;
 }
@@ -74,15 +83,15 @@ const dilo = ({ primero, grande, completa, termina, brinco, kb, pedidos }) =>
 
 (async () => {
   const cual = opciones.aparato || 'celular', aparato = APARATOS[cual], medidas = {}, fallas = [];
-  const { origen, cierra } = await sirve(opciones.sitio || path.resolve(__dirname, '../../..'));
-  const navegador = await abreNavegador();
+  const servidor = await sirve(opciones.sitio || path.resolve(__dirname, '../../..'), aparato);
+  const navegador = await abreNavegador({ banderas: servidor.banderas });
   for (const ruta of opciones.paginas.length ? opciones.paginas : DE_TODOS_LOS_DIAS) {      // una por una: juntas se estorban
-    medidas[ruta] = await mide(navegador, origen, ruta, aparato);
+    medidas[ruta] = await mide(navegador, servidor, ruta, aparato);
     medidas[ruta].forEach((una, vez) => console.log(`${ruta}${vez ? ' (otra vez)' : ''}: ${dilo(una)}`));
     if (cual === 'celular') for (const [que, tope] of Object.entries(TOPES)) if (medidas[ruta][0][que] > tope) fallas.push(`${ruta}: ${que} ${medidas[ruta][0][que].toFixed(que === 'brinco' ? 3 : 0)}, y el tope es ${tope}`);
   }
   await navegador.close();
-  cierra();
+  servidor.cierra();
   if (opciones.dice) fs.writeFileSync(opciones.dice, JSON.stringify(medidas, null, 1));
   fallas.forEach((falla) => console.error(`✗ ${falla}`));
   console.log(`${fallas.length ? '✗' : '✓'} carga (${cual}) · ${Object.keys(medidas).length} páginas`);
