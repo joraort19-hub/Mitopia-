@@ -667,21 +667,6 @@ begin
     limit greatest(1, least(coalesce(p_limite, 60), 200))) x);
 end $function$;
 
--- 3) Comidas especiales (Ambrosía y Néctar estelar): ya no salen en las ruedas ni con los viajeros.
-do $$
-declare f text; n text;
-begin
-  foreach n in array array['rueda_girar', 'mundo_accion'] loop
-    select pg_get_functiondef(p.oid) into f from pg_proc p where p.proname = n and p.pronamespace = 'public'::regnamespace;
-    if f is not null and (position('''ambrosia'', ' in f) > 0 or position('''nectar'', ' in f) > 0 or position('''ambrosia'',' in f) > 0 or position('''nectar'',' in f) > 0) then
-      f := replace(replace(f, '''ambrosia'', ', ''), '''nectar'', ', '');
-      f := replace(replace(f, '''ambrosia'',', ''), '''nectar'',', '');
-      f := replace(f, 'obj := ''ambrosia''; cant := 3;', 'obj := ''ambrosia''; cant := 1;');
-      execute f;
-    end if;
-  end loop;
-end $$;
-
 create or replace function public.adm_resumen() returns json
 language plpgsql stable security definer set search_path = public as $$
 declare hoy date := (now() at time zone 'America/Mexico_City')::date;
