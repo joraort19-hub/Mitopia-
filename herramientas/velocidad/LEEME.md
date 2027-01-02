@@ -7,7 +7,7 @@ guion cuando llega a él, y antes que ellos bajaban 300 KB de dibujos que nadie 
 
 | Paso | Qué hace | Dónde se cambia |
 |---|---|---|
-| `imagenes` | Cada Mitpet en su pose, no en una hoja de diez cuadros; encabezados, iconos y dibujos de «no hay nada» también en AVIF | `cambios/imagenes.py` |
+| `imagenes` | Cada Mitpet y cada bebé en su pose, no en una hoja de varios cuadros; encabezados, iconos, tarjetas del Mapa del mundo y dibujos de «no hay nada» también en AVIF; los escudos chicos, del tamaño en que se ven | `cambios/imagenes.py` |
 | `llegada` | La bienvenida de la portada se ve sin esperar al portal | `recursos/llegada.*` |
 | `orden` | La cabeza de cada página anuncia sus guiones en orden y lo único que se ve sin ellos: el encabezado y la bienvenida | `cambios/orden.py` |
 | `cierre` | La noticia, la versión y la copia sin conexión | `datos/version.json`, `recursos/noticia.html` |
@@ -38,11 +38,13 @@ El portal también se partió: lo que casi nunca hace falta (las historias de lo
 
 - **Una página, o un guion en una página**: correr `orden`. Sin su anuncio, el guion nuevo llega al final de la fila.
 - **Un Mitpet, o un Mitpet que cambia de dibujo**: cambiar su hoja `img/criaturas/m-<especie>.webp` y correr `imagenes --de-nuevo`.
-- **Un encabezado, un icono o un dibujo de «no hay nada»**: se agrega en WebP y `imagenes` le hace su AVIF.
+- **Un bebé del Refugio**: su hoja es `img/criaturas/b-<especie>.webp`; `imagenes` saca de ahí el dibujo que se carga.
+- **Un encabezado, un icono, una tarjeta del Mapa del mundo o un dibujo de «no hay nada»**: se agrega en WebP y `imagenes` le hace su AVIF.
 - **Un Mitpet en una página**: en el portal, `mascotaDePapel(especie, pose, ancho)`. En HTML, una `<img class="mo">` con su archivo de
   `img/criaturas/cuadros/` y sus medidas: la talla «c» llega a 80 px; «m», solo para las poses de `EN_GRANDE`.
 
 ## Las pruebas
 
 Están contadas en `pruebas/__init__.py`. `carga.cjs` mide los tiempos en un celular sencillo, uno bueno y una computadora, con o sin cuenta;
-con `--sitio` compara contra otra copia del sitio.
+con `--sitio` compara contra otra copia del sitio y con `--otra-vez` mide también la segunda visita. La señal lenta la da el servidor de la
+prueba, no el navegador: el freno del navegador reparte la señal por igual entre todos los pedidos, y el sitio de verdad manda primero lo urgente.

@@ -42,8 +42,7 @@ _SABE_ABRIR = '@supports (background:image-set(url(a) type("image/avif"))){\n%s}
 _MITPET = re.compile(r'<span class=(\\?")mo\1 style=\1--hoja:url\(img/criaturas/[cm]-(\w+)\.webp\);--k:(\d);width:(\d+)px\1 '
                      r'role=\1img\1 aria-label=\1([^"\\]*)\1></span>')
 _BEBE = re.compile(r'<span class="bb" style="--hoja:url\(img/criaturas/(b-\w+)\.webp\)" role="img" aria-label="([^"]*)"></span>')
-_TARJETA = re.compile(r'(?<!</picture>)(?<=">)<img src="(img/[\w/-]+)-480\.webp" srcset="[^"]*" sizes="(\(max-width:700px\) [^"]*)"[^>]*>')
-_YA_TARJETA = re.compile(r'<source type="image/avif" srcset="(img/[\w/-]+)-480\.avif 480w, ')
+_TARJETA = re.compile(r'(<source [^>]*>)?<img src="(img/[\w/-]+)-480\.webp" srcset="[^"]*" sizes="(\(max-width:700px\) [^"]*)"[^>]*>')
 _ESCUDO = re.compile(r'(<img class="escudo" [^>]*sizes=")(?:44|48)px"')
 _ENCABEZADO = re.compile(r'(html\[data-piel=\w+\])\{--p-ban:url\((img/pieles/[\w-]+)-1320\.webp\)')
 _LA_HOJA_COMO_FONDO = (';background:var(--hoja) 0 0/1000% 100% no-repeat;background-position:calc(var(--k,0)*11.111%) 0}', '}')    # regla de .mo
@@ -99,7 +98,7 @@ def _los_del_bebe(hoja: Path) -> list[Path]:
 
 def _las_de_las_tarjetas(sitio: Sitio) -> list[tuple]:
     """(original, su AVIF, 0, calidad) de cada tarjeta del Mapa del mundo."""
-    dibujos = sorted({dibujo for dibujo, _ in _TARJETA.findall(sitio.lee(TARJETAS))} | set(_YA_TARJETA.findall(sitio.lee(TARJETAS))))
+    dibujos = sorted({dibujo for _, dibujo, _ in _TARJETA.findall(sitio.lee(TARJETAS))})
     originales = [Path(sitio.raiz) / ('%s%s.webp' % (dibujo, tamano)) for dibujo in dibujos for tamano in SUS_TAMANOS]
     return [(original, original.with_suffix('.avif'), 0, SU_TARJETA) for original in originales]
 
@@ -156,7 +155,9 @@ def con_las_poses(texto: str) -> str:
 
 def tarjetas_en_avif(pagina: str) -> str:
     def con_la_suya(hallada: re.Match) -> str:
-        dibujo, mide = hallada.groups()
+        ya_la_lleva, dibujo, mide = hallada.groups()
+        if ya_la_lleva:
+            return hallada.group()
         return ('<picture><source type="image/avif" srcset="{0}-480.avif 480w, {0}.avif 960w" sizes="{1}">{2}</picture>'
                 .format(dibujo, mide, hallada.group()))
     return _TARJETA.sub(con_la_suya, pagina)

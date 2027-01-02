@@ -14,6 +14,8 @@ const APARATOS = {
   laptop: { ancho: 1366, alto: 768, densidad: 1, movil: false, baja: 1250e3, retraso: 40, lento: 1 },    // internet de casa
 };
 const DE_TODOS_LOS_DIAS = ['index.html', 'mapa.html', 'criatura.html', 'comedor.html?hoja=sopa', 'aventura.html?hoja=isla'];
+// La nube tarda distinto cada vez: no se mide aquí. Se corta con una bandera, porque `route` apaga lo guardado y la segunda visita saldría falsa.
+const SIN_LA_NUBE = '--host-resolver-rules=MAP *.supabase.co ~NOTFOUND';
 const TOPES = { primero: 3000, completa: 5200, brinco: 0.1 };       // en el celular lento; milisegundos, y cuánto se mueve la página sola
 
 const opciones = { paginas: [] };
@@ -67,7 +69,6 @@ async function mide(navegador, { origen, salio }, ruta, aparato) {
     viewport: { width: aparato.ancho, height: aparato.alto }, deviceScaleFactor: aparato.densidad, isMobile: aparato.movil, hasTouch: aparato.movil,
     storageState: estado, serviceWorkers: opciones['otra-vez'] ? 'allow' : 'block',
   });
-  await contexto.route(/supabase\.co/, (pedido) => pedido.abort());        // la nube tarda distinto cada vez: no se mide aquí
   await contexto.addInitScript(cronometro);
   const veces = [await visita(contexto, `${origen}/${ruta}`, aparato, salio)];
   if (opciones['otra-vez']) {
@@ -84,7 +85,7 @@ const dilo = ({ primero, grande, completa, termina, brinco, kb, pedidos }) =>
 (async () => {
   const cual = opciones.aparato || 'celular', aparato = APARATOS[cual], medidas = {}, fallas = [];
   const servidor = await sirve(opciones.sitio || path.resolve(__dirname, '../../..'), aparato);
-  const navegador = await abreNavegador({ banderas: servidor.banderas });
+  const navegador = await abreNavegador({ banderas: [...servidor.banderas, SIN_LA_NUBE] });
   for (const ruta of opciones.paginas.length ? opciones.paginas : DE_TODOS_LOS_DIAS) {      // una por una: juntas se estorban
     medidas[ruta] = await mide(navegador, servidor, ruta, aparato);
     medidas[ruta].forEach((una, vez) => console.log(`${ruta}${vez ? ' (otra vez)' : ''}: ${dilo(una)}`));

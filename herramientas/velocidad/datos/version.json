@@ -8,7 +8,10 @@
   "pieles-min.css",
   "pref-min.js",
   "img/criaturas/cuadros/*.webp",
-  "img/criaturas/b-*.avif",
+  "img/criaturas/cuadros/*.avif",
+  "img/isla-3x2*.avif",
+  "img/ciudad-*.avif",
+  "img/aldeas/*.avif",
   "img/ic/*.avif",
   "img/estados/*.avif",
   "img/pieles/*.avif"

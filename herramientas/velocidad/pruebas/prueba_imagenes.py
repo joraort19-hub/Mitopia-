@@ -29,6 +29,30 @@ class ElMitpetEnSuPose(unittest.TestCase):
         self.assertEqual(imagenes.con_las_poses(una_vez), una_vez)
 
 
+class LoDemasDeLaPagina(unittest.TestCase):
+    """Los bebés del Refugio, los escudos chicos y las tarjetas del Mapa del mundo."""
+    BEBE = '<span class="bb" style="--hoja:url(img/criaturas/b-aullo.webp)" role="img" aria-label="Aullo bebé"></span>'
+    ESCUDO = '<img class="escudo" src="img/escudos/isla-128.webp" sizes="%s" alt="">'
+    TARJETA = ('<a class="tl237" href="isla.html"><img src="img/isla-3x2-480.webp" srcset="img/isla-3x2-480.webp 480w, img/isla-3x2.webp 960w" '
+               'sizes="(max-width:700px) 94vw, 300px" alt=""></a>')
+
+    def test_el_bebe_pasa_a_ser_una_imagen(self):
+        bebe = imagenes.con_las_poses(self.BEBE)
+        for parte in ('srcset="img/criaturas/cuadros/b-aullo.avif"', 'src="img/criaturas/cuadros/b-aullo.webp"', 'alt="Aullo bebé"', 'width="300" height="300"'):
+            self.assertIn(parte, bebe)
+        self.assertEqual(imagenes.con_las_poses(bebe), bebe)
+
+    def test_solo_el_escudo_chico_cambia_de_medida(self):
+        self.assertIn('sizes="42px"', imagenes.con_las_poses(self.ESCUDO % '48px'))
+        self.assertIn('sizes="96px"', imagenes.con_las_poses(self.ESCUDO % '96px'))
+
+    def test_la_tarjeta_conserva_su_imagen_y_lleva_su_avif_una_sola_vez(self):
+        tarjeta = imagenes.tarjetas_en_avif(self.TARJETA)
+        self.assertIn('srcset="img/isla-3x2-480.avif 480w, img/isla-3x2.avif 960w" sizes="(max-width:700px) 94vw, 300px"', tarjeta)
+        self.assertIn('<img src="img/isla-3x2-480.webp"', tarjeta)
+        self.assertEqual(imagenes.tarjetas_en_avif(tarjeta), tarjeta)
+
+
 class LaHojaDeEstilo(unittest.TestCase):
     def test_los_dos_bloques_se_ponen_una_vez(self):
         for cambio, regla in ((imagenes.encabezados_en_avif, 'html[data-piel=bosque]{--p-ban:url(img/pieles/bosque-1320.webp);--p-r:5}\n'),
@@ -64,8 +88,16 @@ class ElSitio(unittest.TestCase):
                 with self.subTest(hoja, pose=pose):
                     self.assertTrue(SITIO.existe('img/criaturas/cuadros/c-%s-%d.webp' % (os.path.basename(hoja)[2:-5], pose)))
 
+    def test_cada_avif_de_las_paginas_existe(self):
+        for archivo in ('mapa.html', 'adoptar.html'):
+            pedidas = set(re.findall(r'(img/[\w/-]+\.avif)', self.textos[archivo]))
+            self.assertTrue(pedidas)
+            for imagen in pedidas:
+                with self.subTest(archivo, imagen=imagen):
+                    self.assertTrue(SITIO.existe(imagen))
+
     def test_cada_una_mide_lo_que_debe(self):
-        for talla, lado in (('c', imagenes.LADO_CHICO), ('m', imagenes.LADO_GRANDE)):
+        for talla, lado in (('c', imagenes.LADO_CHICO), ('m', imagenes.LADO_GRANDE), ('b', imagenes.LADO_DEL_BEBE)):
             for archivo in SITIO.archivos('img/criaturas/cuadros/%s-*.webp' % talla):
                 with self.subTest(archivo), Image.open(SITIO.ruta(archivo)) as dibujo:
                     self.assertEqual(dibujo.size, (lado, lado))
