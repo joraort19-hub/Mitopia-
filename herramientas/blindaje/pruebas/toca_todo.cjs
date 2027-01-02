@@ -104,7 +104,10 @@ async function recorre(navegador, direccion, estado, tocados, fallas) {
         const elemento = await pagina.$(`[data-firma="${firma.replace(/["\\]/g, '\\$&')}"]`);
         if (!elemento) throw SE_FUE;
         if ((await elemento.evaluate((uno) => uno.tagName)) === 'SELECT') await elemento.evaluate((uno) => { uno.selectedIndex = Math.min(1, uno.options.length - 1); uno.dispatchEvent(new Event('change', { bubbles: true })); });
-        else await elemento.click({ timeout: 2500 });
+        else {
+          const noSeQuedaQuieto = await elemento.evaluate((uno) => getComputedStyle(uno).animationIterationCount === 'infinite');      // brilla sin parar
+          await elemento.click({ timeout: 2500, force: noSeQuedaQuieto });
+        }
         await pagina.waitForTimeout(TARDA_EN_CONTESTAR);
         if (pagina.url().startsWith(origen)) await yaSeVe(pagina).catch(() => { if (!/juego|motor|sin-conexion/.test(pagina.url())) throw new Error(`no abre ${pagina.url().slice(origen.length)}`); });
         aLaVista = await pagina.evaluate(loQueSeToca, PARECIDOS);
