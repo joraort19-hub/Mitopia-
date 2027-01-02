@@ -3,7 +3,7 @@ import { clasico, escribeEnElDiario } from '../cuenta/diario.js';
 import { daExperiencia, marcasDeHoy } from '../cuenta/progreso.js';
 import { nombreDeCuenta } from '../cuenta/sesion.js';
 import { medidor } from '../economia/medidor.js';
-import { quedanVueltas } from '../economia/rueda.js';
+import { GRAN_ARBOL, quedanVueltas } from '../economia/rueda.js';
 import { ajustesDelSitio, hayBazar } from '../economia/surtido.js';
 import { vacio } from '../mitpet/fichas.js';
 import { almacen } from '../nucleo/almacen.js';
@@ -232,7 +232,7 @@ function loDemasDeHoy() {
   const hoy = claveDelDia();
   const cumplidas = misionesDeHoy().filter(({ hecha }) => hecha).length;
   const tomados = (avance.donTomadas[hoy] || {}).n | 0;
-  const vueltas = quedanVueltas();
+  const vueltas = quedanVueltas(GRAN_ARBOL);
   const deLaTienda = partida.tienda && partida.tienda.caja > 0;
   return [
     [

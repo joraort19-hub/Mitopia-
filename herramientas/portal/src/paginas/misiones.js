@@ -2,7 +2,7 @@
 import { daExperiencia, experienciaQuePide, tituloDeNivel, TITULOS_POR_NIVEL } from '../cuenta/progreso.js';
 import { cuentaId } from '../cuenta/sesion.js';
 import { regala } from '../economia/libro.js';
-import { vueltasDeHoy } from '../economia/rueda.js';
+import { vueltasEnTodas } from '../economia/rueda.js';
 import { surtido } from '../economia/surtido.js';
 import { cabosDeHoy, cabosRecogidos, memoriasOidas, nudosApretados, quedanMemorias } from '../mundo/trenza.js';
 import { apuntaElAviso } from '../nucleo/avisos.js';
@@ -143,7 +143,7 @@ const MISIONES = [
       return tierrasDeHoy();
     },
   ],
-  ['rueda', 'Gira {n} veces la Rueda del Gran Árbol', 'rueda', 'rueda.html', [2, 3], vueltasDeHoy],
+  ['rueda', 'Gira {n} veces las ruedas de la suerte', 'rueda', 'rueda.html', [2, 3], vueltasEnTodas],
   [
     'cocinar',
     'Cocina una receta en la Cocina del Centro de Mitopía',
@@ -395,7 +395,7 @@ export const LOGROS_POR_NIVEL = [
   [
     'suerte',
     'Buena suerte',
-    'Vueltas a la Rueda del Gran Árbol',
+    'Vueltas a las ruedas de la suerte',
     'rueda',
     function () {
       return partida.clasico.m236.ruedasTot | 0;
@@ -427,7 +427,7 @@ const PASOS_DE_DON_SABIO = [
     return (partida.stats.games | 0) > 0;
   },
   function () {
-    return (partida.clasico.m236.ruedasTot | 0) > 0 || vueltasDeHoy() > 0;
+    return (partida.clasico.m236.ruedasTot | 0) > 0 || vueltasEnTodas() > 0;
   },
   function () {
     return (partida.clasico.m236.misTot | 0) > 0;
@@ -498,7 +498,7 @@ export function revisaElProgreso() {
     avance.rsd = hoy;
     avance.rs = 0;
   }
-  const ruedas = vueltasDeHoy();
+  const ruedas = vueltasEnTodas();
   if (ruedas > avance.rs) {
     avance.ruedasTot += ruedas - avance.rs;
     avance.rs = ruedas;

@@ -1,7 +1,7 @@
 /* Tu día en cinco: un cuidado, una partida, un hallazgo, un encargo y una sorpresa. Son unos diez minutos y es lo único que
    Mitopía cuenta como pendiente: la campana, la portada y la app leen de aquí. Todo lo demás de cada día sigue en su página y se
    hace por gusto (paginas/diarias.js). */
-import { quedanVueltas } from '../economia/rueda.js';
+import { GRAN_ARBOL, quedanVueltas } from '../economia/rueda.js';
 import { ajustesDelSitio } from '../economia/surtido.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 import { misionesDeHoy, progreso } from '../paginas/misiones.js';
@@ -27,7 +27,7 @@ const SORPRESAS = [
     texto: 'Gira la Rueda del Gran Árbol',
     icono: 'rueda',
     pagina: 'rueda.html',
-    hecha: () => quedanVueltas() < 1,
+    hecha: () => quedanVueltas(GRAN_ARBOL) < 1,
   },
   {
     texto: 'Rompe la piñata del día',

@@ -6,7 +6,7 @@ import { alineaLasVueltas } from './rueda.js';
 import { cajaAbierta } from './trueques.js';
 import { avisaYa } from '../nucleo/avisos.js';
 import { busca } from '../nucleo/dom.js';
-import { consulta, cuerpo, PAGINA } from '../nucleo/pagina.js';
+import { cuerpo, PAGINA } from '../nucleo/pagina.js';
 import { pintaLaPagina } from '../nucleo/registro.js';
 import { claveDelDia } from '../nucleo/tiempo.js';
 
@@ -273,7 +273,7 @@ export function pintaFamilia() {
 /* ---------- arranque ---------- */
 export function atiendeALaFamilia() {
   if (PAGINA === 'rueda') {
-    if (!giraSiLoPidio(consulta) && tieneSesion()) {
+    if (!giraSiLoPidio() && tieneSesion()) {
       alineaLasVueltas();
     }
   }

@@ -25,4 +25,4 @@ export const ABRE = {
  "p6": "2027-01-16"
 };
 
-export const NUEVO = {"v": "35.0", "f": "2027-01-01", "t": "Mitopía abre más rápido"};
+export const NUEVO = {"v": "35.1", "f": "2027-01-01", "t": "Vuelven dos ruedas de la suerte"};

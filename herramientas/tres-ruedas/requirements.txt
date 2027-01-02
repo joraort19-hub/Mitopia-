@@ -1,0 +1,3 @@
+Pillow>=11.3     # el AVIF viene incluido desde esta
+numpy
+opencv-python-headless     # solo para el paso «marcos»

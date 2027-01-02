@@ -34,11 +34,10 @@
   "plaza.html": "Platicas con otros jugadores que están conectados en ese momento.",
   "puesto.html": "Compras lo que hace la gente de esa tierra.",
   "records.html": "Ves los mejores récords de cada juego.",
-  "records.html?hoja=torneo": "Compites en tres juegos que cambian cada semana.",
   "tesoros.html?hoja=prestamos": "Tres tenderos necesitan algo cada día. Les prestas el objeto que les sirve y vuelve con Mitopuntos y amistad.",
   "tesoros.html?hoja=botellas": "Lanzas un objeto en una botella y la marea te trae otro.",
-  "tiendas.html?hoja=ambulante": "El vendedor trae una comida a mitad de precio, distinta cada seis horas.",
   "diarias.html?hoja=regalo": "Abres el regalo que deja Monedita, uno al día.",
+  "rueda.html": "Giras la rueda tres veces gratis al día. Girar una no gasta las vueltas de las otras.",
   "subastas.html": "Pujas contra los tenderos por las piezas del día y vendes una de las tuyas al mejor postor.",
   "comedor.html?hoja=sopa": "Tomas un pedazo al azar de la sopa gigante, uno al día. Hay seis distintos.",
   "tiendas.html": "Visitas las tiendas que ponen los jugadores."

@@ -13,7 +13,7 @@ from comun.sitio import Sitio
 from cambios import dato
 from cambios.direcciones import de_las_herramientas, del_sitio
 
-# «rueda.html?en=dulce»: las dos ruedas que se quitaron decían su tierra, no su lugar.
+# «rueda.html?en=dulce»: hasta la 31.1, las ruedas de Villa Dulce y Aldea Aurora decían su tierra, no su lugar.
 _DE_LAS_RUEDAS = {'rueda.html?en=dulce': 'dulce-torre-dona', 'rueda.html?en=aurora': 'aurora-carrito-de-la-suerte'}
 
 

@@ -1,10 +1,10 @@
-/* La Rueda del Gran Árbol gira sin salir de la página y el premio sale en una ventana. */
-import { premiosDeLaRueda, quedanVueltas, VUELTAS_AL_DIA } from './rueda.js';
+/* Las ruedas de la suerte giran sin salir de la página y el premio sale en una ventana. */
+import { conSuLugar, premiosDeLaRueda, quedanVueltas, RUEDAS, ruedaDe, VUELTAS_AL_DIA } from './rueda.js';
 import { enPalabras, tieneSesion } from '../enlinea/nube.js';
 import { pideUnaVuelta, yaNoQuedan } from '../enlinea/rueda.js';
-import { busca, signo, todos } from '../nucleo/dom.js';
+import { busca, escapa, signo, todos } from '../nucleo/dom.js';
 import { miles, unoDe } from '../nucleo/numeros.js';
-import { DATOS } from '../nucleo/pagina.js';
+import { consulta, DATOS } from '../nucleo/pagina.js';
 import { hazAccion } from '../nucleo/registro.js';
 import { ventana } from '../nucleo/ventanas.js';
 import { guardaLaPartida, partida } from '../partida/partida.js';
@@ -12,7 +12,6 @@ import { guardaLaPartida, partida } from '../partida/partida.js';
 /* Las doce rebanadas del dibujo: qué lugar de la rueda es cada una. */
 export const CASILLAS = [0, 1, 2, 3, 4, 5, 0, 1, 2, 6, 4, 7];
 const NADA = 4;
-const GIRAR = 'rueda.html?accion=rueda';
 const TITULOS = [
   '¡Ganaste Mitopuntos!',
   '¡Ganaste Mitopuntos!',
@@ -24,6 +23,16 @@ const TITULOS = [
   '¡¡PREMIO MAYOR!!',
 ];
 const DE_QUE_BOLSA = { 2: 'com', 5: 'pin' };
+
+/** La dirección de una rueda, con lo que se le pida. Si no es la del Gran Árbol lleva su lugar. */
+const direccionDe = (rueda, pide = {}) => {
+  const consultaDeEsa = new URLSearchParams({ ...pide, ...conSuLugar(rueda) }).toString();
+  return `rueda.html${consultaDeEsa && '?'}${consultaDeEsa}`;
+};
+
+/* La de la página donde se está, y el enlace de su botón. */
+const laDeAqui = () => ruedaDe(consulta);
+const girar = () => direccionDe(laDeAqui(), { accion: 'rueda' });
 
 /** La rueda dibujada; null mientras no se arma. */
 export let laRueda = null;
@@ -40,14 +49,30 @@ function pintaLasMonedas() {
   });
 }
 
+/* Las otras dos, mientras les queden vueltas. */
+function lasOtras() {
+  const otras = Object.keys(RUEDAS).filter(rueda => rueda !== laDeAqui() && quedanVueltas(rueda) > 0);
+  if (!otras.length) return '';
+  const botones = otras.map(
+    rueda =>
+      `<a class="btn chico" href="${escapa(direccionDe(rueda))}">${escapa(RUEDAS[rueda].nombre)} (${quedanVueltas(rueda)})</a>`,
+  );
+  return `<p class="mini">Cada rueda tiene sus propias vueltas. También puedes girar:</p><p class="fila centro">${botones.join('')}</p>`;
+}
+
 export function pintaElBoton() {
   const ruedaDyn = busca('#rueda-dyn');
   if (!ruedaDyn) return;
-  const quedan = quedanVueltas();
-  ruedaDyn.innerHTML =
+  const quedan = quedanVueltas(laDeAqui());
+  const boton =
     quedan > 0
-      ? `<p><a class="btn grande verde-b" href="${GIRAR}">¡Girar la rueda!</a></p><p class="mini">Te quedan <b>${quedan} de ${VUELTAS_AL_DIA}</b> vueltas hoy.</p>`
-      : `<p>Ya diste tus ${VUELTAS_AL_DIA} vueltas de hoy. ¡Vuelve mañana!</p>`;
+      ? `<p><a class="btn grande verde-b" data-girar href="${escapa(girar())}">¡Girar la rueda!</a></p><p class="mini">Te quedan <b>${quedan} de ${VUELTAS_AL_DIA}</b> vueltas hoy en esta rueda.</p>`
+      : `<p>Ya diste tus ${VUELTAS_AL_DIA} vueltas de hoy en esta rueda. ¡Vuelve mañana!</p>`;
+  const vendedor =
+    laDeAqui() === 'aurora'
+      ? '<p class="mini">El vendedor del carrito también está aquí: <a href="tiendas.html?hoja=ambulante">mira lo que trae hoy</a>.</p>'
+      : '';
+  ruedaDyn.innerHTML = boton + lasOtras() + vendedor;
 }
 
 /* Lo que hay en la mochila, para saber qué trajo la vuelta que sorteó este dispositivo. */
@@ -56,7 +81,11 @@ const loQueHay = bolsa => ({ ...(bolsa === 'com' ? partida.inv : partida.brushes
 function giraAqui() {
   const antes = { com: loQueHay('com'), pin: loQueHay('pin') };
   const mensajes = [];
-  const [dicho, fallo] = hazAccion('rueda', new URLSearchParams('accion=rueda'), mensajes);
+  const [dicho, fallo] = hazAccion(
+    'rueda',
+    new URLSearchParams({ accion: 'rueda', ...conSuLugar(laDeAqui()) }),
+    mensajes,
+  );
   if (fallo) throw new Error(dicho);
   guardaLaPartida();
   const lugar = partida.clasico.ruedaRes | 0;
@@ -83,7 +112,7 @@ function ensenaElPremio({ lugar, objeto, mp, texto }) {
         : { txt: 'Ir a la Poza de los Tintes', cls: 'verde-b', href: 'fuente.html' },
     );
   }
-  if (quedanVueltas() > 0) {
+  if (quedanVueltas(laDeAqui()) > 0) {
     botones.push({ txt: 'Girar otra vez', cls: 'azul', fn: () => setTimeout(giraSinSalir, 60) });
   }
   ventana({
@@ -104,7 +133,7 @@ function giraHasta(lugar) {
 function laRuedaFallo(error) {
   const texto = enPalabras(error);
   const sinVueltas = /3 vueltas/.test(texto);
-  if (sinVueltas && tieneSesion()) yaNoQuedan();
+  if (sinVueltas && tieneSesion()) yaNoQuedan(laDeAqui());
   pintaElBoton();
   const entendido = { txt: 'Entendido', cls: '' };
   ventana({
@@ -119,14 +148,14 @@ function laRuedaFallo(error) {
 export async function giraSinSalir() {
   if (girando) return;
   girando = true;
-  const boton = busca(`#rueda-dyn a[href="${GIRAR}"]`);
+  const boton = busca('#rueda-dyn [data-girar]');
   if (boton) {
     boton.classList.add('girando245');
     boton.setAttribute('aria-disabled', 'true');
     boton.textContent = 'Girando…';
   }
   try {
-    const premio = tieneSesion() ? await pideUnaVuelta() : giraAqui();
+    const premio = tieneSesion() ? await pideUnaVuelta(laDeAqui()) : giraAqui();
     pintaLasMonedas();
     await giraHasta(premio.lugar);
     pintaElBoton();
@@ -139,9 +168,9 @@ export async function giraSinSalir() {
 }
 
 /** Quien llega con «?girar=1» pidió la vuelta desde otra página: se da aquí, una sola vez. */
-export function giraSiLoPidio(consulta) {
+export function giraSiLoPidio() {
   if (!consulta.has('girar')) return false;
-  history.replaceState(null, '', location.pathname);
+  history.replaceState(null, '', direccionDe(laDeAqui()));
   giraSinSalir();
   return true;
 }
@@ -150,7 +179,7 @@ export function escuchaElBoton() {
   const ruedaDyn = busca('#rueda-dyn');
   if (!ruedaDyn) return;
   ruedaDyn.addEventListener('click', evento => {
-    if (!evento.target.closest(`a[href="${GIRAR}"]`)) return;
+    if (!evento.target.closest('[data-girar]')) return;
     evento.preventDefault();
     giraSinSalir();
   });
