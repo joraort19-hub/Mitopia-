@@ -145,5 +145,6 @@ export const ANILLOS = [
 {"v": "33.3", "f": "2026-12-30", "t": "El mapa del mundo ya sabe quién se mudó", "e": "heraldo-2026-12.html#n33-3", "c": "Un gorrión tuvo que mudar su nido: la rama había engordado. Se quejó un poco. Luego vio que ahora cabían dos.", "p": "acuerda", "g": 4, "k": 0},
 {"v": "34.0", "f": "2026-12-31", "t": "Veintidós lugares estrenan casa", "e": "heraldo-2026-12.html#n34-0", "c": "Avellana contó las ramas dos veces y le salió una de más. La anotó en su libreta como «ganancia».", "p": "de", "g": 5, "k": 0},
 {"v": "34.1", "f": "2026-12-31", "t": "Ciento veintitrés Mitpets estrenan pintura", "e": "heraldo-2026-12.html#n34-1", "c": "Semillita aseguró que lo oyó crecer. «Suena a cuando te estiras», dijo. Se estiró. Sí, suena igual.", "p": "dónde", "g": 4, "k": 0},
-{"v": "34.2", "f": "2027-01-01", "t": "Tus invitaciones llevan dibujo nuevo", "e": "heraldo-2027-01.html#n34-2", "c": "Cayó una sola hoja, muy despacio, y tardó toda la tarde. Tres personas la vieron tocar el suelo y aplaudieron.", "p": "dejó", "g": 3, "k": 0}
+{"v": "34.2", "f": "2027-01-01", "t": "Tus invitaciones llevan dibujo nuevo", "e": "heraldo-2027-01.html#n34-2", "c": "Cayó una sola hoja, muy despacio, y tardó toda la tarde. Tres personas la vieron tocar el suelo y aplaudieron.", "p": "dejó", "g": 3, "k": 0},
+{"v": "35.0", "f": "2027-01-01", "t": "Mitopía abre más rápido", "e": "heraldo-2027-01.html#n35-0", "c": "Cayó una sola hoja, muy despacio, y tardó toda la tarde. Tres personas la vieron tocar el suelo y aplaudieron.", "p": "la", "g": 3, "k": 0}
 ];
