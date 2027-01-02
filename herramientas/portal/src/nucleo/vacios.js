@@ -8,5 +8,6 @@ const DIBUJOS = {
 };
 
 export function vacioDibujado(cual, texto, abajo) {
-  return `<div class="vacio vacio282"><img src="img/estados/${cual}.webp" width="320" height="240" alt="${DIBUJOS[cual]}" decoding="async"><p>${texto}</p>${abajo || ''}</div>`;
+  const imagen = `<img src="img/estados/${cual}.webp" width="320" height="240" alt="${DIBUJOS[cual]}" decoding="async">`;
+  return `<div class="vacio vacio282"><picture><source type="image/avif" srcset="img/estados/${cual}.avif">${imagen}</picture><p>${texto}</p>${abajo || ''}</div>`;
 }

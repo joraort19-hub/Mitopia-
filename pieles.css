@@ -250,3 +250,13 @@ html.noche:not(.contraste):is([data-piel=bosque],[data-piel=nevada]) #pie input:
  html[data-piel] .estandarte{grid-area:est}
 }
 /* fin columnas del portal */
+/* encabezados-en-avif */
+@supports (background:image-set(url(a) type("image/avif"))){
+html[data-piel=bosque]{--p-ban:url(img/pieles/bosque-880.avif)}
+html[data-piel=nevada]{--p-ban:url(img/pieles/nevada-880.avif)}
+@media (min-width:821px) and (min-resolution:1.5dppx){
+html[data-piel=bosque]{--p-ban:url(img/pieles/bosque-1320.avif)}
+html[data-piel=nevada]{--p-ban:url(img/pieles/nevada-1320.avif)}
+}
+}
+/* fin encabezados-en-avif */

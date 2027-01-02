@@ -23,10 +23,12 @@ import { sonido } from '../sonido/efectos.js';
 
 let pedidosHechos = 0;
 
-/* Un Mitpet que camina en su lugar. Sus cuadros vienen en dos tamaños: «c» para los que miden 80 px o menos y «m» para los demás. */
-export function mascotaDePapel(especie, talla, ancho, estilo) {
-  especie = especieDeHoy(especie);
-  return `<span class="mo" style="--hoja:url(img/criaturas/${ancho <= 80 ? 'c' : 'm'}-${especie}.webp);--k:${talla};width:${ancho}px${estilo || ''}" role="img" aria-label="${escapa((DATOS.esp[especie] || [''])[0])}"></span>`;
+/* Un Mitpet en una pose de su hoja (0 a 4). Cada una es su propio archivo, en dos tallas: «c» para los que miden 80 px o menos
+   y «m» para los demás. Los saca herramientas/velocidad, paso `imagenes`; ahí se dice cuáles hay en grande. */
+export function mascotaDePapel(especie, pose, ancho) {
+  const suya = especieDeHoy(especie);
+  const nombre = escapa((DATOS.esp[suya] || [''])[0]);
+  return `<img class="mo" src="img/criaturas/cuadros/${ancho <= 80 ? 'c' : 'm'}-${suya}-${pose}.webp" width="${ancho}" height="${ancho}" alt="${nombre}" decoding="async">`;
 }
 
 export function crecimiento(mitpet) {

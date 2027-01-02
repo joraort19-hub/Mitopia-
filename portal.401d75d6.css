@@ -279,7 +279,7 @@ table.tabla td{background:#fff}table.tabla tr:nth-child(even) td{background:var(
 @keyframes andar{to{background-position:120% 0}}
 img[data-criatura]:not([data-listo2]){background:radial-gradient(closest-side,#ffffffb0,#fff0);object-position:-999px}
 /* hojas de modelo de criaturas (10 casillas: 6 expresiones, 3 poses, normal) */
-.mo{display:block;aspect-ratio:1;background:var(--hoja) 0 0/1000% 100% no-repeat;background-position:calc(var(--k,0)*11.111%) 0}
+.mo{display:block;aspect-ratio:1}
 .modelo{overflow-x:auto}.modelo img{display:block;min-width:720px;width:100%;height:auto;aspect-ratio:10/1}.modelo .rot{display:grid;grid-template-columns:repeat(10,1fr);min-width:720px;font:var(--tam-1) var(--sans);text-align:center;color:#6a5a50}
 .nota-cultural{background:#fff8e6;border-left:4px solid var(--acento);padding:8px 16px;border-radius:0 8px 8px 0;font-size:var(--tam-2);margin:8px 0}
 .respira{animation:respira 3.6s ease-in-out infinite;transform-origin:50% 100%}@keyframes respira{50%{transform:scale(1.015,1.03)}}
@@ -3872,3 +3872,97 @@ html body .de-la-tierra .btn:has(>img){padding:8px 20px 8px 12px}
 .de-la-tierra .btn>img{height:92px}
 @media (max-width:820px){.de-la-tierra{display:none}}
 /* fin el mapa primero */
+/* iconos-en-avif */
+@supports (background:image-set(url(a) type("image/avif"))){
+.ic-arbol{--ic247:url(img/ic/arbol.avif)}
+.ic-ayuda{--ic247:url(img/ic/ayuda.avif)}
+.ic-banco{--ic247:url(img/ic/banco.avif)}
+.ic-bolsa{--ic247:url(img/ic/bolsa.avif)}
+.ic-caja{--ic247:url(img/ic/caja.avif)}
+.ic-calendario{--ic247:url(img/ic/calendario.avif)}
+.ic-campana{--ic247:url(img/ic/campana.avif)}
+.ic-carpa{--ic247:url(img/ic/carpa.avif)}
+.ic-casa{--ic247:url(img/ic/casa.avif)}
+.ic-cerrar{--ic247:url(img/ic/cerrar.avif)}
+.ic-comida{--ic247:url(img/ic/comida.avif)}
+.ic-control{--ic247:url(img/ic/control.avif)}
+.ic-corazon{--ic247:url(img/ic/corazon.avif)}
+.ic-cuadro{--ic247:url(img/ic/cuadro.avif)}
+.ic-engrane{--ic247:url(img/ic/engrane.avif)}
+.ic-estrella{--ic247:url(img/ic/estrella.avif)}
+.ic-feliz{--ic247:url(img/ic/feliz.avif)}
+.ic-flecha{--ic247:url(img/ic/flecha.avif)}
+.ic-foco{--ic247:url(img/ic/foco.avif)}
+.ic-gota{--ic247:url(img/ic/gota.avif)}
+.ic-hoja{--ic247:url(img/ic/hoja.avif)}
+.ic-huella{--ic247:url(img/ic/huella.avif)}
+.ic-isla{--ic247:url(img/ic/isla.avif)}
+.ic-jabon{--ic247:url(img/ic/jabon.avif)}
+.ic-jascenso{--ic247:url(img/ic/jascenso.avif)}
+.ic-jasteroides{--ic247:url(img/ic/jasteroides.avif)}
+.ic-jcalaveritas{--ic247:url(img/ic/jcalaveritas.avif)}
+.ic-jcoco{--ic247:url(img/ic/jcoco.avif)}
+.ic-jcoro{--ic247:url(img/ic/jcoro.avif)}
+.ic-jdunas{--ic247:url(img/ic/jdunas.avif)}
+.ic-jespiritus{--ic247:url(img/ic/jespiritus.avif)}
+.ic-jfantasmas{--ic247:url(img/ic/jfantasmas.avif)}
+.ic-jguardianes{--ic247:url(img/ic/jguardianes.avif)}
+.ic-jjuguetes{--ic247:url(img/ic/jjuguetes.avif)}
+.ic-jlava{--ic247:url(img/ic/jlava.avif)}
+.ic-jluciernagas{--ic247:url(img/ic/jluciernagas.avif)}
+.ic-jmemoplaza{--ic247:url(img/ic/jmemoplaza.avif)}
+.ic-jmemorama{--ic247:url(img/ic/jmemorama.avif)}
+.ic-jmeteoritos{--ic247:url(img/ic/jmeteoritos.avif)}
+.ic-jnado{--ic247:url(img/ic/jnado.avif)}
+.ic-jpatinaje{--ic247:url(img/ic/jpatinaje.avif)}
+.ic-jpelota{--ic247:url(img/ic/jpelota.avif)}
+.ic-jpetalos{--ic247:url(img/ic/jpetalos.avif)}
+.ic-jrebotecoco{--ic247:url(img/ic/jrebotecoco.avif)}
+.ic-jrebotelago{--ic247:url(img/ic/jrebotelago.avif)}
+.ic-jritmo{--ic247:url(img/ic/jritmo.avif)}
+.ic-jsaltos{--ic247:url(img/ic/jsaltos.avif)}
+.ic-jtorre{--ic247:url(img/ic/jtorre.avif)}
+.ic-jtrineo{--ic247:url(img/ic/jtrineo.avif)}
+.ic-jvagoneta{--ic247:url(img/ic/jvagoneta.avif)}
+.ic-jvuelohada{--ic247:url(img/ic/jvuelohada.avif)}
+.ic-libro{--ic247:url(img/ic/libro.avif)}
+.ic-luna{--ic247:url(img/ic/luna.avif)}
+.ic-lupa{--ic247:url(img/ic/lupa.avif)}
+.ic-mapa{--ic247:url(img/ic/mapa.avif)}
+.ic-media{--ic247:url(img/ic/media.avif)}
+.ic-mochila{--ic247:url(img/ic/mochila.avif)}
+.ic-nube{--ic247:url(img/ic/nube.avif)}
+.ic-ojo{--ic247:url(img/ic/ojo.avif)}
+.ic-pastel{--ic247:url(img/ic/pastel.avif)}
+.ic-percha{--ic247:url(img/ic/percha.avif)}
+.ic-periodico{--ic247:url(img/ic/periodico.avif)}
+.ic-personas{--ic247:url(img/ic/personas.avif)}
+.ic-pincel{--ic247:url(img/ic/pincel.avif)}
+.ic-plato{--ic247:url(img/ic/plato.avif)}
+.ic-pluma{--ic247:url(img/ic/pluma.avif)}
+.ic-raura{--ic247:url(img/ic/raura.avif)}
+.ic-rayo{--ic247:url(img/ic/rayo.avif)}
+.ic-rcabeza{--ic247:url(img/ic/rcabeza.avif)}
+.ic-rcara{--ic247:url(img/ic/rcara.avif)}
+.ic-rcuello{--ic247:url(img/ic/rcuello.avif)}
+.ic-regalo{--ic247:url(img/ic/regalo.avif)}
+.ic-respalda{--ic247:url(img/ic/respalda.avif)}
+.ic-rmano{--ic247:url(img/ic/rmano.avif)}
+.ic-rpies{--ic247:url(img/ic/rpies.avif)}
+.ic-rropa{--ic247:url(img/ic/rropa.avif)}
+.ic-rueda{--ic247:url(img/ic/rueda.avif)}
+.ic-salir{--ic247:url(img/ic/salir.avif)}
+.ic-sol{--ic247:url(img/ic/sol.avif)}
+.ic-tienda{--ic247:url(img/ic/tienda.avif)}
+.ic-triste{--ic247:url(img/ic/triste.avif)}
+.ic-trofeo{--ic247:url(img/ic/trofeo.avif)}
+.ic-volver{--ic247:url(img/ic/volver.avif)}
+.ic-zzz{--ic247:url(img/ic/zzz.avif)}
+.ic.ic-jescalada{--ic247:url(img/ic/arbol.avif)}
+.ic.ic-jtablero{--ic247:url(img/ic/jtablero.avif)}
+}
+/* fin iconos-en-avif */
+/* llegada-sin-espera */
+/* la bienvenida no cambia cuando el portal llega: se enseña en cuanto está */
+html.cargando245.sin-mitpet.de-visita #hoy{visibility:visible}
+/* fin llegada-sin-espera */

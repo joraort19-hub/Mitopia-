@@ -17,6 +17,8 @@ RAIZ_DEL_SITIO = os.path.dirname(HERRAMIENTAS)
 
 # En el orden en que se corren.
 PASOS = {
+    'imagenes': 'lo que se baja en todas las páginas, del tamaño en que se ve: los Mitpets en su pose, el encabezado y los iconos',
+    'llegada': 'la bienvenida de la portada se ve sin esperar al portal',
     'orden': 'en qué orden pide cada página lo que necesita: las hojas, los guiones y después las imágenes',
     'cierre': 'noticia, versión y manifiesto sin conexión; siempre al final',
 }
