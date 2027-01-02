@@ -72,6 +72,9 @@ async def de_visita(e: Escenario) -> None:
         await visita.pagina.click('#rueda-dyn a:has-text("Gran Árbol")')
     await visita.pagina.wait_for_timeout(1500)
     revisa('y de ahí pasa a la del Gran Árbol, con las suyas enteras', await dice(visita, 'h1', 'Rueda del Gran Árbol') and await dice(visita, '#rueda-dyn', 'Te quedan 3 de 3'), visita.pagina.url)
+    await e.abre(visita, 'buscar.html?q=carrito+de+la+suerte', 2000)
+    renglon = await visita.pagina.evaluate("(document.querySelector('#buscar-dyn a[href=\"rueda.html\"]')?.closest('td').offsetWidth || 0) / innerWidth")
+    revisa('el buscador la encuentra por su nombre y el renglón se lee entero', renglon > .7, renglon)
 
 
 async def recorrido(e: Escenario) -> None:
